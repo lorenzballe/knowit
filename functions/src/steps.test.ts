@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { STEPS, countableDay, readStep, totalsOf } from './steps.js';
+import { Window } from './address.js';
+import { STEPS, STEPS_PER_ADDRESS_HOUR, countableDay, readStep, totalsOf } from './steps.js';
 
 // Noon in Rome on a Saturday: 28 November everywhere from London to
 // Kiribati, still the 27th from the Azores westward.
@@ -57,4 +58,12 @@ test('a day\'s totals read as every step, nought where nothing was counted', () 
     first_day_done: 4,
     next_day: 0,
   });
+});
+
+test('one connection sends so many steps an hour: ten new readers in one house all counted, a script sending thousands stopped', () => {
+  assert.ok(STEPS_PER_ADDRESS_HOUR >= STEPS.length * 10);
+  const w = new Window(STEPS_PER_ADDRESS_HOUR);
+  let counted = 0;
+  for (let i = 0; i < 5000; i++) if (w.take('one-connection', NOW + i)) counted++;
+  assert.equal(counted, STEPS_PER_ADDRESS_HOUR);
 });

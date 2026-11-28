@@ -35,6 +35,7 @@ import {
   type Voice,
   VoiceRefused,
 } from './listen.js';
+import { addressGate, memoryMeter } from './meter.js';
 
 const DAY = '2026-11-27';
 
@@ -472,4 +473,45 @@ test('the deploy\'s check of a key: kept when ElevenLabs takes it or only wants 
   assert.ok(workflow.includes(`printf '%s' '${NOT_CONFIGURED}'`));
   assert.ok(workflow.includes('checkKey(process.env.ELEVENLABS)'));
   assert.ok(workflow.includes('ELEVENLABS: ${{ secrets.ELEVENLABS_API_KEY }}'));
+});
+
+test("a reader hears so many cards a day as their plan gives them: the day's five on a trial, more on Astute+", async () => {
+  const l = listening({ perDay: 5 });
+  const six = [1, 2, 3, 4, 5, 6].map((i) => card(`nature-${i}`));
+  const said: Awaited<ReturnType<typeof listenTo>>[] = [];
+  for (const c of six) said.push(await listenTo('trial', true, c, ask(c.id), l));
+  assert.ok(said.slice(0, 5).every(heard));
+  assert.equal(said[5], 'enough');
+  // The same five again are the same five, and count nothing more.
+  assert.ok(heard(await listenTo('trial', true, six[0], ask(six[0].id), l)));
+  assert.equal((l.claims.days.get(`trial/${DAY}`)!.cards as string[]).length, 5);
+});
+
+test("one address has so many characters of new audio a day, whatever accounts ask: past them nothing new is read, and it is said to be tomorrow's", async () => {
+  const meter = memoryMeter();
+  const first = card('science-first');
+  const spoken = spokenOf(first)!;
+  const chars = spoken.question.length + spoken.answer.length;
+  const l = listening({ gate: addressGate(meter, 'place-a', DAY, chars + 10) });
+  assert.ok(heard(await listenTo('one', true, first, ask(first.id), l)));
+  assert.equal(meter.places.get('place-a')!.chars, chars);
+  const second = card('science-second');
+  assert.deepEqual(await listenTo('two', true, second, ask(second.id), l), { none: 'unavailable', why: 'address', until: 'tomorrow' });
+  assert.equal(l.voice.asked.length, 2, 'nothing more was read');
+  // A clip already made still plays for anyone: it costs nothing to give.
+  assert.ok(heard(await listenTo('three', true, first, ask(first.id), l)));
+  // And another address has its own day.
+  const elsewhere = { ...l, gate: addressGate(meter, 'place-b', DAY, chars * 10) };
+  assert.ok(heard(await listenTo('four', true, second, ask(second.id), elsewhere)));
+});
+
+test("the day's characters spent is said to be tomorrow's; the month's is only \"not available\", since tomorrow would not be true", async () => {
+  const c = card('history-day');
+  const dayOut = await listenTo('r', true, c, ask(c.id), listening({ ledger: memoryCharLedger({ day: 10, month: 1_000_000 }) }));
+  assert.deepEqual(dayOut, { none: 'unavailable', why: 'spent', until: 'tomorrow' });
+  const monthOut = await listenTo('r', true, c, ask(c.id), listening({ ledger: memoryCharLedger({ day: 1_000_000, month: 10 }) }));
+  assert.deepEqual(monthOut, { none: 'unavailable', why: 'spent' });
+  // Both spent: the month's, which is the one that holds.
+  const both = await listenTo('r', true, c, ask(c.id), listening({ ledger: memoryCharLedger({ day: 10, month: 10 }) }));
+  assert.deepEqual(both, { none: 'unavailable', why: 'spent' });
 });

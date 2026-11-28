@@ -6743,6 +6743,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Şu anda kullanılamıyor. Daha sonra tekrar dene.';
 
   @override
+  String get deeperPaused =>
+      'Yanıtlara bugünlük ara verildi. Yarın yine buradalar.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7195,6 +7199,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get listenUnavailable =>
       'Dinleme şu anda kullanılamıyor. Daha sonra tekrar dene.';
+
+  @override
+  String get listenTomorrow => 'Bugünlük dinleme bu kadar: yarın devam.';
 
   @override
   String get listenDone => 'Bugünkü kartların hepsi dinlendi.';

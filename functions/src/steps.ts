@@ -27,6 +27,15 @@ import { localDate, parseDate, shiftDate } from './bank.js';
 /** The steps there are, in the order a reader takes them: the only names counted. */
 export const STEPS = ['first_open', 'intro_done', 'first_run_done', 'first_day_done', 'next_day'] as const;
 
+/**
+ * The most steps one network address may send in an hour (countStep, held
+ * in the instance's memory under a salted hash, address.ts): a phone sends
+ * five in its whole life, so this is a dozen new phones in one hour behind
+ * one address, more than a home, an office or a phone network's shared
+ * address sees; a script sending thousands is stopped here.
+ */
+export const STEPS_PER_ADDRESS_HOUR = 60;
+
 export type Step = (typeof STEPS)[number];
 
 /** A step as it is counted: which, and the day it was taken on the phone's calendar. */

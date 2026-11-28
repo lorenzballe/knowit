@@ -248,6 +248,57 @@ builds, a suggestion above the floor, numbers in range, `place.lastAskDay`
 after `place.firstAskDay`, experiments well formed, and audiences whose
 every key is one `Audience.allows` knows, holding what it asks for.
 
+#### The server's own numbers, and its switch
+
+The server reads the same document (`functions/src/knobs.ts`): what each
+plan may take in a day of what costs money, what the AI and the voice may
+spend, and App Check's switch. The phones skip these names. They sit in the
+same `tunables` and `flags` as the app's, are listed in
+`tool/remote/parts/server_knobs.json` (what the checker holds documents to,
+and `functions/src/knobs.test.ts` holds the server's code to), and a server
+switch is `true` or `false`, never an audience: the server has no phone to
+aim at. The server asks the site for the document at most every ten
+minutes, so a change reaches it within ten minutes of the site's deploy;
+until then, and on a server that cannot reach the site, it keeps the
+document it was deployed with, and without one the values below. A number
+out of its range is not taken, and the server keeps its own. docs/COSTS.md
+says what each one protects, and what a reader sees when it is reached.
+
+The plans, as the server tells them apart (`functions/src/plan.ts`): *trial*
+is the new reader's gift, the store's free trial, a friend's week, and a
+phone that says Astute+ with nothing RevenueCat can show; *plus* is Astute+
+paid for.
+
+| Name | Kind | Server's own | Range | What it changes |
+|---|---|---|---|---|
+| `ai.dayCents` | number | 100 | 0 to 100000 | what all the AI may spend in a UTC day, in US cents: past it Go deeper and the coach say the answers are back tomorrow, and the news waits for the next day (0 switches the AI off) |
+| `ai.monthCents` | number | 1500 | 0 to 1000000 | the same for the calendar month: past it the answers are "not available right now" |
+| `ai.trialPerDay` | number | 10 | 0 to 200 | questions to Claude a day, Go deeper's and the coach's together, for an account on a trial |
+| `ai.plusPerDay` | number | 30 | 0 to 500 | the same for Astute+ paid for |
+| `ai.perAddressDay` | number | 100 | 0 to 100000 | the same for every account on one network address together |
+| `listen.dayChars` | number | 25000 | 0 to 10000000 | characters Listen may have read aloud in a UTC day, for everybody |
+| `listen.monthChars` | number | 250000 | 0 to 100000000 | the same for the month: under what the ElevenLabs plan holds |
+| `listen.trialCardsPerDay` | number | 5 | 1 to 50 | cards an account on a trial may hear in a day (the free plan hears one, as designed) |
+| `listen.plusCardsPerDay` | number | 15 | 1 to 100 | the same on Astute+ |
+| `books.monthChars` | number | 120000 | 0 to 100000000 | characters the books may have read aloud in the month: under what the ElevenLabs plan holds |
+| `books.freePartsPerDay` | number | 12 | 0 to 200 | parts of books an account on the free plan may ask to hear in a day |
+| `books.trialPartsPerDay` | number | 24 | 0 to 500 | the same on a trial |
+| `books.plusPartsPerDay` | number | 60 | 0 to 1000 | the same on Astute+ |
+| `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
+| `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
+| `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
+
+Changing them from the server:
+
+- the AI may spend three dollars a day while the month stays at fifteen:
+  `"tunables": {"ai.dayCents": 300}`;
+- no answers by Claude at all, for anyone, until it is set back:
+  `"tunables": {"ai.dayCents": 0}`;
+- a bigger ElevenLabs plan bought, 600,000 characters a month for Listen:
+  `"tunables": {"listen.monthChars": 600000, "listen.dayChars": 60000}`;
+- App Check asked of every paid call, once its consoles are set up:
+  `"flags": {"appCheck.enforce": true}`.
+
 ### `strings` — words
 
 `remote/strings/<language>.json`, one file for each of the app's thirteen

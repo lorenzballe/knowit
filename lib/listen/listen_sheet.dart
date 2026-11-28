@@ -407,6 +407,7 @@ class _Row extends StatelessWidget {
     final bool quiet =
         state == ListenCardState.nothing ||
         state == ListenCardState.unavailable ||
+        state == ListenCardState.tomorrow ||
         state == ListenCardState.locked;
     final Widget row = Padding(
       key: ValueKey('listen-row-$k'),
@@ -470,6 +471,13 @@ class _Foot extends StatelessWidget {
       case ListenPhase.offer:
         return _Offer(app: app, session: session);
       case ListenPhase.unavailable:
+        // The day's listening spent is said so, with nothing to try again.
+        if (session.whyUnavailable == ListenSession.tomorrow) {
+          return _Said(
+            key: const ValueKey('listen-tomorrow'),
+            line: l.listenTomorrow,
+          );
+        }
         return _Said(
           key: const ValueKey('listen-unavailable'),
           line: l.listenUnavailable,
@@ -640,20 +648,19 @@ class _Offer extends StatelessWidget {
 
 /// A calm line and one quiet way on.
 class _Said extends StatelessWidget {
-  const _Said({
-    super.key,
-    required this.line,
-    required this.action,
-    required this.onAction,
-  });
+  const _Said({super.key, required this.line, this.action, this.onAction});
 
   final String line;
-  final String action;
-  final Future<void> Function() onAction;
+
+  /// The way on, when there is one: none for a day whose listening is spent.
+  final String? action;
+  final Future<void> Function()? onAction;
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    final String? action = this.action;
+    final Future<void> Function()? onAction = this.onAction;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -667,10 +674,12 @@ class _Said extends StatelessWidget {
             color: p.ink.withValues(alpha: 0.75),
           ),
         ),
-        const SizedBox(height: 12),
-        Center(
-          child: _Pill(label: action, onTap: onAction),
-        ),
+        if (action != null && onAction != null) ...[
+          const SizedBox(height: 12),
+          Center(
+            child: _Pill(label: action, onTap: onAction),
+          ),
+        ],
       ],
     );
   }

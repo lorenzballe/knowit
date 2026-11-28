@@ -64,6 +64,10 @@ enum ListenCardState {
   /// Not available right now: passed over.
   unavailable,
 
+  /// Not today: the day's listening is spent, and the sheet's foot says
+  /// so once, rather than every card saying it.
+  tomorrow,
+
   /// Astute+'s: the free plan heard its card for the day.
   locked,
 }
@@ -132,6 +136,11 @@ class ListenSession extends ChangeNotifier {
   /// server said, for the logs and the developer tools.
   String? get whyUnavailable => _whyUnavailable;
   String? _whyUnavailable;
+
+  /// Why nothing more can be heard when it is the day's listening that is
+  /// spent ([ListenWhyNot.tomorrow]): the sheet says "more tomorrow", and
+  /// offers nothing to try again.
+  static const String tomorrow = 'tomorrow';
 
   // The queue: for each sound in it, its card and which of the four it is.
   final List<(int, _Part)> _queue = [];
@@ -343,6 +352,20 @@ class ListenSession extends ChangeNotifier {
             _lockFrom(k);
             if (!_started) _setPhase(ListenPhase.offer);
             return;
+          case ListenNone(why: ListenWhyNot.tomorrow):
+            // The day's listening is spent: nothing more is asked today.
+            // What is queued still plays, and the sheet then says it is
+            // tomorrow's, as it says at once when nothing has begun.
+            _next = cards.length;
+            _whyUnavailable = tomorrow;
+            for (int i = k; i < states.length; i++) {
+              if (states[i] == ListenCardState.waiting) {
+                states[i] = ListenCardState.tomorrow;
+              }
+            }
+            if (!_started) _unavailable(tomorrow);
+            notifyListeners();
+            return;
           case ListenNone(:final String? detail):
             _next = k + 1;
             states[k] = ListenCardState.unavailable;
@@ -459,6 +482,8 @@ class ListenSession extends ChangeNotifier {
       }
     } else if (_fetching || _next < cards.length) {
       _setPhase(ListenPhase.waiting);
+    } else if (_whyUnavailable == tomorrow) {
+      _unavailable(tomorrow);
     } else {
       _finish();
     }

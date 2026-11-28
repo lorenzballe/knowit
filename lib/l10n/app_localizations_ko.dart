@@ -6567,6 +6567,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deeperUnavailable => '지금은 이용할 수 없어요. 나중에 다시 시도하세요.';
 
   @override
+  String get deeperPaused => '오늘의 답변은 잠시 멈췄어요. 내일 다시 이어져요.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7005,6 +7008,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get listenUnavailable => '지금은 듣기를 이용할 수 없어요. 나중에 다시 시도해 주세요.';
+
+  @override
+  String get listenTomorrow => '오늘 들을 수 있는 건 여기까지. 내일 또.';
 
   @override
   String get listenDone => '오늘의 카드를 모두 들었어요.';

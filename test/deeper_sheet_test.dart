@@ -352,6 +352,34 @@ void main() {
       CardAsk.read('nonsense'),
       isA<AskNone>().having((n) => n.why, 'why', AskWhyNot.later),
     );
+    // The day's budget spent, for everybody (functions/src/knobs.ts,
+    // ai.dayCents): paused, and back tomorrow.
+    expect(
+      CardAsk.read({'none': 'unavailable', 'until': 'tomorrow'}),
+      isA<AskNone>().having((n) => n.why, 'why', AskWhyNot.paused),
+    );
+  });
+
+  testWidgets('the day\'s answers spent for everybody: the part says they are '
+      'back tomorrow, calmly, with nothing to try again', (tester) async {
+    debugToolsOn = true;
+    CardAsk.call = (card, mode, {text = '', required language}) async =>
+        const AskNone(AskWhyNot.paused);
+    addTearDown(
+      () =>
+          CardAsk.call = (c, m, {text = '', required language}) async =>
+              const AskNone(AskWhyNot.later),
+    );
+    await _open(tester, await _app(plus: true), _card(full: false));
+    await tester.tap(find.text('Explain it'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text("The answers are paused for today. They're back tomorrow."),
+      findsOneWidget,
+    );
+    expect(find.byIcon(Icons.bedtime_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.refresh_rounded), findsNothing);
+    expect(find.text("That's enough for today: more tomorrow."), findsNothing);
   });
 
   test('a page says its source was tapped', () {
