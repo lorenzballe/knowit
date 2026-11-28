@@ -1109,10 +1109,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Everything is in. Tap a subject to leave it out, or slide it left to see less of it.';
-
-  @override
   String get mixLeaveOut => 'Leave it out';
 
   @override
@@ -1123,7 +1119,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Up to three. Your first days open on them, and after that they come up more often.';
+      'Your first days open on them, then they come up more often. Change them any time in Profile.';
 
   @override
   String lovesCount(int n) {
@@ -1138,6 +1134,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lovesFull => 'Three at most: tap one to let it go.';
+
+  @override
+  String get lovesProfileTitle => 'Subjects you love';
+
+  @override
+  String get lovesProfileNone =>
+      'None yet. Pick up to three, and they come up more often.';
+
+  @override
+  String get lovesEditLine =>
+      'Up to three. They come up more often in your five.';
 
   @override
   String get next => 'Next';
@@ -1168,66 +1175,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get swipeToSeeMore => 'Swipe to see more';
 
   @override
-  String get introPromiseTitle => 'Five cards a day, two minutes';
+  String get introFiveTitle => 'Five cards a day';
 
   @override
-  String get introPromiseLine =>
-      'Say how sure you are, and find out how far to trust what you know.';
+  String get introFiveLine =>
+      'Twenty subjects. Each card asks you a question, and many are drawn.';
+
+  @override
+  String get introSureTitle => 'Say how sure you are';
+
+  @override
+  String get introSureLine =>
+      'Astute shows you how often you’re right when you’re that sure.';
+
+  @override
+  String get introSourceTitle => 'Every card names its source';
+
+  @override
+  String get introSourceLine => 'The cards are written with AI, then checked.';
 
   @override
   String get tagline =>
       'Learn the why behind things, and how far to trust what you know';
-
-  @override
-  String get introTopicsTitle => 'Twenty topics, five cards';
-
-  @override
-  String get introTopicsLine =>
-      'Written with AI, then checked, and each one names its source.';
-
-  @override
-  String get introQuestionTitle => 'A question, how sure, then why';
-
-  @override
-  String get introQuestionLine =>
-      'Say how sure you are first. In time you see what your “sure” is worth.';
-
-  @override
-  String get introMixTitle => 'You choose the mix';
-
-  @override
-  String get introMixLine =>
-      'Turn a topic down to see less of it, or off for good.';
-
-  @override
-  String get introThirtyTitle => 'Two minutes a day';
-
-  @override
-  String get introThirtyLine =>
-      'One notification, five cards, and a streak you will not want to break.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Tomorrow, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Your five are ready. Day 1.';
-
-  @override
-  String get introOneOfFive => '1 OF 5';
-
-  @override
-  String get introDayOne => 'DAY 1';
-
-  @override
-  String get introTapTomorrow => 'TAP TOMORROW TO FIND OUT';
-
-  @override
-  String get introDayOneTomorrow => 'DAY 1 · TOMORROW';
-
-  @override
-  String get introDaySevenStreak => 'DAY 7 · FIRST STREAK';
 
   @override
   String get continueWithApple => 'Continue with Apple';
@@ -1310,9 +1279,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skip => 'Skip';
-
-  @override
-  String get tapToRevealLower => 'tap to reveal';
 
   @override
   String get barMoveCaps => 'WHAT TO KEEP';
@@ -2918,9 +2884,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'You can change this any time in $profile, under $setting.';
   }
-
-  @override
-  String get yourMix => 'Your mix';
 
   @override
   String get genresTitle => 'Which parts?';

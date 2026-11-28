@@ -1062,9 +1062,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag => '全部都在。点一下主题就移除，向左滑会少看到它。';
-
-  @override
   String get mixLeaveOut => '移除';
 
   @override
@@ -1074,7 +1071,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lovesTitle => '选出你最爱的三个';
 
   @override
-  String get lovesLine => '最多三个。你的头几天从它们开始，之后它们也会更常出现。';
+  String get lovesLine => '你的头几天从它们开始，之后它们也会更常出现。随时可以在“我的”里更改。';
 
   @override
   String lovesCount(int n) {
@@ -1089,6 +1086,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lovesFull => '最多三个：点一下已选的就能取消。';
+
+  @override
+  String get lovesProfileTitle => '你最爱的主题';
+
+  @override
+  String get lovesProfileNone => '还没有。最多选三个，它们会更常出现。';
+
+  @override
+  String get lovesEditLine => '最多三个。它们会更常出现在你每天的五张里。';
 
   @override
   String get next => '下一步';
@@ -1118,60 +1124,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get swipeToSeeMore => '滑动查看更多';
 
   @override
-  String get introPromiseTitle => '每天五张卡片，两分钟';
+  String get introFiveTitle => '每天五张卡片';
 
   @override
-  String get introPromiseLine => '说出你有几分把握，看清自己知道的能信几分。';
+  String get introFiveLine => '二十个主题。每张卡片都向你提一个问题，很多还配有插图。';
+
+  @override
+  String get introSureTitle => '说出你有几分把握';
+
+  @override
+  String get introSureLine => 'Astute 会告诉你：在这样的把握下，你有多常答对。';
+
+  @override
+  String get introSourceTitle => '每张卡片都注明出处';
+
+  @override
+  String get introSourceLine => '卡片用 AI 写成，再经核对。';
 
   @override
   String get tagline => '弄懂事物背后的“为什么”，也看清自己知道的能信几分';
-
-  @override
-  String get introTopicsTitle => '二十个主题，五张卡片';
-
-  @override
-  String get introTopicsLine => '用 AI 写成，再经核对，每一张都注明出处。';
-
-  @override
-  String get introQuestionTitle => '一道题，有多确定，再看为什么';
-
-  @override
-  String get introQuestionLine => '先说你有几分把握。久而久之，你会知道自己的“确定”值多少。';
-
-  @override
-  String get introMixTitle => '组合由你决定';
-
-  @override
-  String get introMixLine => '调低一个主题就少看到它，关掉就不再出现。';
-
-  @override
-  String get introThirtyTitle => '每天两分钟';
-
-  @override
-  String get introThirtyLine => '一条通知，五张卡片，和一段你不想中断的连续记录。';
-
-  @override
-  String introNotifyWhen(String time) {
-    return '明天 $time';
-  }
-
-  @override
-  String get introNotifyLine => '今天的五张已就绪。第 1 天。';
-
-  @override
-  String get introOneOfFive => '1 / 5';
-
-  @override
-  String get introDayOne => '第 1 天';
-
-  @override
-  String get introTapTomorrow => '明天点按揭晓';
-
-  @override
-  String get introDayOneTomorrow => '第 1 天 · 明天';
-
-  @override
-  String get introDaySevenStreak => '第 7 天 · 第一段连续记录';
 
   @override
   String get continueWithApple => '使用 Apple 继续';
@@ -1251,9 +1222,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get skip => '跳过';
-
-  @override
-  String get tapToRevealLower => '点按揭晓';
 
   @override
   String get barMoveCaps => '值得记住';
@@ -2803,9 +2771,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return '你可以随时在“$profile”的“$setting”中更改。';
   }
-
-  @override
-  String get yourMix => '你的组合';
 
   @override
   String get genresTitle => '哪些部分？';

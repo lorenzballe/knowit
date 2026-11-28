@@ -39,6 +39,7 @@ import '../widgets/day_moment.dart' show DayMoment, DayMomentMemory;
 import '../widgets/first_day.dart' show FirstDayNumbers, FirstDayScreen;
 import '../widgets/points_moment.dart' show PointsMoment;
 import '../widgets/place_ask.dart';
+import '../widgets/profile_loves.dart';
 import '../widgets/profile_menu.dart';
 import '../widgets/profile_top.dart';
 import '../widgets/record_share_sheet.dart';
@@ -50,6 +51,7 @@ import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'saved_screen.dart';
 import 'how_screen.dart';
+import 'intro_screen.dart';
 import 'paywall_screen.dart';
 import '../widgets/aim_picker.dart';
 import '../widgets/learn_looks.dart';
@@ -449,6 +451,11 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
           ),
+          // The subjects the reader loves, under the subjects: the first
+          // run's one question, which the first run says is changed here
+          // (lib/widgets/profile_loves.dart).
+          const SizedBox(height: 22),
+          ProfileLoves(app: app),
           // Where the reader wants to see more clearly, beside the subjects
           // because both decide what they are dealt: the six areas of a life
           // the cards name, each in its own colour, one picked
@@ -1690,6 +1697,82 @@ class _DebugLooksPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // The welcome, first: the first screen of all.
+          Container(
+            key: const ValueKey('debug-intro'),
+            padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: p.line)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Welcome',
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w500,
+                    color: p.ink,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  'The first screen, before the three loved. A: the name over '
+                  'the mark in two orbits, the twenty subjects as the outer '
+                  'one, five small cards on the inner. B: the name over five '
+                  'real cards, fanned. C: the twenty fanned from the mark '
+                  'like colour swatches, five standing out. Then the same '
+                  'two scenes in all three: how sure against how right, and '
+                  'the source. B ships. Wipe to see it in the first run, or '
+                  'show it now.',
+                  style: AppText.body(
+                    size: 12,
+                    height: 1.35,
+                    color: p.inkFaint,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ValueListenableBuilder<IntroLook?>(
+                  valueListenable: DebugLooks.intro,
+                  builder: (context, look, _) =>
+                      _IntroLookPicker(look: look ?? DebugLooks.introShips),
+                ),
+                const SizedBox(height: 6),
+                // The welcome in the look picked, over the profile: only
+                // looked at, Start reading closes it.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: GestureDetector(
+                    key: const ValueKey('debug-intro-show'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () =>
+                        Navigator.of(context, rootNavigator: true).push(
+                          MaterialPageRoute<void>(
+                            builder: (route) => IntroScreen(
+                              look:
+                                  DebugLooks.intro.value ??
+                                  DebugLooks.introShips,
+                              onContinue: () => Navigator.of(route).pop(),
+                              onSignIn: (_) async => false,
+                            ),
+                          ),
+                        ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'Show it now  →',
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w600,
+                          color: p.link,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           ValueListenableBuilder<bool>(
             valueListenable: DebugLooks.noTopRow,
             builder: (context, on, _) => _DebugSwitchRow(
@@ -2519,6 +2602,45 @@ class _HardCardsPicker extends StatelessWidget {
     picked: look,
     keyOf: (pick) => 'debug-hard-cards-${pick.name}',
     onPick: DebugLooks.setHardCards,
+  );
+}
+
+/// A, B or C, as the welcome (intro_screen.dart): B ships.
+class _IntroLookPicker extends StatelessWidget {
+  const _IntroLookPicker({required this.look});
+
+  final IntroLook look;
+
+  static const List<_DebugChoice<IntroLook>> _choices = [
+    (
+      pick: IntroLook.orbits,
+      name: 'A',
+      note: 'orbits',
+      said: 'Welcome A, orbits',
+      flex: 1,
+    ),
+    (
+      pick: IntroLook.deck,
+      name: 'B',
+      note: 'cards, ships',
+      said: 'Welcome B, cards, ships',
+      flex: 1,
+    ),
+    (
+      pick: IntroLook.twenty,
+      name: 'C',
+      note: 'swatches',
+      said: 'Welcome C, swatches',
+      flex: 1,
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) => _DebugPicker<IntroLook>(
+    choices: _choices,
+    picked: look,
+    keyOf: (pick) => 'debug-intro-${pick.name}',
+    onPick: DebugLooks.setIntro,
   );
 }
 

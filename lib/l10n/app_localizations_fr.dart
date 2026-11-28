@@ -1115,10 +1115,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Tout est dedans. Touche un sujet pour le retirer, ou fais-le glisser vers la gauche pour en voir moins.';
-
-  @override
   String get mixLeaveOut => 'Le retirer';
 
   @override
@@ -1129,7 +1125,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Jusqu’à trois. Tes premiers jours commencent par eux, puis ils reviennent plus souvent.';
+      'Tes premiers jours commencent par eux, puis ils reviennent plus souvent. Tu peux les changer à tout moment dans Profil.';
 
   @override
   String lovesCount(int n) {
@@ -1144,6 +1140,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lovesFull => 'Trois au plus : touches-en un pour le retirer.';
+
+  @override
+  String get lovesProfileTitle => 'Sujets que tu aimes';
+
+  @override
+  String get lovesProfileNone =>
+      'Aucun pour l’instant. Choisis-en jusqu’à trois : ils reviendront plus souvent.';
+
+  @override
+  String get lovesEditLine =>
+      'Jusqu’à trois. Ils reviennent plus souvent dans tes cinq.';
 
   @override
   String get next => 'Suivant';
@@ -1174,67 +1181,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get swipeToSeeMore => 'Glisse pour voir la suite';
 
   @override
-  String get introPromiseTitle => 'Cinq cartes par jour, deux minutes';
+  String get introFiveTitle => 'Cinq cartes par jour';
 
   @override
-  String get introPromiseLine =>
-      'Indique ta certitude, et découvre jusqu’où te fier à ce que tu sais.';
+  String get introFiveLine =>
+      'Vingt sujets, une question sur chaque carte, et beaucoup sont dessinées.';
+
+  @override
+  String get introSureTitle => 'Indique ta certitude';
+
+  @override
+  String get introSureLine =>
+      'Astute te montre combien de fois tu as raison à ce degré de certitude.';
+
+  @override
+  String get introSourceTitle => 'Chaque carte cite sa source';
+
+  @override
+  String get introSourceLine =>
+      'Les cartes sont écrites avec l’IA, puis vérifiées.';
 
   @override
   String get tagline =>
       'Comprends le pourquoi des choses et jusqu\'où te fier à ce que tu sais';
-
-  @override
-  String get introTopicsTitle => 'Vingt sujets, cinq cartes';
-
-  @override
-  String get introTopicsLine =>
-      'Écrites avec l’IA, puis vérifiées, et chacune cite sa source.';
-
-  @override
-  String get introQuestionTitle =>
-      'Une question, ta certitude, puis le pourquoi';
-
-  @override
-  String get introQuestionLine =>
-      'Indique d\'abord ta certitude. Avec le temps, tu verras ce que vaut ton « c\'est sûr ».';
-
-  @override
-  String get introMixTitle => 'Tu choisis le mix';
-
-  @override
-  String get introMixLine =>
-      'Baisse un sujet pour en voir moins, ou coupe-le pour de bon.';
-
-  @override
-  String get introThirtyTitle => 'Deux minutes par jour';
-
-  @override
-  String get introThirtyLine =>
-      'Une notification, cinq cartes, et une série que tu ne voudras pas casser.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Demain, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Tes cinq sont prêtes. Jour 1.';
-
-  @override
-  String get introOneOfFive => '1 SUR 5';
-
-  @override
-  String get introDayOne => 'JOUR 1';
-
-  @override
-  String get introTapTomorrow => 'TOUCHE DEMAIN POUR SAVOIR';
-
-  @override
-  String get introDayOneTomorrow => 'JOUR 1 · DEMAIN';
-
-  @override
-  String get introDaySevenStreak => 'JOUR 7 · PREMIÈRE SÉRIE';
 
   @override
   String get continueWithApple => 'Continuer avec Apple';
@@ -1317,9 +1286,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get skip => 'Passer';
-
-  @override
-  String get tapToRevealLower => 'touche pour révéler';
 
   @override
   String get barMoveCaps => 'À RETENIR';
@@ -2935,9 +2901,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Tu peux changer d’avis à tout moment dans $profile, sous $setting.';
   }
-
-  @override
-  String get yourMix => 'Ton mélange';
 
   @override
   String get genresTitle => 'Quelles parties ?';

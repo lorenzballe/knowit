@@ -1096,10 +1096,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Her şey içeride. Çıkarmak için bir konuya dokun, daha az görmek için sola kaydır.';
-
-  @override
   String get mixLeaveOut => 'Çıkar';
 
   @override
@@ -1110,7 +1106,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'En fazla üç. İlk günlerin onlarla başlar, sonra da daha sık karşına çıkarlar.';
+      'İlk günlerin onlarla başlar, sonra daha sık karşına çıkarlar. Profil\'den istediğin zaman değiştirebilirsin.';
 
   @override
   String lovesCount(int n) {
@@ -1125,6 +1121,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lovesFull => 'En fazla üç: birini bırakmak için ona dokun.';
+
+  @override
+  String get lovesProfileTitle => 'Sevdiğin konular';
+
+  @override
+  String get lovesProfileNone =>
+      'Henüz yok. En fazla üç tane seç, daha sık karşına çıksınlar.';
+
+  @override
+  String get lovesEditLine =>
+      'En fazla üç. Günlük beş kartında daha sık çıkarlar.';
 
   @override
   String get next => 'İleri';
@@ -1155,66 +1162,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get swipeToSeeMore => 'Daha fazlası için kaydır';
 
   @override
-  String get introPromiseTitle => 'Günde beş kart, iki dakika';
+  String get introFiveTitle => 'Günde beş kart';
 
   @override
-  String get introPromiseLine =>
-      'Ne kadar emin olduğunu söyle, bildiklerine ne kadar güvenebileceğini gör.';
+  String get introFiveLine =>
+      'Yirmi konu. Her kart sana bir soru sorar, birçoğu çizimlidir.';
+
+  @override
+  String get introSureTitle => 'Ne kadar emin olduğunu söyle';
+
+  @override
+  String get introSureLine =>
+      'Astute, bu kadar emin olduğunda ne sıklıkla haklı çıktığını gösterir.';
+
+  @override
+  String get introSourceTitle => 'Her kart kaynağını belirtir';
+
+  @override
+  String get introSourceLine =>
+      'Kartlar yapay zekâyla yazılır, sonra kontrol edilir.';
 
   @override
   String get tagline =>
       'Olayların nedenini anla, bildiklerine ne kadar güvenebileceğini gör';
-
-  @override
-  String get introTopicsTitle => 'Yirmi konu, beş kart';
-
-  @override
-  String get introTopicsLine =>
-      'Yapay zekâyla yazılır, sonra kontrol edilir; her biri kaynağını belirtir.';
-
-  @override
-  String get introQuestionTitle => 'Bir soru, ne kadar emin, sonra neden';
-
-  @override
-  String get introQuestionLine =>
-      'Önce ne kadar eminsin, söyle. Zamanla «eminim» sözünün değerini görürsün.';
-
-  @override
-  String get introMixTitle => 'Karışımı sen seçersin';
-
-  @override
-  String get introMixLine =>
-      'Daha az görmek için bir konuyu kıs, ya da tamamen kapat.';
-
-  @override
-  String get introThirtyTitle => 'Günde iki dakika';
-
-  @override
-  String get introThirtyLine =>
-      'Bir bildirim, beş kart ve bozmak istemeyeceğin bir seri.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Yarın, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Beşin hazır. 1. gün.';
-
-  @override
-  String get introOneOfFive => '1 / 5';
-
-  @override
-  String get introDayOne => '1. GÜN';
-
-  @override
-  String get introTapTomorrow => 'CEVAP İÇİN YARIN DOKUN';
-
-  @override
-  String get introDayOneTomorrow => '1. GÜN · YARIN';
-
-  @override
-  String get introDaySevenStreak => '7. GÜN · İLK SERİ';
 
   @override
   String get continueWithApple => 'Apple ile devam et';
@@ -1297,9 +1267,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get skip => 'Atla';
-
-  @override
-  String get tapToRevealLower => 'görmek için dokun';
 
   @override
   String get barMoveCaps => 'AKILDA KALAN';
@@ -2898,9 +2865,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Bunu istediğin zaman $profile › $setting bölümünden değiştirebilirsin.';
   }
-
-  @override
-  String get yourMix => 'Senin karışımın';
 
   @override
   String get genresTitle => 'Hangi kısımlar?';
