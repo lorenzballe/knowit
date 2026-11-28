@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202611281501,
- "built": "2026-11-28T15:01:34Z",
+ "version": 202611281755,
+ "built": "2026-11-28T17:55:58Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -3917,7 +3917,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Productivity Commission, Aboriginal Visual Arts and Crafts, 2022",
+   "source": "Productivity Commission, Visual Arts and Crafts, 2022",
    "source_kind": "institution",
    "reference": "Productivity Commission, Aboriginal and Torres Strait Islander Visual Arts and Crafts, Inquiry Report, Australian Government, 2022",
    "written": "2026-10-03"
@@ -9484,7 +9484,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Friedländer, Berichte der Deutschen Chemischen Gesellschaft, 1909",
+   "source": "Friedländer, Ber. Dtsch. Chem. Ges., 1909",
    "source_kind": "paper",
    "reference": "Paul Friedländer, Über den Farbstoff des antiken Purpurs aus Murex brandaris, Berichte der Deutschen Chemischen Gesellschaft, 1909, doi:10.1002/cber.190904201122",
    "written": "2026-10-03"
@@ -25744,7 +25744,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Anderson and Simester, Quantitative Marketing and Economics, 2003",
+   "source": "Anderson & Simester, Quant. Mark. Econ., 2003",
    "source_kind": "paper",
    "reference": "Anderson & Simester, Effects of $9 Price Endings on Retail Sales: Evidence from Field Experiments, Quantitative Marketing and Economics, 2003, doi:10.1023/a:1023581927405",
    "written": "2026-09-26"
@@ -29630,7 +29630,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Obar and Oeldorf-Hirsch, Information, Communication & Society, 2020",
+   "source": "Obar & Oeldorf-Hirsch, Inf. Commun. Soc., 2020",
    "source_kind": "paper",
    "reference": "doi:10.1080/1369118X.2018.1486870",
    "written": "2026-10-03"
@@ -43196,7 +43196,7 @@ const String kEmbeddedBank = r'''
      "back": "thumbs/food-estimated-weight-mark-back.webp?v=8535fe934269"
     }
    },
-   "source": "Council Directive 76/211/EEC on prepackaged products, Annex I, as amended by Directive 2007/45/EC",
+   "source": "EU Directive 76/211/EEC, as amended in 2007",
    "source_kind": "primary_document",
    "reference": "https://eur-lex.europa.eu/eli/dir/1976/211/oj",
    "watch": {
@@ -47324,7 +47324,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hollands et al., Cochrane Database of Systematic Reviews, 2015",
+   "source": "Hollands et al., Cochrane Review, 2015",
    "source_kind": "paper",
    "reference": "Hollands, Shemilt, Marteau et al., Portion, package or tableware size for changing selection and consumption of food, alcohol and tobacco, Cochrane Database of Systematic Reviews, 2015, doi:10.1002/14651858.cd011045",
    "written": "2026-10-03"
@@ -49404,7 +49404,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Minervini et al., Applied and Environmental Microbiology, 2012",
+   "source": "Minervini et al., Appl. Environ. Microbiol., 2012",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273004/",
    "written": "2026-09-26"
@@ -51431,7 +51431,7 @@ const String kEmbeddedBank = r'''
      }
     ]
    },
-   "source": "Levin & Kromer, Radiocarbon, 2004; Spalding et al., Cell, 2005",
+   "source": "Levin & Kromer, 2004; Spalding et al., Cell, 2005",
    "source_kind": "paper",
    "reference": "Levin & Kromer, The tropospheric 14CO2 level in mid-latitudes of the Northern Hemisphere (1959-2003), Radiocarbon, 2004",
    "written": "2026-10-06"
@@ -51463,7 +51463,8 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "Nightingale, Notes on Matters Affecting the Health of the British Army, 1858",
+   "source": "Nightingale, Notes on the British Army, 1858",
+   "reference": "Nightingale, Notes on Matters Affecting the Health of the British Army, 1858",
    "disabled": true
   },
   {
@@ -56609,12 +56610,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A cut-in-half piece of green glass called trinitite, from the 1945 Trinity atomic test, with a draggable lens. Four clues show where the sand melted: a smooth top, bubbles, a sandy base, and beads. The page asks where the sand melted.",
-    "page": "pages/history-glass-that-fell.html?v=a9cbeeeb431c",
-    "bytes": 15103,
-    "thumbs": {
-     "front": "thumbs/history-glass-that-fell-front.webp?v=3a74f92adb96",
-     "back": "thumbs/history-glass-that-fell-back.webp?v=3a74f92adb96"
-    }
+    "page": "pages/history-glass-that-fell.html?v=f65dd1218597",
+    "bytes": 15038
    },
    "source": "Veritasium, “The Most Radioactive Places on Earth” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=TRL7o2kPqw0",
@@ -57336,12 +57333,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Card titled The hydrogen wall. It asks why blue LEDs took about 30 years after red LEDs glowed in 1962. It shows magnesium-doped crystal that should carry current but barely conducts, so the LED stays dark, and an electron-beam step dated 1989.",
-    "page": "pages/history-hydrogen-wall.html?v=a5a22e9a1e8c",
-    "bytes": 13556,
-    "thumbs": {
-     "front": "thumbs/history-hydrogen-wall-front.webp?v=0307612474b3",
-     "back": "thumbs/history-hydrogen-wall-back.webp?v=0307612474b3"
-    }
+    "page": "pages/history-hydrogen-wall.html?v=978adac93df0",
+    "bytes": 13511
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
@@ -57644,7 +57637,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Chadwick, Sanitary Condition of the Labouring Population, 1842",
+   "source": "Chadwick, Sanitary Report, 1842",
    "source_kind": "primary_document",
    "reference": "Chadwick, Report on the Sanitary Condition of the Labouring Population of Great Britain, 1842; ed. Flinn, Edinburgh University Press, 1965",
    "written": "2026-09-27"
@@ -58671,12 +58664,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A card titled 'The prefix that stuck' asks why the kilogram is the only SI base unit with a prefix. The reveal says France named its 1793 unit of mass the grave, renamed it in 1795, and that the kilogram is that grave under a gram's name.",
-    "page": "pages/history-kilogram-prefix.html?v=530d77a7b8f8",
-    "bytes": 22503,
-    "thumbs": {
-     "front": "thumbs/history-kilogram-prefix-front.webp?v=0bf1569a32de",
-     "back": "thumbs/history-kilogram-prefix-back.webp?v=0bf1569a32de"
-    }
+    "page": "pages/history-kilogram-prefix.html?v=6f6190c8643d",
+    "bytes": 22487
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=ZMByI4s-D-Y",
@@ -64697,12 +64686,8 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A draggable marker asks the reader to guess the mercury level at a mountain's summit, to test Pascal's idea that air has weight. The page shows the mercury sinking as a summit has less air above it.",
     "graded": false,
-    "page": "pages/history-weighing-the-air.html?v=8031ee0c404c",
-    "bytes": 16052,
-    "thumbs": {
-     "front": "thumbs/history-weighing-the-air-front.webp?v=88cf97371f1a",
-     "back": "thumbs/history-weighing-the-air-back.webp?v=88cf97371f1a"
-    }
+    "page": "pages/history-weighing-the-air.html?v=5144613f77bd",
+    "bytes": 16016
    },
    "source": "Veritasium, “World's Longest Straw” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=HUmZrtiXDik",
@@ -82763,7 +82748,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Gooskens, Journal of Multilingual and Multicultural Development, 2007",
+   "source": "Gooskens, J. Multiling. Multicult. Dev., 2007",
    "source_kind": "paper",
    "reference": "Gooskens, The contribution of linguistic factors to the intelligibility of closely related languages, Journal of Multilingual and Multicultural Development 28(6), 2007, doi:10.2167/jmmd511.0",
    "written": "2026-09-27"
@@ -82950,7 +82935,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Nevalainen & Raumolin-Brunberg, Historical Sociolinguistics, 2003",
+   "source": "Nevalainen & Raumolin-Brunberg, 2003",
    "source_kind": "book",
    "reference": "Nevalainen & Raumolin-Brunberg, Historical Sociolinguistics: Language Change in Tudor and Stuart England, Longman, 2003, https://openlibrary.org/works/OL4238893W",
    "written": "2026-09-26"
@@ -85149,7 +85134,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Crystal, Cambridge Encyclopedia of the English Language, 1995",
+   "source": "Crystal, Cambridge Encyc. of the English Language, 1995",
    "source_kind": "reference_work",
    "reference": "Crystal, The Cambridge Encyclopedia of the English Language, Cambridge University Press, 1995",
    "written": "2026-09-26"
@@ -86873,7 +86858,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bongaerts et al., Studies in Second Language Acquisition, 1997",
+   "source": "Bongaerts et al., Stud. Second Lang. Acquis., 1997",
    "source_kind": "paper",
    "reference": "Bongaerts, van Summeren, Planken & Schils, Age and ultimate attainment in the pronunciation of a foreign language, Studies in Second Language Acquisition 19(4), 1997, doi:10.1017/s0272263197004026",
    "written": "2026-10-03"
@@ -87024,7 +87009,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Loftus & Palmer, Journal of Verbal Learning and Verbal Behavior, 1974",
+   "source": "Loftus & Palmer, J. Verbal Learn. Verbal Behav., 1974",
    "source_kind": "paper",
    "reference": "Loftus & Palmer, Reconstruction of automobile destruction: an example of the interaction between language and memory, Journal of Verbal Learning and Verbal Behavior 13(5), 1974, doi:10.1016/s0022-5371(74)80011-3",
    "written": "2026-10-03"
@@ -87163,12 +87148,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Three drawn answers to why thousands of Linear B clay tablets lasted 3,000 years: palace fires, a kiln, dry tombs. The reader taps one and says how sure, then taps through four scenes of one shelf of tablets: written, reused, baked by fire, what survives.",
-    "page": "pages/language-lost-scripts-3.html?v=fcbdcd925e23",
-    "bytes": 17732,
-    "thumbs": {
-     "front": "thumbs/language-lost-scripts-3-front.webp?v=7ab46a9feb91",
-     "back": "thumbs/language-lost-scripts-3-back.webp?v=7ab46a9feb91"
-    }
+    "page": "pages/language-lost-scripts-3.html?v=190091bf289a",
+    "bytes": 17698
    },
    "source": "Chadwick, The Decipherment of Linear B, 1958",
    "source_kind": "book",
@@ -88823,7 +88804,7 @@ const String kEmbeddedBank = r'''
     "same": "You kept your view. The country didn't: majorities agreed with both opposite statements.",
     "switched": "You gave the same answer to opposite statements. Many did: the wording won, not the view."
    },
-   "source": "Schuman & Presser, Questions and Answers in Attitude Surveys, 1981",
+   "source": "Schuman & Presser, Academic Press, 1981",
    "source_kind": "book",
    "reference": "Schuman & Presser, Questions and Answers in Attitude Surveys, Academic Press, 1981, https://openlibrary.org/works/OL2979813W",
    "written": "2026-10-06"
@@ -89498,7 +89479,7 @@ const String kEmbeddedBank = r'''
     "ask": "Every word is true. Which phrase will cost the buyer most?",
     "watch": "When every word is true, ask what picture the words were chosen to leave."
    },
-   "source": "Rogers et al., Journal of Personality and Social Psychology, 2017",
+   "source": "Rogers et al., J. Pers. Soc. Psychol., 2017",
    "source_kind": "paper",
    "reference": "Rogers, Zeckhauser, Gino, Norton & Schweitzer, Artful paltering: the risks and rewards of using truthful statements to mislead others, Journal of Personality and Social Psychology 112(3), 2017, doi:10.1037/pspi0000081",
    "written": "2026-10-06"
@@ -90283,7 +90264,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Roghanizad and Bohns, J. Experimental Social Psychology, 2017",
+   "source": "Roghanizad & Bohns, J. Exp. Soc. Psychol., 2017",
    "source_kind": "paper",
    "reference": "Roghanizad and Bohns, Ask in person: You're less persuasive than you think over email, Journal of Experimental Social Psychology, 2017, doi:10.1016/j.jesp.2016.10.002",
    "written": "2026-10-03"
@@ -92832,7 +92813,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Leroy, Organizational Behavior and Human Decision Processes, 2009",
+   "source": "Leroy, Organ. Behav. Hum. Decis. Process., 2009",
    "source_kind": "paper",
    "reference": "Leroy, Why is it so hard to do my work? The challenge of attention residue when switching between work tasks, Organizational Behavior and Human Decision Processes, 2009, doi:10.1016/j.obhdp.2009.04.002",
    "written": "2026-09-29"
@@ -93524,12 +93505,8 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A page titled The crosswalk test asks whether drivers of fancier cars stop less for pedestrians waiting at a crosswalk. It offers three choices: a big gap, a smaller gap, or no clear link. Below, three studies from 2012, 2020 and 2023 are summarized with their results.",
     "graded": false,
-    "page": "pages/life-fancy-car-crosswalk.html?v=f45477fbd8ff",
-    "bytes": 16265,
-    "thumbs": {
-     "front": "thumbs/life-fancy-car-crosswalk-front.webp?v=a015843517cc",
-     "back": "thumbs/life-fancy-car-crosswalk-back.webp?v=a015843517cc"
-    }
+    "page": "pages/life-fancy-car-crosswalk.html?v=a5c9384d3196",
+    "bytes": 16217
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=n_cabfHr3L0",
@@ -94505,12 +94482,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Interactive card asking whether each inch of height adds to pay. It compares a 6′0″ person with a 5′5″ colleague, showing about $5,523 a year more on average and $166,000 over 30 years. A draggable pencil marks height on a door frame.",
-    "page": "pages/life-inch-of-pay.html?v=969e867d6a4d",
-    "bytes": 15693,
-    "thumbs": {
-     "front": "thumbs/life-inch-of-pay-front.webp?v=63e3c5228306",
-     "back": "thumbs/life-inch-of-pay-back.webp?v=63e3c5228306"
-    }
+    "page": "pages/life-inch-of-pay.html?v=bf24d8d8d604",
+    "bytes": 15657
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
@@ -94667,7 +94640,7 @@ const String kEmbeddedBank = r'''
      "back": "thumbs/life-jerks-dont-climb-back.webp?v=5aaec9b8445a"
     }
    },
-   "source": "Anderson, Sharps, Soto & John, “People with disagreeable personalities (selfish, combative, and manipulative) do not have an advantage in pursuing power at work”, PNAS, 2020",
+   "source": "Anderson et al., PNAS, 2020",
    "source_kind": "paper",
    "reference": "https://doi.org/10.1073/pnas.2005088117",
    "written": "2026-11-03",
@@ -95199,7 +95172,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Macnamara, Hambrick and colleagues, Psychological Science, 2014",
+   "source": "Macnamara et al., Psychological Science, 2014",
    "source_kind": "paper",
    "reference": "Macnamara, Hambrick and Oswald, Deliberate Practice and Performance in Music, Games, Sports, Education, and Professions: A Meta-Analysis, Psychological Science, 2014, doi:10.1177/0956797614535810",
    "written": "2026-09-29"
@@ -97030,7 +97003,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Jamieson and colleagues, J. Experimental Social Psychology, 2010",
+   "source": "Jamieson et al., J. Exp. Soc. Psychol., 2010",
    "source_kind": "paper",
    "reference": "Jamieson, Mendes, Blackstock and Schmader, Turning the knots in your stomach into bows: Reappraising arousal improves performance on the GRE, Journal of Experimental Social Psychology, 2010, doi:10.1016/j.jesp.2009.08.015",
    "written": "2026-10-03"
@@ -99007,7 +98980,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Fiorella and Mayer, Contemporary Educational Psychology, 2013",
+   "source": "Fiorella & Mayer, Contemp. Educ. Psychol., 2013",
    "source_kind": "paper",
    "reference": "Fiorella and Mayer, The relative benefits of learning by teaching and teaching expectancy, Contemporary Educational Psychology, 2013, doi:10.1016/j.cedpsych.2013.06.001",
    "written": "2026-10-03"
@@ -99886,12 +99859,8 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Question card asking how many times looser a ±1 g kitchen scale is than the national kilogram's ±0.02 mg, with options ×50, ×5,000, and ×50,000. A chain of calibration tolerances runs from the Planck constant down to the kitchen scale.",
     "graded": false,
-    "page": "pages/life-who-taught-your-scale.html?v=2e65d4a8de67",
-    "bytes": 12525,
-    "thumbs": {
-     "front": "thumbs/life-who-taught-your-scale-front.webp?v=fa1624510719",
-     "back": "thumbs/life-who-taught-your-scale-back.webp?v=fa1624510719"
-    }
+    "page": "pages/life-who-taught-your-scale.html?v=36e8e84ad7de",
+    "bytes": 12490
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=_k9egfWvb7Y",
@@ -100001,7 +99970,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Luhn, Computer for verifying numbers, US Patent 2,950,048, 1960",
+   "source": "Luhn, US Patent 2,950,048, 1960",
    "source_kind": "primary_document",
    "reference": "https://patents.google.com/patent/US2950048A/en",
    "written": "2026-10-17"
@@ -100116,7 +100085,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "All England Lawn Tennis Club, The Championships singles draws",
+   "source": "All England Lawn Tennis Club, Wimbledon draws",
    "source_kind": "institution",
    "reference": "All England Lawn Tennis Club, The Championships, Wimbledon, singles draws of 128 players, 2025",
    "written": "2026-10-17"
@@ -100149,7 +100118,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Frana, An interview with Edsger W. Dijkstra, Communications of the ACM",
+   "source": "Frana, interview with Dijkstra, Commun. ACM",
    "source_kind": "primary_document",
    "reference": "https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra/",
    "written": "2026-10-17"
@@ -100282,7 +100251,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Blåsjö, The isoperimetric problem, American Mathematical Monthly, 2005",
+   "source": "Blåsjö, American Mathematical Monthly, 2005",
    "source_kind": "paper",
    "reference": "Viktor Blåsjö, The Isoperimetric Problem, American Mathematical Monthly 112(6):526–566, 2005",
    "written": "2026-10-17"
@@ -100343,7 +100312,7 @@ const String kEmbeddedBank = r'''
      }
     ]
    },
-   "source": "Fermat's Library, the 18-inch pizza against two 12-inch pizzas, 2019",
+   "source": "Fermat's Library, the 18-inch pizza, 2019",
    "source_kind": "arithmetic",
    "reference": "Fermat's Library, one 18-inch pizza against two 12-inch pizzas, January 2019",
    "written": "2026-10-17"
@@ -100459,7 +100428,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Rorres, Archimedes: the tomb, on Cicero's Tusculan Disputations",
+   "source": "Rorres, Archimedes' tomb, on Cicero",
    "source_kind": "reference_work",
    "reference": "https://math.nyu.edu/Archimedes/Tomb/Cicero.html",
    "written": "2026-10-17"
@@ -100703,7 +100672,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hu, Pavlou and Zhang, Overcoming the J-shaped distribution of product reviews, Communications of the ACM, 2009",
+   "source": "Hu, Pavlou & Zhang, Communications of the ACM, 2009",
    "source_kind": "paper",
    "reference": "Nan Hu, Paul A. Pavlou and Jie Zhang, Overcoming the J-Shaped Distribution of Product Reviews, Communications of the ACM 52(10):144–147, 2009, doi:10.1145/1562764.1562800",
    "written": "2026-10-17"
@@ -100809,7 +100778,7 @@ const String kEmbeddedBank = r'''
      }
     ]
    },
-   "source": "Population Reference Bureau, How many people have ever lived on Earth?, 2022",
+   "source": "Population Reference Bureau, 2022",
    "source_kind": "institution",
    "reference": "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/",
    "written": "2026-10-17"
@@ -101468,7 +101437,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Matejka and Fitzmaurice, Same Stats, Different Graphs, CHI 2017",
+   "source": "Matejka & Fitzmaurice, CHI, 2017",
    "source_kind": "paper",
    "reference": "https://www.autodesk.com/research/publications/same-stats-different-graphs",
    "written": "2026-10-17"
@@ -101548,7 +101517,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Route Fifty (AP), officials apologize and retool coronavirus chart, 2020",
+   "source": "Route Fifty (AP), 2020",
    "source_kind": "news_archive",
    "reference": "https://route-fifty.com/management/2020/05/officials-apologize-retool-coronavirus-graph-after-backlash/165478",
    "written": "2026-10-17"
@@ -102333,12 +102302,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page: a made-up three-party race where the reader drags the Green party marker to where it stands after ten elections. Green shrinks as its voters switch to Left, and the page asks where it ends up.",
-    "page": "pages/maths-duverger-two-parties.html?v=5ada9046fe65",
-    "bytes": 17359,
-    "thumbs": {
-     "front": "thumbs/maths-duverger-two-parties-front.webp?v=9d88b01f3da6",
-     "back": "thumbs/maths-duverger-two-parties-back.webp?v=9d88b01f3da6"
-    }
+    "page": "pages/maths-duverger-two-parties.html?v=810104f40070",
+    "bytes": 17317
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=qf7ws2DF-zk&t=121s",
@@ -102653,7 +102618,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Mehl et al., Are women really more talkative than men?, Science, 2007",
+   "source": "Mehl et al., Science, 2007",
    "source_kind": "paper",
    "reference": "Mehl, Vazire, Ramírez-Esparza, Slatcher and Pennebaker, Are women really more talkative than men?, Science 317:82, 2007, doi:10.1126/science.1139940",
    "written": "2026-10-17"
@@ -102865,7 +102830,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Kreinovich et al., on Thaler's 1997 Financial Times contest, University of Texas at El Paso technical report",
+   "source": "Kreinovich et al., UTEP technical report",
    "source_kind": "paper",
    "reference": "https://scholarworks.utep.edu/cs_techrep/1197",
    "written": "2026-10-17"
@@ -102919,7 +102884,7 @@ const String kEmbeddedBank = r'''
     ],
     "why": "Logic says steal, since it never pays less; yet about half split, even for thousands."
    },
-   "source": "van den Assem, van Dolder and Thaler, Split or steal? Cooperative behavior when the stakes are large, Management Science, 2012",
+   "source": "van den Assem et al., Management Science, 2012",
    "source_kind": "paper",
    "reference": "https://repub.eur.nl/pub/31292",
    "written": "2026-10-17"
@@ -102959,7 +102924,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Wang, Xu and Zhou, Social cycling and conditional responses in the Rock-Paper-Scissors game, Scientific Reports, 2014",
+   "source": "Wang, Xu & Zhou, Scientific Reports, 2014",
    "source_kind": "paper",
    "reference": "doi:10.1038/srep05830",
    "written": "2026-10-17"
@@ -102992,7 +102957,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Axelrod and Hamilton, The evolution of cooperation, Science, 1981",
+   "source": "Axelrod & Hamilton, Science, 1981",
    "source_kind": "paper",
    "reference": "Robert Axelrod and William D. Hamilton, The Evolution of Cooperation, Science 211(4489):1390–1396, 1981",
    "written": "2026-10-17"
@@ -103032,7 +102997,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "New York Times news service, The solution to traffic jams: close down a street, 1990",
+   "source": "New York Times news service, 1990",
    "source_kind": "news_archive",
    "reference": "https://www.tampabay.com/archive/1990/12/25/the-solution-to-traffic-jams-close-down-a-street",
    "quote": "Many predicted it would be doomsday",
@@ -103073,7 +103038,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Shubik, The dollar auction game, Journal of Conflict Resolution, 1971",
+   "source": "Shubik, Journal of Conflict Resolution, 1971",
    "source_kind": "paper",
    "reference": "doi:10.1177/002200277101500111",
    "written": "2026-10-17"
@@ -103585,7 +103550,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Romano et al., the effect of logarithmic scale on COVID-19 charts, Health Economics, 2020",
+   "source": "Romano et al., Health Economics, 2020",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7461444/",
    "quote": "when we show the number of COVID-19 related deaths on a logarithmic scale, people have a less accurate understanding of how the pandemic has developed, make less accurate predictions on its evolution, and have different policy preferences",
@@ -103709,7 +103674,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Office for National Statistics, mid-2023 population estimates, London",
+   "source": "Office for National Statistics, mid-2023 estimates",
    "source_kind": "statistics",
    "reference": "Office for National Statistics, Population estimates for England and Wales: mid-2023, London region",
    "written": "2026-10-17"
@@ -103749,7 +103714,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "McGuire, Tugemann and Civario, There is no 16-clue Sudoku, 2012",
+   "source": "McGuire et al., There is no 16-clue Sudoku, 2012",
    "source_kind": "paper",
    "reference": "https://arxiv.org/abs/1201.0749",
    "written": "2026-10-17"
@@ -103789,7 +103754,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Gál and Miltersen, The cell probe complexity of succinct data structures, 2003",
+   "source": "Gál & Miltersen, ICALP, 2003",
    "source_kind": "paper",
    "reference": "Anna Gál and Peter Bro Miltersen, The Cell Probe Complexity of Succinct Data Structures, ICALP, 2003, doi:10.7146/brics.v10i44.21816",
    "written": "2026-10-17"
@@ -103862,7 +103827,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Lander and Parkin, Counterexample to Euler's conjecture on sums of like powers, 1966",
+   "source": "Lander & Parkin, Bull. Amer. Math. Soc., 1966",
    "source_kind": "paper",
    "reference": "Leon J. Lander and Thomas R. Parkin, Counterexample to Euler's conjecture on sums of like powers, Bulletin of the American Mathematical Society 72(6):1079, 1966, doi:10.1090/s0002-9904-1966-11654-3",
    "written": "2026-10-17"
@@ -103895,7 +103860,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Thomas, The four colour theorem, Georgia Institute of Technology",
+   "source": "Thomas, The four colour theorem, Georgia Tech",
    "source_kind": "reference_work",
    "reference": "https://thomas.math.gatech.edu/FC/fourcolor.html",
    "written": "2026-10-17"
@@ -104104,20 +104069,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A horizontal axis of exponent p with a draggable dot and dots marking Mersenne primes that thin out as p grows. Asks where the count is far to the right and whether the primes run out.",
-    "page": "pages/maths-mersenne-glass-rack.html?v=02d03159d97e",
-    "bytes": 13560,
-    "thumbs": {
-     "front": "thumbs/maths-mersenne-glass-rack-front.webp?v=b168381fabf3",
-     "back": "thumbs/maths-mersenne-glass-rack-back.webp?v=b168381fabf3",
-     "ringed": {
-      "front": "thumbs/maths-mersenne-glass-rack-ringed-front.webp?v=797fe8f36cb8",
-      "back": "thumbs/maths-mersenne-glass-rack-ringed-back.webp?v=797fe8f36cb8"
-     },
-     "ringed_day": {
-      "front": "thumbs/maths-mersenne-glass-rack-ringed-day-front.webp?v=797fe8f36cb8",
-      "back": "thumbs/maths-mersenne-glass-rack-ringed-day-back.webp?v=797fe8f36cb8"
-     }
-    }
+    "page": "pages/maths-mersenne-glass-rack.html?v=c0e81a4ab6ee",
+    "bytes": 13525
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=1308s",
@@ -104328,7 +104281,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Vanguard Research, Dollar-cost averaging just means taking risk later, 2012",
+   "source": "Vanguard Research, 2012",
    "source_kind": "arithmetic",
    "reference": "Vanguard Research, Dollar-cost averaging just means taking risk later, 2012",
    "written": "2026-10-17"
@@ -104414,7 +104367,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Choose, Ofcom bans inflation-linked mid-contract price rises, 2024",
+   "source": "Choose (UK), on Ofcom's price-rise ban, 2024",
    "source_kind": "news_archive",
    "reference": "https://choose.co.uk/news/2024/ofcom-bans-inflation-linked-mid-contract-price-rises",
    "written": "2026-10-17"
@@ -104496,7 +104449,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Financial Conduct Authority, Handbook glossary, annual equivalent rate",
+   "source": "Financial Conduct Authority, Handbook glossary",
    "source_kind": "institution",
    "reference": "Financial Conduct Authority, FCA Handbook glossary: annual equivalent rate (AER), 2024",
    "written": "2026-10-17"
@@ -104708,7 +104661,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Harmer and Abbott, Losing strategies can win by Parrondo's paradox, Nature, 1999",
+   "source": "Harmer & Abbott, Nature, 1999",
    "source_kind": "paper",
    "reference": "Gregory Harmer and Derek Abbott, Losing strategies can win by Parrondo's paradox, Nature 402:864, 1999, doi:10.1038/47220",
    "written": "2026-10-17"
@@ -104748,7 +104701,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Feinstein, Sosin and Wells, The Will Rogers phenomenon, New England Journal of Medicine, 1985",
+   "source": "Feinstein, Sosin & Wells, NEJM, 1985",
    "source_kind": "paper",
    "reference": "Alvan Feinstein, Daniel Sosin and Carolyn Wells, The Will Rogers Phenomenon, New England Journal of Medicine 312(25):1604–1608, 1985, doi:10.1056/nejm198506203122504",
    "written": "2026-10-17"
@@ -104788,7 +104741,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Griffith et al., Collider bias undermines our understanding of COVID-19 disease risk and severity, Nature Communications, 2020",
+   "source": "Griffith et al., Nature Communications, 2020",
    "source_kind": "paper",
    "reference": "doi:10.1038/s41467-020-19478-2",
    "written": "2026-10-17"
@@ -104868,7 +104821,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Feller, An Introduction to Probability Theory and Its Applications, Volume II, 1971",
+   "source": "Feller, Introduction to Probability, vol. II, 1971",
    "source_kind": "book",
    "reference": "William Feller, An Introduction to Probability Theory and Its Applications, Volume II, second edition, Wiley, 1971, https://openlibrary.org/works/OL146759W",
    "written": "2026-10-17"
@@ -104901,7 +104854,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bernoulli, Exposition of a new theory on the measurement of risk, 1738, translated 1954",
+   "source": "Bernoulli, 1738, translated in Econometrica, 1954",
    "source_kind": "paper",
    "reference": "Daniel Bernoulli, Exposition of a New Theory on the Measurement of Risk, translated by Louise Sommer, Econometrica 22(1):23–36, 1954, doi:10.2307/1909829",
    "written": "2026-10-17"
@@ -105070,7 +105023,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Chen, Marmorstein, Tsiros and Rao, When more is less, Journal of Marketing, 2012",
+   "source": "Chen et al., Journal of Marketing, 2012",
    "source_kind": "paper",
    "reference": "Haipeng Chen, Howard Marmorstein, Michael Tsiros and Akshay Rao, When More Is Less: The Impact of Base Value Neglect on Consumer Preferences for Bonus Packs over Price Discounts, Journal of Marketing 76(4):64–77, 2012, doi:10.1509/jm.10.0443",
    "written": "2026-10-17"
@@ -105112,7 +105065,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Chen and Rao, When two plus two is not equal to four, Journal of Consumer Research, 2007",
+   "source": "Chen & Rao, Journal of Consumer Research, 2007",
    "source_kind": "paper",
    "reference": "https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/files/2024-06/Chen%20and%20Rao%202007.pdf",
    "quote": "Sequential percentage discounts generate more purchasers, sales, revenue, and profit than the economically equivalent single percentage discount.",
@@ -105156,7 +105109,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "EU Regulation 1169/2011 on food information, energy conversion factors",
+   "source": "EU Regulation 1169/2011 on food information",
    "source_kind": "primary_document",
    "reference": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
    "written": "2026-10-17"
@@ -105238,7 +105191,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Electoral Commission, EU referendum results and turnout, 2016",
+   "source": "Electoral Commission, EU referendum results, 2016",
    "source_kind": "statistics",
    "reference": "Electoral Commission, EU referendum results and turnout, 23 June 2016",
    "written": "2026-10-17"
@@ -105762,7 +105715,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Office for National Statistics, uncertainty and how we measure it",
+   "source": "Office for National Statistics, on uncertainty",
    "source_kind": "institution",
    "reference": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/uncertaintyandhowwemeasureit",
    "written": "2026-10-17"
@@ -105878,7 +105831,7 @@ const String kEmbeddedBank = r'''
      }
     ]
    },
-   "source": "Florida International University News, on Boston's switch of world map, 2017",
+   "source": "Florida International University News, 2017",
    "source_kind": "news_archive",
    "reference": "https://news.fiu.edu/2017/03/a-different-world-map-makes-classroom-debut/110071",
    "written": "2026-10-17"
@@ -105911,7 +105864,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Battersby et al., Implications of Web Mercator and its use in online mapping, Cartographica, 2014",
+   "source": "Battersby et al., Cartographica, 2014",
    "source_kind": "paper",
    "reference": "https://pubs.usgs.gov/publication/70159494",
    "written": "2026-10-17"
@@ -106028,7 +105981,7 @@ const String kEmbeddedBank = r'''
      }
     ]
    },
-   "source": "Šavrič, Patterson and Jenny, The Equal Earth map projection, 2019",
+   "source": "Šavrič et al., The Equal Earth projection, 2019",
    "source_kind": "paper",
    "reference": "Bojan Šavrič, Tom Patterson and Bernhard Jenny, The Equal Earth map projection, International Journal of Geographical Information Science 33(3):454–465, 2019, doi:10.1080/13658816.2018.1504949",
    "written": "2026-10-17"
@@ -106497,12 +106450,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A grid of squares holding grains of sand. Tap any square to drop a grain; a square with 4 grains topples, sending one to each neighbour. Gold squares hold 3. Asks why one grain can set off an avalanche of any size.",
-    "page": "pages/maths-sandpile-any-size.html?v=16a389a24639",
-    "bytes": 13456,
-    "thumbs": {
-     "front": "thumbs/maths-sandpile-any-size-front.webp?v=39a50999954a",
-     "back": "thumbs/maths-sandpile-any-size-back.webp?v=39a50999954a"
-    }
+    "page": "pages/maths-sandpile-any-size.html?v=0305c707b7f1",
+    "bytes": 13403
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -106670,7 +106619,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bettencourt et al., Growth, innovation, scaling, and the pace of life in cities, PNAS, 2007",
+   "source": "Bettencourt et al., PNAS, 2007",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/",
    "written": "2026-10-17"
@@ -106710,7 +106659,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Kuhn, International standard paper sizes, University of Cambridge",
+   "source": "Kuhn, ISO paper sizes, University of Cambridge",
    "source_kind": "reference_work",
    "reference": "https://www.cl.cam.ac.uk/~mgk25/iso-paper.html",
    "written": "2026-10-17"
@@ -106790,12 +106739,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A coin-toss game whose pot starts at $2 and doubles at every heads, ending at the first tails. Asks how much you would pay to play, choosing from $2, $5, $10, $25 or $100, with a button to play 1,000 games.",
-    "page": "pages/maths-st-petersburg.html?v=7309decc650a",
-    "bytes": 16151,
-    "thumbs": {
-     "front": "thumbs/maths-st-petersburg-front.webp?v=33113adde801",
-     "back": "thumbs/maths-st-petersburg-back.webp?v=33113adde801"
-    }
+    "page": "pages/maths-st-petersburg.html?v=53fe93f34bd1",
+    "bytes": 16114
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -107274,7 +107219,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "National Bureau of Standards, refinement of the yard and the pound, 1959",
+   "source": "National Bureau of Standards, 1959",
    "source_kind": "standard",
    "reference": "National Bureau of Standards, Refinement of Values for the Yard and the Pound, Federal Register, 1959",
    "written": "2026-10-17"
@@ -114849,7 +114794,7 @@ const String kEmbeddedBank = r'''
      "back": "thumbs/medicine-mri-field-strength-back.webp?v=ba3efde4227a"
     }
    },
-   "source": "Duke University Brain Imaging and Analysis Center, “MRI Safety Tutorial”",
+   "source": "Duke University, MRI Safety Tutorial",
    "source_kind": "institution",
    "reference": "https://www.biac.duke.edu/research/safety/mri-safety-tutorial",
    "watch": {
@@ -115005,7 +114950,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "timeline",
-   "source": "Eisenstein, Oleson & Baltz, Clinical Infectious Diseases, 2010",
+   "source": "Eisenstein, Oleson & Baltz, Clin. Infect. Dis., 2010",
    "source_kind": "paper",
    "reference": "Eisenstein, Oleson & Baltz, Daptomycin: from the mountain to the clinic, with essential help from Francis Tally, MD, Clinical Infectious Diseases, 2010",
    "written": "2026-09-26",
@@ -116134,7 +116079,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "American Chemical Society, National Historic Chemical Landmark",
+   "source": "American Chemical Society, Chemical Landmark, 1999",
    "source_kind": "institution",
    "reference": "American Chemical Society, The Discovery and Development of Penicillin 1928-1945, National Historic Chemical Landmark brochure, 1999",
    "written": "2026-09-26",
@@ -130325,7 +130270,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "European Environment Agency, Environmental noise in Europe 2020",
+   "source": "European Environment Agency, noise report, 2020",
    "source_kind": "institution",
    "reference": "European Environment Agency, Environmental noise in Europe 2020, EEA Report No 22/2019, 2020",
    "written": "2026-09-26"
@@ -130667,12 +130612,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Two octaves to play on a piano, a textbook one exactly two to one and a tuner's one a little wider. Each plays as sound and draws its loudness as a ribbon: one wobbles, one is steady. Then a curve over the keyboard shows the stretch.",
-    "page": "pages/music-piano-1.html?v=0d3ee43e7249",
-    "bytes": 16229,
-    "thumbs": {
-     "front": "thumbs/music-piano-1-front.webp?v=b971c3054f54",
-     "back": "thumbs/music-piano-1-back.webp?v=b971c3054f54"
-    }
+    "page": "pages/music-piano-1.html?v=7dcd6524dfb4",
+    "bytes": 16203
    },
    "source": "Railsback, JASA, 1938",
    "source_kind": "paper",
@@ -135712,7 +135653,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Charbonneau & Dornhaus, Behavioral Ecology and Sociobiology, 2015",
+   "source": "Charbonneau & Dornhaus, Behav. Ecol. Sociobiol., 2015",
    "source_kind": "paper",
    "reference": "Charbonneau & Dornhaus, Workers 'specialized' on inactivity: behavioral consistency of inactive workers and their role in task allocation, Behavioral Ecology and Sociobiology, 2015, doi:10.1007/s00265-015-1958-1",
    "written": "2026-09-27"
@@ -136139,12 +136080,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A card asking why we bare our teeth when happy, with one bared-teeth face shown across four species: rhesus, Tonkean, chimp and human. Labels read Reward, Bonding and Dominance. A box says what to keep, followed by sources.",
-    "page": "pages/nature-bared-teeth.html?v=b30c74a9911a",
-    "bytes": 21672,
-    "thumbs": {
-     "front": "thumbs/nature-bared-teeth-front.webp?v=eba02c06ac7b",
-     "back": "thumbs/nature-bared-teeth-back.webp?v=eba02c06ac7b"
-    }
+    "page": "pages/nature-bared-teeth.html?v=27734ae42cc5",
+    "bytes": 21604
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
@@ -137900,12 +137837,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A tilted, layered hillside soaked by heavy rain. The question asks which layer the hill will slide on. The reader taps one layer, then says how sure they are of the choice.",
-    "page": "pages/nature-clay-slide-plane.html?v=9375e2cb3e3f",
-    "bytes": 24636,
-    "thumbs": {
-     "front": "thumbs/nature-clay-slide-plane-front.webp?v=727c5e6f26c3",
-     "back": "thumbs/nature-clay-slide-plane-back.webp?v=727c5e6f26c3"
-    }
+    "page": "pages/nature-clay-slide-plane.html?v=60efaa7af775",
+    "bytes": 24626
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=v98N4kQ52io&t=277s",
@@ -141398,7 +141331,7 @@ const String kEmbeddedBank = r'''
      "back": "thumbs/nature-everest-underwater-back.webp?v=d577e2a3fc6a"
     }
    },
-   "source": "NOAA National Centers for Environmental Information, “Planet Postcard: The Mariana Trench”",
+   "source": "NOAA, Planet Postcard: The Mariana Trench",
    "source_kind": "institution",
    "reference": "https://www.ncei.noaa.gov/node/239",
    "watch": {
@@ -142836,7 +142769,7 @@ const String kEmbeddedBank = r'''
      "back": "thumbs/nature-half-mountain-tsunami-back.webp?v=8b913a839f47"
     }
    },
-   "source": "Urlaub et al., “Gravitational collapse of Mount Etna’s southeastern flank”, Science Advances, 2018",
+   "source": "Urlaub et al., Science Advances, 2018",
    "source_kind": "paper",
    "reference": "https://doi.org/10.1126/sciadv.aat9700",
    "watch": {
@@ -143648,14 +143581,10 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A page titled 'The longest straw' with a draggable straw and a 'Drag the straw up' control. It asks how long a drinking straw can be and how a 116 m tree drinks. The reveal says air pressure limits a straw to 10.3 m, and trees pull water instead.",
-    "page": "pages/nature-longest-straw.html?v=949a7e14348f",
-    "bytes": 15290,
-    "thumbs": {
-     "front": "thumbs/nature-longest-straw-front.webp?v=6a06b22666f0",
-     "back": "thumbs/nature-longest-straw-back.webp?v=6a06b22666f0"
-    }
+    "page": "pages/nature-longest-straw.html?v=21d7c9fd60e5",
+    "bytes": 15284
    },
-   "source": "Koch, Sillett, Jennings & Davis, “The limits to tree height”, Nature, 2004; Guinness World Records, 2019",
+   "source": "Koch et al., Nature, 2004; Guinness World Records, 2019",
    "source_kind": "paper",
    "reference": "https://doi.org/10.1038/nature02417",
    "watch": {
@@ -149539,12 +149468,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A bottle of water at −10 °C, with a scale from −15 to −5 °C and a state key for none, liquid and ice. Tapping the bottle asks why water stays liquid below freezing, then freezes at once.",
-    "page": "pages/nature-supercooled-bottle.html?v=9aef1abee89a",
-    "bytes": 13515,
-    "thumbs": {
-     "front": "thumbs/nature-supercooled-bottle-front.webp?v=8500cc470781",
-     "back": "thumbs/nature-supercooled-bottle-back.webp?v=8500cc470781"
-    }
+    "page": "pages/nature-supercooled-bottle.html?v=4354ed3e7f7c",
+    "bytes": 13479
    },
    "source": "Veritasium, “Supercooled Water - Explained!” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=ph8xusY3GTM",
@@ -149694,12 +149619,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "The 10 a.m. rule. Asks why putting out every small fire makes the big ones worse. Shows a bar chart where each bar is one fire: most bars are small, a few run far. Text covers trees growing, lightning strikes, fire jumping to touching trees, a 45% figure, and the rule to put every fire out by 10 a.m.",
-    "page": "pages/nature-ten-am-rule.html?v=9fd687cb42b5",
-    "bytes": 16223,
-    "thumbs": {
-     "front": "thumbs/nature-ten-am-rule-front.webp?v=a688bdc97f17",
-     "back": "thumbs/nature-ten-am-rule-back.webp?v=a688bdc97f17"
-    }
+    "page": "pages/nature-ten-am-rule.html?v=77a2d064b4aa",
+    "bytes": 16205
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -159824,7 +159745,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Merton, Proceedings of the American Philosophical Society, 1961",
+   "source": "Merton, Proc. Am. Philos. Soc., 1961",
    "source_kind": "paper",
    "reference": "Merton, Singletons and Multiples in Scientific Discovery, Proceedings of the American Philosophical Society 105 (5), 1961",
    "written": "2026-09-26"
@@ -162934,12 +162855,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "True or false: checking often enough on an atom poised to change state can stop it changing. A hundred ions sit as dots on their starting level. After the answer the reader runs the push with 1, 4, 16 or 64 looks and sees how many make the jump.",
-    "page": "pages/philosophy-zeno-4.html?v=d9104f924c43",
-    "bytes": 12495,
-    "thumbs": {
-     "front": "thumbs/philosophy-zeno-4-front.webp?v=fa3a33140a4c",
-     "back": "thumbs/philosophy-zeno-4-back.webp?v=fa3a33140a4c"
-    }
+    "page": "pages/philosophy-zeno-4.html?v=998954d5212e",
+    "bytes": 12466
    },
    "source": "Itano et al., Physical Review A, 1990",
    "source_kind": "paper",
@@ -174213,7 +174130,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Henrich, Heine & Norenzayan, Behavioral and Brain Sciences, 2010",
+   "source": "Henrich, Heine & Norenzayan, Behav. Brain Sci., 2010",
    "source_kind": "paper",
    "reference": "Henrich, Heine & Norenzayan, The weirdest people in the world?, Behavioral and Brain Sciences, 2010, doi:10.1017/s0140525x0999152x"
   },
@@ -178325,12 +178242,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Instruction card: draw a capital E on your forehead with a finger, then say which way it faces. Answer choices are 'Lines point to my right ear' or 'Lines point to my left ear'. A next section says 'Now add power', and the card notes the E shows whose eyes you see through.",
-    "page": "pages/psychology-e-on-forehead.html?v=8a3596298c71",
-    "bytes": 12969,
-    "thumbs": {
-     "front": "thumbs/psychology-e-on-forehead-front.webp?v=a087a6b1dc58",
-     "back": "thumbs/psychology-e-on-forehead-back.webp?v=a087a6b1dc58"
-    }
+    "page": "pages/psychology-e-on-forehead.html?v=13c33fb0cef1",
+    "bytes": 12901
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=n_cabfHr3L0",
@@ -181468,7 +181381,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Sandstrom & Dunn, Social Psychological and Personality Science, 2014",
+   "source": "Sandstrom & Dunn, Soc. Psychol. Personal. Sci., 2014",
    "source_kind": "paper",
    "reference": "Sandstrom & Dunn, Is efficiency overrated? Minimal social interactions lead to belonging and positive affect, Social Psychological and Personality Science, 2014, doi:10.1037/e578192014-875",
    "written": "2026-10-03"
@@ -181505,12 +181418,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Eye contact card. A stranger on a train looks up at you after you tap Start. Tap again when their gaze feels too long. Shows that about 3 seconds feels right and that past 5 seconds nine in ten people find it too long.",
-    "page": "pages/psychology-gaze-limit.html?v=85a954c5cd13",
-    "bytes": 18374,
-    "thumbs": {
-     "front": "thumbs/psychology-gaze-limit-front.webp?v=5eb13eceaf73",
-     "back": "thumbs/psychology-gaze-limit-back.webp?v=5eb13eceaf73"
-    }
+    "page": "pages/psychology-gaze-limit.html?v=a5195b920aa7",
+    "bytes": 18306
    },
    "source": "Diventare Strong, “Come Avere Uno Sguardo Penetrante Incisivo e Intrigante” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=S83J-bYz060",
@@ -182785,7 +182694,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Fernandez-Mendoza & Vgontzas, Current Psychiatry Reports, 2013",
+   "source": "Fernandez-Mendoza & Vgontzas, Curr. Psychiatry Rep., 2013",
    "source_kind": "paper",
    "reference": "Fernandez-Mendoza & Vgontzas, Insomnia and its impact on physical and mental health, Current Psychiatry Reports, 2013, doi:10.1007/s11920-013-0418-8",
    "written": "2026-09-26"
@@ -184178,7 +184087,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Dunlosky et al., Psychological Science, Public Interest, 2013",
+   "source": "Dunlosky et al., Psychol. Sci. Public Interest, 2013",
    "source_kind": "paper",
    "reference": "Dunlosky, Rawson, Marsh, Nathan & Willingham, Improving students' learning with effective learning techniques, Psychological Science in the Public Interest, 2013, doi:10.1177/1529100612453266",
    "written": "2026-09-26"
@@ -185049,12 +184958,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A page asking why giving in just once in a while makes begging harder to stop. Three choices: always yes, 1 day in 4, or never. A pretend child asks for sweets, and the reader picks a rule for weeks 1 to 3, then the answer is no from day 22. Which child keeps asking longest?",
-    "page": "pages/psychology-once-in-a-while.html?v=c5ea706616d9",
-    "bytes": 12734,
-    "thumbs": {
-     "front": "thumbs/psychology-once-in-a-while-front.webp?v=19984ff86563",
-     "back": "thumbs/psychology-once-in-a-while-back.webp?v=19984ff86563"
-    }
+    "page": "pages/psychology-once-in-a-while.html?v=69c2aa512d34",
+    "bytes": 12702
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Gz7sy88tSQw",
@@ -185573,7 +185478,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Sirois & Pychyl, Social and Personality Psychology Compass, 2013",
+   "source": "Sirois & Pychyl, Soc. Personal. Psychol. Compass, 2013",
    "source_kind": "paper",
    "reference": "Sirois & Pychyl, Procrastination and the priority of short-term mood regulation: consequences for future self, Social and Personality Psychology Compass, 2013, doi:10.1111/spc3.12011",
    "written": "2026-10-03"
@@ -185732,12 +185637,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A quiz asking which of two faces, differing in pupil size, looks more attractive, answered by tapping one. The reader is told to go with their gut and not study the topic. The reveal lists four past tests with mixed results.",
-    "page": "pages/psychology-pupil-pick.html?v=b451c7a03679",
-    "bytes": 14781,
-    "thumbs": {
-     "front": "thumbs/psychology-pupil-pick-front.webp?v=831c2d64dcf6",
-     "back": "thumbs/psychology-pupil-pick-back.webp?v=831c2d64dcf6"
-    }
+    "page": "pages/psychology-pupil-pick.html?v=e3c59501b056",
+    "bytes": 14752
    },
    "source": "Diventare Strong, “Come Capire Se Piaci Dal Suo Sguardo E Da Cosa Ti Guarda” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=2NECFXJG3A0",
@@ -185815,7 +185716,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Barrett et al., Psychological Science in the Public Interest, 2019",
+   "source": "Barrett et al., Psychol. Sci. Public Interest, 2019",
    "source_kind": "paper",
    "reference": "Barrett, Adolphs, Marsella, Martinez & Pollak, Emotional expressions reconsidered: challenges to inferring emotion from human facial movements, Psychological Science in the Public Interest, 2019, doi:10.1177/1529100619832930",
    "written": "2026-10-03"
@@ -186370,12 +186271,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A big stone hall with a TAP TO CLAP prompt. Tap a lining (bare stone, curtains, or foam wedges) to hear or see how long a clap rings in the room, and compare how big the room seems.",
-    "page": "pages/psychology-room-you-hear.html?v=4c4fbe803432",
-    "bytes": 18996,
-    "thumbs": {
-     "front": "thumbs/psychology-room-you-hear-front.webp?v=3d0b8e9c0d6f",
-     "back": "thumbs/psychology-room-you-hear-back.webp?v=3d0b8e9c0d6f"
-    }
+    "page": "pages/psychology-room-you-hear.html?v=c0aaae69d26a",
+    "bytes": 18942
    },
    "source": "Veritasium, “Testing if 60 minutes of silence drives you crazy” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=mXVGIb3bzHI",
@@ -186596,12 +186493,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Interactive page asking whether saying yes to a small favour makes a big one easier. Three choices, A, B and C: just the big ask, a tiny safe-driving sign first, or a petition first. Each option shows a knock on a street. The page ends with a reveal about the 1966 lawn-sign study and a key takeaway.",
-    "page": "pages/psychology-second-knock.html?v=459fbebcb0f8",
-    "bytes": 11043,
-    "thumbs": {
-     "front": "thumbs/psychology-second-knock-front.webp?v=55c7c84175e8",
-     "back": "thumbs/psychology-second-knock-back.webp?v=55c7c84175e8"
-    }
+    "page": "pages/psychology-second-knock.html?v=144fc7366c24",
+    "bytes": 10985
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
@@ -186792,12 +186685,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A card titled THE 7-38-55 RULE with a bar of 7% words, 38% tone and 55% face, plus two 1967 studies: a single word like 'dear' said coldly, and 'maybe' said warmly beside a photo. It asks whether 93% of what we say is non-verbal.",
-    "page": "pages/psychology-seven-percent.html?v=e3849cdba409",
-    "bytes": 17329,
-    "thumbs": {
-     "front": "thumbs/psychology-seven-percent-front.webp?v=de90a58fce82",
-     "back": "thumbs/psychology-seven-percent-back.webp?v=de90a58fce82"
-    }
+    "page": "pages/psychology-seven-percent.html?v=94874dc79d78",
+    "bytes": 17278
    },
    "source": "Diventare Strong, “5 Segnali che PIACI ad una Persona (linguaggio del corpo)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=X4ux3a_UAuM",
@@ -187840,12 +187729,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A drag-to-place card. You are A. Drag stranger B to the closest spot where you would still be comfortable talking. The card asks how close a stranger can stand before you step back, and its box says standing close is not interest by itself.",
-    "page": "pages/psychology-stranger-distance.html?v=57ff2223ac5a",
-    "bytes": 16953,
-    "thumbs": {
-     "front": "thumbs/psychology-stranger-distance-front.webp?v=25faf6f5a448",
-     "back": "thumbs/psychology-stranger-distance-back.webp?v=25faf6f5a448"
-    }
+    "page": "pages/psychology-stranger-distance.html?v=8b14ecd28aac",
+    "bytes": 16899
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",
@@ -188978,7 +188863,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Heath, Organizational Behavior and Human Decision Processes, 1995",
+   "source": "Heath, Organ. Behav. Hum. Decis. Process., 1995",
    "source_kind": "paper",
    "reference": "Heath, Escalation and de-escalation of commitment in response to sunk costs: the role of budgeting in mental accounting, Organizational Behavior and Human Decision Processes, 1995, doi:10.1006/obhd.1995.1029",
    "written": "2026-09-27"
@@ -190387,7 +190272,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Nordgren, van Harreveld & van der Pligt, Psychological Science, 2009",
+   "source": "Nordgren et al., Psychological Science, 2009",
    "source_kind": "paper",
    "reference": "Nordgren, van Harreveld & van der Pligt, The restraint bias: how the illusion of self-restraint promotes impulsive behavior, Psychological Science, 2009, doi:10.1111/j.1467-9280.2009.02468.x",
    "written": "2026-10-03"
@@ -191118,12 +191003,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page titled 'Slide the flux' showing a long coil with a flux readout from 0.00 to 2 h/e, marked at 0, ½, 1, 1½ and 2. It asks whether a magnet can move electrons that never touch its field, and invites the reader to turn up the coil.",
-    "page": "pages/science-aharonov-bohm.html?v=c7eabcc4ddd7",
-    "bytes": 15818,
-    "thumbs": {
-     "front": "thumbs/science-aharonov-bohm-front.webp?v=c27b44fd33d4",
-     "back": "thumbs/science-aharonov-bohm-back.webp?v=c27b44fd33d4"
-    }
+    "page": "pages/science-aharonov-bohm.html?v=2abd7ef1fee7",
+    "bytes": 15784
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
@@ -192067,7 +191948,7 @@ const String kEmbeddedBank = r'''
      "back": "thumbs/science-bermuda-gas-myth-back.webp?v=33e35df71f5f"
     }
    },
-   "source": "W. Dillon, US Geological Survey (Woods Hole), questions and answers on gas hydrates and the Bermuda Triangle, 2006",
+   "source": "W. Dillon, US Geological Survey, 2006",
    "source_kind": "institution",
    "reference": "https://webarchive.library.unt.edu/eot2008/20090109043438/http:/woodshole.er.usgs.gov/project-pages/hydrates/bermuda.html",
    "watch": {
@@ -192310,12 +192191,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A pocket sunset: why aerogel looks blue but yellowish when seen through. Aerogel is glass foamed up to 99.8% air, with pores far smaller than light waves. A draggable eye lets the reader look through a sample. The key point: sky blue is scattered light, and sunset orange is what is left.",
-    "page": "pages/science-blue-aerogel.html?v=650f0d7446c8",
-    "bytes": 17418,
-    "thumbs": {
-     "front": "thumbs/science-blue-aerogel-front.webp?v=c93dfc127500",
-     "back": "thumbs/science-blue-aerogel-back.webp?v=c93dfc127500"
-    }
+    "page": "pages/science-blue-aerogel.html?v=85443e5d68e7",
+    "bytes": 17380
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=AeJ9q45PfD0",
@@ -192714,7 +192591,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 2",
    "written": "2026-11-17"
@@ -192764,7 +192641,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 6",
    "written": "2026-11-17"
@@ -192806,7 +192683,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 7",
    "written": "2026-11-17"
@@ -192848,7 +192725,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 11",
    "written": "2026-11-17"
@@ -192898,7 +192775,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 12",
    "written": "2026-11-17"
@@ -193494,12 +193371,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Schrödinger's cat puzzle. The reader picks which Many-Worlds answer is right from three options: alive and dead until looked at, neither yet, or already one or the other. Then they rate how sure they are.",
-    "page": "pages/science-cat-already-decided.html?v=589316a9481f",
-    "bytes": 22325,
-    "thumbs": {
-     "front": "thumbs/science-cat-already-decided-front.webp?v=64b5eefe1522",
-     "back": "thumbs/science-cat-already-decided-back.webp?v=64b5eefe1522"
-    }
+    "page": "pages/science-cat-already-decided.html?v=8ad9643d1110",
+    "bytes": 22285
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=617s",
@@ -196117,12 +195990,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Shows how a 1 kg silicon ball's atom count is found by measuring a crystal cell, then asks the reader to pick the power of ten (10^15, 10^20, 10^25 or 10^30).",
-    "page": "pages/science-count-the-ball.html?v=c93b961c03e2",
-    "bytes": 16949,
-    "thumbs": {
-     "front": "thumbs/science-count-the-ball-front.webp?v=5ee5f0ea1659",
-     "back": "thumbs/science-count-the-ball-back.webp?v=5ee5f0ea1659"
-    }
+    "page": "pages/science-count-the-ball.html?v=fb3e71ff6a62",
+    "bytes": 16895
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=ZMByI4s-D-Y",
@@ -197430,7 +197299,7 @@ const String kEmbeddedBank = r'''
     ],
     "why": "The silent bell struck off the last rival. One difference was left: the doctors came from corpses."
    },
-   "source": "Semmelweis, The Etiology of Childbed Fever; Loudon, James Lind Library, 2013",
+   "source": "Semmelweis; Loudon, James Lind Library, 2013",
    "source_kind": "book",
    "reference": "Semmelweis, The Etiology, Concept, and Prophylaxis of Childbed Fever, trans. Carter, University of Wisconsin Press, 1983; https://www.jameslindlibrary.org/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth/",
    "written": "2026-10-06"
@@ -198262,7 +198131,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bowes, Self-Heating: Evaluating and Controlling the Hazards, 1984",
+   "source": "Bowes, Self-Heating, HMSO, 1984",
    "source_kind": "book",
    "reference": "Bowes, Self-Heating: Evaluating and Controlling the Hazards, HMSO, 1984, https://openlibrary.org/works/OL5607656W",
    "written": "2026-09-26"
@@ -199100,7 +198969,7 @@ const String kEmbeddedBank = r'''
      }
     }
    },
-   "source": "R. Nave, “Stefan-Boltzmann Law”, HyperPhysics, Georgia State University",
+   "source": "R. Nave, HyperPhysics, Georgia State University",
    "source_kind": "reference_work",
    "reference": "https://hyperphysics.gsu.edu/hbase/thermo/stefan.html",
    "watch": {
@@ -199442,12 +199311,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A clear plastic LED glowing red, under the title 'The gap is the colour'. It asks where the colour comes from, and gives the rule that wavelength in nanometres is about 1240 divided by the energy gap in electronvolts.",
-    "page": "pages/science-gap-colour.html?v=11f3717825ad",
-    "bytes": 16556,
-    "thumbs": {
-     "front": "thumbs/science-gap-colour-front.webp?v=d1e4730f8068",
-     "back": "thumbs/science-gap-colour-back.webp?v=d1e4730f8068"
-    }
+    "page": "pages/science-gap-colour.html?v=7670f7e172dd",
+    "bytes": 16510
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
@@ -203192,7 +203057,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Sunikka-Blank & Galvin, Building Research & Information, 2012",
+   "source": "Sunikka-Blank & Galvin, Build. Res. Inf., 2012",
    "source_kind": "paper",
    "reference": "doi:10.1080/09613218.2012.690952",
    "written": "2026-09-27"
@@ -203684,7 +203549,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Geha et al., Journal of Allergy and Clinical Immunology, 2000",
+   "source": "Geha et al., J. Allergy Clin. Immunol., 2000",
    "source_kind": "paper",
    "reference": "Geha et al., Multicenter, double-blind, placebo-controlled, multiple-challenge evaluation of reported reactions to monosodium glutamate, J Allergy Clin Immunol 106:973–980, 2000, doi:10.1067/mai.2000.110794",
    "written": "2026-09-26"
@@ -204312,12 +204177,8 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A mirror drawn big in section: 50 pairs of thin layers on glass. Light comes down onto it as a wave; one pair sends back 0.4%, a faint ripple, into a tall meter of light back. The reader drags the meter to guess what 50 pairs reflect and says how sure; the mirror then builds pair by pair and the echo grows to about 70%, not the 20% of plain adding.",
     "graded": false,
-    "page": "pages/science-layers-in-step.html?v=0649acc3391e",
-    "bytes": 18417,
-    "thumbs": {
-     "front": "thumbs/science-layers-in-step-front.webp?v=4583c86d19b7",
-     "back": "thumbs/science-layers-in-step-back.webp?v=4583c86d19b7"
-    }
+    "page": "pages/science-layers-in-step.html?v=0a10c8af38c9",
+    "bytes": 18363
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
@@ -204757,12 +204618,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Side view of seafloor bands moving away from a mid-ocean ridge. Question: what do the rock's magnets do? Choices: all point the same way, point differently in bands with distance, or point every which way at random. Pick one to see arrows appear in the rock.",
-    "page": "pages/science-magnetic-seafloor-stripes.html?v=dbb049609d3b",
-    "bytes": 16930,
-    "thumbs": {
-     "front": "thumbs/science-magnetic-seafloor-stripes-front.webp?v=5d02c9e28edd",
-     "back": "thumbs/science-magnetic-seafloor-stripes-back.webp?v=5d02c9e28edd"
-    }
+    "page": "pages/science-magnetic-seafloor-stripes.html?v=c639cf82daa4",
+    "bytes": 16910
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qjTnrecXtSU&t=194s",
@@ -205443,12 +205300,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "The rider's view down a MotoGP straight, drawn flat in perspective: braking boards at 300, 200 and 100 m before a right-hand corner, the bike and rider from behind, the speed in big numbers. The reader taps Start, then holds Brake: the rider sits up and the bike slows the way Brembo measures. Asks how many metres a MotoGP bike needs from 350 to 100 km/h.",
-    "page": "pages/science-motogp-braking-zone.html?v=2e88ec679ddc",
-    "bytes": 14786,
-    "thumbs": {
-     "front": "thumbs/science-motogp-braking-zone-front.webp?v=94451661f8f6",
-     "back": "thumbs/science-motogp-braking-zone-back.webp?v=94451661f8f6"
-    }
+    "page": "pages/science-motogp-braking-zone.html?v=f6063fcde528",
+    "bytes": 14738
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=129s",
@@ -206256,7 +206109,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Saunders and Kirby, National Gallery Technical Bulletin, 1994",
+   "source": "Saunders & Kirby, National Gallery Tech. Bulletin, 1994",
    "source_kind": "paper",
    "reference": "Saunders and Kirby, Light-induced colour changes in red and yellow lake pigments, National Gallery Technical Bulletin 15, 1994",
    "written": "2026-09-26"
@@ -212160,12 +212013,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A water reservoir covered in black balls. A counter reads 0 balls, and red specks sit under the surface. A Sweep to pour control adds balls so the reader can watch the specks. The question asked is why the balls are black.",
-    "page": "pages/science-shade-balls.html?v=08b32d93be3c",
-    "bytes": 21956,
-    "thumbs": {
-     "front": "thumbs/science-shade-balls-front.webp?v=916a7675ba35",
-     "back": "thumbs/science-shade-balls-back.webp?v=916a7675ba35"
-    }
+    "page": "pages/science-shade-balls.html?v=99138befcd86",
+    "bytes": 21937
    },
    "source": "Veritasium, “Why Are 96,000,000 Black Balls on This Reservoir?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=uxPdPpi5W4o",
@@ -212828,12 +212677,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Shows a 2 kg wheel hanging from a rope tied to one end of its axle, not spinning (0 rpm). Asks whether a spinning wheel held by one end floats instead of falling, and whether it gets lighter.",
-    "page": "pages/science-spinning-wheel.html?v=e077cacf42bb",
-    "bytes": 22607,
-    "thumbs": {
-     "front": "thumbs/science-spinning-wheel-front.webp?v=d8cd40cd4190",
-     "back": "thumbs/science-spinning-wheel-back.webp?v=d8cd40cd4190"
-    }
+    "page": "pages/science-spinning-wheel.html?v=8c406f1305e3",
+    "bytes": 22589
    },
    "source": "Veritasium, “Anti-Gravity Wheel?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=GeyDf4ooPdo",
@@ -214446,12 +214291,8 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Card asking how much less heat a 1 cm gap of air carries once 99% of the air is pumped out. Two bars start at 100%: air left and how well it conducts. A slider takes the reader's guess at how well the remaining air conducts.",
     "graded": false,
-    "page": "pages/science-thin-air-same-heat.html?v=d3f26a10d9e3",
-    "bytes": 15729,
-    "thumbs": {
-     "front": "thumbs/science-thin-air-same-heat-front.webp?v=1108264a9679",
-     "back": "thumbs/science-thin-air-same-heat-back.webp?v=1108264a9679"
-    }
+    "page": "pages/science-thin-air-same-heat.html?v=97ed9980ffdf",
+    "bytes": 15703
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",
@@ -215761,14 +215602,10 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Pozzuoli, near Naples, side on, up 1.7 m since 2005: the old town and three Roman columns at the water's edge rise and sink, shaking now and then, while the sea and a boat stay put. Pick the cause (Africa's plate, small quakes adding up, or fluids and magma from below) and say how sure. Then the rock opens: magma 6-8 km down, gas and hot water trapped 3-4 km down, the rock above cracking.",
-    "page": "pages/science-volcano-breathing.html?v=2dc99a6a89ff",
-    "bytes": 30023,
-    "thumbs": {
-     "front": "thumbs/science-volcano-breathing-front.webp?v=73f15ecbcde7",
-     "back": "thumbs/science-volcano-breathing-back.webp?v=73f15ecbcde7"
-    }
+    "page": "pages/science-volcano-breathing.html?v=50c048e21f6b",
+    "bytes": 30016
    },
-   "source": "INGV Osservatorio Vesuviano (2026); Battaglia et al., GRL (2006)",
+   "source": "INGV Osservatorio Vesuviano, 2026; Battaglia et al., 2006",
    "reference": "https://www.ov.ingv.it/index.php/divulgazione/comprendere-i-campi-flegrei",
    "source_kind": "institution",
    "written": "2026-11-03",
@@ -216378,7 +216215,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Noerdlinger & Brower, Geophysical Journal International, 2007",
+   "source": "Noerdlinger & Brower, Geophys. J. Int., 2007",
    "source_kind": "paper",
    "reference": "Noerdlinger & Brower, The melting of floating ice raises the ocean level, Geophysical Journal International 170:145–150, 2007, doi:10.1111/j.1365-246x.2007.03472.x",
    "written": "2026-09-26"
@@ -217013,7 +216850,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Trialled by the Health Research Council of New Zealand and the Volkswagen Foundation",
+   "source": "Health Research Council of NZ; Volkswagen Foundation",
    "source_kind": "paper",
    "reference": "Fang & Casadevall, Research Funding: the Case for a Modified Lottery, mBio, 2016, doi:10.1128/mbio.00422-16"
   },
@@ -218065,12 +217902,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Interactive card: a bone floating in orbit. It asks how much bone mass an astronaut can lose in one month. The reader drags down on the bone to hollow it to their guess.",
-    "page": "pages/space-bones-in-orbit.html?v=e71370bb6d69",
-    "bytes": 16659,
-    "thumbs": {
-     "front": "thumbs/space-bones-in-orbit-front.webp?v=ae0a04ae32a3",
-     "back": "thumbs/space-bones-in-orbit-back.webp?v=ae0a04ae32a3"
-    }
+    "page": "pages/space-bones-in-orbit.html?v=38cf76281d61",
+    "bytes": 16591
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=SAQ-iIJkLzA&t=144s",
@@ -219436,7 +219269,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Jones, International Conference on Environmental Systems, 2018",
+   "source": "Jones, Int. Conf. Environmental Systems, 2018",
    "source_kind": "paper",
    "reference": "Jones, The Recent Large Reduction in Space Launch Cost, 48th International Conference on Environmental Systems, 2018",
    "written": "2026-10-03"
@@ -223535,12 +223368,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A hilltop-shaped landscape, not to scale, with five flat spots and saddles, labelled with the Lagrange points, and Earth shown turning nearby. The question asks where a spacecraft can park for free. The reader taps one spot to pick it.",
-    "page": "pages/space-lagrange-hilltops.html?v=5f7653b7c341",
-    "bytes": 15623,
-    "thumbs": {
-     "front": "thumbs/space-lagrange-hilltops-front.webp?v=5b54f6ff03f7",
-     "back": "thumbs/space-lagrange-hilltops-back.webp?v=5b54f6ff03f7"
-    }
+    "page": "pages/space-lagrange-hilltops.html?v=44fcc72142c0",
+    "bytes": 15590
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
@@ -224034,7 +223863,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Vallado, Fundamentals of Astrodynamics and Applications, 2013",
+   "source": "Vallado, Fundamentals of Astrodynamics, 2013",
    "source_kind": "book",
    "reference": "Vallado, Fundamentals of Astrodynamics and Applications, 4th ed., Microcosm Press, 2013",
    "written": "2026-09-26",
@@ -226576,7 +226405,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bland-Hawthorn & Gerhard, Annual Review of Astronomy and Astrophysics, 2016",
+   "source": "Bland-Hawthorn & Gerhard, ARA&A, 2016",
    "source_kind": "paper",
    "reference": "Bland-Hawthorn & Gerhard, The Galaxy in Context: Structural, Kinematic, and Integrated Properties, Annual Review of Astronomy and Astrophysics, 2016, doi:10.1146/annurev-astro-081915-023441",
    "written": "2026-10-03"
@@ -227564,7 +227393,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Jones, International Conference on Environmental Systems, 2018",
+   "source": "Jones, Int. Conf. Environmental Systems, 2018",
    "source_kind": "paper",
    "reference": "Jones, The Recent Large Reduction in Space Launch Cost, 48th International Conference on Environmental Systems, 2018",
    "written": "2026-09-26"
@@ -229168,12 +228997,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A sky view with Earth at the centre and a rock you can drag around it. A circle marks what a ground telescope can see. A switch changes the view to infrared. The question asks why some asteroids hit before telescopes spot them.",
-    "page": "pages/space-sunward-blind-spot.html?v=63151d4eaf9d",
-    "bytes": 16704,
-    "thumbs": {
-     "front": "thumbs/space-sunward-blind-spot-front.webp?v=8d2d1f89a113",
-     "back": "thumbs/space-sunward-blind-spot-back.webp?v=8d2d1f89a113"
-    }
+    "page": "pages/space-sunward-blind-spot.html?v=6363965a238a",
+    "bytes": 16648
    },
    "source": "Veritasium, “These are the asteroids to worry about” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=4Wrc4fHSCpw",
@@ -231370,7 +231195,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Levine & Stray-Gundersen, Journal of Applied Physiology, 1997",
+   "source": "Levine & Stray-Gundersen, J. Appl. Physiol., 1997",
    "source_kind": "paper",
    "reference": "Levine & Stray-Gundersen, Living high-training low: effect of moderate-altitude acclimatization with low-altitude training on performance, Journal of Applied Physiology, 1997, doi:10.1152/jappl.1997.83.1.102",
    "written": "2026-09-26"
@@ -235723,7 +235548,7 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Nakamura & Csikszentmihalyi, Handbook of Positive Psychology, 2002",
+   "source": "Nakamura & Csikszentmihalyi, 2002",
    "source_kind": "book",
    "reference": "Jeanne Nakamura & Mihaly Csikszentmihalyi, The concept of flow, in Snyder & Lopez (eds), Handbook of Positive Psychology, Oxford University Press, 2002",
    "written": "2026-09-26"
@@ -249663,12 +249488,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Multiple-choice quiz asking which two reasons smiths fold steel again and again, from four options: gathers impurities in one spot, spreads impurities through the steel, gives the steel a grain, or makes it equally strong every way. The reader then rates how sure they are.",
-    "page": "pages/technology-folding-the-steel.html?v=a0f1a91b689b",
-    "bytes": 22436,
-    "thumbs": {
-     "front": "thumbs/technology-folding-the-steel-front.webp?v=3f9ee998a855",
-     "back": "thumbs/technology-folding-the-steel-back.webp?v=3f9ee998a855"
-    }
+    "page": "pages/technology-folding-the-steel.html?v=dc24274cb934",
+    "bytes": 22415
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=909s",
@@ -255209,12 +255030,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A web-of-links diagram with percentages 0%, 0%, 50% and 90% labelled Barabási–Albert. The text asks why pages with the most links keep getting more, and explains that newcomers either link to a random page or follow its link onward.",
-    "page": "pages/technology-rich-get-linked.html?v=728b4902d454",
-    "bytes": 16568,
-    "thumbs": {
-     "front": "thumbs/technology-rich-get-linked-front.webp?v=00531d60bdc8",
-     "back": "thumbs/technology-rich-get-linked-back.webp?v=00531d60bdc8"
-    }
+    "page": "pages/technology-rich-get-linked.html?v=a7cce74c0298",
+    "bytes": 16536
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -255252,12 +255069,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Top-down view of a cargo ship with wind blowing from the side. A still cylinder splits the air evenly and gets no push; a spinning cylinder is pushed across the wind, driving the ship forward.",
-    "page": "pages/technology-rotor-sail.html?v=a0389137b936",
-    "bytes": 20131,
-    "thumbs": {
-     "front": "thumbs/technology-rotor-sail-front.webp?v=a63491c7d63b",
-     "back": "thumbs/technology-rotor-sail-back.webp?v=a63491c7d63b"
-    }
+    "page": "pages/technology-rotor-sail.html?v=2cf383de2c77",
+    "bytes": 20084
    },
    "source": "Veritasium, “Backspin Basketball Flies Off Dam” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=2OSrvzNW9FE",
@@ -255456,12 +255269,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Photo from above of a switched-on white LED with its yellow coat intact. A finger rubs the yellow coat away to show the light underneath. The question asks what colour that light is.",
-    "page": "pages/technology-secretly-blue.html?v=108e91d9f337",
-    "bytes": 18887,
-    "thumbs": {
-     "front": "thumbs/technology-secretly-blue-front.webp?v=e6c197cc5b99",
-     "back": "thumbs/technology-secretly-blue-back.webp?v=e6c197cc5b99"
-    }
+    "page": "pages/technology-secretly-blue.html?v=1c03ac262a6a",
+    "bytes": 18866
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
@@ -256056,12 +255865,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Pick-one quiz asking how the robot pulls back. Options: it slides back out the way it went in, it goes back inside itself, it folds up like an accordion, or it is in a tight space. A draggable picture shows before, after and in-between states.",
-    "page": "pages/technology-tail-pull-retract.html?v=2fbcc2639707",
-    "bytes": 18822,
-    "thumbs": {
-     "front": "thumbs/technology-tail-pull-retract-front.webp?v=879036d7eaf5",
-     "back": "thumbs/technology-tail-pull-retract-back.webp?v=879036d7eaf5"
-    }
+    "page": "pages/technology-tail-pull-retract.html?v=8fb023002570",
+    "bytes": 18779
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=161s",
@@ -256099,12 +255904,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A floor with sticky tape across it. Drag the tape into the middle, then pick which gets across: the car, the robot, or neither. Only the robot gets across.",
-    "page": "pages/technology-tape-growing-robot.html?v=555e897823c3",
-    "bytes": 16400,
-    "thumbs": {
-     "front": "thumbs/technology-tape-growing-robot-front.webp?v=7afe2443c07c",
-     "back": "thumbs/technology-tape-growing-robot-back.webp?v=7afe2443c07c"
-    }
+    "page": "pages/technology-tape-growing-robot.html?v=55225759a313",
+    "bytes": 16357
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg",
@@ -256883,12 +256684,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Animated timeline of a molten tin drop, 25 micrometres across, flying at 70 metres per second. Two infrared laser pulses, microseconds apart, are shown hitting it. A draggable clock lets the reader move through the timing. The page asks why the laser hits the drop twice and not once.",
-    "page": "pages/technology-tin-pancake.html?v=4e12e924a9d9",
-    "bytes": 25574,
-    "thumbs": {
-     "front": "thumbs/technology-tin-pancake-front.webp?v=445189f0cff2",
-     "back": "thumbs/technology-tin-pancake-back.webp?v=445189f0cff2"
-    }
+    "page": "pages/technology-tin-pancake.html?v=98e16b182ed4",
+    "bytes": 25538
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
@@ -260113,12 +259910,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Card titled 'Airport tells' asking whether airport officers can spot a terrorist by body language. Shows what officers caught at 49 airports in 2011–12: 61,000 pulled aside, 8,700 handed to police, 365 arrested, 0 terrorism arrests. Asks the reader to tap anyone they would pull aside for a search, then check the official list.",
-    "page": "pages/thinking-airport-tells.html?v=8ab1cba13abb",
-    "bytes": 12626,
-    "thumbs": {
-     "front": "thumbs/thinking-airport-tells-front.webp?v=13cd339a993f",
-     "back": "thumbs/thinking-airport-tells-back.webp?v=13cd339a993f"
-    }
+    "page": "pages/thinking-airport-tells.html?v=2fd8c36d3190",
+    "bytes": 12594
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=eD5TvPac24Q",
@@ -260268,12 +260061,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Quiz card 1 of 8, 'Bell or long tail?' The first slip reads 'Adult heights'. Two boxes: 'Bell curve: most near the average' and 'Long tail: a few giants'. Tap the box whose shape matches.",
-    "page": "pages/thinking-bell-or-tail.html?v=18acd622bfc9",
-    "bytes": 13192,
-    "thumbs": {
-     "front": "thumbs/thinking-bell-or-tail-front.webp?v=5208a88107dc",
-     "back": "thumbs/thinking-bell-or-tail-back.webp?v=5208a88107dc"
-    }
+    "page": "pages/thinking-bell-or-tail.html?v=c5884bae9078",
+    "bytes": 13143
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -261933,12 +261722,8 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Quiz: Furious? Pick what cools you down more: a hard run or a punching bag, slow breathing or relaxing your muscles, or about the same. Then say how sure you are.",
     "graded": false,
-    "page": "pages/thinking-cool-down.html?v=7b87c02a1402",
-    "bytes": 13586,
-    "thumbs": {
-     "front": "thumbs/thinking-cool-down-front.webp?v=f5f4171143d6",
-     "back": "thumbs/thinking-cool-down-back.webp?v=f5f4171143d6"
-    }
+    "page": "pages/thinking-cool-down.html?v=07677b9fb05f",
+    "bytes": 13541
    },
    "source": "Diventare Strong, “Ti OFFEDONO? Rispondi così agli STRONZI” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=iHOo5DLuFTE",
@@ -262395,12 +262180,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Spot the lie card. It asks where someone was last night and quotes the answer 'At home. I watched a film.' It asks the reader to judge six answers using the claim that eyes looking up and to the right mean lying, then shows that the claim failed three tests.",
-    "page": "pages/thinking-eyes-dont-tell.html?v=716d012784bd",
-    "bytes": 20567,
-    "thumbs": {
-     "front": "thumbs/thinking-eyes-dont-tell-front.webp?v=cc8f667dad88",
-     "back": "thumbs/thinking-eyes-dont-tell-back.webp?v=cc8f667dad88"
-    }
+    "page": "pages/thinking-eyes-dont-tell.html?v=b57169100e6c",
+    "bytes": 20527
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=eD5TvPac24Q",
@@ -263705,14 +263486,10 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A cinema in the dark: curtains, the screen, the audience's heads, a bucket of popcorn. A word flashes on the screen between rows of X's for as long as the reader picks, down to one frame, and they say which flashed. Then Vicary's 1957 claim, 0.33 ms, against one 17 ms frame, and a 2006 lab: thirsty people chose the drink 20% without the flash, 80% with it.",
-    "page": "pages/thinking-hidden-popcorn.html?v=83802b948639",
-    "bytes": 24310,
-    "thumbs": {
-     "front": "thumbs/thinking-hidden-popcorn-front.webp?v=0bd4fc7e8370",
-     "back": "thumbs/thinking-hidden-popcorn-back.webp?v=0bd4fc7e8370"
-    }
+    "page": "pages/thinking-hidden-popcorn.html?v=b548e35d7b69",
+    "bytes": 24253
    },
-   "source": "Karremans, Stroebe & Claus, “Beyond Vicary’s fantasies: The impact of subliminal priming and brand choice”, Journal of Experimental Social Psychology, 2006; Stroebe, Scientific American",
+   "source": "Karremans et al., 2006; Stroebe, Scientific American",
    "source_kind": "paper",
    "reference": "https://doi.org/10.1016/j.jesp.2005.12.002",
    "written": "2026-11-03",
@@ -263748,12 +263525,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A horizontal recall line with 16 drawings floating above and below it, higher ones feeling surer, asking whether hypnosis can bring back lost memories. Anything above the line is one you would say you remember.",
-    "page": "pages/thinking-hypnosis-recall.html?v=812ee7d0a563",
-    "bytes": 13906,
-    "thumbs": {
-     "front": "thumbs/thinking-hypnosis-recall-front.webp?v=4e8cfee67d2b",
-     "back": "thumbs/thinking-hypnosis-recall-back.webp?v=4e8cfee67d2b"
-    }
+    "page": "pages/thinking-hypnosis-recall.html?v=1e7bdce709dd",
+    "bytes": 13857
    },
    "source": "Diventare Strong, “Persuasione Ipnotica. \"Comandi Nascosti\". Convincere Persuadere E Influenzare: Linguaggio Ipnotico” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=rgMUHXLPtuc",
@@ -264478,12 +264251,8 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Titled 'One word: Be the witness', asking whether one word can change what you remember. A crash clip can be tapped to rewatch. Below are witness questionnaire items Q4 and Q7, the second asking 'Did you see any broken glass?' with Yes and No buttons, and an 'Answer from memory' button.",
     "graded": false,
-    "page": "pages/thinking-one-word.html?v=6fa4e7ada0f8",
-    "bytes": 20645,
-    "thumbs": {
-     "front": "thumbs/thinking-one-word-front.webp?v=fd7a322e1424",
-     "back": "thumbs/thinking-one-word-back.webp?v=fd7a322e1424"
-    }
+    "page": "pages/thinking-one-word.html?v=22df331d8d97",
+    "bytes": 20609
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
@@ -266781,7 +266550,8 @@ const String kEmbeddedBank = r'''
    "shelf_life": "years",
    "mature": false,
    "language": "en",
-   "source": "USGS phosphate rock; Cordell et al., Global Environmental Change, 2009",
+   "source": "USGS; Cordell et al., Global Environmental Change, 2009",
+   "reference": "USGS phosphate rock; Cordell et al., Global Environmental Change, 2009",
    "disabled": true
   },
   {
@@ -266816,12 +266586,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page titled 'The air holds you up'. A scale reads 70.000 kg in air beside a jar with a pump and an air-level control at 100%. A slider sets your weight, and holding the pump removes air from the jar. Asks: how much of your weight is the air holding up right now?",
-    "page": "pages/weird_facts-air-holds-you-up.html?v=5685e2502871",
-    "bytes": 14868,
-    "thumbs": {
-     "front": "thumbs/weird_facts-air-holds-you-up-front.webp?v=32ed18f85022",
-     "back": "thumbs/weird_facts-air-holds-you-up-back.webp?v=32ed18f85022"
-    }
+    "page": "pages/weird_facts-air-holds-you-up.html?v=389353881661",
+    "bytes": 14862
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=_k9egfWvb7Y",
@@ -272777,12 +272543,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Shows an ice-cube-sized block of aerogel weighing 1.6 g, with its skin laid flat at 5 cm², and a slider that splits it into beads. Asks how much surface is inside the block.",
-    "page": "pages/weird_facts-skin-of-aerogel.html?v=2cf3da393d67",
-    "bytes": 13340,
-    "thumbs": {
-     "front": "thumbs/weird_facts-skin-of-aerogel-front.webp?v=edc692d54e62",
-     "back": "thumbs/weird_facts-skin-of-aerogel-back.webp?v=edc692d54e62"
-    }
+    "page": "pages/weird_facts-skin-of-aerogel.html?v=a184f3c3dd70",
+    "bytes": 13306
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",

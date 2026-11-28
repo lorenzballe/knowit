@@ -21,6 +21,7 @@ import argparse
 import json
 import re
 import sys
+from html import unescape
 from pathlib import Path
 
 try:
@@ -368,6 +369,7 @@ def check_card(card: dict, *, strict: bool = False, schema: dict | None = None,
         problems.append("counterpoint runs past seventy words")
     if not card.get("source", "").strip():
         problems.append("no source")
+    problems.extend(check_shown_source(card, page))
 
     # The listicle.
     hay = f"{q} {a}".lower()
@@ -580,6 +582,76 @@ def check_source(card: dict) -> list[str]:
                 problems.append(f"{domain} is blocked as a source")
     if card["topic"] == "thinking" and card.get("source_kind") not in (None, "", "arithmetic", "paper", "book", "reference_work"):
         problems.append("a thinking card's source is arithmetic, or the paper, book or reference work that names the result")
+    return problems
+
+
+# --------------------------------------------------------------------------
+# The source as a card's back says it
+
+# The most a card's source may say at the foot of its back: two lines of the
+# foot's small type on the smallest phone's card (lib/widgets/reveal_body.dart,
+# _Foot; on a drawn card the kit's deeperFoot). The sources that ran longer gave
+# a video's whole title, a paper's, a journal's name in full or every study
+# read: a back now says who and when, and the card's reference keeps the rest,
+# with the link to the original.
+SHOWN_SOURCE_MAX = 60
+
+# A video cited as `Channel, “Title” (YouTube, 2012)`, which a card says as
+# `Channel, YouTube, 2012` (lib/models/pill.dart, shortSource); on a drawn card
+# the kit does the same to its foot, "Source · " before it and a full stop after
+# kept (docs/cards/kit/astute-card.js, shortSources).
+_VIDEO = re.compile(
+    r"^(?P<lead>.*?·\s*)?(?P<channel>[^,“”·]+?),\s*“(?P<title>.*)”\s*"
+    r"\(YouTube(?:,\s*(?P<year>\d{4}))?\)(?P<stop>\.?)\s*$"
+)
+
+# The words a drawn card's page sets at its foot.
+_FOOT_SOURCE = re.compile(r'<(span|p)\s+class="(?:[^"]*\s)?src(?:\s[^"]*)?"[^>]*>(.*?)</\1>', re.S)
+
+
+def shown_source(source: str) -> str:
+    """A card's source as its back says it: a video by its channel and year,
+    anything else as it is."""
+    m = _VIDEO.match(source)
+    if not m:
+        return source
+    year = f", {m['year']}" if m["year"] else ""
+    return f"{m['lead'] or ''}{m['channel'].strip()}, YouTube{year}{m['stop']}"
+
+
+def page_sources(page: str) -> list[str]:
+    """The words of a drawn card's feet as the kit shows them: a video by its
+    channel, without the "Source · " the page writes before them or the full
+    stop after (deeperFoot)."""
+    out = []
+    for m in _FOOT_SOURCE.finditer(page):
+        words = unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        words = re.sub(r"^Sources?\s*·\s*", "", shown_source(words))
+        words = re.sub(r"\.\s*$", "", words).strip()
+        if words:
+            out.append(words)
+    return out
+
+
+def check_shown_source(card: dict, page: str | None = None) -> list[str]:
+    """The source a card's back shows, short enough for two lines at its
+    foot: at most SHOWN_SOURCE_MAX characters, and a video named by its
+    channel and year, never by a title that runs to a sentence."""
+    source = card.get("source", "").strip()
+    shown = [("source", shown_source(source))]
+    if page is not None and "web" in card:
+        shown += [("the page's source", words) for words in page_sources(page)]
+    video = _VIDEO.match(source)
+    title = f"“{video['title'].strip()}”" if video else None
+    problems = []
+    for where, words in shown:
+        if len(words) > SHOWN_SOURCE_MAX:
+            problems.append(
+                f"{where} runs to {len(words)} characters on the back, past {SHOWN_SOURCE_MAX}: "
+                f"say who and when, as 'Kahneman, Science, 2011', and leave the rest to the reference ({words[:40]}…)"
+            )
+        if (re.search(r"[“”\"]", words) and re.search(r"\bYouTube\b", words)) or (title and title in words):
+            problems.append(f"{where} names a video by its title: a video is cited by its channel and year, as 'Veritasium, YouTube, 2018'")
     return problems
 
 
