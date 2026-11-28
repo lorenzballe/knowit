@@ -14,6 +14,7 @@ import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/pill_card.dart';
+import 'package:astuto/widgets/reveal_body.dart' show sourceKindName;
 import 'package:astuto/widgets/source_foot.dart';
 
 /// The back of every card in the bank, on the smallest phone we design for,
@@ -275,6 +276,79 @@ void main() {
     return out;
   }
 
+  /// The source at the foot, as the back sets it: on no more than two lines,
+  /// and clear of the save and share, the whole of the two targets they are
+  /// pressed by. The owner found one on build 5 squeezed beside them into a
+  /// column eight lines long. Its kind before it counts with it where the
+  /// back says one ("Study · ..."); a back so short of room that its foot
+  /// gives up the source's words (the two doors alone) has none to hold.
+  List<String> sourceFindings(WidgetTester tester, Pill pill, Locale locale) {
+    final out = <String>[];
+    final Finder foot = find.byKey(ValueKey('card-foot-${pill.id}'));
+    if (foot.evaluate().isEmpty) return out;
+    final AppLocalizations l = lookupAppLocalizations(locale);
+    final String source = pill.sourceShort;
+    final String? kind = sourceKindName(l, pill.sourceKind);
+    final String withKind = kind == null
+        ? source
+        : l.sourceLabelKind(kind, source);
+    // The two controls, each a 44-point target round its mark.
+    Rect? controls;
+    for (final IconData icon in const [
+      Icons.bookmark_border_rounded,
+      Icons.ios_share_rounded,
+    ]) {
+      final Finder mark = find.descendant(
+        of: find.byType(PillCard),
+        matching: find.byIcon(icon),
+      );
+      if (mark.evaluate().isEmpty) continue;
+      final Rect target = Rect.fromCenter(
+        center: tester.getRect(mark.first).center,
+        width: 44,
+        height: 44,
+      );
+      controls = controls?.expandToInclude(target) ?? target;
+    }
+    for (final element in find
+        .descendant(of: foot, matching: find.byType(RichText))
+        .evaluate()) {
+      final ro = element.renderObject;
+      if (ro is! RenderParagraph || !ro.attached || !ro.hasSize) continue;
+      // The year is kept on the line of the word before it, with a space
+      // that does not break: read as any space.
+      final String plain = ro.text
+          .toPlainText(includeSemanticsLabels: false)
+          .replaceAll(' ', ' ');
+      int at = plain.indexOf(withKind);
+      int length = withKind.length;
+      if (at < 0) {
+        at = plain.indexOf(source);
+        length = source.length;
+      }
+      if (at < 0) continue;
+      final List<Rect> boxes = [
+        for (final TextBox box in ro.getBoxesForSelection(
+          TextSelection(baseOffset: at, extentOffset: at + length),
+        ))
+          box.toRect().shift(ro.localToGlobal(Offset.zero)),
+      ];
+      final List<double> lines = [];
+      for (final Rect box in boxes) {
+        if (!lines.any((top) => (top - box.top).abs() < box.height / 2)) {
+          lines.add(box.top);
+        }
+      }
+      if (lines.length > 2) {
+        out.add('the source runs to ${lines.length} lines: "${_short(source)}"');
+      }
+      if (controls != null && boxes.any((b) => b.overlaps(controls!))) {
+        out.add('the source runs under the save and share: "${_short(source)}"');
+      }
+    }
+    return out;
+  }
+
   /// A tap on what may have been set below the fold of a back that
   /// scrolls: it is brought into view first, as a reader would scroll to it.
   Future<void> press(WidgetTester tester, Finder what) async {
@@ -322,6 +396,9 @@ void main() {
         findings.add('${pill.id} ($stage): cut "${_short(line)}"');
       }
       for (final line in collisions(tester)) {
+        findings.add('${pill.id} ($stage): $line');
+      }
+      for (final line in sourceFindings(tester, pill, locale)) {
         findings.add('${pill.id} ($stage): $line');
       }
     }

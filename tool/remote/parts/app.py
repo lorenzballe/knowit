@@ -18,6 +18,14 @@ the range it takes, and test/remote_knobs_test.dart holds that list to the
 declarations in the app's code. A knob a newer build stops reading stays
 there, marked `"retired": true`, for as long as older builds still read it.
 docs/REMOTE.md says what each one does.
+
+The server reads the same document for knobs of its own (functions/src/
+knobs.ts): the questions to Claude, cards heard and parts of books each plan
+may take in a day, what the AI and the voice may spend, the gifts one
+network address may open in a month, and App Check's switch. They are listed
+in server_knobs.json, which the functions' tests hold to the server's code;
+the phones skip them. A server switch is on or off and nothing else: the
+server has no phone to aim an audience at.
 """
 from __future__ import annotations
 
@@ -29,6 +37,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 KNOBS = HERE / "app_knobs.json"
+SERVER_KNOBS = HERE / "server_knobs.json"
 LANGUAGES = sorted(p.stem[len("app_"):] for p in (ROOT / "lib" / "l10n").glob("app_*.arb"))
 
 PARTS = ("gate", "flags", "tunables", "experiments")
@@ -58,6 +67,22 @@ _TIME = re.compile(r"^(\d{2}):(\d{2})$")
 def knobs() -> dict:
     """What the app reads: the switches, numbers and experiments, by name."""
     return json.loads(KNOBS.read_text(encoding="utf-8"))
+
+
+def server_knobs() -> dict:
+    """What the server reads: its switches and numbers, by name."""
+    return json.loads(SERVER_KNOBS.read_text(encoding="utf-8"))
+
+
+def all_knobs() -> dict:
+    """The app's knobs and the server's together, as a document may set
+    them: each server knob marked `"server": true`."""
+    app, server = knobs(), server_knobs()
+    out = {kind: dict(app.get(kind, {})) for kind in ("flags", "tunables", "experiments")}
+    for kind in ("flags", "tunables"):
+        for name, spec in server.get(kind, {}).items():
+            out[kind][name] = {**spec, "server": True}
+    return out
 
 
 def _whole(value) -> bool:
@@ -253,6 +278,11 @@ def check_flags(flags, known: dict) -> list[str]:
             continue
         if isinstance(flag, bool):
             continue
+        if known[name].get("server"):
+            # The server has no phone to aim at: its switches are on or off.
+            if not isinstance(flag, dict) or set(flag) != {"on"} or not isinstance(flag["on"], bool):
+                problems.append(f"{where}: is the server's switch, true or false, with no audience")
+            continue
         if not isinstance(flag, dict):
             problems.append(f"{where}: is true, false, or {{\"on\": …, \"audience\": {{…}}}}")
             continue
@@ -360,7 +390,7 @@ def check(doc) -> list[str]:
         return []
     if not isinstance(doc, dict):
         return ["is an object: the gate, the flags, the tunables and the experiments"]
-    spec = knobs()
+    spec = all_knobs()
     problems = [f"{k!r} is not part of app ({_listed(PARTS)})" for k in doc if k not in PARTS]
     problems += check_gate(doc.get("gate"))
     problems += check_flags(doc.get("flags"), spec["flags"])

@@ -212,6 +212,52 @@ class TheGate(unittest.TestCase):
         self.assertTrue(any("thinking card's source" in p for p in self.check(thinking_card(source_kind="company"), strict=True)))
         self.assertEqual(self.check(thinking_card(source_kind="arithmetic"), strict=True), [])
 
+    def test_the_back_says_who_and_when_in_two_lines(self):
+        # A video by its channel and year: the title is the reference's to keep.
+        video = "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)"
+        self.assertEqual(check.shown_source(video), "Veritasium, YouTube, 2024")
+        self.assertEqual(check.shown_source("Source · " + video + "."), "Source · Veritasium, YouTube, 2024.")
+        self.assertEqual(self.check(read_card(source=video, reference="https://www.youtube.com/watch?v=qf7ws2DF-zk")), [])
+        # Past sixty characters it would wrap past two lines at the foot.
+        long = "Hu, Pavlou and Zhang, Overcoming the J-shaped distribution of product reviews, Communications of the ACM, 2009"
+        self.assertTrue(any("past 60" in p for p in self.check(read_card(source=long))))
+        self.assertEqual(self.check(read_card(source="Hu, Pavlou & Zhang, Communications of the ACM, 2009")), [])
+        # A title the short form does not know is still a title.
+        missed = "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)”, YouTube, 2018"
+        self.assertTrue(any("by its title" in p for p in self.check(read_card(source=missed))))
+
+    def test_a_page_s_foot_is_held_to_the_same(self):
+        card = read_card(kind="page", difficulty="medium", principle="estimation",
+                         source="Veritasium, “Drinking in ZERO-G!” (YouTube, 2018)",
+                         web={"kit": 1, "touch": "drags", "label": "A bone."})
+
+        def foot(words):
+            return f'<div class="foot"><span class="src">Source · {words}.</span></div>'
+
+        def page_problems(words):
+            return check.check_shown_source(card, foot(words))
+
+        self.assertEqual(check.page_sources(foot("Judge &amp; Cable 2004; Case &amp; Paxson 2008")),
+                         [(True, "Judge & Cable 2004; Case & Paxson 2008")])
+        self.assertEqual(page_problems("Veritasium, YouTube, 2018"), [])
+        # The page wrote the card's video by its title, in a form the kit could not shorten.
+        self.assertTrue(any("by its title" in p for p in page_problems("Veritasium, “Drinking in ZERO-G!”, YouTube, 2018")))
+        self.assertTrue(any("by its title" in p for p in page_problems("Veritasium, “Drinking in ZERO-G!” (2018)")))
+        self.assertEqual(check.page_sources(foot("Veritasium, “Drinking in ZERO-G!” (YouTube, 2018)")),
+                         [(True, "Veritasium, YouTube, 2018")])
+        many = "Piff et al., PNAS 2012; Coughenour et al., J. Transp. Health 2020; Jung et al., J. Exp. Psychol. Gen. 2023"
+        self.assertTrue(any("page's source runs to" in p for p in page_problems(many)))
+        # Read whole, whatever is nested in it: a journal a page hides on a short card is still words on a long one.
+        nested = ('Crusco &amp; Wetzel<span class="j">, Pers. Soc. Psychol. Bull.</span> 1984 · '
+                  'Lynn, Le &amp; Sherwyn<span class="j">, Cornell HRA Q.</span> 1998')
+        self.assertEqual(check.page_sources(foot(nested)),
+                         [(True, "Crusco & Wetzel, Pers. Soc. Psychol. Bull. 1984 · Lynn, Le & Sherwyn, Cornell HRA Q. 1998")])
+        self.assertTrue(any("page's source runs to" in p for p in page_problems(nested)))
+        # Outside a foot the kit neither opens Go deeper from it nor shortens its video.
+        loose = '<p class="note"><span class="src">Source · Veritasium, “Knots” (YouTube, 2023)</span></p>'
+        self.assertEqual(check.page_sources(loose), [(False, "Source · Veritasium, “Knots” (YouTube, 2023)")])
+        self.assertTrue(any("not in its foot" in p for p in check.check_shown_source(card, loose)))
+
     def test_two_cards_on_a_strand_do_not_cite_one_site(self):
         a = read_card(id="space-a", reference="https://www.nasa.gov/one")
         b = read_card(id="space-b", question="How many probes have left the solar system so far?", move="Count the probes, not the press releases about them.", reference="https://science.nasa.gov/two")

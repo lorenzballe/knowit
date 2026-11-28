@@ -16,7 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/screens/intro_screen.dart';
-import 'package:astuto/screens/mix_screen.dart';
+import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/archive_screen.dart';
 
@@ -46,8 +46,6 @@ Future<void> _loadFonts() async {
   }
 }
 
-void _nothing(Map<String, double> _) {}
-
 void _noop() {}
 Future<bool> _no(BuildContext _) async => false;
 
@@ -57,7 +55,7 @@ void main() {
 
   setUpAll(_loadFonts);
 
-  testWidgets('the five scenes, on a phone', (tester) async {
+  testWidgets('the welcome\'s scenes, on a phone', (tester) async {
     await tester.binding.setSurfaceSize(phone);
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -80,7 +78,7 @@ void main() {
       () => Future<void>.delayed(const Duration(milliseconds: 400)),
     );
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < kIntroScenes; i++) {
       // Never pumpAndSettle: the ambient loops never end. Two seconds of
       // frames lets every entrance land, so the picture is the scene at
       // rest rather than a chip still popping in.
@@ -91,14 +89,14 @@ void main() {
         find.byType(IntroScreen),
         matchesGoldenFile('shots/intro-$i.png'),
       );
-      if (i < 4) {
+      if (i < kIntroScenes - 1) {
         await tester.tapAt(const Offset(200, 300));
         await tester.pump(const Duration(milliseconds: 400));
       }
     }
   });
 
-  testWidgets('the five scenes, on a 390 by 844 handset', (tester) async {
+  testWidgets('the welcome\'s scenes, on a 390 by 844 handset', (tester) async {
     const Size small = Size(390, 844);
     await tester.binding.setSurfaceSize(small);
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -124,7 +122,7 @@ void main() {
     for (int f = 0; f < 10; f++) {
       await tester.pump(const Duration(milliseconds: 120));
     }
-    for (int scene = 0; scene < 5; scene++) {
+    for (int scene = 0; scene < kIntroScenes; scene++) {
       if (scene > 0) {
         await tester.fling(
           find.byType(IntroScreen),
@@ -142,113 +140,41 @@ void main() {
     }
   });
 
-  testWidgets('the mix, on a phone', (tester) async {
-    await tester.binding.setSurfaceSize(phone);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: buildAstutoTheme(Brightness.dark),
-        debugShowCheckedModeBanner: false,
-        home: MediaQuery(
-          data: const MediaQueryData(size: phone, padding: insets),
-          child: MixScreen(onDone: (_) {}),
+  testWidgets('the three loved, on a phone and on a short one', (tester) async {
+    // The first run's one question since Your mix left it: twenty subjects,
+    // three of them lit. On an SE the rows get shorter, and the page never
+    // starts scrolling.
+    for (final (String name, Size size, EdgeInsets pad) in [
+      ('loves', phone, insets),
+      ('loves-short', const Size(375, 667), const EdgeInsets.only(top: 20)),
+    ]) {
+      await tester.binding.setSurfaceSize(size);
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(name),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAstutoTheme(Brightness.dark),
+          debugShowCheckedModeBanner: false,
+          home: MediaQuery(
+            data: MediaQueryData(size: size, padding: pad),
+            child: LovesScreen(onDone: (_) {}, onSkip: _noop),
+          ),
         ),
-      ),
-    );
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    for (int f = 0; f < 10; f++) {
-      await tester.pump(const Duration(milliseconds: 120));
+      );
+      for (int f = 0; f < 10; f++) {
+        await tester.pump(const Duration(milliseconds: 120));
+      }
+      for (final String key in const ['space', 'history', 'music']) {
+        await tester.tap(find.byKey(ValueKey('love-$key')));
+        await tester.pump(const Duration(milliseconds: 240));
+      }
+      await expectLater(
+        find.byType(LovesScreen),
+        matchesGoldenFile('shots/$name.png'),
+      );
     }
-    await expectLater(
-      find.byType(MixScreen),
-      matchesGoldenFile('shots/mix.png'),
-    );
-  });
-
-  testWidgets('the mix on a short phone', (tester) async {
-    // An SE. Nine rows have to share a much smaller middle, and the rule is
-    // that they get shorter — never that the page starts scrolling.
-    const Size small = Size(375, 667);
-    await tester.binding.setSurfaceSize(small);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: buildAstutoTheme(Brightness.dark),
-        debugShowCheckedModeBanner: false,
-        home: const MediaQuery(
-          data: MediaQueryData(size: small, padding: EdgeInsets.only(top: 20)),
-          child: MixScreen(onDone: _nothing),
-        ),
-      ),
-    );
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    for (int f = 0; f < 10; f++) {
-      await tester.pump(const Duration(milliseconds: 120));
-    }
-    await expectLater(
-      find.byType(MixScreen),
-      matchesGoldenFile('shots/mix-short.png'),
-    );
-  });
-
-  testWidgets('the mix, turned down', (tester) async {
-    // The state the empty half has to be judged in: some subjects at about
-    // half, one at nothing. A glow bleeding through a see-through tile only
-    // shows here, never on the all-full screen.
-    await tester.binding.setSurfaceSize(phone);
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: buildAstutoTheme(Brightness.dark),
-        debugShowCheckedModeBanner: false,
-        home: MediaQuery(
-          data: const MediaQueryData(size: phone, padding: insets),
-          child: MixScreen(onDone: _nothing),
-        ),
-      ),
-    );
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
-    for (int f = 0; f < 10; f++) {
-      await tester.pump(const Duration(milliseconds: 120));
-    }
-
-    Future<void> setTo(String name, double fraction) async {
-      final Rect tile = tester.getRect(find.text(name));
-      // The label starts 14 + tick + 7 in from the tile's left edge; walk
-      // back to the tile and take the fraction across its width.
-      final double left = tile.left - 33;
-      const double width = 178;
-      await tester.tapAt(Offset(left + width * fraction, tile.center.dy));
-      await tester.pump(const Duration(milliseconds: 200));
-    }
-
-    await setTo('Music', 0.5);
-    await setTo('Cinema', 0.28);
-    await setTo('Medicine', 0.72);
-    await setTo('Sport', 0.0);
-    for (int f = 0; f < 6; f++) {
-      await tester.pump(const Duration(milliseconds: 120));
-    }
-
-    await expectLater(
-      find.byType(MixScreen),
-      matchesGoldenFile('shots/mix-down.png'),
-    );
+    await tester.binding.setSurfaceSize(null);
   });
 
   testWidgets('the paywall, on a phone', (tester) async {

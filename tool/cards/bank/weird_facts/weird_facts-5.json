@@ -24,6 +24,7 @@
   "shelf_life": "years",
   "mature": false,
   "language": "en",
-  "source": "USGS phosphate rock; Cordell et al., Global Environmental Change, 2009",
+  "source": "USGS; Cordell et al., Global Environmental Change, 2009",
+  "reference": "USGS phosphate rock; Cordell et al., Global Environmental Change, 2009",
   "disabled": true
 }

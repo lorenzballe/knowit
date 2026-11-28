@@ -33,7 +33,7 @@
   "mature": false,
   "language": "en",
   "figure": "none",
-  "source": "McGuire, Tugemann and Civario, There is no 16-clue Sudoku, 2012",
+  "source": "McGuire et al., There is no 16-clue Sudoku, 2012",
   "source_kind": "paper",
   "reference": "https://arxiv.org/abs/1201.0749",
   "written": "2026-10-17"

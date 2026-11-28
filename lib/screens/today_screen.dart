@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import 'package:flutter/services.dart';
 
 import '../measure/card_read.dart';
+import '../measure/screens.dart' show ScreenPresence;
 import '../measure/session.dart';
 import '../models/pill.dart';
 import '../state/app_state.dart';
@@ -30,6 +31,7 @@ import '../widgets/streak_moment.dart' show showStreakMomentIfDue;
 import '../widgets/today_line.dart';
 import '../widgets/day_moment.dart' show showDayMomentIfDue;
 import '../widgets/first_day.dart';
+import '../widgets/points_moment.dart';
 import '../widgets/web/card_thumb.dart';
 import '../widgets/ui.dart';
 import '../widgets/why_sheet.dart';
@@ -130,6 +132,16 @@ class _TodayScreenState extends State<TodayScreen> {
   /// evening has, and the shelf's own moments wait for it.
   bool _celebrating = false;
 
+  /// Whether the day's points are still to be told as the shelf lands
+  /// (lib/widgets/points_moment.dart): set when a day after the first is
+  /// finished here, in this session, and spent the first time the shelf is
+  /// up. Opening the app onto a finished day never tells them.
+  bool _pointsDue = false;
+
+  /// What the shelf is telling, while the points moment is up over it;
+  /// null otherwise.
+  PointsTold? _points;
+
   @override
   void initState() {
     super.initState();
@@ -192,6 +204,7 @@ class _TodayScreenState extends State<TodayScreen> {
       _momentDue = false;
       _landOnDay = false;
       _giftEndLooked = false;
+      _pointsDue = false;
       return;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -219,6 +232,9 @@ class _TodayScreenState extends State<TodayScreen> {
     _levelDue = true;
     _momentDue = true;
     _landOnDay = true;
+    // A day after the first: its points told small as the shelf lands. The
+    // first has its celebration, which tells them itself.
+    _pointsDue = !_celebrating && pointsMomentDue(widget.app);
   }
 
   /// The celebration of the reader's first finished day, over the card the
@@ -255,6 +271,10 @@ class _TodayScreenState extends State<TodayScreen> {
   /// folded into the celebration but waits for the next calm moment, the
   /// next day finished or Your journey opened; the day's own moment waits
   /// for another evening.
+  ///
+  /// On the days after the first the day's points are told first, small,
+  /// over the shelf as it lands ([_tellPoints]): none of these waits for
+  /// them or gives way to them, and whichever rises covers them.
   void _riseLevel() {
     _levelDue = false;
     final bool moment = _momentDue;
@@ -278,6 +298,24 @@ class _TodayScreenState extends State<TodayScreen> {
       if (await showStreakMomentIfDue(context, widget.app)) return;
       if (!moment || !mounted) return;
       await showDayMomentIfDue(context, widget.app);
+    });
+  }
+
+  /// The day's points, told as the shelf lands (lib/widgets/
+  /// points_moment.dart): after the frame that brings the shelf up, and
+  /// only while Today is the screen in front — never from under the screen
+  /// that sold Astute+ from the card after the fifth, nor from a tab the
+  /// reader has left. Not a screen of its own, and nothing waits for it:
+  /// whatever rises over the shelf this evening, at its own time, covers
+  /// it, and it lets go.
+  void _tellPoints() {
+    _pointsDue = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !widget.app.todayCompleted || _magic) return;
+      if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+      if (!(ScreenPresence.maybeOf(context)?.showing ?? true)) return;
+      if (!pointsMomentDue(widget.app)) return;
+      setState(() => _points = PointsTold.of(widget.app, context.p));
     });
   }
 
@@ -369,6 +407,7 @@ class _TodayScreenState extends State<TodayScreen> {
     // Not while the first day's celebration is up: what rises over the
     // shelf rises once it has gone.
     if (!onTable && _levelDue && !_celebrating) _riseLevel();
+    if (!onTable && _pointsDue && !_celebrating) _tellPoints();
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 420),
       switchInCurve: Curves.easeOutCubic,
@@ -614,6 +653,17 @@ class _TodayScreenState extends State<TodayScreen> {
             ),
           ],
         ),
+        // The day's points as the shelf lands, over it and in the way of
+        // nothing; gone in about two seconds (lib/widgets/points_moment.dart).
+        if (_points case final PointsTold told)
+          Positioned.fill(
+            child: PointsMoment(
+              told: told,
+              onDone: () {
+                if (mounted) setState(() => _points = null);
+              },
+            ),
+          ),
       ],
     );
   }

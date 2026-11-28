@@ -600,6 +600,7 @@ class _CoachState extends State<_Coach> {
                     AskWhyNot.declined => l.deeperDeclined,
                     AskWhyNot.plus => l.deeperPlusOnly,
                     AskWhyNot.unavailable => l.deeperUnavailable,
+                    AskWhyNot.paused => l.deeperPaused,
                     AskWhyNot.later => l.deeperTryAgain,
                   }, style: line),
                   if (debugToolsOn && (none.detail ?? '').isNotEmpty)

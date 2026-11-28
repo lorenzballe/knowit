@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202611280002,
- "built": "2026-11-28T00:02:24Z",
+ "version": 202611282129,
+ "built": "2026-11-28T21:29:44Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -3911,7 +3911,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Productivity Commission, Aboriginal Visual Arts and Crafts, 2022",
+   "source": "Productivity Commission, Visual Arts and Crafts, 2022",
    "source_kind": "institution",
    "reference": "Productivity Commission, Aboriginal and Torres Strait Islander Visual Arts and Crafts, Inquiry Report, Australian Government, 2022",
    "written": "2026-10-03"
@@ -9434,7 +9434,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Friedländer, Berichte der Deutschen Chemischen Gesellschaft, 1909",
+   "source": "Friedländer, Ber. Dtsch. Chem. Ges., 1909",
    "source_kind": "paper",
    "reference": "Paul Friedländer, Über den Farbstoff des antiken Purpurs aus Murex brandaris, Berichte der Deutschen Chemischen Gesellschaft, 1909, doi:10.1002/cber.190904201122",
    "written": "2026-10-03"
@@ -23296,7 +23296,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Clemens, Radelet, Bhavnani and Bazzi, Economic Journal, 2012",
+   "source": "Clemens et al., Economic Journal, 2012",
    "source_kind": "paper",
    "reference": "Clemens, Radelet, Bhavnani & Bazzi, Counting Chickens When They Hatch: Timing and the Effects of Aid on Growth, Economic Journal, 2012, doi:10.1111/j.1468-0297.2011.02482.x",
    "written": "2026-10-03"
@@ -25590,7 +25590,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Anderson and Simester, Quantitative Marketing and Economics, 2003",
+   "source": "Anderson & Simester, Quant. Mark. Econ., 2003",
    "source_kind": "paper",
    "reference": "Anderson & Simester, Effects of $9 Price Endings on Retail Sales: Evidence from Field Experiments, Quantitative Marketing and Economics, 2003, doi:10.1023/a:1023581927405",
    "written": "2026-09-26"
@@ -29389,7 +29389,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Obar and Oeldorf-Hirsch, Information, Communication & Society, 2020",
+   "source": "Obar & Oeldorf-Hirsch, Inf. Commun. Soc., 2020",
    "source_kind": "paper",
    "reference": "doi:10.1080/1369118X.2018.1486870",
    "written": "2026-10-03"
@@ -46194,7 +46194,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hollands et al., Cochrane Database of Systematic Reviews, 2015",
+   "source": "Hollands et al., Cochrane Review, 2015",
    "source_kind": "paper",
    "reference": "Hollands, Shemilt, Marteau et al., Portion, package or tableware size for changing selection and consumption of food, alcohol and tobacco, Cochrane Database of Systematic Reviews, 2015, doi:10.1002/14651858.cd011045",
    "written": "2026-10-03"
@@ -48145,7 +48145,7 @@
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Minervini et al., Applied and Environmental Microbiology, 2012",
+   "source": "Minervini et al., Appl. Environ. Microbiol., 2012",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273004/",
    "written": "2026-09-26"
@@ -50129,7 +50129,7 @@
      }
     ]
    },
-   "source": "Levin & Kromer, Radiocarbon, 2004; Spalding et al., Cell, 2005",
+   "source": "Levin & Kromer, 2004; Spalding et al., Cell, 2005",
    "source_kind": "paper",
    "reference": "Levin & Kromer, The tropospheric 14CO2 level in mid-latitudes of the Northern Hemisphere (1959-2003), Radiocarbon, 2004",
    "written": "2026-10-06"
@@ -50161,7 +50161,8 @@
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "Nightingale, Notes on Matters Affecting the Health of the British Army, 1858",
+   "source": "Nightingale, Notes on the British Army, 1858",
+   "reference": "Nightingale, Notes on Matters Affecting the Health of the British Army, 1858",
    "disabled": true
   },
   {
@@ -54510,7 +54511,7 @@
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Chadwick, Sanitary Condition of the Labouring Population, 1842",
+   "source": "Chadwick, Sanitary Report, 1842",
    "source_kind": "primary_document",
    "reference": "Chadwick, Report on the Sanitary Condition of the Labouring Population of Great Britain, 1842; ed. Flinn, Edinburgh University Press, 1965",
    "written": "2026-09-27"
@@ -74543,7 +74544,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Gooskens, Journal of Multilingual and Multicultural Development, 2007",
+   "source": "Gooskens, J. Multiling. Multicult. Dev., 2007",
    "source_kind": "paper",
    "reference": "Gooskens, The contribution of linguistic factors to the intelligibility of closely related languages, Journal of Multilingual and Multicultural Development 28(6), 2007, doi:10.2167/jmmd511.0",
    "written": "2026-09-27"
@@ -74730,7 +74731,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Nevalainen & Raumolin-Brunberg, Historical Sociolinguistics, 2003",
+   "source": "Nevalainen & Raumolin-Brunberg, 2003",
    "source_kind": "book",
    "reference": "Nevalainen & Raumolin-Brunberg, Historical Sociolinguistics: Language Change in Tudor and Stuart England, Longman, 2003, https://openlibrary.org/works/OL4238893W",
    "written": "2026-09-26"
@@ -75871,7 +75872,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Real Academia Española, report on inclusive language",
+   "source": "Real Academia Española, 2020",
    "source_kind": "institution",
    "reference": "Real Academia Española, Informe de la Real Academia Española sobre el lenguaje inclusivo y cuestiones conexas, Madrid, 2020",
    "written": "2026-09-27"
@@ -76929,7 +76930,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Crystal, Cambridge Encyclopedia of the English Language, 1995",
+   "source": "Crystal, Cambridge Encyc. of the English Language, 1995",
    "source_kind": "reference_work",
    "reference": "Crystal, The Cambridge Encyclopedia of the English Language, Cambridge University Press, 1995",
    "written": "2026-09-26"
@@ -78653,7 +78654,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bongaerts et al., Studies in Second Language Acquisition, 1997",
+   "source": "Bongaerts et al., Stud. Second Lang. Acquis., 1997",
    "source_kind": "paper",
    "reference": "Bongaerts, van Summeren, Planken & Schils, Age and ultimate attainment in the pronunciation of a foreign language, Studies in Second Language Acquisition 19(4), 1997, doi:10.1017/s0272263197004026",
    "written": "2026-10-03"
@@ -78804,7 +78805,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Loftus & Palmer, Journal of Verbal Learning and Verbal Behavior, 1974",
+   "source": "Loftus & Palmer, J. Verbal Learn. Verbal Behav., 1974",
    "source_kind": "paper",
    "reference": "Loftus & Palmer, Reconstruction of automobile destruction: an example of the interaction between language and memory, Journal of Verbal Learning and Verbal Behavior 13(5), 1974, doi:10.1016/s0022-5371(74)80011-3",
    "written": "2026-10-03"
@@ -80551,7 +80552,7 @@
     "same": "You kept your view. The country didn't: majorities agreed with both opposite statements.",
     "switched": "You gave the same answer to opposite statements. Many did: the wording won, not the view."
    },
-   "source": "Schuman & Presser, Questions and Answers in Attitude Surveys, 1981",
+   "source": "Schuman & Presser, Academic Press, 1981",
    "source_kind": "book",
    "reference": "Schuman & Presser, Questions and Answers in Attitude Surveys, Academic Press, 1981, https://openlibrary.org/works/OL2979813W",
    "written": "2026-10-06"
@@ -81226,7 +81227,7 @@
     "ask": "Every word is true. Which phrase will cost the buyer most?",
     "watch": "When every word is true, ask what picture the words were chosen to leave."
    },
-   "source": "Rogers et al., Journal of Personality and Social Psychology, 2017",
+   "source": "Rogers et al., J. Pers. Soc. Psychol., 2017",
    "source_kind": "paper",
    "reference": "Rogers, Zeckhauser, Gino, Norton & Schweitzer, Artful paltering: the risks and rewards of using truthful statements to mislead others, Journal of Personality and Social Psychology 112(3), 2017, doi:10.1037/pspi0000081",
    "written": "2026-10-06"
@@ -81969,7 +81970,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Roghanizad and Bohns, J. Experimental Social Psychology, 2017",
+   "source": "Roghanizad & Bohns, J. Exp. Soc. Psychol., 2017",
    "source_kind": "paper",
    "reference": "Roghanizad and Bohns, Ask in person: You're less persuasive than you think over email, Journal of Experimental Social Psychology, 2017, doi:10.1016/j.jesp.2016.10.002",
    "written": "2026-10-03"
@@ -83281,7 +83282,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "O'Keefe, Dweck and Walton, Psychological Science, 2018",
+   "source": "O'Keefe et al., Psychological Science, 2018",
    "source_kind": "paper",
    "reference": "O'Keefe, Dweck and Walton, Implicit Theories of Interest: Finding Your Passion or Developing It?, Psychological Science, 2018, doi:10.1177/0956797618780643",
    "written": "2026-10-03"
@@ -84217,7 +84218,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Leroy, Organizational Behavior and Human Decision Processes, 2009",
+   "source": "Leroy, Organ. Behav. Hum. Decis. Process., 2009",
    "source_kind": "paper",
    "reference": "Leroy, Why is it so hard to do my work? The challenge of attention residue when switching between work tasks, Organizational Behavior and Human Decision Processes, 2009, doi:10.1016/j.obhdp.2009.04.002",
    "written": "2026-09-29"
@@ -86364,7 +86365,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Macnamara, Hambrick and colleagues, Psychological Science, 2014",
+   "source": "Macnamara et al., Psychological Science, 2014",
    "source_kind": "paper",
    "reference": "Macnamara, Hambrick and Oswald, Deliberate Practice and Performance in Music, Games, Sports, Education, and Professions: A Meta-Analysis, Psychological Science, 2014, doi:10.1177/0956797614535810",
    "written": "2026-09-29"
@@ -88109,7 +88110,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Jamieson and colleagues, J. Experimental Social Psychology, 2010",
+   "source": "Jamieson et al., J. Exp. Soc. Psychol., 2010",
    "source_kind": "paper",
    "reference": "Jamieson, Mendes, Blackstock and Schmader, Turning the knots in your stomach into bows: Reappraising arousal improves performance on the GRE, Journal of Experimental Social Psychology, 2010, doi:10.1016/j.jesp.2009.08.015",
    "written": "2026-10-03"
@@ -90086,7 +90087,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Fiorella and Mayer, Contemporary Educational Psychology, 2013",
+   "source": "Fiorella & Mayer, Contemp. Educ. Psychol., 2013",
    "source_kind": "paper",
    "reference": "Fiorella and Mayer, The relative benefits of learning by teaching and teaching expectancy, Contemporary Educational Psychology, 2013, doi:10.1016/j.cedpsych.2013.06.001",
    "written": "2026-10-03"
@@ -91036,7 +91037,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Luhn, Computer for verifying numbers, US Patent 2,950,048, 1960",
+   "source": "Luhn, US Patent 2,950,048, 1960",
    "source_kind": "primary_document",
    "reference": "https://patents.google.com/patent/US2950048A/en",
    "written": "2026-10-17"
@@ -91151,7 +91152,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "All England Lawn Tennis Club, The Championships singles draws",
+   "source": "All England Lawn Tennis Club, Wimbledon draws",
    "source_kind": "institution",
    "reference": "All England Lawn Tennis Club, The Championships, Wimbledon, singles draws of 128 players, 2025",
    "written": "2026-10-17"
@@ -91184,7 +91185,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Frana, An interview with Edsger W. Dijkstra, Communications of the ACM",
+   "source": "Frana, interview with Dijkstra, Commun. ACM",
    "source_kind": "primary_document",
    "reference": "https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra/",
    "written": "2026-10-17"
@@ -91274,7 +91275,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Blåsjö, The isoperimetric problem, American Mathematical Monthly, 2005",
+   "source": "Blåsjö, American Mathematical Monthly, 2005",
    "source_kind": "paper",
    "reference": "Viktor Blåsjö, The Isoperimetric Problem, American Mathematical Monthly 112(6):526–566, 2005",
    "written": "2026-10-17"
@@ -91335,7 +91336,7 @@
      }
     ]
    },
-   "source": "Fermat's Library, the 18-inch pizza against two 12-inch pizzas, 2019",
+   "source": "Fermat's Library, the 18-inch pizza, 2019",
    "source_kind": "arithmetic",
    "reference": "Fermat's Library, one 18-inch pizza against two 12-inch pizzas, January 2019",
    "written": "2026-10-17"
@@ -91451,7 +91452,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Rorres, Archimedes: the tomb, on Cicero's Tusculan Disputations",
+   "source": "Rorres, Archimedes' tomb, on Cicero",
    "source_kind": "reference_work",
    "reference": "https://math.nyu.edu/Archimedes/Tomb/Cicero.html",
    "written": "2026-10-17"
@@ -91695,7 +91696,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hu, Pavlou and Zhang, Overcoming the J-shaped distribution of product reviews, Communications of the ACM, 2009",
+   "source": "Hu, Pavlou & Zhang, Communications of the ACM, 2009",
    "source_kind": "paper",
    "reference": "Nan Hu, Paul A. Pavlou and Jie Zhang, Overcoming the J-Shaped Distribution of Product Reviews, Communications of the ACM 52(10):144–147, 2009, doi:10.1145/1562764.1562800",
    "written": "2026-10-17"
@@ -91801,7 +91802,7 @@
      }
     ]
    },
-   "source": "Population Reference Bureau, How many people have ever lived on Earth?, 2022",
+   "source": "Population Reference Bureau, 2022",
    "source_kind": "institution",
    "reference": "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/",
    "written": "2026-10-17"
@@ -92417,7 +92418,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Matejka and Fitzmaurice, Same Stats, Different Graphs, CHI 2017",
+   "source": "Matejka & Fitzmaurice, CHI, 2017",
    "source_kind": "paper",
    "reference": "https://www.autodesk.com/research/publications/same-stats-different-graphs",
    "written": "2026-10-17"
@@ -92497,7 +92498,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Route Fifty (AP), officials apologize and retool coronavirus chart, 2020",
+   "source": "Route Fifty (AP), 2020",
    "source_kind": "news_archive",
    "reference": "https://route-fifty.com/management/2020/05/officials-apologize-retool-coronavirus-graph-after-backlash/165478",
    "written": "2026-10-17"
@@ -93198,7 +93199,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Mehl et al., Are women really more talkative than men?, Science, 2007",
+   "source": "Mehl et al., Science, 2007",
    "source_kind": "paper",
    "reference": "Mehl, Vazire, Ramírez-Esparza, Slatcher and Pennebaker, Are women really more talkative than men?, Science 317:82, 2007, doi:10.1126/science.1139940",
    "written": "2026-10-17"
@@ -93325,7 +93326,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Kreinovich et al., on Thaler's 1997 Financial Times contest, University of Texas at El Paso technical report",
+   "source": "Kreinovich et al., UTEP technical report",
    "source_kind": "paper",
    "reference": "https://scholarworks.utep.edu/cs_techrep/1197",
    "written": "2026-10-17"
@@ -93379,7 +93380,7 @@
     ],
     "why": "Logic says steal, since it never pays less; yet about half split, even for thousands."
    },
-   "source": "van den Assem, van Dolder and Thaler, Split or steal? Cooperative behavior when the stakes are large, Management Science, 2012",
+   "source": "van den Assem et al., Management Science, 2012",
    "source_kind": "paper",
    "reference": "https://repub.eur.nl/pub/31292",
    "written": "2026-10-17"
@@ -93419,7 +93420,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Wang, Xu and Zhou, Social cycling and conditional responses in the Rock-Paper-Scissors game, Scientific Reports, 2014",
+   "source": "Wang, Xu & Zhou, Scientific Reports, 2014",
    "source_kind": "paper",
    "reference": "doi:10.1038/srep05830",
    "written": "2026-10-17"
@@ -93452,7 +93453,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Axelrod and Hamilton, The evolution of cooperation, Science, 1981",
+   "source": "Axelrod & Hamilton, Science, 1981",
    "source_kind": "paper",
    "reference": "Robert Axelrod and William D. Hamilton, The Evolution of Cooperation, Science 211(4489):1390–1396, 1981",
    "written": "2026-10-17"
@@ -93492,7 +93493,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "New York Times news service, The solution to traffic jams: close down a street, 1990",
+   "source": "New York Times news service, 1990",
    "source_kind": "news_archive",
    "reference": "https://www.tampabay.com/archive/1990/12/25/the-solution-to-traffic-jams-close-down-a-street",
    "quote": "Many predicted it would be doomsday",
@@ -93533,7 +93534,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Shubik, The dollar auction game, Journal of Conflict Resolution, 1971",
+   "source": "Shubik, Journal of Conflict Resolution, 1971",
    "source_kind": "paper",
    "reference": "doi:10.1177/002200277101500111",
    "written": "2026-10-17"
@@ -93646,7 +93647,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Romano et al., the effect of logarithmic scale on COVID-19 charts, Health Economics, 2020",
+   "source": "Romano et al., Health Economics, 2020",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7461444/",
    "quote": "when we show the number of COVID-19 related deaths on a logarithmic scale, people have a less accurate understanding of how the pandemic has developed, make less accurate predictions on its evolution, and have different policy preferences",
@@ -93770,7 +93771,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Office for National Statistics, mid-2023 population estimates, London",
+   "source": "Office for National Statistics, mid-2023 estimates",
    "source_kind": "statistics",
    "reference": "Office for National Statistics, Population estimates for England and Wales: mid-2023, London region",
    "written": "2026-10-17"
@@ -93810,7 +93811,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "McGuire, Tugemann and Civario, There is no 16-clue Sudoku, 2012",
+   "source": "McGuire et al., There is no 16-clue Sudoku, 2012",
    "source_kind": "paper",
    "reference": "https://arxiv.org/abs/1201.0749",
    "written": "2026-10-17"
@@ -93850,7 +93851,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Gál and Miltersen, The cell probe complexity of succinct data structures, 2003",
+   "source": "Gál & Miltersen, ICALP, 2003",
    "source_kind": "paper",
    "reference": "Anna Gál and Peter Bro Miltersen, The Cell Probe Complexity of Succinct Data Structures, ICALP, 2003, doi:10.7146/brics.v10i44.21816",
    "written": "2026-10-17"
@@ -93923,7 +93924,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Lander and Parkin, Counterexample to Euler's conjecture on sums of like powers, 1966",
+   "source": "Lander & Parkin, Bull. Amer. Math. Soc., 1966",
    "source_kind": "paper",
    "reference": "Leon J. Lander and Thomas R. Parkin, Counterexample to Euler's conjecture on sums of like powers, Bulletin of the American Mathematical Society 72(6):1079, 1966, doi:10.1090/s0002-9904-1966-11654-3",
    "written": "2026-10-17"
@@ -93956,7 +93957,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Thomas, The four colour theorem, Georgia Institute of Technology",
+   "source": "Thomas, The four colour theorem, Georgia Tech",
    "source_kind": "reference_work",
    "reference": "https://thomas.math.gatech.edu/FC/fourcolor.html",
    "written": "2026-10-17"
@@ -94166,7 +94167,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Vanguard Research, Dollar-cost averaging just means taking risk later, 2012",
+   "source": "Vanguard Research, 2012",
    "source_kind": "arithmetic",
    "reference": "Vanguard Research, Dollar-cost averaging just means taking risk later, 2012",
    "written": "2026-10-17"
@@ -94252,7 +94253,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Choose, Ofcom bans inflation-linked mid-contract price rises, 2024",
+   "source": "Choose (UK), on Ofcom's price-rise ban, 2024",
    "source_kind": "news_archive",
    "reference": "https://choose.co.uk/news/2024/ofcom-bans-inflation-linked-mid-contract-price-rises",
    "written": "2026-10-17"
@@ -94334,7 +94335,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Financial Conduct Authority, Handbook glossary, annual equivalent rate",
+   "source": "Financial Conduct Authority, Handbook glossary",
    "source_kind": "institution",
    "reference": "Financial Conduct Authority, FCA Handbook glossary: annual equivalent rate (AER), 2024",
    "written": "2026-10-17"
@@ -94373,7 +94374,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Harmer and Abbott, Losing strategies can win by Parrondo's paradox, Nature, 1999",
+   "source": "Harmer & Abbott, Nature, 1999",
    "source_kind": "paper",
    "reference": "Gregory Harmer and Derek Abbott, Losing strategies can win by Parrondo's paradox, Nature 402:864, 1999, doi:10.1038/47220",
    "written": "2026-10-17"
@@ -94413,7 +94414,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Feinstein, Sosin and Wells, The Will Rogers phenomenon, New England Journal of Medicine, 1985",
+   "source": "Feinstein, Sosin & Wells, NEJM, 1985",
    "source_kind": "paper",
    "reference": "Alvan Feinstein, Daniel Sosin and Carolyn Wells, The Will Rogers Phenomenon, New England Journal of Medicine 312(25):1604–1608, 1985, doi:10.1056/nejm198506203122504",
    "written": "2026-10-17"
@@ -94453,7 +94454,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Griffith et al., Collider bias undermines our understanding of COVID-19 disease risk and severity, Nature Communications, 2020",
+   "source": "Griffith et al., Nature Communications, 2020",
    "source_kind": "paper",
    "reference": "doi:10.1038/s41467-020-19478-2",
    "written": "2026-10-17"
@@ -94533,7 +94534,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Feller, An Introduction to Probability Theory and Its Applications, Volume II, 1971",
+   "source": "Feller, Introduction to Probability, vol. II, 1971",
    "source_kind": "book",
    "reference": "William Feller, An Introduction to Probability Theory and Its Applications, Volume II, second edition, Wiley, 1971, https://openlibrary.org/works/OL146759W",
    "written": "2026-10-17"
@@ -94566,7 +94567,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bernoulli, Exposition of a new theory on the measurement of risk, 1738, translated 1954",
+   "source": "Bernoulli, 1738, translated in Econometrica, 1954",
    "source_kind": "paper",
    "reference": "Daniel Bernoulli, Exposition of a New Theory on the Measurement of Risk, translated by Louise Sommer, Econometrica 22(1):23–36, 1954, doi:10.2307/1909829",
    "written": "2026-10-17"
@@ -94606,7 +94607,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Chen, Marmorstein, Tsiros and Rao, When more is less, Journal of Marketing, 2012",
+   "source": "Chen et al., Journal of Marketing, 2012",
    "source_kind": "paper",
    "reference": "Haipeng Chen, Howard Marmorstein, Michael Tsiros and Akshay Rao, When More Is Less: The Impact of Base Value Neglect on Consumer Preferences for Bonus Packs over Price Discounts, Journal of Marketing 76(4):64–77, 2012, doi:10.1509/jm.10.0443",
    "written": "2026-10-17"
@@ -94648,7 +94649,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Chen and Rao, When two plus two is not equal to four, Journal of Consumer Research, 2007",
+   "source": "Chen & Rao, Journal of Consumer Research, 2007",
    "source_kind": "paper",
    "reference": "https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/files/2024-06/Chen%20and%20Rao%202007.pdf",
    "quote": "Sequential percentage discounts generate more purchasers, sales, revenue, and profit than the economically equivalent single percentage discount.",
@@ -94692,7 +94693,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "EU Regulation 1169/2011 on food information, energy conversion factors",
+   "source": "EU Regulation 1169/2011 on food information",
    "source_kind": "primary_document",
    "reference": "https://eur-lex.europa.eu/eli/reg/2011/1169/oj",
    "written": "2026-10-17"
@@ -94774,7 +94775,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Electoral Commission, EU referendum results and turnout, 2016",
+   "source": "Electoral Commission, EU referendum results, 2016",
    "source_kind": "statistics",
    "reference": "Electoral Commission, EU referendum results and turnout, 23 June 2016",
    "written": "2026-10-17"
@@ -95030,7 +95031,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Office for National Statistics, uncertainty and how we measure it",
+   "source": "Office for National Statistics, on uncertainty",
    "source_kind": "institution",
    "reference": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/uncertaintyandhowwemeasureit",
    "written": "2026-10-17"
@@ -95094,7 +95095,7 @@
      }
     ]
    },
-   "source": "Florida International University News, on Boston's switch of world map, 2017",
+   "source": "Florida International University News, 2017",
    "source_kind": "news_archive",
    "reference": "https://news.fiu.edu/2017/03/a-different-world-map-makes-classroom-debut/110071",
    "written": "2026-10-17"
@@ -95127,7 +95128,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Battersby et al., Implications of Web Mercator and its use in online mapping, Cartographica, 2014",
+   "source": "Battersby et al., Cartographica, 2014",
    "source_kind": "paper",
    "reference": "https://pubs.usgs.gov/publication/70159494",
    "written": "2026-10-17"
@@ -95244,7 +95245,7 @@
      }
     ]
    },
-   "source": "Šavrič, Patterson and Jenny, The Equal Earth map projection, 2019",
+   "source": "Šavrič et al., The Equal Earth projection, 2019",
    "source_kind": "paper",
    "reference": "Bojan Šavrič, Tom Patterson and Bernhard Jenny, The Equal Earth map projection, International Journal of Geographical Information Science 33(3):454–465, 2019, doi:10.1080/13658816.2018.1504949",
    "written": "2026-10-17"
@@ -95705,7 +95706,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bettencourt et al., Growth, innovation, scaling, and the pace of life in cities, PNAS, 2007",
+   "source": "Bettencourt et al., PNAS, 2007",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/",
    "written": "2026-10-17"
@@ -95745,7 +95746,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Kuhn, International standard paper sizes, University of Cambridge",
+   "source": "Kuhn, ISO paper sizes, University of Cambridge",
    "source_kind": "reference_work",
    "reference": "https://www.cl.cam.ac.uk/~mgk25/iso-paper.html",
    "written": "2026-10-17"
@@ -95914,7 +95915,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "National Bureau of Standards, refinement of the yard and the pound, 1959",
+   "source": "National Bureau of Standards, 1959",
    "source_kind": "standard",
    "reference": "National Bureau of Standards, Refinement of Values for the Yard and the Pound, Federal Register, 1959",
    "written": "2026-10-17"
@@ -102384,7 +102385,7 @@
    "mature": false,
    "language": "en",
    "figure": "timeline",
-   "source": "Eisenstein, Oleson & Baltz, Clinical Infectious Diseases, 2010",
+   "source": "Eisenstein, Oleson & Baltz, Clin. Infect. Dis., 2010",
    "source_kind": "paper",
    "reference": "Eisenstein, Oleson & Baltz, Daptomycin: from the mountain to the clinic, with essential help from Francis Tally, MD, Clinical Infectious Diseases, 2010",
    "written": "2026-09-26",
@@ -102424,7 +102425,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "The Pharmaceutical Journal, subscription model explainer",
+   "source": "The Pharmaceutical Journal",
    "source_kind": "news_archive",
    "reference": "https://pharmaceutical-journal.com/article/feature/everything-you-need-to-know-about-the-nhs-antimicrobial-resistance-subscription-model",
    "written": "2026-09-26"
@@ -103513,7 +103514,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "American Chemical Society, National Historic Chemical Landmark",
+   "source": "American Chemical Society, Chemical Landmark, 1999",
    "source_kind": "institution",
    "reference": "American Chemical Society, The Discovery and Development of Penicillin 1928-1945, National Historic Chemical Landmark brochure, 1999",
    "written": "2026-09-26",
@@ -117183,7 +117184,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "European Environment Agency, Environmental noise in Europe 2020",
+   "source": "European Environment Agency, noise report, 2020",
    "source_kind": "institution",
    "reference": "European Environment Agency, Environmental noise in Europe 2020, EEA Report No 22/2019, 2020",
    "written": "2026-09-26"
@@ -122353,7 +122354,7 @@
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Charbonneau & Dornhaus, Behavioral Ecology and Sociobiology, 2015",
+   "source": "Charbonneau & Dornhaus, Behav. Ecol. Sociobiol., 2015",
    "source_kind": "paper",
    "reference": "Charbonneau & Dornhaus, Workers 'specialized' on inactivity: behavioral consistency of inactive workers and their role in task allocation, Behavioral Ecology and Sociobiology, 2015, doi:10.1007/s00265-015-1958-1",
    "written": "2026-09-27"
@@ -129456,7 +129457,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Pleasants & Oberhauser, 2013; Inamine et al., 2016",
+   "source": "Pleasants & Oberhauser 2013; Inamine 2016",
    "source_kind": "paper",
    "reference": "Pleasants & Oberhauser, Milkweed loss in agricultural fields because of herbicide use, Insect Conservation and Diversity, 2013; Inamine, Ellner, Springer & Agrawal, Linking the continental migratory cycle of the monarch butterfly to understand its population decline, Oikos, 2016, doi:10.1111/j.1752-4598.2012.00196.x",
    "written": "2026-09-27"
@@ -142390,7 +142391,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Merton, Proceedings of the American Philosophical Society, 1961",
+   "source": "Merton, Proc. Am. Philos. Soc., 1961",
    "source_kind": "paper",
    "reference": "Merton, Singletons and Multiples in Scientific Discovery, Proceedings of the American Philosophical Society 105 (5), 1961",
    "written": "2026-09-26"
@@ -156681,7 +156682,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Henrich, Heine & Norenzayan, Behavioral and Brain Sciences, 2010",
+   "source": "Henrich, Heine & Norenzayan, Behav. Brain Sci., 2010",
    "source_kind": "paper",
    "reference": "Henrich, Heine & Norenzayan, The weirdest people in the world?, Behavioral and Brain Sciences, 2010, doi:10.1017/s0140525x0999152x"
   },
@@ -157468,7 +157469,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Pennycook, Bear, Collins & Rand, Management Science, 2020",
+   "source": "Pennycook et al., Management Science, 2020",
    "source_kind": "paper",
    "reference": "Pennycook, Bear, Collins & Rand, The implied truth effect: attaching warnings to a subset of fake news headlines increases perceived accuracy of headlines without warnings, Management Science, 2020, doi:10.1287/mnsc.2019.3478",
    "written": "2026-10-03"
@@ -162343,7 +162344,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Ericsson, Krampe & Tesch-Römer, Psychological Review, 1993",
+   "source": "Ericsson et al., Psychological Review, 1993",
    "source_kind": "paper",
    "reference": "Ericsson, Krampe & Tesch-Römer, The role of deliberate practice in the acquisition of expert performance, Psychological Review, 1993, doi:10.1037/0033-295x.100.3.363",
    "written": "2026-09-27"
@@ -163677,7 +163678,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Sandstrom & Dunn, Social Psychological and Personality Science, 2014",
+   "source": "Sandstrom & Dunn, Soc. Psychol. Personal. Sci., 2014",
    "source_kind": "paper",
    "reference": "Sandstrom & Dunn, Is efficiency overrated? Minimal social interactions lead to belonging and positive affect, Social Psychological and Personality Science, 2014, doi:10.1037/e578192014-875",
    "written": "2026-10-03"
@@ -164865,7 +164866,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Fernandez-Mendoza & Vgontzas, Current Psychiatry Reports, 2013",
+   "source": "Fernandez-Mendoza & Vgontzas, Curr. Psychiatry Rep., 2013",
    "source_kind": "paper",
    "reference": "Fernandez-Mendoza & Vgontzas, Insomnia and its impact on physical and mental health, Current Psychiatry Reports, 2013, doi:10.1007/s11920-013-0418-8",
    "written": "2026-09-26"
@@ -166042,7 +166043,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Dunlosky et al., Psychological Science, Public Interest, 2013",
+   "source": "Dunlosky et al., Psychol. Sci. Public Interest, 2013",
    "source_kind": "paper",
    "reference": "Dunlosky, Rawson, Marsh, Nathan & Willingham, Improving students' learning with effective learning techniques, Psychological Science in the Public Interest, 2013, doi:10.1177/1529100612453266",
    "written": "2026-09-26"
@@ -167351,7 +167352,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Sirois & Pychyl, Social and Personality Psychology Compass, 2013",
+   "source": "Sirois & Pychyl, Soc. Personal. Psychol. Compass, 2013",
    "source_kind": "paper",
    "reference": "Sirois & Pychyl, Procrastination and the priority of short-term mood regulation: consequences for future self, Social and Personality Psychology Compass, 2013, doi:10.1111/spc3.12011",
    "written": "2026-10-03"
@@ -167463,7 +167464,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Barrett et al., Psychological Science in the Public Interest, 2019",
+   "source": "Barrett et al., Psychol. Sci. Public Interest, 2019",
    "source_kind": "paper",
    "reference": "Barrett, Adolphs, Marsella, Martinez & Pollak, Emotional expressions reconsidered: challenges to inferring emotion from human facial movements, Psychological Science in the Public Interest, 2019, doi:10.1177/1529100619832930",
    "written": "2026-10-03"
@@ -170145,7 +170146,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Heath, Organizational Behavior and Human Decision Processes, 1995",
+   "source": "Heath, Organ. Behav. Hum. Decis. Process., 1995",
    "source_kind": "paper",
    "reference": "Heath, Escalation and de-escalation of commitment in response to sunk costs: the role of budgeting in mental accounting, Organizational Behavior and Human Decision Processes, 1995, doi:10.1006/obhd.1995.1029",
    "written": "2026-09-27"
@@ -171422,7 +171423,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Nordgren, van Harreveld & van der Pligt, Psychological Science, 2009",
+   "source": "Nordgren et al., Psychological Science, 2009",
    "source_kind": "paper",
    "reference": "Nordgren, van Harreveld & van der Pligt, The restraint bias: how the illusion of self-restraint promotes impulsive behavior, Psychological Science, 2009, doi:10.1111/j.1467-9280.2009.02468.x",
    "written": "2026-10-03"
@@ -172757,7 +172758,7 @@
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 2",
    "written": "2026-11-17"
@@ -172807,7 +172808,7 @@
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 6",
    "written": "2026-11-17"
@@ -172849,7 +172850,7 @@
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 7",
    "written": "2026-11-17"
@@ -172891,7 +172892,7 @@
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 11",
    "written": "2026-11-17"
@@ -172941,7 +172942,7 @@
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Thomas S. Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 12",
    "written": "2026-11-17"
@@ -175485,7 +175486,7 @@
     ],
     "why": "The silent bell struck off the last rival. One difference was left: the doctors came from corpses."
    },
-   "source": "Semmelweis, The Etiology of Childbed Fever; Loudon, James Lind Library, 2013",
+   "source": "Semmelweis; Loudon, James Lind Library, 2013",
    "source_kind": "book",
    "reference": "Semmelweis, The Etiology, Concept, and Prophylaxis of Childbed Fever, trans. Carter, University of Wisconsin Press, 1983; https://www.jameslindlibrary.org/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth/",
    "written": "2026-10-06"
@@ -175603,7 +175604,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hooper et al., Cochrane Database of Systematic Reviews, 2020",
+   "source": "Hooper et al., Cochrane Review, 2020",
    "source_kind": "paper",
    "reference": "Hooper et al., Reduction in saturated fat intake for cardiovascular disease, Cochrane Database of Systematic Reviews, CD011737, 2020, doi:10.1002/14651858.cd011737.pub2",
    "written": "2026-09-26"
@@ -175931,7 +175932,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bowes, Self-Heating: Evaluating and Controlling the Hazards, 1984",
+   "source": "Bowes, Self-Heating, HMSO, 1984",
    "source_kind": "book",
    "reference": "Bowes, Self-Heating: Evaluating and Controlling the Hazards, HMSO, 1984, https://openlibrary.org/works/OL5607656W",
    "written": "2026-09-26"
@@ -178447,7 +178448,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Sunikka-Blank & Galvin, Building Research & Information, 2012",
+   "source": "Sunikka-Blank & Galvin, Build. Res. Inf., 2012",
    "source_kind": "paper",
    "reference": "doi:10.1080/09613218.2012.690952",
    "written": "2026-09-27"
@@ -178672,7 +178673,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Geha et al., Journal of Allergy and Clinical Immunology, 2000",
+   "source": "Geha et al., J. Allergy Clin. Immunol., 2000",
    "source_kind": "paper",
    "reference": "Geha et al., Multicenter, double-blind, placebo-controlled, multiple-challenge evaluation of reported reactions to monosodium glutamate, J Allergy Clin Immunol 106:973–980, 2000, doi:10.1067/mai.2000.110794",
    "written": "2026-09-26"
@@ -179634,7 +179635,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Saunders and Kirby, National Gallery Technical Bulletin, 1994",
+   "source": "Saunders & Kirby, National Gallery Tech. Bulletin, 1994",
    "source_kind": "paper",
    "reference": "Saunders and Kirby, Light-induced colour changes in red and yellow lake pigments, National Gallery Technical Bulletin 15, 1994",
    "written": "2026-09-26"
@@ -184909,7 +184910,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Lundh et al., Cochrane Database of Systematic Reviews, 2017",
+   "source": "Lundh et al., Cochrane Review, 2017",
    "source_kind": "paper",
    "reference": "Lundh, Lexchin, Mintzes, Schroll & Bero, Industry sponsorship and research outcome, Cochrane Database of Systematic Reviews, MR000033, 2017, doi:10.1002/14651858.mr000033.pub3",
    "written": "2026-09-26"
@@ -185064,7 +185065,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Noerdlinger & Brower, Geophysical Journal International, 2007",
+   "source": "Noerdlinger & Brower, Geophys. J. Int., 2007",
    "source_kind": "paper",
    "reference": "Noerdlinger & Brower, The melting of floating ice raises the ocean level, Geophysical Journal International 170:145–150, 2007, doi:10.1111/j.1365-246x.2007.03472.x",
    "written": "2026-09-26"
@@ -185485,7 +185486,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Trialled by the Health Research Council of New Zealand and the Volkswagen Foundation",
+   "source": "Health Research Council of NZ; Volkswagen Foundation",
    "source_kind": "paper",
    "reference": "Fang & Casadevall, Research Funding: the Case for a Modified Lottery, mBio, 2016, doi:10.1128/mbio.00422-16"
   },
@@ -187653,7 +187654,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Jones, International Conference on Environmental Systems, 2018",
+   "source": "Jones, Int. Conf. Environmental Systems, 2018",
    "source_kind": "paper",
    "reference": "Jones, The Recent Large Reduction in Space Launch Cost, 48th International Conference on Environmental Systems, 2018",
    "written": "2026-10-03"
@@ -191511,7 +191512,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Vallado, Fundamentals of Astrodynamics and Applications, 2013",
+   "source": "Vallado, Fundamentals of Astrodynamics, 2013",
    "source_kind": "book",
    "reference": "Vallado, Fundamentals of Astrodynamics and Applications, 4th ed., Microcosm Press, 2013",
    "written": "2026-09-26",
@@ -194010,7 +194011,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Bland-Hawthorn & Gerhard, Annual Review of Astronomy and Astrophysics, 2016",
+   "source": "Bland-Hawthorn & Gerhard, ARA&A, 2016",
    "source_kind": "paper",
    "reference": "Bland-Hawthorn & Gerhard, The Galaxy in Context: Structural, Kinematic, and Integrated Properties, Annual Review of Astronomy and Astrophysics, 2016, doi:10.1146/annurev-astro-081915-023441",
    "written": "2026-10-03"
@@ -194822,7 +194823,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Jones, International Conference on Environmental Systems, 2018",
+   "source": "Jones, Int. Conf. Environmental Systems, 2018",
    "source_kind": "paper",
    "reference": "Jones, The Recent Large Reduction in Space Launch Cost, 48th International Conference on Environmental Systems, 2018",
    "written": "2026-09-26"
@@ -198369,7 +198370,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Levine & Stray-Gundersen, Journal of Applied Physiology, 1997",
+   "source": "Levine & Stray-Gundersen, J. Appl. Physiol., 1997",
    "source_kind": "paper",
    "reference": "Levine & Stray-Gundersen, Living high-training low: effect of moderate-altitude acclimatization with low-altitude training on performance, Journal of Applied Physiology, 1997, doi:10.1152/jappl.1997.83.1.102",
    "written": "2026-09-26"
@@ -202677,7 +202678,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Nakamura & Csikszentmihalyi, Handbook of Positive Psychology, 2002",
+   "source": "Nakamura & Csikszentmihalyi, 2002",
    "source_kind": "book",
    "reference": "Jeanne Nakamura & Mihaly Csikszentmihalyi, The concept of flow, in Snyder & Lopez (eds), Handbook of Positive Psychology, Oxford University Press, 2002",
    "written": "2026-09-26"
@@ -226612,7 +226613,8 @@
    "shelf_life": "years",
    "mature": false,
    "language": "en",
-   "source": "USGS phosphate rock; Cordell et al., Global Environmental Change, 2009",
+   "source": "USGS; Cordell et al., Global Environmental Change, 2009",
+   "reference": "USGS phosphate rock; Cordell et al., Global Environmental Change, 2009",
    "disabled": true
   },
   {

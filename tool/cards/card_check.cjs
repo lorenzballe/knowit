@@ -263,6 +263,14 @@ async function single() {
             const b = el.getBoundingClientRect(); if (!b.width || !b.height) continue;
             if (b.right > cx + 1 && b.bottom > cy + 1 && b.left < W - controls.right && b.top < H - controls.bottom) { issues.push(`under the save and share: <${el.tagName.toLowerCase()}> "${(el.textContent || '').trim().slice(0, 24)}"`); break; }
           }
+          // The source at the foot on more than two lines (lib/widgets/reveal_body.dart, _Foot.sourceLines; the kit's
+          // fitFoot): squeezed beside the save and share it once ran to eight.
+          for (const from of document.querySelectorAll('.foot.kit-foot .kit-from')) {
+            const st = getComputedStyle(from); if (st.display === 'none' || st.visibility === 'hidden') continue;
+            const range = document.createRange(); range.selectNodeContents(from);
+            const tops = []; for (const b of range.getClientRects()) if (b.width >= 1 && b.height >= 1 && !tops.some(t => Math.abs(t - b.top) < b.height / 2)) tops.push(b.top);
+            if (tops.length > 2) { issues.push(`the source runs to ${tops.length} lines at the foot: "${from.textContent.trim().slice(0, 30)}"`); break; }
+          }
           // Text too small to read on a phone.
           for (const el of document.querySelectorAll('.card *')) {
             const st = getComputedStyle(el); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0 || el.closest('.gone')) continue;

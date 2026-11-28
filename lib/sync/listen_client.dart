@@ -48,9 +48,14 @@ enum ListenWhyNot {
   /// Past the day's free card on the free plan: Astute+.
   plus,
 
-  /// Not available right now: the characters of the day or the month are
-  /// spent, the ElevenLabs account has no credit, or the voice is busy.
+  /// Not available right now: the characters of the month are spent, the
+  /// ElevenLabs account has no credit, or the voice is busy.
   unavailable,
+
+  /// Not today: the day's listening is spent, the reader's own cards of the
+  /// day, the new audio of their connection's, or everybody's characters
+  /// (functions/src/listen.ts); tomorrow there is more.
+  tomorrow,
 
   /// Nothing came: no network, a server that did not answer.
   later,
@@ -119,7 +124,8 @@ abstract final class ListenClient {
       }
       return ListenNone(switch (e.code) {
         'permission-denied' => ListenWhyNot.plus,
-        'resource-exhausted' => ListenWhyNot.unavailable,
+        // The cards of the reader's day are all heard: tomorrow's are new.
+        'resource-exhausted' => ListenWhyNot.tomorrow,
         _ => ListenWhyNot.later,
       }, detail: '${e.code}: ${e.message ?? ''}');
     } catch (error) {
@@ -139,6 +145,11 @@ abstract final class ListenClient {
     return switch (data['none']) {
       'not-configured' => const ListenNone(ListenWhyNot.notConfigured),
       'nothing' => const ListenNone(ListenWhyNot.nothing),
+      // What the day may read is spent; the month's is only "not available".
+      'unavailable' when data['until'] == 'tomorrow' => ListenNone(
+        ListenWhyNot.tomorrow,
+        detail: why is String ? why : null,
+      ),
       'unavailable' => ListenNone(
         ListenWhyNot.unavailable,
         detail: why is String ? why : null,

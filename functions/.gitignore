@@ -3,3 +3,4 @@ lib/
 data/bank.json
 data/summaries/
 *.log
+data/remote.json

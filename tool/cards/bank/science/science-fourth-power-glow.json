@@ -30,7 +30,7 @@
     "touch": "drags",
     "label": "Two glowing steel rails, cherry red and bright orange, each on a plinth rising from a floor marked absolute zero, the hot one only a little higher. Over the warm rail rises a column of heat marked 1×; the reader drags the hot rail's column of heat up to guess how much more heat it radiates, then says how sure."
   },
-  "source": "R. Nave, “Stefan-Boltzmann Law”, HyperPhysics, Georgia State University",
+  "source": "R. Nave, HyperPhysics, Georgia State University",
   "source_kind": "reference_work",
   "reference": "https://hyperphysics.gsu.edu/hbase/thermo/stefan.html",
   "watch": {

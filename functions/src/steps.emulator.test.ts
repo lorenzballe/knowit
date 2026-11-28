@@ -29,8 +29,10 @@ test('every step adds one to its own day, and the day holds numbers and nothing 
   initializeApp({ projectId: 'astuto-steps-test' });
   const db = getFirestore();
 
-  // Three phones open the app; two finish the first run; one its first day.
+  // Three phones open the app; all three leave the welcome; two finish the
+  // first run; one its first day.
   for (let i = 0; i < 3; i++) await countStep(db, taken('first_open'));
+  for (let i = 0; i < 3; i++) await countStep(db, taken('intro_done'));
   for (let i = 0; i < 2; i++) await countStep(db, taken('first_run_done'));
   await countStep(db, taken('first_day_done'));
   // One phone from yesterday comes back.
@@ -39,8 +41,8 @@ test('every step adds one to its own day, and the day holds numbers and nothing 
   await countStep(db, taken('first_open', '2026-11-27'));
 
   const today = await db.collection('steps').doc('2026-11-28').get();
-  assert.deepEqual(totalsOf(today.data()), { first_open: 3, first_run_done: 2, first_day_done: 1, next_day: 1 });
-  assert.deepEqual(Object.keys(today.data() ?? {}).sort(), ['first_day_done', 'first_open', 'first_run_done', 'next_day']);
+  assert.deepEqual(totalsOf(today.data()), { first_open: 3, intro_done: 3, first_run_done: 2, first_day_done: 1, next_day: 1 });
+  assert.deepEqual(Object.keys(today.data() ?? {}).sort(), ['first_day_done', 'first_open', 'first_run_done', 'intro_done', 'next_day']);
 
   const yesterday = await db.collection('steps').doc('2026-11-27').get();
   assert.deepEqual(yesterday.data(), { first_open: 1 });

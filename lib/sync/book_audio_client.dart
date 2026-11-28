@@ -52,6 +52,11 @@ enum BookAudioWhyNot {
   /// the ElevenLabs account has no credit, or the voice is busy.
   unavailable,
 
+  /// Not today: the day's listening is spent, the reader's own parts of the
+  /// day or the new audio of their connection's (functions/src/books.ts);
+  /// tomorrow there is more.
+  tomorrow,
+
   /// Nothing came: no network, a server that did not answer.
   later,
 }
@@ -127,7 +132,8 @@ abstract final class BookAudioClient {
       }
       return BookAudioNone(switch (e.code) {
         'permission-denied' => BookAudioWhyNot.plus,
-        'resource-exhausted' => BookAudioWhyNot.unavailable,
+        // The reader's parts of the day are all asked for: tomorrow's are new.
+        'resource-exhausted' => BookAudioWhyNot.tomorrow,
         _ => BookAudioWhyNot.later,
       }, detail: '${e.code}: ${e.message ?? ''}');
     } catch (error) {
@@ -148,6 +154,11 @@ abstract final class BookAudioClient {
     return switch (data['none']) {
       'not-configured' => const BookAudioNone(BookAudioWhyNot.notConfigured),
       'nothing' => const BookAudioNone(BookAudioWhyNot.nothing),
+      // What the day may read is spent; the month's is only "not available".
+      'unavailable' when data['until'] == 'tomorrow' => BookAudioNone(
+        BookAudioWhyNot.tomorrow,
+        detail: why is String ? why : null,
+      ),
       'unavailable' => BookAudioNone(
         BookAudioWhyNot.unavailable,
         detail: why is String ? why : null,

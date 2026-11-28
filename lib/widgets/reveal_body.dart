@@ -301,6 +301,7 @@ class _Foot extends StatelessWidget {
     required this.origin,
     required this.size,
     required this.above,
+    required this.width,
     required this.corner,
     required this.onTap,
     this.onWhy,
@@ -320,6 +321,9 @@ class _Foot extends StatelessWidget {
 
   /// The room above the words, which is the foot's to be pressed.
   final double above;
+
+  /// The back's width, which the foot was planned in ([heightFor]).
+  final double width;
 
   /// The room the save and share take at the foot's right.
   final double corner;
@@ -358,11 +362,68 @@ class _Foot extends StatelessWidget {
 
   /// The row beside the save and share: as tall as reaches past them (their
   /// marks stand 21 points into the face, the room kept round them 9 more),
-  /// its words lifted onto the line their marks sit on.
-  static const double row = 32;
+  /// its words lifted onto the line their marks sit on. A point past the
+  /// targets they are pressed by, 44 points 15 from the card's foot, 33 into
+  /// the face: a door on the line above, Why this card's in a longer
+  /// language reaching into their column, stands clear of them.
+  static const double row = 34;
   static const double rowLift = 3;
   static double rowFor(double words) =>
       words + rowLift > row ? words + rowLift : row;
+
+  /// The most lines a source takes at the foot. Squeezed beside the save and
+  /// share it once ran to eight, a column of its own (the owner, on build 5):
+  /// a source that would take more there is set across the card's width.
+  static const int sourceLines = 2;
+
+  /// The row left to the save and share under a source set across the
+  /// card's width: the room they take inside the face (kCardCorner in
+  /// pill_card.dart; `--kit-corner-h` on a drawn card, which keeps the same).
+  static const double cornerRow = 37;
+
+  /// Whether the source, which this way sets beside the save and share,
+  /// would run past [sourceLines] there, and so is set across the card's
+  /// width with the corner's row under it. Go deeper's own words go with it
+  /// where they share its paragraph (A, the line).
+  static bool acrossOf(
+    _Measure m,
+    Color ink,
+    double size,
+    String origin,
+    double width,
+    double corner, {
+    required SourceFoot way,
+    required bool why,
+    bool tight = false,
+  }) {
+    if (corner <= 0) return false;
+    final double room = width - corner;
+    return switch (way) {
+      // With Why this card, A's line has the card's width already, and Why
+      // this card the row beside the save and share.
+      SourceFoot.line =>
+        !why &&
+            m.spanLines(lineSpan(m.l10n, ink, size, origin, tight: tight), room) >
+                sourceLines,
+      _ => m.lines(origin, from(ink, size), room) > sourceLines,
+    };
+  }
+
+  /// Whether [origin] keeps to [sourceLines] across the card's width, as
+  /// [way] sets it there. Where it would not, the kind before it gives way
+  /// (CardReveal), so a back never says a source in three lines.
+  static bool holdsAcross(
+    _Measure m,
+    Color ink,
+    double size,
+    String origin,
+    double width, {
+    required SourceFoot way,
+    bool tight = false,
+  }) => way == SourceFoot.line
+      ? m.spanLines(lineSpan(m.l10n, ink, size, origin, tight: tight), width) <=
+            sourceLines
+      : m.lines(origin, from(ink, size), width) <= sourceLines;
 
   /// Between the lead and the source under it.
   static const double stackGap = 2;
@@ -421,22 +482,40 @@ class _Foot extends StatelessWidget {
   /// Go deeper and Why this card on the line they share
   /// ([SourceFoot.links]): each door with the room above its words, Go
   /// deeper with the gap after it, so a thumb finds each; Why this card
-  /// under Go deeper on a card too narrow for the two.
+  /// under Go deeper on a card too narrow for the two, as close under it as
+  /// a line of its own is ([stackGap]): with the room above it there too, it
+  /// stood nearer the source than Go deeper, and read as its heading.
   static List<Size> linkSizes(
     _Measure m,
     AppLocalizations l,
     Color ink,
     double size,
-    double above, {
+    double above,
+    double width, {
     bool tight = false,
   }) {
     final Size go = m.spanSize(leadSpan(l, ink, size, tight: tight));
     final Size answer = m.spanSize(whySpan(l, ink, size, tight: tight));
+    final bool one = go.width + linksGap + answer.width <= width;
     return [
       Size(go.width + linksGap, go.height + above),
-      Size(answer.width, answer.height + above),
+      Size(answer.width, answer.height + (one ? above : stackGap)),
     ];
   }
+
+  /// Whether Go deeper and Why this card share their line in [width].
+  static bool linksShare(
+    _Measure m,
+    AppLocalizations l,
+    Color ink,
+    double size,
+    double width, {
+    bool tight = false,
+  }) =>
+      m.spanSize(leadSpan(l, ink, size, tight: tight)).width +
+          linksGap +
+          m.spanSize(whySpan(l, ink, size, tight: tight)).width <=
+      width;
 
   /// The source after it, as quiet as the source always was.
   static TextStyle from(Color ink, double size) => AppText.body(
@@ -622,12 +701,33 @@ class _Foot extends StatelessWidget {
               doorsGap,
               0,
             ),
-            _ => m.spanHeight(
-              oneLine(l, ink, size, origin, tight: tight),
-              room,
-            ),
+            // One paragraph beside the save and share, no taller than the
+            // two lines their row holds: past that it is not a form this
+            // back can take, and the two doors stand alone instead.
+            _ => () {
+              final InlineSpan line = oneLine(l, ink, size, origin, tight: tight);
+              return m.spanLines(line, room) > sourceLines
+                  ? double.infinity
+                  : m.spanHeight(line, room);
+            }(),
           };
     }
+    final bool across = acrossOf(
+      m,
+      ink,
+      size,
+      origin,
+      width,
+      corner,
+      way: way,
+      why: why,
+      tight: tight,
+    );
+    // The source at the foot of the foot: beside the save and share, or
+    // across the card's width with their row under it.
+    double source() => across
+        ? m.height(origin, from(ink, size), width) + cornerRow
+        : rowFor(m.height(origin, from(ink, size), room));
     if (why && way == SourceFoot.line) {
       return above +
           m.spanHeight(lineSpan(l, ink, size, origin, tight: tight), width) +
@@ -639,38 +739,43 @@ class _Foot extends StatelessWidget {
             leadSpan(l, ink, size, tight: tight),
             whySpan(l, ink, size),
           ], width) +
-          rowFor(m.height(origin, from(ink, size), room));
+          source();
     }
     if (why && way == SourceFoot.links) {
       return wrapHeight(
-            linkSizes(m, l, ink, size, above, tight: tight),
+            linkSizes(m, l, ink, size, above, width, tight: tight),
             width,
             0,
             0,
           ) +
-          rowFor(m.height(origin, from(ink, size), room));
+          source();
     }
-    final double words = switch (way) {
-      SourceFoot.line => m.spanHeight(
-        lineSpan(l, ink, size, origin, tight: tight),
-        room,
-      ),
-      SourceFoot.stack || SourceFoot.links =>
-        m.spanHeight(leadSpan(l, ink, size, tight: tight), room) +
-            stackGap +
-            m.height(origin, from(ink, size), room),
-      SourceFoot.pill => () {
-        final Size pill = m.spanSize(leadSpan(l, ink, size, tight: tight));
-        final double pillW = pill.width + pillPad.horizontal;
-        final double pillH = pill.height + pillPad.vertical;
-        final Size one = m.size(origin, from(ink, size));
-        // Beside the pill where it fits whole, under it where it does not.
-        return pillW + pillGap + one.width <= room
-            ? (pillH > one.height ? pillH : one.height)
-            : pillH + pillRunGap + m.height(origin, from(ink, size), room);
-      }(),
-    };
-    return above + words;
+    // Without Why this card, the foot keeps to the side of the save and
+    // share; set across, it has the card's width and their row under it.
+    final double words = across ? width : room;
+    return above +
+        (across ? cornerRow : 0) +
+        switch (way) {
+          SourceFoot.line => m.spanHeight(
+            lineSpan(l, ink, size, origin, tight: tight),
+            words,
+          ),
+          SourceFoot.stack || SourceFoot.links =>
+            m.spanHeight(leadSpan(l, ink, size, tight: tight), words) +
+                stackGap +
+                m.height(origin, from(ink, size), words),
+          SourceFoot.pill => () {
+            final Size pill = m.spanSize(leadSpan(l, ink, size, tight: tight));
+            final double pillW = pill.width + pillPad.horizontal;
+            final double pillH = pill.height + pillPad.vertical;
+            final Size one = m.size(origin, from(ink, size));
+            // Beside the pill where it fits whole, under it where it does
+            // not.
+            return pillW + pillGap + one.width <= words
+                ? (pillH > one.height ? pillH : one.height)
+                : pillH + pillRunGap + m.height(origin, from(ink, size), words);
+          }(),
+        };
   }
 
   /// A part of the foot that opens something, read out as [label], and
@@ -716,6 +821,23 @@ class _Foot extends StatelessWidget {
               excludeSemantics: true,
               child: box,
             ),
+    );
+  }
+
+  /// The source under the doors, Go deeper's too and read out with it:
+  /// beside the save and share on their row, or, [across] the card's width,
+  /// with their row left to them under it.
+  Widget _source(Widget words, {required bool across}) {
+    if (!across) return _row(words, onTap: onTap);
+    return ExcludeSemantics(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: cornerRow),
+          child: words,
+        ),
+      ),
     );
   }
 
@@ -838,6 +960,18 @@ class _Foot extends StatelessWidget {
       );
     }
 
+    final bool across = acrossOf(
+      _Measure(context),
+      ink,
+      size,
+      origin,
+      width,
+      corner,
+      way: way,
+      why: onWhy != null,
+      tight: tight,
+    );
+
     if (onWhy != null && way == SourceFoot.line) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -888,7 +1022,7 @@ class _Foot extends StatelessWidget {
             ),
           ),
           // The source under them is Go deeper's too, and read out with it.
-          _row(Text(origin, style: from(ink, size)), onTap: onTap),
+          _source(Text(origin, style: from(ink, size)), across: across),
         ],
       );
     }
@@ -919,7 +1053,20 @@ class _Foot extends StatelessWidget {
                 KeyedSubtree(
                   key: whyKey,
                   child: Padding(
-                    padding: EdgeInsets.only(top: above),
+                    // Under Go deeper, as close as a line of its own.
+                    padding: EdgeInsets.only(
+                      top:
+                          linksShare(
+                            _Measure(context),
+                            l,
+                            ink,
+                            size,
+                            width,
+                            tight: tight,
+                          )
+                          ? above
+                          : stackGap,
+                    ),
                     child: Text.rich(whySpan(l, ink, size, tight: tight)),
                   ),
                 ),
@@ -927,7 +1074,7 @@ class _Foot extends StatelessWidget {
             ],
           ),
           // The source under them is Go deeper's too, and read out with it.
-          _row(Text(origin, style: from(ink, size)), onTap: onTap),
+          _source(Text(origin, style: from(ink, size)), across: across),
         ],
       );
     }
@@ -955,8 +1102,12 @@ class _Foot extends StatelessWidget {
         ],
       ),
     };
+    // Beside the save and share; set across, with their row under it.
     return Padding(
-      padding: EdgeInsetsDirectional.only(end: corner),
+      padding: EdgeInsetsDirectional.only(
+        end: across ? 0 : corner,
+        bottom: across ? cornerRow : 0,
+      ),
       child: _press(
         deeper,
         onTap,
@@ -1422,6 +1573,23 @@ class _Measure {
     final h = p.height;
     p.dispose();
     return h;
+  }
+
+  /// How many lines [text] runs to in [width].
+  int lines(String text, TextStyle style, double width) =>
+      spanLines(TextSpan(text: text, style: style), width);
+
+  /// How many lines [span] runs to in [width].
+  int spanLines(InlineSpan span, double width) {
+    final p = TextPainter(
+      text: TextSpan(style: _base.style, children: [span]),
+      textDirection: _direction,
+      textScaler: scaler,
+      textHeightBehavior: _base.textHeightBehavior,
+    )..layout(maxWidth: width);
+    final int n = p.computeLineMetrics().length;
+    p.dispose();
+    return n;
   }
 
   Size size(String text, TextStyle style) {
@@ -2024,13 +2192,52 @@ class _CardRevealState extends State<CardReveal> {
     // in Go deeper or the share sheet, which a drawn card reaches too. On a
     // card of the day, Why this card is beside Go deeper here.
     // At the tightest, the kind gives way, so Go deeper's name costs the
-    // back no line the source alone did not take.
+    // back no line the source alone did not take; and so it does wherever
+    // with it the source would take a third line in its place beside the
+    // save and share, before the source is set across the card's width,
+    // which costs the back a row. A year that ends the source stays on the
+    // line of the word before it, never alone on a line of its own.
+    final String source = pill.sourceShort.replaceFirstMapped(
+      RegExp(r',\s+(\d{4})$'),
+      (y) => ', ${y[1]}',
+    );
     final String? kind = f.tightest
         ? null
         : sourceKindName(l10n, pill.sourceKind);
-    final String origin = kind == null
-        ? pill.sourceShort
-        : l10n.sourceLabelKind(kind, pill.sourceShort);
+    final String withKind = kind == null
+        ? source
+        : l10n.sourceLabelKind(kind, source);
+    final bool carries = _Foot.carries(widget.onWhy);
+    final SourceFoot way = _Foot.wayOn(tight: f.tight, why: carries);
+    bool across(String words) => _Foot.holdsAcross(
+      m,
+      ink,
+      f.source,
+      words,
+      width,
+      way: way,
+      tight: f.tight,
+    );
+    // Where this way sets the source first: beside the save and share, or,
+    // for A with Why this card on the row beside them, across already.
+    bool holds(String words) => way == SourceFoot.line && carries
+        ? across(words)
+        : !_Foot.acrossOf(
+            m,
+            ink,
+            f.source,
+            words,
+            width,
+            widget.cornerRoom,
+            way: way,
+            why: carries,
+            tight: f.tight,
+          );
+    final String origin = kind == null || holds(withKind)
+        ? withKind
+        : holds(source) || !across(withKind)
+        ? source
+        : withKind;
     out.add(
       _Block(
         _Foot.heightFor(
@@ -2051,6 +2258,7 @@ class _CardRevealState extends State<CardReveal> {
           origin: origin,
           size: f.source,
           above: 10 * g,
+          width: width,
           corner: widget.cornerRoom,
           onTap: _deeper,
           onWhy: widget.onWhy,

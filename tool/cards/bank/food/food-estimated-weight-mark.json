@@ -31,7 +31,7 @@
     "touch": "taps",
     "label": "A box of penne labelled 500 g ℮ standing on a kitchen scale whose display reads '? g'. Is it likelier to weigh less than 500 g, 500 g or a bit more, or are the odds equal? Choose one, rate your confidence, then watch 60 packs get weighed and pile up on a shelf by weight."
   },
-  "source": "Council Directive 76/211/EEC on prepackaged products, Annex I, as amended by Directive 2007/45/EC",
+  "source": "EU Directive 76/211/EEC, as amended in 2007",
   "source_kind": "primary_document",
   "reference": "https://eur-lex.europa.eu/eli/dir/1976/211/oj",
   "watch": {

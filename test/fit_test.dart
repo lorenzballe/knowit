@@ -27,7 +27,6 @@ import 'package:astuto/screens/how_screen.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/loves_screen.dart';
-import 'package:astuto/screens/mix_screen.dart';
 import 'package:astuto/screens/path_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/pill_detail_screen.dart';
@@ -37,6 +36,7 @@ import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/screens/topics_screen.dart';
 import 'package:astuto/screens/week_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/debug_looks.dart' show IntroLook;
 import 'package:astuto/sync/account.dart';
 import 'package:astuto/sync/board.dart';
 import 'package:astuto/theme.dart';
@@ -262,10 +262,22 @@ void main() {
         'explore': ExploreScreen(app: app),
         'archive': ArchiveScreen(app: app, onBack: () {}),
         'how': const HowScreen(),
-        'intro': IntroScreen(onContinue: () {}, onSignIn: (_) async => false),
-        'mix': MixScreen(onDone: (_) {}),
+        for (final IntroLook look in IntroLook.values)
+          'intro-${look.name}': IntroScreen(
+            // Its own State each: one look's would carry over to the next.
+            key: ValueKey(look),
+            look: look,
+            onContinue: () {},
+            onSignIn: (_) async => false,
+          ),
         'genres': GenresScreen(app: app, onDone: (_, _) {}, onBack: () {}),
-        'loves': LovesScreen(mix: const {}, onDone: (_) {}),
+        'loves': LovesScreen(onDone: (_) {}, onSkip: () {}),
+        'loves-edit': LovesScreen(
+          onDone: (_) {},
+          editing: true,
+          onBack: () {},
+          initial: const ['space', 'history', 'music'],
+        ),
         'comeback': ComebackScreen(app: app, onContinue: () {}),
         'topics': TopicsScreen(initial: app.pickedTopics, onDone: (_) {}),
         'detail-debate': PillDetailScreen(pill: debate, app: app),
@@ -286,16 +298,16 @@ void main() {
         await tester.pumpWidget(host(locale, entry.value));
         await settle(tester);
         note(locale, entry.key, tester);
-        // The intro is five scenes; the first is not the long one.
-        if (entry.key == 'intro') {
-          for (var scene = 2; scene <= 5; scene++) {
+        // The intro is three scenes; the first is not the long one.
+        if (entry.key.startsWith('intro')) {
+          for (var scene = 2; scene <= kIntroScenes; scene++) {
             await tester.fling(
               find.byType(IntroScreen),
               const Offset(-300, 0),
               900,
             );
             await settle(tester);
-            note(locale, 'intro $scene', tester);
+            note(locale, '${entry.key} $scene', tester);
           }
         }
         // The fold: one screen further down, where the long lines live.

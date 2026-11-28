@@ -1349,10 +1349,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Wszystko jest w środku. Stuknij temat, żeby go pominąć, albo przesuń w lewo, żeby widzieć go mniej.';
-
-  @override
   String get mixLeaveOut => 'Pomiń';
 
   @override
@@ -1363,7 +1359,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Najwyżej trzy. Od nich zaczną się twoje pierwsze dni, a potem będą wracać częściej.';
+      'Od nich zaczną się twoje pierwsze dni, a potem będą wracać częściej. Zmienisz je w każdej chwili w Profilu.';
 
   @override
   String lovesCount(int n) {
@@ -1378,6 +1374,17 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get lovesFull => 'Najwyżej trzy: stuknij jeden, żeby go odznaczyć.';
+
+  @override
+  String get lovesProfileTitle => 'Ulubione tematy';
+
+  @override
+  String get lovesProfileNone =>
+      'Jeszcze żadnych. Wybierz do trzech, a będą wracać częściej.';
+
+  @override
+  String get lovesEditLine =>
+      'Najwyżej trzy. Częściej trafiają do twojej piątki.';
 
   @override
   String get next => 'Dalej';
@@ -1424,66 +1431,29 @@ class AppLocalizationsPl extends AppLocalizations {
   String get swipeToSeeMore => 'Przesuń, by zobaczyć więcej';
 
   @override
-  String get introPromiseTitle => 'Pięć kart dziennie, dwie minuty';
+  String get introFiveTitle => 'Pięć kart dziennie';
 
   @override
-  String get introPromiseLine =>
-      'Oceń swoją pewność i sprawdź, na ile możesz ufać temu, co wiesz.';
+  String get introFiveLine =>
+      'Dwadzieścia tematów. Każda karta zadaje pytanie, a wiele ma rysunek.';
+
+  @override
+  String get introSureTitle => 'Oceń swoją pewność';
+
+  @override
+  String get introSureLine =>
+      'Astute pokaże ci, jak często masz rację przy takiej pewności.';
+
+  @override
+  String get introSourceTitle => 'Każda karta podaje źródło';
+
+  @override
+  String get introSourceLine =>
+      'Karty są pisane z pomocą AI, a potem sprawdzane.';
 
   @override
   String get tagline =>
       'Zrozum, dlaczego jest tak, a nie inaczej, i na ile ufać temu, co wiesz';
-
-  @override
-  String get introTopicsTitle => 'Dwadzieścia tematów, pięć kart';
-
-  @override
-  String get introTopicsLine =>
-      'Pisane z pomocą AI, potem sprawdzane, a każda podaje swoje źródło.';
-
-  @override
-  String get introQuestionTitle => 'Pytanie, pewność, potem dlaczego';
-
-  @override
-  String get introQuestionLine =>
-      'Najpierw oceń swoją pewność. Z czasem zobaczysz, ile warte jest twoje „na pewno”.';
-
-  @override
-  String get introMixTitle => 'Ty wybierasz miks';
-
-  @override
-  String get introMixLine =>
-      'Ścisz temat, żeby widzieć go mniej, albo wyłącz na dobre.';
-
-  @override
-  String get introThirtyTitle => 'Dwie minuty dziennie';
-
-  @override
-  String get introThirtyLine =>
-      'Jedno powiadomienie, pięć kart i seria, której nie będziesz chciał przerwać.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Jutro, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Twoja piątka jest gotowa. Dzień 1.';
-
-  @override
-  String get introOneOfFive => '1 Z 5';
-
-  @override
-  String get introDayOne => 'DZIEŃ 1';
-
-  @override
-  String get introTapTomorrow => 'DOTKNIJ JUTRO, BY SIĘ DOWIEDZIEĆ';
-
-  @override
-  String get introDayOneTomorrow => 'DZIEŃ 1 · JUTRO';
-
-  @override
-  String get introDaySevenStreak => 'DZIEŃ 7 · PIERWSZA SERIA';
 
   @override
   String get continueWithApple => 'Kontynuuj z Apple';
@@ -1566,9 +1536,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get skip => 'Pomiń';
-
-  @override
-  String get tapToRevealLower => 'dotknij, by odsłonić';
 
   @override
   String get barMoveCaps => 'DO ZAPAMIĘTANIA';
@@ -3272,9 +3239,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Możesz to zmienić w każdej chwili: $profile › $setting.';
   }
-
-  @override
-  String get yourMix => 'Twój miks';
 
   @override
   String get genresTitle => 'Które części?';
@@ -7451,6 +7415,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get deeperUnavailable => 'W tej chwili niedostępne. Spróbuj później.';
 
   @override
+  String get deeperPaused => 'Odpowiedzi mają dziś przerwę. Wracają jutro.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7928,6 +7895,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Słuchanie jest teraz niedostępne. Spróbuj później.';
 
   @override
+  String get listenTomorrow => 'Na dziś to koniec słuchania: jutro więcej.';
+
+  @override
   String get listenDone => 'Wszystkie dzisiejsze karty wysłuchane.';
 
   @override
@@ -8179,11 +8149,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get firstDayTitle => 'Twój pierwszy dzień za tobą';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return 'Byłeś pewien na $sure% i trafiłeś $right z $total.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return 'Trafiłeś $right z $total.';
   }
@@ -8195,6 +8160,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String firstDayReminded(String time) {
     return 'Przypomnimy ci jutro o $time.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return 'Byłeś pewien na $sure% i trafiłeś $right z $total: prawie po równo.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return 'Byłeś pewien na $sure% i trafiłeś $right z $total: wiesz więcej, niż myślisz.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return 'Byłeś pewien na $sure% i trafiłeś $right z $total. Za kilka dni zobaczysz, ile warte jest twoje „na pewno”.';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => 'jutro na początek';
 
   @override
   String get earlyReadingTag => 'Pierwszy odczyt';

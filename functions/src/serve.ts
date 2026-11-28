@@ -116,6 +116,22 @@ export function datesToPrepare(presence: Presence, nowMs: number): string[] {
   return localHour(nowMs, tz) >= PREPARE_TOMORROW_FROM ? [today, shiftDate(today, 1)] : [today];
 }
 
+/** How often a reader's own shelf of Explore is made again: once a day, give or take the hour it runs at. */
+export const SHELF_EVERY_MS = 20 * 3_600_000;
+
+/**
+ * What the hour has to do for a reader (nightly in index.ts): the dates of
+ * [datesToPrepare] not yet in [dealt], and whether their shelf, made at
+ * [shelfAt], is a day old. When it is nothing, the reader is not read at
+ * all: reading them is two dozen documents, and most hours have nothing to
+ * deal for most readers.
+ */
+export function hourFor(presence: Presence, nowMs: number, dealt: ReadonlySet<string>, shelfAt: unknown): { dates: string[]; shelf: boolean } {
+  const dates = datesToPrepare(presence, nowMs).filter((d) => !dealt.has(d));
+  const shelf = typeof shelfAt !== 'number' || nowMs - shelfAt > SHELF_EVERY_MS;
+  return { dates, shelf };
+}
+
 /** Whether a date a phone asks for is one the server will deal: their local yesterday to two days on. */
 export function askableDate(date: string, tz: number, nowMs: number): boolean {
   const today = localDate(nowMs, tz);
@@ -128,10 +144,11 @@ export const KEEP_TRACE_DAYS = TRACE_DAYS;
 
 /**
  * Clears the reader's trace older than [KEEP_TRACE_DAYS], the days dealt
- * more than a month ago, and the marks of the day's games and of the cards
- * asked to hear read aloud once they stop nothing (daily.ts, listen.ts): the
- * profile reads three weeks, so nothing older says anything, and the privacy
- * policy promises it is cleared.
+ * more than a month ago, and the marks of the day's games, of the cards
+ * asked to hear read aloud and of what the day's allowances counted, once
+ * they stop nothing (daily.ts, listen.ts, meter.ts): the profile reads three
+ * weeks, so nothing older says anything, and the privacy policy promises it
+ * is cleared.
  */
 export async function pruneReader(db: Firestore, uid: string, nowMs: number): Promise<number> {
   const ref = db.collection('readers').doc(uid);
@@ -139,15 +156,19 @@ export async function pruneReader(db: Firestore, uid: string, nowMs: number): Pr
   const daysBefore = new Date(nowMs - 31 * 86_400_000).toISOString().slice(0, 10);
   // A mark is named from its day, `2026-11-25~five`, so it sorts by it.
   const marksBefore = new Date(nowMs - KEEP_MARK_DAYS * 86_400_000).toISOString().slice(0, 10);
-  const [oldTrace, oldDays, oldMarks, oldListens] = await Promise.all([
+  const [oldTrace, oldDays, oldMarks, oldListens, oldMeters, oldAsked] = await Promise.all([
     ref.collection('activity').where('__name__', '<', traceBefore).limit(60).get(),
     ref.collection('days').where('__name__', '<', daysBefore).limit(60).get(),
     ref.collection('daily').where('__name__', '<', marksBefore).limit(60).get(),
     // The cards asked to hear on a day (listen.ts): named by the day, and
     // nothing once the day is past.
     ref.collection('listen').where('__name__', '<', marksBefore).limit(60).get(),
+    // What the day's allowances counted (meter.ts), named by the day too,
+    // and the questions counted before them, at readers/{uid}/ai/{day}.
+    ref.collection('meter').where('__name__', '<', marksBefore).limit(60).get(),
+    ref.collection('ai').where('__name__', '<', marksBefore).limit(60).get(),
   ]);
-  const docs = [...oldTrace.docs, ...oldDays.docs, ...oldMarks.docs, ...oldListens.docs];
+  const docs = [...oldTrace.docs, ...oldDays.docs, ...oldMarks.docs, ...oldListens.docs, ...oldMeters.docs, ...oldAsked.docs];
   if (docs.length === 0) return 0;
   const batch = db.batch();
   for (const d of docs) batch.delete(d.ref);

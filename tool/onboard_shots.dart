@@ -1,8 +1,8 @@
 // Photographs the first run, from the first screen to the first card, as a
-// new reader goes through it on the real app: the intro's five scenes, Your
-// mix, the three subjects the reader loves, and the first card of the first
-// day (onboard-it-1-intro-0 … onboard-it-5-day); the mix's tap
-// (onboard-it-mix-tap); the first finished day with the question about
+// new reader goes through it on the real app: the welcome's three scenes,
+// the three subjects the reader loves (as it opens, three picked, a fourth
+// refused) and the first card of the first day (onboard-it-1-intro-0 …
+// onboard-it-5-day); the first finished day with the question about
 // usage data on its shelf, at night and on paper (onboard-it-consent-dark,
 // -light); the third finished day with Which parts offered on its shelf,
 // and the page it opens (onboard-it-parts-dark, -light, -page); and the
@@ -39,8 +39,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/remote/remote.dart';
-import 'package:astuto/screens/genres_screen.dart';
-import 'package:astuto/widgets/ui.dart' show PrimaryButton;
+import 'package:astuto/screens/intro_screen.dart' show kIntroScenes;
 import 'package:astuto/widgets/web/card_thumb.dart';
 import 'package:astuto/widgets/web/card_kit.dart';
 import 'package:astuto/widgets/web/fake_web_surface.dart';
@@ -269,41 +268,17 @@ void main() {
     }
 
     await open(tester, {'knowit.theme': theme});
-    // The intro: its five scenes, a tap apart.
-    for (int scene = 0; scene < 5; scene++) {
+    // The welcome: its scenes, a tap apart, each at rest.
+    for (int scene = 0; scene < kIntroScenes; scene++) {
       if (scene > 0) {
         await tester.tapAt(const Offset(195, 300));
-        await settle(tester, frames: 20);
       }
+      await settle(tester, frames: 46);
       await snap('1-intro-$scene');
     }
     await tester.tap(find.byKey(const ValueKey('intro-start')));
-    // Your mix as it opens, then, on a build that shows it, the slide
-    // shown on the first subject, half way, and the grid at rest after it.
-    await settle(tester, frames: 8);
-    await snap('2-mix');
-    if (find.byKey(const ValueKey('mix-next')).evaluate().isNotEmpty) {
-      await settle(tester, frames: 12);
-      await snap('2-mix-slide');
-      await settle(tester, frames: 24);
-      // A tap on Sport takes it out; the count under the grid says so.
-      await tester.tap(find.byKey(const ValueKey('mix-sport')));
-      await settle(tester, frames: 6);
-      await snap('2-mix-tap');
-    }
-    await tester.tap(find.text(l.next));
     await settle(tester, frames: 20);
-    // Which parts, on a build that still asks it in the first run.
-    if (find.text(l.genresTitle).evaluate().isNotEmpty) {
-      await shoot(tester, '$prefix-3-genres');
-      await tester.tap(
-        find.descendant(
-          of: find.byType(GenresScreen),
-          matching: find.byType(PrimaryButton),
-        ),
-      );
-      await settle(tester, frames: 30);
-    }
+    expect(find.text(l.next), findsNothing, reason: 'no mix in the first run');
     // The three the reader loves, on a build that asks.
     final Finder loves = find.byKey(const ValueKey('loves-page'));
     if (loves.evaluate().isNotEmpty) {
@@ -363,16 +338,13 @@ void main() {
     dispatcher.localesTestValue = [const Locale('de')];
     final AppLocalizations l = lookupAppLocalizations(const Locale('de'));
     await open(tester, {'knowit.theme': 'dark'});
+    await settle(tester, frames: 40);
     await shoot(tester, 'de-small-1-intro-0');
     await tester.tap(find.byKey(const ValueKey('intro-start')));
     await settle(tester, frames: 20);
-    await shoot(tester, 'de-small-2-mix');
-    await tester.tap(find.text(l.next));
-    await settle(tester, frames: 20);
-    if (find.text(l.genresTitle).evaluate().isNotEmpty) {
-      await shoot(tester, 'de-small-3-genres');
-    }
+    expect(find.text(l.next), findsNothing, reason: 'no mix in the first run');
     if (find.byKey(const ValueKey('loves-page')).evaluate().isNotEmpty) {
+      await shoot(tester, 'de-small-2-loves');
       for (final String key in const ['space', 'history', 'music']) {
         await tester.tap(find.byKey(ValueKey('love-$key')));
         await settle(tester, frames: 4);
