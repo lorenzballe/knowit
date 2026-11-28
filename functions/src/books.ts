@@ -17,14 +17,19 @@
 // Who hears what, as for reading. The week's free book is free to read and
 // to hear, worked out as every phone works it out (lib/data/books.dart,
 // bookOfTheWeek), and so is the first part of any book. The rest is
-// Astute+, the plan read from the presence as askCard and listenCard read it.
+// Astute+, the plan the server gives the reader (plan.ts). Every plan has so
+// many parts a day it may ask to hear (`books.freePartsPerDay`,
+// `books.trialPartsPerDay`, `books.plusPartsPerDay`, knobs.ts), counted with
+// the account (meter.ts).
 //
 // What it may cost. ElevenLabs charges by the character, and the book audio
-// keeps to its own month (BOOK_AUDIO_MONTH_CHARS, limits.ts), counted in
-// bookSpend/{yyyy-mm}: a clip is read only when every part of its book still
-// to be read fits in what the month has left, so a book is skipped rather
-// than left half read, and once the month is spent nothing new is read until
-// it turns. What was read before still plays.
+// keeps to its own month (`books.monthChars`, BOOK_AUDIO_MONTH_CHARS in
+// limits.ts without a document), counted in bookSpend/{yyyy-mm}: a clip is
+// read only when every part of its book still to be read fits in what the
+// month has left, so a book is skipped rather than left half read, and once
+// the month is spent nothing new is read until it turns. What was read
+// before still plays. The caller's network address has a day's characters of
+// new audio of its own, shared with Listen (`audio.perAddressDayChars`).
 //
 // The voice is Listen's (listen.ts): Finley, "Articulate Anchor", on Eleven
 // v4 Turbo, which reads long passages naturally at half the price of v4. The
@@ -41,6 +46,7 @@ import { type DocumentSnapshot, FieldValue, type Firestore } from 'firebase-admi
 
 import { type Bank, parseDate } from './bank.js';
 import { BOOK_AUDIO_MONTH_CHARS } from './limits.js';
+import { AddressSpent, type Gate } from './meter.js';
 import {
   type BucketLike,
   type CharSpend,
@@ -438,12 +444,14 @@ export interface BookLedger {
   settle(month: string, held: number, used: number, clips: number): Promise<void>;
 }
 
-/** The characters in Firestore, bookSpend/{yyyy-mm}, written by the server alone. */
-export function firestoreBookLedger(db: Firestore, limit: number = BOOK_AUDIO_MONTH_CHARS): BookLedger {
+/** The characters in Firestore, bookSpend/{yyyy-mm}, written by the server alone,
+ * to a month's limit that is fixed or read afresh before each clip (the knobs). */
+export function firestoreBookLedger(db: Firestore, limitOf: number | (() => number | Promise<number>) = BOOK_AUDIO_MONTH_CHARS): BookLedger {
   const doc = (month: string) => db.collection('bookSpend').doc(month);
   return {
-    reserve: (month, chars, whole) =>
-      db.runTransaction(async (t) => {
+    reserve: async (month, chars, whole) => {
+      const limit = typeof limitOf === 'function' ? await limitOf() : limitOf;
+      return db.runTransaction(async (t) => {
         const ref = doc(month);
         const s = await t.get(ref);
         const used = (s.get('chars') ?? 0) + Math.max(0, s.get('held') ?? 0);
@@ -453,7 +461,8 @@ export function firestoreBookLedger(db: Firestore, limit: number = BOOK_AUDIO_MO
         }
         t.set(ref, { held: FieldValue.increment(chars) }, { merge: true });
         return true;
-      }),
+      });
+    },
     settle: async (month, held, used, clips) => {
       await doc(month).set(
         { held: FieldValue.increment(-held), chars: FieldValue.increment(used), clips: FieldValue.increment(clips) },
@@ -514,14 +523,16 @@ export class BookBusy extends Error {
 }
 
 /** What making a clip needs: where clips are kept, the characters, the
- * voice, the UTC month it is counted under, and how to wait for a clip
- * another ask is making. */
+ * voice, the UTC month it is counted under, how to wait for a clip another
+ * ask is making, and for a reader's ask the gate of the address it came
+ * from (meter.ts). */
 export interface BookMaking {
   shelf: BookShelf;
   ledger: BookLedger;
   voice: Voice;
   month: string;
   pause?: (ms: number) => Promise<void>;
+  gate?: Gate;
 }
 
 /** How long, at the most, an ask waits for a clip another ask is making. */
@@ -533,6 +544,7 @@ const WAIT_STEP_MS = 1_500;
  * read now, within the month's characters for books, and kept for every
  * reader after. A book is begun only when everything of it still to be read
  * fits in the month ([BookSpent] otherwise, having asked nothing). Throws
+ * [AddressSpent] when the caller's address has had its day's new audio,
  * [ShelfMissing] when there is nowhere to keep it, [VoiceRefused] when
  * ElevenLabs will not read, and [BookBusy] when another ask is making the
  * same clip and it does not come within [WAIT_MS].
@@ -546,6 +558,7 @@ export async function bookClipFor(summary: Summary, part: number, m: BookMaking)
   const kept = await m.shelf.find(key);
   if (kept) return { clip: kept, made: false };
   if (!(await m.shelf.ready())) throw new ShelfMissing();
+  if (m.gate && !(await m.gate.mayMake(text.length))) throw new AddressSpent();
   const found = await m.shelf.findAll(keys);
   const whole = texts.reduce((n, t, i) => n + (found[i] ? 0 : t.length), 0);
   if (!(await m.shelf.claim(key))) {
@@ -577,6 +590,7 @@ export async function bookClipFor(summary: Summary, part: number, m: BookMaking)
     return { clip, made: true };
   } finally {
     if (reserved) await m.ledger.settle(m.month, text.length, used, made);
+    if (m.gate && used > 0) await m.gate.made(used);
     if (!made) await m.shelf.release(key);
   }
 }
@@ -601,43 +615,51 @@ export function readBookAsk(data: unknown): BookAsk | null {
 }
 
 /** Why a part is not available right now: the month's characters cannot
- * hold the book, the ElevenLabs account has no credit for it, ElevenLabs is
- * busy or another ask is still reading it, it would not read this part, or
- * Storage was never set up to keep the clips. */
-export type BookUnavailable = 'spent' | 'credit' | 'busy' | 'refused' | 'storage';
+ * hold the book, the caller's address has had its day's new audio
+ * (`audio.perAddressDayChars`), the ElevenLabs account has no credit for it,
+ * ElevenLabs is busy or another ask is still reading it, it would not read
+ * this part, or Storage was never set up to keep the clips. */
+export type BookUnavailable = 'spent' | 'address' | 'credit' | 'busy' | 'refused' | 'storage';
 
 /** What the phone is answered: the clip, or why there is none. Only "not
  * configured" hides listening; "unavailable" is said calmly in the player,
- * and the clips already made still play. */
+ * and the clips already made still play. `until: 'tomorrow'` says it is the
+ * day's limit that was reached, as Listen says it (listen.ts). */
 export type BookReply =
   | { url: string; seconds: number; part: number; parts: number }
   | { none: 'not-configured' | 'nothing' }
-  | { none: 'unavailable'; why: BookUnavailable };
+  | { none: 'unavailable'; why: BookUnavailable; until?: 'tomorrow' };
 
-/** What answering a phone needs, besides making clips. */
+/** What answering a phone needs, besides making clips: and, for a reader,
+ * the taking of one of their day's parts (meter.ts), false when the day's
+ * parts are spent. */
 export interface BookListening extends BookMaking {
   configured: boolean;
   library: Library;
+  take?: () => Promise<boolean>;
 }
 
 /**
  * Part [ask.part] of [ask.book], asked for by a reader on [plus] or not:
  * "not configured" without a key, or with one ElevenLabs turns away;
  * "nothing" for a book with no summary or a part it does not have; "plus"
- * for a part past the free ones; else the part's clip, made now if it never
- * was, or "unavailable", and why, when it cannot be made now. Never a
- * crash: what ElevenLabs says is read, not thrown at the phone.
+ * for a part past the free ones; "enough" when the reader's parts of the
+ * day are spent; else the part's clip, made now if it never was, or
+ * "unavailable", and why, when it cannot be made now. Never a crash: what
+ * ElevenLabs says is read, not thrown at the phone.
  */
-export async function hearBook(plus: boolean, bank: Bank, ask: BookAsk, l: BookListening): Promise<BookReply | 'plus'> {
+export async function hearBook(plus: boolean, bank: Bank, ask: BookAsk, l: BookListening): Promise<BookReply | 'plus' | 'enough'> {
   if (!l.configured) return { none: 'not-configured' };
   const summary = await l.library.summaryOf(bank, ask.book);
   if (!summary || ask.part >= summary.parts.length) return { none: 'nothing' };
   if (!mayHear(plus, ask.book, ask.part, freeBooks(bank, ask.date))) return 'plus';
+  if (l.take && !(await l.take())) return 'enough';
   try {
     const { clip } = await bookClipFor(summary, ask.part, l);
     return { url: clip.url, seconds: clip.seconds, part: ask.part, parts: summary.parts.length };
   } catch (e) {
     if (e instanceof BookSpent) return { none: 'unavailable', why: 'spent' };
+    if (e instanceof AddressSpent) return { none: 'unavailable', why: 'address', until: 'tomorrow' };
     if (e instanceof BookBusy) return { none: 'unavailable', why: 'busy' };
     if (e instanceof ShelfMissing) return { none: 'unavailable', why: 'storage' };
     if (e instanceof VoiceRefused) {

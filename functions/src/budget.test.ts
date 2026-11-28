@@ -98,6 +98,22 @@ test("once the month is spent nothing more is asked, whatever room a day has lef
   assert.equal(ledger.spend.get('2026-12')!.calls, 1);
 });
 
+test("a call turned away says which budget turned it: the day's, so the answers are back tomorrow, or the month's, which tomorrow does not mend", async () => {
+  const call = async () => ({ usage: { input_tokens: 4000, output_tokens: 1000 } });
+  const day = memoryLedger({ day: 0.0005, month: 15 });
+  await assert.rejects(withinBudget(day, '2026-11-28', 0.001, 'ask', call), (e: unknown) => e instanceof BudgetSpent && e.which === 'day');
+  assert.equal(await day.reserve('2026-11-28', 0.001), 'day');
+  const month = memoryLedger({ day: 1, month: 0.0005 });
+  await assert.rejects(withinBudget(month, '2026-11-28', 0.001, 'ask', call), (e: unknown) => e instanceof BudgetSpent && e.which === 'month');
+  // Both spent: the month's, since a day's room is no use in a month that has none.
+  assert.equal(await memoryLedger({ day: 0.0005, month: 0.0005 }).reserve('2026-11-28', 0.001), 'month');
+  // A ledger that only says no is taken as the month's: nothing promised for tomorrow.
+  const mute = { ...memoryLedger(), reserve: async () => false };
+  await assert.rejects(withinBudget(mute, '2026-11-28', 0.001, 'ask', call), (e: unknown) => e instanceof BudgetSpent && e.which === 'month');
+  // With room, the answer is plain yes.
+  assert.equal(await memoryLedger().reserve('2026-11-28', 0.001), true);
+});
+
 test('calls side by side cannot share room that only one has; a call that fails lets its room go and counts nothing', async () => {
   const ledger = memoryLedger({ day: 0.003 });
   const slow = async () => {

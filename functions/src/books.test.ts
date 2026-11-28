@@ -30,6 +30,7 @@ import {
   spokenPart,
 } from './books.js';
 import { MODEL_ID, VoiceRefused, clipKey, elevenLabs, type Voice } from './listen.js';
+import { addressGate, memoryMeter } from './meter.js';
 
 const DAY = '2026-11-27';
 const MONTH = '2026-11';
@@ -382,4 +383,39 @@ test('a phone asks with a book, one of its parts, its day and its clock', () => 
   assert.equal(readBookAsk({ book: 'sapiens', part: 1.5, date: DAY }), null);
   assert.equal(readBookAsk({ book: 'sapiens', part: 1, date: '27/11/2026' }), null);
   assert.equal(readBookAsk({ book: 'sapiens', part: 1, date: DAY, tz: 99999 })!.tz, 0);
+});
+
+test("a reader asks to hear so many parts a day as their plan gives them, counted only for parts they may hear", async () => {
+  const bank = bankOf(['sapiens']);
+  const meter = memoryMeter();
+  const take = async () => (await meter.take('reader', null, DAY, 'books', { account: 3 })) === 'ok';
+  const l = hearing([summary('sapiens')], { take });
+  const said: Awaited<ReturnType<typeof hearBook>>[] = [];
+  for (let part = 0; part < 4; part++) said.push(await hearBook(true, bank, ask('sapiens', part), l));
+  assert.ok(said.slice(0, 3).every(heard));
+  assert.equal(said[3], 'enough');
+  // A part the plan does not open is refused before it is counted.
+  const free = memoryMeter();
+  const freeTake = async () => (await free.take('free', null, DAY, 'books', { account: 3 })) === 'ok';
+  const week = bookOfTheWeek(bank, DAY);
+  assert.equal(week, 'sapiens');
+  const other = bankOf(['sapiens', 'thinking-fast']);
+  const notTheWeek = ['sapiens', 'thinking-fast'].find((b) => !freeBooks(other, DAY).has(b))!;
+  assert.equal(await hearBook(false, other, ask(notTheWeek, 1), hearing([summary(notTheWeek)], { take: freeTake })), 'plus');
+  assert.equal(free.accounts.get(`free/${DAY}`)?.books ?? 0, 0);
+});
+
+test("one address has so many characters of new audio a day, shared with Listen: past them no new part is read, and it is said to be tomorrow's", async () => {
+  const bank = bankOf(['sapiens']);
+  const s = summary('sapiens');
+  const meter = memoryMeter();
+  const first = spokenPart(s, 0)!;
+  const l = hearing([s], { gate: addressGate(meter, 'place-a', DAY, first.length + 5) });
+  assert.ok(heard(await hearBook(true, bank, ask('sapiens', 0), l)));
+  assert.equal(meter.places.get('place-a')!.chars, first.length);
+  assert.deepEqual(await hearBook(true, bank, ask('sapiens', 1), l), { none: 'unavailable', why: 'address', until: 'tomorrow' });
+  assert.equal(l.voice.asked.length, 1);
+  // What was read before still plays.
+  assert.ok(heard(await hearBook(true, bank, ask('sapiens', 0), l)));
+  assert.equal(l.ledger.spend.get(MONTH)!.held, 0);
 });

@@ -7,7 +7,7 @@ import { buildProfile, readOnboarding, readTrace, weightsOn, dayNumberOf, Event,
 import { arrangeDay, commonOfEdition, dealDay, dealOwn, drawn, drawnWeights, explorerDay, ownCardsFor, questionOfEdition, DRAWN_WEIGHT, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_WEIGHT } from './deal.js';
 import { ALL_TIME_SEED, LIST_CARDS, LIST_READERS, Tallies, allTime, askingCards, buildGlobalExplore, buildPersonalExplore, pickedCards, topList, worthShowing } from './explore.js';
 import { search } from './search.js';
-import { askableDate, datesToPrepare } from './serve.js';
+import { SHELF_EVERY_MS, askableDate, datesToPrepare, hourFor } from './serve.js';
 
 const bank = Bank.bundled();
 const NOW = Date.UTC(2026, 9, 3, 9, 30);
@@ -606,6 +606,25 @@ test('the first week leans to the drawn cards, and every day opens on a drawing 
   };
   const early = musicIn(0), past = musicIn(SHOWCASE_DAYS);
   assert.ok(Math.abs(early - past) <= 10, `music cards: ${early} in the first week against ${past} after, of 200`);
+});
+
+test("the hour reads a reader only for what it has to do: the days not yet dealt, and a shelf a day old", () => {
+  const rome = 60;
+  const morning = Date.UTC(2026, 9, 3, 9, 0);
+  const evening = Date.UTC(2026, 9, 3, 17, 30);
+  // Today dealt and the shelf fresh: nothing, and so nothing is read.
+  assert.deepEqual(hourFor({ tz: rome }, morning, new Set(['2026-10-03']), morning - 3_600_000), { dates: [], shelf: false });
+  // From the late afternoon, tomorrow too.
+  assert.deepEqual(hourFor({ tz: rome }, evening, new Set(['2026-10-03']), evening - 3_600_000), { dates: ['2026-10-04'], shelf: false });
+  // A reader never dealt: today, and the shelf they never had.
+  assert.deepEqual(hourFor({ tz: rome }, morning, new Set(), undefined), { dates: ['2026-10-03'], shelf: true });
+  // A shelf made more than a day's run ago is made again.
+  assert.equal(hourFor({ tz: rome }, morning, new Set(['2026-10-03']), morning - SHELF_EVERY_MS - 1).shelf, true);
+  assert.equal(hourFor({ tz: rome }, morning, new Set(['2026-10-03']), morning - SHELF_EVERY_MS).shelf, false);
+  // The dates are always the ones the day asks for.
+  for (const nowMs of [morning, evening]) {
+    assert.deepEqual(hourFor({ tz: rome }, nowMs, new Set(), 0).dates, datesToPrepare({ tz: rome }, nowMs));
+  }
 });
 
 test('a day is arranged with its drawn read first, then the easy before the hard', () => {

@@ -1,10 +1,13 @@
 // What the AI may spend, shared by every function that asks the model: the
 // news each morning (news.ts), a question about a card (ask.ts) and the
-// coach's note (coach.ts). One budget for all of them, set in limits.ts: so
-// much a month and so much a day (UTC), counted in Firestore (ai/spend-{month}
-// and ai/spend-{day}). Once either is spent nothing asks the model until it
-// turns: the news keeps the paper it has, and a question or a note is "not
-// available right now".
+// coach's note (coach.ts). One budget for all of them: so much a month and so
+// much a day (UTC), set by the knobs `ai.monthCents` and `ai.dayCents`
+// (knobs.ts, from the remote document, so the owner can raise either without
+// a deploy; limits.ts holds the values without one), counted in Firestore
+// (ai/spend-{month} and ai/spend-{day}). Once either is spent nothing asks
+// the model until it turns: the news keeps the paper it has, a question or a
+// note whose day is spent is "back tomorrow", and one whose month is spent
+// is "not available right now".
 //
 // Hard, not hopeful: before a call, the most it could cost (its prompt and
 // every token it may write) is held back from the day's and the month's
@@ -67,13 +70,19 @@ export interface Limits {
 
 export const LIMITS: Limits = { day: DAY_BUDGET_USD, month: MONTH_BUDGET_USD };
 
+/** Which budget a call found spent: the day's, or its month's. */
+export type Spent = 'day' | 'month';
+
 /** Where the spending is kept. */
 export interface Ledger {
   /**
    * Holds back [usd] of [day]'s budget and its month's for a call about to
-   * be made. False, and nothing held, when that would pass either.
+   * be made: true. When that would pass either, nothing is held, and the
+   * answer says which: the month's when both would pass, since a day's room
+   * is no use in a month that has none (false from a ledger that cannot
+   * say is taken as the month's).
    */
-  reserve(day: string, usd: number): Promise<boolean>;
+  reserve(day: string, usd: number): Promise<boolean | Spent>;
   /**
    * A call is over: the [held] amount is let go, and what it cost, from
    * [usage], is counted with its tokens under [what] ("news", "ask",
@@ -83,10 +92,13 @@ export interface Ledger {
   settle(day: string, held: number, usage: Usage | null, what: string): Promise<void>;
 }
 
-/** The model was not asked: the day's or the month's budget is spent. */
+/** The model was not asked: the day's or the month's budget is spent ([which]). */
 export class BudgetSpent extends Error {
-  constructor(readonly day: string) {
-    super(`the AI budget of ${day} or its month is spent`);
+  constructor(
+    readonly day: string,
+    readonly which: Spent = 'month',
+  ) {
+    super(`the AI budget of ${which === 'day' ? day : `${day} or its month`} is spent`);
     this.name = 'BudgetSpent';
   }
 }
@@ -103,7 +115,8 @@ export async function withinBudget<T extends { usage: Usage | null }>(
   what: string,
   call: () => Promise<T>,
 ): Promise<T> {
-  if (!(await ledger.reserve(day, worst))) throw new BudgetSpent(day);
+  const room = await ledger.reserve(day, worst);
+  if (room !== true) throw new BudgetSpent(day, room === 'day' ? 'day' : 'month');
   let usage: Usage | null = null;
   try {
     const out = await call();
@@ -129,25 +142,35 @@ export interface Spend {
   by: Record<string, { usd: number; calls: number }>;
 }
 
+/** The limits a ledger keeps to: fixed, or read afresh before each call (the knobs). */
+export type LimitsOf = Limits | (() => Limits | Promise<Limits>);
+
+async function limitsNow(limits: LimitsOf): Promise<Limits> {
+  return typeof limits === 'function' ? await limits() : limits;
+}
+
 /** The spending in Firestore, ai/spend-{yyyy-mm-dd} and ai/spend-{yyyy-mm},
  * written by the server alone. */
-export function firestoreLedger(db: Firestore, limits: Limits = LIMITS): Ledger {
+export function firestoreLedger(db: Firestore, limitsOf: LimitsOf = LIMITS): Ledger {
   const docs = (day: string) => [db.collection('ai').doc(`spend-${day}`), db.collection('ai').doc(`spend-${day.slice(0, 7)}`)];
   return {
-    reserve: (day, usd) =>
-      db.runTransaction(async (t) => {
+    reserve: async (day, usd) => {
+      const limits = await limitsNow(limitsOf);
+      return db.runTransaction(async (t) => {
         const [dayRef, monthRef] = docs(day);
         const [d, m] = await Promise.all([t.get(dayRef), t.get(monthRef)]);
         const used = (s: typeof d) => (s.get('usd') ?? 0) + Math.max(0, s.get('held') ?? 0);
-        if (used(d) + usd > limits.day || used(m) + usd > limits.month) {
+        const month = used(m) + usd > limits.month;
+        if (month || used(d) + usd > limits.day) {
           t.set(dayRef, { refused: FieldValue.increment(1) }, { merge: true });
           t.set(monthRef, { refused: FieldValue.increment(1) }, { merge: true });
-          return false;
+          return month ? 'month' : 'day';
         }
         t.set(dayRef, { held: FieldValue.increment(usd) }, { merge: true });
         t.set(monthRef, { held: FieldValue.increment(usd) }, { merge: true });
         return true;
-      }),
+      });
+    },
     settle: async (day, held, usage, what) => {
       const usd = usage ? costOf(usage) : 0;
       const calls = usage ? 1 : 0;
@@ -185,10 +208,11 @@ export function memoryLedger(limits: Partial<Limits> = {}): Ledger & { spend: Ma
     async reserve(day, usd) {
       const d = of(day);
       const m = of(day.slice(0, 7));
-      if (used(d) + usd > dayLimit || used(m) + usd > monthLimit) {
+      const month = used(m) + usd > monthLimit;
+      if (month || used(d) + usd > dayLimit) {
         d.refused++;
         m.refused++;
-        return false;
+        return month ? 'month' : 'day';
       }
       d.held += usd;
       m.held += usd;

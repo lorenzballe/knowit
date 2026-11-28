@@ -1,0 +1,22 @@
+{
+ "flags": {
+  "appCheck.enforce": {"default": false}
+ },
+ "tunables": {
+  "ai.dayCents": {"type": "count", "default": 100, "min": 0, "max": 100000},
+  "ai.monthCents": {"type": "count", "default": 1500, "min": 0, "max": 1000000},
+  "ai.trialPerDay": {"type": "count", "default": 10, "min": 0, "max": 200},
+  "ai.plusPerDay": {"type": "count", "default": 30, "min": 0, "max": 500},
+  "ai.perAddressDay": {"type": "count", "default": 100, "min": 0, "max": 100000},
+  "listen.dayChars": {"type": "count", "default": 25000, "min": 0, "max": 10000000},
+  "listen.monthChars": {"type": "count", "default": 250000, "min": 0, "max": 100000000},
+  "listen.trialCardsPerDay": {"type": "count", "default": 5, "min": 1, "max": 50},
+  "listen.plusCardsPerDay": {"type": "count", "default": 15, "min": 1, "max": 100},
+  "books.monthChars": {"type": "count", "default": 120000, "min": 0, "max": 100000000},
+  "books.freePartsPerDay": {"type": "count", "default": 12, "min": 0, "max": 200},
+  "books.trialPartsPerDay": {"type": "count", "default": 24, "min": 0, "max": 500},
+  "books.plusPartsPerDay": {"type": "count", "default": 60, "min": 0, "max": 1000},
+  "audio.perAddressDayChars": {"type": "count", "default": 30000, "min": 0, "max": 10000000},
+  "gift.perAddressMonth": {"type": "count", "default": 5, "min": 0, "max": 10000}
+ }
+}
