@@ -346,50 +346,45 @@ class _PointsMomentState extends State<PointsMoment>
     // Nothing of it past the shelf's own top, where the status bar is.
     return IgnorePointer(
       child: ClipRect(
-        child: Builder(
-          builder: (context) {
-            return AnimatedBuilder(
-              animation: Listenable.merge([_take, _away]),
-              builder: (context, _) {
-                final double t = _take.value;
-                final double come = _still ? 1 : _Beat.come.transform(t);
-                final double go = _still ? 0 : _Beat.go.transform(t);
-                // In from over the top of the shelf and back up out of it,
-                // as a phone's banner comes and goes: whole all the while,
-                // it covers the head under it and never shows it through.
-                const double above =
-                    PointsMoment.top + PointsMoment.height + 16;
-                final double dy = -above * (1 - come) - above * go;
-                return Stack(
-                  key: const ValueKey('points-moment'),
-                  clipBehavior: Clip.none,
-                  children: [
-                    Positioned(
-                      top: PointsMoment.top,
-                      left: PointsMoment.side,
-                      right: PointsMoment.side,
-                      height: PointsMoment.height,
-                      child: Transform.translate(
-                        offset: Offset(0, dy),
-                        child: Opacity(
-                          opacity: 1 - _away.value,
-                          child: _Capsule(
-                            space: _space,
-                            words: _words,
-                            told: widget.told,
-                            counted: _still ? 1 : _Beat.count.transform(t),
-                            confetti: ConfettiPainter(
-                              pieces: _confetti,
-                              t: _Beat.sinceBurst(t),
-                              still: _still,
-                            ),
-                          ),
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_take, _away]),
+          builder: (context, _) {
+            final double t = _take.value;
+            final double come = _still ? 1 : _Beat.come.transform(t);
+            final double go = _still ? 0 : _Beat.go.transform(t);
+            // In from over the top of the shelf and back up out of it,
+            // as a phone's banner comes and goes: whole all the while,
+            // it covers the head under it and never shows it through.
+            const double above = PointsMoment.top + PointsMoment.height + 16;
+            final double dy = -above * (1 - come) - above * go;
+            return Stack(
+              key: const ValueKey('points-moment'),
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  top: PointsMoment.top,
+                  left: PointsMoment.side,
+                  right: PointsMoment.side,
+                  height: PointsMoment.height,
+                  child: Transform.translate(
+                    offset: Offset(0, dy),
+                    child: Opacity(
+                      opacity: 1 - _away.value,
+                      child: _Capsule(
+                        space: _space,
+                        words: _words,
+                        told: widget.told,
+                        counted: _still ? 1 : _Beat.count.transform(t),
+                        confetti: ConfettiPainter(
+                          pieces: _confetti,
+                          t: _Beat.sinceBurst(t),
+                          still: _still,
                         ),
                       ),
                     ),
-                  ],
-                );
-              },
+                  ),
+                ),
+              ],
             );
           },
         ),
@@ -493,12 +488,29 @@ class _Capsule extends StatelessWidget {
               : part(
                   key: const ValueKey('points-moment-points'),
                   what: l.scoreTitle,
+                  // The room of the number it counts up to, kept from the
+                  // start: the count never moves the streak beside it.
                   number: ScoreLit(
-                    child: Text(
-                      signedNumber(context, (n.points * counted).round()),
-                      key: const ValueKey('points-moment-figure'),
-                      maxLines: 1,
-                      style: figure,
+                    child: Stack(
+                      alignment: Alignment.centerRight,
+                      children: [
+                        ExcludeSemantics(
+                          child: Opacity(
+                            opacity: 0,
+                            child: Text(
+                              signedNumber(context, n.points),
+                              maxLines: 1,
+                              style: figure,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          signedNumber(context, (n.points * counted).round()),
+                          key: const ValueKey('points-moment-figure'),
+                          maxLines: 1,
+                          style: figure,
+                        ),
+                      ],
                     ),
                   ),
                 );

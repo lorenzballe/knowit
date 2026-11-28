@@ -21,10 +21,12 @@ import 'package:astuto/analytics.dart';
 import 'package:astuto/data/daily.dart' show dealDay;
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/debug_flags.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/push.dart';
@@ -182,6 +184,16 @@ final Finder _moment = find.byKey(const ValueKey('points-moment'));
 final Finder _capsule = find.byKey(const ValueKey('points-moment-capsule'));
 final Finder _sheet = find.byKey(const ValueKey('reminder-ask'));
 
+/// The points as the capsule says them now.
+String _figure(WidgetTester tester) => tester
+    .widget<Text>(
+      find.descendant(
+        of: _capsule,
+        matching: find.byKey(const ValueKey('points-moment-figure')),
+      ),
+    )
+    .data!;
+
 ConfettiPainter _confetti(WidgetTester tester) =>
     tester
             .widget<CustomPaint>(
@@ -228,10 +240,7 @@ void main() {
       expect(points, greaterThan(0));
       // Open, the confetti thrown, the points counted.
       await tester.pump(const Duration(milliseconds: 1100));
-      expect(
-        find.descendant(of: _capsule, matching: find.text('+$points')),
-        findsOneWidget,
-      );
+      expect(_figure(tester), '+$points');
       expect(
         find.descendant(of: _capsule, matching: find.text('2')),
         findsOneWidget,
@@ -484,11 +493,7 @@ void main() {
       }
       final AppState app = _appOf(tester);
       final String points = '+${scoreBookOf(app).overall.today}';
-      expect(
-        find.descendant(of: _capsule, matching: find.text(points)),
-        findsOneWidget,
-        reason: 'whole at once',
-      );
+      expect(_figure(tester), points, reason: 'whole at once');
       await tester.pump(const Duration(milliseconds: 900));
       expect(tester.getRect(_capsule), first);
       expect(identical(_confetti(tester).pieces, lying.pieces), isTrue);
@@ -497,6 +502,43 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump();
       expect(_moment, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('shown from the developer tools with a sample day, over the '
+        'profile, and gone on its own', (tester) async {
+      final bool tools = debugToolsOn;
+      addTearDown(() => debugToolsOn = tools);
+      debugToolsOn = true;
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues(_back());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
+      await _settle(tester);
+      final Finder list = find
+          .descendant(
+            of: find.byType(ProfileScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      final Finder show = find.byKey(const ValueKey('debug-points-moment'));
+      await tester.scrollUntilVisible(show, 400, scrollable: list);
+      await _settle(tester);
+      await tester.tap(show);
+      // The frame it is put on, then the time it takes to count.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1100));
+      expect(
+        find.byKey(const ValueKey('points-moment-preview')),
+        findsOneWidget,
+      );
+      expect(_figure(tester), '+23');
+      await _settle(tester, 20);
+      expect(find.byKey(const ValueKey('points-moment-preview')), findsNothing);
+      expect(find.byType(ProfileScreen), findsOneWidget);
+      // A preview is only looked at: today's points are still to be told.
+      expect(pointsMomentDue(_appOf(tester)), isTrue);
       await tester.pumpWidget(const SizedBox());
     });
 
