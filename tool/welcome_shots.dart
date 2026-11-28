@@ -227,7 +227,11 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('intro-start')));
         await run(tester, 1200);
         await shoot('de-small-loves');
+        // On this phone the grid scrolls: each is brought up, as a reader
+        // would, before it is tapped.
         for (final String key in const ['space', 'history', 'music']) {
+          await tester.ensureVisible(find.byKey(ValueKey('love-$key')));
+          await run(tester, 300);
           await tester.tap(find.byKey(ValueKey('love-$key')));
           await run(tester, 300);
         }
