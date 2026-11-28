@@ -8179,11 +8179,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get firstDayTitle => 'Twój pierwszy dzień za tobą';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return 'Byłeś pewien na $sure% i trafiłeś $right z $total.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return 'Trafiłeś $right z $total.';
   }
@@ -8195,6 +8190,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String firstDayReminded(String time) {
     return 'Przypomnimy ci jutro o $time.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return 'Byłeś pewien na $sure% i trafiłeś $right z $total: prawie po równo.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return 'Byłeś pewien na $sure% i trafiłeś $right z $total: wiesz więcej, niż myślisz.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return 'Byłeś pewien na $sure% i trafiłeś $right z $total. Za kilka dni zobaczysz, ile warte jest twoje „na pewno”.';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => 'jutro na początek';
 
   @override
   String get earlyReadingTag => 'Pierwszy odczyt';

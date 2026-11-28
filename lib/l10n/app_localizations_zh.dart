@@ -7240,11 +7240,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstDayTitle => '你的第一天完成了';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return '你有 $sure% 的把握，$total 题答对 $right 题。';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return '$total 题答对 $right 题。';
   }
@@ -7256,6 +7251,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String firstDayReminded(String time) {
     return '明天 $time 提醒你。';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return '你有 $sure% 的把握，$total 题答对 $right 题：几乎刚好。';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return '你有 $sure% 的把握，$total 题答对 $right 题：你知道的比你以为的多。';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return '你有 $sure% 的把握，$total 题答对 $right 题。再过几天，你就会知道自己的“确定”值多少。';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => '明天的第一张';
 
   @override
   String get earlyReadingTag => '初步结果';

@@ -7152,15 +7152,6 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('firstDayTitle') ?? _base.firstDayTitle;
 
   @override
-  String firstDaySureRight(int sure, int right, int total) =>
-      _words.format('firstDaySureRight', localeName, {
-        'sure': sure,
-        'right': right,
-        'total': total,
-      }) ??
-      _base.firstDaySureRight(sure, right, total);
-
-  @override
   String firstDayRight(int right, int total) =>
       _words.format('firstDayRight', localeName, {
         'right': right,
@@ -7176,6 +7167,37 @@ class RemoteLocalizations extends AppLocalizations {
   String firstDayReminded(String time) =>
       _words.format('firstDayReminded', localeName, {'time': time}) ??
       _base.firstDayReminded(time);
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) =>
+      _words.format('firstDaySureEven', localeName, {
+        'sure': sure,
+        'right': right,
+        'total': total,
+      }) ??
+      _base.firstDaySureEven(sure, right, total);
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) =>
+      _words.format('firstDaySureUnder', localeName, {
+        'sure': sure,
+        'right': right,
+        'total': total,
+      }) ??
+      _base.firstDaySureUnder(sure, right, total);
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) =>
+      _words.format('firstDaySureOver', localeName, {
+        'sure': sure,
+        'right': right,
+        'total': total,
+      }) ??
+      _base.firstDaySureOver(sure, right, total);
+
+  @override
+  String get firstDayOpensTomorrow =>
+      _words.text('firstDayOpensTomorrow') ?? _base.firstDayOpensTomorrow;
 
   @override
   String get earlyReadingTag =>

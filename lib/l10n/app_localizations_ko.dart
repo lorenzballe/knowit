@@ -7276,11 +7276,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstDayTitle => '첫날을 마쳤어요';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return '$sure% 확신했고, $total개 중 $right개를 맞혔어요.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return '$total개 중 $right개를 맞혔어요.';
   }
@@ -7292,6 +7287,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String firstDayReminded(String time) {
     return '내일 $time에 알려 드릴게요.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return '$sure% 확신했고, $total개 중 $right개를 맞혔어요. 거의 딱 맞아요.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return '$sure% 확신했고, $total개 중 $right개를 맞혔어요. 생각보다 더 많이 알고 있어요.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return '$sure% 확신했고, $total개 중 $right개를 맞혔어요. 며칠이면 내 ‘확신’의 가치가 보여요.';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => '내일의 첫 장';
 
   @override
   String get earlyReadingTag => '잠정 결과';

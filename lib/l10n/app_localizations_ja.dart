@@ -7246,11 +7246,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstDayTitle => '最初の1日、完了';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return '自信は$sure%、$total問中$right問正解でした。';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return '$total問中$right問正解でした。';
   }
@@ -7262,6 +7257,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String firstDayReminded(String time) {
     return '明日$timeにお知らせします。';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return '自信は$sure%、$total問中$right問正解。ほぼぴったりです。';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return '自信は$sure%、$total問中$right問正解。思っているより、あなたは知っています。';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return '自信は$sure%、$total問中$right問正解。数日で、あなたの「間違いない」の価値が見えてきます。';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => '明日の最初の一枚';
 
   @override
   String get earlyReadingTag => '暫定';

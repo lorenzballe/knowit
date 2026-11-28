@@ -1,7 +1,11 @@
 // The end of a reader's first day, celebrated (lib/widgets/first_day.dart):
 // a screen of its own right after the fifth card, on the first finished day
 // and never again; its numbers — the streak, the points the day earned, how
-// sure against how right, with and without the cards' how-sure question;
+// sure against how right, with and without the cards' how-sure question,
+// and what that says of the reader; the ring of the day's five in their
+// colours, the confetti thrown from it once as it closes and gone, and for
+// a reader who asked for less motion lying still; tomorrow's first subject,
+// as the shelf names it;
 // "Remind me tomorrow", which asks the reminder down the shell's own road,
 // once, the shell asking nothing more that evening; Today's challenge, on
 // Explore; the card after
@@ -28,6 +32,7 @@ import 'package:astuto/debug_flags.dart';
 import 'package:astuto/explore/blocks/core/your_day_block.dart'
     show kStreakOrange;
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/l10n/l10n.dart' show SubjectNames;
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
@@ -39,6 +44,7 @@ import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/sync/invite.dart';
 import 'package:astuto/sync/push.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/confetti.dart';
 import 'package:astuto/widgets/first_day.dart';
 import 'package:astuto/widgets/level_up.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
@@ -196,12 +202,7 @@ Map<String, Object> _five() => {
 String _said(List<Pill> cards, List<bool> right, {List<int?>? sure}) =>
     jsonEncode([
       for (var i = 0; i < cards.length; i++)
-        {
-          'c': sure?[i],
-          'k': right[i],
-          'p': cards[i].id,
-          'd': _day(0),
-        },
+        {'c': sure?[i], 'k': right[i], 'p': cards[i].id, 'd': _day(0)},
     ]);
 
 /// Graded cards of the bank, [n] of them, of [difficulty] when given, none
@@ -294,9 +295,25 @@ Widget _host(Widget child, {String language = 'en', bool dark = true}) =>
       home: child,
     );
 
-/// The screen's own words, as drawn.
-String _textOf(WidgetTester tester, String key) =>
-    tester.widget<Text>(find.byKey(ValueKey(key))).data!;
+/// The screen's own words, as drawn: a [Text], or the one inside the
+/// lines broken evenly (BalancedText).
+String _textOf(WidgetTester tester, String key) {
+  final Finder at = find.byKey(ValueKey(key));
+  final Widget widget = tester.widget(at);
+  if (widget is Text) return widget.data!;
+  return tester
+      .widget<Text>(find.descendant(of: at, matching: find.byType(Text)))
+      .data!;
+}
+
+/// The confetti as it is painted now.
+ConfettiPainter _confetti(WidgetTester tester) =>
+    tester
+            .widget<CustomPaint>(
+              find.byKey(const ValueKey('first-day-confetti')),
+            )
+            .painter!
+        as ConfettiPainter;
 
 void main() {
   setUpAll(loadFonts);
@@ -407,8 +424,10 @@ void main() {
       expect(_appOf(tester).firstDayCelebratedOn, _day(0));
       // The offer is on the table under it, unseen until it goes.
       expect(_offer, findsNothing);
-      expect(find.byKey(const ValueKey('magic-card'), skipOffstage: false),
-          findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('magic-card'), skipOffstage: false),
+        findsOneWidget,
+      );
       expect(find.text(_en.firstDayTitle), findsOneWidget);
       expect(said.of('first day shown'), hasLength(1));
 
@@ -507,8 +526,10 @@ void main() {
       await _wait(tester);
       expect(_sheet, findsOneWidget, reason: 'the shell asks, as before');
       expect(said.of('push preprompt shown').single['reason'], 'day done');
-      expect(said.of('push preprompt shown').single.containsKey('from'),
-          isFalse);
+      expect(
+        said.of('push preprompt shown').single.containsKey('from'),
+        isFalse,
+      );
       await tester.pumpWidget(const SizedBox());
     });
   });
@@ -553,10 +574,7 @@ void main() {
       ]);
       // In the button's place, when it will come; the challenge stays.
       expect(_remind, findsNothing);
-      expect(
-        find.text(_en.firstDayReminded('7:00 PM')),
-        findsOneWidget,
-      );
+      expect(find.text(_en.firstDayReminded('7:00 PM')), findsOneWidget);
       expect(_challenge, findsOneWidget);
 
       await tester.tap(_close);
@@ -651,9 +669,7 @@ void main() {
       }
     });
 
-    testWidgets('not there where notifications are on already', (
-      tester,
-    ) async {
+    testWidgets('not there where notifications are on already', (tester) async {
       _noWidgets(tester);
       _serverSays();
       SharedPreferences.setMockInitialValues(_installed());
@@ -706,10 +722,7 @@ void main() {
       expect(_celebration, findsNothing);
       expect(said.of('first day challenge tapped'), hasLength(1));
       expect(said.of('first day closed').single['left_by'], 'challenge');
-      expect(
-        said.of('tab opened').last,
-        {'tab': 'explore', 'by': 'first day'},
-      );
+      expect(said.of('tab opened').last, {'tab': 'explore', 'by': 'first day'});
       expect(find.byType(ExploreScreen), findsOneWidget);
       expect(_exploreList(tester).pixels, 0, reason: 'at its top');
       // The challenge, there to be played: its name, as its head sets it,
@@ -761,8 +774,57 @@ void main() {
       expect(n.sure, 70);
       expect(n.points, scoreBookOf(app).overall.today);
       expect(n.points, greaterThan(0));
-      expect(n.line(_it), 'Eri sicuro al 70%, hai indovinato 2 su 3.');
-      expect(n.line(_en), 'You were 70% sure, and got 2 of 3 right.');
+      // 70% sure, 67% right: within five points, a close match.
+      expect(
+        n.line(_it),
+        'Eri sicuro al 70%, hai indovinato 2 su 3: quasi alla pari.',
+      );
+      expect(
+        n.line(_en),
+        'You were 70% sure, and got 2 of 3 right: a close match.',
+      );
+    });
+
+    test('more often right than sure: they know more than they think — the '
+        'owner\'s own first day, 80% sure and 1 of 1', () async {
+      final AppState app = await readyApp({
+        ..._five(),
+        'knowit.todayIndex': kPillsPerDay,
+        'knowit.judgements': _said(
+          _graded(1, difficulty: Difficulty.medium),
+          [true],
+          sure: [80],
+        ),
+      });
+      final FirstDayNumbers n = FirstDayNumbers.of(app);
+      expect(
+        n.line(_en),
+        'You were 80% sure, and got 1 of 1 right: you know more than you '
+        'think.',
+      );
+      expect(
+        n.line(_it),
+        'Eri sicuro all’80%, hai indovinato 1 su 1: ne sai più di quanto '
+        'pensi.',
+      );
+    });
+
+    test('in every language a line for each of the three, never the same '
+        'twice, each saying its numbers', () {
+      for (final Locale locale in AppLocalizations.supportedLocales) {
+        final AppLocalizations l = lookupAppLocalizations(locale);
+        final List<String> said = [
+          l.firstDaySureEven(70, 3, 4),
+          l.firstDaySureUnder(60, 4, 4),
+          l.firstDaySureOver(90, 1, 4),
+        ];
+        expect(said.toSet(), hasLength(3), reason: '$locale');
+        for (final String line in said) {
+          expect(line, contains('4'), reason: '$locale: $line');
+          expect(line.trim(), isNotEmpty);
+        }
+        expect(l.firstDayOpensTomorrow.trim(), isNotEmpty, reason: '$locale');
+      }
     });
 
     test('one right answer on a card of middling difficulty, worth 1,050, '
@@ -770,10 +832,9 @@ void main() {
       final AppState app = await readyApp({
         ..._five(),
         'knowit.todayIndex': kPillsPerDay,
-        'knowit.judgements': _said(
-          _graded(1, difficulty: Difficulty.medium),
-          [true],
-        ),
+        'knowit.judgements': _said(_graded(1, difficulty: Difficulty.medium), [
+          true,
+        ]),
       });
       // 24 × (1 − 1/(1 + 10^(50/400))) = 13.7
       expect(FirstDayNumbers.of(app).points, 14);
@@ -783,13 +844,7 @@ void main() {
       final AppState app = await readyApp({
         ..._five(),
         'knowit.todayIndex': kPillsPerDay,
-        'knowit.judgements': _said(_graded(5), [
-          true,
-          true,
-          false,
-          true,
-          true,
-        ]),
+        'knowit.judgements': _said(_graded(5), [true, true, false, true, true]),
       });
       final FirstDayNumbers n = FirstDayNumbers.of(app);
       expect(n.sure, isNull);
@@ -810,7 +865,18 @@ void main() {
       });
       final FirstDayNumbers n = FirstDayNumbers.of(app);
       expect(n.sure, 80);
-      expect(n.line(_it), 'Eri sicuro all’80%, hai indovinato 2 su 3.');
+      // 80% sure, 67% right: more sure than right, and nothing held
+      // against the reader for it.
+      expect(
+        n.line(_it),
+        'Eri sicuro all’80%, hai indovinato 2 su 3. Tra qualche giorno '
+        'scopri quanto vale il tuo «sono sicuro».',
+      );
+      expect(
+        n.line(_en),
+        'You were 80% sure, and got 2 of 3 right. In a few days you’ll see '
+        'what your “sure” is worth.',
+      );
     });
 
     test('only today\'s answers, and none at all says nothing', () async {
@@ -827,8 +893,9 @@ void main() {
       expect(n.line(_en), isNull);
     });
 
-    testWidgets('as drawn: the date, the headline, the flame and the one, the '
-        'points, and the line', (tester) async {
+    testWidgets('as drawn: the ring with the points in it, the date, the '
+        'headline, the line, the flame and the one, and tomorrow\'s first '
+        'subject as the shelf names it', (tester) async {
       final List<Pill> cards = _graded(3, difficulty: Difficulty.medium);
       final AppState app = await readyApp({
         ..._five(),
@@ -842,22 +909,34 @@ void main() {
           sure: [70, 80, 60],
         ),
       });
-      await tester.pumpWidget(
-        _host(FirstDayScreen(app: app), language: 'it'),
-      );
+      await tester.pumpWidget(_host(FirstDayScreen(app: app), language: 'it'));
       await _settle(tester, 20);
       expect(find.text('Il tuo primo giorno è fatto'), findsOneWidget);
       expect(
         _textOf(tester, 'first-day-line'),
-        'Eri sicuro al 70%, hai indovinato 2 su 3.',
+        'Eri sicuro al 70%, hai indovinato 2 su 3: quasi alla pari.',
       );
       expect(find.byKey(const ValueKey('first-day-flame')), findsOneWidget);
       expect(find.text('GIORNO DI FILA'), findsOneWidget);
-      expect(find.text('PUNTEGGIO ASTUTE'), findsOneWidget);
+      // The points inside the ring, over what they are.
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('first-day-ring')),
+          matching: find.text('PUNTEGGIO ASTUTE'),
+        ),
+        findsOneWidget,
+      );
       expect(
         _textOf(tester, 'first-day-points-figure'),
         '+${scoreBookOf(app).overall.today}',
       );
+      // Tomorrow's first card's subject, as the shelf deals and names it.
+      final Pill tomorrow = app.tomorrowsDeck.first;
+      expect(
+        _textOf(tester, 'first-day-tomorrow-name'),
+        _it.subjectOf(tomorrow.topic),
+      );
+      expect(find.text('LA PRIMA DI DOMANI'), findsOneWidget);
       // The date, as the day's: in capitals.
       expect(_textOf(tester, 'first-day-date'), contains(RegExp('[A-Z]')));
       // No reminder offered: Today's challenge alone.
@@ -867,7 +946,7 @@ void main() {
     });
 
     testWidgets('with no answer that counted, the day\'s cards in the points\' '
-        'place, and no line', (tester) async {
+        'place inside the ring, and no line', (tester) async {
       final AppState app = await readyApp({
         ..._five(),
         'knowit.todayIndex': kPillsPerDay,
@@ -876,7 +955,13 @@ void main() {
       await _settle(tester, 20);
       expect(find.byKey(const ValueKey('first-day-points')), findsNothing);
       expect(find.byKey(const ValueKey('first-day-cards')), findsOneWidget);
-      expect(find.text('CARDS READ'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('first-day-ring')),
+          matching: find.text('CARDS READ'),
+        ),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('first-day-line')), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
@@ -1005,9 +1090,8 @@ void main() {
             _host(
               Builder(
                 builder: (context) => MediaQuery(
-                  data: MediaQuery.of(
-                    context,
-                  ).copyWith(textScaler: TextScaler.linear(text)),
+                  data: MediaQuery.of(context)
+                      .copyWith(textScaler: TextScaler.linear(text)),
                   child: FirstDayScreen(
                     app: app,
                     numbers: const FirstDayNumbers(
@@ -1017,6 +1101,15 @@ void main() {
                       answered: 5,
                       right: 4,
                       sure: 80,
+                      colours: [
+                        Color(0xFFF2F1EC),
+                        Color(0xFFFF2D5F),
+                        Color(0xFFE040FB),
+                        Color(0xFF00D451),
+                        Color(0xFFF2F1EC),
+                      ],
+                      tomorrow: 'Human body',
+                      tomorrowColour: Color(0xFFFF2D5F),
                     ),
                     // A host that offers the reminder.
                     host: FirstDayHost(
@@ -1036,6 +1129,11 @@ void main() {
           expect(tester.takeException(), isNull, reason: why);
           final AppLocalizations l = lookupAppLocalizations(Locale(language));
           expect(find.text(l.firstDayTitle), findsOneWidget, reason: why);
+          expect(
+            find.byKey(const ValueKey('first-day-tomorrow')),
+            findsOneWidget,
+            reason: why,
+          );
           for (final Finder button in [_remind, _challenge, _close]) {
             expect(button.hitTestable(), findsOneWidget, reason: why);
           }
@@ -1091,6 +1189,17 @@ void main() {
               ? kStreakOrange
               : Color.lerp(kStreakOrange, const Color(0xFF000000), 0.12),
         );
+        // Thinking's white is drawn in the page's ink on paper, where white
+        // would not show; every other colour is itself.
+        final Palette palette = dark ? Palette.dark : Palette.light;
+        expect(
+          onPage(const Color(0xFFF2F1EC), palette),
+          dark ? const Color(0xFFF2F1EC) : palette.ink,
+        );
+        expect(
+          onPage(const Color(0xFF2B5CFF), palette),
+          const Color(0xFF2B5CFF),
+        );
         // Everything else in the page's own ink: the title.
         final RichText title = tester.widget<RichText>(
           find
@@ -1124,6 +1233,133 @@ void main() {
       );
       await tester.pump();
       expect(_textOf(tester, 'first-day-points-figure'), '+38');
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('confetti in the day\'s colours, thrown once from the ring as '
+        'it closes, never over the words, and gone before the take is '
+        'over: nothing is thrown again', (tester) async {
+      final AppState app = await readyApp({
+        ..._five(),
+        'knowit.todayIndex': kPillsPerDay,
+      });
+      await tester.pumpWidget(
+        _host(FirstDayScreen(app: app, numbers: FirstDayNumbers.sample)),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      // The ring going round: nothing thrown yet.
+      expect(_confetti(tester).pieces, isEmpty);
+      await tester.pump(const Duration(milliseconds: 800));
+      final ConfettiPainter thrown = _confetti(tester);
+      expect(thrown.pieces, isNotEmpty);
+      expect(thrown.still, isFalse);
+      // Cut from the day's five, each subject once; Thinking's white is the
+      // page's own at night.
+      expect(
+        {for (final ConfettiPiece q in thrown.pieces) q.colour},
+        {for (final Color c in FirstDayNumbers.sample.colours) c},
+      );
+      // From the ring, all of them.
+      final Rect ring = tester.getRect(
+        find.byKey(const ValueKey('first-day-ring')),
+      );
+      for (final ConfettiPiece q in thrown.pieces) {
+        expect(
+          (q.start - ring.center).distance,
+          lessThanOrEqualTo(ring.width / 2 + 0.5),
+        );
+      }
+      // Never over the words: whatever of it is drawn, at any moment of its
+      // flight, is above the date, where they begin.
+      expect(thrown.floor, isNotNull);
+      final Offset origin = tester.getTopLeft(
+        find.byKey(const ValueKey('first-day-confetti')),
+      );
+      final double words = tester
+          .getTopLeft(find.byKey(const ValueKey('first-day-date')))
+          .dy;
+      int seen = 0;
+      for (double at = 0; at <= 3; at += 0.04) {
+        final ConfettiPainter then = ConfettiPainter(
+          pieces: thrown.pieces,
+          t: at,
+          floor: thrown.floor,
+        );
+        for (final ConfettiPiece q in thrown.pieces) {
+          final shown = then.shown(q);
+          if (shown.opacity <= 0) continue;
+          seen++;
+          expect(shown.at.dy + origin.dy, lessThan(words), reason: 'at $at');
+        }
+      }
+      expect(seen, greaterThan(1000), reason: 'seen, and plenty of it');
+      // Seen while it flies; every piece gone by the end of the take, and
+      // the same pieces all the while: thrown once.
+      expect(thrown.pieces.any((q) => q.opacityAt(thrown.t + 0.3) > 0), isTrue);
+      await tester.pumpAndSettle();
+      final ConfettiPainter after = _confetti(tester);
+      expect(identical(after.pieces, thrown.pieces), isTrue);
+      expect(after.pieces.every((q) => q.opacityAt(after.t) == 0), isTrue);
+      expect(
+        ConfettiPainter.lengthOf(after.pieces),
+        lessThan(FirstDayScreen.take.inMilliseconds / 1000 - 1.3),
+      );
+      // Nothing left asking for frames.
+      expect(tester.binding.hasScheduledFrame, isFalse);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('for a reader who asked for less motion nothing moves: the '
+        'ring closed, the points whole, the confetti lying still round the '
+        'ring, clear of the words, and the same a second later', (
+      tester,
+    ) async {
+      final AppState app = await readyApp({
+        ..._five(),
+        'knowit.todayIndex': kPillsPerDay,
+      });
+      await tester.pumpWidget(
+        _host(
+          MediaQuery(
+            data: const MediaQueryData(
+              size: Size(402, 874),
+              disableAnimations: true,
+            ),
+            child: FirstDayScreen(app: app, numbers: FirstDayNumbers.sample),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+      final ConfettiPainter first = _confetti(tester);
+      expect(first.still, isTrue);
+      expect(first.pieces, isNotEmpty);
+      final Rect ring = tester.getRect(
+        find.byKey(const ValueKey('first-day-ring')),
+      );
+      final Rect title = tester.getRect(
+        find.byKey(const ValueKey('first-day-title')),
+      );
+      final Rect date = tester.getRect(
+        find.byKey(const ValueKey('first-day-date')),
+      );
+      for (final ConfettiPiece q in first.pieces) {
+        // Round the ring, never on it, nor on the words under it.
+        expect((q.start - ring.center).distance, greaterThan(ring.width / 2));
+        expect(title.inflate(4).contains(q.start), isFalse);
+        expect(date.inflate(4).contains(q.start), isFalse);
+      }
+      final String points = _textOf(tester, 'first-day-points-figure');
+      expect(points, '+38');
+      await tester.pump(const Duration(seconds: 1));
+      final ConfettiPainter later = _confetti(tester);
+      expect(later.still, isTrue);
+      expect(identical(later.pieces, first.pieces), isTrue);
+      expect(_textOf(tester, 'first-day-points-figure'), points);
+      expect(
+        tester.getRect(find.byKey(const ValueKey('first-day-ring'))),
+        ring,
+      );
       await tester.pumpWidget(const SizedBox());
     });
 
@@ -1207,8 +1443,10 @@ void main() {
       expect(_celebration, findsOneWidget);
       expect(
         _textOf(tester, 'first-day-line'),
-        'You were 70% sure, and got 4 of 5 right.',
+        'You were 70% sure, and got 4 of 5 right: you know more than you '
+        'think.',
       );
+      expect(_textOf(tester, 'first-day-tomorrow-name'), 'Space');
       // Its reminder sheet rises, and keeps nothing.
       await tester.tap(_remind);
       await _settle(tester);

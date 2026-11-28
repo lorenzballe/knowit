@@ -7472,11 +7472,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get firstDayTitle => 'İlk günün tamam';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return '%$sure emindin, $total sorudan $right tanesini doğru bildin.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return '$total sorudan $right tanesini doğru bildin.';
   }
@@ -7488,6 +7483,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String firstDayReminded(String time) {
     return 'Hatırlatma yarın saat $time.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return '%$sure emindin, $total sorudan $right tanesini doğru bildin: neredeyse başa baş.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return '%$sure emindin, $total sorudan $right tanesini doğru bildin: sandığından fazlasını biliyorsun.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return '%$sure emindin, $total sorudan $right tanesini doğru bildin. Birkaç gün içinde «eminim» sözünün değerini göreceksin.';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => 'yarının ilk kartı';
 
   @override
   String get earlyReadingTag => 'İlk sonuç';

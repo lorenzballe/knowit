@@ -6,22 +6,32 @@
 /// goes.
 ///
 /// Black at night and paper by day, as the app is, and as the first week's
-/// page is, which this is the first of. The day's date over the headline,
-/// "Your first day is done", in the display face; under it, between
-/// hairlines, the streak — its flame and its one, the screen's one colour,
-/// in the streak's own orange — and what the day's answers added to the
-/// Astute score; then one plain line, how sure the reader said they were
-/// against how many they got right. At the foot "Remind me tomorrow", which
+/// page is, which this is the first of. At its head the day's five as a
+/// ring, a stroke for each card in its subject's colour, drawn round in the
+/// order they were read; inside it what the day's answers added to the
+/// Astute score, counting up as the ring goes round, painted in the three
+/// colours the paywall paints its words in. As the ring closes the phone
+/// gives one firm tap, a light passes out from it, and confetti cut from
+/// the same five colours is thrown up from it once, behind everything, and
+/// melts away as it comes down, before it reaches the words, in a couple
+/// of seconds (lib/widgets/confetti.dart). Under it the day's date and
+/// "Your first day is done", in the display face; one plain line, how sure
+/// the reader said they were against how many they got right, and what
+/// that says of them, kindly and only as far as the numbers go; then,
+/// between hairlines, the streak — its flame and its one in the streak's
+/// own orange — and the subject tomorrow's first card is of, in its own
+/// colour, as the shelf names it. At the foot "Remind me tomorrow", which
 /// raises the reminder sheet down the shell's own road (main.dart), so it
 /// is asked once and counted once, and Today's challenge, the five
-/// questions everyone gets that day, at the top of Explore: the part of
-/// the app most worth sending to a friend, which the day's end used never
-/// to lead to. The way out quietly in the corner, as on a level reached
+/// questions everyone gets that day, at the top of Explore: the part of the
+/// app most worth sending to a friend, which the day's end used never to
+/// lead to. The way out quietly in the corner, as on a level reached
 /// (lib/widgets/level_up.dart).
 ///
-/// Nothing bounces and nothing falls from the sky: the lines rise into
-/// place one after another and the points count up from nothing; for a
-/// reader who asked for less motion everything is where it ends.
+/// Nothing bounces and nothing loops: the ring goes round once, the words
+/// rise into place one after another, the confetti is thrown once and
+/// never crosses them. For a reader who asked for less motion everything
+/// is where it ends, and the confetti lies still round the closed ring.
 library;
 
 import 'dart:math' as math;
@@ -32,7 +42,8 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../analytics.dart';
 import '../books/book_player_view.dart' show bookPlayerRoom;
-import '../data/pills_repository.dart' show dateKey;
+import '../data/pills_repository.dart' show dateKey, kPillsPerDay;
+import '../data/topics.dart' show kTopics, topicKeyForName;
 import '../explore/blocks/core/your_day_block.dart' show kStreakOrange;
 import '../l10n/dates.dart';
 import '../l10n/l10n.dart';
@@ -40,12 +51,15 @@ import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
+import 'balanced_text.dart';
 import 'chunky.dart';
+import 'confetti.dart';
 import 'fit_text.dart';
 import 'glass_round.dart';
 import 'motion.dart';
 import 'reminder_ask.dart' show showReminderAsk;
 import 'skill_score.dart' show scoreBookOf, scoreNumber, signedNumber;
+import 'subject_icon.dart' show SubjectIcon;
 import 'ui.dart' show ScreenView, clockTime;
 
 /// What the shell lends the celebration: whether the reminder may be asked
@@ -97,8 +111,44 @@ bool firstDayDue(AppState app) {
     return false;
   }
   if (app.firstDayCelebratedOn != null || !app.todayCompleted) return false;
+  return isFirstDayDone(app);
+}
+
+/// Whether the day finished today is the reader's first: no day finished
+/// before it. The days after it are told their points on the shelf
+/// (lib/widgets/points_moment.dart); this one has its celebration.
+bool isFirstDayDone(AppState app) {
   final String today = dateKey(app.today);
   return app.completedDates.every((d) => d == today);
+}
+
+/// The three colours the score is painted in: the paywall's own, which it
+/// paints the word its headline leans on in ("really"), yellow, teal and
+/// violet, here as there deepened on paper enough to read. The app's
+/// colours, where a number is the app's own rather than a subject's.
+List<Color> scoreLights(Palette p) => p.isDark
+    ? const [Color(0xFFFFE14D), Color(0xFF2DE0D2), Color(0xFF8B6CFF)]
+    : const [Color(0xFFD9A300), Color(0xFF00A99C), Color(0xFF6E3AFF)];
+
+/// [child] painted in [scoreLights], from its top left to its bottom right.
+class ScoreLit extends StatelessWidget {
+  const ScoreLit({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Color> lights = scoreLights(context.p);
+    return ShaderMask(
+      blendMode: BlendMode.srcIn,
+      shaderCallback: (Rect r) => LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: lights,
+      ).createShader(r),
+      child: child,
+    );
+  }
 }
 
 /// What the celebration says, read off the reader's own record.
@@ -110,21 +160,23 @@ class FirstDayNumbers {
     required this.answered,
     required this.right,
     this.sure,
+    this.colours = const [],
+    this.tomorrow,
+    this.tomorrowColour,
   });
 
   /// The reader's, as they stand now. The day's answers are every graded
   /// answer given today — the five's, and any card answered before them,
   /// which the score counts too — so the points and the answers are said
-  /// of the same day.
-  factory FirstDayNumbers.of(AppState app) {
+  /// of the same day. [tomorrow] is the card tomorrow opens on, worked out
+  /// once by whoever asks (it is a whole day dealt).
+  factory FirstDayNumbers.of(AppState app, {Pill? tomorrow}) {
     final String day = dateKey(app.today);
     final List<Judgement> todays = [
       for (final Judgement j in app.judgements)
         if (j.on == day) j,
     ];
-    final List<int> said = [
-      for (final Judgement j in todays) ?j.confidence,
-    ];
+    final List<int> said = [for (final Judgement j in todays) ?j.confidence];
     return FirstDayNumbers(
       // A first day finished is a streak of one, by what a streak is: said
       // as one even in the frame before the day's close is written down.
@@ -136,10 +188,16 @@ class FirstDayNumbers {
       sure: said.isEmpty
           ? null
           : (said.reduce((a, b) => a + b) / said.length).round(),
+      colours: [
+        for (final Pill p in app.todaysDeck.take(kPillsPerDay)) p.color,
+      ],
+      tomorrow: tomorrow?.topic,
+      tomorrowColour: tomorrow?.color,
     );
   }
 
-  /// A first day as the developer tools' preview shows it.
+  /// A first day as the developer tools' preview shows it: five subjects,
+  /// read in the opening's order, and Space to open the next.
   static const FirstDayNumbers sample = FirstDayNumbers(
     streak: 1,
     points: 38,
@@ -147,6 +205,15 @@ class FirstDayNumbers {
     answered: 5,
     right: 4,
     sure: 70,
+    colours: [
+      Color(0xFF00D451),
+      Color(0xFFFF7A1A),
+      Color(0xFFF2F1EC),
+      Color(0xFF9B5CFF),
+      Color(0xFF00E5A0),
+    ],
+    tomorrow: 'Space',
+    tomorrowColour: Color(0xFF2B5CFF),
   );
 
   /// The days in a row: one, on a first day.
@@ -168,17 +235,36 @@ class FirstDayNumbers {
   /// that asked them, in percent; null when no card asked that day.
   final int? sure;
 
-  /// The one plain line, how sure against how right: with the average
-  /// certainty where the reader said how sure they were, right of total
-  /// alone where they never were asked; null with no answer to speak of.
+  /// The colours of the day's cards, in the order they were read: the
+  /// strokes of the ring, and what the confetti is cut from.
+  final List<Color> colours;
+
+  /// The subject tomorrow's first card is of, as a card names it
+  /// ("Space"), and its colour; null with nothing to name.
+  final String? tomorrow;
+  final Color? tomorrowColour;
+
+  /// The one plain line, how sure against how right, and what that says of
+  /// the reader, as the profile and the paywall say it: within five points
+  /// either way a close match; more often right than sure, that they know
+  /// more than they think; more sure than right, nothing held against them,
+  /// only that a few more days will show what their "sure" is worth. Right
+  /// of total alone where they were never asked how sure; null with no
+  /// answer to speak of.
   String? line(AppLocalizations l) {
     if (answered == 0) return null;
     final int? said = sure;
-    return l.elided(
-      said == null
-          ? l.firstDayRight(right, answered)
-          : l.firstDaySureRight(said, right, answered),
-    );
+    if (said == null) return l.firstDayRight(right, answered);
+    final double gap = said - 100 * right / answered;
+    return l.elided(switch (gap) {
+      _ when gap.abs().round() <= 5 => l.firstDaySureEven(
+        said,
+        right,
+        answered,
+      ),
+      _ when gap > 0 => l.firstDaySureOver(said, right, answered),
+      _ => l.firstDaySureUnder(said, right, answered),
+    });
   }
 }
 
@@ -219,6 +305,10 @@ class FirstDayScreen extends StatefulWidget {
   /// nothing, and the reminder sheet it raises keeps nothing.
   final bool preview;
 
+  /// How long the take lasts, from the ring starting round to the last of
+  /// the confetti gone.
+  static const Duration take = Duration(milliseconds: 3900);
+
   /// The screen as it rises: a fade over the card the fifth left on the
   /// table, a beat after the throw; for a reader who asked for less motion,
   /// there at once.
@@ -254,14 +344,53 @@ class FirstDayScreen extends StatefulWidget {
   State<FirstDayScreen> createState() => _FirstDayScreenState();
 }
 
-class _FirstDayScreenState extends State<FirstDayScreen> {
+/// When each part of the take happens, as parts of [FirstDayScreen.take],
+/// written in seconds.
+abstract final class _Beat {
+  static double _at(double seconds) =>
+      seconds * 1000 / FirstDayScreen.take.inMilliseconds;
+
+  /// The ring going round, a stroke a card; the points counting up with it.
+  static final Interval ring = Interval(
+    _at(0.28),
+    _at(1.3),
+    curve: Curves.easeInOutCubic,
+  );
+  static final Interval count = Interval(
+    _at(0.36),
+    _at(1.3),
+    curve: Curves.easeOutCubic,
+  );
+
+  /// The ring closed: the tap, and the confetti thrown.
+  static final double close = _at(1.3);
+
+  /// The light passing out from the closed ring, and the glow it leaves at
+  /// night.
+  static final Interval pulse = Interval(
+    _at(1.3),
+    _at(2.05),
+    curve: Curves.easeOutCubic,
+  );
+  static final Interval glow = Interval(
+    _at(1.2),
+    _at(1.9),
+    curve: Curves.easeOut,
+  );
+
+  /// Seconds since the confetti was thrown at [t].
+  static double sinceBurst(double t) =>
+      (t - close) * FirstDayScreen.take.inMilliseconds / 1000;
+}
+
+class _FirstDayScreenState extends State<FirstDayScreen>
+    with SingleTickerProviderStateMixin {
   /// How long the screen was up.
   final Stopwatch _open = Stopwatch()..start();
 
   /// Whether "Remind me tomorrow" is offered, decided as the screen rises
   /// and kept: a button does not come and go under the reader's eyes.
-  late final bool _offersReminder =
-      widget.preview || widget.host.mayRemind();
+  late final bool _offersReminder = widget.preview || widget.host.mayRemind();
 
   /// True while the reminder sheet, and the system's prompt behind it, are
   /// up; and once the reminder was asked from here, whatever the answer.
@@ -275,8 +404,37 @@ class _FirstDayScreenState extends State<FirstDayScreen> {
   String _leftBy = 'back';
   bool _leaving = false;
 
+  /// The take: the ring, the count, the light and the confetti.
+  late final AnimationController _take = AnimationController(
+    vsync: this,
+    duration: FirstDayScreen.take,
+  );
+  bool _started = false;
+  bool _closed = false;
+
+  /// Whether the reader asked for less motion: everything where it ends.
+  bool _still = false;
+
+  /// The page the confetti is thrown over, the ring it is thrown from, and
+  /// the date, where the words begin.
+  final GlobalKey _stage = GlobalKey();
+  final GlobalKey _ring = GlobalKey();
+  final GlobalKey _date = GlobalKey();
+
+  /// The confetti, once the ring has closed, and how far down it may come:
+  /// a little above the date, where the words begin.
+  List<ConfettiPiece> _confetti = const [];
+  double? _floor;
+
+  /// The card tomorrow opens on, dealt once as the screen rises, as the
+  /// shelf deals it to name it (lib/screens/today_done_view.dart): the
+  /// deal depends on what is read and the date, both settled by now.
+  late final Pill? _tomorrow = widget.numbers != null
+      ? null
+      : widget.app.tomorrowsDeck.firstOrNull;
+
   FirstDayNumbers get _numbers =>
-      widget.numbers ?? FirstDayNumbers.of(widget.app);
+      widget.numbers ?? FirstDayNumbers.of(widget.app, tomorrow: _tomorrow);
 
   @override
   void initState() {
@@ -296,7 +454,77 @@ class _FirstDayScreenState extends State<FirstDayScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    _still = MediaQuery.disableAnimationsOf(context);
+    if (_still) {
+      // Everything where it ends; the tap all the same, and the confetti
+      // lying still round the ring once the page has its places.
+      _take.value = 1;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _closeRing());
+    } else {
+      _take.addListener(_watch);
+      _take.forward();
+    }
+  }
+
+  void _watch() {
+    if (_take.value >= _Beat.close) _closeRing();
+  }
+
+  /// The ring closed: one firm tap, and the confetti thrown from it.
+  void _closeRing() {
+    if (_closed || !mounted) return;
+    _closed = true;
+    HapticFeedback.mediumImpact();
+    final RenderBox? stage =
+        _stage.currentContext?.findRenderObject() as RenderBox?;
+    final RenderBox? ring =
+        _ring.currentContext?.findRenderObject() as RenderBox?;
+    if (stage == null || ring == null || !ring.hasSize) return;
+    final Offset centre = ring.localToGlobal(
+      ring.size.center(Offset.zero),
+      ancestor: stage,
+    );
+    final double radius = ring.size.shortestSide / 2;
+    final RenderBox? date =
+        _date.currentContext?.findRenderObject() as RenderBox?;
+    final double? floor = date == null || !date.hasSize
+        ? null
+        : date.localToGlobal(Offset.zero, ancestor: stage).dy - 6;
+    final Palette p = context.p;
+    final List<Color> colours = {
+      for (final Color c in _numbers.colours) onPage(c, p),
+    }.toList();
+    if (colours.isEmpty) colours.add(p.ink);
+    final int seed = dateKey(widget.app.today).hashCode;
+    setState(() {
+      _floor = floor;
+      _confetti = _still
+          ? ConfettiBurst.stillRound(
+              centre: centre,
+              radius: radius,
+              colours: colours,
+              seed: seed,
+            )
+          : ConfettiBurst.fromRing(
+              centre: centre,
+              radius: radius * 0.92,
+              colours: colours,
+              seed: seed,
+              // Up and out from all of the ring but its foot, over the
+              // ring and beside it, rather than down into the words.
+              spare: math.pi * 0.8,
+              lift: 170,
+            );
+    });
+  }
+
+  @override
   void dispose() {
+    _take.dispose();
     if (!widget.preview) {
       Analytics.capture('first day closed', {
         'left_by': _leftBy,
@@ -382,72 +610,119 @@ class _FirstDayScreenState extends State<FirstDayScreen> {
     return Scaffold(
       key: const ValueKey('first-day'),
       backgroundColor: p.surface,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 12, 0),
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: _Close(onTap: _close),
-              ),
-            ),
-            Expanded(
-              child: LayoutBuilder(
-                builder: (context, room) => _FadeFoot(
-                  child: SingleChildScrollView(
-                    key: const ValueKey('first-day-scroll'),
-                    padding: const EdgeInsets.symmetric(horizontal: 28),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(minHeight: room.maxHeight),
-                      // In the middle of the room there is, and from the
-                      // top where the words need more of it than there is.
-                      child: Center(child: _body(context, n, short)),
+      body: Stack(
+        key: _stage,
+        children: [
+          // The confetti, behind everything, in the way of nothing, and
+          // melting away before it comes down to the words.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: RepaintBoundary(
+                child: AnimatedBuilder(
+                  animation: _take,
+                  builder: (context, _) => CustomPaint(
+                    key: const ValueKey('first-day-confetti'),
+                    painter: ConfettiPainter(
+                      pieces: _confetti,
+                      t: _Beat.sinceBurst(_take.value),
+                      still: _still,
+                      floor: _still ? null : _floor,
                     ),
                   ),
                 ),
               ),
             ),
-            Padding(
-              // Clear of the small player of a book read aloud, where one
-              // plays (lib/books/book_player_view.dart).
-              padding: EdgeInsets.fromLTRB(
-                24,
-                short ? 8 : 12,
-                24,
-                (safe.bottom > 0 ? 6 : 16) + bookPlayerRoom(context),
-              ),
-              child: RiseIn(
-                delay: const Duration(milliseconds: 560),
-                child: _foot(context, short),
-              ),
+          ),
+          SafeArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 6, 12, 0),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: _Close(onTap: _close),
+                  ),
+                ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, room) => _FadeFoot(
+                      child: SingleChildScrollView(
+                        key: const ValueKey('first-day-scroll'),
+                        padding: const EdgeInsets.symmetric(horizontal: 28),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: room.maxHeight,
+                          ),
+                          // In the middle of the room there is, and from the
+                          // top where the words need more of it than there
+                          // is.
+                          child: Center(child: _body(context, n, short)),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  // Clear of the small player of a book read aloud, where
+                  // one plays (lib/books/book_player_view.dart).
+                  padding: EdgeInsets.fromLTRB(
+                    24,
+                    short ? 8 : 12,
+                    24,
+                    (safe.bottom > 0 ? 6 : 16) + bookPlayerRoom(context),
+                  ),
+                  child: RiseIn(
+                    delay: const Duration(milliseconds: 1000),
+                    child: _foot(context, short),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  /// The date, the headline, the streak and the points, and the line.
+  /// The ring, the date, the headline, the line, and the streak beside
+  /// tomorrow.
   Widget _body(BuildContext context, FirstDayNumbers n, bool short) {
     final Palette p = context.p;
     final l = context.l10n;
     final String? line = n.line(l);
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: short ? 8 : 20),
+      padding: EdgeInsets.symmetric(vertical: short ? 2 : 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Center(
+            child: AnimatedBuilder(
+              animation: _take,
+              builder: (context, _) => _DayRing(
+                key: _ring,
+                numbers: n,
+                size: short ? 112 : 168,
+                stroke: short ? 9 : 13,
+                drawn: _Beat.ring.transform(_take.value),
+                counted: _Beat.count.transform(_take.value),
+                pulse: _still ? 0 : _Beat.pulse.transform(_take.value),
+                glow: _Beat.glow.transform(_take.value),
+              ),
+            ),
+          ),
+          SizedBox(height: short ? 12 : 26),
           RiseIn(
+            delay: const Duration(milliseconds: 480),
             child: FittedBox(
+              key: _date,
               fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
               child: Text(
                 _caps(context, _dateline(context, widget.app.today)),
                 key: const ValueKey('first-day-date'),
                 maxLines: 1,
+                textAlign: TextAlign.center,
                 style: AppText.label(
                   size: 11,
                   weight: FontWeight.w700,
@@ -457,47 +732,52 @@ class _FirstDayScreenState extends State<FirstDayScreen> {
               ),
             ),
           ),
-          SizedBox(height: short ? 8 : 12),
+          SizedBox(height: short ? 6 : 10),
           RiseIn(
-            delay: const Duration(milliseconds: 90),
+            delay: const Duration(milliseconds: 560),
             child: Semantics(
               header: true,
               child: FitText(
                 l.firstDayTitle,
                 key: const ValueKey('first-day-title'),
                 maxLines: 3,
-                minSize: 26,
+                minSize: short ? 22 : 26,
                 wholeWords: true,
+                balanced: true,
+                textAlign: TextAlign.center,
                 style: AppText.display(
-                  size: short ? 36 : 44,
+                  size: short ? 30 : 40,
                   weight: FontWeight.w500,
-                  height: 1.04,
-                  spacing: short ? -1 : -1.3,
+                  height: 1.06,
+                  spacing: short ? -0.9 : -1.2,
                   color: p.ink,
                 ),
               ),
             ),
           ),
-          SizedBox(height: short ? 22 : 36),
-          RiseIn(
-            delay: const Duration(milliseconds: 260),
-            child: _Figures(numbers: n, short: short),
-          ),
           if (line != null) ...[
-            SizedBox(height: short ? 14 : 20),
+            SizedBox(height: short ? 8 : 16),
             RiseIn(
-              delay: const Duration(milliseconds: 420),
-              child: Text(
+              delay: const Duration(milliseconds: 700),
+              // Broken evenly: "…3 of 4 right: a / close match." left a
+              // word alone at the end of the first line.
+              child: BalancedText(
                 line,
                 key: const ValueKey('first-day-line'),
+                textAlign: TextAlign.center,
                 style: AppText.body(
-                  size: short ? 15 : 16.5,
-                  height: 1.42,
+                  size: short ? 14.5 : 16.5,
+                  height: short ? 1.36 : 1.42,
                   color: p.ink.withValues(alpha: 0.78),
                 ),
               ),
             ),
           ],
+          SizedBox(height: short ? 12 : 28),
+          RiseIn(
+            delay: const Duration(milliseconds: 840),
+            child: _Figures(numbers: n, short: short),
+          ),
         ],
       ),
     );
@@ -589,11 +869,258 @@ class _FadeFoot extends StatelessWidget {
   );
 }
 
-/// The streak and the points, side by side between two hairlines: each a
-/// figure in the display face over what it is, in small capitals. The
-/// streak's flame and number are lit in its orange, the one colour on the
-/// screen; the points count up from nothing. With nothing added to the
-/// score — no answer that counted — the day's cards stand in their place.
+/// The day's five as a ring, and inside it what they added to the score.
+///
+/// A stroke for each card, in its subject's colour (the page's ink for
+/// Thinking's white on paper), in the order they were read, from the top
+/// and clockwise, a small gap between each two: drawn round as one line,
+/// [drawn] of the way, and closed at one. Under the strokes a faint track,
+/// so the ring's shape is there before it is drawn. Once it closes, a thin
+/// light passes out from it ([pulse]) and, at night, it keeps a soft glow
+/// of its own colours ([glow]). Inside, the points with their sign, in the
+/// app's colours ([ScoreLit]), counted up [counted] of the way, over "Astute
+/// score"; with nothing added to the score, the day's cards in their place.
+class _DayRing extends StatelessWidget {
+  const _DayRing({
+    super.key,
+    required this.numbers,
+    required this.size,
+    required this.stroke,
+    required this.drawn,
+    required this.counted,
+    required this.pulse,
+    required this.glow,
+  });
+
+  final FirstDayNumbers numbers;
+  final double size;
+  final double stroke;
+  final double drawn;
+  final double counted;
+  final double pulse;
+  final double glow;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final l = context.l10n;
+    final FirstDayNumbers n = numbers;
+    final List<Color> strokes = [for (final Color c in n.colours) onPage(c, p)];
+    final double inner = size - 2 * stroke;
+    final TextStyle figure = AppText.display(
+      size: size * 0.3,
+      weight: FontWeight.w500,
+      height: 1,
+      spacing: -size * 0.008,
+      color: Colors.white,
+    ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    final TextStyle label = AppText.label(
+      size: size < 150 ? 8 : 9.5,
+      weight: FontWeight.w700,
+      spacing: size < 150 ? 1.2 : 1.5,
+      height: 1.2,
+      color: p.inkMuted,
+    );
+    final bool points = n.points > 0;
+    return SizedBox.square(
+      key: const ValueKey('first-day-ring'),
+      dimension: size,
+      child: CustomPaint(
+        painter: _RingPainter(
+          colours: strokes.isEmpty ? [p.ink] : strokes,
+          drawn: drawn,
+          pulse: pulse,
+          glow: p.isDark ? glow : 0,
+          stroke: stroke,
+          track: p.ink.withValues(alpha: p.isDark ? 0.09 : 0.07),
+          light: p.ink,
+        ),
+        // Inside the ring, shrunk rather than cut where the reader's text
+        // size makes it taller than the ring.
+        child: Padding(
+          padding: EdgeInsets.all(stroke * 1.6),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: inner * 0.86,
+              child: points
+                  ? Semantics(
+                      key: const ValueKey('first-day-points'),
+                      container: true,
+                      label:
+                          '${l.scoreTitle}: ${signedNumber(context, n.points)}',
+                      excludeSemantics: true,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: ScoreLit(
+                              child: Text(
+                                signedNumber(
+                                  context,
+                                  (n.points * counted).round(),
+                                ),
+                                key: const ValueKey('first-day-points-figure'),
+                                maxLines: 1,
+                                style: figure,
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: size * 0.04),
+                          BalancedText(
+                            _caps(context, l.scoreTitle),
+                            textAlign: TextAlign.center,
+                            style: label,
+                          ),
+                        ],
+                      ),
+                    )
+                  : Semantics(
+                      key: const ValueKey('first-day-cards'),
+                      container: true,
+                      label:
+                          '${scoreNumber(context, n.cards)} '
+                          '${l.pillReadWord(n.cards)}',
+                      excludeSemantics: true,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              scoreNumber(context, n.cards),
+                              maxLines: 1,
+                              style: figure.copyWith(color: p.ink),
+                            ),
+                          ),
+                          SizedBox(height: size * 0.04),
+                          BalancedText(
+                            _caps(context, l.pillReadWord(n.cards)),
+                            textAlign: TextAlign.center,
+                            style: label,
+                          ),
+                        ],
+                      ),
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The ring as [_DayRing] draws it.
+class _RingPainter extends CustomPainter {
+  _RingPainter({
+    required this.colours,
+    required this.drawn,
+    required this.pulse,
+    required this.glow,
+    required this.stroke,
+    required this.track,
+    required this.light,
+  });
+
+  final List<Color> colours;
+  final double drawn;
+  final double pulse;
+  final double glow;
+  final double stroke;
+  final Color track;
+  final Color light;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Offset c = size.center(Offset.zero);
+    final double radius = (size.shortestSide - stroke) / 2;
+    final Rect circle = Rect.fromCircle(center: c, radius: radius);
+    canvas.drawCircle(
+      c,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..color = track,
+    );
+    final int n = colours.length;
+    final double each = 2 * math.pi / n;
+    // The gap between two strokes, measured between their round ends.
+    final double gap = (stroke + 4) / radius;
+    final double span = each - gap;
+    final double reached = drawn * 2 * math.pi;
+    void strokes(Paint Function(Color) paintOf) {
+      for (int k = 0; k < n; k++) {
+        final double from = k * each + gap / 2;
+        final double shown = (reached - from).clamp(0.0, span);
+        if (shown <= 0) continue;
+        canvas.drawArc(
+          circle,
+          -math.pi / 2 + from,
+          shown,
+          false,
+          paintOf(colours[k]),
+        );
+      }
+    }
+
+    // At night the closed ring keeps a soft light of its own colours.
+    if (glow > 0) {
+      strokes(
+        (colour) => Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = stroke * 1.3
+          ..color = colour.withValues(alpha: 0.34 * glow)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, stroke * 0.95),
+      );
+    }
+    strokes(
+      (colour) => Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = stroke
+        ..color = colour,
+    );
+    // The light passing out from it as it closes.
+    if (pulse > 0 && pulse < 1) {
+      canvas.drawCircle(
+        c,
+        radius + stroke / 2 + 4 + 30 * pulse,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6 * (1 - pulse) + 0.4
+          ..color = light.withValues(alpha: 0.45 * (1 - pulse)),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.drawn != drawn ||
+      old.pulse != pulse ||
+      old.glow != glow ||
+      old.stroke != stroke ||
+      old.track != track ||
+      old.light != light ||
+      !_same(old.colours, colours);
+
+  static bool _same(List<Color> a, List<Color> b) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+}
+
+/// The streak and the subject tomorrow opens on, side by side between two
+/// hairlines: each a figure in the display face over what it is, in small
+/// capitals. The streak's flame and number lit in its orange; tomorrow's
+/// subject by its mark and its name in its own colour, as the shelf names
+/// it ("Tomorrow: Space"). With nothing to name for tomorrow, the streak
+/// alone.
 class _Figures extends StatelessWidget {
   const _Figures({required this.numbers, required this.short});
 
@@ -606,7 +1133,7 @@ class _Figures extends StatelessWidget {
     final l = context.l10n;
     final FirstDayNumbers n = numbers;
     final BorderSide rule = BorderSide(color: p.line);
-    final double size = short ? 34 : 40;
+    final double size = short ? 28 : 38;
     final TextStyle figure = AppText.display(
       size: size,
       weight: FontWeight.w500,
@@ -614,10 +1141,13 @@ class _Figures extends StatelessWidget {
       spacing: -1,
       color: p.ink,
     ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    final String? tomorrow = n.tomorrow;
     return Container(
       key: const ValueKey('first-day-figures'),
-      padding: EdgeInsets.symmetric(vertical: short ? 14 : 18),
-      decoration: BoxDecoration(border: Border(top: rule, bottom: rule)),
+      padding: EdgeInsets.symmetric(vertical: short ? 10 : 18),
+      decoration: BoxDecoration(
+        border: Border(top: rule, bottom: rule),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -625,7 +1155,8 @@ class _Figures extends StatelessWidget {
             child: _Figure(
               key: const ValueKey('first-day-streak'),
               label: l.profileInARowLabel(n.streak),
-              semantics: '${scoreNumber(context, n.streak)} '
+              semantics:
+                  '${scoreNumber(context, n.streak)} '
                   '${l.profileInARowLabel(n.streak)}',
               // The flame grows with the reader's text size, as the
               // number beside it does.
@@ -636,36 +1167,35 @@ class _Figures extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: n.points > 0
-                ? _Figure(
-                    key: const ValueKey('first-day-points'),
-                    label: l.scoreTitle,
-                    semantics:
-                        '${l.scoreTitle}: ${signedNumber(context, n.points)}',
-                    child: _Count(value: n.points, style: figure),
-                  )
-                : _Figure(
-                    key: const ValueKey('first-day-cards'),
-                    label: l.pillReadWord(n.cards),
-                    semantics:
-                        '${scoreNumber(context, n.cards)} '
-                        '${l.pillReadWord(n.cards)}',
-                    child: Text(
-                      scoreNumber(context, n.cards),
-                      maxLines: 1,
-                      style: figure,
-                    ),
+          if (tomorrow != null) ...[
+            const SizedBox(width: 16),
+            Expanded(
+              child: _Figure(
+                key: const ValueKey('first-day-tomorrow'),
+                label: l.firstDayOpensTomorrow,
+                semantics:
+                    '${l.firstDayOpensTomorrow}: ${l.subjectOf(tomorrow)}',
+                child: _Subject(
+                  name: tomorrow,
+                  colour: onPage(
+                    n.tomorrowColour ??
+                        kTopics[topicKeyForName(tomorrow)]?.color ??
+                        p.ink,
+                    p,
                   ),
-          ),
+                  style: figure,
+                  mark: MediaQuery.textScalerOf(context).scale(size * 0.62),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 }
 
-/// A figure and what it is.
+/// A figure and what it is, centred in its half.
 class _Figure extends StatelessWidget {
   const _Figure({
     super.key,
@@ -684,16 +1214,12 @@ class _Figure extends StatelessWidget {
     label: semantics,
     excludeSemantics: true,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: child,
-        ),
+        FittedBox(fit: BoxFit.scaleDown, child: child),
         const SizedBox(height: 8),
-        Text(
+        BalancedText(
           _caps(context, label),
+          textAlign: TextAlign.center,
           style: AppText.label(
             size: 10.5,
             weight: FontWeight.w700,
@@ -753,29 +1279,40 @@ class _Lit extends StatelessWidget {
   }
 }
 
-/// The points with their sign, counted up from nothing as the figures rise;
-/// at once for a reader who asked for less motion.
-class _Count extends StatelessWidget {
-  const _Count({required this.value, required this.style});
+/// Tomorrow's subject: its mark and its name, in its colour.
+class _Subject extends StatelessWidget {
+  const _Subject({
+    required this.name,
+    required this.colour,
+    required this.style,
+    required this.mark,
+  });
 
-  final int value;
+  final String name;
+  final Color colour;
   final TextStyle style;
+  final double mark;
 
   @override
-  Widget build(BuildContext context) {
-    final bool still = MediaQuery.disableAnimationsOf(context);
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: still ? value.toDouble() : 0, end: value.toDouble()),
-      duration: Duration(milliseconds: still ? 0 : 1300),
-      curve: const Interval(0.3, 1, curve: Curves.easeOutCubic),
-      builder: (context, v, _) => Text(
-        signedNumber(context, v.round()),
-        key: const ValueKey('first-day-points-figure'),
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SubjectIcon(subject: name, size: mark, ink: colour),
+      SizedBox(width: mark * 0.3),
+      // A size under the streak's number: a word set as large as a figure
+      // outweighs it.
+      Text(
+        context.l10n.subjectOf(name),
+        key: const ValueKey('first-day-tomorrow-name'),
         maxLines: 1,
-        style: style,
+        style: style.copyWith(
+          color: colour,
+          fontSize: (style.fontSize ?? 38) * 0.84,
+          letterSpacing: -0.6,
+        ),
       ),
-    );
-  }
+    ],
+  );
 }
 
 /// When the first reminder comes, in place of the button that asked for

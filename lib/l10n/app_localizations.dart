@@ -10518,19 +10518,13 @@ abstract class AppLocalizations {
   /// **'{n, plural, =1{A friend finished their first day: a week of Astute+ for you.} other{{n} friends finished their first day: {n} weeks of Astute+ for you.}}'**
   String inviteEarned(int n);
 
-  /// The screen that celebrates the reader's first finished day, right after their fifth card (black at night, paper by day): its headline, in the display face, over the streak, the points the day earned and how sure against how right. Set on up to three lines; no full stop, as a headline.
+  /// The screen that celebrates the reader's first finished day, right after their fifth card (black at night, paper by day): its headline, in the display face, centred under the ring of the day's five with the points they earned inside it, over how sure against how right, the streak and tomorrow's first subject. Set on up to three lines; no full stop, as a headline.
   ///
   /// In en, this message translates to:
   /// **'Your first day is done'**
   String get firstDayTitle;
 
-  /// That screen, one plain line under the streak and the points: how sure the reader said they were on today's answers, on average (sure, 50 to 90, a percent), set against how many of today's answers were right (right of total). Said only where the card asked how sure at least once that day.
-  ///
-  /// In en, this message translates to:
-  /// **'You were {sure}% sure, and got {right} of {total} right.'**
-  String firstDaySureRight(int sure, int right, int total);
-
-  /// That screen, the same line on a day no card asked how sure: how many of today's answers were right, right of total.
+  /// That screen, the one plain line under its headline on a day no card asked how sure: how many of today's answers were right, right of total.
   ///
   /// In en, this message translates to:
   /// **'You got {right} of {total} right.'**
@@ -10547,6 +10541,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We’ll remind you tomorrow at {time}.'**
   String firstDayReminded(String time);
+
+  /// The screen that celebrates the reader's first finished day, the one plain line under its headline: how sure the reader said they were on today's answers, on average (sure, 50 to 90, a percent), against how many of today's answers were right (right of total), when the two are within five points of each other: said as the profile and the paywall say it (paywallRecordEven), a close match. Said only where a card asked how sure that day. Warm, never a boast.
+  ///
+  /// In en, this message translates to:
+  /// **'You were {sure}% sure, and got {right} of {total} right: a close match.'**
+  String firstDaySureEven(int sure, int right, int total);
+
+  /// The same line when the reader was right more often than they were sure, by more than five points: they know more than they think, as the paywall says it (paywallRecordUnder).
+  ///
+  /// In en, this message translates to:
+  /// **'You were {sure}% sure, and got {right} of {total} right: you know more than you think.'**
+  String firstDaySureUnder(int sure, int right, int total);
+
+  /// The same line when the reader was more sure than right, by more than five points: nothing held against them on a first day, only that in a few days they will see what their "sure" is worth, the app's promise as the intro says it (introQuestionLine). Two short sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'You were {sure}% sure, and got {right} of {total} right. In a few days you’ll see what your “sure” is worth.'**
+  String firstDaySureOver(int sure, int right, int total);
+
+  /// That screen, between hairlines beside the streak: in small capitals under the name of a subject (Space, Psychology…) set large in its own colour with its mark, the subject tomorrow's first card is of. Read with the name over it as one thing ("Space — opens tomorrow"), so it must not need to agree with the subject's gender or number: "tomorrow's first" where a verb would have to. A few words, on one line where it can be.
+  ///
+  /// In en, this message translates to:
+  /// **'opens tomorrow'**
+  String get firstDayOpensTomorrow;
 
   /// A small tag in capitals over a provisional reading of how sure against how right, on the profile (How well you know yourself), in Your journey and its free preview: it is a first reading from the first few answers, firming up with more.
   ///
