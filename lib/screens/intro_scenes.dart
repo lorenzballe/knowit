@@ -80,9 +80,7 @@ const String kIntroSourceQuestion =
 const String kIntroSourceMove =
     'Water pushed aside by a falling mass doesn\'t vanish: it travels as a '
     'tsunami.';
-const String kIntroSource =
-    'Urlaub et al., “Gravitational collapse of Mount Etna’s southeastern '
-    'flank”, Science Advances, 2018';
+const String kIntroSource = 'Urlaub et al., Science Advances, 2018';
 
 /// The scene [index] of the welcome, as [look] draws it.
 Widget introScene(IntroLook look, int index) => switch (index) {
