@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202611281925,
- "built": "2026-11-28T19:25:40Z",
+ "version": 202611282003,
+ "built": "2026-11-28T20:03:45Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -23400,7 +23400,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Clemens, Radelet, Bhavnani and Bazzi, Economic Journal, 2012",
+   "source": "Clemens et al., Economic Journal, 2012",
    "source_kind": "paper",
    "reference": "Clemens, Radelet, Bhavnani & Bazzi, Counting Chickens When They Hatch: Timing and the Effects of Aid on Growth, Economic Journal, 2012, doi:10.1111/j.1468-0297.2011.02482.x",
    "written": "2026-10-03"
@@ -56605,7 +56605,11 @@
     "touch": "drags",
     "label": "A cut-in-half piece of green glass called trinitite, from the 1945 Trinity atomic test, with a draggable lens. Four clues show where the sand melted: a smooth top, bubbles, a sandy base, and beads. The page asks where the sand melted.",
     "page": "pages/history-glass-that-fell.html?v=f65dd1218597",
-    "bytes": 15038
+    "bytes": 15038,
+    "thumbs": {
+     "front": "thumbs/history-glass-that-fell-front.webp?v=ebab1fd7c692",
+     "back": "thumbs/history-glass-that-fell-back.webp?v=ebab1fd7c692"
+    }
    },
    "source": "Veritasium, “The Most Radioactive Places on Earth” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=TRL7o2kPqw0",
@@ -57328,7 +57332,11 @@
     "touch": "taps",
     "label": "Card titled The hydrogen wall. It asks why blue LEDs took about 30 years after red LEDs glowed in 1962. It shows magnesium-doped crystal that should carry current but barely conducts, so the LED stays dark, and an electron-beam step dated 1989.",
     "page": "pages/history-hydrogen-wall.html?v=978adac93df0",
-    "bytes": 13511
+    "bytes": 13511,
+    "thumbs": {
+     "front": "thumbs/history-hydrogen-wall-front.webp?v=790511445468",
+     "back": "thumbs/history-hydrogen-wall-back.webp?v=790511445468"
+    }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
@@ -58659,7 +58667,11 @@
     "touch": "taps",
     "label": "A card titled 'The prefix that stuck' asks why the kilogram is the only SI base unit with a prefix. The reveal says France named its 1793 unit of mass the grave, renamed it in 1795, and that the kilogram is that grave under a gram's name.",
     "page": "pages/history-kilogram-prefix.html?v=6f6190c8643d",
-    "bytes": 22487
+    "bytes": 22487,
+    "thumbs": {
+     "front": "thumbs/history-kilogram-prefix-front.webp?v=5f1858c3fbd2",
+     "back": "thumbs/history-kilogram-prefix-back.webp?v=5f1858c3fbd2"
+    }
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=ZMByI4s-D-Y",
@@ -64681,7 +64693,11 @@
     "label": "A draggable marker asks the reader to guess the mercury level at a mountain's summit, to test Pascal's idea that air has weight. The page shows the mercury sinking as a summit has less air above it.",
     "graded": false,
     "page": "pages/history-weighing-the-air.html?v=5144613f77bd",
-    "bytes": 16016
+    "bytes": 16016,
+    "thumbs": {
+     "front": "thumbs/history-weighing-the-air-front.webp?v=420f3ed76619",
+     "back": "thumbs/history-weighing-the-air-back.webp?v=420f3ed76619"
+    }
    },
    "source": "Veritasium, “World's Longest Straw” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=HUmZrtiXDik",
@@ -84070,7 +84086,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Real Academia Española, report on inclusive language",
+   "source": "Real Academia Española, 2020",
    "source_kind": "institution",
    "reference": "Real Academia Española, Informe de la Real Academia Española sobre el lenguaje inclusivo y cuestiones conexas, Madrid, 2020",
    "written": "2026-09-27"
@@ -87143,7 +87159,11 @@
     "touch": "taps",
     "label": "Three drawn answers to why thousands of Linear B clay tablets lasted 3,000 years: palace fires, a kiln, dry tombs. The reader taps one and says how sure, then taps through four scenes of one shelf of tablets: written, reused, baked by fire, what survives.",
     "page": "pages/language-lost-scripts-3.html?v=190091bf289a",
-    "bytes": 17698
+    "bytes": 17698,
+    "thumbs": {
+     "front": "thumbs/language-lost-scripts-3-front.webp?v=8239fa6ec82c",
+     "back": "thumbs/language-lost-scripts-3-back.webp?v=8239fa6ec82c"
+    }
    },
    "source": "Chadwick, The Decipherment of Linear B, 1958",
    "source_kind": "book",
@@ -91828,7 +91848,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "O'Keefe, Dweck and Walton, Psychological Science, 2018",
+   "source": "O'Keefe et al., Psychological Science, 2018",
    "source_kind": "paper",
    "reference": "O'Keefe, Dweck and Walton, Implicit Theories of Interest: Finding Your Passion or Developing It?, Psychological Science, 2018, doi:10.1177/0956797618780643",
    "written": "2026-10-03"
@@ -93500,7 +93520,11 @@
     "label": "A page titled The crosswalk test asks whether drivers of fancier cars stop less for pedestrians waiting at a crosswalk. It offers three choices: a big gap, a smaller gap, or no clear link. Below, three studies from 2012, 2020 and 2023 are summarized with their results.",
     "graded": false,
     "page": "pages/life-fancy-car-crosswalk.html?v=a5c9384d3196",
-    "bytes": 16217
+    "bytes": 16217,
+    "thumbs": {
+     "front": "thumbs/life-fancy-car-crosswalk-front.webp?v=feb6b21380ab",
+     "back": "thumbs/life-fancy-car-crosswalk-back.webp?v=feb6b21380ab"
+    }
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=n_cabfHr3L0",
@@ -94477,7 +94501,11 @@
     "touch": "drags",
     "label": "Interactive card asking whether each inch of height adds to pay. It compares a 6′0″ person with a 5′5″ colleague, showing about $5,523 a year more on average and $166,000 over 30 years. A draggable pencil marks height on a door frame.",
     "page": "pages/life-inch-of-pay.html?v=bf24d8d8d604",
-    "bytes": 15657
+    "bytes": 15657,
+    "thumbs": {
+     "front": "thumbs/life-inch-of-pay-front.webp?v=9b923544f0a7",
+     "back": "thumbs/life-inch-of-pay-back.webp?v=9b923544f0a7"
+    }
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
@@ -99854,7 +99882,11 @@
     "label": "Question card asking how many times looser a ±1 g kitchen scale is than the national kilogram's ±0.02 mg, with options ×50, ×5,000, and ×50,000. A chain of calibration tolerances runs from the Planck constant down to the kitchen scale.",
     "graded": false,
     "page": "pages/life-who-taught-your-scale.html?v=36e8e84ad7de",
-    "bytes": 12490
+    "bytes": 12490,
+    "thumbs": {
+     "front": "thumbs/life-who-taught-your-scale-front.webp?v=1af1a7b75e44",
+     "back": "thumbs/life-who-taught-your-scale-back.webp?v=1af1a7b75e44"
+    }
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=_k9egfWvb7Y",
@@ -102297,7 +102329,11 @@
     "touch": "drags",
     "label": "Interactive page: a made-up three-party race where the reader drags the Green party marker to where it stands after ten elections. Green shrinks as its voters switch to Left, and the page asks where it ends up.",
     "page": "pages/maths-duverger-two-parties.html?v=810104f40070",
-    "bytes": 17317
+    "bytes": 17317,
+    "thumbs": {
+     "front": "thumbs/maths-duverger-two-parties-front.webp?v=7a01fb5be8e8",
+     "back": "thumbs/maths-duverger-two-parties-back.webp?v=7a01fb5be8e8"
+    }
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=qf7ws2DF-zk&t=121s",
@@ -103384,7 +103420,11 @@
     "touch": "drags",
     "label": "A grid of dots in rows of ten, each dot one year after Kelvin's knotted-atom theory failed. The reader taps dots to guess how many years knot maths waited for a real job. The reveal shows it waited about a century.",
     "page": "pages/maths-knot-theory-renaissance.html?v=9309afee03f3",
-    "bytes": 20455
+    "bytes": 20455,
+    "thumbs": {
+     "front": "thumbs/maths-knot-theory-renaissance-front.webp?v=cb9117567def",
+     "back": "thumbs/maths-knot-theory-renaissance-back.webp?v=cb9117567def"
+    }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=1909s",
@@ -104060,7 +104100,19 @@
     "touch": "drags",
     "label": "A horizontal axis of exponent p with a draggable dot and dots marking Mersenne primes that thin out as p grows. Asks where the count is far to the right and whether the primes run out.",
     "page": "pages/maths-mersenne-glass-rack.html?v=c0e81a4ab6ee",
-    "bytes": 13525
+    "bytes": 13525,
+    "thumbs": {
+     "front": "thumbs/maths-mersenne-glass-rack-front.webp?v=5a75c7efe2c4",
+     "back": "thumbs/maths-mersenne-glass-rack-back.webp?v=5a75c7efe2c4",
+     "ringed": {
+      "front": "thumbs/maths-mersenne-glass-rack-ringed-front.webp?v=4be5da109cfb",
+      "back": "thumbs/maths-mersenne-glass-rack-ringed-back.webp?v=4be5da109cfb"
+     },
+     "ringed_day": {
+      "front": "thumbs/maths-mersenne-glass-rack-ringed-day-front.webp?v=4be5da109cfb",
+      "back": "thumbs/maths-mersenne-glass-rack-ringed-day-back.webp?v=4be5da109cfb"
+     }
+    }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=1308s",
@@ -106441,7 +106493,11 @@
     "touch": "taps",
     "label": "A grid of squares holding grains of sand. Tap any square to drop a grain; a square with 4 grains topples, sending one to each neighbour. Gold squares hold 3. Asks why one grain can set off an avalanche of any size.",
     "page": "pages/maths-sandpile-any-size.html?v=0305c707b7f1",
-    "bytes": 13403
+    "bytes": 13403,
+    "thumbs": {
+     "front": "thumbs/maths-sandpile-any-size-front.webp?v=c138300c5319",
+     "back": "thumbs/maths-sandpile-any-size-back.webp?v=c138300c5319"
+    }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -106730,7 +106786,11 @@
     "touch": "taps",
     "label": "A coin-toss game whose pot starts at $2 and doubles at every heads, ending at the first tails. Asks how much you would pay to play, choosing from $2, $5, $10, $25 or $100, with a button to play 1,000 games.",
     "page": "pages/maths-st-petersburg.html?v=53fe93f34bd1",
-    "bytes": 16114
+    "bytes": 16114,
+    "thumbs": {
+     "front": "thumbs/maths-st-petersburg-front.webp?v=8cb4c9274fd7",
+     "back": "thumbs/maths-st-petersburg-back.webp?v=8cb4c9274fd7"
+    }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -114980,7 +115040,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "The Pharmaceutical Journal, subscription model explainer",
+   "source": "The Pharmaceutical Journal",
    "source_kind": "news_archive",
    "reference": "https://pharmaceutical-journal.com/article/feature/everything-you-need-to-know-about-the-nhs-antimicrobial-resistance-subscription-model",
    "written": "2026-09-26"
@@ -130603,7 +130663,11 @@
     "touch": "taps",
     "label": "Two octaves to play on a piano, a textbook one exactly two to one and a tuner's one a little wider. Each plays as sound and draws its loudness as a ribbon: one wobbles, one is steady. Then a curve over the keyboard shows the stretch.",
     "page": "pages/music-piano-1.html?v=7dcd6524dfb4",
-    "bytes": 16203
+    "bytes": 16203,
+    "thumbs": {
+     "front": "thumbs/music-piano-1-front.webp?v=f756c1bdd6ff",
+     "back": "thumbs/music-piano-1-back.webp?v=f756c1bdd6ff"
+    }
    },
    "source": "Railsback, JASA, 1938",
    "source_kind": "paper",
@@ -136071,7 +136135,11 @@
     "touch": "drags",
     "label": "A card asking why we bare our teeth when happy, with one bared-teeth face shown across four species: rhesus, Tonkean, chimp and human. Labels read Reward, Bonding and Dominance. A box says what to keep, followed by sources.",
     "page": "pages/nature-bared-teeth.html?v=27734ae42cc5",
-    "bytes": 21604
+    "bytes": 21604,
+    "thumbs": {
+     "front": "thumbs/nature-bared-teeth-front.webp?v=431594611342",
+     "back": "thumbs/nature-bared-teeth-back.webp?v=431594611342"
+    }
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
@@ -137828,7 +137896,11 @@
     "touch": "taps",
     "label": "A tilted, layered hillside soaked by heavy rain. The question asks which layer the hill will slide on. The reader taps one layer, then says how sure they are of the choice.",
     "page": "pages/nature-clay-slide-plane.html?v=60efaa7af775",
-    "bytes": 24626
+    "bytes": 24626,
+    "thumbs": {
+     "front": "thumbs/nature-clay-slide-plane-front.webp?v=236378e42b8f",
+     "back": "thumbs/nature-clay-slide-plane-back.webp?v=236378e42b8f"
+    }
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=v98N4kQ52io&t=277s",
@@ -143572,7 +143644,11 @@
     "touch": "drags",
     "label": "A page titled 'The longest straw' with a draggable straw and a 'Drag the straw up' control. It asks how long a drinking straw can be and how a 116 m tree drinks. The reveal says air pressure limits a straw to 10.3 m, and trees pull water instead.",
     "page": "pages/nature-longest-straw.html?v=21d7c9fd60e5",
-    "bytes": 15284
+    "bytes": 15284,
+    "thumbs": {
+     "front": "thumbs/nature-longest-straw-front.webp?v=b8f1db991426",
+     "back": "thumbs/nature-longest-straw-back.webp?v=b8f1db991426"
+    }
    },
    "source": "Koch et al., Nature, 2004; Guinness World Records, 2019",
    "source_kind": "paper",
@@ -144480,7 +144556,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Pleasants & Oberhauser, 2013; Inamine et al., 2016",
+   "source": "Pleasants & Oberhauser 2013; Inamine 2016",
    "source_kind": "paper",
    "reference": "Pleasants & Oberhauser, Milkweed loss in agricultural fields because of herbicide use, Insect Conservation and Diversity, 2013; Inamine, Ellner, Springer & Agrawal, Linking the continental migratory cycle of the monarch butterfly to understand its population decline, Oikos, 2016, doi:10.1111/j.1752-4598.2012.00196.x",
    "written": "2026-09-27"
@@ -149459,7 +149535,11 @@
     "touch": "taps",
     "label": "A bottle of water at −10 °C, with a scale from −15 to −5 °C and a state key for none, liquid and ice. Tapping the bottle asks why water stays liquid below freezing, then freezes at once.",
     "page": "pages/nature-supercooled-bottle.html?v=4354ed3e7f7c",
-    "bytes": 13479
+    "bytes": 13479,
+    "thumbs": {
+     "front": "thumbs/nature-supercooled-bottle-front.webp?v=3100dcf7cc17",
+     "back": "thumbs/nature-supercooled-bottle-back.webp?v=3100dcf7cc17"
+    }
    },
    "source": "Veritasium, “Supercooled Water - Explained!” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=ph8xusY3GTM",
@@ -149610,7 +149690,11 @@
     "touch": "taps",
     "label": "The 10 a.m. rule. Asks why putting out every small fire makes the big ones worse. Shows a bar chart where each bar is one fire: most bars are small, a few run far. Text covers trees growing, lightning strikes, fire jumping to touching trees, a 45% figure, and the rule to put every fire out by 10 a.m.",
     "page": "pages/nature-ten-am-rule.html?v=77a2d064b4aa",
-    "bytes": 16205
+    "bytes": 16205,
+    "thumbs": {
+     "front": "thumbs/nature-ten-am-rule-front.webp?v=8a41a0d47acd",
+     "back": "thumbs/nature-ten-am-rule-back.webp?v=8a41a0d47acd"
+    }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -162846,7 +162930,11 @@
     "touch": "taps",
     "label": "True or false: checking often enough on an atom poised to change state can stop it changing. A hundred ions sit as dots on their starting level. After the answer the reader runs the push with 1, 4, 16 or 64 looks and sees how many make the jump.",
     "page": "pages/philosophy-zeno-4.html?v=998954d5212e",
-    "bytes": 12466
+    "bytes": 12466,
+    "thumbs": {
+     "front": "thumbs/philosophy-zeno-4-front.webp?v=21f1aebd5c45",
+     "back": "thumbs/philosophy-zeno-4-back.webp?v=21f1aebd5c45"
+    }
    },
    "source": "Itano et al., Physical Review A, 1990",
    "source_kind": "paper",
@@ -174907,7 +174995,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Pennycook, Bear, Collins & Rand, Management Science, 2020",
+   "source": "Pennycook et al., Management Science, 2020",
    "source_kind": "paper",
    "reference": "Pennycook, Bear, Collins & Rand, The implied truth effect: attaching warnings to a subset of fake news headlines increases perceived accuracy of headlines without warnings, Management Science, 2020, doi:10.1287/mnsc.2019.3478",
    "written": "2026-10-03"
@@ -178233,7 +178321,11 @@
     "touch": "taps",
     "label": "Instruction card: draw a capital E on your forehead with a finger, then say which way it faces. Answer choices are 'Lines point to my right ear' or 'Lines point to my left ear'. A next section says 'Now add power', and the card notes the E shows whose eyes you see through.",
     "page": "pages/psychology-e-on-forehead.html?v=13c33fb0cef1",
-    "bytes": 12901
+    "bytes": 12901,
+    "thumbs": {
+     "front": "thumbs/psychology-e-on-forehead-front.webp?v=d123b9bea2f0",
+     "back": "thumbs/psychology-e-on-forehead-back.webp?v=d123b9bea2f0"
+    }
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=n_cabfHr3L0",
@@ -180037,7 +180129,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Ericsson, Krampe & Tesch-Römer, Psychological Review, 1993",
+   "source": "Ericsson et al., Psychological Review, 1993",
    "source_kind": "paper",
    "reference": "Ericsson, Krampe & Tesch-Römer, The role of deliberate practice in the acquisition of expert performance, Psychological Review, 1993, doi:10.1037/0033-295x.100.3.363",
    "written": "2026-09-27"
@@ -181409,7 +181501,11 @@
     "touch": "taps",
     "label": "Eye contact card. A stranger on a train looks up at you after you tap Start. Tap again when their gaze feels too long. Shows that about 3 seconds feels right and that past 5 seconds nine in ten people find it too long.",
     "page": "pages/psychology-gaze-limit.html?v=a5195b920aa7",
-    "bytes": 18306
+    "bytes": 18306,
+    "thumbs": {
+     "front": "thumbs/psychology-gaze-limit-front.webp?v=f3b7c5e0c107",
+     "back": "thumbs/psychology-gaze-limit-back.webp?v=f3b7c5e0c107"
+    }
    },
    "source": "Diventare Strong, “Come Avere Uno Sguardo Penetrante Incisivo e Intrigante” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=S83J-bYz060",
@@ -183802,7 +183898,11 @@
     "touch": "drags",
     "label": "Interactive page asking whether a light touch from a waiter changes tipping. Choices: no touch, shoulder, or palm. The reader drags the waitress's hand onto a diner or taps a receipt to see the effect.",
     "page": "pages/psychology-midas-touch.html?v=b6034cf845a0",
-    "bytes": 19449
+    "bytes": 19449,
+    "thumbs": {
+     "front": "thumbs/psychology-midas-touch-front.webp?v=95bb96ae1f79",
+     "back": "thumbs/psychology-midas-touch-back.webp?v=95bb96ae1f79"
+    }
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",
@@ -184945,7 +185045,11 @@
     "touch": "taps",
     "label": "A page asking why giving in just once in a while makes begging harder to stop. Three choices: always yes, 1 day in 4, or never. A pretend child asks for sweets, and the reader picks a rule for weeks 1 to 3, then the answer is no from day 22. Which child keeps asking longest?",
     "page": "pages/psychology-once-in-a-while.html?v=69c2aa512d34",
-    "bytes": 12702
+    "bytes": 12702,
+    "thumbs": {
+     "front": "thumbs/psychology-once-in-a-while-front.webp?v=0e4917bd8cf6",
+     "back": "thumbs/psychology-once-in-a-while-back.webp?v=0e4917bd8cf6"
+    }
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Gz7sy88tSQw",
@@ -185624,7 +185728,11 @@
     "touch": "taps",
     "label": "A quiz asking which of two faces, differing in pupil size, looks more attractive, answered by tapping one. The reader is told to go with their gut and not study the topic. The reveal lists four past tests with mixed results.",
     "page": "pages/psychology-pupil-pick.html?v=e3c59501b056",
-    "bytes": 14752
+    "bytes": 14752,
+    "thumbs": {
+     "front": "thumbs/psychology-pupil-pick-front.webp?v=2f1d0594136e",
+     "back": "thumbs/psychology-pupil-pick-back.webp?v=2f1d0594136e"
+    }
    },
    "source": "Diventare Strong, “Come Capire Se Piaci Dal Suo Sguardo E Da Cosa Ti Guarda” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=2NECFXJG3A0",
@@ -186258,7 +186366,11 @@
     "touch": "taps",
     "label": "A big stone hall with a TAP TO CLAP prompt. Tap a lining (bare stone, curtains, or foam wedges) to hear or see how long a clap rings in the room, and compare how big the room seems.",
     "page": "pages/psychology-room-you-hear.html?v=c0aaae69d26a",
-    "bytes": 18942
+    "bytes": 18942,
+    "thumbs": {
+     "front": "thumbs/psychology-room-you-hear-front.webp?v=ecc2896d33e4",
+     "back": "thumbs/psychology-room-you-hear-back.webp?v=ecc2896d33e4"
+    }
    },
    "source": "Veritasium, “Testing if 60 minutes of silence drives you crazy” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=mXVGIb3bzHI",
@@ -186480,7 +186592,11 @@
     "touch": "taps",
     "label": "Interactive page asking whether saying yes to a small favour makes a big one easier. Three choices, A, B and C: just the big ask, a tiny safe-driving sign first, or a petition first. Each option shows a knock on a street. The page ends with a reveal about the 1966 lawn-sign study and a key takeaway.",
     "page": "pages/psychology-second-knock.html?v=144fc7366c24",
-    "bytes": 10985
+    "bytes": 10985,
+    "thumbs": {
+     "front": "thumbs/psychology-second-knock-front.webp?v=1daa90864389",
+     "back": "thumbs/psychology-second-knock-back.webp?v=1daa90864389"
+    }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
@@ -186672,7 +186788,11 @@
     "touch": "taps",
     "label": "A card titled THE 7-38-55 RULE with a bar of 7% words, 38% tone and 55% face, plus two 1967 studies: a single word like 'dear' said coldly, and 'maybe' said warmly beside a photo. It asks whether 93% of what we say is non-verbal.",
     "page": "pages/psychology-seven-percent.html?v=94874dc79d78",
-    "bytes": 17278
+    "bytes": 17278,
+    "thumbs": {
+     "front": "thumbs/psychology-seven-percent-front.webp?v=f019376f9692",
+     "back": "thumbs/psychology-seven-percent-back.webp?v=f019376f9692"
+    }
    },
    "source": "Diventare Strong, “5 Segnali che PIACI ad una Persona (linguaggio del corpo)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=X4ux3a_UAuM",
@@ -187716,7 +187836,11 @@
     "touch": "drags",
     "label": "A drag-to-place card. You are A. Drag stranger B to the closest spot where you would still be comfortable talking. The card asks how close a stranger can stand before you step back, and its box says standing close is not interest by itself.",
     "page": "pages/psychology-stranger-distance.html?v=8b14ecd28aac",
-    "bytes": 16899
+    "bytes": 16899,
+    "thumbs": {
+     "front": "thumbs/psychology-stranger-distance-front.webp?v=40db5033bf4f",
+     "back": "thumbs/psychology-stranger-distance-back.webp?v=40db5033bf4f"
+    }
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",
@@ -190990,7 +191114,11 @@
     "touch": "drags",
     "label": "Interactive page titled 'Slide the flux' showing a long coil with a flux readout from 0.00 to 2 h/e, marked at 0, ½, 1, 1½ and 2. It asks whether a magnet can move electrons that never touch its field, and invites the reader to turn up the coil.",
     "page": "pages/science-aharonov-bohm.html?v=2abd7ef1fee7",
-    "bytes": 15784
+    "bytes": 15784,
+    "thumbs": {
+     "front": "thumbs/science-aharonov-bohm-front.webp?v=6d05d4f61692",
+     "back": "thumbs/science-aharonov-bohm-back.webp?v=6d05d4f61692"
+    }
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
@@ -192178,7 +192306,11 @@
     "touch": "drags",
     "label": "A pocket sunset: why aerogel looks blue but yellowish when seen through. Aerogel is glass foamed up to 99.8% air, with pores far smaller than light waves. A draggable eye lets the reader look through a sample. The key point: sky blue is scattered light, and sunset orange is what is left.",
     "page": "pages/science-blue-aerogel.html?v=85443e5d68e7",
-    "bytes": 17380
+    "bytes": 17380,
+    "thumbs": {
+     "front": "thumbs/science-blue-aerogel-front.webp?v=26ec0aeefbbb",
+     "back": "thumbs/science-blue-aerogel-back.webp?v=26ec0aeefbbb"
+    }
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=AeJ9q45PfD0",
@@ -193358,7 +193490,11 @@
     "touch": "taps",
     "label": "Schrödinger's cat puzzle. The reader picks which Many-Worlds answer is right from three options: alive and dead until looked at, neither yet, or already one or the other. Then they rate how sure they are.",
     "page": "pages/science-cat-already-decided.html?v=8ad9643d1110",
-    "bytes": 22285
+    "bytes": 22285,
+    "thumbs": {
+     "front": "thumbs/science-cat-already-decided-front.webp?v=5896b79fc519",
+     "back": "thumbs/science-cat-already-decided-back.webp?v=5896b79fc519"
+    }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=617s",
@@ -195977,7 +196113,11 @@
     "touch": "taps",
     "label": "Shows how a 1 kg silicon ball's atom count is found by measuring a crystal cell, then asks the reader to pick the power of ten (10^15, 10^20, 10^25 or 10^30).",
     "page": "pages/science-count-the-ball.html?v=fb3e71ff6a62",
-    "bytes": 16895
+    "bytes": 16895,
+    "thumbs": {
+     "front": "thumbs/science-count-the-ball-front.webp?v=6d6d8e26c369",
+     "back": "thumbs/science-count-the-ball-back.webp?v=6d6d8e26c369"
+    }
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=ZMByI4s-D-Y",
@@ -197403,7 +197543,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hooper et al., Cochrane Database of Systematic Reviews, 2020",
+   "source": "Hooper et al., Cochrane Review, 2020",
    "source_kind": "paper",
    "reference": "Hooper et al., Reduction in saturated fat intake for cardiovascular disease, Cochrane Database of Systematic Reviews, CD011737, 2020, doi:10.1002/14651858.cd011737.pub2",
    "written": "2026-09-26"
@@ -199298,7 +199438,11 @@
     "touch": "drags",
     "label": "A clear plastic LED glowing red, under the title 'The gap is the colour'. It asks where the colour comes from, and gives the rule that wavelength in nanometres is about 1240 divided by the energy gap in electronvolts.",
     "page": "pages/science-gap-colour.html?v=7670f7e172dd",
-    "bytes": 16510
+    "bytes": 16510,
+    "thumbs": {
+     "front": "thumbs/science-gap-colour-front.webp?v=bf7ff136b00b",
+     "back": "thumbs/science-gap-colour-back.webp?v=bf7ff136b00b"
+    }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
@@ -204164,7 +204308,11 @@
     "label": "A mirror drawn big in section: 50 pairs of thin layers on glass. Light comes down onto it as a wave; one pair sends back 0.4%, a faint ripple, into a tall meter of light back. The reader drags the meter to guess what 50 pairs reflect and says how sure; the mirror then builds pair by pair and the echo grows to about 70%, not the 20% of plain adding.",
     "graded": false,
     "page": "pages/science-layers-in-step.html?v=0a10c8af38c9",
-    "bytes": 18363
+    "bytes": 18363,
+    "thumbs": {
+     "front": "thumbs/science-layers-in-step-front.webp?v=a0183d5e3359",
+     "back": "thumbs/science-layers-in-step-back.webp?v=a0183d5e3359"
+    }
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
@@ -204605,7 +204753,11 @@
     "touch": "taps",
     "label": "Side view of seafloor bands moving away from a mid-ocean ridge. Question: what do the rock's magnets do? Choices: all point the same way, point differently in bands with distance, or point every which way at random. Pick one to see arrows appear in the rock.",
     "page": "pages/science-magnetic-seafloor-stripes.html?v=c639cf82daa4",
-    "bytes": 16910
+    "bytes": 16910,
+    "thumbs": {
+     "front": "thumbs/science-magnetic-seafloor-stripes-front.webp?v=84f07429c668",
+     "back": "thumbs/science-magnetic-seafloor-stripes-back.webp?v=84f07429c668"
+    }
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qjTnrecXtSU&t=194s",
@@ -205287,7 +205439,11 @@
     "touch": "drags",
     "label": "The rider's view down a MotoGP straight, drawn flat in perspective: braking boards at 300, 200 and 100 m before a right-hand corner, the bike and rider from behind, the speed in big numbers. The reader taps Start, then holds Brake: the rider sits up and the bike slows the way Brembo measures. Asks how many metres a MotoGP bike needs from 350 to 100 km/h.",
     "page": "pages/science-motogp-braking-zone.html?v=f6063fcde528",
-    "bytes": 14738
+    "bytes": 14738,
+    "thumbs": {
+     "front": "thumbs/science-motogp-braking-zone-front.webp?v=b4b6953b9f63",
+     "back": "thumbs/science-motogp-braking-zone-back.webp?v=b4b6953b9f63"
+    }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=129s",
@@ -212000,7 +212156,11 @@
     "touch": "drags",
     "label": "A water reservoir covered in black balls. A counter reads 0 balls, and red specks sit under the surface. A Sweep to pour control adds balls so the reader can watch the specks. The question asked is why the balls are black.",
     "page": "pages/science-shade-balls.html?v=99138befcd86",
-    "bytes": 21937
+    "bytes": 21937,
+    "thumbs": {
+     "front": "thumbs/science-shade-balls-front.webp?v=543ab1de100d",
+     "back": "thumbs/science-shade-balls-back.webp?v=543ab1de100d"
+    }
    },
    "source": "Veritasium, “Why Are 96,000,000 Black Balls on This Reservoir?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=uxPdPpi5W4o",
@@ -212664,7 +212824,11 @@
     "touch": "drags",
     "label": "Shows a 2 kg wheel hanging from a rope tied to one end of its axle, not spinning (0 rpm). Asks whether a spinning wheel held by one end floats instead of falling, and whether it gets lighter.",
     "page": "pages/science-spinning-wheel.html?v=8c406f1305e3",
-    "bytes": 22589
+    "bytes": 22589,
+    "thumbs": {
+     "front": "thumbs/science-spinning-wheel-front.webp?v=562d64783c2b",
+     "back": "thumbs/science-spinning-wheel-back.webp?v=562d64783c2b"
+    }
    },
    "source": "Veritasium, “Anti-Gravity Wheel?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=GeyDf4ooPdo",
@@ -214278,7 +214442,11 @@
     "label": "Card asking how much less heat a 1 cm gap of air carries once 99% of the air is pumped out. Two bars start at 100%: air left and how well it conducts. A slider takes the reader's guess at how well the remaining air conducts.",
     "graded": false,
     "page": "pages/science-thin-air-same-heat.html?v=97ed9980ffdf",
-    "bytes": 15703
+    "bytes": 15703,
+    "thumbs": {
+     "front": "thumbs/science-thin-air-same-heat-front.webp?v=1a1adc1d675b",
+     "back": "thumbs/science-thin-air-same-heat-back.webp?v=1a1adc1d675b"
+    }
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",
@@ -215589,7 +215757,11 @@
     "touch": "taps",
     "label": "Pozzuoli, near Naples, side on, up 1.7 m since 2005: the old town and three Roman columns at the water's edge rise and sink, shaking now and then, while the sea and a boat stay put. Pick the cause (Africa's plate, small quakes adding up, or fluids and magma from below) and say how sure. Then the rock opens: magma 6-8 km down, gas and hot water trapped 3-4 km down, the rock above cracking.",
     "page": "pages/science-volcano-breathing.html?v=50c048e21f6b",
-    "bytes": 30016
+    "bytes": 30016,
+    "thumbs": {
+     "front": "thumbs/science-volcano-breathing-front.webp?v=7ba6820afdb1",
+     "back": "thumbs/science-volcano-breathing-back.webp?v=7ba6820afdb1"
+    }
    },
    "source": "INGV Osservatorio Vesuviano, 2026; Battaglia et al., 2006",
    "reference": "https://www.ov.ingv.it/index.php/divulgazione/comprendere-i-campi-flegrei",
@@ -216002,7 +216174,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Lundh et al., Cochrane Database of Systematic Reviews, 2017",
+   "source": "Lundh et al., Cochrane Review, 2017",
    "source_kind": "paper",
    "reference": "Lundh, Lexchin, Mintzes, Schroll & Bero, Industry sponsorship and research outcome, Cochrane Database of Systematic Reviews, MR000033, 2017, doi:10.1002/14651858.mr000033.pub3",
    "written": "2026-09-26"
@@ -217889,7 +218061,11 @@
     "touch": "drags",
     "label": "Interactive card: a bone floating in orbit. It asks how much bone mass an astronaut can lose in one month. The reader drags down on the bone to hollow it to their guess.",
     "page": "pages/space-bones-in-orbit.html?v=38cf76281d61",
-    "bytes": 16591
+    "bytes": 16591,
+    "thumbs": {
+     "front": "thumbs/space-bones-in-orbit-front.webp?v=f81ecbb79a4e",
+     "back": "thumbs/space-bones-in-orbit-back.webp?v=f81ecbb79a4e"
+    }
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=SAQ-iIJkLzA&t=144s",
@@ -223355,7 +223531,11 @@
     "touch": "taps",
     "label": "A hilltop-shaped landscape, not to scale, with five flat spots and saddles, labelled with the Lagrange points, and Earth shown turning nearby. The question asks where a spacecraft can park for free. The reader taps one spot to pick it.",
     "page": "pages/space-lagrange-hilltops.html?v=44fcc72142c0",
-    "bytes": 15590
+    "bytes": 15590,
+    "thumbs": {
+     "front": "thumbs/space-lagrange-hilltops-front.webp?v=57509618695e",
+     "back": "thumbs/space-lagrange-hilltops-back.webp?v=57509618695e"
+    }
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
@@ -228984,7 +229164,11 @@
     "touch": "drags",
     "label": "A sky view with Earth at the centre and a rock you can drag around it. A circle marks what a ground telescope can see. A switch changes the view to infrared. The question asks why some asteroids hit before telescopes spot them.",
     "page": "pages/space-sunward-blind-spot.html?v=6363965a238a",
-    "bytes": 16648
+    "bytes": 16648,
+    "thumbs": {
+     "front": "thumbs/space-sunward-blind-spot-front.webp?v=89b6a469aea5",
+     "back": "thumbs/space-sunward-blind-spot-back.webp?v=89b6a469aea5"
+    }
    },
    "source": "Veritasium, “These are the asteroids to worry about” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=4Wrc4fHSCpw",
@@ -249475,7 +249659,11 @@
     "touch": "taps",
     "label": "Multiple-choice quiz asking which two reasons smiths fold steel again and again, from four options: gathers impurities in one spot, spreads impurities through the steel, gives the steel a grain, or makes it equally strong every way. The reader then rates how sure they are.",
     "page": "pages/technology-folding-the-steel.html?v=dc24274cb934",
-    "bytes": 22415
+    "bytes": 22415,
+    "thumbs": {
+     "front": "thumbs/technology-folding-the-steel-front.webp?v=8854d9685830",
+     "back": "thumbs/technology-folding-the-steel-back.webp?v=8854d9685830"
+    }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=909s",
@@ -255017,7 +255205,11 @@
     "touch": "drags",
     "label": "A web-of-links diagram with percentages 0%, 0%, 50% and 90% labelled Barabási–Albert. The text asks why pages with the most links keep getting more, and explains that newcomers either link to a random page or follow its link onward.",
     "page": "pages/technology-rich-get-linked.html?v=a7cce74c0298",
-    "bytes": 16536
+    "bytes": 16536,
+    "thumbs": {
+     "front": "thumbs/technology-rich-get-linked-front.webp?v=0a80945d14f2",
+     "back": "thumbs/technology-rich-get-linked-back.webp?v=0a80945d14f2"
+    }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -255056,7 +255248,11 @@
     "touch": "taps",
     "label": "Top-down view of a cargo ship with wind blowing from the side. A still cylinder splits the air evenly and gets no push; a spinning cylinder is pushed across the wind, driving the ship forward.",
     "page": "pages/technology-rotor-sail.html?v=2cf383de2c77",
-    "bytes": 20084
+    "bytes": 20084,
+    "thumbs": {
+     "front": "thumbs/technology-rotor-sail-front.webp?v=18e0a47dea9d",
+     "back": "thumbs/technology-rotor-sail-back.webp?v=18e0a47dea9d"
+    }
    },
    "source": "Veritasium, “Backspin Basketball Flies Off Dam” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=2OSrvzNW9FE",
@@ -255256,7 +255452,11 @@
     "touch": "drags",
     "label": "Photo from above of a switched-on white LED with its yellow coat intact. A finger rubs the yellow coat away to show the light underneath. The question asks what colour that light is.",
     "page": "pages/technology-secretly-blue.html?v=1c03ac262a6a",
-    "bytes": 18866
+    "bytes": 18866,
+    "thumbs": {
+     "front": "thumbs/technology-secretly-blue-front.webp?v=439929d8388f",
+     "back": "thumbs/technology-secretly-blue-back.webp?v=439929d8388f"
+    }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
@@ -255852,7 +256052,11 @@
     "touch": "drags",
     "label": "Pick-one quiz asking how the robot pulls back. Options: it slides back out the way it went in, it goes back inside itself, it folds up like an accordion, or it is in a tight space. A draggable picture shows before, after and in-between states.",
     "page": "pages/technology-tail-pull-retract.html?v=8fb023002570",
-    "bytes": 18779
+    "bytes": 18779,
+    "thumbs": {
+     "front": "thumbs/technology-tail-pull-retract-front.webp?v=445df5ec8e38",
+     "back": "thumbs/technology-tail-pull-retract-back.webp?v=445df5ec8e38"
+    }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=161s",
@@ -255891,7 +256095,11 @@
     "touch": "drags",
     "label": "A floor with sticky tape across it. Drag the tape into the middle, then pick which gets across: the car, the robot, or neither. Only the robot gets across.",
     "page": "pages/technology-tape-growing-robot.html?v=55225759a313",
-    "bytes": 16357
+    "bytes": 16357,
+    "thumbs": {
+     "front": "thumbs/technology-tape-growing-robot-front.webp?v=ec4f8c03f5fd",
+     "back": "thumbs/technology-tape-growing-robot-back.webp?v=ec4f8c03f5fd"
+    }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg",
@@ -256671,7 +256879,11 @@
     "touch": "drags",
     "label": "Animated timeline of a molten tin drop, 25 micrometres across, flying at 70 metres per second. Two infrared laser pulses, microseconds apart, are shown hitting it. A draggable clock lets the reader move through the timing. The page asks why the laser hits the drop twice and not once.",
     "page": "pages/technology-tin-pancake.html?v=98e16b182ed4",
-    "bytes": 25538
+    "bytes": 25538,
+    "thumbs": {
+     "front": "thumbs/technology-tin-pancake-front.webp?v=f03df54a5d1d",
+     "back": "thumbs/technology-tin-pancake-back.webp?v=f03df54a5d1d"
+    }
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
@@ -259897,7 +260109,11 @@
     "touch": "taps",
     "label": "Card titled 'Airport tells' asking whether airport officers can spot a terrorist by body language. Shows what officers caught at 49 airports in 2011–12: 61,000 pulled aside, 8,700 handed to police, 365 arrested, 0 terrorism arrests. Asks the reader to tap anyone they would pull aside for a search, then check the official list.",
     "page": "pages/thinking-airport-tells.html?v=2fd8c36d3190",
-    "bytes": 12594
+    "bytes": 12594,
+    "thumbs": {
+     "front": "thumbs/thinking-airport-tells-front.webp?v=df8861d166d1",
+     "back": "thumbs/thinking-airport-tells-back.webp?v=df8861d166d1"
+    }
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=eD5TvPac24Q",
@@ -260048,7 +260264,11 @@
     "touch": "taps",
     "label": "Quiz card 1 of 8, 'Bell or long tail?' The first slip reads 'Adult heights'. Two boxes: 'Bell curve: most near the average' and 'Long tail: a few giants'. Tap the box whose shape matches.",
     "page": "pages/thinking-bell-or-tail.html?v=c5884bae9078",
-    "bytes": 13143
+    "bytes": 13143,
+    "thumbs": {
+     "front": "thumbs/thinking-bell-or-tail-front.webp?v=05db3bd5233f",
+     "back": "thumbs/thinking-bell-or-tail-back.webp?v=05db3bd5233f"
+    }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
@@ -261709,7 +261929,11 @@
     "label": "Quiz: Furious? Pick what cools you down more: a hard run or a punching bag, slow breathing or relaxing your muscles, or about the same. Then say how sure you are.",
     "graded": false,
     "page": "pages/thinking-cool-down.html?v=07677b9fb05f",
-    "bytes": 13541
+    "bytes": 13541,
+    "thumbs": {
+     "front": "thumbs/thinking-cool-down-front.webp?v=798b9366aa2c",
+     "back": "thumbs/thinking-cool-down-back.webp?v=798b9366aa2c"
+    }
    },
    "source": "Diventare Strong, “Ti OFFEDONO? Rispondi così agli STRONZI” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=iHOo5DLuFTE",
@@ -262167,7 +262391,11 @@
     "touch": "taps",
     "label": "Spot the lie card. It asks where someone was last night and quotes the answer 'At home. I watched a film.' It asks the reader to judge six answers using the claim that eyes looking up and to the right mean lying, then shows that the claim failed three tests.",
     "page": "pages/thinking-eyes-dont-tell.html?v=b57169100e6c",
-    "bytes": 20527
+    "bytes": 20527,
+    "thumbs": {
+     "front": "thumbs/thinking-eyes-dont-tell-front.webp?v=9033c033785d",
+     "back": "thumbs/thinking-eyes-dont-tell-back.webp?v=9033c033785d"
+    }
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=eD5TvPac24Q",
@@ -263473,7 +263701,11 @@
     "touch": "taps",
     "label": "A cinema in the dark: curtains, the screen, the audience's heads, a bucket of popcorn. A word flashes on the screen between rows of X's for as long as the reader picks, down to one frame, and they say which flashed. Then Vicary's 1957 claim, 0.33 ms, against one 17 ms frame, and a 2006 lab: thirsty people chose the drink 20% without the flash, 80% with it.",
     "page": "pages/thinking-hidden-popcorn.html?v=b548e35d7b69",
-    "bytes": 24253
+    "bytes": 24253,
+    "thumbs": {
+     "front": "thumbs/thinking-hidden-popcorn-front.webp?v=6e9bb34dda4c",
+     "back": "thumbs/thinking-hidden-popcorn-back.webp?v=6e9bb34dda4c"
+    }
    },
    "source": "Karremans et al., 2006; Stroebe, Scientific American",
    "source_kind": "paper",
@@ -263512,7 +263744,11 @@
     "touch": "taps",
     "label": "A horizontal recall line with 16 drawings floating above and below it, higher ones feeling surer, asking whether hypnosis can bring back lost memories. Anything above the line is one you would say you remember.",
     "page": "pages/thinking-hypnosis-recall.html?v=1e7bdce709dd",
-    "bytes": 13857
+    "bytes": 13857,
+    "thumbs": {
+     "front": "thumbs/thinking-hypnosis-recall-front.webp?v=7abff7d4fc37",
+     "back": "thumbs/thinking-hypnosis-recall-back.webp?v=7abff7d4fc37"
+    }
    },
    "source": "Diventare Strong, “Persuasione Ipnotica. \"Comandi Nascosti\". Convincere Persuadere E Influenzare: Linguaggio Ipnotico” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=rgMUHXLPtuc",
@@ -264238,7 +264474,11 @@
     "label": "Titled 'One word: Be the witness', asking whether one word can change what you remember. A crash clip can be tapped to rewatch. Below are witness questionnaire items Q4 and Q7, the second asking 'Did you see any broken glass?' with Yes and No buttons, and an 'Answer from memory' button.",
     "graded": false,
     "page": "pages/thinking-one-word.html?v=22df331d8d97",
-    "bytes": 20609
+    "bytes": 20609,
+    "thumbs": {
+     "front": "thumbs/thinking-one-word-front.webp?v=319453ad0429",
+     "back": "thumbs/thinking-one-word-back.webp?v=319453ad0429"
+    }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
@@ -266573,7 +266813,11 @@
     "touch": "drags",
     "label": "Interactive page titled 'The air holds you up'. A scale reads 70.000 kg in air beside a jar with a pump and an air-level control at 100%. A slider sets your weight, and holding the pump removes air from the jar. Asks: how much of your weight is the air holding up right now?",
     "page": "pages/weird_facts-air-holds-you-up.html?v=389353881661",
-    "bytes": 14862
+    "bytes": 14862,
+    "thumbs": {
+     "front": "thumbs/weird_facts-air-holds-you-up-front.webp?v=2bd171795f26",
+     "back": "thumbs/weird_facts-air-holds-you-up-back.webp?v=2bd171795f26"
+    }
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=_k9egfWvb7Y",
@@ -272530,7 +272774,11 @@
     "touch": "drags",
     "label": "Shows an ice-cube-sized block of aerogel weighing 1.6 g, with its skin laid flat at 5 cm², and a slider that splits it into beads. Asks how much surface is inside the block.",
     "page": "pages/weird_facts-skin-of-aerogel.html?v=a184f3c3dd70",
-    "bytes": 13306
+    "bytes": 13306,
+    "thumbs": {
+     "front": "thumbs/weird_facts-skin-of-aerogel-front.webp?v=1603246a422b",
+     "back": "thumbs/weird_facts-skin-of-aerogel-back.webp?v=1603246a422b"
+    }
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",

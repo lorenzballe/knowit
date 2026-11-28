@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202611281755,
- "built": "2026-11-28T17:55:58Z",
+ "version": 202611282003,
+ "built": "2026-11-28T20:03:45Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -23296,7 +23296,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Clemens, Radelet, Bhavnani and Bazzi, Economic Journal, 2012",
+   "source": "Clemens et al., Economic Journal, 2012",
    "source_kind": "paper",
    "reference": "Clemens, Radelet, Bhavnani & Bazzi, Counting Chickens When They Hatch: Timing and the Effects of Aid on Growth, Economic Journal, 2012, doi:10.1111/j.1468-0297.2011.02482.x",
    "written": "2026-10-03"
@@ -75872,7 +75872,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Real Academia Española, report on inclusive language",
+   "source": "Real Academia Española, 2020",
    "source_kind": "institution",
    "reference": "Real Academia Española, Informe de la Real Academia Española sobre el lenguaje inclusivo y cuestiones conexas, Madrid, 2020",
    "written": "2026-09-27"
@@ -83282,7 +83282,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "O'Keefe, Dweck and Walton, Psychological Science, 2018",
+   "source": "O'Keefe et al., Psychological Science, 2018",
    "source_kind": "paper",
    "reference": "O'Keefe, Dweck and Walton, Implicit Theories of Interest: Finding Your Passion or Developing It?, Psychological Science, 2018, doi:10.1177/0956797618780643",
    "written": "2026-10-03"
@@ -102425,7 +102425,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "The Pharmaceutical Journal, subscription model explainer",
+   "source": "The Pharmaceutical Journal",
    "source_kind": "news_archive",
    "reference": "https://pharmaceutical-journal.com/article/feature/everything-you-need-to-know-about-the-nhs-antimicrobial-resistance-subscription-model",
    "written": "2026-09-26"
@@ -129457,7 +129457,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Pleasants & Oberhauser, 2013; Inamine et al., 2016",
+   "source": "Pleasants & Oberhauser 2013; Inamine 2016",
    "source_kind": "paper",
    "reference": "Pleasants & Oberhauser, Milkweed loss in agricultural fields because of herbicide use, Insect Conservation and Diversity, 2013; Inamine, Ellner, Springer & Agrawal, Linking the continental migratory cycle of the monarch butterfly to understand its population decline, Oikos, 2016, doi:10.1111/j.1752-4598.2012.00196.x",
    "written": "2026-09-27"
@@ -157469,7 +157469,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Pennycook, Bear, Collins & Rand, Management Science, 2020",
+   "source": "Pennycook et al., Management Science, 2020",
    "source_kind": "paper",
    "reference": "Pennycook, Bear, Collins & Rand, The implied truth effect: attaching warnings to a subset of fake news headlines increases perceived accuracy of headlines without warnings, Management Science, 2020, doi:10.1287/mnsc.2019.3478",
    "written": "2026-10-03"
@@ -162344,7 +162344,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Ericsson, Krampe & Tesch-Römer, Psychological Review, 1993",
+   "source": "Ericsson et al., Psychological Review, 1993",
    "source_kind": "paper",
    "reference": "Ericsson, Krampe & Tesch-Römer, The role of deliberate practice in the acquisition of expert performance, Psychological Review, 1993, doi:10.1037/0033-295x.100.3.363",
    "written": "2026-09-27"
@@ -175604,7 +175604,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hooper et al., Cochrane Database of Systematic Reviews, 2020",
+   "source": "Hooper et al., Cochrane Review, 2020",
    "source_kind": "paper",
    "reference": "Hooper et al., Reduction in saturated fat intake for cardiovascular disease, Cochrane Database of Systematic Reviews, CD011737, 2020, doi:10.1002/14651858.cd011737.pub2",
    "written": "2026-09-26"
@@ -184910,7 +184910,7 @@
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Lundh et al., Cochrane Database of Systematic Reviews, 2017",
+   "source": "Lundh et al., Cochrane Review, 2017",
    "source_kind": "paper",
    "reference": "Lundh, Lexchin, Mintzes, Schroll & Bero, Industry sponsorship and research outcome, Cochrane Database of Systematic Reviews, MR000033, 2017, doi:10.1002/14651858.mr000033.pub3",
    "written": "2026-09-26"
