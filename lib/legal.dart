@@ -73,7 +73,7 @@ const Map<String, String> kPlacePolicyAnchors = {
 String placePolicyUrl(String language) =>
     '$kPrivacyUrl#${kPlacePolicyAnchors[language] ?? kPlacePolicyAnchors['en']}';
 
-/// What the privacy policy says about the first run's four steps, counted
+/// What the privacy policy says about the first run's five steps, counted
 /// on the server with nothing about the reader (lib/measure/
 /// first_steps.dart), word for word as site/privacy.html prints it, in both
 /// of its languages: the app's own copy. test/legal_test.dart holds the
@@ -81,9 +81,10 @@ String placePolicyUrl(String language) =>
 const Map<String, String> kFirstStepsPolicy = {
   'en':
       'The first run, counted without knowing who. To know whether the '
-      'start of the app works, our server counts four steps: opening the '
-      'app for the first time, finishing the first questions, finishing '
-      'a first day, and coming back the day after the first open. For '
+      'start of the app works, our server counts five steps: opening the '
+      'app for the first time, going past the welcome screen, finishing '
+      'the first questions, finishing a first day, and coming back the '
+      'day after the first open. For '
       'each one, the phone sends our server the name of the step and the '
       'date, and nothing else: not your account, not an identifier of '
       'the phone. The server adds one to that day’s total for that step, '
@@ -98,9 +99,10 @@ const Map<String, String> kFirstStepsPolicy = {
       'or Google Play sends them.',
   'it':
       'I primi passi, contati senza sapere di chi. Per sapere se '
-      'l’inizio dell’app funziona, il nostro server conta quattro passi: '
-      'aprire l’app la prima volta, finire le prime domande, finire una '
-      'prima giornata e tornare il giorno dopo la prima apertura. Per '
+      'l’inizio dell’app funziona, il nostro server conta cinque passi: '
+      'aprire l’app la prima volta, superare la schermata di benvenuto, '
+      'finire le prime domande, finire una prima giornata e tornare il '
+      'giorno dopo la prima apertura. Per '
       'ciascuno il telefono invia al nostro server il nome del passo e '
       'la data, e nient’altro: né il tuo account, né un identificativo '
       'del telefono. Il server aggiunge uno al totale di quel giorno per '

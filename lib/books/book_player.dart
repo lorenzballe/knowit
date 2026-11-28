@@ -147,6 +147,10 @@ class BookPlayer extends ChangeNotifier {
   String? get whyUnavailable => _why;
   String? _why;
 
+  /// Why nothing more can be heard when it is the day's listening that is
+  /// spent ([BookAudioWhyNot.tomorrow]): the player says "more tomorrow".
+  static const String tomorrow = 'tomorrow';
+
   Duration _position = Duration.zero;
   Duration? _duration;
 
@@ -388,6 +392,14 @@ class BookPlayer extends ChangeNotifier {
         if (!_started || _audioEnded || _wanted == k) {
           _setPhase(BookPlayerPhase.offer);
         }
+        return null;
+      case BookAudioNone(why: BookAudioWhyNot.tomorrow):
+        // The day's listening is spent: this part is tomorrow's, and the
+        // player says so rather than offer to try again.
+        states[k] = BookPartState.unavailable;
+        _why = tomorrow;
+        if (!_started || _audioEnded || _wanted == k) _unavailable(tomorrow);
+        notifyListeners();
         return null;
       case BookAudioNone(:final String? detail, :final BookAudioWhyNot why):
         states[k] = BookPartState.unavailable;

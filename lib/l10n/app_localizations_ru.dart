@@ -1327,10 +1327,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Всё включено. Коснись темы, чтобы убрать её, или сдвинь влево, чтобы видеть её реже.';
-
-  @override
   String get mixLeaveOut => 'Убрать';
 
   @override
@@ -1341,7 +1337,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Не больше трёх. С них начнутся твои первые дни, а потом они будут попадаться чаще.';
+      'С них начнутся твои первые дни, а потом они будут попадаться чаще. Изменить их можно в любой момент в профиле.';
 
   @override
   String lovesCount(int n) {
@@ -1356,6 +1352,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lovesFull => 'Не больше трёх: коснись одной, чтобы убрать её.';
+
+  @override
+  String get lovesProfileTitle => 'Любимые темы';
+
+  @override
+  String get lovesProfileNone =>
+      'Пока нет. Выбери до трёх, и они будут попадаться чаще.';
+
+  @override
+  String get lovesEditLine =>
+      'Не больше трёх. Они чаще попадаются среди твоих пяти.';
 
   @override
   String get next => 'Дальше';
@@ -1402,66 +1409,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get swipeToSeeMore => 'Листай дальше';
 
   @override
-  String get introPromiseTitle => 'Пять карточек в день, две минуты';
+  String get introFiveTitle => 'Пять карточек в день';
 
   @override
-  String get introPromiseLine =>
-      'Отмечай, насколько уверен, и узнай, насколько можно доверять тому, что знаешь.';
+  String get introFiveLine =>
+      'Двадцать тем. Каждая карточка задаёт вопрос, многие нарисованы.';
+
+  @override
+  String get introSureTitle => 'Отметь, насколько уверен';
+
+  @override
+  String get introSureLine =>
+      'Astute покажет, как часто ты прав, когда так уверен.';
+
+  @override
+  String get introSourceTitle => 'У каждой карточки есть источник';
+
+  @override
+  String get introSourceLine =>
+      'Карточки написаны с помощью ИИ, а потом проверены.';
 
   @override
   String get tagline =>
       'Пойми, почему всё так, и насколько можно доверять тому, что знаешь';
-
-  @override
-  String get introTopicsTitle => 'Двадцать тем, пять карточек';
-
-  @override
-  String get introTopicsLine =>
-      'Написаны с помощью ИИ и проверены, и каждая называет свой источник.';
-
-  @override
-  String get introQuestionTitle => 'Вопрос, уверенность, потом — почему';
-
-  @override
-  String get introQuestionLine =>
-      'Сначала отметь уверенность. Со временем узнаешь цену своему «точно».';
-
-  @override
-  String get introMixTitle => 'Микс выбираешь ты';
-
-  @override
-  String get introMixLine =>
-      'Убавь тему, чтобы видеть её реже, или выключи совсем.';
-
-  @override
-  String get introThirtyTitle => 'Две минуты в день';
-
-  @override
-  String get introThirtyLine =>
-      'Одно уведомление, пять карточек и серия, которую не захочется прервать.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Завтра, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Ваши пять готовы. День 1.';
-
-  @override
-  String get introOneOfFive => '1 ИЗ 5';
-
-  @override
-  String get introDayOne => 'ДЕНЬ 1';
-
-  @override
-  String get introTapTomorrow => 'НАЖМИ ЗАВТРА, ЧТОБЫ УЗНАТЬ';
-
-  @override
-  String get introDayOneTomorrow => 'ДЕНЬ 1 · ЗАВТРА';
-
-  @override
-  String get introDaySevenStreak => 'ДЕНЬ 7 · ПЕРВАЯ СЕРИЯ';
 
   @override
   String get continueWithApple => 'Продолжить с Apple';
@@ -1544,9 +1514,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get skip => 'Пропустить';
-
-  @override
-  String get tapToRevealLower => 'нажми, чтобы открыть';
 
   @override
   String get barMoveCaps => 'ЧТО ЗАПОМНИТЬ';
@@ -3244,9 +3211,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Это можно изменить в любой момент: $profile › $setting.';
   }
-
-  @override
-  String get yourMix => 'Твой микс';
 
   @override
   String get genresTitle => 'Какие части?';
@@ -7424,6 +7388,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deeperUnavailable => 'Сейчас недоступно. Попробуй позже.';
 
   @override
+  String get deeperPaused => 'Ответы на сегодня на паузе. Завтра они вернутся.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7900,6 +7867,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Прослушивание сейчас недоступно. Попробуй позже.';
 
   @override
+  String get listenTomorrow =>
+      'Прослушивание на сегодня закончено: завтра ещё.';
+
+  @override
   String get listenDone => 'Все карточки дня прослушаны.';
 
   @override
@@ -8148,11 +8119,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstDayTitle => 'Твой первый день пройден';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return 'Ты был уверен на $sure% и угадал $right из $total.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return 'Ты угадал $right из $total.';
   }
@@ -8164,6 +8130,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String firstDayReminded(String time) {
     return 'Напомним завтра в $time.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return 'Ты был уверен на $sure% и угадал $right из $total: почти поровну.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return 'Ты был уверен на $sure% и угадал $right из $total: ты знаешь больше, чем думаешь.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return 'Ты был уверен на $sure% и угадал $right из $total. Через несколько дней узнаешь цену своему «точно».';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => 'первая завтра';
 
   @override
   String get earlyReadingTag => 'Первая оценка';

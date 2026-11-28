@@ -1124,10 +1124,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Está tudo dentro. Toca num tema para o tirar, ou desliza-o para a esquerda para ver menos.';
-
-  @override
   String get mixLeaveOut => 'Tirar';
 
   @override
@@ -1138,7 +1134,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Até três. Os teus primeiros dias começam por eles e, depois, aparecem mais vezes.';
+      'Os teus primeiros dias começam por eles e, depois, aparecem mais vezes. Podes mudá-los quando quiseres no Perfil.';
 
   @override
   String lovesCount(int n) {
@@ -1153,6 +1149,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get lovesFull => 'No máximo três: toca num para o tirar.';
+
+  @override
+  String get lovesProfileTitle => 'Temas de que mais gostas';
+
+  @override
+  String get lovesProfileNone =>
+      'Nenhum por agora. Escolhe até três e vão aparecer mais vezes.';
+
+  @override
+  String get lovesEditLine => 'Até três. Aparecem mais vezes nas tuas cinco.';
 
   @override
   String get next => 'Seguinte';
@@ -1183,67 +1189,29 @@ class AppLocalizationsPt extends AppLocalizations {
   String get swipeToSeeMore => 'Desliza para ver mais';
 
   @override
-  String get introPromiseTitle => 'Cinco cartas por dia, dois minutos';
+  String get introFiveTitle => 'Cinco cartas por dia';
 
   @override
-  String get introPromiseLine =>
-      'Diz a tua certeza e descobre até que ponto podes confiar no que sabes.';
+  String get introFiveLine =>
+      'Vinte temas, uma pergunta em cada carta, e muitas são desenhadas.';
+
+  @override
+  String get introSureTitle => 'Diz a tua certeza';
+
+  @override
+  String get introSureLine =>
+      'O Astute mostra-te quantas vezes acertas quando tens essa certeza.';
+
+  @override
+  String get introSourceTitle => 'Cada carta cita a sua fonte';
+
+  @override
+  String get introSourceLine =>
+      'As cartas são escritas com IA e depois verificadas.';
 
   @override
   String get tagline =>
       'Percebe o porquê das coisas e até que ponto podes confiar no que sabes';
-
-  @override
-  String get introTopicsTitle => 'Vinte temas, cinco cartas';
-
-  @override
-  String get introTopicsLine =>
-      'Escritas com IA e depois verificadas, e cada uma cita a sua fonte.';
-
-  @override
-  String get introQuestionTitle =>
-      'Uma pergunta, a tua certeza, depois o porquê';
-
-  @override
-  String get introQuestionLine =>
-      'Diz primeiro a tua certeza. Com o tempo, vês quanto vale o teu «tenho a certeza».';
-
-  @override
-  String get introMixTitle => 'Tu escolhes a mistura';
-
-  @override
-  String get introMixLine =>
-      'Baixa um tema para ver menos, ou desliga-o de vez.';
-
-  @override
-  String get introThirtyTitle => 'Dois minutos por dia';
-
-  @override
-  String get introThirtyLine =>
-      'Uma notificação, cinco cartas e uma sequência que não vais querer quebrar.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Amanhã, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'As tuas cinco estão prontas. Dia 1.';
-
-  @override
-  String get introOneOfFive => '1 DE 5';
-
-  @override
-  String get introDayOne => 'DIA 1';
-
-  @override
-  String get introTapTomorrow => 'TOCA AMANHÃ PARA DESCOBRIR';
-
-  @override
-  String get introDayOneTomorrow => 'DIA 1 · AMANHÃ';
-
-  @override
-  String get introDaySevenStreak => 'DIA 7 · PRIMEIRA SEQUÊNCIA';
 
   @override
   String get continueWithApple => 'Continuar com a Apple';
@@ -1327,9 +1295,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get skip => 'Saltar';
-
-  @override
-  String get tapToRevealLower => 'toca para revelar';
 
   @override
   String get barMoveCaps => 'PARA LEVAR CONTIGO';
@@ -2951,9 +2916,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Podes mudar isto quando quiseres em $profile, em $setting.';
   }
-
-  @override
-  String get yourMix => 'A tua mistura';
 
   @override
   String get genresTitle => 'Que partes?';
@@ -6970,6 +6932,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Indisponível neste momento. Tenta mais tarde.';
 
   @override
+  String get deeperPaused =>
+      'As respostas estão em pausa por hoje. Voltam amanhã.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7434,6 +7400,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Ouvir não está disponível de momento. Tenta mais tarde.';
 
   @override
+  String get listenTomorrow => 'Por hoje, ouvir fica por aqui: amanhã há mais.';
+
+  @override
   String get listenDone => 'Todas as cartas de hoje, ouvidas.';
 
   @override
@@ -7679,11 +7648,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get firstDayTitle => 'Terminaste o teu primeiro dia';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return 'Estavas $sure% seguro e acertaste $right em $total.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return 'Acertaste $right em $total.';
   }
@@ -7695,6 +7659,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String firstDayReminded(String time) {
     return 'Lembramos-te amanhã às $time.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return 'Estavas $sure% seguro e acertaste $right em $total: quase na medida certa.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return 'Estavas $sure% seguro e acertaste $right em $total: sabes mais do que pensas.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return 'Estavas $sure% seguro e acertaste $right em $total. Daqui a uns dias vês quanto vale o teu «tenho a certeza».';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => 'a primeira de amanhã';
 
   @override
   String get earlyReadingTag => 'Primeira leitura';

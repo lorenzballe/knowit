@@ -1,18 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { STEPS, countableDay, readStep, totalsOf } from './steps.js';
+import { Window } from './address.js';
+import { STEPS, STEPS_PER_ADDRESS_HOUR, countableDay, readStep, totalsOf } from './steps.js';
 
 // Noon in Rome on a Saturday: 28 November everywhere from London to
 // Kiribati, still the 27th from the Azores westward.
 const NOW = Date.parse('2026-11-28T11:00:00Z');
 
-test('the four steps are the only names counted, in the order a reader takes them', () => {
-  assert.deepEqual([...STEPS], ['first_open', 'first_run_done', 'first_day_done', 'next_day']);
+test('the five steps are the only names counted, in the order a reader takes them', () => {
+  assert.deepEqual([...STEPS], ['first_open', 'intro_done', 'first_run_done', 'first_day_done', 'next_day']);
   for (const step of STEPS) {
     assert.deepEqual(readStep({ step, day: '2026-11-28' }, NOW), { step, day: '2026-11-28' });
   }
-  for (const step of ['FIRST_OPEN', 'first open', 'paywall_shown', '', 7, null, undefined, ['first_open'], { step: 'first_open' }]) {
+  for (const step of ['FIRST_OPEN', 'first open', 'paywall_shown', 'mix_done', 'intro', '', 7, null, undefined, ['first_open'], { step: 'first_open' }]) {
     const out = readStep({ step, day: '2026-11-28' }, NOW);
     assert.equal(typeof out, 'string', `${JSON.stringify(step)} is not a step`);
   }
@@ -49,11 +50,20 @@ test('nothing else in the request is read, so nothing else can be kept', () => {
 });
 
 test('a day\'s totals read as every step, nought where nothing was counted', () => {
-  assert.deepEqual(totalsOf(undefined), { first_open: 0, first_run_done: 0, first_day_done: 0, next_day: 0 });
-  assert.deepEqual(totalsOf({ first_open: 12, first_day_done: 4, stray: 9, next_day: -2 }), {
+  assert.deepEqual(totalsOf(undefined), { first_open: 0, intro_done: 0, first_run_done: 0, first_day_done: 0, next_day: 0 });
+  assert.deepEqual(totalsOf({ first_open: 12, intro_done: 9, first_day_done: 4, stray: 9, next_day: -2 }), {
     first_open: 12,
+    intro_done: 9,
     first_run_done: 0,
     first_day_done: 4,
     next_day: 0,
   });
+});
+
+test('one connection sends so many steps an hour: ten new readers in one house all counted, a script sending thousands stopped', () => {
+  assert.ok(STEPS_PER_ADDRESS_HOUR >= STEPS.length * 10);
+  const w = new Window(STEPS_PER_ADDRESS_HOUR);
+  let counted = 0;
+  for (let i = 0; i < 5000; i++) if (w.take('one-connection', NOW + i)) counted++;
+  assert.equal(counted, STEPS_PER_ADDRESS_HOUR);
 });

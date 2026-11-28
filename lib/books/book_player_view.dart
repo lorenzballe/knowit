@@ -696,6 +696,13 @@ class _Foot extends StatelessWidget {
       case BookPlayerPhase.offer:
         return _Offer(app: app, player: player);
       case BookPlayerPhase.unavailable:
+        // The day's listening spent is said so, with nothing to try again.
+        if (player.whyUnavailable == BookPlayer.tomorrow) {
+          return _Said(
+            key: const ValueKey('book-player-tomorrow'),
+            line: l.listenTomorrow,
+          );
+        }
         return _Said(
           key: const ValueKey('book-player-unavailable'),
           line: l.listenUnavailable,
@@ -862,23 +869,21 @@ class _Offer extends StatelessWidget {
   }
 }
 
-/// A calm line and one quiet way on.
+/// A calm line and one quiet way on, when there is one: none for a day
+/// whose listening is spent.
 class _Said extends StatelessWidget {
-  const _Said({
-    super.key,
-    required this.line,
-    required this.action,
-    required this.onAction,
-  });
+  const _Said({super.key, required this.line, this.action, this.onAction});
 
   final String line;
-  final String action;
-  final Future<void> Function() onAction;
+  final String? action;
+  final Future<void> Function()? onAction;
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final Color ink = p.ink;
+    final String? action = this.action;
+    final Future<void> Function()? onAction = this.onAction;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -892,34 +897,36 @@ class _Said extends StatelessWidget {
             color: ink.withValues(alpha: 0.75),
           ),
         ),
-        const SizedBox(height: 12),
-        Center(
-          child: Semantics(
-            button: true,
-            child: GestureDetector(
-              key: const ValueKey('book-player-again'),
-              behavior: HitTestBehavior.opaque,
-              onTap: () => onAction(),
-              child: Container(
-                height: 36,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: ink.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  action,
-                  style: AppText.body(
-                    size: 13.5,
-                    weight: FontWeight.w700,
-                    color: ink,
+        if (action != null && onAction != null) ...[
+          const SizedBox(height: 12),
+          Center(
+            child: Semantics(
+              button: true,
+              child: GestureDetector(
+                key: const ValueKey('book-player-again'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onAction(),
+                child: Container(
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: ink.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    action,
+                    style: AppText.body(
+                      size: 13.5,
+                      weight: FontWeight.w700,
+                      color: ink,
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
+        ],
       ],
     );
   }

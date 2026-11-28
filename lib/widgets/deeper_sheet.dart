@@ -1580,10 +1580,11 @@ class _WhyNot extends StatelessWidget {
       AskWhyNot.declined => l.deeperDeclined,
       AskWhyNot.plus => l.deeperPlusOnly,
       AskWhyNot.unavailable => l.deeperUnavailable,
+      AskWhyNot.paused => l.deeperPaused,
       AskWhyNot.later => l.deeperTryAgain,
     };
     final IconData icon = switch (why) {
-      AskWhyNot.tomorrow => Icons.bedtime_rounded,
+      AskWhyNot.tomorrow || AskWhyNot.paused => Icons.bedtime_rounded,
       AskWhyNot.declined => Icons.do_not_disturb_on_rounded,
       AskWhyNot.plus => Icons.lock_rounded,
       AskWhyNot.unavailable => Icons.schedule_rounded,

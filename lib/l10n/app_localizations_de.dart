@@ -1115,10 +1115,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Alles ist drin. Tippe ein Fach an, um es wegzulassen, oder schieb es nach links, um weniger davon zu sehen.';
-
-  @override
   String get mixLeaveOut => 'Weglassen';
 
   @override
@@ -1129,7 +1125,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Bis zu drei. Deine ersten Tage beginnen mit ihnen, und danach kommen sie öfter.';
+      'Deine ersten Tage beginnen mit ihnen, danach kommen sie öfter. Ändern kannst du sie jederzeit im Profil.';
 
   @override
   String lovesCount(int n) {
@@ -1144,6 +1140,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lovesFull => 'Höchstens drei: Tippe eins an, um es loszulassen.';
+
+  @override
+  String get lovesProfileTitle => 'Fächer, die du liebst';
+
+  @override
+  String get lovesProfileNone =>
+      'Noch keine. Wähl bis zu drei, dann kommen sie öfter.';
+
+  @override
+  String get lovesEditLine =>
+      'Bis zu drei. Sie kommen öfter unter deinen fünf.';
 
   @override
   String get next => 'Weiter';
@@ -1174,66 +1181,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get swipeToSeeMore => 'Wischen für mehr';
 
   @override
-  String get introPromiseTitle => 'Fünf Karten am Tag, zwei Minuten';
+  String get introFiveTitle => 'Fünf Karten am Tag';
 
   @override
-  String get introPromiseLine =>
-      'Sag, wie sicher du bist – und sieh, wie weit du deinem Wissen trauen kannst.';
+  String get introFiveLine =>
+      'Zwanzig Fächer. Jede Karte stellt dir eine Frage, viele sind gezeichnet.';
+
+  @override
+  String get introSureTitle => 'Sag, wie sicher du bist';
+
+  @override
+  String get introSureLine =>
+      'Astute zeigt dir, wie oft du recht hast, wenn du dir so sicher bist.';
+
+  @override
+  String get introSourceTitle => 'Jede Karte nennt ihre Quelle';
+
+  @override
+  String get introSourceLine =>
+      'Die Karten sind mit KI geschrieben und dann geprüft.';
 
   @override
   String get tagline =>
       'Versteh das Warum der Dinge und wie weit du deinem Wissen trauen kannst';
-
-  @override
-  String get introTopicsTitle => 'Zwanzig Fächer, fünf Karten';
-
-  @override
-  String get introTopicsLine =>
-      'Mit KI geschrieben, dann geprüft, und jede nennt ihre Quelle.';
-
-  @override
-  String get introQuestionTitle => 'Eine Frage, wie sicher, dann das Warum';
-
-  @override
-  String get introQuestionLine =>
-      'Sag erst, wie sicher du bist. Mit der Zeit siehst du, was dein „sicher“ wert ist.';
-
-  @override
-  String get introMixTitle => 'Du wählst den Mix';
-
-  @override
-  String get introMixLine =>
-      'Dreh ein Fach runter, um weniger davon zu sehen, oder ganz aus.';
-
-  @override
-  String get introThirtyTitle => 'Zwei Minuten am Tag';
-
-  @override
-  String get introThirtyLine =>
-      'Eine Benachrichtigung, fünf Karten und eine Serie, die du nicht reißen lassen willst.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Morgen, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Deine fünf sind bereit. Tag 1.';
-
-  @override
-  String get introOneOfFive => '1 VON 5';
-
-  @override
-  String get introDayOne => 'TAG 1';
-
-  @override
-  String get introTapTomorrow => 'MORGEN TIPPEN UND ERFAHREN';
-
-  @override
-  String get introDayOneTomorrow => 'TAG 1 · MORGEN';
-
-  @override
-  String get introDaySevenStreak => 'TAG 7 · ERSTE SERIE';
 
   @override
   String get continueWithApple => 'Weiter mit Apple';
@@ -1316,9 +1286,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get skip => 'Überspringen';
-
-  @override
-  String get tapToRevealLower => 'tippen zum Aufdecken';
 
   @override
   String get barMoveCaps => 'ZUM MITNEHMEN';
@@ -2930,9 +2897,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Du kannst das jederzeit unter $profile › $setting ändern.';
   }
-
-  @override
-  String get yourMix => 'Dein Mix';
 
   @override
   String get genresTitle => 'Welche Teile?';
@@ -6921,6 +6885,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gerade nicht verfügbar. Versuch es später noch einmal.';
 
   @override
+  String get deeperPaused =>
+      'Die Antworten pausieren für heute. Morgen sind sie wieder da.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7380,6 +7348,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Vorlesen ist gerade nicht verfügbar. Versuch es später noch einmal.';
 
   @override
+  String get listenTomorrow =>
+      'Für heute ist das Vorlesen vorbei: morgen mehr.';
+
+  @override
   String get listenDone => 'Alle Karten von heute gehört.';
 
   @override
@@ -7629,11 +7601,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get firstDayTitle => 'Dein erster Tag ist geschafft';
 
   @override
-  String firstDaySureRight(int sure, int right, int total) {
-    return 'Du warst dir zu $sure % sicher und hattest $right von $total richtig.';
-  }
-
-  @override
   String firstDayRight(int right, int total) {
     return 'Du hattest $right von $total richtig.';
   }
@@ -7645,6 +7612,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String firstDayReminded(String time) {
     return 'Wir erinnern dich morgen um $time.';
   }
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) {
+    return 'Du warst dir zu $sure % sicher und hattest $right von $total richtig: fast deckungsgleich.';
+  }
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) {
+    return 'Du warst dir zu $sure % sicher und hattest $right von $total richtig: Du weißt mehr, als du denkst.';
+  }
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) {
+    return 'Du warst dir zu $sure % sicher und hattest $right von $total richtig. In ein paar Tagen siehst du, was dein „sicher“ wert ist.';
+  }
+
+  @override
+  String get firstDayOpensTomorrow => 'morgen als Erstes';
 
   @override
   String get earlyReadingTag => 'Erste Einschätzung';

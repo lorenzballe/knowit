@@ -16,15 +16,20 @@
 // Who hears what. Everybody hears one card a day, the first that can be
 // heard: on the free plan the server notes which (readers/{uid}/listen/
 // {date}) and refuses any other that day. Astute+ hears all five, the plan
-// read from the presence as askCard reads it, and no reader more than
-// LISTEN_CARDS_PER_DAY cards a day (limits.ts), which bounds a phone that
-// says it holds Astute+ and does not.
+// the server gives the reader (plan.ts), and no reader more cards a day than
+// the plan's knob (`listen.trialCardsPerDay`, `listen.plusCardsPerDay`,
+// knobs.ts), which bounds a phone that says it holds Astute+ and does not.
 //
 // What it may cost. ElevenLabs charges by the character: every clip to be
 // made holds back its length from the day's and the month's characters
-// (limits.ts) before it is asked for, in one transaction, and is counted after
-// (listenSpend/{yyyy-mm} and listenSpend/{yyyy-mm-dd}); once either is spent
-// nothing new is made until it turns, and what was made still plays.
+// (`listen.dayChars`, `listen.monthChars`) before it is asked for, in one
+// transaction, and is counted after (listenSpend/{yyyy-mm} and
+// listenSpend/{yyyy-mm-dd}); once either is spent nothing new is made until
+// it turns, and what was made still plays. The caller's network address has
+// a day's characters of its own (`audio.perAddressDayChars`, meter.ts): many
+// accounts in one place make no more new audio than that. A reader can only
+// ever have the bank's own cards read, each once for everybody: nothing a
+// phone sends is read aloud.
 //
 // Without a key (the Actions secret ELEVENLABS_API_KEY not set, so the deploy
 // kept a stand-in in its place), every call says "not configured" and the
@@ -35,7 +40,9 @@ import { createHash, randomUUID } from 'node:crypto';
 import { FieldValue, type Firestore } from 'firebase-admin/firestore';
 
 import { type Bank, type Card, parseDate } from './bank.js';
+import type { Spent } from './budget.js';
 import { LISTEN_CARDS_PER_DAY, LISTEN_DAY_CHARS, LISTEN_MONTH_CHARS } from './limits.js';
+import { AddressSpent, type Gate } from './meter.js';
 
 export { LISTEN_CARDS_PER_DAY, LISTEN_DAY_CHARS, LISTEN_MONTH_CHARS };
 
@@ -466,20 +473,27 @@ export const CHAR_LIMITS: CharLimits = { day: LISTEN_DAY_CHARS, month: LISTEN_MO
 /** Where the characters read are counted, as budget.ts counts dollars. */
 export interface CharLedger {
   /** Holds back [chars] of [day]'s characters and its month's for a clip
-   * about to be made. False, and nothing held, when that would pass either. */
-  reserve(day: string, chars: number): Promise<boolean>;
+   * about to be made: true. When that would pass either, nothing is held,
+   * and the answer says which, the month's when both would. */
+  reserve(day: string, chars: number): Promise<boolean | Spent>;
   /** Clips are made or failed: the [held] characters are let go, and the
    * [used] ones and the [clips] made counted, in the day and in its month. */
   settle(day: string, held: number, used: number, clips: number): Promise<void>;
 }
 
-/** Nothing was read: the day's characters or the month's are spent. */
+/** Nothing was read: the day's characters or the month's are spent ([which]). */
 export class ListenSpent extends Error {
-  constructor(readonly day: string) {
-    super(`the characters of ${day} or its month are spent`);
+  constructor(
+    readonly day: string,
+    readonly which: Spent = 'month',
+  ) {
+    super(`the characters of ${which === 'day' ? day : `${day} or its month`} are spent`);
     this.name = 'ListenSpent';
   }
 }
+
+/** The characters' limits a ledger keeps to: fixed, or read afresh before each clip (the knobs). */
+export type CharLimitsOf = CharLimits | (() => CharLimits | Promise<CharLimits>);
 
 /** A day's or a month's characters as they are kept. */
 export interface CharSpend {
@@ -491,23 +505,26 @@ export interface CharSpend {
 
 /** The characters in Firestore, listenSpend/{yyyy-mm-dd} and
  * listenSpend/{yyyy-mm}, written by the server alone. */
-export function firestoreCharLedger(db: Firestore, limits: CharLimits = CHAR_LIMITS): CharLedger {
+export function firestoreCharLedger(db: Firestore, limitsOf: CharLimitsOf = CHAR_LIMITS): CharLedger {
   const docs = (day: string) => [db.collection('listenSpend').doc(day), db.collection('listenSpend').doc(day.slice(0, 7))];
   return {
-    reserve: (day, chars) =>
-      db.runTransaction(async (t) => {
+    reserve: async (day, chars) => {
+      const limits = typeof limitsOf === 'function' ? await limitsOf() : limitsOf;
+      return db.runTransaction(async (t) => {
         const [dayRef, monthRef] = docs(day);
         const [d, m] = await Promise.all([t.get(dayRef), t.get(monthRef)]);
         const used = (s: typeof d) => (s.get('chars') ?? 0) + Math.max(0, s.get('held') ?? 0);
-        if (used(d) + chars > limits.day || used(m) + chars > limits.month) {
+        const month = used(m) + chars > limits.month;
+        if (month || used(d) + chars > limits.day) {
           t.set(dayRef, { refused: FieldValue.increment(1) }, { merge: true });
           t.set(monthRef, { refused: FieldValue.increment(1) }, { merge: true });
-          return false;
+          return month ? 'month' : 'day';
         }
         t.set(dayRef, { held: FieldValue.increment(chars) }, { merge: true });
         t.set(monthRef, { held: FieldValue.increment(chars) }, { merge: true });
         return true;
-      }),
+      });
+    },
     settle: async (day, held, used, clips) => {
       const batch = db.batch();
       for (const ref of docs(day)) {
@@ -541,10 +558,11 @@ export function memoryCharLedger(limits: Partial<CharLimits> = {}): CharLedger &
     async reserve(day, chars) {
       const d = of(day);
       const m = of(day.slice(0, 7));
-      if (used(d) + chars > dayLimit || used(m) + chars > monthLimit) {
+      const month = used(m) + chars > monthLimit;
+      if (month || used(d) + chars > dayLimit) {
         d.refused++;
         m.refused++;
-        return false;
+        return month ? 'month' : 'day';
       }
       d.held += chars;
       m.held += chars;
@@ -563,12 +581,14 @@ export function memoryCharLedger(limits: Partial<CharLimits> = {}): CharLedger &
 // ── A clip, made once ────────────────────────────────────────────────────
 
 /** What making a clip needs: where clips are kept, the characters, the
- * voice, and the UTC day it is counted under. */
+ * voice, and the UTC day it is counted under; and for a reader's ask, the
+ * gate of the address it came from (meter.ts). */
 export interface Making {
   shelf: Shelf;
   ledger: CharLedger;
   voice: Voice;
   day: string;
+  gate?: Gate;
 }
 
 /** A card's two clips, and what making them took: how many were new, and
@@ -588,8 +608,9 @@ const PARTS: readonly Part[] = ['question', 'answer'];
  * and kept for every reader after. Both or neither: what the missing ones
  * may cost is held back at once, so a question is never made without room
  * for its answer. Throws [ListenSpent], having asked nothing, when there is
- * no room, [ShelfMissing] when there is nowhere to keep them, and
- * [VoiceRefused] when ElevenLabs will not read.
+ * no room, [AddressSpent] when the caller's address has had its day,
+ * [ShelfMissing] when there is nowhere to keep them, and [VoiceRefused]
+ * when ElevenLabs will not read.
  */
 export async function clipsFor(card: string, spoken: Spoken, m: Making): Promise<Clips> {
   const keys = PARTS.map((p) => clipKey(spoken[p]));
@@ -603,7 +624,9 @@ export async function clipsFor(card: string, spoken: Spoken, m: Making): Promise
   if (!(await m.shelf.ready())) throw new ShelfMissing();
   // A character is charged once: the texts' length is the most they can cost.
   const worst = missing.reduce((n, p) => n + spoken[p].length, 0);
-  if (!(await m.ledger.reserve(m.day, worst))) throw new ListenSpent(m.day);
+  if (m.gate && !(await m.gate.mayMake(worst))) throw new AddressSpent();
+  const room = await m.ledger.reserve(m.day, worst);
+  if (room !== true) throw new ListenSpent(m.day, room === 'day' ? 'day' : 'month');
   let used = 0;
   let made = 0;
   try {
@@ -617,6 +640,7 @@ export async function clipsFor(card: string, spoken: Spoken, m: Making): Promise
     );
   } finally {
     await m.ledger.settle(m.day, worst, used, made);
+    if (m.gate && used > 0) await m.gate.made(used);
   }
   return { question: out.question!, answer: out.answer!, made, chars: used };
 }
@@ -651,7 +675,8 @@ export function claimOf(had: ListenDay | undefined, card: string, plus: boolean,
 
 /** Where a reader's days of listening are kept. */
 export interface Claims {
-  claim(uid: string, date: string, card: string, plus: boolean): Promise<Claim>;
+  /** [card] claimed for [uid] on [date], within [perDay] cards (the plan's; the store's own when not given). */
+  claim(uid: string, date: string, card: string, plus: boolean, perDay?: number): Promise<Claim>;
 }
 
 /** The days in Firestore: readers/{uid}/listen/{date}, which no phone may
@@ -660,11 +685,11 @@ export interface Claims {
  * go with the account. */
 export function firestoreClaims(db: Firestore, perDay = LISTEN_CARDS_PER_DAY, now: () => number = Date.now): Claims {
   return {
-    claim: (uid, date, card, plus) =>
+    claim: (uid, date, card, plus, most = perDay) =>
       db.runTransaction(async (t) => {
         const ref = db.collection('readers').doc(uid).collection('listen').doc(date);
         const had = await t.get(ref);
-        const out = claimOf(had.data() as ListenDay | undefined, card, plus, perDay);
+        const out = claimOf(had.data() as ListenDay | undefined, card, plus, most);
         if (out.claim !== 'ok') return out.claim;
         t.set(ref, { free: out.free, cards: out.cards, at: now() });
         t.set(db.collection('listeners').doc(uid), { at: now(), plus }, { merge: true });
@@ -678,9 +703,9 @@ export function memoryClaims(perDay = LISTEN_CARDS_PER_DAY): Claims & { days: Ma
   const days = new Map<string, ListenDay>();
   return {
     days,
-    async claim(uid, date, card, plus) {
+    async claim(uid, date, card, plus, most = perDay) {
       const key = `${uid}/${date}`;
-      const out = claimOf(days.get(key), card, plus, perDay);
+      const out = claimOf(days.get(key), card, plus, most);
       if (out.claim === 'ok') days.set(key, { free: out.free, cards: out.cards });
       return out.claim;
     },
@@ -705,23 +730,29 @@ export function readListen(data: unknown): ListenAsk | null {
 }
 
 /** Why a card is not available right now: the characters of the day or the
- * month are spent (limits.ts), the ElevenLabs account has no credit for it,
- * ElevenLabs is busy, it would not read this card, or Storage was never set
- * up to keep the clips. */
-export type Unavailable = 'spent' | 'credit' | 'busy' | 'refused' | 'storage';
+ * month are spent (`listen.dayChars`, `listen.monthChars`), the caller's
+ * address has had its day's new audio (`audio.perAddressDayChars`), the
+ * ElevenLabs account has no credit for it, ElevenLabs is busy, it would not
+ * read this card, or Storage was never set up to keep the clips. */
+export type Unavailable = 'spent' | 'address' | 'credit' | 'busy' | 'refused' | 'storage';
 
 /** What the phone is answered: the two clips' addresses, or why there are
  * none. Only "not configured" hides Listen; "unavailable" is said calmly on
- * the card, and the clips already made still play. */
+ * the card, and the clips already made still play. `until: 'tomorrow'` says
+ * it is the day's limit that was reached, so a phone that reads it says
+ * "more tomorrow"; a phone that does not says "not available right now",
+ * which is true too. */
 export type ListenReply =
   | { question: string; answer: string }
   | { none: 'not-configured' | 'nothing' }
-  | { none: 'unavailable'; why: Unavailable };
+  | { none: 'unavailable'; why: Unavailable; until?: 'tomorrow' };
 
-/** What answering a phone needs, besides making clips. */
+/** What answering a phone needs, besides making clips: and the cards the
+ * reader's plan may hear in a day, when not the store's own. */
 export interface Listening extends Making {
   configured: boolean;
   claims: Claims;
+  perDay?: number;
 }
 
 /**
@@ -738,13 +769,16 @@ export async function listenTo(uid: string, plus: boolean, card: Card | undefine
   if (!l.configured) return { none: 'not-configured' };
   const spoken = card ? spokenOf(card) : null;
   if (!card || !spoken) return { none: 'nothing' };
-  const claim = await l.claims.claim(uid, ask.date, card.id, plus);
+  const claim = await l.claims.claim(uid, ask.date, card.id, plus, l.perDay);
   if (claim !== 'ok') return claim;
   try {
     const clips = await clipsFor(card.id, spoken, l);
     return { question: clips.question.url, answer: clips.answer.url };
   } catch (e) {
-    if (e instanceof ListenSpent) return { none: 'unavailable', why: 'spent' };
+    if (e instanceof ListenSpent) {
+      return e.which === 'day' ? { none: 'unavailable', why: 'spent', until: 'tomorrow' } : { none: 'unavailable', why: 'spent' };
+    }
+    if (e instanceof AddressSpent) return { none: 'unavailable', why: 'address', until: 'tomorrow' };
     if (e instanceof ShelfMissing) return { none: 'unavailable', why: 'storage' };
     if (e instanceof VoiceRefused) {
       return e.why === 'key' ? { none: 'not-configured' } : { none: 'unavailable', why: e.why };

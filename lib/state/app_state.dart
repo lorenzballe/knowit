@@ -3070,10 +3070,10 @@ class AppState extends ChangeNotifier {
 
   // ── The three loved, and Which parts later ────────────────────────────
 
-  /// The first run's question in the positive (`firstRun.loves`): after
-  /// Your mix, up to three subjects the reader loves (lib/screens/
-  /// loves_screen.dart), which their first days open on and their own cards
-  /// lean to. On as built; off, the first run goes from the mix to the day.
+  /// The first run's one question (`firstRun.loves`): after the welcome, up
+  /// to three subjects the reader loves (lib/screens/loves_screen.dart),
+  /// which their first days open on and their own cards lean to. On as
+  /// built; off, the first run goes from the welcome to the day.
   static const RemoteFlag kLovesFlag = RemoteFlag(
     'firstRun.loves',
     fallback: true,
@@ -3081,6 +3081,33 @@ class AppState extends ChangeNotifier {
 
   /// Whether the first run asks for the three the reader loves.
   bool get lovesAsked => kLovesFlag.on(_here);
+
+  /// The welcome's look (`intro.look`): which of its three ways a new
+  /// reader's first screen opens on (lib/screens/intro_screen.dart,
+  /// IntroLook) — the mark in its orbits, five real cards fanned, or the
+  /// twenty subjects fanned as swatches. The deck as built
+  /// (DebugLooks.introShips); the server can give some readers another, or
+  /// everybody.
+  static const RemoteExperiment kIntroLookExperiment = RemoteExperiment(
+    'intro.look',
+    variants: ['orbits', 'deck', 'twenty'],
+    fallback: 'deck',
+  );
+
+  /// The welcome's look for this reader: the developer tools' pick, or the
+  /// server's, or the build's own. Read as the welcome opens, which is
+  /// where the looks part ways.
+  IntroLook get introLook =>
+      DebugLooks.introPicked ??
+      IntroLook.values.asNameMap()[kIntroLookExperiment.variant(_here)] ??
+      DebugLooks.introShips;
+
+  /// The welcome left for the first run's question — by Start reading or
+  /// by a sign-in — counted once on our server (lib/measure/
+  /// first_steps.dart): with the first open and the first run done, it
+  /// says whether a reader lost was lost on the welcome or on the question.
+  Future<void> passedIntro() =>
+      FirstSteps.instance.note(FirstStep.introDone, today);
 
   /// Which parts of each subject, offered once on the finished day's shelf
   /// (`parts.offer`, lib/widgets/parts_offer.dart), from the
@@ -3188,6 +3215,20 @@ class AppState extends ChangeNotifier {
 
   /// Whether the streak and its freezes are told.
   bool get streakToldOn => kStreakToldFlag.on(_here);
+
+  /// The day's points told as its shelf lands (`points.moment`), on every
+  /// day after the first, which has its celebration: a small capsule over
+  /// the shelf with the streak and the points, and confetti in the colours
+  /// of the day's five, gone in about two seconds; never a screen of its
+  /// own, and never over another moment (lib/widgets/points_moment.dart).
+  /// On as built.
+  static const RemoteFlag kPointsMomentFlag = RemoteFlag(
+    'points.moment',
+    fallback: true,
+  );
+
+  /// Whether the days after the first are told their points on the shelf.
+  bool get pointsMomentOn => kPointsMomentFlag.on(_here);
 
   /// The day the offer was last put, as a date key; null when never. Kept
   /// for the phone rather than the reader, like the experiments' draws: a
@@ -4385,9 +4426,13 @@ class AppState extends ChangeNotifier {
   }
 
   /// Keeps the subjects the reader loves, in the order picked: the first
-  /// run's one question asked in the positive, and up to three of them.
-  /// None is an answer too, and is kept as one.
-  Future<void> setLoved(List<String> keys) async {
+  /// run's one question, asked in the positive, and up to three of them.
+  /// None is an answer too, and is kept as one. [by] is how it was given:
+  /// `start reading` or `skip` in the first run, `profile` from Profile.
+  Future<void> setLoved(
+    List<String> keys, {
+    String by = 'start reading',
+  }) async {
     lovedTopics = _keptLoves(keys);
     await _prefs.setStringList(_kLoved, lovedTopics);
     // How many, and which: the names decide what the bank writes next, as
@@ -4395,6 +4440,7 @@ class AppState extends ChangeNotifier {
     Analytics.capture('loves set', {
       'count': lovedTopics.length,
       'loved': lovedTopics.join(','),
+      'by': by,
     });
     notifyListeners();
   }

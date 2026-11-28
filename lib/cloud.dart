@@ -1,3 +1,4 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
@@ -41,6 +42,32 @@ class Cloud {
       _failure = '$error';
       debugPrint('Firebase did not start, carrying on locally: $error');
       debugPrintStack(stackTrace: stack);
+      return;
+    }
+    await _vouch();
+  }
+
+  /// App Check: from here on every call to the server carries a token
+  /// saying it comes from this app on a real phone, from Google Play's
+  /// Play Integrity on Android and Apple's DeviceCheck on the iPhone (which
+  /// asks for no capability the build does not already have). A debug build
+  /// uses the debug provider, whose token the console has to be told of.
+  /// The server only asks for the token once the owner has switched
+  /// `appCheck.enforce` on (functions/src/knobs.ts, docs/COSTS.md); until
+  /// then, and on a phone whose token does not come, every call goes as it
+  /// always went. Never throws.
+  static Future<void> _vouch() async {
+    try {
+      await FirebaseAppCheck.instance.activate(
+        providerAndroid: kDebugMode
+            ? const AndroidDebugProvider()
+            : const AndroidPlayIntegrityProvider(),
+        providerApple: kDebugMode
+            ? const AppleDebugProvider()
+            : const AppleDeviceCheckProvider(),
+      );
+    } catch (error) {
+      debugPrint('App Check did not start, carrying on without it: $error');
     }
   }
 

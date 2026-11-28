@@ -101,7 +101,7 @@ abstract class AnalyticsSink {
 /// reader has said yes — on the card the first finished day's shelf asks
 /// with (lib/widgets/consent_card.dart), or with the switch in Profile — so
 /// nothing is captured, queued or sent before then, and nothing at all after
-/// a no. (The first run's four steps are no measurement of anyone: totals
+/// a no. (The first run's five steps are no measurement of anyone: totals
 /// on our own server with nothing that says whose, lib/measure/
 /// first_steps.dart.)
 /// What the app stamps on every event and who the reader is are kept on

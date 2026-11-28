@@ -1005,10 +1005,6 @@ class RemoteLocalizations extends AppLocalizations {
       _base.subjectsInTheMix(n, total);
 
   @override
-  String get everythingIsInDrag =>
-      _words.text('everythingIsInDrag') ?? _base.everythingIsInDrag;
-
-  @override
   String get mixLeaveOut => _words.text('mixLeaveOut') ?? _base.mixLeaveOut;
 
   @override
@@ -1026,6 +1022,18 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get lovesFull => _words.text('lovesFull') ?? _base.lovesFull;
+
+  @override
+  String get lovesProfileTitle =>
+      _words.text('lovesProfileTitle') ?? _base.lovesProfileTitle;
+
+  @override
+  String get lovesProfileNone =>
+      _words.text('lovesProfileNone') ?? _base.lovesProfileNone;
+
+  @override
+  String get lovesEditLine =>
+      _words.text('lovesEditLine') ?? _base.lovesEditLine;
 
   @override
   String get next => _words.text('next') ?? _base.next;
@@ -1058,74 +1066,31 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('swipeToSeeMore') ?? _base.swipeToSeeMore;
 
   @override
-  String get introPromiseTitle =>
-      _words.text('introPromiseTitle') ?? _base.introPromiseTitle;
+  String get introFiveTitle =>
+      _words.text('introFiveTitle') ?? _base.introFiveTitle;
 
   @override
-  String get introPromiseLine =>
-      _words.text('introPromiseLine') ?? _base.introPromiseLine;
+  String get introFiveLine =>
+      _words.text('introFiveLine') ?? _base.introFiveLine;
+
+  @override
+  String get introSureTitle =>
+      _words.text('introSureTitle') ?? _base.introSureTitle;
+
+  @override
+  String get introSureLine =>
+      _words.text('introSureLine') ?? _base.introSureLine;
+
+  @override
+  String get introSourceTitle =>
+      _words.text('introSourceTitle') ?? _base.introSourceTitle;
+
+  @override
+  String get introSourceLine =>
+      _words.text('introSourceLine') ?? _base.introSourceLine;
 
   @override
   String get tagline => _words.text('tagline') ?? _base.tagline;
-
-  @override
-  String get introTopicsTitle =>
-      _words.text('introTopicsTitle') ?? _base.introTopicsTitle;
-
-  @override
-  String get introTopicsLine =>
-      _words.text('introTopicsLine') ?? _base.introTopicsLine;
-
-  @override
-  String get introQuestionTitle =>
-      _words.text('introQuestionTitle') ?? _base.introQuestionTitle;
-
-  @override
-  String get introQuestionLine =>
-      _words.text('introQuestionLine') ?? _base.introQuestionLine;
-
-  @override
-  String get introMixTitle =>
-      _words.text('introMixTitle') ?? _base.introMixTitle;
-
-  @override
-  String get introMixLine => _words.text('introMixLine') ?? _base.introMixLine;
-
-  @override
-  String get introThirtyTitle =>
-      _words.text('introThirtyTitle') ?? _base.introThirtyTitle;
-
-  @override
-  String get introThirtyLine =>
-      _words.text('introThirtyLine') ?? _base.introThirtyLine;
-
-  @override
-  String introNotifyWhen(String time) =>
-      _words.format('introNotifyWhen', localeName, {'time': time}) ??
-      _base.introNotifyWhen(time);
-
-  @override
-  String get introNotifyLine =>
-      _words.text('introNotifyLine') ?? _base.introNotifyLine;
-
-  @override
-  String get introOneOfFive =>
-      _words.text('introOneOfFive') ?? _base.introOneOfFive;
-
-  @override
-  String get introDayOne => _words.text('introDayOne') ?? _base.introDayOne;
-
-  @override
-  String get introTapTomorrow =>
-      _words.text('introTapTomorrow') ?? _base.introTapTomorrow;
-
-  @override
-  String get introDayOneTomorrow =>
-      _words.text('introDayOneTomorrow') ?? _base.introDayOneTomorrow;
-
-  @override
-  String get introDaySevenStreak =>
-      _words.text('introDaySevenStreak') ?? _base.introDaySevenStreak;
 
   @override
   String get continueWithApple =>
@@ -1195,10 +1160,6 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get skip => _words.text('skip') ?? _base.skip;
-
-  @override
-  String get tapToRevealLower =>
-      _words.text('tapToRevealLower') ?? _base.tapToRevealLower;
 
   @override
   String get barMoveCaps => _words.text('barMoveCaps') ?? _base.barMoveCaps;
@@ -2716,9 +2677,6 @@ class RemoteLocalizations extends AppLocalizations {
         'setting': setting,
       }) ??
       _base.consentChangeLater(profile, setting);
-
-  @override
-  String get yourMix => _words.text('yourMix') ?? _base.yourMix;
 
   @override
   String get genresTitle => _words.text('genresTitle') ?? _base.genresTitle;
@@ -6491,6 +6449,9 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('deeperUnavailable') ?? _base.deeperUnavailable;
 
   @override
+  String get deeperPaused => _words.text('deeperPaused') ?? _base.deeperPaused;
+
+  @override
   String newsOutlets(int n) =>
       _words.format('newsOutlets', localeName, {'n': n}) ??
       _base.newsOutlets(n);
@@ -6897,6 +6858,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('listenUnavailable') ?? _base.listenUnavailable;
 
   @override
+  String get listenTomorrow =>
+      _words.text('listenTomorrow') ?? _base.listenTomorrow;
+
+  @override
   String get listenDone => _words.text('listenDone') ?? _base.listenDone;
 
   @override
@@ -7152,15 +7117,6 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('firstDayTitle') ?? _base.firstDayTitle;
 
   @override
-  String firstDaySureRight(int sure, int right, int total) =>
-      _words.format('firstDaySureRight', localeName, {
-        'sure': sure,
-        'right': right,
-        'total': total,
-      }) ??
-      _base.firstDaySureRight(sure, right, total);
-
-  @override
   String firstDayRight(int right, int total) =>
       _words.format('firstDayRight', localeName, {
         'right': right,
@@ -7176,6 +7132,37 @@ class RemoteLocalizations extends AppLocalizations {
   String firstDayReminded(String time) =>
       _words.format('firstDayReminded', localeName, {'time': time}) ??
       _base.firstDayReminded(time);
+
+  @override
+  String firstDaySureEven(int sure, int right, int total) =>
+      _words.format('firstDaySureEven', localeName, {
+        'sure': sure,
+        'right': right,
+        'total': total,
+      }) ??
+      _base.firstDaySureEven(sure, right, total);
+
+  @override
+  String firstDaySureUnder(int sure, int right, int total) =>
+      _words.format('firstDaySureUnder', localeName, {
+        'sure': sure,
+        'right': right,
+        'total': total,
+      }) ??
+      _base.firstDaySureUnder(sure, right, total);
+
+  @override
+  String firstDaySureOver(int sure, int right, int total) =>
+      _words.format('firstDaySureOver', localeName, {
+        'sure': sure,
+        'right': right,
+        'total': total,
+      }) ??
+      _base.firstDaySureOver(sure, right, total);
+
+  @override
+  String get firstDayOpensTomorrow =>
+      _words.text('firstDayOpensTomorrow') ?? _base.firstDayOpensTomorrow;
 
   @override
   String get earlyReadingTag =>

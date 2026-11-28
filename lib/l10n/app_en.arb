@@ -1077,7 +1077,6 @@
    }
   }
  },
- "everythingIsInDrag": "Everything is in. Tap a subject to leave it out, or slide it left to see less of it.",
  "mixLeaveOut": "Leave it out",
  "@mixLeaveOut": {
   "description": "Read aloud by a screen reader on a subject of Your mix that is in: what a tap does. A verb, two words at most."
@@ -1088,11 +1087,11 @@
  },
  "lovesTitle": "Pick the three you love",
  "@lovesTitle": {
-  "description": "The first run's step after Your mix: the title over the subjects, asking for up to three the reader loves. The one question asked in the positive."
+  "description": "The first run's one question, right after the welcome: the title over the twenty subjects, asking for up to three the reader loves. Asked in the positive; it can be skipped. Also the title of the page that changes them from Profile."
  },
- "lovesLine": "Up to three. Your first days open on them, and after that they come up more often.",
+ "lovesLine": "Your first days open on them, then they come up more often. Change them any time in Profile.",
  "@lovesLine": {
-  "description": "Under lovesTitle: how many, and what the answer does — the first days open on them, and they come up more often after."
+  "description": "Under lovesTitle in the first run: what the picks do — the first days open on them, then they come up more often — and that they can be changed any time in Profile (the tab's own name, tabProfile). Two short sentences."
  },
  "lovesCount": "{n, plural, =0{Tap up to three} other{{n} of 3}}",
  "@lovesCount": {
@@ -1106,6 +1105,18 @@
  "lovesFull": "Three at most: tap one to let it go.",
  "@lovesFull": {
   "description": "On the loves step, said for a moment in place of lovesCount when a fourth subject is tapped. One line."
+ },
+ "lovesProfileTitle": "Subjects you love",
+ "@lovesProfileTitle": {
+  "description": "Profile, under Your topics: the heading over the subjects the reader loves, set in capitals by the heading as the other headings there are; the block opens the page that changes them."
+ },
+ "lovesProfileNone": "None yet. Pick up to three, and they come up more often.",
+ "@lovesProfileNone": {
+  "description": "Profile, under lovesProfileTitle while the reader loves none: an invitation to pick up to three, and what they do."
+ },
+ "lovesEditLine": "Up to three. They come up more often in your five.",
+ "@lovesEditLine": {
+  "description": "Under lovesTitle on the page that changes the subjects loved, opened from Profile: how many, and what they do."
  },
  "next": "Next",
  "whatShouldWeTalkAbout": "What should we talk about?",
@@ -1135,56 +1146,31 @@
   }
  },
  "swipeToSeeMore": "Swipe to see more",
- "introPromiseTitle": "Five cards a day, two minutes",
- "@introPromiseTitle": {
-  "description": "The first page of the intro, under a real card's question: the promise in plain words, its first half. Two lines at most; no full stop, like the other scenes' titles. Words that belong together are joined by a no-break space ( ), so the two lines break between the phrases and never inside one."
+ "introFiveTitle": "Five cards a day",
+ "@introFiveTitle": {
+  "description": "The welcome's first scene, under its picture (the name over five real cards, or the mark in its orbits): what Astute is, its first half. Two lines at most; no full stop, like the other scenes' titles."
  },
- "introPromiseLine": "Say how sure you are, and find out how far to trust what you know.",
- "@introPromiseLine": {
-  "description": "The first page of the intro, under introPromiseTitle: the rest of the promise, plainly. Two lines on a phone."
+ "introFiveLine": "Twenty subjects. Each card asks you a question, and many are drawn.",
+ "@introFiveLine": {
+  "description": "Under introFiveTitle: twenty subjects, a question on every card, and many cards drawn — most of a first week's, about one in four after it, so say many, never most. Two lines on a phone."
+ },
+ "introSureTitle": "Say how sure you are",
+ "@introSureTitle": {
+  "description": "The welcome's second scene, under a card asking how sure, with ninety chosen and ten answers turned over: the reader says how sure they are. Two lines at most; no full stop."
+ },
+ "introSureLine": "Astute shows you how often you’re right when you’re that sure.",
+ "@introSureLine": {
+  "description": "Under introSureTitle: the app shows how often the reader is right when they say they are that sure — how sure, against how right. Two lines on a phone."
+ },
+ "introSourceTitle": "Every card names its source",
+ "@introSourceTitle": {
+  "description": "The welcome's third scene, over a card's back with its source highlighted: every card names where its facts come from. Two lines at most; no full stop."
+ },
+ "introSourceLine": "The cards are written with AI, then checked.",
+ "@introSourceLine": {
+  "description": "Under introSourceTitle, the honest line: the cards are written with AI and then checked; How we write the cards (howPillsAreWritten) says how, a tap away under it. Promise no more than that."
  },
  "tagline": "Learn the why behind things, and how far to trust what you know",
- "introTopicsTitle": "Twenty topics, five cards",
- "introTopicsLine": "Written with AI, then checked, and each one names its source.",
- "introQuestionTitle": "A question, how sure, then why",
- "introQuestionLine": "Say how sure you are first. In time you see what your “sure” is worth.",
- "introMixTitle": "You choose the mix",
- "introMixLine": "Turn a topic down to see less of it, or off for good.",
- "introThirtyTitle": "Two minutes a day",
- "introThirtyLine": "One notification, five cards, and a streak you will not want to break.",
- "introNotifyWhen": "Tomorrow, {time}",
- "@introNotifyWhen": {
-  "description": "The time on the notification drawn in the intro's last scene. {time} is 8:30 in the reader's clock format.",
-  "placeholders": {
-   "time": {
-    "type": "String"
-   }
-  }
- },
- "introNotifyLine": "Your five are ready. Day 1.",
- "@introNotifyLine": {
-  "description": "The line of the notification drawn in the intro's last scene."
- },
- "introOneOfFive": "1 OF 5",
- "@introOneOfFive": {
-  "description": "On the card drawn in the intro's last scene, after the subject: the first of the day's five. Capitals where the script has them."
- },
- "introDayOne": "DAY 1",
- "@introDayOne": {
-  "description": "The day on the card drawn in the intro's last scene. Capitals where the script has them."
- },
- "introTapTomorrow": "TAP TOMORROW TO FIND OUT",
- "@introTapTomorrow": {
-  "description": "The foot of the card drawn in the intro's last scene: its answer opens tomorrow. Capitals where the script has them."
- },
- "introDayOneTomorrow": "DAY 1 · TOMORROW",
- "@introDayOneTomorrow": {
-  "description": "Under the fourteen days in the intro's last scene, at the left: day one is tomorrow."
- },
- "introDaySevenStreak": "DAY 7 · FIRST STREAK",
- "@introDaySevenStreak": {
-  "description": "Under the fourteen days in the intro's last scene, at the right: the seventh day is the first streak."
- },
  "continueWithApple": "Continue with Apple",
  "continueWithGoogle": "Continue with Google",
  "startReading": "Start reading",
@@ -1234,7 +1220,7 @@
  },
  "cardsInEnglishNote": "The cards are in English for now; the app speaks your language.",
  "@cardsInEnglishNote": {
-  "description": "Said once in the first run, on the mix, to a reader whose phone is not in English: the cards themselves are written in English for now."
+  "description": "Said once in the first run, on the page of the subjects the reader loves, to a reader whose phone is not in English: the cards themselves are written in English for now."
  },
  "termsLine": "By continuing you agree to our {terms} and {privacy}",
  "@termsLine": {
@@ -1257,7 +1243,6 @@
   "description": "The link to the privacy policy inside termsLine, in the form that sentence needs."
  },
  "skip": "Skip",
- "tapToRevealLower": "tap to reveal",
  "barMoveCaps": "WHAT TO KEEP",
  "widgetFootPlain": "Five cards, two minutes.",
  "@widgetFootPlain": {
@@ -3146,7 +3131,6 @@
    }
   }
  },
- "yourMix": "Your mix",
  "genresTitle": "Which parts?",
  "@genresTitle": {
   "description": "The title of Which parts: the page where the reader picks which genres of each subject they want, offered once on the shelf from the third finished day, and over the offer itself."
@@ -7732,7 +7716,11 @@
  },
  "deeperUnavailable": "Not available right now. Please try again later.",
  "@deeperUnavailable": {
-  "description": "Go deeper and the coach's note: what is said when the AI's spending for the day or the month is spent (functions/src/limits.ts), so nothing can be asked until it turns. Polite and calm; no blame, no retry button."
+  "description": "Go deeper and the coach's note: what is said when what the AI may spend this month is spent (the server's knob ai.monthCents, functions/src/knobs.ts), so nothing can be asked until the month turns; the day's spent says deeperPaused. Polite and calm; no blame, no retry button."
+ },
+ "deeperPaused": "The answers are paused for today. They're back tomorrow.",
+ "@deeperPaused": {
+  "description": "Go deeper and the coach's note: what is said when what the AI may spend today, for every reader together, is spent (the server's knob ai.dayCents, functions/src/knobs.ts), so no answer can be asked until tomorrow. Not the reader's own doing: calm, no blame, no retry button."
  },
  "newsOutlets": "{n, plural, =1{1 outlet} other{{n} outlets}}",
  "@newsOutlets": {
@@ -8263,6 +8251,10 @@
  "@listenUnavailable": {
   "description": "In the player when nothing can be heard right now. Calm: it is not the reader's doing."
  },
+ "listenTomorrow": "That's all the listening for today: more tomorrow.",
+ "@listenTomorrow": {
+  "description": "Listen's sheet and a book read aloud: what is said in place of the player's buttons when the day's listening is spent (the reader's own cards or parts of the day, their connection's new audio, or everybody's characters: functions/src/listen.ts, books.ts). Calm, no retry button."
+ },
  "listenDone": "All of today's cards, heard.",
  "@listenDone": {
   "description": "In the player once every card that could be heard was."
@@ -8580,34 +8572,13 @@
    }
   }
  },
- "@introTopicsLine": {
-  "description": "The intro's second scene, under its title: how the cards are made, said plainly — written with AI and checked — never hiding the AI. Under it, a link to How cards are written (howPillsAreWritten). Two lines on a phone."
- },
- "@everythingIsInDrag": {
-  "description": "Under Your mix: what a tap on a subject does (it leaves the mix, and a second tap brings it back) and what sliding it does (less of it)."
- },
  "firstDayTitle": "Your first day is done",
  "@firstDayTitle": {
-  "description": "The screen that celebrates the reader's first finished day, right after their fifth card (black at night, paper by day): its headline, in the display face, over the streak, the points the day earned and how sure against how right. Set on up to three lines; no full stop, as a headline."
- },
- "firstDaySureRight": "You were {sure}% sure, and got {right} of {total} right.",
- "@firstDaySureRight": {
-  "description": "That screen, one plain line under the streak and the points: how sure the reader said they were on today's answers, on average (sure, 50 to 90, a percent), set against how many of today's answers were right (right of total). Said only where the card asked how sure at least once that day.",
-  "placeholders": {
-   "sure": {
-    "type": "int"
-   },
-   "right": {
-    "type": "int"
-   },
-   "total": {
-    "type": "int"
-   }
-  }
+  "description": "The screen that celebrates the reader's first finished day, right after their fifth card (black at night, paper by day): its headline, in the display face, centred under the ring of the day's five with the points they earned inside it, over how sure against how right, the streak and tomorrow's first subject. Set on up to three lines; no full stop, as a headline."
  },
  "firstDayRight": "You got {right} of {total} right.",
  "@firstDayRight": {
-  "description": "That screen, the same line on a day no card asked how sure: how many of today's answers were right, right of total.",
+  "description": "That screen, the one plain line under its headline on a day no card asked how sure: how many of today's answers were right, right of total.",
   "placeholders": {
    "right": {
     "type": "int"
@@ -8629,6 +8600,55 @@
     "type": "String"
    }
   }
+ },
+ "firstDaySureEven": "You were {sure}% sure, and got {right} of {total} right: a close match.",
+ "@firstDaySureEven": {
+  "description": "The screen that celebrates the reader's first finished day, the one plain line under its headline: how sure the reader said they were on today's answers, on average (sure, 50 to 90, a percent), against how many of today's answers were right (right of total), when the two are within five points of each other: said as the profile and the paywall say it (paywallRecordEven), a close match. Said only where a card asked how sure that day. Warm, never a boast.",
+  "placeholders": {
+   "sure": {
+    "type": "int"
+   },
+   "right": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "firstDaySureUnder": "You were {sure}% sure, and got {right} of {total} right: you know more than you think.",
+ "@firstDaySureUnder": {
+  "description": "The same line when the reader was right more often than they were sure, by more than five points: they know more than they think, as the paywall says it (paywallRecordUnder).",
+  "placeholders": {
+   "sure": {
+    "type": "int"
+   },
+   "right": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "firstDaySureOver": "You were {sure}% sure, and got {right} of {total} right. In a few days you’ll see what your “sure” is worth.",
+ "@firstDaySureOver": {
+  "description": "The same line when the reader was more sure than right, by more than five points: nothing held against them on a first day, only that in a few days they will see what their \"sure\" is worth, the app's promise as the intro says it (introQuestionLine). Two short sentences.",
+  "placeholders": {
+   "sure": {
+    "type": "int"
+   },
+   "right": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "firstDayOpensTomorrow": "opens tomorrow",
+ "@firstDayOpensTomorrow": {
+  "description": "That screen, between hairlines beside the streak: in small capitals under the name of a subject (Space, Psychology…) set large in its own colour with its mark, the subject tomorrow's first card is of. Read with the name over it as one thing (\"Space — opens tomorrow\"), so it must not need to agree with the subject's gender or number: \"tomorrow's first\" where a verb would have to. A few words, on one line where it can be."
  },
  "earlyReadingTag": "First reading",
  "@earlyReadingTag": {

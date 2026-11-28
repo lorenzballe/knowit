@@ -3,6 +3,27 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../debug_flags.dart';
 
+/// The welcome, the first screen a new reader sees (lib/screens/
+/// intro_screen.dart, its pictures in intro_scenes.dart): three ways of
+/// opening it, by the letter the owner knows each by. The owner found the
+/// page that opened on a card's question less clear, and less beautiful,
+/// than the mark in its orbits it replaced; each of these says what Astute
+/// is in one look and a swipe. The server can give a reader another
+/// (`intro.look`, AppState.kIntroLookExperiment); the tools override both.
+enum IntroLook {
+  /// A. The name over the mark in two orbits, as it opened before: the
+  /// outer one the twenty subjects in their colours, the inner one five.
+  orbits,
+
+  /// B. The name over five real cards, fanned as a hand is. The one that
+  /// ships.
+  deck,
+
+  /// C. The twenty subjects fanned open from the mark like a book of
+  /// colour swatches, five of them standing out: a day's.
+  twenty,
+}
+
 /// Which top the profile opens on, as the developer tools pick it: the
 /// plan's own, or one of the three by the letter the owner knows it by
 /// (lib/widgets/profile_top.dart).
@@ -180,7 +201,8 @@ enum CardFootPick {
 }
 
 /// Looks the developer tools let a phone try on, so the owner can compare
-/// on his own phone what only pictures showed him before: the finished day
+/// on his own phone what only pictures showed him before: the welcome's
+/// three ways of opening, the finished day
 /// with no row over its card, the profile's other tops, where the day is
 /// sent from, the picture it is sent as, What to learn five other ways,
 /// the paywall's prototypes, the four feet of a card, the hard cards as
@@ -193,6 +215,27 @@ enum CardFootPick {
 /// TestFlight build is still on the phone when the App Store build is
 /// installed over it, and there it is never read.
 abstract final class DebugLooks {
+  static const String _kIntro = 'knowit.debug.intro';
+
+  /// The welcome that ships: the deck, five real cards.
+  static const IntroLook introShips = IntroLook.deck;
+
+  /// The welcome, as kept: null, as the build and the server have it.
+  static final ValueNotifier<IntroLook?> intro = ValueNotifier<IntroLook?>(
+    null,
+  );
+
+  /// The welcome as picked for this run: none, unless the tools are on and
+  /// one was picked.
+  static IntroLook? get introPicked => debugToolsOn ? intro.value : null;
+
+  /// Picks the welcome, and keeps it so.
+  static Future<void> setIntro(IntroLook look) async {
+    intro.value = look;
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kIntro, look.name);
+  }
+
   static const String _kNoTopRow = 'knowit.debug.todayNoTopRow';
   static const String _kProfileTop = 'knowit.debug.profileTop';
   static const String _kShareDay = 'knowit.debug.shareDay';
@@ -300,6 +343,7 @@ abstract final class DebugLooks {
 
   /// Reads what this phone keeps. Nothing kept is the app as it ships.
   static void load(SharedPreferences prefs) {
+    intro.value = IntroLook.values.asNameMap()[prefs.getString(_kIntro)];
     noTopRow.value = prefs.getBool(_kNoTopRow) ?? false;
     profileTop.value =
         ProfileTopPick.values.asNameMap()[prefs.getString(_kProfileTop)] ??
@@ -392,6 +436,9 @@ abstract final class DebugLooks {
   /// they belong to the phone being tried, as the experiment's draws do,
   /// not to the reader the wipe forgets.
   static Future<void> keep(SharedPreferences prefs) async {
+    if (intro.value case final IntroLook look) {
+      await prefs.setString(_kIntro, look.name);
+    }
     if (noTopRow.value) await prefs.setBool(_kNoTopRow, true);
     if (profileTop.value != ProfileTopPick.auto) {
       await prefs.setString(_kProfileTop, profileTop.value.name);
@@ -422,6 +469,7 @@ abstract final class DebugLooks {
   /// The app as it ships, for a test that changed any of them.
   @visibleForTesting
   static void reset() {
+    intro.value = null;
     noTopRow.value = false;
     profileTop.value = ProfileTopPick.auto;
     shareDay.value = ShareDayPick.a;

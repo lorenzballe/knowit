@@ -195,7 +195,7 @@ The knobs this build reads:
 | `listen` | switch | off | — | Listen: the day's five read aloud by ElevenLabs (question, a pause to think, answer and why), from a quiet entry at the end of Today's header while the five are read; the first card of a day for everybody, the rest Astute+'s (`requirePlus`, source `listen`). Off in `remote/app.json` until the ElevenLabs key and a plan are in; a server without a key answers "not configured" and the app hides it then too (functions/src/listen.ts) | `AppState.listenOn` (lib/listen/listen_sheet.dart) |
 | `bookAudio` | switch | off | — | Books read aloud: a book's summary ("Read in 15 minutes" on its page, which needs no switch) heard from the same page by ElevenLabs, a part a clip, played on with the screen locked and kept by a small player over every screen; the week's free book and the first part of any book for everybody, the rest Astute+'s (`requirePlus`, source `book audio`). Off: reading works and listening is hidden. Off in `remote/app.json` until the ElevenLabs key and a plan are in; a server without a key answers "not configured" and the app hides listening then too (functions/src/books.ts) | `AppState.bookAudioOn` (lib/books/summary_entry.dart) |
 | `invite` | switch | off | — | Invita un amico: in the profile, "Invite a friend" (a link with the reader's code, through the share sheet, to `astutetheapp.com/invito`) and "Have a code?" for a new reader; a week of Astute+ for each of the two once the friend has finished a first day (functions/src/invite.ts). Off in `remote/app.json` until RevenueCat's key is in place; even on, nothing shows while the server answers "not configured" | `AppState.inviteOn` (lib/screens/profile_screen.dart, lib/widgets/invite_sheet.dart) |
-| `firstRun.loves` | switch | on | — | the first run's question in the positive: after Your mix, up to three subjects the reader loves; their first three days open on a card of each, and their own cards lean to them after (twice as much); off, the first run goes from the mix to the day | `AppState.lovesAsked` (lib/main.dart) |
+| `firstRun.loves` | switch | on | — | the first run's one question, asked in the positive: after the welcome, up to three subjects the reader loves, or none (Skip); their first three days open on a card of each, and their own cards lean to them after (twice as much); off, the first run goes from the welcome to the day. Your mix is no longer asked in the first run: it is in Profile's fine-tuning | `AppState.lovesAsked` (lib/main.dart) |
 | `parts.offer` | switch | on | — | Which parts, offered once on the finished day's shelf from the `parts.offerDay`th finished day, to a reader who has not chosen any parts already: the question the first run no longer asks | `AppState.partsOfferDue` (lib/widgets/parts_offer.dart) |
 | `journey.preview` | switch | off | — | Your journey for a reader on the free plan: their own journey, worked out from their answers, behind a soft blur, one figure of it in the clear each week (blind spot, strong point, how sure against how right, cards remembered, the next that can be said when one cannot yet), and the way to Astute+ under it; off, its doors open the plans as they always did | `AppState.journeyPreviewOn` (lib/screens/journey_preview.dart) |
 | `week.sunday` | switch | off | — | Sunday's week for a reader on the free plan: on Sunday after the five, or on Monday morning for one who missed Sunday, what the week came to (cards read, right answers, how sure against how right, days in a row, best subject), one figure of Astute+'s blurred, and to a reader without an account the account in one line, three weeks at most; once a week, never on the first day, never over another moment | `AppState.sundayWeekOn` (lib/state/your_week.dart) |
@@ -204,6 +204,7 @@ The knobs this build reads:
 | `firstWeek.drawn` | switch | on | — | the rest of a new reader's first week, days four to seven, dealt on the phone and mostly drawn: four, four, three and three of the five from the strongest drawings (lib/data/drawn_ranks.dart), the rest from the reader's own dealer; off, those days are dealt as any day, by the server first | `AppState.firstWeekDrawnFlagOn` (`dealFirstWeek`, lib/data/first_days.dart) |
 | `opening.dayLine` | switch | on | — | the line at the top of Today on a new reader's second and third days: which day it is, how the day before went in its own numbers ("Day 2. Yesterday 2 of 2, and you were 80% sure."), and the subject met for the first time today, when there is one | `AppState.dayLineOn` (lib/widgets/today_line.dart) |
 | `streak.told` | switch | on | — | the streak told: on the morning after a freeze kept the streak, Today says so first ("You skipped yesterday: your streak is safe."); the finished day says that one missed day is covered and how many freezes the reader has; and a streak reaching two, three or seven days rises once, small, after the five (never with a level, never with the first week's page) | `AppState.streakToldOn` (lib/widgets/today_line.dart, lib/widgets/streak_moment.dart) |
+| `points.moment` | switch | on | — | the day's points told as the finished day's shelf lands, on every day after the first (the first has its celebration): a dark capsule over the shelf's head with the streak and what the day's answers added to the Astute score, and confetti in the colours of the day's five bursting inside it, never over a word, gone in about two seconds. Never a screen of its own and never in the way of a touch; nothing waits for it, and whatever rises that evening (a level, the first week's or month's page, the week's streak, the reminder, account, place, widget or rating asks) covers it and it lets go; once a day, only when the day is finished in that sitting; off, the shelf lands as it did | `AppState.pointsMomentOn` (lib/widgets/points_moment.dart) |
 | `push.askGapDays` | number | 3 | 1 to 30 | the days a "Not now" holds the reminder sheet back | `AppState.shouldAskForPush` |
 | `push.deferralsAllowed` | number | 3 | 1 to 10 | how many "Not now"s the sheet takes before it stops coming | `AppState.shouldAskForPush` |
 | `push.times` | three times | 08:30, 12:30, 19:00 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the reminder sheet offers, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/widgets/reminder_ask.dart` |
@@ -213,6 +214,7 @@ The knobs this build reads:
 | `review.streakDays` | number | 7 | 3 to 60 | the days in a row that end in the rating prompt | `AppState.shouldAskForReview` |
 | `explore.freeCards` | number | 0 | 0 to 500 | the cards a reader on the free plan reads in a day beyond the day's five before Explore's endless flow ends on a calm card that names Astute+ (0: no end). A soft end: what is on the page stays open, and the shelves above it are as they were | `AppState.exploreCapped` (lib/explore/blocks/core/feed_cap.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
+| `intro.look` | experiment | `deck` | `orbits`, `deck`, `twenty` | which of its three ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), or over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`); the scenes after the first are the same in all three. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
 
 Changing them from the server:
 
@@ -230,7 +232,9 @@ Changing them from the server:
 - Invita un amico on Android first, once RevenueCat's key is deployed:
   `"flags": {"invite": {"on": true, "audience": {"platforms": ["android"]}}}`;
 - the first-evening reminder for a fifth of readers, half and half:
-  `"experiments": {"push.firstAsk": {"variants": ["cameBack", "firstDay"], "audience": {"rollout": 20}}}`.
+  `"experiments": {"push.firstAsk": {"variants": ["cameBack", "firstDay"], "audience": {"rollout": 20}}}`;
+- the welcome opening on the mark in its orbits for everybody, instead of the deck:
+  `"experiments": {"intro.look": {"variants": ["orbits"]}}`.
 
 A new knob is declared beside the code that reads it, and listed in
 `tool/remote/parts/app_knobs.json` (what the checker holds documents to), in
@@ -243,6 +247,57 @@ older builds still read it.
 builds, a suggestion above the floor, numbers in range, `place.lastAskDay`
 after `place.firstAskDay`, experiments well formed, and audiences whose
 every key is one `Audience.allows` knows, holding what it asks for.
+
+#### The server's own numbers, and its switch
+
+The server reads the same document (`functions/src/knobs.ts`): what each
+plan may take in a day of what costs money, what the AI and the voice may
+spend, and App Check's switch. The phones skip these names. They sit in the
+same `tunables` and `flags` as the app's, are listed in
+`tool/remote/parts/server_knobs.json` (what the checker holds documents to,
+and `functions/src/knobs.test.ts` holds the server's code to), and a server
+switch is `true` or `false`, never an audience: the server has no phone to
+aim at. The server asks the site for the document at most every ten
+minutes, so a change reaches it within ten minutes of the site's deploy;
+until then, and on a server that cannot reach the site, it keeps the
+document it was deployed with, and without one the values below. A number
+out of its range is not taken, and the server keeps its own. docs/COSTS.md
+says what each one protects, and what a reader sees when it is reached.
+
+The plans, as the server tells them apart (`functions/src/plan.ts`): *trial*
+is the new reader's gift, the store's free trial, a friend's week, and a
+phone that says Astute+ with nothing RevenueCat can show; *plus* is Astute+
+paid for.
+
+| Name | Kind | Server's own | Range | What it changes |
+|---|---|---|---|---|
+| `ai.dayCents` | number | 100 | 0 to 100000 | what all the AI may spend in a UTC day, in US cents: past it Go deeper and the coach say the answers are back tomorrow, and the news waits for the next day (0 switches the AI off) |
+| `ai.monthCents` | number | 1500 | 0 to 1000000 | the same for the calendar month: past it the answers are "not available right now" |
+| `ai.trialPerDay` | number | 10 | 0 to 200 | questions to Claude a day, Go deeper's and the coach's together, for an account on a trial |
+| `ai.plusPerDay` | number | 30 | 0 to 500 | the same for Astute+ paid for |
+| `ai.perAddressDay` | number | 100 | 0 to 100000 | the same for every account on one network address together |
+| `listen.dayChars` | number | 25000 | 0 to 10000000 | characters Listen may have read aloud in a UTC day, for everybody |
+| `listen.monthChars` | number | 250000 | 0 to 100000000 | the same for the month: under what the ElevenLabs plan holds |
+| `listen.trialCardsPerDay` | number | 5 | 1 to 50 | cards an account on a trial may hear in a day (the free plan hears one, as designed) |
+| `listen.plusCardsPerDay` | number | 15 | 1 to 100 | the same on Astute+ |
+| `books.monthChars` | number | 120000 | 0 to 100000000 | characters the books may have read aloud in the month: under what the ElevenLabs plan holds |
+| `books.freePartsPerDay` | number | 12 | 0 to 200 | parts of books an account on the free plan may ask to hear in a day |
+| `books.trialPartsPerDay` | number | 24 | 0 to 500 | the same on a trial |
+| `books.plusPartsPerDay` | number | 60 | 0 to 1000 | the same on Astute+ |
+| `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
+| `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
+| `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
+
+Changing them from the server:
+
+- the AI may spend three dollars a day while the month stays at fifteen:
+  `"tunables": {"ai.dayCents": 300}`;
+- no answers by Claude at all, for anyone, until it is set back:
+  `"tunables": {"ai.dayCents": 0}`;
+- a bigger ElevenLabs plan bought, 600,000 characters a month for Listen:
+  `"tunables": {"listen.monthChars": 600000, "listen.dayChars": 60000}`;
+- App Check asked of every paid call, once its consoles are set up:
+  `"flags": {"appCheck.enforce": true}`.
 
 ### `strings` — words
 

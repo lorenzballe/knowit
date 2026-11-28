@@ -15,7 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/screens/genres_screen.dart';
-import 'package:astuto/screens/mix_screen.dart';
+import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 
@@ -74,12 +74,12 @@ void main() {
     home: child,
   );
 
-  testWidgets('the mix and the genres', (tester) async {
+  testWidgets('the three loved and the genres', (tester) async {
     await tester.pumpWidget(
-      onboarding(MixScreen(onDone: (_) {})),
+      onboarding(LovesScreen(onDone: (_) {}, onSkip: () {})),
     );
     await settle(tester);
-    await shoot(tester, 'mix');
+    await shoot(tester, 'loves');
 
     // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({'knowit.onboarded': true});

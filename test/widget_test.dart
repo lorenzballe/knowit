@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -29,12 +30,15 @@ import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
+import 'package:astuto/screens/intro_scenes.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/mix_screen.dart';
+import 'package:astuto/screens/tune_screen.dart';
 import 'package:astuto/screens/saved_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/widgets/hold_to_keep.dart';
 import 'package:astuto/sync/reader_snapshot.dart';
 import 'package:astuto/sync/served.dart';
@@ -434,22 +438,21 @@ void main() {
     view.resetDevicePixelRatio();
   });
 
-  testWidgets('a fresh install opens on the welcome screen: a real '
-      'question, and the promise in plain words', (tester) async {
+  testWidgets('a fresh install opens on the welcome: five real cards '
+      'under the name, and what Astute is in plain words', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
 
     expect(find.text('Astute'), findsOneWidget);
-    expect(find.text(kIntroQuestion), findsOneWidget);
-    expect(find.text('NATURE'), findsOneWidget);
-    expect(
-      find.text('Five cards a\u00a0day, two\u00a0minutes'),
-      findsOneWidget,
-    );
+    expect(find.byType(IntroDeck), findsOneWidget);
+    for (final String card in kIntroCards) {
+      expect(find.byKey(ValueKey('intro-deck-$card')), findsOneWidget);
+    }
+    expect(find.text('Five cards a day'), findsOneWidget);
     expect(
       find.text(
-        'Say how sure you are, and find out how far to trust what you know.',
+        'Twenty subjects. Each card asks you a question, and many are drawn.',
       ),
       findsOneWidget,
     );
@@ -459,7 +462,8 @@ void main() {
     expect(find.text('Skip'), findsNothing);
   });
 
-  testWidgets('the first run runs the subjects, then deals', (tester) async {
+  testWidgets('the first run is the welcome and the three loved, then the '
+      'day: no mix to slide on the way', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
@@ -469,42 +473,17 @@ void main() {
     await _settle(tester);
     expect(find.byType(SnackBar), findsNothing);
 
-    // The mix opens with everything in, so the reader turns things down
-    // rather than building a deck from nothing.
-    expect(find.text('Science'), findsOneWidget);
-    expect(find.text('Maths'), findsOneWidget);
-    expect(find.text('20 of 20 subjects in the mix'), findsOneWidget);
-
-    // A tap on a subject takes it out of the mix, plainly, and a second
-    // puts it back where it was.
-    await tester.tap(find.text('Science'));
-    await _settle(tester);
-    expect(find.text('19 of 20 subjects in the mix'), findsOneWidget);
-    await tester.tap(find.text('Science'));
-    await _settle(tester);
-    expect(find.text('20 of 20 subjects in the mix'), findsOneWidget);
-
-    // Slid all the way to the left it leaves the mix too, with the count
-    // saying so; so does Maths, tapped.
-    await tester.dragFrom(
-      tester.getCenter(find.text('Science')),
-      const Offset(-300, 0),
-    );
-    await _settle(tester);
-    expect(find.text('19 of 20 subjects in the mix'), findsOneWidget);
-    await tester.tap(find.text('Maths'));
-    await _settle(tester);
-    expect(find.text('18 of 20 subjects in the mix'), findsOneWidget);
-
-    await tester.tap(find.text('Next'));
-    await _settle(tester);
-
-    // Three: the subjects the reader loves, of those still in the mix.
-    // Which parts is no longer asked here: it is offered on the shelf from
-    // the third finished day (test/parts_offer_test.dart).
-    expect(find.text('Which parts?'), findsNothing);
+    // Straight to the one question: twenty subjects, every one offered,
+    // and no bars to slide. The mix is Profile's now.
+    expect(find.textContaining('subjects in the mix'), findsNothing);
+    expect(find.text('Next'), findsNothing);
     expect(find.text('Pick the three you love'), findsOneWidget);
-    expect(find.byKey(const ValueKey('love-science')), findsNothing);
+    for (final MixSubject s in kMixSubjects) {
+      expect(find.byKey(ValueKey('love-${s.key}')), findsOneWidget);
+    }
+    // Which parts is not asked here either: it is offered on the shelf
+    // from the third finished day (test/parts_offer_test.dart).
+    expect(find.text('Which parts?'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('love-space')));
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('love-music')));
@@ -518,32 +497,27 @@ void main() {
     expect(find.byType(PaywallScreen), findsNothing);
     expect(find.byType(PillCardStack), findsOneWidget);
 
-    // And the answers are kept, not just used once.
+    // The answer is kept, and no mix was made up for the reader: they set
+    // none, so every subject is dealt evenly, the loves leading.
     final prefs = await SharedPreferences.getInstance();
-    final weights = jsonDecode(prefs.getString('knowit.topicWeights')!) as Map;
     expect(prefs.getBool('knowit.onboarded'), isTrue);
     expect(prefs.getStringList('knowit.loved'), ['space', 'music']);
-
-    // Science was dragged to nothing and Maths tapped out, so neither is in
-    // the mix.
-    expect(weights.containsKey('science'), isFalse);
-    expect(weights.containsKey('maths'), isFalse);
-    // Every subject the grid draws is a real topic — including the six with
-    // nothing written for them yet, which are switchable on purpose.
-    expect(
-      weights.keys.every(kTopics.containsKey),
-      isTrue,
-      reason: 'a subject on the grid that is not a topic cannot be dealt',
-    );
+    expect(prefs.getString('knowit.topicWeights'), isNull);
+    final AppState app = tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
+    expect(app.topicWeights, isEmpty);
+    expect(app.pickedTopics, kTopicOrder.toSet());
+    expect(app.profile.loved, ['space', 'music']);
   });
 
   testWidgets('a turned-down tile keeps its empty half dark', (tester) async {
     SharedPreferences.setMockInitialValues({});
+    final AppState app = AppState();
+    await app.init();
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: MixScreen(onDone: (_) {}),
+        home: TuneScreen(app: app, picked: app.pickedTopics),
       ),
     );
     await _settle(tester);
@@ -2352,27 +2326,28 @@ void main() {
     expect(find.byKey(const ValueKey('tab-Profile')), findsOneWidget);
   });
 
-  testWidgets('the onboarding is the intro, the mix and the three loved, '
-      'one way on each, and then the cards', (tester) async {
+  testWidgets('the onboarding is the welcome and the three loved, one way '
+      'on each, and then the cards', (tester) async {
     SharedPreferences.setMockInitialValues({'knowit.onboarded': false});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
 
-    // One: the intro, with its one button and no Skip beside it.
+    // One: the welcome, with its one button and no Skip beside it.
     expect(find.text('Skip'), findsNothing);
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
 
-    // Two: the mix, with Next and no Skip.
-    expect(find.text('Science'), findsOneWidget);
-    expect(find.text('Skip'), findsNothing);
-    await tester.tap(find.text('Next'));
-    await _settle(tester);
-
-    // Three: the three loved; none picked is an answer too.
+    // Two, and last: the three loved; none picked is an answer too, and
+    // the line says where to change them later.
     expect(find.text('Pick the three you love'), findsOneWidget);
     expect(find.text('Tap up to three'), findsOneWidget);
-    expect(find.text('Skip'), findsNothing);
+    expect(
+      find.text(
+        'Your first days open on them, then they come up more often. '
+        'Change them any time in Profile.',
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
 
@@ -2394,8 +2369,6 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
-    await tester.tap(find.text('Next'));
-    await _settle(tester);
     for (final String key in const ['history', 'space', 'art']) {
       await tester.tap(find.byKey(ValueKey('love-$key')));
       await _settle(tester);
@@ -2415,8 +2388,8 @@ void main() {
     expect(prefs.getStringList('knowit.loved'), ['history', 'art', 'music']);
   });
 
-  testWidgets('with the server\'s switch off, the first run goes from the mix '
-      'to the day', (tester) async {
+  testWidgets('with the server\'s switch off, the first run goes from the '
+      'welcome to the day', (tester) async {
     Remote.adopt(
       RemoteConfig.parse(
         jsonEncode({
@@ -2437,10 +2410,10 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
-    await tester.tap(find.text('Next'));
-    await _settle(tester);
     expect(find.text('Pick the three you love'), findsNothing);
     expect(find.byType(PillCardStack), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('knowit.onboarded'), isTrue);
   });
 
   testWidgets('the paywall sells only what it delivers', (tester) async {
@@ -5702,7 +5675,10 @@ void main() {
     // widget test's fake-async zone it simply never completes.
     setUpAll(_loadRealFonts);
 
-    Future<void> pumpIntro(WidgetTester tester) async {
+    Future<void> pumpIntro(
+      WidgetTester tester, {
+      IntroLook look = DebugLooks.introShips,
+    }) async {
       await tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -5711,12 +5687,40 @@ void main() {
           theme: buildAstutoTheme(Brightness.dark),
           home: MediaQuery(
             data: const MediaQueryData(padding: insets, size: Size(402, 874)),
-            child: IntroScreen(onContinue: () {}, onSignIn: (_) async => false),
+            child: IntroScreen(
+              key: ValueKey(look),
+              look: look,
+              onContinue: () {},
+              onSignIn: (_) async => false,
+            ),
           ),
         ),
       );
       await _settle(tester);
     }
+
+    /// Where [finder] really reaches on screen: its four corners, as turned
+    /// as it is drawn, and the box round them.
+    Rect reach(WidgetTester tester, Finder finder) {
+      final List<Offset> corners = [
+        tester.getTopLeft(finder),
+        tester.getTopRight(finder),
+        tester.getBottomLeft(finder),
+        tester.getBottomRight(finder),
+      ];
+      return Rect.fromLTRB(
+        corners.map((c) => c.dx).reduce(math.min),
+        corners.map((c) => c.dy).reduce(math.min),
+        corners.map((c) => c.dx).reduce(math.max),
+        corners.map((c) => c.dy).reduce(math.max),
+      );
+    }
+
+    const List<String> titles = [
+      'Five cards a day',
+      'Say how sure you are',
+      'Every card names its source',
+    ];
 
     testWidgets('the drawing starts below the notch, not behind it', (
       tester,
@@ -5745,99 +5749,91 @@ void main() {
       expect(apple.bottom, lessThanOrEqualTo(screen.height - insets.bottom));
     });
 
-    testWidgets('no scene prints its words over its drawing', (tester) async {
-      // The picture is pinned to a band under the notch and the copy is
-      // anchored by its foot, so the two meet in the middle — and where they
-      // meet depends on how tall the screen is. A tall handset never shows
-      // it, which is why this walks several.
+    testWidgets('no scene prints its words over its drawing, in any look', (
+      tester,
+    ) async {
+      // The picture is pinned to a band under the notch and the words hang
+      // under it, so the two meet in the middle — and where they meet
+      // depends on how tall the screen is. A tall handset never shows it,
+      // which is why this walks several.
       const sizes = [
         (Size(402, 874), EdgeInsets.only(top: 59, bottom: 34)),
         (Size(390, 844), EdgeInsets.only(top: 47, bottom: 34)),
         (Size(430, 932), EdgeInsets.only(top: 62, bottom: 34)),
       ];
-      const titles = [
-        'Five cards a\u00a0day, two\u00a0minutes',
-        'Twenty topics, five cards',
-        'A question, how sure, then why',
-        'You choose the mix',
-        'Two minutes a day',
-      ];
 
-      for (final (Size size, EdgeInsets pad) in sizes) {
-        // The view, not setSurfaceSize: this group already sets a physical
-        // size and a pixel ratio, and the two ways of saying it fight.
-        tester.view.physicalSize = size * 3;
-        tester.view.devicePixelRatio = 3;
-        await tester.pumpWidget(
-          MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
+      for (final IntroLook look in IntroLook.values) {
+        for (final (Size size, EdgeInsets pad) in sizes) {
+          // The view, not setSurfaceSize: this group already sets a
+          // physical size and a pixel ratio, and the two ways of saying it
+          // fight.
+          tester.view.physicalSize = size * 3;
+          tester.view.devicePixelRatio = 3;
+          await tester.pumpWidget(
+            MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
 
-            theme: buildAstutoTheme(Brightness.dark),
-            home: MediaQuery(
-              data: MediaQueryData(padding: pad, size: size),
-              // Keyed by size: without it the second handset reuses the
-              // first one's State and starts on scene five.
-              child: IntroScreen(
-                key: ValueKey(size),
-                onContinue: () {},
-                onSignIn: (_) async => false,
+              theme: buildAstutoTheme(Brightness.dark),
+              home: MediaQuery(
+                data: MediaQueryData(padding: pad, size: size),
+                // Keyed by size and look: without it the next handset
+                // reuses the last one's State and starts on its last scene.
+                child: IntroScreen(
+                  key: ValueKey((size, look)),
+                  look: look,
+                  onContinue: () {},
+                  onSignIn: (_) async => false,
+                ),
               ),
             ),
-          ),
-        );
-        await _settle(tester);
+          );
+          await _settle(tester);
 
-        for (int scene = 0; scene < titles.length; scene++) {
-          if (scene > 0) {
-            await tester.fling(
-              find.byType(IntroScreen),
-              const Offset(-300, 0),
-              900,
+          for (int scene = 0; scene < titles.length; scene++) {
+            if (scene > 0) {
+              await tester.fling(
+                find.byType(IntroScreen),
+                const Offset(-300, 0),
+                900,
+              );
+              await _settle(tester);
+            }
+            final drawing = tester.getRect(
+              find.byKey(const ValueKey('intro-stage')),
             );
-            await _settle(tester);
+            final words = tester.getRect(find.text(titles[scene]));
+            expect(
+              words.top,
+              greaterThanOrEqualTo(drawing.bottom),
+              reason:
+                  '${look.name} on a ${size.width.toInt()} by '
+                  '${size.height.toInt()} screen, scene ${scene + 1} puts '
+                  'its title inside the picture',
+            );
           }
-          final drawing = tester.getRect(
-            find.byKey(const ValueKey('intro-stage')),
-          );
-          final words = tester.getRect(find.text(titles[scene]));
-          expect(
-            words.top,
-            greaterThanOrEqualTo(drawing.bottom),
-            reason:
-                'on a ${size.width.toInt()} by ${size.height.toInt()} screen, '
-                'scene ${scene + 1} puts its title inside the picture',
-          );
         }
       }
     });
 
     testWidgets('the words hold still from scene to scene', (tester) async {
-      // With the real typeface, not the test one: whether the five scenes
-      // agree depends on how the subtitles break, and the stand-in font
-      // every widget test uses breaks lines somewhere else entirely.
+      // With the real typeface, not the test one: whether the scenes agree
+      // depends on how the subtitles break, and the stand-in font every
+      // widget test uses breaks lines somewhere else entirely.
       await pumpIntro(tester);
 
       const copy = [
         (
-          'Five cards a\u00a0day, two\u00a0minutes',
-          'Say how sure you are, and find out how far to trust what you know.',
+          'Five cards a day',
+          'Twenty subjects. Each card asks you a question, and many are drawn.',
         ),
         (
-          'Twenty topics, five cards',
-          'Written with AI, then checked, and each one names its source.',
+          'Say how sure you are',
+          'Astute shows you how often you’re right when you’re that sure.',
         ),
         (
-          'A question, how sure, then why',
-          'Say how sure you are first. In time you see what your “sure” is worth.',
-        ),
-        (
-          'You choose the mix',
-          'Turn a topic down to see less of it, or off for good.',
-        ),
-        (
-          'Two minutes a day',
-          'One notification, five cards, and a streak you will not want to break.',
+          'Every card names its source',
+          'The cards are written with AI, then checked.',
         ),
       ];
 
@@ -5862,9 +5858,10 @@ void main() {
         middle ??= titleRect.center.dy;
         subTop ??= subRect.top;
         dots ??= dotsTop;
-        // The title is centred in a box of one height, so two faces at two
-        // sizes put their middles on the same line; the subtitle starts a
-        // set distance under that box; the dots never move at all.
+        // The title is centred in a box of one height, so a title of one
+        // line and one of two put their middles on the same line; the
+        // subtitle starts a set distance under that box; the dots never
+        // move at all.
         expect(
           titleRect.center.dy,
           closeTo(middle, 0.5),
@@ -5957,121 +5954,99 @@ void main() {
         );
         expect(band.height, lessThan(small.width * 252 / 344));
         expect(band.top, greaterThanOrEqualTo(20));
-        final Rect title = tester.getRect(
-          find.text('Five cards a\u00a0day, two\u00a0minutes'),
-        );
+        final Rect title = tester.getRect(find.text('Five cards a day'));
         expect(title.top, greaterThanOrEqualTo(band.bottom));
         final Rect apple = tester.getRect(find.text('Start reading'));
         expect(apple.bottom, lessThanOrEqualTo(small.height));
-        // The drawing is fitted to the shallower band: the name and the
-        // question's card whole inside it, and centred.
-        for (final String key in const [
+        // The drawing is fitted to the shallower band: the name on its
+        // middle line, and the name and the five cards whole inside it.
+        final Rect name = tester.getRect(
+          find.byKey(const ValueKey('intro-wordmark')),
+        );
+        expect(name.center.dx, closeTo(band.center.dx, 0.5));
+        for (final String key in [
           'intro-wordmark',
-          'intro-question-card',
+          for (final String card in kIntroCards) 'intro-deck-$card',
         ]) {
-          final Rect part = tester.getRect(find.byKey(ValueKey(key)));
-          expect(part.center.dx, closeTo(band.center.dx, 0.5), reason: key);
+          final Rect part = reach(tester, find.byKey(ValueKey(key)));
           expect(part.top, greaterThanOrEqualTo(band.top - 0.5), reason: key);
           expect(
             part.bottom,
             lessThanOrEqualTo(band.bottom + 0.5),
             reason: key,
           );
+          expect(part.left, greaterThanOrEqualTo(band.left), reason: key);
+          expect(part.right, lessThanOrEqualTo(band.right), reason: key);
         }
       },
     );
 
-    testWidgets('every drawing sits inside its band', (tester) async {
+    testWidgets('every drawing sits inside its band, in every look', (
+      tester,
+    ) async {
       // The drawings are made on a band of one shape and the stage is that
-      // shape, so each should land on it exactly — and it did not: the box
+      // shape, so each should land on it exactly. It once did not: the box
       // the drawing was scaled from took the stage's size, and scaling it
-      // from its middle lifted the drawing twenty points above the band.
-      // The ring, the chips and the card then ran off under the notch.
-      await pumpIntro(tester);
+      // from its middle lifted the drawing twenty points above the band,
+      // under the notch.
+      for (final IntroLook look in IntroLook.values) {
+        await pumpIntro(tester, look: look);
+        final stage = find.byKey(const ValueKey('intro-stage'));
+        final Rect band = tester.getRect(stage);
 
-      final stage = find.byKey(const ValueKey('intro-stage'));
-      final Rect band = tester.getRect(stage);
-
-      // Scene by scene, what is drawn and where it must stay.
-      const List<List<String>> drawn = [
-        [], // the name and the question's card, found by their keys below
-        [], // falling cards, whose box is checked as a whole
-        ['ECONOMICS', 'tap to reveal', 'WHAT TO KEEP', 'Source · Stanford GSB'],
-        ['Space', 'Economics', 'Technology', 'Human body', 'Science', 'Cinema'],
-        [],
-      ];
-
-      for (int scene = 0; scene < drawn.length; scene++) {
-        if (scene > 0) {
-          await tester.fling(
-            find.byType(IntroScreen),
-            const Offset(-300, 0),
-            900,
-          );
-          await _settle(tester);
-        }
-        // Each word's box, where it has one — a chip, the card, the bar
-        // move, the source — because the box is what can run off the band
-        // while the word inside it still stays on it.
-        final List<Rect> parts = [
-          for (final text in drawn[scene])
-            tester.getRect(
-              find
-                  .ancestor(
-                    of: find.text(text),
-                    matching: find.byType(Container),
-                  )
-                  .first,
-            ),
-        ];
-        if (scene == 0) {
-          // The name at the band's head and the question's card on its
-          // foot, both on its middle line.
-          for (final String key in const [
+        // Scene by scene, what is drawn and must stay on the band: the
+        // name over every look's first picture, and the picture's parts.
+        final List<List<String>> drawn = [
+          [
             'intro-wordmark',
-            'intro-question-card',
-          ]) {
-            final Rect part = tester.getRect(find.byKey(ValueKey(key)));
-            expect(part.center.dx, closeTo(band.center.dx, 0.5));
-            parts.add(part);
+            ...switch (look) {
+              IntroLook.orbits => const ['intro-wheel'],
+              IntroLook.deck => [
+                for (final String card in kIntroCards) 'intro-deck-$card',
+              ],
+              IntroLook.twenty => [
+                for (final MixSubject s in kMixSubjects)
+                  'intro-swatch-${s.key}',
+              ],
+            },
+          ],
+          const ['intro-sure-card', 'intro-right-of-ten'],
+          const ['intro-source-card'],
+        ];
+
+        for (int scene = 0; scene < drawn.length; scene++) {
+          if (scene > 0) {
+            await tester.fling(
+              find.byType(IntroScreen),
+              const Offset(-300, 0),
+              900,
+            );
+            await _settle(tester);
           }
-        }
-        if (scene == 4) {
-          // Tomorrow morning: the notification, the first card and the
-          // fourteen days, each a box of its own.
-          for (final key in [
-            'intro-notice',
-            'intro-first-card',
-            'intro-fortnight',
-          ]) {
-            parts.add(tester.getRect(find.byKey(ValueKey(key))));
+          for (final String key in drawn[scene]) {
+            final Rect part = reach(tester, find.byKey(ValueKey(key)));
+            final String where = '${look.name}, scene ${scene + 1}: $key';
+            expect(
+              part.top,
+              greaterThanOrEqualTo(band.top - 0.5),
+              reason: '$where runs off the top of its band',
+            );
+            expect(
+              part.bottom,
+              lessThanOrEqualTo(band.bottom + 0.5),
+              reason: '$where runs off the bottom of its band',
+            );
+            expect(
+              part.left,
+              greaterThanOrEqualTo(band.left - 0.5),
+              reason: '$where runs off the side of its band',
+            );
+            expect(
+              part.right,
+              lessThanOrEqualTo(band.right + 0.5),
+              reason: '$where runs off the side of its band',
+            );
           }
-        }
-        if (scene == 1) {
-          // The cards' box stands on the band's foot and is its width, to
-          // the pixel: fitted, not scaled from the middle of something
-          // larger. It reaches up past the top of the screen, so a card
-          // comes in whole from behind the status bar rather than
-          // appearing, cut, on the line the band starts on.
-          final Rect box = tester.getRect(
-            find.descendant(of: stage, matching: find.byType(ClipRect)),
-          );
-          expect(box.top, lessThan(0));
-          expect(box.bottom, closeTo(band.bottom, 0.5));
-          expect(box.left, closeTo(band.left, 0.5));
-          expect(box.right, closeTo(band.right, 0.5));
-        }
-        for (final Rect part in parts) {
-          expect(
-            part.top,
-            greaterThanOrEqualTo(band.top),
-            reason: 'scene ${scene + 1} runs off the top of its band',
-          );
-          expect(
-            part.bottom,
-            lessThanOrEqualTo(band.bottom + 0.5),
-            reason: 'scene ${scene + 1} runs off the bottom of its band',
-          );
         }
       }
     });
@@ -6123,7 +6098,7 @@ void main() {
             );
             await _settle(tester);
             final String start = lookupAppLocalizations(locale).startReading;
-            for (int scene = 0; scene < 5; scene++) {
+            for (int scene = 0; scene < kIntroScenes; scene++) {
               final String where = '$locale at ${scale}x, scene ${scene + 1}';
               final Rect button = tester.getRect(
                 find.byKey(const ValueKey('intro-start')),
@@ -6147,117 +6122,6 @@ void main() {
         FlutterError.onError = before;
       }
       expect(broke, isEmpty, reason: broke.join('\n'));
-    });
-  });
-
-  group('the last scene of the intro', () {
-    // Outside the test body: FontLoader needs real asynchrony.
-    setUpAll(_loadRealFonts);
-
-    Future<void> pumpLastScene(
-      WidgetTester tester,
-      Size size,
-      EdgeInsets pad,
-    ) async {
-      tester.view.physicalSize = size * 3;
-      tester.view.devicePixelRatio = 3;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: buildAstutoTheme(Brightness.dark),
-          home: MediaQuery(
-            data: MediaQueryData(padding: pad, size: size),
-            child: IntroScreen(
-              key: ValueKey(size),
-              onContinue: () {},
-              onSignIn: (_) async => false,
-            ),
-          ),
-        ),
-      );
-      await _settle(tester);
-      for (int scene = 1; scene < 5; scene++) {
-        await tester.fling(
-          find.byType(IntroScreen),
-          const Offset(-300, 0),
-          900,
-        );
-        await _settle(tester);
-      }
-      expect(find.text('Two minutes a day'), findsOneWidget);
-    }
-
-    const List<String> parts = [
-      'intro-notice',
-      'intro-first-card',
-      'intro-fortnight',
-    ];
-
-    testWidgets('lines up with the buttons on every phone tall enough for '
-        'the whole band', (tester) async {
-      // The notification, the card and the days start and end where the
-      // buttons do, on several phones whose bands start at different
-      // heights.
-      const sizes = [
-        (Size(393, 852), EdgeInsets.only(top: 59, bottom: 34)),
-        (Size(390, 844), EdgeInsets.only(top: 47, bottom: 34)),
-        (Size(402, 874), EdgeInsets.only(top: 59, bottom: 34)),
-        (Size(430, 932), EdgeInsets.only(top: 62, bottom: 34)),
-      ];
-      for (final (Size size, EdgeInsets pad) in sizes) {
-        await pumpLastScene(tester, size, pad);
-        final String phone = '${size.width.toInt()} by ${size.height.toInt()}';
-        final Rect band = tester.getRect(
-          find.byKey(const ValueKey('intro-stage')),
-        );
-        final Rect apple = tester.getRect(
-          find
-              .ancestor(
-                of: find.text('Start reading'),
-                matching: find.byType(Container),
-              )
-              .first,
-        );
-        for (final key in parts) {
-          final Rect part = tester.getRect(find.byKey(ValueKey(key)));
-          expect(
-            part.left,
-            closeTo(apple.left, 0.5),
-            reason: 'on a $phone phone, $key starts off the buttons\' line',
-          );
-          expect(
-            part.right,
-            closeTo(apple.right, 0.5),
-            reason: 'on a $phone phone, $key ends off the buttons\' line',
-          );
-          expect(part.top, greaterThanOrEqualTo(band.top));
-          expect(part.bottom, lessThanOrEqualTo(band.bottom + 0.5));
-        }
-      }
-    });
-
-    testWidgets('on a short phone shrinks with its band, centred', (
-      tester,
-    ) async {
-      // An SE: the band is shallower than the width wants, so the drawing
-      // is fitted to its height like every other scene, and stays in the
-      // middle.
-      await pumpLastScene(
-        tester,
-        const Size(375, 667),
-        const EdgeInsets.only(top: 20),
-      );
-      final Rect band = tester.getRect(
-        find.byKey(const ValueKey('intro-stage')),
-      );
-      for (final key in parts) {
-        final Rect part = tester.getRect(find.byKey(ValueKey(key)));
-        expect(part.center.dx, closeTo(band.center.dx, 0.5));
-        expect(part.top, greaterThanOrEqualTo(band.top));
-        expect(part.bottom, lessThanOrEqualTo(band.bottom + 0.5));
-      }
     });
   });
 

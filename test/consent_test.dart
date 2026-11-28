@@ -10,7 +10,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/screens/intro_screen.dart';
-import 'package:astuto/screens/mix_screen.dart';
+import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/push.dart';
@@ -161,7 +161,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.text('Start reading'));
       await _settle(tester);
-      expect(find.byType(MixScreen), findsOneWidget);
+      expect(find.byType(LovesScreen), findsOneWidget);
       expect(_yes, findsNothing);
       expect(Analytics.answered, isFalse);
       expect(Analytics.ready, isFalse);

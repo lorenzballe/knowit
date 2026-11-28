@@ -7,27 +7,33 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/pills_repository.dart' show dateKey;
 import '../sync/served.dart' show kFunctionsRegion;
 
-/// The first run's four steps, in the order a reader takes them.
+/// The first run's five steps, in the order a reader takes them.
 ///
-/// Whether the first run works is told by four numbers: how many phones
-/// opened the app for the first time, how many of them finished the first
-/// run, how many finished a first day, and how many came back the day after
-/// they first opened it. All four come before the question about usage
-/// data, which waits for the end of the first day (lib/widgets/
-/// consent_card.dart), so PostHog never sees them for a reader who has not
-/// said yes. They are counted instead on our own server, as Today's five is
-/// (functions/src/steps.ts): the step's name and the day, and nothing that
-/// says whose — no account, no token, no identifier of the phone. The server
-/// keeps a total per step per day and nothing beside it.
+/// Whether the first run works is told by five numbers: how many phones
+/// opened the app for the first time, how many of them left the welcome
+/// for the first run's question, how many finished the first run, how many
+/// finished a first day, and how many came back the day after they first
+/// opened it. All five come before the question about usage data, which
+/// waits for the end of the first day (lib/widgets/consent_card.dart), so
+/// PostHog never sees them for a reader who has not said yes. They are
+/// counted instead on our own server, as Today's five is (functions/src/
+/// steps.ts): the step's name and the day, and nothing that says whose —
+/// no account, no token, no identifier of the phone. The server keeps a
+/// total per step per day and nothing beside it.
+///
+/// The welcome's step came with build 6, when the first run became the
+/// welcome and one question: with the first open and the first run done
+/// either side of it, a reader lost is lost on one or on the other.
 enum FirstStep {
   firstOpen('first_open'),
+  introDone('intro_done'),
   firstRunDone('first_run_done'),
   firstDayDone('first_day_done'),
   nextDay('next_day');
 
   const FirstStep(this.wire);
 
-  /// The step's name on the server, one of the only four it counts.
+  /// The step's name on the server, one of the only five it counts.
   final String wire;
 }
 
@@ -79,7 +85,7 @@ final Uri kStepsUrl = Uri.parse(
   'https://$kFunctionsRegion-astuto-3d398.cloudfunctions.net/countStep',
 );
 
-/// Counts each of the four steps once per phone.
+/// Counts each of the five steps once per phone.
 ///
 /// A step is noted on the phone the moment it is taken — the step and the
 /// day — and that note is the flag that keeps it from being counted again,
@@ -89,7 +95,7 @@ final Uri kStepsUrl = Uri.parse(
 /// could not be sent is sent again at the next launch, with the day it was
 /// taken on.
 ///
-/// Only a phone whose first open was counted here counts the three steps
+/// Only a phone whose first open was counted here counts the four steps
 /// after it: a reader who had the app before this build is no first run, and
 /// counting their next day would count them in the middle of a funnel they
 /// never entered. And only a phone the stores installed sends anything
