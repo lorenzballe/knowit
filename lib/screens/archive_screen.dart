@@ -717,7 +717,9 @@ class _ResultRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '${context.l10n.subjectOf(pill.topic)} · ${pill.source}',
+                    // As the card's back says it: a video by its channel,
+                    // not a title that runs to a sentence.
+                    '${context.l10n.subjectOf(pill.topic)} · ${pill.sourceShort}',
                     style: AppText.body(size: 11.5, color: context.p.inkFaint),
                   ),
                 ],

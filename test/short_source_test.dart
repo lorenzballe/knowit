@@ -13,14 +13,14 @@ void main() {
       shortSource(
         'Veritasium, \u201cSpinning Tube Trick Explained\u201d (YouTube, 2012)',
       ),
-      'Veritasium \u00b7 YouTube, 2012',
+      'Veritasium, YouTube, 2012',
     );
     expect(
       shortSource(
         'Geopop, \u201cIl fenomeno delle \u201ccase bara\u201d di Hong Kong: come sono '
         'fatte?\u201d (YouTube, 2024)',
       ),
-      'Geopop \u00b7 YouTube, 2024',
+      'Geopop, YouTube, 2024',
     );
   });
 

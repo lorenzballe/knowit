@@ -33,6 +33,16 @@
 /// words give way and the two doors stand alone, Go deeper opening on the
 /// source (reveal_body.dart, `_FootForm`).
 ///
+/// In every way, the source keeps to two lines. On build 5 the owner found
+/// one squeezed beside the save and share into a column eight lines long,
+/// a page's own room for them kept on top of the kit's, and a video named
+/// by its whole title. Now a source that would take more than two lines
+/// beside them gives up its kind first ("Study · "), and is then set across
+/// the card's width, the row under it left to them (reveal_body.dart,
+/// `_Foot.acrossOf`; the kit's `fitFoot`); and the bank holds every source
+/// to sixty characters, who and when (tool/cards/check.py,
+/// `check_shown_source`).
+///
 /// A drawn card's page draws the same, the kit doing it
 /// (docs/cards/kit/astute-card.js, `deeperFoot`): the app tells the page
 /// which way, and Go deeper's and Why this card's names in the reader's

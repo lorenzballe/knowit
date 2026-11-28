@@ -222,13 +222,14 @@ const Kit = (() => {
   }
 
   // A video is cited by its channel, not by a title that can run to a sentence: "Source · Veritasium,
-  // “Spinning Tube Trick Explained” (YouTube, 2012)." reads "Source · Veritasium · YouTube, 2012.", the
+  // “Spinning Tube Trick Explained” (YouTube, 2012)." reads "Source · Veritasium, YouTube, 2012.", the
   // full stop most pages end it on kept. Go deeper keeps the whole citation (lib/models/pill.dart,
-  // shortSource, does the same on a native card).
+  // shortSource, does the same on a native card). A page that writes its video in another form is held to
+  // the same by the bank's gate (tool/cards/check.py, check_shown_source), which reads what this cannot.
   function shortSources() {
     document.querySelectorAll('.foot .src').forEach(el => {
       const m = el.textContent.match(/^(.*?·\s*)?([^,“”·]+?),\s*“.*”\s*\(YouTube(?:,\s*(\d{4}))?\)(\.?)\s*$/);
-      if (m) el.textContent = (m[1] || '') + m[2].trim() + ' · YouTube' + (m[3] ? ', ' + m[3] : '') + m[4];
+      if (m) el.textContent = (m[1] || '') + m[2].trim() + ', YouTube' + (m[3] ? ', ' + m[3] : '') + m[4];
     });
   }
 
@@ -270,9 +271,12 @@ const Kit = (() => {
       }
       go.textContent = lead;
       el.classList.remove('kit-line', 'kit-stack', 'kit-pill', 'kit-links', 'kit-with-why', 'kit-flat'); el.classList.add('kit-door', 'kit-' + style);
+      // From here the foot is the kit's to lay out (kit-foot): whatever a page set for it, the corner is kept once,
+      // by the kit, as on a native card.
       const foot = el.closest('.foot');
+      foot.classList.add('kit-foot');
       foot.querySelectorAll('.kit-why-door, .kit-gap').forEach(d => d.remove());
-      foot.classList.remove('kit-short', 'kit-bare');
+      foot.classList.remove('kit-short', 'kit-bare', 'kit-across');
       foot.classList.toggle('kit-two', !!why);
       if (!why) return;
       el.classList.add('kit-with-why');
@@ -290,21 +294,38 @@ const Kit = (() => {
   // high: every page was drawn to fit it under a foot one row high) has no line to give, whatever is on it; nor has
   // one whose column runs past it. Looked at again whenever the page changes.
   const SHORT_CARD = 500;
+  // The most lines a source takes at the foot (lib/widgets/reveal_body.dart, _Foot.sourceLines). Squeezed beside the
+  // save and share it once ran to eight, a column of its own (the owner, on build 5): a source that would take more
+  // there is set across the card's width, the row under it left to the save and share (kit-across), as a native card
+  // sets it (_Foot.acrossOf).
+  const SOURCE_LINES = 2;
+  // How many lines what is inside [el] is set on.
+  const linesOf = el => {
+    const range = document.createRange(); range.selectNodeContents(el);
+    const tops = [];
+    for (const b of range.getClientRects()) if (b.width >= 1 && b.height >= 1 && !tops.some(t => Math.abs(t - b.top) < b.height / 2)) tops.push(b.top);
+    return tops.length;
+  };
+  // What of a foot is set beside the save and share, where it is the source: the whole line where Go deeper's name
+  // shares its paragraph (line, or links run together), else the source's own words; nothing on a line with Why this
+  // card, which holds that row while the line has the card's width.
+  const besideOf = f => {
+    const src = f.querySelector(':scope > .src.kit-door'); if (!src) return null;
+    if (f.classList.contains('kit-two')) return besideGo(src) ? src.querySelector(':scope > .kit-from') : null;
+    return src.classList.contains('kit-line') || src.classList.contains('kit-flat') ? src : src.querySelector(':scope > .kit-from');
+  };
   let watching = null, footQueued = false;
   function fitFoot() {
-    const inn = card && card.querySelector('.in'), feet = [...document.querySelectorAll('.foot.kit-two')];
-    // Links on a card with no Why this card to open: Go deeper's name on a line of its own over the source, a line more
-    // than the source alone. On a back short of room they run together, as a line sets them (kit-flat), as on a
-    // native card.
-    const lone = [...document.querySelectorAll('.foot:not(.kit-two) > .src.kit-links')];
-    if (!inn || !(feet.length || lone.length)) return;
-    lone.forEach(s => s.classList.remove('kit-flat'));
-    if (lone.length && (innerHeight < SHORT_CARD || inn.scrollHeight > inn.clientHeight + 1)) lone.forEach(s => s.classList.add('kit-flat'));
+    const inn = card && card.querySelector('.in'), doors = [...document.querySelectorAll('.foot.kit-foot')];
+    if (!inn || !doors.length) return;
+    const feet = doors.filter(f => f.classList.contains('kit-two')), lone = doors.filter(f => !f.classList.contains('kit-two'));
+    const over = () => inn.scrollHeight > inn.clientHeight + 1, short = innerHeight < SHORT_CARD;
     // Short, the door follows the source; else it is the row beside the save and share, or the second pill. Between
     // the source and the door, a space a line may break at (kit-gap): a door with no room left on the source's last
     // line starts the next one, at its start, rather than running on under the save and share.
     const shorten = on => feet.forEach(f => {
       f.classList.toggle('kit-short', on); f.classList.remove('kit-bare');
+      if (on) f.classList.remove('kit-across');
       const src = f.querySelector('.src.kit-door'), door = f.querySelector('.kit-why-door');
       if (!src || !door) return;
       f.querySelectorAll('.kit-gap').forEach(g => g.remove());
@@ -312,9 +333,21 @@ const Kit = (() => {
       else if (besideGo(src)) src.insertBefore(door, src.querySelector(':scope > .kit-from'));
       else f.appendChild(door);
     });
-    const over = () => inn.scrollHeight > inn.clientHeight + 1;
+    // Every foot in its full form first, the source beside the save and share.
     shorten(false);
-    if (innerHeight < SHORT_CARD || over()) shorten(true);
+    doors.forEach(f => f.classList.remove('kit-across', 'kit-bare'));
+    // Links on a card with no Why this card to open: Go deeper's name on a line of its own over the source, a line more
+    // than the source alone. On a back short of room they run together, as a line sets them (kit-flat), as on a
+    // native card.
+    const flat = lone.map(f => f.querySelector(':scope > .src.kit-links')).filter(Boolean);
+    flat.forEach(s => s.classList.remove('kit-flat'));
+    if (flat.length && (short || over())) flat.forEach(s => s.classList.add('kit-flat'));
+    // A source past its two lines beside the save and share goes across the card's width.
+    doors.forEach(f => { const part = besideOf(f); if (part && linesOf(part) > SOURCE_LINES) f.classList.add('kit-across'); });
+    if (feet.length && (short || over())) shorten(true);
+    // A foot with no Why this card, set across, on a page with no room for the row it takes: its source's words give
+    // way, Go deeper alone opening on them, as the last a foot gives.
+    lone.forEach(f => { if (f.classList.contains('kit-across') && over()) { f.classList.remove('kit-across'); f.classList.add('kit-bare'); } });
     // The last a short back's foot gives (kit-bare): the source's words, where with them it would be taller than the
     // row beside the save and share that every page was drawn to leave it. The two doors stand alone, and Go deeper
     // opens on the source, as on a native card (lib/widgets/reveal_body.dart, _FootForm.doors).

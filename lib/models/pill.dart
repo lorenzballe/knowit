@@ -1082,14 +1082,17 @@ class Pill {
 }
 
 /// [source] as a card says it: a video cited as `Channel, “Title” (YouTube,
-/// 2012)` becomes `Channel · YouTube, 2012`, its title, which can run to a
-/// sentence, left to Go deeper; any other source as it is. The card kit does
-/// the same on a drawn card (docs/cards/kit/astute-card.js, shortSources).
+/// 2012)` becomes `Channel, YouTube, 2012`, its title, which can run to a
+/// sentence, left to Go deeper; any other source as it is. Said with commas,
+/// as every other source is, so the dot is left to part the kind of a source
+/// from it ("Study · Johnson, Science, 2019"). The card kit does the same on a
+/// drawn card (docs/cards/kit/astute-card.js, shortSources), and the bank's
+/// gate holds every source to it (tool/cards/check.py, shown_source).
 String shortSource(String source) {
   final RegExpMatch? m = _video.firstMatch(source);
   if (m == null) return source;
   final String year = m.group(2) ?? '';
-  return '${m.group(1)!.trim()} · YouTube${year.isEmpty ? '' : ', $year'}';
+  return '${m.group(1)!.trim()}, YouTube${year.isEmpty ? '' : ', $year'}';
 }
 
 final RegExp _video = RegExp(
