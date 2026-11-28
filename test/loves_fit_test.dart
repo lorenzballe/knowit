@@ -8,13 +8,17 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/l10n.dart';
+import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/screens/mix_screen.dart';
 import 'package:astuto/theme.dart';
 
-/// The mix is one screen seen at once: twenty tiles in ten rows, a heading
-/// over them and a button under them, and nothing to scroll. On a 375 by
-/// 667 phone with the text set to twice its size it still has to fit, in
-/// every language, every subject's name on its tile.
+/// The three loved, the first run's one question since Your mix left it:
+/// twenty tiles under a heading, a button under them. On a 375 by 667 phone
+/// with the text set to twice its size the page scrolls, and every subject's
+/// name still has to sit whole on its tile, in every language; at the size
+/// most readers keep, on the 320-wide phone, the rows keep a finger's height
+/// however long the heading runs, and scroll in their own room when they
+/// must.
 Future<void> _loadRealFonts() async {
   const faces = {
     'Fraunces': 'assets/fonts/Fraunces.ttf',
@@ -33,9 +37,8 @@ Future<void> _loadRealFonts() async {
 void main() {
   setUpAll(_loadRealFonts);
 
-  testWidgets('the mix fits a small phone at double text, in every language', (
-    tester,
-  ) async {
+  testWidgets('the three loved fit a small phone at double text, in every '
+      'language', (tester) async {
     tester.view.physicalSize = const Size(375, 667);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -50,7 +53,7 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: buildAstutoTheme(Brightness.dark),
-          home: MixScreen(onDone: (_) {}),
+          home: LovesScreen(onDone: (_) {}, onSkip: () {}),
         ),
       );
       for (int i = 0; i < 8; i++) {
@@ -77,5 +80,53 @@ void main() {
     expect(problems, isEmpty);
     expect(kMixSubjects.map((s) => s.key), contains('maths'));
     expect(kTopics.keys, contains('maths'));
+  });
+
+  testWidgets('on the 320-wide phone the rows keep a finger\'s height in '
+      'every language, the grid scrolling where the heading is long', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final List<String> problems = [];
+    for (final Locale locale in AppLocalizations.supportedLocales) {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAstutoTheme(Brightness.dark),
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(320, 568),
+              padding: EdgeInsets.only(top: 20),
+            ),
+            child: LovesScreen(onDone: (_) {}, onSkip: () {}),
+          ),
+        ),
+      );
+      for (int i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final Object? error = tester.takeException();
+      if (error != null) {
+        problems.add('[$locale] ${error.toString().split('\n').first}');
+      }
+      for (final MixSubject s in kMixSubjects) {
+        final double tall = tester
+            .getSize(find.byKey(ValueKey('love-${s.key}')))
+            .height;
+        if (tall < 34) problems.add('[$locale] ${s.key} is $tall high');
+      }
+      // The button is on screen, whatever the grid did.
+      final Rect done = tester.getRect(
+        find.byKey(const ValueKey('loves-done')),
+      );
+      if (done.bottom > 568) problems.add('[$locale] the button is off');
+    }
+    expect(problems, isEmpty, reason: problems.join('\n'));
   });
 }

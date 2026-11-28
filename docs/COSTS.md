@@ -63,7 +63,7 @@ word is taken, as before.
 | **Every reader's next day** (`nightly`, hourly) | nobody: the server, for every reader seen in two weeks | Firestore: two reads an hour for a reader with nothing to deal, the reader's two dozen only when there is | reads a reader only for a missing day or a day-old shelf | about 120 reads a reader a day, where it was about 600 |
 | **Search** (`search`) | a signed-in account | the bank in memory, one read | the query cut to 80 characters | one read a call |
 | **The day's games** (`playDaily`) | a signed-in account | Firestore: a mark and a count, a transaction | counted once per game per day per account | a few reads and writes |
-| **The first run's steps** (`countStep`) | anyone, no account | Firestore: one write | 40 steps an hour for one address, in memory | a few dozen writes an hour per address |
+| **The first run's steps** (`countStep`) | anyone, no account | Firestore: one write | 60 steps an hour for one address, in memory (a phone sends five in its life) | a few dozen writes an hour per address |
 | **The scorecard** (`cardStats`) | anyone | one read | kept in memory for ten minutes | one read per ten minutes |
 | **What the phones read and write directly** | a signed-in account, under `firestore.rules`: the backup, the trace, Explore, the counts of what readers keep, the day's games | Firestore reads and writes, one each | the rules: one's own documents, counts that move by one | not held by the server: see *What is still open* |
 | **The clips, downloaded** | anyone with a clip's address | Storage download traffic, by the gigabyte | an address only comes from a call above | not held: see *What is still open* |
@@ -130,7 +130,7 @@ place together. An account costs nothing to make; an address does.
   listening, the gift, the first run's steps, and how long).
 
 The first run's steps (`countStep`) are sent with no account at all: one
-address may send 40 an hour, counted in the instance's memory under a hash
+address may send 60 an hour, counted in the instance's memory under a hash
 with a salt that never leaves it, and nothing of it is written down.
 
 ## The gift

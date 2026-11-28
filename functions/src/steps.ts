@@ -1,9 +1,14 @@
-// The first run's four steps, counted across every phone and nothing about
+// The first run's five steps, counted across every phone and nothing about
 // who: how many phones opened the app for the first time on a day, how many
-// finished the first run, how many finished a first day, and how many came
-// back the day after their first open (lib/measure/first_steps.dart).
+// left the welcome for the first run's question, how many finished the
+// first run, how many finished a first day, and how many came back the day
+// after their first open (lib/measure/first_steps.dart). The welcome's step
+// came with build 6, when the first run became the welcome and one
+// question, the three subjects the reader loves: with the first open and
+// the first run done either side of it, a phone lost is lost on one or on
+// the other.
 //
-// Those four say whether the first run works, and they are asked before a
+// Those five say whether the first run works, and they are asked before a
 // reader has been asked about usage data, which comes at the end of their
 // first day: so they are counted here, as the day's games are (daily.ts),
 // and not in PostHog. A phone sends the step's name and the day it took it
@@ -20,15 +25,16 @@ import { FieldValue } from 'firebase-admin/firestore';
 import { localDate, parseDate, shiftDate } from './bank.js';
 
 /** The steps there are, in the order a reader takes them: the only names counted. */
-export const STEPS = ['first_open', 'first_run_done', 'first_day_done', 'next_day'] as const;
+export const STEPS = ['first_open', 'intro_done', 'first_run_done', 'first_day_done', 'next_day'] as const;
 
 /**
  * The most steps one network address may send in an hour (countStep, held
  * in the instance's memory under a salted hash, address.ts): a phone sends
- * four in its whole life, and a home or an office of new readers a few
- * dozen at the very most; a script sending thousands is stopped here.
+ * five in its whole life, so this is a dozen new phones in one hour behind
+ * one address, more than a home, an office or a phone network's shared
+ * address sees; a script sending thousands is stopped here.
  */
-export const STEPS_PER_ADDRESS_HOUR = 40;
+export const STEPS_PER_ADDRESS_HOUR = 60;
 
 export type Step = (typeof STEPS)[number];
 

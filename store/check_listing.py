@@ -83,7 +83,10 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
     per_day = const("lib/data/pills_repository.dart", "kPillsPerDay")
     own_free = const("lib/data/daily.dart", "kOwnCardsFree")
     en = json.loads(read("lib/l10n/app_en.arb"))
-    minutes = number(re.match(r"(\w+) minutes?", en["introThirtyTitle"], re.I).group(1), "en")
+    # The minutes a day as the app says them, on the home-screen widget's
+    # foot ("Five cards, two minutes."): the welcome said them too until it
+    # was redrawn in build 6.
+    minutes = number(re.search(r"(\w+) minutes?", en["widgetFootPlain"], re.I).group(1), "en")
     levels = [int(v) for v in re.search(r"const List<int> kConfidenceLevels = \[([^\]]*)\]",
                                         read("lib/models/pill.dart")).group(1).split(",")]
     cards = drawn = 0

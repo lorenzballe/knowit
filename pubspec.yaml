@@ -177,6 +177,9 @@ flutter:
     # The first frame of each video card, so its card is there at once
     # (lib/data/video_cards.dart).
     - assets/video/
+    # The fronts of five real cards, small, for the welcome: there before
+    # the network is (lib/screens/intro_scenes.dart, tool/intro_cards.py).
+    - assets/welcome/
     # Listen's pause to think and its breath between cards, a few kilobytes
     # each (tool/media/listen_tones.py).
     - assets/audio/

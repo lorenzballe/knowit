@@ -1067,9 +1067,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag => 'すべて入っています。分野をタップすると外れ、左へスライドすると少なめになります。';
-
-  @override
   String get mixLeaveOut => '外す';
 
   @override
@@ -1079,7 +1076,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lovesTitle => '好きな3つを選んで';
 
   @override
-  String get lovesLine => '3つまで。最初の数日はここから始まり、その後もよく出てきます。';
+  String get lovesLine => '最初の数日はここから始まり、その後もよく出てきます。プロフィールでいつでも変えられます。';
 
   @override
   String lovesCount(int n) {
@@ -1094,6 +1091,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lovesFull => '3つまでです。どれかをタップして外してください。';
+
+  @override
+  String get lovesProfileTitle => '好きな分野';
+
+  @override
+  String get lovesProfileNone => 'まだありません。3つまで選ぶと、よく出てくるようになります。';
+
+  @override
+  String get lovesEditLine => '3つまで。毎日の5枚によく出てきます。';
 
   @override
   String get next => '次へ';
@@ -1124,60 +1130,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get swipeToSeeMore => 'スワイプして続きを見る';
 
   @override
-  String get introPromiseTitle => '1日5枚、2分で';
+  String get introFiveTitle => '1日5枚のカード';
 
   @override
-  String get introPromiseLine => '自信の度合いを答えて、自分の知識をどこまで信じていいかを知る。';
+  String get introFiveLine => '20の分野から。どのカードも問いかけで、多くは絵つきです。';
+
+  @override
+  String get introSureTitle => '自信の度合いを答える';
+
+  @override
+  String get introSureLine => 'その自信で答えたとき、どれくらい当たっているかをAstuteが示します。';
+
+  @override
+  String get introSourceTitle => 'どのカードも出典つき';
+
+  @override
+  String get introSourceLine => 'カードはAIで書き、確認してから届けます。';
 
   @override
   String get tagline => '物事の「なぜ」を学び、自分の知識をどこまで信じていいかを知る';
-
-  @override
-  String get introTopicsTitle => '20の分野、5枚のカード';
-
-  @override
-  String get introTopicsLine => 'AIで書き、確認してから届けます。一枚ずつ出典つき。';
-
-  @override
-  String get introQuestionTitle => '問い、自信の度合い、そして理由';
-
-  @override
-  String get introQuestionLine => '答えの前に自信を選びます。やがて、あなたの「間違いない」の価値がわかります。';
-
-  @override
-  String get introMixTitle => 'ミックスはあなたが決める';
-
-  @override
-  String get introMixLine => '分野を下げれば減り、切ればなくなります。';
-
-  @override
-  String get introThirtyTitle => '1日2分';
-
-  @override
-  String get introThirtyLine => '通知が1つ、カードが5枚、そして途切れさせたくない連続記録。';
-
-  @override
-  String introNotifyWhen(String time) {
-    return '明日 $time';
-  }
-
-  @override
-  String get introNotifyLine => '今日の5枚が届いています。1日目。';
-
-  @override
-  String get introOneOfFive => '1 / 5';
-
-  @override
-  String get introDayOne => '1日目';
-
-  @override
-  String get introTapTomorrow => '明日タップして答えを見る';
-
-  @override
-  String get introDayOneTomorrow => '1日目 · 明日';
-
-  @override
-  String get introDaySevenStreak => '7日目 · 初めての連続記録';
 
   @override
   String get continueWithApple => 'Appleで続ける';
@@ -1258,9 +1229,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get skip => 'スキップ';
-
-  @override
-  String get tapToRevealLower => 'タップで表示';
 
   @override
   String get barMoveCaps => '持ち帰ること';
@@ -2809,9 +2777,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return '$profileの「$setting」からいつでも変更できます。';
   }
-
-  @override
-  String get yourMix => 'あなたのミックス';
 
   @override
   String get genresTitle => 'どの部分を？';

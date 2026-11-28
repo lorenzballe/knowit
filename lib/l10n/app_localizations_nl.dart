@@ -1113,10 +1113,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag =>
-      'Alles zit erin. Tik op een vak om het weg te laten, of schuif het naar links om er minder van te zien.';
-
-  @override
   String get mixLeaveOut => 'Weglaten';
 
   @override
@@ -1127,7 +1123,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get lovesLine =>
-      'Hooguit drie. Je eerste dagen beginnen ermee, en daarna komen ze vaker langs.';
+      'Je eerste dagen beginnen ermee, daarna komen ze vaker langs. Je kunt ze altijd wijzigen in Profiel.';
 
   @override
   String lovesCount(int n) {
@@ -1142,6 +1138,16 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get lovesFull => 'Hooguit drie: tik er een aan om het los te laten.';
+
+  @override
+  String get lovesProfileTitle => 'Vakken waar je van houdt';
+
+  @override
+  String get lovesProfileNone =>
+      'Nog geen. Kies er tot drie, dan komen ze vaker langs.';
+
+  @override
+  String get lovesEditLine => 'Hooguit drie. Ze komen vaker langs in je vijf.';
 
   @override
   String get next => 'Volgende';
@@ -1172,66 +1178,29 @@ class AppLocalizationsNl extends AppLocalizations {
   String get swipeToSeeMore => 'Veeg voor meer';
 
   @override
-  String get introPromiseTitle => 'Vijf kaarten per dag, twee minuten';
+  String get introFiveTitle => 'Vijf kaarten per dag';
 
   @override
-  String get introPromiseLine =>
-      'Zeg hoe zeker je bent, en ontdek hoe ver je op je kennis kunt vertrouwen.';
+  String get introFiveLine =>
+      'Twintig vakken. Elke kaart stelt je een vraag, en veel zijn getekend.';
+
+  @override
+  String get introSureTitle => 'Zeg hoe zeker je bent';
+
+  @override
+  String get introSureLine =>
+      'Astute laat zien hoe vaak je gelijk hebt als je zo zeker bent.';
+
+  @override
+  String get introSourceTitle => 'Elke kaart noemt haar bron';
+
+  @override
+  String get introSourceLine =>
+      'De kaarten zijn met AI geschreven en daarna gecontroleerd.';
 
   @override
   String get tagline =>
       'Begrijp het waarom van dingen en hoe ver je op je kennis kunt vertrouwen';
-
-  @override
-  String get introTopicsTitle => 'Twintig vakken, vijf kaarten';
-
-  @override
-  String get introTopicsLine =>
-      'Met AI geschreven en daarna gecontroleerd, en elke kaart noemt haar bron.';
-
-  @override
-  String get introQuestionTitle => 'Een vraag, hoe zeker, dan het waarom';
-
-  @override
-  String get introQuestionLine =>
-      'Zeg eerst hoe zeker je bent. Gaandeweg zie je wat jouw ‘zeker’ waard is.';
-
-  @override
-  String get introMixTitle => 'Jij kiest de mix';
-
-  @override
-  String get introMixLine =>
-      'Zet een vak lager om er minder van te zien, of helemaal uit.';
-
-  @override
-  String get introThirtyTitle => 'Twee minuten per dag';
-
-  @override
-  String get introThirtyLine =>
-      'Eén melding, vijf kaarten, en een reeks die je niet wilt breken.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return 'Morgen, $time';
-  }
-
-  @override
-  String get introNotifyLine => 'Je vijf staan klaar. Dag 1.';
-
-  @override
-  String get introOneOfFive => '1 VAN 5';
-
-  @override
-  String get introDayOne => 'DAG 1';
-
-  @override
-  String get introTapTomorrow => 'TIK MORGEN OM HET TE ONTDEKKEN';
-
-  @override
-  String get introDayOneTomorrow => 'DAG 1 · MORGEN';
-
-  @override
-  String get introDaySevenStreak => 'DAG 7 · EERSTE REEKS';
 
   @override
   String get continueWithApple => 'Doorgaan met Apple';
@@ -1315,9 +1284,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get skip => 'Overslaan';
-
-  @override
-  String get tapToRevealLower => 'tik om te onthullen';
 
   @override
   String get barMoveCaps => 'OM TE ONTHOUDEN';
@@ -2932,9 +2898,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return 'Je kunt dit altijd wijzigen in $profile, onder $setting.';
   }
-
-  @override
-  String get yourMix => 'Jouw mix';
 
   @override
   String get genresTitle => 'Welke delen?';
