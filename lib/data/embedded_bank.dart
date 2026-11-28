@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202611282003,
- "built": "2026-11-28T20:03:45Z",
+ "version": 202611282129,
+ "built": "2026-11-28T21:29:44Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -192715,7 +192715,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 2",
    "written": "2026-11-17"
@@ -192765,7 +192765,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 6",
    "written": "2026-11-17"
@@ -192807,7 +192807,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 7",
    "written": "2026-11-17"
@@ -192849,7 +192849,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 11",
    "written": "2026-11-17"
@@ -192899,7 +192899,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Kuhn, The Structure of Scientific Revolutions, 1962",
+   "source": "Thomas S. Kuhn, Structure of Scientific Revolutions, 1962",
    "source_kind": "book",
    "reference": "Thomas S. Kuhn, The Structure of Scientific Revolutions (University of Chicago Press, 1962), ch. 12",
    "written": "2026-11-17"
