@@ -352,6 +352,81 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the day\'s listening spent: said to be tomorrow\'s, with '
+      'nothing to try again, and nothing more asked', (tester) async {
+    _listen(on: true);
+    for (final String id in _five) {
+      replies[id] = const ListenNone(ListenWhyNot.tomorrow, detail: 'address');
+    }
+    await openToday(tester, plus: true);
+    await openPlayer(tester);
+
+    expect(find.byKey(const ValueKey('listen-tomorrow')), findsOneWidget);
+    expect(
+      find.text("That's all the listening for today: more tomorrow."),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('listen-again')), findsNothing);
+    expect(find.byKey(const ValueKey('listen-unavailable')), findsNothing);
+    // Told once, the phone asks for no other card that day.
+    expect(asked, [_five[0]]);
+    expect(audio.queue, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('listen-close')));
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('the server\'s day limits read as tomorrow\'s, the month\'s as not '
+      'available', () {
+    expect(
+      ListenClient.read({
+        'none': 'unavailable',
+        'why': 'spent',
+        'until': 'tomorrow',
+      }),
+      isA<ListenNone>()
+          .having((n) => n.why, 'why', ListenWhyNot.tomorrow)
+          .having((n) => n.detail, 'detail', 'spent'),
+    );
+    expect(
+      ListenClient.read({'none': 'unavailable', 'why': 'spent'}),
+      isA<ListenNone>().having((n) => n.why, 'why', ListenWhyNot.unavailable),
+    );
+  });
+
+  test('a session told the day is spent mid-way plays what it has, then says '
+      'tomorrow rather than that every card was heard', () async {
+    final List<Pill> cards = [for (final id in _five) PillBank.byId(id)!];
+    final SilentListenAudio quiet = SilentListenAudio();
+    final List<String> calls = [];
+    Future<ListenReply> call(String card, {required date, required tz}) async {
+      calls.add(card);
+      if (calls.length > 1) return const ListenNone(ListenWhyNot.tomorrow);
+      return ListenClips(
+        question: Uri.parse('https://clips.test/q'),
+        answer: Uri.parse('https://clips.test/a'),
+      );
+    }
+
+    final ListenSession plus = ListenSession(
+      cards: cards,
+      date: '2026-11-27',
+      tz: 60,
+      plus: true,
+      audio: quiet,
+      call: call,
+    );
+    await plus.begin();
+    await Future<void>.delayed(Duration.zero);
+    expect(calls, [_five[0], _five[1]]);
+    expect(plus.states.skip(1), everyElement(ListenCardState.unavailable));
+    quiet.finishCard();
+    expect(plus.phase, ListenPhase.unavailable);
+    expect(plus.whyUnavailable, ListenSession.tomorrow);
+    expect(calls.length, 2);
+    await plus.close();
+  });
+
   testWidgets('a server with no key: not available, and the entry goes for '
       'the sitting', (tester) async {
     _listen(on: true);

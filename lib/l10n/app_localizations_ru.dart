@@ -7424,6 +7424,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deeperUnavailable => 'Сейчас недоступно. Попробуй позже.';
 
   @override
+  String get deeperPaused => 'Ответы на сегодня на паузе. Завтра они вернутся.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7898,6 +7901,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get listenUnavailable =>
       'Прослушивание сейчас недоступно. Попробуй позже.';
+
+  @override
+  String get listenTomorrow =>
+      'Прослушивание на сегодня закончено: завтра ещё.';
 
   @override
   String get listenDone => 'Все карточки дня прослушаны.';

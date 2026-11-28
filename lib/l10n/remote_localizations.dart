@@ -6491,6 +6491,9 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('deeperUnavailable') ?? _base.deeperUnavailable;
 
   @override
+  String get deeperPaused => _words.text('deeperPaused') ?? _base.deeperPaused;
+
+  @override
   String newsOutlets(int n) =>
       _words.format('newsOutlets', localeName, {'n': n}) ??
       _base.newsOutlets(n);
@@ -6895,6 +6898,10 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get listenUnavailable =>
       _words.text('listenUnavailable') ?? _base.listenUnavailable;
+
+  @override
+  String get listenTomorrow =>
+      _words.text('listenTomorrow') ?? _base.listenTomorrow;
 
   @override
   String get listenDone => _words.text('listenDone') ?? _base.listenDone;

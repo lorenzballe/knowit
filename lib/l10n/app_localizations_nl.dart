@@ -6912,6 +6912,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Nu even niet beschikbaar. Probeer het later opnieuw.';
 
   @override
+  String get deeperPaused =>
+      'De antwoorden zijn voor vandaag gepauzeerd. Morgen zijn ze er weer.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7370,6 +7374,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get listenUnavailable =>
       'Luisteren is nu niet beschikbaar. Probeer het later opnieuw.';
+
+  @override
+  String get listenTomorrow =>
+      'Dat was het luisteren voor vandaag: morgen meer.';
 
   @override
   String get listenDone => 'Alle kaarten van vandaag, beluisterd.';

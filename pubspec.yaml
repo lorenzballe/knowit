@@ -74,6 +74,11 @@ dependencies:
   # requires beside a subscription (lib/legal.dart).
   url_launcher: ^6.3.2
   cloud_functions: ^6.5.0
+  # App Check: a token with each call to the server saying it comes from
+  # this app on a real phone (Play Integrity on Android, DeviceCheck on the
+  # iPhone), so the calls that spend money can refuse a script once the
+  # server's appCheck.enforce is on (docs/COSTS.md).
+  firebase_app_check: ^0.4.8
   # The `music` scene's voice. The sound is synthesized in Dart and handed
   # over as WAV bytes (lib/widgets/scenes/music_view.dart), so no audio file
   # ships and no permission is asked: playback only, and only on a tap.

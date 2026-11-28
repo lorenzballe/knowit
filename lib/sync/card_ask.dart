@@ -125,9 +125,14 @@ enum AskWhyNot {
   /// The model would not answer this one.
   declined,
 
-  /// Not available right now: what the AI may spend this day or month is
-  /// spent (functions/src/limits.ts), and comes back when it turns.
+  /// Not available right now: what the AI may spend this month is spent
+  /// (functions/src/knobs.ts, `ai.monthCents`), and comes back when it
+  /// turns.
   unavailable,
+
+  /// Paused until tomorrow: what the AI may spend today, for everybody, is
+  /// spent (`ai.dayCents`), and the answers come back with the next day.
+  paused,
 
   /// Nothing came: no network, a server that did not answer.
   later,
@@ -198,13 +203,15 @@ abstract final class CardAsk {
     }
   }
 
-  /// What the server answered, read.
+  /// What the server answered, read. "Unavailable" with `until: tomorrow`
+  /// is the day's budget spent, which tomorrow mends.
   static AskResult read(Object? data) {
     if (data is! Map) return const AskNone(AskWhyNot.later);
     final Object? text = data['text'];
     if (text is String && text.trim().isNotEmpty) return AskAnswer(text.trim());
     return AskNone(switch (data['none']) {
       'declined' => AskWhyNot.declined,
+      'unavailable' when data['until'] == 'tomorrow' => AskWhyNot.paused,
       'unavailable' => AskWhyNot.unavailable,
       _ => AskWhyNot.later,
     });

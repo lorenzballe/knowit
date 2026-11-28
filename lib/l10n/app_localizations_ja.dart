@@ -6584,6 +6584,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deeperUnavailable => '今はご利用いただけません。後でもう一度お試しください。';
 
   @override
+  String get deeperPaused => '今日の回答は一時停止中です。明日また再開します。';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n媒体');
     return '$_temp0';
@@ -7012,6 +7015,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get listenUnavailable => '今は聴くことができません。後でもう一度お試しください。';
+
+  @override
+  String get listenTomorrow => '今日聴けるのはここまで。また明日。';
 
   @override
   String get listenDone => '今日のカードをすべて聴きました。';

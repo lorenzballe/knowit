@@ -6573,6 +6573,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deeperUnavailable => '暂时无法使用。请稍后再试。';
 
   @override
+  String get deeperPaused => '今天的回答已暂停，明天恢复。';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7009,6 +7012,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get listenUnavailable => '暂时无法收听，请稍后再试。';
+
+  @override
+  String get listenTomorrow => '今天的收听就到这里：明天继续。';
 
   @override
   String get listenDone => '今天的卡片都听完了。';

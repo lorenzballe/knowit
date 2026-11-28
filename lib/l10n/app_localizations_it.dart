@@ -6913,6 +6913,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Non disponibile in questo momento. Riprova più tardi.';
 
   @override
+  String get deeperPaused =>
+      'Le risposte sono in pausa per oggi. Tornano domani.';
+
+  @override
   String newsOutlets(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -7369,6 +7373,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get listenUnavailable =>
       'L’ascolto non è disponibile adesso. Riprova più tardi.';
+
+  @override
+  String get listenTomorrow => 'Per oggi l’ascolto finisce qui: domani ancora.';
 
   @override
   String get listenDone => 'Tutte le carte di oggi, ascoltate.';

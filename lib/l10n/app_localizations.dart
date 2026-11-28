@@ -9558,11 +9558,17 @@ abstract class AppLocalizations {
   /// **'It didn\'t come through. Try again in a moment.'**
   String get deeperTryAgain;
 
-  /// Go deeper and the coach's note: what is said when the AI's spending for the day or the month is spent (functions/src/limits.ts), so nothing can be asked until it turns. Polite and calm; no blame, no retry button.
+  /// Go deeper and the coach's note: what is said when what the AI may spend this month is spent (the server's knob ai.monthCents, functions/src/knobs.ts), so nothing can be asked until the month turns; the day's spent says deeperPaused. Polite and calm; no blame, no retry button.
   ///
   /// In en, this message translates to:
   /// **'Not available right now. Please try again later.'**
   String get deeperUnavailable;
+
+  /// Go deeper and the coach's note: what is said when what the AI may spend today, for every reader together, is spent (the server's knob ai.dayCents, functions/src/knobs.ts), so no answer can be asked until tomorrow. Not the reader's own doing: calm, no blame, no retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'The answers are paused for today. They\'re back tomorrow.'**
+  String get deeperPaused;
 
   /// Explore's latest news: how many outlets report a story, over its headline and on its page (set in small capitals).
   ///
@@ -10157,6 +10163,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Listening isn\'t available right now. Try again later.'**
   String get listenUnavailable;
+
+  /// Listen's sheet and a book read aloud: what is said in place of the player's buttons when the day's listening is spent (the reader's own cards or parts of the day, their connection's new audio, or everybody's characters: functions/src/listen.ts, books.ts). Calm, no retry button.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s all the listening for today: more tomorrow.'**
+  String get listenTomorrow;
 
   /// In the player once every card that could be heard was.
   ///

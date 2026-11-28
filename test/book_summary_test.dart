@@ -533,6 +533,60 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the day\'s listening spent: the player says it is tomorrow\'s, '
+      'with nothing to try again', (tester) async {
+    final AppState app = await readyApp({'knowit.plus': true});
+    replies[0] = const BookAudioNone(
+      BookAudioWhyNot.tomorrow,
+      detail: 'address',
+    );
+    final BookPlayer spent = await play(app, 'sapiens');
+    expect(spent.phase, BookPlayerPhase.unavailable);
+    expect(spent.whyUnavailable, BookPlayer.tomorrow);
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      frame(
+        app,
+        Scaffold(
+          body: BookPlayerSheet(app: app, player: spent),
+        ),
+      ),
+    );
+    await settle(tester, 3);
+    expect(find.byKey(const ValueKey('book-player-tomorrow')), findsOneWidget);
+    expect(
+      find.text("That's all the listening for today: more tomorrow."),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('book-player-again')), findsNothing);
+    expect(tester.takeException(), isNull);
+    await spent.stop();
+  });
+
+  test('the server\'s day limits read as tomorrow\'s, the month\'s as not '
+      'available', () {
+    expect(
+      BookAudioClient.read({
+        'none': 'unavailable',
+        'why': 'address',
+        'until': 'tomorrow',
+      }),
+      isA<BookAudioNone>()
+          .having((n) => n.why, 'why', BookAudioWhyNot.tomorrow)
+          .having((n) => n.detail, 'detail', 'address'),
+    );
+    expect(
+      BookAudioClient.read({'none': 'unavailable', 'why': 'spent'}),
+      isA<BookAudioNone>().having(
+        (n) => n.why,
+        'why',
+        BookAudioWhyNot.unavailable,
+      ),
+    );
+  });
+
   testWidgets('a page under the host makes room for the small player as a '
       'book starts, and gives it back when it stops', (tester) async {
     final AppState app = await readyApp({'knowit.plus': true});
