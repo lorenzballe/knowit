@@ -25,6 +25,13 @@ against the same Firestore the app writes to.
                      and a week of Astute+ each through RevenueCat once the
                      friend has finished a first day
     src/serve.ts     one reader against Firestore: read, deal, write, forget
+    src/plan.ts      the reader's plan as the server knows it: RevenueCat
+                     asked, and the gift's window opened once
+    src/meter.ts     what one account and one network address may take in
+                     a day, counted in transactions
+    src/address.ts   where a call comes from, kept only as a salted hash
+    src/knobs.ts     the server's numbers, read from the remote document the
+                     phones read (docs/COSTS.md, docs/REMOTE.md)
     src/index.ts     the functions themselves, and when they run
     src/*.test.ts    node:test, against the bundled bank; no project needed
 
@@ -84,9 +91,12 @@ invitations. What the server dealt is what the server dealt.
     npm test                       # builds, then node --test
     npm run serve                  # the emulators, functions and Firestore
 
-The tests need no project: `data/bank.json` is copied from the repository
-by `npm run data`, and `data/genres.json` is dumped from
-`lib/data/genres.dart` by `tool/cards/genres.py`.
+The tests need no project: `data/bank.json` and `data/remote.json` (the
+remote document, for the server's knobs) are copied from the repository by
+`npm run data`, and `data/genres.json` is dumped from
+`lib/data/genres.dart` by `tool/cards/genres.py`. The `*.emulator.test.ts`
+files run against the Firestore emulator and are skipped without one; each
+says how to run it (the counts and the windows: `meter.emulator.test.ts`).
 
 ## The numbers
 
@@ -203,20 +213,29 @@ inside the free quota for invocations and a few dollars a month for
 Firestore; at a hundred thousand, a few hundred. Nothing here reads the
 whole reader base except the hourly `presence` query, which is one query.
 
+docs/COSTS.md has every path that spends, who can make it spend, what holds
+it and the worst one person could cost in a day.
+
 The AI (the morning's news, the questions about a card, the coach's notes)
-has one budget for all of it, set in `src/limits.ts`: $15 a month and $1 a
-day, the least that keeps it working on Claude Haiku. Every call holds back the most it could cost before it is made and is
-counted after, in `ai/spend-{month}` and `ai/spend-{day}`; once either is
-spent, the news keeps the paper it has and the rest say "not available
-right now" until the day or the month turns.
+has one budget for all of it, the knobs `ai.dayCents` and `ai.monthCents`
+(src/knobs.ts, from the remote document; `src/limits.ts` holds $1 a day and
+$15 a month without one), the least that keeps it working on Claude Haiku.
+Every call holds back the most it could cost before it is made and is counted
+after, in `ai/spend-{month}` and `ai/spend-{day}`; once the day is spent the
+answers are "back tomorrow", once the month is spent "not available right
+now", and the news keeps the paper it has. Each plan the server gives a
+reader (src/plan.ts) has so many questions a day, and every network address
+so many for all its accounts together (src/meter.ts).
 
 Listen is held the same way in characters, which is how ElevenLabs charges
-($0.08 a thousand on Eleven v4): `LISTEN_MONTH_CHARS` (250,000, under the
-Creator plan's 275,000) and `LISTEN_DAY_CHARS` (25,000), counted in
+($0.08 a thousand on Eleven v4): `listen.monthChars` (250,000, under the
+Creator plan's 275,000) and `listen.dayChars` (25,000), counted in
 `listenSpend/{month}` and `listenSpend/{day}`. A card's two clips are held
 together, both or neither. A clip is made once for everybody, so what is
 spent is new cards, not readers: about 390 characters a card, the whole live
-bank about 2.2 million. `LISTEN_CARDS_PER_DAY` (15) bounds one reader.
+bank about 2.1 million. One reader hears the plan's cards a day (5 on a
+trial, 15 on Astute+), and one network address has 30,000 characters of new
+audio a day, with the books.
 
 ## What it does not do yet
 
@@ -226,7 +245,6 @@ bank about 2.2 million. `LISTEN_CARDS_PER_DAY` (15) bounds one reader.
   collection and a term in `ownCards`' weight. The trace and the totals
   already hold everything it needs; it is worth building once there are a
   few thousand readers to learn from.
-- **Verify Astute+.** The phone says whether the reader holds it, in the
-  presence. A RevenueCat webhook into `readers/{uid}/profile/entitlement`
-  would make the server sure; until then a phone that lied would get four
-  more of its own cards and nothing else.
+- **Verify Astute+ for the deal.** The calls that spend money ask RevenueCat
+  (src/plan.ts), but the dealer still reads the plan from the presence: a
+  phone that lied would get four more of its own cards, which cost nothing.

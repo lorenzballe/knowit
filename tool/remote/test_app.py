@@ -205,6 +205,57 @@ class KnobsTest(unittest.TestCase):
         self.assertIn("experiments", parts["app"])
 
 
+class ServerKnobsTest(unittest.TestCase):
+    """The server's own knobs (functions/src/knobs.ts), set in the same
+    document the phones read, which skip them."""
+
+    def test_the_list_is_well_formed_and_shares_no_name_with_the_app(self):
+        spec = app.server_knobs()
+        self.assertEqual(set(spec), {"flags", "tunables"})
+        self.assertTrue(spec["flags"] and spec["tunables"])
+        for name, flag in spec["flags"].items():
+            self.assertIsInstance(flag["default"], bool, name)
+        for name, t in spec["tunables"].items():
+            self.assertEqual(t["type"], "count", name)
+            self.assertTrue(t["min"] <= t["default"] <= t["max"], name)
+        mine = app.knobs()
+        for kind in ("flags", "tunables"):
+            self.assertEqual(set(spec[kind]) & set(mine[kind]), set(), "a name is the app's and the server's")
+
+    def test_a_document_may_set_them_in_their_ranges(self):
+        self.assertEqual(problems({
+            "flags": {"appCheck.enforce": True},
+            "tunables": {"ai.dayCents": 300, "ai.trialPerDay": 0, "gift.perAddressMonth": 2, "push.askGapDays": 5},
+        }), [])
+        self.assertEqual(problems({"flags": {"appCheck.enforce": {"on": False}}}), [])
+        for bad in (-1, 100_001, 2.5, "300", True):
+            with self.subTest(bad=bad):
+                self.assertTrue(problems({"tunables": {"ai.dayCents": bad}}))
+
+    def test_a_server_switch_has_no_audience(self):
+        said = problems({"flags": {"appCheck.enforce": {"on": True, "audience": {"platforms": ["android"]}}}})
+        self.assertEqual(len(said), 1)
+        self.assertIn("flags.appCheck.enforce", said[0])
+        self.assertTrue(problems({"flags": {"appCheck.enforce": "on"}}))
+        self.assertTrue(problems({"flags": {"appCheck.enforce": {"on": 1}}}))
+
+    def test_the_defaults_written_as_a_document_pass(self):
+        spec = app.server_knobs()
+        self.assertEqual(problems({
+            "flags": {k: v["default"] for k, v in spec["flags"].items()},
+            "tunables": {k: v["default"] for k, v in spec["tunables"].items()},
+        }), [])
+
+    def test_the_docs_list_every_server_knob(self):
+        docs = (ROOT / "docs" / "REMOTE.md").read_text(encoding="utf-8")
+        costs = (ROOT / "docs" / "COSTS.md").read_text(encoding="utf-8")
+        for kind, names in app.server_knobs().items():
+            for name in names:
+                with self.subTest(name=name):
+                    self.assertIn(f"`{name}`", docs, f"docs/REMOTE.md says nothing of the server's {kind[:-1]} {name}")
+                    self.assertIn(f"`{name}`", costs, f"docs/COSTS.md says nothing of the server's {kind[:-1]} {name}")
+
+
 class StoreLinksTest(unittest.TestCase):
     """The app's store links (lib/store_links.dart) are the site's."""
 

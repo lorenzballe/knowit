@@ -172,6 +172,12 @@ async function whereOf(raw: { headers?: Headers; ip?: string } | undefined, day:
   }
 }
 
+/** Whether App Check vouched for [request], for the log: what tells, before
+ * `appCheck.enforce` is switched on, how many calls would be turned away. */
+function appCheckOf(request: CallableRequest): 'vouched' | 'none' {
+  return request.app ? 'vouched' : 'none';
+}
+
 /** Refuses a call App Check has not vouched for, once the owner has switched
  * `appCheck.enforce` on (the consoles first: docs/COSTS.md). Off, every call
  * is let through as before, with or without a token. */
@@ -298,7 +304,7 @@ export const askCard = onCall(
     if (kept) {
       const before = (await kept.get()).get('text');
       if (typeof before === 'string' && before) {
-        logger.info('asked', { card: ask.card, mode: ask.mode, lang: ask.lang, answered: 'kept' });
+        logger.info('asked', { card: ask.card, mode: ask.mode, lang: ask.lang, answered: 'kept', appCheck: appCheckOf(request) });
         return { text: before };
       }
     }
@@ -317,7 +323,7 @@ export const askCard = onCall(
         await meter.giveBack(uid, where.day, day, 'ai', true);
         return spentReply(out.spent);
       }
-      logger.info('asked', { card: ask.card, mode: ask.mode, lang: ask.lang, plan, answered: 'text' in out, cost: out.cost });
+      logger.info('asked', { card: ask.card, mode: ask.mode, lang: ask.lang, plan, answered: 'text' in out, cost: out.cost, appCheck: appCheckOf(request) });
       if (kept && 'text' in out) {
         await kept.set({ text: out.text, model: MODEL, at: FieldValue.serverTimestamp() });
       }
@@ -363,7 +369,7 @@ export const coachWeek = onCall(
         await meter.giveBack(uid, where.day, day, 'ai', true);
         return spentReply(out.spent);
       }
-      logger.info('coached', { week: ask.week, lang: ask.lang, answered: 'text' in out, cost: out.cost });
+      logger.info('coached', { week: ask.week, lang: ask.lang, plan, answered: 'text' in out, cost: out.cost, appCheck: appCheckOf(request) });
       if ('text' in out) {
         await kept.set({ text: out.text, model: MODEL, at: FieldValue.serverTimestamp() });
         return { text: out.text };
@@ -601,7 +607,7 @@ export const listenCard = onCall(
       // account with no credit yet, is the owner's to put right.
       logger.warn('listen not available', { card: ask.card, none: out.none, why: 'why' in out ? out.why : undefined });
     } else {
-      logger.info('listened', { card: ask.card, plus, heard: 'question' in out });
+      logger.info('listened', { card: ask.card, plan, heard: 'question' in out, appCheck: appCheckOf(request) });
     }
     return out;
   },
@@ -714,7 +720,7 @@ export const bookClip = onCall(
       // account with no credit yet, is the owner's to put right.
       logger.warn('book audio not available', { book: ask.book, part: ask.part, none: out.none, why: 'why' in out ? out.why : undefined });
     } else {
-      logger.info('book heard', { book: ask.book, part: ask.part, plan, heard: 'url' in out });
+      logger.info('book heard', { book: ask.book, part: ask.part, plan, heard: 'url' in out, appCheck: appCheckOf(request) });
     }
     return out;
   },
