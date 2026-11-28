@@ -238,14 +238,25 @@ class TheGate(unittest.TestCase):
             return check.check_shown_source(card, foot(words))
 
         self.assertEqual(check.page_sources(foot("Judge &amp; Cable 2004; Case &amp; Paxson 2008")),
-                         ["Judge & Cable 2004; Case & Paxson 2008"])
+                         [(True, "Judge & Cable 2004; Case & Paxson 2008")])
         self.assertEqual(page_problems("Veritasium, YouTube, 2018"), [])
         # The page wrote the card's video by its title, in a form the kit could not shorten.
         self.assertTrue(any("by its title" in p for p in page_problems("Veritasium, “Drinking in ZERO-G!”, YouTube, 2018")))
         self.assertTrue(any("by its title" in p for p in page_problems("Veritasium, “Drinking in ZERO-G!” (2018)")))
-        self.assertEqual(check.page_sources(foot("Veritasium, “Drinking in ZERO-G!” (YouTube, 2018)")), ["Veritasium, YouTube, 2018"])
+        self.assertEqual(check.page_sources(foot("Veritasium, “Drinking in ZERO-G!” (YouTube, 2018)")),
+                         [(True, "Veritasium, YouTube, 2018")])
         many = "Piff et al., PNAS 2012; Coughenour et al., J. Transp. Health 2020; Jung et al., J. Exp. Psychol. Gen. 2023"
         self.assertTrue(any("page's source runs to" in p for p in page_problems(many)))
+        # Read whole, whatever is nested in it: a journal a page hides on a short card is still words on a long one.
+        nested = ('Crusco &amp; Wetzel<span class="j">, Pers. Soc. Psychol. Bull.</span> 1984 · '
+                  'Lynn, Le &amp; Sherwyn<span class="j">, Cornell HRA Q.</span> 1998')
+        self.assertEqual(check.page_sources(foot(nested)),
+                         [(True, "Crusco & Wetzel, Pers. Soc. Psychol. Bull. 1984 · Lynn, Le & Sherwyn, Cornell HRA Q. 1998")])
+        self.assertTrue(any("page's source runs to" in p for p in page_problems(nested)))
+        # Outside a foot the kit neither opens Go deeper from it nor shortens its video.
+        loose = '<p class="note"><span class="src">Source · Veritasium, “Knots” (YouTube, 2023)</span></p>'
+        self.assertEqual(check.page_sources(loose), [(False, "Source · Veritasium, “Knots” (YouTube, 2023)")])
+        self.assertTrue(any("not in its foot" in p for p in check.check_shown_source(card, loose)))
 
     def test_two_cards_on_a_strand_do_not_cite_one_site(self):
         a = read_card(id="space-a", reference="https://www.nasa.gov/one")

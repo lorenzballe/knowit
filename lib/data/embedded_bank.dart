@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202611281755,
- "built": "2026-11-28T17:55:58Z",
+ "version": 202611281925,
+ "built": "2026-11-28T19:25:40Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -103389,12 +103389,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A grid of dots in rows of ten, each dot one year after Kelvin's knotted-atom theory failed. The reader taps dots to guess how many years knot maths waited for a real job. The reveal shows it waited about a century.",
-    "page": "pages/maths-knot-theory-renaissance.html?v=0242c9da584f",
-    "bytes": 20484,
-    "thumbs": {
-     "front": "thumbs/maths-knot-theory-renaissance-front.webp?v=41b337141e6f",
-     "back": "thumbs/maths-knot-theory-renaissance-back.webp?v=41b337141e6f"
-    }
+    "page": "pages/maths-knot-theory-renaissance.html?v=9309afee03f3",
+    "bytes": 20455
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=1909s",
@@ -183811,12 +183807,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page asking whether a light touch from a waiter changes tipping. Choices: no touch, shoulder, or palm. The reader drags the waitress's hand onto a diner or taps a receipt to see the effect.",
-    "page": "pages/psychology-midas-touch.html?v=82a903210ec0",
-    "bytes": 19611,
-    "thumbs": {
-     "front": "thumbs/psychology-midas-touch-front.webp?v=8bbb7c225139",
-     "back": "thumbs/psychology-midas-touch-back.webp?v=8bbb7c225139"
-    }
+    "page": "pages/psychology-midas-touch.html?v=b6034cf845a0",
+    "bytes": 19449
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",

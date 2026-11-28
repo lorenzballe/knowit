@@ -68,7 +68,12 @@ The gate refuses a card outside these without reading it.
 5. `options`: 2 or 3, **never 4**; each 1–8 words; exactly one correct.
 6. `answer` and `counterpoint` on a `debate`: 40–60 words each.
 7. `steps`: 2–5 lines, one operation per line, the last line is the result.
-8. `source`: 2–8 words. `reference`: required, real, openable — a URL, a DOI,
+8. `source`: 2–8 words, and what a card's back shows of it — a card in
+   words, or a page's `.foot .src` after its `Source · ` — at most sixty
+   characters: who and when, `Kahneman, Science, 2011`. A video is its
+   channel, `Veritasium, YouTube, 2018`, never its title; a list of studies
+   names the first and says how many more. The gate refuses more
+   (`check.py`, `check_shown_source`). `reference`: required, real, openable — a URL, a DOI,
    an ISBN, or an author-and-year citation. A citation in words ends with the
    link that opens it: a study's DOI (`…, Science, 1974, doi:10.1126/…`), a
    book's Open Library page (`…, 2011, https://openlibrary.org/works/…`). The

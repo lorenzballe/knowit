@@ -21,7 +21,7 @@ import argparse
 import json
 import re
 import sys
-from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 
 try:
@@ -605,8 +605,39 @@ _VIDEO = re.compile(
     r"\(YouTube(?:,\s*(?P<year>\d{4}))?\)(?P<stop>\.?)\s*$"
 )
 
-# The words a drawn card's page sets at its foot.
-_FOOT_SOURCE = re.compile(r'<(span|p)\s+class="(?:[^"]*\s)?src(?:\s[^"]*)?"[^>]*>(.*?)</\1>', re.S)
+class _Sources(HTMLParser):
+    """Every source a page sets (an element of class `src`), its words whole
+    whatever is nested in them, and whether it sits in a foot (`.foot`), the
+    only place the kit makes it Go deeper's door and shortens a video."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.open: list[tuple[str, bool]] = []
+        self.found: list[tuple[bool, list[str]]] = []
+        self.inside: int | None = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VOID:
+            return
+        classes = (dict(attrs).get("class") or "").split()
+        self.open.append((tag, "foot" in classes))
+        if "src" in classes and self.inside is None:
+            self.found.append((any(foot for _, foot in self.open), []))
+            self.inside = len(self.open) - 1
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.open) - 1, -1, -1):
+            if self.open[i][0] == tag:
+                if self.inside is not None and i <= self.inside:
+                    self.inside = None
+                del self.open[i:]
+                return
+
+    def handle_data(self, data):
+        if self.inside is not None:
+            self.found[-1][1].append(data)
 
 
 def shown_source(source: str) -> str:
@@ -619,17 +650,22 @@ def shown_source(source: str) -> str:
     return f"{m['lead'] or ''}{m['channel'].strip()}, YouTube{year}{m['stop']}"
 
 
-def page_sources(page: str) -> list[str]:
-    """The words of a drawn card's feet as the kit shows them: a video by its
-    channel, without the "Source · " the page writes before them or the full
-    stop after (deeperFoot)."""
+def page_sources(page: str) -> list[tuple[bool, str]]:
+    """The words of a drawn card's sources as the kit shows them, and whether
+    each is in a foot: there a video by its channel, without the "Source · "
+    the page writes before it or the full stop after (deeperFoot); anywhere
+    else as the page wrote it."""
+    parser = _Sources()
+    parser.feed(page)
+    parser.close()
     out = []
-    for m in _FOOT_SOURCE.finditer(page):
-        words = unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
-        words = re.sub(r"^Sources?\s*·\s*", "", shown_source(words))
-        words = re.sub(r"\.\s*$", "", words).strip()
+    for foot, parts in parser.found:
+        words = re.sub(r"\s+", " ", "".join(parts)).strip()
+        if foot:
+            words = re.sub(r"^Sources?\s*·\s*", "", shown_source(words))
+            words = re.sub(r"\.\s*$", "", words).strip()
         if words:
-            out.append(words)
+            out.append((foot, words))
     return out
 
 
@@ -639,11 +675,14 @@ def check_shown_source(card: dict, page: str | None = None) -> list[str]:
     channel and year, never by a title that runs to a sentence."""
     source = card.get("source", "").strip()
     shown = [("source", shown_source(source))]
+    problems = []
     if page is not None and "web" in card:
-        shown += [("the page's source", words) for words in page_sources(page)]
+        for foot, words in page_sources(page):
+            shown.append(("the page's source", words))
+            if not foot:
+                problems.append("the page's source is not in its foot (.foot), where the kit makes it Go deeper's door")
     video = _VIDEO.match(source)
     title = f"“{video['title'].strip()}”" if video else None
-    problems = []
     for where, words in shown:
         if len(words) > SHOWN_SOURCE_MAX:
             problems.append(
