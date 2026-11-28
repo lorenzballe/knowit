@@ -64,6 +64,10 @@ enum ListenCardState {
   /// Not available right now: passed over.
   unavailable,
 
+  /// Not today: the day's listening is spent, and the sheet's foot says
+  /// so once, rather than every card saying it.
+  tomorrow,
+
   /// Astute+'s: the free plan heard its card for the day.
   locked,
 }
@@ -356,7 +360,7 @@ class ListenSession extends ChangeNotifier {
             _whyUnavailable = tomorrow;
             for (int i = k; i < states.length; i++) {
               if (states[i] == ListenCardState.waiting) {
-                states[i] = ListenCardState.unavailable;
+                states[i] = ListenCardState.tomorrow;
               }
             }
             if (!_started) _unavailable(tomorrow);

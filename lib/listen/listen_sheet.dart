@@ -407,6 +407,7 @@ class _Row extends StatelessWidget {
     final bool quiet =
         state == ListenCardState.nothing ||
         state == ListenCardState.unavailable ||
+        state == ListenCardState.tomorrow ||
         state == ListenCardState.locked;
     final Widget row = Padding(
       key: ValueKey('listen-row-$k'),

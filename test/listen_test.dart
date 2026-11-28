@@ -368,6 +368,8 @@ void main() {
     );
     expect(find.byKey(const ValueKey('listen-again')), findsNothing);
     expect(find.byKey(const ValueKey('listen-unavailable')), findsNothing);
+    // Said once, at the foot, not on every card.
+    expect(find.textContaining('Not available right now'), findsNothing);
     // Told once, the phone asks for no other card that day.
     expect(asked, [_five[0]]);
     expect(audio.queue, isEmpty);
@@ -419,7 +421,8 @@ void main() {
     await plus.begin();
     await Future<void>.delayed(Duration.zero);
     expect(calls, [_five[0], _five[1]]);
-    expect(plus.states.skip(1), everyElement(ListenCardState.unavailable));
+    // The cards left are quiet, and the sheet's foot says why, once.
+    expect(plus.states.skip(1), everyElement(ListenCardState.tomorrow));
     quiet.finishCard();
     expect(plus.phase, ListenPhase.unavailable);
     expect(plus.whyUnavailable, ListenSession.tomorrow);
