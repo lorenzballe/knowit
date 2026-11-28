@@ -1071,9 +1071,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get everythingIsInDrag => '모두 들어 있어요. 주제를 탭하면 빠지고, 왼쪽으로 밀면 덜 보여요.';
-
-  @override
   String get mixLeaveOut => '빼기';
 
   @override
@@ -1083,7 +1080,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lovesTitle => '좋아하는 세 가지를 골라요';
 
   @override
-  String get lovesLine => '세 가지까지. 첫 며칠은 여기서 시작하고, 그 뒤에도 더 자주 나와요.';
+  String get lovesLine => '첫 며칠은 여기서 시작하고, 그 뒤에도 더 자주 나와요. 프로필에서 언제든 바꿀 수 있어요.';
 
   @override
   String lovesCount(int n) {
@@ -1098,6 +1095,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lovesFull => '최대 세 가지예요. 하나를 탭해서 빼 주세요.';
+
+  @override
+  String get lovesProfileTitle => '좋아하는 주제';
+
+  @override
+  String get lovesProfileNone => '아직 없어요. 세 가지까지 고르면 더 자주 나와요.';
+
+  @override
+  String get lovesEditLine => '세 가지까지. 매일 다섯 장에 더 자주 나와요.';
 
   @override
   String get next => '다음';
@@ -1128,60 +1134,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get swipeToSeeMore => '밀어서 더 보기';
 
   @override
-  String get introPromiseTitle => '하루 다섯 장, 2분';
+  String get introFiveTitle => '하루 다섯 장의 카드';
 
   @override
-  String get introPromiseLine => '얼마나 확신하는지 말하고, 내가 아는 것을 얼마나 믿어도 될지 알아보세요.';
+  String get introFiveLine => '스무 개 주제. 모든 카드가 질문을 던지고, 그림이 있는 카드도 많아요.';
+
+  @override
+  String get introSureTitle => '얼마나 확신하는지 말해요';
+
+  @override
+  String get introSureLine => '그만큼 확신할 때 얼마나 자주 맞히는지 Astute가 보여 줘요.';
+
+  @override
+  String get introSourceTitle => '모든 카드에 출처가 있어요';
+
+  @override
+  String get introSourceLine => '카드는 AI로 쓰고, 그다음에 검토해요.';
 
   @override
   String get tagline => '왜 그런지 배우고, 내가 아는 것을 얼마나 믿어도 될지 알아보세요';
-
-  @override
-  String get introTopicsTitle => '스무 개 주제, 다섯 장의 카드';
-
-  @override
-  String get introTopicsLine => 'AI로 쓰고 검토한 뒤, 한 장 한 장 출처를 밝힙니다.';
-
-  @override
-  String get introQuestionTitle => '질문, 확신 정도, 그리고 이유';
-
-  @override
-  String get introQuestionLine => '답을 보기 전에 확신 정도를 고릅니다. 차츰 내 ‘확신’의 가치가 보입니다.';
-
-  @override
-  String get introMixTitle => '믹스는 당신이 정합니다';
-
-  @override
-  String get introMixLine => '주제를 내리면 덜 보이고, 끄면 사라집니다.';
-
-  @override
-  String get introThirtyTitle => '하루 2분';
-
-  @override
-  String get introThirtyLine => '알림 하나, 카드 다섯 장, 그리고 끊고 싶지 않은 연속 기록.';
-
-  @override
-  String introNotifyWhen(String time) {
-    return '내일 $time';
-  }
-
-  @override
-  String get introNotifyLine => '오늘의 다섯 장이 준비됐어요. 1일째.';
-
-  @override
-  String get introOneOfFive => '1 / 5';
-
-  @override
-  String get introDayOne => '1일째';
-
-  @override
-  String get introTapTomorrow => '내일 탭해서 확인하세요';
-
-  @override
-  String get introDayOneTomorrow => '1일째 · 내일';
-
-  @override
-  String get introDaySevenStreak => '7일째 · 첫 연속 기록';
 
   @override
   String get continueWithApple => 'Apple로 계속';
@@ -1262,9 +1233,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get skip => '건너뛰기';
-
-  @override
-  String get tapToRevealLower => '탭하여 보기';
 
   @override
   String get barMoveCaps => '기억할 것';
@@ -2820,9 +2788,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String consentChangeLater(String profile, String setting) {
     return '$profile의 ‘$setting’에서 언제든 바꿀 수 있어요.';
   }
-
-  @override
-  String get yourMix => '나의 믹스';
 
   @override
   String get genresTitle => '어떤 부분을?';

@@ -78,6 +78,7 @@ final List<Object> _declared = [
   AppState.kExploreFreeCardsKnob,
   AppState.kPartsOfferKnob,
   AppState.kPushFirstAskExperiment,
+  AppState.kIntroLookExperiment,
 ];
 
 Map<String, Object?> _asListed(List<Object> knobs) {

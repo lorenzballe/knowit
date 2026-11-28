@@ -26,9 +26,9 @@ will find in six months.
   utilizzo è una scheda tranquilla sotto le carte della giornata finita, dalla
   fine della prima giornata (dopo la festa e dopo la domanda sul promemoria),
   e resta lì finché il lettore non risponde. Prima di un sì non parte niente.
-- **I primi passi, senza sapere di chi.** Quattro passi (prima apertura,
-  prime domande finite, prima giornata finita, ritorno il giorno dopo) sono
-  contati dal nostro server, non da PostHog: il telefono manda solo il nome
+- **I primi passi, senza sapere di chi.** Cinque passi (prima apertura,
+  benvenuto superato, prime domande finite, prima giornata finita, ritorno
+  il giorno dopo) sono contati dal nostro server, non da PostHog: il telefono manda solo il nome
   del passo e la data, una volta per telefono, e il server tiene solo i
   totali del giorno in `steps/{giorno}`. Contati comunque, perché non dicono
   niente di nessuno; solo dalle installazioni dell'App Store e di Google
@@ -151,15 +151,18 @@ Three events are trace-only and never reach PostHog: `card flipped`,
 `card shown` (a card a shelf of Explore put on screen) and `explore
 scrolled` (how far down Explore went, in tenths).
 
-**Neither: the first run's steps.** Four steps of a new phone are counted
+**Neither: the first run's steps.** Five steps of a new phone are counted
 on our own server, the way Today's five counts its crowd, and not through
 `Analytics` at all (`lib/measure/first_steps.dart`, `functions/src/
-steps.ts`): `first_open`, `first_run_done` (the first run's questions
-answered), `first_day_done` (a first day's five read) and `next_day` (the
-app opened the day after the first open). Each is one plain POST to
+steps.ts`): `first_open`, `intro_done` **new** (the welcome left for the
+first run's question, by Start reading or by a sign-in: with the two either
+side of it, a phone lost is lost on the welcome or on the question),
+`first_run_done` (the first run's questions answered), `first_day_done` (a
+first day's five read) and `next_day` (the app opened the day after the
+first open). Each is one plain POST to
 `countStep` with the step and the reader's date and nothing else — no
 account, no token, no id of the phone — and the server adds one to that
-day's total in `steps/{day}` (allow-listed, so a fifth name is refused; the
+day's total in `steps/{day}` (allow-listed, so a sixth name is refused; the
 rules let no app read or write it). Each is sent once per phone, kept in
 `knowit.firstSteps` across a sign-out, and only from a phone new to the app
 that a store installed (`install_channel` `app_store` or `play`: no
@@ -327,9 +330,9 @@ Every PostHog event carries `$screen_name`: the screen in front when it was
 sent, which after a return from a pushed screen is the screen returned to.
 
 Screen names: `today`, `explore`, `profile` (tabs); `intro`, `onboarding
-subjects`, `onboarding loves`, `comeback` (first run and come-back; the
-first run has had no paywall since October 2026, so `onboarding offer` is
-gone); `onboarding first card`, `onboarding trial` (the one card and the
+loves`, `comeback` (first run and come-back; the first run has had no
+paywall since October 2026, so `onboarding offer` is gone, and no mix since
+build 6, so `onboarding subjects` is gone too); `onboarding first card`, `onboarding trial` (the one card and the
 offer of the free trial that end the first run behind the server's switch
 `trial.firstRun`, off as built: measured by the steps' own `onboarding step
 done`, and the trial by the store's `entitlement changed`, with no event of
@@ -340,7 +343,8 @@ end` (the morning after the gift, once; §6.8); `first week`, `first month`
 five on the seventh day of reading, and its twin a month after the install,
 behind `offer.firstWeek` and `offer.firstMonth`; §6.8); `deck viewer`, `pill
 detail`, `archive`, `saved`, `liked`,
-`journey`, `path`, `week`, `topics`, `how`, `genres` (Which parts, opened
+`journey`, `path`, `week`, `topics`, `loves` **new** (the subjects loved,
+changed from Profile), `how`, `genres` (Which parts, opened
 from the shelf's offer; it was `onboarding genres` while the first run
 asked it), `paywall`, `purchase success`,
 `story` (a true story played from Explore); `update gate`, `pause` (the
@@ -450,11 +454,11 @@ is in its card facts.
 
 | Event | When | Properties | Where |
 | --- | --- | --- | --- |
-| `intro scene changed`, `intro skipped` | the intro's scenes; `intro skipped` is its one way on, Start reading, from whichever scene (there is no Skip beside it any more) | `from`, `to`, `by` (`intro skipped`: `start reading`), `ms_on_scene`, `at_scene` | P |
-| `intro how opened` **new** | the second scene's link to How we write the cards | `at_scene` | P |
-| `onboarding started`, `onboarding step done`, `onboarding completed` | the first run: the intro, Your mix, the three loved (`onboarding loves`, behind `firstRun.loves`); none of them has a Skip, so `onboarding step skipped` is gone | `step`, `next`, `ms_on_step`, `topics`, `shape`, `claimed`, `solid_start`, `hand_picked` | P, T:`onb` (completed) |
-| `loves set` **new** | the first run's last question answered: up to three subjects the reader loves, none an answer too | `count`, `loved` (topic keys, comma-separated, in the order picked) | P |
-| `genres shown`, `genres set`, `mix set`, `levels set` | the mix, and Which parts — no longer a first-run step: offered on the shelf, or in the fine-tuning | `subjects_in_mix`, `genres_off`, `strands_off`, `genres_on`, `topics`, `leaned_to`, `subjects_rated` | P, T:`genres`/`mix` |
+| `intro scene changed`, `intro skipped` | the welcome's three scenes; `intro skipped` is its one way on, Start reading, from whichever scene (there is no Skip beside it) | `from`, `to`, `by` (`intro skipped`: `start reading`), `ms_on_scene`, `at_scene`, `look` **new** (`orbits`, `deck`, `twenty`: which of the welcome's looks, `intro.look`) | P |
+| `intro how opened` | the last scene's link to How we write the cards | `at_scene`, `look` | P |
+| `onboarding started`, `onboarding step done`, `onboarding completed` | the first run: the welcome, then the three loved (`onboarding loves`, behind `firstRun.loves`); Your mix left the first run in build 6 | `step`, `next`, `ms_on_step`, `topics`, `shape`, `claimed`, `solid_start`, `hand_picked` | P, T:`onb` (completed) |
+| `loves set` | up to three subjects the reader loves, none an answer too: the first run's one question, or the page that changes them from Profile | `count`, `loved` (topic keys, comma-separated, in the order picked), `by` **new** (`start reading`, `skip` — the corner's Skip in the first run — or `profile`) | P |
+| `genres shown`, `genres set`, `mix set`, `levels set` | the mix and Which parts — neither a first-run step any more: the mix in the fine-tuning, Which parts offered on the shelf or there | `subjects_in_mix`, `genres_off`, `strands_off`, `genres_on`, `topics`, `leaned_to`, `subjects_rated` | P, T:`genres`/`mix` |
 | `parts offer shown`, `parts offer answered` **new** | Which parts, offered once on the finished day's shelf from the third finished day (`parts.offer`, `parts.offerDay`) to a reader who has not chosen parts | `days_completed` (shown), `choice` (`choose`, `not now`) | P |
 | `sign in started`, `sign in ended`, `account merged` | signing in | `method`, `outcome` (`signedIn`, `cancelled`, `unavailable`, `failed`, `busy`), `from` (`intro`, `profile`, `day done`, `week` **new**: the line under Sunday's week), `ms`, `no_sheet` (a cancel that came back too fast for a sheet to have shown), `error` (every outcome but `signedIn`), `route`, `account_had_backup`, `days_on_phone`, `days_in_account`, `days_after`, `saved_after`, `cards_seen_after` | P |
 | `sign in ignored` | a press while another sign-in is still waiting | `method`, `from`, `busy_with`, `busy_since_ms` | P |
@@ -556,7 +560,7 @@ up, the update gate it closed, the experiments it put the reader in.
 | `pause retried` | Try again on the pause screen | `still_paused`, `took_newer` (a newer document arrived with it) | how hard readers knock on a pause | P |
 | `update suggested` | the sheet that says a newer build is out rises, once for each build suggested | `build`, `suggested_build` | | P |
 | `update suggestion answered` | the sheet is answered or swiped away | `choice` (`update`, `later`), `suggested_build` | | P |
-| `experiment exposed` | an experiment gives the reader a variant, at the moment its variants part ways; once a sitting for each experiment and variant | `experiment` (its name, `push.firstAsk`), `variant`, `remote_hash` | the denominator of every experiment; the variant is also stamped on every later event and on the profile as `experiment_<name>` (§3, §4) | P |
+| `experiment exposed` | an experiment gives the reader a variant, at the moment its variants part ways; once a sitting for each experiment and variant | `experiment` (its name: `push.firstAsk`, `intro.look`), `variant`, `remote_hash` | the denominator of every experiment; the variant is also stamped on every later event and on the profile as `experiment_<name>` (§3, §4) | P |
 
 Nothing here reaches the trace: the dealer has no use for it.
 

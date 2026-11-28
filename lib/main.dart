@@ -32,7 +32,6 @@ import 'screens/loves_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/first_card_screen.dart';
-import 'screens/mix_screen.dart';
 import 'screens/paywall_screen.dart';
 import 'screens/today_screen.dart';
 import 'state/app_state.dart';
@@ -332,16 +331,23 @@ class _PhoneFrame extends StatelessWidget {
 
 /// Where the first-run flow lives. Everything before [_Stage.shell] runs once
 /// per install; after that the app opens straight on the tab bar.
-/// The onboarding is the intro that says what the app is, then Your mix,
-/// then the three subjects the reader loves (behind `firstRun.loves`, on as
-/// built), and then the first day. Nothing stands between the last of those
-/// and the first card: no offer, no sign-in, no permission, and no question
-/// about usage data, which waits for the end of the first day, on its
-/// shelf (lib/widgets/consent_card.dart). Which parts of each subject is
-/// asked later too, offered once on the shelf from the third finished day
-/// (lib/widgets/parts_offer.dart): 202 genres before a single card was too
-/// many. Astute+ is offered by the card after the fifth, in Profile and at
-/// the features it opens, once the reader has seen what it adds to.
+/// The onboarding is the welcome that says what the app is, then the one
+/// question, the three subjects the reader loves (behind `firstRun.loves`,
+/// on as built), and then the first day. Your mix, twenty bars to slide,
+/// stood between the two until build 6: the owner asked why a reader who
+/// says the three they love should be asked the twenty as well, and the
+/// mix waits in Profile's fine-tuning (lib/screens/tune_screen.dart) for
+/// whoever wants it. A reader who never touches it is dealt every subject,
+/// evenly, the loves first on the first days (lib/data/first_days.dart).
+///
+/// Nothing stands between the last question and the first card: no offer,
+/// no sign-in, no permission, and no question about usage data, which
+/// waits for the end of the first day, on its shelf (lib/widgets/
+/// consent_card.dart). Which parts of each subject is asked later too,
+/// offered once on the shelf from the third finished day (lib/widgets/
+/// parts_offer.dart): 202 genres before a single card was too many.
+/// Astute+ is offered by the card after the fifth, in Profile and at the
+/// features it opens, once the reader has seen what it adds to.
 ///
 /// Behind the server's switch `trial.firstRun`, off as built, two steps
 /// come between the onboarding and the day: one real card
@@ -352,7 +358,6 @@ class _PhoneFrame extends StatelessWidget {
 /// nothing sold (lib/state/gift.dart).
 enum _Stage {
   intro,
-  subjects,
   loves,
   firstCard,
   gift,
@@ -365,7 +370,6 @@ enum _Stage {
   /// reader can be lost before they have seen a single card.
   String get screen => switch (this) {
     _Stage.intro => 'intro',
-    _Stage.subjects => 'onboarding subjects',
     _Stage.loves => 'onboarding loves',
     _Stage.firstCard => 'onboarding first card',
     _Stage.gift => 'onboarding gift',
@@ -1361,6 +1365,24 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (mounted) _go(_Stage.shell);
   }
 
+  /// The welcome left for the first run's question — by Start reading, or
+  /// by a sign-in — or, with `firstRun.loves` off, for the first day.
+  Future<void> _afterIntro() async {
+    await _app.passedIntro();
+    if (!mounted) return;
+    if (_app.lovesAsked) {
+      _go(_Stage.loves);
+    } else {
+      await _endOnboardingAsked();
+    }
+  }
+
+  /// The three loved answered, picked or skipped, and the first run on.
+  Future<void> _lovesAnswered(List<String> loved, {required String by}) async {
+    await _app.setLoved(loved, by: by);
+    if (mounted) await _endOnboardingAsked();
+  }
+
   /// The onboarding's questions are over, answered or passed over. As
   /// built, the day's five come at once. With the server's switch
   /// `trial.firstRun` on, and the offer due (trialOfferDue: Astute+ not
@@ -1467,9 +1489,12 @@ class _AstutoRootState extends State<AstutoRoot> {
 
   Widget _stageScreen() {
     switch (_stage) {
+      // The welcome, in the look the server gives this reader or the
+      // developer tools picked, read once as it opens.
       case _Stage.intro:
         return IntroScreen(
-          onContinue: () => _go(_Stage.subjects),
+          look: _app.introLook,
+          onContinue: _afterIntro,
           onSignIn: (context) => showSignInSheet(
             context,
             account: _account,
@@ -1478,35 +1503,20 @@ class _AstutoRootState extends State<AstutoRoot> {
           ),
         );
 
-      // How much of each subject: everything in, a tap takes one out, a
-      // slide sets how much.
-      case _Stage.subjects:
-        return MixScreen(
-          onDone: (weights) async {
-            await _app.setTopicMix(weights);
-            if (!mounted) return;
-            if (_app.lovesAsked) {
-              _go(_Stage.loves);
-            } else {
-              await _endOnboardingAsked();
-            }
-          },
-        );
-
-      // The one question asked in the positive, and the last step of the
+      // The one question, asked in the positive, and the last step of the
       // first run: up to three subjects loved, none an answer too, and the
-      // first day's cards after it. There used to be an offer of Astute+
-      // here, the paywall with "continue free" under it — one more screen,
-      // and one more tap, between a new reader and the first card, for a
-      // plan they had not yet seen anything of; and then Which parts, two
-      // hundred genres before a single card.
+      // first day's cards after it. Every subject is offered: there is no
+      // mix before it any more. A reader whose account came back with a
+      // sign-in finds the three it had, picked. There used to be an offer
+      // of Astute+ here, the paywall with "continue free" under it — one
+      // more screen, and one more tap, between a new reader and the first
+      // card, for a plan they had not yet seen anything of; and then Which
+      // parts, two hundred genres before a single card.
       case _Stage.loves:
         return LovesScreen(
-          mix: _app.topicWeights,
-          onDone: (loved) async {
-            await _app.setLoved(loved);
-            if (mounted) await _endOnboardingAsked();
-          },
+          initial: _app.lovedTopics,
+          onDone: (loved) => _lovesAnswered(loved, by: 'start reading'),
+          onSkip: () => _lovesAnswered(const [], by: 'skip'),
         );
 
       // Behind `trial.firstRun`: one real card, the opening's best for this

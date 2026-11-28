@@ -270,10 +270,14 @@ repaints at once, and the status bar follows it.
 
 ## Screens
 
-**Free** — first run (the five-scene intro, whose first page is a real
-card's question and the promise in plain words, then Your mix, and up to
-three subjects the reader loves, which is where the onboarding ends; one
-way on from each, no Skip), Today with
+**Free** — first run (the welcome, three scenes that say what Astute is —
+five real cards a day from twenty subjects, how sure against how often
+right, the source every card names — in one of three looks the developer
+tools try, the deck of five real cards as it ships, with Start reading the
+one way on; then the one question, up to three subjects the reader loves,
+which can be skipped and is changed later in Profile, under Your topics;
+Your mix is no longer asked there, and waits in Profile's fine-tuning),
+Today with
 the card stack and, once the five are done, the shelf, Explore (shelves of
 cards nobody dealt you, with a search over the whole pool), Saved with its
 empty state, Profile (the Astute score with the way into the journey under
@@ -281,6 +285,29 @@ it, the week that goes back to Today's five, appearance, topics, where you
 want to see more clearly, how well you know yourself, daily nudge), the
 come-back screen after a lapsed streak, and the disclosure page on how pills
 are written.
+
+**The welcome** (`lib/screens/intro_screen.dart`, its pictures in
+`intro_scenes.dart`) is three scenes, each one thing Astute is, over the
+subjects' colours drifting on black: five cards a day from twenty subjects,
+every card a question and many drawn; say how sure you are, and see how
+often you are right when you are that sure (a card asks, ninety is chosen,
+ten answered at ninety turn over and seven were right); and every card
+names its source, with the honest line that the cards are written with AI
+and checked and How we write the cards a tap away. Only the first scene's
+picture differs between the three looks the developer tools try, by the
+letter the owner knows them by: A, the name over the mark in two orbits,
+the outer the twenty subjects as a ring of their colours, five small cards
+on the inner; B, the name over five real cards from the bank, fanned, dealt
+out from the opener of a first day; C, the twenty fanned from the mark like
+a book of colour swatches, five standing out, another five every few
+seconds. B ships: it is the product itself, drawn cards and their
+questions, where A and C are signs of it. The five cards are the bank's
+photographs of their fronts, made small by `tool/intro_cards.py` and
+shipped in `assets/welcome/`, so the welcome needs no network. Its titles
+are set in Fraunces now, as the name over it is. The server can give a
+reader another look (`intro.look`), and the server counts the welcome left
+(`intro_done`) beside the first open and the first run done. Still for a
+phone that asks for less motion: every scene drawn as it rests.
 
 **Where you want to see more clearly.** Under the subjects on the profile,
 for every reader, the question B first asked at the end of the first run
@@ -2073,9 +2100,9 @@ starts it.
 
 **The first steps, counted without knowing who.** Whether the start of the
 app works is counted on our own server, as Today's five counts its crowd:
-four steps of a phone new to the app — the first open, the first run's
-questions answered, a first day read, and a return the day after the first
-open — each sent once as a plain request with the step and the date and
+five steps of a phone new to the app — the first open, the welcome left for
+the first run's question, the first run's questions answered, a first day
+read, and a return the day after the first open — each sent once as a plain request with the step and the date and
 nothing else, no account and no id of the phone, and added to that day's
 total in `steps/{day}` (`lib/measure/first_steps.dart`,
 `functions/src/steps.ts`). Only from an install the App Store or Google

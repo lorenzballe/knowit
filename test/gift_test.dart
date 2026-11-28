@@ -175,8 +175,8 @@ Future<void> _settle(WidgetTester tester, [int frames = 10]) async {
   }
 }
 
-/// A fresh install, through the intro, the mix and the three loved, each
-/// left as it starts: the onboarding's end.
+/// A fresh install, through the welcome and the three loved, each left as
+/// it starts: the onboarding's end.
 Future<AppState> _throughTheOnboarding(
   WidgetTester tester, {
   Map<String, Object> prefs = const {},
@@ -185,8 +185,6 @@ Future<AppState> _throughTheOnboarding(
   await tester.pumpWidget(const AstutoApp());
   await _settle(tester);
   await tester.tap(find.text('Start reading'));
-  await _settle(tester);
-  await tester.tap(find.text('Next'));
   await _settle(tester);
   expect(find.text('Pick the three you love'), findsOneWidget);
   await tester.tap(find.byKey(const ValueKey('loves-done')));

@@ -13,7 +13,7 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/archive_screen.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/intro_screen.dart';
-import 'package:astuto/screens/mix_screen.dart';
+import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/saved_screen.dart';
@@ -763,7 +763,8 @@ void main() {
       expect(continued, 1);
     });
 
-    testWidgets('in the app it lands on the subjects', (tester) async {
+    testWidgets('in the app it lands on the three loved, every subject '
+        'offered and none picked', (tester) async {
       SharedPreferences.setMockInitialValues({});
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
@@ -771,8 +772,9 @@ void main() {
       await tester.tap(find.text('Start reading'));
       await _settle(tester);
       expect(find.byType(IntroScreen), findsNothing);
-      expect(find.byType(MixScreen), findsOneWidget);
-      expect(find.text('20 of 20 subjects in the mix'), findsOneWidget);
+      expect(find.byType(LovesScreen), findsOneWidget);
+      expect(find.text('Pick the three you love'), findsOneWidget);
+      expect(find.text('Tap up to three'), findsOneWidget);
       expect(find.byType(SnackBar), findsNothing);
     });
 
