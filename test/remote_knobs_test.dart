@@ -64,6 +64,7 @@ final List<Object> _declared = [
   AppState.kFirstWeekDrawnFlag,
   AppState.kDayLineFlag,
   AppState.kStreakToldFlag,
+  AppState.kPointsMomentFlag,
   AppState.kJourneyPreviewFlag,
   AppState.kSundayWeekFlag,
   AppState.kEarlyReadingFlag,
@@ -621,6 +622,34 @@ void main() {
       });
       expect(app.firstWeekOfferOn, isFalse, reason: 'written wrong: as built');
       expect(app.firstMonthOfferOn, isTrue);
+    });
+
+    test('the day\'s points told on the shelf: on as built, held back '
+        'where the server says', () async {
+      final Map<String, Object> back = {
+        'knowit.lastCompletionDate': _day(0),
+        'knowit.completedDates': [_day(-1), _day(0)],
+      };
+      expect((await _app(back)).pointsMomentOn, isTrue);
+      _take({
+        'flags': {'points.moment': false},
+      });
+      expect((await _app(back)).pointsMomentOn, isFalse);
+      _take({
+        'flags': {
+          'points.moment': {
+            'on': false,
+            'audience': {
+              'platforms': ['ios'],
+            },
+          },
+        },
+      });
+      expect(
+        (await _app(back)).pointsMomentOn,
+        isTrue,
+        reason: 'held back on iPhone only, and this is Android',
+      );
     });
 
     test('the account\'s offer, held back', () async {

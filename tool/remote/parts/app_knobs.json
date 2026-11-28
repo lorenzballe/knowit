@@ -17,6 +17,7 @@
   "firstWeek.drawn": {"default": true},
   "opening.dayLine": {"default": true},
   "streak.told": {"default": true},
+  "points.moment": {"default": true},
   "journey.preview": {"default": false},
   "week.sunday": {"default": false},
   "calibration.early": {"default": true},

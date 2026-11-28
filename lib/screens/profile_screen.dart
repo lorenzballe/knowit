@@ -34,6 +34,7 @@ import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/day_moment.dart' show DayMoment, DayMomentMemory;
 import '../widgets/first_day.dart' show FirstDayNumbers, FirstDayScreen;
+import '../widgets/points_moment.dart' show PointsMoment;
 import '../widgets/place_ask.dart';
 import '../widgets/profile_menu.dart';
 import '../widgets/profile_top.dart';
@@ -1841,11 +1842,14 @@ class _DebugLooksPanel extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   'Celebration: after a reader\'s first five, a screen of its '
-                  'own first — the streak, the points, how sure against how '
-                  'right — with Remind me tomorrow and Today\'s challenge; '
-                  'the card that offers Astute+ after it. As before: that '
-                  'card at once. Celebration ships. Wipe to see it again, '
-                  'or show it now with sample numbers.',
+                  'own first — the ring of the five with the points, '
+                  'confetti as it closes, how sure against how right, the '
+                  'streak and tomorrow\'s first subject — with Remind me '
+                  'tomorrow and Today\'s challenge; the card that offers '
+                  'Astute+ after it. As before: that card at once. '
+                  'Celebration ships. Wipe to see it again, or show it now '
+                  'with sample numbers. The days after the first tell their '
+                  'points small over the shelf as it lands (points.moment).',
                   style: AppText.body(
                     size: 12,
                     height: 1.35,
@@ -1866,8 +1870,8 @@ class _DebugLooksPanel extends StatelessWidget {
                   child: GestureDetector(
                     key: const ValueKey('debug-first-day'),
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => Navigator.of(context, rootNavigator: true)
-                        .push(
+                    onTap: () =>
+                        Navigator.of(context, rootNavigator: true).push(
                           FirstDayScreen.route(
                             app,
                             numbers: FirstDayNumbers.sample,
@@ -1878,6 +1882,28 @@ class _DebugLooksPanel extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Text(
                         'Show it now  →',
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w600,
+                          color: p.link,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                // The points moment of the days after the first, with a
+                // fourth day's numbers, over this page
+                // (lib/widgets/points_moment.dart).
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: GestureDetector(
+                    key: const ValueKey('debug-points-moment'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => PointsMoment.preview(context),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        'Show the points moment  →',
                         style: AppText.body(
                           size: 13,
                           weight: FontWeight.w600,

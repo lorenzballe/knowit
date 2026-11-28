@@ -3189,6 +3189,20 @@ class AppState extends ChangeNotifier {
   /// Whether the streak and its freezes are told.
   bool get streakToldOn => kStreakToldFlag.on(_here);
 
+  /// The day's points told as its shelf lands (`points.moment`), on every
+  /// day after the first, which has its celebration: a small capsule over
+  /// the shelf with the streak and the points, and confetti in the colours
+  /// of the day's five, gone in about two seconds; never a screen of its
+  /// own, and never over another moment (lib/widgets/points_moment.dart).
+  /// On as built.
+  static const RemoteFlag kPointsMomentFlag = RemoteFlag(
+    'points.moment',
+    fallback: true,
+  );
+
+  /// Whether the days after the first are told their points on the shelf.
+  bool get pointsMomentOn => kPointsMomentFlag.on(_here);
+
   /// The day the offer was last put, as a date key; null when never. Kept
   /// for the phone rather than the reader, like the experiments' draws: a
   /// sign-out and a first run again the same day is not a second chance to
