@@ -1270,7 +1270,8 @@ void main() {
         );
       }
       // Never over the words: whatever of it is drawn, at any moment of its
-      // flight, is above the date, where they begin.
+      // flight, is above the date, where they begin; and once it has left
+      // the ring, never back on it, nor on the points written in it.
       expect(thrown.floor, isNotNull);
       final Offset origin = tester.getTopLeft(
         find.byKey(const ValueKey('first-day-confetti')),
@@ -1278,8 +1279,9 @@ void main() {
       final double words = tester
           .getTopLeft(find.byKey(const ValueKey('first-day-date')))
           .dy;
+      final Set<ConfettiPiece> left = {};
       int seen = 0;
-      for (double at = 0; at <= 3; at += 0.04) {
+      for (double at = 0; at <= 3; at += 0.02) {
         final ConfettiPainter then = ConfettiPainter(
           pieces: thrown.pieces,
           t: at,
@@ -1290,9 +1292,15 @@ void main() {
           if (shown.opacity <= 0) continue;
           seen++;
           expect(shown.at.dy + origin.dy, lessThan(words), reason: 'at $at');
+          if ((shown.at + origin - ring.center).distance >= ring.width / 2) {
+            left.add(q);
+          } else {
+            expect(left, isNot(contains(q)), reason: 'back on it at $at');
+          }
         }
       }
-      expect(seen, greaterThan(1000), reason: 'seen, and plenty of it');
+      expect(seen, greaterThan(2000), reason: 'seen, and plenty of it');
+      expect(left, hasLength(thrown.pieces.length), reason: 'all thrown out');
       // Seen while it flies; every piece gone by the end of the take, and
       // the same pieces all the while: thrown once.
       expect(thrown.pieces.any((q) => q.opacityAt(thrown.t + 0.3) > 0), isTrue);

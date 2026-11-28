@@ -14,7 +14,9 @@
 /// The words are kept clear of it: it is drawn behind them, and where words
 /// lie under where it falls it is given a floor ([ConfettiPainter.floor]),
 /// over which each piece melts away as it comes down, so none ever crosses
-/// a word.
+/// a word. What it is thrown from can be kept clear too: the first day's
+/// ring, with the points written in it, is never fallen back on
+/// ([ConfettiPiece.keptOff]).
 ///
 /// For a reader who asked for less motion nothing is thrown: the pieces lie
 /// still round what is celebrated, clear of the words, a colourful finish
@@ -159,6 +161,41 @@ class ConfettiPiece {
     final double s = math.max(0, t - delay);
     return 0.55 + 0.45 * math.min(1, s / 0.14);
   }
+
+  /// This piece, kept off the disc of [radius] round [centre] once it has
+  /// left it: where its flight would bring it back onto the disc, its life
+  /// ends there, so it has faded away by the time it gets there (a piece
+  /// fades over the end of its life) and nothing thrown from the disc ever
+  /// falls back on it. Followed a sixtieth of a second at a time, once, as
+  /// the burst is thrown.
+  ConfettiPiece keptOff(Offset centre, double radius) {
+    bool left = false;
+    for (double s = 0; s < life; s += 1 / 60) {
+      if ((at(delay + s) - centre).distance >= radius) {
+        left = true;
+      } else if (left) {
+        return ConfettiPiece(
+          start: start,
+          velocity: velocity,
+          drag: drag,
+          colour: colour,
+          cut: cut,
+          size: size,
+          spin: spin,
+          turn: turn,
+          flip: flip,
+          flipPhase: flipPhase,
+          sway: sway,
+          swayRate: swayRate,
+          swayPhase: swayPhase,
+          life: s,
+          delay: delay,
+          gravity: gravity,
+        );
+      }
+    }
+    return this;
+  }
 }
 
 /// A burst of [ConfettiPiece]s, thrown once.
@@ -169,7 +206,10 @@ abstract final class ConfettiBurst {
   /// but the wedge [spare] wide under it, where the words begin, so they
   /// rise and spread over the ring rather than falling straight into
   /// them. [colours] are dealt in turn, so every colour of the day has its
-  /// share.
+  /// share. With [clear], the disc of that radius round [centre] (the ring
+  /// and what is written in it) is kept clear of what comes back down: a
+  /// piece that would fall back on it fades away above it
+  /// ([ConfettiPiece.keptOff]).
   static List<ConfettiPiece> fromRing({
     required Offset centre,
     required double radius,
@@ -178,6 +218,7 @@ abstract final class ConfettiBurst {
     int count = 96,
     double spare = 0,
     double lift = 120,
+    double? clear,
   }) {
     final math.Random r = math.Random(seed);
     // Round from one side of the spared wedge, over the top, to the other.
@@ -193,7 +234,7 @@ abstract final class ConfettiBurst {
               from + sweep * (i + 0.5) / count + (r.nextDouble() - 0.5) * 0.3;
           final double v = 190 + 560 * math.pow(r.nextDouble(), 0.8).toDouble();
           final Offset out = Offset(math.cos(around), math.sin(around));
-          return _piece(
+          final ConfettiPiece piece = _piece(
             r,
             i,
             start: centre + out * radius,
@@ -202,6 +243,7 @@ abstract final class ConfettiBurst {
             life: 1.7 + r.nextDouble() * 0.7,
             delay: r.nextDouble() * 0.06,
           );
+          return clear == null ? piece : piece.keptOff(centre, clear);
         }(),
     ];
   }
@@ -227,7 +269,16 @@ abstract final class ConfettiBurst {
           final bool left = i.isEven;
           final double around =
               (left ? math.pi : 0) + (r.nextDouble() - 0.5) * 1.5;
-          final double v = 90 + 250 * r.nextDouble();
+          // As hard as the end has room for: where the words leave little
+          // of it (a small phone, a long language) the throw is softer, so
+          // the burst still opens inside it rather than out past it. Thrown
+          // at v points a second, a piece goes about v / 3.8 before the air
+          // has stopped it.
+          final double room = math.max(
+            0.0,
+            left ? clear.left - box.left : box.right - clear.right,
+          );
+          final double v = 3.8 * room * (0.3 + 0.95 * r.nextDouble());
           return _piece(
             r,
             i,

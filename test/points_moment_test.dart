@@ -565,7 +565,7 @@ void main() {
     });
 
     testWidgets('whole on the 320 × 568 phone, in every language, at 1.6 × '
-        'text in German', (tester) async {
+        'text in German, and its confetti opening inside it', (tester) async {
       tester.view.physicalSize = const Size(320, 568) * 3;
       tester.view.devicePixelRatio = 3;
       const PointsTold told = PointsTold(
@@ -600,6 +600,32 @@ void main() {
         final Rect capsule = tester.getRect(_capsule);
         expect(capsule.left, greaterThanOrEqualTo(0));
         expect(capsule.right, lessThanOrEqualTo(320));
+        // However little room the words leave at its ends (on this phone,
+        // in German, Spanish or Portuguese, hardly any), the confetti opens
+        // there, inside it, rather than flying out past it: thrown as hard
+        // as at a wide end, a tenth of what is drawn of it would be in the
+        // capsule; thrown for the room there, about half or more is.
+        final ConfettiPainter thrown = _confetti(tester);
+        final Offset origin = tester.getTopLeft(
+          find.byKey(const ValueKey('points-moment-confetti')),
+        );
+        int drawn = 0, inside = 0;
+        for (double at = 0; at <= 2; at += 0.04) {
+          final ConfettiPainter then = ConfettiPainter(
+            pieces: thrown.pieces,
+            t: at,
+          );
+          for (final ConfettiPiece q in thrown.pieces) {
+            final shown = then.shown(q);
+            if (shown.opacity <= 0) continue;
+            drawn++;
+            if (capsule.deflate(4).contains(shown.at + origin)) inside++;
+          }
+        }
+        expect(drawn, greaterThan(1000), reason: language);
+        if (text == 1) {
+          expect(inside, greaterThan(drawn * 0.45), reason: language);
+        }
         await tester.pump(const Duration(seconds: 2));
         await tester.pumpWidget(const SizedBox());
       }

@@ -515,9 +515,12 @@ class _FirstDayScreenState extends State<FirstDayScreen>
               colours: colours,
               seed: seed,
               // Up and out from all of the ring but its foot, over the
-              // ring and beside it, rather than down into the words.
+              // ring and beside it, rather than down into the words; and
+              // what comes down over the ring fades away above it, clear
+              // of the points written in it.
               spare: math.pi * 0.8,
               lift: 170,
+              clear: radius + 8,
             );
     });
   }

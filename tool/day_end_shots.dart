@@ -274,7 +274,8 @@ void main() {
   final Finder moment = find.byKey(const ValueKey('points-moment'));
 
   // The first day's celebration, frame by frame: the ring going round, the
-  // throw, the confetti at its widest, the finish.
+  // throw, the confetti at its widest, coming down round the ring and the
+  // words, the finish.
   for (final String lang in {phone.languageCode, 'en'}) {
     for (final String theme in ['dark', 'light']) {
       testWidgets('first-$lang-$theme', (tester) async {
@@ -288,6 +289,8 @@ void main() {
         await shoot('first-$lang-$theme-2');
         at = await to(tester, at, 1900);
         await shoot('first-$lang-$theme-3');
+        at = await to(tester, at, 2700);
+        await shoot('first-$lang-$theme-fall');
         at = await to(tester, at, 4400);
         await shoot('first-$lang-$theme-4');
         await leave(tester);
