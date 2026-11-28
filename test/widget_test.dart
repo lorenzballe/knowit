@@ -4683,6 +4683,7 @@ void main() {
       List<Pill> deck,
       Map<String, Answer> given, {
       Set<String> reviews = const {},
+      double height = 640,
     }) {
       return MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -4692,7 +4693,7 @@ void main() {
         home: Scaffold(
           backgroundColor: Palette.dark.surface,
           body: SizedBox(
-            height: 640,
+            height: height,
             child: PillCardStack(
               isSaved: (_) => false,
               onSave: (_) {},
@@ -4823,7 +4824,13 @@ void main() {
     testWidgets('a number problem takes a typed answer', (tester) async {
       final given = <String, Answer>{};
       final challenge = number.challenge as TypeNumber;
-      await tester.pumpWidget(host([number], given));
+      // A card 20 points taller than the others here. In the test's square
+      // type this card's source takes three lines beside the save and share,
+      // so its back sets it across the card with their row under it, as a
+      // source never takes more than two there (reveal_body.dart,
+      // _Foot.acrossOf): a row the back did not spend when the source could
+      // run to three. At 660 the back is about as full as 640 left it then.
+      await tester.pumpWidget(host([number], given, height: 660));
       await tester.pumpAndSettle();
 
       // An empty box must not commit.
