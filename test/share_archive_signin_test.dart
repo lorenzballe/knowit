@@ -313,6 +313,10 @@ void main() {
     testWidgets('a free reader finds it at the end of the shelf\'s heading', (
       tester,
     ) async {
+      // The row over the shelf, as the camera can still draw it: the
+      // app ships without it, and this test is about the row itself.
+      TodayDoneView.headForShots = DoneHead.title;
+      addTearDown(() => TodayDoneView.headForShots = null);
       final said = _listen();
       final copied = _clipboard(tester);
       SharedPreferences.setMockInitialValues(_free());
@@ -430,6 +434,10 @@ void main() {
     testWidgets('beside it, See again: the five again at full size, as they '
         'came, always from the first card, wherever the reader was; and the '
         'same from Explore', (tester) async {
+      // The row over the shelf, as the camera can still draw it: the
+      // app ships without it, and this test is about the row itself.
+      TodayDoneView.headForShots = DoneHead.title;
+      addTearDown(() => TodayDoneView.headForShots = null);
       final said = _listen();
       // Explore as the document lays it: the reader's own five near its
       // top.

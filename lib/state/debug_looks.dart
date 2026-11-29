@@ -280,7 +280,7 @@ abstract final class DebugLooks {
       ValueNotifier<CardFootPick?>(null);
 
   /// The picture the day is sent as that ships.
-  static const SharePictureLook sharePictureShips = SharePictureLook.b;
+  static const SharePictureLook sharePictureShips = SharePictureLook.c;
 
   /// The picture the day is sent as, as kept.
   static final ValueNotifier<SharePictureLook> sharePicture =
@@ -319,7 +319,7 @@ abstract final class DebugLooks {
 
   /// Where the day is sent from that ships: a screen of its own after the
   /// five (C), chosen on 29 November 2026.
-  static const ShareDayPick shareDayShips = ShareDayPick.c;
+  static const ShareDayPick shareDayShips = ShareDayPick.a;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
@@ -353,10 +353,36 @@ abstract final class DebugLooks {
   /// Reads what this phone keeps. Nothing kept is the app as it ships.
   static void load(SharedPreferences prefs) {
     // The looks are chosen (29 November 2026) and no longer picked on the
-    // phone: what an older build kept is not read, so every phone shows
-    // them as they ship. Tests still set them directly.
-    reset();
-
+    // phone: what an older build kept is not read by a real build, so every
+    // phone shows them as they ship. Tests still read them.
+    if (kReleaseMode) {
+      reset();
+      return;
+    }
+    intro.value = IntroLook.values.asNameMap()[prefs.getString(_kIntro)];
+    noTopRow.value = prefs.getBool(_kNoTopRow) ?? true;
+    profileTop.value =
+        ProfileTopPick.values.asNameMap()[prefs.getString(_kProfileTop)] ??
+        ProfileTopPick.auto;
+    shareDay.value =
+        ShareDayPick.values.asNameMap()[prefs.getString(_kShareDay)] ??
+        shareDayShips;
+    paywall.value =
+        PaywallLook.values.asNameMap()[prefs.getString(_kPaywall)] ??
+        paywallShips;
+    learn.value =
+        LearnLook.values.asNameMap()[prefs.getString(_kLearn)] ?? learnShips;
+    cardFoot.value = CardFootPick.values
+        .asNameMap()[prefs.getString(_kCardFoot)];
+    sharePicture.value =
+        SharePictureLook.values.asNameMap()[prefs.getString(_kSharePicture)] ??
+        sharePictureShips;
+    hardCards.value =
+        HardCardLook.values.asNameMap()[prefs.getString(_kHardCards)] ??
+        hardCardsShips;
+    firstDayEnd.value =
+        FirstDayEndLook.values.asNameMap()[prefs.getString(_kFirstDayEnd)] ??
+        firstDayEndShips;
   }
 
   /// Picks how the first finished day ends, and keeps it so.
