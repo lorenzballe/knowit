@@ -228,7 +228,7 @@ abstract final class DebugLooks {
 
   /// The welcome as picked for this run: none, unless the tools are on and
   /// one was picked.
-  static IntroLook? get introPicked => debugToolsOn ? intro.value : null;
+  static IntroLook? get introPicked => null;
 
   /// Picks the welcome, and keeps it so.
   static Future<void> setIntro(IntroLook look) async {
@@ -280,7 +280,7 @@ abstract final class DebugLooks {
       ValueNotifier<CardFootPick?>(null);
 
   /// The picture the day is sent as that ships.
-  static const SharePictureLook sharePictureShips = SharePictureLook.c;
+  static const SharePictureLook sharePictureShips = SharePictureLook.b;
 
   /// The picture the day is sent as, as kept.
   static final ValueNotifier<SharePictureLook> sharePicture =
@@ -313,8 +313,7 @@ abstract final class DebugLooks {
 
   /// Where the day is sent from in this run: as it ships, unless the tools
   /// are on and another way was picked.
-  static ShareDayPick get shareDayPicked =>
-      debugToolsOn ? shareDay.value : ShareDayPick.a;
+  static ShareDayPick get shareDayPicked => ShareDayPick.c;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
@@ -322,7 +321,7 @@ abstract final class DebugLooks {
 
   /// What to learn's look for this run: as it ships, unless the tools are
   /// on and another was picked.
-  static LearnLook get learnPicked => debugToolsOn ? learn.value : learnShips;
+  static LearnLook get learnPicked => learnShips;
 
   /// The card's foot as picked for this run: none, so the build's own,
   /// unless the tools are on and one was picked.
@@ -330,8 +329,7 @@ abstract final class DebugLooks {
 
   /// The picture the day is sent as in this run: the one that ships, unless
   /// the tools are on and another was picked.
-  static SharePictureLook get sharePicturePicked =>
-      debugToolsOn ? sharePicture.value : sharePictureShips;
+  static SharePictureLook get sharePicturePicked => sharePictureShips;
 
   /// How a hard card looks in this run: ringed, as it ships, unless the
   /// tools are on and as today was picked.
