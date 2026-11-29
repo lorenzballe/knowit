@@ -2296,6 +2296,10 @@ void main() {
   testWidgets('once the day is done the shelf slides like everything else', (
     tester,
   ) async {
+    // The row over the shelf, as the camera can still draw it: the
+    // app ships without it, and this test is about the row itself.
+    TodayDoneView.headForShots = DoneHead.title;
+    addTearDown(() => TodayDoneView.headForShots = null);
     SharedPreferences.setMockInitialValues(_installed());
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
@@ -2624,7 +2628,7 @@ void main() {
     // set — the shelf, straight away.
     expect(find.byKey(const ValueKey('magic-card')), findsNothing);
     expect(find.byType(PillCardStack), findsNothing);
-    expect(find.text('Day 1'), findsOneWidget);
+    expect(find.byType(TodayDoneView), findsOneWidget);
   });
 
   testWidgets('the free day marks the cards that are the reader\'s own', (
@@ -2680,6 +2684,10 @@ void main() {
   );
 
   testWidgets('finishing the day turns the tab into the shelf', (tester) async {
+    // The row over the shelf, as the camera can still draw it: the
+    // app ships without it, and this test is about the row itself.
+    TodayDoneView.headForShots = DoneHead.title;
+    addTearDown(() => TodayDoneView.headForShots = null);
     SharedPreferences.setMockInitialValues(_installed());
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
@@ -2859,7 +2867,7 @@ void main() {
         await _swipeCardAway(tester);
         await _settle(tester);
         expect(find.byType(PillCardStack), findsNothing);
-        expect(find.text('Day 1'), findsOneWidget);
+        expect(find.byType(TodayDoneView), findsOneWidget);
       },
     );
 
@@ -2880,7 +2888,7 @@ void main() {
         expect(find.byKey(const ValueKey('magic-card')), findsOneWidget);
         await _swipeCardAway(tester);
         await _settle(tester);
-        expect(find.text('Day 1'), findsOneWidget);
+        expect(find.byType(TodayDoneView), findsOneWidget);
       },
     );
 
@@ -2904,7 +2912,7 @@ void main() {
       await _settle(tester);
       await _closeFirstDay(tester);
       expect(find.byType(PillCardStack), findsNothing);
-      expect(find.text('Day 1'), findsOneWidget);
+      expect(find.byType(TodayDoneView), findsOneWidget);
     });
 
     testWidgets(
@@ -2919,7 +2927,7 @@ void main() {
         await tester.pumpWidget(const AstutoApp());
         await _settle(tester);
         expect(find.byKey(const ValueKey('magic-card')), findsNothing);
-        expect(find.text('Day 1'), findsOneWidget);
+        expect(find.byType(TodayDoneView), findsOneWidget);
       },
     );
   });
@@ -3341,7 +3349,7 @@ void main() {
       expect(find.text('Five for five.'), findsNothing);
       expect(find.byKey(const ValueKey('training-score')), findsNothing);
       // The day's own close stays: which day it was heads the shelf.
-      expect(find.text('Day 1'), findsOneWidget);
+      expect(find.byType(TodayDoneView), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -3634,7 +3642,7 @@ void main() {
       // the word Today and the streak beside it.
       expect(find.text('5 days'), findsOneWidget);
       await finish(tester);
-      expect(find.text('Day 6'), findsOneWidget);
+      expect(find.byType(TodayDoneView), findsOneWidget);
     });
   });
 
@@ -6162,7 +6170,7 @@ void main() {
 
       // The shelf opens on the first card, with the day's name over it and
       // nothing about the week in the way.
-      expect(find.text('Day 7'), findsOneWidget);
+      expect(find.byType(TodayDoneView), findsOneWidget);
       expect(find.byKey(const ValueKey('week-reward')), findsNothing);
 
       // The last card on the shelf is the offer, and it says it there.

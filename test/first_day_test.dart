@@ -1371,60 +1371,6 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('the developer tools\' section: As before picked and kept, '
-        'Celebration back, and the celebration shown from there', (
-      tester,
-    ) async {
-      final bool tools = debugToolsOn;
-      addTearDown(() => debugToolsOn = tools);
-      debugToolsOn = true;
-      _noWidgets(tester);
-      SharedPreferences.setMockInitialValues({
-        ..._installed(),
-        ..._readYesterday(),
-        'knowit.pushAsked': true,
-      });
-      await tester.pumpWidget(const AstutoApp());
-      await _settle(tester);
-      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
-      await _settle(tester);
-      final Finder list = find
-          .descendant(
-            of: find.byType(ProfileScreen),
-            matching: find.byType(Scrollable),
-          )
-          .first;
-      final Finder before = find.byKey(
-        const ValueKey('debug-first-day-end-asBefore'),
-      );
-      await tester.scrollUntilVisible(before, 400, scrollable: list);
-      await _settle(tester);
-      await tester.tap(before);
-      await _settle(tester);
-      expect(DebugLooks.firstDayEnd.value, FirstDayEndLook.asBefore);
-      expect(
-        (await SharedPreferences.getInstance()).getString(
-          'knowit.debug.firstDayEnd',
-        ),
-        'asBefore',
-      );
-      await tester.tap(
-        find.byKey(const ValueKey('debug-first-day-end-celebration')),
-      );
-      await _settle(tester);
-      expect(DebugLooks.firstDayEnd.value, FirstDayEndLook.celebration);
-
-      await tester.tap(find.byKey(const ValueKey('debug-first-day')));
-      await _settle(tester, 12);
-      expect(_celebration, findsOneWidget);
-      expect(find.text(_en.firstDayTitle), findsOneWidget);
-      await tester.tap(_close);
-      await _settle(tester);
-      expect(_celebration, findsNothing);
-      expect(said.events.where((e) => e.$1.startsWith('first day')), isEmpty);
-      await tester.pumpWidget(const SizedBox());
-    });
-
     testWidgets('a preview, from the developer tools: counts nothing, keeps '
         'nothing', (tester) async {
       final AppState app = await readyApp({});

@@ -15,6 +15,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/screens/today_done_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/analytics.dart';
@@ -227,6 +228,9 @@ void main() {
     testWidgets('as the shelf lands on a day after the first: the streak and '
         'the points over the shelf, in the way of nothing, and gone in '
         'about two seconds', (tester) async {
+      // About the row over the shelf, which the camera still draws.
+      TodayDoneView.headForShots = DoneHead.title;
+      addTearDown(() => TodayDoneView.headForShots = null);
       _noWidgets(tester);
       SharedPreferences.setMockInitialValues(_back());
       await tester.pumpWidget(const AstutoApp());
@@ -502,43 +506,6 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1600));
       await tester.pump();
       expect(_moment, findsNothing);
-      await tester.pumpWidget(const SizedBox());
-    });
-
-    testWidgets('shown from the developer tools with a sample day, over the '
-        'profile, and gone on its own', (tester) async {
-      final bool tools = debugToolsOn;
-      addTearDown(() => debugToolsOn = tools);
-      debugToolsOn = true;
-      _noWidgets(tester);
-      SharedPreferences.setMockInitialValues(_back());
-      await tester.pumpWidget(const AstutoApp());
-      await _settle(tester);
-      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
-      await _settle(tester);
-      final Finder list = find
-          .descendant(
-            of: find.byType(ProfileScreen),
-            matching: find.byType(Scrollable),
-          )
-          .first;
-      final Finder show = find.byKey(const ValueKey('debug-points-moment'));
-      await tester.scrollUntilVisible(show, 400, scrollable: list);
-      await _settle(tester);
-      await tester.tap(show);
-      // The frame it is put on, then the time it takes to count.
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 1100));
-      expect(
-        find.byKey(const ValueKey('points-moment-preview')),
-        findsOneWidget,
-      );
-      expect(_figure(tester), '+23');
-      await _settle(tester, 20);
-      expect(find.byKey(const ValueKey('points-moment-preview')), findsNothing);
-      expect(find.byType(ProfileScreen), findsOneWidget);
-      // A preview is only looked at: today's points are still to be told.
-      expect(pointsMomentDue(_appOf(tester)), isTrue);
       await tester.pumpWidget(const SizedBox());
     });
 

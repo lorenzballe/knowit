@@ -269,64 +269,6 @@ void main() {
     },
   );
 
-  testWidgets('picked in the debug section, the shelf changes at once: A See '
-      'again and the mark, B and C the mark alone, D nothing over the shelf '
-      'and the day\'s own card after the five', (tester) async {
-    SharedPreferences.setMockInitialValues(_reader(ShareDayPick.a));
-    await tester.pumpWidget(const AstutoApp());
-    await _settle(tester);
-    expect(find.byType(TodayDoneView), findsOneWidget);
-    expect(_again, findsOneWidget);
-    expect(_mark, findsOneWidget);
-
-    for (final ShareDayPick pick in [ShareDayPick.b, ShareDayPick.c]) {
-      await _pick(tester, pick);
-      expect(DebugLooks.shareDay.value, pick);
-      expect(
-        (await SharedPreferences.getInstance()).getString(
-          'knowit.debug.shareDay',
-        ),
-        pick.name,
-      );
-      expect(_again, findsNothing, reason: pick.name);
-      expect(_mark, findsOneWidget, reason: pick.name);
-      // Still at the end of the day's row, over the card.
-      expect(
-        tester.getRect(_mark).left,
-        greaterThan(tester.getRect(find.text('Day 3')).right),
-      );
-    }
-
-    await _pick(tester, ShareDayPick.d);
-    expect(_again, findsNothing);
-    expect(_mark, findsNothing);
-    expect(find.text('Day 3'), findsOneWidget);
-    // One dot more, the day's, between the fifth and the offer's.
-    final Finder dot = find.bySemanticsLabel('Your day');
-    expect(dot, findsOneWidget);
-    await tester.tap(dot);
-    await _settle(tester);
-    expect(_dayCard, findsOneWidget);
-    expect(find.text('YOUR DAY'), findsOneWidget);
-    expect(find.byType(DayPicture), findsOneWidget);
-    expect(find.byKey(const ValueKey('shelf-day-send')), findsOneWidget);
-    // At the front, in the middle of the screen.
-    expect(
-      tester.getCenter(_dayCard).dx,
-      closeTo(tester.view.physicalSize.width / 2, 2),
-    );
-    // And the offer still after it, on the free plan.
-    await tester.drag(find.byType(TodayDoneView), const Offset(-200, 0));
-    await _settle(tester);
-    expect(find.byKey(const ValueKey('shelf-magic')), findsOneWidget);
-
-    // Back as it ships, from the same place.
-    await _pick(tester, ShareDayPick.a);
-    expect(_again, findsOneWidget);
-    expect(_mark, findsOneWidget);
-    expect(find.bySemanticsLabel('Your day'), findsNothing);
-  });
-
   testWidgets('D: the evening the day is finished, the shelf lands on the '
       'day\'s card, after the offer is thrown; opened again, it starts from '
       'the first card', (tester) async {
@@ -726,6 +668,9 @@ void main() {
 
       testWidgets('B and C: the mark alone at the end of the day\'s row, the '
           'day\'s name on its line', (tester) async {
+        // About the row over the shelf, which the camera still draws.
+        TodayDoneView.headForShots = DoneHead.title;
+        addTearDown(() => TodayDoneView.headForShots = null);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         final AppState app = await finished(tester, ShareDayPick.b);

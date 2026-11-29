@@ -2320,7 +2320,8 @@ In every look but Now an answer moves the Astute score alone. The camera is
 and *Card foot*, A line, B two lines, C buttons or D links
 (`lib/widgets/source_foot.dart`), on cards in words and on drawn ones,
 whose page is told it as `foot` as it was told the build's `SOURCE_FOOT`,
-which still sets the way when none is picked; A is the default; *Share
+which still sets the way when none is picked; D ships, since the owner chose
+it on 29 November 2026; *Share
 picture*, the picture the day is sent as, A as it was, B the cards, C light,
 which ships (Share my day, above); and *Hard cards*, ringed, which ships
 since the owner chose it on 28 November 2026, or as today

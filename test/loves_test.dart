@@ -337,42 +337,6 @@ void main() {
       expect(app.introLook, DebugLooks.introShips);
     });
 
-    testWidgets('each letter lit and kept, and shown at once over the '
-        'profile, Start reading closing it', (tester) async {
-      debugToolsOn = true;
-      SharedPreferences.setMockInitialValues(_finished());
-      await tester.pumpWidget(const AstutoApp());
-      await _settle(tester);
-      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
-      await _settle(tester);
-
-      for (final (String look, Type scene) in const [
-        ('orbits', IntroOrbits),
-        ('twenty', IntroTwenty),
-        ('deck', IntroDeck),
-      ]) {
-        final Finder choice = find.byKey(ValueKey('debug-intro-$look'));
-        await _scrollTo(tester, choice);
-        await tester.tap(choice);
-        await _settle(tester);
-        expect(DebugLooks.intro.value?.name, look);
-        expect(
-          (await SharedPreferences.getInstance()).getString(
-            'knowit.debug.intro',
-          ),
-          look,
-        );
-        final Finder show = find.byKey(const ValueKey('debug-intro-show'));
-        await _scrollTo(tester, show);
-        await tester.tap(show);
-        await _settle(tester);
-        expect(find.byType(IntroScreen), findsOneWidget, reason: look);
-        expect(find.byType(scene), findsOneWidget, reason: look);
-        await tester.tap(find.byKey(const ValueKey('intro-start')));
-        await _settle(tester);
-        expect(find.byType(IntroScreen), findsNothing, reason: look);
-      }
-    });
   });
 
   group('a reader who never touched the mix', () {

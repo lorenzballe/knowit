@@ -196,7 +196,8 @@ enum CardFootPick {
   /// C. Go deeper and Why this card as two small buttons.
   c,
 
-  /// D. Go deeper and Why this card as two links on one line.
+  /// D. Go deeper and Why this card as two links on one line: the one
+  /// that ships, the owner's choice (29 November 2026).
   d,
 }
 
@@ -247,7 +248,7 @@ abstract final class DebugLooks {
   static const String _kFirstDayEnd = 'knowit.debug.firstDayEnd';
 
   /// The finished day with no row over its shelf, as kept.
-  static final ValueNotifier<bool> noTopRow = ValueNotifier<bool>(false);
+  static final ValueNotifier<bool> noTopRow = ValueNotifier<bool>(true);
 
   /// The profile's top, as kept.
   static final ValueNotifier<ProfileTopPick> profileTop =
@@ -255,7 +256,7 @@ abstract final class DebugLooks {
 
   /// Where the finished day is sent from, as kept.
   static final ValueNotifier<ShareDayPick> shareDay =
-      ValueNotifier<ShareDayPick>(ShareDayPick.a);
+      ValueNotifier<ShareDayPick>(shareDayShips);
 
   /// The paywall that ships: the owner's choice.
   static const PaywallLook paywallShips = PaywallLook.c;
@@ -299,8 +300,12 @@ abstract final class DebugLooks {
   static final ValueNotifier<FirstDayEndLook> firstDayEnd =
       ValueNotifier<FirstDayEndLook>(firstDayEndShips);
 
-  /// Whether the finished day goes without its top row in this run.
-  static bool get todayWithoutTopRow => debugToolsOn && noTopRow.value;
+  /// Whether the finished day goes without its top row: always, since the
+  /// owner chose it (29 November 2026). The looks below that the owner
+  /// chose on 29 November 2026 (profile top, paywall, card foot, hard cards,
+  /// the first day's end) are no longer picked in the tools: each is read as
+  /// it ships.
+  static bool get todayWithoutTopRow => !debugToolsOn || noTopRow.value;
 
   /// The profile's top as picked for this run: the plan's own, unless the
   /// tools are on and another was picked.
@@ -310,7 +315,11 @@ abstract final class DebugLooks {
   /// Where the day is sent from in this run: as it ships, unless the tools
   /// are on and another way was picked.
   static ShareDayPick get shareDayPicked =>
-      debugToolsOn ? shareDay.value : ShareDayPick.a;
+      debugToolsOn ? shareDay.value : shareDayShips;
+
+  /// Where the day is sent from that ships: a screen of its own after the
+  /// five (C), chosen on 29 November 2026.
+  static const ShareDayPick shareDayShips = ShareDayPick.a;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
@@ -343,14 +352,21 @@ abstract final class DebugLooks {
 
   /// Reads what this phone keeps. Nothing kept is the app as it ships.
   static void load(SharedPreferences prefs) {
+    // The looks are chosen (29 November 2026) and no longer picked on the
+    // phone: what an older build kept is not read by a real build, so every
+    // phone shows them as they ship. Tests still read them.
+    if (kReleaseMode) {
+      reset();
+      return;
+    }
     intro.value = IntroLook.values.asNameMap()[prefs.getString(_kIntro)];
-    noTopRow.value = prefs.getBool(_kNoTopRow) ?? false;
+    noTopRow.value = prefs.getBool(_kNoTopRow) ?? true;
     profileTop.value =
         ProfileTopPick.values.asNameMap()[prefs.getString(_kProfileTop)] ??
         ProfileTopPick.auto;
     shareDay.value =
         ShareDayPick.values.asNameMap()[prefs.getString(_kShareDay)] ??
-        ShareDayPick.a;
+        shareDayShips;
     paywall.value =
         PaywallLook.values.asNameMap()[prefs.getString(_kPaywall)] ??
         paywallShips;
@@ -443,7 +459,7 @@ abstract final class DebugLooks {
     if (profileTop.value != ProfileTopPick.auto) {
       await prefs.setString(_kProfileTop, profileTop.value.name);
     }
-    if (shareDay.value != ShareDayPick.a) {
+    if (shareDay.value != shareDayShips) {
       await prefs.setString(_kShareDay, shareDay.value.name);
     }
     if (paywall.value != paywallShips) {
@@ -470,9 +486,9 @@ abstract final class DebugLooks {
   @visibleForTesting
   static void reset() {
     intro.value = null;
-    noTopRow.value = false;
+    noTopRow.value = true;
     profileTop.value = ProfileTopPick.auto;
-    shareDay.value = ShareDayPick.a;
+    shareDay.value = shareDayShips;
     paywall.value = paywallShips;
     learn.value = learnShips;
     cardFoot.value = null;

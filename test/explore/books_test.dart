@@ -247,6 +247,33 @@ void main() {
     for (final CardBook b in books) {
       expect(find.byKey(ValueKey('book-${b.id}')), findsOneWidget);
     }
+    // In the first row the week's book says so under its dashes, and the
+    // others keep that line's room, so the titles start on one line.
+    expect(find.byKey(const ValueKey('book-weekly')), findsOneWidget);
+    final List<double> dashes = [], titles = [];
+    for (final CardBook b in books.take(3)) {
+      final Finder tile = find.byKey(ValueKey('book-${b.id}'));
+      dashes.add(
+        tester
+            .getRect(
+              find.descendant(of: tile, matching: find.byType(BookProgress)),
+            )
+            .top,
+      );
+      titles.add(
+        tester
+            .getRect(
+              find.descendant(of: tile, matching: find.text(b.book.title)).last,
+            )
+            .top,
+      );
+    }
+    expect(dashes.toSet(), hasLength(1), reason: '$dashes');
+    expect(titles.toSet(), hasLength(1), reason: '$titles');
+    expect(
+      tester.getRect(find.byKey(const ValueKey('book-weekly'))).top,
+      greaterThan(dashes.first),
+    );
   });
 
   test('a book is read from the card file', () {
@@ -313,21 +340,48 @@ void main() {
     expect(find.byKey(const ValueKey('books-see-all')), findsOneWidget);
     expect(tester.takeException(), isNull);
     // Under the covers the row lines up, whether a title takes one line or
-    // two: every author starts, and every row of dashes sits, at one height.
-    final List<double> dashes = [
-      for (final b in books.skip(1))
-        for (final Element e
-            in find
-                .descendant(
-                  of: find.byKey(ValueKey('book-${b.id}')),
-                  matching: find.byType(BookProgress),
-                )
-                .evaluate())
-          if (e.renderObject case final RenderBox box when box.hasSize)
-            box.localToGlobal(Offset.zero).dy,
-    ];
+    // two: each book's dashes right under its cover, on one line across the
+    // row; then the titles, starting on one line; and each author right
+    // under its own title, with no room kept for a longer one's.
+    final List<double> dashes = [], titles = [];
+    bool twoLines = false, oneLine = false;
+    for (final b in books.skip(1)) {
+      final Finder tile = find.byKey(ValueKey('book-${b.id}'));
+      final Finder progress = find.descendant(
+        of: tile,
+        matching: find.byType(BookProgress),
+      );
+      if (progress.evaluate().isEmpty) continue;
+      if (!tester.getRect(tile).overlaps(Offset.zero & const Size(390, 844))) {
+        continue;
+      }
+      final Rect cover = tester.getRect(
+        find.descendant(of: tile, matching: find.byType(BookCover)),
+      );
+      final Rect line = tester.getRect(progress);
+      expect(line.top - cover.bottom, 8, reason: b.id);
+      expect(line.width, closeTo(cover.width, 0.01), reason: b.id);
+      final Rect title = tester.getRect(
+        find.descendant(of: tile, matching: find.text(b.book.title)).last,
+      );
+      final Rect author = tester.getRect(
+        find.descendant(of: tile, matching: find.text(b.book.author)).last,
+      );
+      expect(title.top - line.bottom, 10, reason: b.id);
+      expect(author.top, title.bottom, reason: b.id);
+      if (title.height > 20) {
+        twoLines = true;
+      } else {
+        oneLine = true;
+      }
+      dashes.add(line.top);
+      titles.add(title.top);
+    }
     expect(dashes.length, greaterThan(1));
     expect(dashes.toSet(), hasLength(1), reason: '$dashes');
+    expect(titles.toSet(), hasLength(1), reason: '$titles');
+    // The row seen mixes a title on one line with one on two.
+    expect(oneLine && twoLines, isTrue);
 
     await tester.tap(week);
     for (var i = 0; i < 8; i++) {

@@ -1018,7 +1018,12 @@ String? _shelfAside(BuildContext context, AppState app) {
       ? context.l10n.freezeCoversLine(app.freezes)
       : null;
   if (covered != null && app.completedDates.length <= 7) return covered;
-  if (app.likedIds.isEmpty) return context.l10n.holdACardYouLike;
+  // Said only while the reader is learning the app, the first three
+  // finished days: after them the line gives its room back to the card,
+  // as the owner asked (29 November 2026).
+  if (app.likedIds.isEmpty && app.completedDates.length <= 3) {
+    return context.l10n.holdACardYouLike;
+  }
   return covered;
 }
 
