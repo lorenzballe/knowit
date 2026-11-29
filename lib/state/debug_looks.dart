@@ -228,7 +228,7 @@ abstract final class DebugLooks {
 
   /// The welcome as picked for this run: none, unless the tools are on and
   /// one was picked.
-  static IntroLook? get introPicked => null;
+  static IntroLook? get introPicked => debugToolsOn ? intro.value : null;
 
   /// Picks the welcome, and keeps it so.
   static Future<void> setIntro(IntroLook look) async {
@@ -248,7 +248,7 @@ abstract final class DebugLooks {
   static const String _kFirstDayEnd = 'knowit.debug.firstDayEnd';
 
   /// The finished day with no row over its shelf, as kept.
-  static final ValueNotifier<bool> noTopRow = ValueNotifier<bool>(false);
+  static final ValueNotifier<bool> noTopRow = ValueNotifier<bool>(true);
 
   /// The profile's top, as kept.
   static final ValueNotifier<ProfileTopPick> profileTop =
@@ -256,7 +256,7 @@ abstract final class DebugLooks {
 
   /// Where the finished day is sent from, as kept.
   static final ValueNotifier<ShareDayPick> shareDay =
-      ValueNotifier<ShareDayPick>(ShareDayPick.a);
+      ValueNotifier<ShareDayPick>(shareDayShips);
 
   /// The paywall that ships: the owner's choice.
   static const PaywallLook paywallShips = PaywallLook.c;
@@ -305,66 +305,58 @@ abstract final class DebugLooks {
   /// chose on 29 November 2026 (profile top, paywall, card foot, hard cards,
   /// the first day's end) are no longer picked in the tools: each is read as
   /// it ships.
-  static bool get todayWithoutTopRow => true;
+  static bool get todayWithoutTopRow => !debugToolsOn || noTopRow.value;
 
   /// The profile's top as picked for this run: the plan's own, unless the
   /// tools are on and another was picked.
-  static ProfileTopPick get profileTopPicked => ProfileTopPick.auto;
+  static ProfileTopPick get profileTopPicked =>
+      debugToolsOn ? profileTop.value : ProfileTopPick.auto;
 
   /// Where the day is sent from in this run: as it ships, unless the tools
   /// are on and another way was picked.
-  static ShareDayPick get shareDayPicked => ShareDayPick.c;
+  static ShareDayPick get shareDayPicked =>
+      debugToolsOn ? shareDay.value : shareDayShips;
+
+  /// Where the day is sent from that ships: a screen of its own after the
+  /// five (C), chosen on 29 November 2026.
+  static const ShareDayPick shareDayShips = ShareDayPick.c;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
-  static PaywallLook get paywallPicked => paywallShips;
+  static PaywallLook get paywallPicked =>
+      debugToolsOn ? paywall.value : paywallShips;
 
   /// What to learn's look for this run: as it ships, unless the tools are
   /// on and another was picked.
-  static LearnLook get learnPicked => learnShips;
+  static LearnLook get learnPicked => debugToolsOn ? learn.value : learnShips;
 
   /// The card's foot as picked for this run: none, so the build's own,
   /// unless the tools are on and one was picked.
-  static CardFootPick? get cardFootPicked => null;
+  static CardFootPick? get cardFootPicked =>
+      debugToolsOn ? cardFoot.value : null;
 
   /// The picture the day is sent as in this run: the one that ships, unless
   /// the tools are on and another was picked.
-  static SharePictureLook get sharePicturePicked => sharePictureShips;
+  static SharePictureLook get sharePicturePicked =>
+      debugToolsOn ? sharePicture.value : sharePictureShips;
 
   /// How a hard card looks in this run: ringed, as it ships, unless the
   /// tools are on and as today was picked.
-  static HardCardLook get hardCardsPicked => hardCardsShips;
+  static HardCardLook get hardCardsPicked =>
+      debugToolsOn ? hardCards.value : hardCardsShips;
 
   /// How the first finished day ends in this run: celebrated, as it ships,
   /// unless the tools are on and as before was picked.
-  static FirstDayEndLook get firstDayEndPicked => firstDayEndShips;
+  static FirstDayEndLook get firstDayEndPicked =>
+      debugToolsOn ? firstDayEnd.value : firstDayEndShips;
 
   /// Reads what this phone keeps. Nothing kept is the app as it ships.
   static void load(SharedPreferences prefs) {
-    intro.value = IntroLook.values.asNameMap()[prefs.getString(_kIntro)];
-    noTopRow.value = prefs.getBool(_kNoTopRow) ?? false;
-    profileTop.value =
-        ProfileTopPick.values.asNameMap()[prefs.getString(_kProfileTop)] ??
-        ProfileTopPick.auto;
-    shareDay.value =
-        ShareDayPick.values.asNameMap()[prefs.getString(_kShareDay)] ??
-        ShareDayPick.a;
-    paywall.value =
-        PaywallLook.values.asNameMap()[prefs.getString(_kPaywall)] ??
-        paywallShips;
-    learn.value =
-        LearnLook.values.asNameMap()[prefs.getString(_kLearn)] ?? learnShips;
-    cardFoot.value = CardFootPick.values
-        .asNameMap()[prefs.getString(_kCardFoot)];
-    sharePicture.value =
-        SharePictureLook.values.asNameMap()[prefs.getString(_kSharePicture)] ??
-        sharePictureShips;
-    hardCards.value =
-        HardCardLook.values.asNameMap()[prefs.getString(_kHardCards)] ??
-        hardCardsShips;
-    firstDayEnd.value =
-        FirstDayEndLook.values.asNameMap()[prefs.getString(_kFirstDayEnd)] ??
-        firstDayEndShips;
+    // The looks are chosen (29 November 2026) and no longer picked on the
+    // phone: what an older build kept is not read, so every phone shows
+    // them as they ship. Tests still set them directly.
+    reset();
+
   }
 
   /// Picks how the first finished day ends, and keeps it so.
@@ -441,7 +433,7 @@ abstract final class DebugLooks {
     if (profileTop.value != ProfileTopPick.auto) {
       await prefs.setString(_kProfileTop, profileTop.value.name);
     }
-    if (shareDay.value != ShareDayPick.a) {
+    if (shareDay.value != shareDayShips) {
       await prefs.setString(_kShareDay, shareDay.value.name);
     }
     if (paywall.value != paywallShips) {
@@ -468,9 +460,9 @@ abstract final class DebugLooks {
   @visibleForTesting
   static void reset() {
     intro.value = null;
-    noTopRow.value = false;
+    noTopRow.value = true;
     profileTop.value = ProfileTopPick.auto;
-    shareDay.value = ShareDayPick.a;
+    shareDay.value = shareDayShips;
     paywall.value = paywallShips;
     learn.value = learnShips;
     cardFoot.value = null;
