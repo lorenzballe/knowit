@@ -528,7 +528,7 @@ void main() {
     }
   });
 
-  testWidgets('the card foot picked in the debug section: A as the app '
+  testWidgets('the card foot picked in the debug section: D as the app '
       'ships, the one picked lit and kept, and Today\'s cards drawn with it '
       'at once, B saying Why this card on every front', (tester) async {
     debugToolsOn = true;
@@ -568,16 +568,17 @@ void main() {
           : isNot(containsSemantics(isSelected: true)),
       reason: pick,
     );
-    // A as the app ships.
-    lit('a');
+    // D as the app ships, the owner's choice.
+    lit('d');
     expect(DebugLooks.cardFoot.value, isNull);
+    expect(sourceFoot, SourceFoot.links);
 
     await tester.tap(find.byKey(const ValueKey('debug-card-foot-b')));
     await _settle(tester);
     expect(DebugLooks.cardFoot.value, CardFootPick.b);
     expect(sourceFoot, SourceFoot.stack);
     lit('b');
-    lit('a', on: false);
+    lit('d', on: false);
     expect(
       (await SharedPreferences.getInstance()).getString(
         'knowit.debug.cardFoot',
@@ -600,13 +601,13 @@ void main() {
       ]),
     );
 
-    // And back to A from the same row: no front says it any more.
+    // And back to D from the same row: no front says it any more.
     await tester.tap(find.byKey(const ValueKey('tab-Profile')));
     await _settle(tester);
     await _scrollTo(tester, block);
-    await tester.tap(find.byKey(const ValueKey('debug-card-foot-a')));
+    await tester.tap(find.byKey(const ValueKey('debug-card-foot-d')));
     await _settle(tester);
-    expect(sourceFoot, SourceFoot.line);
+    expect(sourceFoot, SourceFoot.links);
     await tester.tap(find.byKey(const ValueKey('tab-Today')));
     await _settle(tester);
     expect(notes().values, isNot(contains(whyTitle)));

@@ -93,25 +93,26 @@ enum SourceFoot {
   /// Nothing on the card's front. On a card with no Why this card to open,
   /// [stack]'s two lines. On a back short of room it gives way to [line]'s
   /// own forms, with Why this card and without it. To report: the foot of
-  /// Go deeper, as with [line].
+  /// Go deeper, as with [line]. The way that ships, since the owner chose
+  /// it on 29 November 2026.
   links,
 }
 
-/// The way the build sets the foot. `line` unless the build names another
-/// (`--dart-define=SOURCE_FOOT=stack`, `pill` or `links`), which is how the
-/// camera, tool/source_shots.dart, photographs them all; changing the
-/// default here changes it for good.
+/// The way the build sets the foot. `links`, the owner's choice, unless the
+/// build names another (`--dart-define=SOURCE_FOOT=line`, `stack` or
+/// `pill`), which is how the camera, tool/source_shots.dart, photographs
+/// them all; changing the default here changes it for good.
 const String _sourceFootName = String.fromEnvironment(
   'SOURCE_FOOT',
-  defaultValue: 'line',
+  defaultValue: 'links',
 );
-const SourceFoot builtSourceFoot = _sourceFootName == 'stack'
+const SourceFoot builtSourceFoot = _sourceFootName == 'line'
+    ? SourceFoot.line
+    : _sourceFootName == 'stack'
     ? SourceFoot.stack
     : _sourceFootName == 'pill'
     ? SourceFoot.pill
-    : _sourceFootName == 'links'
-    ? SourceFoot.links
-    : SourceFoot.line;
+    : SourceFoot.links;
 
 /// The way being tried in this run: the one picked in the developer tools,
 /// so the owner can try the four on his own phone (Profile → Debug, "Card

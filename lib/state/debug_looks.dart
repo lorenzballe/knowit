@@ -196,7 +196,8 @@ enum CardFootPick {
   /// C. Go deeper and Why this card as two small buttons.
   c,
 
-  /// D. Go deeper and Why this card as two links on one line.
+  /// D. Go deeper and Why this card as two links on one line: the one
+  /// that ships, the owner's choice (29 November 2026).
   d,
 }
 
