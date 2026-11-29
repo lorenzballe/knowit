@@ -300,13 +300,16 @@ abstract final class DebugLooks {
   static final ValueNotifier<FirstDayEndLook> firstDayEnd =
       ValueNotifier<FirstDayEndLook>(firstDayEndShips);
 
-  /// Whether the finished day goes without its top row in this run.
-  static bool get todayWithoutTopRow => debugToolsOn && noTopRow.value;
+  /// Whether the finished day goes without its top row: always, since the
+  /// owner chose it (29 November 2026). The looks below that the owner
+  /// chose on 29 November 2026 (profile top, paywall, card foot, hard cards,
+  /// the first day's end) are no longer picked in the tools: each is read as
+  /// it ships.
+  static bool get todayWithoutTopRow => true;
 
   /// The profile's top as picked for this run: the plan's own, unless the
   /// tools are on and another was picked.
-  static ProfileTopPick get profileTopPicked =>
-      debugToolsOn ? profileTop.value : ProfileTopPick.auto;
+  static ProfileTopPick get profileTopPicked => ProfileTopPick.auto;
 
   /// Where the day is sent from in this run: as it ships, unless the tools
   /// are on and another way was picked.
@@ -315,8 +318,7 @@ abstract final class DebugLooks {
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
-  static PaywallLook get paywallPicked =>
-      debugToolsOn ? paywall.value : paywallShips;
+  static PaywallLook get paywallPicked => paywallShips;
 
   /// What to learn's look for this run: as it ships, unless the tools are
   /// on and another was picked.
@@ -324,8 +326,7 @@ abstract final class DebugLooks {
 
   /// The card's foot as picked for this run: none, so the build's own,
   /// unless the tools are on and one was picked.
-  static CardFootPick? get cardFootPicked =>
-      debugToolsOn ? cardFoot.value : null;
+  static CardFootPick? get cardFootPicked => null;
 
   /// The picture the day is sent as in this run: the one that ships, unless
   /// the tools are on and another was picked.
@@ -334,13 +335,11 @@ abstract final class DebugLooks {
 
   /// How a hard card looks in this run: ringed, as it ships, unless the
   /// tools are on and as today was picked.
-  static HardCardLook get hardCardsPicked =>
-      debugToolsOn ? hardCards.value : hardCardsShips;
+  static HardCardLook get hardCardsPicked => hardCardsShips;
 
   /// How the first finished day ends in this run: celebrated, as it ships,
   /// unless the tools are on and as before was picked.
-  static FirstDayEndLook get firstDayEndPicked =>
-      debugToolsOn ? firstDayEnd.value : firstDayEndShips;
+  static FirstDayEndLook get firstDayEndPicked => firstDayEndShips;
 
   /// Reads what this phone keeps. Nothing kept is the app as it ships.
   static void load(SharedPreferences prefs) {

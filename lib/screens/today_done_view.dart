@@ -112,8 +112,9 @@ enum DoneHead {
   masthead,
 }
 
-/// The head the app ships: [DoneHead.title].
-const DoneHead kDoneHead = DoneHead.title;
+/// The head the app ships: [DoneHead.none], no row over the shelf, so the
+/// card is bigger; the owner's choice on 29 November 2026.
+const DoneHead kDoneHead = DoneHead.none;
 
 class TodayDoneView extends StatefulWidget {
   final AppState app;
@@ -135,9 +136,7 @@ class TodayDoneView extends StatefulWidget {
   /// How the head is drawn: the camera's, when it asks for one; none while
   /// the developer tools ask for the day without its top row; else
   /// [kDoneHead].
-  static DoneHead get head =>
-      headForShots ??
-      (DebugLooks.todayWithoutTopRow ? DoneHead.none : kDoneHead);
+  static DoneHead get head => headForShots ?? kDoneHead;
 
   /// Where the finished day is sent from (DebugLooks.shareDay): as it
   /// ships, A, "See again" and the share's mark at the end of the row; B,

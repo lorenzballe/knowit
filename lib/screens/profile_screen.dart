@@ -36,15 +36,12 @@ import '../utils/reminders.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/day_moment.dart' show DayMoment, DayMomentMemory;
-import '../widgets/first_day.dart' show FirstDayNumbers, FirstDayScreen;
-import '../widgets/points_moment.dart' show PointsMoment;
 import '../widgets/place_ask.dart';
 import '../widgets/profile_loves.dart';
 import '../widgets/profile_menu.dart';
 import '../widgets/profile_top.dart';
 import '../widgets/record_share_sheet.dart';
 import '../widgets/sign_in_sheet.dart';
-import '../widgets/source_foot.dart' show builtSourceFoot, footPickOf;
 import '../widgets/subject_icon.dart';
 import '../widgets/top_edge.dart' show UnderStatusBar;
 import '../widgets/ui.dart';
@@ -1675,12 +1672,11 @@ class _PlusCard extends StatelessWidget {
   }
 }
 
-/// The looks the developer tools try on this phone ([DebugLooks]): the
-/// finished day without the row over its card, where the day is sent from
-/// and the picture it is sent as, which top the profile opens on, how a
-/// card's foot is set, how a hard card looks, how the first finished day
-/// ends, What to learn's look, and which paywall. English, as the rest of
-/// the section is.
+/// The looks the developer tools still try on this phone ([DebugLooks]):
+/// the welcome, where the day is sent from and the picture it is sent as,
+/// and What to learn's look. The ones the owner chose on 29 November 2026
+/// ship as chosen and are no longer here. English, as the rest of the
+/// section is.
 class _DebugLooksPanel extends StatelessWidget {
   const _DebugLooksPanel({required this.app});
 
@@ -1773,18 +1769,6 @@ class _DebugLooksPanel extends StatelessWidget {
               ],
             ),
           ),
-          ValueListenableBuilder<bool>(
-            valueListenable: DebugLooks.noTopRow,
-            builder: (context, on, _) => _DebugSwitchRow(
-              key: const ValueKey('debug-no-top-row'),
-              label: 'Today, day read: no top row',
-              note:
-                  'No "Day 4" row over the finished day, so the card is '
-                  'bigger. See again and Share go to the ends of the dots.',
-              value: on,
-              onChanged: DebugLooks.setNoTopRow,
-            ),
-          ),
           Container(
             padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
             decoration: BoxDecoration(
@@ -1835,210 +1819,6 @@ class _DebugLooksPanel extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: p.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Profile top',
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w500,
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  'Auto is the plan\'s own: A for free readers, C for '
-                  'Astute+.',
-                  style: AppText.body(
-                    size: 12,
-                    height: 1.35,
-                    color: p.inkFaint,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ValueListenableBuilder<ProfileTopPick>(
-                  valueListenable: DebugLooks.profileTop,
-                  builder: (context, pick, _) => _ProfileTopPicker(pick: pick),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            key: const ValueKey('debug-card-foot'),
-            padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: p.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Card foot',
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w500,
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  'How the back of a card ends: Go deeper and its source, '
-                  'and Why this card. On cards in words and drawn ones. '
-                  'A is how the app ships.',
-                  style: AppText.body(
-                    size: 12,
-                    height: 1.35,
-                    color: p.inkFaint,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ValueListenableBuilder<CardFootPick?>(
-                  valueListenable: DebugLooks.cardFoot,
-                  builder: (context, pick, _) => _CardFootPicker(
-                    pick: pick ?? footPickOf(builtSourceFoot),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            key: const ValueKey('debug-hard-cards'),
-            padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: p.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Hard cards',
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w500,
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  'Ringed is how the app ships: a hard card, wherever it is '
-                  'read, dark and ringed in its subject\'s colour with HARD '
-                  'on it, as Explore\'s shelf of the hardest draws it; front '
-                  'and back, in words and drawn, and in its pictures. As '
-                  'today: like any other card, as before.',
-                  style: AppText.body(
-                    size: 12,
-                    height: 1.35,
-                    color: p.inkFaint,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ValueListenableBuilder<HardCardLook>(
-                  valueListenable: DebugLooks.hardCards,
-                  builder: (context, look, _) => _HardCardsPicker(look: look),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            key: const ValueKey('debug-first-day-end'),
-            padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: p.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'First day\'s end',
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w500,
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  'Celebration: after a reader\'s first five, a screen of its '
-                  'own first — the ring of the five with the points, '
-                  'confetti as it closes, how sure against how right, the '
-                  'streak and tomorrow\'s first subject — with Remind me '
-                  'tomorrow and Today\'s challenge; the card that offers '
-                  'Astute+ after it. As before: that card at once. '
-                  'Celebration ships. Wipe to see it again, or show it now '
-                  'with sample numbers. The days after the first tell their '
-                  'points small over the shelf as it lands (points.moment).',
-                  style: AppText.body(
-                    size: 12,
-                    height: 1.35,
-                    color: p.inkFaint,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ValueListenableBuilder<FirstDayEndLook>(
-                  valueListenable: DebugLooks.firstDayEnd,
-                  builder: (context, look, _) => _FirstDayEndPicker(look: look),
-                ),
-                const SizedBox(height: 6),
-                // The celebration with sample numbers: only looked at; its
-                // reminder sheet keeps nothing and asks the phone nothing
-                // (lib/widgets/first_day.dart).
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: GestureDetector(
-                    key: const ValueKey('debug-first-day'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () =>
-                        Navigator.of(context, rootNavigator: true).push(
-                          FirstDayScreen.route(
-                            app,
-                            numbers: FirstDayNumbers.sample,
-                            preview: true,
-                          ),
-                        ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'Show it now  →',
-                        style: AppText.body(
-                          size: 13,
-                          weight: FontWeight.w600,
-                          color: p.link,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                // The points moment of the days after the first, with a
-                // fourth day's numbers, over this page
-                // (lib/widgets/points_moment.dart).
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: GestureDetector(
-                    key: const ValueKey('debug-points-moment'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => PointsMoment.preview(context),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'Show the points moment  →',
-                        style: AppText.body(
-                          size: 13,
-                          weight: FontWeight.w600,
-                          color: p.link,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
             key: const ValueKey('debug-learn'),
             padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
             decoration: BoxDecoration(
@@ -2079,41 +1859,6 @@ class _DebugLooksPanel extends StatelessWidget {
                 ValueListenableBuilder<LearnLook>(
                   valueListenable: DebugLooks.learn,
                   builder: (context, look, _) => _LearnPicker(look: look),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.fromLTRB(0, 14, 0, 16),
-            decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: p.line)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Paywall',
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w500,
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  'A is the paywall as it ships. B: real cards for the marks '
-                  'and the free days on a line. C: B opening on the reader\'s '
-                  'goal and subjects. D: B in two steps, the plans in a sheet.',
-                  style: AppText.body(
-                    size: 12,
-                    height: 1.35,
-                    color: p.inkFaint,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ValueListenableBuilder<PaywallLook>(
-                  valueListenable: DebugLooks.paywall,
-                  builder: (context, look, _) => _PaywallLookPicker(look: look),
                 ),
               ],
             ),
@@ -2241,158 +1986,6 @@ class _LearnPicker extends StatelessWidget {
   }
 }
 
-/// A, B, C or D, as the paywall: a segmented control like the profile
-/// top's, each choice with what it is under its letter.
-class _PaywallLookPicker extends StatelessWidget {
-  const _PaywallLookPicker({required this.look});
-
-  final PaywallLook look;
-
-  static const _options = [
-    (look: PaywallLook.a, name: 'A', note: 'the old one'),
-    (look: PaywallLook.b, name: 'B', note: 'cards, days'),
-    (look: PaywallLook.c, name: 'C', note: 'for you, ships'),
-    (look: PaywallLook.d, name: 'D', note: 'two steps'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return PaperCard(
-      padding: const EdgeInsets.all(5),
-      radius: 16,
-      child: Row(
-        children: [
-          for (final option in _options)
-            Expanded(
-              child: Builder(
-                builder: (context) {
-                  final bool selected = option.look == look;
-                  return Semantics(
-                    button: true,
-                    selected: selected,
-                    label: 'Paywall ${option.name}, ${option.note}',
-                    excludeSemantics: true,
-                    child: GestureDetector(
-                      key: ValueKey('debug-paywall-${option.look.name}'),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () {
-                        if (selected) return;
-                        HapticFeedback.selectionClick();
-                        DebugLooks.setPaywall(option.look);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        constraints: const BoxConstraints(minHeight: 48),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 7,
-                        ),
-                        decoration: BoxDecoration(
-                          color: selected ? p.inverse : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        alignment: Alignment.center,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              option.name,
-                              maxLines: 1,
-                              style: AppText.body(
-                                size: 13.5,
-                                weight: FontWeight.w700,
-                                color: selected ? p.onInverse : p.ink,
-                              ),
-                            ),
-                            const SizedBox(height: 1),
-                            Text(
-                              option.note,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.body(
-                                size: 10.5,
-                                weight: FontWeight.w500,
-                                color: (selected ? p.onInverse : p.inkMuted)
-                                    .withValues(alpha: 0.75),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A row of the debug section that is a switch, the whole row: its name,
-/// what it does under it, and the switch at its end.
-class _DebugSwitchRow extends StatelessWidget {
-  const _DebugSwitchRow({
-    super.key,
-    required this.label,
-    required this.note,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final String label;
-  final String note;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => onChanged(!value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: p.line)),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    label,
-                    style: AppText.body(
-                      size: 14,
-                      weight: FontWeight.w500,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    note,
-                    style: AppText.body(
-                      size: 12,
-                      height: 1.35,
-                      color: p.inkFaint,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 14),
-            NudgeSwitch(value: value, label: label, onChanged: onChanged),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// One choice of a debug picker: what it picks, its letter or name, what
 /// it is under it, how a screen reader says it, and how much of the row it
 /// takes.
@@ -2498,41 +2091,6 @@ class _DebugPicker<T> extends StatelessWidget {
   }
 }
 
-/// A, B, C or D, as the foot of a card's back (source_foot.dart): the one
-/// picked, or the build's own while none is.
-class _CardFootPicker extends StatelessWidget {
-  const _CardFootPicker({required this.pick});
-
-  final CardFootPick pick;
-
-  static const List<_DebugChoice<CardFootPick>> _choices = [
-    (pick: CardFootPick.a, name: 'A', note: 'line', said: 'A, line', flex: 1),
-    (
-      pick: CardFootPick.b,
-      name: 'B',
-      note: 'two lines',
-      said: 'B, two lines',
-      flex: 1,
-    ),
-    (
-      pick: CardFootPick.c,
-      name: 'C',
-      note: 'buttons',
-      said: 'C, buttons',
-      flex: 1,
-    ),
-    (pick: CardFootPick.d, name: 'D', note: 'links', said: 'D, links', flex: 1),
-  ];
-
-  @override
-  Widget build(BuildContext context) => _DebugPicker<CardFootPick>(
-    choices: _choices,
-    picked: pick,
-    keyOf: (pick) => 'debug-card-foot-${pick.name}',
-    onPick: DebugLooks.setCardFoot,
-  );
-}
-
 /// A, B or C, as the picture the day is sent as (share_looks.dart).
 class _SharePicturePicker extends StatelessWidget {
   const _SharePicturePicker({required this.look});
@@ -2569,39 +2127,6 @@ class _SharePicturePicker extends StatelessWidget {
     picked: look,
     keyOf: (pick) => 'debug-share-picture-${pick.name}',
     onPick: DebugLooks.setSharePicture,
-  );
-}
-
-/// As today or ringed, as a hard card wherever it is read (hard_ring.dart):
-/// ringed ships.
-class _HardCardsPicker extends StatelessWidget {
-  const _HardCardsPicker({required this.look});
-
-  final HardCardLook look;
-
-  static const List<_DebugChoice<HardCardLook>> _choices = [
-    (
-      pick: HardCardLook.today,
-      name: 'As today',
-      note: 'like any card',
-      said: 'Hard cards as today, like any card',
-      flex: 1,
-    ),
-    (
-      pick: HardCardLook.ringed,
-      name: 'Ringed',
-      note: 'dark, HARD, ships',
-      said: 'Hard cards ringed, dark, HARD, ships',
-      flex: 1,
-    ),
-  ];
-
-  @override
-  Widget build(BuildContext context) => _DebugPicker<HardCardLook>(
-    choices: _choices,
-    picked: look,
-    keyOf: (pick) => 'debug-hard-cards-${pick.name}',
-    onPick: DebugLooks.setHardCards,
   );
 }
 
@@ -2642,133 +2167,6 @@ class _IntroLookPicker extends StatelessWidget {
     keyOf: (pick) => 'debug-intro-${pick.name}',
     onPick: DebugLooks.setIntro,
   );
-}
-
-/// Celebration or as before, as the end of a reader's first finished day
-/// (first_day.dart).
-class _FirstDayEndPicker extends StatelessWidget {
-  const _FirstDayEndPicker({required this.look});
-
-  final FirstDayEndLook look;
-
-  static const List<_DebugChoice<FirstDayEndLook>> _choices = [
-    (
-      pick: FirstDayEndLook.celebration,
-      name: 'Celebration',
-      note: 'first, ships',
-      said: 'First day\'s end: celebration, ships',
-      flex: 1,
-    ),
-    (
-      pick: FirstDayEndLook.asBefore,
-      name: 'As before',
-      note: 'the offer at once',
-      said: 'First day\'s end as before',
-      flex: 1,
-    ),
-  ];
-
-  @override
-  Widget build(BuildContext context) => _DebugPicker<FirstDayEndLook>(
-    choices: _choices,
-    picked: look,
-    keyOf: (pick) => 'debug-first-day-end-${pick.name}',
-    onPick: DebugLooks.setFirstDayEnd,
-  );
-}
-
-/// Auto, A, B or C, as the profile's top: a segmented control like the
-/// appearance's, each choice with what it is under its letter.
-class _ProfileTopPicker extends StatelessWidget {
-  const _ProfileTopPicker({required this.pick});
-
-  final ProfileTopPick pick;
-
-  static const _options = [
-    (pick: ProfileTopPick.auto, name: 'Auto', note: 'A free · C Astute+'),
-    (pick: ProfileTopPick.a, name: 'A', note: 'score'),
-    (pick: ProfileTopPick.b, name: 'B', note: 'week'),
-    (pick: ProfileTopPick.c, name: 'C', note: 'board'),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return PaperCard(
-      padding: const EdgeInsets.all(5),
-      radius: 16,
-      child: Row(
-        children: [
-          for (final option in _options)
-            Expanded(
-              // Auto carries the most words.
-              flex: option.pick == ProfileTopPick.auto ? 2 : 1,
-              child: Builder(
-                builder: (context) {
-                  final bool selected = option.pick == pick;
-                  return Semantics(
-                    button: true,
-                    selected: selected,
-                    label: option.pick == ProfileTopPick.auto
-                        ? 'Auto (${option.note})'
-                        : '${option.name}, ${option.note}',
-                    excludeSemantics: true,
-                    child: GestureDetector(
-                      key: ValueKey('debug-profile-top-${option.pick.name}'),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () {
-                        if (selected) return;
-                        HapticFeedback.selectionClick();
-                        DebugLooks.setProfileTop(option.pick);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        constraints: const BoxConstraints(minHeight: 48),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 7,
-                        ),
-                        decoration: BoxDecoration(
-                          color: selected ? p.inverse : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        alignment: Alignment.center,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              option.name,
-                              maxLines: 1,
-                              style: AppText.body(
-                                size: 13.5,
-                                weight: FontWeight.w700,
-                                color: selected ? p.onInverse : p.ink,
-                              ),
-                            ),
-                            const SizedBox(height: 1),
-                            Text(
-                              option.note,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.body(
-                                size: 10.5,
-                                weight: FontWeight.w500,
-                                color: (selected ? p.onInverse : p.inkMuted)
-                                    .withValues(alpha: 0.75),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }
 
 /// Where the finished day is sent from, A to D, the four ways drawn for the
