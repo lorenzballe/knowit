@@ -546,9 +546,9 @@ class BookStateBadge extends StatelessWidget {
   );
 }
 
-/// A book in the row: its cover, its title and author under it, and how far
-/// the reader has read. In the library the week's book says so under its
-/// cover, never over the publisher's title.
+/// A book in the row: its cover, how far the reader has read right under
+/// it, then its title and its author. In the library the week's book says
+/// so under its dashes, never over the publisher's title.
 class _BookTile extends StatelessWidget {
   const _BookTile({
     required this.book,
@@ -564,22 +564,28 @@ class _BookTile extends StatelessWidget {
   /// The tile's width in the row.
   static const double rowWidth = 116;
 
-  /// The heights every tile of a row keeps for the week's line, the title
-  /// and the author, the tallest of the row's ([boxesOf]): so the authors
-  /// start on one line across the row and the dashes end on one, whether a
-  /// title takes one line or two.
-  final ({double line, double title, double author})? boxes;
+  /// The gap between the cover and its dashes.
+  static const double _underCover = 8;
+
+  /// The gap between the dashes and the words.
+  static const double _underDashes = 10;
+
+  /// What a row's tiles share ([boxesOf]): the height kept for the week's
+  /// line, so every title starts on one line across the row, and the
+  /// tallest title and author together, which sizes the row. The dashes
+  /// need nothing: every cover is as tall, so they sit on one line anyway.
+  final ({double line, double words})? boxes;
 
   /// The row's boxes for [books] as tiles [width] wide, at the reader's
   /// text size; the week's line counted where one of them is [marked].
-  static ({double line, double title, double author}) boxesOf(
+  static ({double line, double words}) boxesOf(
     BuildContext context,
     Iterable<CardBook> books,
     double width, {
     String? marked,
   }) {
     final Palette p = context.p;
-    double line = 0, title = 0, author = 0;
+    double line = 0, words = 0;
     for (final CardBook b in books) {
       if (b.id == marked) {
         line =
@@ -591,16 +597,13 @@ class _BookTile extends StatelessWidget {
             ) +
             2;
       }
-      title = math.max(
-        title,
-        wordsHeight(context, b.book.title, _titleStyle(p), width),
-      );
-      author = math.max(
-        author,
-        wordsHeight(context, b.book.author, _authorStyle(p), width),
+      words = math.max(
+        words,
+        wordsHeight(context, b.book.title, _titleStyle(p), width) +
+            wordsHeight(context, b.book.author, _authorStyle(p), width),
       );
     }
-    return (line: line, title: title, author: author);
+    return (line: line, words: words);
   }
 
   static TextStyle _lineStyle(Palette p) => AppText.body(
@@ -622,19 +625,18 @@ class _BookTile extends StatelessWidget {
       AppText.body(size: 12, height: 1.3, color: p.inkMuted);
 
   /// How tall a row of [books] stands as tiles [width] wide, at the
-  /// reader's text size: the cover, the row's boxes for the week's line,
-  /// the title and the author ([boxesOf]), and the dashes.
+  /// reader's text size: the cover, the dashes, the week's line and the
+  /// tallest title and author together ([boxesOf]). A shorter tile's room
+  /// left over falls at its foot, where it is not seen.
   static double heightOf(
     BuildContext context,
     Iterable<CardBook> books,
     double width, {
     String? marked,
   }) {
-    // Every tile keeps the row's boxes, so the row is as tall as its
-    // tallest title and its tallest author together, under the cover.
     final boxes = boxesOf(context, books, width, marked: marked);
     final double most =
-        width * 1.5 + 10 + boxes.line + boxes.title + boxes.author + 7 + 3;
+        width * 1.5 + _underCover + 3 + _underDashes + boxes.line + boxes.words;
     return (most + 2).ceilToDouble();
   }
 
@@ -693,7 +695,9 @@ class _BookTile extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: _underCover),
+              BookProgress(of: book.cards.length, read: read),
+              const SizedBox(height: _underDashes),
               if (marked)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 2),
@@ -705,16 +709,8 @@ class _BookTile extends StatelessWidget {
                 )
               else if ((boxes?.line ?? 0) > 0)
                 SizedBox(height: boxes!.line),
-              SizedBox(
-                height: boxes?.title,
-                child: Text(book.book.title, style: _titleStyle(p)),
-              ),
-              SizedBox(
-                height: boxes?.author,
-                child: Text(book.book.author, style: _authorStyle(p)),
-              ),
-              const SizedBox(height: 7),
-              BookProgress(of: book.cards.length, read: read),
+              Text(book.book.title, style: _titleStyle(p)),
+              Text(book.book.author, style: _authorStyle(p)),
             ],
           ),
         ),

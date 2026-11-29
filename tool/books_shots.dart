@@ -8,7 +8,8 @@
 //
 // A camera, not a check: it lives outside test/ so CI never runs it.
 // SHOTS (a folder) and LANG_SHOT (a language, Italian by default) move it,
-// and PAPER=1 takes the phone on paper rather than at night.
+// PAPER=1 takes the phone on paper rather than at night, and WIDTH=320 takes
+// it on the narrow phone.
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -219,8 +220,12 @@ void main() {
     Remote.fetch = (url) async => null;
     Remote.build = 99;
     CardThumb.image = _picture;
-    const Size phone = Size(390, 844);
+    final double wide =
+        double.tryParse(Platform.environment['WIDTH'] ?? '') ?? 390;
+    final Size phone = Size(wide, wide == 390 ? 844 : 568);
     const double ratio = 3;
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
     final view = tester.view;
     view.physicalSize = phone * ratio;
     view.devicePixelRatio = ratio;
@@ -248,7 +253,7 @@ void main() {
     await _settle(tester, 20);
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 20);
-    final String name = '390-$lang-${paper ? 'light' : 'dark'}';
+    final String name = '${wide.round()}-$lang-${paper ? 'light' : 'dark'}';
     Future<void> take(String shot) async {
       await _decodeShown(tester);
       await expectLater(
@@ -297,6 +302,33 @@ void main() {
 
     await reach('books');
     await take('books');
+    // Further down, the row whole above the tab bar, then slid along to the
+    // books further in.
+    final ScrollableState page = tester.state(down);
+    final double lower = wide == 390 ? 320 : 560;
+    page.position.jumpTo(page.position.pixels + lower);
+    await _settle(tester);
+    await take('books-row');
+    final ScrollableState row = tester.state(
+      find
+          .descendant(
+            of: find.byKey(const ValueKey('section-books')),
+            matching: find.byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+            ),
+          )
+          .first,
+    );
+    row.position.jumpTo(row.position.maxScrollExtent / 2);
+    await _settle(tester);
+    await take('books-along');
+    row.position.jumpTo(0);
+    page.position.jumpTo(page.position.pixels - lower);
+    await _settle(tester);
+    if (Platform.environment['BOOKS_ONLY'] == '1') {
+      debugDefaultTargetPlatformOverride = null;
+      return;
+    }
     await reach('founders', above: 140);
     await take('founders');
     // A founder's own page, out of the first tile, from the top and
