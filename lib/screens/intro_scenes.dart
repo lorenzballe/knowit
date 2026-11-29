@@ -88,6 +88,7 @@ Widget introScene(IntroLook look, int index) => switch (index) {
     IntroLook.orbits => const IntroOrbits(),
     IntroLook.deck => const IntroDeck(),
     IntroLook.twenty => const IntroTwenty(),
+    IntroLook.mix => const IntroMix(),
   },
   1 => const IntroSure(),
   _ => const IntroSource(),
@@ -613,6 +614,199 @@ class IntroTwenty extends StatelessWidget {
               size: 13,
               ink: ink.withValues(alpha: .9),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── A into B · the mix ─────────────────────────────────────────────────
+
+/// A and B in one: the mark in its orbits, the twenty subjects drawn round
+/// it and five small cards going round inside them; then the orbits slow
+/// to a stop, the wheel and the mark fade back, and the five rise and open
+/// into the five real cards, fanned as B has them. One slow movement: the
+/// day dealt out of the wheel it comes from. With the system asking for
+/// less motion, the fan as it rests.
+class IntroMix extends StatelessWidget {
+  const IntroMix({super.key});
+
+  /// The five small cards, by the card each becomes: the real cards'
+  /// subjects, left to right across the fan.
+  static const List<String> five = [
+    'psychology',
+    'space',
+    'nature',
+    'history',
+    'medicine',
+  ];
+
+  /// Where each of the five stands on the orbit once it has stopped, in
+  /// degrees round from the right: left to right on the orbit is left to
+  /// right in the fan, so no path crosses another, and the middle card
+  /// comes from the top.
+  static const List<double> _stops = [198, 126, -90, 54, -18];
+
+  /// The orbits' middle, in the drawing under the name, and the inner
+  /// orbit's radius.
+  static const Offset _middle = Offset(
+    kIntroBandWidth / 2,
+    (kIntroBandHeight - kIntroNameHeight) / 2,
+  );
+  static const double _radius = 74;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Color> twenty = [for (final s in kMixSubjects) s.color];
+    return _Cover(
+      child: _Once(
+        duration: const Duration(milliseconds: 3800),
+        builder: (context, t) => AmbientLoop(
+          period: const Duration(seconds: 9),
+          reverse: false,
+          builder: (context, s) {
+            // The orbits come in over the first part, then hold.
+            final double rings = Curves.easeOutCubic.transform(_part(t, 0, .3));
+            // They turn as they come in, slower and slower, and stop.
+            final double turn =
+                1 - Curves.easeOutCubic.transform(_part(t, 0, .5));
+            // Then the gathering: one long ease, in and out, while the
+            // wheel and the mark fade back.
+            final double g = Curves.easeInOutCubic.transform(_part(t, .44, 1));
+            final double away = Curves.easeInOut.transform(_part(t, .44, .8));
+            // Once gathered, the fan breathes as B's does.
+            final double breath = math.sin(s * 2 * math.pi) * g;
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                if (away < 1)
+                  Positioned.fill(
+                    child: Opacity(
+                      opacity: 1 - away,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        clipBehavior: Clip.none,
+                        children: [
+                          const _Breath(size: 168, color: Color(0x992B4BFF)),
+                          SizedBox.square(
+                            key: const ValueKey('intro-wheel'),
+                            dimension: 212,
+                            child: Opacity(
+                              opacity: rings,
+                              child: Transform.scale(
+                                scale: 1 + .08 * away,
+                                child: Transform.rotate(
+                                  angle: -.5 * turn,
+                                  child: CustomPaint(
+                                    size: const Size.square(212),
+                                    painter: _WheelPainter(
+                                      colors: twenty,
+                                      drawn: _part(t, .04, .3),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Opacity(
+                            opacity: rings,
+                            child: Container(
+                              width: 2 * _radius,
+                              height: 2 * _radius,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: .14),
+                                ),
+                              ),
+                            ),
+                          ),
+                          Transform.scale(
+                            scale: 1 - .2 * away,
+                            child: _Pop(
+                              t: _part(t, .02, .2),
+                              child: const _Mark(size: 82),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                for (final int i in IntroDeck._order)
+                  _card(i, t, s, turn, g, breath),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// The card [i]: a small card on the orbit, [turn] of the way still to
+  /// turn, [g] of the way gathered into its place in the fan.
+  Widget _card(
+    int i,
+    double t,
+    double s,
+    double turn,
+    double g,
+    double breath,
+  ) {
+    final double a = (_stops[i] - 40 * turn) * math.pi / 180;
+    final Offset onOrbit = _middle + Offset(math.cos(a), math.sin(a)) * _radius;
+    final double angle =
+        IntroDeck._angles[i] * (1 + .045 * breath) * math.pi / 180;
+    final double lift = 2.4 * math.sin((s * 2 + i / 5) * 2 * math.pi) * g;
+    final Offset inFan =
+        IntroDeck._pivot +
+        Offset(math.sin(angle), -math.cos(angle)) * IntroDeck._reach -
+        Offset(0, lift);
+    final Offset at = Offset.lerp(onOrbit, inFan, g)!;
+    final double width = 10 + (IntroDeck._width - 10) * g;
+    final double height = 14 + (IntroDeck._height - 14) * g;
+    final Color color = kTopics[five[i]]!.color;
+    // The picture comes up once the card is big enough to hold it.
+    final double shown = Curves.easeIn.transform(_part(g, .15, .75));
+    return Positioned(
+      left: at.dx - width / 2,
+      top: at.dy - height / 2,
+      child: Opacity(
+        opacity: _part(t, .08 + .03 * i, .26 + .03 * i),
+        child: Transform.rotate(
+          angle: angle * g,
+          child: Container(
+            key: ValueKey('intro-mix-${kIntroCards[i]}'),
+            width: width,
+            height: height,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(2.6 + (width * .1 - 2.6) * g),
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: .85 * (1 - g)),
+                  blurRadius: 16,
+                ),
+                BoxShadow(
+                  color: Color.fromRGBO(0, 0, 0, .6 * g),
+                  blurRadius: 26,
+                  offset: const Offset(0, 14),
+                ),
+              ],
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: shown <= 0
+                ? null
+                : Opacity(
+                    opacity: shown,
+                    child: Image.asset(
+                      introCardAsset(kIntroCards[i]),
+                      width: width,
+                      height: height,
+                      fit: BoxFit.cover,
+                      filterQuality: FilterQuality.medium,
+                    ),
+                  ),
           ),
         ),
       ),

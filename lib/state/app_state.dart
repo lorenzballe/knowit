@@ -3082,16 +3082,17 @@ class AppState extends ChangeNotifier {
   /// Whether the first run asks for the three the reader loves.
   bool get lovesAsked => kLovesFlag.on(_here);
 
-  /// The welcome's look (`intro.look`): which of its three ways a new
+  /// The welcome's look (`intro.look`): which of its four ways a new
   /// reader's first screen opens on (lib/screens/intro_screen.dart,
-  /// IntroLook) — the mark in its orbits, five real cards fanned, or the
-  /// twenty subjects fanned as swatches. The deck as built
+  /// IntroLook) — the mark in its orbits, five real cards fanned, the
+  /// twenty subjects fanned as swatches, or the orbits gathering into the
+  /// five cards. The last as built
   /// (DebugLooks.introShips); the server can give some readers another, or
   /// everybody.
   static const RemoteExperiment kIntroLookExperiment = RemoteExperiment(
     'intro.look',
-    variants: ['orbits', 'deck', 'twenty'],
-    fallback: 'deck',
+    variants: ['orbits', 'deck', 'twenty', 'mix'],
+    fallback: 'mix',
   );
 
   /// The welcome's look for this reader: the developer tools' pick, or the

@@ -1,5 +1,5 @@
 // Photographs the welcome (lib/screens/intro_screen.dart, its pictures in
-// lib/screens/intro_scenes.dart) in each of its three looks, on the real
+// lib/screens/intro_scenes.dart) in each of its four looks, on the real
 // app as a fresh install opens it: each scene as it rests, and a few frames
 // of each as it comes in (welcome-<lang>-<look>-<scene>-<ms>.png, the scene
 // at rest as -rest); each look's first scene as a phone asking for less
@@ -15,7 +15,7 @@
 // picked as the developer tools pick it, so the app is the app. SHOTS is
 // where the pictures go (tool/shots by default); LANG_SHOT is the phone's
 // language, English when not given; LOOKS, a comma-separated list, narrows
-// the looks taken (orbits, deck, twenty).
+// the looks taken (orbits, deck, twenty, mix).
 //
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
@@ -64,7 +64,9 @@ void main() {
   final String lang = locale.languageCode;
   final Set<IntroLook> looks = {
     for (final String name
-        in (Platform.environment['LOOKS'] ?? 'orbits,deck,twenty').split(','))
+        in (Platform.environment['LOOKS'] ?? 'orbits,deck,twenty,mix').split(
+          ',',
+        ))
       ?IntroLook.values.asNameMap()[name.trim()],
   };
 
@@ -159,6 +161,10 @@ void main() {
   };
   const int rest = 4200;
 
+  /// The mix's first scene, the orbits gathering into the fan, frame by
+  /// frame from start to end.
+  const List<int> mixFrames = [300, 900, 1600, 2000, 2400, 2800, 3200];
+
   for (final IntroLook look in IntroLook.values) {
     if (!looks.contains(look)) continue;
     testWidgets('the welcome, ${look.name}', (tester) async {
@@ -170,9 +176,14 @@ void main() {
           await decode(tester);
         }
         int at = 0;
-        for (final int ms in frames[scene]!) {
+        for (final int ms
+            in (scene == 0 && look == IntroLook.mix
+                ? mixFrames
+                : frames[scene]!)) {
           await run(tester, ms - at);
           at = ms;
+          // The mix's real cards come up as it gathers: decoded as they do.
+          if (look == IntroLook.mix && scene == 0) await decode(tester);
           await shoot('$lang-${look.name}-$scene-$ms');
         }
         await run(tester, rest - at);
@@ -187,6 +198,8 @@ void main() {
           const FakeAccessibilityFeatures(disableAnimations: true);
       await open(tester, look);
       await run(tester, 400);
+      await decode(tester);
+      await tester.pump();
       await shoot('$lang-${look.name}-0-still');
       await leave(tester);
     });
@@ -221,6 +234,8 @@ void main() {
           await decode(tester);
         }
         await run(tester, rest);
+        await decode(tester);
+        await tester.pump();
         await shoot('de-small-${look.name}-$scene');
       }
       if (look == DebugLooks.introShips) {

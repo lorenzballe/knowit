@@ -6023,6 +6023,9 @@ void main() {
                 for (final MixSubject s in kMixSubjects)
                   'intro-swatch-${s.key}',
               ],
+              IntroLook.mix => [
+                for (final String card in kIntroCards) 'intro-mix-$card',
+              ],
             },
           ],
           const ['intro-sure-card', 'intro-right-of-ten'],

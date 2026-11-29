@@ -157,6 +157,7 @@ void main() {
             IntroLook.orbits => IntroOrbits,
             IntroLook.deck => IntroDeck,
             IntroLook.twenty => IntroTwenty,
+            IntroLook.mix => IntroMix,
           }),
           findsOneWidget,
         );
@@ -217,7 +218,13 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        _host(IntroScreen(onContinue: () {}, onSignIn: (_) async => false)),
+        _host(
+          IntroScreen(
+            look: IntroLook.deck,
+            onContinue: () {},
+            onSignIn: (_) async => false,
+          ),
+        ),
       );
       await tester.pump(const Duration(milliseconds: 60));
       final Finder outside = find.byKey(
@@ -228,6 +235,90 @@ void main() {
       final Offset dealt = tester.getCenter(outside);
       // Out to the left of the fan, from the middle it was dealt from.
       expect(dealt.dx, lessThan(dealing.dx - 20));
+    });
+
+    testWidgets('the mix opens on the orbits, and the five small cards on '
+        'them gather into the deck\'s five, fanned', (tester) async {
+      Future<Map<String, Rect>> fan(IntroLook look, String prefix) async {
+        await tester.pumpWidget(
+          _host(
+            IntroScreen(
+              key: ValueKey(look),
+              look: look,
+              onContinue: () {},
+              onSignIn: (_) async => false,
+            ),
+          ),
+        );
+        await _settle(tester, 60);
+        return {
+          for (final String card in kIntroCards)
+            card: tester.getRect(find.byKey(ValueKey('$prefix-$card'))),
+        };
+      }
+
+      final Map<String, Rect> deck = await fan(IntroLook.deck, 'intro-deck');
+      await tester.pumpWidget(const SizedBox());
+
+      await tester.pumpWidget(
+        _host(
+          IntroScreen(
+            look: IntroLook.mix,
+            onContinue: () {},
+            onSignIn: (_) async => false,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 1400));
+      // First the orbits: the wheel of the twenty, and the five small, as
+      // a planet's moons are, round the mark.
+      expect(find.byKey(const ValueKey('intro-wheel')), findsOneWidget);
+      final Map<String, Rect> small = {
+        for (final String card in kIntroCards)
+          card: tester.getRect(find.byKey(ValueKey('intro-mix-$card'))),
+      };
+      for (final Rect r in small.values) {
+        expect(r.width, lessThan(20));
+      }
+      // Left to right on the orbit as left to right in the fan.
+      for (int i = 1; i < kIntroCards.length; i++) {
+        expect(
+          small[kIntroCards[i]]!.center.dx,
+          greaterThan(small[kIntroCards[i - 1]]!.center.dx),
+        );
+      }
+      // Then the five gathered where the deck deals its own, the wheel gone.
+      await _settle(tester, 40);
+      expect(find.byKey(const ValueKey('intro-wheel')), findsNothing);
+      for (final String card in kIntroCards) {
+        final Rect r = tester.getRect(find.byKey(ValueKey('intro-mix-$card')));
+        expect(r.size.width, closeTo(deck[card]!.width, 4));
+        expect(r.center.dx, closeTo(deck[card]!.center.dx, 4));
+        expect(r.center.dy, closeTo(deck[card]!.center.dy, 4));
+      }
+    });
+
+    testWidgets('the mix, still: the five fanned at once, no orbits', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _host(
+          IntroScreen(
+            look: IntroLook.mix,
+            onContinue: () {},
+            onSignIn: (_) async => false,
+          ),
+          still: true,
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const ValueKey('intro-wheel')), findsNothing);
+      for (final String card in kIntroCards) {
+        expect(
+          tester.getSize(find.byKey(ValueKey('intro-mix-$card'))).width,
+          greaterThan(100),
+        );
+      }
     });
 
     for (final IntroLook look in IntroLook.values) {
@@ -277,13 +368,13 @@ void main() {
   });
 
   group('which welcome a reader sees', () {
-    test('the deck, as built', () async {
+    test('the mix, as built', () async {
       SharedPreferences.setMockInitialValues({});
       final AppState app = AppState();
       await app.init();
-      expect(DebugLooks.introShips, IntroLook.deck);
-      expect(AppState.kIntroLookExperiment.fallback, IntroLook.deck.name);
-      expect(app.introLook, IntroLook.deck);
+      expect(DebugLooks.introShips, IntroLook.mix);
+      expect(AppState.kIntroLookExperiment.fallback, IntroLook.mix.name);
+      expect(app.introLook, IntroLook.mix);
       // Every look the server can name is one the build can draw.
       expect(AppState.kIntroLookExperiment.variants, [
         for (final IntroLook l in IntroLook.values) l.name,
@@ -310,7 +401,7 @@ void main() {
           },
         },
       });
-      expect(app.introLook, IntroLook.deck);
+      expect(app.introLook, IntroLook.mix);
       Experiments.resetForTest();
     });
 
@@ -327,7 +418,7 @@ void main() {
         debugToolsOn = true;
         expect(app.introLook, IntroLook.twenty);
         debugToolsOn = false;
-        expect(app.introLook, IntroLook.deck);
+        expect(app.introLook, IntroLook.mix);
       },
     );
   });
