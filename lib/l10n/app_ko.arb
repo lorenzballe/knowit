@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{일} other{일}}",
   "streakMomentWeek": "꼬박 일주일. 내일은 다섯 장 중 한 장이 더 당신을 위해 골라져요.",
   "streakMomentNext": "내일이면 {next}일이에요.",
-  "deeperWatchMore": "영상으로 보기"
+  "deeperWatchMore": "영상으로 보기",
+  "introTopicsTitle": "스무 개 주제, 다섯 장의 카드",
+  "introMixTitle": "믹스는 당신이 정합니다",
+  "introMixLine": "주제를 내리면 덜 보이고, 끄면 사라집니다.",
+  "introThirtyTitle": "하루 2분",
+  "introThirtyLine": "알림 하나, 카드 다섯 장, 그리고 끊고 싶지 않은 연속 기록.",
+  "introNotifyWhen": "내일 {time}",
+  "introNotifyLine": "오늘의 다섯 장이 준비됐어요. 1일째.",
+  "introOneOfFive": "1 / 5",
+  "introDayOne": "1일째",
+  "introTapTomorrow": "내일 탭해서 확인하세요",
+  "introDayOneTomorrow": "1일째 · 내일",
+  "introDaySevenStreak": "7일째 · 첫 연속 기록",
+  "introRainLine": "매일 아침, 스무 개 주제 전체에서 새로 다섯 장."
 }

@@ -40,6 +40,6 @@
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},
-  "intro.look": {"variants": ["orbits", "deck", "twenty"], "default": "deck"}
+  "intro.look": {"variants": ["orbits", "deck", "twenty", "mix"], "default": "mix"}
  }
 }

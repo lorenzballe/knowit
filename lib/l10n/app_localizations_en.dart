@@ -7968,4 +7968,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deeperWatchMore => 'Watch more';
+
+  @override
+  String get introTopicsTitle => 'Twenty topics, five cards';
+
+  @override
+  String get introMixTitle => 'You choose the mix';
+
+  @override
+  String get introMixLine =>
+      'Turn a topic down to see less of it, or off for good.';
+
+  @override
+  String get introThirtyTitle => 'Two minutes a day';
+
+  @override
+  String get introThirtyLine =>
+      'One notification, five cards, and a streak you will not want to break.';
+
+  @override
+  String introNotifyWhen(String time) {
+    return 'Tomorrow, $time';
+  }
+
+  @override
+  String get introNotifyLine => 'Your five are ready. Day 1.';
+
+  @override
+  String get introOneOfFive => '1 OF 5';
+
+  @override
+  String get introDayOne => 'DAY 1';
+
+  @override
+  String get introTapTomorrow => 'TAP TOMORROW TO FIND OUT';
+
+  @override
+  String get introDayOneTomorrow => 'DAY 1 · TOMORROW';
+
+  @override
+  String get introDaySevenStreak => 'DAY 7 · FIRST STREAK';
+
+  @override
+  String get introRainLine =>
+      'A new five every morning, drawn from all twenty.';
 }

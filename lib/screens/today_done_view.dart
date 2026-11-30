@@ -815,7 +815,42 @@ class _TodayDoneViewState extends State<TodayDoneView>
     final Palette p = context.p;
     final Color? ring = HardRing.on(pill) ? HardRing.accentOf(pill, p) : null;
     final Pill shown = ring == null ? pill : HardRing.dressed(pill, p);
-    Widget face(bool back) => _CardFace(
+    // Each face under a key of its own that outlives a move: a card that
+    // comes to the front is wrapped in the hold and the flip, a card that
+    // leaves it is not, and without the key its picture was built anew on
+    // each move and came up again over the grey — the shelf's flicker as
+    // the day's cards were swiped through, or first appeared.
+    Widget face(bool back) => KeyedSubtree(
+      key: _faceKeys.putIfAbsent('$k-${picture(back)}', GlobalKey.new),
+      child: _faceOf(k, pill, shown, ring, back, chip, glow, saved),
+    );
+    if (!front) return face(false);
+    // Held down, the card is liked; the bookmark on its back saves it.
+    return HoldToKeep(
+      saved: app.isLiked(pill.id),
+      ink: shown.ink,
+      ground: shown.color,
+      onToggle: () => app.toggleLiked(pill.id),
+      child: FlipCard(showBack: _flipped, front: face(false), back: face(true)),
+    );
+  }
+
+  /// The faces' keys, by place and picture (see [_card]).
+  final Map<String, GlobalKey> _faceKeys = {};
+
+  Widget _faceOf(
+    int k,
+    Pill pill,
+    Pill shown,
+    Color? ring,
+    bool back,
+    String? chip,
+    double glow,
+    bool saved,
+  ) {
+    final app = widget.app;
+    String picture(bool back) => '${pill.id}-${back ? 'back' : 'front'}';
+    return _CardFace(
       key: ValueKey('shelf-face-${pill.id}-${back ? 'back' : 'front'}'),
       pill: shown,
       ring: ring,
@@ -835,15 +870,6 @@ class _TodayDoneViewState extends State<TodayDoneView>
         app.toggleSaved(pill.id);
       },
       onShare: () => showShareSheet(context, pill),
-    );
-    if (!front) return face(false);
-    // Held down, the card is liked; the bookmark on its back saves it.
-    return HoldToKeep(
-      saved: app.isLiked(pill.id),
-      ink: shown.ink,
-      ground: shown.color,
-      onToggle: () => app.toggleLiked(pill.id),
-      child: FlipCard(showBack: _flipped, front: face(false), back: face(true)),
     );
   }
 

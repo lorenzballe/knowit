@@ -23,6 +23,8 @@ import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/skill_score.dart';
 import 'package:astuto/widgets/skills_sheet.dart';
 import 'package:astuto/widgets/training.dart';
+import 'package:astuto/widgets/aim_picker.dart' show AimTile;
+import 'package:astuto/widgets/top_edge.dart' show TopEdge;
 
 import 'explore/core_harness.dart';
 
@@ -147,6 +149,59 @@ void main() {
       await tester.tap(science);
       await tester.pumpAndSettle();
       expect(app.skills, isNot(contains('science')));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('What to learn holds where to be sharper too: several areas '
+        'picked at once, three at most, and its top goes soft once it '
+        'scrolls, as every other page', (tester) async {
+      await phone(tester, const Size(390, 844));
+      final AppState app = await tester.runAsync(
+        () => readyApp({
+          'knowit.goals': ['money'],
+        }),
+      ) as AppState;
+      await show(tester, (_) => ProfileTraining(app: app));
+      await tester.tap(find.byKey(const ValueKey('profile-skills')));
+      await tester.pumpAndSettle();
+      expect(find.byType(SkillsSheet), findsOneWidget);
+      // The top is the page's own at rest, and soft once scrolled.
+      double soft() => tester
+          .widget<TopEdge>(find.byKey(const ValueKey('soft-top')))
+          .strength;
+      expect(soft(), 0);
+      Future<void> pick(String k) async {
+        final Finder f = find.byKey(ValueKey('profile-skills-goal-$k'));
+        await tester.scrollUntilVisible(
+          f,
+          200,
+          scrollable: find.descendant(
+            of: find.byKey(const ValueKey('profile-skills-list')),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(f);
+        await tester.pumpAndSettle();
+      }
+
+      await pick('people');
+      expect(soft(), greaterThan(0));
+      expect(app.goals, ['money', 'people']);
+      await pick('news');
+      await pick('health');
+      // A fourth lets go of the one picked longest ago.
+      expect(app.goals, ['people', 'news', 'health']);
+      await pick('news');
+      expect(app.goals, ['people', 'health']);
+      expect(
+        tester
+            .widget<AimTile>(
+              find.byKey(const ValueKey('profile-skills-goal-people')),
+            )
+            .on,
+        isTrue,
+      );
       expect(tester.takeException(), isNull);
     });
 

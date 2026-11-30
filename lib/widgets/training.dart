@@ -50,8 +50,10 @@ void openSkills(BuildContext context, AppState app, {required String from}) {
       .push(MaterialPageRoute<void>(builder: (_) => SkillsScreen(app: app)));
 }
 
-/// A skill's badge: its glyph on a rounded square of its two hues, as What
-/// to learn and the mark's sheet draw it.
+/// A skill's badge: its mark in the skill's own ink on a square of the
+/// page's faint ground, as What to learn, the mark's sheet and Your journey
+/// draw it. No fill of colour: where a skill is picked its row's edge says
+/// its colour, and a wall of bright tiles read as stickers, not a page.
 class SkillBadge extends StatelessWidget {
   const SkillBadge({super.key, required this.skill, required this.size});
 
@@ -59,23 +61,22 @@ class SkillBadge extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(size * 0.3),
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: skill.hues,
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(size * 0.28),
+        color: p.ink.withValues(alpha: p.isDark ? 0.07 : 0.045),
       ),
-    ),
-    alignment: Alignment.center,
-    child: CustomPaint(
-      size: Size.square(size * 0.6),
-      painter: SkillGlyph(skill, skill.onHues),
-    ),
-  );
+      alignment: Alignment.center,
+      child: CustomPaint(
+        size: Size.square(size * 0.6),
+        painter: SkillGlyph(skill, skill.mark(p.isDark)),
+      ),
+    );
+  }
 }
 
 /// The faint panel the training sits on, as the journey's tiles.

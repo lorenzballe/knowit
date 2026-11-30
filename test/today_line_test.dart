@@ -209,32 +209,33 @@ void main() {
       expect(await _line(tester, app), isNull);
     });
 
-    testWidgets('Today sets it under its header, and fits on a small phone', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(320, 568);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      final AppState app = await tester.runAsync(
-        () => _open(DateTime(2026, 11, 27, 9), _afterDayOne('2026-11-26')),
-      ) as AppState;
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('de'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: buildAstutoTheme(Brightness.dark),
-          home: Scaffold(
-            body: SafeArea(child: TodayScreen(app: app)),
+    testWidgets(
+      'Today no longer sets it over the deck: the cards keep their height',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 568);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final AppState app = await tester.runAsync(
+          () => _open(DateTime(2026, 11, 27, 9), _afterDayOne('2026-11-26')),
+        ) as AppState;
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('de'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: buildAstutoTheme(Brightness.dark),
+            home: Scaffold(
+              body: SafeArea(child: TodayScreen(app: app)),
+            ),
           ),
-        ),
-      );
-      for (var i = 0; i < 6; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(tester.takeException(), isNull);
-      expect(find.byKey(const ValueKey('today-line')), findsOneWidget);
-    });
+        );
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(const ValueKey('today-line')), findsNothing);
+      },
+    );
   });
 
   group('the streak told', () {

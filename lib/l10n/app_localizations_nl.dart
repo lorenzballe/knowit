@@ -8021,4 +8021,48 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get deeperWatchMore => 'Bekijk de video';
+
+  @override
+  String get introTopicsTitle => 'Twintig vakken, vijf kaarten';
+
+  @override
+  String get introMixTitle => 'Jij kiest de mix';
+
+  @override
+  String get introMixLine =>
+      'Zet een vak lager om er minder van te zien, of helemaal uit.';
+
+  @override
+  String get introThirtyTitle => 'Twee minuten per dag';
+
+  @override
+  String get introThirtyLine =>
+      'Eén melding, vijf kaarten, en een reeks die je niet wilt breken.';
+
+  @override
+  String introNotifyWhen(String time) {
+    return 'Morgen, $time';
+  }
+
+  @override
+  String get introNotifyLine => 'Je vijf staan klaar. Dag 1.';
+
+  @override
+  String get introOneOfFive => '1 VAN 5';
+
+  @override
+  String get introDayOne => 'DAG 1';
+
+  @override
+  String get introTapTomorrow => 'TIK MORGEN OM HET TE ONTDEKKEN';
+
+  @override
+  String get introDayOneTomorrow => 'DAG 1 · MORGEN';
+
+  @override
+  String get introDaySevenStreak => 'DAG 7 · EERSTE REEKS';
+
+  @override
+  String get introRainLine =>
+      'Elke ochtend vijf nieuwe, getrokken uit alle twintig.';
 }

@@ -7604,4 +7604,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deeperWatchMore => '观看视频';
+
+  @override
+  String get introTopicsTitle => '二十个主题，五张卡片';
+
+  @override
+  String get introMixTitle => '组合由你决定';
+
+  @override
+  String get introMixLine => '调低一个主题就少看到它，关掉就不再出现。';
+
+  @override
+  String get introThirtyTitle => '每天两分钟';
+
+  @override
+  String get introThirtyLine => '一条通知，五张卡片，和一段你不想中断的连续记录。';
+
+  @override
+  String introNotifyWhen(String time) {
+    return '明天 $time';
+  }
+
+  @override
+  String get introNotifyLine => '今天的五张已就绪。第 1 天。';
+
+  @override
+  String get introOneOfFive => '1 / 5';
+
+  @override
+  String get introDayOne => '第 1 天';
+
+  @override
+  String get introTapTomorrow => '明天点按揭晓';
+
+  @override
+  String get introDayOneTomorrow => '第 1 天 · 明天';
+
+  @override
+  String get introDaySevenStreak => '第 7 天 · 第一段连续记录';
+
+  @override
+  String get introRainLine => '每天早上，从全部二十个主题里抽出新的五张。';
 }

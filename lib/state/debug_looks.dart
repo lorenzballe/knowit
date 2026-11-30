@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../debug_flags.dart';
 
 /// The welcome, the first screen a new reader sees (lib/screens/
-/// intro_screen.dart, its pictures in intro_scenes.dart): three ways of
+/// intro_screen.dart, its pictures in intro_scenes.dart): four ways of
 /// opening it, by the letter the owner knows each by. The owner found the
 /// page that opened on a card's question less clear, and less beautiful,
 /// than the mark in its orbits it replaced; each of these says what Astute
@@ -15,13 +15,17 @@ enum IntroLook {
   /// outer one the twenty subjects in their colours, the inner one five.
   orbits,
 
-  /// B. The name over five real cards, fanned as a hand is. The one that
-  /// ships.
+  /// B. The name over five real cards, fanned as a hand is.
   deck,
 
   /// C. The twenty subjects fanned open from the mark like a book of
   /// colour swatches, five of them standing out: a day's.
   twenty,
+
+  /// A into B: the name over the mark in its orbits, the twenty and the
+  /// five, the five then gathering into the five real cards, fanned. The
+  /// one that ships.
+  mix,
 }
 
 /// Which top the profile opens on, as the developer tools pick it: the
@@ -218,8 +222,8 @@ enum CardFootPick {
 abstract final class DebugLooks {
   static const String _kIntro = 'knowit.debug.intro';
 
-  /// The welcome that ships: the deck, five real cards.
-  static const IntroLook introShips = IntroLook.deck;
+  /// The welcome that ships: the orbits gathering into the deck.
+  static const IntroLook introShips = IntroLook.mix;
 
   /// The welcome, as kept: null, as the build and the server have it.
   static final ValueNotifier<IntroLook?> intro = ValueNotifier<IntroLook?>(
@@ -319,7 +323,7 @@ abstract final class DebugLooks {
 
   /// Where the day is sent from that ships: a screen of its own after the
   /// five (C), chosen on 29 November 2026.
-  static const ShareDayPick shareDayShips = ShareDayPick.a;
+  static const ShareDayPick shareDayShips = ShareDayPick.b;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.

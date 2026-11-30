@@ -854,10 +854,15 @@ class AimTiles extends StatelessWidget {
     required this.picked,
     required this.onPick,
     required this.keyPrefix,
+    this.many,
   });
 
   final Goal? picked;
   final ValueChanged<Goal> onPick;
+
+  /// The areas picked where more than one may be (What to learn): set, it
+  /// says which tiles are ticked in place of [picked].
+  final Set<Goal>? many;
 
   /// Each tile's key: this, then the area's.
   final String keyPrefix;
@@ -932,7 +937,8 @@ class AimTiles extends StatelessWidget {
       Widget tile(Goal g) => AimTile(
         key: ValueKey('$keyPrefix${g.key}'),
         goal: g,
-        on: picked == g,
+        on: many?.contains(g) ?? picked == g,
+        multi: many != null,
         onTap: () => onPick(g),
         nameSize: layout.name,
         lineSize: layout.line,
@@ -987,6 +993,7 @@ class AimTile extends StatelessWidget {
     required this.onTap,
     this.nameSize = largestName,
     this.lineSize = largestLine,
+    this.multi = false,
   });
 
   final Goal goal;
@@ -994,6 +1001,9 @@ class AimTile extends StatelessWidget {
   final VoidCallback onTap;
   final double nameSize;
   final double lineSize;
+
+  /// One of several that may be picked together, not one of a choice.
+  final bool multi;
 
   static const double largestName = 17;
   static const double largestLine = 12.5;
@@ -1034,7 +1044,7 @@ class AimTile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: on,
-      inMutuallyExclusiveGroup: true,
+      inMutuallyExclusiveGroup: !multi,
       label: '$name. $line',
       excludeSemantics: true,
       child: GestureDetector(

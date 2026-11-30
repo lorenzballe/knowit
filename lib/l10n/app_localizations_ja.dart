@@ -7610,4 +7610,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deeperWatchMore => '動画で見る';
+
+  @override
+  String get introTopicsTitle => '20の分野、5枚のカード';
+
+  @override
+  String get introMixTitle => 'ミックスはあなたが決める';
+
+  @override
+  String get introMixLine => '分野を下げれば減り、切ればなくなります。';
+
+  @override
+  String get introThirtyTitle => '1日2分';
+
+  @override
+  String get introThirtyLine => '通知が1つ、カードが5枚、そして途切れさせたくない連続記録。';
+
+  @override
+  String introNotifyWhen(String time) {
+    return '明日 $time';
+  }
+
+  @override
+  String get introNotifyLine => '今日の5枚が届いています。1日目。';
+
+  @override
+  String get introOneOfFive => '1 / 5';
+
+  @override
+  String get introDayOne => '1日目';
+
+  @override
+  String get introTapTomorrow => '明日タップして答えを見る';
+
+  @override
+  String get introDayOneTomorrow => '1日目 · 明日';
+
+  @override
+  String get introDaySevenStreak => '7日目 · 初めての連続記録';
+
+  @override
+  String get introRainLine => '毎朝、20の分野すべてから新しい5枚。';
 }

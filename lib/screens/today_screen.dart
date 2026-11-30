@@ -28,7 +28,6 @@ import '../sync/invite.dart';
 import '../widgets/invite_sheet.dart' show showInviteWeekIfDue;
 import '../widgets/level_up.dart' show showLevelUpIfDue;
 import '../widgets/streak_moment.dart' show showStreakMomentIfDue;
-import '../widgets/today_line.dart';
 import '../widgets/day_moment.dart' show showDayMomentIfDue;
 import '../widgets/first_day.dart';
 import '../widgets/points_moment.dart';
@@ -464,18 +463,11 @@ class _TodayScreenState extends State<TodayScreen> {
                   : null,
             ),
           ),
-          // What the morning has to say before its first card: the day
-          // missed that a freeze covered, or, on a new reader's second
-          // and third days, how the day before went and what is new
-          // (lib/widgets/today_line.dart). All day, so the deck below
-          // keeps one size.
-          if (todayLineOf(context, app) case (
-            lead: final String? lead,
-            text: final String text,
-          )) ...[
-            const SizedBox(height: 10),
-            TodayLine(lead: lead, text: text),
-          ],
+          // Nothing between the header and the bars: the line that once
+          // stood here on the opening's mornings (lib/widgets/today_line.dart)
+          // and after a freeze took the cards' height, and the owner wants
+          // the cards big (30 November 2026). The freeze is in the badge's
+          // colour.
           const SizedBox(height: 16),
           _ProgressBars(total: app.todaysDeck.length, index: app.todayIndex),
           const SizedBox(height: 16),
@@ -999,11 +991,10 @@ class _Pool extends StatelessWidget {
 }
 
 /// The small line under the finished day's, which is where the streak is
-/// shown: the freeze, first on the day it was spent. Then, where the streak
-/// is told (`streak.told`) and there is a streak of two days or more to
-/// keep, that a missed day is covered and how many freezes the reader
-/// holds: first in the first week, when the reader is learning the app,
-/// and after the gesture that likes a card later on. That gesture is said
+/// shown: the freeze, on the day it was spent. That a missed day would be
+/// covered is no longer said here: the streak's own moment says it, and
+/// the line cost the shelf's cards their height. The gesture that likes a
+/// card is said
 /// until the reader has liked a card, the first evening's line: from then
 /// on a liked card says so itself with the heart in its corner.
 String? _shelfAside(BuildContext context, AppState app) {
@@ -1013,18 +1004,13 @@ String? _shelfAside(BuildContext context, AppState app) {
   if (app.giftDaysLeft case final int left) {
     return context.l10n.giftEndsSoon(left);
   }
-  final String? covered =
-      app.streakToldOn && app.liveStreak > 1 && app.freezes > 0
-      ? context.l10n.freezeCoversLine(app.freezes)
-      : null;
-  if (covered != null && app.completedDates.length <= 7) return covered;
   // Said only while the reader is learning the app, the first three
   // finished days: after them the line gives its room back to the card,
   // as the owner asked (29 November 2026).
   if (app.likedIds.isEmpty && app.completedDates.length <= 3) {
     return context.l10n.holdACardYouLike;
   }
-  return covered;
+  return null;
 }
 
 class _ProgressBars extends StatelessWidget {

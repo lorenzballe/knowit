@@ -460,25 +460,9 @@ void main() {
       await _settle(tester);
       await _finishDay(tester);
 
-      // A small pill on the day's row, just before the share's mark: the
-      // owner wanted it back over the shelf.
-      final Finder again = find.byKey(const ValueKey('shelf-see-again'));
-      final Finder send = find.byKey(const ValueKey('shelf-share-day'));
-      expect(again, findsOneWidget);
-      expect(find.bySemanticsLabel('See again'), findsOneWidget);
-      expect(
-        find.descendant(of: again, matching: find.text('See again')),
-        findsOneWidget,
-      );
-      expect(tester.getCenter(again).dy, closeTo(tester.getCenter(send).dy, 1));
-      expect(
-        tester.getRect(again).right,
-        lessThanOrEqualTo(tester.getRect(send).left),
-      );
-      expect(
-        tester.getRect(again).left,
-        greaterThan(tester.getRect(find.text('Day 1')).right),
-      );
+      // See again is no longer on the shelf (the share day that ships,
+      // B): Explore's "Your five from today" is where the five come back.
+      expect(find.byKey(const ValueKey('shelf-see-again')), findsNothing);
 
       final AppState app = tester
           .widget<TodayDoneView>(find.byType(TodayDoneView))
@@ -518,24 +502,6 @@ void main() {
         expect(inViewer(find.text('1/5')), findsOneWidget);
       }
 
-      await tester.tap(again);
-      await _settle(tester);
-      expectFromTheFirst();
-      expect(said.of('today seen again').single['from'], 'today');
-
-      // Left on the second card, the next time starts from the first too.
-      await _swipeCardAway(tester);
-      expect(onTop(), 1);
-      expect(inViewer(find.text('2/5')), findsOneWidget);
-      await tester.tap(inViewer(find.bySemanticsLabel('Close')).first);
-      await _settle(tester);
-      expect(find.byType(DeckViewerScreen), findsNothing);
-      await tester.tap(again);
-      await _settle(tester);
-      expectFromTheFirst();
-      await tester.tap(inViewer(find.bySemanticsLabel('Close')).first);
-      await _settle(tester);
-
       // Explore's row opens them the same way, from the same viewer.
       await tester.tap(find.byKey(const ValueKey('tab-Explore')));
       await _settle(tester);
@@ -543,8 +509,6 @@ void main() {
       await _settle(tester);
       expectFromTheFirst();
       expect(said.of('today seen again').map((e) => e['from']), [
-        'today',
-        'today',
         'explore',
       ]);
 

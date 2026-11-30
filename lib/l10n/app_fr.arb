@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{jour} other{jours}}",
   "streakMomentWeek": "Une semaine entière. Demain, une carte de plus sur les cinq est choisie pour toi.",
   "streakMomentNext": "Demain, ça fera {next}.",
-  "deeperWatchMore": "Voir la vidéo"
+  "deeperWatchMore": "Voir la vidéo",
+  "introTopicsTitle": "Vingt sujets, cinq cartes",
+  "introMixTitle": "Tu choisis le mix",
+  "introMixLine": "Baisse un sujet pour en voir moins, ou coupe-le pour de bon.",
+  "introThirtyTitle": "Deux minutes par jour",
+  "introThirtyLine": "Une notification, cinq cartes, et une série que tu ne voudras pas casser.",
+  "introNotifyWhen": "Demain, {time}",
+  "introNotifyLine": "Tes cinq sont prêtes. Jour 1.",
+  "introOneOfFive": "1 SUR 5",
+  "introDayOne": "JOUR 1",
+  "introTapTomorrow": "TOUCHE DEMAIN POUR SAVOIR",
+  "introDayOneTomorrow": "JOUR 1 · DEMAIN",
+  "introDaySevenStreak": "JOUR 7 · PREMIÈRE SÉRIE",
+  "introRainLine": "Chaque matin, cinq nouvelles, tirées des vingt."
 }

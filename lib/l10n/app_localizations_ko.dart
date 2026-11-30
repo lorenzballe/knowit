@@ -7643,4 +7643,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deeperWatchMore => '영상으로 보기';
+
+  @override
+  String get introTopicsTitle => '스무 개 주제, 다섯 장의 카드';
+
+  @override
+  String get introMixTitle => '믹스는 당신이 정합니다';
+
+  @override
+  String get introMixLine => '주제를 내리면 덜 보이고, 끄면 사라집니다.';
+
+  @override
+  String get introThirtyTitle => '하루 2분';
+
+  @override
+  String get introThirtyLine => '알림 하나, 카드 다섯 장, 그리고 끊고 싶지 않은 연속 기록.';
+
+  @override
+  String introNotifyWhen(String time) {
+    return '내일 $time';
+  }
+
+  @override
+  String get introNotifyLine => '오늘의 다섯 장이 준비됐어요. 1일째.';
+
+  @override
+  String get introOneOfFive => '1 / 5';
+
+  @override
+  String get introDayOne => '1일째';
+
+  @override
+  String get introTapTomorrow => '내일 탭해서 확인하세요';
+
+  @override
+  String get introDayOneTomorrow => '1일째 · 내일';
+
+  @override
+  String get introDaySevenStreak => '7일째 · 첫 연속 기록';
+
+  @override
+  String get introRainLine => '매일 아침, 스무 개 주제 전체에서 새로 다섯 장.';
 }
