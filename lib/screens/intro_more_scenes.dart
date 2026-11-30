@@ -358,25 +358,6 @@ class IntroChips extends StatelessWidget {
     'Cinema',
   ];
 
-  /// One colour each, and no two the same. A grid where some are lit and
-  /// the rest grey reads as a form half filled in; the point of the scene
-  /// is that there are many subjects and they are not all alike.
-  static const List<Color> _palette = [
-    Color(0xFF2B4BFF),
-    Color(0xFFFF4E2D),
-    Color(0xFFFFC93C),
-    Color(0xFFC97B2E),
-    // Maths in its own blackboard jade, as the mix shows it a step later.
-    kMathsJade,
-    Color(0xFF2FA84F),
-    Color(0xFF00A3FF),
-    Color(0xFFC24BE0),
-    Color(0xFF7A5CFF),
-    Color(0xFFA6FF00),
-    Color(0xFFFF2E9C),
-    Color(0xFFFF9500),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -421,30 +402,27 @@ class IntroChips extends StatelessWidget {
     );
   }
 
+  /// A subject set as an index entry: a hairline round its name, white
+  /// type, no fill and no glow. One in four is drawn a shade brighter, so
+  /// the grid reads as many subjects, not a form; colour was a toy box.
   Widget _chip(String name, int i) {
-    final Color base = _palette[i % _palette.length];
-    // Yellow and orange want dark type on them; everything else takes white.
-    final bool pale = base.computeLuminance() > 0.45;
+    final bool lit = i % 4 == 0;
     return Container(
-      // Tight enough that three fit a row at full size in most languages.
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: base,
+        color: Colors.white.withValues(alpha: lit ? 0.08 : 0.0),
         borderRadius: BorderRadius.circular(999),
-        boxShadow: [
-          BoxShadow(
-            color: base.withValues(alpha: 0.45),
-            blurRadius: 22,
-            offset: const Offset(0, 8),
-          ),
-        ],
+        border: Border.all(
+          color: Colors.white.withValues(alpha: lit ? 0.55 : 0.26),
+          width: 1,
+        ),
       ),
       child: Text(
         name,
         style: AppText.body(
           size: 13.5,
-          weight: FontWeight.w600,
-          color: pale ? const Color(0xFF2B2400) : Colors.white,
+          weight: FontWeight.w500,
+          color: Colors.white.withValues(alpha: lit ? 1 : 0.82),
         ),
       ),
     );

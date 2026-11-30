@@ -535,4 +535,32 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+
+  testWidgets('quiet, as What to learn sets them, the six carry no disc of '
+      'colour and nothing lit, and a tap still picks', (tester) async {
+    Goal? tapped;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.dark),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: AimTiles(
+              picked: null,
+              many: const {Goal.money},
+              onPick: (g) => tapped = g,
+              keyPrefix: 'q-',
+              quiet: true,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byType(AimDisc), findsNothing);
+    expect(find.byType(AimTile), findsNWidgets(Goal.values.length));
+    await tester.tap(find.byKey(const ValueKey('q-money')));
+    expect(tapped, Goal.money);
+    expect(tester.takeException(), isNull);
+  });
 }
