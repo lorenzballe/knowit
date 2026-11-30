@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -54,6 +55,17 @@ class _ShareSheet extends StatefulWidget {
 class _ShareSheetState extends State<_ShareSheet> {
   final GlobalKey _cardKey = GlobalKey();
   bool _busy = false;
+
+  /// Whether the link was just copied: the button says so for a moment,
+  /// in the sheet itself, where a snack bar under it would not be seen.
+  bool _copied = false;
+  Timer? _copiedTimer;
+
+  @override
+  void dispose() {
+    _copiedTimer?.cancel();
+    super.dispose();
+  }
 
   /// What the card leaves as: a line that says what is asked of the friend
   /// — answering it, taking a side, or nothing more than the question for a
@@ -146,7 +158,6 @@ class _ShareSheetState extends State<_ShareSheet> {
 
   /// The card's page alone, for wherever the reader wants to put it.
   Future<void> _copyLink() async {
-    final l = context.l10n;
     await Clipboard.setData(ClipboardData(text: cardLink(widget.pill.id)));
     Analytics.capture('pill shared', {
       'pill_id': widget.pill.id,
@@ -154,7 +165,14 @@ class _ShareSheetState extends State<_ShareSheet> {
       'as': 'link copied',
       'has_page': widget.pill.hasPage,
     });
-    _toast(l.copiedToClipboard);
+    HapticFeedback.mediumImpact();
+    if (!mounted) return;
+    setState(() => _copied = true);
+    _copiedTimer?.cancel();
+    _copiedTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _copied = false);
+    });
+
   }
 
   @override
@@ -233,8 +251,10 @@ class _ShareSheetState extends State<_ShareSheet> {
                 Expanded(
                   child: _OutlineAction(
                     key: const ValueKey('share-copy-link'),
-                    icon: Icons.link_rounded,
-                    label: context.l10n.shareCopyLink,
+                    icon: _copied ? Icons.check_rounded : Icons.link_rounded,
+                    label: _copied
+                        ? context.l10n.copiedToClipboard
+                        : context.l10n.shareCopyLink,
                     onTap: _copyLink,
                   ),
                 ),
