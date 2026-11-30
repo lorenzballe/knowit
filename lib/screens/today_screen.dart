@@ -369,7 +369,8 @@ class _TodayScreenState extends State<TodayScreen> {
         // it is told otherwise: this one goes by itself, as it always did.
         persist: false,
         content: Text(context.l10n.lessLikeThis),
-        duration: const Duration(seconds: 4),
+        // Short: the owner found four seconds too long on screen.
+        duration: const Duration(milliseconds: 1800),
         action: SnackBarAction(
           label: context.l10n.undo,
           onPressed: () => app.undislike(pill.id),
