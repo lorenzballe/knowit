@@ -241,7 +241,7 @@ void main() {
 
   test(
     'kept on the phone, read back at the next start, kept through the '
-    'wipe; read only while the tools are on, and A as the app ships',
+    'wipe; read only while the tools are on, and B as the app ships',
     () async {
       SharedPreferences.setMockInitialValues(_reader(ShareDayPick.a));
       await DebugLooks.setShareDay(ShareDayPick.c);
@@ -249,7 +249,7 @@ void main() {
       expect(prefs.getString('knowit.debug.shareDay'), 'c');
 
       DebugLooks.reset();
-      expect(DebugLooks.shareDayPicked, ShareDayPick.a);
+      expect(DebugLooks.shareDayPicked, ShareDayPick.b);
       final AppState app = AppState();
       await app.init();
       expect(DebugLooks.shareDay.value, ShareDayPick.c);
@@ -260,9 +260,9 @@ void main() {
 
       // A build without the tools never reads it.
       debugToolsOn = false;
-      expect(DebugLooks.shareDayPicked, ShareDayPick.a);
-      expect(TodayDoneView.share, ShareDayPick.a);
-      expect(TodayDoneView.seeAgainOn, isTrue);
+      expect(DebugLooks.shareDayPicked, ShareDayPick.b);
+      expect(TodayDoneView.share, ShareDayPick.b);
+      expect(TodayDoneView.seeAgainOn, isFalse);
       expect(TodayDoneView.dayCardOn, isFalse);
       debugToolsOn = true;
       expect(TodayDoneView.share, ShareDayPick.c);
