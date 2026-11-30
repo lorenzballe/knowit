@@ -323,7 +323,7 @@ abstract final class DebugLooks {
 
   /// Where the day is sent from that ships: a screen of its own after the
   /// five (C), chosen on 29 November 2026.
-  static const ShareDayPick shareDayShips = ShareDayPick.a;
+  static const ShareDayPick shareDayShips = ShareDayPick.b;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
