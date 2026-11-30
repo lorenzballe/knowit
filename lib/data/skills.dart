@@ -124,7 +124,7 @@ class SkillGlyph extends CustomPainter {
     final Paint line = Paint()
       ..color = colour
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5
+      ..strokeWidth = 1.35
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final Paint fill = Paint()..color = colour;
@@ -139,33 +139,45 @@ class SkillGlyph extends CustomPainter {
 
     switch (skill) {
       case Skill.critical:
-        // A lens.
+        // A reading glass: the lens, a glint on its glass, the handle.
         canvas.drawCircle(const Offset(9.5, 9.5), 6.2, line);
-        canvas.drawLine(const Offset(14, 14), const Offset(19, 19), line);
+        canvas.drawArc(
+          Rect.fromCircle(center: const Offset(9.5, 9.5), radius: 3.6),
+          math.pi * 1.05,
+          math.pi * 0.5,
+          false,
+          line,
+        );
+        canvas.drawLine(const Offset(14, 14), const Offset(19.2, 19.2), line);
       case Skill.decisions:
-        // A road that forks, each way ending in a point.
+        // A road that forks, as a signpost draws it: each way ends in its
+        // arrowhead.
         poly(const [Offset(11, 20), Offset(11, 12.5), Offset(5, 5)]);
         canvas.drawLine(const Offset(11, 12.5), const Offset(17, 5), line);
-        canvas.drawCircle(const Offset(5, 4.6), 1.7, fill);
-        canvas.drawCircle(const Offset(17, 4.6), 1.7, fill);
+        poly(const [Offset(4.6, 9), Offset(4.6, 4.6), Offset(9, 4.6)]);
+        poly(const [Offset(13, 4.6), Offset(17.4, 4.6), Offset(17.4, 9)]);
       case Skill.money:
         // A banknote.
         canvas.drawRRect(
           RRect.fromLTRBR(2.5, 6, 19.5, 16, const Radius.circular(1.8)),
           line,
         );
-        canvas.drawCircle(const Offset(11, 11), 2.4, line);
-        canvas.drawLine(const Offset(5.5, 11), const Offset(6.2, 11), line);
-        canvas.drawLine(const Offset(15.8, 11), const Offset(16.5, 11), line);
+        // An engraved note: a frame inside its edge, the seal in the middle.
+        canvas.drawCircle(const Offset(11, 11), 2.3, line);
+        final Paint hair = Paint()
+          ..color = colour.withValues(alpha: 0.55)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.8;
+        canvas.drawRRect(
+          RRect.fromLTRBR(4.6, 8.1, 17.4, 13.9, const Radius.circular(0.8)),
+          hair,
+        );
       case Skill.numbers:
-        // A line on two axes, rising.
-        poly(const [Offset(3, 3), Offset(3, 19), Offset(19, 19)]);
-        poly(const [
-          Offset(6.5, 15),
-          Offset(10, 10.5),
-          Offset(13, 12.5),
-          Offset(18, 6),
-        ]);
+        // Three bars on a baseline, rising, the last one solid.
+        canvas.drawLine(const Offset(2.5, 19), const Offset(19.5, 19), line);
+        canvas.drawRect(const Rect.fromLTRB(4.5, 12.5, 7.5, 19), line);
+        canvas.drawRect(const Rect.fromLTRB(9.5, 8.5, 12.5, 19), line);
+        canvas.drawRect(const Rect.fromLTRB(14.5, 3.5, 17.5, 19), fill);
       case Skill.talk:
         // A speech bubble, two lines in it.
         canvas.drawPath(
@@ -200,8 +212,16 @@ class SkillGlyph extends CustomPainter {
             ..close(),
           line,
         );
-        canvas.drawLine(const Offset(6.5, 7.5), const Offset(15.5, 7.5), line);
-        canvas.drawLine(const Offset(6.5, 11), const Offset(12, 11), line);
+        // Inside, a pair of quotation marks, as a page prints speech.
+        for (final double x in [8.2, 13]) {
+          canvas.drawCircle(Offset(x, 8.2), 1.35, fill);
+          canvas.drawPath(
+            Path()
+              ..moveTo(x + 1.3, 8.4)
+              ..quadraticBezierTo(x + 1.2, 11.2, x - 1.2, 12.2),
+            line,
+          );
+        }
       case Skill.persuade:
         // A horn, and the sound going out of it.
         poly(const [
@@ -276,6 +296,15 @@ class SkillGlyph extends CustomPainter {
         canvas.drawCircle(const Offset(11, 11), 8.3, line);
         canvas.drawCircle(const Offset(11, 11), 4.6, line);
         canvas.drawCircle(const Offset(11, 11), 1.4, fill);
+        // The sight's four ticks, outside the ring.
+        for (final (Offset a, Offset b) in const [
+          (Offset(11, 0.6), Offset(11, 2.2)),
+          (Offset(11, 19.8), Offset(11, 21.4)),
+          (Offset(0.6, 11), Offset(2.2, 11)),
+          (Offset(19.8, 11), Offset(21.4, 11)),
+        ]) {
+          canvas.drawLine(a, b, line);
+        }
       case Skill.lead:
         // A pennant on its pole.
         canvas.drawLine(const Offset(5, 20), const Offset(5, 2.5), line);
