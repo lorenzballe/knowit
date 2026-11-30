@@ -274,7 +274,10 @@ void main() {
     debugToolsOn = true;
     final dispatcher = TestWidgetsFlutterBinding.instance.platformDispatcher;
     final view = dispatcher.views.first;
-    view.physicalSize = const Size(390, 844) * 3;
+    // WIDE=320 for the narrow phone, to catch what runs over.
+    view.physicalSize =
+        Size(double.tryParse(Platform.environment['WIDE'] ?? '') ?? 390, 844) *
+        3;
     view.devicePixelRatio = 3;
     // An iPhone's notch and home bar, so the page sits where it would.
     view.padding = const FakeViewPadding(top: 47 * 3, bottom: 34 * 3);
@@ -540,6 +543,65 @@ void main() {
       await settle(tester);
       await profileAt(tester, 'debug-learn', from: 300);
       await shoot('mix-free-9-debug');
+    });
+  }
+
+  // The mix as it ships now: the profile's training, one box; What to learn
+  // at its top, scrolled (its top gone soft) and at its areas, several
+  // picked; and the skills' marks in Your journey.
+  if (looks.contains(LearnLook.mix.name)) {
+    testWidgets('mix plus learn', (tester) async {
+      await open(tester, plus: true, look: 'mix');
+      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
+      await settle(tester);
+      await profileAt(tester, 'profile-skills', from: 300);
+      await shoot('mix-l1-profilo');
+      await tester.tap(find.byKey(const ValueKey('profile-skills')));
+      await settle(tester, 20);
+      await shoot('mix-l2-imparare');
+      final Finder list = find
+          .descendant(
+            of: find.byKey(const ValueKey('profile-skills-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      final ScrollPosition position = tester
+          .state<ScrollableState>(list)
+          .position;
+      position.jumpTo(330);
+      await settle(tester);
+      await shoot('mix-l3-scorre');
+      position.jumpTo(position.maxScrollExtent);
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('profile-skills-goal-money')));
+      await settle(tester);
+      position.jumpTo(position.maxScrollExtent);
+      await settle(tester);
+      await shoot('mix-l4-aree');
+      Navigator.of(
+        tester.element(find.byKey(const ValueKey('profile-skills-sheet'))),
+      ).pop();
+      await settle(tester, 20);
+      final ScrollPosition profile = tester
+          .state<ScrollableState>(profileList())
+          .position;
+      profile.jumpTo(0);
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('profile-journey')));
+      await settle(tester, 24);
+      final Finder row = find.byKey(const ValueKey('training-row-decisions'));
+      await tester.scrollUntilVisible(
+        row,
+        300,
+        scrollable: find
+            .descendant(
+              of: find.byType(JourneyScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await settle(tester);
+      await shoot('mix-l5-viaggio');
     });
   }
 

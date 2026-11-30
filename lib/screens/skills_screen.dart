@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/skill_score.dart';
 import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/training.dart' show SkillBadge;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 
 /// What the reader wants to learn, picked from the profile, and how far they
@@ -418,19 +419,7 @@ class _TileState extends State<_Tile> {
 
   /// The badge: the skill's two hues and its mark, the one a card that
   /// trains the skill carries in its head (skill_mark.dart).
-  Widget _badge(double size) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(size * 0.3),
-      gradient: _hues,
-    ),
-    alignment: Alignment.center,
-    child: CustomPaint(
-      size: Size.square(size * 0.62),
-      painter: SkillGlyph(widget.skill, widget.skill.onHues),
-    ),
-  );
+  Widget _badge(double size) => SkillBadge(skill: widget.skill, size: size);
 
   /// "In focus", in small capitals on the skill's hues.
   Widget _focus(String text) => Container(

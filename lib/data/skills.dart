@@ -107,8 +107,10 @@ enum Skill {
   }
 }
 
-/// A skill's mark: drawn at 22 by 22 in one weight of line, rounded at the
-/// ends, as the app's own marks are.
+/// A skill's mark: drawn at 22 by 22 in one weight of fine line, rounded at
+/// the ends, as an engraver's sign rather than a sticker: no shading, no
+/// sparkle, nothing thicker than the rest. The colour is said by what holds
+/// it (the edge of its row, its badge), so the mark itself stays plain.
 class SkillGlyph extends CustomPainter {
   const SkillGlyph(this.skill, this.colour);
 
@@ -122,240 +124,181 @@ class SkillGlyph extends CustomPainter {
     final Paint line = Paint()
       ..color = colour
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
+      ..strokeWidth = 1.5
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final Paint fill = Paint()..color = colour;
+    void poly(List<Offset> points, {bool close = false}) {
+      final Path path = Path()..moveTo(points.first.dx, points.first.dy);
+      for (final Offset o in points.skip(1)) {
+        path.lineTo(o.dx, o.dy);
+      }
+      if (close) path.close();
+      canvas.drawPath(path, line);
+    }
+
     switch (skill) {
       case Skill.critical:
         // A lens.
-        canvas.drawCircle(const Offset(9.5, 9.5), 6.5, line);
-        canvas.drawArc(
-          Rect.fromCircle(center: const Offset(9.5, 9.5), radius: 3.8),
-          3.6,
-          1.3,
-          false,
-          line,
-        );
-        canvas.drawLine(
-          const Offset(14.4, 14.4),
-          const Offset(19.5, 19.5),
-          Paint()
-            ..color = colour
-            ..strokeWidth = 2.2
-            ..strokeCap = StrokeCap.round,
-        );
+        canvas.drawCircle(const Offset(9.5, 9.5), 6.2, line);
+        canvas.drawLine(const Offset(14, 14), const Offset(19, 19), line);
       case Skill.decisions:
-        // A signpost, two ways.
-        canvas.drawLine(const Offset(11, 3), const Offset(11, 20), line);
-        canvas.drawPath(
-          Path()
-            ..moveTo(11, 4)
-            ..lineTo(17.5, 4)
-            ..lineTo(20, 6.5)
-            ..lineTo(17.5, 9)
-            ..lineTo(11, 9),
-          line,
-        );
-        canvas.drawPath(
-          Path()
-            ..moveTo(11, 11.5)
-            ..lineTo(4.5, 11.5)
-            ..lineTo(2, 14)
-            ..lineTo(4.5, 16.5)
-            ..lineTo(11, 16.5),
-          line,
-        );
+        // A road that forks, each way ending in a point.
+        poly(const [Offset(11, 20), Offset(11, 12.5), Offset(5, 5)]);
+        canvas.drawLine(const Offset(11, 12.5), const Offset(17, 5), line);
+        canvas.drawCircle(const Offset(5, 4.6), 1.7, fill);
+        canvas.drawCircle(const Offset(17, 4.6), 1.7, fill);
       case Skill.money:
-        // Coins, stacked.
-        canvas.drawOval(const Rect.fromLTRB(4, 3.5, 18, 7.5), line);
+        // A banknote.
+        canvas.drawRRect(
+          RRect.fromLTRBR(2.5, 6, 19.5, 16, const Radius.circular(1.8)),
+          line,
+        );
+        canvas.drawCircle(const Offset(11, 11), 2.4, line);
+        canvas.drawLine(const Offset(5.5, 11), const Offset(6.2, 11), line);
+        canvas.drawLine(const Offset(15.8, 11), const Offset(16.5, 11), line);
+      case Skill.numbers:
+        // A line on two axes, rising.
+        poly(const [Offset(3, 3), Offset(3, 19), Offset(19, 19)]);
+        poly(const [
+          Offset(6.5, 15),
+          Offset(10, 10.5),
+          Offset(13, 12.5),
+          Offset(18, 6),
+        ]);
+      case Skill.talk:
+        // A speech bubble, two lines in it.
         canvas.drawPath(
           Path()
-            ..moveTo(4, 5.5)
-            ..lineTo(4, 16)
+            ..moveTo(6, 15.5)
+            ..lineTo(5.5, 19.5)
+            ..lineTo(10, 15.5)
+            ..lineTo(16.5, 15.5)
             ..arcToPoint(
-              const Offset(18, 16),
-              radius: const Radius.elliptical(7, 2),
+              const Offset(19.5, 12.5),
+              radius: const Radius.circular(3),
               clockwise: false,
             )
-            ..lineTo(18, 5.5),
-          line,
-        );
-        canvas.drawArc(
-          const Rect.fromLTRB(4, 7.5, 18, 11.5),
-          0,
-          math.pi,
-          false,
-          line,
-        );
-        canvas.drawArc(
-          const Rect.fromLTRB(4, 11.3, 18, 15.3),
-          0,
-          math.pi,
-          false,
-          line,
-        );
-      case Skill.numbers:
-        // Bars, the last the tallest.
-        canvas.drawLine(
-          const Offset(2.5, 19.5),
-          const Offset(19.5, 19.5),
-          line,
-        );
-        final Paint bar = Paint()
-          ..color = colour
-          ..strokeWidth = 2.6
-          ..strokeCap = StrokeCap.round;
-        for (final (double x, double top) in const [
-          (5.0, 13.0),
-          (9.5, 9.0),
-          (14.0, 11.0),
-          (18.5, 4.5),
-        ]) {
-          canvas.drawLine(Offset(x, 16.8), Offset(x, top), bar);
-        }
-      case Skill.talk:
-        // Two speech bubbles.
-        canvas.drawRRect(
-          RRect.fromLTRBR(2, 3, 14, 11.5, const Radius.circular(3)),
-          line,
-        );
-        canvas.drawPath(
-          Path()
-            ..moveTo(5, 11.5)
-            ..lineTo(4.5, 14.5)
-            ..lineTo(8, 11.5),
-          line,
-        );
-        canvas.drawPath(
-          Path()
-            ..moveTo(16.5, 8)
-            ..lineTo(17, 8)
-            ..arcToPoint(const Offset(20, 11), radius: const Radius.circular(3))
-            ..lineTo(20, 14.5)
+            ..lineTo(19.5, 6)
             ..arcToPoint(
-              const Offset(17, 17.5),
+              const Offset(16.5, 3),
               radius: const Radius.circular(3),
+              clockwise: false,
             )
-            ..lineTo(16.5, 17.5)
-            ..lineTo(17, 20)
-            ..lineTo(13.5, 17.5)
-            ..lineTo(10.5, 17.5)
+            ..lineTo(5.5, 3)
             ..arcToPoint(
-              const Offset(8, 15),
-              radius: const Radius.circular(2.5),
+              const Offset(2.5, 6),
+              radius: const Radius.circular(3),
+              clockwise: false,
             )
-            ..lineTo(8, 14.5),
-          line,
-        );
-      case Skill.persuade:
-        // A megaphone, and what comes out of it.
-        canvas.drawPath(
-          Path()
-            ..moveTo(3, 9)
-            ..lineTo(13.5, 4)
-            ..lineTo(13.5, 18)
-            ..lineTo(3, 13)
+            ..lineTo(2.5, 12.5)
+            ..arcToPoint(
+              const Offset(5.5, 15.5),
+              radius: const Radius.circular(3),
+              clockwise: false,
+            )
             ..close(),
           line,
         );
-        canvas.drawLine(const Offset(6, 14), const Offset(7.5, 19), line);
-        canvas.drawLine(const Offset(16.5, 8), const Offset(19, 6.5), line);
-        canvas.drawLine(const Offset(17, 11), const Offset(20, 11), line);
-        canvas.drawLine(const Offset(16.5, 14), const Offset(19, 15.5), line);
+        canvas.drawLine(const Offset(6.5, 7.5), const Offset(15.5, 7.5), line);
+        canvas.drawLine(const Offset(6.5, 11), const Offset(12, 11), line);
+      case Skill.persuade:
+        // A horn, and the sound going out of it.
+        poly(const [
+          Offset(3, 9),
+          Offset(12.5, 4.5),
+          Offset(12.5, 17.5),
+          Offset(3, 13),
+        ], close: true);
+        canvas.drawLine(const Offset(5.5, 13.8), const Offset(6.8, 18.5), line);
+        for (final double r in [3.5, 6.5]) {
+          canvas.drawArc(
+            Rect.fromCircle(center: const Offset(12.5, 11), radius: r),
+            -0.62,
+            1.24,
+            false,
+            line,
+          );
+        }
       case Skill.people:
-        // Two people.
-        canvas.drawCircle(const Offset(8, 7), 3.2, line);
+        // Two people, one behind the other.
+        canvas.drawCircle(const Offset(8.5, 7.5), 3.2, line);
         canvas.drawArc(
-          const Rect.fromLTRB(2, 12, 14, 24),
-          3.3,
-          2.82,
+          const Rect.fromLTRB(2.5, 13.5, 14.5, 25.5),
+          math.pi,
+          math.pi,
           false,
           line,
         );
-        canvas.drawCircle(const Offset(15.5, 8.5), 2.6, line);
         canvas.drawArc(
-          const Rect.fromLTRB(12.5, 13, 21.5, 22),
-          3.6,
-          2.2,
+          Rect.fromCircle(center: const Offset(15, 7.5), radius: 2.7),
+          -2.1,
+          4.0,
+          false,
+          line,
+        );
+        canvas.drawArc(
+          const Rect.fromLTRB(13.5, 13.5, 22.5, 25.5),
+          -math.pi / 2,
+          math.pi / 2,
           false,
           line,
         );
       case Skill.fakes:
-        // A page, and a cross on it.
-        canvas.drawPath(
-          Path()
-            ..moveTo(4, 2.5)
-            ..lineTo(13, 2.5)
-            ..lineTo(17, 6.5)
-            ..lineTo(17, 10),
-          line,
-        );
-        canvas.drawPath(
-          Path()
-            ..moveTo(4, 2.5)
-            ..lineTo(4, 19.5)
-            ..lineTo(11, 19.5),
-          line,
-        );
-        canvas.drawLine(const Offset(7, 8), const Offset(13.5, 8), line);
-        canvas.drawLine(const Offset(7, 11.5), const Offset(11, 11.5), line);
-        canvas.drawCircle(const Offset(16.5, 16.5), 3.8, line);
-        canvas.drawLine(const Offset(15, 15), const Offset(18, 18), line);
-        canvas.drawLine(const Offset(18, 15), const Offset(15, 18), line);
+        // A page, struck through.
+        poly(const [
+          Offset(5, 2.5),
+          Offset(13, 2.5),
+          Offset(17, 6.5),
+          Offset(17, 19.5),
+          Offset(5, 19.5),
+        ], close: true);
+        poly(const [Offset(13, 2.5), Offset(13, 6.5), Offset(17, 6.5)]);
+        canvas.drawLine(const Offset(8, 10), const Offset(14, 10), line);
+        canvas.drawLine(const Offset(8, 13.5), const Offset(12, 13.5), line);
+        canvas.drawLine(const Offset(2.5, 20.5), const Offset(19.5, 1.5), line);
       case Skill.science:
-        // A microscope: the flask is the Science subject's own mark, and a
-        // card of Science carrying both would show the same thing twice.
-        canvas.drawPath(
-          Path()
-            ..moveTo(7.2, 3.6)
-            ..lineTo(10.4, 2.2)
-            ..lineTo(13.6, 9.6)
-            ..lineTo(10.4, 11)
-            ..close(),
-          line,
-        );
-        canvas.drawLine(const Offset(12, 10.4), const Offset(12.9, 12.6), line);
-        canvas.drawLine(
-          const Offset(9.2, 14.2),
-          const Offset(15.4, 14.2),
-          line,
-        );
-        canvas.drawPath(
-          Path()
-            ..moveTo(12.6, 5.6)
-            ..quadraticBezierTo(18.6, 7.4, 17.2, 15)
-            ..lineTo(17.2, 19.5),
-          line,
-        );
-        canvas.drawLine(
-          const Offset(4.5, 19.5),
-          const Offset(19.5, 19.5),
-          line,
-        );
+        // An atom: the flask is the Science subject's own mark, and a card
+        // of Science carrying both would show the same thing twice.
+        for (final double turn in [0, math.pi / 3, -math.pi / 3]) {
+          canvas.save();
+          canvas.translate(11, 11);
+          canvas.rotate(turn);
+          canvas.drawOval(
+            Rect.fromCenter(center: Offset.zero, width: 18, height: 6.6),
+            line,
+          );
+          canvas.restore();
+        }
+        canvas.drawCircle(const Offset(11, 11), 1.5, fill);
       case Skill.focus:
         // A target.
-        canvas.drawCircle(const Offset(11, 11), 8.5, line);
-        canvas.drawCircle(const Offset(11, 11), 5, line);
-        canvas.drawCircle(const Offset(11, 11), 1.6, fill);
+        canvas.drawCircle(const Offset(11, 11), 8.3, line);
+        canvas.drawCircle(const Offset(11, 11), 4.6, line);
+        canvas.drawCircle(const Offset(11, 11), 1.4, fill);
       case Skill.lead:
-        // A flag.
+        // A pennant on its pole.
         canvas.drawLine(const Offset(5, 20), const Offset(5, 2.5), line);
-        canvas.drawPath(
-          Path()
-            ..moveTo(5, 3.5)
-            ..quadraticBezierTo(9, 1.8, 12, 3.5)
-            ..quadraticBezierTo(15.5, 5.3, 19, 3.5)
-            ..lineTo(19, 11.5)
-            ..quadraticBezierTo(15.5, 13.3, 12, 11.5)
-            ..quadraticBezierTo(9, 9.8, 5, 11.5),
-          line,
-        );
+        poly(const [
+          Offset(5, 3.5),
+          Offset(18, 3.5),
+          Offset(14.5, 7.5),
+          Offset(18, 11.5),
+          Offset(5, 11.5),
+        ]);
       case Skill.culture:
-        // The globe.
-        canvas.drawCircle(const Offset(11, 11), 8.5, line);
-        canvas.drawOval(const Rect.fromLTRB(7, 2.5, 15, 19.5), line);
-        canvas.drawLine(const Offset(2.5, 11), const Offset(19.5, 11), line);
+        // A book, open.
+        for (final double side in [-1, 1]) {
+          canvas.drawPath(
+            Path()
+              ..moveTo(11, 6)
+              ..quadraticBezierTo(11 + side * 4.5, 3.6, 11 + side * 8.5, 4.6)
+              ..lineTo(11 + side * 8.5, 16.8)
+              ..quadraticBezierTo(11 + side * 4.5, 15.8, 11, 18.2),
+            line,
+          );
+        }
+        canvas.drawLine(const Offset(11, 6), const Offset(11, 18.2), line);
     }
     canvas.restore();
   }

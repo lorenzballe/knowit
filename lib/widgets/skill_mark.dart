@@ -20,6 +20,7 @@ import 'chunky.dart';
 import 'learn_looks.dart' show showFocusMarkSheet;
 import 'liked_mark.dart';
 import 'skill_score.dart';
+import 'training.dart' show SkillBadge;
 
 /// The mark of the skill in focus a card trains: the skill's own glyph, as
 /// small as the heart a liked card carries and in the same ink, in the
@@ -214,30 +215,7 @@ class SkillMarkSheet extends StatelessWidget {
             const SizedBox(height: 22),
             Row(
               children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: skill.hues,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: skill.hues.last.withValues(alpha: 0.3),
-                        blurRadius: 14,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  alignment: Alignment.center,
-                  child: CustomPaint(
-                    size: const Size.square(32),
-                    painter: SkillGlyph(skill, skill.onHues),
-                  ),
-                ),
+                SkillBadge(skill: skill, size: 52),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

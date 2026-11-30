@@ -47,7 +47,6 @@ import 'archive_screen.dart';
 import 'saved_screen.dart';
 import 'how_screen.dart';
 import 'paywall_screen.dart';
-import '../widgets/aim_picker.dart';
 import '../widgets/learn_looks.dart';
 import 'topics_screen.dart';
 import 'tune_screen.dart';
@@ -450,12 +449,9 @@ class ProfileScreen extends StatelessWidget {
           // (lib/widgets/profile_loves.dart).
           const SizedBox(height: 22),
           ProfileLoves(app: app),
-          // Where the reader wants to see more clearly, beside the subjects
-          // because both decide what they are dealt: the six areas of a life
-          // the cards name, each in its own colour, one picked
-          // (lib/widgets/aim_picker.dart).
-          const SizedBox(height: 22),
-          ProfileAim(app: app),
+          // Where the reader wants to be sharper is picked inside What to
+          // learn now (lib/widgets/skills_sheet.dart): one place for the
+          // training, opened from the box under this.
           // What the reader is training, under what they read: not a second
           // wall of coloured pills, but the skills picked with their levels;
           // or what What to learn's look the developer tools try puts here
