@@ -50,7 +50,7 @@ void openSkills(BuildContext context, AppState app, {required String from}) {
       .push(MaterialPageRoute<void>(builder: (_) => SkillsScreen(app: app)));
 }
 
-/// A skill's badge: its mark in the page's ink on a square of the
+/// A skill's badge: its mark in the skill's own ink on a square of the
 /// page's faint ground, as What to learn, the mark's sheet and Your journey
 /// draw it. No fill of colour: where a skill is picked its row's edge says
 /// its colour, and a wall of bright tiles read as stickers, not a page.
@@ -73,7 +73,7 @@ class SkillBadge extends StatelessWidget {
       alignment: Alignment.center,
       child: CustomPaint(
         size: Size.square(size * 0.6),
-        painter: SkillGlyph(skill, p.ink.withValues(alpha: 0.82)),
+        painter: SkillGlyph(skill, skill.mark(p.isDark)),
       ),
     );
   }

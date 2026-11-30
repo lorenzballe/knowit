@@ -169,7 +169,6 @@ class SkillsSheet extends StatelessWidget {
                         },
                         onPick: _toggleGoal,
                         keyPrefix: 'profile-skills-goal-',
-                        quiet: true,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -209,7 +208,7 @@ class SkillsReading extends StatelessWidget {
     final l = context.l10n;
     final p = context.p;
     final SkillTally? b = best;
-
+    final Color glow = b == null ? p.inkMuted : b.skill.hues.first;
     Widget row(String label, SkillTally t) => Row(
       children: [
         SkillBadge(skill: t.skill, size: 40),
@@ -253,10 +252,28 @@ class SkillsReading extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: p.line),
+        border: Border.all(color: glow.withValues(alpha: 0.45), width: 1.2),
+        boxShadow: [
+          BoxShadow(
+            color: glow.withValues(alpha: p.isDark ? 0.22 : 0.16),
+            blurRadius: 28,
+            spreadRadius: -6,
+            offset: const Offset(0, 12),
+          ),
+        ],
       ),
       child: DecoratedBox(
-        decoration: const BoxDecoration(),
+        // The best skill's own light from the corner, under the words.
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(-1, -1),
+            radius: 1.4,
+            colors: [
+              glow.withValues(alpha: p.isDark ? 0.20 : 0.12),
+              glow.withValues(alpha: 0),
+            ],
+          ),
+        ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
           child: Column(
@@ -428,8 +445,7 @@ class SkillRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final p = context.p;
-    // In ink, as a page of print: the colour stayed only in the mark.
-    final Color tone = p.ink;
+    final Color tone = skill.mark(p.isDark);
     final double edge = on ? 1.6 : 1;
     final String name = l.skillName(skill.name);
     final String line = l.skillLine(skill.name);
@@ -474,9 +490,22 @@ class SkillRow extends StatelessWidget {
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: on ? tone.withValues(alpha: 0.85) : p.line,
+              color: on ? tone : tone.withValues(alpha: p.isDark ? 0.34 : 0.4),
               width: edge,
             ),
+            // Lit from under in its colour rather than washed in it: a
+            // yellow laid faint on the night is olive, a glow of it is
+            // still yellow.
+            boxShadow: [
+              BoxShadow(
+                color: tone.withValues(
+                  alpha: on ? (p.isDark ? 0.34 : 0.26) : 0,
+                ),
+                blurRadius: 20,
+                spreadRadius: -3,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
           child: stacked
               ? Column(

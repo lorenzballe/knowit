@@ -855,12 +855,7 @@ class AimTiles extends StatelessWidget {
     required this.onPick,
     required this.keyPrefix,
     this.many,
-    this.quiet = false,
   });
-
-  /// Drawn as What to learn sets its rows: in ink and hairline, with no
-  /// disc of colour and no glow (AimTile.quiet).
-  final bool quiet;
 
   final Goal? picked;
   final ValueChanged<Goal> onPick;
@@ -944,7 +939,6 @@ class AimTiles extends StatelessWidget {
         goal: g,
         on: many?.contains(g) ?? picked == g,
         multi: many != null,
-        quiet: quiet,
         onTap: () => onPick(g),
         nameSize: layout.name,
         lineSize: layout.line,
@@ -1000,13 +994,7 @@ class AimTile extends StatelessWidget {
     this.nameSize = largestName,
     this.lineSize = largestLine,
     this.multi = false,
-    this.quiet = false,
   });
-
-  /// Set as a page of print rather than a box of colours: the area's sign
-  /// in fine ink on a faint square, a hairline edge that turns to ink when
-  /// picked, a ring ticked in ink, and nothing lit from under.
-  final bool quiet;
 
   final Goal goal;
   final bool on;
@@ -1038,11 +1026,8 @@ class AimTile extends StatelessWidget {
     final p = context.p;
     final String name = goalName(l, goal);
     final String line = goalLine(l, goal);
-    final Color tone = quiet ? p.ink : goalTone(goal, p);
+    final Color tone = goalTone(goal, p);
     final double edge = on ? 1.6 : 1;
-    final Color rim = quiet
-        ? (on ? p.ink.withValues(alpha: 0.85) : p.line)
-        : (on ? tone : tone.withValues(alpha: p.isDark ? 0.34 : 0.4));
     final Widget ring = AnimatedContainer(
       duration: _turn,
       width: 22,
@@ -1071,14 +1056,17 @@ class AimTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: rim, width: edge),
+            border: Border.all(
+              color: on ? tone : tone.withValues(alpha: p.isDark ? 0.34 : 0.4),
+              width: edge,
+            ),
             // Lit from under in its colour rather than washed in it: a
             // yellow laid faint on the night is olive, a glow of it is
-            // still yellow. Quiet, nothing is lit.
+            // still yellow.
             boxShadow: [
               BoxShadow(
                 color: tone.withValues(
-                  alpha: on && !quiet ? (p.isDark ? 0.34 : 0.26) : 0,
+                  alpha: on ? (p.isDark ? 0.34 : 0.26) : 0,
                 ),
                 blurRadius: 20,
                 spreadRadius: -3,
@@ -1092,23 +1080,7 @@ class AimTile extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  if (quiet)
-                    Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(34 * 0.28),
-                        color: p.ink.withValues(alpha: p.isDark ? 0.07 : 0.045),
-                      ),
-                      alignment: Alignment.center,
-                      child: Icon(
-                        goalIcon(goal),
-                        size: 18,
-                        color: p.ink.withValues(alpha: 0.82),
-                      ),
-                    )
-                  else
-                    AimDisc(goal: goal, size: 34),
+                  AimDisc(goal: goal, size: 34),
                   const Spacer(),
                   ring,
                 ],
