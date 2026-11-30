@@ -136,7 +136,7 @@
           <button type="button" class="pc pc-play" data-shelf-play aria-label="Pause the cards"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.2-5.2z"/></svg></button>
           <button type="button" class="pc" data-shelf-go="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
         </div>
-        <p class="phone-note">Real cards from the app, drawn to be played.<br>Five more tomorrow.</p>
+        <p class="phone-note">Real cards from the app, many drawn to be played.<br>Five more tomorrow.</p>
       </div>
     </div></div>
     <script>
@@ -214,6 +214,18 @@
       ["space-moon-flag-wave", "a flag planted on the Moon"],
       ["sport-ancient-2", "an ancient long jumper with stone weights"]
       ];
+      // And a few of the plain cards, the ones without a drawing, as most of
+      // the app's cards are: one of them on the phone every day, in the
+      // middle of the five, its picture the app's own (tool/site_plain_shots.dart).
+      const PLAIN = [
+      ["maths-area-and-volume-5", "which is the most pizza, one large or several small"],
+      ["maths-big-numbers-4", "how many people have ever been born"],
+      ["maths-averages-8", "what a 3.5-star average is made of"],
+      ["thinking-9", "what buy three, get the cheapest free really takes off"],
+      ["thinking-11", "whether a long run of passed checks makes a failure due"],
+      ["maths-algorithms-3", "how many higher-or-lower guesses find a number up to a million"],
+      ["economics-4", "how average pay can rise while everyone earns less"]
+      ];
       const SUBJECTS = { science: ['Science', '#00E5A0'], technology: ['Technology', '#00A6FF'], nature: ['Nature', '#00D451'], history: ['History', '#FFB000'], thinking: ['Thinking', '#F2F1EC'], medicine: ['Medicine', '#FF3B30'], maths: ['Maths', '#0E9A70'], psychology: ['Psychology', '#9B5CFF'], economics: ['Economics', '#FFE600'], human_body: ['Human body', '#FF2D5F'], food: ['Food', '#FF7A1A'], space: ['Space', '#2B5CFF'], sport: ['Sport', '#A6FF00'] };
       const now = new Date();
       const day = Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 864e5));
@@ -256,7 +268,13 @@
         dealt = dealCycle(c, last);
         last = dealt.phone[DAYS - 1].concat(dealt.ring[DAYS - 1]).map(x => x.id);
       }
-      const five = dealt.phone[at], four = dealt.ring[at];
+      const five = dealt.phone[at].slice(), four = dealt.ring[at];
+      for (let k = 0; k < PLAIN.length; k++) {
+        const [id, what] = PLAIN[(day + k) % PLAIN.length], sub = id.split('-')[0];
+        if (five.some((x, i) => i !== 2 && x.s === sub)) continue;
+        five[2] = { id, what, s: sub, plain: true };
+        break;
+      }
       const pic = (id, side, large) => '/cards/thumbs/' + (large ? 'large/' : '') + id + '-' + side + '.webp';
       const shelf = document.querySelector('[data-shelf]');
       if (shelf) five.forEach((c, i) => {
@@ -271,9 +289,14 @@
         card.style.setProperty('--c', colour);
         card.style.setProperty('--o', i === 4 ? -1 : i);
         const img = document.createElement('img');
-        img.src = pic(c.id, 'front', true);
-        img.srcset = pic(c.id, 'front') + ' 458w, ' + pic(c.id, 'front', true) + ' 915w';
-        img.sizes = '240px';
+        if (c.plain) {
+          card.dataset.plain = '';
+          img.src = '/assets/plain/' + c.id + '-front.webp';
+        } else {
+          img.src = pic(c.id, 'front', true);
+          img.srcset = pic(c.id, 'front') + ' 458w, ' + pic(c.id, 'front', true) + ' 915w';
+          img.sizes = '240px';
+        }
         img.width = 915; img.height = 1515;
         img.decoding = 'async';
         img.alt = shelf.dataset.tCard.replace('{subject}', name).replace('{what}', c.what);
@@ -305,9 +328,12 @@
     <p class="five-when" data-reveal><span class="live-dot" aria-hidden="true"></span><span>Today’s challenge</span><span class="sep" aria-hidden="true">·</span><span id="five-date"></span><span class="sep" aria-hidden="true">·</span><span id="five-next"></span></p>
     <h2 class="h2" id="five-title" data-reveal style="--d:70ms">Five questions, the same for everyone today.</h2>
     <p class="lede" data-reveal style="--d:140ms">The five at the top of Explore in the app this morning, each from another subject. Answer one here.</p>
-    <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Next question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
   </div>
-  <ol class="row five-row" id="five-row" aria-label="Today’s challenge, five questions"></ol>
+  <div class="five-stage">
+    <button type="button" class="row-btn five-prev" data-hide-mobile data-row="prev" aria-label="Previous question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <ol class="row five-row" id="five-row" aria-label="Today’s challenge, five questions"></ol>
+    <button type="button" class="row-btn five-next" data-hide-mobile data-row="next" aria-label="Next question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
   <div class="row-dots" data-row-dots aria-hidden="true"></div>
   <p class="five-note wrap">In the app you lock in all five, then see your score out of 500 beside everyone who played today.</p>
 </section>
@@ -323,6 +349,18 @@
   <div class="row" id="day-row" data-scroll-row data-reveal-group>
     <article class="step lift" data-reveal data-spot style="--d:0ms">
       <span class="step-num" aria-hidden="true">01</span>
+      <p class="k">The first day</p>
+      <h3>A short welcome</h3>
+      <p>Six scenes on what the app does, then your first five.</p>
+      <div class="peek">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/app-welcome.webp" width="840" height="1826" alt="The welcome: a fan of drawn cards under the word Astute, and Five cards a day: twenty subjects, a question on every card, many of them drawn" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
+      </div>
+    </article>
+    <article class="step lift" data-reveal data-spot style="--d:90ms">
+      <span class="step-num" aria-hidden="true">02</span>
       <p class="k">Every morning</p>
       <h3>Five new cards</h3>
       <p>From your subjects. Some are drawings you can play with.</p>
@@ -333,20 +371,20 @@
         </div>
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:90ms">
-      <span class="step-num" aria-hidden="true">02</span>
-      <p class="k">Your mix</p>
-      <h3>Your subjects, your level</h3>
-      <p>Never one you've read.</p>
-      <div class="step-art mini-grid" aria-hidden="true">
-        <div style="--c:#FFE600; --ink:16 16 12"><svg class="mark" aria-hidden="true"><use href="#subject-economics"/></svg>Economics</div>
-        <div style="--c:#9B5CFF; --ink:255 255 255"><svg class="mark" aria-hidden="true"><use href="#subject-psychology"/></svg>Psychology</div>
-        <div style="--c:#00D451; --ink:16 16 12"><svg class="mark" aria-hidden="true"><use href="#subject-nature"/></svg>Nature</div>
-        <div style="--c:#00D9D9; --ink:16 16 12"><svg class="mark" aria-hidden="true"><use href="#subject-language"/></svg>Language</div>
-      </div>
-    </article>
     <article class="step lift" data-reveal data-spot style="--d:180ms">
       <span class="step-num" aria-hidden="true">03</span>
+      <p class="k">Your mix</p>
+      <h3>Your subjects, your level</h3>
+      <p>Turn a subject down to see less of it, or off altogether. Never a card you have read.</p>
+      <div class="peek">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/app-mix.webp" width="840" height="1826" alt="The welcome on your mix: the subjects as coloured buttons, from Space and Psychology to Music and Cinema" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
+      </div>
+    </article>
+    <article class="step lift" data-reveal data-spot style="--d:270ms">
+      <span class="step-num" aria-hidden="true">04</span>
       <p class="k">Your call</p>
       <h3>Say how sure you are</h3>
       <p>Then see whether you were right to be.</p>
@@ -355,20 +393,32 @@
         <div><span>50</span><span>60</span><span class="on">70</span><span>80</span><span>90</span></div>
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:270ms">
-      <span class="step-num" aria-hidden="true">04</span>
+    <article class="step lift" data-reveal data-spot style="--d:360ms">
+      <span class="step-num" aria-hidden="true">05</span>
       <p class="k">The reveal</p>
       <h3>Turn it over</h3>
-      <p>The answer, what to keep, and where it comes from.</p>
-      <div class="peek">
+      <p>The answer and what to keep. At its foot, Go deeper and Why this card.</p>
+      <div class="peek foot">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/app-flipped.webp" width="840" height="1826" alt="A drawn Economics card turned over: over 25 billion dollars in ships stuck in the Gulf, the drawing as it ends, the answer, what to keep and the source" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/app-words.webp" width="840" height="1826" alt="A Nature card turned over: Right, at 80 per cent sure, the answer on what a chance of rain means, the trap, what to keep, and Go deeper and Why this card at its foot" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:360ms">
-      <span class="step-num" aria-hidden="true">05</span>
+    <article class="step lift" data-reveal data-spot style="--d:450ms">
+      <span class="step-num" aria-hidden="true">06</span>
+      <p class="k">Below the card</p>
+      <h3>Go deeper</h3>
+      <p>Explained simply, and why it matters, under every card.</p>
+      <div class="peek">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/app-deeper.webp" width="840" height="1826" alt="Go deeper, over the card it opens from: a Maths card on a stranger who emails ten correct stock tips, explained simply, and why it matters" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
+      </div>
+    </article>
+    <article class="step lift" data-reveal data-spot style="--d:540ms">
+      <span class="step-num" aria-hidden="true">07</span>
       <p class="k">Yours to send</p>
       <h3>Share your day</h3>
       <p>The five you read, as one picture for a friend.</p>
@@ -376,14 +426,14 @@
         <img class="shared" src="/assets/share-day.webp" width="720" height="900" alt="The day as a picture to send: Today's five for Saturday 28 November, led by a Nature card on half of Etna falling into the sea, with a 12-day streak" loading="lazy" decoding="async">
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:450ms">
-      <span class="step-num" aria-hidden="true">06</span>
+    <article class="step lift" data-reveal data-spot style="--d:630ms">
+      <span class="step-num" aria-hidden="true">08</span>
       <p class="k">The streak</p>
       <h3>Come back tomorrow</h3>
-      <p>A streak, with freezes for the evening you forget.</p>
+      <p>The day ends on tomorrow’s first subject and when it comes. A streak, with freezes for the evening you forget.</p>
       <div class="peek">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="Day 12, the five read: a Nature card on half of Etna falling into the sea at the front of the day's cards, See again beside the share, tomorrow's first subject, and the way to Your journey" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="The day done: the five read, a Nature card on half of Etna falling into the sea at the front, tomorrow’s first subject and when it comes, and the way to Your journey" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
@@ -704,7 +754,7 @@
       <figcaption><b>03</b>Go deeper</figcaption>
     </figure>
     <figure class="shot" data-reveal style="--d:210ms">
-      <div class="device"><img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="Day 12, the five read: the shelf of the day's drawn cards, Etna in front, See again beside the share, tomorrow's first subject, and the way to Your journey" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
+      <div class="device"><img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="The day done: the five read, a Nature card on half of Etna falling into the sea at the front, tomorrow’s first subject and when it comes, and the way to Your journey" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
       <figcaption><b>04</b>Day done</figcaption>
     </figure>
     <figure class="shot" data-reveal style="--d:280ms">

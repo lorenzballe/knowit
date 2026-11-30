@@ -570,7 +570,8 @@
     // Asked for with a tap, it shows at once, coming in as it does in the app.
     const makeLive = asked => {
       const card = shelfCards[at];
-      if (!card || live) return;
+      // A plain card has no page of its own: its picture is all of it.
+      if (!card || live || 'plain' in card.dataset) return;
       const frame = document.createElement('iframe');
       frame.className = 'shelf-live';
       frame.title = (card.querySelector('img') || {}).alt || 'A card from Astute';
@@ -775,6 +776,16 @@
         }
         five.hidden = false;
         scrollRow(fiveRow);
+        // The arrow keys go from one question to the next while the five
+        // are on screen and nothing else has the keys.
+        document.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) return;
+          const r = fiveRow.getBoundingClientRect();
+          if (r.bottom < innerHeight * .25 || r.top > innerHeight * .75) return;
+          const b = $('[data-row="' + (e.key === 'ArrowLeft' ? 'prev' : 'next') + '"]', five);
+          if (b && !b.disabled) { e.preventDefault(); b.click(); }
+        });
         $$('[data-fit]', fiveRow).forEach(fitQuestion);
         if (still || !('IntersectionObserver' in window)) $$('[data-reveal]', five).forEach(reveal);
       })

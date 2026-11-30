@@ -18,8 +18,18 @@ void main() {
   final String page = File('site/index.html').readAsStringSync();
   final String script = page.substring(
     page.indexOf('const POOL = ['),
-    page.indexOf('const now = new Date();', page.indexOf('const POOL = [')),
+    page.indexOf('const PLAIN = [', page.indexOf('const POOL = [')),
   );
+  final String plainList = page.substring(
+    page.indexOf('const PLAIN = ['),
+    page.indexOf('const now = new Date();', page.indexOf('const PLAIN = [')),
+  );
+  final List<String> plain = [
+    for (final RegExpMatch m in RegExp(
+      r'\["([a-z_]+-[a-z0-9-]+)", "([^"]+)"\]',
+    ).allMatches(plainList))
+      m.group(1)!,
+  ];
   final List<(String, String)> pool = [
     for (final RegExpMatch m in RegExp(
       r'\["([a-z_]+-[a-z0-9-]+)", "([^"]+)"\]',
@@ -29,7 +39,7 @@ void main() {
   final Map<String, String> colours = {
     for (final RegExpMatch m in RegExp(
       r"(\w+): \['[^']+', '(#[0-9A-F]{6})'\]",
-    ).allMatches(script))
+    ).allMatches(plainList))
       m.group(1)!: m.group(2)!,
   };
 
@@ -68,6 +78,35 @@ void main() {
       expect(subjectKeyOf(card), subject);
       expect(colours[subject], AppState.hexOf(card.color), reason: subject);
       expect(what.trim(), isNotEmpty);
+    });
+  }
+
+  // The plain cards, one of which takes the middle of the phone's five each
+  // day: dealt, not drawn, with the app's own picture of their front
+  // (tool/site_plain_shots.dart), and of a subject the page has a colour for.
+  test('there are plain cards, more than one', () {
+    expect(plain.length, greaterThanOrEqualTo(5));
+    expect(plain.toSet(), hasLength(plain.length));
+  });
+  for (final String id in plain) {
+    test('plain $id', () {
+      final Pill? card = PillBank.byId(id);
+      expect(card, isNotNull, reason: 'not in the bank');
+      expect(
+        PillBank.cards.any((p) => p.id == id),
+        isTrue,
+        reason: 'not dealt',
+      );
+      expect(card!.mature, isFalse);
+      expect(card.web, isNull, reason: 'drawn: it belongs in the pool');
+      expect(
+        File('site/assets/plain/$id-front.webp').existsSync(),
+        isTrue,
+        reason: 'no picture: run tool/site_plain_shots.dart',
+      );
+      final String subject = id.split('-').first;
+      expect(subjectKeyOf(card), subject);
+      expect(colours[subject], AppState.hexOf(card.color), reason: subject);
     });
   }
 }

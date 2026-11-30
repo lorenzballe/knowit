@@ -31,6 +31,7 @@ PHONE = (840, 1826)
 SHOTS = {
     'today': ('app-today', PHONE),
     'answer': ('app-flipped', PHONE),
+    'answer-words': ('app-words', PHONE),
     'deeper': ('app-deeper', PHONE),
     'done': ('app-day-done', PHONE),
     'explore': ('app-explore', PHONE),
@@ -40,6 +41,14 @@ SHOTS = {
     'level': ('app-level', PHONE),
     'profile': ('app-profile', PHONE),
     'share-day': ('share-day', (720, 900)),
+}
+# And the welcome, from tool/welcome_shots.dart (LOOKS=mix, the look that
+# ships) taken into the same folder: its first scene, and the one where the
+# reader picks their mix. Its phone is a little narrower, so each is cut to
+# the site's shape before it is made smaller.
+WELCOME = {
+    '0': 'app-welcome',
+    '4': 'app-mix',
 }
 
 
@@ -56,6 +65,17 @@ def main(argv: list[str]) -> int:
         if not src.exists():
             continue
         picture = Image.open(src).convert('RGB').resize(size, Image.LANCZOS)
+        out = into / f'{name}.webp'
+        picture.save(out, 'WEBP', quality=82, method=6)
+        made.append(f'{out.relative_to(ROOT)} ({out.stat().st_size // 1024} kB)')
+    for scene, name in WELCOME.items():
+        found = sorted(shots.glob(f'welcome-*-mix-{scene}-rest.png'))
+        if not found:
+            continue
+        picture = Image.open(found[0]).convert('RGB')
+        w, h = picture.size
+        keep = round(h * PHONE[0] / PHONE[1])
+        picture = picture.crop(((w - keep) // 2, 0, (w - keep) // 2 + keep, h)).resize(PHONE, Image.LANCZOS)
         out = into / f'{name}.webp'
         picture.save(out, 'WEBP', quality=82, method=6)
         made.append(f'{out.relative_to(ROOT)} ({out.stat().st_size // 1024} kB)')

@@ -137,7 +137,7 @@
           <button type="button" class="pc pc-play" data-shelf-play aria-label="Ferma le carte"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.2-5.2z"/></svg></button>
           <button type="button" class="pc" data-shelf-go="1" aria-label="Carta successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
         </div>
-        <p class="phone-note">Carte vere dell’app, disegnate per essere giocate.<br>Domani altre cinque.</p>
+        <p class="phone-note">Carte vere dell’app, molte disegnate per essere giocate.<br>Domani altre cinque.</p>
       </div>
     </div></div>
     <script>
@@ -215,6 +215,18 @@
       ["space-moon-flag-wave", "una bandiera piantata sulla Luna"],
       ["sport-ancient-2", "un antico saltatore in lungo con i pesi di pietra"]
       ];
+      // And a few of the plain cards, the ones without a drawing, as most of
+      // the app's cards are: one of them on the phone every day, in the
+      // middle of the five, its picture the app's own (tool/site_plain_shots.dart).
+      const PLAIN = [
+      ["maths-area-and-volume-5", "dove c'è più pizza, in una grande o in tante piccole"],
+      ["maths-big-numbers-4", "quante persone sono nate in tutto"],
+      ["maths-averages-8", "di che cosa è fatta una media di 3,5 stelle"],
+      ["thinking-9", "quanto toglie davvero «prendi tre, il meno caro è gratis»"],
+      ["thinking-11", "se una lunga serie di controlli superati rende più vicino un guasto"],
+      ["maths-algorithms-3", "quanti «più alto o più basso» servono per trovare un numero fino a un milione"],
+      ["economics-4", "come può salire la paga media mentre tutti guadagnano meno"]
+      ];
       const SUBJECTS = { science: ['Scienza', '#00E5A0'], technology: ['Tecnologia', '#00A6FF'], nature: ['Natura', '#00D451'], history: ['Storia', '#FFB000'], thinking: ['Pensiero', '#F2F1EC'], medicine: ['Medicina', '#FF3B30'], maths: ['Matematica', '#0E9A70'], psychology: ['Psicologia', '#9B5CFF'], economics: ['Economia', '#FFE600'], human_body: ['Corpo umano', '#FF2D5F'], food: ['Cibo', '#FF7A1A'], space: ['Spazio', '#2B5CFF'], sport: ['Sport', '#A6FF00'] };
       const now = new Date();
       const day = Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 864e5));
@@ -257,7 +269,13 @@
         dealt = dealCycle(c, last);
         last = dealt.phone[DAYS - 1].concat(dealt.ring[DAYS - 1]).map(x => x.id);
       }
-      const five = dealt.phone[at], four = dealt.ring[at];
+      const five = dealt.phone[at].slice(), four = dealt.ring[at];
+      for (let k = 0; k < PLAIN.length; k++) {
+        const [id, what] = PLAIN[(day + k) % PLAIN.length], sub = id.split('-')[0];
+        if (five.some((x, i) => i !== 2 && x.s === sub)) continue;
+        five[2] = { id, what, s: sub, plain: true };
+        break;
+      }
       const pic = (id, side, large) => '/cards/thumbs/' + (large ? 'large/' : '') + id + '-' + side + '.webp';
       const shelf = document.querySelector('[data-shelf]');
       if (shelf) five.forEach((c, i) => {
@@ -272,9 +290,14 @@
         card.style.setProperty('--c', colour);
         card.style.setProperty('--o', i === 4 ? -1 : i);
         const img = document.createElement('img');
-        img.src = pic(c.id, 'front', true);
-        img.srcset = pic(c.id, 'front') + ' 458w, ' + pic(c.id, 'front', true) + ' 915w';
-        img.sizes = '240px';
+        if (c.plain) {
+          card.dataset.plain = '';
+          img.src = '/assets/plain/' + c.id + '-front.webp';
+        } else {
+          img.src = pic(c.id, 'front', true);
+          img.srcset = pic(c.id, 'front') + ' 458w, ' + pic(c.id, 'front', true) + ' 915w';
+          img.sizes = '240px';
+        }
         img.width = 915; img.height = 1515;
         img.decoding = 'async';
         img.alt = shelf.dataset.tCard.replace('{subject}', name).replace('{what}', c.what);
@@ -306,9 +329,12 @@
     <p class="five-when" data-reveal><span class="live-dot" aria-hidden="true"></span><span>La sfida di oggi</span><span class="sep" aria-hidden="true">·</span><span id="five-date"></span><span class="sep" aria-hidden="true">·</span><span id="five-next"></span></p>
     <h2 class="h2" id="five-title" data-reveal style="--d:70ms">Cinque domande, oggi le stesse per tutti.</h2>
     <p class="lede" data-reveal style="--d:140ms">Le cinque in cima a Esplora nell’app, stamattina, ognuna di una materia diversa. Rispondi a una qui.</p>
-    <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Domanda precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Domanda successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
   </div>
-  <ol class="row five-row" id="five-row" aria-label="La sfida di oggi, cinque domande"></ol>
+  <div class="five-stage">
+    <button type="button" class="row-btn five-prev" data-hide-mobile data-row="prev" aria-label="Domanda precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <ol class="row five-row" id="five-row" aria-label="La sfida di oggi, cinque domande"></ol>
+    <button type="button" class="row-btn five-next" data-hide-mobile data-row="next" aria-label="Domanda successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
   <div class="row-dots" data-row-dots aria-hidden="true"></div>
   <p class="five-note wrap">Nell’app confermi tutte e cinque, poi vedi il tuo punteggio su 500 accanto a quello di chi ha giocato oggi.</p>
 </section>
@@ -324,6 +350,18 @@
   <div class="row" id="day-row" data-scroll-row data-reveal-group>
     <article class="step lift" data-reveal data-spot style="--d:0ms">
       <span class="step-num" aria-hidden="true">01</span>
+      <p class="k">Il primo giorno</p>
+      <h3>Un benvenuto breve</h3>
+      <p>Sei scene su che cosa fa l’app, poi le tue prime cinque.</p>
+      <div class="peek">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/it/app-welcome.webp" width="840" height="1826" alt="Il benvenuto: un ventaglio di carte disegnate sotto la scritta Astute, e Cinque carte al giorno: venti materie, una domanda su ogni carta, molte disegnate" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
+      </div>
+    </article>
+    <article class="step lift" data-reveal data-spot style="--d:90ms">
+      <span class="step-num" aria-hidden="true">02</span>
       <p class="k">Ogni mattina</p>
       <h3>Cinque carte nuove</h3>
       <p>Dalle tue materie. Alcune sono disegni con cui giocare.</p>
@@ -334,20 +372,20 @@
         </div>
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:90ms">
-      <span class="step-num" aria-hidden="true">02</span>
-      <p class="k">Il tuo mix</p>
-      <h3>Le tue materie, il tuo livello</h3>
-      <p>Mai una che hai già letto.</p>
-      <div class="step-art mini-grid" aria-hidden="true">
-        <div style="--c:#FFE600; --ink:16 16 12"><svg class="mark" aria-hidden="true"><use href="#subject-economics"/></svg>Economia</div>
-        <div style="--c:#9B5CFF; --ink:255 255 255"><svg class="mark" aria-hidden="true"><use href="#subject-psychology"/></svg>Psicologia</div>
-        <div style="--c:#00D451; --ink:16 16 12"><svg class="mark" aria-hidden="true"><use href="#subject-nature"/></svg>Natura</div>
-        <div style="--c:#00D9D9; --ink:16 16 12"><svg class="mark" aria-hidden="true"><use href="#subject-language"/></svg>Lingua</div>
-      </div>
-    </article>
     <article class="step lift" data-reveal data-spot style="--d:180ms">
       <span class="step-num" aria-hidden="true">03</span>
+      <p class="k">Il tuo mix</p>
+      <h3>Le tue materie, il tuo livello</h3>
+      <p>Abbassa una materia per vederne meno, o spegnila del tutto. Mai una carta già letta.</p>
+      <div class="peek">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/it/app-mix.webp" width="840" height="1826" alt="Il benvenuto sul tuo mix: le materie come bottoni colorati, da Spazio e Psicologia a Musica e Cinema" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
+      </div>
+    </article>
+    <article class="step lift" data-reveal data-spot style="--d:270ms">
+      <span class="step-num" aria-hidden="true">04</span>
       <p class="k">Decidi tu</p>
       <h3>Di’ quanto sei sicuro</h3>
       <p>Poi scopri se avevi ragione a esserlo.</p>
@@ -356,20 +394,32 @@
         <div><span>50</span><span>60</span><span class="on">70</span><span>80</span><span>90</span></div>
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:270ms">
-      <span class="step-num" aria-hidden="true">04</span>
+    <article class="step lift" data-reveal data-spot style="--d:360ms">
+      <span class="step-num" aria-hidden="true">05</span>
       <p class="k">Il retro</p>
       <h3>Girala</h3>
-      <p>La risposta, cosa portare con te, e da dove viene.</p>
-      <div class="peek">
+      <p>La risposta e che cosa portare con te. In fondo, Approfondisci e Perché questa carta.</p>
+      <div class="peek foot">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/it/app-flipped.webp" width="840" height="1826" alt="Una carta disegnata di Economia, girata: oltre 25 miliardi di dollari in navi bloccate nel Golfo, il disegno alla fine, la risposta, cosa portare con te e la fonte" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/it/app-words.webp" width="840" height="1826" alt="Una carta di Natura girata: Giusto, sicuro all’80 per cento, la risposta su che cosa vuol dire una probabilità di pioggia, la trappola, che cosa portare con te, e in fondo Approfondisci e Perché questa carta" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:360ms">
-      <span class="step-num" aria-hidden="true">05</span>
+    <article class="step lift" data-reveal data-spot style="--d:450ms">
+      <span class="step-num" aria-hidden="true">06</span>
+      <p class="k">Sotto la carta</p>
+      <h3>Approfondisci</h3>
+      <p>Spiegata in modo semplice, e perché conta, sotto ogni carta.</p>
+      <div class="peek">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/it/app-deeper.webp" width="840" height="1826" alt="Approfondisci, sopra la carta da cui si apre: una carta di Matematica su uno sconosciuto che manda dieci consigli di borsa giusti, spiegata in modo semplice, e perché conta" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
+      </div>
+    </article>
+    <article class="step lift" data-reveal data-spot style="--d:540ms">
+      <span class="step-num" aria-hidden="true">07</span>
       <p class="k">Da mandare</p>
       <h3>Condividi la giornata</h3>
       <p>Le cinque che hai letto, in un’immagine sola per un amico.</p>
@@ -377,14 +427,14 @@
         <img class="shared" src="/assets/it/share-day.webp" width="720" height="900" alt="La giornata come immagine da mandare: le cinque di sabato 28 novembre, aperte da una carta di Natura su metà dell’Etna che cade in mare, con una serie di 12 giorni" loading="lazy" decoding="async">
       </div>
     </article>
-    <article class="step lift" data-reveal data-spot style="--d:450ms">
-      <span class="step-num" aria-hidden="true">06</span>
+    <article class="step lift" data-reveal data-spot style="--d:630ms">
+      <span class="step-num" aria-hidden="true">08</span>
       <p class="k">La serie</p>
       <h3>Torna domani</h3>
-      <p>Una serie, con i jolly per la sera in cui te ne dimentichi.</p>
+      <p>La giornata finisce sulla prima materia di domani e su quando arriva. Una serie, con i jolly per la sera in cui te ne dimentichi.</p>
       <div class="peek">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/it/app-day-done.webp" width="840" height="1826" alt="Giorno 12, le cinque lette: davanti alle carte del giorno una carta di Natura su metà dell’Etna che cade in mare, Rivedi accanto alla condivisione, la prima materia di domani e la strada per Il tuo viaggio" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/it/app-day-done.webp" width="840" height="1826" alt="La giornata finita: le cinque lette, davanti una carta di Natura su mezzo Etna che cade in mare, la prima materia di domani e quando arriva, e la strada per Il tuo viaggio" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
@@ -705,7 +755,7 @@
       <figcaption><b>03</b>Approfondisci</figcaption>
     </figure>
     <figure class="shot" data-reveal style="--d:210ms">
-      <div class="device"><img class="screen" src="/assets/it/app-day-done.webp" width="840" height="1826" alt="Giorno 12, le cinque lette: lo scaffale delle carte disegnate del giorno, l’Etna davanti, Rivedi accanto alla condivisione, la prima materia di domani e la strada per Il tuo viaggio" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
+      <div class="device"><img class="screen" src="/assets/it/app-day-done.webp" width="840" height="1826" alt="La giornata finita: le cinque lette, davanti una carta di Natura su mezzo Etna che cade in mare, la prima materia di domani e quando arriva, e la strada per Il tuo viaggio" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
       <figcaption><b>04</b>Giornata finita</figcaption>
     </figure>
     <figure class="shot" data-reveal style="--d:280ms">
