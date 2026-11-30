@@ -173,11 +173,18 @@ class SkillGlyph extends CustomPainter {
           hair,
         );
       case Skill.numbers:
-        // Three bars on a baseline, rising, the last one solid.
-        canvas.drawLine(const Offset(2.5, 19), const Offset(19.5, 19), line);
-        canvas.drawRect(const Rect.fromLTRB(4.5, 12.5, 7.5, 19), line);
-        canvas.drawRect(const Rect.fromLTRB(9.5, 8.5, 12.5, 19), line);
-        canvas.drawRect(const Rect.fromLTRB(14.5, 3.5, 17.5, 19), fill);
+        // A bell curve over its baseline, broad and low as a real spread
+        // is, its tails easing into the line rather than standing on it,
+        // and the mean marked by a fine tick under the line.
+        canvas.drawLine(const Offset(1.5, 17), const Offset(20.5, 17), line);
+        canvas.drawPath(
+          Path()
+            ..moveTo(1.5, 15.2)
+            ..cubicTo(6, 15, 7.4, 6, 11, 6)
+            ..cubicTo(14.6, 6, 16, 15, 20.5, 15.2),
+          line,
+        );
+        canvas.drawLine(const Offset(11, 17), const Offset(11, 19.5), line);
       case Skill.talk:
         // A speech bubble, two lines in it.
         canvas.drawPath(
