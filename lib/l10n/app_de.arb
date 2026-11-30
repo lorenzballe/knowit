@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{Tag} other{Tage}}",
   "streakMomentWeek": "Eine ganze Woche. Morgen ist eine Karte mehr der fünf für dich ausgewählt.",
   "streakMomentNext": "Morgen werden es {next}.",
-  "deeperWatchMore": "Mehr im Video"
+  "deeperWatchMore": "Mehr im Video",
+  "introTopicsTitle": "Zwanzig Fächer, fünf Karten",
+  "introMixTitle": "Du wählst den Mix",
+  "introMixLine": "Dreh ein Fach runter, um weniger davon zu sehen, oder ganz aus.",
+  "introThirtyTitle": "Zwei Minuten am Tag",
+  "introThirtyLine": "Eine Benachrichtigung, fünf Karten und eine Serie, die du nicht reißen lassen willst.",
+  "introNotifyWhen": "Morgen, {time}",
+  "introNotifyLine": "Deine fünf sind bereit. Tag 1.",
+  "introOneOfFive": "1 VON 5",
+  "introDayOne": "TAG 1",
+  "introTapTomorrow": "MORGEN TIPPEN UND ERFAHREN",
+  "introDayOneTomorrow": "TAG 1 · MORGEN",
+  "introDaySevenStreak": "TAG 7 · ERSTE SERIE",
+  "introRainLine": "Jeden Morgen fünf neue, gezogen aus allen zwanzig."
 }

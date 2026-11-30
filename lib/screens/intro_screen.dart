@@ -80,7 +80,11 @@ const double kIntroDotsGap = 18;
 const double kIntroDotsHeight = 7 + 2 * 6;
 
 /// How many scenes the welcome has.
-const int kIntroScenes = 3;
+const int kIntroScenes = 6;
+
+/// The scene that names the source, under which the way to how the cards
+/// are written stands.
+const int kIntroSourceScene = 3;
 
 /// Under the dots: the swipe hint on the first scene and the way to How we
 /// write the cards on the last, with the room a line of either takes in any
@@ -396,12 +400,13 @@ class _IntroScreenState extends State<IntroScreen> {
                                 onTap: (i) => _go(i, by: 'dot'),
                               ),
                               // Under the dots, one line: on the first scene
-                              // that there is more to swipe to, on the last
-                              // the way to how the cards are written, which
-                              // that scene says are written with AI.
+                              // that there is more to swipe to, on the
+                              // source's the way to how the cards are
+                              // written, which that scene says are written
+                              // with AI.
                               SizedBox(
                                 height: hintSlot,
-                                child: _scene == _sceneCount - 1
+                                child: _scene == kIntroSourceScene
                                     ? _HowLink(onTap: _openHow)
                                     : AnimatedOpacity(
                                         opacity: _moved == 0 && _scene == 0
@@ -685,8 +690,11 @@ class _SceneCopy extends StatelessWidget {
   static (String, String) words(AppLocalizations l, int index) =>
       switch (index) {
         0 => (l.introFiveTitle, l.introFiveLine),
-        1 => (l.introSureTitle, l.introSureLine),
-        _ => (l.introSourceTitle, l.introSourceLine),
+        1 => (l.introTopicsTitle, l.introRainLine),
+        2 => (l.introSureTitle, l.introSureLine),
+        3 => (l.introSourceTitle, l.introSourceLine),
+        4 => (l.introMixTitle, l.introMixLine),
+        _ => (l.introThirtyTitle, l.introThirtyLine),
       };
 
   /// Fraunces at 30, every scene's, as the name over the first picture is

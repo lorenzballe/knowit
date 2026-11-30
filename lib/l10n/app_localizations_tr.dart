@@ -7848,4 +7848,48 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deeperWatchMore => 'Videoyu izle';
+
+  @override
+  String get introTopicsTitle => 'Yirmi konu, beş kart';
+
+  @override
+  String get introMixTitle => 'Karışımı sen seçersin';
+
+  @override
+  String get introMixLine =>
+      'Daha az görmek için bir konuyu kıs, ya da tamamen kapat.';
+
+  @override
+  String get introThirtyTitle => 'Günde iki dakika';
+
+  @override
+  String get introThirtyLine =>
+      'Bir bildirim, beş kart ve bozmak istemeyeceğin bir seri.';
+
+  @override
+  String introNotifyWhen(String time) {
+    return 'Yarın, $time';
+  }
+
+  @override
+  String get introNotifyLine => 'Beşin hazır. 1. gün.';
+
+  @override
+  String get introOneOfFive => '1 / 5';
+
+  @override
+  String get introDayOne => '1. GÜN';
+
+  @override
+  String get introTapTomorrow => 'CEVAP İÇİN YARIN DOKUN';
+
+  @override
+  String get introDayOneTomorrow => '1. GÜN · YARIN';
+
+  @override
+  String get introDaySevenStreak => '7. GÜN · İLK SERİ';
+
+  @override
+  String get introRainLine =>
+      'Her sabah yirmi konunun hepsinden beş yeni kart.';
 }

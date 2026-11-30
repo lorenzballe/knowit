@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{gün} other{gün}}",
   "streakMomentWeek": "Koca bir hafta. Yarın beş karttan biri daha senin için seçilecek.",
   "streakMomentNext": "Yarın {next} olur.",
-  "deeperWatchMore": "Videoyu izle"
+  "deeperWatchMore": "Videoyu izle",
+  "introTopicsTitle": "Yirmi konu, beş kart",
+  "introMixTitle": "Karışımı sen seçersin",
+  "introMixLine": "Daha az görmek için bir konuyu kıs, ya da tamamen kapat.",
+  "introThirtyTitle": "Günde iki dakika",
+  "introThirtyLine": "Bir bildirim, beş kart ve bozmak istemeyeceğin bir seri.",
+  "introNotifyWhen": "Yarın, {time}",
+  "introNotifyLine": "Beşin hazır. 1. gün.",
+  "introOneOfFive": "1 / 5",
+  "introDayOne": "1. GÜN",
+  "introTapTomorrow": "CEVAP İÇİN YARIN DOKUN",
+  "introDayOneTomorrow": "1. GÜN · YARIN",
+  "introDaySevenStreak": "7. GÜN · İLK SERİ",
+  "introRainLine": "Her sabah yirmi konunun hepsinden beş yeni kart."
 }

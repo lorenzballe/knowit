@@ -15,6 +15,7 @@ import 'package:astuto/measure/first_steps.dart';
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/how_screen.dart';
+import 'package:astuto/screens/intro_more_scenes.dart';
 import 'package:astuto/screens/intro_scenes.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/loves_screen.dart';
@@ -166,14 +167,19 @@ void main() {
 
         await tester.tapAt(const Offset(200, 120));
         await _settle(tester, 40);
+        expect(find.text('Twenty topics, five cards'), findsOneWidget);
+        expect(find.byType(IntroRain), findsOneWidget);
+
+        await tester.tapAt(const Offset(200, 120));
+        await _settle(tester, 40);
         expect(find.text('Say how sure you are'), findsOneWidget);
         expect(find.byType(IntroSure), findsOneWidget);
         // The app's own words, as the reader's language has them (English
         // keeps a no-break space before "sure").
         final AppLocalizations l = lookupAppLocalizations(const Locale('en'));
         expect(find.text(l.howSureAreYou), findsOneWidget);
-        expect(find.text(l.youSaidPercentSure(kIntroSaidSure)), findsOneWidget);
-        expect(find.text(l.rightOfAsked(kIntroRightOfTen, 10)), findsOneWidget);
+        // What was said and how often right, drawn on the ruler.
+        expect(find.byKey(const ValueKey('intro-sure-ruler')), findsOneWidget);
         expect(l.rightOfAsked(kIntroRightOfTen, 10), '7 of 10 right');
         expect(find.text(kIntroSureQuestion), findsOneWidget);
 
@@ -206,7 +212,8 @@ void main() {
       await _settle(tester);
       await tester.fling(find.byType(IntroScreen), const Offset(300, 0), 900);
       await _settle(tester, 30);
-      expect(find.text('Every card names its source'), findsOneWidget);
+      expect(find.text('Two minutes a day'), findsOneWidget);
+      expect(find.byType(IntroTomorrow), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('intro-start')));
       await tester.pump();
       expect(started, 1);
@@ -351,17 +358,14 @@ void main() {
         expect(before, isNotEmpty);
         await _settle(tester, 30);
         expect(drawn(), before);
-        // The second scene, read through at once: the choice made, the ten
-        // turned over, how many were right.
+        // Every further scene drawn still as well, and how sure read
+        // through at once: the choice made, the ruler drawn.
         await tester.tapAt(const Offset(200, 120));
         await tester.pump();
-        expect(
-          find.text(
-            lookupAppLocalizations(const Locale('en'))
-                .rightOfAsked(kIntroRightOfTen, 10),
-          ),
-          findsOneWidget,
-        );
+        expect(tester.takeException(), isNull);
+        await tester.tapAt(const Offset(200, 120));
+        await tester.pump();
+        expect(find.byKey(const ValueKey('intro-sure-ruler')), findsOneWidget);
         expect(find.byKey(const ValueKey('intro-sure-chosen')), findsOneWidget);
       });
     }

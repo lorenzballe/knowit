@@ -33,6 +33,7 @@ import 'package:astuto/debug_flags.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/profile_screen.dart';
+import 'package:astuto/screens/intro_screen.dart' show kIntroScenes;
 import 'package:astuto/state/debug_looks.dart';
 
 Future<void> _loadFonts() async {
@@ -156,8 +157,7 @@ void main() {
   /// The frames each scene is taken at, from when it comes up, and at rest.
   const Map<int, List<int>> frames = {
     0: [250, 650, 1100],
-    1: [700, 1500, 2600],
-    2: [500, 1300, 2000],
+    2: [700, 1500, 2600],
   };
   const int rest = 4200;
 
@@ -169,7 +169,7 @@ void main() {
     if (!looks.contains(look)) continue;
     testWidgets('the welcome, ${look.name}', (tester) async {
       await open(tester, look);
-      for (int scene = 0; scene < 3; scene++) {
+      for (int scene = 0; scene < kIntroScenes; scene++) {
         if (scene > 0) {
           await tester.tapAt(const Offset(195, 300));
           await tester.pump();
@@ -179,7 +179,7 @@ void main() {
         for (final int ms
             in (scene == 0 && look == IntroLook.mix
                 ? mixFrames
-                : frames[scene]!)) {
+                : frames[scene] ?? const [1500])) {
           await run(tester, ms - at);
           at = ms;
           // The mix's real cards come up as it gathers: decoded as they do.
@@ -227,7 +227,7 @@ void main() {
     for (final IntroLook look in IntroLook.values) {
       if (!looks.contains(look)) continue;
       await open(tester, look);
-      for (int scene = 0; scene < 3; scene++) {
+      for (int scene = 0; scene < kIntroScenes; scene++) {
         if (scene > 0) {
           await tester.tapAt(const Offset(160, 200));
           await tester.pump();

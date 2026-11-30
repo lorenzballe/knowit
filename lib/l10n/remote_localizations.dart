@@ -7482,4 +7482,55 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get deeperWatchMore =>
       _words.text('deeperWatchMore') ?? _base.deeperWatchMore;
+
+  @override
+  String get introTopicsTitle =>
+      _words.text('introTopicsTitle') ?? _base.introTopicsTitle;
+
+  @override
+  String get introMixTitle =>
+      _words.text('introMixTitle') ?? _base.introMixTitle;
+
+  @override
+  String get introMixLine => _words.text('introMixLine') ?? _base.introMixLine;
+
+  @override
+  String get introThirtyTitle =>
+      _words.text('introThirtyTitle') ?? _base.introThirtyTitle;
+
+  @override
+  String get introThirtyLine =>
+      _words.text('introThirtyLine') ?? _base.introThirtyLine;
+
+  @override
+  String introNotifyWhen(String time) =>
+      _words.format('introNotifyWhen', localeName, {'time': time}) ??
+      _base.introNotifyWhen(time);
+
+  @override
+  String get introNotifyLine =>
+      _words.text('introNotifyLine') ?? _base.introNotifyLine;
+
+  @override
+  String get introOneOfFive =>
+      _words.text('introOneOfFive') ?? _base.introOneOfFive;
+
+  @override
+  String get introDayOne => _words.text('introDayOne') ?? _base.introDayOne;
+
+  @override
+  String get introTapTomorrow =>
+      _words.text('introTapTomorrow') ?? _base.introTapTomorrow;
+
+  @override
+  String get introDayOneTomorrow =>
+      _words.text('introDayOneTomorrow') ?? _base.introDayOneTomorrow;
+
+  @override
+  String get introDaySevenStreak =>
+      _words.text('introDaySevenStreak') ?? _base.introDaySevenStreak;
+
+  @override
+  String get introRainLine =>
+      _words.text('introRainLine') ?? _base.introRainLine;
 }

@@ -8076,4 +8076,47 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deeperWatchMore => 'Ver o vídeo';
+
+  @override
+  String get introTopicsTitle => 'Vinte temas, cinco cartas';
+
+  @override
+  String get introMixTitle => 'Tu escolhes a mistura';
+
+  @override
+  String get introMixLine =>
+      'Baixa um tema para ver menos, ou desliga-o de vez.';
+
+  @override
+  String get introThirtyTitle => 'Dois minutos por dia';
+
+  @override
+  String get introThirtyLine =>
+      'Uma notificação, cinco cartas e uma sequência que não vais querer quebrar.';
+
+  @override
+  String introNotifyWhen(String time) {
+    return 'Amanhã, $time';
+  }
+
+  @override
+  String get introNotifyLine => 'As tuas cinco estão prontas. Dia 1.';
+
+  @override
+  String get introOneOfFive => '1 DE 5';
+
+  @override
+  String get introDayOne => 'DIA 1';
+
+  @override
+  String get introTapTomorrow => 'TOCA AMANHÃ PARA DESCOBRIR';
+
+  @override
+  String get introDayOneTomorrow => 'DIA 1 · AMANHÃ';
+
+  @override
+  String get introDaySevenStreak => 'DIA 7 · PRIMEIRA SEQUÊNCIA';
+
+  @override
+  String get introRainLine => 'Todas as manhãs cinco novas, tiradas dos vinte.';
 }

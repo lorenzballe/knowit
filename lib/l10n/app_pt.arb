@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{dia} other{dias}}",
   "streakMomentWeek": "Uma semana inteira. Amanhã, mais uma das cinco cartas é escolhida para ti.",
   "streakMomentNext": "Amanhã serão {next}.",
-  "deeperWatchMore": "Ver o vídeo"
+  "deeperWatchMore": "Ver o vídeo",
+  "introTopicsTitle": "Vinte temas, cinco cartas",
+  "introMixTitle": "Tu escolhes a mistura",
+  "introMixLine": "Baixa um tema para ver menos, ou desliga-o de vez.",
+  "introThirtyTitle": "Dois minutos por dia",
+  "introThirtyLine": "Uma notificação, cinco cartas e uma sequência que não vais querer quebrar.",
+  "introNotifyWhen": "Amanhã, {time}",
+  "introNotifyLine": "As tuas cinco estão prontas. Dia 1.",
+  "introOneOfFive": "1 DE 5",
+  "introDayOne": "DIA 1",
+  "introTapTomorrow": "TOCA AMANHÃ PARA DESCOBRIR",
+  "introDayOneTomorrow": "DIA 1 · AMANHÃ",
+  "introDaySevenStreak": "DIA 7 · PRIMEIRA SEQUÊNCIA",
+  "introRainLine": "Todas as manhãs cinco novas, tiradas dos vinte."
 }

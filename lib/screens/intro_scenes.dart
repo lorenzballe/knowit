@@ -7,11 +7,11 @@ import '../l10n/l10n.dart';
 import '../state/debug_looks.dart' show IntroLook;
 import '../theme.dart';
 import '../widgets/ambient.dart';
-import '../widgets/fit_text.dart';
 import '../widgets/subject_icon.dart';
+import 'intro_more_scenes.dart';
 import 'mix_screen.dart' show MixSubject, kMixSubjects;
 
-/// The pictures of the welcome (lib/screens/intro_screen.dart): three
+/// The pictures of the welcome (lib/screens/intro_screen.dart): six
 /// scenes, each drawn on a band 344 by 252 that the stage fits to the
 /// width of the screen.
 ///
@@ -90,8 +90,11 @@ Widget introScene(IntroLook look, int index) => switch (index) {
     IntroLook.twenty => const IntroTwenty(),
     IntroLook.mix => const IntroMix(),
   },
-  1 => const IntroSure(),
-  _ => const IntroSource(),
+  1 => const IntroRain(),
+  2 => const IntroSure(),
+  3 => const IntroSource(),
+  4 => const IntroChips(),
+  _ => const IntroTomorrow(),
 };
 
 /// The first scene's frame: the name, and the look's picture under it.
@@ -816,36 +819,11 @@ class IntroMix extends StatelessWidget {
 
 // ── Every look: how sure, and how often right ──────────────────────────
 
-/// The second scene: a card asks how sure, ninety is chosen, and ten cards
-/// answered at ninety turn over, seven right and three not — "You said 90%
-/// sure", "7 of 10 right". How sure against how right, in one look.
+/// The third scene: a card asks how sure, ninety is chosen, and a ruler
+/// from fifty to a hundred sets what was said against how often it was
+/// right — "You said 90% sure", then "7 of 10 right" slid back to seventy.
 class IntroSure extends StatelessWidget {
   const IntroSure({super.key});
-
-  /// What the ten turn up: right or not, in the order they turn.
-  static const List<bool> _ten = [
-    true,
-    true,
-    false,
-    true,
-    true,
-    true,
-    false,
-    true,
-    false,
-    true,
-  ];
-
-  /// The colours the right ones turn up in, one subject each.
-  static const List<String> _subjects = [
-    'nature',
-    'economics',
-    'psychology',
-    'history',
-    'technology',
-    'art',
-    'space',
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -862,7 +840,6 @@ class IntroSure extends StatelessWidget {
           final double slide = Curves.easeInOutCubic.transform(
             _part(t, .2, .38),
           );
-          int right = 0;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -921,67 +898,26 @@ class IntroSure extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              // What was said, the ten it was said on, and how many of them
-              // were right: one under another, as they are read.
+              // What was said and how often it was right, on one ruler from
+              // fifty to a hundred: the mark set at ninety, and the one the
+              // answers put at seventy sliding back to it. A measure, read
+              // as a chart in a paper is read, where the ten cards that
+              // turned over before read as a game.
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: Opacity(
-                  opacity: _part(t, .36, .44),
-                  child: FitText(
-                    l.youSaidPercentSure(kIntroSaidSure),
-                    maxLines: 1,
-                    minSize: 9,
-                    textAlign: TextAlign.center,
-                    style: AppText.body(
-                      size: 12,
-                      weight: FontWeight.w500,
-                      color: Colors.white.withValues(alpha: .6),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 7),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    for (int i = 0; i < _ten.length; i++)
-                      _Answered(
-                        right: _ten[i],
-                        color: _ten[i]
-                            ? kTopics[_subjects[right++ % _subjects.length]]!
-                                  .color
-                            : null,
-                        turned: _part(t, .44 + i * .03, .5 + i * .03),
-                      ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 7),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18),
-                child: Opacity(
-                  opacity: _part(t, .8, .92),
-                  // Grown into its place, not lifted into it: the line is the
-                  // band's last, and lifting it from below would start it
-                  // under the band, on the words.
-                  child: Transform.scale(
-                    scale:
-                        .92 + .08 * Curves.easeOut.transform(_part(t, .8, .96)),
-                    child: FitText(
-                      l.rightOfAsked(kIntroRightOfTen, 10),
-                      key: const ValueKey('intro-right-of-ten'),
-                      maxLines: 1,
-                      minSize: 14,
-                      textAlign: TextAlign.center,
-                      style: AppText.display(
-                        size: 22,
-                        weight: FontWeight.w600,
-                        height: 1.1,
-                        spacing: -.6,
-                        color: Colors.white,
-                      ),
+                key: const ValueKey('intro-sure-ruler'),
+                padding: const EdgeInsets.symmetric(horizontal: 26),
+                child: SizedBox(
+                  height: 86,
+                  child: CustomPaint(
+                    painter: _RulerPainter(
+                      said: kIntroSaidSure.toDouble(),
+                      right: kIntroRightOfTen * 10.0,
+                      shown: _part(t, .36, .48),
+                      slid: Curves.easeInOutCubic.transform(_part(t, .5, .78)),
+                      named: _part(t, .74, .9),
+                      saidLabel: l.youSaidPercentSure(kIntroSaidSure),
+                      rightLabel: l.rightOfAsked(kIntroRightOfTen, 10),
+                      accent: subject.color,
                     ),
                   ),
                 ),
@@ -1117,77 +1053,126 @@ class _Chips extends StatelessWidget {
   }
 }
 
-/// One of the ten answered at ninety: face down, then turned — in a
-/// subject's colour with a tick when it was right, dark with a cross when
-/// it was not. [turned] is how far it has turned, 0 to 1.
-class _Answered extends StatelessWidget {
-  const _Answered({required this.right, required this.turned, this.color});
+/// The ruler of how sure: fifty to a hundred, what was said over it as a
+/// white mark, and how often that was right as a mark in the card's colour
+/// that slides back from it to where the answers put it, named under it.
+class _RulerPainter extends CustomPainter {
+  _RulerPainter({
+    required this.said,
+    required this.right,
+    required this.shown,
+    required this.slid,
+    required this.named,
+    required this.saidLabel,
+    required this.rightLabel,
+    required this.accent,
+  });
 
-  final bool right;
-  final double turned;
-  final Color? color;
+  final double said;
+  final double right;
+  final double shown;
+  final double slid;
+  final double named;
+  final String saidLabel;
+  final String rightLabel;
+  final Color accent;
 
-  static const double _width = 24;
-  static const double _height = 34;
+  static const double _line = 40;
 
   @override
-  Widget build(BuildContext context) {
-    // Over on its edge half way, as a card turns.
-    final bool up = turned >= .5;
-    final double edge = (1 - 2 * turned).abs();
-    final Widget face = !up
-        ? Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .07),
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.white.withValues(alpha: .16)),
-            ),
-          )
-        : right
-        ? Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(6),
-              boxShadow: [
-                BoxShadow(color: color!.withValues(alpha: .45), blurRadius: 12),
-              ],
-            ),
-            child: Icon(
-              Icons.check_rounded,
-              size: 15,
-              color: inkOn(color!).withValues(alpha: .85),
-            ),
-          )
-        : Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Color.alphaBlend(
-                Colors.white.withValues(alpha: .05),
-                Colors.black,
-              ),
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: Colors.white.withValues(alpha: .22)),
-            ),
-            child: Icon(
-              Icons.close_rounded,
-              size: 13,
-              color: Colors.white.withValues(alpha: .5),
-            ),
-          );
-    return SizedBox(
-      width: _width,
-      height: _height,
-      child: Transform(
-        alignment: Alignment.center,
-        transform: Matrix4.diagonal3Values(math.max(edge, .02), 1, 1),
-        child: face,
-      ),
+  void paint(Canvas canvas, Size size) {
+    if (shown == 0) return;
+    double x(double percent) => (percent - 50) / 50 * size.width;
+    final Color white = Colors.white.withValues(alpha: .9 * shown);
+    final Paint rule = Paint()
+      ..color = Colors.white.withValues(alpha: .28 * shown)
+      ..strokeWidth = 1;
+    canvas.drawLine(Offset(0, _line), Offset(size.width, _line), rule);
+    for (int p = 50; p <= 100; p += 10) {
+      final double at = x(p.toDouble());
+      canvas.drawLine(Offset(at, _line - 4), Offset(at, _line + 4), rule);
+      _text(
+        canvas,
+        '$p',
+        Offset(at, _line + 8),
+        size.width,
+        AppText.body(
+          size: 9.5,
+          weight: FontWeight.w500,
+          color: Colors.white.withValues(alpha: .4 * shown),
+        ),
+      );
+    }
+    final double from = x(said);
+    final double to = from + (x(right) - from) * slid;
+    // The gap between what was said and what was so, drawn on the ruler.
+    canvas.drawLine(
+      Offset(to, _line),
+      Offset(from, _line),
+      Paint()
+        ..color = accent.withValues(alpha: shown)
+        ..strokeWidth = 3,
     );
+    canvas.drawCircle(Offset(from, _line), 5.5, Paint()..color = white);
+    _text(
+      canvas,
+      saidLabel,
+      Offset(from, 6),
+      size.width,
+      AppText.body(size: 12, weight: FontWeight.w500, color: white),
+    );
+    if (slid > 0) {
+      canvas.drawCircle(
+        Offset(to, _line),
+        5.5,
+        Paint()..color = accent.withValues(alpha: shown),
+      );
+    }
+    if (named > 0) {
+      _text(
+        canvas,
+        rightLabel,
+        Offset(to, 62),
+        size.width,
+        AppText.display(
+          size: 19,
+          weight: FontWeight.w600,
+          spacing: -.4,
+          color: Colors.white.withValues(alpha: named),
+        ),
+      );
+    }
   }
-}
 
-// ── Every look: the source ──────────────────────────────────────────────
+  /// [words] centred on [at], kept inside the ruler's width.
+  void _text(
+    Canvas canvas,
+    String words,
+    Offset at,
+    double width,
+    TextStyle style,
+  ) {
+    final TextPainter p = TextPainter(
+      text: TextSpan(text: words, style: style),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+      ellipsis: '…',
+    )..layout(maxWidth: width + 40);
+    final double left = (at.dx - p.width / 2).clamp(
+      -20.0,
+      width + 20 - p.width,
+    );
+    p.paint(canvas, Offset(left, at.dy));
+  }
+
+  @override
+  bool shouldRepaint(_RulerPainter old) =>
+      old.shown != shown ||
+      old.slid != slid ||
+      old.named != named ||
+      old.saidLabel != saidLabel ||
+      old.rightLabel != rightLabel;
+}
 
 /// The third scene: a card turned over, the opener of a first day, its
 /// question, what to keep, and at its foot the source it names — which a

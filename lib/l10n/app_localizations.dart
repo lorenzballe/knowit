@@ -10907,6 +10907,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watch more'**
   String get deeperWatchMore;
+
+  /// No description provided for @introTopicsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty topics, five cards'**
+  String get introTopicsTitle;
+
+  /// No description provided for @introMixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You choose the mix'**
+  String get introMixTitle;
+
+  /// No description provided for @introMixLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a topic down to see less of it, or off for good.'**
+  String get introMixLine;
+
+  /// No description provided for @introThirtyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Two minutes a day'**
+  String get introThirtyTitle;
+
+  /// No description provided for @introThirtyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'One notification, five cards, and a streak you will not want to break.'**
+  String get introThirtyLine;
+
+  /// The time on the notification drawn in the intro's last scene. {time} is 8:30 in the reader's clock format.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow, {time}'**
+  String introNotifyWhen(String time);
+
+  /// The line of the notification drawn in the intro's last scene.
+  ///
+  /// In en, this message translates to:
+  /// **'Your five are ready. Day 1.'**
+  String get introNotifyLine;
+
+  /// On the card drawn in the intro's last scene, after the subject: the first of the day's five. Capitals where the script has them.
+  ///
+  /// In en, this message translates to:
+  /// **'1 OF 5'**
+  String get introOneOfFive;
+
+  /// The day on the card drawn in the intro's last scene. Capitals where the script has them.
+  ///
+  /// In en, this message translates to:
+  /// **'DAY 1'**
+  String get introDayOne;
+
+  /// The foot of the card drawn in the intro's last scene: its answer opens tomorrow. Capitals where the script has them.
+  ///
+  /// In en, this message translates to:
+  /// **'TAP TOMORROW TO FIND OUT'**
+  String get introTapTomorrow;
+
+  /// Under the fourteen days in the intro's last scene, at the left: day one is tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'DAY 1 · TOMORROW'**
+  String get introDayOneTomorrow;
+
+  /// Under the fourteen days in the intro's last scene, at the right: the seventh day is the first streak.
+  ///
+  /// In en, this message translates to:
+  /// **'DAY 7 · FIRST STREAK'**
+  String get introDaySevenStreak;
+
+  /// The welcome's second scene, under its title: five cards falling out of the twenty subjects, new each morning.
+  ///
+  /// In en, this message translates to:
+  /// **'A new five every morning, drawn from all twenty.'**
+  String get introRainLine;
 }
 
 class _AppLocalizationsDelegate

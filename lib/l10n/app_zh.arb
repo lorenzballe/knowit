@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{天} other{天}}",
   "streakMomentWeek": "整整一周。明天的五张里，会多一张专门为你挑选。",
   "streakMomentNext": "明天就是 {next} 天。",
-  "deeperWatchMore": "观看视频"
+  "deeperWatchMore": "观看视频",
+  "introTopicsTitle": "二十个主题，五张卡片",
+  "introMixTitle": "组合由你决定",
+  "introMixLine": "调低一个主题就少看到它，关掉就不再出现。",
+  "introThirtyTitle": "每天两分钟",
+  "introThirtyLine": "一条通知，五张卡片，和一段你不想中断的连续记录。",
+  "introNotifyWhen": "明天 {time}",
+  "introNotifyLine": "今天的五张已就绪。第 1 天。",
+  "introOneOfFive": "1 / 5",
+  "introDayOne": "第 1 天",
+  "introTapTomorrow": "明天点按揭晓",
+  "introDayOneTomorrow": "第 1 天 · 明天",
+  "introDaySevenStreak": "第 7 天 · 第一段连续记录",
+  "introRainLine": "每天早上，从全部二十个主题里抽出新的五张。"
 }

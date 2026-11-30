@@ -8586,4 +8586,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deeperWatchMore => 'Смотреть видео';
+
+  @override
+  String get introTopicsTitle => 'Двадцать тем, пять карточек';
+
+  @override
+  String get introMixTitle => 'Микс выбираешь ты';
+
+  @override
+  String get introMixLine =>
+      'Убавь тему, чтобы видеть её реже, или выключи совсем.';
+
+  @override
+  String get introThirtyTitle => 'Две минуты в день';
+
+  @override
+  String get introThirtyLine =>
+      'Одно уведомление, пять карточек и серия, которую не захочется прервать.';
+
+  @override
+  String introNotifyWhen(String time) {
+    return 'Завтра, $time';
+  }
+
+  @override
+  String get introNotifyLine => 'Ваши пять готовы. День 1.';
+
+  @override
+  String get introOneOfFive => '1 ИЗ 5';
+
+  @override
+  String get introDayOne => 'ДЕНЬ 1';
+
+  @override
+  String get introTapTomorrow => 'НАЖМИ ЗАВТРА, ЧТОБЫ УЗНАТЬ';
+
+  @override
+  String get introDayOneTomorrow => 'ДЕНЬ 1 · ЗАВТРА';
+
+  @override
+  String get introDaySevenStreak => 'ДЕНЬ 7 · ПЕРВАЯ СЕРИЯ';
+
+  @override
+  String get introRainLine => 'Каждое утро пять новых — из всех двадцати тем.';
 }

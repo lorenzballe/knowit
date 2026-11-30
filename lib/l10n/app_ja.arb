@@ -1797,5 +1797,18 @@
   "streakMomentUnit": "{n, plural, =1{日} other{日}}",
   "streakMomentWeek": "まる1週間。明日は5枚のうち、あなたのために選ぶカードが1枚増えます。",
   "streakMomentNext": "明日で{next}日。",
-  "deeperWatchMore": "動画で見る"
+  "deeperWatchMore": "動画で見る",
+  "introTopicsTitle": "20の分野、5枚のカード",
+  "introMixTitle": "ミックスはあなたが決める",
+  "introMixLine": "分野を下げれば減り、切ればなくなります。",
+  "introThirtyTitle": "1日2分",
+  "introThirtyLine": "通知が1つ、カードが5枚、そして途切れさせたくない連続記録。",
+  "introNotifyWhen": "明日 {time}",
+  "introNotifyLine": "今日の5枚が届いています。1日目。",
+  "introOneOfFive": "1 / 5",
+  "introDayOne": "1日目",
+  "introTapTomorrow": "明日タップして答えを見る",
+  "introDayOneTomorrow": "1日目 · 明日",
+  "introDaySevenStreak": "7日目 · 初めての連続記録",
+  "introRainLine": "毎朝、20の分野すべてから新しい5枚。"
 }
