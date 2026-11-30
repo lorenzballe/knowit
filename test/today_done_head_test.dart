@@ -113,8 +113,13 @@ void main() {
     TestWidgetsFlutterBinding.instance.platformDispatcher.views.first.reset();
   });
 
-  testWidgets('in every language on an everyday phone: See again whole, '
-      'beside the day sent, the day\'s name at its size', (tester) async {
+  testWidgets('in every language on an everyday phone: no See again on the '
+      'shelf (Explore keeps it), the day sent beside the day\'s name', (
+    tester,
+  ) async {
+    // The row as the camera can still draw it.
+    // ignore: invalid_use_of_visible_for_testing_member
+    TodayDoneView.headForShots = DoneHead.title;
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     final AppState app = await _finished(tester);
@@ -122,17 +127,17 @@ void main() {
       await tester.pumpWidget(_host(app, locale));
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull, reason: '$locale');
-      expect(_worded(tester, locale), isTrue, reason: '$locale');
-      final Rect again = tester.getRect(
+      expect(_worded(tester, locale), isFalse, reason: '$locale');
+      expect(
         find.byKey(const ValueKey('shelf-see-again')),
+        findsNothing,
+        reason: '$locale',
       );
       final Rect send = tester.getRect(
         find.byKey(const ValueKey('shelf-share-day')),
       );
       final Rect name = tester.getRect(find.byKey(const ValueKey('shelf-day')));
-      expect(again.right, lessThanOrEqualTo(send.left), reason: '$locale');
-      expect(again.left, greaterThan(name.right), reason: '$locale');
-      expect(again.center.dy, closeTo(send.center.dy, 0.5), reason: '$locale');
+      expect(send.left, greaterThan(name.right), reason: '$locale');
     }
   });
 
@@ -144,7 +149,6 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final AppState app = await _finished(tester);
-      var compact = 0;
       for (final Size phone in const [Size(390, 844), Size(320, 640)]) {
         tester.view.physicalSize = phone;
         for (final double text in const [1.0, 1.3, 2.0]) {
@@ -156,8 +160,7 @@ void main() {
             final String at = '${phone.width} ${text}x $language';
             expect(tester.takeException(), isNull, reason: at);
             final Finder again = find.byKey(const ValueKey('shelf-see-again'));
-            expect(again, findsOneWidget, reason: at);
-            if (!_worded(tester, locale)) compact++;
+            expect(again, findsNothing, reason: at);
             if (head == DoneHead.title) {
               final Finder name = find.byKey(const ValueKey('shelf-day'));
               expect(
@@ -165,19 +168,12 @@ void main() {
                 1,
                 reason: '$at: the name on one line',
               );
-              expect(
-                tester.getRect(again).left,
-                greaterThanOrEqualTo(tester.getRect(name).right),
-                reason: at,
-              );
             } else {
               expect(find.byKey(const ValueKey('shelf-day')), findsNothing);
             }
           }
         }
       }
-      // Somewhere in all that, the pill kept its mark alone.
-      expect(compact, greaterThan(0));
     });
   }
 }

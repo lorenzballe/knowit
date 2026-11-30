@@ -445,9 +445,9 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Astute'), findsOneWidget);
-    expect(find.byType(IntroDeck), findsOneWidget);
+    expect(find.byType(IntroMix), findsOneWidget);
     for (final String card in kIntroCards) {
-      expect(find.byKey(ValueKey('intro-deck-$card')), findsOneWidget);
+      expect(find.byKey(ValueKey('intro-mix-$card')), findsOneWidget);
     }
     expect(find.text('Five cards a day'), findsOneWidget);
     expect(
@@ -2713,15 +2713,11 @@ void main() {
     );
     expect(share.center.dy, closeTo(line.center.dy, 1.5));
     expect(share.left, greaterThan(line.right));
-    final Rect again = tester.getRect(
-      find.byKey(const ValueKey('shelf-see-again')),
-    );
-    expect(again.center.dy, closeTo(line.center.dy, 1.5));
-    expect(again.left, greaterThan(line.right));
-    expect(again.right, lessThanOrEqualTo(share.left));
+    // See again is Explore's now ("Your five from today"), not the shelf's.
+    expect(find.byKey(const ValueKey('shelf-see-again')), findsNothing);
     // Each answers where it is drawn, its face edge to edge, and not a
     // finger's width over it (on the web the two answered well above).
-    for (final String key in ['shelf-share-day', 'shelf-see-again']) {
+    for (final String key in ['shelf-share-day']) {
       final Finder button = find.byKey(ValueKey(key));
       final Rect face = tester.getRect(
         find.descendant(of: button, matching: find.byType(DecoratedBox)),
@@ -5733,8 +5729,11 @@ void main() {
 
     const List<String> titles = [
       'Five cards a day',
+      'Twenty topics, five cards',
       'Say how sure you are',
       'Every card names its source',
+      'You choose the mix',
+      'Two minutes a day',
     ];
 
     testWidgets('the drawing starts below the notch, not behind it', (
@@ -5843,12 +5842,24 @@ void main() {
           'Twenty subjects. Each card asks you a question, and many are drawn.',
         ),
         (
+          'Twenty topics, five cards',
+          'A new five every morning, drawn from all twenty.',
+        ),
+        (
           'Say how sure you are',
           'Astute shows you how often you’re right when you’re that sure.',
         ),
         (
           'Every card names its source',
           'The cards are written with AI, then checked.',
+        ),
+        (
+          'You choose the mix',
+          'Turn a topic down to see less of it, or off for good.',
+        ),
+        (
+          'Two minutes a day',
+          'One notification, five cards, and a streak you will not want to break.',
         ),
       ];
 
@@ -5981,7 +5992,7 @@ void main() {
         expect(name.center.dx, closeTo(band.center.dx, 0.5));
         for (final String key in [
           'intro-wordmark',
-          for (final String card in kIntroCards) 'intro-deck-$card',
+          for (final String card in kIntroCards) 'intro-mix-$card',
         ]) {
           final Rect part = reach(tester, find.byKey(ValueKey(key)));
           expect(part.top, greaterThanOrEqualTo(band.top - 0.5), reason: key);
@@ -6028,7 +6039,8 @@ void main() {
               ],
             },
           ],
-          const ['intro-sure-card', 'intro-right-of-ten'],
+          const <String>[],
+          const ['intro-sure-card', 'intro-sure-ruler'],
           const ['intro-source-card'],
         ];
 
