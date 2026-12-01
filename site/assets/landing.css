@@ -208,6 +208,10 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: shimmer 7s ease-in-out infinite alternate;
+  /* The painted box reaches below the baseline, so g and p keep their tails:
+     text clipped to a background shows nothing outside that box. */
+  padding-bottom: .22em;
+  margin-bottom: -.22em;
 }
 .js .w > .shimmer { animation: word-in 1s var(--ease-out) both, shimmer 7s ease-in-out 1.2s infinite alternate; animation-delay: calc(var(--i, 0) * 70ms + 80ms), 1.2s; }
 @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
