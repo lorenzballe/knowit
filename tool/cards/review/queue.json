@@ -1,0 +1,16 @@
+{
+ "cards": [
+  {
+   "id": "art-motives-2",
+   "topic": "art",
+   "question": "Attributed to a follower of Leonardo, what did today's Salvator Mundi fetch at a London sale in 1958?",
+   "score": 0,
+   "why": [
+    "the re-check proposes a correction: £45 (Sotheby's London, 1958) and the $450.3m Christie's sale both check out, but the cited Irish Times piece predates the sale and gives only a $100m estimate, leaving the answer's $450 million unsourced and the open-the-original reader confused; reference swapped for the report of the sale that states both figures."
+   ],
+   "audit": false,
+   "since": "2026-12-03",
+   "from": "recheck"
+  }
+ ]
+}
