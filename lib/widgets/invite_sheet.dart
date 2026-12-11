@@ -22,6 +22,7 @@ import '../sync/invite.dart';
 import '../theme.dart';
 import '../utils/share_link.dart';
 import 'balanced_text.dart';
+import 'share_targets.dart';
 import 'ui.dart';
 
 /// Whether the invitation shows at all: the server's switch on, a build
@@ -60,38 +61,15 @@ class _SheetFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: Container(
-        decoration: BoxDecoration(
-          color: p.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        ),
-        padding: EdgeInsets.fromLTRB(
-          22,
-          14,
-          22,
-          MediaQuery.paddingOf(context).bottom + 18,
-        ),
+      child: ShareSheetFrame(
+        foot: 14,
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 38,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: p.lineStrong,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              ...children,
-            ],
+            children: [const SizedBox(height: 20), ...children],
           ),
         ),
       ),
@@ -132,8 +110,16 @@ class _InviteSheetState extends State<InviteSheet> {
   bool _asking = true;
   bool _failed = false;
 
-  /// The code was copied: said beside it, in the sheet, where it is seen.
+  /// The code was copied: said beside it, in the sheet, where it is seen,
+  /// for a moment.
   bool _copied = false;
+  Timer? _copiedTimer;
+
+  @override
+  void dispose() {
+    _copiedTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -159,6 +145,10 @@ class _InviteSheetState extends State<InviteSheet> {
     if (!mounted) return;
     HapticFeedback.selectionClick();
     setState(() => _copied = true);
+    _copiedTimer?.cancel();
+    _copiedTimer = Timer(kCopiedFor, () {
+      if (mounted) setState(() => _copied = false);
+    });
   }
 
   Future<void> _send(InviteState state) async {
@@ -233,7 +223,25 @@ class _InviteSheetState extends State<InviteSheet> {
                 style: AppText.body(size: 13, height: 1.4, color: p.inkMuted),
               ),
             ],
-            const SizedBox(height: 18),
+            const SizedBox(height: 22),
+            if (code != null) ...[
+              ShareTargets(
+                message: inviteMessage(l, code, capped: state!.capped),
+                link: inviteLink(code),
+                onMore: () => _send(state),
+                onSent: (target) {
+                  if (target == 'more') return;
+                  Analytics.capture('invite sent', {
+                    'as': target == 'copy' ? 'link copied' : target,
+                    'weeks': state.weeks,
+                    'friends': state.friends,
+                    'capped': state.capped,
+                  });
+                },
+                copyKey: const ValueKey('invite-copy-link'),
+              ),
+              const SizedBox(height: 18),
+            ],
             PrimaryButton(
               key: const ValueKey('invite-send'),
               label: l.inviteSend,

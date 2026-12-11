@@ -362,8 +362,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('share-day-copy')));
       await _settle(tester);
       expect(copied, hasLength(1));
-      expect(copied.single, startsWith('Astute #'));
-      expect(copied.single, endsWith('\n${ShareRef.day.link}'));
+      expect(copied.single, ShareRef.day.link);
       expect(said.of('day shared'), hasLength(1));
       expect(said.of('day shared').single['from'], 'done view');
       expect(said.of('day shared').single['as'], 'copied');
@@ -566,7 +565,7 @@ void main() {
       );
       await tester.tap(find.text('open'));
       await _settle(tester);
-      await tester.tap(find.byIcon(Icons.copy_rounded));
+      await tester.tap(find.byIcon(Icons.link_rounded));
       await _settle(tester);
       expect(copied, hasLength(1));
       return copied.single;
@@ -683,7 +682,7 @@ void main() {
         tester,
         (context) => showRecordShareSheet(context, app),
       );
-      expect(text, endsWith('— Astute · ${ShareRef.record.link}'));
+      expect(text, ShareRef.record.link);
     });
   });
 

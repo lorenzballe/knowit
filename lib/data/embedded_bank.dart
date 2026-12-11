@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612030307,
- "built": "2026-12-03T03:07:00Z",
+ "version": 202612112114,
+ "built": "2026-12-11T21:14:53Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -275676,7 +275676,15 @@ const String kEmbeddedBank = r'''
   "491": "thinking-book-the-signal-and-the-noise-1",
   "492": "thinking-n6",
   "493": "thinking-book-range-4",
-  "494": "thinking-n2"
+  "494": "thinking-n2",
+  "495": "thinking-w1",
+  "496": "thinking-11",
+  "497": "thinking-s1",
+  "498": "thinking-book-superforecasting-2",
+  "499": "thinking-10",
+  "500": "thinking-a2",
+  "501": "thinking-a1",
+  "502": "thinking-z39"
  },
  "commons": {
   "1": [
@@ -280618,6 +280626,86 @@ const String kEmbeddedBank = r'''
    "pop_culture-algorithms-2",
    "language-correct-or-not-1",
    "space-star-death-11"
+  ],
+  "495": [
+   "technology-yakutsk-stilt-houses",
+   "food-book-the-omnivores-dilemma-5",
+   "maths-fermi-5",
+   "medicine-codeine-breathing-brake",
+   "philosophy-confucius-1",
+   "space-before-the-big-bang-1",
+   "thinking-bermuda-per-ship",
+   "psychology-environment-design-3"
+  ],
+  "496": [
+   "language-language-change-2",
+   "nature-landslide-speed-range",
+   "thinking-power-of-no",
+   "technology-parbuckling-winch-cables",
+   "economics-real-or-nominal-4",
+   "life-rest-1",
+   "human_body-posture-myths-2",
+   "philosophy-lying-4"
+  ],
+  "497": [
+   "economics-measuring-it-2",
+   "language-old-slang-2",
+   "medicine-book-bad-science-3",
+   "life-cage-home-ages",
+   "technology-hydrogen-plugs-holes",
+   "psychology-decision-fatigue-1",
+   "sport-home-advantage-1",
+   "history-beccaria-deterrence"
+  ],
+  "498": [
+   "science-solid-inner-core",
+   "life-legacy-2",
+   "nature-root-networks-11",
+   "human_body-freediving-burning-phase",
+   "history-little-boy-efficiency",
+   "food-hunger-or-habit-1",
+   "art-light-1",
+   "philosophy-past-and-future-selves-2"
+  ],
+  "499": [
+   "medicine-second-opinions-2",
+   "maths-question-seventeen",
+   "science-s-waves-vanish",
+   "food-portion-sizes-3",
+   "psychology-blind-spots-4",
+   "philosophy-sorites-1",
+   "life-listening-3",
+   "technology-secretly-blue"
+  ],
+  "500": [
+   "science-flame-gravity-meter",
+   "thinking-effort-body-signs",
+   "economics-survivor-stories-1",
+   "human_body-hyper-g-head",
+   "psychology-adaptation-1",
+   "space-sidereal-extra-spin",
+   "technology-vine-robot-retraction",
+   "maths-book-how-not-to-be-wrong-1"
+  ],
+  "501": [
+   "history-titanic-propeller-lever",
+   "technology-charging-11",
+   "science-decoherence-branching",
+   "life-risk-taking-4",
+   "thinking-book-superforecasting-1",
+   "food-beer-11",
+   "psychology-once-in-a-while",
+   "economics-free-is-not-free-2"
+  ],
+  "502": [
+   "psychology-anchoring-bias-2",
+   "science-rock-restoration",
+   "human_body-wellness-trends-1",
+   "economics-book-the-intelligent-investor-4",
+   "art-patrons-4",
+   "philosophy-determinism-10",
+   "sport-rest-days-1",
+   "maths-perfect-triangle-cubes"
   ]
  },
  "summaries": {

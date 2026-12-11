@@ -11,7 +11,7 @@ import '../l10n/l10n.dart';
 import '../utils/share_image.dart';
 import '../utils/share_link.dart';
 import '../utils/share_origin.dart';
-import 'ui.dart';
+import 'share_targets.dart';
 
 /// Opens the share sheet for the reader's own track record.
 ///
@@ -161,89 +161,72 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
     }
   }
 
-  Future<void> _copyText() async {
-    await Clipboard.setData(ClipboardData(text: _shareText));
-    Analytics.capture('record shared', {
-      'streak_days': widget.app.streak,
-      'as': 'copied',
-    });
-    if (mounted) _toast(context.l10n.copiedToClipboard);
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.of(context).padding.bottom + 24,
-      ),
+    return ShareSheetFrame(
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const SizedBox(height: 16),
+            const ShareSheetTitle('Share your record'),
+            const SizedBox(height: 20),
             Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: context.p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'Share your record',
-              style: AppText.display(
-                size: 20,
-                weight: FontWeight.w600,
-                spacing: -0.6,
-                color: context.p.ink,
-              ),
-            ),
-            const SizedBox(height: 20),
-            RepaintBoundary(
-              key: _cardKey,
-              // An image, not a screen: one size whatever the reader's
-              // text size, so a large setting cannot push it off its card.
-              child: MediaQuery(
-                data: MediaQuery.of(context)
-                    .copyWith(textScaler: TextScaler.noScaling),
-                child: RecordCard(summary: _summary),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: PrimaryButton(
-                    label: _busy ? 'Rendering…' : 'Share image',
-                    height: 52,
-                    onPressed: _busy ? null : _shareImage,
+              child: SizedBox(
+                width: 260,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(24),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x40000000),
+                        blurRadius: 30,
+                        offset: Offset(0, 12),
+                      ),
+                    ],
+                  ),
+                  child: FittedBox(
+                    child: SizedBox(
+                      width: 358,
+                      child: RepaintBoundary(
+                        key: _cardKey,
+                        // An image, not a screen: one size whatever the
+                        // reader's text size, so a large setting cannot push
+                        // it off its card.
+                        child: MediaQuery(
+                          data: MediaQuery.of(
+                            context,
+                          ).copyWith(textScaler: TextScaler.noScaling),
+                          child: RecordCard(summary: _summary),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 10),
-                _CircleAction(
-                  icon: Icons.download_rounded,
-                  onTap: _busy ? null : _shareImage,
-                ),
-                const SizedBox(width: 10),
-                _CircleAction(icon: Icons.copy_rounded, onTap: _copyText),
-              ],
+              ),
             ),
             const SizedBox(height: 16),
-            Center(
-              child: Text(
-                'Nobody else can see your answers',
-                style: AppText.body(size: 12, color: context.p.inkMuted),
-              ),
+            Text(
+              'Nobody else can see your answers',
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 12.5, color: context.p.inkMuted),
+            ),
+            const SizedBox(height: 22),
+            ShareTargets(
+              message: _shareText,
+              link: ShareRef.record.link,
+              onMore: _shareImage,
+              onImage: _shareImage,
+              busy: _busy,
+              copyKey: const ValueKey('record-copy-link'),
+              onSent: (target) {
+                if (target == 'more' || target == 'instagram') return;
+                Analytics.capture('record shared', {
+                  'streak_days': widget.app.streak,
+                  'as': target == 'copy' ? 'link copied' : target,
+                });
+              },
             ),
           ],
         ),
@@ -432,30 +415,6 @@ class _Claim extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _CircleAction extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback? onTap;
-  const _CircleAction({required this.icon, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        width: 52,
-        height: 52,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: context.p.line),
-        ),
-        alignment: Alignment.center,
-        child: Icon(icon, size: 19, color: context.p.ink),
-      ),
     );
   }
 }

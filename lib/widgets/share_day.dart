@@ -24,8 +24,8 @@ import 'balanced_text.dart';
 import 'card_edge.dart' show cardHairline;
 import 'glass_round.dart';
 import 'scaled_text.dart';
+import 'share_targets.dart';
 import 'subject_icon.dart';
-import 'ui.dart';
 import 'web/card_thumb.dart';
 import 'web/web_card_page.dart' show groundOf;
 import '../l10n/dates.dart';
@@ -251,10 +251,6 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
   /// How the picture is laid out, and so its shape.
   DayLayout _layout = DayPicture.recommended;
 
-  /// Whether the words were copied a moment ago: the copy button says so
-  /// with a tick, beside the note over the sheet.
-  bool _copied = false;
-
   /// A word over the sheet — the words copied — and when it goes. It used
   /// to be a snack bar, which a sheet covers: it was never seen while the
   /// sheet was up, and came out on the finished day once the sheet was
@@ -301,7 +297,7 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
     final OverlayState? overlay = Overlay.maybeOf(context);
     if (overlay == null) return;
     // Over the picture's foot, just above the buttons: not on them.
-    final double bottom = MediaQuery.paddingOf(context).bottom + 24 + 52 + 14;
+    final double bottom = MediaQuery.paddingOf(context).bottom + 20 + 98 + 14;
     _note = OverlayEntry(
       builder: (context) => Positioned(
         left: 22,
@@ -320,11 +316,9 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
         Directionality.of(context),
       );
     }
-    setState(() => _copied = true);
     _noteGoes = Timer(const Duration(seconds: 2), () {
       _note?.remove();
       _note = null;
-      if (mounted) setState(() => _copied = false);
     });
   }
 
@@ -348,11 +342,10 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
     }
   }
 
-  Future<void> _copy() async {
-    final l = context.l10n;
-    await Clipboard.setData(ClipboardData(text: ShareDay.text(context, app)));
-    _counted('copied');
-    if (mounted) _say(l.copiedToClipboard);
+  /// Where the day went from a round target. The picture counts itself.
+  void _sent(String target) {
+    if (target == 'more' || target == 'instagram') return;
+    _counted(target == 'copy' ? 'copied' : target);
   }
 
   /// Today's five, the same for everyone, sent to a friend to play on the
@@ -386,27 +379,12 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
     final double most = MediaQuery.sizeOf(context).height - safe.top - 24;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: most),
-      child: Container(
-        decoration: BoxDecoration(
-          color: context.p.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-        ),
-        padding: EdgeInsets.fromLTRB(22, 14, 22, safe.bottom + 24),
+      child: ShareSheetFrame(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: context.p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
@@ -459,41 +437,16 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
                 layout: _layout,
               ),
             ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: PrimaryButton(
-                    key: const ValueKey('share-day-send'),
-                    label: _busy ? l.rendering : l.share,
-                    height: 52,
-                    onPressed: _busy ? null : _share,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Semantics(
-                  button: true,
-                  label: l.shareCopyLink,
-                  child: GestureDetector(
-                    key: const ValueKey('share-day-copy'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: _copy,
-                    child: Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: context.p.lineStrong),
-                      ),
-                      child: Icon(
-                        _copied ? Icons.check_rounded : Icons.copy_rounded,
-                        size: 20,
-                        color: context.p.ink,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+            const SizedBox(height: 18),
+            ShareTargets(
+              message: ShareDay.text(context, app),
+              link: ShareRef.day.link,
+              onMore: _share,
+              onImage: _share,
+              busy: _busy,
+              onSent: _sent,
+              copyKey: const ValueKey('share-day-copy'),
+              moreKey: const ValueKey('share-day-send'),
             ),
             // A second way out, quieter than the day's picture: today's
             // five, the same for everyone, as a challenge for a friend.

@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "eb2e55303d982d7e",
+ "hash": "215e5da4d10d6e0b",
  "app": {
   "gate": null,
   "flags": {
@@ -562,7 +562,10 @@ const String kEmbeddedRemote = r'''
    {
     "id": "courses",
     "block": "courses",
-    "title": {"en": "Courses", "it": "Percorsi"},
+    "title": {
+     "en": "Courses",
+     "it": "Percorsi"
+    },
     "subtitle": {
      "en": "Long paths to read, listen to and watch.",
      "it": "Percorsi lunghi da leggere, ascoltare e guardare."
