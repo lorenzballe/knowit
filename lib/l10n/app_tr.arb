@@ -1876,5 +1876,19 @@
   "notifPreNotNow": "Şimdi değil",
   "placePillNear": "{place} yakınında",
   "placePillIn": "{place}",
-
+  "newsAllOfToday": "Bugünün tümü",
+  "newsTodaysNews": "Bugünün haberleri",
+  "newsOverview": "Genel bakış",
+  "newsExplainSimply": "Basitçe anlat",
+  "newsTwoSides": "İki taraf",
+  "newsHowWeGotHere": "Buraya nasıl gelindi",
+  "newsListen": "Dinle",
+  "newsListenAll": "Tümünü dinle",
+  "newsMinutes": "{n} dk",
+  "newsDeskToday": "Bugün {desk}",
+  "newsStories": "{n, plural, other{{n} haber}}",
+  "newsSeeAll": "Tümünü gör",
+  "newsLead": "Manşet",
+  "newsMoreLikeThis": "Bunun gibi daha fazla haber?",
+  "newsSourcesChecked": "Her iddia onlarla doğrulandı"
 }

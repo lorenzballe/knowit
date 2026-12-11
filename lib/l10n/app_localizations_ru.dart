@@ -8845,4 +8845,63 @@ class AppLocalizationsRu extends AppLocalizations {
   String placePillIn(String place) {
     return 'Регион: $place';
   }
+
+  @override
+  String get newsAllOfToday => 'Всё за сегодня';
+
+  @override
+  String get newsTodaysNews => 'Новости дня';
+
+  @override
+  String get newsOverview => 'Обзор';
+
+  @override
+  String get newsExplainSimply => 'Простыми словами';
+
+  @override
+  String get newsTwoSides => 'Две стороны';
+
+  @override
+  String get newsHowWeGotHere => 'Как мы к этому пришли';
+
+  @override
+  String get newsListen => 'Слушать';
+
+  @override
+  String get newsListenAll => 'Слушать всё';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n мин';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '$desk сегодня';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n новости',
+      many: '$n новостей',
+      few: '$n новости',
+      one: '1 новость',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'Все';
+
+  @override
+  String get newsLead => 'Главное';
+
+  @override
+  String get newsMoreLikeThis => 'Больше таких новостей?';
+
+  @override
+  String get newsSourcesChecked => 'Каждый факт сверен с ними';
 }

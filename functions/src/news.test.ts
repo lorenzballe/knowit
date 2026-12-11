@@ -222,6 +222,11 @@ const GOOD = {
     'Shops report fewer customers.',
   ],
   sides: [],
+  simply: 'Prices in Freedonia have stopped rising fast, so its central bank made borrowing cheaper to keep people spending.',
+  context: [
+    { when: '2024', text: 'The bank last cut its rate, as prices began to cool.' },
+    { when: 'Oct', text: 'Inflation fell to 1.8%, under the 2% goal.' },
+  ],
   question: "Freedonia's central bank cut its interest rate to 2% this week. Why would a bank make borrowing cheaper now?",
   answer:
     "Because prices have stopped rising fast. Inflation fell to 1.8%, under the bank's 2% goal, and shops report fewer customers. A lower rate makes loans and mortgages cheaper, so people and firms spend more, which supports jobs before a slowdown takes hold.",
@@ -264,6 +269,8 @@ test("the writer's card comes out in the bank's shape, dealt for three days afte
   assert.equal(card.scene.summary, GOOD.summary);
   assert.deepEqual(card.scene.points, GOOD.points);
   assert.deepEqual(card.scene.sides, []);
+  assert.equal(card.scene.simply, GOOD.simply);
+  assert.deepEqual(card.scene.context, GOOD.context);
   assert.deepEqual(
     card.scene.sources.map((s) => [s.outlet, s.link]),
     [
@@ -292,9 +299,11 @@ test('a contested story gives two sides or none; the lines under the headline an
       summary: 'A summary that runs on and on and on, far past the two short lines that a story keeps under its headline on a small phone.',
       points: ['Only one point.'],
       sides: [{ who: 'One side, held by somebody with a long name', view: 'Alone.' }],
+      simply: '',
+      context: [{ when: 'A long while ago now', text: 'Something.' }, ...Array(4).fill({ when: '2020', text: 'Then.' })],
     }),
   );
-  for (const expected of ['summary:', 'points: 1, not three or four', 'sides: 1, not two or none', 'sides[0].who']) {
+  for (const expected of ['simply: missing', 'context: 5 steps', 'context[0].when', 'summary:', 'points: 1, not three or four', 'sides: 1, not two or none', 'sides[0].who']) {
     assert.ok(problems.some((p) => p.includes(expected)), `${expected} in ${problems.join(' | ')}`);
   }
 });
@@ -452,7 +461,7 @@ test('every step asks the cheapest model without thinking, at its own effort and
     asked.map((p) => [p.model, p.max_tokens, p.thinking, (p.output_config as { effort: string }).effort]),
     [
       ['claude-haiku-5-5', 1500, { type: 'disabled' }, 'medium'],
-      ['claude-haiku-5-5', 2000, { type: 'disabled' }, 'low'],
+      ['claude-haiku-5-5', 2400, { type: 'disabled' }, 'low'],
       ['claude-haiku-5-5', 3000, { type: 'disabled' }, 'low'],
     ],
   );

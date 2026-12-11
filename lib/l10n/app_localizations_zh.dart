@@ -7860,4 +7860,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String placePillIn(String place) {
     return '$place';
   }
+
+  @override
+  String get newsAllOfToday => '今日全部';
+
+  @override
+  String get newsTodaysNews => '今日新闻';
+
+  @override
+  String get newsOverview => '概览';
+
+  @override
+  String get newsExplainSimply => '简单解释';
+
+  @override
+  String get newsTwoSides => '两方观点';
+
+  @override
+  String get newsHowWeGotHere => '事情经过';
+
+  @override
+  String get newsListen => '收听';
+
+  @override
+  String get newsListenAll => '全部收听';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '今日$desk';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 则');
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => '查看全部';
+
+  @override
+  String get newsLead => '头条';
+
+  @override
+  String get newsMoreLikeThis => '想看更多这类新闻吗？';
+
+  @override
+  String get newsSourcesChecked => '每条说法均已核对';
 }

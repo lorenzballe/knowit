@@ -1876,5 +1876,19 @@
   "notifPreNotNow": "Non ora",
   "placePillNear": "Vicino a {place}",
   "placePillIn": "In {place}",
-
+  "newsAllOfToday": "Tutto di oggi",
+  "newsTodaysNews": "Le notizie di oggi",
+  "newsOverview": "Panoramica",
+  "newsExplainSimply": "Spiegato semplice",
+  "newsTwoSides": "Due posizioni",
+  "newsHowWeGotHere": "Come siamo arrivati qui",
+  "newsListen": "Ascolta",
+  "newsListenAll": "Ascolta tutto",
+  "newsMinutes": "{n} min",
+  "newsDeskToday": "{desk} oggi",
+  "newsStories": "{n, plural, =1{1 notizia} other{{n} notizie}}",
+  "newsSeeAll": "Vedi tutto",
+  "newsLead": "In apertura",
+  "newsMoreLikeThis": "Altre notizie come questa?",
+  "newsSourcesChecked": "Ogni fatto verificato su di esse"
 }

@@ -7866,4 +7866,56 @@ class AppLocalizationsJa extends AppLocalizations {
   String placePillIn(String place) {
     return '$place';
   }
+
+  @override
+  String get newsAllOfToday => '今日のすべて';
+
+  @override
+  String get newsTodaysNews => '今日のニュース';
+
+  @override
+  String get newsOverview => '概要';
+
+  @override
+  String get newsExplainSimply => 'やさしく解説';
+
+  @override
+  String get newsTwoSides => '二つの立場';
+
+  @override
+  String get newsHowWeGotHere => 'ここまでの経緯';
+
+  @override
+  String get newsListen => '聴く';
+
+  @override
+  String get newsListenAll => 'すべて聴く';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n分';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '今日の$desk';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n件');
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'すべて見る';
+
+  @override
+  String get newsLead => 'トップ';
+
+  @override
+  String get newsMoreLikeThis => 'このような記事をもっと？';
+
+  @override
+  String get newsSourcesChecked => 'すべての事実を照合済み';
 }

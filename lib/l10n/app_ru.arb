@@ -1876,5 +1876,19 @@
   "notifPreNotNow": "Не сейчас",
   "placePillNear": "Рядом: {place}",
   "placePillIn": "Регион: {place}",
-
+  "newsAllOfToday": "Всё за сегодня",
+  "newsTodaysNews": "Новости дня",
+  "newsOverview": "Обзор",
+  "newsExplainSimply": "Простыми словами",
+  "newsTwoSides": "Две стороны",
+  "newsHowWeGotHere": "Как мы к этому пришли",
+  "newsListen": "Слушать",
+  "newsListenAll": "Слушать всё",
+  "newsMinutes": "{n} мин",
+  "newsDeskToday": "{desk} сегодня",
+  "newsStories": "{n, plural, =1{1 новость} few{{n} новости} many{{n} новостей} other{{n} новости}}",
+  "newsSeeAll": "Все",
+  "newsLead": "Главное",
+  "newsMoreLikeThis": "Больше таких новостей?",
+  "newsSourcesChecked": "Каждый факт сверен с ними"
 }

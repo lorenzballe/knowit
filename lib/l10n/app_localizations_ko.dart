@@ -7899,4 +7899,60 @@ class AppLocalizationsKo extends AppLocalizations {
   String placePillIn(String place) {
     return '$place';
   }
+
+  @override
+  String get newsAllOfToday => '오늘 전체';
+
+  @override
+  String get newsTodaysNews => '오늘의 뉴스';
+
+  @override
+  String get newsOverview => '개요';
+
+  @override
+  String get newsExplainSimply => '쉽게 설명';
+
+  @override
+  String get newsTwoSides => '두 입장';
+
+  @override
+  String get newsHowWeGotHere => '지금까지의 경과';
+
+  @override
+  String get newsListen => '듣기';
+
+  @override
+  String get newsListenAll => '모두 듣기';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n분';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '오늘의 $desk';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n개 기사',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => '모두 보기';
+
+  @override
+  String get newsLead => '톱';
+
+  @override
+  String get newsMoreLikeThis => '이런 기사 더 보기?';
+
+  @override
+  String get newsSourcesChecked => '모든 사실을 대조 확인';
 }
