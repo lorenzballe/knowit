@@ -317,11 +317,14 @@ class CourseTile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Text(
-                        '${all.length} lessons · ${course.minutes} min',
-                        style: AppText.body(size: 12, color: p.inkFaint),
+                      Expanded(
+                        child: Text(
+                          '${all.length} lessons · ${course.minutes} min',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.body(size: 12, color: p.inkFaint),
+                        ),
                       ),
-                      const Spacer(),
                       if (done > 0)
                         Text(
                           '$done/${all.length}',
