@@ -15,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../analytics.dart';
-import '../data/goals.dart';
 import '../data/learn_reading.dart' show SkillTally;
 import '../data/skills.dart';
 import '../data/topics.dart' show inkOn;
