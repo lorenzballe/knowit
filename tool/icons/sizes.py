@@ -51,9 +51,17 @@ TARGETS += [
     ("light", "web/icons/Icon-512.png", 512, "rounded"),
     ("light", "web/icons/Icon-maskable-192.png", 192, "maskable"),
     ("light", "web/icons/Icon-maskable-512.png", 512, "maskable"),
+    # The public site (site/, published by the deploy): favicon, the iPhone's
+    # home-screen icon, the manifest's icon and the header's mark.
+    ("dark", "site/favicon.png", 64, "square"),
+    ("dark", "site/apple-touch-icon.png", 180, "square"),
+    ("dark", "site/icon.png", 512, "square"),
+    ("dark", "site/assets/icon.webp", 512, "square"),
     # Shown inside the app, so both themes ship as assets.
     ("light", "assets/brand/mark-light.png", 512, "rounded"),
     ("dark", "assets/brand/mark-dark.png", 512, "rounded"),
+    # The paywall's thank-you row (lib/screens/purchase_success_screen.dart).
+    ("dark", "assets/brand/success-icon.png", 120, "square"),
 ]
 
 

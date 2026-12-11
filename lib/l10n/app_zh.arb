@@ -1875,5 +1875,20 @@
   "notifPreYes": "开启",
   "notifPreNotNow": "以后再说",
   "placePillNear": "{place}附近",
-  "placePillIn": "{place}"
+  "placePillIn": "{place}",
+  "newsAllOfToday": "今日全部",
+  "newsTodaysNews": "今日新闻",
+  "newsOverview": "概览",
+  "newsExplainSimply": "简单解释",
+  "newsTwoSides": "两方观点",
+  "newsHowWeGotHere": "事情经过",
+  "newsListen": "收听",
+  "newsListenAll": "全部收听",
+  "newsMinutes": "{n} 分钟",
+  "newsDeskToday": "今日{desk}",
+  "newsStories": "{n, plural, other{{n} 则}}",
+  "newsSeeAll": "查看全部",
+  "newsLead": "头条",
+  "newsMoreLikeThis": "想看更多这类新闻吗？",
+  "newsSourcesChecked": "每条说法均已核对"
 }

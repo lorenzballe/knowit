@@ -8110,4 +8110,60 @@ class AppLocalizationsTr extends AppLocalizations {
   String placePillIn(String place) {
     return '$place';
   }
+
+  @override
+  String get newsAllOfToday => 'Bugünün tümü';
+
+  @override
+  String get newsTodaysNews => 'Bugünün haberleri';
+
+  @override
+  String get newsOverview => 'Genel bakış';
+
+  @override
+  String get newsExplainSimply => 'Basitçe anlat';
+
+  @override
+  String get newsTwoSides => 'İki taraf';
+
+  @override
+  String get newsHowWeGotHere => 'Buraya nasıl gelindi';
+
+  @override
+  String get newsListen => 'Dinle';
+
+  @override
+  String get newsListenAll => 'Tümünü dinle';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n dk';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return 'Bugün $desk';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n haber',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'Tümünü gör';
+
+  @override
+  String get newsLead => 'Manşet';
+
+  @override
+  String get newsMoreLikeThis => 'Bunun gibi daha fazla haber?';
+
+  @override
+  String get newsSourcesChecked => 'Her iddia onlarla doğrulandı';
 }

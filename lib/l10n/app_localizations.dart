@@ -11372,6 +11372,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In {place}'**
   String placePillIn(String place);
+
+  /// Explore's news: Explore's news row: glass button beside the section name that opens all of the day's news.
+  ///
+  /// In en, this message translates to:
+  /// **'All of today'**
+  String get newsAllOfToday;
+
+  /// Explore's news: Title of the page with all of the day's news.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s news'**
+  String get newsTodaysNews;
+
+  /// Explore's news: A story's page: segment that shows the key points.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get newsOverview;
+
+  /// Explore's news: A story's page: segment that tells the story simply, for someone new to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain simply'**
+  String get newsExplainSimply;
+
+  /// Explore's news: A story's page: segment that shows the two sides of a contested story.
+  ///
+  /// In en, this message translates to:
+  /// **'Two sides'**
+  String get newsTwoSides;
+
+  /// Explore's news: A story's page: heading of the timeline of earlier steps (set in small capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'How we got here'**
+  String get newsHowWeGotHere;
+
+  /// Explore's news: Button that reads a story aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get newsListen;
+
+  /// Explore's news: Button that reads all of the day's stories aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to all'**
+  String get newsListenAll;
+
+  /// Explore's news: How long listening takes, in minutes, after Listen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String newsMinutes(int n);
+
+  /// Explore's news: Title of one desk's page, as Economy today. {desk} is the desk's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{desk} today'**
+  String newsDeskToday(String desk);
+
+  /// Explore's news: How many stories a desk has today.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 story} other{{n} stories}}'**
+  String newsStories(int n);
+
+  /// Explore's news: Link beside a desk's row that opens the desk's page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get newsSeeAll;
+
+  /// Explore's news: Small tag on the day's lead story (set in small capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get newsLead;
+
+  /// Explore's news: Quiet question over the Less / More buttons at the foot of a story.
+  ///
+  /// In en, this message translates to:
+  /// **'More stories like this?'**
+  String get newsMoreLikeThis;
+
+  /// Explore's news: Small line beside the Sources heading on a story's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Every claim checked against them'**
+  String get newsSourcesChecked;
 }
 
 class _AppLocalizationsDelegate

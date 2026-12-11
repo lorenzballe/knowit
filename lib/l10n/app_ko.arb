@@ -1875,5 +1875,20 @@
   "notifPreYes": "켜기",
   "notifPreNotNow": "나중에",
   "placePillNear": "{place} 근처",
-  "placePillIn": "{place}"
+  "placePillIn": "{place}",
+  "newsAllOfToday": "오늘 전체",
+  "newsTodaysNews": "오늘의 뉴스",
+  "newsOverview": "개요",
+  "newsExplainSimply": "쉽게 설명",
+  "newsTwoSides": "두 입장",
+  "newsHowWeGotHere": "지금까지의 경과",
+  "newsListen": "듣기",
+  "newsListenAll": "모두 듣기",
+  "newsMinutes": "{n}분",
+  "newsDeskToday": "오늘의 {desk}",
+  "newsStories": "{n, plural, other{{n}개 기사}}",
+  "newsSeeAll": "모두 보기",
+  "newsLead": "톱",
+  "newsMoreLikeThis": "이런 기사 더 보기?",
+  "newsSourcesChecked": "모든 사실을 대조 확인"
 }

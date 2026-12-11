@@ -1875,5 +1875,20 @@
   "notifPreYes": "Aanzetten",
   "notifPreNotNow": "Niet nu",
   "placePillNear": "Bij {place}",
-  "placePillIn": "In {place}"
+  "placePillIn": "In {place}",
+  "newsAllOfToday": "Alles van vandaag",
+  "newsTodaysNews": "Het nieuws van vandaag",
+  "newsOverview": "Overzicht",
+  "newsExplainSimply": "Simpel uitgelegd",
+  "newsTwoSides": "Twee kanten",
+  "newsHowWeGotHere": "Hoe het zover kwam",
+  "newsListen": "Luister",
+  "newsListenAll": "Alles beluisteren",
+  "newsMinutes": "{n} min",
+  "newsDeskToday": "{desk} vandaag",
+  "newsStories": "{n, plural, =1{1 bericht} other{{n} berichten}}",
+  "newsSeeAll": "Alles",
+  "newsLead": "Opening",
+  "newsMoreLikeThis": "Meer berichten zoals dit?",
+  "newsSourcesChecked": "Elke bewering ermee gecontroleerd"
 }

@@ -1875,5 +1875,20 @@
   "notifPreYes": "オンにする",
   "notifPreNotNow": "今はしない",
   "placePillNear": "{place}の近く",
-  "placePillIn": "{place}"
+  "placePillIn": "{place}",
+  "newsAllOfToday": "今日のすべて",
+  "newsTodaysNews": "今日のニュース",
+  "newsOverview": "概要",
+  "newsExplainSimply": "やさしく解説",
+  "newsTwoSides": "二つの立場",
+  "newsHowWeGotHere": "ここまでの経緯",
+  "newsListen": "聴く",
+  "newsListenAll": "すべて聴く",
+  "newsMinutes": "{n}分",
+  "newsDeskToday": "今日の{desk}",
+  "newsStories": "{n, plural, other{{n}件}}",
+  "newsSeeAll": "すべて見る",
+  "newsLead": "トップ",
+  "newsMoreLikeThis": "このような記事をもっと？",
+  "newsSourcesChecked": "すべての事実を照合済み"
 }

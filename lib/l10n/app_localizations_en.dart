@@ -8228,4 +8228,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String placePillIn(String place) {
     return 'In $place';
   }
+
+  @override
+  String get newsAllOfToday => 'All of today';
+
+  @override
+  String get newsTodaysNews => 'Today\'s news';
+
+  @override
+  String get newsOverview => 'Overview';
+
+  @override
+  String get newsExplainSimply => 'Explain simply';
+
+  @override
+  String get newsTwoSides => 'Two sides';
+
+  @override
+  String get newsHowWeGotHere => 'How we got here';
+
+  @override
+  String get newsListen => 'Listen';
+
+  @override
+  String get newsListenAll => 'Listen to all';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '$desk today';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stories',
+      one: '1 story',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'See all';
+
+  @override
+  String get newsLead => 'Lead';
+
+  @override
+  String get newsMoreLikeThis => 'More stories like this?';
+
+  @override
+  String get newsSourcesChecked => 'Every claim checked against them';
 }

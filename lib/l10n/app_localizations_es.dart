@@ -8279,4 +8279,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String placePillIn(String place) {
     return 'En $place';
   }
+
+  @override
+  String get newsAllOfToday => 'Todo lo de hoy';
+
+  @override
+  String get newsTodaysNews => 'Las noticias de hoy';
+
+  @override
+  String get newsOverview => 'Resumen';
+
+  @override
+  String get newsExplainSimply => 'Explicado fácil';
+
+  @override
+  String get newsTwoSides => 'Dos posturas';
+
+  @override
+  String get newsHowWeGotHere => 'Cómo llegamos aquí';
+
+  @override
+  String get newsListen => 'Escuchar';
+
+  @override
+  String get newsListenAll => 'Escuchar todo';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '$desk hoy';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n noticias',
+      one: '1 noticia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'Ver todo';
+
+  @override
+  String get newsLead => 'Portada';
+
+  @override
+  String get newsMoreLikeThis => '¿Más noticias como esta?';
+
+  @override
+  String get newsSourcesChecked => 'Cada dato contrastado con ellas';
 }

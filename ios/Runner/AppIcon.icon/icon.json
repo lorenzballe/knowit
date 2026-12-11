@@ -2,7 +2,7 @@
   "fill-specializations": [
     {
       "value": {
-        "solid": "srgb:0.95686,0.94510,0.91765,1.00000"
+        "solid": "srgb:0.07451,0.07451,0.08235,1.00000"
       }
     },
     {
@@ -33,26 +33,6 @@
       "name": "Letter",
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": false,
-        "value": 0.5
-      }
-    },
-    {
-      "layers": [
-        {
-          "glass": true,
-          "image-name": "1-cards.png",
-          "name": "Cards"
-        }
-      ],
-      "lighting": "individual",
-      "name": "Cards",
-      "shadow": {
-        "kind": "layer-color",
         "opacity": 0.5
       },
       "specular": true,
