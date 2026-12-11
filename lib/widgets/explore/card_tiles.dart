@@ -372,12 +372,38 @@ class CardTile extends StatelessWidget {
   final bool read;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size.width,
-    padding: EdgeInsets.all(TileLook.of(size).padding),
-    decoration: cardFace(context, pill.color, radius: TileLook.of(size).radius),
-    child: TileBody(pill: pill, look: TileLook.of(size), read: read),
+  Widget build(BuildContext context) => Quieter(
+    read: read,
+    child: Container(
+      width: size.width,
+      padding: EdgeInsets.all(TileLook.of(size).padding),
+      decoration: cardFace(
+        context,
+        pill.color,
+        radius: TileLook.of(size).radius,
+      ),
+      child: TileBody(pill: pill, look: TileLook.of(size), read: read),
+    ),
   );
+}
+
+/// A card done already, a little quieter than the ones still to read, so
+/// the eye goes to those first; it still opens like any.
+class Quieter extends StatelessWidget {
+  const Quieter({super.key, required this.read, required this.child});
+
+  /// Whether the card was read or answered.
+  final bool read;
+
+  /// The tile.
+  final Widget child;
+
+  /// How much of the tile shows through, done.
+  static const double opacity = 0.72;
+
+  @override
+  Widget build(BuildContext context) =>
+      read ? Opacity(opacity: opacity, child: child) : child;
 }
 
 /// A card in a box of any size: a cell of a grid or a mosaic, one of a pair,
@@ -452,12 +478,15 @@ class BoxTile extends StatelessWidget {
       );
     }
     final Widget words = TileBody(pill: pill, look: drawn, read: read);
-    return Container(
-      width: box.width,
-      height: box.height,
-      padding: EdgeInsets.all(drawn.padding),
-      decoration: cardFace(context, pill.color, radius: drawn.radius),
-      child: words,
+    return Quieter(
+      read: read,
+      child: Container(
+        width: box.width,
+        height: box.height,
+        padding: EdgeInsets.all(drawn.padding),
+        decoration: cardFace(context, pill.color, radius: drawn.radius),
+        child: words,
+      ),
     );
   }
 }
@@ -551,8 +580,11 @@ class TileBody extends StatelessWidget {
                       SizedBox(width: look.labelGap),
                       // Beside a film's mark the name takes the room up to
                       // it, whole wherever the room allows.
+                      // Done, the tick goes to the far corner.
                       Flexible(
-                        fit: plays == null ? FlexFit.loose : FlexFit.tight,
+                        fit: plays == null && !read
+                            ? FlexFit.loose
+                            : FlexFit.tight,
                         child: Text(
                           subject,
                           maxLines: 1,
