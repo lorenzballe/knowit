@@ -662,39 +662,44 @@ class _Stop extends StatelessWidget {
                 ),
               ),
             ),
-          GestureDetector(
-            key: ValueKey('lesson-${lesson.id}'),
-            onTap: state == _StopState.locked
-                ? () => ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                    const SnackBar(
-                      content: Text('Finish the lesson before this one first.'),
-                    ),
-                  )
-                : () => openLesson(context, course, lesson),
-            child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: state == _StopState.done ? c : const Color(0xFF1E1E1E),
-                border: Border.all(
-                  color: state == _StopState.locked
-                      ? c.withValues(alpha: 0.45)
-                      : c,
-                  width: next ? 5 : 3.5,
+          _Pulse(
+            on: next,
+            child: GestureDetector(
+              key: ValueKey('lesson-${lesson.id}'),
+              onTap: state == _StopState.locked
+                  ? () => ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Finish the lesson before this one first.',
+                        ),
+                      ),
+                    )
+                  : () => openLesson(context, course, lesson),
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: state == _StopState.done ? c : const Color(0xFF1E1E1E),
+                  border: Border.all(
+                    color: state == _StopState.locked
+                        ? c.withValues(alpha: 0.45)
+                        : c,
+                    width: next ? 5 : 3.5,
+                  ),
+                  boxShadow: [
+                    if (next)
+                      BoxShadow(
+                        color: c.withValues(alpha: 0.45),
+                        blurRadius: 22,
+                        spreadRadius: 4,
+                      ),
+                    const BoxShadow(color: Colors.black, offset: Offset(0, 4)),
+                  ],
                 ),
-                boxShadow: [
-                  if (next)
-                    BoxShadow(
-                      color: c.withValues(alpha: 0.45),
-                      blurRadius: 22,
-                      spreadRadius: 4,
-                    ),
-                  const BoxShadow(color: Colors.black, offset: Offset(0, 4)),
-                ],
+                alignment: Alignment.center,
+                child: face,
               ),
-              alignment: Alignment.center,
-              child: face,
             ),
           ),
           const SizedBox(height: 6),
@@ -1308,4 +1313,49 @@ class MiniVoicePlayer extends StatelessWidget {
       },
     );
   }
+}
+
+/// A slow breath on the stop to take next: it grows a little and back.
+class _Pulse extends StatefulWidget {
+  const _Pulse({required this.on, required this.child});
+  final bool on;
+  final Widget child;
+
+  @override
+  State<_Pulse> createState() => _PulseState();
+}
+
+class _PulseState extends State<_Pulse> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    final bool still = WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations;
+    if (widget.on && !still) _c.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => !widget.on
+      ? widget.child
+      : ScaleTransition(
+          scale: Tween<double>(
+            begin: 1,
+            end: 1.07,
+          ).animate(CurvedAnimation(parent: _c, curve: Curves.easeInOutSine)),
+          child: widget.child,
+        );
 }

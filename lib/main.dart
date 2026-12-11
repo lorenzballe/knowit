@@ -2226,7 +2226,11 @@ class _AstutoTabBar extends StatelessWidget {
   /// Icons here; the labels come from the strings, by tab.
   /// Icons here; the labels come from the strings, by tab.
   static const tabs = [
-    (icon: Icons.wb_sunny_rounded, label: 'Today'),
+    (
+      icon: Icons.wb_sunny_outlined,
+      lit: Icons.wb_sunny_rounded,
+      label: 'Today',
+    ),
     // A compass, not a bookmark and not a lens: the middle tab stopped being
     // the reader's own shelf and became the one place with cards nobody
     // dealt them. Saved moved into the profile, where a list of your own
@@ -2236,8 +2240,12 @@ class _AstutoTabBar extends StatelessWidget {
     // Drawn in outline, like the lens it replaced. Filled, it is a solid
     // disc — the heaviest thing on the bar by some way, and enough on its
     // own to make a bar whose measurements never changed look fatter.
-    (icon: Icons.explore_outlined, label: 'Explore'),
-    (icon: Icons.person_rounded, label: 'Profile'),
+    (icon: Icons.explore_outlined, lit: Icons.explore, label: 'Explore'),
+    (
+      icon: Icons.person_outline_rounded,
+      lit: Icons.person_rounded,
+      label: 'Profile',
+    ),
   ];
 
   @override
@@ -2275,7 +2283,7 @@ class _AstutoTabBar extends StatelessWidget {
           currentIndex: at,
           onTabSelected: onChanged,
           height: 64,
-          showLabels: false,
+          showLabels: true,
           selectedItemColor: context.p.ink,
           items: [
             LiquidGlassTabItem(
@@ -2339,7 +2347,7 @@ class _AstutoTabBar extends StatelessWidget {
         MediaQuery.of(context).padding.bottom + 8,
       ),
       child: Container(
-        height: 58,
+        height: 62,
         decoration: BoxDecoration(
           color: context.p.surfaceRaised,
           // A little less round than a pill: 26 on the bar and 16 on the lit
@@ -2369,17 +2377,14 @@ class _AstutoTabBar extends StatelessWidget {
                 1 => context.l10n.tabExplore,
                 _ => context.l10n.tabProfile,
               };
-              final Color tint = Color.lerp(
+              // Every tab carries its name under its icon, as the system's
+              // bars do; the lit one sits in a soft pill, its icon filled.
+              final Color lit2 = Color.lerp(
                 context.p.inkFaint,
-                context.p.onInverse,
+                context.p.ink,
                 on,
               )!;
-              // The lit tab is the one with a word in it, so it is the one
-              // that gets the room: three equal thirds fit "Today" and not
-              // "Aujourd'hui". The extra is taken back as the light moves on,
-              // so the bar rebalances with it.
               return Expanded(
-                flex: 100 + (60 * on).round(),
                 child: Semantics(
                   key: ValueKey('tab-${tab.label}'),
                   button: true,
@@ -2388,50 +2393,36 @@ class _AstutoTabBar extends StatelessWidget {
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onChanged(i),
-                    child: Center(
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10 + 4 * on,
-                          vertical: 8,
-                        ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 5,
+                      ),
+                      child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: context.p.inverse.withValues(alpha: on),
-                          borderRadius: BorderRadius.circular(16),
+                          color: context.p.ink.withValues(alpha: 0.09 * on),
+                          borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(tab.icon, size: 19, color: tint),
-                            // The label belongs to the tab you are on, and
-                            // unfurls as you arrive rather than appearing
-                            // once you have. It can take less than it asks
-                            // for: a third of the bar is not much.
-                            Flexible(
-                              child: ClipRect(
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  widthFactor: on,
-                                  // Width only: left to size itself, an
-                                  // Align takes all the height it is offered.
-                                  heightFactor: 1,
-                                  // The fade is in the colour rather than in
-                                  // an Opacity: three saved layers on every
-                                  // frame of a move, for one colour of text.
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 7),
-                                    child: Text(
-                                      label,
-                                      maxLines: 1,
-                                      softWrap: false,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppText.body(
-                                        size: 13,
-                                        weight: FontWeight.w700,
-                                        color: tint.withValues(alpha: on),
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                            Icon(
+                              on > 0.5 ? tab.lit : tab.icon,
+                              size: 22,
+                              color: lit2,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              label,
+                              maxLines: 1,
+                              softWrap: false,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.body(
+                                size: 10.5,
+                                weight: on > 0.5
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: lit2,
                               ),
                             ),
                           ],
