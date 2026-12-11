@@ -21,6 +21,7 @@
 - **Togliere o riparare le carte che fanno il flick** (lampeggiano o si ridisegnano quando compaiono o al tocco).
 - **Ogni carta deve avere un voto di quanto è bella da vedere, prima e dopo averla girata**, dato da TypeSafe sulle foto (`tool/cards/card_check.cjs` + `tool/quality/last_look.py --shots`), e il voto resta scritto nella carta (un campo `look` nel JSON). Da allora in poi anche le carte nuove della notte vengono fotografate e giudicate dalle foto, non solo dalle parole.
 - **Le sfumature di colore sulle carte:** in passato alcune carte avevano lo sfondo non uniforme, con variazioni di colore. Non rimetterle a tutte: il proprietario dirà quali carte specifiche le riavranno.
+- **Impaginazione nel riepilogo del giorno** (esempio: la carta del messaggio nascosto nel film, «Can a hidden message in a film make you buy popcorn?»): il contenuto si ferma a metà e il fondo della carta resta vuoto invece di essere riempito bene. Domanda per TypeSafe: «il contenuto riempie la carta in modo equilibrato, o lascia un fondo vuoto?». Controllare le carte sia aperte sia nel riepilogo del giorno finito.
 - Alle domande di TypeSafe sulle foto va aggiunta «il disegno è piccolo o schiacciato in una striscia?» e «un'etichetta è sul pezzo sbagliato del disegno?».
 
 ## L'ordine dei lavori
