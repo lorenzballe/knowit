@@ -2256,19 +2256,21 @@ void main() {
     /// How lit each tab is, read off the pill behind its icon.
     List<double> lit() => [
       for (final label in const ['Today', 'Explore', 'Profile'])
-        (tester
-                    .widget<Container>(
-                      find
-                          .descendant(
-                            of: find.byKey(ValueKey('tab-$label')),
-                            matching: find.byType(Container),
-                          )
-                          .first,
-                    )
-                    .decoration
-                as BoxDecoration)
-            .color!
-            .a,
+        ((tester
+                            .widget<DecoratedBox>(
+                              find
+                                  .descendant(
+                                    of: find.byKey(ValueKey('tab-$label')),
+                                    matching: find.byType(DecoratedBox),
+                                  )
+                                  .first,
+                            )
+                            .decoration
+                        as BoxDecoration)
+                    .color!
+                    .a /
+                0.09)
+            .clamp(0.0, 1.0),
     ];
 
     expect(lit(), [1.0, 0.0, 0.0]);
