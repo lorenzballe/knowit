@@ -6406,6 +6406,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCopyLink => 'Copy link';
 
   @override
+  String get shareTargetMessages => 'Messages';
+
+  @override
+  String get shareCopied => 'Copied';
+
+  @override
   String get shareAnswerNote =>
       'Your friend sees the question first. The answer is one tap away, on the card\'s page.';
 
@@ -8011,4 +8017,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get introRainLine =>
       'A new five every morning, drawn from all twenty.';
+
+  @override
+  String get gameStepSixty1 => 'Eight claims, one minute';
+
+  @override
+  String get gameStepSixty2 => 'Tap True or False, fast';
+
+  @override
+  String get gameStepSixty3 => 'Keep a streak going';
+
+  @override
+  String get gameStepBigger1 => 'Two cards, two figures';
+
+  @override
+  String get gameStepBigger2 => 'Tap the bigger one';
+
+  @override
+  String get gameStepBigger3 => 'Learn the real numbers';
+
+  @override
+  String get gameStepRange1 => 'Guess the number';
+
+  @override
+  String get gameStepRange2 => 'Pick how wide your range is';
+
+  @override
+  String get gameStepRange3 => 'Narrow and right pays most';
+
+  @override
+  String get gameStepOrder1 => 'Four moments from history';
+
+  @override
+  String get gameStepOrder2 => 'Put them in order';
+
+  @override
+  String get gameStepOrder3 => 'See the years revealed';
+
+  @override
+  String get gameVerdictTop => 'Flawless!';
+
+  @override
+  String get gameVerdictGood => 'Superb!';
+
+  @override
+  String get gameVerdictOk => 'Nice work';
+
+  @override
+  String get gameVerdictLow => 'Keep going';
+
+  @override
+  String get gameNoBest => 'Your first round';
 }

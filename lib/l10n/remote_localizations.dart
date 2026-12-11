@@ -6076,6 +6076,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('shareCopyLink') ?? _base.shareCopyLink;
 
   @override
+  String get shareTargetMessages =>
+      _words.text('shareTargetMessages') ?? _base.shareTargetMessages;
+
+  @override
+  String get shareCopied => _words.text('shareCopied') ?? _base.shareCopied;
+
+  @override
   String get shareAnswerNote =>
       _words.text('shareAnswerNote') ?? _base.shareAnswerNote;
 
@@ -7533,4 +7540,71 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get introRainLine =>
       _words.text('introRainLine') ?? _base.introRainLine;
+
+  @override
+  String get gameStepSixty1 =>
+      _words.text('gameStepSixty1') ?? _base.gameStepSixty1;
+
+  @override
+  String get gameStepSixty2 =>
+      _words.text('gameStepSixty2') ?? _base.gameStepSixty2;
+
+  @override
+  String get gameStepSixty3 =>
+      _words.text('gameStepSixty3') ?? _base.gameStepSixty3;
+
+  @override
+  String get gameStepBigger1 =>
+      _words.text('gameStepBigger1') ?? _base.gameStepBigger1;
+
+  @override
+  String get gameStepBigger2 =>
+      _words.text('gameStepBigger2') ?? _base.gameStepBigger2;
+
+  @override
+  String get gameStepBigger3 =>
+      _words.text('gameStepBigger3') ?? _base.gameStepBigger3;
+
+  @override
+  String get gameStepRange1 =>
+      _words.text('gameStepRange1') ?? _base.gameStepRange1;
+
+  @override
+  String get gameStepRange2 =>
+      _words.text('gameStepRange2') ?? _base.gameStepRange2;
+
+  @override
+  String get gameStepRange3 =>
+      _words.text('gameStepRange3') ?? _base.gameStepRange3;
+
+  @override
+  String get gameStepOrder1 =>
+      _words.text('gameStepOrder1') ?? _base.gameStepOrder1;
+
+  @override
+  String get gameStepOrder2 =>
+      _words.text('gameStepOrder2') ?? _base.gameStepOrder2;
+
+  @override
+  String get gameStepOrder3 =>
+      _words.text('gameStepOrder3') ?? _base.gameStepOrder3;
+
+  @override
+  String get gameVerdictTop =>
+      _words.text('gameVerdictTop') ?? _base.gameVerdictTop;
+
+  @override
+  String get gameVerdictGood =>
+      _words.text('gameVerdictGood') ?? _base.gameVerdictGood;
+
+  @override
+  String get gameVerdictOk =>
+      _words.text('gameVerdictOk') ?? _base.gameVerdictOk;
+
+  @override
+  String get gameVerdictLow =>
+      _words.text('gameVerdictLow') ?? _base.gameVerdictLow;
+
+  @override
+  String get gameNoBest => _words.text('gameNoBest') ?? _base.gameNoBest;
 }

@@ -23,6 +23,7 @@ import '../../data/topics.dart' show inkOn;
 import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import 'challenge_marks.dart';
+import 'game_art.dart';
 import 'parts.dart' show upper;
 
 /// A challenge's colour, from the subjects' wheel as the app's cards
@@ -66,7 +67,6 @@ class ChallengeTone {
 
   /// The tone on [p].
   Color on(Palette p) => p.isDark ? lifted : deep;
-
 }
 
 /// The challenge a screen is taken on, for whatever on it is drawn in the
@@ -231,7 +231,10 @@ class ChallengeGround extends StatelessWidget {
                 end: Alignment.bottomRight,
                 colors: [
                   colour,
-                  Color.alphaBlend(Colors.black.withValues(alpha: 0.16), colour),
+                  Color.alphaBlend(
+                    Colors.black.withValues(alpha: 0.16),
+                    colour,
+                  ),
                 ],
               )
             : null,
@@ -568,9 +571,10 @@ class ChallengeTile extends StatefulWidget {
   /// The head's mark.
   static const double markSide = 16;
 
-  static const double _afterHead = 22;
+  /// How tall the emblem's room is on a tile [width] wide.
+  static double artFor(double width) => (width * 0.6).roundToDouble();
+
   static const double _afterTitle = 5;
-  static const double _beforeFoot = 12;
 
   static TextStyle skillStyle(Color ink, [double size = 9.5]) => AppText.label(
     size: size,
@@ -579,11 +583,11 @@ class ChallengeTile extends StatefulWidget {
     height: 1.2,
     color: ink,
   );
-  static TextStyle titleStyle(Color ink, [double size = 21]) => AppText.display(
+  static TextStyle titleStyle(Color ink, [double size = 23]) => AppText.display(
     size: size,
-    weight: FontWeight.w600,
-    height: 1.08,
-    spacing: -0.3,
+    weight: FontWeight.w700,
+    height: 1.05,
+    spacing: -0.5,
     color: ink,
   );
   static TextStyle lineStyle(Color ink, [double size = 12.5]) => AppText.body(
@@ -593,7 +597,12 @@ class ChallengeTile extends StatefulWidget {
     color: ink,
   );
   static TextStyle figureLabelStyle(Color ink, [double size = 11.5]) =>
-      AppText.body(size: size, weight: FontWeight.w700, height: 1.2, color: ink);
+      AppText.body(
+        size: size,
+        weight: FontWeight.w700,
+        height: 1.2,
+        color: ink,
+      );
   static TextStyle figureStyle(Color ink) => AppText.body(
     size: 12.5,
     weight: FontWeight.w800,
@@ -663,7 +672,7 @@ class ChallengeTile extends StatefulWidget {
       size: 9.5,
       least: 7,
     ),
-    fitSize(context, look.title, titleStyle, inner, size: 21, least: 12),
+    fitSize(context, look.title, titleStyle, inner, size: 23, least: 12),
     fitSize(context, look.line, lineStyle, inner, size: 12.5, least: 9),
   );
 
@@ -689,9 +698,9 @@ class ChallengeTile extends StatefulWidget {
       return h;
     }
 
-    double head = markSide, title = 0, line = 0, foot = 0;
+    double head = markSide, title = 0, foot = 0;
     for (final ChallengeLook look in looks) {
-      final (double s, double t, double w) = sizesFor(context, look, inner);
+      final (double s, double t, _) = sizesFor(context, look, inner);
       head = math.max(
         head,
         measure(
@@ -704,12 +713,6 @@ class ChallengeTile extends StatefulWidget {
         title,
         measure(look.title, titleStyle(Colors.black, t), inner),
       );
-      if (showsLine(context)) {
-        line = math.max(
-          line,
-          measure(look.line, lineStyle(Colors.black, w), inner),
-        );
-      }
       if (look.figure case final ChallengeFigure f) {
         foot = math.max(
           foot,
@@ -722,10 +725,11 @@ class ChallengeTile extends StatefulWidget {
     }
     return (pad.top +
             head +
-            _afterHead +
+            6 +
+            artFor(width) +
+            8 +
             title +
-            (line > 0 ? _afterTitle + line : 0) +
-            (foot > 0 ? _beforeFoot + foot : 0) +
+            (foot > 0 ? _afterTitle + foot : 0) +
             pad.bottom)
         .ceilToDouble();
   }
@@ -751,56 +755,87 @@ class _ChallengeTileState extends State<ChallengeTile> {
     final Widget words = LayoutBuilder(
       builder: (context, box) {
         final double inner = box.maxWidth - ChallengeTile.pad.horizontal;
-        final (double skill, double title, double line) = ChallengeTile
-            .sizesFor(context, look, inner);
+        final (double skill, double title, double line) =
+            ChallengeTile.sizesFor(context, look, inner);
+        final double art = ChallengeTile.artFor(box.maxWidth);
         return Stack(
           clipBehavior: Clip.hardEdge,
           children: [
+            // A soft light behind the emblem, and a large ring off the
+            // corner, so the colour has depth.
+            Positioned(
+              right: -box.maxWidth * 0.35,
+              top: -box.maxWidth * 0.35,
+              child: Container(
+                width: box.maxWidth * 0.9,
+                height: box.maxWidth * 0.9,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    width: 14,
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: ChallengeTile.pad.top + 4,
+              height: art + 24,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    radius: 0.6,
+                    colors: [
+                      Colors.white.withValues(alpha: 0.38),
+                      Colors.white.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             Padding(
               padding: ChallengeTile.pad,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      ChallengeMarkView(
-                        mark: look.mark,
-                        colour: ink,
-                        size: ChallengeTile.markSide,
-                      ),
-                      const SizedBox(width: 7),
-                      Expanded(
-                        child: Text(
-                          upper(context, look.skill),
-                          key: const ValueKey('challenge-skill'),
-                          textScaler: scaler,
-                          style: ChallengeTile.skillStyle(
-                            ink.withValues(alpha: 0.78),
-                            skill,
-                          ),
-                        ),
-                      ),
-                    ],
+                  Text(
+                    upper(context, look.skill),
+                    key: const ValueKey('challenge-skill'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textScaler: scaler,
+                    style: ChallengeTile.skillStyle(
+                      ink.withValues(alpha: 0.72),
+                      skill,
+                    ),
                   ),
-                  const SizedBox(height: ChallengeTile._afterHead),
+                  const SizedBox(height: 6),
+                  SizedBox(
+                    height: ChallengeTile.artFor(box.maxWidth),
+                    child: Center(
+                      child: hasEmblem(look.mark)
+                          ? GameEmblem(
+                              mark: look.mark,
+                              vivid: look.tone.vivid,
+                              size: ChallengeTile.artFor(box.maxWidth),
+                            )
+                          : ChallengeMarkView(
+                              mark: look.mark,
+                              colour: ink,
+                              size: ChallengeTile.artFor(box.maxWidth) * 0.6,
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
                   Text(
                     look.title,
                     textScaler: scaler,
                     style: ChallengeTile.titleStyle(ink, title),
                   ),
-                  if (ChallengeTile.showsLine(context)) ...[
-                    const SizedBox(height: ChallengeTile._afterTitle),
-                    Text(
-                      look.line,
-                      textScaler: scaler,
-                      style: ChallengeTile.lineStyle(
-                        ink.withValues(alpha: 0.74),
-                        line,
-                      ),
-                    ),
-                  ],
                   if (figure != null) ...[
-                    const Spacer(),
+                    const SizedBox(height: ChallengeTile._afterTitle),
                     Text.rich(
                       TextSpan(
                         children: [

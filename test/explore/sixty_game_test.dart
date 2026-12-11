@@ -132,7 +132,8 @@ void main() {
 
   Future<void> play(WidgetTester tester) async {
     await tester.tap(find.byKey(const ValueKey('sixty-play')));
-    for (int i = 0; i < 6; i++) {
+    // The 3-2-1, then the round.
+    for (int i = 0; i < 26; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
   }
@@ -168,15 +169,13 @@ void main() {
 
     expect(find.text('Sixty seconds'), findsWidgets);
     expect(find.text('INTUITION'), findsOneWidget);
-    expect(
-      find.text(
-        'Eight claims, true or false, in one minute. It measures how well '
-        'you judge at speed, the way most of what we read is judged.',
-      ),
-      findsOneWidget,
-    );
-    // No best yet: no figures to show.
-    expect(find.byKey(const ValueKey('sixty-record')), findsNothing);
+    // Its promise, what you will do in three rows, and no best yet.
+    expect(find.text('Eight claims against the clock.'), findsOneWidget);
+    expect(find.text('Eight claims, one minute'), findsOneWidget);
+    expect(find.text('Tap True or False, fast'), findsOneWidget);
+    expect(find.text('Keep a streak going'), findsOneWidget);
+    expect(find.text('Your first round'), findsOneWidget);
+    expect(find.byKey(const ValueKey('sixty-emblem')), findsOneWidget);
     expect(find.bySemanticsLabel('Begin'), findsOneWidget);
     // The page is the app's own, and so is the card the challenge is set
     // on: under its words, the day's eight claims, a row each.
@@ -184,7 +183,6 @@ void main() {
       find.byKey(const ValueKey('sixty-ground')),
     );
     expect(ground.colour, Palette.dark.surface);
-    expect(find.byKey(const ValueKey('sixty-today')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('sixty-close')));
     await tester.pumpAndSettle();
@@ -253,8 +251,7 @@ void main() {
     await host.app.noteSixtyRound(3);
     await pumpChallenges(tester, host);
     await open(tester);
-    expect(find.text('Best'), findsOneWidget);
-    expect(find.text('3/8'), findsOneWidget);
+    expect(find.text('Best  3/8'), findsOneWidget);
     await play(tester);
     await say(tester, right: false);
     await tester.pump(const Duration(seconds: 5));
@@ -340,9 +337,9 @@ void main() {
     for (int i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 400));
     }
-    expect(host.screens.last.id, 'quick-games-spot-false');
-    expect(host.screens.last.block, 'spot-false');
-    expect(find.byKey(const ValueKey('spot-play')), findsOneWidget);
+    expect(host.screens.last.id, 'quick-games-bets-bigger');
+    expect(host.screens.last.block, 'bets-bigger');
+    expect(find.byKey(const ValueKey('bigger-play')), findsOneWidget);
     expect(find.byKey(const ValueKey('sixty-play')), findsNothing);
     expect(host.pages, isEmpty);
   });

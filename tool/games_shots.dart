@@ -1,7 +1,6 @@
 // Explore's challenges: the tiles, and each game's three moments — what it
 // is, a round under way, how it went — on a 402 by 874 phone at night.
 //
-//   flutter test tool/games_shots.dart --update-goldens
 //   SHOTS=after flutter test tool/games_shots.dart --update-goldens
 import 'dart:io';
 
@@ -11,22 +10,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/explore/blocks/bets/bets_day.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/state/explore_play.dart';
+import 'package:astuto/widgets/explore/game_feel.dart';
 
 import '../test/explore/core_harness.dart';
 
 const Map<String, (String, int)> _games = {
   'sixty': ('sixty', 0),
-  'spot-false': ('spot', 0),
-  'true-false': ('tf', 0),
   'bets-bigger': ('bigger', 0),
-  'bets-closer': ('closer', 1),
-  'bets-magnitude': ('magnitude', 1),
-  'bets-range': ('range', 1),
-  'bets-stake': ('stake', 1),
-  'bets-number': ('number', 2),
-  'in-order': ('in-order', 2),
-  'what-year': ('what-year', 2),
-  'before-after': ('before-after', 2),
+  'bets-range': ('range', 0),
+  'in-order': ('in-order', 0),
 };
 
 void main() {
@@ -74,12 +66,21 @@ void main() {
     matchesGoldenFile('shots/games/$tag-$name.png'),
   );
 
+  String? feedbackOf;
   Future<bool> tapAny(WidgetTester t, Finder f, {bool all = false}) async {
     final n = f.evaluate().length;
     if (n == 0) return false;
     for (int i = 0; i < (all ? n : 1); i++) {
+      final int told = GameFeel.told.value.n;
       await t.tap(f.at(i), warnIfMissed: false);
-      await frames(t, 3);
+      await t.pump(const Duration(milliseconds: 60));
+      await t.pump(const Duration(milliseconds: 90));
+      if (feedbackOf != null && GameFeel.told.value.n != told) {
+        final String name = feedbackOf!;
+        feedbackOf = null;
+        await snap(t, '$name-4-feedback');
+      }
+      await frames(t, 2);
     }
     return true;
   }
@@ -91,7 +92,7 @@ void main() {
         await tapAny(t, find.byKey(ValueKey(i.isEven ? 'sixty-true' : 'sixty-false')));
       }
       await t.pump(const Duration(seconds: 61));
-      await frames(t, 20);
+      await frames(t, 8);
       return;
     }
     for (int k = 0; k < 40; k++) {
@@ -120,7 +121,7 @@ void main() {
       await tapAny(t, find.byKey(ValueKey('$id-next')));
       await frames(t, 6);
     }
-    await frames(t, 30);
+    await frames(t, 8);
   }
 
   testWidgets('tiles', (t) async {
@@ -146,22 +147,26 @@ void main() {
       await frames(t, 10);
       await snap(t, '${g.key}-1-intro');
       await t.tap(find.byKey(ValueKey('$id-play')));
-      await frames(t, 6);
-      if (id == 'sixty') {
-        await tapAny(t, find.byKey(const ValueKey('sixty-true')));
-        await frames(t, 2);
-      }
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 250));
+      await snap(t, '${g.key}-1b-countdown');
+      await frames(t, 24);
       await snap(t, '${g.key}-2-play');
+      feedbackOf = g.key;
       await autoplay(t, id);
       await snap(t, '${g.key}-3-result');
     });
   }
-  testWidgets('true-false light', (t) async {
+  testWidgets('light', (t) async {
     await pump(t, paper: true);
-    await t.tap(find.byKey(const ValueKey('challenge-true-false')));
+    await t.tap(find.byKey(const ValueKey('challenge-bets-range')));
     await frames(t, 10);
-    await t.tap(find.byKey(const ValueKey('tf-play')));
-    await frames(t, 6);
-    await snap(t, 'true-false-light');
+    await snap(t, 'light-1-intro');
+    await t.tap(find.byKey(const ValueKey('range-play')));
+    await frames(t, 26);
+    await snap(t, 'light-2-play');
+    feedbackOf = null;
+    await autoplay(t, 'range');
+    await snap(t, 'light-3-result');
   });
 }

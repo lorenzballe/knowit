@@ -6335,6 +6335,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareCopyLink => 'Bağlantıyı kopyala';
 
   @override
+  String get shareTargetMessages => 'Mesajlar';
+
+  @override
+  String get shareCopied => 'Kopyalandı';
+
+  @override
   String get shareAnswerNote =>
       'Arkadaşın önce soruyu görür. Cevap, kartın sayfasında tek dokunuş uzakta.';
 
@@ -7891,4 +7897,55 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get introRainLine =>
       'Her sabah yirmi konunun hepsinden beş yeni kart.';
+
+  @override
+  String get gameStepSixty1 => 'Sekiz iddia, bir dakika';
+
+  @override
+  String get gameStepSixty2 => 'Hızlıca Doğru ya da Yanlış';
+
+  @override
+  String get gameStepSixty3 => 'Serini sürdür';
+
+  @override
+  String get gameStepBigger1 => 'İki kart, iki sayı';
+
+  @override
+  String get gameStepBigger2 => 'Büyük olana dokun';
+
+  @override
+  String get gameStepBigger3 => 'Gerçek sayıları öğren';
+
+  @override
+  String get gameStepRange1 => 'Sayıyı tahmin et';
+
+  @override
+  String get gameStepRange2 => 'Aralığının genişliğini seç';
+
+  @override
+  String get gameStepRange3 => 'Dar ve doğru olan en çok kazandırır';
+
+  @override
+  String get gameStepOrder1 => 'Tarihten dört an';
+
+  @override
+  String get gameStepOrder2 => 'Onları sıraya koy';
+
+  @override
+  String get gameStepOrder3 => 'Yılları gör';
+
+  @override
+  String get gameVerdictTop => 'Kusursuz!';
+
+  @override
+  String get gameVerdictGood => 'Harika!';
+
+  @override
+  String get gameVerdictOk => 'İyi iş';
+
+  @override
+  String get gameVerdictLow => 'Devam et';
+
+  @override
+  String get gameNoBest => 'İlk turun';
 }

@@ -194,91 +194,48 @@ void main() {
       final List<Offset> at = [
         for (final String game in [
           'sixty',
-          'spot-false',
-          'true-false',
           'bets-bigger',
+          'bets-range',
+          'in-order',
         ])
           tester.getTopLeft(find.byKey(ValueKey('challenge-$game'))),
       ];
-      // Two by two: Sixty seconds and Spot the false one side by side, the
-      // other two under them.
+      // Two by two: Sixty seconds and Which is bigger? side by side, Bet a
+      // range and In order under them; the four, and no more.
       expect(at[0].dy, at[1].dy);
       expect(at[0].dx, lessThan(at[1].dx));
       expect(at[2].dy, greaterThan(at[0].dy));
       expect(at[2].dx, at[0].dx);
       expect(at[3].dy, at[2].dy);
       expect(find.byType(ChallengeTile), findsNWidgets(4));
-      // Each tile set as an entry: the skill it trains, the name, what
-      // it asks; no figure before there is one.
+      expect(find.byKey(const ValueKey('challenge-dots')), findsNothing);
+      // Each tile: the skill it trains, its emblem, the name; no figure
+      // before there is one.
       expect(find.text('Sixty seconds'), findsOneWidget);
       expect(find.text('INTUITION'), findsOneWidget);
-      expect(find.text('Eight claims against the clock.'), findsOneWidget);
       expect(find.byKey(const ValueKey('challenge-figure')), findsNothing);
-
-      await tester.tap(find.byKey(const ValueKey('challenge-true-false')));
-      expect(host.screens.last.block, 'true-false');
-      expect(host.screens.last.id, 'quick-games-true-false');
-      // True or false without the spot under it: that game has a tile.
-      expect(host.screens.last.json['spot'], false);
-      await tester.tap(find.byKey(const ValueKey('challenge-bets-bigger')));
-      expect(host.screens.last.block, 'bets-bigger');
-      expect(host.pages, isEmpty);
-    });
-
-    testWidgets('a swipe brings the next four, then the rest; the dots say '
-        'which page, every tile one size', (tester) async {
-      final CoreHost host = CoreHost(await readyApp());
-      await pumpSections(tester, host, [
-        _section('quick-games', {'title': 'Challenges'}),
-      ]);
-      final Size tile = tester.getSize(
-        find.byKey(const ValueKey('challenge-sixty')),
-      );
-      SemanticsNode dots() =>
-          tester.getSemantics(find.byKey(const ValueKey('challenge-dots')));
-      expect(dots().value, 'Page 1 of 3');
-      expect(find.byKey(const ValueKey('challenge-bets-closer')), findsNothing);
-
-      await tester.drag(
-        find.byKey(const ValueKey('challenge-sixty')),
-        const Offset(-300, 0),
-      );
-      await tester.pumpAndSettle();
-      for (final String game in [
+      for (final String gone in [
+        'spot-false',
+        'true-false',
         'bets-closer',
         'bets-magnitude',
-        'bets-range',
         'bets-stake',
-      ]) {
-        final Finder one = find.byKey(ValueKey('challenge-$game'));
-        expect(one, findsOneWidget, reason: game);
-        expect(tester.getSize(one), tile, reason: game);
-      }
-      expect(dots().value, 'Page 2 of 3');
-
-      // A tap on the last dot: Your number and the three games of time,
-      // the page full, every tile the size of every other.
-      await tester.tap(find.byKey(const ValueKey('challenge-dot-2')));
-      await tester.pumpAndSettle();
-      expect(dots().value, 'Page 3 of 3');
-      for (final String game in [
         'bets-number',
-        'in-order',
         'what-year',
         'before-after',
       ]) {
-        final Finder one = find.byKey(ValueKey('challenge-$game'));
-        expect(one, findsOneWidget, reason: game);
-        expect(tester.getSize(one), tile, reason: game);
+        expect(find.byKey(ValueKey('challenge-$gone')), findsNothing);
       }
-      expect(find.byKey(const ValueKey('challenge-empty-2-1')), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('challenge-bets-number')));
-      expect(host.screens.last.id, 'quick-games-bets-number');
+
+      await tester.tap(find.byKey(const ValueKey('challenge-bets-range')));
+      expect(host.screens.last.id, 'quick-games-bets-range');
       // Its section as its page has it: its tiles one under another.
       expect(host.screens.last.json['size'], 'l');
-      await tester.tap(find.byKey(const ValueKey('challenge-what-year')));
-      expect(host.screens.last.id, 'quick-games-what-year');
-      expect(host.screens.last.block, 'what-year');
+      await tester.tap(find.byKey(const ValueKey('challenge-in-order')));
+      expect(host.screens.last.block, 'in-order');
+      await tester.tap(find.byKey(const ValueKey('challenge-bets-bigger')));
+      expect(host.screens.last.block, 'bets-bigger');
+      expect(host.pages, isEmpty);
     });
 
     testWidgets('the record, once there is one, and only the games the '
@@ -328,16 +285,10 @@ void main() {
           reason: game.key,
         );
       }
-      // The games of time are dealt from the bank's moments, not from the
-      // host's cards: they stay, and six games make two pages, the first of
-      // time on the first.
+      // In order is dealt from the bank's moments, not from the host's
+      // cards: it stays.
       expect(find.byKey(const ValueKey('challenge-in-order')), findsOneWidget);
-      expect(
-        tester
-            .getSemantics(find.byKey(const ValueKey('challenge-dots')))
-            .value,
-        'Page 1 of 2',
-      );
+      expect(find.byType(ChallengeTile), findsNWidgets(2));
       await pumpSections(tester, host, [
         _section('quick-games', {
           'title': 'Challenges',

@@ -8,6 +8,7 @@
 /// loud for. iOS plays them; elsewhere they are nothing.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 abstract final class GameFeel {
@@ -31,9 +32,17 @@ abstract final class GameFeel {
     HapticFeedback.mediumImpact();
   }
 
+  /// Every answer told, in turn, for the screen to flash and shake: its
+  /// count goes up by one each time, so two alike in a row both show.
+  static final ValueNotifier<({int n, bool right})> told = ValueNotifier((
+    n: 0,
+    right: true,
+  ));
+
   /// An answer told: right, a light tap; wrong, a firmer one.
   static void verdict(bool right) {
     _last = DateTime.now();
+    told.value = (n: told.value.n + 1, right: right);
     if (right) {
       HapticFeedback.lightImpact();
     } else {

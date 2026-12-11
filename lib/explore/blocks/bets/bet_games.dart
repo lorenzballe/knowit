@@ -333,10 +333,10 @@ String _both(BuildContext context, String a, String b) {
   return language == 'ja' || language == 'zh' ? '$a$b' : '$a $b';
 }
 
-/// Says what a bet came to, and feels it: a light click for one that came
-/// in, nothing more for one that did not — a bet lost is not an error.
+/// Says what a bet came to, and feels it: a light tap for one that came
+/// in, a firmer one for one that did not — and the screen flashes it.
 void _told(GameKit kit, bool won, String verdict) {
-  if (won) BetFeel.won();
+  GameFeel.verdict(won);
   kit.say(verdict);
 }
 

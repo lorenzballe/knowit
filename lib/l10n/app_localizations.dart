@@ -8943,6 +8943,18 @@ abstract class AppLocalizations {
   /// **'Copy link'**
   String get shareCopyLink;
 
+  /// Share sheet: the round target that opens the phone's text messages app with the message typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get shareTargetMessages;
+
+  /// Share sheet: Copy link, for a moment after the link was copied. Short: under a round button.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get shareCopied;
+
   /// Under a card's share buttons: what the friend gets. The answer is never in the message.
   ///
   /// In en, this message translates to:
@@ -10982,6 +10994,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new five every morning, drawn from all twenty.'**
   String get introRainLine;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Eight claims, one minute'**
+  String get gameStepSixty1;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap True or False, fast'**
+  String get gameStepSixty2;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a streak going'**
+  String get gameStepSixty3;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Two cards, two figures'**
+  String get gameStepBigger1;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bigger one'**
+  String get gameStepBigger2;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the real numbers'**
+  String get gameStepBigger3;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess the number'**
+  String get gameStepRange1;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick how wide your range is'**
+  String get gameStepRange2;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow and right pays most'**
+  String get gameStepRange3;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Four moments from history'**
+  String get gameStepOrder1;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Put them in order'**
+  String get gameStepOrder2;
+
+  /// One of three short steps on a game intro screen, beside an icon.
+  ///
+  /// In en, this message translates to:
+  /// **'See the years revealed'**
+  String get gameStepOrder3;
+
+  /// Results headline for a perfect round.
+  ///
+  /// In en, this message translates to:
+  /// **'Flawless!'**
+  String get gameVerdictTop;
+
+  /// Results headline for a strong round (60%+).
+  ///
+  /// In en, this message translates to:
+  /// **'Superb!'**
+  String get gameVerdictGood;
+
+  /// Results headline for a middling round.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work'**
+  String get gameVerdictOk;
+
+  /// Results headline for a weak round, encouraging.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get gameVerdictLow;
+
+  /// Shown on a game intro instead of a best score before the first round.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first round'**
+  String get gameNoBest;
 }
 
 class _AppLocalizationsDelegate

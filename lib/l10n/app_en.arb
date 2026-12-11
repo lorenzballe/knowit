@@ -7227,6 +7227,14 @@
  "@shareCopyLink": {
   "description": "A card's share sheet: copies the link to the card's page."
  },
+ "shareTargetMessages": "Messages",
+ "@shareTargetMessages": {
+  "description": "Share sheet: the round target that opens the phone's text messages app with the message typed."
+ },
+ "shareCopied": "Copied",
+ "@shareCopied": {
+  "description": "Share sheet: Copy link, for a moment after the link was copied. Short: under a round button."
+ },
  "shareAnswerNote": "Your friend sees the question first. The answer is one tap away, on the card's page.",
  "@shareAnswerNote": {
   "description": "Under a card's share buttons: what the friend gets. The answer is never in the message."
@@ -9160,5 +9168,73 @@
  "introRainLine": "A new five every morning, drawn from all twenty.",
  "@introRainLine": {
   "description": "The welcome's second scene, under its title: five cards falling out of the twenty subjects, new each morning."
+ },
+ "gameStepSixty1": "Eight claims, one minute",
+ "@gameStepSixty1": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepSixty2": "Tap True or False, fast",
+ "@gameStepSixty2": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepSixty3": "Keep a streak going",
+ "@gameStepSixty3": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepBigger1": "Two cards, two figures",
+ "@gameStepBigger1": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepBigger2": "Tap the bigger one",
+ "@gameStepBigger2": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepBigger3": "Learn the real numbers",
+ "@gameStepBigger3": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepRange1": "Guess the number",
+ "@gameStepRange1": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepRange2": "Pick how wide your range is",
+ "@gameStepRange2": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepRange3": "Narrow and right pays most",
+ "@gameStepRange3": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepOrder1": "Four moments from history",
+ "@gameStepOrder1": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepOrder2": "Put them in order",
+ "@gameStepOrder2": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameStepOrder3": "See the years revealed",
+ "@gameStepOrder3": {
+  "description": "One of three short steps on a game intro screen, beside an icon."
+ },
+ "gameVerdictTop": "Flawless!",
+ "@gameVerdictTop": {
+  "description": "Results headline for a perfect round."
+ },
+ "gameVerdictGood": "Superb!",
+ "@gameVerdictGood": {
+  "description": "Results headline for a strong round (60%+)."
+ },
+ "gameVerdictOk": "Nice work",
+ "@gameVerdictOk": {
+  "description": "Results headline for a middling round."
+ },
+ "gameVerdictLow": "Keep going",
+ "@gameVerdictLow": {
+  "description": "Results headline for a weak round, encouraging."
+ },
+ "gameNoBest": "Your first round",
+ "@gameNoBest": {
+  "description": "Shown on a game intro instead of a best score before the first round."
  }
 }

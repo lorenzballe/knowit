@@ -6453,6 +6453,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shareCopyLink => 'Copia link';
 
   @override
+  String get shareTargetMessages => 'Messaggi';
+
+  @override
+  String get shareCopied => 'Copiato';
+
+  @override
   String get shareAnswerNote =>
       'Il tuo amico vede prima la domanda. La risposta è a un tocco, sulla pagina della carta.';
 
@@ -8059,4 +8065,55 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get introRainLine =>
       'Ogni mattina cinque nuove, pescate fra tutte e venti.';
+
+  @override
+  String get gameStepSixty1 => 'Otto affermazioni, un minuto';
+
+  @override
+  String get gameStepSixty2 => 'Tocca Vero o Falso, svelto';
+
+  @override
+  String get gameStepSixty3 => 'Tieni viva la serie';
+
+  @override
+  String get gameStepBigger1 => 'Due carte, due cifre';
+
+  @override
+  String get gameStepBigger2 => 'Tocca la più grande';
+
+  @override
+  String get gameStepBigger3 => 'Scopri i numeri veri';
+
+  @override
+  String get gameStepRange1 => 'Indovina il numero';
+
+  @override
+  String get gameStepRange2 => 'Scegli quanto è largo l\'intervallo';
+
+  @override
+  String get gameStepRange3 => 'Stretto e giusto paga di più';
+
+  @override
+  String get gameStepOrder1 => 'Quattro momenti della storia';
+
+  @override
+  String get gameStepOrder2 => 'Mettili in ordine';
+
+  @override
+  String get gameStepOrder3 => 'Scopri gli anni';
+
+  @override
+  String get gameVerdictTop => 'Perfetto!';
+
+  @override
+  String get gameVerdictGood => 'Fantastico!';
+
+  @override
+  String get gameVerdictOk => 'Bel lavoro';
+
+  @override
+  String get gameVerdictLow => 'Continua così';
+
+  @override
+  String get gameNoBest => 'Il tuo primo giro';
 }
