@@ -63,6 +63,7 @@ import 'remote/remote_strings.dart';
 import 'screens/gate_screen.dart';
 import 'screens/personalize_screen.dart';
 import 'state/personal_answers.dart';
+import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
@@ -242,6 +243,9 @@ class _AstutoAppState extends State<AstutoApp> {
     super.initState();
     // A tap on a card's source opens Go deeper, wherever the card is.
     GoDeeper.open = (context, pill) => showDeeperSheet(context, _app, pill);
+    // More or less of a story's subject, from the foot of a news page.
+    NewsStoryPage.moreLess = (context, pill, more) =>
+        PersonalAnswers.moreLess(_app, pill.topic, more: more, card: pill.id);
     _app.addListener(_onChanged);
     // A newer remote document redraws the whole app, as a change of state
     // does: its words, its Explore and its looks are everywhere.

@@ -67,8 +67,7 @@ class NewsStoryPage extends StatelessWidget {
 
   /// How the app answers more or less of a story's subject, for every story
   /// page it opens. Null leaves the question off.
-  // TODO(news): wire to PersonalAnswers.moreLess and draw it with
-  // MoreLessControl (lib/widgets/more_less.dart) once that lands.
+  // Set in main.dart to PersonalAnswers.moreLess.
   static void Function(BuildContext context, Pill pill, bool more)? moreLess;
 
   /// [pill]'s page, over whatever is showing.
