@@ -823,10 +823,14 @@ class BookScreen extends StatelessWidget {
             : next == 0
             ? l.bookStart
             : l.bookContinue;
+        // The page runs on under the back button and the status bar, and
+        // dissolves into its own colour all the way to the top.
+        final double head = MediaQuery.paddingOf(context).top + kToolbarHeight;
         return Scaffold(
           backgroundColor: p.surface,
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
-            backgroundColor: p.surface,
+            backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             foregroundColor: p.ink,
@@ -838,10 +842,11 @@ class BookScreen extends StatelessWidget {
             ),
           ),
           body: SoftTop(
+            depth: head + 40,
             child: ListView(
               padding: EdgeInsets.fromLTRB(
                 24,
-                4,
+                head + 4,
                 24,
                 MediaQuery.paddingOf(context).bottom +
                     28 +
