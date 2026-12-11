@@ -407,6 +407,9 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
     return GamePlayFrame(
       kit: kit,
       count: l.nOfM(math.min(at + 1, n), n),
+      streak: GamePlayFrame.streakOf([
+        for (int i = 0; i < at; i++) round.rightAt(i),
+      ]),
       status: _SixtyClock(game: _game),
       body: LayoutBuilder(builder: (context, box) => _claims(box.biggest)),
       actions: Column(
@@ -426,6 +429,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                 child: GameButton.plain(
                   key: const ValueKey('sixty-false'),
                   label: l.sayFalse,
+                  colour: challengeWrong(kit.palette),
                   height: 64,
                   size: 17,
                   onTap: () => _say(false),
@@ -436,6 +440,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                 child: GameButton.plain(
                   key: const ValueKey('sixty-true'),
                   label: l.sayTrue,
+                  colour: challengeRight(kit.palette),
                   height: 64,
                   size: 17,
                   onTap: () => _say(true),
@@ -574,34 +579,62 @@ class _SixtyClock extends StatelessWidget {
       animation: game.clock,
       builder: (context, _) {
         final int secs = game.secondsLeft;
+        final double left = game.left / SixtyRound.seconds;
+        final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
+        // The last ten seconds in the alert, the ring pulsing a little
+        // with each one.
+        final bool late = secs <= 10 && secs > 0;
+        final Color colour = late
+            ? challengeWrong(p)
+            : (tone?.vivid ?? p.ink);
+        final double frac = game.left - game.left.floorToDouble();
+        final bool calm = MediaQuery.disableAnimationsOf(context);
+        final double pulse = late && !calm ? 1 + 0.06 * frac * frac : 1;
         return Semantics(
           label: l.sixtySecondsLeftLabel(secs),
           excludeSemantics: true,
           child: Row(
             children: [
-              Expanded(
-                child: SizedBox(
-                  height: 8,
+              Transform.scale(
+                scale: pulse,
+                child: SizedBox.square(
+                  dimension: 52,
                   child: CustomPaint(
-                    painter: _ClockRule(
-                      left: game.left / SixtyRound.seconds,
-                      track: p.ink.withValues(alpha: 0.14),
-                      colour: p.ink,
+                    painter: _ClockRing(
+                      left: left,
+                      track: p.ink.withValues(alpha: 0.12),
+                      colour: colour,
+                    ),
+                    child: Center(
+                      child: Text(
+                        '$secs',
+                        key: const ValueKey('sixty-clock'),
+                        textScaler: scaler.clamp(maxScaleFactor: 1.1),
+                        style: AppText.display(
+                          size: 20,
+                          weight: FontWeight.w700,
+                          height: 1,
+                          color: late ? colour : p.ink,
+                        ).copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
-              Text(
-                l.challengeSeconds(secs),
-                key: const ValueKey('sixty-clock'),
-                textScaler: scaler.clamp(maxScaleFactor: 1.3),
-                style: AppText.body(
-                  size: 14,
-                  weight: FontWeight.w700,
-                  height: 1,
-                  color: p.ink,
-                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              const SizedBox(width: 14),
+              Expanded(
+                child: SizedBox(
+                  height: 10,
+                  child: CustomPaint(
+                    painter: _ClockRule(
+                      left: left,
+                      track: p.ink.withValues(alpha: 0.12),
+                      colour: colour,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -609,6 +642,52 @@ class _SixtyClock extends StatelessWidget {
       },
     );
   }
+}
+
+/// The minute as a ring running down round the seconds left.
+class _ClockRing extends CustomPainter {
+  const _ClockRing({
+    required this.left,
+    required this.track,
+    required this.colour,
+  });
+
+  final double left;
+  final Color track;
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const double w = 5;
+    final Rect r = (Offset.zero & size).deflate(w / 2);
+    canvas.drawArc(
+      r,
+      0,
+      math.pi * 2,
+      false,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w,
+    );
+    final double sweep = math.pi * 2 * left.clamp(0.0, 1.0);
+    if (sweep <= 0) return;
+    canvas.drawArc(
+      r,
+      -math.pi / 2,
+      sweep,
+      false,
+      Paint()
+        ..color = colour
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = w,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ClockRing old) =>
+      old.left != left || old.track != track || old.colour != colour;
 }
 
 /// The rule the minute runs down: a hairline the whole way, and over it,
@@ -626,16 +705,16 @@ class _ClockRule extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double y = size.height / 2;
-    final Radius r = const Radius.circular(2);
+    final double h = size.height;
+    final Radius r = Radius.circular(h / 2);
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, y - 2, size.width, 4), r),
+      RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, size.width, h), r),
       Paint()..color = track,
     );
     final double w = size.width * left.clamp(0.0, 1.0);
     if (w <= 0) return;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(0, y - 2, w, 4), r),
+      RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, math.max(w, h), h), r),
       Paint()..color = colour,
     );
   }

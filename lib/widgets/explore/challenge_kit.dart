@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
 import '../../analytics.dart';
+import '../../data/topics.dart' show inkOn;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill, kConfidenceLevels;
 import '../../theme.dart';
@@ -187,7 +188,12 @@ class SubjectCard extends StatelessWidget {
     final double r = small ? smallRadius : radius;
     final Widget? words = child;
     Widget card = Container(
-      decoration: cardFace(context, pill.color, radius: r, lift: 1),
+      decoration: cardFace(context, pill.color, radius: r).copyWith(
+        boxShadow: gameLift(
+          gameLedge(pill.color, 0.38),
+          dy: small ? 4 : 6,
+        ),
+      ),
       padding: words == null
           ? EdgeInsets.zero
           : small
@@ -330,7 +336,7 @@ class SubjectWords extends StatelessWidget {
   final Alignment alignment;
 
   /// The largest a question is set on a card [width] wide: the app's own.
-  static double maxFor(double width) => (width * 0.16).clamp(40.0, 56.0);
+  static double maxFor(double width) => (width * 0.115).clamp(30.0, 40.0);
 
   static TextStyle style(double size, Color ink) => AppText.display(
     size: size,
@@ -693,7 +699,30 @@ class GameClose extends StatelessWidget {
 Color _plainFace(Palette p) =>
     p.isDark ? const Color(0xFF1A1A1E) : Colors.white;
 Color _plainLine(Palette p) =>
-    p.isDark ? const Color(0x1AFFFFFF) : const Color(0x14000000);
+    p.isDark ? const Color(0x1FFFFFFF) : const Color(0x1A000000);
+
+/// The solid ledge a plain control stands on.
+Color _plainLedge(Palette p) =>
+    p.isDark ? const Color(0xFF2C2C33) : const Color(0xFFD9D6CF);
+
+/// The measures the kit raises its parts by.
+abstract final class GameKitLook {
+  /// How far a raised control stands off its ledge.
+  static const double ledge = 4;
+
+  /// A button's corners.
+  static const double buttonRadius = 18;
+}
+
+/// [c] taken down, for the solid ledge under something raised in it.
+Color gameLedge(Color c, [double by = 0.3]) =>
+    Color.alphaBlend(Colors.black.withValues(alpha: by), c);
+
+/// A solid ledge [dy] under a raised part, in [c]: no blur, the way a
+/// game's pieces stand off the page.
+List<BoxShadow> gameLift(Color c, {double dy = GameKitLook.ledge}) => [
+  BoxShadow(color: c, offset: Offset(0, dy)),
+];
 
 /// One of the app's pill buttons: [primary], the inverse one — Begin, Next,
 /// Bet, Lock in — or plain, the page's own with a hairline — an answer,
@@ -710,9 +739,10 @@ class GameButton extends StatefulWidget {
     this.height = 56,
     this.size = 15.5,
     this.semantics,
+    this.colour,
   });
 
-  /// The way on: the inverse pill.
+  /// The way on: the challenge's own colour, raised on its ledge.
   factory GameButton.primary({
     Key? key,
     required String label,
@@ -737,6 +767,7 @@ class GameButton extends StatefulWidget {
     double height = 56,
     double size = 15.5,
     String? semantics,
+    Color? colour,
   }) => GameButton(
     key: key,
     label: label,
@@ -745,6 +776,7 @@ class GameButton extends StatefulWidget {
     height: height,
     size: size,
     semantics: semantics,
+    colour: colour,
   );
 
   final String label;
@@ -758,6 +790,10 @@ class GameButton extends StatefulWidget {
 
   /// What a screen reader says, when not the label.
   final String? semantics;
+
+  /// A plain button's own colour, where it carries one — True's green,
+  /// False's alert — tinting its face and ledge.
+  final Color? colour;
 
   @override
   State<GameButton> createState() => _GameButtonState();
@@ -783,8 +819,32 @@ class _GameButtonState extends State<GameButton> {
     final Palette p = context.p;
     final bool calm = MediaQuery.disableAnimationsOf(context);
     final bool on = widget.onTap != null;
-    final Color face = widget.primary ? p.inverse : _plainFace(p);
-    final Color ink = widget.primary ? p.onInverse : p.ink;
+    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
+    final Color? tint = widget.colour;
+    // Not yet: the page's own face, its words muted, flat on the page.
+    final bool waiting = widget.primary && !on;
+    final Color face = waiting
+        ? _plainFace(p)
+        : widget.primary
+        ? (tone?.vivid ?? p.inverse)
+        : tint != null
+        ? Color.alphaBlend(tint.withValues(alpha: p.isDark ? 0.16 : 0.1), _plainFace(p))
+        : _plainFace(p);
+    final Color ink = waiting
+        ? p.inkMuted
+        : widget.primary
+        ? (tone != null ? inkOn(face) : p.onInverse)
+        : tint ?? p.ink;
+    final Color ledge = widget.primary
+        ? gameLedge(face)
+        : tint != null
+        ? tint.withValues(alpha: 0.55)
+        : _plainLedge(p);
+    final Duration quick =
+        calm ? Duration.zero : const Duration(milliseconds: 90);
+    // Raised on a solid ledge of its own colour, and pressed down onto it
+    // under the finger.
+    final double rise = !on ? 2 : (_down ? 1 : GameKitLook.ledge);
     return Semantics(
       button: true,
       enabled: on,
@@ -797,47 +857,53 @@ class _GameButtonState extends State<GameButton> {
         onTapUp: (_) => _press(false),
         onTapCancel: () => _press(false),
         onTap: on ? _tap : null,
-        child: AnimatedScale(
-          scale: _down ? 0.97 : 1,
-          duration: calm ? Duration.zero : const Duration(milliseconds: 110),
+        child: AnimatedOpacity(
+          opacity: waiting ? 1 : (!on ? 0.45 : 1),
+          duration: quick,
           curve: Curves.easeOut,
-          child: AnimatedOpacity(
-            opacity: !on ? 0.42 : (_down ? 0.82 : 1),
-            duration: calm ? Duration.zero : const Duration(milliseconds: 110),
+          child: AnimatedContainer(
+            duration: quick,
             curve: Curves.easeOut,
-            child: Container(
-              height: widget.height,
-              decoration: BoxDecoration(
-                color: face,
-                borderRadius: BorderRadius.circular(999),
-                border: widget.primary
-                    ? null
-                    : Border.all(color: _plainLine(p), width: 0.8),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (widget.icon != null) ...[
-                      Icon(widget.icon, size: widget.size + 2, color: ink),
-                      const SizedBox(width: 8),
-                    ],
-                    Text(
-                      widget.label,
-                      maxLines: 1,
-                      style: AppText.body(
-                        size: widget.size,
-                        weight: FontWeight.w700,
-                        height: 1,
-                        spacing: 0.1,
-                        color: ink,
-                      ),
+            height: widget.height,
+            transform: Matrix4.translationValues(
+              0,
+              GameKitLook.ledge - rise,
+              0,
+            ),
+            decoration: BoxDecoration(
+              color: face,
+              borderRadius: BorderRadius.circular(GameKitLook.buttonRadius),
+              border: widget.primary && !waiting
+                  ? null
+                  : Border.all(
+                      color: tint?.withValues(alpha: 0.5) ?? _plainLine(p),
+                      width: 1.2,
                     ),
+              boxShadow: gameLift(ledge, dy: rise),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            alignment: Alignment.center,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.icon != null) ...[
+                    Icon(widget.icon, size: widget.size + 2, color: ink),
+                    const SizedBox(width: 8),
                   ],
-                ),
+                  Text(
+                    widget.label,
+                    maxLines: 1,
+                    style: AppText.body(
+                      size: widget.size + 0.5,
+                      weight: FontWeight.w800,
+                      height: 1,
+                      spacing: 0.2,
+                      color: ink,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -907,12 +973,23 @@ class _GameOptionState extends State<GameOption> {
       false => challengeWrong(p),
       null => null,
     };
+    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
+    final Color pick = tone?.vivid ?? p.inverse;
     final Color face = told != null
-        ? Color.alphaBlend(told.withValues(alpha: 0.14), p.surface)
+        ? Color.alphaBlend(told.withValues(alpha: 0.16), p.surface)
         : widget.selected
-        ? p.inverse
+        ? pick
         : _plainFace(p);
-    final Color ink = told ?? (widget.selected ? p.onInverse : p.ink);
+    final Color ink = told ??
+        (widget.selected
+            ? (tone != null ? inkOn(pick) : p.onInverse)
+            : p.ink);
+    final Color ledge = told != null
+        ? told.withValues(alpha: 0.5)
+        : widget.selected
+        ? gameLedge(pick)
+        : _plainLedge(p);
+    final double rise = _down ? 1 : 3;
     final bool quiet = !on && !widget.selected && v == null && widget.fade;
     return Semantics(
       button: true,
@@ -928,28 +1005,30 @@ class _GameOptionState extends State<GameOption> {
         onTapCancel: () => _press(false),
         onTap: on ? _tap : null,
         child: AnimatedScale(
-          scale: _down ? 0.96 : 1,
+          scale: _down ? 0.98 : 1,
           duration: calm ? Duration.zero : const Duration(milliseconds: 110),
           curve: Curves.easeOut,
           child: AnimatedOpacity(
-            opacity: quiet ? 0.45 : (_down ? 0.82 : 1),
+            opacity: quiet ? 0.45 : 1,
             duration: calm ? Duration.zero : const Duration(milliseconds: 110),
             child: AnimatedContainer(
               duration: calm
                   ? Duration.zero
                   : const Duration(milliseconds: 160),
               height: widget.height,
+              transform: Matrix4.translationValues(0, 3 - rise, 0),
               decoration: BoxDecoration(
                 color: face,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
                   color: told != null
-                      ? told.withValues(alpha: 0.6)
+                      ? told.withValues(alpha: 0.7)
                       : widget.selected
-                      ? p.inverse
+                      ? pick
                       : _plainLine(p),
-                  width: told != null ? 1.2 : 0.8,
+                  width: told != null ? 1.6 : 1.2,
                 ),
+                boxShadow: gameLift(ledge, dy: rise),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 4),
               alignment: Alignment.center,
@@ -1079,7 +1158,22 @@ class GameStatus extends StatelessWidget {
             child: child,
           ),
         ),
-        child: line,
+        child: v == null
+            ? line
+            : Container(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
+                decoration: BoxDecoration(
+                  color: (v ? challengeRight(p) : challengeWrong(p))
+                      .withValues(alpha: p.isDark ? 0.14 : 0.1),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: (v ? challengeRight(p) : challengeWrong(p))
+                        .withValues(alpha: 0.45),
+                    width: 1.2,
+                  ),
+                ),
+                child: line,
+              ),
       ),
     );
   }
@@ -1456,16 +1550,18 @@ class GameSegments extends StatelessWidget {
                     ? Duration.zero
                     : const Duration(milliseconds: 180),
                 curve: Curves.easeOut,
-                height: 4,
+                height: 7,
                 decoration: BoxDecoration(
                   color: switch (marks[i]) {
                     true => challengeRight(p),
                     false => challengeWrong(p),
                     // Done with, told nothing: placed, or answered before.
                     null when i < at => p.inkMuted,
-                    null => i == at ? p.ink : p.lineStrong,
+                    null => i == at
+                        ? (ChallengeToneScope.maybeOf(context)?.vivid ?? p.ink)
+                        : p.lineStrong,
                   },
-                  borderRadius: BorderRadius.circular(1.5),
+                  borderRadius: BorderRadius.circular(4),
                 ),
               ),
             ),

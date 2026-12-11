@@ -20,6 +20,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../utils/share_link.dart';
 import 'challenge_kit.dart';
+import 'challenges.dart' show challengeRight, challengeWrong;
 import 'challenge_screen.dart';
 import 'game_feel.dart';
 
@@ -284,6 +285,7 @@ class _TrueFalsePlayState extends State<_TrueFalsePlay> {
                   child: GameButton.plain(
                     key: const ValueKey('tf-false'),
                     label: l.sayFalse,
+                    colour: challengeWrong(kit.palette),
                     height: 64,
                     size: 17,
                     onTap: () => _say(false),
@@ -294,6 +296,7 @@ class _TrueFalsePlayState extends State<_TrueFalsePlay> {
                   child: GameButton.plain(
                     key: const ValueKey('tf-true'),
                     label: l.sayTrue,
+                    colour: challengeRight(kit.palette),
                     height: 64,
                     size: 17,
                     onTap: () => _say(true),
