@@ -16,6 +16,12 @@
 4. **iOS:** il file privacy `PrivacyInfo.xcprivacy` c'è, uno per l'app e uno per il widget: dice gli stessi dati di `site/privacy.html` e perché l'app legge `UserDefaults`. Le risposte al questionario privacy di App Store Connect sono quelle (il "Privacy Report" che Xcode genera dall'archivio le elenca). Da fare una volta il gruppo app `group.com.astuto.app`, la chiave certificato fissa, gli abbonamenti "pronti" e allegati alla versione.
 5. **Rischi in revisione:** il pulsante di accesso con email è visibile ma non funziona; il lavoro notturno delle carte (`cards.yml`) fallisce dal 21 settembre.
 
+## Da ricordare: le carte belle da vedere (da fare dopo, non adesso)
+- **Prima del lancio togliere le carte con disegni brutti** (`"disabled": true` nel loro JSON). Esempio del proprietario: `science-tunnel-or-bridge`, con il disegno piccolo e schiacciato in una striscia, un grande spazio vuoto sopra, scritte minuscole e «active fault» sull'acqua invece che sulla faglia.
+- **Togliere o riparare le carte che fanno il flick** (lampeggiano o si ridisegnano quando compaiono o al tocco).
+- **Ogni carta deve avere un voto di quanto è bella da vedere, prima e dopo averla girata**, dato da TypeSafe sulle foto (`tool/cards/card_check.cjs` + `tool/quality/last_look.py --shots`), e il voto resta scritto nella carta (un campo `look` nel JSON). Da allora in poi anche le carte nuove della notte vengono fotografate e giudicate dalle foto, non solo dalle parole.
+- Alle domande di TypeSafe sulle foto va aggiunta «il disegno è piccolo o schiacciato in una striscia?» e «un'etichetta è sul pezzo sbagliato del disegno?».
+
 ## L'ordine dei lavori
 | # | Cosa | Chi | Tempo |
 |---|---|---|---|
