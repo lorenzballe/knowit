@@ -26,8 +26,12 @@
 /// went, or where the reader left off.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../../data/topics.dart' show inkOn;
 
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
@@ -35,6 +39,7 @@ import '../../theme.dart';
 import 'challenge_kit.dart';
 import 'challenge_marks.dart';
 import 'challenges.dart';
+import 'game_feel.dart';
 import 'parts.dart' show upper, winColor;
 
 /// The three moments of a challenge's screen.
@@ -486,7 +491,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
 
   Widget _result(BuildContext context, GameKit kit) {
     final l = context.l10n;
-    final Palette p = kit.palette;
     final ChallengeRoom room = kit.room;
     final GameOutcome out = _game.outcome(context, kit);
     final ChallengeLook? next = widget.next;
@@ -496,93 +500,130 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // The score, large, on the page itself under the head: the skill it
     // counts over it, how it went beside it where the round set a best,
     // and the reading, the figures and the round at a glance under it.
-    final Widget score = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        GameLabel(widget.look.skill),
-        const SizedBox(height: 10),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Semantics(
-              container: true,
-              label: out.label,
-              excludeSemantics: true,
-              child: _ScoreCount(
-                score: out.score,
-                calm: kit.calm,
-                builder: (shown) => Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: shown,
-                        style:
-                            AppText.display(
-                              size: out.score.length > 3 ? 76 : 104,
-                              weight: FontWeight.w600,
-                              height: 1,
-                              spacing: -2.5,
-                              color: p.ink,
-                            ).copyWith(
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
-                      ),
-                      if (of != null)
-                        TextSpan(
-                          text: ' / $of',
-                          style: AppText.display(
-                            size: 36,
-                            weight: FontWeight.w600,
-                            height: 1,
-                            spacing: -0.5,
-                            color: p.inkMuted,
-                          ),
-                        ),
-                    ],
-                  ),
-                  key: ValueKey('$_id-score'),
-                  textScaler: scaler.clamp(maxScaleFactor: 1.2),
+    final ChallengeTone tone = widget.look.tone;
+    final Color face = tone.vivid;
+    final Color ink = tone.ink;
+    final int? stars = gameStars(out.score, of);
+    // The score, large, on a card of the challenge's own colour standing
+    // on its ledge: the stars the round earned over it, the skill it
+    // counts, how it went beside it where the round set a best, and the
+    // reading; the figures and the round at a glance under it, on the page.
+    final Widget card = Container(
+      key: ValueKey('$_id-scorecard'),
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
+      decoration: BoxDecoration(
+        color: face,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: gameLift(gameLedge(face, 0.35), dy: 6),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              ChallengeMarkView(mark: widget.look.mark, colour: ink, size: 15),
+              const SizedBox(width: 7),
+              Expanded(
+                child: GameLabel(
+                  widget.look.skill,
+                  colour: ink.withValues(alpha: 0.78),
                 ),
               ),
-            ),
-            const SizedBox(width: 12),
-            if (best != null)
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.bottomEnd,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: _PersonalBest(
-                      key: ValueKey('$_id-best'),
-                      text: best,
-                      calm: kit.calm,
+              if (stars != null)
+                GameStars(id: _id, stars: stars, ink: ink, calm: kit.calm),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Semantics(
+                container: true,
+                label: out.label,
+                excludeSemantics: true,
+                child: _ScoreCount(
+                  score: out.score,
+                  calm: kit.calm,
+                  builder: (shown) => Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: shown,
+                          style:
+                              AppText.display(
+                                size: out.score.length > 3 ? 72 : 96,
+                                weight: FontWeight.w700,
+                                height: 1,
+                                spacing: -2.5,
+                                color: ink,
+                              ).copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                        ),
+                        if (of != null)
+                          TextSpan(
+                            text: ' / $of',
+                            style: AppText.display(
+                              size: 34,
+                              weight: FontWeight.w600,
+                              height: 1,
+                              spacing: -0.5,
+                              color: ink.withValues(alpha: 0.6),
+                            ),
+                          ),
+                      ],
+                    ),
+                    key: ValueKey('$_id-score'),
+                    textScaler: scaler.clamp(maxScaleFactor: 1.2),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              if (best != null)
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.bottomEnd,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: _PersonalBest(
+                        key: ValueKey('$_id-best'),
+                        text: best,
+                        calm: kit.calm,
+                        ink: ink,
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 14),
-        Text(
-          out.line,
-          key: ValueKey('$_id-line'),
-          textScaler: scaler.clamp(maxScaleFactor: 1.4),
-          style: AppText.display(
-            size: 19,
-            weight: FontWeight.w600,
-            height: 1.25,
-            spacing: -0.2,
-            color: p.ink.withValues(alpha: 0.9),
+            ],
           ),
-        ),
+          const SizedBox(height: 12),
+          Text(
+            out.line,
+            key: ValueKey('$_id-line'),
+            textScaler: scaler.clamp(maxScaleFactor: 1.4),
+            style: AppText.display(
+              size: 19,
+              weight: FontWeight.w600,
+              height: 1.25,
+              spacing: -0.2,
+              color: ink,
+            ),
+          ),
+        ],
+      ),
+    );
+    final Widget score = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Arrive(calm: kit.calm, child: card),
         if (out.figures.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           ChallengeFigures(rows: out.figures, bare: true),
         ],
         if (out.board case final Widget board) ...[
-          SizedBox(height: out.figures.isEmpty ? 18 : 6),
+          SizedBox(height: out.figures.isEmpty ? 20 : 6),
           board,
         ],
       ],
@@ -680,18 +721,27 @@ class _ScoreCount extends StatelessWidget {
 /// A round that beat the reader's best: said as the app says a gain, a
 /// small green pill, coming in once.
 class _PersonalBest extends StatelessWidget {
-  const _PersonalBest({super.key, required this.text, required this.calm});
+  const _PersonalBest({
+    super.key,
+    required this.text,
+    required this.calm,
+    this.ink,
+  });
 
   final String text;
   final bool calm;
 
+  /// The card's ink it is set in, reversed; else the app's green.
+  final Color? ink;
+
   @override
   Widget build(BuildContext context) {
-    final Color green = winColor(context);
+    final Color? on = ink;
+    final Color green = on == null ? winColor(context) : inkOn(on);
     final Widget pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: green.withValues(alpha: 0.14),
+        color: on ?? green.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(99),
       ),
       child: Text(
@@ -761,12 +811,16 @@ class ChallengeRunningHead extends StatelessWidget {
     this.count,
     this.skill,
     this.mark,
+    this.streak = 0,
   });
 
   final String id;
   final ChallengeRoom room;
   final String? title;
   final String? count;
+
+  /// Right answers in a row, shown as a combo from two.
+  final int streak;
 
   /// The skill, where the head carries it instead of the name.
   final String? skill;
@@ -781,31 +835,47 @@ class ChallengeRunningHead extends StatelessWidget {
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.3);
     if (skill != null) {
+      final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
+      final Color chip = tone?.vivid ?? p.inverse;
+      final Color chipInk = tone?.ink ?? p.onInverse;
       return Padding(
         padding: EdgeInsets.only(top: room.top, left: 20, right: 70),
         child: SizedBox(
           height: room.head - room.top,
-          child: Row(
-            children: [
-              if (mark != null) ...[
-                ChallengeMarkView(mark: mark, colour: p.inkMuted, size: 15),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: Text(
-                  upper(context, skill),
-                  key: ValueKey('$id-skill'),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textScaler: scaler,
-                  style: AppText.label(
-                    size: 11,
-                    spacing: 1.4,
-                    color: p.inkMuted,
-                  ),
-                ),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(10, 7, 13, 7),
+              decoration: BoxDecoration(
+                color: chip,
+                borderRadius: BorderRadius.circular(99),
+                boxShadow: gameLift(gameLedge(chip), dy: 3),
               ),
-            ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (mark != null) ...[
+                    ChallengeMarkView(mark: mark, colour: chipInk, size: 15),
+                    const SizedBox(width: 7),
+                  ],
+                  Flexible(
+                    child: Text(
+                      upper(context, skill),
+                      key: ValueKey('$id-skill'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textScaler: scaler,
+                      style: AppText.label(
+                        size: 11,
+                        weight: FontWeight.w800,
+                        spacing: 1.3,
+                        color: chipInk,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       );
@@ -855,6 +925,10 @@ class ChallengeRunningHead extends StatelessWidget {
                 },
               ),
             ),
+            if (streak >= 2) ...[
+              const SizedBox(width: 8),
+              GameStreak(id: id, streak: streak),
+            ],
             if (count != null) ...[
               const SizedBox(width: 10),
               Text(
@@ -889,6 +963,7 @@ class GamePlayFrame extends StatelessWidget {
     this.marks,
     this.at = 0,
     this.actions,
+    this.streak,
   });
 
   final GameKit kit;
@@ -898,6 +973,19 @@ class GamePlayFrame extends StatelessWidget {
   final List<bool?>? marks;
   final int at;
   final Widget? actions;
+
+  /// Right answers in a row; else read from [marks].
+  final int? streak;
+
+  /// The right answers in a row at the end of [marks] as told so far.
+  static int streakOf(Iterable<bool?> marks) {
+    int run = 0;
+    for (final bool? m in marks) {
+      if (m == null) continue;
+      run = m ? run + 1 : 0;
+    }
+    return run;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -914,6 +1002,7 @@ class GamePlayFrame extends StatelessWidget {
             title: kit.look.title,
             room: room,
             count: count,
+            streak: streak ?? (marks == null ? 0 : streakOf(marks)),
           ),
           if (marks != null) ...[
             const SizedBox(height: 4),
@@ -1335,4 +1424,197 @@ class _IntroPage extends StatelessWidget {
       },
     );
   }
+}
+
+/// Right answers in a row: a flame and the run, in the challenge's colour,
+/// popping in each time it grows.
+class GameStreak extends StatelessWidget {
+  const GameStreak({super.key, required this.id, required this.streak});
+
+  final String id;
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
+    final Color colour = tone?.vivid ?? const Color(0xFFFF8A1F);
+    final Color ink = tone?.ink ?? Colors.black;
+    final bool calm = MediaQuery.disableAnimationsOf(context);
+    final Widget chip = Container(
+      key: ValueKey('$id-streak'),
+      padding: const EdgeInsets.fromLTRB(6, 4, 9, 4),
+      decoration: BoxDecoration(
+        color: colour,
+        borderRadius: BorderRadius.circular(99),
+        boxShadow: gameLift(gameLedge(colour), dy: 2),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.local_fire_department_rounded, size: 15, color: ink),
+          const SizedBox(width: 2),
+          Text(
+            '\u00d7$streak',
+            textScaler: MediaQuery.textScalerOf(context)
+                .clamp(maxScaleFactor: 1.2),
+            style: AppText.body(
+              size: 13,
+              weight: FontWeight.w800,
+              height: 1,
+              color: ink,
+            ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+        ],
+      ),
+    );
+    if (calm) return chip;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('$id-streak-$streak'),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 420),
+      curve: Curves.elasticOut,
+      builder: (context, t, child) =>
+          Transform.scale(scale: 0.6 + 0.4 * t, child: child),
+      child: Semantics(label: '$streak', child: chip),
+    );
+  }
+}
+
+/// How many of three stars a score earns out of [of]: all of them for a
+/// perfect round, two from six in ten, one for anything right; none where
+/// the score is not a count out of something.
+int? gameStars(String score, String? of) {
+  final int? got = int.tryParse(score);
+  final int? whole = of == null ? null : int.tryParse(of);
+  if (got == null || whole == null || whole <= 0) return null;
+  final double r = got / whole;
+  return r >= 1 ? 3 : (r >= 0.6 ? 2 : (r > 0 ? 1 : 0));
+}
+
+/// The report's card arriving: up from a little below and scaled in, with
+/// a tap felt as it lands; at once with motion reduced.
+class _Arrive extends StatefulWidget {
+  const _Arrive({required this.calm, required this.child});
+
+  final bool calm;
+  final Widget child;
+
+  @override
+  State<_Arrive> createState() => _ArriveState();
+}
+
+class _ArriveState extends State<_Arrive> {
+  @override
+  void initState() {
+    super.initState();
+    GameFeel.commit();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.calm) return widget.child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.translate(
+          offset: Offset(0, 18 * (1 - t)),
+          child: Transform.scale(scale: 0.94 + 0.06 * t, child: child),
+        ),
+      ),
+      child: widget.child,
+    );
+  }
+}
+
+/// Three stars, the ones earned filled in [ink] and popping in one after
+/// another; the rest outlined.
+class GameStars extends StatelessWidget {
+  const GameStars({
+    super.key,
+    required this.id,
+    required this.stars,
+    required this.ink,
+    required this.calm,
+  });
+
+  final String id;
+  final int stars;
+  final Color ink;
+  final bool calm;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Row(
+      key: ValueKey('$id-stars-$stars'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (int i = 0; i < 3; i++) ...[
+          if (i > 0) const SizedBox(width: 4),
+          calm || i >= stars
+              ? _Star(filled: i < stars, ink: ink)
+              : TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: Duration(milliseconds: 700 + 160 * i),
+                  curve: Interval(
+                    (300 + 160 * i) / (700 + 160 * i),
+                    1,
+                    curve: Curves.elasticOut,
+                  ),
+                  builder: (context, t, child) =>
+                      Transform.scale(scale: t, child: child),
+                  child: _Star(filled: true, ink: ink),
+                ),
+        ],
+      ],
+    ),
+  );
+}
+
+class _Star extends StatelessWidget {
+  const _Star({required this.filled, required this.ink});
+
+  final bool filled;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 24,
+    child: CustomPaint(painter: _StarPainter(filled, ink)),
+  );
+}
+
+class _StarPainter extends CustomPainter {
+  const _StarPainter(this.filled, this.ink);
+
+  final bool filled;
+  final Color ink;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double r = size.shortestSide / 2;
+    final Offset c = size.center(Offset.zero);
+    final Path star = Path();
+    for (int i = 0; i < 10; i++) {
+      final double a = -math.pi / 2 + i * math.pi / 5;
+      final double d = i.isEven ? r : r * 0.48;
+      final Offset pt = c + Offset(math.cos(a) * d, math.sin(a) * d);
+      i == 0 ? star.moveTo(pt.dx, pt.dy) : star.lineTo(pt.dx, pt.dy);
+    }
+    star.close();
+    canvas.drawPath(
+      star,
+      Paint()
+        ..color = filled ? ink : ink.withValues(alpha: 0.28)
+        ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StarPainter old) =>
+      old.filled != filled || old.ink != ink;
 }

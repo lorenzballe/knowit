@@ -399,7 +399,8 @@ class _ChallengePagerState extends State<ChallengePager> {
           tileWidth,
           widget.tiles.map((t) => t.look),
         );
-        final double pageHeight = tileHeight * 2 + ChallengePager.gap;
+        // Room under the second row for the tiles' ledges.
+        final double pageHeight = tileHeight * 2 + ChallengePager.gap + 6;
         Widget page(int index) {
           final List<ChallengeTileSpec> on = widget.tiles
               .skip(index * ChallengePager.perPage)
@@ -849,10 +850,24 @@ class _ChallengeTileState extends State<ChallengeTile> {
         onTapUp: (_) => _press(false),
         onTapCancel: () => _press(false),
         onTap: spec.onTap,
-        child: AnimatedScale(
-          scale: _down && !calm ? 0.97 : 1,
-          duration: const Duration(milliseconds: 140),
-          curve: Curves.easeOutCubic,
+        // Raised on a solid ledge of its own colour, pressed onto it under
+        // the finger.
+        child: AnimatedContainer(
+          duration: calm ? Duration.zero : const Duration(milliseconds: 90),
+          curve: Curves.easeOut,
+          transform: Matrix4.translationValues(0, _down ? 4 : 0, 0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(kChallengeCorner),
+            boxShadow: [
+              BoxShadow(
+                color: Color.alphaBlend(
+                  Colors.black.withValues(alpha: 0.32),
+                  look.tone.vivid,
+                ),
+                offset: Offset(0, _down ? 1 : 5),
+              ),
+            ],
+          ),
           child: spec.heroTag == null
               ? ground
               : Hero(
