@@ -157,3 +157,19 @@ Fonte: [App Store US](https://apps.apple.com/us/app/nibble-daily-learning-quiz/i
 - **20 materie vere**: meglio dichiararne meno ma piene.
 
 Messaggio da usare nella pubblicità: «Imparare in 5 minuti. Ogni fatto ha una fonte.»
+
+## 4books (dagli screenshot del proprietario, dicembre 2026)
+- Quattro schede: For you, Explore, The Update, Library.
+- **Mini-player sempre visibile** sopra la barra (copertina, titolo, autore, pausa), accanto a un bottone giallo «Offer for you».
+- **Library** divisa in Books / Quotes / Shorts, con elenchi: La tua lista, Iniziati, Completati, Piaciuti, Scaricati offline (con il numero a destra).
+- **The Update:** una notizia al giorno con disegno grande e data; i giorni passati hanno il lucchetto (Premium).
+- **Explore:** ricerca in alto, categorie a pillola con icona, «New», «Trend of the month», collezioni «Consigliati da» (Jeff Bezos, Warren Buffett) con foto.
+- **For you:** «Continue with» con barra di avanzamento, «Categories of interest».
+- Su ogni libro: minuti, «…» e lucchetto: si vede subito cosa è gratis.
+
+### Spunti per Astute
+1. Mini-player globale sopra la barra in basso, in tutta l'app (oggi c'è solo nei Percorsi).
+2. Una Libreria: carte salvate, percorsi iniziati/finiti, libri, ascolti scaricati offline.
+3. «Continua da dove eri» in cima a Esplora (percorso o libro a metà, con barra).
+4. Collezioni «Consigliate da» persone famose (con fonti vere).
+5. Ricerca in Esplora.
