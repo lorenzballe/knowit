@@ -351,3 +351,51 @@ class _QuickReturnState extends State<QuickReturn>
     return widget.clip ? ClipRect(child: room) : room;
   }
 }
+
+/// A page with a way back over its top, laid as Tune your mix is: the page
+/// fills the screen from its very top and scrolls up under the status bar
+/// and under the way back, going soft and dissolving into its own colour
+/// there ([QuickReturn], [TopEdge]), never cut at a line under a bar with
+/// plain colour above it. The way back stands [gap] under the status bar,
+/// in a row [height] tall that [header] fills; [builder] is given how far
+/// down the page's own first line has to start to clear it.
+///
+/// Laid by a page that does not take the status bar's room off its top
+/// (no SafeArea over it): the room is read here.
+class BackHeaderPage extends StatelessWidget {
+  const BackHeaderPage({
+    super.key,
+    required this.header,
+    required this.builder,
+    this.side = 20,
+  });
+
+  /// What stands in the row at the top: the way back, and a title beside it
+  /// or actions at the end of it.
+  final Widget header;
+
+  /// The page, given the room to leave at its top.
+  final Widget Function(BuildContext context, double top) builder;
+
+  /// The margin either side of the row.
+  final double side;
+
+  /// How far under the status bar the row stands.
+  static const double gap = 8;
+
+  /// How tall the row is: the way back's own height.
+  static const double height = 44;
+
+  @override
+  Widget build(BuildContext context) {
+    final double top = MediaQuery.paddingOf(context).top;
+    return QuickReturn(
+      clip: false,
+      header: Padding(
+        padding: EdgeInsets.fromLTRB(side, top + gap, side, 0),
+        child: SizedBox(height: height, child: header),
+      ),
+      child: builder(context, top + gap + height),
+    );
+  }
+}

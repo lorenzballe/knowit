@@ -151,8 +151,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('What to learn is one list, and its top goes soft once it '
-        'scrolls, as every other page', (tester) async {
+    testWidgets('What to learn is one list, and it runs up under the way '
+        'back and goes soft there once it scrolls, as Tune your mix does', (
+      tester,
+    ) async {
       await phone(tester, const Size(390, 844));
       final AppState app = await tester.runAsync(readyApp) as AppState;
       await show(tester, (_) => ProfileTraining(app: app));
@@ -160,7 +162,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SkillsSheet), findsOneWidget);
       double soft() => tester
-          .widget<TopEdge>(find.byKey(const ValueKey('soft-top')))
+          .widget<TopEdge>(find.byKey(const ValueKey('quick-return-edge')))
           .strength;
       expect(soft(), 0);
       await tester.drag(

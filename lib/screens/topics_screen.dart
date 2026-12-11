@@ -6,6 +6,7 @@ import '../data/topics.dart';
 import 'mix_screen.dart';
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/top_edge.dart' show SoftTop;
 import '../widgets/ui.dart';
 
@@ -59,6 +60,21 @@ class _TopicsScreenState extends State<TopicsScreen> {
   /// run, which has its steps instead.
   bool get _backBar => !widget.isOnboarding && widget.onBack != null;
 
+  /// The page, scrolled whole: with a way back, up under it to the top of
+  /// the screen, going soft there as Tune your mix does; in the first run,
+  /// under its steps.
+  Widget _scrollUnder(BuildContext context, Widget Function(double top) page) {
+    if (!_backBar) return SoftTop(child: page(0));
+    return BackHeaderPage(
+      side: 22,
+      header: Align(
+        alignment: Alignment.centerLeft,
+        child: BackCircle(onPressed: widget.onBack!),
+      ),
+      builder: (context, top) => page(top),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ScreenView(
@@ -66,19 +82,9 @@ class _TopicsScreenState extends State<TopicsScreen> {
       child: Scaffold(
         backgroundColor: context.p.surface,
         body: SafeArea(
+          top: !_backBar,
           child: Column(
             children: [
-              // The way back stays put above what scrolls: on iOS 26 it is
-              // Apple's own glass button, a native view, and one inside a
-              // scrolling page is drawn away from its place.
-              if (_backBar)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(22, 12, 22, 0),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: BackCircle(onPressed: widget.onBack!),
-                  ),
-                ),
               // One page, scrolled whole: the title, the subjects, the way
               // into fine-tuning and the count, with only the button kept at
               // the foot. The subjects used to scroll in a box of their own
@@ -88,10 +94,11 @@ class _TopicsScreenState extends State<TopicsScreen> {
               Expanded(
                 child: Stack(
                   children: [
-                    SoftTop(
-                      child: SingleChildScrollView(
+                    _scrollUnder(
+                      context,
+                      (top) => SingleChildScrollView(
                         key: const ValueKey('topics-page'),
-                        padding: const EdgeInsets.fromLTRB(22, 12, 22, 18),
+                        padding: EdgeInsets.fromLTRB(22, top + 12, 22, 18),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

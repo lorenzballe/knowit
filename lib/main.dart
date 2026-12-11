@@ -52,6 +52,7 @@ import 'utils/upright.dart';
 import 'theme.dart';
 import 'widgets/deeper_sheet.dart';
 import 'widgets/place_ask.dart';
+import 'widgets/launch_intro.dart' show LaunchIntro, LaunchMark;
 import 'widgets/widget_ask.dart';
 import 'remote/build_number.dart';
 import 'remote/gate.dart';
@@ -1492,14 +1493,19 @@ class _AstutoRootState extends State<AstutoRoot> {
       // The welcome, in the look the server gives this reader or the
       // developer tools picked, read once as it opens.
       case _Stage.intro:
-        return IntroScreen(
-          look: _app.introLook,
-          onContinue: _afterIntro,
-          onSignIn: (context) => showSignInSheet(
-            context,
-            account: _account,
-            app: _app,
-            door: SignInDoor.intro,
+        // Opened from the A the phone's launch screen drew: on a first
+        // open the cards fan out from behind it and the welcome comes up
+        // through them (lib/widgets/launch_intro.dart).
+        return LaunchIntro(
+          child: IntroScreen(
+            look: _app.introLook,
+            onContinue: _afterIntro,
+            onSignIn: (context) => showSignInSheet(
+              context,
+              account: _account,
+              app: _app,
+              door: SignInDoor.intro,
+            ),
           ),
         );
 
@@ -1601,27 +1607,47 @@ class _Splash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!today) return Scaffold(backgroundColor: context.p.surface);
+    // A first open: the A on black, exactly where the phone's launch
+    // screen left it, until the welcome opens from it.
+    if (!today) return const LaunchMark();
     // The app's own screen before its day has come: the shell, the bar and
     // Today in grey, where the cards will stand, as a feed opens on the
     // outline of its posts and never on a wheel. The same frame as
     // [_AstutoShellState.build], so nothing moves when the day lands.
-    return Scaffold(
-      backgroundColor: context.p.surface,
-      extendBody: true,
-      body: SafeArea(
-        bottom: false,
-        minimum: const EdgeInsets.only(top: 12),
-        child: Builder(
-          builder: (context) => Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.paddingOf(context).bottom,
+    // A reader coming back: the A the launch screen drew melts into the
+    // app's own outline, so black never snaps to the page.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Scaffold(
+          backgroundColor: context.p.surface,
+          extendBody: true,
+          body: SafeArea(
+            bottom: false,
+            minimum: const EdgeInsets.only(top: 12),
+            child: Builder(
+              builder: (context) => Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.paddingOf(context).bottom,
+                ),
+                child: const TodaySkeleton(),
+              ),
             ),
-            child: const TodaySkeleton(),
+          ),
+          bottomNavigationBar: _AstutoTabBar(lit: _unlit, onChanged: (_) {}),
+        ),
+        IgnorePointer(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 1, end: 0),
+            duration: const Duration(milliseconds: 520),
+            curve: Curves.easeInCubic,
+            builder: (context, shown, mark) => shown <= 0
+                ? const SizedBox.shrink()
+                : Opacity(opacity: shown, child: mark),
+            child: const LaunchMark(),
           ),
         ),
-      ),
-      bottomNavigationBar: _AstutoTabBar(lit: _unlit, onChanged: (_) {}),
+      ],
     );
   }
 }

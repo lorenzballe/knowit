@@ -11,7 +11,8 @@ import '../l10n/l10n.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
+import '../widgets/ui.dart' show BackCircle;
 import 'course_progress.dart';
 import 'courses.dart';
 import 'voice.dart';
@@ -40,35 +41,38 @@ String kindName(LessonKind k) => switch (k) {
   LessonKind.watch => 'Watch',
 };
 
-/// A plain page frame: a back arrow and a title over [child].
+/// A plain page frame: the way back and a title over the page, which runs
+/// up under them to the top of the screen and goes soft there, as Tune your
+/// mix does (BackHeaderPage). [builder] is given the room to leave at the
+/// page's top.
 class _Page extends StatelessWidget {
-  const _Page({required this.title, required this.child});
+  const _Page({required this.title, required this.builder});
   final String title;
-  final Widget child;
+  final Widget Function(BuildContext context, double top) builder;
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
     return Scaffold(
       backgroundColor: p.surface,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            SizedBox(
-              height: 52,
-              child: Row(
+      body: Column(
+        children: [
+          Expanded(
+            child: BackHeaderPage(
+              side: 16,
+              header: Row(
                 children: [
-                  IconButton(
+                  BackCircle(
                     key: const ValueKey('courses-back'),
-                    icon: Icon(Icons.arrow_back_ios_new_rounded, color: p.ink),
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                       style: AppText.body(
                         size: 16,
                         weight: FontWeight.w600,
@@ -76,14 +80,14 @@ class _Page extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 48),
+                  const SizedBox(width: 44 + 12),
                 ],
               ),
+              builder: builder,
             ),
-            Expanded(child: child),
-            const MiniVoicePlayer(),
-          ],
-        ),
+          ),
+          const MiniVoicePlayer(),
+        ],
       ),
     );
   }
@@ -120,21 +124,19 @@ class _CoursesScreenState extends State<CoursesScreen> {
     }
     return _Page(
       title: 'Courses',
-      child: SoftTop(
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) => GridView.builder(
-            key: const ValueKey('courses-list'),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
-              childAspectRatio: 1.45,
-            ),
-            itemCount: kMixSubjects.length,
-            itemBuilder: (context, i) => _SubjectTile(subject: kMixSubjects[i]),
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) => GridView.builder(
+          key: const ValueKey('courses-list'),
+          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 32),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 14,
+            childAspectRatio: 1.45,
           ),
+          itemCount: kMixSubjects.length,
+          itemBuilder: (context, i) => _SubjectTile(subject: kMixSubjects[i]),
         ),
       ),
     );
@@ -237,18 +239,16 @@ class SubjectCoursesScreen extends StatelessWidget {
     final List<Course> shown = coursesOf(subject.key);
     return _Page(
       title: context.l10n.subjectName(subject.key),
-      child: SoftTop(
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) => ListView.separated(
-            key: const ValueKey('subject-courses'),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            itemCount: shown.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, i) => CourseTile(
-              course: shown[i],
-              onTap: () => openCourse(context, shown[i]),
-            ),
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) => ListView.separated(
+          key: const ValueKey('subject-courses'),
+          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 32),
+          itemCount: shown.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          itemBuilder: (context, i) => CourseTile(
+            course: shown[i],
+            onTap: () => openCourse(context, shown[i]),
           ),
         ),
       ),
@@ -395,37 +395,32 @@ class CourseScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Page(
       title: course.title,
-      child: SoftTop(
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) {
-            final List<Lesson> all = course.lessons;
-            final int done = CourseProgress.instance.doneIn(
-              all.map((l) => l.id),
-            );
-            final int nextAt = all.indexWhere(
-              (l) => !CourseProgress.instance.isDone(l.id),
-            );
-            return ListView(
-              key: const ValueKey('course-lessons'),
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 48),
-              children: [
-                _CourseHead(course: course, done: done, total: all.length),
-                for (final (int pi, CoursePart part)
-                    in course.parts.indexed) ...[
-                  const SizedBox(height: 22),
-                  _PartBanner(course: course, number: pi + 1, part: part),
-                  _Trail(
-                    course: course,
-                    lessons: part.lessons,
-                    first: all.indexOf(part.lessons.first),
-                    nextAt: nextAt,
-                  ),
-                ],
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) {
+          final List<Lesson> all = course.lessons;
+          final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
+          final int nextAt = all.indexWhere(
+            (l) => !CourseProgress.instance.isDone(l.id),
+          );
+          return ListView(
+            key: const ValueKey('course-lessons'),
+            padding: EdgeInsets.fromLTRB(16, top + 8, 16, 48),
+            children: [
+              _CourseHead(course: course, done: done, total: all.length),
+              for (final (int pi, CoursePart part) in course.parts.indexed) ...[
+                const SizedBox(height: 22),
+                _PartBanner(course: course, number: pi + 1, part: part),
+                _Trail(
+                  course: course,
+                  lessons: part.lessons,
+                  first: all.indexOf(part.lessons.first),
+                  nextAt: nextAt,
+                ),
               ],
-            );
-          },
-        ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -505,7 +500,7 @@ class _CourseHead extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        SubjectIcon(subject: course.subject.key, size: 54, ink: Colors.black),
+        SubjectIcon(subject: course.subject.name, size: 54, ink: Colors.black),
       ],
     ),
   );
@@ -825,61 +820,57 @@ class LessonScreen extends StatelessWidget {
     final int n = all.indexOf(lesson) + 1;
     return _Page(
       title: course.title,
-      child: Column(
+      builder: (context, top) => Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: _Bar(share: n / all.length, color: course.color),
-          ),
           Expanded(
-            child: SoftTop(
-              child: ListView(
-                key: const ValueKey('lesson-body'),
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                children: [
-                  Text(
-                    'LESSON $n OF ${all.length} · '
-                    '${kindName(lesson.kind).toUpperCase()}',
-                    style: AppText.label(size: 11, color: course.color),
+            child: ListView(
+              key: const ValueKey('lesson-body'),
+              padding: EdgeInsets.fromLTRB(20, top + 4, 20, 24),
+              children: [
+                _Bar(share: n / all.length, color: course.color),
+                const SizedBox(height: 20),
+                Text(
+                  'LESSON $n OF ${all.length} · '
+                  '${kindName(lesson.kind).toUpperCase()}',
+                  style: AppText.label(size: 11, color: course.color),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  lesson.title,
+                  style: AppText.display(size: 28, height: 1.1, color: p.ink),
+                ),
+                const SizedBox(height: 18),
+                switch (lesson.kind) {
+                  LessonKind.watch => LessonFilm(
+                    course: course,
+                    lesson: lesson,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    lesson.title,
-                    style: AppText.display(size: 28, height: 1.1, color: p.ink),
+                  LessonKind.listen => LessonAudio(
+                    course: course,
+                    lesson: lesson,
                   ),
-                  const SizedBox(height: 18),
-                  switch (lesson.kind) {
-                    LessonKind.watch => LessonFilm(
-                      course: course,
-                      lesson: lesson,
+                  LessonKind.read => ListenButton(
+                    id: lesson.id,
+                    text: lesson.script,
+                    title: lesson.title,
+                    color: course.color,
+                  ),
+                },
+                const SizedBox(height: 22),
+                for (final String para in lesson.paragraphs) ...[
+                  Text(
+                    para,
+                    style: AppText.body(
+                      size: 17,
+                      height: 1.5,
+                      color: lesson.kind == LessonKind.read
+                          ? p.ink
+                          : p.inkMuted,
                     ),
-                    LessonKind.listen => LessonAudio(
-                      course: course,
-                      lesson: lesson,
-                    ),
-                    LessonKind.read => ListenButton(
-                      id: lesson.id,
-                      text: lesson.script,
-                      title: lesson.title,
-                      color: course.color,
-                    ),
-                  },
-                  const SizedBox(height: 22),
-                  for (final String para in lesson.paragraphs) ...[
-                    Text(
-                      para,
-                      style: AppText.body(
-                        size: 17,
-                        height: 1.5,
-                        color: lesson.kind == LessonKind.read
-                            ? p.ink
-                            : p.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                  ],
+                  ),
+                  const SizedBox(height: 14),
                 ],
-              ),
+              ],
             ),
           ),
           Padding(

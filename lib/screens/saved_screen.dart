@@ -15,7 +15,7 @@ import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../widgets/share_sheet.dart';
 import '../widgets/fit_text.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'pill_detail_screen.dart';
@@ -113,115 +113,130 @@ class _SavedScreenState extends State<SavedScreen> {
       // to find again, and what they held to like.
       name: _liked ? 'liked' : 'saved',
       child: SafeArea(
+        top: false,
         bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        // The shelf runs up under the way back to the top of the screen,
+        // going soft there, as Tune your mix does (BackHeaderPage).
+        child: BackHeaderPage(
+          side: 22,
+          header: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // The way back. This screen is pushed over the profile and
-                  // had nothing but the phone's own gesture to leave it.
-                  BackCircle(
-                    onPressed:
-                        widget.onBack ?? () => Navigator.of(context).maybePop(),
+              // The way back. This screen is pushed over the profile and
+              // had nothing but the phone's own gesture to leave it.
+              BackCircle(
+                onPressed:
+                    widget.onBack ?? () => Navigator.of(context).maybePop(),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                // One line, at whatever size one line takes: "Saved"
+                // is five letters and "Сохранённые" is eleven.
+                child: FitText(
+                  _liked ? context.l10n.liked : context.l10n.saved,
+                  maxLines: 1,
+                  minSize: 20,
+                  style: AppText.display(
+                    size: 27,
+                    weight: FontWeight.w600,
+                    height: 1,
+                    spacing: -0.8,
+                    color: context.p.ink,
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    // One line, at whatever size one line takes: "Saved"
-                    // is five letters and "Сохранённые" is eleven.
-                    child: FitText(
-                      _liked ? context.l10n.liked : context.l10n.saved,
-                      maxLines: 1,
-                      minSize: 20,
-                      style: AppText.display(
-                        size: 27,
-                        weight: FontWeight.w600,
-                        height: 1,
-                        spacing: -0.8,
-                        color: context.p.ink,
-                      ),
+                ),
+              ),
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                // The archive, on either plan: the free plan's week, and
+                // inside it the lock on the days before.
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (routeContext) => ArchiveScreen(
+                      app: app,
+                      onBack: () => Navigator.of(routeContext).pop(),
                     ),
                   ),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    // The archive, on either plan: the free plan's week, and
-                    // inside it the lock on the days before.
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (routeContext) => ArchiveScreen(
-                          app: app,
-                          onBack: () => Navigator.of(routeContext).pop(),
+                ),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 44),
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.search_rounded,
+                        size: 16,
+                        color: context.p.link,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        context.l10n.archive,
+                        style: AppText.body(
+                          size: 12.5,
+                          weight: FontWeight.w500,
+                          color: context.p.link,
                         ),
                       ),
-                    ),
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 44),
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.search_rounded,
-                            size: 16,
-                            color: context.p.link,
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            context.l10n.archive,
-                            style: AppText.body(
-                              size: 12.5,
-                              weight: FontWeight.w500,
-                              color: context.p.link,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-              const SizedBox(height: 5),
-              Text(
-                all.isEmpty
-                    ? (_liked
-                          ? context.l10n.nothingLikedYet
-                          : context.l10n.nothingKeptYet)
-                    // The shelf's whole count, picked subject or not: the
-                    // subject's own count is in its head, over its cards.
-                    : context.l10n.nCards(all.length),
-                style: AppText.body(
-                  size: 12.5,
-                  height: 1.35,
-                  color: context.p.ink.withValues(alpha: 0.42),
                 ),
-              ),
-              if (present.length > 1) ...[
-                const SizedBox(height: 14),
-                TopicFilterRow(
-                  topics: present,
-                  picked: _topic,
-                  onPick: (key) {
-                    Analytics.capture('shelf filtered', {
-                      'subject': key ?? 'all',
-                    });
-                    setState(() => _topic = key);
-                  },
-                  keyPrefix: 'saved-filter',
-                ),
-              ],
-              const SizedBox(height: 6),
-              Expanded(
-                child: all.isEmpty
-                    ? _EmptyState(
-                        onBackToToday: widget.onBackToToday,
-                        liked: _liked,
-                      )
-                    : _shelf(context, all, saved, present),
               ),
             ],
           ),
+          builder: (context, top) {
+            final Widget head = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 5),
+                Text(
+                  all.isEmpty
+                      ? (_liked
+                            ? context.l10n.nothingLikedYet
+                            : context.l10n.nothingKeptYet)
+                      // The shelf's whole count, picked subject or not: the
+                      // subject's own count is in its head, over its cards.
+                      : context.l10n.nCards(all.length),
+                  style: AppText.body(
+                    size: 12.5,
+                    height: 1.35,
+                    color: context.p.ink.withValues(alpha: 0.42),
+                  ),
+                ),
+                if (present.length > 1) ...[
+                  const SizedBox(height: 14),
+                  TopicFilterRow(
+                    topics: present,
+                    picked: _topic,
+                    onPick: (key) {
+                      Analytics.capture('shelf filtered', {
+                        'subject': key ?? 'all',
+                      });
+                      setState(() => _topic = key);
+                    },
+                    keyPrefix: 'saved-filter',
+                  ),
+                ],
+                const SizedBox(height: 6),
+              ],
+            );
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 22),
+              child: all.isEmpty
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: top),
+                        head,
+                        Expanded(
+                          child: _EmptyState(
+                            onBackToToday: widget.onBackToToday,
+                            liked: _liked,
+                          ),
+                        ),
+                      ],
+                    )
+                  : _shelf(context, all, saved, present, top, head),
+            );
+          },
         ),
       ),
     );
@@ -309,23 +324,29 @@ class _SavedScreenState extends State<SavedScreen> {
     List<Pill> all,
     List<Pill> shown,
     List<String> present,
+    double top,
+    Widget head,
   ) {
     final String? topic = _topic;
-    return SoftTop(
-      child: CustomScrollView(
-        slivers: [
-          if (topic == null)
-            const SliverToBoxAdapter(child: SizedBox(height: 10))
-          else
-            SliverToBoxAdapter(
-              child: _BlockHead(topicKey: topic, count: shown.length),
-            ),
-          SliverPadding(
-            padding: const EdgeInsets.only(bottom: 28),
-            sliver: _grid(context, shown),
+    return CustomScrollView(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.only(top: top),
+            child: head,
           ),
-        ],
-      ),
+        ),
+        if (topic == null)
+          const SliverToBoxAdapter(child: SizedBox(height: 10))
+        else
+          SliverToBoxAdapter(
+            child: _BlockHead(topicKey: topic, count: shown.length),
+          ),
+        SliverPadding(
+          padding: const EdgeInsets.only(bottom: 28),
+          sliver: _grid(context, shown),
+        ),
+      ],
     );
   }
 

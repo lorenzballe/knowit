@@ -187,8 +187,8 @@ void main() {
   });
 
   group('on Today', () {
-    testWidgets('a card with a reason to give says why under its head, and '
-        'the line opens the sheet', (tester) async {
+    testWidgets('a card with a reason to give keeps it off its front, for '
+        'the back to tell', (tester) async {
       final AppState app = await opened();
       // A card drawn natively in front, with something to say: a free
       // card's page draws the same line itself (docs/cards/kit, `kit-why`),
@@ -216,6 +216,9 @@ void main() {
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
+      // The front is the question's alone: the reason, even one worth
+      // telling, is told on the back, from its foot's Why this card, never
+      // under the head (the owner, December 2026).
       final Pill top = app.todaysDeck[app.todayIndex];
       final Finder note = find.descendant(
         of: find.byWidgetPredicate(
@@ -223,30 +226,16 @@ void main() {
         ),
         matching: find.byKey(const ValueKey('card-note')),
       );
-      expect(note, findsOneWidget);
-      final String said = whyLine(en, whyOf(app, top))!;
+      expect(note, findsNothing);
       expect(
-        find.descendant(of: note, matching: find.textContaining(said)),
-        findsOneWidget,
+        find.textContaining(whyLine(en, whyOf(app, top))!),
+        findsNothing,
       );
-      // Each card of the day has its own line.
-      final Set<String> lines = {
-        for (final PillCard c in tester.widgetList<PillCard>(
-          find.byType(PillCard),
-        ))
-          ?c.note,
-      };
-      expect(lines, isNotEmpty);
-
-      await tester.tap(note);
-      // The card in front may be one that keeps moving: a fixed while for
-      // the sheet to come up, not until everything is still.
-      for (var i = 0; i < 10; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
+      for (final PillCard c in tester.widgetList<PillCard>(
+        find.byType(PillCard),
+      )) {
+        expect(c.note, isNull);
       }
-      expect(find.byKey(const ValueKey('why-sheet')), findsOneWidget);
-      expect(find.text(en.whyTitle), findsOneWidget);
-      expect(find.byKey(const ValueKey('why-line')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

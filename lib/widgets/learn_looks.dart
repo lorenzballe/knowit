@@ -63,6 +63,7 @@ import 'chunky.dart';
 import 'fit_text.dart';
 import 'training.dart' show ProfileTraining;
 import 'ui.dart' show BackCircle, Eyebrow;
+import 'quick_return.dart' show BackHeaderPage;
 
 export '../data/learn_reading.dart';
 
@@ -354,6 +355,20 @@ class _AimScreenState extends State<AimScreen> {
     if (mounted) Navigator.of(context).maybePop();
   }
 
+  /// The page: after the first run, up under the way back to the top of
+  /// the screen, going soft there, as Tune your mix does.
+  Widget _scrollUnder(BuildContext context, Widget Function(double top) page) {
+    if (widget.firstRun) return page(0);
+    return BackHeaderPage(
+      header: Row(
+        children: [
+          BackCircle(onPressed: () => Navigator.of(context).maybePop()),
+        ],
+      ),
+      builder: (context, top) => page(top),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -363,66 +378,59 @@ class _AimScreenState extends State<AimScreen> {
       key: const ValueKey('aim-screen'),
       backgroundColor: p.surface,
       body: SafeArea(
+        top: widget.firstRun,
         bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (!widget.firstRun)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-                child: Row(
-                  children: [
-                    BackCircle(
-                      onPressed: () => Navigator.of(context).maybePop(),
-                    ),
-                  ],
-                ),
-              ),
             Expanded(
-              child: ListView(
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  widget.firstRun ? 28 : 18,
-                  20,
-                  12,
-                ),
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l.aimTitle,
-                      style: AppText.display(
-                        size: 31,
-                        weight: FontWeight.w600,
-                        height: 1.12,
-                        spacing: -0.5,
-                        color: p.ink,
+              child: _scrollUnder(
+                context,
+                (top) => ListView(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    widget.firstRun ? 28 : top + 18,
+                    20,
+                    12,
+                  ),
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l.aimTitle,
+                        style: AppText.display(
+                          size: 31,
+                          weight: FontWeight.w600,
+                          height: 1.12,
+                          spacing: -0.5,
+                          color: p.ink,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    l.aimLine,
-                    style: AppText.body(
-                      size: 15,
-                      height: 1.4,
-                      color: p.ink.withValues(alpha: 0.62),
+                    const SizedBox(height: 10),
+                    Text(
+                      l.aimLine,
+                      style: AppText.body(
+                        size: 15,
+                        height: 1.4,
+                        color: p.ink.withValues(alpha: 0.62),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 22),
-                  // The profile's own rows (lib/widgets/aim_picker.dart):
-                  // one picker, wherever the question is asked.
-                  AimRows(
-                    picked: _picked,
-                    keyPrefix: 'aim-',
-                    gap: 10,
-                    onPick: (g) {
-                      HapticFeedback.selectionClick();
-                      setState(() => _picked = g);
-                    },
-                  ),
-                  const SizedBox(height: 10),
-                ],
+                    const SizedBox(height: 22),
+                    // The profile's own rows (lib/widgets/aim_picker.dart):
+                    // one picker, wherever the question is asked.
+                    AimRows(
+                      picked: _picked,
+                      keyPrefix: 'aim-',
+                      gap: 10,
+                      onPick: (g) {
+                        HapticFeedback.selectionClick();
+                        setState(() => _picked = g);
+                      },
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                ),
               ),
             ),
             Padding(

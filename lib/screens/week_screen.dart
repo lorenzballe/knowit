@@ -7,7 +7,7 @@ import '../state/app_state.dart';
 import '../state/progress.dart';
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 import 'pill_detail_screen.dart';
 import 'progress_text.dart';
@@ -35,40 +35,36 @@ class WeekScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: context.p.surface,
         body: SafeArea(
+          top: false,
           bottom: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // The way back stays put above what scrolls: on iOS 26 it is
-              // Apple's own glass button, a native view, and one inside a
-              // scrolling list is drawn away from its place.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
-                child: Row(
-                  children: [
-                    BackCircle(onPressed: onBack),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        context.l10n.yourWeek,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.display(
-                          size: 27,
-                          weight: FontWeight.w600,
-                          height: 1,
-                          spacing: -0.8,
-                          color: ink,
+              Expanded(
+                child: BackHeaderPage(
+                  side: 20,
+                  header: Row(
+                    children: [
+                      BackCircle(onPressed: onBack),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          context.l10n.yourWeek,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.display(
+                            size: 27,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -0.8,
+                            color: ink,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: SoftTop(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 5, 20, 32),
+                    ],
+                  ),
+                  builder: (context, top) => ListView(
+                    padding: EdgeInsets.fromLTRB(20, top + 5, 20, 32),
                     children: [
                       Text(
                         week.empty

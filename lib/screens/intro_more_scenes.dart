@@ -1037,7 +1037,7 @@ class _IntroRibbonState extends State<IntroRibbon>
           ),
           alignment: Alignment.center,
           child: SubjectIcon(
-            subject: subject.key,
+            subject: subject.name,
             size: 20,
             ink: subject.color.computeLuminance() > 0.45
                 ? const Color(0xFF2B2400)
@@ -1114,8 +1114,8 @@ class _IntroRibbonState extends State<IntroRibbon>
 }
 
 /// Scene 1 — the twenty subjects, all of them, as the site shows them: each
-/// a chip in its own colour with its icon, falling into place one after
-/// another. The reader chooses the mix from these.
+/// a chip in its own colour with its icon, arriving one after another in a
+/// soft wave round the colour wheel. The reader chooses the mix from these.
 class IntroTwentyChips extends StatelessWidget {
   const IntroTwentyChips({super.key});
 
@@ -1152,10 +1152,9 @@ class IntroTwentyChips extends StatelessWidget {
             runSpacing: 8,
             children: [
               for (int i = 0; i < kMixSubjects.length; i++)
-                _Drop(
+                _Arrive(
                   key: ValueKey('intro-chip-${kMixSubjects[i].key}'),
-                  delay: Duration(milliseconds: 80 + i * 55),
-                  spin: (i % 5 - 2) * 0.18,
+                  delay: Duration(milliseconds: 120 + i * 42),
                   child: _chip(context, kMixSubjects[i]),
                 ),
             ],
@@ -1185,7 +1184,7 @@ class IntroTwentyChips extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SubjectIcon(subject: s.key, size: 14, ink: ink),
+          SubjectIcon(subject: s.name, size: 14, ink: ink),
           const SizedBox(width: 5),
           Text(
             context.l10n.subjectName(s.key),
@@ -1201,26 +1200,23 @@ class IntroTwentyChips extends StatelessWidget {
   }
 }
 
-/// A chip falling into its place from above, with a small bounce.
-class _Drop extends StatefulWidget {
-  const _Drop({
-    super.key,
-    required this.child,
-    this.delay = Duration.zero,
-    this.spin = 0,
-  });
+/// A chip arriving in its place: it fades in, rises a few points and grows
+/// from a touch smaller, on a curve that settles without overshooting. The
+/// chips come in order, so the arrival runs round the colour wheel as a
+/// wave rather than raining down.
+class _Arrive extends StatefulWidget {
+  const _Arrive({super.key, required this.child, this.delay = Duration.zero});
 
   final Widget child;
-  final double spin;
   final Duration delay;
 
   @override
-  State<_Drop> createState() => _DropState();
+  State<_Arrive> createState() => _ArriveState();
 }
 
-class _DropState extends State<_Drop> with SingleTickerProviderStateMixin {
-  static const Duration _fall = Duration(milliseconds: 700);
-  late final Duration _total = widget.delay + _fall;
+class _ArriveState extends State<_Arrive> with SingleTickerProviderStateMixin {
+  static const Duration _rise = Duration(milliseconds: 760);
+  late final Duration _total = widget.delay + _rise;
   late final double _start =
       widget.delay.inMicroseconds / _total.inMicroseconds;
   late final AnimationController _c = AnimationController(
@@ -1241,15 +1237,17 @@ class _DropState extends State<_Drop> with SingleTickerProviderStateMixin {
       animation: _c,
       child: widget.child,
       builder: (context, child) {
-        final double t = _c.value < _start
+        final double raw = _c.value < _start
             ? 0
             : (_c.value - _start) / (1 - _start);
-        final double y = -220 * (1 - Curves.bounceOut.transform(t));
+        if (raw <= 0) return const Opacity(opacity: 0, child: SizedBox());
+        final double t = Curves.easeOutCubic.transform(raw);
+        final double fade = Curves.easeOut.transform(math.min(1, raw * 1.6));
         return Opacity(
-          opacity: math.min(1, t * 3),
+          opacity: fade,
           child: Transform.translate(
-            offset: Offset(0, y),
-            child: Transform.rotate(angle: (1 - t) * widget.spin, child: child),
+            offset: Offset(0, 14 * (1 - t)),
+            child: Transform.scale(scale: 0.9 + 0.1 * t, child: child),
           ),
         );
       },
@@ -1347,8 +1345,25 @@ class _CardRainState extends State<_CardRain>
           animation: _c,
           builder: (context, _) {
             final double w = box.maxWidth, h = box.maxHeight;
-            return Stack(
-              children: [for (int i = 0; i < 16; i++) _drop(i, w, h)],
+            // Soft at both ends: the cards come out of the dark above and
+            // go back into it below, never cut at the edge of their room.
+            return ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (rect) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x00FFFFFF),
+                  Color(0xFFFFFFFF),
+                  Color(0xFFFFFFFF),
+                  Color(0x00FFFFFF),
+                ],
+                stops: [0, 0.3, 0.62, 0.92],
+              ).createShader(rect),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [for (int i = 0; i < 16; i++) _drop(i, w, h)],
+              ),
             );
           },
         ),

@@ -23,6 +23,7 @@ import '../state/app_state.dart';
 import '../sync/listen_client.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
+import '../widgets/glass_round.dart';
 import '../widgets/premium.dart';
 import '../widgets/subject_icon.dart';
 import 'listen_session.dart';
@@ -239,12 +240,20 @@ class ListenSheet extends StatelessWidget {
                       ],
                     ),
                   ),
-                  _Round(
-                    key: const ValueKey('listen-close'),
-                    icon: Icons.close_rounded,
+                  // The app's close, Apple's own glass on iOS 26.
+                  GlassRound(
+                    symbol: GlassRound.close,
                     label: l.closeLabel,
                     size: 34,
-                    onTap: () => Navigator.of(context).maybePop(),
+                    iconSize: 15,
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    fallback: _Round(
+                      key: const ValueKey('listen-close'),
+                      icon: Icons.close_rounded,
+                      label: l.closeLabel,
+                      size: 34,
+                      onTap: () => Navigator.of(context).maybePop(),
+                    ),
                   ),
                 ],
               ),

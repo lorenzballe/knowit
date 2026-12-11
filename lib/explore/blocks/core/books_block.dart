@@ -46,7 +46,7 @@ import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../../widgets/premium.dart';
-import '../../../widgets/top_edge.dart' show SoftTop;
+import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/card_thumb.dart';
 import '../../explore_block.dart';
@@ -825,28 +825,18 @@ class BookScreen extends StatelessWidget {
             : l.bookContinue;
         // The page runs on under the back button and the status bar, and
         // dissolves into its own colour all the way to the top.
-        final double head = MediaQuery.paddingOf(context).top + kToolbarHeight;
         return Scaffold(
           backgroundColor: p.surface,
-          extendBodyBehindAppBar: true,
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            surfaceTintColor: Colors.transparent,
-            elevation: 0,
-            foregroundColor: p.ink,
-            // The app's own back button, Apple's glass one on iOS 26, as
-            // on every other screen, not the system's bare arrow.
-            leadingWidth: 64,
-            leading: Center(
-              child: BackCircle(onPressed: () => Navigator.of(context).pop()),
+          body: BackHeaderPage(
+            header: Row(
+              children: [
+                BackCircle(onPressed: () => Navigator.of(context).pop()),
+              ],
             ),
-          ),
-          body: SoftTop(
-            depth: head + 40,
-            child: ListView(
+            builder: (context, top) => ListView(
               padding: EdgeInsets.fromLTRB(
                 24,
-                head + 4,
+                top + 4,
                 24,
                 MediaQuery.paddingOf(context).bottom +
                     28 +
@@ -1532,21 +1522,6 @@ class LibraryScreen extends StatelessWidget {
     final Palette p = context.p;
     return Scaffold(
       backgroundColor: p.surface,
-      appBar: AppBar(
-        backgroundColor: p.surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: p.ink,
-        // The app's own back button, Apple's glass one on iOS 26.
-        leadingWidth: 64,
-        leading: Center(
-          child: BackCircle(onPressed: () => Navigator.of(context).pop()),
-        ),
-        title: Text(
-          context.l10n.booksLibraryTitle,
-          style: AppText.body(size: 17, weight: FontWeight.w700, color: p.ink),
-        ),
-      ),
       body: ListenableBuilder(
         listenable: app,
         builder: (context, _) {
@@ -1558,12 +1533,31 @@ class LibraryScreen extends StatelessWidget {
               final double width =
                   (box.maxWidth - side * 2 - gap * (across - 1)) / across;
               final int rows = (books.length + across - 1) ~/ across;
-              return SoftTop(
-                child: ListView.builder(
+              return BackHeaderPage(
+                header: Row(
+                  children: [
+                    BackCircle(onPressed: () => Navigator.of(context).pop()),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          context.l10n.booksLibraryTitle,
+                          style: AppText.body(
+                            size: 17,
+                            weight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 56),
+                  ],
+                ),
+                builder: (context, top) => ListView.builder(
                   key: const ValueKey('books-library'),
                   padding: EdgeInsets.fromLTRB(
                     side,
-                    8,
+                    top + 8,
                     side,
                     MediaQuery.paddingOf(context).bottom + 24,
                   ),

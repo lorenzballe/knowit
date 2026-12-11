@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The phone's own first frame, before the app draws: the logo in its tile, still, on the app's ground.
-     Light phones: the dark tile on the app's paper. Dark phones (drawable-night): the light tile on black. -->
+<!-- The phone's own first frame, before the app draws: the logo's A alone, cream on black, in light
+     and dark alike. The app's first frame draws the same A at the same size and place
+     (lib/widgets/launch_intro.dart) and fans the cards out from behind it. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/launch_ground" />
-    <item android:width="96dp" android:height="96dp" android:gravity="center" android:drawable="@drawable/splash_tile_light" />
+    <item android:width="180dp" android:height="180dp" android:gravity="center" android:drawable="@drawable/launch_a" />
 </layer-list>

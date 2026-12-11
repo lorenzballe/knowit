@@ -50,7 +50,8 @@ String? whyLine(AppLocalizations l, CardWhy why) {
   };
 }
 
-/// The line one of the day's cards carries under its head, with its mark:
+/// The line one of the day's cards carries under its head, with its mark,
+/// where the foot being tried puts Why this card on the front:
 /// [whyLine] where its reason says something, but not where a skill's mark
 /// on the card says it already ([marked], on a card for the reader's goal).
 ///
@@ -65,6 +66,14 @@ String? whyLine(AppLocalizations l, CardWhy why) {
   CardWhy why, {
   bool marked = false,
 }) {
+  // The front is the question's alone: only the foot being tried that says
+  // Why this card on the front ([SourceFoot.stack]) puts a line there. In
+  // every other way, the one that ships among them, the reason is told on
+  // the back, from its foot's Why this card, and nowhere on the front: the
+  // owner found "Dealt at random from your subjects" under the subject a
+  // line that took the eye from the question and told the reader nothing
+  // they wanted before answering it (December 2026).
+  if (sourceFoot != SourceFoot.stack) return null;
   final String? line = why.kind == WhyKind.goal && marked
       ? null
       : whyLine(l, why);

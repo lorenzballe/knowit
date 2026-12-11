@@ -5,6 +5,7 @@ import 'package:flutter/painting.dart';
 
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/widgets/launch_intro.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 /// Runs before every test file in this directory.
@@ -26,6 +27,9 @@ import 'package:astuto/widgets/web/card_thumb.dart';
 /// pictures gives its own.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   CardThumb.image = NoPicture.new;
+  // The opening from the launch screen plays once per run, three seconds a
+  // test about the welcome would have to wait out: it is taken as played.
+  LaunchIntro.played = true;
   PillBank.fetch = (url) async => null;
   Remote.fetch = (url) async => null;
   Remote.baseline = const RemoteConfig(

@@ -32,7 +32,7 @@ import '../../../legal.dart' show openLink;
 import '../../../models/pill.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
-import '../../../widgets/top_edge.dart' show SoftTop;
+import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../explore_block.dart';
 import 'books_block.dart';
@@ -519,25 +519,19 @@ class FounderScreen extends StatelessWidget {
     final int ideas = shelf.books.fold(0, (n, b) => n + b.$2.cards.length);
     return Scaffold(
       backgroundColor: p.surface,
-      appBar: AppBar(
-        backgroundColor: p.surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: p.ink,
-        // The app's own back button, Apple's glass one on iOS 26.
-        leadingWidth: 64,
-        leading: Center(
-          child: BackCircle(onPressed: () => Navigator.of(context).pop()),
-        ),
-      ),
       body: ListenableBuilder(
         listenable: app,
-        builder: (context, _) => SoftTop(
-          child: ListView(
+        builder: (context, _) => BackHeaderPage(
+          header: Row(
+            children: [
+              BackCircle(onPressed: () => Navigator.of(context).pop()),
+            ],
+          ),
+          builder: (context, top) => ListView(
             key: ValueKey('founder-page-${f.id}'),
             padding: EdgeInsets.fromLTRB(
               20,
-              4,
+              top + 4,
               20,
               MediaQuery.paddingOf(context).bottom + 28,
             ),
