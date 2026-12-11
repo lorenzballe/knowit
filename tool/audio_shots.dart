@@ -26,6 +26,8 @@ Future<void> _loadFonts() async {
   for (final e in {
     'Fraunces': 'assets/fonts/Fraunces.ttf',
     'Figtree': 'assets/fonts/Figtree.ttf',
+    'packages/cupertino_icons/CupertinoIcons':
+        '${Platform.environment['HOME']}/.pub-cache/hosted/pub.dev/cupertino_icons-1.0.9/assets/CupertinoIcons.ttf',
     'MaterialIcons':
         '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   }.entries) {
@@ -131,7 +133,10 @@ class _Explore extends StatelessWidget {
 }
 
 void main() {
-  setUpAll(_loadFonts);
+  setUpAll(() async {
+    VoiceMotion.enabled = false;
+    await _loadFonts();
+  });
 
   const Size phone = Size(402, 874);
   final Course course = kCourses[21];
@@ -217,6 +222,20 @@ void main() {
     VoicePlayer.instance.cancelSleep();
   });
 
+  testWidgets('now playing, scrubbing', (t) async {
+    await frame(t, const _Explore());
+    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+    await t.pumpAndSettle();
+    final Finder bar = find.byKey(const ValueKey('now-playing-seek'));
+    final TestGesture g = await t.startGesture(t.getCenter(bar));
+    await g.moveBy(const Offset(40, 0));
+    await g.moveBy(const Offset(30, 0));
+    await t.pumpAndSettle();
+    await snap(t, 'now-playing-scrubbing');
+    await g.up();
+    await t.pumpAndSettle();
+  });
+
   testWidgets('sleep timer', (t) async {
     await frame(t, const _Explore());
     VoicePlayer.instance.setSleep(after: const Duration(minutes: 15));
@@ -228,8 +247,9 @@ void main() {
     VoicePlayer.instance.cancelSleep();
   });
 
-  testWidgets('artwork', (t) async {
-    await t.binding.setSurfaceSize(const Size(402, 140));
+  testWidgets('covers', (t) async {
+    await t.binding.setSurfaceSize(const Size(402, 560));
+    t.view.devicePixelRatio = 1;
     await t.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -237,16 +257,14 @@ void main() {
           color: Colors.black,
           child: Center(
             child: Wrap(
-              spacing: 10,
+              spacing: 12,
+              runSpacing: 12,
               children: [
-                for (final Course c in [
-                  kCourses[0],
-                  kCourses[9],
-                  kCourses[21],
-                  kCourses[33],
-                  kCourses[45],
-                ])
-                  VoiceArtwork(color: c.color, size: 66, radius: 14),
+                for (final int i in [0, 4, 9, 13, 21, 25, 33, 38, 45])
+                  CourseCover(
+                    spec: CoverSpec.of(kCourses[i % kCourses.length]),
+                    size: 118,
+                  ),
               ],
             ),
           ),
@@ -255,7 +273,24 @@ void main() {
     );
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('../assets/brand/audio/artwork.png'),
+      matchesGoldenFile('../assets/brand/audio/covers.png'),
+    );
+  });
+
+  testWidgets('lock screen artwork', (t) async {
+    await t.binding.setSurfaceSize(const Size(402, 402));
+    t.view.devicePixelRatio = 1;
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: Center(
+          child: CourseCover(spec: CoverSpec.of(course), size: 402, radius: 0),
+        ),
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../assets/brand/audio/lock-screen-artwork.png'),
     );
   });
 }

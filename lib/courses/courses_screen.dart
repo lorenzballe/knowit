@@ -282,18 +282,22 @@ class CourseTile extends StatelessWidget {
         ),
         child: Row(
           children: [
+            // The course's cover, as an audiobook's (lib/courses/cover.dart).
             Container(
-              width: 58,
-              height: 72,
               decoration: BoxDecoration(
-                color: course.color,
                 borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
-              alignment: Alignment.center,
-              child: SubjectIcon(
-                subject: course.subject.key,
-                size: 28,
-                ink: Colors.black,
+              child: CourseCover(
+                spec: CoverSpec.of(course),
+                size: 104,
+                radius: 12,
               ),
             ),
             const SizedBox(width: 14),

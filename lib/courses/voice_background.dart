@@ -20,7 +20,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
-import '../theme.dart';
+import 'cover.dart';
+import 'courses.dart';
 import 'voice.dart';
 
 /// The bridge between [VoicePlayer] and the phone's media controls.
@@ -80,10 +81,12 @@ abstract final class VoiceBackground {
     if (_shownId != id || h.mediaItem.value?.duration != length) {
       _shownId = id;
       h.mediaItem.add(_item(player, _shownArt));
-      final String key = player.course?.subject.key ?? 'astute';
-      final Color color = player.course?.color ?? const Color(0xFF6E6AF7);
+      final Course? course = player.course;
+      final CoverSpec spec = course == null
+          ? CoverSpec.astute
+          : CoverSpec.of(course);
       unawaited(
-        VoiceArtworkFile.of(key, color).then((uri) {
+        VoiceArtworkFile.of(spec).then((uri) {
           if (uri == null || player.current != id) return;
           _shownArt = uri;
           h.mediaItem.add(_item(player, uri));
@@ -180,19 +183,19 @@ class _VoiceHandler extends BaseAudioHandler with SeekHandler {
   Future<void> setSpeed(double speed) => player.setSpeed(speed);
 }
 
-/// The lock screen's artwork: a square in the subject's colour with the
-/// white Astute A, drawn once per subject and kept as a PNG.
+/// The lock screen's artwork: the course's cover (lib/courses/cover.dart),
+/// drawn once per course and kept as a PNG.
 abstract final class VoiceArtworkFile {
   static final Map<String, Future<Uri?>> _made = {};
 
-  static Future<Uri?> of(String key, Color color) =>
-      _made[key] ??= _make(key, color);
+  static Future<Uri?> of(CoverSpec spec) =>
+      _made[spec.seed] ??= _make(spec.seed, spec);
 
-  static Future<Uri?> _make(String key, Color color) async {
+  static Future<Uri?> _make(String key, CoverSpec spec) async {
     try {
       final Directory dir = await getTemporaryDirectory();
       final File file = File('${dir.path}/voice_art_$key.png');
-      final ByteData? png = await renderArtwork(color, 600);
+      final ByteData? png = await renderArtwork(spec, 600);
       if (png == null) return null;
       await file.writeAsBytes(png.buffer.asUint8List(), flush: true);
       return file.uri;
@@ -203,68 +206,11 @@ abstract final class VoiceArtworkFile {
   }
 
   /// The artwork, [size] pixels a side, as PNG bytes.
-  static Future<ByteData?> renderArtwork(Color color, int size) async {
+  static Future<ByteData?> renderArtwork(CoverSpec spec, int size) async {
     final ui.PictureRecorder rec = ui.PictureRecorder();
     final Canvas canvas = Canvas(rec);
-    paintArtwork(canvas, Size.square(size.toDouble()), color);
+    paintCover(canvas, Size.square(size.toDouble()), spec);
     final ui.Image img = await rec.endRecording().toImage(size, size);
     return img.toByteData(format: ui.ImageByteFormat.png);
   }
-}
-
-/// Paints the artwork: the subject's colour, deepening toward a corner, a
-/// soft light at the top, and the A in white, centred on its optical middle.
-void paintArtwork(Canvas canvas, Size size, Color color) {
-  final Rect r = Offset.zero & size;
-  final HSLColor hsl = HSLColor.fromColor(color);
-  final Color deep = hsl
-      .withLightness((hsl.lightness * 0.52).clamp(0.0, 1.0))
-      .withSaturation((hsl.saturation * 0.95).clamp(0.0, 1.0))
-      .toColor();
-  canvas.drawRect(
-    r,
-    Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color.lerp(color, Colors.white, 0.06)!, deep],
-      ).createShader(r),
-  );
-  canvas.drawRect(
-    r,
-    Paint()
-      ..shader = RadialGradient(
-        center: const Alignment(-0.55, -0.7),
-        radius: 0.9,
-        colors: [
-          Colors.white.withValues(alpha: 0.22),
-          Colors.white.withValues(alpha: 0),
-        ],
-      ).createShader(r),
-  );
-  final TextPainter a = TextPainter(
-    text: TextSpan(
-      text: 'A',
-      style:
-          AppText.display(
-            size: size.height * 0.56,
-            weight: FontWeight.w600,
-            height: 1,
-            color: Colors.white,
-          ).copyWith(
-            shadows: [
-              Shadow(
-                color: Colors.black.withValues(alpha: 0.28),
-                blurRadius: size.height * 0.05,
-                offset: Offset(0, size.height * 0.015),
-              ),
-            ],
-          ),
-    ),
-    textDirection: TextDirection.ltr,
-  )..layout();
-  a.paint(
-    canvas,
-    Offset((size.width - a.width) / 2, (size.height - a.height) / 2),
-  );
 }

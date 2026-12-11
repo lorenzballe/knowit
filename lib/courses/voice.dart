@@ -23,6 +23,7 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'cover.dart';
 import 'courses.dart';
 import 'voice_background.dart';
 
@@ -290,6 +291,12 @@ class VoicePlayer extends ChangeNotifier {
     final Course? c = course;
     final Lesson? l = lesson;
     return c == null || l == null ? null : nextLessonOf(c, l);
+  }
+
+  /// The cover of what is playing.
+  CoverSpec get cover {
+    final Course? c = course;
+    return c == null ? CoverSpec.astute : CoverSpec.of(c);
   }
 
   /// The words on the lock screen and the mini player under the title.

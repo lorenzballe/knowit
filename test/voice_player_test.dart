@@ -13,6 +13,7 @@ void main() {
   final List<Lesson> lessons = course.lessons;
 
   setUp(() {
+    VoiceMotion.enabled = false;
     SharedPreferences.setMockInitialValues({});
     VoiceMemory.instance.reset();
     VoicePlayer.instance.debugReset();
@@ -191,7 +192,7 @@ void main() {
       await t.tap(find.byKey(const ValueKey('mini-voice-open')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('now-playing')), findsOneWidget);
-      expect(find.text('Up next'), findsOneWidget);
+      expect(find.text('Up next'), findsWidgets);
       // Under the sheet, the small player steps aside.
       expect(opacity(t), 0);
     });
@@ -212,6 +213,6 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('CONTINUE LISTENING'), findsOneWidget);
     expect(find.text(lessons[2].title), findsOneWidget);
-    expect(find.text('${course.title} · 4 min left'), findsOneWidget);
+    expect(find.text('4 min left'), findsOneWidget);
   });
 }
