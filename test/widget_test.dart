@@ -43,7 +43,7 @@ import 'package:astuto/widgets/hold_to_keep.dart';
 import 'package:astuto/sync/reader_snapshot.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/tally.dart';
-import 'package:astuto/utils/share_link.dart' show cardLink;
+import 'package:astuto/utils/share_link.dart' show ShareRef, cardLink;
 import 'package:astuto/utils/widget_open.dart';
 import 'package:astuto/widgets/brand_mark.dart';
 import 'package:astuto/widgets/record_share_sheet.dart';
@@ -3513,6 +3513,22 @@ void main() {
       expect(find.byType(DayPicture), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('share-day-copy')));
       await _settle(tester);
+      // Copy link copies the day's link, and says so on the button.
+      expect(copied, ShareRef.day.link);
+      expect(find.text('Copied'), findsOneWidget);
+      // What every app is handed: the day, its five questions, its link.
+      // Where no app takes the picture, those words are copied instead.
+      final previous = ShareDay.shareImage;
+      ShareDay.shareImage = (bytes, name, text, origin) async => false;
+      addTearDown(() => ShareDay.shareImage = previous);
+      await tester.tap(find.byKey(const ValueKey('share-day-send')));
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(seconds: 1));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+      }
+      await _settle(tester);
       final String text = copied!;
       expect(text, startsWith('Astute #${editionOf(DateTime.now())}'));
       expect(text, contains('Five cards a day. Your turn.'));
@@ -3526,7 +3542,6 @@ void main() {
         expect(text, isNot(contains(pill.answer)));
       }
       expect(text, contains('astutetheapp.com'));
-      expect(find.text('Copied to clipboard.'), findsOneWidget);
     });
 
     testWidgets('what came due is dealt into the five, and the rest waits', (

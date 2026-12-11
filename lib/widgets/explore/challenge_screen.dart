@@ -39,6 +39,7 @@ import '../../theme.dart';
 import 'challenge_kit.dart';
 import 'challenge_marks.dart';
 import 'challenges.dart';
+import 'game_art.dart';
 import 'game_feel.dart';
 import 'parts.dart' show upper, winColor;
 
@@ -236,6 +237,9 @@ class _ChallengeScreenState extends State<ChallengeScreen>
 
   late GameMoment _moment;
 
+  /// Whether the 3-2-1 is on the screen, between Begin and the round.
+  bool _counting = false;
+
   /// The route's own animation: the words come once the page has grown,
   /// and go before it shrinks back.
   Animation<double>? _route;
@@ -293,7 +297,17 @@ class _ChallengeScreenState extends State<ChallengeScreen>
 
   void _goTo(GameMoment moment) => setState(() => _moment = moment);
 
+  /// Begin: the 3-2-1, then the round; at once with motion reduced.
+  void _begin() {
+    if (_calm) {
+      _play();
+    } else {
+      setState(() => _counting = true);
+    }
+  }
+
   void _play() {
+    _counting = false;
     _game.start();
     _goTo(GameMoment.play);
     _game.started(calm: _calm);
@@ -361,6 +375,18 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 ),
               ),
             ),
+            // What it is, on the game's own bold colour.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedOpacity(
+                  opacity: _moment == GameMoment.intro && _up && !_going
+                      ? 1
+                      : 0,
+                  duration: _motion(260),
+                  child: ColoredBox(color: widget.look.tone.vivid),
+                ),
+              ),
+            ),
             Positioned.fill(
               child: Visibility(
                 visible: !_going,
@@ -402,6 +428,17 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 ),
               ),
             ),
+            if (_counting)
+              Positioned.fill(
+                child: GameCountdown(
+                  key: ValueKey('$_id-countdown'),
+                  colour: widget.look.tone.vivid,
+                  ink: widget.look.tone.ink,
+                  onDone: () {
+                    if (mounted) _play();
+                  },
+                ),
+              ),
           ],
         ),
       ),
@@ -412,7 +449,11 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     final GameKit kit = _kit(room, p);
     final Widget shown = switch (_moment) {
       GameMoment.intro => _intro(context, room, p),
-      GameMoment.play => _game.play(context, kit),
+      GameMoment.play => GameAnswerFeedback(
+        right: challengeRight(p),
+        wrong: challengeWrong(p),
+        child: _game.play(context, kit),
+      ),
       GameMoment.result => _result(context, kit),
     };
     return AnimatedSwitcher(
@@ -445,45 +486,217 @@ class _ChallengeScreenState extends State<ChallengeScreen>
   Widget _intro(BuildContext context, ChallengeRoom room, Palette p) {
     final l = context.l10n;
     final ChallengeLook look = widget.look;
-    final (IconData, String)? note = _game.note(l);
-    final List<ChallengeFigure> rows = [
-      if (note != null) (label: note.$2, value: ''),
-      ..._game.figures(l),
-    ];
-    // One composition the height of the screen, as a page of a magazine
-    // is set: the skill at its head, level with the way out; the name
-    // large; what it asks and what it measures; then the day's round, a
-    // turn to a row, and the reader's figures, over Begin. No card inside
-    // the screen, and no band of nothing: the type and the rows take the
-    // room the phone has (_IntroFit).
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChallengeRunningHead(
-          id: _id,
-          room: room,
-          skill: look.skill,
-          mark: look.mark,
-        ),
-        Expanded(
-          child: _IntroPage(
-            id: _id,
-            title: look.title,
-            rules: _game.rules(l),
-            today: _game.today,
-            marks: _game.todayMarks,
-            figures: rows,
+    final ChallengeTone tone = look.tone;
+    final Color ink = tone.ink;
+    final List<ChallengeFigure> figures = _game.figures(l);
+    final ChallengeFigure? best = figures.isNotEmpty
+        ? figures.first
+        : look.figure;
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.3);
+    final List<(IconData, String)> steps = gameSteps(look.mark, l);
+    // One thing to do on the screen, on the game's own colour: its
+    // emblem large and alive, the name, its promise, what you will do in
+    // three rows, your best, and Begin — big, thick and raised.
+    return Padding(
+      padding: EdgeInsets.fromLTRB(24, room.top, 24, room.foot),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: room.head - room.top,
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                upper(context, look.skill),
+                key: ValueKey('$_id-skill'),
+                textScaler: scaler,
+                style: AppText.label(
+                  size: 12,
+                  weight: FontWeight.w800,
+                  spacing: 1.6,
+                  color: ink.withValues(alpha: 0.72),
+                ),
+              ),
+            ),
           ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, room.foot),
-          child: GameButton.primary(
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                // The emblem takes what the words leave, up to a size;
+                // where even the least of it does not fit, the page scrolls.
+                final double words = 330 * scaler.scale(1);
+                final double art = (box.maxHeight - words).clamp(72.0, 270.0);
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: box.maxHeight),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        children: [
+                          const Spacer(),
+                          SizedBox.square(
+                            dimension: art,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Container(
+                                  width: art * 0.98,
+                                  height: art * 0.98,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: RadialGradient(
+                                      colors: [
+                                        Colors.white.withValues(alpha: 0.45),
+                                        Colors.white.withValues(alpha: 0),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                LiveGameEmblem(
+                                  key: ValueKey('$_id-emblem'),
+                                  mark: look.mark,
+                                  vivid: tone.vivid,
+                                  size: art * 0.82,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            look.title,
+                            key: ValueKey('$_id-title'),
+                            textAlign: TextAlign.center,
+                            textScaler: scaler,
+                            style: AppText.display(
+                              size: 40,
+                              weight: FontWeight.w700,
+                              height: 1.05,
+                              spacing: -1,
+                              color: ink,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            look.line,
+                            textAlign: TextAlign.center,
+                            textScaler: scaler,
+                            style: AppText.body(
+                              size: 17,
+                              weight: FontWeight.w600,
+                              height: 1.3,
+                              color: ink.withValues(alpha: 0.78),
+                            ),
+                          ),
+                          const Spacer(),
+                          Container(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                            decoration: BoxDecoration(
+                              color: ink.withValues(alpha: 0.09),
+                              borderRadius: BorderRadius.circular(22),
+                            ),
+                            child: Column(
+                              children: [
+                                for (final (IconData icon, String text)
+                                    in steps)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 6,
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 36,
+                                          height: 36,
+                                          decoration: BoxDecoration(
+                                            color: ink,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Icon(
+                                            icon,
+                                            size: 19,
+                                            color: tone.vivid,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Expanded(
+                                          child: Text(
+                                            text,
+                                            textScaler: scaler,
+                                            style: AppText.body(
+                                              size: 16,
+                                              weight: FontWeight.w700,
+                                              height: 1.25,
+                                              color: ink,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Row(
+                            key: ValueKey('$_id-best-row'),
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.emoji_events_rounded,
+                                size: 20,
+                                color: ink.withValues(alpha: 0.8),
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: best == null
+                                        ? [TextSpan(text: l.gameNoBest)]
+                                        : [
+                                            TextSpan(text: '${best.label}  '),
+                                            TextSpan(
+                                              text: best.value,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w900,
+                                              ),
+                                            ),
+                                          ],
+                                  ),
+                                  textScaler: scaler,
+                                  style:
+                                      AppText.body(
+                                        size: 15,
+                                        weight: FontWeight.w700,
+                                        height: 1.2,
+                                        color: ink.withValues(alpha: 0.85),
+                                      ).copyWith(
+                                        fontFeatures: const [
+                                          FontFeature.tabularFigures(),
+                                        ],
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          GameBigButton(
             key: ValueKey('$_id-play'),
             label: _game.playLabel(l),
-            onTap: _play,
+            colour: ink,
+            ink: tone.vivid,
+            icon: Icons.arrow_forward_rounded,
+            onTap: _begin,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -614,9 +827,48 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         ],
       ),
     );
+    final int? got = int.tryParse(out.score);
+    final int? whole = of == null ? null : int.tryParse(of);
+    final double? ratio = got == null || whole == null || whole <= 0
+        ? null
+        : got / whole;
+    final String verdict = switch (ratio) {
+      null => l.gameVerdictGood,
+      >= 1 => l.gameVerdictTop,
+      >= 0.6 => l.gameVerdictGood,
+      >= 0.35 => l.gameVerdictOk,
+      _ => l.gameVerdictLow,
+    };
     final Widget score = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // The verdict, large, beside the game's emblem.
+        _Arrive(
+          calm: kit.calm,
+          child: Row(
+            children: [
+              if (hasEmblem(widget.look.mark)) ...[
+                GameEmblem(mark: widget.look.mark, vivid: tone.vivid, size: 64),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: Text(
+                  verdict,
+                  key: ValueKey('$_id-verdict'),
+                  textScaler: scaler.clamp(maxScaleFactor: 1.3),
+                  style: AppText.display(
+                    size: 34,
+                    weight: FontWeight.w700,
+                    height: 1.05,
+                    spacing: -0.8,
+                    color: kit.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
         _Arrive(calm: kit.calm, child: card),
         if (out.figures.isNotEmpty) ...[
           const SizedBox(height: 10),
@@ -628,65 +880,108 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         ],
       ],
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final bool party = stars == null || stars >= 2 || best != null;
+    return Stack(
       children: [
-        ChallengeRunningHead(id: _id, title: widget.look.title, room: room),
-        // The report is the page: the score at its top, the cards again
-        // under it, a row each, and the next challenge; where it is
-        // shorter than the room, what is left goes between the score and
-        // the cards, and where it is longer, it scrolls under the head,
-        // fading at the edges rather than cut at a line.
-        Expanded(
-          child: ChallengeScroll(
-            scrollKey: ValueKey('$_id-end'),
-            children: [
-              score,
-              const ChallengeSpring(min: 28),
-              if (out.review.isNotEmpty)
-                GameReview(
-                  items: out.review,
-                  label: out.reviewTitle ?? l.gameReview,
-                  bare: true,
-                ),
-              if (next != null && widget.onNext != null) ...[
-                const SizedBox(height: 26),
-                GameLabel(l.gameNext),
-                const SizedBox(height: 10),
-                GameNextCard(id: _id, look: next, onTap: widget.onNext!),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ChallengeRunningHead(id: _id, title: widget.look.title, room: room),
+            // The report is the page: the score at its top, the cards again
+            // under it, a row each, and the next challenge; where it is
+            // shorter than the room, what is left goes between the score and
+            // the cards, and where it is longer, it scrolls under the head,
+            // fading at the edges rather than cut at a line.
+            Expanded(
+              child: ChallengeScroll(
+                scrollKey: ValueKey('$_id-end'),
+                children: [
+                  score,
+                  const ChallengeSpring(min: 28),
+                  if (out.review.isNotEmpty)
+                    GameReview(
+                      items: out.review,
+                      label: out.reviewTitle ?? l.gameReview,
+                      bare: true,
+                    ),
+                  if (next != null && widget.onNext != null) ...[
+                    const SizedBox(height: 26),
+                    GameLabel(l.gameNext),
+                    const SizedBox(height: 10),
+                    GameNextCard(id: _id, look: next, onTap: widget.onNext!),
+                  ],
+                ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.fromLTRB(20, 12, 20, room.foot),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _game.replays
+                        ? GameButton.primary(
+                            key: ValueKey('$_id-again'),
+                            label: l.challengeAgain,
+                            onTap: _begin,
+                          )
+                        : _Tomorrow(key: ValueKey('$_id-tomorrow')),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: GameButton.plain(
+                      key: ValueKey('$_id-share'),
+                      label: l.share,
+                      icon: Icons.ios_share_rounded,
+                      onTap: () => _game.share(context),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        if (party && !kit.calm)
+          Positioned.fill(
+            child: ConfettiBurst(
+              colours: [
+                tone.vivid,
+                kit.ink,
+                const Color(0xFFFFD43B),
+                const Color(0xFFFF4D8D),
+                const Color(0xFF4C6FFF),
+                const Color(0xFF00E5A0),
               ],
-            ],
+            ),
           ),
-        ),
-        Container(
-          padding: EdgeInsets.fromLTRB(20, 12, 20, room.foot),
-          child: Row(
-            children: [
-              Expanded(
-                child: _game.replays
-                    ? GameButton.primary(
-                        key: ValueKey('$_id-again'),
-                        label: l.challengeAgain,
-                        onTap: _play,
-                      )
-                    : _Tomorrow(key: ValueKey('$_id-tomorrow')),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: GameButton.plain(
-                  key: ValueKey('$_id-share'),
-                  label: l.share,
-                  icon: Icons.ios_share_rounded,
-                  onTap: () => _game.share(context),
-                ),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }
 }
+
+/// What a game's intro says you will do, in three short rows.
+List<(IconData, String)> gameSteps(ChallengeMark mark, AppLocalizations l) =>
+    switch (mark) {
+      ChallengeMark.sixty => [
+        (Icons.timer_rounded, l.gameStepSixty1),
+        (Icons.touch_app_rounded, l.gameStepSixty2),
+        (Icons.local_fire_department_rounded, l.gameStepSixty3),
+      ],
+      ChallengeMark.bigger => [
+        (Icons.style_rounded, l.gameStepBigger1),
+        (Icons.touch_app_rounded, l.gameStepBigger2),
+        (Icons.insights_rounded, l.gameStepBigger3),
+      ],
+      ChallengeMark.range => [
+        (Icons.gps_fixed_rounded, l.gameStepRange1),
+        (Icons.straighten_rounded, l.gameStepRange2),
+        (Icons.emoji_events_rounded, l.gameStepRange3),
+      ],
+      _ => [
+        (Icons.history_edu_rounded, l.gameStepOrder1),
+        (Icons.swap_vert_rounded, l.gameStepOrder2),
+        (Icons.event_rounded, l.gameStepOrder3),
+      ],
+    };
 
 /// The score, counted up to once as the report comes in: briefly, slowing
 /// as it lands, and at once for a reader who asked for less motion. A
@@ -1101,329 +1396,6 @@ class ChallengeScroll extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// How the first moment is set on the room it has: the name's size and
-/// the words', a row of the day's round, and what is left between the
-/// words and the round. Chosen the way a card of the day sets its question:
-/// the largest type that leaves the rows a comfortable height; then the
-/// rows grown to their most; then a pause between the words and the round,
-/// up to a measure; and only what is left after that above the name and
-/// under the round alike, so the page is composed, never a band of nothing
-/// in one place. Where even the least of it is taller than the room, it
-/// scrolls.
-@immutable
-class _IntroFit {
-  const _IntroFit({
-    required this.title,
-    required this.rules,
-    required this.row,
-    required this.gap,
-    required this.top,
-    required this.bottom,
-    required this.scrolls,
-  });
-
-  /// The name's size, and the words'.
-  final double title;
-  final double rules;
-
-  /// A row of the day's round.
-  final double row;
-
-  /// Between the words and the round.
-  final double gap;
-
-  /// Over the name, and under the round.
-  final double top;
-  final double bottom;
-  final bool scrolls;
-
-  /// The sizes tried for the name and the words, largest first.
-  static const List<(double, double)> sizes = [
-    (60, 22),
-    (56, 22),
-    (52, 22),
-    (48, 21.5),
-    (44, 21),
-    (40, 20),
-    (37, 19),
-    (34, 18),
-    (31, 17),
-  ];
-
-  /// Over the name, and under the round, at the least.
-  static const double topLeast = 4;
-  static const double bottomLeast = 6;
-
-  /// Between the name and the words.
-  static const double afterTitle = 14;
-
-  /// Between the words and the round: at the least, and at the most before
-  /// what is left goes above and below.
-  static const double gapLeast = 28;
-  static const double gapMost = 64;
-
-  static TextStyle titleStyle(double size, Color colour) => AppText.display(
-    size: size,
-    weight: FontWeight.w600,
-    height: 1.04,
-    spacing: -size * 0.024,
-    color: colour,
-  );
-
-  static TextStyle rulesStyle(double size, Color colour) => AppText.body(
-    size: size,
-    weight: FontWeight.w500,
-    height: 1.45,
-    color: colour,
-  );
-
-  /// A row of a round of [n] at its least, at ease, and at its most, never
-  /// shorter than its words ([text]) with room round them.
-  static (double, double, double) rows(int n, double text) {
-    final (double least, double ease, double most) = n >= 7
-        ? (36.0, 42.0, 50.0)
-        : n >= 5
-        ? (42.0, 50.0, 58.0)
-        : n == 4
-        ? (48.0, 56.0, 66.0)
-        : (54.0, 64.0, 76.0);
-    final double floor = text + 14;
-    return (
-      least < floor ? floor : least,
-      ease < floor ? floor : ease,
-      most < floor ? floor : most,
-    );
-  }
-
-  static _IntroFit of(
-    BuildContext context, {
-    required double width,
-    required double height,
-    required String title,
-    required String rules,
-    required int rounds,
-    required int figures,
-  }) {
-    final TextScaler scaler = MediaQuery.textScalerOf(context);
-    final TextScaler titleScaler = scaler.clamp(maxScaleFactor: 1.3);
-    final TextDirection direction = Directionality.of(context);
-    // Measured as the words are drawn: in the style they inherit, which
-    // carries its own spacing, under the one set for them.
-    final TextStyle inherited = DefaultTextStyle.of(context).style;
-    const Color ink = Color(0xFF000000);
-
-    double measure(String text, TextStyle style, TextScaler s) {
-      final TextPainter t = TextPainter(
-        text: TextSpan(text: text, style: inherited.merge(style)),
-        textDirection: direction,
-        textScaler: s,
-      )..layout(maxWidth: width);
-      final double h = t.height;
-      t.dispose();
-      return h;
-    }
-
-    // A name whose longest word is wider than the page is never set at
-    // that size: a word is not broken.
-    bool wordsFit(double size) {
-      for (final String word in title.split(RegExp(r'\s+'))) {
-        if (word.isEmpty) continue;
-        final TextPainter t = TextPainter(
-          text: TextSpan(
-            text: word,
-            style: inherited.merge(titleStyle(size, ink)),
-          ),
-          textDirection: direction,
-          textScaler: titleScaler,
-          maxLines: 1,
-        )..layout();
-        final double w = t.width;
-        t.dispose();
-        if (w > width) return false;
-      }
-      return true;
-    }
-
-    final double label = rounds > 0
-        ? scaler.clamp(maxScaleFactor: 1.4).scale(10.5) * 1.3 + 8
-        : 0;
-    final double figure = 22 + scaler.scale(15) * 1.3 + 1;
-    final double rowText =
-        scaler
-            .clamp(maxScaleFactor: 1.5)
-            .scale(ChallengeDeck.textSize(rounds)) *
-        1.25;
-    final (double least, double ease, double most) = rows(rounds, rowText);
-    double need(double titleH, double rulesH, double row) =>
-        topLeast +
-        titleH +
-        afterTitle +
-        rulesH +
-        gapLeast +
-        label +
-        rounds * (row + 1) +
-        figures * figure +
-        bottomLeast;
-
-    double titleSize = sizes.last.$1, rulesSize = sizes.last.$2;
-    double titleH = 0, rulesH = 0;
-    bool found = false;
-    for (final (double t, double r) in sizes) {
-      final bool last = t == sizes.last.$1;
-      if (!last && !wordsFit(t)) continue;
-      titleSize = t;
-      rulesSize = r;
-      titleH = measure(title, titleStyle(t, ink), titleScaler);
-      rulesH = measure(rules, rulesStyle(r, ink), scaler);
-      // The largest sizes only for a name of two lines at most.
-      final double lines = titleH / titleScaler.scale(t * 1.04);
-      if (!last && lines > (t > 52 ? 2.2 : 3.2)) continue;
-      if (need(titleH, rulesH, ease) <= height) {
-        found = true;
-        break;
-      }
-    }
-    double row = ease;
-    double spare = height - need(titleH, rulesH, row);
-    if (!found && spare < 0 && rounds > 0) {
-      // The rows give way first, down to their least.
-      final double give = (-spare / rounds).clamp(0.0, ease - least);
-      row = ease - give;
-      spare = height - need(titleH, rulesH, row);
-    }
-    if (spare < 0) {
-      return _IntroFit(
-        title: titleSize,
-        rules: rulesSize,
-        row: row,
-        gap: gapLeast,
-        top: topLeast,
-        bottom: bottomLeast,
-        scrolls: true,
-      );
-    }
-    if (rounds > 0) {
-      final double grow = (spare / rounds).clamp(0.0, most - row);
-      row += grow;
-      spare -= grow * rounds;
-    }
-    final double pause = spare.clamp(0.0, gapMost - gapLeast);
-    spare -= pause;
-    return _IntroFit(
-      title: titleSize,
-      rules: rulesSize,
-      row: row,
-      gap: gapLeast + pause,
-      top: topLeast + spare / 2,
-      bottom: bottomLeast + spare / 2,
-      scrolls: false,
-    );
-  }
-}
-
-/// The first moment's page under its head: the name, what it asks and
-/// what it measures, the day's round and the reader's figures, set as
-/// [_IntroFit] has them for the room.
-class _IntroPage extends StatelessWidget {
-  const _IntroPage({
-    required this.id,
-    required this.title,
-    required this.rules,
-    required this.today,
-    required this.marks,
-    required this.figures,
-  });
-
-  final String id;
-  final String title;
-  final String rules;
-  final List<List<Pill>> today;
-  final List<bool?> marks;
-  final List<ChallengeFigure> figures;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final Palette p = context.p;
-    final TextScaler scaler = MediaQuery.textScalerOf(context);
-    return LayoutBuilder(
-      builder: (context, box) {
-        const double side = 20;
-        final _IntroFit fit = _IntroFit.of(
-          context,
-          width: box.maxWidth - 2 * side,
-          height: box.maxHeight,
-          title: title,
-          rules: rules,
-          rounds: today.length,
-          figures: figures.length,
-        );
-        final List<Widget> words = [
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              key: ValueKey('$id-title'),
-              textScaler: scaler.clamp(maxScaleFactor: 1.3),
-              style: _IntroFit.titleStyle(fit.title, p.ink),
-            ),
-          ),
-          const SizedBox(height: _IntroFit.afterTitle),
-          Text(
-            rules,
-            key: ValueKey('$id-rules'),
-            style: _IntroFit.rulesStyle(
-              fit.rules,
-              p.ink.withValues(alpha: 0.86),
-            ),
-          ),
-        ];
-        final List<Widget> round = [
-          if (today.isNotEmpty) ...[
-            GameLabel(l.challengeToday),
-            const SizedBox(height: 8),
-            ChallengeDeck(
-              key: ValueKey('$id-today'),
-              rounds: today,
-              marks: marks,
-              row: fit.row,
-            ),
-          ],
-          if (figures.isNotEmpty)
-            ChallengeFigures(
-              key: ValueKey('$id-record'),
-              rows: figures,
-              bare: true,
-            ),
-        ];
-        if (fit.scrolls) {
-          return ChallengeScroll(
-            padding: const EdgeInsets.fromLTRB(side, 4, side, 10),
-            children: [
-              ...words,
-              const ChallengeSpring(min: _IntroFit.gapLeast),
-              ...round,
-            ],
-          );
-        }
-        return Padding(
-          padding: EdgeInsets.fromLTRB(side, fit.top, side, fit.bottom),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ...words,
-              // The pause the measure chose; a word measured a hair short
-              // takes from it rather than push the round off the page.
-              Flexible(child: SizedBox(height: fit.gap)),
-              ...round,
-            ],
-          ),
-        );
-      },
-    );
-  }
 }
 
 /// Right answers in a row: a flame and the run, in the challenge's colour,

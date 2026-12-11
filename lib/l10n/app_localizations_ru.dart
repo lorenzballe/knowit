@@ -6933,6 +6933,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareCopyLink => 'Копировать ссылку';
 
   @override
+  String get shareTargetMessages => 'Сообщения';
+
+  @override
+  String get shareCopied => 'Скопировано';
+
+  @override
   String get shareAnswerNote =>
       'Друг сначала видит вопрос. Ответ — в одном касании, на странице карточки.';
 
@@ -8628,4 +8634,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get introRainLine => 'Каждое утро пять новых — из всех двадцати тем.';
+
+  @override
+  String get gameStepSixty1 => 'Восемь утверждений, одна минута';
+
+  @override
+  String get gameStepSixty2 => 'Быстро: правда или ложь';
+
+  @override
+  String get gameStepSixty3 => 'Держите серию';
+
+  @override
+  String get gameStepBigger1 => 'Две карточки, два числа';
+
+  @override
+  String get gameStepBigger2 => 'Нажмите на большее';
+
+  @override
+  String get gameStepBigger3 => 'Узнайте настоящие числа';
+
+  @override
+  String get gameStepRange1 => 'Угадайте число';
+
+  @override
+  String get gameStepRange2 => 'Выберите ширину диапазона';
+
+  @override
+  String get gameStepRange3 => 'Узко и верно — больше очков';
+
+  @override
+  String get gameStepOrder1 => 'Четыре момента истории';
+
+  @override
+  String get gameStepOrder2 => 'Расставьте их по порядку';
+
+  @override
+  String get gameStepOrder3 => 'Узнайте годы';
+
+  @override
+  String get gameVerdictTop => 'Безупречно!';
+
+  @override
+  String get gameVerdictGood => 'Великолепно!';
+
+  @override
+  String get gameVerdictOk => 'Отличная работа';
+
+  @override
+  String get gameVerdictLow => 'Так держать';
+
+  @override
+  String get gameNoBest => 'Ваш первый раунд';
 }

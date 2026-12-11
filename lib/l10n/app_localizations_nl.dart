@@ -6450,6 +6450,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shareCopyLink => 'Link kopiëren';
 
   @override
+  String get shareTargetMessages => 'Berichten';
+
+  @override
+  String get shareCopied => 'Gekopieerd';
+
+  @override
   String get shareAnswerNote =>
       'Je vriend ziet eerst de vraag. Het antwoord is één tik verder, op de pagina van de kaart.';
 
@@ -8064,4 +8070,55 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get introRainLine =>
       'Elke ochtend vijf nieuwe, getrokken uit alle twintig.';
+
+  @override
+  String get gameStepSixty1 => 'Acht beweringen, één minuut';
+
+  @override
+  String get gameStepSixty2 => 'Tik snel Waar of Onwaar';
+
+  @override
+  String get gameStepSixty3 => 'Houd je reeks vast';
+
+  @override
+  String get gameStepBigger1 => 'Twee kaarten, twee getallen';
+
+  @override
+  String get gameStepBigger2 => 'Tik op de grootste';
+
+  @override
+  String get gameStepBigger3 => 'Leer de echte cijfers';
+
+  @override
+  String get gameStepRange1 => 'Raad het getal';
+
+  @override
+  String get gameStepRange2 => 'Kies hoe breed je marge is';
+
+  @override
+  String get gameStepRange3 => 'Smal en goed levert het meest op';
+
+  @override
+  String get gameStepOrder1 => 'Vier momenten uit de geschiedenis';
+
+  @override
+  String get gameStepOrder2 => 'Zet ze op volgorde';
+
+  @override
+  String get gameStepOrder3 => 'Zie de jaartallen';
+
+  @override
+  String get gameVerdictTop => 'Foutloos!';
+
+  @override
+  String get gameVerdictGood => 'Super!';
+
+  @override
+  String get gameVerdictOk => 'Goed gedaan';
+
+  @override
+  String get gameVerdictLow => 'Ga zo door';
+
+  @override
+  String get gameNoBest => 'Je eerste ronde';
 }

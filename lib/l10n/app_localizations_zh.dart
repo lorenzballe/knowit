@@ -6139,6 +6139,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareCopyLink => '复制链接';
 
   @override
+  String get shareTargetMessages => '信息';
+
+  @override
+  String get shareCopied => '已复制';
+
+  @override
   String get shareAnswerNote => '朋友会先看到问题，答案在卡片页面上，点一下就能看到。';
 
   @override
@@ -7645,4 +7651,55 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get introRainLine => '每天早上，从全部二十个主题里抽出新的五张。';
+
+  @override
+  String get gameStepSixty1 => '八条陈述，一分钟';
+
+  @override
+  String get gameStepSixty2 => '快速点选对或错';
+
+  @override
+  String get gameStepSixty3 => '保持连胜';
+
+  @override
+  String get gameStepBigger1 => '两张卡片，两个数字';
+
+  @override
+  String get gameStepBigger2 => '点选更大的那个';
+
+  @override
+  String get gameStepBigger3 => '了解真实的数字';
+
+  @override
+  String get gameStepRange1 => '猜出这个数字';
+
+  @override
+  String get gameStepRange2 => '选择你的范围宽度';
+
+  @override
+  String get gameStepRange3 => '范围窄又猜中，得分最高';
+
+  @override
+  String get gameStepOrder1 => '历史上的四个时刻';
+
+  @override
+  String get gameStepOrder2 => '按顺序排列';
+
+  @override
+  String get gameStepOrder3 => '揭晓年份';
+
+  @override
+  String get gameVerdictTop => '完美！';
+
+  @override
+  String get gameVerdictGood => '太棒了！';
+
+  @override
+  String get gameVerdictOk => '干得好';
+
+  @override
+  String get gameVerdictLow => '继续加油';
+
+  @override
+  String get gameNoBest => '你的第一轮';
 }

@@ -40,8 +40,6 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../../data/dated_lines.dart';
-import '../../../data/explore_mix.dart';
-import '../../../data/themed_shelves.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../widgets/explore/challenge_kit.dart';
@@ -49,21 +47,15 @@ import '../../../widgets/explore/challenge_marks.dart';
 import '../../../widgets/explore/challenge_screen.dart';
 import '../../../widgets/explore/challenges.dart';
 import '../../../widgets/explore/sixty_game.dart';
-import '../../../widgets/explore/spot_game.dart';
 import '../../../widgets/explore/time_games.dart';
-import '../../../widgets/explore/true_false_game.dart';
 import '../../explore_block.dart';
 import '../bets/answers.dart';
 import '../bets/bet_games.dart';
 import '../bets/bets_day.dart';
 import '../bets/bigger.dart';
 import '../bets/block.dart';
-import '../bets/closer.dart';
 import '../bets/deal.dart';
-import '../bets/magnitude.dart';
-import '../bets/number.dart';
 import '../bets/range.dart';
-import '../bets/stake.dart';
 import 'layout.dart';
 import 'shelf_blocks.dart';
 import 'shelves.dart';
@@ -112,48 +104,24 @@ class QuickGame {
   /// The game's own name, in the reader's language.
   String title(AppLocalizations l) => switch (key) {
     'sixty' => l.sixtyTitle,
-    'spot-false' => l.spotTitle,
-    'true-false' => l.themeTrueOrFalse,
-    'bets-closer' => l.betsCloserTitle,
-    'bets-magnitude' => l.betsMagnitudeTitle,
     'bets-range' => l.betsRangeTitle,
-    'bets-stake' => l.betsStakeTitle,
-    'bets-number' => l.betsNumberTitle,
     'in-order' => l.inOrderTitle,
-    'what-year' => l.whatYearTitle,
-    'before-after' => l.beforeAfterTitle,
     _ => l.betsBiggerTitle,
   };
 
   /// The skill it trains, in the reader's language.
   String skill(AppLocalizations l) => switch (key) {
     'sixty' => l.sixtySkill,
-    'spot-false' => l.spotSkill,
-    'true-false' => l.tfSkill,
-    'bets-closer' => l.closerSkill,
-    'bets-magnitude' => l.magnitudeSkill,
     'bets-range' => l.rangeSkill,
-    'bets-stake' => l.stakeSkill,
-    'bets-number' => l.numberSkill,
     'in-order' => l.inOrderSkill,
-    'what-year' => l.whatYearSkill,
-    'before-after' => l.beforeAfterSkill,
     _ => l.biggerSkill,
   };
 
   /// What it asks, in a quiet line.
   String asks(AppLocalizations l) => switch (key) {
     'sixty' => l.sixtyAsks,
-    'spot-false' => l.spotAsks,
-    'true-false' => l.tfAsks,
-    'bets-closer' => l.closerAsks,
-    'bets-magnitude' => l.magnitudeAsks,
     'bets-range' => l.rangeAsks,
-    'bets-stake' => l.stakeAsks,
-    'bets-number' => l.numberAsks,
     'in-order' => l.inOrderAsks,
-    'what-year' => l.whatYearAsks,
-    'before-after' => l.beforeAfterAsks,
     _ => l.biggerAsks,
   };
 
@@ -168,15 +136,8 @@ class QuickGame {
     if (time == null) return null;
     final TimeDeal deal = ExploreShelves.of(host).time;
     void none(List<Pill> _, Pill _) {}
-    final TimeChallenge played = switch (time) {
-      TimeGame.order => InOrderChallenge(deal: deal, onOpen: none, title: ''),
-      TimeGame.year => WhatYearChallenge(deal: deal, onOpen: none, title: ''),
-      TimeGame.chain => BeforeAfterChallenge(
-        deal: deal,
-        onOpen: none,
-        title: '',
-      ),
-    };
+    final TimeChallenge played =
+        InOrderChallenge(deal: deal, onOpen: none, title: '');
     final String? today = played.playable && played.over ? played.tally : null;
     played.dispose();
     return today == null ? null : (label: l.challengeToday, value: today);
@@ -204,16 +165,14 @@ class QuickGame {
 
 TimeGame? _timeOf(String key) => switch (key) {
   'in-order' => TimeGame.order,
-  'what-year' => TimeGame.year,
-  'before-after' => TimeGame.chain,
   _ => null,
 };
 
-/// The games, in the order a section that names none shows them: the four
-/// the first page always had, then the games of bets, then the games of
-/// time. True or false is played without the game of spotting the false
-/// one under it, which has a tile of its own; a game of bets on its page
-/// has its tiles one under another (`size` `l`), the width of the page.
+/// The four games, each its own skill: speed (Sixty seconds), comparison
+/// (Which is bigger?), calibration (Bet a range) and chronology (In order).
+/// The rest were cut in December 2026: too many, and some the same game
+/// twice. A game of bets on its page has its tiles one under another
+/// (`size` `l`), the width of the page.
 const List<QuickGame> kQuickGames = [
   QuickGame(
     key: 'sixty',
@@ -227,29 +186,6 @@ const List<QuickGame> kQuickGames = [
     play: _sixty,
   ),
   QuickGame(
-    key: 'spot-false',
-    block: SpotFalseBlock(),
-    tone: ChallengeTone(
-      Color(0xFF8A2846),
-      Color(0xFFE293AB),
-      Color(0xFFFF3D7F),
-    ),
-    mark: ChallengeMark.spot,
-    play: _spot,
-  ),
-  QuickGame(
-    key: 'true-false',
-    block: TrueFalseBlock(),
-    tone: ChallengeTone(
-      Color(0xFF1E5C46),
-      Color(0xFF82C4A8),
-      Color(0xFF00E5A0),
-    ),
-    mark: ChallengeMark.trueFalse,
-    extra: {'spot': false},
-    play: _trueFalse,
-  ),
-  QuickGame(
     key: 'bets-bigger',
     block: BiggerBlock(),
     tone: ChallengeTone(
@@ -261,94 +197,26 @@ const List<QuickGame> kQuickGames = [
     play: _bigger,
   ),
   QuickGame(
-    key: 'bets-closer',
-    block: CloserBlock(),
-    tone: ChallengeTone(
-      Color(0xFF8C4018),
-      Color(0xFFE59E74),
-      Color(0xFFFF7A1A),
-    ),
-    mark: ChallengeMark.closer,
-    extra: {'size': 'l'},
-    play: _closer,
-  ),
-  QuickGame(
-    key: 'bets-magnitude',
-    block: MagnitudeBlock(),
-    tone: ChallengeTone(
-      Color(0xFF54378C),
-      Color(0xFFB9A2E6),
-      Color(0xFF9B5CFF),
-    ),
-    mark: ChallengeMark.magnitude,
-    extra: {'size': 'l'},
-    play: _magnitude,
-  ),
-  QuickGame(
     key: 'bets-range',
     block: RangeBlock(),
     tone: ChallengeTone(
-      Color(0xFF115A61),
-      Color(0xFF7CC6CC),
-      Color(0xFF00D9D9),
+      Color(0xFF1E5C46),
+      Color(0xFF82C4A8),
+      Color(0xFF00E5A0),
     ),
     mark: ChallengeMark.range,
     extra: {'size': 'l'},
     play: _range,
   ),
   QuickGame(
-    key: 'bets-stake',
-    block: StakeBlock(),
-    tone: ChallengeTone(
-      Color(0xFF4F5F17),
-      Color(0xFFB7C979),
-      Color(0xFFA6FF00),
-    ),
-    mark: ChallengeMark.stake,
-    extra: {'size': 'l'},
-    play: _stake,
-  ),
-  QuickGame(
-    key: 'bets-number',
-    block: NumberBlock(),
-    tone: ChallengeTone(
-      Color(0xFF762C70),
-      Color(0xFFDB9AD5),
-      Color(0xFFE040FB),
-    ),
-    mark: ChallengeMark.number,
-    extra: {'size': 'l'},
-    play: _number,
-  ),
-  QuickGame(
     key: 'in-order',
     tone: ChallengeTone(
-      Color(0xFF7E4F10),
-      Color(0xFFE2B26E),
-      Color(0xFFFFB020),
+      Color(0xFF8A2846),
+      Color(0xFFE293AB),
+      Color(0xFFFF3D7F),
     ),
     mark: ChallengeMark.order,
     play: _inOrder,
-  ),
-  QuickGame(
-    key: 'what-year',
-    tone: ChallengeTone(
-      Color(0xFF295877),
-      Color(0xFF94C4E3),
-      Color(0xFF6FCBFF),
-    ),
-    mark: ChallengeMark.year,
-    play: _whatYear,
-  ),
-  QuickGame(
-    key: 'before-after',
-    tone: ChallengeTone(
-      Color(0xFF8B3526),
-      Color(0xFFE79F90),
-      Color(0xFFFF8A65),
-    ),
-    mark: ChallengeMark.chain,
-    play: _beforeAfter,
   ),
 ];
 
@@ -373,34 +241,7 @@ ChallengeGame? _sixty(ExploreHost host, ExploreSection inner, String title) {
   );
 }
 
-ChallengeGame? _spot(ExploreHost host, ExploreSection inner, String title) {
-  final SpotTheFalse? spot = ExploreShelves.of(host).mix.spot;
-  if (spot == null) return null;
-  return SpotChallenge(
-    spot: spot,
-    title: title,
-    onCommit: spotCommitter(host, spot),
-    onOpen: _opener(host, inner),
-    onShown: spotShower(host, inner),
-  );
-}
 
-ChallengeGame? _trueFalse(
-  ExploreHost host,
-  ExploreSection inner,
-  String title,
-) {
-  final ThemedShelf? t = ExploreShelves.of(host).mix.trueFalse;
-  if (t == null || t.pills.isEmpty) return null;
-  return TrueFalseChallenge(
-    pills: t.pills,
-    title: title,
-    answerOf: (p) => host.app.answerFor(p.id)?.response,
-    onCommit: host.commit,
-    onOpen: _opener(host, inner),
-    onShown: (pill) => host.seen(inner, pill),
-  );
-}
 
 /// A game of bets: the cards its block deals today for its section, once
 /// the day's bets are read.
@@ -428,26 +269,7 @@ ChallengeGame? _bigger(ExploreHost host, ExploreSection inner, String title) =>
       least: 2,
     );
 
-ChallengeGame? _closer(ExploreHost host, ExploreSection inner, String title) =>
-    _bets(
-      host,
-      inner,
-      const CloserBlock(),
-      (shelf, cards) =>
-          CloserChallenge(host: host, shelf: shelf, cards: cards, title: title),
-    );
 
-ChallengeGame? _magnitude(
-  ExploreHost host,
-  ExploreSection inner,
-  String title,
-) => _bets(
-  host,
-  inner,
-  const MagnitudeBlock(),
-  (shelf, cards) =>
-      MagnitudeChallenge(host: host, shelf: shelf, cards: cards, title: title),
-);
 
 ChallengeGame? _range(ExploreHost host, ExploreSection inner, String title) =>
     _bets(
@@ -458,23 +280,7 @@ ChallengeGame? _range(ExploreHost host, ExploreSection inner, String title) =>
           RangeChallenge(host: host, shelf: shelf, cards: cards, title: title),
     );
 
-ChallengeGame? _stake(ExploreHost host, ExploreSection inner, String title) =>
-    _bets(
-      host,
-      inner,
-      const StakeBlock(),
-      (shelf, cards) =>
-          StakeChallenge(host: host, shelf: shelf, cards: cards, title: title),
-    );
 
-ChallengeGame? _number(ExploreHost host, ExploreSection inner, String title) =>
-    _bets(
-      host,
-      inner,
-      const NumberBlock(),
-      (shelf, cards) =>
-          NumberChallenge(host: host, shelf: shelf, cards: cards, title: title),
-    );
 
 /// A game of time, on the day's moments.
 ChallengeGame? _time(
@@ -502,37 +308,7 @@ ChallengeGame? _inOrder(ExploreHost host, ExploreSection inner, String title) =>
       ),
     );
 
-ChallengeGame? _whatYear(
-  ExploreHost host,
-  ExploreSection inner,
-  String title,
-) => _time(
-  host,
-  inner,
-  TimeGame.year,
-  (deal) => WhatYearChallenge(
-    deal: deal,
-    title: title,
-    onOpen: _opener(host, inner),
-    onShown: (pill) => host.seen(inner, pill),
-  ),
-);
 
-ChallengeGame? _beforeAfter(
-  ExploreHost host,
-  ExploreSection inner,
-  String title,
-) => _time(
-  host,
-  inner,
-  TimeGame.chain,
-  (deal) => BeforeAfterChallenge(
-    deal: deal,
-    title: title,
-    onOpen: _opener(host, inner),
-    onShown: (pill) => host.seen(inner, pill),
-  ),
-);
 
 /// The games [section] names in `games`, in its order, or all of them.
 List<QuickGame> gamesOf(ExploreSection section) {

@@ -6167,6 +6167,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareCopyLink => '링크 복사';
 
   @override
+  String get shareTargetMessages => '메시지';
+
+  @override
+  String get shareCopied => '복사됨';
+
+  @override
   String get shareAnswerNote => '친구는 먼저 질문을 봐요. 답은 카드 페이지에서 한 번만 누르면 나와요.';
 
   @override
@@ -7684,4 +7690,55 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get introRainLine => '매일 아침, 스무 개 주제 전체에서 새로 다섯 장.';
+
+  @override
+  String get gameStepSixty1 => '주장 8개, 1분';
+
+  @override
+  String get gameStepSixty2 => '참 또는 거짓을 빠르게';
+
+  @override
+  String get gameStepSixty3 => '연속 정답을 이어가세요';
+
+  @override
+  String get gameStepBigger1 => '카드 두 장, 숫자 두 개';
+
+  @override
+  String get gameStepBigger2 => '더 큰 쪽을 누르세요';
+
+  @override
+  String get gameStepBigger3 => '진짜 숫자를 알아보세요';
+
+  @override
+  String get gameStepRange1 => '숫자를 추측하세요';
+
+  @override
+  String get gameStepRange2 => '범위의 폭을 고르세요';
+
+  @override
+  String get gameStepRange3 => '좁고 정확할수록 점수가 커요';
+
+  @override
+  String get gameStepOrder1 => '역사의 네 순간';
+
+  @override
+  String get gameStepOrder2 => '순서대로 놓으세요';
+
+  @override
+  String get gameStepOrder3 => '연도를 확인하세요';
+
+  @override
+  String get gameVerdictTop => '완벽해요!';
+
+  @override
+  String get gameVerdictGood => '훌륭해요!';
+
+  @override
+  String get gameVerdictOk => '잘했어요';
+
+  @override
+  String get gameVerdictLow => '계속해 보세요';
+
+  @override
+  String get gameNoBest => '첫 번째 라운드';
 }

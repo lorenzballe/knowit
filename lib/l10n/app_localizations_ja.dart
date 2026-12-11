@@ -6149,6 +6149,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareCopyLink => 'リンクをコピー';
 
   @override
+  String get shareTargetMessages => 'メッセージ';
+
+  @override
+  String get shareCopied => 'コピーしました';
+
+  @override
   String get shareAnswerNote => '友だちにはまず問いが届きます。答えはカードのページで、ワンタップ先に。';
 
   @override
@@ -7651,4 +7657,55 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get introRainLine => '毎朝、20の分野すべてから新しい5枚。';
+
+  @override
+  String get gameStepSixty1 => '8つの主張、1分間';
+
+  @override
+  String get gameStepSixty2 => 'すばやく正誤をタップ';
+
+  @override
+  String get gameStepSixty3 => '連続正解を続けよう';
+
+  @override
+  String get gameStepBigger1 => '2枚のカード、2つの数字';
+
+  @override
+  String get gameStepBigger2 => '大きい方をタップ';
+
+  @override
+  String get gameStepBigger3 => '本当の数字を知ろう';
+
+  @override
+  String get gameStepRange1 => '数字を予想';
+
+  @override
+  String get gameStepRange2 => '範囲の幅を選ぶ';
+
+  @override
+  String get gameStepRange3 => '狭くて正解なら高得点';
+
+  @override
+  String get gameStepOrder1 => '歴史の4つの瞬間';
+
+  @override
+  String get gameStepOrder2 => '順番に並べよう';
+
+  @override
+  String get gameStepOrder3 => '年が明らかに';
+
+  @override
+  String get gameVerdictTop => 'パーフェクト！';
+
+  @override
+  String get gameVerdictGood => 'すばらしい！';
+
+  @override
+  String get gameVerdictOk => 'よくできました';
+
+  @override
+  String get gameVerdictLow => 'その調子';
+
+  @override
+  String get gameNoBest => 'はじめての挑戦';
 }
