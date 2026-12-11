@@ -1,6 +1,5 @@
 {
  "#hero-title": "<span class=\"w\"><span style=\"--i:0\">Cinque</span></span> <span class=\"w\"><span style=\"--i:1\">carte</span></span> <span class=\"w\"><span style=\"--i:2\">al</span></span> <span class=\"w\"><span style=\"--i:3\">giorno.</span></span><br><span class=\"w\"><span style=\"--i:4\">Un</span></span> <span class=\"w\"><span style=\"--i:5\">po’</span></span> <span class=\"w\"><span style=\"--i:6\">più</span></span> <span class=\"w\"><span class=\"shimmer\" style=\"--i:7\">svegli.</span></span>",
- "Astute — five cards a day: the why behind things, and how far to trust what you know": "Astute — cinque carte al giorno: il perché delle cose, e quanto fidarti di ciò che sai",
  "Learn the why behind things, and how far to trust what you know. Every morning, five cards: answer, say how sure you are, then see why.": "Il perché delle cose, e quanto fidarti di ciò che sai. Ogni mattina cinque carte: rispondi, di’ quanto sei sicuro, poi scopri il perché.",
  "Astute — Five cards a day. A little sharper.": "Astute — Cinque carte al giorno. Un po’ più svegli.",
  "Astute: five cards a day, a little sharper.": "Astute: cinque carte al giorno, un po’ più svegli.",
@@ -196,7 +195,6 @@
  "Your journey: an Astute score of 217, the level Judgement, 33 points from Insight, and a score for each skill": "Il tuo viaggio: un punteggio Astute di 217, il livello Giudizio, a 33 punti da Intuito, e un punteggio per ogni abilità",
  "Subjects": "Materie",
  "Twenty subjects.": "Venti materie.",
- "Pick yours when you start, and change them whenever you like.": "Scegli le tue all’inizio, e cambiale quando vuoi.",
  "Weird facts": "Stranezze",
  "Cinema": "Cinema",
  "Philosophy": "Filosofia",
@@ -204,7 +202,6 @@
  "Art": "Arte",
  "Life": "Vita",
  "Pop culture": "Cultura pop",
- "All twenty subjects": "Tutte e venti le materie",
  "Inside": "Dentro l’app",
  "The app, screen by screen.": "L’app, schermata per schermata.",
  "A card of the day and its answer, what is under it, the finished day, the challenges, the news and your profile.": "Una carta del giorno e la sua risposta, cosa c’è sotto, la giornata finita, le sfide, le notizie e il tuo profilo.",
@@ -334,5 +331,11 @@
  "Explained simply, and why it matters, under every card.": "Spiegata in modo semplice, e perché conta, sotto ogni carta.",
  "Go deeper, over the card it opens from: a Maths card on a stranger who emails ten correct stock tips, explained simply, and why it matters": "Approfondisci, sopra la carta da cui si apre: una carta di Matematica su uno sconosciuto che manda dieci consigli di borsa giusti, spiegata in modo semplice, e perché conta",
  "The day ends on tomorrow’s first subject and when it comes. A streak, with freezes for the evening you forget.": "La giornata finisce sulla prima materia di domani e su quando arriva. Una serie, con i jolly per la sera in cui te ne dimentichi.",
- "The day done: the five read, a Nature card on half of Etna falling into the sea at the front, tomorrow’s first subject and when it comes, and the way to Your journey": "La giornata finita: le cinque lette, davanti una carta di Natura su mezzo Etna che cade in mare, la prima materia di domani e quando arriva, e la strada per Il tuo viaggio"
+ "The day done: the five read, a Nature card on half of Etna falling into the sea at the front, tomorrow’s first subject and when it comes, and the way to Your journey": "La giornata finita: le cinque lette, davanti una carta di Natura su mezzo Etna che cade in mare, la prima materia di domani e quando arriva, e la strada per Il tuo viaggio",
+ "Pick one to see a few of its cards. In the app, choose yours and change them whenever you like.": "Toccane una per vedere alcune delle sue carte. Nell’app scegli le tue, e cambiale quando vuoi.",
+ "All twenty subjects: pick one to see its cards": "Tutte e venti le materie: scegline una per vederne le carte",
+ "cards in the app": "carte nell’app",
+ "Open the card": "Apri la carta",
+ "Back to the question": "Torna alla domanda",
+ "tap a card to see the answer": "tocca una carta per vedere la risposta"
 }

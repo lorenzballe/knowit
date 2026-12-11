@@ -112,45 +112,57 @@ CSS = """html[data-lang="it"] .l-en,html:not([data-lang="it"]) .l-it{display:non
 @font-face{font-family:Figtree;src:url(/assets/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;background:#0c0c0e;color:#f4f2ec;font-family:Figtree,system-ui,sans-serif}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  background:radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),#0c0c0e;
+html,body{margin:0;background:#0c0c0e;color:#f4f2ec;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  background:radial-gradient(90% 70% at 15% 0%,color-mix(in srgb,var(--c) 26%,transparent),transparent 65%),
+    radial-gradient(70% 60% at 100% 100%,color-mix(in srgb,var(--c) 12%,transparent),transparent 70%),#0c0c0e;
   padding:max(16px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
 header{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font:700 19px/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
 .brand img{border-radius:8px}
-.from{font-size:13px;opacity:.65}
-.card{width:100%;max-width:440px;border-radius:30px;overflow:hidden;background:var(--c);color:var(--ink);
-  box-shadow:0 30px 80px -30px color-mix(in srgb,var(--c) 70%,transparent)}
+.from{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:rgba(244,242,236,.7)}
+.from::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.stage{width:100%;max-width:440px;display:flex;flex-direction:column;gap:14px}
+.card{width:100%;border-radius:30px;overflow:hidden;background:var(--c);color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 80px -30px color-mix(in srgb,var(--c) 70%,transparent);animation:rise .6s cubic-bezier(.2,.7,.1,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}}
 .card.drawn{aspect-ratio:390/700}
 .card.drawn iframe{width:100%;height:100%;border:0;display:block}
-.card.words{padding:26px 24px 24px;min-height:min(560px,70vh);display:flex;flex-direction:column}
+.card.words{padding:26px 24px 24px;min-height:min(520px,66vh);display:flex;flex-direction:column}
 .subject{font-size:11.5px;font-weight:750;letter-spacing:.14em;opacity:.7}
-.q{font:600 clamp(25px,7vw,32px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:14px 0 22px}
+.q{font:600 clamp(25px,7vw,32px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:14px 0 22px;text-wrap:balance}
 .choices{display:flex;flex-direction:column;gap:9px;margin-top:auto}
 .choices button,.reveal{all:unset;cursor:pointer;display:block;padding:15px 17px;border-radius:16px;font-size:16px;font-weight:650;line-height:1.3;
-  background:color-mix(in srgb,var(--ink) 11%,transparent);border:1.5px solid transparent;transition:background .2s,border-color .2s,opacity .2s}
+  background:color-mix(in srgb,var(--ink) 11%,transparent);border:1.5px solid transparent;transition:background .2s,border-color .2s,opacity .2s,transform .2s}
+.choices button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 18%,transparent);transform:translateX(3px)}
 .reveal{text-align:center;margin-top:auto;background:var(--ink);color:var(--c)}
+.reveal:hover{transform:translateY(-2px)}
 .choices button.right{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .choices button.wrong{opacity:.55;text-decoration:line-through}
 .choices button:disabled{cursor:default}
-.answer{margin-top:20px;animation:in .35s ease-out}
+.beside{display:flex;flex-direction:column}
+.wait{display:none}
+.answer{border-radius:30px;padding:24px 24px 22px;color:#f4f2ec;
+  background:radial-gradient(120% 70% at 0% 0%,color-mix(in srgb,var(--c) 24%,transparent),transparent 60%),color-mix(in srgb,var(--c) 6%,#17171a);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);animation:in .45s cubic-bezier(.2,.7,.1,1)}
 .answer[hidden]{display:none}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.verdict{font:700 20px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}
-.a{font-size:16px;line-height:1.5;margin:0}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict{font:700 22px/1.2 Fraunces,Georgia,serif;margin:0 0 10px;color:var(--c)}
+.a{font-size:16.5px;line-height:1.55;margin:0}
 .steps{margin:12px 0 0;padding-left:20px;font-size:15px;line-height:1.5}
 .other{font-size:15px;line-height:1.5;margin:12px 0 0}
-.keep{margin-top:16px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.keep span{display:block;font-size:10.5px;font-weight:750;letter-spacing:.14em;opacity:.65;margin-bottom:6px}
+.keep{margin-top:18px;padding:14px 16px;border-radius:16px;background:rgba(244,242,236,.06);border-left:3px solid var(--c)}
+.keep span{display:block;font-size:10.5px;font-weight:750;letter-spacing:.14em;color:var(--c);margin-bottom:6px}
 .keep p{margin:0;font-size:15.5px;font-weight:650;line-height:1.4}
-.src{font-size:12.5px;opacity:.7;margin:14px 0 0;line-height:1.4}
-.more{width:100%;max-width:440px;text-align:center;margin-top:22px}
+.src{font-size:12.5px;opacity:.6;margin:14px 0 0;line-height:1.4}
+.play{display:none}
+.more{width:100%;max-width:440px;text-align:center;margin-top:26px}
 .more h2{font:600 22px/1.2 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
 .more p{margin:0 0 16px;opacity:.7;font-size:14px;line-height:1.45}
 .stores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .stores a{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;border-radius:14px;
-  background:#f4f2ec;color:#0c0c0e;font-weight:700;font-size:15px;text-decoration:none}
+  background:#f4f2ec;color:#0c0c0e;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s}
+.stores a:hover{transform:translateY(-2px)}
 .stores a.alt{background:transparent;color:#f4f2ec;border:1px solid rgba(244,242,236,.25)}
 .stores a .soon{margin-left:8px;padding:3px 7px;border-radius:999px;background:#f4f2ec;color:#0c0c0e;font-size:9.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
 .hint{font-size:14.5px;line-height:1.45;opacity:.8;margin:auto 0 14px}
@@ -163,6 +175,38 @@ header{width:100%;max-width:440px;display:flex;align-items:center;justify-conten
 .guess.done{opacity:.6;pointer-events:none}
 .choices button.side{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .choices button.other-side{opacity:.6}
+/* A wide screen holds the whole card in one view: the card on the left, the
+   answer opening beside it, the way to the app in a line below. */
+@media (min-width:900px) and (min-height:540px){
+  body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:22px 40px 24px;row-gap:20px}
+  header,.stage,.more{max-width:1120px;margin:0}
+  .from{font-size:14px}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;min-height:0;height:100%}
+  .card.words{height:100%;min-height:0;padding:36px 36px 32px;overflow:auto}
+  .q{font-size:clamp(30px,3.1vw,42px);margin:18px 0 26px}
+  .beside{min-height:0;height:100%}
+  .wait{display:flex;flex-direction:column;justify-content:center;height:100%;border-radius:30px;padding:40px;
+    border:1.5px dashed color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 4%,transparent)}
+  .wt{margin:0;font:600 34px/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+  .ws{margin:10px 0 28px;color:rgba(244,242,236,.6);font-size:16px}
+  .wait i{display:block;height:12px;border-radius:6px;margin-top:12px;background:linear-gradient(90deg,rgba(244,242,236,.06),color-mix(in srgb,var(--c) 22%,transparent),rgba(244,242,236,.06));background-size:200% 100%;animation:shine 2.4s linear infinite}
+  .wait i:nth-of-type(2){width:86%}.wait i:nth-of-type(3){width:62%}
+  @keyframes shine{to{background-position:-200% 0}}
+  .answer{height:100%;overflow:auto;padding:36px 36px 30px;display:flex;flex-direction:column}
+  .a{font-size:18px}
+  .verdict{font-size:28px}
+  .src{margin-top:auto;padding-top:16px}
+  .stage.drawn{grid-template-columns:auto minmax(280px,400px);justify-content:center;gap:56px}
+  .card.drawn{height:100%;width:auto;max-width:none}
+  .play{display:flex;justify-content:center}
+  .eyebrow{margin:0 0 14px;font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+  .lead{margin:0;font:600 30px/1.18 Fraunces,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+  .more{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;text-align:left;padding-top:18px;border-top:1px solid rgba(244,242,236,.1)}
+  .more h2{font-size:20px;margin:0 0 2px}
+  .more p{margin:0}
+  .stores{grid-row:1/3;grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.card,.answer,.wait i{animation:none}}
 """
 
 HEAD = """<!DOCTYPE html>
@@ -211,6 +255,10 @@ FOOT = """<section class="more">
 DRAWN = """<main class="card drawn">
   <iframe src="/cards/{page}" title="{title}" loading="eager" allow="autoplay"></iframe>
 </main>
+<aside class="beside play">
+  <p class="eyebrow"><span class="l-en">Play it here</span><span class="l-it" lang="it">Giocala qui</span></p>
+  <p class="lead"><span class="l-en">Answer on the card, say how sure you are, and it turns over to show you why.</span><span class="l-it" lang="it">Rispondi sulla carta, di’ quanto sei sicuro, e si gira per mostrarti il perché.</span></p>
+</aside>
 """
 
 # Picks an option, or shows the answer: the friend has thought first.
@@ -221,7 +269,7 @@ SCRIPT = """(function () {
     ? { both: 'Le due parti, allora.', right: 'Giusta.', wrong: 'Non proprio.', spot: 'Esatto.', close: 'Ci sei quasi: hai sbagliato di ', off: 'Hai sbagliato di ', end: '.', guess: 'La tua stima' }
     : { both: 'Both sides, then.', right: 'Right.', wrong: 'Not quite.', spot: 'Spot on.', close: 'Close enough: ', off: 'You were ', end: ' off.', guess: 'Your guess' };
   var answer = document.querySelector('.answer'), verdict = document.querySelector('.verdict');
-  function open() { answer.hidden = false; answer.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+  function open() { var w = document.querySelector('.wait'); if (w) w.remove(); answer.hidden = false; answer.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
   document.querySelectorAll('.choices button').forEach(function (b) {
     b.addEventListener('click', function () {
       var side = b.dataset.right === 'side', right = b.dataset.right === '1';
@@ -303,6 +351,13 @@ def words_card(card: dict) -> str:
             out.append(f'  <p class="hint">{two("Hint", "Suggerimento")} · {_e(card["hint"])}</p>\n')
         label = two("See both sides", "Vedi le due parti") if kind == "debate" else two("Show the answer", "Mostra la risposta")
         out.append(f'  <button type="button" class="reveal">{label}</button>\n')
+    out.append("</main>\n")
+    # The answer sits beside the card on a wide screen, and under it on a
+    # phone, so that it is in view the moment it is opened (render, ASIDE).
+    out.append('<aside class="beside">\n  <div class="wait" aria-hidden="true">'
+               f'<p class="wt">{two("Think first.", "Prima pensaci.")}</p>'
+               f'<p class="ws">{two("The answer and the why open here.", "La risposta e il perché si aprono qui.")}</p>'
+               '<i></i><i></i><i></i></div>\n')
     out.append('  <section class="answer" hidden>\n')
     if options or (sides and len(sides) == 2) or kind in ("number", "estimate"):
         out.append('    <p class="verdict"></p>\n')
@@ -316,7 +371,7 @@ def words_card(card: dict) -> str:
         out.append(f'    <div class="keep"><span>{two("WHAT TO KEEP", "DA PORTARE CON TE")}</span><p>{_e(card["move"])}</p></div>\n')
     if card.get("source"):
         out.append(f'    <p class="src">{two("Source", "Fonte")} · {_e(card["source"])}</p>\n')
-    out.append("  </section>\n</main>\n")
+    out.append("  </section>\n</aside>\n")
     return "".join(out)
 
 
@@ -341,6 +396,7 @@ def render(card: dict) -> str:
         v=VERSION,
     )
     body = DRAWN.format(page=_e(page), title=_e(card.get("question"))) if page else words_card(card)
+    body = f'<div class="stage {"drawn" if page else "words"}">\n{body}</div>\n'
     foot = FOOT.format(
         where=where(sentence=True),
         where_it=where(sentence=True, lang="it"),

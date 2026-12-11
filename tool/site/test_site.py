@@ -40,13 +40,14 @@ class Languages(unittest.TestCase):
     def test_the_italian_landing_page_is_a_page_of_its_own(self):
         page = read("it/index.html")
         self.assertIn('<html lang="it">', page)
-        self.assertIn("<title>Astute — cinque carte al giorno: il perché delle cose, e quanto fidarti di ciò che sai</title>", page)
+        # The tab says the name alone, as the owner wants; the description says the rest.
+        self.assertIn("<title>Astute</title>", page)
         self.assertIn('<link rel="canonical" href="https://astutetheapp.com/it/">', page)
         self.assertIn('<meta property="og:url" content="https://astutetheapp.com/it/">', page)
         self.assertIn('<meta property="og:locale" content="it_IT">', page)
         self.assertIn("Un po’ più svegli.", page)
         english = read("index.html")
-        self.assertIn("<title>Astute — five cards a day: the why behind things, and how far to trust what you know</title>", english)
+        self.assertIn("<title>Astute</title>", english)
         # Each names the other for search engines, and English for everyone else.
         for p in (page, english):
             self.assertIn('<link rel="alternate" hreflang="it" href="https://astutetheapp.com/it/">', p)
@@ -249,8 +250,11 @@ class SlimBarAndTitles(unittest.TestCase):
         for page in PAGES:
             text = page.read_text(encoding="utf-8")
             title = re.search(r"<title>([^<]+)</title>", text).group(1)
-            self.assertNotEqual(title.strip(), "Astute", page.name)
-            self.assertGreater(len(title), 12, page.name)
+            # The landing pages' tab is the name alone (the owner's choice);
+            # every other page says which page it is.
+            if page.name != "index.html":
+                self.assertNotEqual(title.strip(), "Astute", page.name)
+                self.assertGreater(len(title), 12, page.name)
             for tag in ('<meta name="description" content="', 'property="og:title" content="',
                         'property="og:description" content="', 'property="og:image" content="https://astutetheapp.com/'):
                 self.assertIn(tag, text, (page.name, tag))
