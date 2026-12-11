@@ -133,6 +133,16 @@ const List<Map<String, Object?>> kOwnExploreJson = [
       'zh': '和你收藏的相似',
     },
   },
+  // Courses: long paths to read, hear and watch (lib/courses/).
+  {
+    'id': 'courses',
+    'block': 'courses',
+    'title': {'en': 'Courses', 'it': 'Percorsi'},
+    'subtitle': {
+      'en': 'Long paths to read, listen to and watch.',
+      'it': 'Percorsi lunghi da leggere, ascoltare e guardare.',
+    },
+  },
   // Paths of ten cards on a theme, easy to hard: Astute+, a lock on each
   // for the free plan.
   {

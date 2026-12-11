@@ -560,6 +560,15 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "id": "courses",
+    "block": "courses",
+    "title": {"en": "Courses", "it": "Percorsi"},
+    "subtitle": {
+     "en": "Long paths to read, listen to and watch.",
+     "it": "Percorsi lunghi da leggere, ascoltare e guardare."
+    }
+   },
+   {
     "id": "paths",
     "block": "paths",
     "title": {
