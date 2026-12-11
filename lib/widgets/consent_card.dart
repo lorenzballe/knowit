@@ -15,6 +15,8 @@ import 'consent.dart';
 /// answer can be changed is said in Profile, under Usage data, where it is
 /// changed, and in the privacy policy.
 ///
+/// It waits for the second finished day, and for the hold hint to go.
+///
 /// It used to be the first thing the app asked, on the intro's foot before
 /// a single card, and a tester found that backwards. It waits now for the
 /// end of the first day — after the day's own moment and after the
@@ -41,7 +43,17 @@ class ConsentCard extends StatefulWidget {
       Analytics.canAsk &&
       !Analytics.answered &&
       app.dayClosed &&
-      !reminderFirst(app);
+      !reminderFirst(app) &&
+      app.completedDates.length >= 2 &&
+      !holdHintUp(app);
+
+  /// Not on the first finished day, which already has its celebration and
+  /// the reminder's question, and never under "Hold a card you like": one
+  /// thing asked of the reader at a time (owner, 11 December 2026). The hint
+  /// is said while nothing is liked in the first three finished days, as in
+  /// today_screen.dart.
+  static bool holdHintUp(AppState app) =>
+      app.likedIds.isEmpty && app.completedDates.length <= 3;
 
   /// Whether the reminder's question is still to come this evening: the
   /// sheet rises over the shelf, and the card waits for it to be answered.

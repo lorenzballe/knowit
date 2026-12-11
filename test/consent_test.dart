@@ -101,17 +101,30 @@ String _key(int daysFromToday) =>
 
 /// The reader's first day, its five read on an earlier launch and its
 /// reminder question settled: the app opens on the finished day's shelf.
-Map<String, Object> _firstDayDone() => {
+Map<String, Object> _onlyFirstDay() => {
   'knowit.onboarded': true,
   'knowit.plus': false,
   'knowit.pushAsked': true,
   'knowit.todayDate': _key(0),
-  'knowit.todayDeckIds': dealDay(
-    date: DateTime.now(),
-  ).cards.map((p) => p.id).toList(),
+  'knowit.todayDeckIds': _deck(),
   'knowit.todayIndex': 5,
   'knowit.lastCompletionDate': _key(0),
   'knowit.completedDates': [_key(0)],
+};
+
+List<String> _deck() =>
+    dealDay(date: DateTime.now()).cards.map((p) => p.id).toList();
+
+/// The second finished day, a card already held: the first day when the
+/// question can come (it waits for the hold hint to go, and never comes on
+/// the very first finished day).
+Map<String, Object> _firstDayDone() => {
+  ..._onlyFirstDay(),
+  'knowit.completedDates': [_key(-1), _key(0)],
+  'knowit.streak': 2,
+  'knowit.likedIds': [_deck().first],
+  'knowit.accountOffered': true,
+  'knowit.widgetAsked': true,
 };
 
 final Finder _card = find.byKey(const ValueKey('consent-card'));
@@ -181,7 +194,7 @@ void main() {
       await _wait(tester);
     }
 
-    testWidgets('asks at the end of the first day, as a card among the '
+    testWidgets('asks on a finished day, as a card among the '
         'shelf\'s, two answers of one size, and nothing measured meanwhile', (
       tester,
     ) async {
@@ -297,6 +310,28 @@ void main() {
       await _wait(tester);
       expect(find.byKey(const ValueKey('reminder-ask')), findsNothing);
       expect(_card, findsOneWidget);
+    });
+
+    testWidgets('is not on the first finished day, nor under the hold hint', (
+      tester,
+    ) async {
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues(_onlyFirstDay());
+      await Analytics.startForTest(said);
+      await tester.pumpWidget(const AstutoApp());
+      await _wait(tester);
+      expect(find.byType(TodayDoneView), findsOneWidget);
+      expect(_card, findsNothing);
+
+      // A second day, but nothing held yet: "Hold a card you like" is said.
+      await tester.pumpWidget(const SizedBox());
+      SharedPreferences.setMockInitialValues({
+        ..._firstDayDone(),
+        'knowit.likedIds': <String>[],
+      });
+      await tester.pumpWidget(const AstutoApp());
+      await _wait(tester);
+      expect(_card, findsNothing);
     });
 
     testWidgets('is not on a day still being read', (tester) async {

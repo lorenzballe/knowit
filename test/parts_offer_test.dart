@@ -273,7 +273,7 @@ void main() {
     // A reader who never answered: the question about usage data is the
     // shelf's, and Which parts waits.
     await Analytics.startForTest(said);
-    await open(tester, 3);
+    await open(tester, 4);
     expect(find.byKey(const ValueKey('consent-card')), findsOneWidget);
     expect(_offer, findsNothing);
     await tester.tap(find.byKey(const ValueKey('consent-no')));
