@@ -17,7 +17,6 @@ import 'package:astuto/data/card_json.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/theme.dart';
-import 'package:astuto/widgets/hand_glass.dart' show LiquidGlass;
 import 'package:astuto/widgets/pill_card.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 import 'package:astuto/l10n/l10n.dart';
@@ -41,7 +40,7 @@ Future<void> _loadFonts() async {
   }
 }
 
-Pill _card(String id) {
+Pill _load(String id) {
   for (final dir in Directory('tool/cards/bank').listSync().whereType<Directory>()) {
     final f = File('${dir.path}/$id.json');
     if (f.existsSync()) {
@@ -50,58 +49,6 @@ Pill _card(String id) {
   }
   throw 'no $id';
 }
-
-class _Ticks extends StatelessWidget {
-  const _Ticks({this.thin = false, this.over = false});
-  final bool thin;
-  final bool over;
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return Row(
-      children: List.generate(5, (i) {
-        final on = i < 2 ? 1.0 : (i == 2 ? 0.45 : 0.0);
-        return Expanded(
-          child: Container(
-            margin: EdgeInsets.only(right: i == 4 ? 0 : 4),
-            height: thin ? 2.5 : 3,
-            decoration: BoxDecoration(
-              color: over ? Colors.white.withValues(alpha: 0.32) : p.line,
-              borderRadius: BorderRadius.circular(9),
-            ),
-            alignment: Alignment.centerLeft,
-            child: FractionallySizedBox(
-              widthFactor: on,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: over ? Colors.white : p.ink,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-              ),
-            ),
-          ),
-        );
-      }),
-    );
-  }
-}
-
-class _X extends StatelessWidget {
-  const _X({this.size = 34});
-  final double size;
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: size,
-    child: LiquidGlass(
-      circle: true,
-      child: Center(
-        child: Icon(Icons.close_rounded, size: size * 0.46, color: context.p.ink),
-      ),
-    ),
-  );
-}
-
-
 
 Widget _pillCard(Pill pill) =>
     PillCard(pill: pill, flipped: false, onSave: () {}, onShare: () {});
@@ -224,56 +171,223 @@ Widget _current(List<Pill> deck) => Column(children: [
   const _Nav(),
 ]);
 
-const _tickRow = Row(children: [
-  SizedBox(width: 4), Expanded(child: _Ticks()), SizedBox(width: 12), _X(size: 34),
-]);
+// ---- The prototypes' own parts --------------------------------------------
 
-Widget _deck(List<Pill> deck, {bool title = false, bool nav = false, bool below = false}) =>
-    Column(children: [
-      Expanded(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(12, _top + 4, 12, nav ? 8 : _foot - 14),
-          child: Column(children: [
-            if (title) ...[const _Title(), const SizedBox(height: 14)],
-            if (!below) ...[_tickRow, const SizedBox(height: 10)],
-            Expanded(child: _stack(deck)),
-            if (below) ...[const SizedBox(height: 12), _tickRow],
+const _m = 16.0; // one side margin for every prototype
+
+/// Liquid Glass over a colour or over the dark: a clear disc with a bright
+/// rim and a soft shadow, the mark in [ink].
+class _Glass extends StatelessWidget {
+  const _Glass({required this.icon, required this.ink, this.size = 48, this.dark = false});
+  final IconData icon;
+  final Color ink;
+  final double size;
+  final bool dark;
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: dark
+            ? [const Color(0xFF3A3A40), const Color(0xFF232327)]
+            : [Colors.white.withValues(alpha: 0.42), Colors.white.withValues(alpha: 0.16)],
+      ),
+      border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.14 : 0.55)),
+      boxShadow: [
+        BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 14, offset: const Offset(0, 4)),
+      ],
+    ),
+    child: Icon(icon, size: size * 0.44, color: ink),
+  );
+}
+
+/// The day's five: five bars, the read ones and the one being read lit,
+/// and where you are said in words at the end of the row.
+class _Progress extends StatelessWidget {
+  const _Progress({this.ink, this.track});
+  final Color? ink;
+  final Color? track;
+  @override
+  Widget build(BuildContext context) {
+    final on = ink ?? context.p.ink;
+    final off = track ?? context.p.line;
+    return Row(children: [
+      for (var i = 0; i < 5; i++) ...[
+        Expanded(
+          child: Container(
+            height: 4,
+            decoration: BoxDecoration(
+              color: i <= 2 ? on : off,
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+        ),
+        if (i < 4) const SizedBox(width: 6),
+      ],
+      const SizedBox(width: 12),
+      Text('3 of 5', style: AppText.body(size: 13, weight: FontWeight.w700, color: on)),
+    ]);
+  }
+}
+
+/// A card as the prototypes deal it: the next card peeking under it, the
+/// question set to [scale] for the height there is, and save and share as
+/// two glass buttons of [btn] in its corner.
+Widget _card(Pill pill, Pill next, {double scale = 1, double btn = 48, bool peek = true}) =>
+    Builder(
+      builder: (context) => Stack(clipBehavior: Clip.none, children: [
+        if (peek)
+          Positioned(
+            left: 14,
+            right: 14,
+            bottom: -8,
+            height: 60,
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: next.color, borderRadius: BorderRadius.circular(30)),
+            ),
+          ),
+        Positioned.fill(
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
+            child: PillCard(pill: pill, flipped: false),
+          ),
+        ),
+        Positioned(
+          right: 18,
+          bottom: 18,
+          child: Row(children: [
+            _Glass(icon: Icons.bookmark_border_rounded, ink: pill.ink, size: btn),
+            const SizedBox(width: 10),
+            _Glass(icon: Icons.ios_share_rounded, ink: pill.ink, size: btn),
           ]),
         ),
-      ),
-      if (nav) const _Nav(),
-    ]);
+      ]),
+    );
 
-Widget _sheet(Pill pill) => Container(
-  color: pill.color,
-  padding: const EdgeInsets.only(top: _top + 22, bottom: _foot - 20),
-  child: _pillCard(pill),
+Widget _profileBtn(BuildContext c) =>
+    _Glass(icon: Icons.person_rounded, ink: c.p.ink, size: 40, dark: true);
+
+/// 2-6: the deck on the dark, with or without a title and a tab bar, the
+/// five above or below the card.
+Widget _deck(List<Pill> d, {bool title = false, bool nav = false, bool below = false}) =>
+    Builder(builder: (context) {
+      final double scale = switch ((title, nav)) {
+        (true, true) => 1.0,
+        (false, false) => 1.14,
+        _ => 1.08,
+      };
+      final double btn = nav ? 46 : 52;
+      const progress = Padding(padding: EdgeInsets.symmetric(horizontal: 4), child: _Progress());
+      return Column(children: [
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(_m, _top + 8, _m, nav ? 14 : _foot),
+            child: Column(children: [
+              if (title) ...[
+                SizedBox(
+                  height: 40,
+                  child: Row(children: [
+                    const Expanded(child: _Title()),
+                    if (!nav) _profileBtn(context),
+                  ]),
+                ),
+                const SizedBox(height: 14),
+              ] else if (!nav && !below) ...[
+                // No title, no bar: the five and the way to the rest share a row.
+                SizedBox(
+                  height: 40,
+                  child: Row(children: [
+                    const SizedBox(width: 4),
+                    const Expanded(child: _Progress()),
+                    const SizedBox(width: 14),
+                    _profileBtn(context),
+                  ]),
+                ),
+                const SizedBox(height: 14),
+              ] else if (!nav && below) ...[
+                Align(alignment: Alignment.centerRight, child: _profileBtn(context)),
+                const SizedBox(height: 12),
+              ],
+              if (!below && (title || nav)) ...[progress, const SizedBox(height: 16)],
+              Expanded(child: _card(d[2], d[3], scale: scale, btn: btn)),
+              if (below) ...[const SizedBox(height: 26), progress, const SizedBox(height: 4)],
+            ]),
+          ),
+        ),
+        if (nav) const _Nav(),
+      ]);
+    });
+
+/// The five over a full-screen card: in a dark glass capsule, so they read
+/// on any colour and across the seam of a swipe, the way out beside them.
+Widget _topBar() => Positioned(
+  left: _m,
+  right: _m,
+  top: _top + 6,
+  child: Row(children: [
+    Expanded(
+      child: Container(
+        height: 40,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.34),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+        ),
+        alignment: Alignment.center,
+        child: _Progress(ink: Colors.white, track: Colors.white.withValues(alpha: 0.28)),
+      ),
+    ),
+    const SizedBox(width: 10),
+    Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.black.withValues(alpha: 0.34),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+      ),
+      child: const Icon(Icons.close_rounded, size: 20, color: Colors.white),
+    ),
+  ]),
 );
 
-Widget _overlay() => const Positioned(
-  left: 16, right: 14, top: _top + 2,
-  child: Row(children: [
-    Expanded(child: _Ticks(over: true)), SizedBox(width: 12), _X(size: 30),
-  ]),
+/// A card filling the phone: its colour the page, the question set large.
+Widget _full(Pill pill) => Container(
+  color: pill.color,
+  padding: const EdgeInsets.only(top: _top + 44, bottom: _foot - 12),
+  child: _card(pill, pill, scale: 1.2, btn: 56, peek: false),
 );
 
 Widget _variant(String v, List<Pill> deck, Pill big) {
   final pill = deck[2];
   switch (v) {
-    case 'TN': return _current(deck);
-    case 'T': return _deck(deck, title: true);
-    case 'N': return _deck(deck, nav: true);
-    case '0': return _deck(deck);
-    case 'below': return _deck(deck, below: true);
-    case 'belowTN': return _deck(deck, title: true, nav: true, below: true);
-    case 'full': return Stack(children: [Positioned.fill(child: _sheet(pill)), _overlay()]);
+    case 'TN':
+      return _current(deck);
+    case 'T':
+      return _deck(deck, title: true);
+    case 'N':
+      return _deck(deck, nav: true);
+    case '0':
+      return _deck(deck);
+    case 'below':
+      return _deck(deck, below: true);
+    case 'belowTN':
+      return _deck(deck, title: true, nav: true, below: true);
+    case 'full':
+      return Stack(children: [Positioned.fill(child: _full(pill)), _topBar()]);
     case 'swipe':
       return Stack(children: [
-        Positioned(left: -170, top: 0, bottom: 0, width: 402, child: _sheet(pill)),
-        Positioned(left: 232, top: 0, bottom: 0, width: 402, child: _sheet(deck[3])),
-        _overlay(),
+        Positioned(left: -170, top: 0, bottom: 0, width: 402, child: _full(pill)),
+        Positioned(left: 232, top: 0, bottom: 0, width: 402, child: _full(deck[3])),
+        _topBar(),
       ]);
-    default: return _current([...deck.take(2), big, ...deck.skip(3)]);
+    default:
+      return _current([...deck.take(2), big, ...deck.skip(3)]);
   }
 }
 
@@ -303,7 +417,7 @@ void main() {
         theme: buildAstutoTheme(Brightness.dark),
         home: Scaffold(
           backgroundColor: Colors.black,
-          body: _variant(v, [for (final id in _five) _card(id)], _card(_big)),
+          body: _variant(v, [for (final id in _five) _load(id)], _load(_big)),
         ),
       ));
       for (var f = 0; f < 16; f++) {
