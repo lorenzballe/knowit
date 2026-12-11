@@ -222,6 +222,48 @@ class VoiceMemory extends ChangeNotifier {
   }
 }
 
+/// One thing to hear, in the queue: a lesson of a course, or any text read
+/// aloud (a card, a page).
+@immutable
+class VoiceItem {
+  const VoiceItem({
+    required this.id,
+    required this.title,
+    this.text = '',
+    this.course,
+    this.lesson,
+    this.minutes,
+  });
+
+  /// [lesson] of [course].
+  VoiceItem.of(Course this.course, Lesson this.lesson)
+    : id = lesson.id,
+      title = lesson.title,
+      text = lesson.script,
+      minutes = lesson.minutes;
+
+  final String id;
+  final String title;
+  final String text;
+  final Course? course;
+  final Lesson? lesson;
+
+  /// How long it runs, roughly, when known.
+  final int? minutes;
+
+  /// Its cover: the course's, or the app's.
+  CoverSpec get cover {
+    final Course? c = course;
+    return c == null ? CoverSpec.astute : CoverSpec.of(c);
+  }
+
+  @override
+  bool operator ==(Object other) => other is VoiceItem && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
+}
+
 /// The one player the whole app speaks through: one thing at a time, and
 /// what it is, so any screen can show it.
 class VoicePlayer extends ChangeNotifier {
@@ -235,6 +277,11 @@ class VoicePlayer extends ChangeNotifier {
 
   /// The speeds offered, slowest first.
   static const List<double> speeds = [0.8, 1, 1.25, 1.5, 1.75, 2];
+
+  /// Whether a real audio player is made. Off in the tests, which have no
+  /// platform behind them: loading then only says what is on.
+  @visibleForTesting
+  static bool audio = true;
 
   /// How far the skip buttons go, here and on the lock screen.
   static const Duration skipBy = Duration(seconds: 15);
@@ -251,6 +298,120 @@ class VoicePlayer extends ChangeNotifier {
   /// The course and lesson playing, when it is a lesson.
   Course? course;
   Lesson? lesson;
+
+  /// What was heard before this, oldest first, for "previous".
+  final List<VoiceItem> history = [];
+
+  /// The queue set by hand ("play all", "play next"); while [_queueSet] is
+  /// false the queue is the rest of the course, when autoplay is on.
+  final List<VoiceItem> _queue = [];
+  bool _queueSet = false;
+  String _text = '';
+
+  /// What plays after this, in order.
+  List<VoiceItem> get upcoming {
+    if (_queueSet) return List.unmodifiable(_queue);
+    final Course? c = course;
+    final Lesson? l = lesson;
+    if (!autoContinue || c == null || l == null) return const [];
+    return [for (final Lesson n in upNextOf(c, l)) VoiceItem.of(c, n)];
+  }
+
+  /// Whether the queue was set by hand rather than following the course.
+  bool get queueSet => _queueSet;
+
+  /// What is playing, as a queue item.
+  VoiceItem? get currentItem {
+    final String? id = current;
+    if (id == null) return null;
+    final Course? c = course;
+    final Lesson? l = lesson;
+    if (c != null && l != null) return VoiceItem.of(c, l);
+    return VoiceItem(id: id, title: title ?? 'Astute', text: _text);
+  }
+
+  bool get hasNext => upcoming.isNotEmpty;
+  bool get hasPrevious => history.isNotEmpty;
+
+  /// Fixes the queue as it stands, so it can be changed by hand.
+  void _fix() {
+    if (_queueSet) return;
+    _queue
+      ..clear()
+      ..addAll(upcoming);
+    _queueSet = true;
+  }
+
+  void _clearQueue() {
+    _queue.clear();
+    _queueSet = false;
+  }
+
+  /// Plays [items] in order, the first now: a course or a row, all of it.
+  Future<void> playAll(List<VoiceItem> items) async {
+    if (items.isEmpty) return;
+    final VoiceItem? was = currentItem;
+    _queue
+      ..clear()
+      ..addAll(items.skip(1));
+    _queueSet = true;
+    if (was != null && was.id != items.first.id) history.add(was);
+    _changed();
+    await _playItem(items.first);
+  }
+
+  /// Puts [item] first in the queue.
+  void playNext(VoiceItem item) {
+    _fix();
+    _queue
+      ..removeWhere((i) => i.id == item.id)
+      ..insert(0, item);
+    _changed();
+  }
+
+  /// Puts [item] at the end of the queue.
+  void addToQueue(VoiceItem item) {
+    _fix();
+    _queue
+      ..removeWhere((i) => i.id == item.id)
+      ..add(item);
+    _changed();
+  }
+
+  /// Takes the [index]th item out of the queue.
+  void removeFromQueue(int index) {
+    _fix();
+    if (index < 0 || index >= _queue.length) return;
+    _queue.removeAt(index);
+    _changed();
+  }
+
+  /// Moves the item at [from] so it ends up at [to].
+  void moveInQueue(int from, int to) {
+    _fix();
+    if (from < 0 || from >= _queue.length) return;
+    final VoiceItem it = _queue.removeAt(from);
+    _queue.insert(to.clamp(0, _queue.length), it);
+    _changed();
+  }
+
+  /// Plays the [index]th item of the queue now, dropping those before it.
+  Future<void> playFromQueue(int index) async {
+    _fix();
+    if (index < 0 || index >= _queue.length) return;
+    final VoiceItem it = _queue[index];
+    _queue.removeRange(0, index + 1);
+    final VoiceItem? was = currentItem;
+    if (was != null) history.add(was);
+    await _playItem(it);
+  }
+
+  Future<void> _playItem(VoiceItem it) {
+    final Course? c = it.course;
+    final Lesson? l = it.lesson;
+    if (c != null && l != null) return _playLesson(c, l);
+    return _playText(it.id, it.text, it.title);
+  }
 
   bool playing = false;
   bool loading = false;
@@ -288,9 +449,8 @@ class VoicePlayer extends ChangeNotifier {
 
   /// The lesson after this one, if there is one.
   Lesson? get next {
-    final Course? c = course;
-    final Lesson? l = lesson;
-    return c == null || l == null ? null : nextLessonOf(c, l);
+    final List<VoiceItem> u = upcoming;
+    return u.isEmpty ? null : u.first.lesson;
   }
 
   /// The cover of what is playing.
@@ -357,7 +517,16 @@ class VoicePlayer extends ChangeNotifier {
   }
 
   /// Plays [lesson] of [course], from where the reader stopped in it.
+  /// Anything played this way starts afresh: the queue follows the course.
   Future<void> playLesson(Course course, Lesson lesson) async {
+    if (current == lesson.id) return resume();
+    final VoiceItem? was = currentItem;
+    if (was != null) history.add(was);
+    _clearQueue();
+    return _playLesson(course, lesson);
+  }
+
+  Future<void> _playLesson(Course course, Lesson lesson) async {
     if (current == lesson.id) return resume();
     await _save(force: true);
     this.course = course;
@@ -383,9 +552,18 @@ class VoicePlayer extends ChangeNotifier {
     if (current == id) return resume();
     final (Course, Lesson)? found = findLesson(id);
     if (found != null) return playLesson(found.$1, found.$2);
+    final VoiceItem? was = currentItem;
+    if (was != null) history.add(was);
+    _clearQueue();
+    return _playText(id, text, title);
+  }
+
+  Future<void> _playText(String id, String text, String? title) async {
+    if (current == id) return resume();
     await _save(force: true);
     course = null;
     lesson = null;
+    _text = text;
     return _load(id, text, title);
   }
 
@@ -402,6 +580,11 @@ class VoicePlayer extends ChangeNotifier {
     loading = true;
     _ending = false;
     _changed();
+    if (!audio) {
+      loading = false;
+      _changed();
+      return;
+    }
     try {
       await VoiceBackground.ensure(this);
       final AudioSession session = await AudioSession.instance;
@@ -432,16 +615,12 @@ class VoicePlayer extends ChangeNotifier {
     if (_ending) return;
     _ending = true;
     final Lesson? l = lesson;
-    final Course? c = course;
     if (l != null) await VoiceMemory.instance.finished(l.id);
     if (sleepAtEnd) {
       cancelSleep();
       return;
     }
-    final Lesson? n = c == null || l == null ? null : nextLessonOf(c, l);
-    if (autoContinue && c != null && n != null) {
-      await playLesson(c, n);
-    }
+    if (autoContinue && hasNext) await skipToNext();
   }
 
   Future<void> _save({bool force = false}) async {
@@ -493,11 +672,30 @@ class VoicePlayer extends ChangeNotifier {
     await p.seek(to);
   }
 
-  /// On to the next lesson of the course, if there is one.
+  /// On to the next in the queue, if there is one.
   Future<void> skipToNext() async {
-    final Course? c = course;
-    final Lesson? n = next;
-    if (c != null && n != null) await playLesson(c, n);
+    if (!hasNext) return;
+    _fix();
+    final VoiceItem it = _queue.removeAt(0);
+    final VoiceItem? was = currentItem;
+    if (was != null) history.add(was);
+    await _playItem(it);
+  }
+
+  /// Back to the start of this one; at its start (the first three
+  /// seconds), back to the one before.
+  Future<void> skipToPrevious() async {
+    if (position > const Duration(seconds: 3) || history.isEmpty) {
+      position = Duration.zero;
+      _changed();
+      await _player?.seek(Duration.zero);
+      return;
+    }
+    _fix();
+    final VoiceItem back = history.removeLast();
+    final VoiceItem? was = currentItem;
+    if (was != null) _queue.insert(0, was);
+    await _playItem(back);
   }
 
   Future<void> setSpeed(double value) async {
@@ -547,6 +745,8 @@ class VoicePlayer extends ChangeNotifier {
     lesson = null;
     playing = false;
     position = Duration.zero;
+    history.clear();
+    _clearQueue();
     cancelSleep();
     await _player?.stop();
     VoiceBackground.stopped();
@@ -585,6 +785,9 @@ class VoicePlayer extends ChangeNotifier {
     position = Duration.zero;
     duration = Duration.zero;
     speed = 1;
+    autoContinue = true;
+    history.clear();
+    _clearQueue();
     _sleep?.cancel();
     sleepAt = null;
     sleepAtEnd = false;

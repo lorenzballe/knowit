@@ -16,7 +16,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/books/player_room.dart';
 import 'package:astuto/courses/courses.dart';
-import 'package:astuto/courses/courses_screen.dart' show CourseTile;
+import 'package:astuto/courses/courses_screen.dart'
+    show CourseScreen, CourseTile;
 import 'package:astuto/courses/voice.dart';
 import 'package:astuto/courses/voice_player_view.dart';
 import 'package:astuto/l10n/app_localizations.dart';
@@ -135,6 +136,7 @@ class _Explore extends StatelessWidget {
 void main() {
   setUpAll(() async {
     VoiceMotion.enabled = false;
+    VoicePlayer.audio = false;
     await _loadFonts();
   });
 
@@ -208,18 +210,43 @@ void main() {
     await snap(t, 'now-playing');
   });
 
-  testWidgets('now playing, scrolled to up next', (t) async {
+  testWidgets('now playing, the queue', (t) async {
     await frame(t, const _Explore());
     VoicePlayer.instance.setSleep(after: const Duration(minutes: 30));
+    VoicePlayer.instance.playNext(VoiceItem.of(kCourses[9], kCourses[9].lessons[0]));
+    VoicePlayer.instance.addToQueue(
+      const VoiceItem(
+        id: 'card-octopus',
+        title: 'Why an octopus has three hearts',
+        text: '',
+      ),
+    );
     await t.tap(find.byKey(const ValueKey('mini-voice-open')));
     await t.pumpAndSettle();
-    await t.drag(
-      find.byKey(const ValueKey('now-playing')),
-      const Offset(0, -420),
-    );
-    await t.pumpAndSettle();
-    await snap(t, 'now-playing-up-next');
+    await t.tap(find.byKey(const ValueKey('now-playing-queue')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    await snap(t, 'now-playing-queue');
     VoicePlayer.instance.cancelSleep();
+  });
+
+  testWidgets('now playing, a queued lesson\'s menu', (t) async {
+    await frame(t, const _Explore());
+    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('now-playing-queue')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(ValueKey('queue-more-${course.lessons[3].id}')));
+    await t.pumpAndSettle();
+    await snap(t, 'queue-menu');
+  });
+
+  testWidgets('play all on a course', (t) async {
+    await frame(t, CourseScreen(course: kCourses[9]));
+    VoicePlayer.instance.debugReset();
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    await snap(t, 'play-all');
   });
 
   testWidgets('now playing, scrubbing', (t) async {

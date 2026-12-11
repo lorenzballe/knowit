@@ -474,6 +474,20 @@ class _CourseHead extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
+              PlayAllButton(
+                label: done > 0 && done < total ? 'Play the rest' : 'Play all',
+                items: [
+                  for (final Lesson l in course.lessons.skip(
+                    done >= total
+                        ? 0
+                        : course.lessons.indexWhere(
+                            (l) => !CourseProgress.instance.isDone(l.id),
+                          ),
+                  ))
+                    VoiceItem.of(course, l),
+                ],
+              ),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Text(

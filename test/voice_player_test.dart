@@ -14,6 +14,7 @@ void main() {
 
   setUp(() {
     VoiceMotion.enabled = false;
+    VoicePlayer.audio = false;
     SharedPreferences.setMockInitialValues({});
     VoiceMemory.instance.reset();
     VoicePlayer.instance.debugReset();
@@ -94,6 +95,54 @@ void main() {
       expect(v.next?.id, lessons[5].id);
       expect(v.subtitle, 'Astute · ${course.title}');
       expect(findLesson(lessons[4].id)?.$1.id, course.id);
+    });
+  });
+
+  group('queue', () {
+    test('follows the course until changed by hand', () {
+      final VoicePlayer v = VoicePlayer.instance;
+      v.debugShow(course, lessons[0]);
+      expect(v.queueSet, isFalse);
+      expect(v.upcoming.length, lessons.length - 1);
+      v.setAutoContinue(false);
+      expect(v.upcoming, isEmpty);
+      v.setAutoContinue(true);
+      v.playNext(VoiceItem.of(course, lessons[5]));
+      expect(v.queueSet, isTrue);
+      expect(v.upcoming.first.id, lessons[5].id);
+      expect(v.upcoming.where((i) => i.id == lessons[5].id).length, 1);
+    });
+    test('remove, move, add', () {
+      final VoicePlayer v = VoicePlayer.instance;
+      v.debugShow(course, lessons[0]);
+      v.removeFromQueue(0);
+      expect(v.upcoming.first.id, lessons[2].id);
+      v.moveInQueue(0, 2);
+      expect(v.upcoming.map((i) => i.id).take(3), [
+        lessons[3].id,
+        lessons[4].id,
+        lessons[2].id,
+      ]);
+      const VoiceItem card = VoiceItem(
+        id: 'card-1',
+        title: 'A card',
+        text: 'x',
+      );
+      v.addToQueue(card);
+      expect(v.upcoming.last, card);
+      expect(card.minutes, isNull);
+    });
+    test('next and previous walk the queue', () async {
+      final VoicePlayer v = VoicePlayer.instance;
+      v.debugShow(course, lessons[0]);
+      expect(v.hasPrevious, isFalse);
+      await v.skipToNext();
+      expect(v.current, lessons[1].id);
+      expect(v.history.single.id, lessons[0].id);
+      await v.skipToPrevious();
+      expect(v.current, lessons[0].id);
+      expect(v.upcoming.first.id, lessons[1].id);
+      await v.stop();
     });
   });
 
@@ -182,6 +231,51 @@ void main() {
       expect(find.byKey(const ValueKey('mini-voice-player')), findsNothing);
     });
 
+    testWidgets('the queue opens in place of the cover, and trims', (t) async {
+      await t.binding.setSurfaceSize(const Size(402, 874));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(app());
+      VoicePlayer.instance.debugShow(course, lessons[1]);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('now-playing-queue')));
+      await t.pumpAndSettle();
+      expect(find.text('Playing next'), findsOneWidget);
+      expect(find.byKey(ValueKey('queue-${lessons[2].id}')), findsOneWidget);
+      await t.tap(find.byKey(ValueKey('queue-more-${lessons[2].id}')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('queue-action-remove')));
+      await t.pumpAndSettle();
+      expect(find.byKey(ValueKey('queue-${lessons[2].id}')), findsNothing);
+      expect(VoicePlayer.instance.upcoming.first.id, lessons[3].id);
+    });
+
+    testWidgets('play all queues a course', (t) async {
+      await t.pumpWidget(
+        MaterialApp(
+          theme: buildAstutoTheme(Brightness.dark),
+          home: Scaffold(
+            body: Center(
+              child: PlayAllButton(
+                items: [
+                  for (final l in lessons.take(3)) VoiceItem.of(course, l),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.byKey(const ValueKey('play-all')));
+      await t.pump();
+      final VoicePlayer v = VoicePlayer.instance;
+      expect(v.current, lessons[0].id);
+      expect(v.queueSet, isTrue);
+      expect(v.upcoming.map((i) => i.id), [lessons[1].id, lessons[2].id]);
+      await v.stop();
+    });
+
     testWidgets('a tap opens Now playing, with up next', (t) async {
       await t.binding.setSurfaceSize(const Size(402, 874));
       addTearDown(() => t.binding.setSurfaceSize(null));
@@ -192,7 +286,7 @@ void main() {
       await t.tap(find.byKey(const ValueKey('mini-voice-open')));
       await t.pumpAndSettle();
       expect(find.byKey(const ValueKey('now-playing')), findsOneWidget);
-      expect(find.text('Up next'), findsWidgets);
+      expect(find.byKey(const ValueKey('now-playing-next')), findsOneWidget);
       // Under the sheet, the small player steps aside.
       expect(opacity(t), 0);
     });

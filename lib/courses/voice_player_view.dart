@@ -6,8 +6,9 @@
 /// or crossed out, it stops), a tap from the whole "Now playing" (the cover
 /// large over a slow, breathing wash of its own colours, a bar that thickens
 /// under the finger and shows the time, fifteen seconds back and on, speed,
-/// a sleep timer, the output, and the course's lessons still to come, which
-/// follow on their own), and "Continue listening", which picks a lesson up
+/// a sleep timer, previous and next, and a queue to open in place of the
+/// cover, "Playing next", to reorder and trim by hand), "Play all" for a
+/// course, and "Continue listening", which picks a lesson up
 /// where it was left.
 ///
 /// The small player never covers a card: like the book's
@@ -717,9 +718,17 @@ class _WashState extends State<_Wash> with SingleTickerProviderStateMixin {
   }
 }
 
-/// The whole player.
+/// The whole player, after Apple Music and Particle: the cover large over
+/// a wash of its own colours, or, with the queue open, what plays now in a
+/// line at the top and "Playing next" under it (covers, titles, lengths,
+/// a "…" for play next and remove, a handle to drag them into order); the
+/// bar to seek along, then previous, fifteen back, play, next in glass,
+/// and along the foot speed, the sleep timer and the queue.
 class NowPlayingSheet extends StatefulWidget {
-  const NowPlayingSheet({super.key});
+  const NowPlayingSheet({super.key, this.queue = false});
+
+  /// Whether it opens on the queue.
+  final bool queue;
 
   @override
   State<NowPlayingSheet> createState() => _NowPlayingSheetState();
@@ -727,8 +736,7 @@ class NowPlayingSheet extends StatefulWidget {
 
 class _NowPlayingSheetState extends State<NowPlayingSheet> {
   Timer? _tick;
-  final ScrollController _scroll = ScrollController();
-  final GlobalKey _upNext = GlobalKey();
+  late bool _queue = widget.queue;
 
   @override
   void initState() {
@@ -742,19 +750,10 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
   @override
   void dispose() {
     _tick?.cancel();
-    _scroll.dispose();
     super.dispose();
   }
 
-  void _toUpNext() {
-    final BuildContext? at = _upNext.currentContext;
-    if (at == null) return;
-    Scrollable.ensureVisible(
-      at,
-      duration: const Duration(milliseconds: 520),
-      curve: Curves.easeOutCubic,
-    );
-  }
+  void _toggleQueue() => setState(() => _queue = !_queue);
 
   @override
   Widget build(BuildContext context) {
@@ -767,14 +766,6 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
       builder: (context, _) {
         final CoverSpec cover = v.cover;
         final Course? course = v.course;
-        final Lesson? lesson = v.lesson;
-        final List<Lesson> upNext = course == null || lesson == null
-            ? const []
-            : upNextOf(course, lesson);
-        final int index = course == null || lesson == null
-            ? 0
-            : course.lessons.indexWhere((l) => l.id == lesson.id) + 1;
-        final double art = (mq.size.width - 64).clamp(200.0, 340.0);
         final Duration? left = v.sleepLeft;
         return Container(
           key: const ValueKey('now-playing'),
@@ -786,325 +777,265 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
           child: Stack(
             children: [
               Positioned.fill(child: _Wash(cover: cover)),
-              CustomScrollView(
-                controller: _scroll,
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const SizedBox(height: 7),
-                          Center(
-                            child: Container(
-                              width: 36,
-                              height: 5,
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.32),
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
+              Column(
+                children: [
+                  const SizedBox(height: 7),
+                  Container(
+                    width: 36,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.32),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Row(
+                      children: [
+                        _Press(
+                          key: const ValueKey('now-playing-close'),
+                          label: 'Close',
+                          onTap: () => Navigator.of(context).maybePop(),
+                          child: const _GlassDot(
+                            icon: CupertinoIcons.chevron_down,
                           ),
-                          const SizedBox(height: 8),
-                          Row(
+                        ),
+                        Expanded(
+                          child: Column(
                             children: [
-                              _Press(
-                                key: const ValueKey('now-playing-close'),
-                                label: 'Close',
-                                onTap: () => Navigator.of(context).maybePop(),
-                                child: const _GlassDot(
-                                  icon: CupertinoIcons.chevron_down,
+                              Text(
+                                v.queueSet
+                                    ? 'PLAYING FROM YOUR QUEUE'
+                                    : course != null
+                                    ? 'PLAYING FROM COURSE'
+                                    : 'PLAYING',
+                                style: AppText.label(
+                                  size: 9.5,
+                                  spacing: 1.6,
+                                  weight: FontWeight.w700,
+                                  color: Colors.white.withValues(alpha: 0.55),
                                 ),
                               ),
-                              Expanded(
-                                child: Column(
-                                  children: [
-                                    Text(
-                                      'PLAYING FROM COURSE',
-                                      style: AppText.label(
-                                        size: 9.5,
-                                        spacing: 1.6,
-                                        weight: FontWeight.w700,
-                                        color: Colors.white.withValues(
-                                          alpha: 0.55,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 3),
-                                    Text(
-                                      course?.title ?? 'Astute',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: AppText.body(
-                                        size: 13.5,
-                                        weight: FontWeight.w700,
-                                        color: ink,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              _Press(
-                                label: 'Up next',
-                                onTap: _toUpNext,
-                                child: const _GlassDot(
-                                  icon: CupertinoIcons.ellipsis,
+                              const SizedBox(height: 3),
+                              Text(
+                                course?.title ?? 'Astute',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.body(
+                                  size: 13.5,
+                                  weight: FontWeight.w700,
+                                  color: ink,
                                 ),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 30),
-                          Center(
-                            child: AnimatedScale(
-                              scale: v.playing ? 1 : 0.82,
-                              duration: const Duration(milliseconds: 520),
-                              curve: v.playing
-                                  ? Curves.easeOutBack
-                                  : Curves.easeOutCubic,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(14),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(
-                                        alpha: v.playing ? 0.5 : 0.3,
-                                      ),
-                                      blurRadius: v.playing ? 50 : 24,
-                                      offset: Offset(0, v.playing ? 26 : 12),
-                                    ),
-                                  ],
-                                ),
-                                child: CourseCover(
-                                  spec: cover,
-                                  size: art,
-                                  radius: 14,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 36),
-                          Text(
-                            v.title ?? 'Playing',
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppText.display(
-                              size: 25,
-                              height: 1.12,
+                        ),
+                        _Press(
+                          label: 'More',
+                          onTap: () {
+                            final VoiceItem? it = v.currentItem;
+                            if (it != null) {
+                              _itemMenu(context, it, index: null);
+                            }
+                          },
+                          child: const _GlassDot(icon: CupertinoIcons.ellipsis),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: Duration(
+                        milliseconds: VoiceMotion.of(context) ? 320 : 0,
+                      ),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      transitionBuilder: (c, a) => FadeTransition(
+                        opacity: a,
+                        child: ScaleTransition(
+                          scale: Tween(begin: 0.97, end: 1.0).animate(a),
+                          child: c,
+                        ),
+                      ),
+                      child: _queue
+                          ? _QueueView(key: const ValueKey('q'), v: v)
+                          : _ArtView(key: const ValueKey('art'), v: v),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    child: _Scrubber(v: v),
+                  ),
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _Press(
+                          key: const ValueKey('now-playing-prev'),
+                          label: 'Previous',
+                          onTap: v.skipToPrevious,
+                          child: const _GlassButton(
+                            size: 58,
+                            child: Icon(
+                              CupertinoIcons.backward_fill,
+                              size: 24,
                               color: ink,
                             ),
                           ),
-                          const SizedBox(height: 5),
-                          Text(
-                            course == null
-                                ? 'Astute'
-                                : 'Lesson $index of ${course.lessons.length}'
-                                      ' · ${course.subject.name}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppText.body(
-                              size: 15,
-                              weight: FontWeight.w500,
-                              color: soft,
+                        ),
+                        _Press(
+                          key: const ValueKey('now-playing-back'),
+                          label: 'Back 15 seconds',
+                          onTap: () => v.skip(-VoicePlayer.skipBy),
+                          child: const _GlassButton(
+                            size: 58,
+                            child: Skip15Icon(
+                              forward: false,
+                              size: 27,
+                              color: ink,
                             ),
                           ),
-                          const SizedBox(height: 22),
-                          _Scrubber(v: v),
-                          const SizedBox(height: 16),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              _Press(
-                                key: const ValueKey('now-playing-back'),
-                                label: 'Back 15 seconds',
-                                onTap: () => v.skip(-VoicePlayer.skipBy),
-                                child: const SizedBox.square(
-                                  dimension: 60,
-                                  child: Skip15Icon(
-                                    forward: false,
-                                    size: 34,
-                                    color: ink,
-                                  ),
-                                ),
-                              ),
-                              _Press(
-                                key: const ValueKey('now-playing-play'),
-                                label: v.playing ? 'Pause' : 'Play',
-                                scale: 0.8,
-                                onTap: v.playing ? v.pause : v.resume,
-                                child: SizedBox.square(
-                                  dimension: 84,
-                                  child: AnimatedSwitcher(
+                        ),
+                        _Press(
+                          key: const ValueKey('now-playing-play'),
+                          label: v.playing ? 'Pause' : 'Play',
+                          scale: 0.84,
+                          onTap: v.playing ? v.pause : v.resume,
+                          child: _GlassButton(
+                            size: 82,
+                            tint: cover.color,
+                            child: v.loading
+                                ? const SizedBox.square(
+                                    dimension: 30,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.6,
+                                      color: ink,
+                                    ),
+                                  )
+                                : AnimatedSwitcher(
                                     duration: const Duration(milliseconds: 180),
                                     transitionBuilder: (c, a) =>
                                         ScaleTransition(scale: a, child: c),
-                                    child: Icon(
-                                      v.playing
-                                          ? CupertinoIcons.pause_fill
-                                          : CupertinoIcons.play_fill,
+                                    child: Padding(
                                       key: ValueKey(v.playing),
-                                      size: 54,
-                                      color: ink,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              _Press(
-                                key: const ValueKey('now-playing-forward'),
-                                label: 'Forward 15 seconds',
-                                onTap: () => v.skip(VoicePlayer.skipBy),
-                                child: const SizedBox.square(
-                                  dimension: 60,
-                                  child: Skip15Icon(
-                                    forward: true,
-                                    size: 34,
-                                    color: ink,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 22),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              _Labelled(
-                                key: const ValueKey('now-playing-speed'),
-                                label: 'Speed',
-                                onTap: () => v.setSpeed(v.nextSpeed),
-                                top: Text(
-                                  speedLabel(v.speed),
-                                  style: _tabular(
-                                    AppText.body(
-                                      size: 17,
-                                      weight: FontWeight.w700,
-                                      color: v.speed == 1 ? soft : ink,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              _Labelled(
-                                key: const ValueKey('now-playing-sleep'),
-                                label: v.sleepAtEnd
-                                    ? 'End of lesson'
-                                    : left != null
-                                    ? '${(left.inSeconds / 60).ceil()} min'
-                                    : 'Sleep',
-                                lit: v.sleepAtEnd || left != null,
-                                onTap: () => showSleepTimer(context),
-                                top: Icon(
-                                  v.sleepAtEnd || left != null
-                                      ? CupertinoIcons.moon_zzz_fill
-                                      : CupertinoIcons.moon_zzz,
-                                  size: 21,
-                                  color: v.sleepAtEnd || left != null
-                                      ? ink
-                                      : soft,
-                                ),
-                              ),
-                              _Labelled(
-                                label: 'iPhone',
-                                onTap: () {},
-                                top: Icon(
-                                  Icons.airplay_rounded,
-                                  size: 21,
-                                  color: soft,
-                                ),
-                              ),
-                              _Labelled(
-                                label: 'Up next',
-                                onTap: _toUpNext,
-                                top: Icon(
-                                  CupertinoIcons.list_bullet,
-                                  size: 21,
-                                  color: soft,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 40),
-                          if (course != null && lesson != null)
-                            Row(
-                              key: _upNext,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        upNext.isEmpty
-                                            ? 'Last lesson'
-                                            : 'Up next',
-                                        style: AppText.display(
-                                          size: 22,
-                                          color: ink,
-                                        ),
+                                      padding: EdgeInsets.only(
+                                        left: v.playing ? 0 : 4,
                                       ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        upNext.isEmpty
-                                            ? 'The course ends here'
-                                            : '${upNext.length} lessons · '
-                                                  '${upNext.fold<int>(0, (s, l) => s + l.minutes)} min',
-                                        style: AppText.body(
-                                          size: 13,
-                                          weight: FontWeight.w500,
-                                          color: Colors.white.withValues(
-                                            alpha: 0.5,
-                                          ),
-                                        ),
+                                      child: Icon(
+                                        v.playing
+                                            ? CupertinoIcons.pause_fill
+                                            : CupertinoIcons.play_fill,
+                                        size: 36,
+                                        color: ink,
                                       ),
-                                    ],
-                                  ),
-                                ),
-                                Text(
-                                  'Autoplay',
-                                  style: AppText.body(
-                                    size: 13,
-                                    weight: FontWeight.w600,
-                                    color: soft,
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                Transform.scale(
-                                  scale: 0.8,
-                                  child: Switch.adaptive(
-                                    key: const ValueKey('now-playing-auto'),
-                                    value: v.autoContinue,
-                                    activeTrackColor: cover.color,
-                                    inactiveTrackColor: Colors.white.withValues(
-                                      alpha: 0.16,
                                     ),
-                                    thumbColor: const WidgetStatePropertyAll(
-                                      Colors.white,
-                                    ),
-                                    trackOutlineColor:
-                                        const WidgetStatePropertyAll(
-                                          Colors.transparent,
-                                        ),
-                                    onChanged: v.setAutoContinue,
                                   ),
-                                ),
-                              ],
+                          ),
+                        ),
+                        _Press(
+                          key: const ValueKey('now-playing-forward'),
+                          label: 'Forward 15 seconds',
+                          onTap: () => v.skip(VoicePlayer.skipBy),
+                          child: const _GlassButton(
+                            size: 58,
+                            child: Skip15Icon(
+                              forward: true,
+                              size: 27,
+                              color: ink,
                             ),
-                          const SizedBox(height: 8),
+                          ),
+                        ),
+                        _Press(
+                          key: const ValueKey('now-playing-next'),
+                          label: 'Next',
+                          onTap: v.hasNext ? v.skipToNext : null,
+                          child: _GlassButton(
+                            size: 58,
+                            child: Icon(
+                              CupertinoIcons.forward_fill,
+                              size: 24,
+                              color: v.hasNext
+                                  ? ink
+                                  : Colors.white.withValues(alpha: 0.3),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  _Glass(
+                    radius: 30,
+                    tint: cover.color,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _Labelled(
+                            key: const ValueKey('now-playing-speed'),
+                            label: 'Speed',
+                            onTap: () => v.setSpeed(v.nextSpeed),
+                            top: Text(
+                              speedLabel(v.speed),
+                              style: _tabular(
+                                AppText.body(
+                                  size: 17,
+                                  weight: FontWeight.w700,
+                                  color: v.speed == 1 ? soft : ink,
+                                ),
+                              ),
+                            ),
+                          ),
+                          _Labelled(
+                            key: const ValueKey('now-playing-sleep'),
+                            label: v.sleepAtEnd
+                                ? 'At end'
+                                : left != null
+                                ? '${(left.inSeconds / 60).ceil()} min'
+                                : 'Sleep',
+                            lit: v.sleepAtEnd || left != null,
+                            onTap: () => showSleepTimer(context),
+                            top: Icon(
+                              v.sleepAtEnd || left != null
+                                  ? CupertinoIcons.moon_zzz_fill
+                                  : CupertinoIcons.moon_zzz,
+                              size: 21,
+                              color: v.sleepAtEnd || left != null ? ink : soft,
+                            ),
+                          ),
+                          _Labelled(
+                            key: const ValueKey('now-playing-queue'),
+                            label: 'Queue',
+                            lit: _queue,
+                            onTap: _toggleQueue,
+                            top: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: _queue
+                                    ? Colors.white.withValues(alpha: 0.9)
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Icon(
+                                CupertinoIcons.list_bullet,
+                                size: 19,
+                                color: _queue ? Colors.black : soft,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
                   ),
-                  if (course != null)
-                    SliverList.builder(
-                      itemCount: upNext.length,
-                      itemBuilder: (context, i) => _UpNextRow(
-                        course: course,
-                        lesson: upNext[i],
-                        number: index + i + 1,
-                      ),
-                    ),
-                  SliverToBoxAdapter(
-                    child: SizedBox(height: mq.padding.bottom + 28),
-                  ),
+                  SizedBox(height: mq.padding.bottom + 14),
                 ],
               ),
             ],
@@ -1113,6 +1044,517 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
       },
     );
   }
+}
+
+/// The cover large, the title and where it is from.
+class _ArtView extends StatelessWidget {
+  const _ArtView({super.key, required this.v});
+  final VoicePlayer v;
+
+  @override
+  Widget build(BuildContext context) {
+    final Course? course = v.course;
+    final Lesson? lesson = v.lesson;
+    final int index = course == null || lesson == null
+        ? 0
+        : course.lessons.indexWhere((l) => l.id == lesson.id) + 1;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double art = math
+            .min(box.maxWidth - 64, box.maxHeight - 130)
+            .clamp(120.0, 340.0);
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Spacer(),
+              Center(
+                child: AnimatedScale(
+                  scale: v.playing ? 1 : 0.84,
+                  duration: const Duration(milliseconds: 520),
+                  curve: v.playing ? Curves.easeOutBack : Curves.easeOutCubic,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(
+                            alpha: v.playing ? 0.5 : 0.3,
+                          ),
+                          blurRadius: v.playing ? 50 : 24,
+                          offset: Offset(0, v.playing ? 26 : 12),
+                        ),
+                      ],
+                    ),
+                    child: CourseCover(spec: v.cover, size: art, radius: 14),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              Text(
+                v.title ?? 'Playing',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.display(
+                  size: 25,
+                  height: 1.12,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                v.loading
+                    ? 'Preparing the voice…'
+                    : course == null
+                    ? 'Astute'
+                    : 'Lesson $index of ${course.lessons.length}'
+                          ' · ${course.subject.name}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.body(
+                  size: 15,
+                  weight: FontWeight.w500,
+                  color: Colors.white.withValues(alpha: 0.62),
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// What plays now in a line, then "Playing next": the queue, in order,
+/// to change by hand.
+class _QueueView extends StatelessWidget {
+  const _QueueView({super.key, required this.v});
+  final VoicePlayer v;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<VoiceItem> next = v.upcoming;
+    final VoiceItem? now = v.currentItem;
+    final Color faint = Colors.white.withValues(alpha: 0.5);
+    final int minutes = next.fold<int>(0, (s, i) => s + (i.minutes ?? 0));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 18),
+        if (now != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 12, 0),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: CourseCover(spec: now.cover, size: 76, radius: 10),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          _Bars(on: v.playing, color: v.cover.color),
+                          const SizedBox(width: 7),
+                          Text(
+                            v.loading
+                                ? 'PREPARING'
+                                : v.playing
+                                ? 'NOW PLAYING'
+                                : 'PAUSED',
+                            style: AppText.label(
+                              size: 10,
+                              spacing: 1.8,
+                              weight: FontWeight.w700,
+                              color: faint,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        now.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.display(
+                          size: 19,
+                          height: 1.15,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 18),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 16, 4),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Playing next',
+                      style: AppText.display(size: 21, color: Colors.white),
+                    ),
+                    Text(
+                      next.isEmpty
+                          ? 'Nothing after this'
+                          : '${next.length} '
+                                '${next.length == 1 ? 'item' : 'items'}'
+                                '${minutes > 0 ? ' · $minutes min' : ''}',
+                      style: AppText.body(
+                        size: 12.5,
+                        weight: FontWeight.w500,
+                        color: faint,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                'Autoplay',
+                style: AppText.body(
+                  size: 13,
+                  weight: FontWeight.w600,
+                  color: Colors.white.withValues(alpha: 0.62),
+                ),
+              ),
+              Transform.scale(
+                scale: 0.8,
+                child: Switch.adaptive(
+                  key: const ValueKey('now-playing-auto'),
+                  value: v.autoContinue,
+                  activeTrackColor: v.cover.color,
+                  inactiveTrackColor: Colors.white.withValues(alpha: 0.16),
+                  thumbColor: const WidgetStatePropertyAll(Colors.white),
+                  trackOutlineColor: const WidgetStatePropertyAll(
+                    Colors.transparent,
+                  ),
+                  onChanged: v.setAutoContinue,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ShaderMask(
+            shaderCallback: (r) => const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.transparent,
+                Colors.white,
+                Colors.white,
+                Colors.transparent,
+              ],
+              stops: [0, 0.04, 0.9, 1],
+            ).createShader(r),
+            blendMode: BlendMode.dstIn,
+            child: next.isEmpty
+                ? Center(
+                    child: Text(
+                      v.course == null
+                          ? 'Add lessons with “Play next”.'
+                          : 'The course ends here.',
+                      style: AppText.body(size: 14, color: faint),
+                    ),
+                  )
+                : ReorderableListView.builder(
+                    key: const ValueKey('now-playing-queue-list'),
+                    padding: const EdgeInsets.only(top: 6, bottom: 20),
+                    buildDefaultDragHandles: false,
+                    itemCount: next.length,
+                    onReorderItem: v.moveInQueue,
+                    proxyDecorator: (child, i, a) => Material(
+                      color: Colors.white.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(14),
+                      child: child,
+                    ),
+                    itemBuilder: (context, i) => _QueueRow(
+                      key: ValueKey('queue-${next[i].id}'),
+                      item: next[i],
+                      index: i,
+                    ),
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Three bars that dance while it plays, still when paused.
+class _Bars extends StatelessWidget {
+  const _Bars({required this.on, required this.color});
+  final bool on;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.end,
+    children: [
+      for (final double h
+          in on ? const [7.0, 11.0, 5.0] : const [3.0, 3.0, 3.0])
+        Container(
+          width: 2.6,
+          height: h,
+          margin: const EdgeInsets.only(right: 1.6),
+          decoration: BoxDecoration(
+            color: Color.lerp(color, Colors.white, 0.35),
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
+    ],
+  );
+}
+
+/// One in the queue: its cover, title, how long, a "…" and a handle.
+class _QueueRow extends StatelessWidget {
+  const _QueueRow({super.key, required this.item, required this.index});
+  final VoiceItem item;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final int? m = item.minutes;
+    final Duration kept = VoiceMemory.instance.positionOf(item.id);
+    final Color faint = Colors.white.withValues(alpha: 0.5);
+    return InkWell(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        VoicePlayer.instance.playFromQueue(index);
+      },
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 7, 6, 7),
+        child: Row(
+          children: [
+            CourseCover(spec: item.cover, size: 54, radius: 8),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 15,
+                      height: 1.25,
+                      weight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Row(
+                    children: [
+                      Text(
+                        m == null ? '-:--' : '$m min',
+                        style: _tabular(
+                          AppText.body(
+                            size: 12.5,
+                            weight: FontWeight.w500,
+                            color: faint,
+                          ),
+                        ),
+                      ),
+                      if (m == null) ...[
+                        const SizedBox(width: 8),
+                        SizedBox.square(
+                          dimension: 11,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.6,
+                            color: faint,
+                          ),
+                        ),
+                      ],
+                      if (kept > Duration.zero)
+                        Text(
+                          ' · started',
+                          style: AppText.body(
+                            size: 12.5,
+                            weight: FontWeight.w500,
+                            color: faint,
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            _Press(
+              key: ValueKey('queue-more-${item.id}'),
+              label: 'More',
+              onTap: () => _itemMenu(context, item, index: index),
+              child: SizedBox(
+                width: 40,
+                height: 44,
+                child: Icon(
+                  CupertinoIcons.ellipsis,
+                  size: 20,
+                  color: Colors.white.withValues(alpha: 0.7),
+                ),
+              ),
+            ),
+            ReorderableDragStartListener(
+              index: index,
+              child: SizedBox(
+                width: 36,
+                height: 44,
+                child: Icon(
+                  CupertinoIcons.line_horizontal_3,
+                  size: 20,
+                  color: Colors.white.withValues(alpha: 0.4),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// What can be done with [item]: from the queue (at [index]) play it now,
+/// next, or take it out; what is playing, go to its course's lessons.
+Future<void> _itemMenu(
+  BuildContext context,
+  VoiceItem item, {
+  required int? index,
+}) {
+  final VoicePlayer v = VoicePlayer.instance;
+  return showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    barrierColor: Colors.black.withValues(alpha: 0.4),
+    builder: (context) {
+      Widget action(
+        String key,
+        IconData icon,
+        String label,
+        VoidCallback go, {
+        bool danger = false,
+      }) => _Press(
+        key: ValueKey('queue-action-$key'),
+        label: label,
+        onTap: () {
+          Navigator.of(context).pop();
+          go();
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          child: Row(
+            children: [
+              Icon(
+                icon,
+                size: 20,
+                color: danger ? const Color(0xFFFF6B6B) : Colors.white,
+              ),
+              const SizedBox(width: 14),
+              Text(
+                label,
+                style: AppText.body(
+                  size: 16,
+                  weight: FontWeight.w600,
+                  color: danger ? const Color(0xFFFF6B6B) : Colors.white,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          child: _Glass(
+            radius: 26,
+            tint: item.cover.color,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  child: Row(
+                    children: [
+                      CourseCover(spec: item.cover, size: 44, radius: 7),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          item.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.body(
+                            size: 14.5,
+                            weight: FontWeight.w700,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (index != null) ...[
+                  action(
+                    'now',
+                    CupertinoIcons.play_fill,
+                    'Play now',
+                    () => v.playFromQueue(index),
+                  ),
+                  action('next', CupertinoIcons.text_insert, 'Play next', () {
+                    v.removeFromQueue(index);
+                    v.playNext(item);
+                  }),
+                  action(
+                    'remove',
+                    CupertinoIcons.minus_circle,
+                    'Remove from queue',
+                    () => v.removeFromQueue(index),
+                    danger: true,
+                  ),
+                ] else
+                  action(
+                    'restart',
+                    CupertinoIcons.backward_end_fill,
+                    'Play from the start',
+                    () => v.seek(Duration.zero),
+                  ),
+                const SizedBox(height: 8),
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// A round button of liquid glass, for the transport.
+class _GlassButton extends StatelessWidget {
+  const _GlassButton({required this.size, required this.child, this.tint});
+  final double size;
+  final Widget child;
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: _Glass(
+      radius: size / 2,
+      tint: tint,
+      child: Center(child: child),
+    ),
+  );
 }
 
 /// A round glass button, for the sheet's corners.
@@ -1303,98 +1745,6 @@ class _ScrubberState extends State<_Scrubber> {
           ],
         );
       },
-    );
-  }
-}
-
-class _UpNextRow extends StatelessWidget {
-  const _UpNextRow({
-    required this.course,
-    required this.lesson,
-    required this.number,
-  });
-  final Course course;
-  final Lesson lesson;
-  final int number;
-
-  @override
-  Widget build(BuildContext context) {
-    final Duration kept = VoiceMemory.instance.positionOf(lesson.id);
-    return InkWell(
-      key: ValueKey('up-next-${lesson.id}'),
-      onTap: () {
-        HapticFeedback.selectionClick();
-        VoicePlayer.instance.playLesson(course, lesson);
-      },
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(32, 8, 24, 8),
-        child: Row(
-          children: [
-            Stack(
-              children: [
-                CourseCover(spec: CoverSpec.of(course), size: 48, radius: 8),
-                Positioned(
-                  right: 3,
-                  bottom: 3,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 5,
-                      vertical: 1,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.55),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      '$number',
-                      style: _tabular(
-                        AppText.body(
-                          size: 10.5,
-                          weight: FontWeight.w800,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    lesson.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.body(
-                      size: 15.5,
-                      weight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Lesson $number · ${lesson.minutes} min'
-                    '${kept > Duration.zero ? ' · started' : ''}',
-                    style: AppText.body(
-                      size: 12.5,
-                      weight: FontWeight.w500,
-                      color: Colors.white.withValues(alpha: 0.5),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Icon(
-              CupertinoIcons.play_fill,
-              size: 16,
-              color: Colors.white.withValues(alpha: 0.45),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -1868,4 +2218,114 @@ class _Ring extends CustomPainter {
 
   @override
   bool shouldRepaint(_Ring old) => old.share != share || old.color != color;
+}
+
+// ── Play all ────────────────────────────────────────────────────────────
+
+/// "Play all", after Particle's: a pill with a small waveform and play,
+/// for a course's or a row's header. It queues [items] and plays the
+/// first; while one of them plays it pauses, and the waveform moves.
+class PlayAllButton extends StatelessWidget {
+  const PlayAllButton({
+    super.key,
+    required this.items,
+    this.color = Colors.black,
+    this.fill,
+    this.label = 'Play all',
+  });
+  final List<VoiceItem> items;
+
+  /// The ink: the play mark, the waveform and the words.
+  final Color color;
+
+  /// The pill behind; a veil of [color] when not given.
+  final Color? fill;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final VoicePlayer v = VoicePlayer.instance;
+    return ListenableBuilder(
+      listenable: v,
+      builder: (context, _) {
+        final bool mine = items.any((i) => v.isOn(i.id));
+        final bool on = mine && v.playing;
+        return _Press(
+          key: const ValueKey('play-all'),
+          label: on ? 'Pause' : label,
+          onTap: items.isEmpty
+              ? null
+              : on
+              ? v.pause
+              : mine
+              ? v.resume
+              : () => v.playAll(items),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
+            decoration: BoxDecoration(
+              color: fill ?? color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: color,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    on ? CupertinoIcons.pause_fill : CupertinoIcons.play_fill,
+                    size: 12,
+                    color: fill ?? Colors.white,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                _Wavelet(color: color, on: on),
+                const SizedBox(width: 8),
+                Text(
+                  on ? 'Playing' : label,
+                  style: AppText.body(
+                    size: 13.5,
+                    weight: FontWeight.w700,
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// A short waveform of five bars; taller while it plays.
+class _Wavelet extends StatelessWidget {
+  const _Wavelet({required this.color, required this.on});
+  final Color color;
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 14,
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        for (final double h in const [5.0, 10.0, 14.0, 8.0, 11.0])
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 260),
+            width: 2.4,
+            height: on ? h : h * 0.6,
+            margin: const EdgeInsets.symmetric(horizontal: 1),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.8),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+      ],
+    ),
+  );
 }

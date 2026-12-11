@@ -97,7 +97,7 @@ abstract final class VoiceBackground {
     // has changed: it moves the bar on its own from the last position.
     final String state =
         '$id ${player.playing} ${player.loading} ${player.speed} '
-        '${player.next != null}';
+        '${player.next != null}${player.hasNext}${player.hasPrevious}';
     final DateTime now = DateTime.now();
     final Duration expected = _pushedAt == null || !player.playing
         ? _pushedPosition
@@ -110,10 +110,11 @@ abstract final class VoiceBackground {
     h.playbackState.add(
       PlaybackState(
         controls: [
+          if (player.hasPrevious) MediaControl.skipToPrevious,
           MediaControl.rewind,
           if (player.playing) MediaControl.pause else MediaControl.play,
           MediaControl.fastForward,
-          if (player.next != null) MediaControl.skipToNext,
+          if (player.hasNext) MediaControl.skipToNext,
         ],
         systemActions: const {
           MediaAction.seek,
@@ -122,7 +123,9 @@ abstract final class VoiceBackground {
           MediaAction.rewind,
           MediaAction.fastForward,
         },
-        androidCompactActionIndices: const [0, 1, 2],
+        androidCompactActionIndices: player.hasPrevious
+            ? const [1, 2, 3]
+            : const [0, 1, 2],
         processingState: player.loading
             ? AudioProcessingState.loading
             : AudioProcessingState.ready,
@@ -178,6 +181,9 @@ class _VoiceHandler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> skipToNext() => player.skipToNext();
+
+  @override
+  Future<void> skipToPrevious() => player.skipToPrevious();
 
   @override
   Future<void> setSpeed(double speed) => player.setSpeed(speed);
