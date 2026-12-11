@@ -47,7 +47,7 @@ class TopEdge extends StatelessWidget {
   static const List<double> sigmas = [9, 7.5, 6, 4.6, 3.4, 2.4, 1.5, 0.8];
 
   /// The most of the page's colour, at the very top.
-  static const double most = 0.9;
+  static const double most = 1.0;
 
   /// How tall a slice of the deeper edge is, at most.
   static const double slice = 8;
@@ -296,7 +296,7 @@ class _Deeper extends StatelessWidget {
 /// It grows in as the list leaves its top; at the top there is nothing to
 /// dissolve, and nothing is drawn.
 class SoftTop extends StatefulWidget {
-  const SoftTop({super.key, required this.child, this.depth = 28});
+  const SoftTop({super.key, required this.child, this.depth = 64});
 
   /// The list, filling the room.
   final Widget child;
