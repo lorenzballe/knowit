@@ -2421,6 +2421,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get youAnsweredThisOne => '这题你已经答过了。';
 
   @override
+  String get reviewGotIt => '答对了';
+
+  @override
+  String get reviewNotThisTime => '这次没答对';
+
+  @override
+  String get reviewSkipped => '这题你跳过了';
+
+  @override
+  String get reviewYourSide => '你的立场';
+
+  @override
+  String get reviewYourAnswer => '你的答案';
+
+  @override
+  String get reviewTapForWhy => '点一个答案，看看为什么。';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return '你的答案：$answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': '简单',

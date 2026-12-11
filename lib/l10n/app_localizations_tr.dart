@@ -2507,6 +2507,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get youAnsweredThisOne => 'Bunu yanıtladın.';
 
   @override
+  String get reviewGotIt => 'Bildin';
+
+  @override
+  String get reviewNotThisTime => 'Bu sefer olmadı';
+
+  @override
+  String get reviewSkipped => 'Bunu atladın';
+
+  @override
+  String get reviewYourSide => 'Senin tarafın';
+
+  @override
+  String get reviewYourAnswer => 'Senin cevabın';
+
+  @override
+  String get reviewTapForWhy => 'Nedenini görmek için bir cevaba dokun.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Cevabın: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Kolay',

@@ -2817,6 +2817,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get youAnsweredThisOne => 'На эту ты уже отвечал.';
 
   @override
+  String get reviewGotIt => 'Верно';
+
+  @override
+  String get reviewNotThisTime => 'В этот раз нет';
+
+  @override
+  String get reviewSkipped => 'Эту ты пропустил';
+
+  @override
+  String get reviewYourSide => 'Твоя сторона';
+
+  @override
+  String get reviewYourAnswer => 'Твой ответ';
+
+  @override
+  String get reviewTapForWhy => 'Нажми на ответ, чтобы узнать почему.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Твой ответ: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Легко',

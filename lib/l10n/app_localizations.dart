@@ -3459,6 +3459,48 @@ abstract class AppLocalizations {
   /// **'You answered this one.'**
   String get youAnsweredThisOne;
 
+  /// No description provided for @reviewGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it'**
+  String get reviewGotIt;
+
+  /// No description provided for @reviewNotThisTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get reviewNotThisTime;
+
+  /// No description provided for @reviewSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'You skipped this one'**
+  String get reviewSkipped;
+
+  /// No description provided for @reviewYourSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Your side'**
+  String get reviewYourSide;
+
+  /// No description provided for @reviewYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get reviewYourAnswer;
+
+  /// No description provided for @reviewTapForWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer to see why.'**
+  String get reviewTapForWhy;
+
+  /// On a card read again, under an answer that was typed or placed: what the reader answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {answer}'**
+  String reviewYouSaid(String answer);
+
   /// No description provided for @difficultyLabel.
   ///
   /// In en, this message translates to:

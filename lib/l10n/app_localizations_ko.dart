@@ -2435,6 +2435,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youAnsweredThisOne => '이미 답한 문제예요.';
 
   @override
+  String get reviewGotIt => '맞혔어요';
+
+  @override
+  String get reviewNotThisTime => '이번엔 아니에요';
+
+  @override
+  String get reviewSkipped => '이 문제는 건너뛰었어요';
+
+  @override
+  String get reviewYourSide => '내 입장';
+
+  @override
+  String get reviewYourAnswer => '내 답';
+
+  @override
+  String get reviewTapForWhy => '답을 누르면 이유를 볼 수 있어요.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return '내 답: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': '쉬움',

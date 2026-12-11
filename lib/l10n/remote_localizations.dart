@@ -2307,6 +2307,34 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('youAnsweredThisOne') ?? _base.youAnsweredThisOne;
 
   @override
+  String get reviewGotIt => _words.text('reviewGotIt') ?? _base.reviewGotIt;
+
+  @override
+  String get reviewNotThisTime =>
+      _words.text('reviewNotThisTime') ?? _base.reviewNotThisTime;
+
+  @override
+  String get reviewSkipped =>
+      _words.text('reviewSkipped') ?? _base.reviewSkipped;
+
+  @override
+  String get reviewYourSide =>
+      _words.text('reviewYourSide') ?? _base.reviewYourSide;
+
+  @override
+  String get reviewYourAnswer =>
+      _words.text('reviewYourAnswer') ?? _base.reviewYourAnswer;
+
+  @override
+  String get reviewTapForWhy =>
+      _words.text('reviewTapForWhy') ?? _base.reviewTapForWhy;
+
+  @override
+  String reviewYouSaid(String answer) =>
+      _words.format('reviewYouSaid', localeName, {'answer': answer}) ??
+      _base.reviewYouSaid(answer);
+
+  @override
   String difficultyLabel(String id) =>
       _words.format('difficultyLabel', localeName, {'id': id}) ??
       _base.difficultyLabel(id);

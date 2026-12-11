@@ -2539,6 +2539,29 @@ class AppLocalizationsNl extends AppLocalizations {
   String get youAnsweredThisOne => 'Deze heb je al beantwoord.';
 
   @override
+  String get reviewGotIt => 'Goed';
+
+  @override
+  String get reviewNotThisTime => 'Deze keer niet';
+
+  @override
+  String get reviewSkipped => 'Deze heb je overgeslagen';
+
+  @override
+  String get reviewYourSide => 'Jouw kant';
+
+  @override
+  String get reviewYourAnswer => 'Jouw antwoord';
+
+  @override
+  String get reviewTapForWhy => 'Tik op een antwoord om te zien waarom.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Jouw antwoord: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Makkelijk',

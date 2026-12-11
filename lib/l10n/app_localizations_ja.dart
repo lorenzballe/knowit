@@ -2430,6 +2430,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get youAnsweredThisOne => 'これは回答済みです。';
 
   @override
+  String get reviewGotIt => '正解';
+
+  @override
+  String get reviewNotThisTime => '今回は不正解';
+
+  @override
+  String get reviewSkipped => 'これはスキップしました';
+
+  @override
+  String get reviewYourSide => 'あなたの立場';
+
+  @override
+  String get reviewYourAnswer => 'あなたの答え';
+
+  @override
+  String get reviewTapForWhy => '答えをタップすると理由が見られます。';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'あなたの答え：$answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'やさしい',

@@ -4598,8 +4598,8 @@ void main() {
 
       // Coming back to a question and not being shown your own answer is
       // what makes a re-read feel broken.
-      expect(find.text('YOURS'), findsOneWidget);
-      expect(find.text('You answered this one.'), findsOneWidget);
+      expect(find.text('YOUR ANSWER'), findsOneWidget);
+      expect(find.text('Tap an answer to see why.'), findsOneWidget);
       expect(
         find.text('${pick.difficulty.label} · commit, then turn it.'),
         findsNothing,
@@ -4612,7 +4612,7 @@ void main() {
         matching: find.byType(Row),
       );
       expect(
-        find.descendant(of: row.first, matching: find.text('YOURS')),
+        find.descendant(of: row.first, matching: find.text('YOUR ANSWER')),
         findsOneWidget,
       );
     });

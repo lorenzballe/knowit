@@ -165,6 +165,11 @@ html.kit-app body .card .foot.kit-foot.kit-bare>.src.kit-door>.kit-go{margin-rig
 .kit-app .foot{min-height:var(--kit-corner-h,0px);padding-right:var(--kit-corner-w,0px);align-items:flex-end}
 /* What a native card says under its head, and the chip beside its subject, when the app has one to say. */
 .kit-note{margin:-1cqh 0 0;font:500 12.5px/1.25 var(--body);opacity:.66}
+.kit-note.kit-past{display:flex;align-items:center;gap:.45em;font-weight:700;font-size:13.5px;opacity:.9;pointer-events:none}
+.kit-note.kit-past::before{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:var(--kit-past-mark) center/contain no-repeat;mask:var(--kit-past-mark) center/contain no-repeat}
+.kit-past-right,.kit-past-said{--kit-past-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.kit-past-wrong{--kit-past-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 110 22 11 11 0 010-22zM8.6 7.2L7.2 8.6 10.6 12l-3.4 3.4 1.4 1.4 3.4-3.4 3.4 3.4 1.4-1.4-3.4-3.4 3.4-3.4-1.4-1.4-3.4 3.4z'/%3E%3C/svg%3E")}
+.kit-past-skipped{--kit-past-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 15a8 8 0 0114.2-5M19 4v6h-6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .kit-note.kit-why{cursor:pointer;-webkit-tap-highlight-color:transparent}.kit-note.kit-why::after{content:"\00a0\203A";font-weight:700}
 .kit-chip{font:600 9.5px/1 var(--body);letter-spacing:1px;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--k) 9%,transparent);opacity:.7}
 /* A hard card ringed (env.hard, Kit's ring()): the page in the app's colours for it, the subject's name in its ink

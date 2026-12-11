@@ -2526,6 +2526,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get youAnsweredThisOne => 'You answered this one.';
 
   @override
+  String get reviewGotIt => 'You got it';
+
+  @override
+  String get reviewNotThisTime => 'Not this time';
+
+  @override
+  String get reviewSkipped => 'You skipped this one';
+
+  @override
+  String get reviewYourSide => 'Your side';
+
+  @override
+  String get reviewYourAnswer => 'Your answer';
+
+  @override
+  String get reviewTapForWhy => 'Tap an answer to see why.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Your answer: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Easy',

@@ -2838,6 +2838,29 @@ class AppLocalizationsPl extends AppLocalizations {
   String get youAnsweredThisOne => 'Na tę już odpowiedziałeś.';
 
   @override
+  String get reviewGotIt => 'Dobrze';
+
+  @override
+  String get reviewNotThisTime => 'Tym razem nie';
+
+  @override
+  String get reviewSkipped => 'Tę pominąłeś';
+
+  @override
+  String get reviewYourSide => 'Twoja strona';
+
+  @override
+  String get reviewYourAnswer => 'Twoja odpowiedź';
+
+  @override
+  String get reviewTapForWhy => 'Stuknij odpowiedź, by zobaczyć dlaczego.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Twoja odpowiedź: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Łatwa',

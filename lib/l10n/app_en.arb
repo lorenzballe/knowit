@@ -2771,6 +2771,17 @@
  "beingRightMattersLess": "Being right matters less than knowing how often you are.",
  "writeItBeforeTheirs": "Write it before you read theirs.",
  "youAnsweredThisOne": "You answered this one.",
+ "reviewGotIt": "You got it",
+ "reviewNotThisTime": "Not this time",
+ "reviewSkipped": "You skipped this one",
+ "reviewYourSide": "Your side",
+ "reviewYourAnswer": "Your answer",
+ "reviewTapForWhy": "Tap an answer to see why.",
+ "reviewYouSaid": "Your answer: {answer}",
+ "@reviewYouSaid": {
+  "description": "On a card read again, under an answer that was typed or placed: what the reader answered.",
+  "placeholders": {"answer": {"type": "String"}}
+ },
  "difficultyLabel": "{id, select, easy{Easy} medium{Medium} hard{Hard} other{{id}}}",
  "@difficultyLabel": {
   "placeholders": {

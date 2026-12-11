@@ -318,6 +318,11 @@ class PageEnv {
   final String? note;
   final String? chip;
 
+  /// On a card read back, how it went, which [note] then says: `right`,
+  /// `wrong`, `said` (nothing right or wrong in it) or `skipped`. The kit
+  /// marks the line so. Null on a card being answered.
+  final String? past;
+
   /// Whether the card asks how sure, this time ([SureAsk]): false tells the
   /// kit's row of percentages to stand aside and hand the card no number.
   final bool sure;
@@ -352,6 +357,7 @@ class PageEnv {
     this.subject,
     this.note,
     this.chip,
+    this.past,
     this.sure = true,
     this.foot,
     this.deeper,
@@ -372,6 +378,7 @@ class PageEnv {
     subject: subject,
     note: note,
     chip: chip,
+    past: past,
     sure: sure,
     foot: foot,
     deeper: deeper,
@@ -397,6 +404,7 @@ class PageEnv {
     'note': note,
     'chip': chip,
     'sure': sure,
+    if (past != null) 'past': past,
     if (foot != null) 'foot': foot,
     if (deeper != null) 'deeper': deeper,
     if (why != null) 'why': why,

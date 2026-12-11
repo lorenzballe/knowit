@@ -411,7 +411,10 @@ class _PillCardStackState extends State<PillCardStack>
       icon: kSubjectIcons[pill.topic] ?? '',
     ),
     note:
-        placeLineOf(context, pill.place, widget.home) ?? widget.notes[pill.id],
+        _past(pill)?.line ??
+        placeLineOf(context, pill.place, widget.home) ??
+        widget.notes[pill.id],
+    past: _past(pill)?.kind,
     chip: widget.reviewIds.contains(pill.id)
         ? context.l10n.againChip
         : widget.ownIds.contains(pill.id)
@@ -428,6 +431,25 @@ class _PillCardStackState extends State<PillCardStack>
     // its page draws itself in, and its tag (hard_ring.dart).
     hard: HardRing.pageOf(context, pill),
   );
+
+  /// How a card read back went, for its page to say under its head as a
+  /// native card says it over its question: right, wrong, answered (where
+  /// nothing is right or wrong), or passed by. Null while answering, and on
+  /// a card never dealt to the reader.
+  ({String kind, String line})? _past(Pill pill) {
+    if (widget.answering || !pill.asksSomething) return null;
+    final l = context.l10n;
+    final Answer? given = widget.answerFor(pill.id);
+    if (given == null) {
+      return (widget.readBefore?.call(pill.id) ?? false)
+          ? (kind: 'skipped', line: l.reviewSkipped)
+          : null;
+    }
+    if (!pill.isGraded) return (kind: 'said', line: l.youAnsweredThisOne);
+    return pill.challenge.accepts(given.response)
+        ? (kind: 'right', line: l.reviewGotIt)
+        : (kind: 'wrong', line: l.reviewNotThisTime);
+  }
 
   /// Whether a free card has lost its page — a later kit, no WebView, a
   /// page that failed — and so is read like a card that only tells.
@@ -495,7 +517,9 @@ class _PillCardStackState extends State<PillCardStack>
   /// turn: the page shows its own why, and the reader turns it, or throws
   /// it, when they have read it.
   void _answerFromPage(Pill pill, PageAnswer answer) {
-    if (!widget.answering) return;
+    // Read back, a card answered before keeps its answer; one passed by
+    // can be answered now, as on the day.
+    if (!widget.answering && widget.answerFor(pill.id) != null) return;
     final String? response = pageResponse(pill.challenge, answer);
     if (response == null) return;
     if (pill.isGraded && !pill.challenge.accepts(response)) {
@@ -827,6 +851,18 @@ class _PillCardStackState extends State<PillCardStack>
     }
   }
 
+  /// A tap on an option of a card answered before, read back: the face has
+  /// felt it and marked the right answer; a moment on, the card turns to
+  /// what it has to say.
+  void _revisit() {
+    if (_flipped || _turning) return;
+    final int at = widget.index;
+    Future.delayed(const Duration(milliseconds: 280), () {
+      if (!mounted || widget.index != at || _flipped) return;
+      _turnOver();
+    });
+  }
+
   /// Turn the card over.
   ///
   /// This used to be reached only through a pan that happened not to move,
@@ -1054,7 +1090,18 @@ class _PillCardStackState extends State<PillCardStack>
                 onPageMessage: controls
                     ? (message) => _fromPage(pill, message)
                     : null,
-                onAnswer: !controls || !widget.answering
+                // Read back, a card nobody answered can be answered now, with
+                // all the feedback it had on the day; one answered keeps its
+                // answer, and a tap on an option turns it ([_revisit]).
+                onRevisit: controls && !widget.answering ? _revisit : null,
+                skipped:
+                    !widget.answering &&
+                    given == null &&
+                    pill.asksSomething &&
+                    (widget.readBefore?.call(pill.id) ?? false),
+                onAnswer:
+                    !controls ||
+                        !(widget.answering || given == null || _answeredHere)
                     ? null
                     : (response, confidence, reason) {
                         // The answer's own feel, on the frame it is given:
