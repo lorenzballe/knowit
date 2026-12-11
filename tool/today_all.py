@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 D = 'tool/shots/todayall/'
 SHOTS = [
-    ('TN', '1  Title + tab bar', 'ticks above card'),
+    ('TN', '1  Today now', 'title + tab bar, ticks above'),
     ('T', '2  Title, no tab bar', 'ticks above card'),
     ('N', '3  Tab bar, no title', 'ticks above card'),
     ('0', '4  No title, no tab bar', 'ticks above card'),
@@ -11,7 +11,7 @@ SHOTS = [
     ('belowTN', '6  Ticks below card', 'title + tab bar'),
     ('full', '7  Full screen', 'stories, at rest'),
     ('swipe', '8  Full screen', 'mid horizontal swipe'),
-    ('special', '9  Special day', 'big drawing (layout 1)'),
+    ('special', '9  Special day', 'big drawing, on today now'),
 ]
 W, H = 402, 874
 GAP, M, TOP = 44, 50, 130
