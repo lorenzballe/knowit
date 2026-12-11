@@ -454,6 +454,8 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "quick-games": quick_games,
     "subject-levels": subject_levels,
     "like-saved": shelf("limit"),
+    # Courses: long paths to read, listen to and watch; the app's own list.
+    "courses": shelf(),
     # Ten cards on a theme, easy to hard, a row of them: Astute+.
     "paths": shelf("limit"),
     # Books in pills: the week's book set apart, the others in a row. Works
