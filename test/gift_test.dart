@@ -186,6 +186,11 @@ Future<AppState> _throughTheOnboarding(
   await _settle(tester);
   await tester.tap(find.text('Start reading'));
   await _settle(tester);
+  // The few questions after the welcome, passed over.
+  if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
+    await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+    await _settle(tester);
+  }
   expect(find.text('Pick the three you love'), findsOneWidget);
   await tester.tap(find.byKey(const ValueKey('loves-done')));
   await _settle(tester);

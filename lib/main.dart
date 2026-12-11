@@ -61,6 +61,8 @@ import 'remote/knobs.dart';
 import 'remote/remote.dart';
 import 'remote/remote_strings.dart';
 import 'screens/gate_screen.dart';
+import 'screens/personalize_screen.dart';
+import 'state/personal_answers.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
@@ -90,6 +92,8 @@ Future<void> main() async {
   // was installed from, and waits for the answer no longer than
   // kTestFlightWait.
   await readDebugTools();
+  // The first run's answers, for the paywall and the streak to read.
+  unawaited(PersonalAnswers.load());
   // Never blocks the app: see Cloud.start.
   final Stopwatch cloud = Stopwatch()..start();
   await Cloud.start();
@@ -363,6 +367,7 @@ class _PhoneFrame extends StatelessWidget {
 /// nothing sold (lib/state/gift.dart).
 enum _Stage {
   intro,
+  personalize,
   loves,
   firstCard,
   gift,
@@ -375,6 +380,7 @@ enum _Stage {
   /// reader can be lost before they have seen a single card.
   String get screen => switch (this) {
     _Stage.intro => 'intro',
+    _Stage.personalize => 'onboarding personalize',
     _Stage.loves => 'onboarding loves',
     _Stage.firstCard => 'onboarding first card',
     _Stage.gift => 'onboarding gift',
@@ -1377,6 +1383,12 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _afterIntro() async {
     await _app.passedIntro();
     if (!mounted) return;
+    _go(_Stage.personalize);
+  }
+
+  /// The few questions that change the app answered, the first run on.
+  Future<void> _afterPersonalize() async {
+    if (!mounted) return;
     if (_app.lovesAsked) {
       _go(_Stage.loves);
     } else {
@@ -1524,6 +1536,11 @@ class _AstutoRootState extends State<AstutoRoot> {
       // more screen, and one more tap, between a new reader and the first
       // card, for a plan they had not yet seen anything of; and then Which
       // parts, two hundred genres before a single card.
+      // Why, how long, when, and a days-in-a-row goal: each answer changes
+      // the app (lib/state/personal_answers.dart).
+      case _Stage.personalize:
+        return PersonalizeScreen(app: _app, onDone: _afterPersonalize);
+
       case _Stage.loves:
         return LovesScreen(
           initial: _app.lovedTopics,

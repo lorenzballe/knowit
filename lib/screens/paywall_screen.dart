@@ -27,6 +27,7 @@ import '../state/debug_looks.dart';
 import '../state/first_offers.dart';
 import '../state/gift.dart';
 import '../state/journey_record.dart' show Tally;
+import '../state/personal_answers.dart';
 import '../state/progress.dart' show kCalibrationFloor;
 import '../store_links.dart'
     show
@@ -248,11 +249,30 @@ enum PaywallVariant {
       null => l.paywallRecordLine,
     },
   ),
-  PaywallVariant.outcome => (
-    title: l.paywallOutcomeTitle,
-    mark: l.paywallOutcomeMark,
-    line: l.paywallOutcomeLine,
-  ),
+  // The door everyone else comes in by opens on why the reader said they
+  // want to learn, where they said it (lib/state/personal_answers.dart).
+  PaywallVariant.outcome => switch (PersonalAnswers.current.why) {
+    LearnWhy.work => (
+      title: l.paywallWhyWorkTitle,
+      mark: l.paywallWhyWorkMark,
+      line: l.paywallOutcomeLine,
+    ),
+    LearnWhy.curiosity => (
+      title: l.paywallWhyCuriousTitle,
+      mark: l.paywallWhyCuriousMark,
+      line: l.paywallOutcomeLine,
+    ),
+    LearnWhy.impress => (
+      title: l.paywallWhyImpressTitle,
+      mark: l.paywallWhyImpressMark,
+      line: l.paywallOutcomeLine,
+    ),
+    null => (
+      title: l.paywallOutcomeTitle,
+      mark: l.paywallOutcomeMark,
+      line: l.paywallOutcomeLine,
+    ),
+  },
   PaywallVariant.five => (
     title: l.paywallFiveTitle,
     mark: l.paywallFiveMark,
