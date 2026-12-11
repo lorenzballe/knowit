@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/courses_screen.dart';
 import 'package:astuto/l10n/app_localizations.dart';
@@ -54,6 +55,16 @@ void main() {
   final Course c = kCourses[21];
   testWidgets('list', (t) => shot(t, const CoursesScreen(), 'courses-list'));
   testWidgets('course', (t) => shot(t, CourseScreen(course: c), 'course'));
+  testWidgets('course progressed', (t) async {
+    SharedPreferences.setMockInitialValues({
+      'knowit.courses.done': [for (final l in c.lessons.take(3)) l.id],
+    });
+    await CourseProgress.instance.load();
+    for (final l in c.lessons.take(3)) {
+      await CourseProgress.instance.finish(l.id);
+    }
+    await shot(t, CourseScreen(course: c), 'course-progressed');
+  });
   for (final k in LessonKind.values) {
     testWidgets('lesson $k', (t) => shot(
       t,

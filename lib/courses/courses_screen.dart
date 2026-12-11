@@ -89,8 +89,10 @@ class _Page extends StatelessWidget {
   }
 }
 
-// ── All courses ─────────────────────────────────────────────────────────
+// ── All subjects ────────────────────────────────────────────────────────
 
+/// Every subject as a big coloured tile, how far the reader is in its
+/// courses under its name; on a subject's page, its courses straight away.
 class CoursesScreen extends StatefulWidget {
   const CoursesScreen({super.key, this.subject});
   final String? subject;
@@ -100,8 +102,6 @@ class CoursesScreen extends StatefulWidget {
 }
 
 class _CoursesScreenState extends State<CoursesScreen> {
-  late String? _subject = widget.subject;
-
   @override
   void initState() {
     super.initState();
@@ -110,110 +110,145 @@ class _CoursesScreenState extends State<CoursesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
-    final List<Course> shown = [
-      for (final c in kCourses)
-        if (_subject == null || c.subject.key == _subject) c,
-    ];
+    final String? only = widget.subject;
+    if (only != null) {
+      final MixSubject s = kMixSubjects.firstWhere(
+        (m) => m.key == only,
+        orElse: () => kMixSubjects.first,
+      );
+      return SubjectCoursesScreen(subject: s);
+    }
     return _Page(
       title: 'Courses',
-      child: Column(
-        children: [
-          SizedBox(
-            height: 44,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                _Chip(
-                  label: 'All',
-                  color: p.ink,
-                  on: _subject == null,
-                  onTap: () => setState(() => _subject = null),
-                ),
-                for (final MixSubject s in kMixSubjects)
-                  _Chip(
-                    label: context.l10n.subjectName(s.key),
-                    color: s.color,
-                    icon: s.key,
-                    on: _subject == s.key,
-                    onTap: () => setState(() => _subject = s.key),
-                  ),
-              ],
+      child: SoftTop(
+        child: ListenableBuilder(
+          listenable: CourseProgress.instance,
+          builder: (context, _) => GridView.builder(
+            key: const ValueKey('courses-list'),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: 1.45,
             ),
+            itemCount: kMixSubjects.length,
+            itemBuilder: (context, i) => _SubjectTile(subject: kMixSubjects[i]),
           ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: SoftTop(
-              child: ListenableBuilder(
-                listenable: CourseProgress.instance,
-                builder: (context, _) => ListView.separated(
-                  key: const ValueKey('courses-list'),
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                  itemCount: shown.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, i) => CourseTile(
-                    course: shown[i],
-                    onTap: () => openCourse(context, shown[i]),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _Chip extends StatelessWidget {
-  const _Chip({
-    required this.label,
-    required this.color,
-    required this.on,
-    required this.onTap,
-    this.icon,
-  });
-  final String label;
-  final Color color;
-  final bool on;
-  final VoidCallback onTap;
-  final String? icon;
+class _SubjectTile extends StatelessWidget {
+  const _SubjectTile({required this.subject});
+  final MixSubject subject;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: GestureDetector(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-          decoration: BoxDecoration(
-            color: on ? color : p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                SubjectIcon(
-                  subject: icon!,
-                  size: 15,
-                  ink: on ? Colors.black : color,
-                ),
-                const SizedBox(width: 6),
-              ],
-              Text(
-                label,
-                style: AppText.body(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: on ? Colors.black : p.ink,
+    final List<Lesson> all = [
+      for (final c in coursesOf(subject.key)) ...c.lessons,
+    ];
+    final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
+    return GestureDetector(
+      key: ValueKey('paths-${subject.key}'),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SubjectCoursesScreen(subject: subject),
+        ),
+      ),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: subject.color,
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: const [
+            BoxShadow(color: Colors.black, offset: Offset(0, 4)),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              right: -14,
+              top: -6,
+              child: Opacity(
+                opacity: 0.32,
+                child: SubjectIcon(
+                  subject: subject.key,
+                  size: 92,
+                  ink: Colors.black,
                 ),
               ),
-            ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.subjectName(subject.key),
+                    maxLines: 2,
+                    style: AppText.display(
+                      size: 19,
+                      height: 1.05,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const Spacer(),
+                  Row(
+                    children: [
+                      Text(
+                        '$done/${all.length}',
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w700,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _Bar(
+                          share: all.isEmpty ? 0 : done / all.length,
+                          color: Colors.black,
+                          track: Colors.black.withValues(alpha: 0.18),
+                          height: 6,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One subject's courses, one under the other.
+class SubjectCoursesScreen extends StatelessWidget {
+  const SubjectCoursesScreen({super.key, required this.subject});
+  final MixSubject subject;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Course> shown = coursesOf(subject.key);
+    return _Page(
+      title: context.l10n.subjectName(subject.key),
+      child: SoftTop(
+        child: ListenableBuilder(
+          listenable: CourseProgress.instance,
+          builder: (context, _) => ListView.separated(
+            key: const ValueKey('subject-courses'),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            itemCount: shown.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            itemBuilder: (context, i) => CourseTile(
+              course: shown[i],
+              onTap: () => openCourse(context, shown[i]),
+            ),
           ),
         ),
       ),
@@ -313,9 +348,15 @@ class CourseTile extends StatelessWidget {
 }
 
 class _Bar extends StatelessWidget {
-  const _Bar({required this.share, required this.color, this.height = 4});
+  const _Bar({
+    required this.share,
+    required this.color,
+    this.height = 4,
+    this.track,
+  });
   final double share;
   final Color color;
+  final Color? track;
   final double height;
 
   @override
@@ -326,7 +367,7 @@ class _Bar extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          ColoredBox(color: context.p.line),
+          ColoredBox(color: track ?? context.p.line),
           FractionallySizedBox(
             alignment: Alignment.centerLeft,
             widthFactor: share.clamp(0.0, 1.0),
@@ -338,15 +379,17 @@ class _Bar extends StatelessWidget {
   );
 }
 
-// ── One course ──────────────────────────────────────────────────────────
+// ── One course: the map ─────────────────────────────────────────────────
 
+/// A course as a trail: its lessons as stops that wind down the page, done
+/// ones filled, the next one ringed with "Start here", the rest locked
+/// until the one before is done; each part a banner on the way.
 class CourseScreen extends StatelessWidget {
   const CourseScreen({super.key, required this.course});
   final Course course;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
     return _Page(
       title: course.title,
       child: SoftTop(
@@ -357,104 +400,24 @@ class CourseScreen extends StatelessWidget {
             final int done = CourseProgress.instance.doneIn(
               all.map((l) => l.id),
             );
-            final Lesson next = all.firstWhere(
+            final int nextAt = all.indexWhere(
               (l) => !CourseProgress.instance.isDone(l.id),
-              orElse: () => all.first,
             );
             return ListView(
               key: const ValueKey('course-lessons'),
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 48),
               children: [
-                Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        course.color,
-                        Color.lerp(course.color, Colors.black, 0.35)!,
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SubjectIcon(
-                        subject: course.subject.key,
-                        size: 30,
-                        ink: Colors.black,
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        course.title,
-                        style: AppText.display(
-                          size: 28,
-                          height: 1.05,
-                          color: Colors.black,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        course.line,
-                        style: AppText.body(
-                          size: 15,
-                          color: Colors.black.withValues(alpha: 0.75),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        '${all.length} lessons · ${course.minutes} min · '
-                        '$done done',
-                        style: AppText.body(
-                          size: 13,
-                          weight: FontWeight.w600,
-                          color: Colors.black.withValues(alpha: 0.7),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      _Bar(
-                        share: done / all.length,
-                        color: Colors.black,
-                        height: 6,
-                      ),
-                      const SizedBox(height: 16),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          key: const ValueKey('course-continue'),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: Colors.black,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                          ),
-                          onPressed: () => openLesson(context, course, next),
-                          child: Text(done == 0 ? 'Start' : 'Continue'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                _CourseHead(course: course, done: done, total: all.length),
                 for (final (int pi, CoursePart part)
                     in course.parts.indexed) ...[
-                  const SizedBox(height: 24),
-                  Text(
-                    'PART ${pi + 1}',
-                    style: AppText.label(size: 11, color: course.color),
+                  const SizedBox(height: 22),
+                  _PartBanner(course: course, number: pi + 1, part: part),
+                  _Trail(
+                    course: course,
+                    lessons: part.lessons,
+                    first: all.indexOf(part.lessons.first),
+                    nextAt: nextAt,
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    part.title,
-                    style: AppText.display(size: 20, color: p.ink),
-                  ),
-                  const SizedBox(height: 10),
-                  for (final Lesson l in part.lessons)
-                    _LessonRow(
-                      course: course,
-                      lesson: l,
-                      number: all.indexOf(l) + 1,
-                    ),
                 ],
               ],
             );
@@ -465,84 +428,328 @@ class CourseScreen extends StatelessWidget {
   }
 }
 
-class _LessonRow extends StatelessWidget {
-  const _LessonRow({
+class _CourseHead extends StatelessWidget {
+  const _CourseHead({
     required this.course,
-    required this.lesson,
-    required this.number,
+    required this.done,
+    required this.total,
   });
   final Course course;
-  final Lesson lesson;
+  final int done;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+    decoration: BoxDecoration(
+      color: course.color,
+      borderRadius: BorderRadius.circular(22),
+      boxShadow: const [BoxShadow(color: Colors.black, offset: Offset(0, 4))],
+    ),
+    child: Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                course.title,
+                style: AppText.display(
+                  size: 24,
+                  height: 1.05,
+                  color: Colors.black,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                course.line,
+                style: AppText.body(
+                  size: 14,
+                  color: Colors.black.withValues(alpha: 0.72),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Text(
+                    '$done/$total',
+                    style: AppText.body(
+                      size: 14,
+                      weight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _Bar(
+                      share: done / total,
+                      color: Colors.black,
+                      track: Colors.black.withValues(alpha: 0.18),
+                      height: 6,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    '${course.minutes} min',
+                    style: AppText.body(
+                      size: 13,
+                      color: Colors.black.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        SubjectIcon(subject: course.subject.key, size: 54, ink: Colors.black),
+      ],
+    ),
+  );
+}
+
+class _PartBanner extends StatelessWidget {
+  const _PartBanner({
+    required this.course,
+    required this.number,
+    required this.part,
+  });
+  final Course course;
   final int number;
+  final CoursePart part;
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
-    final bool done = CourseProgress.instance.isDone(lesson.id);
-    return InkWell(
-      key: ValueKey('lesson-${lesson.id}'),
-      borderRadius: BorderRadius.circular(14),
-      onTap: () => openLesson(context, course, lesson),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-        child: Row(
-          children: [
+    return Row(
+      children: [
+        Expanded(child: Divider(color: p.line)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            children: [
+              Text(
+                'PART $number',
+                style: AppText.label(size: 10.5, color: course.color),
+              ),
+              Text(part.title, style: AppText.display(size: 18, color: p.ink)),
+            ],
+          ),
+        ),
+        Expanded(child: Divider(color: p.line)),
+      ],
+    );
+  }
+}
+
+/// The stops of one part, winding left and right, joined by a dashed line
+/// that is the course's colour as far as the reader has come.
+class _Trail extends StatelessWidget {
+  const _Trail({
+    required this.course,
+    required this.lessons,
+    required this.first,
+    required this.nextAt,
+  });
+  final Course course;
+  final List<Lesson> lessons;
+  final int first;
+  final int nextAt;
+
+  static const double _step = 118;
+  static const List<double> _xs = [0.5, 0.78, 0.62, 0.3, 0.2, 0.42];
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double w = box.maxWidth;
+        final List<Offset> at = [
+          for (int i = 0; i < lessons.length; i++)
+            Offset(w * _xs[(first + i) % _xs.length], 104 + i * _step),
+        ];
+        final int reached = nextAt < 0 ? lessons.length : nextAt - first;
+        return SizedBox(
+          height: 104 + lessons.length * _step,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _Dashes(
+                    points: at,
+                    reached: reached,
+                    on: course.color,
+                    off: context.p.lineStrong,
+                  ),
+                ),
+              ),
+              for (int i = 0; i < lessons.length; i++)
+                _Stop(
+                  course: course,
+                  lesson: lessons[i],
+                  number: first + i + 1,
+                  center: at[i],
+                  state: first + i == nextAt
+                      ? _StopState.next
+                      : CourseProgress.instance.isDone(lessons[i].id)
+                      ? _StopState.done
+                      : (nextAt >= 0 && first + i > nextAt)
+                      ? _StopState.locked
+                      : _StopState.open,
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+enum _StopState { done, next, open, locked }
+
+class _Stop extends StatelessWidget {
+  const _Stop({
+    required this.course,
+    required this.lesson,
+    required this.number,
+    required this.center,
+    required this.state,
+  });
+  final Course course;
+  final Lesson lesson;
+  final int number;
+  final Offset center;
+  final _StopState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final bool next = state == _StopState.next;
+    final double size = next ? 84 : 66;
+    final Color c = course.color;
+    final Widget face = switch (state) {
+      _StopState.done => const Icon(
+        Icons.check_rounded,
+        size: 34,
+        color: Colors.black,
+      ),
+      _StopState.locked => Icon(Icons.lock_rounded, size: 26, color: c),
+      _ => Icon(kindIcon(lesson.kind), size: next ? 36 : 28, color: c),
+    };
+    return Positioned(
+      left: center.dx - 80,
+      top: center.dy - size / 2 - (next ? 40 : 0),
+      width: 160,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (next)
             Container(
-              width: 34,
-              height: 34,
-              alignment: Alignment.center,
+              margin: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              decoration: BoxDecoration(
+                color: p.surfaceRaised,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: p.lineStrong),
+              ),
+              child: Text(
+                number == 1 ? 'Start here' : 'Continue',
+                style: AppText.body(
+                  size: 15,
+                  weight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+          GestureDetector(
+            key: ValueKey('lesson-${lesson.id}'),
+            onTap: state == _StopState.locked
+                ? () => ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+                    const SnackBar(
+                      content: Text('Finish the lesson before this one first.'),
+                    ),
+                  )
+                : () => openLesson(context, course, lesson),
+            child: Container(
+              width: size,
+              height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: done ? course.color : p.surfaceRaised,
-              ),
-              child: done
-                  ? const Icon(
-                      Icons.check_rounded,
-                      size: 18,
-                      color: Colors.black,
-                    )
-                  : Text(
-                      '$number',
-                      style: AppText.body(
-                        size: 13,
-                        weight: FontWeight.w600,
-                        color: p.inkMuted,
-                      ),
+                color: state == _StopState.done ? c : const Color(0xFF1E1E1E),
+                border: Border.all(
+                  color: state == _StopState.locked
+                      ? c.withValues(alpha: 0.45)
+                      : c,
+                  width: next ? 5 : 3.5,
+                ),
+                boxShadow: [
+                  if (next)
+                    BoxShadow(
+                      color: c.withValues(alpha: 0.45),
+                      blurRadius: 22,
+                      spreadRadius: 4,
                     ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    lesson.title,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w600,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Row(
-                    children: [
-                      Icon(kindIcon(lesson.kind), size: 13, color: p.inkFaint),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${kindName(lesson.kind)} · ${lesson.minutes} min',
-                        style: AppText.body(size: 12.5, color: p.inkFaint),
-                      ),
-                    ],
-                  ),
+                  const BoxShadow(color: Colors.black, offset: Offset(0, 4)),
                 ],
               ),
+              alignment: Alignment.center,
+              child: face,
             ),
-            Icon(Icons.chevron_right_rounded, color: p.inkFaint),
-          ],
-        ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            lesson.title,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: AppText.body(
+              size: 12.5,
+              weight: FontWeight.w600,
+              color: state == _StopState.locked ? p.inkFaint : p.inkMuted,
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _Dashes extends CustomPainter {
+  _Dashes({
+    required this.points,
+    required this.reached,
+    required this.on,
+    required this.off,
+  });
+  final List<Offset> points;
+  final int reached;
+  final Color on;
+  final Color off;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (int i = 0; i + 1 < points.length; i++) {
+      final Offset a = points[i];
+      final Offset b = points[i + 1];
+      final Path path = Path()
+        ..moveTo(a.dx, a.dy)
+        ..cubicTo(a.dx, a.dy + 60, b.dx, b.dy - 60, b.dx, b.dy);
+      final Paint paint = Paint()
+        ..color = i < reached ? on : off
+        ..strokeWidth = 7
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      for (final m in path.computeMetrics()) {
+        for (double d = 0; d < m.length; d += 26) {
+          canvas.drawPath(m.extractPath(d, math.min(d + 13, m.length)), paint);
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Dashes old) =>
+      old.reached != reached || old.on != on || old.points != points;
 }
 
 // ── One lesson ──────────────────────────────────────────────────────────
