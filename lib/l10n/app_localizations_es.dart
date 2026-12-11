@@ -1123,8 +1123,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lovesTitle => 'Elige los tres que te encantan';
 
   @override
-  String get lovesLine =>
-      'Tus primeros días empiezan por ellos y después salen más a menudo. Puedes cambiarlos cuando quieras en Perfil.';
+  String get lovesLine => 'Puedes cambiarlos cuando quieras en Perfil.';
 
   @override
   String lovesCount(int n) {
@@ -8021,7 +8020,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get deeperWatchMore => 'Ver el vídeo';
 
   @override
-  String get introTopicsTitle => 'Veinte temas, cinco tarjetas';
+  String get introTopicsTitle => 'Veinte temas';
 
   @override
   String get introMixTitle => 'Tú eliges la mezcla';

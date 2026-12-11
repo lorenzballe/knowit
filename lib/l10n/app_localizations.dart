@@ -89,8 +89,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -98,9 +97,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1581,7 +1578,7 @@ abstract class AppLocalizations {
   /// Under lovesTitle in the first run: what the picks do — the first days open on them, then they come up more often — and that they can be changed any time in Profile (the tab's own name, tabProfile). Two short sentences.
   ///
   /// In en, this message translates to:
-  /// **'Your first days open on them, then they come up more often. Change them any time in Profile.'**
+  /// **'You can change them any time in Profile.'**
   String get lovesLine;
 
   /// Above the button on the loves step: how many of the three are picked, or, with none, what to do. Short: one line.
@@ -10911,7 +10908,7 @@ abstract class AppLocalizations {
   /// No description provided for @introTopicsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Twenty topics, five cards'**
+  /// **'Twenty topics'**
   String get introTopicsTitle;
 
   /// No description provided for @introMixTitle.

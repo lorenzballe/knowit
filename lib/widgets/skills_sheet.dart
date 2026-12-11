@@ -23,7 +23,6 @@ import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import 'chunky.dart' show ChunkyButton;
-import 'aim_picker.dart' show AimTiles;
 import 'fit_text.dart';
 import 'top_edge.dart' show SoftTop;
 import 'training.dart' show SkillBadge;
@@ -57,24 +56,8 @@ class SkillsSheet extends StatelessWidget {
 
   final AppState app;
 
-  /// Picks or lets go of an area, keeping the others: the areas are the
-  /// reader's goals (AppState.setGoals), as many as [kMostGoals]; a pick
-  /// past that lets go of the one picked longest ago.
-  void _toggleGoal(Goal g) {
-    HapticFeedback.selectionClick();
-    final List<String> next = List.of(app.goals);
-    final bool off = next.remove(g.key);
-    if (!off) {
-      next.add(g.key);
-      if (next.length > kMostGoals) next.removeAt(0);
-    }
-    Analytics.capture(off ? 'goal unset' : 'goal set', {
-      'goal': g.key,
-      'from': 'skills',
-    });
-    app.setGoals(next);
-  }
-
+  /// Picks or lets go of a skill; the areas they serve become the reader's
+  /// goals (AppState.setSkills).
   void _toggle(Skill s) {
     HapticFeedback.selectionClick();
     final List<String> next = List.of(app.skills);
@@ -107,6 +90,7 @@ class SkillsSheet extends StatelessWidget {
             // page that scrolls under a bar that stays (SoftTop).
             Expanded(
               child: SoftTop(
+                depth: 96,
                 child: ListView(
                   key: const ValueKey('profile-skills-list'),
                   padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
@@ -138,38 +122,6 @@ class SkillsSheet extends StatelessWidget {
                       listenable: app,
                       builder: (context, _) =>
                           SkillRows(picked: app.skills, onTap: _toggle),
-                    ),
-                    // Where the reader wants to be sharper, here with what
-                    // they learn rather than in a section of its own on the
-                    // profile: one place for the training, and more than one
-                    // area may be picked.
-                    const SizedBox(height: 34),
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l.aimTitle,
-                        key: const ValueKey('profile-skills-aim'),
-                        style: AppText.display(
-                          size: 24,
-                          weight: FontWeight.w600,
-                          height: 1.15,
-                          spacing: -0.3,
-                          color: p.ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    ListenableBuilder(
-                      listenable: app,
-                      builder: (context, _) => AimTiles(
-                        picked: null,
-                        many: {
-                          for (final String k in app.goals)
-                            if (Goal.of(k) case final Goal g) g,
-                        },
-                        onPick: _toggleGoal,
-                        keyPrefix: 'profile-skills-goal-',
-                      ),
                     ),
                     const SizedBox(height: 10),
                   ],

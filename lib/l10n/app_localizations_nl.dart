@@ -1122,8 +1122,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get lovesTitle => 'Kies de drie waar je van houdt';
 
   @override
-  String get lovesLine =>
-      'Je eerste dagen beginnen ermee, daarna komen ze vaker langs. Je kunt ze altijd wijzigen in Profiel.';
+  String get lovesLine => 'Je kunt ze altijd wijzigen in Profiel.';
 
   @override
   String lovesCount(int n) {
@@ -8023,7 +8022,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get deeperWatchMore => 'Bekijk de video';
 
   @override
-  String get introTopicsTitle => 'Twintig vakken, vijf kaarten';
+  String get introTopicsTitle => 'Twintig vakken';
 
   @override
   String get introMixTitle => 'Jij kiest de mix';

@@ -1105,8 +1105,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lovesTitle => 'Sevdiğin üç konuyu seç';
 
   @override
-  String get lovesLine =>
-      'İlk günlerin onlarla başlar, sonra daha sık karşına çıkarlar. Profil\'den istediğin zaman değiştirebilirsin.';
+  String get lovesLine => 'Profil\'den istediğin zaman değiştirebilirsin.';
 
   @override
   String lovesCount(int n) {
@@ -7850,7 +7849,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deeperWatchMore => 'Videoyu izle';
 
   @override
-  String get introTopicsTitle => 'Yirmi konu, beş kart';
+  String get introTopicsTitle => 'Yirmi konu';
 
   @override
   String get introMixTitle => 'Karışımı sen seçersin';

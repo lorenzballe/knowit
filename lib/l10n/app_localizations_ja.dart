@@ -1076,7 +1076,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lovesTitle => '好きな3つを選んで';
 
   @override
-  String get lovesLine => '最初の数日はここから始まり、その後もよく出てきます。プロフィールでいつでも変えられます。';
+  String get lovesLine => 'プロフィールでいつでも変えられます。';
 
   @override
   String lovesCount(int n) {
@@ -7612,7 +7612,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get deeperWatchMore => '動画で見る';
 
   @override
-  String get introTopicsTitle => '20の分野、5枚のカード';
+  String get introTopicsTitle => '20の分野';
 
   @override
   String get introMixTitle => 'ミックスはあなたが決める';

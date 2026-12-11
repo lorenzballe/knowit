@@ -1336,8 +1336,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lovesTitle => 'Выбери три любимые темы';
 
   @override
-  String get lovesLine =>
-      'С них начнутся твои первые дни, а потом они будут попадаться чаще. Изменить их можно в любой момент в профиле.';
+  String get lovesLine => 'Изменить их можно в любой момент в профиле.';
 
   @override
   String lovesCount(int n) {
@@ -8588,7 +8587,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deeperWatchMore => 'Смотреть видео';
 
   @override
-  String get introTopicsTitle => 'Двадцать тем, пять карточек';
+  String get introTopicsTitle => 'Двадцать тем';
 
   @override
   String get introMixTitle => 'Микс выбираешь ты';

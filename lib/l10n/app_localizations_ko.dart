@@ -1080,7 +1080,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lovesTitle => '좋아하는 세 가지를 골라요';
 
   @override
-  String get lovesLine => '첫 며칠은 여기서 시작하고, 그 뒤에도 더 자주 나와요. 프로필에서 언제든 바꿀 수 있어요.';
+  String get lovesLine => '프로필에서 언제든 바꿀 수 있어요.';
 
   @override
   String lovesCount(int n) {
@@ -7645,7 +7645,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deeperWatchMore => '영상으로 보기';
 
   @override
-  String get introTopicsTitle => '스무 개 주제, 다섯 장의 카드';
+  String get introTopicsTitle => '스무 개 주제';
 
   @override
   String get introMixTitle => '믹스는 당신이 정합니다';
