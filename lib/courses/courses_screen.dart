@@ -574,6 +574,27 @@ class _Trail extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
+              // Big faint drawings of the subject on the empty side of the
+              // trail, as a map has its landmarks.
+              for (int k = 0; k < lessons.length; k += 3)
+                Positioned(
+                  left: _xs[(first + k + 1) % _xs.length] > 0.5 ? 6 : null,
+                  right: _xs[(first + k + 1) % _xs.length] > 0.5 ? null : 6,
+                  top: 104 + (k + 0.6) * _step - 70,
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity: 0.09,
+                      child: Transform.rotate(
+                        angle: (k.isEven ? -1 : 1) * 0.18,
+                        child: SubjectIcon(
+                          subject: course.subject.key,
+                          size: 120,
+                          ink: course.color,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               Positioned.fill(
                 child: CustomPaint(
                   painter: _Dashes(
