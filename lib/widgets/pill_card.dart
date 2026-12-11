@@ -1562,8 +1562,12 @@ class _AskFaceState extends State<_AskFace>
         // The question is sized for the taller of the two lines the input
         // has under it, before the answer and after, on a card that asks
         // before it turns: it never moves when the reader answers.
+        // Whether it can still be answered, not whether it takes the
+        // answer now: a card waiting under the top one has no [onAnswer]
+        // and gets it as it rises, and sized from that it came up with a
+        // larger question that shrank and rewrapped once it was on top.
         final bool asks = !pill.isGraded || SureAsk.of(pill);
-        final double promptRoom = widget.onAnswer == null || !asks
+        final double promptRoom = _reviewing || !asks
             ? promptHeight
             : math.max(
                 promptHeight,
