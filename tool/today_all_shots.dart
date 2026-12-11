@@ -22,7 +22,7 @@ import 'package:astuto/widgets/pill_card_stack.dart';
 import 'package:astuto/l10n/l10n.dart';
 
 const _phone = Size(402, 874);
-const _top = 62.0; // status bar of a 402x874 iPhone
+const _top = 59.0; // safe area top of a 402x874 iPhone 17 Pro
 const _foot = 34.0;
 
 Future<void> _loadFonts() async {
