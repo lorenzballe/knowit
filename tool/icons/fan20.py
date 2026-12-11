@@ -38,6 +38,10 @@ RES = ROOT / "android" / "app" / "src" / "main" / "res"
 INK = np.array([19, 19, 21.0])       # the dark ground; the A on the light icon
 CREAM = np.array([244, 241, 234.0])  # the light ground; the A on the dark icon
 SIZE = 1024
+# The logo is now the A alone, cream on near-black, the same mark the launch
+# draws (tool/icons/launch.py, LaunchMark): no cards, and one look in light
+# and dark. Set False to bring the fan of twenty cards back.
+A_ALONE = True
 
 ANDROID_DENSITIES = [("mdpi", 108), ("hdpi", 162), ("xhdpi", 216), ("xxhdpi", 324), ("xxxhdpi", 432)]
 SAFE_RADIUS = 0.30  # of the 108dp side; the guaranteed circle is 0.3055
@@ -57,6 +61,8 @@ def load():
     grown = np.asarray(Image.fromarray((outside * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)),
                        dtype=np.float64) / 255
     keep = np.maximum(outside, grown * letter)
+    if A_ALONE:
+        keep = np.zeros_like(keep)
     return cards[..., :3], cards[..., 3] / 255 * keep, letter
 
 
@@ -85,7 +91,7 @@ def ios_icon(card_rgb, card_a, letter):
     assets = ICON / "Assets"
     assets.mkdir(parents=True)
     rgba(card_rgb, card_a).save(assets / "1-cards.png", optimize=True)
-    rgba(INK, letter).save(assets / "2-letter-light.png", optimize=True)
+    rgba(CREAM if A_ALONE else INK, letter).save(assets / "2-letter-light.png", optimize=True)
     rgba(CREAM, letter).save(assets / "2-letter-dark.png", optimize=True)
 
     def colour(c):
@@ -94,7 +100,7 @@ def ios_icon(card_rgb, card_a, letter):
 
     doc = {
         "fill-specializations": [
-            {"value": {"solid": colour(CREAM)}},
+            {"value": {"solid": colour(INK if A_ALONE else CREAM)}},
             {"appearance": "dark", "value": {"solid": colour(INK)}},
         ],
         "groups": [
@@ -159,7 +165,7 @@ def android(card_rgb, card_a, letter):
 
 def main():
     card_rgb, card_a, letter = load()
-    light = flat(CREAM, card_rgb, card_a, letter, INK)
+    light = flat(INK, card_rgb, card_a, letter, CREAM) if A_ALONE else flat(CREAM, card_rgb, card_a, letter, INK)
     dark = flat(INK, card_rgb, card_a, letter, CREAM)
     light.save(SOURCE / "master-light.png", optimize=True)
     dark.save(SOURCE / "master-dark.png", optimize=True)
@@ -172,6 +178,11 @@ def main():
         APPICON / "Icon-App-Tinted-1024x1024@1x.png")
 
     ios_icon(card_rgb, card_a, letter)
+    if A_ALONE:  # no cards layer to draw
+        doc = json.loads((ICON / "icon.json").read_text())
+        doc["groups"] = [g for g in doc["groups"] if g["name"] != "Cards"]
+        (ICON / "icon.json").write_text(json.dumps(doc, indent=2, sort_keys=True) + "\n")
+        (ICON / "Assets" / "1-cards.png").unlink()
     android(card_rgb, card_a, letter)
 
 
