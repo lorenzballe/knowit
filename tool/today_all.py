@@ -72,6 +72,11 @@ def sheet(items, out, cols):
         img.paste(phone(name), (x - B, y + TOP - 20 - B), phone_mask)
     img.save(out, optimize=True)
 
+SOLO = [
+    ('solo', '10  Solo card', 'next card peeking, nothing else'),
+    ('solo2', '10b  Solo card, stack', 'the two to come as edges'),
+]
+sheet(SOLO, 'assets/brand/review/today-10.png', 2)
 sheet(SHOTS, 'assets/brand/review/today-all.png', 5)
 sheet(SHOTS[:5], 'assets/brand/review/today-all-1.png', 5)
 sheet(SHOTS[5:], 'assets/brand/review/today-all-2.png', 4)

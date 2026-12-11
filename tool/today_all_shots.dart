@@ -363,6 +363,31 @@ Widget _full(Pill pill) => Container(
   child: _card(pill, pill, scale: 1.2, btn: 56, peek: false),
 );
 
+/// 10: only the card, as big as the safe area lets it be. With [stack],
+/// the two still to come show as their edges under it, and that is all
+/// that says how much of the day is left.
+Widget _solo(List<Pill> d, {bool stack = false}) => Padding(
+  padding: EdgeInsets.fromLTRB(14, _top + 6, 14, _foot + (stack ? 30 : 14)),
+  child: Stack(clipBehavior: Clip.none, children: [
+    if (stack)
+      for (final (i, inset, drop) in [(4, 26.0, -26.0), (3, 13.0, -13.0)])
+        Positioned(
+          left: inset,
+          right: inset,
+          bottom: drop,
+          height: 80,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: d[i].color,
+              borderRadius: BorderRadius.circular(32),
+              boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 10, offset: Offset(0, 2))],
+            ),
+          ),
+        ),
+    Positioned.fill(child: _card(d[2], d[3], scale: 1.18, btn: 56, peek: !stack)),
+  ]),
+);
+
 Widget _variant(String v, List<Pill> deck, Pill big) {
   final pill = deck[2];
   switch (v) {
@@ -386,6 +411,10 @@ Widget _variant(String v, List<Pill> deck, Pill big) {
         Positioned(left: 232, top: 0, bottom: 0, width: 402, child: _full(deck[3])),
         _topBar(),
       ]);
+    case 'solo':
+      return _solo(deck);
+    case 'solo2':
+      return _solo(deck, stack: true);
     default:
       return _current([...deck.take(2), big, ...deck.skip(3)]);
   }
@@ -400,7 +429,7 @@ const _five = [
   'human_body-taste-1',
 ];
 const _big = 'science-infinity-11';
-const _shots = ['TN', 'T', 'N', '0', 'below', 'belowTN', 'full', 'swipe', 'special'];
+const _shots = ['TN', 'T', 'N', '0', 'below', 'belowTN', 'full', 'swipe', 'special', 'solo', 'solo2'];
 
 void main() {
   setUpAll(_loadFonts);
