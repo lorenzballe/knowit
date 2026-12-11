@@ -1,0 +1,261 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+// Lessons heard: the small player over a tab, "Now playing", the sleep
+// timer, and the lock screen's artwork.
+//
+//   flutter test tool/audio_shots.dart --update-goldens
+//
+// Written to assets/brand/audio/.
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart' show debugDisableShadows;
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:astuto/books/player_room.dart';
+import 'package:astuto/courses/courses.dart';
+import 'package:astuto/courses/courses_screen.dart' show CourseTile;
+import 'package:astuto/courses/voice.dart';
+import 'package:astuto/courses/voice_player_view.dart';
+import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/theme.dart';
+
+Future<void> _loadFonts() async {
+  for (final e in {
+    'Fraunces': 'assets/fonts/Fraunces.ttf',
+    'Figtree': 'assets/fonts/Figtree.ttf',
+    'MaterialIcons':
+        '${Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter'}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  }.entries) {
+    final loader = FontLoader(e.key);
+    final bytes = await File(e.value).readAsBytes();
+    loader.addFont(
+      Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)),
+    );
+    await loader.load();
+  }
+}
+
+/// A stand-in for the app's floating tab bar, as Android draws it.
+class _TabBar extends StatelessWidget {
+  const _TabBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    Widget tab(IconData i, String l, bool lit) => Expanded(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(i, size: 24, color: lit ? p.ink : p.inkFaint),
+          const SizedBox(height: 2),
+          Text(
+            l,
+            style: AppText.body(
+              size: 11,
+              weight: FontWeight.w600,
+              color: lit ? p.ink : p.inkFaint,
+            ),
+          ),
+        ],
+      ),
+    );
+    return Positioned(
+      left: 22,
+      right: 22,
+      bottom: 34 + 8,
+      height: 58,
+      child: Container(
+        decoration: BoxDecoration(
+          color: p.surfaceRaised.withValues(alpha: 0.94),
+          borderRadius: BorderRadius.circular(29),
+          border: Border.all(color: p.ink.withValues(alpha: 0.08)),
+        ),
+        child: Row(
+          children: [
+            tab(Icons.wb_sunny_outlined, 'Today', false),
+            tab(Icons.explore, 'Explore', true),
+            tab(Icons.person_outline_rounded, 'Profile', false),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Explore extends StatelessWidget {
+  const _Explore();
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Scaffold(
+      backgroundColor: p.surface,
+      body: Stack(
+        children: [
+          ListView(
+            padding: const EdgeInsets.only(top: 62 + 10, bottom: 200),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+                child: Text(
+                  'Explore',
+                  style: AppText.display(size: 34, color: p.ink),
+                ),
+              ),
+              const ContinueListeningCard(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                child: Text(
+                  'Courses',
+                  style: AppText.display(size: 22, color: p.ink),
+                ),
+              ),
+              for (final Course c in [kCourses[22], kCourses[9]])
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                  child: SizedBox(
+                    height: 196,
+                    child: CourseTile(course: c, onTap: () {}),
+                  ),
+                ),
+            ],
+          ),
+          const _TabBar(),
+        ],
+      ),
+    );
+  }
+}
+
+void main() {
+  setUpAll(_loadFonts);
+
+  const Size phone = Size(402, 874);
+  final Course course = kCourses[21];
+  final Lesson lesson = course.lessons[2];
+
+  Future<void> frame(WidgetTester tester, Widget home) async {
+    await tester.binding.setSurfaceSize(phone);
+    tester.view.devicePixelRatio = 1;
+    // Real shadows: the test binding draws them as hard slabs otherwise.
+    debugDisableShadows = false;
+    BookPlayerRoom.reset();
+    VoiceMemory.instance.reset();
+    VoicePlayer.instance.debugReset();
+    SharedPreferences.setMockInitialValues({
+      'knowit.voice.positions': '{"${lesson.id}": 134000}',
+      'knowit.voice.lengths': '{"${lesson.id}": 372000}',
+      'knowit.voice.last': lesson.id,
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.dark),
+        debugShowCheckedModeBanner: false,
+        navigatorKey: BookPlayerRoom.navigator,
+        navigatorObservers: [BookPlayerRoom.routes],
+        builder: (context, child) => MediaQuery(
+          data: const MediaQueryData(
+            size: phone,
+            padding: EdgeInsets.only(top: 62, bottom: 34),
+            viewPadding: EdgeInsets.only(top: 62, bottom: 34),
+          ),
+          child: VoicePlayerHost(child: child ?? const SizedBox.shrink()),
+        ),
+        home: home,
+      ),
+    );
+    await VoiceMemory.instance.load();
+    VoicePlayer.instance.debugShow(
+      course,
+      lesson,
+      at: const Duration(minutes: 2, seconds: 14),
+      length: const Duration(minutes: 6, seconds: 12),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+
+  Future<void> snap(WidgetTester tester, String name) async {
+    try {
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../assets/brand/audio/$name.png'),
+      );
+    } finally {
+      debugDisableShadows = true;
+    }
+  }
+
+  testWidgets('mini player over a tab', (t) async {
+    await frame(t, const _Explore());
+    await snap(t, 'mini-player');
+  });
+
+  testWidgets('now playing', (t) async {
+    await frame(t, const _Explore());
+    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+    await t.pumpAndSettle();
+    await snap(t, 'now-playing');
+  });
+
+  testWidgets('now playing, scrolled to up next', (t) async {
+    await frame(t, const _Explore());
+    VoicePlayer.instance.setSleep(after: const Duration(minutes: 30));
+    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+    await t.pumpAndSettle();
+    await t.drag(
+      find.byKey(const ValueKey('now-playing')),
+      const Offset(0, -420),
+    );
+    await t.pumpAndSettle();
+    await snap(t, 'now-playing-up-next');
+    VoicePlayer.instance.cancelSleep();
+  });
+
+  testWidgets('sleep timer', (t) async {
+    await frame(t, const _Explore());
+    VoicePlayer.instance.setSleep(after: const Duration(minutes: 15));
+    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('now-playing-sleep')));
+    await t.pumpAndSettle();
+    await snap(t, 'sleep-timer');
+    VoicePlayer.instance.cancelSleep();
+  });
+
+  testWidgets('artwork', (t) async {
+    await t.binding.setSurfaceSize(const Size(402, 140));
+    await t.pumpWidget(
+      MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: ColoredBox(
+          color: Colors.black,
+          child: Center(
+            child: Wrap(
+              spacing: 10,
+              children: [
+                for (final Course c in [
+                  kCourses[0],
+                  kCourses[9],
+                  kCourses[21],
+                  kCourses[33],
+                  kCourses[45],
+                ])
+                  VoiceArtwork(color: c.color, size: 66, radius: 14),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../assets/brand/audio/artwork.png'),
+    );
+  });
+}

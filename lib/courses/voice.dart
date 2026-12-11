@@ -6,12 +6,25 @@
 /// [VoiceClient.clipFor] answers nothing and a short test clip plays in its
 /// place (assets/audio/voice_test.m4a), so every place that speaks can be
 /// tried in a build already.
+///
+/// A lesson heard is a lesson of a course: the player knows the course, so
+/// the phone's lock screen and Control Center can name it, the next lesson
+/// follows on its own, and where the reader stopped in each lesson is kept
+/// ([VoiceMemory]) so a lesson picks up there and "Continue listening" can
+/// offer it again. It plays on with the screen locked
+/// (lib/courses/voice_background.dart).
 library;
 
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'courses.dart';
+import 'voice_background.dart';
 
 /// Asks the server for the clip of a text.
 abstract final class VoiceClient {
@@ -30,6 +43,184 @@ abstract final class VoiceClient {
   }
 }
 
+/// The lesson after [lesson] in [course], or null at the course's end.
+Lesson? nextLessonOf(Course course, Lesson lesson) {
+  final List<Lesson> all = course.lessons;
+  final int i = all.indexWhere((l) => l.id == lesson.id);
+  return i < 0 || i + 1 >= all.length ? null : all[i + 1];
+}
+
+/// The lessons still to come after [lesson] in [course].
+List<Lesson> upNextOf(Course course, Lesson lesson) {
+  final List<Lesson> all = course.lessons;
+  final int i = all.indexWhere((l) => l.id == lesson.id);
+  return i < 0 ? all : all.sublist(i + 1);
+}
+
+/// Where to start a lesson the reader stopped at [saved] in, of [length]:
+/// a couple of seconds back, so the sentence is picked up; from the top
+/// when it was all but finished, or barely begun.
+Duration resumePoint(Duration saved, Duration length) {
+  if (saved < const Duration(seconds: 3)) return Duration.zero;
+  if (length > Duration.zero && saved >= length - const Duration(seconds: 5)) {
+    return Duration.zero;
+  }
+  final Duration back = saved - const Duration(seconds: 2);
+  return back < Duration.zero ? Duration.zero : back;
+}
+
+/// The course and lesson a lesson id belongs to.
+(Course, Lesson)? findLesson(String lessonId) {
+  for (final Course c in kCourses) {
+    for (final Lesson l in c.lessons) {
+      if (l.id == lessonId) return (c, l);
+    }
+  }
+  return null;
+}
+
+/// What the reader last heard, to offer it again: the lesson, where in it,
+/// and how long it is.
+@immutable
+class ListenedLesson {
+  const ListenedLesson({
+    required this.course,
+    required this.lesson,
+    required this.position,
+    required this.length,
+  });
+  final Course course;
+  final Lesson lesson;
+  final Duration position;
+  final Duration length;
+
+  double get share {
+    final int d = length.inMilliseconds;
+    return d == 0 ? 0 : (position.inMilliseconds / d).clamp(0.0, 1.0);
+  }
+}
+
+/// Where the reader stopped in each lesson, kept on the phone.
+class VoiceMemory extends ChangeNotifier {
+  VoiceMemory._();
+
+  static final VoiceMemory instance = VoiceMemory._();
+
+  static const String _positionsKey = 'knowit.voice.positions';
+  static const String _lengthsKey = 'knowit.voice.lengths';
+  static const String _lastKey = 'knowit.voice.last';
+
+  final Map<String, int> _positions = {};
+  final Map<String, int> _lengths = {};
+  String? _last;
+  bool _loaded = false;
+  Future<void>? _loading;
+
+  bool get loaded => _loaded;
+
+  Future<void> load() => _loading ??= _read();
+
+  Future<void> _read() async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      _positions
+        ..clear()
+        ..addAll(_map(prefs.getString(_positionsKey)));
+      _lengths
+        ..clear()
+        ..addAll(_map(prefs.getString(_lengthsKey)));
+      _last = prefs.getString(_lastKey);
+    } catch (_) {
+      // No storage (a test without mocks): start empty.
+    }
+    _loaded = true;
+    notifyListeners();
+  }
+
+  static Map<String, int> _map(String? raw) {
+    if (raw == null) return {};
+    try {
+      final Object? m = jsonDecode(raw);
+      if (m is! Map) return {};
+      return {
+        for (final e in m.entries)
+          if (e.value is num) '${e.key}': (e.value as num).toInt(),
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  /// Forgets everything. For the tests.
+  @visibleForTesting
+  void reset() {
+    _positions.clear();
+    _lengths.clear();
+    _last = null;
+    _loaded = false;
+    _loading = null;
+  }
+
+  /// Where the reader stopped in [lessonId].
+  Duration positionOf(String lessonId) =>
+      Duration(milliseconds: _positions[lessonId] ?? 0);
+
+  /// How long [lessonId] was when last heard.
+  Duration lengthOf(String lessonId) =>
+      Duration(milliseconds: _lengths[lessonId] ?? 0);
+
+  /// Keeps [position] in [lessonId], and that it was the last heard.
+  Future<void> remember(
+    String lessonId,
+    Duration position,
+    Duration length,
+  ) async {
+    _positions[lessonId] = position.inMilliseconds;
+    if (length > Duration.zero) _lengths[lessonId] = length.inMilliseconds;
+    _last = lessonId;
+    notifyListeners();
+    await _write();
+  }
+
+  /// A lesson heard to the end: nothing to pick up in it.
+  Future<void> finished(String lessonId) async {
+    _positions.remove(lessonId);
+    if (_last == lessonId) _last = null;
+    notifyListeners();
+    await _write();
+  }
+
+  /// The lesson to offer under "Continue listening", if any.
+  ListenedLesson? get last {
+    final String? id = _last;
+    if (id == null) return null;
+    final (Course, Lesson)? found = findLesson(id);
+    if (found == null) return null;
+    return ListenedLesson(
+      course: found.$1,
+      lesson: found.$2,
+      position: positionOf(id),
+      length: lengthOf(id) > Duration.zero
+          ? lengthOf(id)
+          : Duration(minutes: found.$2.minutes),
+    );
+  }
+
+  Future<void> _write() async {
+    try {
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_positionsKey, jsonEncode(_positions));
+      await prefs.setString(_lengthsKey, jsonEncode(_lengths));
+      final String? last = _last;
+      if (last == null) {
+        await prefs.remove(_lastKey);
+      } else {
+        await prefs.setString(_lastKey, last);
+      }
+    } catch (_) {}
+  }
+}
+
 /// The one player the whole app speaks through: one thing at a time, and
 /// what it is, so any screen can show it.
 class VoicePlayer extends ChangeNotifier {
@@ -41,6 +232,12 @@ class VoicePlayer extends ChangeNotifier {
   /// The clip played while the voice is not live.
   static const String testClip = 'assets/audio/voice_test.m4a';
 
+  /// The speeds offered, slowest first.
+  static const List<double> speeds = [0.8, 1, 1.25, 1.5, 1.75, 2];
+
+  /// How far the skip buttons go, here and on the lock screen.
+  static const Duration skipBy = Duration(seconds: 15);
+
   AudioPlayer? _player;
   final List<StreamSubscription<Object?>> _subs = [];
 
@@ -50,11 +247,35 @@ class VoicePlayer extends ChangeNotifier {
   /// What is playing, in words, for the mini player.
   String? title;
 
+  /// The course and lesson playing, when it is a lesson.
+  Course? course;
+  Lesson? lesson;
+
   bool playing = false;
   bool loading = false;
   Duration position = Duration.zero;
   Duration duration = Duration.zero;
   double speed = 1;
+
+  /// Whether the next lesson of the course follows on its own.
+  bool autoContinue = true;
+
+  void setAutoContinue(bool on) {
+    autoContinue = on;
+    _changed();
+  }
+
+  /// When the sleep timer stops the voice, if it is set to a time.
+  DateTime? sleepAt;
+
+  /// How long the sleep timer was set for, when it is set to a time.
+  Duration? sleepFor;
+
+  /// Whether the sleep timer stops the voice at the end of this lesson.
+  bool sleepAtEnd = false;
+  Timer? _sleep;
+  DateTime _savedAt = DateTime.fromMillisecondsSinceEpoch(0);
+  bool _ending = false;
 
   /// Whether [id] is the one loaded.
   bool isOn(String id) => current == id;
@@ -64,6 +285,28 @@ class VoicePlayer extends ChangeNotifier {
     return d == 0 ? 0 : (position.inMilliseconds / d).clamp(0.0, 1.0);
   }
 
+  /// The lesson after this one, if there is one.
+  Lesson? get next {
+    final Course? c = course;
+    final Lesson? l = lesson;
+    return c == null || l == null ? null : nextLessonOf(c, l);
+  }
+
+  /// The words on the lock screen and the mini player under the title.
+  String get subtitle {
+    final Course? c = course;
+    return c == null ? 'Astute' : 'Astute · ${c.title}';
+  }
+
+  /// What the sleep timer has left, or null when it is off or set to the
+  /// lesson's end.
+  Duration? get sleepLeft {
+    final DateTime? at = sleepAt;
+    if (at == null) return null;
+    final Duration d = at.difference(DateTime.now());
+    return d.isNegative ? Duration.zero : d;
+  }
+
   AudioPlayer _ensure() {
     final AudioPlayer? had = _player;
     if (had != null) return had;
@@ -71,50 +314,100 @@ class VoicePlayer extends ChangeNotifier {
     _subs
       ..add(
         p.playerStateStream.listen((s) {
+          final bool was = playing;
           playing = s.playing && s.processingState != ProcessingState.completed;
           loading =
               s.processingState == ProcessingState.loading ||
               s.processingState == ProcessingState.buffering;
           if (s.processingState == ProcessingState.completed) {
             position = duration;
+            unawaited(_ended());
+          } else if (was && !playing) {
+            unawaited(_save(force: true));
           }
-          notifyListeners();
+          _changed();
         }),
       )
       ..add(
         p.positionStream.listen((d) {
           position = d;
-          notifyListeners();
+          unawaited(_save());
+          _changed();
         }),
       )
       ..add(
         p.durationStream.listen((d) {
           duration = d ?? Duration.zero;
-          notifyListeners();
+          _changed();
         }),
       );
     return _player = p;
+  }
+
+  void _changed() {
+    notifyListeners();
+    VoiceBackground.update(this);
+  }
+
+  /// Plays [lesson] of [course], from where the reader stopped in it.
+  Future<void> playLesson(Course course, Lesson lesson) async {
+    if (current == lesson.id) return resume();
+    await _save(force: true);
+    this.course = course;
+    this.lesson = lesson;
+    await VoiceMemory.instance.load();
+    return _load(
+      lesson.id,
+      lesson.script,
+      lesson.title,
+      from: VoiceMemory.instance.positionOf(lesson.id),
+    );
+  }
+
+  /// Plays or pauses [lesson] of [course].
+  Future<void> toggleLesson(Course course, Lesson lesson) async {
+    if (current == lesson.id && playing) return pause();
+    return playLesson(course, lesson);
   }
 
   /// Reads [text] aloud as [id], or goes on with it if it is the one
   /// loaded.
   Future<void> play(String id, String text, {String? title}) async {
     if (current == id) return resume();
+    final (Course, Lesson)? found = findLesson(id);
+    if (found != null) return playLesson(found.$1, found.$2);
+    await _save(force: true);
+    course = null;
+    lesson = null;
+    return _load(id, text, title);
+  }
+
+  Future<void> _load(
+    String id,
+    String text,
+    String? title, {
+    Duration from = Duration.zero,
+  }) async {
     current = id;
     this.title = title;
     position = Duration.zero;
     duration = Duration.zero;
     loading = true;
-    notifyListeners();
+    _ending = false;
+    _changed();
     try {
+      await VoiceBackground.ensure(this);
+      final AudioSession session = await AudioSession.instance;
+      await session.configure(const AudioSessionConfiguration.speech());
       final AudioPlayer p = _ensure();
       final Uri? clip = await VoiceClient.clipFor(text);
-      if (clip != null) {
-        await p.setUrl(clip.toString());
-      } else {
-        await p.setAsset(testClip);
-      }
+      final Duration? length = clip != null
+          ? await p.setUrl(clip.toString())
+          : await p.setAsset(testClip);
+      final Duration start = resumePoint(from, length ?? Duration.zero);
+      if (start > Duration.zero) await p.seek(start);
       await p.setSpeed(speed);
+      await session.setActive(true);
       unawaited(p.play());
     } catch (e) {
       // No player on this platform (a test), or the clip could not load:
@@ -122,20 +415,54 @@ class VoicePlayer extends ChangeNotifier {
       debugPrint('voice: $e');
       loading = false;
       playing = false;
-      notifyListeners();
+      _changed();
     }
+  }
+
+  /// A lesson heard to its end: forgotten as a place to pick up, and the
+  /// next one follows, unless the sleep timer said to stop here.
+  Future<void> _ended() async {
+    if (_ending) return;
+    _ending = true;
+    final Lesson? l = lesson;
+    final Course? c = course;
+    if (l != null) await VoiceMemory.instance.finished(l.id);
+    if (sleepAtEnd) {
+      cancelSleep();
+      return;
+    }
+    final Lesson? n = c == null || l == null ? null : nextLessonOf(c, l);
+    if (autoContinue && c != null && n != null) {
+      await playLesson(c, n);
+    }
+  }
+
+  Future<void> _save({bool force = false}) async {
+    final Lesson? l = lesson;
+    if (_ending || l == null || current != l.id) return;
+    if (position == Duration.zero) return;
+    final DateTime now = DateTime.now();
+    if (!force && now.difference(_savedAt) < const Duration(seconds: 5)) {
+      return;
+    }
+    _savedAt = now;
+    await VoiceMemory.instance.remember(l.id, position, duration);
   }
 
   Future<void> resume() async {
     final AudioPlayer? p = _player;
     if (p == null) return;
     if (p.processingState == ProcessingState.completed) {
+      _ending = false;
       await p.seek(Duration.zero);
     }
     unawaited(p.play());
   }
 
-  Future<void> pause() async => _player?.pause();
+  Future<void> pause() async {
+    await _player?.pause();
+    await _save(force: true);
+  }
 
   Future<void> toggle(String id, String text, {String? title}) async {
     if (current == id && playing) return pause();
@@ -148,6 +475,8 @@ class VoicePlayer extends ChangeNotifier {
     await p.seek(duration * share.clamp(0.0, 1.0));
   }
 
+  Future<void> seek(Duration to) async => _player?.seek(to);
+
   Future<void> skip(Duration by) async {
     final AudioPlayer? p = _player;
     if (p == null) return;
@@ -157,19 +486,101 @@ class VoicePlayer extends ChangeNotifier {
     await p.seek(to);
   }
 
+  /// On to the next lesson of the course, if there is one.
+  Future<void> skipToNext() async {
+    final Course? c = course;
+    final Lesson? n = next;
+    if (c != null && n != null) await playLesson(c, n);
+  }
+
   Future<void> setSpeed(double value) async {
     speed = value;
-    notifyListeners();
+    _changed();
     await _player?.setSpeed(value);
+  }
+
+  /// The next speed along, round to the slowest after the fastest.
+  double get nextSpeed {
+    final int i = speeds.indexOf(speed);
+    return speeds[(i + 1) % speeds.length];
+  }
+
+  /// Stops the voice after [after]; or, with [atEnd], when this lesson ends.
+  void setSleep({Duration? after, bool atEnd = false}) {
+    _sleep?.cancel();
+    sleepAtEnd = atEnd;
+    sleepAt = after == null ? null : DateTime.now().add(after);
+    sleepFor = after;
+    if (after != null) {
+      _sleep = Timer(after, () {
+        sleepAt = null;
+        sleepFor = null;
+        unawaited(pause());
+        _changed();
+      });
+    }
+    _changed();
+  }
+
+  void cancelSleep() {
+    _sleep?.cancel();
+    _sleep = null;
+    sleepAt = null;
+    sleepFor = null;
+    sleepAtEnd = false;
+    _changed();
   }
 
   /// Stops and forgets what was loaded.
   Future<void> stop() async {
+    await _save(force: true);
     current = null;
     title = null;
+    course = null;
+    lesson = null;
     playing = false;
     position = Duration.zero;
-    notifyListeners();
+    cancelSleep();
     await _player?.stop();
+    VoiceBackground.stopped();
+  }
+
+  /// Shows [lesson] of [course] as loaded, at [at] of [length], without a
+  /// player: for the tests and the screenshots.
+  @visibleForTesting
+  void debugShow(
+    Course course,
+    Lesson lesson, {
+    Duration at = Duration.zero,
+    Duration length = const Duration(minutes: 6),
+    bool playing = true,
+  }) {
+    this.course = course;
+    this.lesson = lesson;
+    current = lesson.id;
+    title = lesson.title;
+    position = at;
+    duration = length;
+    this.playing = playing;
+    loading = false;
+    notifyListeners();
+  }
+
+  /// As at a launch. For the tests.
+  @visibleForTesting
+  void debugReset() {
+    current = null;
+    title = null;
+    course = null;
+    lesson = null;
+    playing = false;
+    loading = false;
+    position = Duration.zero;
+    duration = Duration.zero;
+    speed = 1;
+    _sleep?.cancel();
+    sleepAt = null;
+    sleepAtEnd = false;
+    notifyListeners();
   }
 }

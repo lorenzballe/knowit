@@ -6,11 +6,16 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity() {
+/// An AudioServiceActivity, which is a FlutterActivity that shares its
+/// Flutter engine with audio_service's media service, so a lesson read
+/// aloud goes on, and its lock-screen controls answer, with the activity
+/// gone (lib/courses/voice_background.dart). Everything below is the
+/// FlutterActivity's as before.
+class MainActivity : AudioServiceActivity() {
     /// The widget whose tap opened the app, and the card it named, until
     /// Dart asks for it: "from", and for a card "card" and "in".
     private var widgetOpen: Map<String, String>? = null

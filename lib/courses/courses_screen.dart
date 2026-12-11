@@ -16,6 +16,7 @@ import '../widgets/ui.dart' show BackCircle;
 import 'course_progress.dart';
 import 'courses.dart';
 import 'voice.dart';
+import 'voice_player_view.dart';
 
 void openCourses(BuildContext context, {String? subject}) {
   Navigator.of(context).push(
@@ -86,7 +87,9 @@ class _Page extends StatelessWidget {
               builder: builder,
             ),
           ),
-          const MiniVoicePlayer(),
+          // The small player floats over the page's foot (VoicePlayerHost);
+          // this keeps the page's last button clear of it.
+          const VoicePlayerRoom(),
         ],
       ),
     );
@@ -1019,16 +1022,11 @@ class LessonAudio extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   GestureDetector(
-                    onTap: () => v.setSpeed(switch (v.speed) {
-                      1 => 1.25,
-                      1.25 => 1.5,
-                      1.5 => 2,
-                      _ => 1,
-                    }),
+                    onTap: () => v.setSpeed(v.nextSpeed),
                     child: SizedBox(
                       width: 52,
                       child: Text(
-                        '${v.speed}x',
+                        speedLabel(v.speed),
                         textAlign: TextAlign.center,
                         style: AppText.body(
                           size: 14,
@@ -1039,18 +1037,18 @@ class LessonAudio extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    iconSize: 30,
-                    color: p.ink,
-                    icon: const Icon(Icons.replay_10_rounded),
-                    onPressed: mine
-                        ? () => v.skip(const Duration(seconds: -10))
-                        : null,
+                    tooltip: 'Back 15 seconds',
+                    icon: Skip15Icon(
+                      forward: false,
+                      size: 30,
+                      color: mine ? p.ink : p.inkFaint,
+                    ),
+                    onPressed: mine ? () => v.skip(-VoicePlayer.skipBy) : null,
                   ),
                   const SizedBox(width: 6),
                   GestureDetector(
                     key: const ValueKey('lesson-audio-play'),
-                    onTap: () =>
-                        v.toggle(lesson.id, lesson.script, title: lesson.title),
+                    onTap: () => v.toggleLesson(course, lesson),
                     child: Container(
                       width: 68,
                       height: 68,
@@ -1067,12 +1065,13 @@ class LessonAudio extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   IconButton(
-                    iconSize: 30,
-                    color: p.ink,
-                    icon: const Icon(Icons.forward_10_rounded),
-                    onPressed: mine
-                        ? () => v.skip(const Duration(seconds: 10))
-                        : null,
+                    tooltip: 'Forward 15 seconds',
+                    icon: Skip15Icon(
+                      forward: true,
+                      size: 30,
+                      color: mine ? p.ink : p.inkFaint,
+                    ),
+                    onPressed: mine ? () => v.skip(VoicePlayer.skipBy) : null,
                   ),
                   const SizedBox(width: 52),
                 ],
@@ -1173,7 +1172,7 @@ class _LessonFilmState extends State<LessonFilm>
         );
         return GestureDetector(
           key: const ValueKey('lesson-film'),
-          onTap: () => v.toggle(l.id, l.script, title: l.title),
+          onTap: () => v.toggleLesson(widget.course, l),
           child: AspectRatio(
             aspectRatio: 16 / 10,
             child: ClipRRect(
@@ -1263,65 +1262,6 @@ class _LessonFilmState extends State<LessonFilm>
                   );
                 },
               ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// The bar at the foot of the courses' pages while something plays.
-class MiniVoicePlayer extends StatelessWidget {
-  const MiniVoicePlayer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final VoicePlayer v = VoicePlayer.instance;
-    return ListenableBuilder(
-      listenable: v,
-      builder: (context, _) {
-        if (v.current == null) return const SizedBox.shrink();
-        return Container(
-          key: const ValueKey('mini-voice-player'),
-          margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-          padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
-          decoration: BoxDecoration(
-            color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: p.line),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Row(
-              children: [
-                Icon(Icons.graphic_eq_rounded, color: p.ink, size: 20),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    v.title ?? 'Playing',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.body(
-                      size: 14,
-                      weight: FontWeight.w600,
-                      color: p.ink,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: Icon(
-                    v.playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: p.ink,
-                  ),
-                  onPressed: v.playing ? v.pause : v.resume,
-                ),
-                IconButton(
-                  icon: Icon(Icons.close_rounded, color: p.inkMuted),
-                  onPressed: v.stop,
-                ),
-              ],
             ),
           ),
         );

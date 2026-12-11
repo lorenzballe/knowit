@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'analytics.dart';
 import 'books/book_player_view.dart' show BookPlayerHost, BookPlayerRoom;
+import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
@@ -285,7 +286,9 @@ class _AstutoAppState extends State<AstutoApp> {
             // A book read aloud keeps a small player over every screen.
             child: BookPlayerHost(
               app: _app,
-              child: child ?? const SizedBox.shrink(),
+              // And a lesson heard keeps its own, just above the tab bar on
+              // every tab, a tap from "Now playing" (lib/courses/).
+              child: VoicePlayerHost(child: child ?? const SizedBox.shrink()),
             ),
           ),
         ),
