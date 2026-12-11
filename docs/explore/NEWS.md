@@ -1,4 +1,34 @@
-# News in Explore: a proposal
+# News in Explore
+
+## Built (December 2026)
+
+The flow prototyped in `tool/news_flow_shots.dart`
+(`assets/brand/review/news-flow.png`) is in the app:
+
+- **Explore's news row**: the `row` look of the `news-today` block
+  (`NewsCarousel` in `lib/widgets/news/news_field.dart`): compact cards on
+  their desk's colour field with a small drawing (no photos), the next one
+  peeking, dots, Listen on each card, and "All of today" in glass beside
+  the section's name. On in `remote/explore.json` and the build's own list.
+- **All of today** (`lib/widgets/news/news_today_page.dart`): the date,
+  the desks as chips, the lead large, a row per desk with See all; a desk's
+  page ("Economy today") lists every story of the desk, chips to move on.
+  Listen to all, in glass at the top. Stories come from `NewsPaper.today()`.
+- **The story page**: Overview / Explain simply / Two sides in a glass
+  segmented control (Two sides only when contested), How we got here as a
+  timeline, sources as chips, Listen and Share in a glass bar at the foot,
+  and a discreet Less / More when the app answers it
+  (`NewsStoryPage.moreLess`; TODO: wire to `PersonalAnswers.moreLess`).
+- **The pipeline** writes two more fields per story in the same Haiku call:
+  `simply` (at most 220 characters) and `context` (0-4 `{when, text}`
+  steps, oldest first), held to the articles by the same checker. A desk is
+  the story's `topic` (or `world`), as before. A paper written before them
+  reads as before: no timeline, and Explain simply shows the answer behind
+  the news. Writer output cap 2,000 to 2,400 tokens: under a cent a day more.
+
+Not built from the proposal below: the map, the region bar of outlets.
+
+## The proposal (November 2026)
 
 A study, not a build. Picture: `assets/brand/review/news-proposal.png`
 (made by `tool/news_proposal_shots.dart`). The owner's Particle screenshots

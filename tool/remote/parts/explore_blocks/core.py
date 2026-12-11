@@ -183,7 +183,7 @@ def unmask(section: dict) -> list[str]:
 # How the latest news is laid out (NewsLook in
 # lib/widgets/news/news_looks.dart); a section that names none gets the
 # front page, the first.
-NEWS_LOOKS = ("front", "lead", "pager")
+NEWS_LOOKS = ("front", "lead", "pager", "row")
 
 
 def news_today(section: dict) -> list[str]:

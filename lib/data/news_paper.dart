@@ -103,6 +103,32 @@ abstract final class NewsPaper {
     return (world.isEmpty ? day : world).take(limit).toList();
   }
 
+  /// All of today: every story of the newest paper, the front page's
+  /// first and then the rest in the paper's order. Nothing when the newest
+  /// paper is older than [frontDays], as for [front].
+  static List<Pill> today() {
+    final DateTime? newest = _newestPaper();
+    if (newest == null || _daysBefore(newest) >= frontDays) return const [];
+    final List<Pill> day = _ranked([
+      for (final Pill p in _cards)
+        if (_paperOf(p) == newest) p,
+    ]);
+    return [
+      for (final Pill p in day)
+        if ((p.scene as NewsScene).world) p,
+      for (final Pill p in day)
+        if (!(p.scene as NewsScene).world) p,
+    ];
+  }
+
+  /// The desk [p] is filed at: [worldDesk] or its subject.
+  static String deskOf(Pill p) => isWorld(p) ? worldDesk : p.topic;
+
+  /// The desks of [stories], each once, in the order they first come.
+  static List<String> desksOf(List<Pill> stories) => [
+    ...{for (final Pill p in stories) deskOf(p)},
+  ];
+
   /// A subject's latest news: its own stories of the week, the newest
   /// paper first and each paper's in its order, [limit] at most. The world
   /// desk's are on no subject's page.
