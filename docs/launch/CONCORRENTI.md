@@ -173,3 +173,10 @@ Messaggio da usare nella pubblicità: «Imparare in 5 minuti. Ogni fatto ha una 
 3. «Continua da dove eri» in cima a Esplora (percorso o libro a metà, con barra).
 4. Collezioni «Consigliate da» persone famose (con fonti vere).
 5. Ricerca in Esplora.
+
+## Schermate degli store (docs/launch/concorrenti/, dicembre 2026)
+Prese dalle pagine App Store di GenK, Nibble, 4books e Duolingo.
+- **GenK:** sfondo giallo pieno, titoli in pillole con bordo nero, griglia di materie colorate con emoji 3D, quiz con opzioni grandi e arrotondate e la spiegazione sotto, lettore audio con parole evidenziate, statistiche a riquadri (lezioni, serie, precisione, materia preferita), blocco delle app.
+- **Nibble:** viola, illustrazioni piatte ricche (personaggi), giochi «Completa l'immagine», lezioni come storie a fumetti, chat con personaggi storici, scelta interessi a pillole con emoji.
+- **Duolingo:** un'azione per schermata, bottoni enormi e spessi in rilievo, barra di avanzamento verde in alto, personaggi che parlano, la serie come grande numero con fiamma e i giorni della settimana.
+- **Cosa prendere per i giochi di Astute:** una sola cosa da fare per schermata, bottoni grandi in rilievo, disegni/illustrazioni vere al posto delle icone, serie con fiamma e settimana, spiegazione subito dopo la risposta.
