@@ -84,7 +84,15 @@ const String kIntroSource = 'Urlaub et al., Science Advances, 2018';
 
 /// The scene [index] of the welcome, as [look] draws it.
 Widget introScene(IntroLook look, int index) => switch (index) {
-  0 => const _Cover(child: IntroRibbon()),
+  0 => const _Cover(
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        IntroFadeAway(child: IntroOrbits(bare: true)),
+        IntroRibbon(gather: true),
+      ],
+    ),
+  ),
   1 => const IntroTwentyChips(),
   2 => const IntroSure(),
   3 => const IntroSource(),
@@ -135,7 +143,11 @@ class _Cover extends StatelessWidget {
 /// something: the outer one is the twenty subjects, each in its own colour,
 /// the wheel the cards are dealt from; the inner one carries five, a day's.
 class IntroOrbits extends StatelessWidget {
-  const IntroOrbits({super.key});
+  const IntroOrbits({super.key, this.bare = false});
+
+  /// Without the name over it: the wheel alone, for the first scene to turn
+  /// into the ribbon.
+  final bool bare;
 
   /// The five on the inner orbit: five subjects, far apart on the wheel.
   static const List<String> five = [
@@ -149,64 +161,63 @@ class IntroOrbits extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Color> twenty = [for (final s in kMixSubjects) s.color];
-    return _Cover(
-      child: _Once(
-        duration: const Duration(milliseconds: 1800),
-        builder: (context, t) {
-          final double rings = Curves.easeOutCubic.transform(_part(t, 0, .45));
-          return Stack(
-            alignment: Alignment.center,
-            clipBehavior: Clip.none,
-            children: [
-              const _Breath(size: 168, color: Color(0x992B4BFF)),
-              // The wheel, drawing itself round as it comes in, then turning
-              // the other way from the five.
-              // The wheel's square, keyed where it does not turn: a circle
-              // turning stays in it.
-              SizedBox.square(
-                key: const ValueKey('intro-wheel'),
-                dimension: 212,
-                child: Opacity(
-                  opacity: rings,
-                  child: AmbientLoop(
-                    period: const Duration(seconds: 90),
-                    reverse: false,
-                    builder: (context, s) => Transform.rotate(
-                      angle: -s * 2 * math.pi,
-                      child: CustomPaint(
-                        size: const Size.square(212),
-                        painter: _WheelPainter(
-                          colors: twenty,
-                          drawn: _part(t, .12, .8),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Opacity(
+    final Widget body = _Once(
+      duration: const Duration(milliseconds: 1800),
+      builder: (context, t) {
+        final double rings = Curves.easeOutCubic.transform(_part(t, 0, .45));
+        return Stack(
+          alignment: Alignment.center,
+          clipBehavior: Clip.none,
+          children: [
+            const _Breath(size: 168, color: Color(0x992B4BFF)),
+            // The wheel, drawing itself round as it comes in, then turning
+            // the other way from the five.
+            // The wheel's square, keyed where it does not turn: a circle
+            // turning stays in it.
+            SizedBox.square(
+              key: const ValueKey('intro-wheel'),
+              dimension: 212,
+              child: Opacity(
                 opacity: rings,
-                child: Transform.scale(
-                  scale: .9 + .1 * rings,
-                  child: AmbientLoop(
-                    period: const Duration(seconds: 40),
-                    reverse: false,
-                    builder: (context, s) => Transform.rotate(
-                      angle: s * 2 * math.pi,
-                      child: _Orbit(
-                        diameter: 148,
-                        colors: [for (final k in five) kTopics[k]!.color],
+                child: AmbientLoop(
+                  period: const Duration(seconds: 90),
+                  reverse: false,
+                  builder: (context, s) => Transform.rotate(
+                    angle: -s * 2 * math.pi,
+                    child: CustomPaint(
+                      size: const Size.square(212),
+                      painter: _WheelPainter(
+                        colors: twenty,
+                        drawn: _part(t, .12, .8),
                       ),
                     ),
                   ),
                 ),
               ),
-              _Pop(t: _part(t, .05, .5), child: const _Mark(size: 82)),
-            ],
-          );
-        },
-      ),
+            ),
+            Opacity(
+              opacity: rings,
+              child: Transform.scale(
+                scale: .9 + .1 * rings,
+                child: AmbientLoop(
+                  period: const Duration(seconds: 40),
+                  reverse: false,
+                  builder: (context, s) => Transform.rotate(
+                    angle: s * 2 * math.pi,
+                    child: _Orbit(
+                      diameter: 148,
+                      colors: [for (final k in five) kTopics[k]!.color],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            _Pop(t: _part(t, .05, .5), child: const _Mark(size: 82)),
+          ],
+        );
+      },
     );
+    return bare ? body : _Cover(child: body);
   }
 }
 

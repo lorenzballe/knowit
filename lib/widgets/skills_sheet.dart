@@ -90,7 +90,7 @@ class SkillsSheet extends StatelessWidget {
             // page that scrolls under a bar that stays (SoftTop).
             Expanded(
               child: SoftTop(
-                depth: 56,
+                depth: 96,
                 child: ListView(
                   key: const ValueKey('profile-skills-list'),
                   padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),

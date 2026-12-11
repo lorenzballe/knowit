@@ -20,13 +20,15 @@ enum Skill {
     Color(0xFFFF8A00),
     Color(0xFFFF4D4D),
   ]),
-  money(Color(0xFF00D451), Color(0xFF14A04A), [
+  // Money in Economics' yellow, the subject it comes from (owner, 11
+  // December 2026); the numbers take the green it had.
+  money(Color(0xFFFFE600), Color(0xFFC79200), [
+    Color(0xFFFFD000),
+    Color(0xFFFF9F0A),
+  ]),
+  numbers(Color(0xFF00D451), Color(0xFF14A04A), [
     Color(0xFF00C853),
     Color(0xFF00A88F),
-  ]),
-  numbers(Color(0xFFFFE600), Color(0xFFC79200), [
-    Color(0xFFFFB300),
-    Color(0xFFFF7A00),
   ]),
   talk(Color(0xFF00D9D9), Color(0xFF00A99C), [
     Color(0xFF00C2E0),

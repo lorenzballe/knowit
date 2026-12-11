@@ -970,17 +970,30 @@ class _RiseState extends State<_Rise> with SingleTickerProviderStateMixin {
 /// and falling, the near ones larger, round and round. With less motion
 /// asked, the ribbon is drawn still, as one frame of it.
 class IntroRibbon extends StatefulWidget {
-  const IntroRibbon({super.key});
+  const IntroRibbon({super.key, this.gather = false});
+
+  /// Whether the ribbon is first gathered on the wheel (IntroOrbits), and
+  /// unwinds from it: the twenty leave their places round the mark and
+  /// string out into the ribbon.
+  final bool gather;
 
   @override
   State<IntroRibbon> createState() => _IntroRibbonState();
 }
 
 class _IntroRibbonState extends State<IntroRibbon>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 28),
+  );
+
+  /// The unwinding from the wheel: still on it until [kIntroUnwindFrom] of
+  /// the way, then out into the ribbon.
+  late final AnimationController _m = AnimationController(
+    vsync: this,
+    duration: kIntroUnwind,
+    value: widget.gather ? 0 : 1,
   );
 
   @override
@@ -989,14 +1002,17 @@ class _IntroRibbonState extends State<IntroRibbon>
     if (MediaQuery.disableAnimationsOf(context)) {
       _c.stop();
       _c.value = 0.3;
-    } else if (!_c.isAnimating) {
-      _c.repeat();
+      _m.value = 1;
+    } else {
+      if (!_c.isAnimating) _c.repeat();
+      if (_m.value < 1 && !_m.isAnimating) _m.forward();
     }
   }
 
   @override
   void dispose() {
     _c.dispose();
+    _m.dispose();
     super.dispose();
   }
 
@@ -1037,9 +1053,16 @@ class _IntroRibbonState extends State<IntroRibbon>
       builder: (context, box) {
         final double w = box.maxWidth, h = box.maxHeight;
         return AnimatedBuilder(
-          animation: _c,
+          animation: Listenable.merge([_c, _m]),
           builder: (context, _) {
             const int n = 20;
+            final double m = Curves.easeInOutCubic.transform(
+              ((_m.value - kIntroUnwindFrom) / (1 - kIntroUnwindFrom)).clamp(
+                0.0,
+                1.0,
+              ),
+            );
+            if (m == 0) return const SizedBox.expand();
             final List<(double, Widget)> cards = [];
             for (int i = 0; i < n; i++) {
               // Where along the ribbon, 0..1, moving on with time.
@@ -1052,14 +1075,26 @@ class _IntroRibbonState extends State<IntroRibbon>
               final double scale = 0.72 + 0.38 * depth;
               final double tilt = math.cos(phase) * 0.32;
               const double cw = 46, ch = 64;
+              // On the wheel: round the middle, where IntroOrbits draws
+              // the twenty, small.
+              final double a = -math.pi / 2 + i / n * 2 * math.pi;
+              final double wx = w / 2 + math.cos(a) * 106;
+              final double wy = h / 2 + math.sin(a) * 106;
+              double lerp(double p, double q) => p + (q - p) * m;
               cards.add((
-                depth,
+                lerp(0, depth),
                 Positioned(
-                  left: x - cw / 2,
-                  top: y - ch / 2,
-                  child: Transform.rotate(
-                    angle: tilt,
-                    child: Transform.scale(scale: scale, child: _cards[i]),
+                  left: lerp(wx, x) - cw / 2,
+                  top: lerp(wy, y) - ch / 2,
+                  child: Opacity(
+                    opacity: (m * 3).clamp(0.0, 1.0),
+                    child: Transform.rotate(
+                      angle: lerp(a + math.pi / 2, tilt),
+                      child: Transform.scale(
+                        scale: lerp(0.3, scale),
+                        child: _cards[i],
+                      ),
+                    ),
                   ),
                 ),
               ));
@@ -1089,25 +1124,41 @@ class IntroTwentyChips extends StatelessWidget {
     return SizedBox(
       width: kIntroBandWidth,
       height: kIntroBandHeight,
-      child: Center(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: SizedBox(
-            width: kIntroBandWidth,
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 7,
-              runSpacing: 8,
-              children: [
-                for (int i = 0; i < kMixSubjects.length; i++)
-                  _Drop(
-                    key: ValueKey('intro-chip-${kMixSubjects[i].key}'),
-                    delay: Duration(milliseconds: 80 + i * 55),
-                    spin: (i % 5 - 2) * 0.18,
-                    child: _chip(context, kMixSubjects[i]),
-                  ),
-              ],
-            ),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Positioned(
+            left: -40,
+            right: -40,
+            top: -120,
+            bottom: -40,
+            child: _CardRain(),
+          ),
+          Center(child: _grid(context)),
+        ],
+      ),
+    );
+  }
+
+  Widget _grid(BuildContext context) {
+    return Center(
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: kIntroBandWidth,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 7,
+            runSpacing: 8,
+            children: [
+              for (int i = 0; i < kMixSubjects.length; i++)
+                _Drop(
+                  key: ValueKey('intro-chip-${kMixSubjects[i].key}'),
+                  delay: Duration(milliseconds: 80 + i * 55),
+                  spin: (i % 5 - 2) * 0.18,
+                  child: _chip(context, kMixSubjects[i]),
+                ),
+            ],
           ),
         ),
       ),
@@ -1202,6 +1253,136 @@ class _DropState extends State<_Drop> with SingleTickerProviderStateMixin {
           ),
         );
       },
+    );
+  }
+}
+
+/// How long the first scene's wheel holds before it unwinds into the
+/// ribbon, and how long the unwinding takes, as one span.
+const Duration kIntroUnwind = Duration(milliseconds: 3600);
+
+/// Where in [kIntroUnwind] the wheel lets go: the wheel draws itself in
+/// 1.8 s (IntroOrbits) and is looked at a moment.
+const double kIntroUnwindFrom = 0.6;
+
+/// The wheel, faded away as the ribbon unwinds from it.
+class IntroFadeAway extends StatefulWidget {
+  const IntroFadeAway({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<IntroFadeAway> createState() => _IntroFadeAwayState();
+}
+
+class _IntroFadeAwayState extends State<IntroFadeAway>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: kIntroUnwind,
+  )..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return const SizedBox();
+    return AnimatedBuilder(
+      animation: _c,
+      child: widget.child,
+      builder: (context, child) {
+        final double f = ((_c.value - kIntroUnwindFrom) / 0.22).clamp(0.0, 1.0);
+        if (f >= 1) return const SizedBox();
+        return Opacity(
+          opacity: 1 - f,
+          child: Transform.scale(scale: 1 + 0.25 * f, child: child),
+        );
+      },
+    );
+  }
+}
+
+/// Behind the twenty: cards in the subjects' colours, falling, always, at
+/// their own speeds and turns, dimmed so the names stay first.
+class _CardRain extends StatefulWidget {
+  const _CardRain();
+
+  @override
+  State<_CardRain> createState() => _CardRainState();
+}
+
+class _CardRainState extends State<_CardRain>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 12),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.stop();
+      _c.value = 0.4;
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: LayoutBuilder(
+        builder: (context, box) => AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final double w = box.maxWidth, h = box.maxHeight;
+            return Stack(
+              children: [for (int i = 0; i < 16; i++) _drop(i, w, h)],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _drop(int i, double w, double h) {
+    final math.Random r = math.Random(i * 7919 + 13);
+    final double speed = 1 + r.nextInt(2).toDouble();
+    final double offset = r.nextDouble();
+    final double u = (_c.value * speed + offset) % 1.0;
+    final double size = 22 + r.nextDouble() * 18;
+    final double x = r.nextDouble() * (w - size);
+    final double y = -size * 1.5 + u * (h + size * 3);
+    final double spin = (r.nextDouble() - 0.5) * 2;
+    final Color c = kMixSubjects[(i * 3) % kMixSubjects.length].color;
+    return Positioned(
+      left: x + math.sin(u * math.pi * 2 + i) * 12,
+      top: y,
+      child: Transform.rotate(
+        angle: spin * (0.4 + u * 2),
+        child: Opacity(
+          opacity: 0.42,
+          child: Container(
+            width: size,
+            height: size * 1.4,
+            decoration: BoxDecoration(
+              color: c,
+              borderRadius: BorderRadius.circular(size * 0.18),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

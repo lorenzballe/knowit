@@ -226,7 +226,10 @@ void main() {
             still: still,
           ),
         );
-        await tester.pump();
+        // The wheel first, then the ribbon unwound from it.
+        for (int i = 0; i < 40; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
         final Finder card = find.byKey(const ValueKey('intro-ribbon-science'));
         final Offset first = tester.getCenter(card);
         for (int i = 0; i < frames; i++) {

@@ -41,7 +41,7 @@ void main() {
       }
     }
 
-    await grab(30, 200);
+    await grab(40, 120);
     await tester.tapAt(const Offset(200, 300));
     await grab(25, 100);
   });
