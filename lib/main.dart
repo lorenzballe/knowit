@@ -2266,7 +2266,8 @@ class _AstutoTabBar extends StatelessWidget {
 
   /// Apple's own tab bar, on iOS 26 and later, as Instagram's is: the
   /// UIKit tab bar, so its Liquid Glass, its lens and its motion are the
-  /// system's and follow iOS; its symbols filled when lit, icons only, the
+  /// system's and follow iOS. Icons are drawn from Flutter, not SF Symbols,
+  /// since iOS fills every tab bar symbol: outlined, and filled when lit, icons only, the
   /// lit one in the ink. Nothing of its glass is ours.
   Widget _appleBar(BuildContext context) {
     final l = context.l10n;
@@ -2288,20 +2289,28 @@ class _AstutoTabBar extends StatelessWidget {
           items: [
             LiquidGlassTabItem(
               label: l.tabToday,
-              icon: const NativeLiquidGlassIcon.sfSymbol('sun.max'),
-              selectedIcon: const NativeLiquidGlassIcon.sfSymbol(
-                'sun.max.fill',
+              icon: const NativeLiquidGlassIcon.iconData(
+                Icons.wb_sunny_outlined,
+              ),
+              selectedIcon: const NativeLiquidGlassIcon.iconData(
+                Icons.wb_sunny_rounded,
               ),
             ),
             LiquidGlassTabItem(
               label: l.tabExplore,
-              icon: const NativeLiquidGlassIcon.sfSymbol('safari'),
-              selectedIcon: const NativeLiquidGlassIcon.sfSymbol('safari.fill'),
+              icon: const NativeLiquidGlassIcon.iconData(
+                Icons.explore_outlined,
+              ),
+              selectedIcon: const NativeLiquidGlassIcon.iconData(Icons.explore),
             ),
             LiquidGlassTabItem(
               label: l.tabProfile,
-              icon: const NativeLiquidGlassIcon.sfSymbol('person'),
-              selectedIcon: const NativeLiquidGlassIcon.sfSymbol('person.fill'),
+              icon: const NativeLiquidGlassIcon.iconData(
+                Icons.person_outline_rounded,
+              ),
+              selectedIcon: const NativeLiquidGlassIcon.iconData(
+                Icons.person_rounded,
+              ),
             ),
           ],
         );
