@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -14,9 +13,9 @@ import '../theme.dart';
 import '../utils/share_image.dart';
 import '../utils/share_link.dart';
 import '../utils/share_origin.dart';
-import 'ui.dart';
 import 'scaled_text.dart';
 import 'source_foot.dart';
+import 'share_targets.dart';
 
 /// Opens the share sheet for [pill]: the card as it leaves, and the ways it
 /// can go.
@@ -55,17 +54,6 @@ class _ShareSheet extends StatefulWidget {
 class _ShareSheetState extends State<_ShareSheet> {
   final GlobalKey _cardKey = GlobalKey();
   bool _busy = false;
-
-  /// Whether the link was just copied: the button says so for a moment,
-  /// in the sheet itself, where a snack bar under it would not be seen.
-  bool _copied = false;
-  Timer? _copiedTimer;
-
-  @override
-  void dispose() {
-    _copiedTimer?.cancel();
-    super.dispose();
-  }
 
   /// What the card leaves as: a line that says what is asked of the friend
   /// — answering it, taking a side, or nothing more than the question for a
@@ -156,122 +144,94 @@ class _ShareSheetState extends State<_ShareSheet> {
     }
   }
 
-  /// The card's page alone, for wherever the reader wants to put it.
-  Future<void> _copyLink() async {
-    await Clipboard.setData(ClipboardData(text: cardLink(widget.pill.id)));
+  /// Where the card went from a round target: counted as the message is,
+  /// by the app it was handed to. The system sheet and the picture count
+  /// themselves.
+  void _sent(String target) {
+    if (target == 'more' || target == 'image' || target == 'instagram') {
+      return;
+    }
     Analytics.capture('pill shared', {
       'pill_id': widget.pill.id,
       'topic': widget.pill.topic,
-      'as': 'link copied',
+      'as': target == 'copy' ? 'link copied' : target,
       'has_page': widget.pill.hasPage,
     });
-    HapticFeedback.mediumImpact();
-    if (!mounted) return;
-    setState(() => _copied = true);
-    _copiedTimer?.cancel();
-    _copiedTimer = Timer(const Duration(seconds: 2), () {
-      if (mounted) setState(() => _copied = false);
-    });
-
   }
 
   @override
   Widget build(BuildContext context) {
     final pill = widget.pill;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: context.p.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.of(context).padding.bottom + 24,
-      ),
+    return ShareSheetFrame(
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: context.p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              context.l10n.shareThisCard,
-              style: AppText.display(
-                size: 20,
-                weight: FontWeight.w600,
-                spacing: -0.6,
-                color: context.p.ink,
-              ),
-            ),
-            const SizedBox(height: 20),
-            RepaintBoundary(
-              key: _cardKey,
-              // An image, not a screen: set at one size whatever the
-              // reader's text size, or a large setting crops the question
-              // off a picture somebody else will see at theirs.
-              child: MediaQuery(
-                data: MediaQuery.of(context)
-                    .copyWith(textScaler: TextScaler.noScaling),
-                child: _ShareCard(pill: pill),
-              ),
-            ),
-            const SizedBox(height: 20),
-            PrimaryButton(
-              key: const ValueKey('share-send'),
-              label: context.l10n.shareSendCard,
-              height: 52,
-              onPressed: _busy ? null : _send,
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _OutlineAction(
-                    key: const ValueKey('share-image'),
-                    icon: Icons.image_outlined,
-                    label: _busy
-                        ? context.l10n.rendering
-                        : context.l10n.shareAsImage,
-                    onTap: _busy ? null : _shareImage,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _OutlineAction(
-                    key: const ValueKey('share-copy-link'),
-                    icon: _copied ? Icons.check_rounded : Icons.link_rounded,
-                    label: _copied
-                        ? context.l10n.copiedToClipboard
-                        : context.l10n.shareCopyLink,
-                    onTap: _copyLink,
-                  ),
-                ),
-              ],
-            ),
             const SizedBox(height: 16),
+            ShareSheetTitle(context.l10n.shareThisCard),
+            const SizedBox(height: 20),
+            // The card as it leaves, small, lifted off the sheet. Laid out
+            // at its one size and shown shrunk, so the picture made from it
+            // is the same on every phone and sharp at a story's size.
+            Center(
+              child: SizedBox(
+                width: 212,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.28),
+                        blurRadius: 24,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                  child: FittedBox(
+                    child: SizedBox(
+                      width: 320,
+                      child: RepaintBoundary(
+                        key: _cardKey,
+                        // An image, not a screen: set at one size whatever
+                        // the reader's text size, or a large setting crops
+                        // the question off a picture somebody else will see
+                        // at theirs.
+                        child: MediaQuery(
+                          data: MediaQuery.of(
+                            context,
+                          ).copyWith(textScaler: TextScaler.noScaling),
+                          child: _ShareCard(pill: pill),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 18),
             Text(
               context.l10n.shareAnswerNote,
               key: const ValueKey('share-note'),
               textAlign: TextAlign.center,
-              // The palette's, not black: on the night sheet black was not
-              // there to read.
               style: AppText.body(
-                size: 12,
+                size: 12.5,
                 height: 1.4,
                 color: context.p.inkMuted,
               ),
+            ),
+            const SizedBox(height: 22),
+            ShareTargets(
+              message: _message,
+              link: cardLink(pill.id),
+              onMore: _send,
+              onImage: _shareImage,
+              imageAlways: true,
+              busy: _busy,
+              onSent: _sent,
+              copyKey: const ValueKey('share-copy-link'),
+              moreKey: const ValueKey('share-send'),
+              imageKey: const ValueKey('share-image'),
             ),
             // Being tried: reporting the card from here, where a feed keeps
             // it, and the sheet closing once the report has gone
@@ -388,59 +348,6 @@ class _ShareCard extends StatelessWidget {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A button with a line round it, its icon beside its word: the two ways a
-/// card leaves besides the message.
-class _OutlineAction extends StatelessWidget {
-  const _OutlineAction({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          height: 50,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: context.p.lineStrong),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 18, color: context.p.ink),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 14.5,
-                    weight: FontWeight.w700,
-                    color: context.p.ink,
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
