@@ -80,7 +80,7 @@ const double kIntroDotsGap = 18;
 const double kIntroDotsHeight = 7 + 2 * 6;
 
 /// How many scenes the welcome has.
-const int kIntroScenes = 6;
+const int kIntroScenes = 5;
 
 /// The scene that names the source, under which the way to how the cards
 /// are written stands.
@@ -690,10 +690,9 @@ class _SceneCopy extends StatelessWidget {
   static (String, String) words(AppLocalizations l, int index) =>
       switch (index) {
         0 => (l.introFiveTitle, l.introFiveLine),
-        1 => (l.introTopicsTitle, l.introRainLine),
+        1 => (l.introTopicsTitle, l.introMixLine),
         2 => (l.introSureTitle, l.introSureLine),
         3 => (l.introSourceTitle, l.introSourceLine),
-        4 => (l.introMixTitle, l.introMixLine),
         _ => (l.introThirtyTitle, l.introThirtyLine),
       };
 
@@ -953,14 +952,21 @@ class _TermsLineState extends State<_TermsLine> {
       }
     }
     flush();
-    return Text.rich(
-      TextSpan(children: spans),
-      key: const ValueKey('intro-terms'),
-      textAlign: TextAlign.center,
-      style: AppText.body(
-        size: 12.5,
-        height: 1.5,
-        color: Colors.white.withValues(alpha: 0.34),
+    // One line, always (owner, 11 December 2026): where a language or a
+    // narrow phone would wrap it, the line is set a touch smaller instead.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text.rich(
+        TextSpan(children: spans),
+        key: const ValueKey('intro-terms'),
+        textAlign: TextAlign.center,
+        maxLines: 1,
+        softWrap: false,
+        style: AppText.body(
+          size: 12.5,
+          height: 1.5,
+          color: Colors.white.withValues(alpha: 0.34),
+        ),
       ),
     );
   }

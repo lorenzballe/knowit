@@ -1071,7 +1071,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lovesTitle => '选出你最爱的三个';
 
   @override
-  String get lovesLine => '你的头几天从它们开始，之后它们也会更常出现。随时可以在“我的”里更改。';
+  String get lovesLine => '随时可以在“我的”里更改。';
 
   @override
   String lovesCount(int n) {
@@ -7606,7 +7606,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deeperWatchMore => '观看视频';
 
   @override
-  String get introTopicsTitle => '二十个主题，五张卡片';
+  String get introTopicsTitle => '二十个主题';
 
   @override
   String get introMixTitle => '组合由你决定';

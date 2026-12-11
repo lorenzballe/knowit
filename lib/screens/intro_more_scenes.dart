@@ -7,6 +7,8 @@ import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/ambient.dart';
+import '../widgets/subject_icon.dart';
+import 'mix_screen.dart' show MixSubject, kMixSubjects;
 import 'intro_scenes.dart'
     show kIntroBandWidth, kIntroBandHeight, kIntroSourceQuestion;
 import 'intro_screen.dart' show kIntroSide;
@@ -959,6 +961,247 @@ class _RiseState extends State<_Rise> with SingleTickerProviderStateMixin {
         );
       },
       child: widget.child,
+    );
+  }
+}
+
+/// Scene 0's picture — the twenty subjects as a ribbon of cards, one card
+/// each in its own colour, flowing across the band: left to right, rising
+/// and falling, the near ones larger, round and round. With less motion
+/// asked, the ribbon is drawn still, as one frame of it.
+class IntroRibbon extends StatefulWidget {
+  const IntroRibbon({super.key});
+
+  @override
+  State<IntroRibbon> createState() => _IntroRibbonState();
+}
+
+class _IntroRibbonState extends State<IntroRibbon>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 28),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.stop();
+      _c.value = 0.3;
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  /// The twenty cards, built once: the ribbon only moves them.
+  late final List<Widget> _cards = [
+    for (final MixSubject subject in kMixSubjects)
+      RepaintBoundary(
+        key: ValueKey('intro-ribbon-${subject.key}'),
+        child: Container(
+          width: 46,
+          height: 64,
+          decoration: BoxDecoration(
+            color: subject.color,
+            borderRadius: BorderRadius.circular(9),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.35),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          alignment: Alignment.center,
+          child: SubjectIcon(
+            subject: subject.key,
+            size: 20,
+            ink: subject.color.computeLuminance() > 0.45
+                ? const Color(0xFF2B2400)
+                : Colors.white,
+          ),
+        ),
+      ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double w = box.maxWidth, h = box.maxHeight;
+        return AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            const int n = 20;
+            final List<(double, Widget)> cards = [];
+            for (int i = 0; i < n; i++) {
+              // Where along the ribbon, 0..1, moving on with time.
+              final double u = (i / n + _c.value) % 1.0;
+              final double x = -0.62 * w + u * 2.24 * w;
+              final double phase = u * math.pi * 2 * 2;
+              final double y = h * 0.52 + math.sin(phase) * h * 0.2;
+              // Depth: the ribbon twists, the near half larger and in front.
+              final double depth = (math.cos(phase * 0.8) + 1) / 2;
+              final double scale = 0.72 + 0.38 * depth;
+              final double tilt = math.cos(phase) * 0.32;
+              const double cw = 46, ch = 64;
+              cards.add((
+                depth,
+                Positioned(
+                  left: x - cw / 2,
+                  top: y - ch / 2,
+                  child: Transform.rotate(
+                    angle: tilt,
+                    child: Transform.scale(scale: scale, child: _cards[i]),
+                  ),
+                ),
+              ));
+            }
+            cards.sort((a, b) => a.$1.compareTo(b.$1));
+            return ClipRect(
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [for (final c in cards) c.$2],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+/// Scene 1 — the twenty subjects, all of them, as the site shows them: each
+/// a chip in its own colour with its icon, falling into place one after
+/// another. The reader chooses the mix from these.
+class IntroTwentyChips extends StatelessWidget {
+  const IntroTwentyChips({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: kIntroBandWidth,
+      height: kIntroBandHeight,
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: SizedBox(
+            width: kIntroBandWidth,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 7,
+              runSpacing: 8,
+              children: [
+                for (int i = 0; i < kMixSubjects.length; i++)
+                  _Drop(
+                    key: ValueKey('intro-chip-${kMixSubjects[i].key}'),
+                    delay: Duration(milliseconds: 80 + i * 55),
+                    spin: (i % 5 - 2) * 0.18,
+                    child: _chip(context, kMixSubjects[i]),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _chip(BuildContext context, MixSubject s) {
+    final bool pale = s.color.computeLuminance() > 0.45;
+    final Color ink = pale ? const Color(0xFF2B2400) : Colors.white;
+    return Container(
+      height: 31,
+      padding: const EdgeInsets.fromLTRB(10, 0, 12, 0),
+      decoration: BoxDecoration(
+        color: s.color,
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: [
+          BoxShadow(
+            color: s.color.withValues(alpha: 0.35),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SubjectIcon(subject: s.key, size: 14, ink: ink),
+          const SizedBox(width: 5),
+          Text(
+            context.l10n.subjectName(s.key),
+            style: AppText.body(
+              size: 12.5,
+              weight: FontWeight.w600,
+              color: ink,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A chip falling into its place from above, with a small bounce.
+class _Drop extends StatefulWidget {
+  const _Drop({
+    super.key,
+    required this.child,
+    this.delay = Duration.zero,
+    this.spin = 0,
+  });
+
+  final Widget child;
+  final double spin;
+  final Duration delay;
+
+  @override
+  State<_Drop> createState() => _DropState();
+}
+
+class _DropState extends State<_Drop> with SingleTickerProviderStateMixin {
+  static const Duration _fall = Duration(milliseconds: 700);
+  late final Duration _total = widget.delay + _fall;
+  late final double _start =
+      widget.delay.inMicroseconds / _total.inMicroseconds;
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: _total,
+  )..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
+    return AnimatedBuilder(
+      animation: _c,
+      child: widget.child,
+      builder: (context, child) {
+        final double t = _c.value < _start
+            ? 0
+            : (_c.value - _start) / (1 - _start);
+        final double y = -220 * (1 - Curves.bounceOut.transform(t));
+        return Opacity(
+          opacity: math.min(1, t * 3),
+          child: Transform.translate(
+            offset: Offset(0, y),
+            child: Transform.rotate(angle: (1 - t) * widget.spin, child: child),
+          ),
+        );
+      },
     );
   }
 }

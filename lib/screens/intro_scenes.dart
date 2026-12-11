@@ -84,16 +84,10 @@ const String kIntroSource = 'Urlaub et al., Science Advances, 2018';
 
 /// The scene [index] of the welcome, as [look] draws it.
 Widget introScene(IntroLook look, int index) => switch (index) {
-  0 => switch (look) {
-    IntroLook.orbits => const IntroOrbits(),
-    IntroLook.deck => const IntroDeck(),
-    IntroLook.twenty => const IntroTwenty(),
-    IntroLook.mix => const IntroMix(),
-  },
-  1 => const IntroRain(),
+  0 => const _Cover(child: IntroRibbon()),
+  1 => const IntroTwentyChips(),
   2 => const IntroSure(),
   3 => const IntroSource(),
-  4 => const IntroChips(),
   _ => const IntroTomorrow(),
 };
 

@@ -18,6 +18,7 @@ import 'package:astuto/screens/how_screen.dart';
 import 'package:astuto/screens/intro_more_scenes.dart';
 import 'package:astuto/screens/intro_scenes.dart';
 import 'package:astuto/screens/intro_screen.dart';
+import 'package:astuto/screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
@@ -154,12 +155,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.byType(switch (look) {
-            IntroLook.orbits => IntroOrbits,
-            IntroLook.deck => IntroDeck,
-            IntroLook.twenty => IntroTwenty,
-            IntroLook.mix => IntroMix,
-          }),
+          find.byType(IntroRibbon),
           findsOneWidget,
         );
         expect(find.text('Swipe to see more'), findsOneWidget);
@@ -167,8 +163,8 @@ void main() {
 
         await tester.tapAt(const Offset(200, 120));
         await _settle(tester, 40);
-        expect(find.text('Twenty topics, five cards'), findsOneWidget);
-        expect(find.byType(IntroRain), findsOneWidget);
+        expect(find.text('Twenty topics'), findsOneWidget);
+        expect(find.byType(IntroTwentyChips), findsOneWidget);
 
         await tester.tapAt(const Offset(200, 120));
         await _settle(tester, 40);
@@ -221,110 +217,38 @@ void main() {
   });
 
   group('it moves, and it holds still for a phone that asks', () {
-    testWidgets('the five cards are dealt out as the welcome opens', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        _host(
-          IntroScreen(
-            look: IntroLook.deck,
-            onContinue: () {},
-            onSignIn: (_) async => false,
-          ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 60));
-      final Finder outside = find.byKey(
-        ValueKey('intro-deck-${kIntroCards.first}'),
-      );
-      final Offset dealing = tester.getCenter(outside);
-      await _settle(tester, 20);
-      final Offset dealt = tester.getCenter(outside);
-      // Out to the left of the fan, from the middle it was dealt from.
-      expect(dealt.dx, lessThan(dealing.dx - 20));
-    });
-
-    testWidgets('the mix opens on the orbits, and the five small cards on '
-        'them gather into the deck\'s five, fanned', (tester) async {
-      Future<Map<String, Rect>> fan(IntroLook look, String prefix) async {
+    testWidgets('the twenty flow past as a ribbon, and stand still for a '
+        'phone that asks for less motion', (tester) async {
+      Future<Offset> where(bool still, int frames) async {
         await tester.pumpWidget(
           _host(
-            IntroScreen(
-              key: ValueKey(look),
-              look: look,
-              onContinue: () {},
-              onSignIn: (_) async => false,
-            ),
+            IntroScreen(onContinue: () {}, onSignIn: (_) async => false),
+            still: still,
           ),
         );
-        await _settle(tester, 60);
-        return {
-          for (final String card in kIntroCards)
-            card: tester.getRect(find.byKey(ValueKey('$prefix-$card'))),
-        };
+        await tester.pump();
+        final Finder card = find.byKey(const ValueKey('intro-ribbon-science'));
+        final Offset first = tester.getCenter(card);
+        for (int i = 0; i < frames; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        return tester.getCenter(card) - first;
       }
 
-      final Map<String, Rect> deck = await fan(IntroLook.deck, 'intro-deck');
+      expect((await where(false, 20)).distance, greaterThan(10));
       await tester.pumpWidget(const SizedBox());
-
-      await tester.pumpWidget(
-        _host(
-          IntroScreen(
-            look: IntroLook.mix,
-            onContinue: () {},
-            onSignIn: (_) async => false,
-          ),
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 1400));
-      // First the orbits: the wheel of the twenty, and the five small, as
-      // a planet's moons are, round the mark.
-      expect(find.byKey(const ValueKey('intro-wheel')), findsOneWidget);
-      final Map<String, Rect> small = {
-        for (final String card in kIntroCards)
-          card: tester.getRect(find.byKey(ValueKey('intro-mix-$card'))),
-      };
-      for (final Rect r in small.values) {
-        expect(r.width, lessThan(20));
-      }
-      // Left to right on the orbit as left to right in the fan.
-      for (int i = 1; i < kIntroCards.length; i++) {
-        expect(
-          small[kIntroCards[i]]!.center.dx,
-          greaterThan(small[kIntroCards[i - 1]]!.center.dx),
-        );
-      }
-      // Then the five gathered where the deck deals its own, the wheel gone.
-      await _settle(tester, 40);
-      expect(find.byKey(const ValueKey('intro-wheel')), findsNothing);
-      for (final String card in kIntroCards) {
-        final Rect r = tester.getRect(find.byKey(ValueKey('intro-mix-$card')));
-        expect(r.size.width, closeTo(deck[card]!.width, 4));
-        expect(r.center.dx, closeTo(deck[card]!.center.dx, 4));
-        expect(r.center.dy, closeTo(deck[card]!.center.dy, 4));
-      }
+      expect((await where(true, 20)).distance, lessThan(0.5));
     });
 
-    testWidgets('the mix, still: the five fanned at once, no orbits', (
-      tester,
-    ) async {
+    testWidgets('the second scene shows all twenty subjects', (tester) async {
       await tester.pumpWidget(
-        _host(
-          IntroScreen(
-            look: IntroLook.mix,
-            onContinue: () {},
-            onSignIn: (_) async => false,
-          ),
-          still: true,
-        ),
+        _host(IntroScreen(onContinue: () {}, onSignIn: (_) async => false)),
       );
       await tester.pump();
-      expect(find.byKey(const ValueKey('intro-wheel')), findsNothing);
-      for (final String card in kIntroCards) {
-        expect(
-          tester.getSize(find.byKey(ValueKey('intro-mix-$card'))).width,
-          greaterThan(100),
-        );
+      await tester.tapAt(const Offset(200, 300));
+      await _settle(tester, 30);
+      for (final MixSubject s in kMixSubjects) {
+        expect(find.byKey(ValueKey('intro-chip-${s.key}')), findsOneWidget);
       }
     });
 
@@ -450,18 +374,6 @@ void main() {
         [for (final (s, _) in sink.sent) s],
         [FirstStep.firstOpen, FirstStep.introDone],
       );
-    });
-
-    testWidgets('the welcome the developer tools picked is the one the app '
-        'opens on', (tester) async {
-      final bool tools = debugToolsOn;
-      debugToolsOn = true;
-      addTearDown(() => debugToolsOn = tools);
-      SharedPreferences.setMockInitialValues({'knowit.debug.intro': 'orbits'});
-      await tester.pumpWidget(const AstutoApp());
-      await _settle(tester);
-      expect(find.byType(IntroOrbits), findsOneWidget);
-      expect(find.byType(IntroDeck), findsNothing);
     });
   });
 }

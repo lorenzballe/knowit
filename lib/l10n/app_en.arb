@@ -1089,7 +1089,7 @@
  "@lovesTitle": {
   "description": "The first run's one question, right after the welcome: the title over the twenty subjects, asking for up to three the reader loves. Asked in the positive; it can be skipped. Also the title of the page that changes them from Profile."
  },
- "lovesLine": "Your first days open on them, then they come up more often. Change them any time in Profile.",
+ "lovesLine": "You can change them any time in Profile.",
  "@lovesLine": {
   "description": "Under lovesTitle in the first run: what the picks do — the first days open on them, then they come up more often — and that they can be changed any time in Profile (the tab's own name, tabProfile). Two short sentences."
  },
@@ -9119,7 +9119,7 @@
  "@deeperWatchMore": {
   "description": "Go deeper, under the card's source: opens a video that tells the card's story at more length. Who made it follows, in the card's own words (\"Geopop (YouTube, 2018)\"). The video is extra, never the source."
  },
- "introTopicsTitle": "Twenty topics, five cards",
+ "introTopicsTitle": "Twenty topics",
  "introMixTitle": "You choose the mix",
  "introMixLine": "Turn a topic down to see less of it, or off for good.",
  "introThirtyTitle": "Two minutes a day",

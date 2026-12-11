@@ -390,7 +390,6 @@ class AppState extends ChangeNotifier {
   /// (lib/widgets/aim_picker.dart), that stands: the profile is the one
   /// place the goal is picked, and a skill picked after it does not move it.
   Future<void> setSkills(List<String> keys) async {
-    final bool theirs = listEquals(goals, areasOf(skills));
     skills = List.unmodifiable(<String>{
       for (final String k in keys)
         if (Skill.of(k) case final Skill s) s.name,
@@ -399,11 +398,10 @@ class AppState extends ChangeNotifier {
     Analytics.person(
       set: {'skills': skills.join(','), 'skills_count': skills.length},
     );
-    if (theirs) {
-      await setGoals(areasOf(skills));
-    } else {
-      notifyListeners();
-    }
+    // One list on the profile (owner, 11 December 2026): where to be
+    // sharper is read from what the reader wants to learn, so Money and
+    // shopping is part of Money and savings.
+    await setGoals(areasOf(skills));
   }
 
   /// Whether the reader has been asked what they want to get better at: on
