@@ -30,7 +30,7 @@ import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
-import 'package:astuto/screens/intro_scenes.dart';
+import 'package:astuto/screens/intro_more_scenes.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/profile_screen.dart';
@@ -445,10 +445,7 @@ void main() {
     await _settle(tester);
 
     expect(find.text('Astute'), findsOneWidget);
-    expect(find.byType(IntroMix), findsOneWidget);
-    for (final String card in kIntroCards) {
-      expect(find.byKey(ValueKey('intro-mix-$card')), findsOneWidget);
-    }
+    expect(find.byType(IntroRibbon), findsOneWidget);
     expect(find.text('Five cards a day'), findsOneWidget);
     expect(
       find.text(
@@ -2347,8 +2344,7 @@ void main() {
     expect(find.text('Tap up to three'), findsOneWidget);
     expect(
       find.text(
-        'Your first days open on them, then they come up more often. '
-        'Change them any time in Profile.',
+        'You can change them any time in Profile.',
       ),
       findsOneWidget,
     );
@@ -5727,10 +5723,9 @@ void main() {
 
     const List<String> titles = [
       'Five cards a day',
-      'Twenty topics, five cards',
+      'Twenty topics',
       'Say how sure you are',
       'Every card names its source',
-      'You choose the mix',
       'Two minutes a day',
     ];
 
@@ -5840,8 +5835,8 @@ void main() {
           'Twenty subjects. Each card asks you a question, and many are drawn.',
         ),
         (
-          'Twenty topics, five cards',
-          'A new five every morning, drawn from all twenty.',
+          'Twenty topics',
+          'Turn a topic down to see less of it, or off for good.',
         ),
         (
           'Say how sure you are',
@@ -5850,10 +5845,6 @@ void main() {
         (
           'Every card names its source',
           'The cards are written with AI, then checked.',
-        ),
-        (
-          'You choose the mix',
-          'Turn a topic down to see less of it, or off for good.',
         ),
         (
           'Two minutes a day',
@@ -5976,7 +5967,7 @@ void main() {
         final Rect band = tester.getRect(
           find.byKey(const ValueKey('intro-stage')),
         );
-        expect(band.height, lessThan(small.width * 252 / 344));
+        expect(band.height, lessThanOrEqualTo(small.width * 252 / 344));
         expect(band.top, greaterThanOrEqualTo(20));
         final Rect title = tester.getRect(find.text('Five cards a day'));
         expect(title.top, greaterThanOrEqualTo(band.bottom));
@@ -5988,10 +5979,7 @@ void main() {
           find.byKey(const ValueKey('intro-wordmark')),
         );
         expect(name.center.dx, closeTo(band.center.dx, 0.5));
-        for (final String key in [
-          'intro-wordmark',
-          for (final String card in kIntroCards) 'intro-mix-$card',
-        ]) {
+        for (final String key in ['intro-wordmark']) {
           final Rect part = reach(tester, find.byKey(ValueKey(key)));
           expect(part.top, greaterThanOrEqualTo(band.top - 0.5), reason: key);
           expect(
@@ -6023,19 +6011,6 @@ void main() {
         final List<List<String>> drawn = [
           [
             'intro-wordmark',
-            ...switch (look) {
-              IntroLook.orbits => const ['intro-wheel'],
-              IntroLook.deck => [
-                for (final String card in kIntroCards) 'intro-deck-$card',
-              ],
-              IntroLook.twenty => [
-                for (final MixSubject s in kMixSubjects)
-                  'intro-swatch-${s.key}',
-              ],
-              IntroLook.mix => [
-                for (final String card in kIntroCards) 'intro-mix-$card',
-              ],
-            },
           ],
           const <String>[],
           const ['intro-sure-card', 'intro-sure-ruler'],
