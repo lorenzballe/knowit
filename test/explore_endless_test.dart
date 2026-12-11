@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/data/card_json.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/daily_rows.dart';
 import 'package:astuto/explore/endless_deck.dart';
@@ -18,12 +19,24 @@ import 'package:astuto/widgets/pill_card_stack.dart';
 
 /// Explore's decks never end, deal unread first and never repeat until the
 /// pool is through; the card is the same size whatever line is under it;
-/// a card done already wears its tick; and a few rows change with the day.
+/// only a card where progress matters (a book's idea) wears its tick; and a few rows change with the day.
 void main() {
   final List<Pill> bank = [
     for (final Pill p in PillBank.cards)
       if (videoCardOf(p) == null) p,
   ];
+
+  // One of a book's ideas: where progress matters, so it keeps its tick.
+  final Pill idea = cardFromJson({
+    ...cardToJson(bank[5]),
+    'book': {
+      'id': 'a-book',
+      'title': 'A Book',
+      'author': 'An Author',
+      'year': 2001,
+      'part': 1,
+    },
+  });
 
   group('EndlessDeal', () {
     test('never runs out, no repeat until the pool is through', () {
@@ -177,16 +190,49 @@ void main() {
       expect(sizes.toSet(), hasLength(1));
     });
 
-    testWidgets('a card read before wears the tick', (tester) async {
+    testWidgets('an Explore card read before wears no tick', (tester) async {
       final AppState app = await app0({bank[0].id});
       await tester.pumpWidget(host(app, [bank[0], bank[1]]));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(DeckViewerScreen.doneKey), findsNothing);
+    });
+
+    testWidgets('a book idea read before wears the tick', (tester) async {
+      final AppState app = await app0({idea.id});
+      await tester.pumpWidget(host(app, [idea, bank[1]]));
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(DeckViewerScreen.doneKey), findsOneWidget);
     });
   });
 
-  testWidgets('a tile read wears the badge and is quieter', (tester) async {
-    final Pill p = bank.first;
+  Widget tile(Pill p) => MaterialApp(
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: buildAstutoTheme(Brightness.dark),
+    home: Center(
+      child: SizedBox(
+        height: 200,
+        child: CardTile(pill: p, size: TileSize.m, read: true),
+      ),
+    ),
+  );
+
+  testWidgets('an ordinary tile read wears no tick and is not dimmed', (
+    tester,
+  ) async {
+    final Pill p = bank.firstWhere((p) => p.book == null);
+    await tester.pumpWidget(tile(p));
+    expect(find.byKey(ValueKey('explore-read-${p.id}')), findsNothing);
+    expect(
+      find.descendant(of: find.byType(Quieter), matching: find.byType(Opacity)),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a book idea read wears the badge and is quieter', (
+    tester,
+  ) async {
+    final Pill p = idea;
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

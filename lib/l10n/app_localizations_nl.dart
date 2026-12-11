@@ -8144,4 +8144,141 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get gameNoBest => 'Je eerste ronde';
+
+  @override
+  String get personalWhyTitle => 'Waarom wil je leren?';
+
+  @override
+  String get personalWhyWork => 'Voor mijn werk';
+
+  @override
+  String get personalWhyWorkLine => 'Scherper in wat ik doe';
+
+  @override
+  String get personalWhyCuriosity => 'Uit nieuwsgierigheid';
+
+  @override
+  String get personalWhyCuriosityLine => 'Ik wil weten hoe dingen werken';
+
+  @override
+  String get personalWhyImpress => 'Om indruk te maken';
+
+  @override
+  String get personalWhyImpressLine => 'Iets goeds te vertellen aan tafel';
+
+  @override
+  String get personalTimeTitle => 'Hoeveel tijd per dag?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get personalTime2Line => 'Zo lang als een koffie';
+
+  @override
+  String get personalTime5Line => 'Vijf kaarten, rustig aan';
+
+  @override
+  String get personalTime10Line => 'Vijf kaarten en het waarom erachter';
+
+  @override
+  String get personalWhenTitle => 'Wanneer lees je meestal?';
+
+  @override
+  String get personalWhenLine =>
+      'Dan herinneren we je eraan. Je kunt het altijd wijzigen.';
+
+  @override
+  String get personalWhenMorning => '\'s Ochtends';
+
+  @override
+  String get personalWhenLunch => 'In een pauze';
+
+  @override
+  String get personalWhenEvening => '\'s Avonds';
+
+  @override
+  String get personalGoalTitle => 'Stel een doel';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '$minutes minuten per dag. Hoeveel dagen op rij?';
+  }
+
+  @override
+  String get personalGoalUnit => 'dagen op rij';
+
+  @override
+  String get personalGoalPopular => 'Populair';
+
+  @override
+  String personalGoalCommit(int days) {
+    return 'Ik doe $days dagen';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'Scherper op je werk, elke dag.';
+
+  @override
+  String get paywallWhyWorkMark => 'Scherper';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Voed je nieuwsgierigheid, elke dag.';
+
+  @override
+  String get paywallWhyCuriousMark => 'nieuwsgierigheid,';
+
+  @override
+  String get paywallWhyImpressTitle => 'Heb altijd het beste verhaal.';
+
+  @override
+  String get paywallWhyImpressMark => 'beste verhaal.';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal op rij: doel gehaald.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Je doel: $goal op rij. Nog $left.';
+  }
+
+  @override
+  String get moreLikeThis => 'Meer zoals dit';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'Meer $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Minder $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'Elke dag één kaart, precies op tijd';
+
+  @override
+  String get notifPreLine =>
+      'Eén melding per dag met de vraag die op je wacht. De tijd wijzig je in Profiel.';
+
+  @override
+  String get notifPreYes => 'Aanzetten';
+
+  @override
+  String get notifPreNotNow => 'Niet nu';
+
+  @override
+  String placePillNear(String place) {
+    return 'Bij $place';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return 'In $place';
+  }
 }

@@ -265,6 +265,7 @@ class ReadTick extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!marksProgress(pill)) return const SizedBox.shrink();
     return Semantics(
       label: context.l10n.readMark,
       // A small disc with a check, in the tile's corner: quiet enough to

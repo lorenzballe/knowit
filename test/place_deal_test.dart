@@ -560,9 +560,9 @@ void main() {
     testWidgets('says why the card is there, quietly, on a small and a '
         'large phone', (tester) async {
       final Map<String, String> lines = {
-        'history-fixture-modena-2': 'Near you · Modena',
-        'history-fixture-emilia-1': 'Your region · Emilia-Romagna',
-        'history-fixture-italy-3': 'Your country · Italy',
+        'history-fixture-modena-2': 'Near Modena',
+        'history-fixture-emilia-1': 'In Emilia-Romagna',
+        'history-fixture-italy-3': 'In Italy',
       };
       for (final (Size phone, Size card) in phones.values) {
         for (final MapEntry<String, String> e in lines.entries) {
@@ -571,13 +571,15 @@ void main() {
           expect(tester.takeException(), isNull, reason: e.key);
           expect(find.byKey(const ValueKey('place-line')), findsOneWidget);
           expect(find.text(e.value), findsOneWidget, reason: e.key);
-          // Under the subject, above the question: inside the card.
+          // A pill on the subject's row at the very top: inside the card,
+          // taking no line of its own.
           final Rect line = tester.getRect(
             find.byKey(const ValueKey('place-line')),
           );
           final Rect face = tester.getRect(find.byType(PillCard).first);
           expect(face.contains(line.topLeft), isTrue);
           expect(face.contains(line.bottomRight), isTrue);
+          expect(line.top - face.top, lessThan(48), reason: e.key);
         }
       }
     });
@@ -590,7 +592,7 @@ void main() {
       final Pill modena = PillBank.byId('history-fixture-modena-1')!;
       await pump(tester, modena, phone: phone, card: card, home: _inPalermo);
       expect(find.text('Modena'), findsOneWidget);
-      expect(find.textContaining('Near you'), findsNothing);
+      expect(find.textContaining('Near '), findsNothing);
       await pump(tester, modena, phone: phone, card: card);
       expect(find.text('Modena'), findsOneWidget);
 

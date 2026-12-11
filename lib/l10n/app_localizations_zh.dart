@@ -7725,4 +7725,139 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gameNoBest => '你的第一轮';
+
+  @override
+  String get personalWhyTitle => '你为什么想学习？';
+
+  @override
+  String get personalWhyWork => '为了工作';
+
+  @override
+  String get personalWhyWorkLine => '在工作上更敏锐';
+
+  @override
+  String get personalWhyCuriosity => '出于好奇';
+
+  @override
+  String get personalWhyCuriosityLine => '我喜欢知道事物如何运作';
+
+  @override
+  String get personalWhyImpress => '为了给人留下印象';
+
+  @override
+  String get personalWhyImpressLine => '饭桌上有好话题';
+
+  @override
+  String get personalTimeTitle => '每天多少时间？';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes 分钟';
+  }
+
+  @override
+  String get personalTime2Line => '一杯咖啡的时间';
+
+  @override
+  String get personalTime5Line => '五张卡片，从容不迫';
+
+  @override
+  String get personalTime10Line => '五张卡片和背后的原因';
+
+  @override
+  String get personalWhenTitle => '你通常什么时候阅读？';
+
+  @override
+  String get personalWhenLine => '我们会在那时提醒你。随时可以更改。';
+
+  @override
+  String get personalWhenMorning => '早上';
+
+  @override
+  String get personalWhenLunch => '休息时';
+
+  @override
+  String get personalWhenEvening => '晚上';
+
+  @override
+  String get personalGoalTitle => '定个目标';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '每天 $minutes 分钟。连续几天？';
+  }
+
+  @override
+  String get personalGoalUnit => '连续天数';
+
+  @override
+  String get personalGoalPopular => '热门';
+
+  @override
+  String personalGoalCommit(int days) {
+    return '我要坚持 $days 天';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => '每天，在工作上更敏锐。';
+
+  @override
+  String get paywallWhyWorkMark => '更敏锐';
+
+  @override
+  String get paywallWhyCuriousTitle => '每天，满足你的好奇心。';
+
+  @override
+  String get paywallWhyCuriousMark => '好奇心';
+
+  @override
+  String get paywallWhyImpressTitle => '永远有最好的故事。';
+
+  @override
+  String get paywallWhyImpressMark => '最好的故事';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '连续 $goal 天：目标达成。';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return '你的目标是连续 $goal 天。还差 $left 天。';
+  }
+
+  @override
+  String get moreLikeThis => '多来点这样的';
+
+  @override
+  String moreOfSubject(String subject) {
+    return '多一些$subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return '少一些$subject';
+  }
+
+  @override
+  String get notifPreTitle => '每天一张卡片，准时送达';
+
+  @override
+  String get notifPreLine => '每天只有一条通知，带来等你的问题。可在“个人资料”中更改时间。';
+
+  @override
+  String get notifPreYes => '开启';
+
+  @override
+  String get notifPreNotNow => '以后再说';
+
+  @override
+  String placePillNear(String place) {
+    return '$place附近';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return '$place';
+  }
 }

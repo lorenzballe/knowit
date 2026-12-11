@@ -4487,7 +4487,7 @@ void main() {
     });
   });
 
-  testWidgets('a card read from a shelf stays on it, marked', (tester) async {
+  testWidgets('a card read from a shelf stays on it, unmarked', (tester) async {
     SharedPreferences.setMockInitialValues(_installed());
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
@@ -4502,8 +4502,9 @@ void main() {
     expect(find.byKey(ValueKey('explore-read-${first.id}')), findsNothing);
 
     // Opened and closed: it counts as read, and the shelf it came from
-    // still holds it, where it was, with the tick the top list uses. Taken
-    // off the moment it was read, it went from under the reader's thumb.
+    // still holds it, where it was, and wears no tick: an ordinary row does
+    // not mark a card seen. Taken off the moment it was read, it went from
+    // under the reader's thumb.
     final Offset before = tester.getTopLeft(
       find.byKey(ValueKey('explore-${first.id}')).first,
     );
@@ -4513,7 +4514,7 @@ void main() {
     await _settle(tester);
 
     expect(find.byKey(ValueKey('explore-${first.id}')), findsWidgets);
-    expect(find.byKey(ValueKey('explore-read-${first.id}')), findsWidgets);
+    expect(find.byKey(ValueKey('explore-read-${first.id}')), findsNothing);
     expect(
       tester.getTopLeft(find.byKey(ValueKey('explore-${first.id}')).first),
       before,

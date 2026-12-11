@@ -7635,4 +7635,169 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get gameNoBest => _words.text('gameNoBest') ?? _base.gameNoBest;
+
+  @override
+  String get personalWhyTitle =>
+      _words.text('personalWhyTitle') ?? _base.personalWhyTitle;
+
+  @override
+  String get personalWhyWork =>
+      _words.text('personalWhyWork') ?? _base.personalWhyWork;
+
+  @override
+  String get personalWhyWorkLine =>
+      _words.text('personalWhyWorkLine') ?? _base.personalWhyWorkLine;
+
+  @override
+  String get personalWhyCuriosity =>
+      _words.text('personalWhyCuriosity') ?? _base.personalWhyCuriosity;
+
+  @override
+  String get personalWhyCuriosityLine =>
+      _words.text('personalWhyCuriosityLine') ?? _base.personalWhyCuriosityLine;
+
+  @override
+  String get personalWhyImpress =>
+      _words.text('personalWhyImpress') ?? _base.personalWhyImpress;
+
+  @override
+  String get personalWhyImpressLine =>
+      _words.text('personalWhyImpressLine') ?? _base.personalWhyImpressLine;
+
+  @override
+  String get personalTimeTitle =>
+      _words.text('personalTimeTitle') ?? _base.personalTimeTitle;
+
+  @override
+  String personalMinutes(int minutes) =>
+      _words.format('personalMinutes', localeName, {'minutes': minutes}) ??
+      _base.personalMinutes(minutes);
+
+  @override
+  String get personalTime2Line =>
+      _words.text('personalTime2Line') ?? _base.personalTime2Line;
+
+  @override
+  String get personalTime5Line =>
+      _words.text('personalTime5Line') ?? _base.personalTime5Line;
+
+  @override
+  String get personalTime10Line =>
+      _words.text('personalTime10Line') ?? _base.personalTime10Line;
+
+  @override
+  String get personalWhenTitle =>
+      _words.text('personalWhenTitle') ?? _base.personalWhenTitle;
+
+  @override
+  String get personalWhenLine =>
+      _words.text('personalWhenLine') ?? _base.personalWhenLine;
+
+  @override
+  String get personalWhenMorning =>
+      _words.text('personalWhenMorning') ?? _base.personalWhenMorning;
+
+  @override
+  String get personalWhenLunch =>
+      _words.text('personalWhenLunch') ?? _base.personalWhenLunch;
+
+  @override
+  String get personalWhenEvening =>
+      _words.text('personalWhenEvening') ?? _base.personalWhenEvening;
+
+  @override
+  String get personalGoalTitle =>
+      _words.text('personalGoalTitle') ?? _base.personalGoalTitle;
+
+  @override
+  String personalGoalLine(int minutes) =>
+      _words.format('personalGoalLine', localeName, {'minutes': minutes}) ??
+      _base.personalGoalLine(minutes);
+
+  @override
+  String get personalGoalUnit =>
+      _words.text('personalGoalUnit') ?? _base.personalGoalUnit;
+
+  @override
+  String get personalGoalPopular =>
+      _words.text('personalGoalPopular') ?? _base.personalGoalPopular;
+
+  @override
+  String personalGoalCommit(int days) =>
+      _words.format('personalGoalCommit', localeName, {'days': days}) ??
+      _base.personalGoalCommit(days);
+
+  @override
+  String get paywallWhyWorkTitle =>
+      _words.text('paywallWhyWorkTitle') ?? _base.paywallWhyWorkTitle;
+
+  @override
+  String get paywallWhyWorkMark =>
+      _words.text('paywallWhyWorkMark') ?? _base.paywallWhyWorkMark;
+
+  @override
+  String get paywallWhyCuriousTitle =>
+      _words.text('paywallWhyCuriousTitle') ?? _base.paywallWhyCuriousTitle;
+
+  @override
+  String get paywallWhyCuriousMark =>
+      _words.text('paywallWhyCuriousMark') ?? _base.paywallWhyCuriousMark;
+
+  @override
+  String get paywallWhyImpressTitle =>
+      _words.text('paywallWhyImpressTitle') ?? _base.paywallWhyImpressTitle;
+
+  @override
+  String get paywallWhyImpressMark =>
+      _words.text('paywallWhyImpressMark') ?? _base.paywallWhyImpressMark;
+
+  @override
+  String streakGoalKept(int goal) =>
+      _words.format('streakGoalKept', localeName, {'goal': goal}) ??
+      _base.streakGoalKept(goal);
+
+  @override
+  String streakGoalToGo(int goal, int left) =>
+      _words.format('streakGoalToGo', localeName, {
+        'goal': goal,
+        'left': left,
+      }) ??
+      _base.streakGoalToGo(goal, left);
+
+  @override
+  String get moreLikeThis => _words.text('moreLikeThis') ?? _base.moreLikeThis;
+
+  @override
+  String moreOfSubject(String subject) =>
+      _words.format('moreOfSubject', localeName, {'subject': subject}) ??
+      _base.moreOfSubject(subject);
+
+  @override
+  String lessOfSubject(String subject) =>
+      _words.format('lessOfSubject', localeName, {'subject': subject}) ??
+      _base.lessOfSubject(subject);
+
+  @override
+  String get notifPreTitle =>
+      _words.text('notifPreTitle') ?? _base.notifPreTitle;
+
+  @override
+  String get notifPreLine => _words.text('notifPreLine') ?? _base.notifPreLine;
+
+  @override
+  String get notifPreYes => _words.text('notifPreYes') ?? _base.notifPreYes;
+
+  @override
+  String get notifPreNotNow =>
+      _words.text('notifPreNotNow') ?? _base.notifPreNotNow;
+
+  @override
+  String placePillNear(String place) =>
+      _words.format('placePillNear', localeName, {'place': place}) ??
+      _base.placePillNear(place);
+
+  @override
+  String placePillIn(String place) =>
+      _words.format('placePillIn', localeName, {'place': place}) ??
+      _base.placePillIn(place);
 }

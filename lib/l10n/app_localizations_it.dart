@@ -8139,4 +8139,142 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get gameNoBest => 'Il tuo primo giro';
+
+  @override
+  String get personalWhyTitle => 'Perché vuoi imparare?';
+
+  @override
+  String get personalWhyWork => 'Per lavoro';
+
+  @override
+  String get personalWhyWorkLine => 'Più acuto in quello che faccio';
+
+  @override
+  String get personalWhyCuriosity => 'Per curiosità';
+
+  @override
+  String get personalWhyCuriosityLine =>
+      'Mi piace sapere come funzionano le cose';
+
+  @override
+  String get personalWhyImpress => 'Per fare colpo';
+
+  @override
+  String get personalWhyImpressLine => 'Qualcosa di bello da dire a cena';
+
+  @override
+  String get personalTimeTitle => 'Quanto tempo al giorno?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get personalTime2Line => 'Il tempo di un caffè';
+
+  @override
+  String get personalTime5Line => 'Cinque carte, con calma';
+
+  @override
+  String get personalTime10Line => 'Cinque carte e il perché dietro';
+
+  @override
+  String get personalWhenTitle => 'Quando leggi di solito?';
+
+  @override
+  String get personalWhenLine =>
+      'Ti ricorderemo a quell\'ora. Puoi cambiarla quando vuoi.';
+
+  @override
+  String get personalWhenMorning => 'La mattina';
+
+  @override
+  String get personalWhenLunch => 'In pausa';
+
+  @override
+  String get personalWhenEvening => 'La sera';
+
+  @override
+  String get personalGoalTitle => 'Fissa un obiettivo';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '$minutes minuti al giorno. Quanti giorni di fila?';
+  }
+
+  @override
+  String get personalGoalUnit => 'giorni di fila';
+
+  @override
+  String get personalGoalPopular => 'Il più scelto';
+
+  @override
+  String personalGoalCommit(int days) {
+    return 'Farò $days giorni';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'Più acuto al lavoro, ogni giorno.';
+
+  @override
+  String get paywallWhyWorkMark => 'acuto';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Nutri la tua curiosità, ogni giorno.';
+
+  @override
+  String get paywallWhyCuriousMark => 'curiosità,';
+
+  @override
+  String get paywallWhyImpressTitle => 'Avrai sempre la storia migliore.';
+
+  @override
+  String get paywallWhyImpressMark => 'storia migliore.';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal di fila: obiettivo raggiunto.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Il tuo obiettivo è $goal di fila. Ne mancano $left.';
+  }
+
+  @override
+  String get moreLikeThis => 'Più come questa';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'Più $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Meno $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'Una carta al giorno, puntuale';
+
+  @override
+  String get notifPreLine =>
+      'Una sola notifica al giorno con la domanda che ti aspetta. Puoi cambiare l’orario nel Profilo.';
+
+  @override
+  String get notifPreYes => 'Attiva';
+
+  @override
+  String get notifPreNotNow => 'Non ora';
+
+  @override
+  String placePillNear(String place) {
+    return 'Vicino a $place';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return 'In $place';
+  }
 }

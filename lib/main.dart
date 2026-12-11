@@ -63,6 +63,7 @@ import 'remote/remote_strings.dart';
 import 'screens/gate_screen.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
+import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
 import 'widgets/sign_in_sheet.dart';
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
@@ -764,7 +765,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       'from_habit': habit != null,
       'from': from,
     });
-    final String? at = await showReminderAsk(context, _app);
+    final String? at = await showNotifPrePrompt(context, _app);
     if (!mounted) return null;
     Analytics.capture('push preprompt answered', {'choice': at ?? 'not now'});
     if (at == null) {
@@ -837,10 +838,12 @@ class _AstutoRootState extends State<AstutoRoot> {
     // day's moment, and asked from there or passed over, the reminder is
     // not asked twice in an evening. It comes back on a day finished later,
     // as the sheet always does (AppState.shouldAskForPush).
+    // The first day is the exception: if the celebration closed with the
+    // question unanswered there, it comes once it has gone.
     if (_app.shouldAskForPush &&
         _app.dayClosed &&
         !_deckOnTable &&
-        !_app.celebratedToday) {
+        (!_app.celebratedToday || _app.completedDates.length == 1)) {
       return 'day done';
     }
     return null;

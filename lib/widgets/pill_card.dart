@@ -446,6 +446,24 @@ class PillCard extends StatelessWidget {
                         const SizedBox(width: 9),
                         HardTag(accent: accent, ground: pill.color),
                       ],
+                      // A card about where the reader lives says so in a
+                      // small pill on the subject's row ("Near Como"),
+                      // taking no line of its own; the whole reason is on
+                      // the back, under Why this card.
+                      if (!flipped)
+                        if (placePillOf(context, pill.place, home)
+                            case final String near) ...[
+                          const SizedBox(width: 9),
+                          PlacePill(
+                            key: const ValueKey('place-line'),
+                            text: near,
+                            ink: pill.ink,
+                            wash: pill.wash,
+                            onTap: sourceFoot == SourceFoot.stack
+                                ? onNote
+                                : null,
+                          ),
+                        ],
                       if (isReview || isOwn) ...[
                         const SizedBox(width: 9),
                         Container(
@@ -490,18 +508,6 @@ class PillCard extends StatelessWidget {
                 ),
             ],
           ),
-          if (!flipped)
-            if (placeLineOf(context, pill.place, home) case final String why)
-              _WhyLine(
-                key: const ValueKey('place-line'),
-                icon: Icons.place_rounded,
-                text: why,
-                ink: pill.ink,
-                // Being tried: where Why this card is said on the front of
-                // every card (source_foot.dart), a card about a place opens
-                // it from the line that says so.
-                onTap: sourceFoot == SourceFoot.stack ? onNote : null,
-              ),
           if (!flipped && note != null)
             _WhyLine(
               key: const ValueKey('card-note'),
@@ -593,6 +599,60 @@ class PillCard extends StatelessWidget {
 /// it the reader did not choose — so it takes the subject row's ink at the
 /// same strength, sentence case, a mark beside it, and wraps rather than
 /// being cut in a language that runs long.
+/// The small pill at the top of a card about where the reader lives, on
+/// the subject's row, as a news app marks a story near you: a location
+/// arrow and the place ("Near Como"). Where Why this card is said on the
+/// front of every card (source_foot.dart), a tap opens it.
+class PlacePill extends StatelessWidget {
+  const PlacePill({
+    super.key,
+    required this.text,
+    required this.ink,
+    required this.wash,
+    this.onTap,
+  });
+
+  final String text;
+  final Color ink;
+  final Color wash;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color muted = ink.withValues(alpha: 0.72);
+    final Widget pill = Container(
+      padding: const EdgeInsets.fromLTRB(6, 3, 8, 3),
+      decoration: BoxDecoration(
+        color: wash,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ExcludeSemantics(
+            child: Icon(Icons.near_me_rounded, size: 10, color: muted),
+          ),
+          const SizedBox(width: 3),
+          Text(
+            text,
+            maxLines: 1,
+            style: AppText.label(size: 9.5, spacing: 0.4, color: muted),
+          ),
+        ],
+      ),
+    );
+    if (onTap == null) return pill;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: pill,
+      ),
+    );
+  }
+}
+
 class _WhyLine extends StatelessWidget {
   const _WhyLine({
     super.key,

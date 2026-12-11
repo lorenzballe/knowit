@@ -373,7 +373,7 @@ class CardTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Quieter(
-    read: read,
+    read: read && marksProgress(pill),
     child: Container(
       width: size.width,
       padding: EdgeInsets.all(TileLook.of(size).padding),
@@ -479,7 +479,7 @@ class BoxTile extends StatelessWidget {
     }
     final Widget words = TileBody(pill: pill, look: drawn, read: read);
     return Quieter(
-      read: read,
+      read: read && marksProgress(pill),
       child: Container(
         width: box.width,
         height: box.height,
@@ -523,6 +523,8 @@ class TileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final VideoCard? film = videoCardOf(pill);
     final String subject = context.l10n.subjectOf(pill.topic).toUpperCase();
+    // The tick only where progress matters (a book's ideas).
+    final bool tick = read && marksProgress(pill);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -558,7 +560,7 @@ class TileBody extends StatelessWidget {
               final double taken =
                   look.icon +
                   look.labelGap +
-                  (read ? 6 + look.tick : 0) +
+                  (tick ? 6 + look.tick : 0) +
                   6 +
                   look.icon * 1.4 +
                   width(length);
@@ -582,7 +584,7 @@ class TileBody extends StatelessWidget {
                       // it, whole wherever the room allows.
                       // Done, the tick goes to the far corner.
                       Flexible(
-                        fit: plays == null && !read
+                        fit: plays == null && !tick
                             ? FlexFit.loose
                             : FlexFit.tight,
                         child: Text(
@@ -592,7 +594,7 @@ class TileBody extends StatelessWidget {
                           style: look.labelStyle(pill),
                         ),
                       ),
-                      if (read) ...[
+                      if (tick) ...[
                         const SizedBox(width: 6),
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),
                       ],
@@ -601,10 +603,10 @@ class TileBody extends StatelessWidget {
                   : [
                       CardMark(pill: pill, size: look.icon, ink: pill.ink),
                       const Spacer(),
-                      if (read)
+                      if (tick)
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),
                       if (plays != null) ...[
-                        if (read) const SizedBox(width: 6),
+                        if (tick) const SizedBox(width: 6),
                         plays,
                       ],
                     ],

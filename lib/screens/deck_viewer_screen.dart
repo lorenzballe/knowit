@@ -132,6 +132,13 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   bool _isDone(Pill p) =>
       widget.app.seenIds.contains(p.id) || widget.app.answerFor(p.id) != null;
 
+  /// Whether the tick says anything here: in a path or a book, where how
+  /// far the reader has got matters. A card met again in an Explore row
+  /// wears nothing, as a feed never marks a post seen.
+  bool _marks(Pill p) =>
+      marksProgress(p) ||
+      const {'path', 'path page', 'book'}.contains(widget.source);
+
   /// Keeps a few cards ahead of the reader in a deck that does not end.
   void _topUp() {
     final more = widget.more;
@@ -400,7 +407,8 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                           // A card read or answered before: the same quiet
                           // tick its tile wears on Explore.
                           if (!_atEnd &&
-                              _doneBefore.contains(_deck[_index].id)) ...[
+                              _doneBefore.contains(_deck[_index].id) &&
+                              _marks(_deck[_index])) ...[
                             DoneBadge(
                               key: DeckViewerScreen.doneKey,
                               color: context.p.inkMuted,

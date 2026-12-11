@@ -7971,4 +7971,143 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gameNoBest => 'İlk turun';
+
+  @override
+  String get personalWhyTitle => 'Neden öğrenmek istiyorsun?';
+
+  @override
+  String get personalWhyWork => 'İş için';
+
+  @override
+  String get personalWhyWorkLine => 'İşimde daha keskin olmak';
+
+  @override
+  String get personalWhyCuriosity => 'Merakımdan';
+
+  @override
+  String get personalWhyCuriosityLine =>
+      'Her şeyin nasıl işlediğini bilmeyi severim';
+
+  @override
+  String get personalWhyImpress => 'Etkilemek için';
+
+  @override
+  String get personalWhyImpressLine =>
+      'Akşam yemeğinde anlatacak güzel bir şey';
+
+  @override
+  String get personalTimeTitle => 'Günde ne kadar zaman?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get personalTime2Line => 'Bir kahve kadar';
+
+  @override
+  String get personalTime5Line => 'Beş kart, acele etmeden';
+
+  @override
+  String get personalTime10Line => 'Beş kart ve ardındaki neden';
+
+  @override
+  String get personalWhenTitle => 'Genelde ne zaman okursun?';
+
+  @override
+  String get personalWhenLine =>
+      'O saatte hatırlatırız. İstediğin zaman değiştirebilirsin.';
+
+  @override
+  String get personalWhenMorning => 'Sabah';
+
+  @override
+  String get personalWhenLunch => 'Molada';
+
+  @override
+  String get personalWhenEvening => 'Akşam';
+
+  @override
+  String get personalGoalTitle => 'Bir hedef koy';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return 'Günde $minutes dakika. Kaç gün üst üste?';
+  }
+
+  @override
+  String get personalGoalUnit => 'gün üst üste';
+
+  @override
+  String get personalGoalPopular => 'Popüler';
+
+  @override
+  String personalGoalCommit(int days) {
+    return '$days gün yapacağım';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'İşte daha keskin, her gün.';
+
+  @override
+  String get paywallWhyWorkMark => 'keskin';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Merakını her gün besle.';
+
+  @override
+  String get paywallWhyCuriousMark => 'Merakını';
+
+  @override
+  String get paywallWhyImpressTitle => 'Her zaman en iyi hikâye sende.';
+
+  @override
+  String get paywallWhyImpressMark => 'en iyi hikâye';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal gün üst üste: hedef tamam.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Hedefin $goal gün üst üste. $left kaldı.';
+  }
+
+  @override
+  String get moreLikeThis => 'Bunun gibi daha çok';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'Daha çok $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Daha az $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'Günde bir kart, tam vaktinde';
+
+  @override
+  String get notifPreLine =>
+      'Günde tek bir bildirim, seni bekleyen soruyla. Saati Profil’den değiştirebilirsin.';
+
+  @override
+  String get notifPreYes => 'Aç';
+
+  @override
+  String get notifPreNotNow => 'Şimdi değil';
+
+  @override
+  String placePillNear(String place) {
+    return '$place yakınında';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return '$place';
+  }
 }

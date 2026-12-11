@@ -4766,10 +4766,11 @@ class AppState extends ChangeNotifier {
 
   /// Whether this is the end of the reader's first finished day, and the
   /// experiment on the sheet's moment has them asked on it.
-  bool get _asksOnFirstDay =>
-      dayClosed &&
-      completedDates.length == 1 &&
-      kPushFirstAskExperiment.variant(_here) == 'firstDay';
+  ///
+  /// The owner's decision (December 2026): every reader is asked at the end
+  /// of their first finished day, the five read, never at the start; the
+  /// experiment that held it back to a later day is no longer read.
+  bool get _asksOnFirstDay => dayClosed && completedDates.length == 1;
 
   /// The reader answered the reminder sheet "Not now". Nothing of the
   /// system's is spent; the sheet waits [kPushAskGapDays] days.

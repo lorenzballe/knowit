@@ -7731,4 +7731,139 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gameNoBest => 'はじめての挑戦';
+
+  @override
+  String get personalWhyTitle => '学ぶ理由は？';
+
+  @override
+  String get personalWhyWork => '仕事のため';
+
+  @override
+  String get personalWhyWorkLine => '仕事でもっと鋭く';
+
+  @override
+  String get personalWhyCuriosity => '好奇心から';
+
+  @override
+  String get personalWhyCuriosityLine => '物事の仕組みを知りたい';
+
+  @override
+  String get personalWhyImpress => '人を驚かせたい';
+
+  @override
+  String get personalWhyImpressLine => '食事の席で話せるネタを';
+
+  @override
+  String get personalTimeTitle => '1日にどれくらい？';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String get personalTime2Line => 'コーヒー1杯分';
+
+  @override
+  String get personalTime5Line => '5枚をゆっくり';
+
+  @override
+  String get personalTime10Line => '5枚とその理由まで';
+
+  @override
+  String get personalWhenTitle => 'いつ読むことが多い？';
+
+  @override
+  String get personalWhenLine => 'その時間にお知らせします。いつでも変更できます。';
+
+  @override
+  String get personalWhenMorning => '朝';
+
+  @override
+  String get personalWhenLunch => '休憩中';
+
+  @override
+  String get personalWhenEvening => '夜';
+
+  @override
+  String get personalGoalTitle => '目標を決めよう';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '1日$minutes分。何日連続で続ける？';
+  }
+
+  @override
+  String get personalGoalUnit => '日連続';
+
+  @override
+  String get personalGoalPopular => '人気';
+
+  @override
+  String personalGoalCommit(int days) {
+    return '$days日続ける';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => '仕事で、毎日もっと鋭く。';
+
+  @override
+  String get paywallWhyWorkMark => 'もっと鋭く';
+
+  @override
+  String get paywallWhyCuriousTitle => '好奇心を、毎日満たそう。';
+
+  @override
+  String get paywallWhyCuriousMark => '好奇心';
+
+  @override
+  String get paywallWhyImpressTitle => 'いつも一番の話題を。';
+
+  @override
+  String get paywallWhyImpressMark => '一番の話題';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal日連続：目標達成。';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return '目標は$goal日連続。あと$left日。';
+  }
+
+  @override
+  String get moreLikeThis => 'これをもっと';
+
+  @override
+  String moreOfSubject(String subject) {
+    return '$subjectを増やす';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return '$subjectを減らす';
+  }
+
+  @override
+  String get notifPreTitle => '1日1枚、ちょうどいい時間に';
+
+  @override
+  String get notifPreLine => '1日1回だけ、あなたを待つ問いをお知らせします。時間はプロフィールで変更できます。';
+
+  @override
+  String get notifPreYes => 'オンにする';
+
+  @override
+  String get notifPreNotNow => '今はしない';
+
+  @override
+  String placePillNear(String place) {
+    return '$placeの近く';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return '$place';
+  }
 }

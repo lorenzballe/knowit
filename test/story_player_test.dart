@@ -666,11 +666,12 @@ void main() {
       expect(find.byType(StoryPlayer), findsOneWidget);
       expect(explore.widget.app.seenIds, contains(id));
 
-      // Closed, it is back on its shelf, marked read.
+      // Closed, it is back on its shelf, unmarked: Explore does not mark
+      // an ordinary card seen.
       await tester.tap(find.byKey(const ValueKey('story-close')));
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
       expect(find.byType(StoryPlayer), findsNothing);
-      expect(find.byKey(ValueKey('explore-read-$id')), findsWidgets);
+      expect(find.byKey(ValueKey('explore-read-$id')), findsNothing);
 
       // Played again to its end, the card itself opens in its place.
       await tester.tap(find.byKey(ValueKey('explore-$id')).first);

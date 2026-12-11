@@ -8183,4 +8183,142 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gameNoBest => 'Votre première partie';
+
+  @override
+  String get personalWhyTitle => 'Pourquoi veux-tu apprendre ?';
+
+  @override
+  String get personalWhyWork => 'Pour le travail';
+
+  @override
+  String get personalWhyWorkLine => 'Plus affûté dans ce que je fais';
+
+  @override
+  String get personalWhyCuriosity => 'Par curiosité';
+
+  @override
+  String get personalWhyCuriosityLine =>
+      'J\'aime savoir comment marchent les choses';
+
+  @override
+  String get personalWhyImpress => 'Pour impressionner';
+
+  @override
+  String get personalWhyImpressLine => 'De quoi briller au dîner';
+
+  @override
+  String get personalTimeTitle => 'Combien de temps par jour ?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get personalTime2Line => 'Le temps d\'un café';
+
+  @override
+  String get personalTime5Line => 'Cinq cartes, sans se presser';
+
+  @override
+  String get personalTime10Line => 'Cinq cartes et le pourquoi derrière';
+
+  @override
+  String get personalWhenTitle => 'Quand lis-tu d\'habitude ?';
+
+  @override
+  String get personalWhenLine =>
+      'On te le rappellera à ce moment-là. Modifiable à tout moment.';
+
+  @override
+  String get personalWhenMorning => 'Le matin';
+
+  @override
+  String get personalWhenLunch => 'Pendant une pause';
+
+  @override
+  String get personalWhenEvening => 'Le soir';
+
+  @override
+  String get personalGoalTitle => 'Fixe-toi un objectif';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '$minutes minutes par jour. Combien de jours d\'affilée ?';
+  }
+
+  @override
+  String get personalGoalUnit => 'jours d\'affilée';
+
+  @override
+  String get personalGoalPopular => 'Populaire';
+
+  @override
+  String personalGoalCommit(int days) {
+    return 'Je fais $days jours';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'Plus affûté au travail, chaque jour.';
+
+  @override
+  String get paywallWhyWorkMark => 'affûté';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Nourris ta curiosité, chaque jour.';
+
+  @override
+  String get paywallWhyCuriousMark => 'curiosité,';
+
+  @override
+  String get paywallWhyImpressTitle => 'Aie toujours la meilleure histoire.';
+
+  @override
+  String get paywallWhyImpressMark => 'meilleure histoire.';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal d\'affilée : objectif tenu.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Ton objectif : $goal d\'affilée. Encore $left.';
+  }
+
+  @override
+  String get moreLikeThis => 'Plus comme ça';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'Plus de $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Moins de $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'Une carte par jour, à l’heure';
+
+  @override
+  String get notifPreLine =>
+      'Une seule notification par jour, avec la question qui t’attend. Tu peux changer l’heure dans Profil.';
+
+  @override
+  String get notifPreYes => 'Activer';
+
+  @override
+  String get notifPreNotNow => 'Pas maintenant';
+
+  @override
+  String placePillNear(String place) {
+    return 'Près de $place';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return 'En $place';
+  }
 }

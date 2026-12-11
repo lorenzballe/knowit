@@ -8091,4 +8091,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameNoBest => 'Your first round';
+
+  @override
+  String get personalWhyTitle => 'Why do you want to learn?';
+
+  @override
+  String get personalWhyWork => 'For work';
+
+  @override
+  String get personalWhyWorkLine => 'Sharper at what I do';
+
+  @override
+  String get personalWhyCuriosity => 'Out of curiosity';
+
+  @override
+  String get personalWhyCuriosityLine => 'I like knowing how things work';
+
+  @override
+  String get personalWhyImpress => 'To impress';
+
+  @override
+  String get personalWhyImpressLine => 'Something good to say at dinner';
+
+  @override
+  String get personalTimeTitle => 'How much time a day?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get personalTime2Line => 'A coffee\'s worth';
+
+  @override
+  String get personalTime5Line => 'Five cards, unhurried';
+
+  @override
+  String get personalTime10Line => 'Five cards and the why behind them';
+
+  @override
+  String get personalWhenTitle => 'When do you usually read?';
+
+  @override
+  String get personalWhenLine =>
+      'We\'ll nudge you then. You can change it any time.';
+
+  @override
+  String get personalWhenMorning => 'In the morning';
+
+  @override
+  String get personalWhenLunch => 'On a break';
+
+  @override
+  String get personalWhenEvening => 'In the evening';
+
+  @override
+  String get personalGoalTitle => 'Set a goal';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '$minutes minutes a day. How many days in a row?';
+  }
+
+  @override
+  String get personalGoalUnit => 'days in a row';
+
+  @override
+  String get personalGoalPopular => 'Popular';
+
+  @override
+  String personalGoalCommit(int days) {
+    return 'I\'ll do $days days';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'Get sharper at work, every day.';
+
+  @override
+  String get paywallWhyWorkMark => 'sharper';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Feed your curiosity, every day.';
+
+  @override
+  String get paywallWhyCuriousMark => 'curiosity,';
+
+  @override
+  String get paywallWhyImpressTitle => 'Always have the best story.';
+
+  @override
+  String get paywallWhyImpressMark => 'best story.';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal in a row: your goal, kept.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Your goal is $goal in a row. $left to go.';
+  }
+
+  @override
+  String get moreLikeThis => 'More like this';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'More $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Less $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'One card a day, right on time';
+
+  @override
+  String get notifPreLine =>
+      'One notification a day with the question waiting for you. You can change the time in Profile.';
+
+  @override
+  String get notifPreYes => 'Turn on';
+
+  @override
+  String get notifPreNotNow => 'Not now';
+
+  @override
+  String placePillNear(String place) {
+    return 'Near $place';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return 'In $place';
+  }
 }

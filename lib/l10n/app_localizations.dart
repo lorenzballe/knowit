@@ -11138,6 +11138,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your first round'**
   String get gameNoBest;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you want to learn?'**
+  String get personalWhyTitle;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'For work'**
+  String get personalWhyWork;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharper at what I do'**
+  String get personalWhyWorkLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of curiosity'**
+  String get personalWhyCuriosity;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'I like knowing how things work'**
+  String get personalWhyCuriosityLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'To impress'**
+  String get personalWhyImpress;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Something good to say at dinner'**
+  String get personalWhyImpressLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'How much time a day?'**
+  String get personalTimeTitle;
+
+  /// A choice of time a day in the first run. {minutes} is 2, 5 or 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String personalMinutes(int minutes);
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'A coffee\'s worth'**
+  String get personalTime2Line;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, unhurried'**
+  String get personalTime5Line;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards and the why behind them'**
+  String get personalTime10Line;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you usually read?'**
+  String get personalWhenTitle;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll nudge you then. You can change it any time.'**
+  String get personalWhenLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'In the morning'**
+  String get personalWhenMorning;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get personalWhenLunch;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'In the evening'**
+  String get personalWhenEvening;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal'**
+  String get personalGoalTitle;
+
+  /// Under the goal's title in the first run. {minutes} is the minutes a day the reader picked.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes a day. How many days in a row?'**
+  String personalGoalLine(int minutes);
+
+  /// Under the big number of the streak goal in the first run: the number is the days.
+  ///
+  /// In en, this message translates to:
+  /// **'days in a row'**
+  String get personalGoalUnit;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get personalGoalPopular;
+
+  /// The button that sets the streak goal. {days} is 3, 7, 14 or 30.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do {days} days'**
+  String personalGoalCommit(int days);
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get sharper at work, every day.'**
+  String get paywallWhyWorkTitle;
+
+  /// The part of paywallWhyWorkTitle painted in the gradient, exactly as written there.
+  ///
+  /// In en, this message translates to:
+  /// **'sharper'**
+  String get paywallWhyWorkMark;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed your curiosity, every day.'**
+  String get paywallWhyCuriousTitle;
+
+  /// The part of paywallWhyCuriousTitle painted in the gradient, exactly as written there.
+  ///
+  /// In en, this message translates to:
+  /// **'curiosity,'**
+  String get paywallWhyCuriousMark;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Always have the best story.'**
+  String get paywallWhyImpressTitle;
+
+  /// The part of paywallWhyImpressTitle painted in the gradient, exactly as written there.
+  ///
+  /// In en, this message translates to:
+  /// **'best story.'**
+  String get paywallWhyImpressMark;
+
+  /// On the streak's moment when the streak reaches the reader's goal. {goal} is the number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} in a row: your goal, kept.'**
+  String streakGoalKept(int goal);
+
+  /// On the streak's moment, the goal and the days left.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is {goal} in a row. {left} to go.'**
+  String streakGoalToGo(int goal, int left);
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'More like this'**
+  String get moreLikeThis;
+
+  /// A tiny confirmation after tapping More like this on a card. {subject} is the card's subject.
+  ///
+  /// In en, this message translates to:
+  /// **'More {subject}'**
+  String moreOfSubject(String subject);
+
+  /// A tiny confirmation after tapping Less like this on a card. {subject} is the card's subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {subject}'**
+  String lessOfSubject(String subject);
+
+  /// Heading of the screen before the system notification prompt, after the first day's five cards.
+  ///
+  /// In en, this message translates to:
+  /// **'One card a day, right on time'**
+  String get notifPreTitle;
+
+  /// Line under that heading: what the notification is and how often.
+  ///
+  /// In en, this message translates to:
+  /// **'One notification a day with the question waiting for you. You can change the time in Profile.'**
+  String get notifPreLine;
+
+  /// Button that turns notifications on (then the system asks).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get notifPreYes;
+
+  /// Button that leaves notifications off for now; asked again some days later.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notifPreNotNow;
+
+  /// Small pill at the top of a card about the reader's city. {place} is the city.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {place}'**
+  String placePillNear(String place);
+
+  /// Small pill at the top of a card about the reader's region or country. {place} is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'In {place}'**
+  String placePillIn(String place);
 }
 
 class _AppLocalizationsDelegate
