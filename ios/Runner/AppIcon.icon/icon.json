@@ -2,13 +2,13 @@
   "fill-specializations": [
     {
       "value": {
-        "solid": "srgb:0.96078,0.95294,0.93333,1.00000"
+        "solid": "srgb:0.95686,0.94510,0.91765,1.00000"
       }
     },
     {
       "appearance": "dark",
       "value": {
-        "solid": "srgb:0.07451,0.07451,0.08627,1.00000"
+        "solid": "srgb:0.07451,0.07451,0.08235,1.00000"
       }
     }
   ],
@@ -19,14 +19,14 @@
           "glass": true,
           "image-name-specializations": [
             {
-              "value": "3-letter-light.png"
+              "value": "2-letter-light.png"
             },
             {
               "appearance": "dark",
-              "value": "3-letter-dark.png"
+              "value": "2-letter-dark.png"
             }
           ],
-          "name": "3-letter"
+          "name": "Letter"
         }
       ],
       "lighting": "individual",
@@ -45,13 +45,8 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "2-card-pink.png",
-          "name": "2-card-pink"
-        },
-        {
-          "glass": true,
-          "image-name": "1-card-blue.png",
-          "name": "1-card-blue"
+          "image-name": "1-cards.png",
+          "name": "Cards"
         }
       ],
       "lighting": "individual",
