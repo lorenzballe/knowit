@@ -1875,6 +1875,5 @@
   "notifPreYes": "オンにする",
   "notifPreNotNow": "今はしない",
   "placePillNear": "{place}の近く",
-  "placePillIn": "{place}",
-
+  "placePillIn": "{place}"
 }

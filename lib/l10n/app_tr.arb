@@ -1875,6 +1875,5 @@
   "notifPreYes": "Aç",
   "notifPreNotNow": "Şimdi değil",
   "placePillNear": "{place} yakınında",
-  "placePillIn": "{place}",
-
+  "placePillIn": "{place}"
 }

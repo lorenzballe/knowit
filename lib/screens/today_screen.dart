@@ -12,6 +12,7 @@ import '../measure/session.dart';
 import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
+import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../data/skill_levels.dart';
 import '../data/why.dart';
@@ -517,6 +518,12 @@ class _TodayScreenState extends State<TodayScreen> {
               onLike: (pill) => app.toggleLiked(pill.id),
               onDislike: (pill) => _dislike(context, pill),
               onShare: (pill) => showShareSheet(context, pill),
+              onMoreLess: (pill, more) => PersonalAnswers.moreLess(
+                app,
+                pill.topic,
+                more: more,
+                card: pill.id,
+              ),
               onMotion: widget.onCardMotion,
               // The card about where the reader lives says so on its front.
               home: app.place,

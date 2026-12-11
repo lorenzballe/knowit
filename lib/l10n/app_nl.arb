@@ -1875,6 +1875,5 @@
   "notifPreYes": "Aanzetten",
   "notifPreNotNow": "Niet nu",
   "placePillNear": "Bij {place}",
-  "placePillIn": "In {place}",
-
+  "placePillIn": "In {place}"
 }

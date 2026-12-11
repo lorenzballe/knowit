@@ -9325,6 +9325,5 @@
   "placePillNear": "Near {place}",
   "@placePillNear": {"description": "Small pill at the top of a card about the reader's city. {place} is the city.", "placeholders": {"place": {"type": "String"}}},
   "placePillIn": "In {place}",
-  "@placePillIn": {"description": "Small pill at the top of a card about the reader's region or country. {place} is its name.", "placeholders": {"place": {"type": "String"}}},
-
+  "@placePillIn": {"description": "Small pill at the top of a card about the reader's region or country. {place} is its name.", "placeholders": {"place": {"type": "String"}}}
 }

@@ -13,12 +13,14 @@ import '../data/topics.dart' show inkOn;
 import '../measure/card_read.dart';
 import '../models/pill.dart';
 import '../models/place.dart';
+import '../state/personal_answers.dart';
 import '../sync/served.dart';
 import '../theme.dart';
 import 'card_edge.dart';
 import 'hard_ring.dart';
 import 'hold_to_keep.dart';
 import 'liked_mark.dart';
+import 'more_less.dart';
 import 'motion.dart';
 import 'place_it.dart';
 import 'place_line.dart';
@@ -124,6 +126,7 @@ class PillCard extends StatelessWidget {
     this.page,
     this.onPageMessage,
     this.controlsLive = true,
+    this.onMoreLess,
   }) : _accent = null;
 
   /// [of], drawn ringed (hard_ring.dart): [dressed], its card in the ringed
@@ -153,7 +156,8 @@ class PillCard extends StatelessWidget {
       onShare = of.onShare,
       page = of.page,
       onPageMessage = of.onPageMessage,
-      controlsLive = of.controlsLive;
+      controlsLive = of.controlsLive,
+      onMoreLess = of.onMoreLess;
 
   /// The ring's colour, on a hard card drawn ringed; null on every other.
   final Color? _accent;
@@ -184,6 +188,17 @@ class PillCard extends StatelessWidget {
   final VoidCallback? onLike;
   final VoidCallback? onShare;
 
+  /// More or less of this card's subject in the mix, true for more: asked
+  /// on the back of about one card in five, small, beside the save.
+  final ValueChanged<bool>? onMoreLess;
+
+  bool get _asksMoreLess =>
+      flipped &&
+      onMoreLess != null &&
+      onSave != null &&
+      pill.web == null &&
+      PersonalAnswers.asksOn(pill.id);
+
   @override
   Widget build(BuildContext context) {
     // A hard card, where the developer tools ring it, is the same card
@@ -208,6 +223,14 @@ class PillCard extends StatelessWidget {
             child: _live(
               Row(
                 children: [
+                  if (_asksMoreLess)
+                    MoreLessControl(
+                      key: ValueKey('more-less-${pill.id}'),
+                      ink: pill.ink,
+                      wash: pill.color,
+                      subject: context.l10n.subjectOf(pill.topic),
+                      onPick: onMoreLess!,
+                    ),
                   _CardControl(
                     label: saved
                         ? context.l10n.removeFromSaved
@@ -522,7 +545,10 @@ class PillCard extends StatelessWidget {
                     pill: pill,
                     given: given,
                     move: move,
-                    cornerRoom: onSave != null ? _CardControl.room : 0,
+                    cornerRoom: onSave != null
+                        ? _CardControl.room +
+                              (_asksMoreLess ? MoreLessControl.width : 0)
+                        : 0,
                     onWhy: onNote,
                   )
                 // The challenge decides the front. A new kind of challenge
@@ -1247,8 +1273,7 @@ class _AskFace extends StatefulWidget {
   State<_AskFace> createState() => _AskFaceState();
 }
 
-class _AskFaceState extends State<_AskFace>
-    with TickerProviderStateMixin {
+class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
   bool _hintOpen = false;
 
   /// Held between answering and saying how sure you are.
@@ -2446,11 +2471,7 @@ class _ChoiceButton extends StatelessWidget {
   /// over which it stands.
   static const double tagBelow = 4;
 
-  static double tagHeight(
-    BuildContext context,
-    TextScaler scaler,
-    String tag,
-  ) {
+  static double tagHeight(BuildContext context, TextScaler scaler, String tag) {
     final TextPainter p = TextPainter(
       text: TextSpan(
         text: tag.toUpperCase(),

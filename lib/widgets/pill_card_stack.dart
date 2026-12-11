@@ -124,6 +124,9 @@ class PillCardStack extends StatefulWidget {
   final bool Function(String id)? isLiked;
   final ValueChanged<Pill>? onLike;
 
+  /// More or less of a card's subject, from its back (true for more).
+  final void Function(Pill pill, bool more)? onMoreLess;
+
   /// Thrown down, hard and straight: less like this. Left null, a throw
   /// down is a throw like any other.
   final ValueChanged<Pill>? onDislike;
@@ -178,6 +181,7 @@ class PillCardStack extends StatefulWidget {
     required this.onShare,
     this.isLiked,
     this.onLike,
+    this.onMoreLess,
     this.onDislike,
     this.answering = true,
     this.onMotion,
@@ -1086,6 +1090,9 @@ class _PillCardStackState extends State<PillCardStack>
                     ? null
                     : () => widget.onLike!(pill),
                 onShare: () => widget.onShare(pill),
+                onMoreLess: !controls || widget.onMoreLess == null
+                    ? null
+                    : (more) => widget.onMoreLess!(pill, more),
                 page: _pages[pill.id],
                 onPageMessage: controls
                     ? (message) => _fromPage(pill, message)

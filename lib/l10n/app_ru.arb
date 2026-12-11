@@ -1875,6 +1875,5 @@
   "notifPreYes": "Включить",
   "notifPreNotNow": "Не сейчас",
   "placePillNear": "Рядом: {place}",
-  "placePillIn": "Регион: {place}",
-
+  "placePillIn": "Регион: {place}"
 }

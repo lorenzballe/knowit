@@ -124,7 +124,7 @@ void main() {
     );
   });
 
-  testWidgets('the first scene keeps the A', (tester) async {
+  testWidgets('the first scene shows the name alone', (tester) async {
     await tester.binding.setSurfaceSize(phone);
     await tester.pumpWidget(
       _app(IntroScreen(onContinue: () {}, onSignIn: (_) async => false)),
@@ -137,7 +137,7 @@ void main() {
     }
     await expectLater(
       find.byType(IntroScreen),
-      matchesGoldenFile('shots/review/first-scene-a.png'),
+      matchesGoldenFile('shots/review/welcome-astute.png'),
     );
   });
 

@@ -468,6 +468,11 @@ void main() {
     // The one button there is: no account, nothing asked, nothing to fail.
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
+    // The few questions after the welcome, passed over.
+    if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+      await _settle(tester);
+    }
     expect(find.byType(SnackBar), findsNothing);
 
     // Straight to the one question: twenty subjects, every one offered,
@@ -2339,15 +2344,18 @@ void main() {
     expect(find.text('Skip'), findsNothing);
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
+    // The few questions after the welcome, passed over.
+    if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+      await _settle(tester);
+    }
 
     // Two, and last: the three loved; none picked is an answer too, and
     // the line says where to change them later.
     expect(find.text('Pick the three you love'), findsOneWidget);
     expect(find.text('Tap up to three'), findsOneWidget);
     expect(
-      find.text(
-        'You can change them any time in Profile.',
-      ),
+      find.text('You can change them any time in Profile.'),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('loves-done')));
@@ -2371,6 +2379,11 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
+    // The few questions after the welcome, passed over.
+    if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+      await _settle(tester);
+    }
     for (final String key in const ['history', 'space', 'art']) {
       await tester.tap(find.byKey(ValueKey('love-$key')));
       await _settle(tester);
@@ -2412,6 +2425,11 @@ void main() {
     await _settle(tester);
     await tester.tap(find.text('Start reading'));
     await _settle(tester);
+    // The few questions after the welcome, passed over.
+    if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+      await _settle(tester);
+    }
     expect(find.text('Pick the three you love'), findsNothing);
     expect(find.byType(PillCardStack), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
@@ -6027,9 +6045,7 @@ void main() {
         // Scene by scene, what is drawn and must stay on the band: the
         // name over every look's first picture, and the picture's parts.
         final List<List<String>> drawn = [
-          [
-            'intro-wordmark',
-          ],
+          ['intro-wordmark'],
           const <String>[],
           const ['intro-sure-card', 'intro-sure-ruler'],
           const ['intro-source-card'],

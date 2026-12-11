@@ -1875,6 +1875,5 @@
   "notifPreYes": "开启",
   "notifPreNotNow": "以后再说",
   "placePillNear": "{place}附近",
-  "placePillIn": "{place}",
-
+  "placePillIn": "{place}"
 }

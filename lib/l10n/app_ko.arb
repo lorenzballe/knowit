@@ -1875,6 +1875,5 @@
   "notifPreYes": "켜기",
   "notifPreNotNow": "나중에",
   "placePillNear": "{place} 근처",
-  "placePillIn": "{place}",
-
+  "placePillIn": "{place}"
 }

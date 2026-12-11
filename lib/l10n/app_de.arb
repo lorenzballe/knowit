@@ -1875,6 +1875,5 @@
   "notifPreYes": "Einschalten",
   "notifPreNotNow": "Nicht jetzt",
   "placePillNear": "Nahe {place}",
-  "placePillIn": "In {place}",
-
+  "placePillIn": "In {place}"
 }

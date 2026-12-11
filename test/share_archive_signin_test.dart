@@ -507,9 +507,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('your-five')));
       await _settle(tester);
       expectFromTheFirst();
-      expect(said.of('today seen again').map((e) => e['from']), [
-        'explore',
-      ]);
+      expect(said.of('today seen again').map((e) => e['from']), ['explore']);
 
       // Left on the second card, the next time starts from the first too.
       await _swipeCardAway(tester);
@@ -716,6 +714,14 @@ void main() {
 
       await tester.tap(find.text('Start reading'));
       await _settle(tester);
+      // The few questions after the welcome, passed over.
+      if (find
+          .byKey(const ValueKey('personalize-skip'))
+          .evaluate()
+          .isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+        await _settle(tester);
+      }
       expect(continued, 1);
       expect(said.of('intro skipped'), hasLength(1));
       expect(said.of('intro skipped').single['by'], 'start reading');
@@ -742,6 +748,14 @@ void main() {
 
       await tester.tap(find.text('Start reading'));
       await _settle(tester);
+      // The few questions after the welcome, passed over.
+      if (find
+          .byKey(const ValueKey('personalize-skip'))
+          .evaluate()
+          .isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+        await _settle(tester);
+      }
       expect(find.byType(IntroScreen), findsNothing);
       expect(find.byType(LovesScreen), findsOneWidget);
       expect(find.text('Pick the three you love'), findsOneWidget);

@@ -1875,6 +1875,5 @@
   "notifPreYes": "Włącz",
   "notifPreNotNow": "Nie teraz",
   "placePillNear": "Blisko: {place}",
-  "placePillIn": "Region: {place}",
-
+  "placePillIn": "Region: {place}"
 }

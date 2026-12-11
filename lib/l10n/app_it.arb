@@ -1875,6 +1875,5 @@
   "notifPreYes": "Attiva",
   "notifPreNotNow": "Non ora",
   "placePillNear": "Vicino a {place}",
-  "placePillIn": "In {place}",
-
+  "placePillIn": "In {place}"
 }
