@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612112109,
- "built": "2026-12-11T21:09:02Z",
+ "version": 202612112114,
+ "built": "2026-12-11T21:14:53Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -231936,7 +231936,8 @@ const String kEmbeddedBank = r'''
    "source": "Minetti & Ardigò, Nature, 2002",
    "source_kind": "paper",
    "reference": "doi:10.1038/420141a",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "checked": "2026-12-03"
   },
   {
    "id": "sport-ancient-3",
