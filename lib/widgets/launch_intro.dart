@@ -59,7 +59,7 @@ class LaunchIntro extends StatefulWidget {
   final Widget child;
 
   /// How long the whole opening takes.
-  static const Duration length = Duration(milliseconds: 3000);
+  static const Duration length = Duration(milliseconds: 1700);
 
   /// Whether it has played in this run: going back to the welcome later
   /// (after signing out) does not play it again.
@@ -133,6 +133,11 @@ class _LaunchIntroState extends State<LaunchIntro>
               return Opacity(opacity: t, child: child);
             },
           ),
+        // A tap anywhere skips straight to the welcome.
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _c.value = 1,
+        ),
         IgnorePointer(
           child: AnimatedBuilder(
             animation: _c,
