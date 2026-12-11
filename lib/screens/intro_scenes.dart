@@ -115,17 +115,31 @@ class _Cover extends StatelessWidget {
           SizedBox(
             height: kIntroNameHeight,
             child: _Rise(
-              child: Text(
-                context.l10n.appName,
-                key: const ValueKey('intro-wordmark'),
-                textAlign: TextAlign.center,
-                style: AppText.display(
-                  size: 27,
-                  weight: FontWeight.w600,
-                  height: 1,
-                  spacing: -0.9,
-                  color: Colors.white,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // The launch's A stays, beside the name, once it has come.
+                  Image.asset(
+                    'assets/brand/launch-a.png',
+                    key: const ValueKey('intro-held-a'),
+                    width: 30,
+                    height: 30,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    context.l10n.appName,
+                    key: const ValueKey('intro-wordmark'),
+                    textAlign: TextAlign.center,
+                    style: AppText.display(
+                      size: 27,
+                      weight: FontWeight.w600,
+                      height: 1,
+                      spacing: -0.9,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

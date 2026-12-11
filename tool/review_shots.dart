@@ -124,6 +124,23 @@ void main() {
     );
   });
 
+  testWidgets('the first scene keeps the A', (tester) async {
+    await tester.binding.setSurfaceSize(phone);
+    await tester.pumpWidget(
+      _app(IntroScreen(onContinue: () {}, onSignIn: (_) async => false)),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    for (int f = 0; f < 40; f++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await expectLater(
+      find.byType(IntroScreen),
+      matchesGoldenFile('shots/review/first-scene-a.png'),
+    );
+  });
+
   testWidgets('twenty topics', (tester) async {
     await tester.binding.setSurfaceSize(phone);
     await tester.pumpWidget(
