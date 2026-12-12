@@ -76,6 +76,8 @@ void main() {
         await c.future.timeout(const Duration(seconds: 5), onTimeout: () {});
       });
     }
+    // Thirty frames over the glide and the hand-over, 60 ms apart.
+    await tester.pump(const Duration(milliseconds: 650));
     int n = 0;
     for (int i = 0; i < 30; i++) {
       await expectLater(
@@ -84,7 +86,7 @@ void main() {
           'launch_flow/f${(n++).toString().padLeft(3, '0')}.png',
         ),
       );
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 60));
     }
   });
 }
