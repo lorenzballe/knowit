@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612112114,
- "built": "2026-12-11T21:14:53Z",
+ "version": 202612121111,
+ "built": "2026-12-12T11:11:39Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -275678,7 +275678,8 @@
   "499": "thinking-10",
   "500": "thinking-a2",
   "501": "thinking-a1",
-  "502": "thinking-z39"
+  "502": "thinking-z39",
+  "503": "thinking-z35"
  },
  "commons": {
   "1": [
@@ -280700,14 +280701,60 @@
    "philosophy-determinism-10",
    "sport-rest-days-1",
    "maths-perfect-triangle-cubes"
+  ],
+  "503": [
+   "nature-chain-reactions-1",
+   "life-big-choices-3",
+   "science-tiny-earth-wobble",
+   "economics-book-nudge-4",
+   "food-gluten-claims-2",
+   "medicine-pandemics-2",
+   "history-book-guns-germs-and-steel-5",
+   "music-hooks-4"
   ]
  },
  "summaries": {
+  "a-brief-history-of-time": {
+   "file": "summaries/a-brief-history-of-time.json?v=7c238f81a7e2",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2096
+  },
+  "amusing-ourselves-to-death": {
+   "file": "summaries/amusing-ourselves-to-death.json?v=8eda28851f8b",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2111
+  },
+  "atomic-habits": {
+   "file": "summaries/atomic-habits.json?v=2fcf5ec96394",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2130
+  },
   "business-adventures": {
    "file": "summaries/business-adventures.json?v=db3c356ef882",
    "minutes": 15,
    "parts": 8,
    "words": 2196
+  },
+  "cosmos": {
+   "file": "summaries/cosmos.json?v=66b83359b747",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2113
+  },
+  "deep-work": {
+   "file": "summaries/deep-work.json?v=9ec8a24a45cc",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2063
+  },
+  "factfulness": {
+   "file": "summaries/factfulness.json?v=7b83521173d9",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2045
   },
   "guns-germs-and-steel": {
    "file": "summaries/guns-germs-and-steel.json?v=e6650902ad38",
@@ -280715,17 +280762,143 @@
    "parts": 8,
    "words": 2219
   },
+  "high-output-management": {
+   "file": "summaries/high-output-management.json?v=f8d05fd57191",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2049
+  },
+  "how-not-to-be-wrong": {
+   "file": "summaries/how-not-to-be-wrong.json?v=1087277ebac5",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2066
+  },
   "influence": {
    "file": "summaries/influence.json?v=760656fbd546",
    "minutes": 15,
    "parts": 7,
    "words": 2229
   },
+  "justice": {
+   "file": "summaries/justice.json?v=f2c61f4f1582",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2101
+  },
+  "mans-search-for-meaning": {
+   "file": "summaries/mans-search-for-meaning.json?v=1cff22b4928c",
+   "minutes": 13,
+   "parts": 6,
+   "words": 2014
+  },
+  "moneyball": {
+   "file": "summaries/moneyball.json?v=095bd95d0dda",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2075
+  },
+  "nudge": {
+   "file": "summaries/nudge.json?v=206ad8aa862d",
+   "minutes": 13,
+   "parts": 6,
+   "words": 2018
+  },
+  "quiet": {
+   "file": "summaries/quiet.json?v=43b3df816783",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2134
+  },
+  "range": {
+   "file": "summaries/range.json?v=85769ff8982a",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2091
+  },
   "sapiens": {
    "file": "summaries/sapiens.json?v=72ca179a1108",
    "minutes": 15,
    "parts": 7,
    "words": 2190
+  },
+  "shoe-dog": {
+   "file": "summaries/shoe-dog.json?v=0be735c5dca8",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2069
+  },
+  "silent-spring": {
+   "file": "summaries/silent-spring.json?v=9f5474858708",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2112
+  },
+  "stumbling-on-happiness": {
+   "file": "summaries/stumbling-on-happiness.json?v=cfa82b8bd551",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2097
+  },
+  "superforecasting": {
+   "file": "summaries/superforecasting.json?v=c81b98788ef0",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2077
+  },
+  "the-black-swan": {
+   "file": "summaries/the-black-swan.json?v=fed60c61182c",
+   "minutes": 15,
+   "parts": 6,
+   "words": 2239
+  },
+  "the-demon-haunted-world": {
+   "file": "summaries/the-demon-haunted-world.json?v=62d3746a6ede",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2080
+  },
+  "the-double-helix": {
+   "file": "summaries/the-double-helix.json?v=612f2de8d8d6",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2056
+  },
+  "the-intelligent-investor": {
+   "file": "summaries/the-intelligent-investor.json?v=ed730a4e04eb",
+   "minutes": 13,
+   "parts": 6,
+   "words": 2016
+  },
+  "the-language-instinct": {
+   "file": "summaries/the-language-instinct.json?v=8562362bd596",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2053
+  },
+  "the-psychology-of-money": {
+   "file": "summaries/the-psychology-of-money.json?v=b8d54114658f",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2128
+  },
+  "the-selfish-gene": {
+   "file": "summaries/the-selfish-gene.json?v=f96cf6acda19",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2097
+  },
+  "the-shallows": {
+   "file": "summaries/the-shallows.json?v=aca40285bbf5",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2092
+  },
+  "the-signal-and-the-noise": {
+   "file": "summaries/the-signal-and-the-noise.json?v=7d4e0506c7e8",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2032
   },
   "the-structure-of-scientific-revolutions": {
    "file": "summaries/the-structure-of-scientific-revolutions.json?v=b15db14d48af",
@@ -280738,6 +280911,24 @@
    "minutes": 15,
    "parts": 7,
    "words": 2251
+  },
+  "thinking-in-bets": {
+   "file": "summaries/thinking-in-bets.json?v=db805f5a3995",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2126
+  },
+  "weapons-of-math-destruction": {
+   "file": "summaries/weapons-of-math-destruction.json?v=7a45d87ae5c0",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2064
+  },
+  "zero-to-one": {
+   "file": "summaries/zero-to-one.json?v=ef196bc677d2",
+   "minutes": 14,
+   "parts": 6,
+   "words": 2048
   }
  }
 }

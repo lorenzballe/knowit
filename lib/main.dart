@@ -31,6 +31,7 @@ import 'models/pill.dart';
 import 'screens/intro_screen.dart';
 import 'screens/loves_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/tune_screen.dart' show TuneScreen;
 import 'screens/explore_screen.dart';
 import 'screens/first_card_screen.dart';
 import 'screens/paywall_screen.dart';
@@ -67,6 +68,7 @@ import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
+import 'widgets/profile_tip.dart' show showProfileTip;
 import 'widgets/sign_in_sheet.dart';
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
@@ -493,6 +495,18 @@ class _AstutoRootState extends State<AstutoRoot> {
   static const Duration _kReminderAskBeat = Duration(milliseconds: 1500);
   Timer? _reminderAskTimer;
 
+  /// The tip after the first finished day, that everything is in Profile
+  /// (lib/widgets/profile_tip.dart): waiting its beat, or up.
+  Timer? _tipTimer;
+  bool _showingTip = false;
+  /// Whether this sitting saw the day still open: the tip follows the five
+  /// read here, never a launch onto a day already finished.
+  bool _sawDayOpen = false;
+  bool get _tipWaiting => _showingTip || (_tipTimer?.isActive ?? false);
+
+  /// Ticked to have the shell open Profile's mix, from the tip.
+  final ValueNotifier<int> _openTune = ValueNotifier<int>(0);
+
   /// Whether a question has been put in this sitting — the reminder sheet,
   /// a system prompt, the store's rating sheet or the place sheet — and
   /// whether the place sheet was that question. A sitting ends when the app
@@ -786,6 +800,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     onAnswer?.call(token != null);
     await _app.notedPushAnswer(token: token);
     _askingForPush = false;
+    _considerProfileTip();
   }
 
   /// Whether the app's own sheet can lead anywhere here: a phone, whose
@@ -826,6 +841,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (at == null) {
       await _app.notedPushDeferred();
       _askingForPush = false;
+      _considerProfileTip();
       return null;
     }
     // Kept quietly: the prompt is the one below, and only that one.
@@ -917,6 +933,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// the moment is still there when the beat is over. Called whenever
   /// anything it depends on moves: the state, the table, the stack.
   void _considerReminderAsk() {
+    _considerProfileTip();
     if (!mounted || _askingForPush) return;
     if (_reminderAskReason() == null) {
       _reminderAskTimer?.cancel();
@@ -932,6 +949,59 @@ class _AstutoRootState extends State<AstutoRoot> {
     });
   }
 
+  /// Whether the tip pointing at Profile is due now: once ever, on Today,
+  /// the first day (or a later one, if it never had the chance) finished
+  /// and at rest — the celebration gone, the card after the fifth thrown —
+  /// and after the reminder's sheet and the system's prompt, never over
+  /// them or anything else pushed over the tabs.
+  bool _profileTipDue() {
+    if (!_app.ready || _stage != _Stage.shell || !_onTop) return false;
+    if (!_app.dayClosed) _sawDayOpen = true;
+    // Only the first finished day, its five read in this sitting: the
+    // shelf's own asks (the usage question among them) come on later days.
+    if (_app.profileTipShown || !_sawDayOpen) return false;
+    if (_app.completedDates.length != 1) return false;
+    if (!_app.dayClosed || _deckOnTable || _shellTab != 0) return false;
+    if (_askingForPush || _askingForPlace || _askingForAccount) return false;
+    if (_askingForWeek || _askingForWidget || _askingForUpdate) return false;
+    if (_askingForReview) return false;
+    if (_reminderAskReason() != null ||
+        (_reminderAskTimer?.isActive ?? false)) {
+      return false;
+    }
+    return true;
+  }
+
+  /// Puts the tip a beat after its moment arrives, if it is still there.
+  void _considerProfileTip() {
+    if (!mounted || _showingTip) return;
+    if (!_profileTipDue()) {
+      _tipTimer?.cancel();
+      _tipTimer = null;
+      return;
+    }
+    if (_tipTimer?.isActive ?? false) return;
+    _tipTimer = Timer(_kReminderAskBeat, () async {
+      _tipTimer = null;
+      if (!mounted || !_profileTipDue()) return;
+      _showingTip = true;
+      // A tip, not a question, but the evening's last word all the same:
+      // nothing else rises after it in this sitting.
+      _askedThisSitting = true;
+      await _app.notedProfileTip();
+      Analytics.capture('profile tip shown', {
+        'days_in': _app.completedDates.length,
+      });
+      if (!mounted) return;
+      final bool open = await showProfileTip(context);
+      _showingTip = false;
+      Analytics.capture('profile tip answered', {
+        'choice': open ? 'open' : 'later',
+      });
+      if (open && mounted) _openTune.value++;
+    });
+  }
+
   /// Why the place sheet would rise now — after a finished day — or null
   /// when this is not its moment (AppState.shouldAskForPlace says whether
   /// it is due at all).
@@ -944,7 +1014,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// asked. Only on a phone, where there is a place to read.
   String? _placeAskReason() {
     if (!_app.ready || _stage != _Stage.shell) return null;
-    if (!_onTop || _deckOnTable) return null;
+    if (!_onTop || _deckOnTable || _tipWaiting) return null;
     if (_askingForPush || _askingForPlace || _askedThisSitting) return null;
     if (_askingForAccount) return null;
     if (_reminderAskReason() != null ||
@@ -987,7 +1057,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// it is offered (offerWidget).
   String? _widgetAskReason() {
     if (!_app.ready || _stage != _Stage.shell) return null;
-    if (!_onTop || _deckOnTable) return null;
+    if (!_onTop || _deckOnTable || _tipWaiting) return null;
     if (_askingForPush || _askingForPlace || _askingForWidget) return null;
     if (_askingForAccount || _askedThisSitting) return null;
     if (_reminderAskReason() != null ||
@@ -1158,6 +1228,8 @@ class _AstutoRootState extends State<AstutoRoot> {
   @override
   void dispose() {
     _reminderAskTimer?.cancel();
+    _tipTimer?.cancel();
+    _openTune.dispose();
     _placeAskTimer?.cancel();
     _widgetAskTimer?.cancel();
     _accountAskTimer?.cancel();
@@ -1212,7 +1284,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// Only where a sign-in can run, and only for a reader not signed in.
   String? _accountAskReason() {
     if (!_app.ready || _stage != _Stage.shell) return null;
-    if (!_onTop || _deckOnTable) return null;
+    if (!_onTop || _deckOnTable || _tipWaiting) return null;
     if (_askingForPush || _askingForPlace || _askingForAccount) return null;
     if (_askedThisSitting) return null;
     if (_reminderAskReason() != null ||
@@ -1646,6 +1718,7 @@ class _AstutoRootState extends State<AstutoRoot> {
           // shell's own road, so it is asked once on that evening.
           mayRemindOnFirstDay: _celebrationMayRemind,
           remindOnFirstDay: _remindFromCelebration,
+          openTune: _openTune,
           onTab: (tab) {
             if (tab == _shellTab) return;
             _shellTab = tab;
@@ -1789,6 +1862,10 @@ class AstutoShell extends StatefulWidget {
   final bool Function()? mayRemindOnFirstDay;
   final Future<String?> Function()? remindOnFirstDay;
 
+  /// Ticked when the tip after the first day asks for Profile's mix: the
+  /// shell goes to Profile and opens Tune your mix over it.
+  final Listenable? openTune;
+
   const AstutoShell({
     super.key,
     required this.app,
@@ -1799,6 +1876,7 @@ class AstutoShell extends StatefulWidget {
     this.onTab,
     this.mayRemindOnFirstDay,
     this.remindOnFirstDay,
+    this.openTune,
   });
 
   @override
@@ -1861,11 +1939,32 @@ class _AstutoShellState extends State<AstutoShell>
     // the first run — is followed as soon as they do.
     widget.widgetOpen?.addListener(_followWidget);
     _followWidget();
+    widget.openTune?.addListener(_openTune);
+  }
+
+  /// From the tip after the first day: Profile, and Tune your mix over it,
+  /// once the page has arrived.
+  void _openTune() {
+    if (!mounted) return;
+    _goTo(2, by: 'tip');
+    Future<void>.delayed(const Duration(milliseconds: 360), () {
+      if (!mounted) return;
+      Navigator.of(context).push<Set<String>>(
+        MaterialPageRoute(
+          builder: (_) =>
+              TuneScreen(app: widget.app, picked: {...widget.app.pickedTopics}),
+        ),
+      );
+    });
   }
 
   @override
   void didUpdateWidget(covariant AstutoShell old) {
     super.didUpdateWidget(old);
+    if (old.openTune != widget.openTune) {
+      old.openTune?.removeListener(_openTune);
+      widget.openTune?.addListener(_openTune);
+    }
     if (old.widgetOpen == widget.widgetOpen) return;
     old.widgetOpen?.removeListener(_followWidget);
     widget.widgetOpen?.addListener(_followWidget);
@@ -1875,6 +1974,7 @@ class _AstutoShellState extends State<AstutoShell>
   @override
   void dispose() {
     widget.widgetOpen?.removeListener(_followWidget);
+    widget.openTune?.removeListener(_openTune);
     _pages.removeListener(_followPage);
     _pages.dispose();
     _jump.dispose();

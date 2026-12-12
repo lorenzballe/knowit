@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "book": "factfulness",
+ "title": "Factfulness",
+ "author": "Hans Rosling",
+ "year": 2018,
+ "language": "en",
+ "words": 2045,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Why we get the world wrong",
+   "text": [
+    "Hans Rosling, a Swedish doctor and public health researcher, spent years asking people simple questions about the world. He wrote the book with his son Ola and his daughter-in-law Anna Rosling Rönnlund. The questions covered population, health, poverty and education. The answers were consistently gloomy, and the people giving them included university graduates who were well read and quite sure of themselves. Factfulness is the term Rosling uses for the habit of seeing the world through facts.",
+    "The best-known part of the book is a quiz with three possible answers to each question. A chimpanzee choosing at random would get about a third of the questions right. Rosling's point is that a random guesser would beat most of the people he tested, and that the errors were not random at all. They leaned in one direction, toward a bleaker view of the world than the data show.",
+    "Rosling argues that these mistakes come from instincts, not from stupidity. Our minds evolved to notice danger, to form quick groups and to rely on stories. Those instincts helped our ancestors on the savannah, but they lead us to misjudge a world where most people live in relative safety and comfort. He names ten of them and gives each a chapter, and the book's aim is to make them visible so that they can be checked against evidence.",
+    "The method is simple to state. Before reacting to a claim, ask what the facts say, and check them against a sound source. Rosling does not ask readers to trust him. He asks them to test their own assumptions against the numbers, which he presents in graphs that show how things have changed over time. The instincts he describes fall into a few groups, and taking them in turn shows how each one distorts a different part of our view.",
+    "Taking one instinct at a time makes it easier to notice when it is at work in our own reading of the news. The instincts also tend to reinforce one another, so a single misleading story can trigger several at once. Seeing the separate parts makes it possible to check each one, rather than accepting the whole picture on feeling alone."
+   ]
+  },
+  {
+   "title": "The gap and the negative",
+   "text": [
+    "The first instinct is the gap instinct. We divide the world into two camps, the rich West and the poor rest, and assume that the gap between them is wide and fixed. Rosling argues that most of the world now sits in the middle. Using income and health data, he shows that a large share of people live in middle-income countries, with lives that differ from the rich world in degree rather than in kind. The old picture of two worlds is out of date.",
+    "The negativity instinct is the tendency to notice bad news and remember it. Rosling observes that news reports events, and events are by nature things that happen suddenly. A steady improvement, such as a fall in child deaths, is invisible in the news because nothing dramatic occurs. Over time, people hear more about disasters than about progress, and their picture of the world darkens even as conditions improve.",
+    "Rosling is not asking people to ignore suffering. He argues that the purpose of knowing the trend is to act sensibly on it. A world that is improving still has many problems, and knowing that a problem is shrinking shows where effort has worked and where it needs to go. The aim is accuracy, not complacency, and an accurate view helps people decide where to spend their time and money.",
+    "He also offers a practical check. When hearing a bad news story, ask whether it reports a change or a condition, and whether the condition is improving. A story about a disaster can be true and still sit within a trend that is good. Keeping both in mind prevents the negativity instinct from turning a series of bad events into an overall verdict on the world.",
+    "Rosling reminds readers that a trend is not a promise. Progress can stall or reverse when wars, epidemics or poor policies intervene, so the point of tracking the numbers is to see clearly what has happened and to notice when it stops. A trend is a reason to look more carefully, not a reason to stop looking."
+   ]
+  },
+  {
+   "title": "Straight lines and fear",
+   "text": [
+    "The straight line instinct is the habit of assuming that a trend will continue in a straight line. Rosling notes that a population graph curving upward looks as if it will climb forever, when many such curves in fact level off. World population is still growing, but it is expected to slow as families have fewer children. Reading a curve as a bend rather than a line is a more accurate habit, and it changes what one expects the future to look like.",
+    "The fear instinct makes us attend to risks that feel frightening, even when they are rare. Rosling discusses the way people fear dramatic and sudden dangers, such as plane crashes or terrorism, more than common ones, such as disease, road accidents or everyday hazards. The result is that attention and money flow to the wrong problems. He suggests comparing the size of a risk with the size of its harm, and asking whether the fear fits the numbers.",
+    "The size instinct is the tendency to focus on the size of a number without considering what it is compared with. Rosling gives examples of large numbers that sound impressive until they are set beside the population they belong to. A thousand deaths in a country of a hundred million people is a different fact from a thousand deaths in a small town. The habit is to ask for the proportion, rather than the total alone.",
+    "Rosling's advice on these three instincts is similar. Rather than letting a line, a fear or a large number steer the judgement, look for a second number that puts it in context. Compare the trend with its starting point, compare the risk with its usual rate, and compare the total with the population it describes. The extra step costs little, and it often changes the conclusion.",
+    "Rosling's examples often come from his own work in public health, where a single number could mislead an entire committee. Asking for a second figure is a habit anyone can adopt in a meeting, in a newspaper or in a conversation with a friend, and it costs no more than a moment of attention."
+   ]
+  },
+  {
+   "title": "Generalising and destiny",
+   "text": [
+    "The generalisation instinct is the tendency to sort the world into groups and assume that everyone in a group is alike. Rosling admits that categories are useful, and he uses them himself. The danger comes when a category hides differences that matter. Countries, cultures and continents contain wide variety, and a generalisation that describes an average can be badly wrong about any particular case.",
+    "The destiny instinct is the belief that some countries or peoples are fixed in their situation by culture, religion or geography. Rosling argues that such explanations are often offered after the fact, and that they fail to predict change. He points to countries that have transformed their health and income within a few decades, and he says the transformation was driven by policies, schools and public institutions rather than by an unchangeable national character.",
+    "The single perspective instinct is the habit of seeing every problem through one lens, whether that is a single cause, a single solution or a single professional view. Rosling recommends using several lenses on the same problem, and he urges readers to consult more than one source. A doctor, an economist and a local worker may each see something the others miss, and a single view tends to produce a single answer.",
+    "Rosling suggests a simple habit to counter these instincts. When a statement sweeps across a whole group, ask whether it holds for everyone in it, and if not, what the spread looks like. When a story seems to predict a fixed future, ask what has changed in the past and whether the same forces could change things again. The discipline is to keep categories useful without letting them do the thinking.",
+    "Rosling is careful to say that groups are not the enemy. The point is to notice when a group label stands in for an individual fact, and to test the label against the data that describes the people inside it. A category can start an inquiry, but it should never end one."
+   ]
+  },
+  {
+   "title": "Blame, urgency and experts",
+   "text": [
+    "The blame instinct is the habit of looking for a villain whenever something goes wrong. Rosling observes that a single cause and a single guilty party make a neat story, and neat stories spread. Real problems usually have many causes, and blaming a group or a leader can stop people from examining the systems that produced the outcome. He recommends asking what happened and why, rather than who is to blame.",
+    "The urgency instinct tells us that we must act right away, often before we have the facts. Rosling accepts that some crises need fast responses. But most urgent calls are presented as if the decision cannot wait, which leaves little room for thought. He suggests asking what would happen if the decision waited a week, and what the cost of being wrong would be, before committing to a course of action.",
+    "Rosling is also wary of experts who speak with confidence about matters outside their field. He argues that people should trust experts within their expertise, and should check whether an expert's claim fits the broader data. A specialist can still be wrong, and the habit of testing a claim against a wider sample of facts is part of being factful. Expertise is a source of facts, but it does not replace them.",
+    "Rosling's last two instincts share a common cure, which is to slow down. A decision made in haste is more likely to rest on a single story and a single villain, while a calmer look at the figures tends to reveal more complicated causes and more options. Rosling does not ask for indifference. He asks for a pause long enough to get the picture right.",
+    "A pause also helps with the emotional pull of a story. Rosling suggests that fear and anger are strongest in the first moments after a headline, and that a few minutes spent with the figures often makes the story both more accurate and less alarming."
+   ]
+  },
+  {
+   "title": "Living with the facts",
+   "text": [
+    "The final part of the book collects practical habits. Rosling suggests checking your own knowledge before accepting any claim, and asking which facts would change your mind. He recommends seeing the world as a set of numbers that can change, rather than as a fixed picture. The numbers he uses are a reminder that good news often goes unreported and that progress is slow, uneven and real.",
+    "He encourages readers to look for the most reliable data, and to be honest about the limits of their sources. Many statistics are estimates, and some are missing for poorer countries. Rosling argues that acknowledging uncertainty is better than presenting a false precision, and that a range is often more useful than a single figure. Honest doubt, in his view, is part of good thinking.",
+    "The book also argues against despair. Rosling wants readers to see that the world has made real progress in health, education and income over recent decades, and that this progress came from people making decisions and learning from them. Knowing this does not make problems disappear. It gives a more accurate map, and a map that shows progress can encourage people to keep working on what remains.",
+    "Factfulness, in the end, is a way of holding one's view of the world lightly and checking it often. Rosling asks readers to notice when their instincts are doing the thinking, to replace a feeling with a number, and to ask what the number means. The reward is a clearer picture of a world that is more complicated, and also better, than most people believe.",
+    "Rosling hoped that readers would leave the book with a few simple questions to ask of any claim. Where does this number come from? What does it compare with? Has the trend changed? Asking them in order, he argued, turns a stream of alarming headlines into a clearer understanding of the world as it is."
+   ]
+  }
+ ],
+ "sources": [
+  "Hans Rosling, Ola Rosling and Anna Rosling Rönnlund, Factfulness (Flatiron Books, 2018), ISBN 9781250107817, https://openlibrary.org/isbn/9781250107817"
+ ]
+}

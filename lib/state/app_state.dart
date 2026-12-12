@@ -126,6 +126,9 @@ class AppState extends ChangeNotifier {
   /// The day the first finished day was celebrated (see
   /// [firstDayCelebratedOn]).
   static const _kFirstDayCelebratedOn = 'knowit.firstDayCelebratedOn';
+
+  /// Whether the tip pointing at Profile has been shown ([profileTipShown]).
+  static const _kProfileTipShown = 'knowit.profileTipShown';
   static const _kTopics = 'knowit.topics';
   static const _kTopicWeights = 'knowit.topicWeights';
   static const _kGoal = 'knowit.goal';
@@ -814,6 +817,7 @@ class AppState extends ChangeNotifier {
     sixthDealtOn = _prefs.getString(_kSixthDealtOn);
     sixthSaid = _prefs.getString(_kSixthSaid);
     firstDayCelebratedOn = _prefs.getString(_kFirstDayCelebratedOn);
+    profileTipShown = _prefs.getBool(_kProfileTipShown) ?? false;
     // A reader not yet through the first run is new, and opens on the cards
     // chosen for a first impression; one who was through it before this
     // was kept is dealt as they always were.
@@ -3378,6 +3382,16 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kFirstDayCelebratedOn, firstDayCelebratedOn!);
   }
 
+  /// Whether the tip after the first finished day — the subjects and the
+  /// reminder are all in Profile (lib/widgets/profile_tip.dart) — has been
+  /// shown. Once, for good.
+  bool profileTipShown = false;
+
+  Future<void> notedProfileTip() async {
+    profileTipShown = true;
+    await _prefs.setBool(_kProfileTipShown, true);
+  }
+
   // ── Your journey's preview, and Sunday's week ─────────────────────────
 
   /// Your journey's preview (`journey.preview`): a reader on the free plan
@@ -4653,6 +4667,7 @@ class AppState extends ChangeNotifier {
     accountOffered = false;
     widgetAsked = false;
     firstDayCelebratedOn = null;
+    profileTipShown = false;
     pushTokens = [];
     place = null;
     placeRemovedAt = null;
