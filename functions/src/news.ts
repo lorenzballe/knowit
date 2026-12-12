@@ -1014,6 +1014,13 @@ export async function makePaper(ask: Ask, get: FetchText, nowMs: number, date: s
         return null;
       }
       let problems: string[] = [];
+      // TEMPORARY (2026-12-12): no paper has been made for days and the
+      // logs could not be read; the likeliest cause is that every story
+      // fails the shape rules twice. Until the logs say why, a card whose
+      // facts the check passed is kept even when only shape rules fail
+      // (lengths, word counts), and the log says so ("kept leniently").
+      // Remove once the real cause is found and fixed.
+      let lenient: { card: NewsCard; rules: string[] } | null = null;
       for (let attempt = 0; attempt < 2; attempt++) {
         const draft = await ask(WRITE_SYSTEM, writeRequest(story, articles, date, problems), CARD_SCHEMA, STEPS.write);
         cost += draft.cost;
@@ -1037,10 +1044,15 @@ export async function makePaper(ask: Ask, get: FetchText, nowMs: number, date: s
         }
         const facts = checked.text ? readCheck(checked.text) : { pass: false, problems: ['the check did not come back'] };
         problems = [...rules, ...facts.problems];
+        if (facts.pass && !facts.problems.length && rules.length) lenient = { card, rules };
         if (!problems.length) {
           log.push(`"${card.scene.headline}": kept`);
           return card;
         }
+      }
+      if (lenient) {
+        log.push(`"${lenient.card.scene.headline}": kept leniently, TEMPORARY (${lenient.rules.slice(0, 3).join('; ')})`);
+        return lenient.card;
       }
       log.push(`"${story.question}": dropped (${problems.slice(0, 3).join('; ')})`);
       return null;
