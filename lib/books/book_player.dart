@@ -598,7 +598,10 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
   void _sleepAtPartEnd() {
     if (!_sleepAtEnd) return;
     cancelSleep();
-    unawaited(_audio.pause());
+    // Not from inside the queue's own word of where it is.
+    scheduleMicrotask(() {
+      if (!_closed) unawaited(_audio.pause());
+    });
   }
 
   /// The first part of the queue playing now: for a test's eyes.
