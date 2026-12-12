@@ -9378,7 +9378,7 @@
   "@profileTipReminder": {"description": "Profile tip: one-word label under the reminder time."},
  "learnTitle": "Learn",
  "@learnTitle": {"description": "Explore, Learn section: learnTitle"},
- "learnLine": "Three ways in, by the time you have.",
+ "learnLine": "From ten minutes to an hour: pick by the time you have.",
  "@learnLine": {"description": "Explore, Learn section: learnLine"},
  "learnMiniTitle": "Mini-courses",
  "@learnMiniTitle": {"description": "Explore, Learn section: learnMiniTitle"},

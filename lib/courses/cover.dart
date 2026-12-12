@@ -130,6 +130,13 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
   // the id, so two covers of one subject differ in more than their lights.
   final int pattern = rnd.nextInt(4);
   final int place = rnd.nextInt(3);
+  // Yellow-greens (Economics, Sport) go olive when darkened, and muddy
+  // brown when turned towards orange; theirs fall towards green and teal
+  // instead, and keep their saturation.
+  final double hue0 = HSLColor.fromColor(c).hue;
+  final bool lime = hue0 >= 45 && hue0 <= 115;
+  final double down = lime ? 1 : -1;
+  final double deep = lime ? 1.0 : 0.95;
 
   canvas.save();
   canvas.clipRect(r);
@@ -143,9 +150,9 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
         begin: fromLeft ? Alignment.topLeft : Alignment.topRight,
         end: fromLeft ? Alignment.bottomRight : Alignment.bottomLeft,
         colors: [
-          _shift(c, light: 0.62, sat: 0.95),
-          _shift(c, light: 0.42, sat: 0.95),
-          _shift(c, hue: -12, light: 0.26, sat: 0.9),
+          _shift(c, hue: lime ? 18 : 0, light: 0.62, sat: deep),
+          _shift(c, hue: lime ? 32 : 0, light: 0.42, sat: deep),
+          _shift(c, hue: lime ? 46 : -12, light: 0.26, sat: deep),
         ],
         stops: const [0, 0.5, 1],
       ).createShader(r),
@@ -183,10 +190,16 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
   blob(
     at(0.2, 0.9, 0.6, 1.05),
     reach * 0.7,
-    _shift(c, hue: -(30 + 20 * rnd.nextDouble()), light: 0.8),
+    _shift(c, hue: down * (30 + 20 * rnd.nextDouble()), light: 0.8),
     0.7,
   );
-  blob(at(0.6, 1.1, 0.75, 1.15), reach * 0.6, Colors.black, 0.45);
+  blob(
+    at(0.6, 1.1, 0.75, 1.15),
+    reach * 0.6,
+    // Black over a yellow-green is olive: theirs is a deep green.
+    lime ? _shift(c, hue: 50, light: 0.18, sat: 1.0) : Colors.black,
+    lime ? 0.6 : 0.45,
+  );
 
   // The pattern: fine, quiet, printed rather than drawn.
   if (!small) {

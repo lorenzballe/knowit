@@ -8982,7 +8982,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get learnTitle => 'Ucz się';
 
   @override
-  String get learnLine => 'Trzy sposoby, zależnie od tego, ile masz czasu.';
+  String get learnLine =>
+      'Od dziesięciu minut do godziny: wybierz według swojego czasu.';
 
   @override
   String get learnMiniTitle => 'Minikursy';

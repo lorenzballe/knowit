@@ -28,11 +28,11 @@ void main() {
     ]);
     expect(tester.takeException(), isNull);
     expect(find.text('Learn'), findsOneWidget);
-    expect(find.text('Mini-courses'), findsOneWidget);
-    expect(find.text('Courses'), findsOneWidget);
-    expect(find.text('10 cards · ~10 min'), findsWidgets);
+    // Mini-courses and courses share one shelf, with no head of their own.
+    expect(find.text('Mini-courses'), findsNothing);
+    expect(find.byKey(const ValueKey('learn-shelf')), findsOneWidget);
     expect(find.textContaining('Level '), findsWidgets);
-    expect(find.byKey(const ValueKey('learn-courses')), findsOneWidget);
+    expect(find.textContaining('lessons'), findsWidgets);
   });
 
   test('every theme mapped to a course names a real course and theme', () {

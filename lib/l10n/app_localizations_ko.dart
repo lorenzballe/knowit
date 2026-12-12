@@ -7991,7 +7991,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnTitle => '배우기';
 
   @override
-  String get learnLine => '가진 시간에 맞춰 고르는 세 가지 방법.';
+  String get learnLine => '10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.';
 
   @override
   String get learnMiniTitle => '미니 코스';

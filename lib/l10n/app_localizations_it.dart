@@ -8374,7 +8374,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get learnTitle => 'Impara';
 
   @override
-  String get learnLine => 'Tre modi per imparare, secondo il tempo che hai.';
+  String get learnLine =>
+      'Da dieci minuti a un’ora: scegli in base al tempo che hai.';
 
   @override
   String get learnMiniTitle => 'Mini-corsi';

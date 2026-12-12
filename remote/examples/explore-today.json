@@ -176,19 +176,19 @@
         "zh": "学习"
       },
       "subtitle": {
-        "en": "Three ways in, by the time you have.",
-        "it": "Tre modi per imparare, secondo il tempo che hai.",
-        "de": "Drei Wege, je nachdem, wie viel Zeit du hast.",
-        "es": "Tres formas de aprender, según el tiempo que tengas.",
-        "fr": "Trois façons d’apprendre, selon le temps que tu as.",
-        "pt": "Três formas de aprender, conforme o tempo que tens.",
-        "nl": "Drie manieren, naar de tijd die je hebt.",
-        "pl": "Trzy sposoby, zależnie od tego, ile masz czasu.",
-        "ru": "Три способа — смотря сколько у тебя времени.",
-        "tr": "Ne kadar vaktin olduğuna göre üç yol.",
-        "ja": "使える時間に合わせて、3つの学び方。",
-        "ko": "가진 시간에 맞춰 고르는 세 가지 방법.",
-        "zh": "按你有的时间，三种学法。"
+        "en": "From ten minutes to an hour: pick by the time you have.",
+        "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
+        "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
+        "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
+        "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
+        "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
+        "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
+        "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
+        "ru": "От десяти минут до часа: выбирай по свободному времени.",
+        "tr": "On dakikadan bir saate: vaktine göre seç.",
+        "ja": "10分から1時間まで。使える時間で選ぼう。",
+        "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
+        "zh": "从十分钟到一小时：按你有的时间来选。"
       }
     },
     {
