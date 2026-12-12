@@ -363,11 +363,10 @@ Future<void> openBook(
 /// (`web/cards/covers/<id>.jpg`, the edition its `isbn` names).
 Uri bookCoverUrl(PillBook book) => CardThumb.urlOf('covers/${book.id}.jpg');
 
-/// A book's cover, drawn and never the edition's art: the subject's colour
-/// with depth, the subject's mark large across it, the title set in the
-/// app's serif and the author over it, as a course's cover is drawn
-/// (lib/courses/cover.dart), so books and courses sit on one shelf and the
-/// same cover is the lock screen's artwork while the book is heard.
+/// A book's cover: the edition's own front ([bookCoverUrl]), which gives the
+/// shelf its weight. While it loads, or where it cannot be had, the cover is
+/// drawn instead: the subject's colour, its mark, the title in the app's
+/// serif and the author (lib/courses/cover.dart).
 class BookCover extends StatelessWidget {
   const BookCover({super.key, required this.book, required this.width});
 
@@ -386,6 +385,12 @@ class BookCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double height = width * 1.5;
+    final Widget drawn = RepaintBoundary(
+      child: CustomPaint(
+        size: Size(width, height),
+        painter: _BookCoverPainter(specOf(book)),
+      ),
+    );
     return Semantics(
       image: true,
       label: '${book.book.title}, ${book.book.author}',
@@ -403,11 +408,24 @@ class BookCover extends StatelessWidget {
           ],
         ),
         clipBehavior: Clip.antiAlias,
-        child: RepaintBoundary(
-          child: CustomPaint(
-            size: Size(width, height),
-            painter: _BookCoverPainter(specOf(book)),
+        child: Image(
+          image: CardThumb.image(bookCoverUrl(book.book)),
+          fit: BoxFit.cover,
+          width: width,
+          height: height,
+          excludeFromSemantics: true,
+          frameBuilder: (context, child, frame, synchronous) => Stack(
+            fit: StackFit.expand,
+            children: [
+              if (frame == null && !synchronous) drawn,
+              AnimatedOpacity(
+                opacity: frame == null ? 0 : 1,
+                duration: const Duration(milliseconds: 220),
+                child: child,
+              ),
+            ],
           ),
+          errorBuilder: (context, error, stack) => drawn,
         ),
       ),
     );
