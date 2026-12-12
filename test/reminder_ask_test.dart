@@ -306,7 +306,7 @@ void main() {
       // Passed over there, the question comes on its own; the system is
       // still not asked until the reader says "Turn on".
       expect(_sheet, findsOneWidget);
-      expect(find.text('One card a day, right on time'), findsOneWidget);
+      expect(find.text('Your five, right on time'), findsOneWidget);
       expect(asker.asked, 0);
       expect(_appOf(tester).shouldOfferAccount, isFalse);
       await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
@@ -342,7 +342,7 @@ void main() {
       expect(find.byType(PillCardStack), findsNothing);
       await _wait(tester);
       expect(_sheet, findsOneWidget);
-      expect(find.text('One card a day, right on time'), findsOneWidget);
+      expect(find.text('Your five, right on time'), findsOneWidget);
       expect(find.text('Turn on'), findsOneWidget);
       expect(find.text('Not now'), findsOneWidget);
       // No trial, so no word of one.
@@ -1073,7 +1073,10 @@ void main() {
       final store = _Store()..answerForTest(offering: _yearOnSale());
       Subscription.useForTest(store);
       _noWidgets(tester);
-      SharedPreferences.setMockInitialValues(_installed());
+      SharedPreferences.setMockInitialValues({
+        ..._installed(),
+        ..._readYesterday(),
+      });
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
 

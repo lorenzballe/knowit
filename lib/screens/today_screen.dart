@@ -649,6 +649,11 @@ class _TodayScreenState extends State<TodayScreen> {
                   line: context.l10n.dayTitle(app.dayNumber),
                   aside: _shelfAside(context, app),
                 ),
+                // The hint about holding a card fades once one is liked,
+                // and comes back if it is unliked, but its room is kept
+                // either way: the line coming and going took the card's
+                // height with it, and the question reflowed under a hold.
+                asideQuiet: _holdHintQuiet(app),
               ),
             ),
           ],
@@ -1015,11 +1020,17 @@ String? _shelfAside(BuildContext context, AppState app) {
   // Said only while the reader is learning the app, the first three
   // finished days: after them the line gives its room back to the card,
   // as the owner asked (29 November 2026).
-  if (app.likedIds.isEmpty && app.completedDates.length <= 3) {
-    return context.l10n.holdACardYouLike;
-  }
+  if (app.completedDates.length <= 3) return context.l10n.holdACardYouLike;
   return null;
 }
+
+/// Whether the shelf's line is the hint about holding a card, kept in its
+/// place but faded, a card being liked already.
+bool _holdHintQuiet(AppState app) =>
+    !app.streakWasFrozen &&
+    app.giftDaysLeft == null &&
+    app.completedDates.length <= 3 &&
+    app.likedIds.isNotEmpty;
 
 class _ProgressBars extends StatelessWidget {
   final int total;

@@ -8207,7 +8207,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifPreTitle => 'One card a day, right on time';
+  String get notifPreTitle => 'Your five, right on time';
 
   @override
   String get notifPreLine =>

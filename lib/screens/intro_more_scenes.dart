@@ -1131,7 +1131,9 @@ class IntroTwentyChips extends StatelessWidget {
             left: -40,
             right: -40,
             top: -120,
-            bottom: -40,
+            // Never past the band's foot: under it are the title, the words
+            // and the button, which stay clean.
+            bottom: 0,
             child: _CardRain(),
           ),
           Center(child: _grid(context)),
@@ -1347,22 +1349,27 @@ class _CardRainState extends State<_CardRain>
             final double w = box.maxWidth, h = box.maxHeight;
             // Soft at both ends: the cards come out of the dark above and
             // go back into it below, never cut at the edge of their room.
-            return ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (rect) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x00FFFFFF),
-                  Color(0xFFFFFFFF),
-                  Color(0xFFFFFFFF),
-                  Color(0x00FFFFFF),
-                ],
-                stops: [0, 0.3, 0.62, 0.92],
-              ).createShader(rect),
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [for (int i = 0; i < 16; i++) _drop(i, w, h)],
+            // Clipped to its room: a mask only reaches as far as its box,
+            // and the cards that fell past it were drawn unmasked, back at
+            // full strength under the title.
+            return ClipRect(
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (rect) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0x00FFFFFF),
+                    Color(0xFFFFFFFF),
+                    Color(0xFFFFFFFF),
+                    Color(0x00FFFFFF),
+                  ],
+                  stops: [0, 0.3, 0.55, 0.85],
+                ).createShader(rect),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [for (int i = 0; i < 16; i++) _drop(i, w, h)],
+                ),
               ),
             );
           },

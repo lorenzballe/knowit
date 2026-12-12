@@ -11,8 +11,8 @@ import 'package:astuto/widgets/web/web_card_face.dart';
 void main() {
   tearDown(() => Served.useForTest(Served()));
 
-  testWidgets('a reader opens on Today in grey at once, with no wheel, and '
-      'the day lands where its outline stood', (tester) async {
+  testWidgets('a reader on a slow start sees Today in grey, with no wheel, '
+      'and the day lands where its outline stood', (tester) async {
     SharedPreferences.setMockInitialValues({'knowit.onboarded': true});
     // A server slow to answer: the day waits for it, then the phone deals.
     Served.useForTest(
@@ -24,6 +24,12 @@ void main() {
     );
     await tester.pumpWidget(const AstutoApp());
     await tester.pump(const Duration(milliseconds: 50));
+    await tester.pump(const Duration(milliseconds: 50));
+    // At first only the A of the phone's launch screen: most opens are
+    // ready inside the wait and go from it to the day in one fade.
+    expect(find.byType(TodaySkeleton), findsNothing);
+    expect(find.byKey(const ValueKey('launch-a')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 700));
     await tester.pump(const Duration(milliseconds: 50));
 
     expect(find.byType(TodaySkeleton), findsOneWidget);
