@@ -25,6 +25,7 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/explore/explore_engine.dart';
+import 'package:astuto/widgets/news/news_today_page.dart';
 
 import '../test/explore/core_harness.dart';
 
@@ -49,11 +50,19 @@ void _phone(WidgetTester tester) {
   addTearDown(view.reset);
 }
 
-Widget _app(Widget home) => MaterialApp(
+Widget _app(
+  Widget home, {
+  Brightness dark = Brightness.dark,
+  double text = 1,
+}) => MaterialApp(
+  builder: (context, child) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(text)),
+    child: child!,
+  ),
   locale: const Locale(_lang),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
-  theme: buildAstutoTheme(Brightness.dark),
+  theme: buildAstutoTheme(dark),
   debugShowCheckedModeBanner: false,
   home: home,
 );
@@ -204,4 +213,53 @@ void main() {
       await take('world-2');
     }),
   );
+
+  // Today's news and a desk's page, on three iPhones (status bar 59, home
+  // bar 34), at night and by day, and at large text: copied to
+  // assets/brand/review/news-today-*.png.
+  for (final (String size, Size phone) in const [
+    ('375', Size(375, 667)),
+    ('390', Size(390, 844)),
+    ('430', Size(430, 932)),
+  ]) {
+    for (final (String look, Brightness b, double text) in const [
+      ('dark', Brightness.dark, 1.0),
+      ('light', Brightness.light, 1.0),
+      ('large', Brightness.dark, 1.35),
+    ]) {
+      if (look == 'large' && size != '390') continue;
+      testWidgets(
+        "today's news, $size $look",
+        (tester) => onIPhone(() async {
+          final view = tester.view;
+          view.physicalSize = phone * 3;
+          view.devicePixelRatio = 3;
+          view.padding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
+          view.viewPadding = view.padding;
+          addTearDown(view.reset);
+          await tester.pumpWidget(
+            _app(
+              NewsTodayPage(isRead: (_) => false),
+              dark: b,
+              text: text,
+            ),
+          );
+          await _settle(tester);
+          await take('today-$size-$look');
+          await scroll(tester, find.byKey(const ValueKey('news-today')), 420);
+          await take('today-$size-$look-2');
+          final String desk = NewsPaper.desksOf(NewsPaper.today()).first;
+          await tester.pumpWidget(
+            _app(
+              NewsDeskPage(desk: desk, isRead: (_) => false),
+              dark: b,
+              text: text,
+            ),
+          );
+          await _settle(tester);
+          await take('desk-$size-$look');
+        }),
+      );
+    }
+  }
 }

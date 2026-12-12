@@ -17,6 +17,7 @@ import '../../data/news_paper.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
+import '../top_edge.dart' show SoftTop;
 import '../ui.dart' show BackCircle;
 import 'news_field.dart';
 import 'news_parts.dart' show NewsDesk;
@@ -42,32 +43,182 @@ void _openStory(BuildContext context, Pill pill, NewsReadAt? onRead) {
   NewsStoryPage.open(context, pill);
 }
 
-/// The top of a page of the news: back, and Listen in glass.
-class _Top extends StatelessWidget {
-  const _Top({required this.stories, required this.label});
+/// How far a page of the news keeps its words from the screen's edges.
+const double _gutter = 20;
+
+/// How high the bar pinned at the top of a page of the news is.
+const double _barHeight = 44;
+
+/// [height] grown with the reader's text size, so a card's words still fit.
+double _grown(BuildContext context, double height, {double most = 1.5}) =>
+    MediaQuery.textScalerOf(context).scale(height).clamp(height, height * most);
+
+/// A page of the news: [children] scrolling under a bar pinned at the top,
+/// back on its left and Listen, compact, on its right; the bar fades the
+/// page out under it so the two never cross.
+class _NewsScaffold extends StatelessWidget {
+  const _NewsScaffold({
+    required this.listKey,
+    required this.stories,
+    required this.listenLabel,
+    required this.children,
+  });
+
+  final Key listKey;
+  final List<Pill> stories;
+  final String listenLabel;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final EdgeInsets safe = MediaQuery.paddingOf(context);
+    final double barTop = safe.top + 6;
+    return Scaffold(
+      backgroundColor: p.surface,
+      body: Stack(
+        children: [
+          SoftTop(
+            depth: barTop + _barHeight + 56,
+            child: ListView(
+              key: listKey,
+              padding: EdgeInsets.fromLTRB(
+                0,
+                barTop + _barHeight + 18,
+                0,
+                safe.bottom + 48,
+              ),
+              children: children,
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: NewsSoftBottom(height: safe.bottom + 28),
+          ),
+          Positioned(
+            top: barTop,
+            left: 14,
+            right: 14,
+            height: _barHeight,
+            child: Row(
+              children: [
+                BackCircle(
+                  floating: true,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+                const SizedBox(width: 12),
+                const Spacer(),
+                if (stories.isNotEmpty)
+                  _ListenButton(stories: stories, label: listenLabel),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Listen to the page's stories: a headphones mark and how long, read out
+/// in full to a screen reader.
+class _ListenButton extends StatelessWidget {
+  const _ListenButton({required this.stories, required this.label});
 
   final List<Pill> stories;
   final String label;
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
-    return Row(
-      children: [
-        BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-        const SizedBox(width: 12),
-        const Spacer(),
-        Flexible(
-          flex: 8,
-          child: NewsGlassPill(
-            key: const ValueKey('news-listen-all'),
-            label: '$label  ·  ${l.newsMinutes(newsMinutes(stories))}',
-            icon: Icons.headphones_rounded,
-            height: 40,
-            onTap: () => newsListenAll(stories),
+    final Palette p = context.p;
+    final String minutes = context.l10n.newsMinutes(newsMinutes(stories));
+    return Semantics(
+      button: true,
+      label: '$label, $minutes',
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const ValueKey('news-listen-all'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => newsListenAll(stories),
+        child: Container(
+          height: 40,
+          constraints: const BoxConstraints(maxWidth: 200),
+          padding: const EdgeInsets.only(left: 6, right: 14),
+          decoration: BoxDecoration(
+            color: p.surfaceRaised,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: p.line),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(color: p.ink, shape: BoxShape.circle),
+                child: Icon(
+                  Icons.headphones_rounded,
+                  size: 15,
+                  color: p.surface,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  minutes,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    height: 1.1,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
+    );
+  }
+}
+
+/// The eyebrow and the big title at the head of a page of the news.
+class _Masthead extends StatelessWidget {
+  const _Masthead({required this.eyebrow, required this.title, this.under});
+
+  final Widget eyebrow;
+  final String title;
+  final String? under;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          eyebrow,
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: AppText.display(
+              size: 36,
+              weight: FontWeight.w600,
+              height: 1.08,
+              spacing: -0.9,
+              color: p.ink,
+            ),
+          ),
+          if (under != null) ...[
+            const SizedBox(height: 6),
+            Text(under!, style: AppText.body(size: 14, color: p.inkMuted)),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -94,102 +245,78 @@ class NewsTodayPage extends StatelessWidget {
     final Palette p = context.p;
     final List<Pill> stories = NewsPaper.today();
     final List<String> desks = NewsPaper.desksOf(stories);
-    final EdgeInsets safe = MediaQuery.paddingOf(context);
     final Pill? lead = stories.isEmpty ? null : stories.first;
     final DateTime? day = lead == null ? null : (lead.scene! as NewsScene).date;
     final MaterialLocalizations ml = MaterialLocalizations.of(context);
-    return Scaffold(
-      backgroundColor: p.surface,
-      body: ListView(
-        key: const ValueKey('news-today'),
-        padding: EdgeInsets.fromLTRB(0, safe.top + 6, 0, safe.bottom + 40),
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: _Top(stories: stories, label: l.newsListenAll),
+    return _NewsScaffold(
+      listKey: const ValueKey('news-today'),
+      stories: stories,
+      listenLabel: l.newsListenAll,
+      children: [
+        _Masthead(
+          eyebrow: Text(
+            day == null ? '' : ml.formatFullDate(day).toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.label(size: 11.5, spacing: 1.3, color: p.inkMuted),
           ),
-          const SizedBox(height: 14),
-          if (day != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                ml.formatFullDate(day).toUpperCase(),
-                style: AppText.label(
-                  size: 11.5,
-                  spacing: 1.3,
-                  color: p.inkMuted,
-                ),
+          title: l.newsTodaysNews,
+        ),
+        NewsDeskChips(
+          desks: desks,
+          at: null,
+          onPick: (desk) {
+            if (desk != null) {
+              NewsDeskPage.open(
+                context,
+                desk: desk,
+                isRead: isRead,
+                onRead: onRead,
+              );
+            }
+          },
+        ),
+        if (lead != null) ...[
+          const SizedBox(height: 18),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SizedBox(
+              height: _grown(context, 300),
+              child: NewsRowCard(
+                pill: lead,
+                read: isRead(lead),
+                lead: true,
+                title: 26,
+                onTap: () => _openStory(context, lead, onRead),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 6, 20, 16),
-            child: Text(
-              l.newsTodaysNews,
-              style: AppText.display(
-                size: 36,
-                weight: FontWeight.w600,
-                height: 1.08,
-                spacing: -0.9,
-                color: p.ink,
+          ),
+        ],
+        for (final String desk in desks)
+          if (_ofDesk(stories, desk, skip: lead) case final List<Pill> row
+              when row.isNotEmpty) ...[
+            const SizedBox(height: 30),
+            _DeskHead(
+              desk: desk,
+              count: row.length,
+              onSeeAll: () => NewsDeskPage.open(
+                context,
+                desk: desk,
+                isRead: isRead,
+                onRead: onRead,
               ),
             ),
-          ),
-          NewsDeskChips(
-            desks: desks,
-            at: null,
-            onPick: (desk) {
-              if (desk != null) {
-                NewsDeskPage.open(
-                  context,
-                  desk: desk,
-                  isRead: isRead,
-                  onRead: onRead,
-                );
-              }
-            },
-          ),
-          if (lead != null) ...[
-            const SizedBox(height: 18),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: SizedBox(
-                height: 300,
-                child: NewsRowCard(
-                  pill: lead,
-                  read: isRead(lead),
-                  lead: true,
-                  title: 26,
-                  onTap: () => _openStory(context, lead, onRead),
-                ),
-              ),
+            const SizedBox(height: 12),
+            NewsCarousel(
+              name: 'news-desk-$desk',
+              stories: row,
+              isRead: isRead,
+              dots: false,
+              height: _grown(context, 200),
+              onOpen: (pill) => _openStory(context, pill, onRead),
             ),
           ],
-          for (final String desk in desks)
-            if (_ofDesk(stories, desk, skip: lead) case final List<Pill> row
-                when row.isNotEmpty) ...[
-              const SizedBox(height: 26),
-              _DeskHead(
-                desk: desk,
-                count: row.length,
-                onSeeAll: () => NewsDeskPage.open(
-                  context,
-                  desk: desk,
-                  isRead: isRead,
-                  onRead: onRead,
-                ),
-              ),
-              const SizedBox(height: 10),
-              NewsCarousel(
-                name: 'news-desk-$desk',
-                stories: row,
-                isRead: isRead,
-                dots: false,
-                height: 200,
-                onOpen: (pill) => _openStory(context, pill, onRead),
-              ),
-            ],
-        ],
-      ),
+      ],
     );
   }
 
@@ -217,45 +344,61 @@ class _DeskHead extends StatelessWidget {
     final Palette p = context.p;
     final NewsDesk d = newsDeskOf(context, desk);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.only(left: _gutter, right: 8),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Flexible(
-            child: Text(
-              d.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppText.display(
-                size: 24,
-                weight: FontWeight.w600,
-                height: 1.1,
-                spacing: -0.4,
-                color: p.ink,
-              ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  d.name,
+                  maxLines: 2,
+                  style: AppText.display(
+                    size: 24,
+                    weight: FontWeight.w600,
+                    height: 1.1,
+                    spacing: -0.4,
+                    color: p.ink,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  l.newsStories(count),
+                  style: AppText.body(size: 13, color: p.inkMuted),
+                ),
+              ],
             ),
           ),
           const SizedBox(width: 8),
-          Text(
-            l.newsStories(count),
-            style: AppText.body(size: 13, color: p.inkMuted),
-          ),
-          const Spacer(),
           Semantics(
             button: true,
             child: GestureDetector(
               key: ValueKey('news-see-all-$desk'),
               behavior: HitTestBehavior.opaque,
               onTap: onSeeAll,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Text(
-                  '${l.newsSeeAll} ›',
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w600,
-                    color: d.color,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l.newsSeeAll,
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w600,
+                          color: d.color,
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: d.color,
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -302,7 +445,6 @@ class _NewsDeskPageState extends State<NewsDeskPage> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     final List<Pill> all = NewsPaper.today();
     final List<String> desks = NewsPaper.desksOf(all);
     final List<Pill> stories = [
@@ -310,68 +452,41 @@ class _NewsDeskPageState extends State<NewsDeskPage> {
         if (NewsPaper.deskOf(s) == _desk) s,
     ];
     final NewsDesk desk = newsDeskOf(context, _desk);
-    final EdgeInsets safe = MediaQuery.paddingOf(context);
-    return Scaffold(
-      backgroundColor: p.surface,
-      body: ListView(
-        key: ValueKey('news-desk-$_desk'),
-        padding: EdgeInsets.fromLTRB(0, safe.top + 6, 0, safe.bottom + 40),
-        children: [
+    return _NewsScaffold(
+      listKey: ValueKey('news-desk-$_desk'),
+      stories: stories,
+      listenLabel: l.newsListen,
+      children: [
+        _Masthead(
+          eyebrow: NewsDeskTag(desk: desk),
+          title: l.newsDeskToday(desk.name),
+          under: l.newsStories(stories.length),
+        ),
+        NewsDeskChips(
+          desks: desks,
+          at: _desk,
+          onPick: (d) {
+            if (d == null) {
+              Navigator.of(context).maybePop();
+            } else {
+              setState(() => _desk = d);
+            }
+          },
+        ),
+        const SizedBox(height: 16),
+        for (final Pill s in stories)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: _Top(stories: stories, label: l.newsListen),
-          ),
-          const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: NewsDeskTag(desk: desk),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 6, 20, 4),
-            child: Text(
-              l.newsDeskToday(desk.name),
-              style: AppText.display(
-                size: 36,
-                weight: FontWeight.w600,
-                height: 1.08,
-                spacing: -0.9,
-                color: p.ink,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: SizedBox(
+              height: _grown(context, 210),
+              child: NewsRowCard(
+                pill: s,
+                read: widget.isRead(s),
+                onTap: () => _openStory(context, s, widget.onRead),
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-            child: Text(
-              l.newsStories(stories.length),
-              style: AppText.body(size: 13.5, color: p.inkMuted),
-            ),
-          ),
-          NewsDeskChips(
-            desks: desks,
-            at: _desk,
-            onPick: (d) {
-              if (d == null) {
-                Navigator.of(context).maybePop();
-              } else {
-                setState(() => _desk = d);
-              }
-            },
-          ),
-          const SizedBox(height: 16),
-          for (final Pill s in stories)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: SizedBox(
-                height: 210,
-                child: NewsRowCard(
-                  pill: s,
-                  read: widget.isRead(s),
-                  onTap: () => _openStory(context, s, widget.onRead),
-                ),
-              ),
-            ),
-        ],
-      ),
+      ],
     );
   }
 }
