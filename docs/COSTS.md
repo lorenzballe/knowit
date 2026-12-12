@@ -180,6 +180,15 @@ same new part at once pay for it once (`bookClips/{hash}.making`). What a
 reader can make new is held by their plan's cards or parts a day, their
 address's new characters, and everybody's day and month.
 
+What a book costs to hear: each part of a summary is one ElevenLabs clip,
+made the first time any reader asks for it and served from Storage to
+everyone after. A summary is about 2,000 to 2,500 words, some 13,000 to
+15,000 characters, so the 36 summaries come to roughly half a million
+characters once, about one month of a Creator plan, and nothing per
+listen after that. On-device text-to-speech would cost nothing but sounds
+far below a premium audiobook; the one-time clip is the cheapest voice
+worth paying for. Speed and the sleep timer are the phone's, at no cost.
+
 ## App Check
 
 From build 6 the app starts App Check when Firebase starts (`lib/cloud.dart`):

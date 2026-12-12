@@ -19,7 +19,6 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -897,7 +896,7 @@ class _Tools extends StatelessWidget {
             tint: player.book.first.color,
           ),
           lead: Icon(
-            sleeping ? CupertinoIcons.moon_zzz_fill : CupertinoIcons.moon_zzz,
+            sleeping ? Icons.bedtime_rounded : Icons.bedtime_outlined,
             size: 16,
             color: p.ink.withValues(alpha: 0.8),
           ),
