@@ -94,6 +94,12 @@ class ExploreSlot {
 /// thrown away: the section is drawn again as it comes into view, so a
 /// block that says what it showed as it draws says it then. A block that
 /// fails is left out and the failure reported; the page goes on.
+/// Whether [section] gives way to a block this build knows (`replacedBy`).
+bool isReplaced(ExploreSection section) {
+  final String? by = section.replacedBy;
+  return by != null && kExploreBlocks.containsKey(by);
+}
+
 List<ExploreSlot> exploreSlots(
   BuildContext context,
   ExploreHost host,
@@ -106,6 +112,7 @@ List<ExploreSlot> exploreSlots(
     if (!Audience.allows(section.audience, who, salt: section.id)) continue;
     final ExploreBlock? block = kExploreBlocks[section.block];
     if (block == null) continue;
+    if (isReplaced(section)) continue;
     if (host.subject != null &&
         !(section.subjectPages ?? block.onSubjectPages)) {
       continue;
