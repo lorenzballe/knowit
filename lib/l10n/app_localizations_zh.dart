@@ -7990,7 +7990,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learnTitle => '学习';
 
   @override
-  String get learnLine => '按你有的时间，三种学法。';
+  String get learnLine => '从十分钟到一小时：按你有的时间来选。';
 
   @override
   String get learnMiniTitle => '微课程';

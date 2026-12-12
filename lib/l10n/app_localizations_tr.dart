@@ -8252,7 +8252,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get learnTitle => 'Öğren';
 
   @override
-  String get learnLine => 'Ne kadar vaktin olduğuna göre üç yol.';
+  String get learnLine => 'On dakikadan bir saate: vaktine göre seç.';
 
   @override
   String get learnMiniTitle => 'Mini kurslar';

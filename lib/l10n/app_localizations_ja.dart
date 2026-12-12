@@ -7997,7 +7997,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get learnTitle => '学ぶ';
 
   @override
-  String get learnLine => '使える時間に合わせて、3つの学び方。';
+  String get learnLine => '10分から1時間まで。使える時間で選ぼう。';
 
   @override
   String get learnMiniTitle => 'ミニコース';

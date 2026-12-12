@@ -8423,7 +8423,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get learnLine =>
-      'Tres formas de aprender, según el tiempo que tengas.';
+      'De diez minutos a una hora: elige según el tiempo que tengas.';
 
   @override
   String get learnMiniTitle => 'Minicursos';

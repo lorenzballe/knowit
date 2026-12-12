@@ -1,4 +1,5 @@
-/// Learn (Italian "Impara"): one section, three formats, each saying how
+/// Learn (Italian "Impara"): one section, mini-courses and courses on one
+/// shelf (each mini-course followed by its course), books on their own row, each saying how
 /// long it takes, so a reader picks by the time they have.
 ///
 /// - Mini-courses: ten cards of one theme, easy to hard, about ten
@@ -88,78 +89,50 @@ class LearnBlock extends ExploreBlock with SectionLayout {
       if (rows.isNotEmpty) rows.add(const SizedBox(height: 26));
     }
 
-    if (minis.isNotEmpty) {
-      gap();
-      rows
-        ..add(
-          _FormatHead(
-            key: const ValueKey('learn-mini'),
-            icon: Icons.bolt_rounded,
-            title: l.learnMiniTitle,
-            line: l.learnMiniLine,
-            duration: l.learnMiniDuration,
-          ),
-        )
-        ..add(
-          _Row(
+    // One shelf of mini-courses and courses together, as a journey: each
+    // mini-course (a free taste) followed by the course that goes on from
+    // it; a mini-course without one alternates with the other courses, so
+    // both kinds show in the first screen width.
+    final List<Object> shelf = learnShelf(minis, courses);
+    if (shelf.isNotEmpty) {
+      rows.add(
+        ListenableBuilder(
+          key: const ValueKey('learn-shelf'),
+          listenable: CourseProgress.instance,
+          builder: (context, _) => _Row(
             height: MiniCourseTile.heightFor(context),
-            gap: 14,
-            count: minis.length,
-            builder: (context, i) => MiniCourseTile(
-              path: minis[i],
-              read: minis[i].cards
-                  .where((p) => app.seenIds.contains(p.id))
-                  .length,
-              locked: !app.isPlus,
-              onTap: () {
-                host.note(section, 'mini-course opened', {
-                  'genre': minis[i].genre.id,
-                  'level': minis[i].part,
-                });
-                CardPathScreen.open(context, app, minis[i], from: 'learn');
-              },
-            ),
-          ),
-        );
-    }
-    if (courses.isNotEmpty) {
-      gap();
-      rows
-        ..add(
-          _FormatHead(
-            key: const ValueKey('learn-courses'),
-            icon: Icons.headphones_rounded,
-            title: l.learnCoursesTitle,
-            line: l.learnCoursesLine,
-            duration: l.learnCourseDuration(
-              courses.first.lessons.length,
-              courses.first.minutes,
-            ),
-            onAll: () {
-              host.note(section, 'courses opened', const {});
-              openCourses(context, subject: key);
+            gap: 12,
+            count: shelf.length,
+            builder: (context, i) {
+              final Object item = shelf[i];
+              if (item is Course) {
+                return _CourseCard(
+                  course: item,
+                  onTap: () {
+                    host.note(section, 'course opened', {'course': item.id});
+                    openCourse(context, item);
+                  },
+                );
+              }
+              final CardPath path = item as CardPath;
+              return MiniCourseTile(
+                path: path,
+                read: path.cards
+                    .where((c) => app.seenIds.contains(c.id))
+                    .length,
+                locked: !app.isPlus,
+                onTap: () {
+                  host.note(section, 'mini-course opened', {
+                    'genre': path.genre.id,
+                    'level': path.part,
+                  });
+                  CardPathScreen.open(context, app, path, from: 'learn');
+                },
+              );
             },
           ),
-        )
-        ..add(
-          ListenableBuilder(
-            listenable: CourseProgress.instance,
-            builder: (context, _) => _Row(
-              height: _CourseCard.heightFor(context),
-              gap: 14,
-              count: courses.length,
-              builder: (context, i) => _CourseCard(
-                course: courses[i],
-                onTap: () {
-                  host.note(section, 'course opened', {
-                    'course': courses[i].id,
-                  });
-                  openCourse(context, courses[i]);
-                },
-              ),
-            ),
-          ),
-        );
+        ),
+      );
     }
     if (books.isNotEmpty) {
       gap();
@@ -193,12 +166,68 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language) ?? l.learnTitle,
       line: section.subtitle(host.language) ?? l.learnLine,
+      // The way to every course, as the books' row has to the library.
+      trailing: shelf.isEmpty
+          ? null
+          : IconButton(
+              key: const ValueKey('learn-all'),
+              tooltip: l.learnSeeAll,
+              onPressed: () {
+                host.note(section, 'courses opened', const {});
+                openCourses(context, subject: key);
+              },
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 40, height: 28),
+              icon: Icon(
+                Icons.arrow_forward_rounded,
+                size: 20,
+                color: context.p.inkMuted,
+              ),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: rows,
       ),
     );
   }
+}
+
+/// Mini-courses and courses in one row: each mini-course, then the course
+/// that goes on from its theme (where there is one, and only once); a
+/// mini-course without one is followed by one of the other courses, so the
+/// two kinds alternate; what is left goes at the end.
+List<Object> learnShelf(List<CardPath> minis, List<Course> courses) {
+  final Set<String> used = {};
+  final List<Course> rest = [...courses];
+  final List<Object> out = [];
+  // Those that lead to a course first, so the journey shows at once.
+  minis = [
+    ...minis.where((m) => courseForTheme(m.genre.id) != null),
+    ...minis.where((m) => courseForTheme(m.genre.id) == null),
+  ];
+  final Set<String> paired = {
+    for (final CardPath m in minis) ?courseForTheme(m.genre.id)?.id,
+  };
+  rest.removeWhere((c) => paired.contains(c.id));
+  for (final CardPath m in minis) {
+    out.add(m);
+    final Course? next = courseForTheme(m.genre.id);
+    if (next != null && used.add(next.id)) {
+      out.add(next);
+      continue;
+    }
+    while (rest.isNotEmpty) {
+      final Course c = rest.removeAt(0);
+      if (used.add(c.id)) {
+        out.add(c);
+        break;
+      }
+    }
+  }
+  for (final Course c in rest) {
+    if (used.add(c.id)) out.add(c);
+  }
+  return out;
 }
 
 /// A horizontal row at the page's gutter.
@@ -415,8 +444,9 @@ class MiniCourseTile extends StatelessWidget {
   final bool locked;
   final VoidCallback onTap;
 
-  static const double width = 132;
-  static const double coverHeight = width * 1.42;
+  static const double width = 138;
+  static const double aspect = 1.3;
+  static const double coverHeight = width * aspect;
 
   static double heightFor(BuildContext context) =>
       coverHeight + _footHeight(context);
@@ -452,6 +482,7 @@ class MiniCourseTile extends StatelessWidget {
               ShelfCover(
                 spec: miniCourseCover(context, path),
                 width: width,
+                aspect: MiniCourseTile.aspect,
                 label: l.coverMiniLabel(path.cards.length),
                 labelIcon: Icons.bolt_rounded,
               ),
@@ -518,10 +549,7 @@ class _CourseCard extends StatelessWidget {
   final Course course;
   final VoidCallback onTap;
 
-  static const double width = 132;
-
-  static double heightFor(BuildContext context) =>
-      MiniCourseTile.heightFor(context);
+  static const double width = MiniCourseTile.width;
 
   @override
   Widget build(BuildContext context) {
@@ -552,6 +580,7 @@ class _CourseCard extends StatelessWidget {
                   eyebrow: l.subjectName(course.subject.key),
                 ),
                 width: width,
+                aspect: MiniCourseTile.aspect,
                 label: l.coverCourseLabel,
                 labelIcon: Icons.headphones_rounded,
               ),

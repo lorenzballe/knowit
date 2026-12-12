@@ -8424,7 +8424,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get learnTitle => 'Leren';
 
   @override
-  String get learnLine => 'Drie manieren, naar de tijd die je hebt.';
+  String get learnLine =>
+      'Van tien minuten tot een uur: kies naar de tijd die je hebt.';
 
   @override
   String get learnMiniTitle => 'Minicursussen';

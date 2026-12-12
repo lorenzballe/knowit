@@ -8369,7 +8369,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learnTitle => 'Learn';
 
   @override
-  String get learnLine => 'Three ways in, by the time you have.';
+  String get learnLine =>
+      'From ten minutes to an hour: pick by the time you have.';
 
   @override
   String get learnMiniTitle => 'Mini-courses';

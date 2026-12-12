@@ -11604,7 +11604,7 @@ abstract class AppLocalizations {
   /// Explore, Learn section: learnLine
   ///
   /// In en, this message translates to:
-  /// **'Three ways in, by the time you have.'**
+  /// **'From ten minutes to an hour: pick by the time you have.'**
   String get learnLine;
 
   /// Explore, Learn section: learnMiniTitle

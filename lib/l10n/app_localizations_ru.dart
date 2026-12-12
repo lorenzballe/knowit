@@ -8992,7 +8992,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get learnTitle => 'Учиться';
 
   @override
-  String get learnLine => 'Три способа — смотря сколько у тебя времени.';
+  String get learnLine =>
+      'От десяти минут до часа: выбирай по свободному времени.';
 
   @override
   String get learnMiniTitle => 'Мини-курсы';
