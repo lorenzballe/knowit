@@ -86,7 +86,7 @@ const String kIntroSource = 'Urlaub et al., Science Advances, 2018';
 /// The question on the last scene's card, tomorrow's: an economics card,
 /// as the card's colour says, and a hard one.
 const String kIntroTomorrowQuestion =
-    'Finland cut the tax on haircuts. Who ended up with the money?';
+    'Can average pay rise while everyone earns less?';
 
 /// The scene [index] of the welcome, as [look] draws it.
 Widget introScene(IntroLook look, int index) => switch (index) {
