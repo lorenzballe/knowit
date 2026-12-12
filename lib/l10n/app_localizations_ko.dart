@@ -7769,6 +7769,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get personalWhyTitle => '왜 배우고 싶나요?';
 
   @override
+  String get personalWhyLine => '하나를 고르세요. 카드를 그에 맞춰 준비할게요.';
+
+  @override
   String get personalWhyWork => '일 때문에';
 
   @override
@@ -7788,6 +7791,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get personalTimeTitle => '하루에 얼마나?';
+
+  @override
+  String get personalTimeLine => '조금씩 꾸준히가 가끔 길게보다 낫습니다.';
 
   @override
   String personalMinutes(int minutes) {

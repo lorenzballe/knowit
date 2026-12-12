@@ -11145,6 +11145,12 @@ abstract class AppLocalizations {
   /// **'Why do you want to learn?'**
   String get personalWhyTitle;
 
+  /// Under the first-run question Why do you want to learn?
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one. We\'ll shape your cards around it.'**
+  String get personalWhyLine;
+
   /// First-run personalization and card back: see lib/state/personal_answers.dart.
   ///
   /// In en, this message translates to:
@@ -11186,6 +11192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How much time a day?'**
   String get personalTimeTitle;
+
+  /// Under the first-run question How much time a day?
+  ///
+  /// In en, this message translates to:
+  /// **'Small and steady beats long and rare.'**
+  String get personalTimeLine;
 
   /// A choice of time a day in the first run. {minutes} is 2, 5 or 10.
   ///
