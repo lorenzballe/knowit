@@ -1221,7 +1221,7 @@ class _Arrivals extends StatefulWidget {
 
 class _ArrivalsState extends State<_Arrivals>
     with SingleTickerProviderStateMixin {
-  static const int _lead = 80, _step = 38, _rise = 720, _breath = 520;
+  static const int _lead = 260, _step = 38, _rise = 720, _breath = 520;
   late final int _n = widget.children.length;
   late final int _total = _lead + _step * (_n ~/ 2) + _rise + _breath;
   late final AnimationController _c = AnimationController(
