@@ -1916,5 +1916,7 @@
   "learnContinueCourse": "코스로 이어가기",
   "learnSeeAll": "모두 보기",
   "learnMiniKicker": "미니 코스",
-  "learnCourseKicker": "이 주제의 코스"
+  "learnCourseKicker": "이 주제의 코스",
+  "coverMiniLabel": "미니 코스 · 카드 {n}장",
+  "coverCourseLabel": "코스"
 }

@@ -7963,4 +7963,13 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get learnCourseKicker =>
       _words.text('learnCourseKicker') ?? _base.learnCourseKicker;
+
+  @override
+  String coverMiniLabel(int n) =>
+      _words.format('coverMiniLabel', localeName, {'n': n}) ??
+      _base.coverMiniLabel(n);
+
+  @override
+  String get coverCourseLabel =>
+      _words.text('coverCourseLabel') ?? _base.coverCourseLabel;
 }

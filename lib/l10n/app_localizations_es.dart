@@ -8423,4 +8423,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Un curso sobre este tema';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Minicurso · $n tarjetas';
+  }
+
+  @override
+  String get coverCourseLabel => 'Curso';
 }

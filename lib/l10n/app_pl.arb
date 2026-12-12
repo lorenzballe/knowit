@@ -1916,5 +1916,7 @@
   "learnContinueCourse": "Kontynuuj w kursie",
   "learnSeeAll": "Zobacz wszystko",
   "learnMiniKicker": "Minikurs",
-  "learnCourseKicker": "Kurs na ten temat"
+  "learnCourseKicker": "Kurs na ten temat",
+  "coverMiniLabel": "Minikurs · {n} kart",
+  "coverCourseLabel": "Kurs"
 }

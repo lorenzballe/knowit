@@ -650,16 +650,13 @@ class ThemeBlock extends ExploreBlock with SectionLayout {
 
 /// The game of three true claims and a false one, played as a set: under
 /// the true-or-false row, or anywhere as its own section.
-Widget _spot(
-  ExploreHost host,
-  ExploreSection section,
-  SpotTheFalse spot,
-) => SpotTheFalseBlock(
-  spot: spot,
-  onOpen: _opener(host, section),
-  onCommit: spotCommitter(host, spot),
-  onShown: spotShower(host, section),
-);
+Widget _spot(ExploreHost host, ExploreSection section, SpotTheFalse spot) =>
+    SpotTheFalseBlock(
+      spot: spot,
+      onOpen: _opener(host, section),
+      onCommit: spotCommitter(host, spot),
+      onShown: spotShower(host, section),
+    );
 
 /// How a pick in the game of spotting the false one is recorded, on its
 /// shelf or on its own screen: the pick is the one answer given; the reveal
@@ -678,8 +675,8 @@ void Function(Pill, String) spotCommitter(
 /// How a claim of the game is said to be shown on [section].
 ValueChanged<Pill> spotShower(ExploreHost host, ExploreSection section) =>
     (p) => host is ExploreShelfHost
-        ? host.seenAs(section, 'spot-false', p)
-        : host.seen(section, p);
+    ? host.seenAs(section, 'spot-false', p)
+    : host.seen(section, p);
 
 /// True or false: decided before the card is turned, on the shelf itself,
 /// with the game of spotting the false one under the row (`spot`: false

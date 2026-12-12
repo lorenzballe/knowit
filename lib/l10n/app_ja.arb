@@ -1916,5 +1916,7 @@
   "learnContinueCourse": "コースで続ける",
   "learnSeeAll": "すべて見る",
   "learnMiniKicker": "ミニコース",
-  "learnCourseKicker": "このテーマのコース"
+  "learnCourseKicker": "このテーマのコース",
+  "coverMiniLabel": "ミニコース · {n}枚",
+  "coverCourseLabel": "コース"
 }

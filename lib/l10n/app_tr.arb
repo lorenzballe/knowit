@@ -1916,5 +1916,7 @@
   "learnContinueCourse": "Kursla devam et",
   "learnSeeAll": "Tümünü gör",
   "learnMiniKicker": "Mini kurs",
-  "learnCourseKicker": "Bu konuda bir kurs"
+  "learnCourseKicker": "Bu konuda bir kurs",
+  "coverMiniLabel": "Mini kurs · {n} kart",
+  "coverCourseLabel": "Kurs"
 }

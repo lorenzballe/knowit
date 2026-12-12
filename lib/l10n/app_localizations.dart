@@ -11618,6 +11618,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A course on this theme'**
   String get learnCourseKicker;
+
+  /// Drawn cover corner label: coverMiniLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Mini-course · {n} cards'**
+  String coverMiniLabel(int n);
+
+  /// Drawn cover corner label: coverCourseLabel
+  ///
+  /// In en, this message translates to:
+  /// **'Course'**
+  String get coverCourseLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -9407,5 +9407,9 @@
  "learnMiniKicker": "Mini-course",
  "@learnMiniKicker": {"description": "Explore, Learn section: learnMiniKicker"},
  "learnCourseKicker": "A course on this theme",
- "@learnCourseKicker": {"description": "Explore, Learn section: learnCourseKicker"}
+ "@learnCourseKicker": {"description": "Explore, Learn section: learnCourseKicker"},
+ "coverMiniLabel": "Mini-course · {n} cards",
+ "@coverMiniLabel": {"description": "Drawn cover corner label: coverMiniLabel", "placeholders": {"n": {"type": "int"}}},
+ "coverCourseLabel": "Course",
+ "@coverCourseLabel": {"description": "Drawn cover corner label: coverCourseLabel"}
 }

@@ -1916,5 +1916,7 @@
   "learnContinueCourse": "继续学习完整课程",
   "learnSeeAll": "查看全部",
   "learnMiniKicker": "微课程",
-  "learnCourseKicker": "这个主题的课程"
+  "learnCourseKicker": "这个主题的课程",
+  "coverMiniLabel": "微课程 · {n} 张卡片",
+  "coverCourseLabel": "课程"
 }

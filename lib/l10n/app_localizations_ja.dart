@@ -8001,4 +8001,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'このテーマのコース';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'ミニコース · $n枚';
+  }
+
+  @override
+  String get coverCourseLabel => 'コース';
 }

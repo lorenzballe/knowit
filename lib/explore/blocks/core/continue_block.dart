@@ -16,6 +16,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
+import '../../../courses/cover.dart' show ShelfCover;
+import '../../../courses/theme_course.dart' show miniCourseCover;
 import '../../../data/genre_names.dart';
 import '../../../data/genres.dart';
 import '../../../data/pill_bank.dart';
@@ -26,7 +28,6 @@ import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../state/reading_log.dart';
 import '../../../theme.dart';
-import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
 import 'books_block.dart';
 import 'layout.dart';
@@ -310,20 +311,7 @@ class StartedTile extends StatelessWidget {
                 if (book != null)
                   BookCover(book: book, width: 40)
                 else
-                  Container(
-                    width: 48,
-                    height: 48,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: style.color,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: SubjectIcon(
-                      subject: style.name,
-                      size: 21,
-                      ink: style.ink,
-                    ),
-                  ),
+                  ShelfCover(spec: miniCourseCover(context, path!), width: 40),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

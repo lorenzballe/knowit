@@ -6,6 +6,9 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../data/genre_names.dart';
+import '../data/topics.dart';
+import '../explore/blocks/core/paths_block.dart' show CardPath;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'cover.dart';
@@ -98,7 +101,13 @@ class ContinueWithCourse extends StatelessWidget {
           ),
           child: Row(
             children: [
-              CourseCover(spec: CoverSpec.of(course), size: 56, radius: 10),
+              ShelfCover(
+                spec: CoverSpec.of(
+                  course,
+                  eyebrow: context.l10n.subjectName(course.subject.key),
+                ),
+                width: 44,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -135,4 +144,18 @@ class ContinueWithCourse extends StatelessWidget {
       ),
     );
   }
+}
+
+/// What a mini-course's cover shows: its subject's colour and mark, its
+/// theme, placed from its theme and level, so two of a subject differ.
+CoverSpec miniCourseCover(BuildContext context, CardPath path) {
+  final l = context.l10n;
+  final TopicStyle style = kTopics[path.topicKey]!;
+  return CoverSpec(
+    color: style.color,
+    seed: 'mini/${path.genre.id}/${path.part}',
+    subject: style.name,
+    title: l.themeOf(path.genre),
+    eyebrow: l.subjectOf(style.name),
+  );
 }

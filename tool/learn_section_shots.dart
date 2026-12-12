@@ -126,6 +126,7 @@ void main() {
     ('it', Brightness.dark, 'learn-it'),
     ('en', Brightness.dark, 'learn-en'),
     ('it', Brightness.light, 'learn-it-light'),
+    ('en', Brightness.light, 'learn-en-light'),
   ]) {
     testWidgets(name, (tester) async {
       final AppState app = await readyApp();
@@ -134,6 +135,26 @@ void main() {
         (context) => _explore(context, app, lang),
         name,
         locale: Locale(lang),
+        b: b,
+      );
+    });
+  }
+
+  for (final (Brightness b, String name) in [
+    (Brightness.dark, 'learn-mini-course-top'),
+    (Brightness.light, 'learn-mini-course-top-light'),
+  ]) {
+    testWidgets(name, (tester) async {
+      final AppState app = await readyApp();
+      final CardPath path = pathsOf(
+        PillBank.live,
+        today: DateTime(2026, 12, 12),
+        limit: 400,
+      ).firstWhere((p) => courseForTheme(p.genre.id) != null);
+      await _shot(
+        tester,
+        (context) => CardPathScreen(app: app, path: path),
+        name,
         b: b,
       );
     });
