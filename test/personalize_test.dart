@@ -96,4 +96,29 @@ void main() {
       }
     });
   }
+
+  testWidgets('with less motion every page still answers at once', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    final AppState app = await _state(tester);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(402, 874),
+            disableAnimations: true,
+          ),
+          child: PersonalizeScreen(app: app, onDone: () {}),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('personal-why-impress')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('personal-minutes-2')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

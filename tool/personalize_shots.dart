@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
@@ -210,7 +211,8 @@ void main() {
       (2, 'when', 'personal-when-evening'),
       (3, 'goal', 'personal-goal-14'),
     ]) {
-      testWidgets('onboarding-v2-$name$device', (tester) async {
+      testWidgets('onboarding-v3-$name$device', (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
         final Size frame = Size(size.width + 72, size.height + 72);
         await tester.binding.setSurfaceSize(frame);
         final AppState app = await _state(tester);
@@ -223,6 +225,7 @@ void main() {
           ),
         );
         await _settle(tester);
+        await _images(tester);
         if (tap != null) {
           await tester.tap(find.byKey(ValueKey(tap)));
           await tester.pump();
@@ -232,10 +235,11 @@ void main() {
         }
         await expectLater(
           find.byKey(const ValueKey('phone-frame')),
-          matchesGoldenFile('shots/personalize/onboarding-v2-$name$device.png'),
+          matchesGoldenFile('shots/personalize/onboarding-v3-$name$device.png'),
         );
         await tester.pumpWidget(const SizedBox());
         await _settle(tester);
+        debugDefaultTargetPlatformOverride = null;
       });
     }
   }

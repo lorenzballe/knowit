@@ -6,23 +6,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../analytics.dart';
+import '../data/topics.dart';
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../state/personal_answers.dart';
 import '../theme.dart';
-import '../widgets/ui.dart' show SkipCorner;
-import 'mix_screen.dart' show FirstRunButton;
+import '../widgets/ambient.dart';
+import '../widgets/reminder_ask.dart' show ReminderMoment, ReminderPreview;
+import '../widgets/subject_icon.dart';
+import '../widgets/ui.dart' show SkipCorner, clockTime;
 
 /// The first run's few questions, right after the welcome: only those that
 /// change the app. Why (the subjects leaned to, and the paywall's
 /// headline), how long a day (said back on the goal), when (the reminder's
 /// default time), and a days-in-a-row goal for the streak, seven picked.
 ///
-/// One question a page under a header that stays put (glass back, a thin
-/// bar of progress, Skip); each answered with a tap that moves on by
-/// itself, the goal with a button, a small promise made out loud. Black,
-/// as the welcome is, whatever the theme, with the options on glass and
-/// each drawn mark in its subject's colour.
+/// The welcome goes on here rather than a quiz starting: the same black and
+/// drifting light, the same dots, the same white button. And the answers
+/// are the app's own object, the card: why is three cards in their
+/// subjects' colours to pick from a deck, how long a deck that grows, when
+/// the nudge itself as it will arrive, and the goal a row of cards to come,
+/// the first one today's.
 class PersonalizeScreen extends StatefulWidget {
   const PersonalizeScreen({
     super.key,
@@ -43,16 +47,26 @@ class PersonalizeScreen extends StatefulWidget {
   State<PersonalizeScreen> createState() => _PersonalizeScreenState();
 }
 
-// The subject colours the marks are drawn in.
-const Color _blue = Color(0xFF3D8BFF);
-const Color _green = Color(0xFF00D451);
-const Color _pink = Color(0xFFFF3D7F);
-const Color _yellow = Color(0xFFFFD400);
-const Color _amber = Color(0xFFFFB000);
-const Color _orange = Color(0xFFFF7A1A);
-const Color _dawn = Color(0xFFFFB37A);
-const Color _mint = Color(0xFF00E5A0);
-const Color _violet = Color(0xFF8C6BFF);
+/// The subject each reason to learn is drawn as.
+const Map<LearnWhy, String> _whySubject = {
+  LearnWhy.work: 'economics',
+  LearnWhy.curiosity: 'science',
+  LearnWhy.impress: 'pop_culture',
+};
+
+Color _subject(String key) => kTopics[key]!.color;
+
+const Color _flame = Color(0xFFFF7A1A);
+
+/// A duration, or none when the reader has asked for less motion.
+Duration _ms(BuildContext context, int ms) =>
+    MediaQuery.disableAnimationsOf(context)
+    ? Duration.zero
+    : Duration(milliseconds: ms);
+
+/// Settles without passing its mark: the spring the app uses, critically
+/// damped.
+const Curve _spring = Curves.easeOutCubic;
 
 class _PersonalizeScreenState extends State<PersonalizeScreen> {
   late int _page = widget.startAt;
@@ -70,11 +84,11 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
     super.dispose();
   }
 
-  void _picked(VoidCallback set) {
+  void _picked(VoidCallback set, {int hold = 460}) {
     HapticFeedback.selectionClick();
     setState(set);
     _next?.cancel();
-    _next = Timer(const Duration(milliseconds: 420), () {
+    _next = Timer(Duration(milliseconds: hold), () {
       if (!mounted) return;
       HapticFeedback.lightImpact();
       setState(() {
@@ -110,27 +124,27 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
     widget.onDone();
   }
 
-  /// The light behind the page: the colour of what's picked, or the page's.
-  Color get _accent => switch (_page) {
-    0 => switch (_why) {
-      LearnWhy.work => _blue,
-      LearnWhy.curiosity => _green,
-      LearnWhy.impress => _pink,
-      null => const Color(0xFF2B4BFF),
-    },
-    1 => _amber,
-    2 => switch (_when) {
-      ReadWhen.morning => _dawn,
-      ReadWhen.lunch => _mint,
-      ReadWhen.evening || null => _violet,
-    },
-    _ => _orange,
+  /// The welcome's three lights, leaning to what this page is about.
+  List<Color> get _blooms => switch (_page) {
+    0 => [
+      _why == null ? const Color(0xFF2B4BFF) : _subject(_whySubject[_why]!),
+      _subject('economics'),
+      _subject('pop_culture'),
+    ],
+    1 => [const Color(0xFF2B4BFF), const Color(0xFFFFC93C), _flame],
+    2 => [
+      (_moment(_when ?? ReadWhen.evening)).ground,
+      const Color(0xFF2B4BFF),
+      const Color(0xFFC24BE0),
+    ],
+    _ => [_flame, const Color(0xFFFFC93C), const Color(0xFFFF2E9C)],
   };
 
   @override
   Widget build(BuildContext context) {
     final EdgeInsets safe = MediaQuery.paddingOf(context);
-    final double side = MediaQuery.sizeOf(context).width < 380 ? 20 : 24;
+    final Size screen = MediaQuery.sizeOf(context);
+    final double side = screen.width < 380 ? 20 : 24;
     return Theme(
       data: buildAstutoTheme(Brightness.dark),
       child: Scaffold(
@@ -138,7 +152,27 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         backgroundColor: Colors.black,
         body: Stack(
           children: [
-            Positioned.fill(child: _Glow(colour: _accent)),
+            Positioned.fill(child: AmbientBlooms(colors: _blooms)),
+            const Positioned.fill(child: Bokeh()),
+            // The light goes dark under the words, as on the welcome.
+            const Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x33000000),
+                        Color(0x99000000),
+                        Color(0xE6000000),
+                      ],
+                      stops: [0, 0.45, 1],
+                    ),
+                  ),
+                ),
+              ),
+            ),
             Padding(
               padding: EdgeInsets.fromLTRB(
                 side,
@@ -151,17 +185,15 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                 children: [
                   _Header(
                     page: _page,
-                    accent: _accent,
+                    side: side,
                     onBack: _page > 0 ? _back : null,
                     onSkip: () => _finish(skipped: true),
                   ),
-                  SizedBox(
-                    height: MediaQuery.sizeOf(context).height < 700 ? 20 : 30,
-                  ),
+                  SizedBox(height: screen.height < 700 ? 20 : 28),
                   Expanded(
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 460),
-                      reverseDuration: const Duration(milliseconds: 260),
+                      duration: _ms(context, 480),
+                      reverseDuration: _ms(context, 240),
                       switchInCurve: Curves.easeOutQuart,
                       switchOutCurve: Curves.easeInCubic,
                       transitionBuilder: (child, a) {
@@ -203,41 +235,34 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
     final l = context.l10n;
     switch (_page) {
       case 0:
+        final List<(LearnWhy, String, String, double)> whys = [
+          (LearnWhy.work, l.personalWhyWork, l.personalWhyWorkLine, -1.4),
+          (
+            LearnWhy.curiosity,
+            l.personalWhyCuriosity,
+            l.personalWhyCuriosityLine,
+            1.1,
+          ),
+          (
+            LearnWhy.impress,
+            l.personalWhyImpress,
+            l.personalWhyImpressLine,
+            -0.8,
+          ),
+        ];
         return _Question(
           title: l.personalWhyTitle,
           line: l.personalWhyLine,
           options: [
-            for (final (LearnWhy w, _Mark mark, Color c, String t, String s)
-                in [
-                  (
-                    LearnWhy.work,
-                    _Mark.briefcase,
-                    _blue,
-                    l.personalWhyWork,
-                    l.personalWhyWorkLine,
-                  ),
-                  (
-                    LearnWhy.curiosity,
-                    _Mark.compass,
-                    _green,
-                    l.personalWhyCuriosity,
-                    l.personalWhyCuriosityLine,
-                  ),
-                  (
-                    LearnWhy.impress,
-                    _Mark.sparkles,
-                    _pink,
-                    l.personalWhyImpress,
-                    l.personalWhyImpressLine,
-                  ),
-                ])
-              _Option(
+            for (final (LearnWhy w, String t, String s, double tilt) in whys)
+              _WhyCard(
                 key: ValueKey('personal-why-${w.name}'),
-                mark: mark,
-                colour: c,
+                subject: _whySubject[w]!,
                 title: t,
                 line: s,
+                tilt: tilt,
                 picked: _why == w,
+                dimmed: _why != null && _why != w,
                 onTap: () => _picked(() => _why = w),
               ),
           ],
@@ -247,68 +272,63 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           title: l.personalTimeTitle,
           line: l.personalTimeLine,
           options: [
-            for (final (int m, int cards, Color c, String s) in [
-              (2, 1, _yellow, l.personalTime2Line),
-              (5, 2, _amber, l.personalTime5Line),
-              (10, 3, _orange, l.personalTime10Line),
+            for (final (int m, int cards, String s) in [
+              (2, 1, l.personalTime2Line),
+              (5, 3, l.personalTime5Line),
+              (10, 5, l.personalTime10Line),
             ])
-              _Option(
+              _TimeOption(
                 key: ValueKey('personal-minutes-$m'),
-                mark: _Mark.stack,
                 cards: cards,
-                colour: c,
                 title: l.personalMinutes(m),
                 line: s,
                 picked: _minutes == m,
+                dimmed: _minutes != null && _minutes != m,
                 onTap: () => _picked(() => _minutes = m),
               ),
           ],
         );
       case 2:
+        final ReadWhen shown = _when ?? ReadWhen.evening;
         return _Question(
           title: l.personalWhenTitle,
           line: l.personalWhenLine,
+          staggered: false,
           options: [
             _In(
-              delay: const Duration(milliseconds: 90),
-              child: IntrinsicHeight(
+              delay: const Duration(milliseconds: 80),
+              child: AnimatedOpacity(
+                opacity: _when == null ? 0.82 : 1,
+                duration: _ms(context, 260),
+                child: ReminderPreview(
+                  moment: _moment(shown),
+                  time: clockTime(context, PersonalAnswers.timeOf(shown)),
+                  title: l.nudgeTitle,
+                  question: _nudgeQuestion(shown),
+                ),
+              ),
+            ),
+            _In(
+              delay: const Duration(milliseconds: 170),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final (
-                          int i,
-                          (ReadWhen w, _Mark mark, Color c, String t),
-                        )
-                        in [
-                          (
-                            ReadWhen.morning,
-                            _Mark.sunrise,
-                            _dawn,
-                            l.personalWhenMorning,
-                          ),
-                          (
-                            ReadWhen.lunch,
-                            _Mark.coffee,
-                            _mint,
-                            l.personalWhenLunch,
-                          ),
-                          (
-                            ReadWhen.evening,
-                            _Mark.moon,
-                            _violet,
-                            l.personalWhenEvening,
-                          ),
-                        ].indexed) ...[
+                    for (final (int i, (ReadWhen w, _Mark mark, String t)) in [
+                      (ReadWhen.morning, _Mark.sunrise, l.personalWhenMorning),
+                      (ReadWhen.lunch, _Mark.coffee, l.personalWhenLunch),
+                      (ReadWhen.evening, _Mark.moon, l.personalWhenEvening),
+                    ].indexed) ...[
                       if (i > 0) const SizedBox(width: 10),
                       Expanded(
-                        child: _When(
+                        child: _WhenChoice(
                           key: ValueKey('personal-when-${w.name}'),
                           mark: mark,
-                          colour: c,
+                          colour: _moment(w).ground,
                           title: t,
-                          time: PersonalAnswers.timeOf(w),
+                          time: clockTime(context, PersonalAnswers.timeOf(w)),
                           picked: _when == w,
-                          onTap: () => _picked(() => _when = w),
+                          onTap: () => _picked(() => _when = w, hold: 820),
                         ),
                       ),
                     ],
@@ -317,7 +337,6 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
               ),
             ),
           ],
-          staggered: false,
         );
       default:
         return _Goal(
@@ -331,20 +350,39 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         );
     }
   }
+
+  /// The question the first nudge at [when] would carry, as the reminder
+  /// sheet shows it.
+  String _nudgeQuestion(ReadWhen when) {
+    try {
+      final DateTime lands = widget.app.firstNudgeAt(
+        PersonalAnswers.timeOf(when),
+      );
+      return widget.app.leadOn(lands).question;
+    } catch (_) {
+      return context.l10n.personalWhenLine;
+    }
+  }
 }
 
-/// What stays at the top through the four: a glass back button, a thin bar
-/// filling as the reader goes, and Skip in words.
+ReminderMoment _moment(ReadWhen w) => switch (w) {
+  ReadWhen.morning => ReminderMoment.morning,
+  ReadWhen.lunch => ReminderMoment.lunch,
+  ReadWhen.evening => ReminderMoment.evening,
+};
+
+/// What stays at the top through the four: a glass back button, the
+/// welcome's dots, and Skip in words.
 class _Header extends StatelessWidget {
   const _Header({
     required this.page,
-    required this.accent,
+    required this.side,
     required this.onBack,
     required this.onSkip,
   });
 
   final int page;
-  final Color accent;
+  final double side;
   final VoidCallback? onBack;
   final VoidCallback onSkip;
 
@@ -353,32 +391,33 @@ class _Header extends StatelessWidget {
     final double h = math.max(40, SkipCorner.heightOf(context));
     return SizedBox(
       height: h,
-      child: Row(
+      child: Stack(
+        alignment: Alignment.center,
         children: [
-          AnimatedOpacity(
-            opacity: onBack == null ? 0 : 1,
-            duration: const Duration(milliseconds: 220),
-            child: IgnorePointer(
-              ignoring: onBack == null,
-              child: _GlassBack(
-                key: onBack == null ? null : const ValueKey('personalize-back'),
-                onTap: onBack ?? () {},
+          _Dots(count: PersonalizeScreen.pages, active: page),
+          Row(
+            children: [
+              AnimatedOpacity(
+                opacity: onBack == null ? 0 : 1,
+                duration: _ms(context, 220),
+                child: IgnorePointer(
+                  ignoring: onBack == null,
+                  child: _GlassBack(
+                    key: onBack == null
+                        ? null
+                        : const ValueKey('personalize-back'),
+                    onTap: onBack ?? () {},
+                  ),
+                ),
               ),
-            ),
-          ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: _Progress(
-              value: (page + 1) / PersonalizeScreen.pages,
-              colour: accent,
-            ),
-          ),
-          const SizedBox(width: 4),
-          SkipCorner(
-            key: const ValueKey('personalize-skip'),
-            onTap: onSkip,
-            color: Colors.white,
-            inset: 24,
+              const Spacer(),
+              SkipCorner(
+                key: const ValueKey('personalize-skip'),
+                onTap: onSkip,
+                color: Colors.white,
+                inset: SkipCorner.edge - 2,
+              ),
+            ],
           ),
         ],
       ),
@@ -386,41 +425,35 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _Progress extends StatelessWidget {
-  const _Progress({required this.value, required this.colour});
+/// The welcome's dots: the one here white, the rest faint.
+class _Dots extends StatelessWidget {
+  const _Dots({required this.count, required this.active});
 
-  final double value;
-  final Color colour;
+  final int count;
+  final int active;
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: value),
-      duration: const Duration(milliseconds: 520),
-      curve: Curves.easeOutCubic,
-      builder: (context, v, _) => Container(
-        height: 4,
-        decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(2),
-        ),
-        alignment: Alignment.centerLeft,
-        child: FractionallySizedBox(
-          widthFactor: v,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 400),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(2),
-              gradient: LinearGradient(
-                colors: [Colors.white, Color.lerp(Colors.white, colour, 0.55)!],
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (int i = 0; i < count; i++)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: AnimatedContainer(
+              duration: _ms(context, 350),
+              curve: _spring,
+              width: i == active ? 18 : 7,
+              height: 7,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                color: i == active
+                    ? Colors.white
+                    : Colors.white.withValues(alpha: i < active ? 0.6 : 0.26),
               ),
-              boxShadow: [
-                BoxShadow(color: colour.withValues(alpha: 0.45), blurRadius: 8),
-              ],
             ),
           ),
-        ),
-      ),
+      ],
     );
   }
 }
@@ -438,17 +471,26 @@ class _GlassBack extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: SizedBox(
-          width: 40,
-          height: 40,
-          child: _Glass(
-            radius: 20,
-            colour: Colors.white,
-            child: const Center(
-              child: SizedBox(
-                width: 16,
-                height: 16,
-                child: CustomPaint(painter: _ChevronPainter()),
+        child: ClipOval(
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.1),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+              ),
+              alignment: Alignment.center,
+              // Optically centred: a chevron's weight sits to its left.
+              child: const Padding(
+                padding: EdgeInsets.only(right: 1.5),
+                child: SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CustomPaint(painter: _ChevronPainter()),
+                ),
               ),
             ),
           ),
@@ -482,6 +524,58 @@ class _ChevronPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter old) => false;
 }
 
+/// Text set the way a headline is: its lines as even as they will go, so
+/// that no word is left alone on the last.
+class _Balanced extends StatelessWidget {
+  const _Balanced(this.text, {required this.style, super.key});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final TextStyle full = DefaultTextStyle.of(context).style.merge(style);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double max = box.maxWidth;
+        int lines(double w) {
+          final TextPainter t = TextPainter(
+            text: TextSpan(text: text, style: full),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+          )..layout(maxWidth: w);
+          final int n = t.computeLineMetrics().length;
+          t.dispose();
+          return n;
+        }
+
+        double width = max;
+        final int n = lines(max);
+        if (n > 1 && n < 4) {
+          double lo = max * 0.5, hi = max;
+          for (int i = 0; i < 12; i++) {
+            final double mid = (lo + hi) / 2;
+            if (lines(mid) > n) {
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+          }
+          width = math.min(max, hi + 6);
+        }
+        return Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: SizedBox(
+            width: width,
+            child: Text(text, style: full),
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// A question: its title in the display face, a line under it, and its
 /// options, coming in one after another.
 class _Question extends StatelessWidget {
@@ -502,12 +596,13 @@ class _Question extends StatelessWidget {
     final bool small = MediaQuery.sizeOf(context).height < 700;
     return SingleChildScrollView(
       physics: const ClampingScrollPhysics(),
+      clipBehavior: Clip.none,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _Title(title),
           if (line != null) ...[const SizedBox(height: 10), _Subline(line!)],
-          SizedBox(height: small ? 24 : 34),
+          SizedBox(height: small ? 20 : 28),
           for (int i = 0; i < options.length; i++) ...[
             if (i > 0) const SizedBox(height: 12),
             staggered
@@ -531,16 +626,19 @@ class _Title extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double size = MediaQuery.sizeOf(context).width < 380 ? 33 : 36;
-    return Text(
-      text,
-      key: const ValueKey('personalize-title'),
-      style: AppText.display(
-        size: size,
-        weight: FontWeight.w600,
-        height: 1.06,
-        spacing: -1.2,
-        color: Colors.white,
+    final double size = MediaQuery.sizeOf(context).width < 380 ? 32 : 35;
+    return Semantics(
+      header: true,
+      child: _Balanced(
+        text,
+        key: const ValueKey('personalize-title'),
+        style: AppText.display(
+          size: size,
+          weight: FontWeight.w600,
+          height: 1.06,
+          spacing: -1.1,
+          color: Colors.white,
+        ),
       ),
     );
   }
@@ -553,39 +651,52 @@ class _Subline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
+    return _Balanced(
       text,
       style: AppText.body(
         size: 15.5,
         height: 1.4,
-        color: Colors.white.withValues(alpha: 0.58),
+        color: Colors.white.withValues(alpha: 0.62),
       ),
     );
   }
 }
 
-/// Press feedback shared by the options: a little give under the finger.
-class _Press extends StatefulWidget {
-  const _Press({
-    super.key,
+/// Give under the finger, and the picked card's lift: the card straightens
+/// from its [tilt], rises a little and comes forward; the others recede.
+class _Lift extends StatefulWidget {
+  const _Lift({
     required this.onTap,
     required this.child,
-    this.picked = false,
+    required this.picked,
+    this.dimmed = false,
+    this.tilt = 0,
   });
 
   final VoidCallback onTap;
   final Widget child;
   final bool picked;
+  final bool dimmed;
+
+  /// Degrees, as the card lies in the deck before it is picked.
+  final double tilt;
 
   @override
-  State<_Press> createState() => _PressState();
+  State<_Lift> createState() => _LiftState();
 }
 
-class _PressState extends State<_Press> {
+class _LiftState extends State<_Lift> {
   bool _down = false;
 
   @override
   Widget build(BuildContext context) {
+    final double scale = _down
+        ? 0.975
+        : widget.picked
+        ? 1.015
+        : widget.dimmed
+        ? 0.965
+        : 1;
     return Semantics(
       button: true,
       selected: widget.picked,
@@ -595,199 +706,177 @@ class _PressState extends State<_Press> {
         onTapCancel: () => setState(() => _down = false),
         onTapUp: (_) => setState(() => _down = false),
         onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _down ? 0.97 : 1,
-          duration: Duration(milliseconds: _down ? 90 : 340),
-          curve: _down ? Curves.easeOut : Curves.elasticOut,
-          child: widget.child,
+        child: AnimatedSlide(
+          offset: Offset(0, widget.picked ? -0.03 : 0),
+          duration: _ms(context, 360),
+          curve: _spring,
+          child: AnimatedRotation(
+            turns: widget.picked ? 0 : widget.tilt / 360,
+            duration: _ms(context, 360),
+            curve: _spring,
+            child: AnimatedScale(
+              scale: scale,
+              duration: _ms(context, _down ? 90 : 360),
+              curve: _spring,
+              child: AnimatedOpacity(
+                opacity: widget.dimmed ? 0.5 : 1,
+                duration: _ms(context, 260),
+                child: widget.child,
+              ),
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-/// One option on glass: its drawn mark on a tile of its colour, its words,
-/// and once picked a ring, a glow and a check of the colour.
-class _Option extends StatelessWidget {
-  const _Option({
+/// A reason to learn as an Astute card in miniature: its subject's colour
+/// whole, the subject's mark and name in small capitals along the top, the
+/// reason in the display face, a line under it.
+class _WhyCard extends StatelessWidget {
+  const _WhyCard({
     super.key,
-    required this.mark,
-    required this.colour,
+    required this.subject,
     required this.title,
     required this.line,
+    required this.tilt,
     required this.picked,
+    required this.dimmed,
     required this.onTap,
-    this.cards = 1,
   });
 
-  final _Mark mark;
-  final int cards;
-  final Color colour;
+  final String subject;
   final String title;
   final String line;
+  final double tilt;
   final bool picked;
+  final bool dimmed;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return _Press(
+    final TopicStyle s = kTopics[subject]!;
+    final Color ink = s.ink;
+    return _Lift(
       onTap: onTap,
       picked: picked,
-      child: _Glass(
-        picked: picked,
-        colour: colour,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 86),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 18, 14),
-            child: Row(
+      dimmed: dimmed,
+      tilt: tilt,
+      child: AnimatedContainer(
+        duration: _ms(context, 360),
+        curve: _spring,
+        padding: const EdgeInsets.fromLTRB(20, 16, 16, 18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(s.color, Colors.white, 0.1)!,
+              s.color,
+              Color.lerp(s.color, Colors.black, 0.08)!,
+            ],
+            stops: const [0, 0.5, 1],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: picked
+                  ? s.color.withValues(alpha: 0.38)
+                  : Colors.black.withValues(alpha: 0.45),
+              blurRadius: picked ? 30 : 16,
+              spreadRadius: picked ? -8 : -4,
+              offset: Offset(0, picked ? 10 : 6),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                _Tile(mark: mark, colour: colour, cards: cards, picked: picked),
-                const SizedBox(width: 16),
+                SubjectIcon(subject: s.name, size: 16, ink: ink),
+                const SizedBox(width: 8),
                 Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: AppText.body(
-                          size: 17.5,
-                          weight: FontWeight.w600,
-                          height: 1.2,
-                          spacing: -0.2,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        line,
-                        style: AppText.body(
-                          size: 14,
-                          height: 1.3,
-                          color: Colors.white.withValues(alpha: 0.55),
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    context.l10n.subjectName(subject).toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.label(
+                      size: 11,
+                      weight: FontWeight.w700,
+                      spacing: 1.4,
+                      color: ink.withValues(alpha: 0.72),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                _Check(picked: picked, colour: colour),
+                _Tick(picked: picked, ink: ink, ground: s.color),
               ],
             ),
-          ),
+            const SizedBox(height: 12),
+            Text(
+              title,
+              style: AppText.display(
+                size: 23,
+                weight: FontWeight.w600,
+                height: 1.1,
+                spacing: -0.5,
+                color: ink,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              line,
+              style: AppText.body(
+                size: 14.5,
+                height: 1.35,
+                color: ink.withValues(alpha: 0.74),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// The square the mark sits on: a wash of its colour, lit from the top.
-class _Tile extends StatelessWidget {
-  const _Tile({
-    required this.mark,
-    required this.colour,
-    required this.picked,
-    this.cards = 1,
-  });
+/// The picked sign in a card's own ink: a ring, filling.
+class _Tick extends StatelessWidget {
+  const _Tick({required this.picked, required this.ink, required this.ground});
 
-  static const double size = 54;
-
-  final _Mark mark;
-  final Color colour;
   final bool picked;
-  final int cards;
+  final Color ink;
+  final Color ground;
 
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 260),
-      width: size,
-      height: size,
+      duration: _ms(context, 240),
+      curve: _spring,
+      width: 24,
+      height: 24,
+      padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.32),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            colour.withValues(alpha: picked ? 0.34 : 0.22),
-            colour.withValues(alpha: picked ? 0.14 : 0.07),
-          ],
-        ),
-        border: Border.all(color: colour.withValues(alpha: 0.28), width: 0.8),
-      ),
-      child: Center(
-        child: SizedBox(
-          width: size * 0.54,
-          height: size * 0.54,
-          child: CustomPaint(painter: _MarkPainter(mark, colour, cards: cards)),
+        shape: BoxShape.circle,
+        color: picked ? ink : Colors.transparent,
+        border: Border.all(
+          color: ink.withValues(alpha: picked ? 1 : 0.35),
+          width: 1.5,
         ),
       ),
-    );
-  }
-}
-
-/// The picked sign: an empty ring, filling with the colour on a spring.
-class _Check extends StatelessWidget {
-  const _Check({required this.picked, required this.colour, this.size = 26});
-
-  final bool picked;
-  final Color colour;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.white.withValues(alpha: picked ? 0 : 0.22),
-                width: 1.5,
-              ),
-            ),
-          ),
-          AnimatedScale(
-            scale: picked ? 1 : 0.2,
-            duration: Duration(milliseconds: picked ? 520 : 160),
-            curve: picked ? Curves.elasticOut : Curves.easeIn,
-            child: AnimatedOpacity(
-              opacity: picked ? 1 : 0,
-              duration: const Duration(milliseconds: 140),
-              child: Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: colour,
-                  boxShadow: [
-                    BoxShadow(
-                      color: colour.withValues(alpha: 0.6),
-                      blurRadius: 12,
-                    ),
-                  ],
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(size * 0.24),
-                  child: const CustomPaint(painter: _CheckPainter()),
-                ),
-              ),
-            ),
-          ),
-        ],
+      child: AnimatedOpacity(
+        opacity: picked ? 1 : 0,
+        duration: _ms(context, 200),
+        child: CustomPaint(painter: _CheckPainter(ground)),
       ),
     );
   }
 }
 
 class _CheckPainter extends CustomPainter {
-  const _CheckPainter();
+  const _CheckPainter(this.colour);
+
+  final Color colour;
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -797,22 +886,217 @@ class _CheckPainter extends CustomPainter {
         ..lineTo(s.width * 0.38, s.height * 0.8)
         ..lineTo(s.width * 0.92, s.height * 0.2),
       Paint()
-        ..color = Colors.black
+        ..color = colour
         ..style = PaintingStyle.stroke
-        ..strokeWidth = s.width * 0.18
+        ..strokeWidth = s.width * 0.2
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round,
     );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  bool shouldRepaint(covariant _CheckPainter old) => old.colour != colour;
 }
 
-/// A time of day as a tall tile: its mark in a pool of its light, its
-/// name, and the hour the nudge will come.
-class _When extends StatelessWidget {
-  const _When({
+/// Glass, drawn by hand: the black under it blurred, a breath of white, a
+/// hairline; picked, a white ring.
+class _Glass extends StatelessWidget {
+  const _Glass({required this.child, this.picked = false, this.radius = 24});
+
+  final Widget child;
+  final bool picked;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final BorderRadius r = BorderRadius.circular(radius);
+    return ClipRRect(
+      borderRadius: r,
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        child: AnimatedContainer(
+          duration: _ms(context, 260),
+          curve: _spring,
+          foregroundDecoration: BoxDecoration(
+            borderRadius: r,
+            border: Border.all(
+              color: Colors.white.withValues(alpha: picked ? 0.95 : 0.12),
+              width: picked ? 1.6 : 1,
+            ),
+          ),
+          decoration: BoxDecoration(
+            borderRadius: r,
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.white.withValues(alpha: picked ? 0.15 : 0.09),
+                Colors.white.withValues(alpha: picked ? 0.07 : 0.035),
+              ],
+            ),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// The colours a small deck is dealt in.
+const List<String> _deckSubjects = [
+  'economics',
+  'science',
+  'space',
+  'pop_culture',
+  'history',
+];
+
+/// Minutes a day as a deck of real cards, one, three or five, fanned.
+class _TimeOption extends StatelessWidget {
+  const _TimeOption({
+    super.key,
+    required this.cards,
+    required this.title,
+    required this.line,
+    required this.picked,
+    required this.dimmed,
+    required this.onTap,
+  });
+
+  final int cards;
+  final String title;
+  final String line;
+  final bool picked;
+  final bool dimmed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return _Lift(
+      onTap: onTap,
+      picked: picked,
+      dimmed: dimmed,
+      child: _Glass(
+        picked: picked,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+          child: Row(
+            children: [
+              SizedBox(width: 92, height: 72, child: _Deck(cards: cards)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AppText.display(
+                        size: 24,
+                        weight: FontWeight.w600,
+                        height: 1.05,
+                        spacing: -0.6,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    _Balanced(
+                      line,
+                      style: AppText.body(
+                        size: 14,
+                        height: 1.3,
+                        color: Colors.white.withValues(alpha: 0.62),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 10),
+              _Tick(picked: picked, ink: Colors.white, ground: Colors.black),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A fan of [cards] mini Astute cards, the front one straight.
+class _Deck extends StatelessWidget {
+  const _Deck({required this.cards});
+
+  final int cards;
+
+  @override
+  Widget build(BuildContext context) {
+    const double w = 40, h = 54;
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        for (int i = cards - 1; i >= 0; i--)
+          Transform.translate(
+            offset: Offset(i * (cards > 3 ? 7.0 : 10.0) - (cards - 1) * 3.0, 0),
+            child: Transform.rotate(
+              angle: i * (cards > 3 ? 0.11 : 0.15),
+              alignment: Alignment.bottomCenter,
+              child: _MiniCard(subject: _deckSubjects[i], width: w, height: h),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// An Astute card at the size of a stamp: its colour, its mark at the top,
+/// two lines of question.
+class _MiniCard extends StatelessWidget {
+  const _MiniCard({
+    required this.subject,
+    required this.width,
+    required this.height,
+  });
+
+  final String subject;
+  final double width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final TopicStyle s = kTopics[subject]!;
+    final Color ink = s.ink.withValues(alpha: 0.55);
+    return Container(
+      width: width,
+      height: height,
+      padding: EdgeInsets.all(width * 0.14),
+      decoration: BoxDecoration(
+        color: s.color,
+        borderRadius: BorderRadius.circular(width * 0.2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.4),
+            blurRadius: 6,
+            offset: const Offset(-1, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SubjectIcon(subject: s.name, size: width * 0.24, ink: ink),
+          const Spacer(),
+          Container(height: 3, width: width * 0.66, color: ink),
+          const SizedBox(height: 3),
+          Container(height: 3, width: width * 0.44, color: ink),
+        ],
+      ),
+    );
+  }
+}
+
+/// A time of day under the nudge's picture: its mark, the hour, its name.
+/// Picked, it takes the hour's colour whole.
+class _WhenChoice extends StatelessWidget {
+  const _WhenChoice({
     super.key,
     required this.mark,
     required this.colour,
@@ -831,80 +1115,60 @@ class _When extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool small = MediaQuery.sizeOf(context).height < 700;
-    return _Press(
+    final Color ink = picked ? inkOn(colour) : Colors.white;
+    return _Lift(
       onTap: onTap,
       picked: picked,
-      child: _Glass(
-        picked: picked,
-        colour: colour,
-        radius: 26,
-        child: Stack(
+      child: AnimatedContainer(
+        duration: _ms(context, 300),
+        curve: _spring,
+        padding: const EdgeInsets.fromLTRB(8, 16, 8, 14),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          color: picked ? colour : Colors.white.withValues(alpha: 0.07),
+          border: Border.all(
+            color: picked ? colour : Colors.white.withValues(alpha: 0.12),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: colour.withValues(alpha: picked ? 0.4 : 0),
+              blurRadius: 24,
+              spreadRadius: -8,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: Column(
           children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                8,
-                small ? 20 : 26,
-                8,
-                small ? 18 : 22,
-              ),
-              child: Column(
-                children: [
-                  Container(
-                    width: 72,
-                    height: 72,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        colors: [
-                          colour.withValues(alpha: 0.34),
-                          colour.withValues(alpha: 0.0),
-                        ],
-                      ),
-                    ),
-                    child: Center(
-                      child: SizedBox(
-                        width: 38,
-                        height: 38,
-                        child: CustomPaint(painter: _MarkPainter(mark, colour)),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: small ? 10 : 14),
-                  Text(
-                    time,
-                    style:
-                        AppText.display(
-                          size: 25,
-                          weight: FontWeight.w600,
-                          height: 1,
-                          spacing: -0.6,
-                          color: Colors.white,
-                        ).copyWith(
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    style: AppText.body(
-                      size: 14,
-                      weight: FontWeight.w600,
-                      height: 1.25,
-                      color: Colors.white.withValues(
-                        alpha: picked ? 0.92 : 0.62,
-                      ),
-                    ),
-                  ),
-                ],
+            SizedBox(
+              width: 28,
+              height: 28,
+              child: CustomPaint(
+                painter: _MarkPainter(mark, picked ? ink : colour),
               ),
             ),
-            Positioned(
-              top: 10,
-              right: 10,
-              child: _Check(picked: picked, colour: colour, size: 20),
+            const SizedBox(height: 10),
+            Text(
+              time,
+              style: AppText.display(
+                size: 21,
+                weight: FontWeight.w600,
+                height: 1,
+                spacing: -0.4,
+                color: ink,
+              ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              style: AppText.body(
+                size: 13,
+                weight: FontWeight.w600,
+                height: 1.2,
+                color: ink.withValues(alpha: picked ? 0.8 : 0.62),
+              ),
             ),
           ],
         ),
@@ -913,84 +1177,8 @@ class _When extends StatelessWidget {
   }
 }
 
-/// Glass, drawn by hand: the black under it blurred, a breath of white, a
-/// hairline lit along its top; picked, a ring, a tint and a glow of
-/// [colour].
-class _Glass extends StatelessWidget {
-  const _Glass({
-    required this.child,
-    required this.colour,
-    this.picked = false,
-    this.radius = 24,
-  });
-
-  final Widget child;
-  final Color colour;
-  final bool picked;
-  final double radius;
-
-  @override
-  Widget build(BuildContext context) {
-    final BorderRadius r = BorderRadius.circular(radius);
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
-      decoration: BoxDecoration(
-        borderRadius: r,
-        boxShadow: [
-          BoxShadow(
-            color: colour.withValues(alpha: picked ? 0.28 : 0),
-            blurRadius: 28,
-            spreadRadius: -4,
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: r,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 260),
-            curve: Curves.easeOutCubic,
-            foregroundDecoration: BoxDecoration(
-              borderRadius: r,
-              border: Border.all(
-                color: picked
-                    ? colour.withValues(alpha: 0.9)
-                    : Colors.white.withValues(alpha: 0.11),
-                width: picked ? 1.6 : 1,
-              ),
-            ),
-            decoration: BoxDecoration(
-              borderRadius: r,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: picked
-                    ? [
-                        Color.alphaBlend(
-                          colour.withValues(alpha: 0.16),
-                          Colors.white.withValues(alpha: 0.08),
-                        ),
-                        colour.withValues(alpha: 0.06),
-                      ]
-                    : [
-                        Colors.white.withValues(alpha: 0.085),
-                        Colors.white.withValues(alpha: 0.035),
-                      ],
-              ),
-            ),
-            child: child,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The goal: a flame, the days as a big number and as a calendar of dots
-/// that grows with the pick, four choices and the promise made with a
-/// button pinned at the bottom.
+/// The goal, as the streak's own moment draws a streak: the days as a big
+/// number, and under it the cards to come, today's dealt and lit.
 class _Goal extends StatelessWidget {
   const _Goal({
     required this.goal,
@@ -1020,54 +1208,49 @@ class _Goal extends StatelessWidget {
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 20),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          const _Flame(size: 64),
-                          const SizedBox(width: 10),
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 320),
-                            switchInCurve: Curves.easeOutBack,
-                            transitionBuilder: (child, a) => FadeTransition(
-                              opacity: a,
-                              child: ScaleTransition(
-                                scale: Tween(begin: 0.8, end: 1.0).animate(a),
-                                child: child,
-                              ),
-                            ),
-                            child: KeyedSubtree(
-                              key: ValueKey(goal),
-                              child: Text(
-                                '$goal',
-                                key: const ValueKey('personal-goal-number'),
-                                style: AppText.display(
-                                  size: 104,
-                                  weight: FontWeight.w600,
-                                  height: 1,
-                                  spacing: -4,
-                                  color: Colors.white,
-                                ),
-                              ),
+                      AnimatedSwitcher(
+                        duration: _ms(context, 280),
+                        switchInCurve: _spring,
+                        transitionBuilder: (child, a) => FadeTransition(
+                          opacity: a,
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: const Offset(0, 0.12),
+                              end: Offset.zero,
+                            ).animate(a),
+                            child: child,
+                          ),
+                        ),
+                        child: KeyedSubtree(
+                          key: ValueKey(goal),
+                          child: Text(
+                            '$goal',
+                            key: const ValueKey('personal-goal-number'),
+                            style: AppText.display(
+                              size: 112,
+                              weight: FontWeight.w500,
+                              height: 1,
+                              spacing: -4,
+                              color: Colors.white,
                             ),
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        l.personalGoalUnit,
-                        style: AppText.body(
-                          size: 16,
-                          weight: FontWeight.w600,
-                          color: Colors.white.withValues(alpha: 0.7),
                         ),
                       ),
-                      const SizedBox(height: 26),
-                      _Calendar(goal: goal),
+                      Text(
+                        l.personalGoalUnit,
+                        style: AppText.display(
+                          size: 26,
+                          weight: FontWeight.w400,
+                          height: 1.2,
+                          color: Colors.white.withValues(alpha: 0.86),
+                        ),
+                      ),
+                      const SizedBox(height: 28),
+                      _Days(goal: goal),
                     ],
                   ),
                 ),
@@ -1076,66 +1259,28 @@ class _Goal extends StatelessWidget {
           ),
         ),
         _In(
-          delay: const Duration(milliseconds: 180),
+          delay: const Duration(milliseconds: 160),
           child: Row(
             children: [
               for (final int g in kStreakGoals) ...[
                 if (g != kStreakGoals.first) const SizedBox(width: 10),
                 Expanded(
-                  child: _Press(
+                  child: _GoalChoice(
                     key: ValueKey('personal-goal-$g'),
+                    days: g,
+                    popular: g == kDefaultStreakGoal
+                        ? l.personalGoalPopular
+                        : null,
                     picked: g == goal,
                     onTap: () => onPick(g),
-                    child: _Glass(
-                      picked: g == goal,
-                      colour: _orange,
-                      radius: 20,
-                      child: SizedBox(
-                        height: 66,
-                        child: Stack(
-                          children: [
-                            Align(
-                              alignment: const Alignment(0, -0.32),
-                              child: Text(
-                                '$g',
-                                style: AppText.display(
-                                  size: 24,
-                                  weight: FontWeight.w600,
-                                  height: 1,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                            if (g == kDefaultStreakGoal)
-                              Positioned(
-                                left: 4,
-                                right: 4,
-                                bottom: 9,
-                                child: Text(
-                                  l.personalGoalPopular,
-                                  textAlign: TextAlign.center,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppText.body(
-                                    size: 11,
-                                    weight: FontWeight.w700,
-                                    spacing: 0.2,
-                                    color: _amber,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
                   ),
                 ),
               ],
             ],
           ),
         ),
-        const SizedBox(height: 14),
-        FirstRunButton(
+        const SizedBox(height: 20),
+        _WhiteButton(
           key: const ValueKey('personal-commit'),
           label: l.personalGoalCommit(goal),
           onTap: onCommit,
@@ -1145,134 +1290,166 @@ class _Goal extends StatelessWidget {
   }
 }
 
-/// A flame with its own warm halo.
-class _Flame extends StatelessWidget {
-  const _Flame({required this.size});
+class _GoalChoice extends StatelessWidget {
+  const _GoalChoice({
+    super.key,
+    required this.days,
+    required this.picked,
+    required this.onTap,
+    this.popular,
+  });
 
-  final double size;
+  final int days;
+  final String? popular;
+  final bool picked;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size * 1.3,
-      height: size * 1.3,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [Color(0x55FF7A1A), Color(0x00FF7A1A)],
-        ),
-      ),
-      child: Center(
+    return _Lift(
+      onTap: onTap,
+      picked: picked,
+      child: _Glass(
+        picked: picked,
+        radius: 18,
         child: SizedBox(
-          width: size,
-          height: size,
-          child: const CustomPaint(painter: _MarkPainter(_Mark.flame, _orange)),
+          height: 64,
+          child: Stack(
+            children: [
+              Align(
+                alignment: Alignment(0, popular == null ? 0 : -0.34),
+                child: Text(
+                  '$days',
+                  style: AppText.display(
+                    size: 24,
+                    weight: FontWeight.w600,
+                    height: 1,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+              if (popular != null)
+                Positioned(
+                  left: 4,
+                  right: 4,
+                  bottom: 10,
+                  child: Text(
+                    popular!,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 10.5,
+                      weight: FontWeight.w700,
+                      color: const Color(0xFFFFB000),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// The goal's days as a calendar of dots, seven to a row: the first lit,
-/// today; the rest rings to fill.
-class _Calendar extends StatelessWidget {
-  const _Calendar({required this.goal});
+/// The days of the goal as cards to come, seven to a row: today's dealt
+/// face up in the flame's colour, the rest their outlines.
+class _Days extends StatelessWidget {
+  const _Days({required this.goal});
 
   final int goal;
 
-  static const double dot = 24;
-  static const double gap = 10;
+  static const double w = 22, h = 30, gap = 9;
 
   @override
   Widget build(BuildContext context) {
-    const double width = 7 * dot + 6 * gap;
-    return _Glass(
-      colour: _orange,
-      radius: 24,
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: AnimatedSize(
-          duration: const Duration(milliseconds: 360),
-          curve: Curves.easeOutCubic,
-          alignment: Alignment.topCenter,
-          child: SizedBox(
-            width: width,
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (int i = 0; i < goal; i++)
-                  _Pop(
-                    key: ValueKey('day-$i'),
-                    delay: Duration(milliseconds: 12 * (i % 30)),
-                    child: _Day(today: i == 0),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Day extends StatelessWidget {
-  const _Day({required this.today});
-
-  final bool today;
-
-  @override
-  Widget build(BuildContext context) {
-    if (today) {
-      return Container(
-        width: _Calendar.dot,
-        height: _Calendar.dot,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [_amber, _orange],
-          ),
-          boxShadow: [
-            BoxShadow(color: _orange.withValues(alpha: 0.6), blurRadius: 10),
+    return AnimatedSize(
+      duration: _ms(context, 360),
+      curve: _spring,
+      alignment: Alignment.topCenter,
+      child: SizedBox(
+        width: 7 * w + 6 * gap,
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (int i = 0; i < goal; i++)
+              _Deal(
+                key: ValueKey('day-$i'),
+                delay: Duration(milliseconds: 14 * (i % 30)),
+                child: i == 0 ? const _Today() : const _Ghost(),
+              ),
           ],
         ),
-        padding: const EdgeInsets.all(6),
-        child: const CustomPaint(painter: _CheckPainter()),
-      );
-    }
+      ),
+    );
+  }
+}
+
+class _Today extends StatelessWidget {
+  const _Today();
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
-      width: _Calendar.dot,
-      height: _Calendar.dot,
+      width: _Days.w,
+      height: _Days.h,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.circular(6),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFFB000), _flame],
+        ),
+        boxShadow: [
+          BoxShadow(color: _flame.withValues(alpha: 0.6), blurRadius: 14),
+        ],
+      ),
+      padding: const EdgeInsets.all(4),
+      child: const CustomPaint(
+        painter: _MarkPainter(_Mark.flame, Colors.white),
+      ),
+    );
+  }
+}
+
+class _Ghost extends StatelessWidget {
+  const _Ghost();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: _Days.w,
+      height: _Days.h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
         color: Colors.white.withValues(alpha: 0.05),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.2),
-          width: 1.3,
+          color: Colors.white.withValues(alpha: 0.22),
+          width: 1.2,
         ),
       ),
     );
   }
 }
 
-/// Pops into place once, after [delay], on a spring.
-class _Pop extends StatefulWidget {
-  const _Pop({super.key, required this.delay, required this.child});
+/// Dealt into place once, after [delay]: up and in, no overshoot.
+class _Deal extends StatefulWidget {
+  const _Deal({super.key, required this.delay, required this.child});
 
   final Duration delay;
   final Widget child;
 
   @override
-  State<_Pop> createState() => _PopState();
+  State<_Deal> createState() => _DealState();
 }
 
-class _PopState extends State<_Pop> with SingleTickerProviderStateMixin {
+class _DealState extends State<_Deal> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 480),
+    duration: const Duration(milliseconds: 380),
   );
   Timer? _t;
 
@@ -1298,23 +1475,87 @@ class _PopState extends State<_Pop> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return ScaleTransition(
-      scale: CurvedAnimation(parent: _c, curve: Curves.easeOutBack),
-      child: FadeTransition(opacity: _c, child: widget.child),
+    final Animation<double> a = CurvedAnimation(parent: _c, curve: _spring);
+    return FadeTransition(
+      opacity: a,
+      child: SlideTransition(
+        position: Tween(
+          begin: const Offset(0, 0.35),
+          end: Offset.zero,
+        ).animate(a),
+        child: widget.child,
+      ),
     );
   }
 }
 
-/// The marks, drawn on a 24-unit grid the way system glyphs are: round
-/// caps, one stroke weight, a filled accent where it helps.
-enum _Mark { briefcase, compass, sparkles, stack, sunrise, coffee, moon, flame }
+/// The welcome's white button: the same height, corner and words.
+class _WhiteButton extends StatefulWidget {
+  const _WhiteButton({super.key, required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  State<_WhiteButton> createState() => _WhiteButtonState();
+}
+
+class _WhiteButtonState extends State<_WhiteButton> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: widget.label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => setState(() => _down = true),
+        onTapCancel: () => setState(() => _down = false),
+        onTapUp: (_) => setState(() => _down = false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _down ? 0.985 : 1,
+          duration: const Duration(milliseconds: 120),
+          child: AnimatedOpacity(
+            opacity: _down ? 0.86 : 1,
+            duration: const Duration(milliseconds: 120),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 57),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Text(
+                widget.label,
+                textAlign: TextAlign.center,
+                style: AppText.body(
+                  size: 17,
+                  weight: FontWeight.w600,
+                  spacing: -0.2,
+                  color: Colors.black,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The marks for the times of day and the streak, drawn on a 24-unit grid
+/// the way the subjects' are: round caps, one weight.
+enum _Mark { sunrise, coffee, moon, flame }
 
 class _MarkPainter extends CustomPainter {
-  const _MarkPainter(this.mark, this.colour, {this.cards = 1});
+  const _MarkPainter(this.mark, this.colour);
 
   final _Mark mark;
   final Color colour;
-  final int cards;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1329,100 +1570,6 @@ class _MarkPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     final Paint fill = Paint()..color = colour;
     switch (mark) {
-      case _Mark.briefcase:
-        canvas.drawRRect(
-          RRect.fromLTRBR(3, 7.5, 21, 20, const Radius.circular(3)),
-          stroke,
-        );
-        canvas.drawPath(
-          Path()
-            ..moveTo(9, 7.5)
-            ..lineTo(9, 5.5)
-            ..quadraticBezierTo(9, 4, 10.5, 4)
-            ..lineTo(13.5, 4)
-            ..quadraticBezierTo(15, 4, 15, 5.5)
-            ..lineTo(15, 7.5),
-          stroke,
-        );
-        canvas.drawLine(const Offset(3.5, 13), const Offset(20.5, 13), stroke);
-        canvas.drawRRect(
-          RRect.fromLTRBR(10.25, 11.25, 13.75, 14.75, const Radius.circular(1)),
-          fill,
-        );
-      case _Mark.compass:
-        canvas.drawCircle(const Offset(12, 12), 9, stroke);
-        canvas.drawPath(
-          Path()
-            ..moveTo(17, 7)
-            ..lineTo(13.7, 13.7)
-            ..lineTo(7, 17)
-            ..lineTo(10.3, 10.3)
-            ..close(),
-          fill,
-        );
-        canvas.drawCircle(
-          const Offset(12, 12),
-          1.1,
-          Paint()..color = Colors.black.withValues(alpha: 0.55),
-        );
-      case _Mark.sparkles:
-        canvas.drawPath(_star(const Offset(10, 13.5), 8), fill);
-        canvas.drawPath(_star(const Offset(18.5, 5.5), 3.6), fill);
-        canvas.drawPath(
-          _star(const Offset(19.5, 17.5), 2.2),
-          Paint()..color = colour.withValues(alpha: 0.7),
-        );
-      case _Mark.stack:
-        final int n = cards.clamp(1, 3);
-        for (int i = 0; i < n; i++) {
-          final double t = n == 1 ? 0 : i / (n - 1) - 0.5;
-          final bool front = i == n - 1;
-          canvas.save();
-          canvas.translate(12 + t * 7, 12.5);
-          canvas.rotate(t * 0.42);
-          final RRect card = RRect.fromLTRBR(
-            -5.5,
-            -8,
-            5.5,
-            8,
-            const Radius.circular(2.2),
-          );
-          canvas.drawRRect(
-            card,
-            Paint()
-              ..color = front
-                  ? colour
-                  : Color.alphaBlend(
-                      colour.withValues(alpha: 0.35),
-                      const Color(0xFF1A1A1A),
-                    ),
-          );
-          if (!front) {
-            canvas.drawRRect(
-              card,
-              Paint()
-                ..color = Colors.black.withValues(alpha: 0.6)
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 1.2,
-            );
-          } else {
-            final Paint ink = Paint()
-              ..color = Colors.black.withValues(alpha: 0.45)
-              ..strokeWidth = 1.3
-              ..strokeCap = StrokeCap.round;
-            canvas.drawLine(
-              const Offset(-2.8, -3.5),
-              const Offset(2.8, -3.5),
-              ink,
-            );
-            canvas.drawLine(
-              const Offset(-2.8, -0.5),
-              const Offset(1.2, -0.5),
-              ink,
-            );
-          }
-          canvas.restore();
-        }
       case _Mark.sunrise:
         canvas.drawPath(
           Path()..addArc(
@@ -1441,11 +1588,7 @@ class _MarkPainter extends CustomPainter {
           );
         }
         canvas.drawLine(const Offset(2.5, 17), const Offset(21.5, 17), stroke);
-        canvas.drawLine(
-          const Offset(7, 20.8),
-          const Offset(17, 20.8),
-          stroke..color = colour.withValues(alpha: 0.5),
-        );
+        canvas.drawLine(const Offset(7, 20.8), const Offset(17, 20.8), stroke);
       case _Mark.coffee:
         canvas.drawPath(
           Path()
@@ -1487,42 +1630,23 @@ class _MarkPainter extends CustomPainter {
           fill,
         );
         canvas.drawPath(_star(const Offset(18.5, 4.5), 2.6), fill);
-        canvas.drawPath(
-          _star(const Offset(21, 11), 1.6),
-          Paint()..color = colour.withValues(alpha: 0.7),
-        );
       case _Mark.flame:
-        final Path outer = Path()
-          ..moveTo(12, 1.5)
-          ..cubicTo(13, 5.5, 19.5, 8.5, 19.5, 14.5)
-          ..cubicTo(19.5, 19, 16, 22.5, 12, 22.5)
-          ..cubicTo(8, 22.5, 4.5, 19, 4.5, 14.5)
-          ..cubicTo(4.5, 11, 6.5, 9, 7.5, 7.5)
-          ..cubicTo(8, 9.5, 9, 10.8, 10, 11)
-          ..cubicTo(9.6, 7.5, 10.5, 4, 12, 1.5)
-          ..close();
         canvas.drawPath(
-          outer,
-          Paint()
-            ..shader = const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [_yellow, _orange, Color(0xFFFF3D1A)],
-            ).createShader(const Rect.fromLTRB(0, 1.5, 24, 22.5)),
+          Path()
+            ..moveTo(12, 1.5)
+            ..cubicTo(13, 5.5, 19.5, 8.5, 19.5, 14.5)
+            ..cubicTo(19.5, 19, 16, 22.5, 12, 22.5)
+            ..cubicTo(8, 22.5, 4.5, 19, 4.5, 14.5)
+            ..cubicTo(4.5, 11, 6.5, 9, 7.5, 7.5)
+            ..cubicTo(8, 9.5, 9, 10.8, 10, 11)
+            ..cubicTo(9.6, 7.5, 10.5, 4, 12, 1.5)
+            ..close(),
+          fill,
         );
-        final Path inner = Path()
-          ..moveTo(12, 11)
-          ..cubicTo(13, 13.5, 15.5, 15, 15.5, 17.8)
-          ..cubicTo(15.5, 19.9, 13.9, 21.3, 12, 21.3)
-          ..cubicTo(10.1, 21.3, 8.5, 19.9, 8.5, 17.8)
-          ..cubicTo(8.5, 15, 11, 13.5, 12, 11)
-          ..close();
-        canvas.drawPath(inner, Paint()..color = const Color(0xFFFFF1B8));
     }
     canvas.restore();
   }
 
-  /// A four-pointed sparkle, its sides drawn in toward the middle.
   static Path _star(Offset c, double r) => Path()
     ..moveTo(c.dx, c.dy - r)
     ..quadraticBezierTo(c.dx + r * 0.14, c.dy - r * 0.14, c.dx + r, c.dy)
@@ -1533,47 +1657,7 @@ class _MarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MarkPainter old) =>
-      old.mark != mark || old.colour != colour || old.cards != cards;
-}
-
-/// A soft light high on the black, in the colour of the page or the pick.
-class _Glow extends StatelessWidget {
-  const _Glow({required this.colour});
-
-  final Color colour;
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: TweenAnimationBuilder<Color?>(
-        tween: ColorTween(end: colour),
-        duration: const Duration(milliseconds: 700),
-        curve: Curves.easeOutCubic,
-        builder: (context, c, _) => Stack(
-          children: [
-            Align(
-              alignment: const Alignment(0.9, -1.05),
-              child: SizedBox(
-                width: 520,
-                height: 520,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        c!.withValues(alpha: 0.22),
-                        c.withValues(alpha: 0),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+      old.mark != mark || old.colour != colour;
 }
 
 /// Comes up into place after [delay], once; at once for less motion.
@@ -1624,7 +1708,7 @@ class _InState extends State<_In> with SingleTickerProviderStateMixin {
       opacity: a,
       child: SlideTransition(
         position: Tween<Offset>(
-          begin: const Offset(0, 0.14),
+          begin: const Offset(0, 0.12),
           end: Offset.zero,
         ).animate(a),
         child: widget.child,
