@@ -158,8 +158,8 @@ class _ListenButton extends StatelessWidget {
                 height: 28,
                 decoration: BoxDecoration(color: p.ink, shape: BoxShape.circle),
                 child: Icon(
-                  Icons.headphones_rounded,
-                  size: 15,
+                  Icons.play_arrow_rounded,
+                  size: 19,
                   color: p.surface,
                 ),
               ),
