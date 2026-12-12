@@ -1,0 +1,72 @@
+{
+ "book": "the-selfish-gene",
+ "title": "The Selfish Gene",
+ "author": "Richard Dawkins",
+ "year": 1976,
+ "language": "en",
+ "parts": [
+  {
+   "title": "Survival machines built by genes",
+   "text": [
+    "Richard Dawkins opens with a reversal of the usual picture. We tend to see the individual animal as the thing that matters, the star of evolution, with genes as tiny instructions tucked inside. Dawkins asks readers to look the other way round. Genes are the basic units of natural selection, and bodies are the temporary vehicles they build to survive and copy themselves. Animals, plants and people are, in his well-known phrase, \"survival machines\" for their genes.",
+    "The word selfish causes much confusion, and Dawkins uses it as a metaphor. A gene is selfish in the sense that it tends to increase its own numbers in the gene pool, whatever the consequences for the body it sits in. It has no intentions and no awareness. The claim is that natural selection favours genes that replicate well, and that many features of animals make sense only when we ask which genes they serve.",
+    "This shift in viewpoint explains things that the individual-centred picture struggles with. An animal may sacrifice itself for its young, sharing the genes it carries with its offspring, and that sacrifice becomes intelligible once we see the replicators at work. Dawkins treats the body as a temporary arrangement, assembled from genes for a single generation and then broken up, while the genes themselves may persist through many generations.",
+    "Dawkins is careful to say that this is a way of seeing, not a claim that genes control everything. Environment, development and chance all shape how a body turns out. But the question of why a body is built the way it is, and why it behaves as it does, is best answered by asking how that arrangement helped the genes that built it survive. The rest of the book follows that question through a range of animal behaviour.",
+    "Dawkins's background as a zoologist shows in his choice of examples. He draws on animal behaviour, such as the care that birds give their young and the organisation of insect colonies, to test each idea against observable facts. The method is to ask of any trait what it does for the genes that produce it, and then to see whether the answer predicts what animals actually do."
+   ]
+  },
+  {
+   "title": "Replicators, copies and errors",
+   "text": [
+    "Dawkins defines a replicator as anything that can make copies of itself, and the gene is the best example on our planet. A replicator survives by making faithful copies, and copies can only be made from something that already exists. A gene is a stretch of chemical code that is copied when cells divide and when organisms reproduce. The copying is usually accurate, and that accuracy is why a gene can persist across vast spans of time.",
+    "Copying is never perfect. Errors, or mutations, occur now and then, and they provide the raw material for change. Most mutations are harmful and disappear, but occasionally one improves a body's chances, and such a gene can spread through a population. Over many generations the accumulated results of this process produce the diversity of living things. Dawkins stresses that evolution is a matter of which copies survive, rather than a plan being carried out.",
+    "The gene pool is the collection of genes in a population, and natural selection works by changing their frequencies. A gene that helps its bearers leave more copies becomes common, while one that hinders them declines. Dawkins uses the image of a vast number of copies competing for limited space. The bodies that carry them are the means through which the contest is fought, and the bodies themselves are short-lived.",
+    "This picture makes the individual body look less central than we might like. Each generation is a fresh assembly of genes drawn from the previous one, shuffled by reproduction and tested in the world. A gene's longevity depends not on the lifetime of any single animal but on the many bodies it helps to build. Dawkins suggests that the long reach of a replicator, through countless copies in countless bodies, is what makes it the true protagonist of the story.",
+    "Dawkins also stresses that a gene does not act alone. Its effects depend on the other genes in the body and on the environment in which the body develops. The same gene may produce different results in different surroundings, so it is more accurate to speak of genes as carrying instructions whose effects are shaped by context. This is one reason the replicator picture is a way of organising thought rather than a list of simple causes."
+   ]
+  },
+  {
+   "title": "Kin, and the genes they share",
+   "text": [
+    "If genes are the things that matter, then an animal can help a gene by helping any other animal that carries copies of it. Parents share half their genes with each child, and full siblings share on average the same proportion. Helping a close relative therefore spreads copies of the same genes, even when the helper gains nothing directly. The idea, developed by W. D. Hamilton and treated by Dawkins as central, is known as kin selection.",
+    "Dawkins illustrates the point with the social insects. In bees, ants and wasps, males develop from unfertilised eggs and females from fertilised ones. A worker female therefore shares, on average, three quarters of her genes with her full sisters, which is more than she would share with her own offspring. Hamilton's insight was that this unusual arrangement can make it genetically profitable for workers to devote their lives to a colony rather than to reproduce themselves.",
+    "The principle is not that animals calculate their relatives' genes. Dawkins is clear that the mechanism can be simple, such as a tendency to care for nearby young, shaped by selection over generations. A behaviour that tends to help copies of the same genes will spread, whether or not the animal understands why. Kin selection explains a range of cooperative and self-sacrificing behaviour that looked puzzling when judged only by the individual.",
+    "The idea also has a hard edge. Because helping is directed toward those who share genes, altruism can become narrow and selective. A gene that promotes care for relatives will often be better served by discriminating between relatives and strangers. Dawkins suggests that much of what looks like kindness in nature is the expression of genes that are, at bottom, looking after themselves through the bodies of others.",
+    "Dawkins also gives a warning about how such models should be read. A strategy is stable only relative to the alternatives present in a population. Introduce a new kind of behaviour, and the balance can shift, sometimes quickly. Evolution therefore never settles into a final state, but keeps adjusting the mix as the cast of strategies changes."
+   ]
+  },
+  {
+   "title": "Evolutionarily stable strategies",
+   "text": [
+    "Not every contest in nature is decided by brute strength. Dawkins draws on the work of John Maynard Smith to explain how behaviours can be stable in a population without any single animal planning them. Consider a contest over food. One strategy is to fight hard for every prize, which Dawkins calls the hawk. The other is to display and retreat if the opponent escalates, which he calls the dove.",
+    "The outcome depends on the mix. Hawks win against doves, and doves avoid serious injury, but hawks fight each other and risk being badly hurt. In a population made only of hawks, every fight is costly, so the average payoff is poor. A population of doves is vulnerable to a hawk that invades and wins every contest. Maynard Smith's insight was that a particular mixture can be stable, because neither strategy does better than the other when it is common.",
+    "This concept is an evolutionarily stable strategy, a behaviour which, once established, cannot be bettered by any alternative. Dawkins uses it to explain why animals fight in stylised ways, why aggression is often restrained and why contests can be settled by display rather than injury. The important point is that the strategy is a property of the population's mix, and that no animal needs to know the calculation for it to hold.",
+    "The same logic applies to the sexes. A male and a female may each do best by investing differently in their young, and the balance struck between them reflects what pays in the long run. Dawkins shows that patterns of parental care, mate choice and conflict can be understood as the stable outcome of genes competing against other genes. The stability is not a peace treaty. It is the equilibrium that remains when every alternative has been tried and beaten.",
+    "Dawkins returns repeatedly to the importance of reputation. Where animals meet many times and can recognise one another, a cheat can be identified and punished by withdrawing cooperation. Where encounters are one-off and anonymous, the logic weakens, and selfish behaviour is easier to sustain. This helps explain why cooperation is easier to keep going in stable groups than among animals that meet only briefly."
+   ]
+  },
+  {
+   "title": "Cooperation between strangers",
+   "text": [
+    "Cooperation among unrelated animals raises a separate problem. If helping a relative is genetically sensible, why would an animal help a stranger who shares no genes with it? Dawkins examines reciprocal altruism, an idea developed by Robert Trivers, in which one animal helps another on the expectation that the favour will be returned later. Cooperation can be stable when animals meet again and remember how each behaved.",
+    "The problem is a version of the prisoner's dilemma. Two players each gain by defecting while the other cooperates, yet both lose if each defects. Dawkins describes the computer tournaments organised by Robert Axelrod, in which programs played this game repeatedly against one another. The strategies that did best were not the most ruthless. The simplest winner, tit for tat, cooperated on its first move and afterwards copied whatever its opponent had done the previous time.",
+    "Tit for tat succeeded because it was nice, retaliatory and forgiving. It never started a fight, it punished defection promptly, and it returned to cooperation as soon as its partner did. Dawkins uses this to argue that cooperation can evolve among selfish replicators, provided interactions are repeated and reputations matter. The lesson is less about virtue than about a long memory and a willingness to respond.",
+    "Animals in nature rarely play a tournament, but the principle can be seen in grooming partners, shared hunts and many other exchanges where an animal can return a favour later. Dawkins's point is that a gene for cooperation can spread when its bearers reliably cooperate with others who do the same, and that a population of such bearers resists exploitation. Selfishness at the level of the gene is compatible with a great deal of cooperation at the level of the body."
+   ]
+  },
+  {
+   "title": "Memes, the new replicators",
+   "text": [
+    "The final chapter widens the idea beyond biology. Dawkins proposes that culture also has replicators. He calls them memes, coining a word from a Greek root that means something imitated, and gives as examples tunes, catchphrases, ways of making pots and beliefs about gods. A meme spreads from mind to mind by imitation, and like a gene it is copied with variation and selected by its success at being copied.",
+    "Dawkins is explicit that memes are not gene-like in every detail. They are not stored in a physical code the way genes are, and their copying is looser. Yet he argues that the same Darwinian logic applies. Some ideas survive because they are memorable, easy to pass on or appealing to the mind that receives them, whatever their truth. A tune can outlast its composer, and a rumour can outlast the facts that started it.",
+    "This is where the book becomes a warning as well as an explanation. Dawkins suggests that human culture can carry memes that harm their hosts, much as parasites exploit bodies. A belief that spreads because it is compelling may be of no use at all. Humans, he proposes, have a unique capacity to think about their own replicators and to choose against them, which is a kind of freedom that genes never had.",
+    "The book's final argument is in keeping with that message. We are born as replicators, and we can learn to act against our own selfish programming, to be kind in ways that no gene could enforce. Dawkins does not present this as easy. He presents it as the one real choice humans have, and the choice that makes the study of selfish genes useful rather than depressing.",
+    "Dawkins's wider point is that human culture can accumulate and revise ideas far faster than genes ever change. A meme can spread across a continent in a year, while a gene may take many generations to shift. This speed is what makes culture so powerful, and it is also why cultural replicators can spread faster than the wisdom needed to judge them."
+   ]
+  }
+ ],
+ "sources": [
+  "Richard Dawkins, The Selfish Gene, 40th anniversary edition (Oxford University Press, 2016), ISBN 9780198788607, https://openlibrary.org/isbn/9780198788607"
+ ],
+ "written": "2026-12-12"
+}

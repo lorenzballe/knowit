@@ -1,0 +1,73 @@
+{
+ "book": "the-signal-and-the-noise",
+ "title": "The Signal and the Noise",
+ "author": "Nate Silver",
+ "year": 2012,
+ "language": "en",
+ "parts": [
+  {
+   "title": "Too much data, too few predictions",
+   "text": [
+    "Nate Silver's book starts with a paradox. The world produces more data than at any time in history, and yet many predictions remain poor. Silver points to the financial crisis of 2008, when the models used to rate mortgage securities failed to anticipate a collapse, and to the earthquake forecasts in Japan before the disaster of 2011, which had underestimated the risk of a very large quake. In both cases the information existed, and the forecasters did not use it well.",
+    "Silver's central idea is the distinction between signal and noise. The signal is the part of the data that reflects the underlying truth. The noise is the random variation and distraction that surrounds it. Good forecasting means finding the signal and filtering out the noise, and the difficulty is that people tend to see patterns in the noise and miss the signal beneath it.",
+    "He argues that the problem is not a shortage of information but a shortage of humility. Forecasters often believe that more data or more powerful computers will automatically produce better answers. In his view the reverse can be true. The more data we have, the easier it becomes to find false patterns, and the more important it is to test our assumptions against what actually happens.",
+    "The book moves between examples from baseball, poker, weather, politics, economics, chess and climate science. Silver uses them to show that prediction is a practical skill rather than a mystical gift. The best predictors share a set of habits, including a willingness to examine their own errors, and those habits can be learned by anyone who is prepared to keep score.",
+    "Silver's own work as a forecaster of elections runs through the book as a case study. He describes how a model can combine polls, historical patterns and an honest account of uncertainty into a probability, and why such a probability is easy to misread. A forecast that gives one candidate a seventy per cent chance has not failed when the other candidate wins, but a forecaster who never gives any chance to the unlikely outcome has learned nothing from the exercise."
+   ]
+  },
+  {
+   "title": "Why experts often miss",
+   "text": [
+    "Silver draws on the research of Philip Tetlock, a psychologist who spent many years recording the predictions of experts in politics and economics. Tetlock found that many experts did little better than chance on the questions he asked, and that the most famous pundits were often among the least accurate. They were rewarded for confident stories rather than for careful forecasts, and their fame depended on being interesting rather than being right.",
+    "Tetlock divided forecasters into two types, using a distinction taken from an old Greek fragment about the fox and the hedgehog. Hedgehogs hold a single grand theory and apply it to everything. Foxes draw on many small ideas, admit uncertainty and revise their views when the evidence changes. The hedgehogs were more confident and more often wrong, while the foxes were less dramatic and more accurate.",
+    "Silver's lesson is that overconfidence is the main hazard. A forecaster who is sure of a result tends to ignore evidence that does not fit, to round off uncertainty, and to present a single answer when a range of outcomes is possible. Good forecasters, by contrast, give probabilities, update them as new information arrives, and accept that they will sometimes be surprised.",
+    "He also notes the role of incentives. Commentators who make dramatic predictions are noticed and invited back, whether or not they were right, so the market for forecasts rewards style over accuracy. Silver suggests that anyone who makes predictions should keep a record of them, since a record is the surest way to find out where judgement fails and where it is reliable.",
+    "The problem is not confined to pundits. Silver describes how experienced professionals in many fields can become confident in methods that have never been checked against outcomes. The remedy is to measure, to publish the results, and to be willing to see one's reputation fall when the measurements are unkind. Few people find this comfortable, which is one reason the habit is rare."
+   ]
+  },
+  {
+   "title": "Bayes and the updating of belief",
+   "text": [
+    "At the heart of the book is Bayes' theorem, a rule from the eighteenth century for updating belief in the light of new evidence. The theorem says that a sensible estimate combines what was believed before the evidence arrived with how likely that evidence would be if the belief were true. Silver presents it as the logic that good forecasters follow instinctively when they revise a view.",
+    "A simple example shows why it matters. Suppose a test for a rare condition is quite accurate but gives an occasional false alarm among the many healthy people tested. A positive result sounds alarming, yet if the condition is rare, most positive results may still come from healthy people. The starting frequency of the condition, before any test is taken, must be part of the calculation, and people who ignore it routinely overstate what the test shows.",
+    "Silver stresses that the prior belief should be a starting point rather than a fixed conviction. A forecaster who refuses to revise a belief in the face of new data is not being rigorous. He is being stubborn. The Bayesian approach asks the forecaster to say how strongly the evidence should move the estimate, and then to let it do so, even when the change is uncomfortable.",
+    "This is also why Silver favours probability over certainty. A forecast that says something is likely can be judged over many cases, and it can be revised quickly when conditions change. A forecast that declares an outcome certain offers no such check and leaves no room for learning. When the certain forecast fails, the failure is complete, and the forecaster rarely learns what the error was.",
+    "The same method applies to the way we judge the news. A dramatic report should move our beliefs only as far as the report is likely to be true, given how often such reports prove accurate and how often they do not. Silver's point is that ordinary judgement can be sharpened by asking, each time, how much the new information really changes the odds, and how much it merely feels as though it does."
+   ]
+  },
+  {
+   "title": "Weather, calibration and steady progress",
+   "text": [
+    "Silver turns to the weather as an example of a field that has improved greatly over decades. Forecasters at the United States National Weather Service and elsewhere have made steady gains in accuracy, helped by better satellites, faster computers and more careful models. Their progress came from testing forecasts against outcomes year after year, rather than from a single clever insight.",
+    "The key virtue of weather forecasting is calibration. When a forecaster says there is a given chance of rain, rain should fall on about that share of the days he gives that chance. Silver describes forecasters who have learned this habit and who are honest about their uncertainty. Many other fields present forecasts as certainties, and their practitioners are never asked to show how often they were right.",
+    "He contrasts this with the sort of prediction that tells audiences what they want to hear. Weather forecasters have a clear and quick feedback loop, since each day brings a verdict. Economists and political analysts often receive no such feedback, or receive it only years later, and so they can go on making the same mistakes without penalty. The absence of feedback is itself a reason for the poor record.",
+    "Silver's point is that progress is possible in prediction, but only where forecasters measure their results, correct their methods and accept that a forecast is a probability and not a promise. A forecaster who is willing to be scored is one who can improve. A forecaster who avoids being scored can remain confident indefinitely, which is a comfortable position and a poor guide to the future.",
+    "The weather example also shows the value of many small improvements. No single change transformed the forecast. Better observation, better models and better communication each added a little, and together they moved the accuracy of a three-day forecast well beyond what earlier generations could achieve. Silver suggests that the same patience is available in other fields, though it is less often practised."
+   ]
+  },
+  {
+   "title": "Models that break",
+   "text": [
+    "Models are indispensable, Silver writes, but they can give false comfort. He describes the mortgage market before 2008, when rating agencies assigned top grades to securities built from risky loans. The models assumed that defaults in different regions were largely unconnected, so a fall in one area was thought unlikely to spread. When house prices fell across the country at once, the assumption collapsed and the ratings proved badly wrong.",
+    "Silver's account of earthquake prediction makes a similar point. Scientists had relied on a statistical pattern that linked the frequency of large quakes to the frequency of smaller ones. The pattern fits much of the past record, but it can mislead when extreme events occur more often than the model allows. The coast of Japan had been assessed as less dangerous than it turned out to be, and the models gave planners a false sense of security.",
+    "A third example is the attempt to predict influenza from internet search queries. The early results were impressive, but the method later over-predicted outbreaks, because it had fitted patterns that were partly accidental. Silver presents this as overfitting: a model that matches the past so closely that it mistakes noise for signal, and then fails when the future departs from the old pattern.",
+    "The remedy is to test models on data they were not built from, to prefer simpler explanations where they work as well as complicated ones, and to ask openly what the model assumes. A model is a simplified map. The danger lies in forgetting where its simplifications fail, and in treating its output as a fact about the world rather than as a claim that needs checking.",
+    "Silver also warns about the pull of big datasets. When there is a great deal of information, it is easy to find correlations that look meaningful and are not. Testing a hypothesis on the same data that suggested it is one of the commonest ways to deceive oneself, and the discipline of holding back fresh data for the test is one of the simplest protections a forecaster can use."
+   ]
+  },
+  {
+   "title": "Learning to find the signal",
+   "text": [
+    "Silver closes with a call for humility and effort. Prediction is hard, and no method removes the uncertainty of a complex world. But the disciplines that help are available to anyone. They include stating probabilities, gathering evidence from several sources, testing ideas against outcomes, and keeping track of one's own errors.",
+    "He argues that science itself has a noise problem. He discusses the claim, made by the epidemiologist John Ioannidis, that many published research findings are likely to be false, because of small samples, flexible analysis and a bias toward exciting results. The remedy is a scientific culture that values replication, openness about uncertainty and the publication of negative results, so that the signal can be told apart from the noise over time.",
+    "Silver returns often to the lessons of poker and of sport, where feedback is quick and results are measured. Those fields teach that skill shows up in the long run, that luck can dominate short periods, and that the best players study their mistakes rather than defending their reputations. They also show that a good player can lose a great deal of money in a single evening without having played badly.",
+    "The book's practical message is that prediction is a discipline rather than a gift. Those who approach the future with caution, a willingness to revise their views and a habit of checking their own work can gain a real edge. The edge is seldom dramatic. It is the steady accumulation of small corrections that separates a reliable forecaster from one who is merely confident.",
+    "The final lesson is that the signal is worth the search, even when it is never perfectly clear. Silver's message to readers is to stop expecting certainty from the world and to start demanding honest estimates from themselves and from those who advise them. A world full of data offers a great deal of noise, and the people who learn to tell the two apart are the ones who see furthest."
+   ]
+  }
+ ],
+ "sources": [
+  "Nate Silver, The Signal and the Noise: Why So Many Predictions Fail but Some Don't, ISBN 9780143125082, https://openlibrary.org/isbn/9780143125082"
+ ],
+ "written": "2026-12-12"
+}

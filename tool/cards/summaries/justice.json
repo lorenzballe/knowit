@@ -1,0 +1,72 @@
+{
+ "book": "justice",
+ "title": "Justice",
+ "author": "Michael J. Sandel",
+ "year": 2009,
+ "language": "en",
+ "parts": [
+  {
+   "title": "Trolleys and hard choices",
+   "text": [
+    "Michael Sandel opens his book with a runaway trolley. Five workers stand on the main track, unable to move, and the trolley is hurtling towards them. You stand beside a lever that can divert it onto a side track, where it will kill one worker instead. Most people say they would pull the lever. Sandel then changes the story. You are on a footbridge above the track, and the only way to stop the trolley is to push a large stranger off the bridge and onto the rails. Most people refuse, although the arithmetic is the same.",
+    "The puzzle is an old one in moral philosophy, and Sandel uses it to show that our judgements do not come from counting alone. They reflect something about what we think it means to kill, to use another person or to be responsible for an outcome we did not intend. His aim is not to settle the trolley problem. It is to show that thinking about justice requires us to examine our intuitions, rather than trust them blindly or dismiss them as noise.",
+    "The book grew out of a popular course at Harvard and is organised around a simple question: what is the right thing to do? Sandel notes that people argue about justice all the time, over taxes, wages, university admissions, war and punishment, but seldom stop to ask what their arguments assume. Each chapter brings out a different theory of justice, tests it against concrete cases and asks readers to say where they stand.",
+    "Sandel asks readers to be honest about their reactions. If you would pull the lever but would not push the stranger, something other than the number of lives is at work. Working out what that something is becomes the way into the major theories that follow. It also sets the standard for the book as a whole: moral reasoning should be argued openly, with reasons, and should be ready to revise itself when a case exposes a flaw."
+   ]
+  },
+  {
+   "title": "Maximising happiness",
+   "text": [
+    "The first major theory Sandel examines holds that the right action is the one that produces the greatest happiness for the greatest number. Jeremy Bentham built his reform of law and punishment on this principle, and John Stuart Mill refined it, arguing that the quality of pleasures matters as well as their quantity. For a utilitarian the trolley decision is easy. Five lives outweigh one, and the footbridge case differs only in how we feel about it.",
+    "Sandel shows the appeal of the view. It is democratic in spirit, since everyone's happiness counts equally, and it promises a rational method for public policy: weigh the costs and benefits and choose the option that does the most good. Governments and economists reason this way constantly, and it is hard to object to a policy that prevents more suffering than it causes.",
+    "The difficulties appear when the theory meets the details of ordinary life. Sandel uses the sale of tickets to show this. When a popular event sells out, a scalper can resell a ticket at a higher price, and a buyer may be willing to pay it. A utilitarian might conclude that the sale makes everyone better off, since both sides prefer the trade. Yet many people feel that something is wrong with profiting from another person's desire for a seat, and the calculation of happiness struggles to explain that feeling.",
+    "Sandel's most serious objection is that utilitarianism has trouble respecting rights. If a majority would be happier by punishing an innocent person, or by sacrificing a minority, the theory seems to permit it, unless some further calculation intervenes. Sandel does not say the theory is worthless. He says that a view which can be satisfied by adding up feelings struggles to respect the individual, and that the trolley intuition may be a sign of that deeper concern.",
+    "Sandel also notes a difficulty of measurement. Utilitarian reasoning requires that the pleasures and pains of different people can be weighed on a common scale, yet feelings resist precise comparison. A policy that looks sound on one estimate of happiness may look very different on another, and the choice of measure can quietly decide the result."
+   ]
+  },
+  {
+   "title": "Freedom and what we owe",
+   "text": [
+    "The second theory starts from a different intuition. Libertarians hold that people own themselves and the fruits of their labour, and that justice means respecting voluntary exchanges. Robert Nozick, in Anarchy, State, and Utopia, argued that a state limited to protecting rights is the only legitimate state, and that taking part of people's earnings in taxes is a kind of forced labour.",
+    "Nozick's best-known illustration uses the basketball player Wilt Chamberlain. Suppose a distribution of wealth is just. Then fans freely pay to watch Chamberlain play, a small sum each, and they are happy to do so. Over a season he earns far more than anyone else. Nozick argues that the new distribution is just too, since it arose from free choices, and that restoring the original pattern would require interfering with those choices.",
+    "Sandel takes the argument seriously because it captures something real. People do have a claim to what they earn through their own efforts, and a free society values choice. But he asks whether the libertarian view can explain why we should care about the conditions in which choices are made. A market can be free and still rest on unequal starting points, inherited wealth and luck. A theory of justice has to say something about these, and the libertarian account has little to offer.",
+    "The libertarian also has difficulty with obligations we did not choose. Sandel points out that people are born into families, communities and countries whose histories shape them, and that many of their duties, to parents, neighbours or fellow citizens, do not come from contracts. A theory that counts only voluntary agreements may miss much of what we owe one another.",
+    "Sandel also points out that the market is not a natural order standing apart from politics. Even when every transaction is voluntary, the rules of property, contract and inheritance were set by a political community. Someone decides what can be owned, what can be sold and what protections workers receive, and those decisions reflect moral and political judgements. The libertarian treats the market as a given, but it is a human arrangement that can be designed in many ways."
+   ]
+  },
+  {
+   "title": "Fairness behind a veil",
+   "text": [
+    "John Rawls offered the most influential response to both views in A Theory of Justice, published in 1971. His method was a thought experiment. Imagine choosing the principles that will govern society from behind a veil of ignorance, not knowing your talents, class, religion, race or place in the order of things. Rawls argued that rational people in that position would choose fair principles, because they could not know whether they would end up advantaged or disadvantaged.",
+    "From behind the veil, Rawls argued, people would agree to two principles. The first guarantees equal basic liberties for everyone. The second allows social and economic inequalities only if they benefit the least advantaged and are attached to positions open to all. This second principle, often called the difference principle, lets people earn more, but only in ways that also raise the position of those at the bottom.",
+    "Sandel explains why the idea is so attractive. It takes the intuition of fairness seriously, because it asks us to set aside advantages we did not earn. It is also a more modest standard than the utilitarian's, since a large gain for the many cannot override the basic rights of the few. Many readers find that when they imagine themselves unsure of their place in society, their sense of justice shifts towards protecting the weakest.",
+    "Sandel presses the critics too. Communitarian thinkers argue that the veil describes a self with no history, no attachments and no loyalties, a person who chooses without belonging to anything. Sandel suggests that this picture of the self is thin. Our obligations come from the communities we live in and the stories we inherit, and a theory of justice that ignores them may fail to explain why we owe anything to people we did not choose.",
+    "Sandel also notes that the veil is a device for reasoning rather than a historical event. Nobody chooses principles from behind it in ordinary life. Rawls's purpose is to help people set aside the advantages and prejudices that distort their judgement. Sandel accepts the value of that discipline while doubting that it can be pursued without some account of the shared community in which the principles will apply."
+   ]
+  },
+  {
+   "title": "What we deserve",
+   "text": [
+    "The fifth part turns to desert. Many arguments about justice assume that people deserve what they achieve, or what they lack. Sandel asks what that assumption means. Aristotle argued that the best flute players should get the best flutes, because flutes exist to be played well, and a reward should match the excellence that serves the purpose of the thing. The idea that rewards should follow merit has deep roots.",
+    "Modern societies also reward merit, but merit is hard to define. Talent is partly a matter of luck. Nobody chooses their genes, their early schooling or the economy that happens to value their skills. Sandel argues that a meritocracy can lead winners to believe they earned their success entirely, and so to look down on those who did not succeed. That belief can corrode solidarity, and it can persuade the losers that their failures are their own fault.",
+    "Immanuel Kant offers a different foundation for justice, centred on respect for persons as ends rather than as means. For Kant, people must never be treated merely as instruments, and their dignity is not a reward for their achievements. Sandel finds in this idea a way of answering the meritocratic temptation, because dignity is owed to everyone, whatever their talent or wealth.",
+    "Sandel asks readers to see that disputes about desert and dignity cannot be settled by formulas. Whether a surgeon deserves a higher income than a nurse, or whether a struggling family should receive help, depends on judgements about what the economy is for and what people owe one another. These are moral judgements, and treating them as technical problems hides the choices they contain.",
+    "Sandel's concern with meritocracy is also a concern about how success is explained. When people believe that their position is the product of their own effort alone, they may treat public support as charity rather than as a shared obligation. He suggests that a more humble understanding of talent, one that recognises the role of luck and community, would make it easier to sustain the solidarity a fair society needs."
+   ]
+  },
+  {
+   "title": "A public life of argument",
+   "text": [
+    "The final chapters argue that justice is a question for citizens as much as for philosophers. Sandel holds that the most important public disputes are disputes about what the common good requires. Citizens who avoid moral argument leave the field to markets and to whoever is loudest. He regards a readiness to argue about values as the heart of democratic life.",
+    "His own position leans towards a politics of the common good. He believes that a just society cultivates civic virtue, so that people care about the shared life they hold together, rather than leaving every good to private choice. This does not mean imposing one vision of the good life. It means giving citizens the chance to deliberate publicly about what their institutions honour and what they neglect.",
+    "He warns against two dangers. One is the hope that markets can settle questions of value, so that whatever can be bought is treated as properly allocated. The other is a politics without argument, where disagreements are treated as matters of taste or identity and nobody expects to be persuaded. Both avoid the harder work of asking what the good life requires and what we owe each other.",
+    "Sandel's appeal to public argument does not require agreement on every question. It requires a willingness to examine reasons together, to accept that fellow citizens may hold serious convictions, and to look for common ground where it exists. A politics of this kind is slower and less tidy than one run by markets or by opinion polls, but Sandel argues it is the way a diverse society must decide together what justice demands.",
+    "Sandel closes by urging readers to take part. Justice is a matter of argument, and argument requires listening to people with whom one disagrees and being open to changing one's mind. The trolley that opened the book stays with the reader because it forced a choice. Sandel hopes readers will carry the habit of asking why they think what they think, and whether their reasons would hold up in front of others."
+   ]
+  }
+ ],
+ "sources": [
+  "Michael J. Sandel, Justice: What's the Right Thing to Do? (2009), ISBN 9780374532505, https://openlibrary.org/isbn/9780374532505"
+ ],
+ "written": "2026-12-12"
+}
