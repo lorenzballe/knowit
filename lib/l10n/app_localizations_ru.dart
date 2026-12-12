@@ -8980,6 +8980,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTipReminder => 'Напоминание';
 
   @override
+  String get profileGuideTitle => 'Здесь вы настраиваете Astute';
+
+  @override
+  String get profileGuideLine => 'Ваши темы, навыки и напоминание — чуть ниже.';
+
+  @override
+  String get profileGuideClose => 'Закрыть';
+
+  @override
   String get learnTitle => 'Учиться';
 
   @override

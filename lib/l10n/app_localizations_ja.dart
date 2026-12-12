@@ -7985,6 +7985,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileTipReminder => 'リマインダー';
 
   @override
+  String get profileGuideTitle => 'ここでAstuteを自分好みに';
+
+  @override
+  String get profileGuideLine => 'テーマ、スキル、リマインダーはこのすぐ下です。';
+
+  @override
+  String get profileGuideClose => '閉じる';
+
+  @override
   String get learnTitle => '学ぶ';
 
   @override

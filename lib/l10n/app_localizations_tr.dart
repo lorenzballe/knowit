@@ -8239,6 +8239,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileTipReminder => 'Hatırlatıcı';
 
   @override
+  String get profileGuideTitle => 'Astute\'u burada kendine göre ayarla';
+
+  @override
+  String get profileGuideLine =>
+      'Konuların, becerilerin ve hatırlatıcın hemen aşağıda.';
+
+  @override
+  String get profileGuideClose => 'Kapat';
+
+  @override
   String get learnTitle => 'Öğren';
 
   @override

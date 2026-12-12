@@ -571,8 +571,18 @@ class ChallengeTile extends StatefulWidget {
   /// The head's mark.
   static const double markSide = 16;
 
-  /// How tall the emblem's room is on a tile [width] wide.
-  static double artFor(double width) => (width * 0.6).roundToDouble();
+  /// How wide and tall the emblem is on a tile [width] wide: a compact
+  /// mark in the tile's lower corner, beside the name, so a tile is a
+  /// short card rather than a square poster.
+  static double artFor(double width) =>
+      (width * 0.3).clamp(44.0, 56.0).roundToDouble();
+
+  /// The room the skill has across the top, [inner] wide.
+  static double skillRoom(double inner) => inner;
+
+  /// The room the name and the figure have beside the emblem.
+  static double nameRoom(double inner) =>
+      inner - artFor(inner + pad.horizontal) - 8;
 
   static const double _afterTitle = 5;
 
@@ -668,11 +678,18 @@ class ChallengeTile extends StatefulWidget {
       context,
       upper(context, look.skill),
       skillStyle,
-      inner - markSide - 7,
+      skillRoom(inner),
       size: 9.5,
       least: 7,
     ),
-    fitSize(context, look.title, titleStyle, inner, size: 23, least: 12),
+    fitSize(
+      context,
+      look.title,
+      titleStyle,
+      nameRoom(inner),
+      size: 19,
+      least: 12,
+    ),
     fitSize(context, look.line, lineStyle, inner, size: 12.5, least: 9),
   );
 
@@ -698,7 +715,7 @@ class ChallengeTile extends StatefulWidget {
       return h;
     }
 
-    double head = markSide, title = 0, foot = 0;
+    double head = 0, title = 0, foot = 0;
     for (final ChallengeLook look in looks) {
       final (double s, double t, _) = sizesFor(context, look, inner);
       head = math.max(
@@ -706,30 +723,30 @@ class ChallengeTile extends StatefulWidget {
         measure(
           upper(context, look.skill),
           skillStyle(Colors.black, s),
-          inner - markSide - 7,
+          skillRoom(inner),
         ),
       );
       title = math.max(
         title,
-        measure(look.title, titleStyle(Colors.black, t), inner),
+        measure(look.title, titleStyle(Colors.black, t), nameRoom(inner)),
       );
       if (look.figure case final ChallengeFigure f) {
         foot = math.max(
           foot,
           math.max(
-            measure(f.label, figureLabelStyle(Colors.black), inner),
-            measure(f.value, figureStyle(Colors.black), inner),
+            measure(f.label, figureLabelStyle(Colors.black), nameRoom(inner)),
+            measure(f.value, figureStyle(Colors.black), nameRoom(inner)),
           ),
         );
       }
     }
     return (pad.top +
             head +
-            6 +
-            artFor(width) +
             8 +
-            title +
-            (foot > 0 ? _afterTitle + foot : 0) +
+            math.max(
+              artFor(width),
+              title + (foot > 0 ? _afterTitle + foot : 0),
+            ) +
             pad.bottom)
         .ceilToDouble();
   }
@@ -779,10 +796,10 @@ class _ChallengeTileState extends State<ChallengeTile> {
               ),
             ),
             Positioned(
-              left: 0,
               right: 0,
-              top: ChallengeTile.pad.top + 4,
-              height: art + 24,
+              bottom: 0,
+              width: art + ChallengeTile.pad.horizontal + 12,
+              height: art + ChallengeTile.pad.vertical + 12,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
@@ -800,6 +817,10 @@ class _ChallengeTileState extends State<ChallengeTile> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // The skill across the top in small capitals; below it
+                  // the name, with the emblem beside it in the corner. A
+                  // short card, so four sit in about the height of one
+                  // shelf of cards.
                   Text(
                     upper(context, look.skill),
                     key: const ValueKey('challenge-skill'),
@@ -811,50 +832,67 @@ class _ChallengeTileState extends State<ChallengeTile> {
                       skill,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  SizedBox(
-                    height: ChallengeTile.artFor(box.maxWidth),
-                    child: Center(
-                      child: hasEmblem(look.mark)
-                          ? GameEmblem(
-                              mark: look.mark,
-                              vivid: look.tone.vivid,
-                              size: ChallengeTile.artFor(box.maxWidth),
-                            )
-                          : ChallengeMarkView(
-                              mark: look.mark,
-                              colour: ink,
-                              size: ChallengeTile.artFor(box.maxWidth) * 0.6,
-                            ),
-                    ),
-                  ),
                   const SizedBox(height: 8),
-                  Text(
-                    look.title,
-                    textScaler: scaler,
-                    style: ChallengeTile.titleStyle(ink, title),
-                  ),
-                  if (figure != null) ...[
-                    const SizedBox(height: ChallengeTile._afterTitle),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: '${figure.label}  ',
-                            style: ChallengeTile.figureLabelStyle(
-                              ink.withValues(alpha: 0.74),
-                            ),
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                look.title,
+                                textScaler: scaler,
+                                style: ChallengeTile.titleStyle(ink, title),
+                              ),
+                              if (figure != null) ...[
+                                const SizedBox(
+                                  height: ChallengeTile._afterTitle,
+                                ),
+                                Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: '${figure.label}  ',
+                                        style: ChallengeTile.figureLabelStyle(
+                                          ink.withValues(alpha: 0.74),
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: figure.value,
+                                        style: ChallengeTile.figureStyle(ink),
+                                      ),
+                                    ],
+                                  ),
+                                  key: const ValueKey('challenge-figure'),
+                                  textScaler: scaler,
+                                ),
+                              ],
+                            ],
                           ),
-                          TextSpan(
-                            text: figure.value,
-                            style: ChallengeTile.figureStyle(ink),
+                        ),
+                        const SizedBox(width: 8),
+                        SizedBox.square(
+                          dimension: art,
+                          child: Center(
+                            child: hasEmblem(look.mark)
+                                ? GameEmblem(
+                                    mark: look.mark,
+                                    vivid: look.tone.vivid,
+                                    size: art,
+                                  )
+                                : ChallengeMarkView(
+                                    mark: look.mark,
+                                    colour: ink,
+                                    size: art * 0.6,
+                                  ),
                           ),
-                        ],
-                      ),
-                      key: const ValueKey('challenge-figure'),
-                      textScaler: scaler,
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ],
               ),
             ),

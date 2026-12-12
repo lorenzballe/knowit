@@ -31,7 +31,6 @@ import 'models/pill.dart';
 import 'screens/intro_screen.dart';
 import 'screens/loves_screen.dart';
 import 'screens/profile_screen.dart';
-import 'screens/tune_screen.dart' show TuneScreen;
 import 'screens/explore_screen.dart';
 import 'screens/first_card_screen.dart';
 import 'screens/paywall_screen.dart';
@@ -68,6 +67,7 @@ import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
+import 'widgets/profile_guide.dart' show GuideCue;
 import 'widgets/profile_tip.dart' show showProfileTip;
 import 'widgets/sign_in_sheet.dart';
 import 'widgets/your_week_sheet.dart' show showYourWeek;
@@ -1950,21 +1950,19 @@ class _AstutoShellState extends State<AstutoShell>
     widget.openTune?.addListener(_openTune);
   }
 
-  /// From the tip after the first day: Profile, and Tune your mix over it,
-  /// once the page has arrived.
+  /// From the tip after the first day: Profile itself, where the tip's
+  /// three things are. Profile listens to the same counter and, once the
+  /// tab has arrived, brings the subjects up and lights them, the skills
+  /// and the reminder in turn (lib/widgets/profile_guide.dart). Nothing is
+  /// pushed over it: the tab bar stays the way back.
   void _openTune() {
     if (!mounted) return;
     _goTo(2, by: 'tip');
-    Future<void>.delayed(const Duration(milliseconds: 360), () {
-      if (!mounted) return;
-      Navigator.of(context).push<Set<String>>(
-        MaterialPageRoute(
-          builder: (_) =>
-              TuneScreen(app: widget.app, picked: {...widget.app.pickedTopics}),
-        ),
-      );
-    });
+    _profileGuide.start();
   }
+
+  /// Profile's guide, started by "Open Profile".
+  final GuideCue _profileGuide = GuideCue();
 
   @override
   void didUpdateWidget(covariant AstutoShell old) {
@@ -1983,6 +1981,7 @@ class _AstutoShellState extends State<AstutoShell>
   void dispose() {
     widget.widgetOpen?.removeListener(_followWidget);
     widget.openTune?.removeListener(_openTune);
+    _profileGuide.dispose();
     _pages.removeListener(_followPage);
     _pages.dispose();
     _jump.dispose();
@@ -2294,6 +2293,7 @@ class _AstutoShellState extends State<AstutoShell>
         account: widget.account,
         onSignedOut: widget.onSignedOut,
         onToday: (tile) => _goTo(0, by: 'shelf', tile: tile),
+        guide: _profileGuide,
       ),
     ];
     // Each tab is a screen of its own, in front only while it is the tab
