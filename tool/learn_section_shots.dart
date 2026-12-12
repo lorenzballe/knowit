@@ -7,6 +7,8 @@
 //
 // A camera, not a check: it lives outside test/ so CI never runs it. The
 // pictures land in tool/shots/learn/; copy them to assets/brand/review/.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,6 +21,8 @@ import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/explore/explore_engine.dart';
+import 'package:astuto/widgets/web/card_thumb.dart';
+import 'package:astuto/sync/book_audio_client.dart';
 
 import '../test/explore/core_harness.dart';
 
@@ -87,6 +91,11 @@ Future<void> _shot(
       ),
     ),
   );
+  // The covers decoded off the fake clock, as a phone has them.
+  for (int i = 0; i < 3; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
+    await tester.pump(const Duration(milliseconds: 200));
+  }
   for (int i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 200));
   }
@@ -121,6 +130,17 @@ Widget _explore(BuildContext context, AppState app, String lang) {
 
 void main() {
   setUpAll(loadFonts);
+  // The books' real covers from the site's folder, and the voice there.
+  final Map<String, ImageProvider> covers = {};
+  setUp(() {
+    BookAudioClient.reachable = () => true;
+    CardThumb.image = (url) => covers.putIfAbsent(
+      url.pathSegments.last,
+      () => MemoryImage(
+        File('web/cards/covers/${url.pathSegments.last}').readAsBytesSync(),
+      ),
+    );
+  });
 
   for (final (String lang, Brightness b, String name) in [
     ('it', Brightness.dark, 'learn-it'),
