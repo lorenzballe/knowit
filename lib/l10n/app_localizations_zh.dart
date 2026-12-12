@@ -7730,6 +7730,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalWhyTitle => '你为什么想学习？';
 
   @override
+  String get personalWhyLine => '选一个。我们会据此为你挑选卡片。';
+
+  @override
   String get personalWhyWork => '为了工作';
 
   @override
@@ -7749,6 +7752,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get personalTimeTitle => '每天多少时间？';
+
+  @override
+  String get personalTimeLine => '每天一点，胜过偶尔很多。';
 
   @override
   String personalMinutes(int minutes) {

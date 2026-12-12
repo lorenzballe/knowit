@@ -1,0 +1,73 @@
+{
+ "book": "the-black-swan",
+ "title": "The Black Swan",
+ "author": "Nassim Nicholas Taleb",
+ "year": 2007,
+ "language": "en",
+ "parts": [
+  {
+   "title": "A bird that should not exist",
+   "text": [
+    "Nassim Nicholas Taleb opens with a simple observation about swans. For centuries, Europeans had seen only white ones, so the sentence \"all swans are white\" carried the weight of a law of nature. Then explorers reached Australia and found black swans there. One sighting ended a belief that no number of white swans could ever have proved. Taleb uses the episode to introduce his central idea, the black swan: an event that lies outside what we expect, carries a massive impact, and is explained afterwards as if it had been predictable all along.",
+    "The book is about how little we know about the events that shape history, and how confidently we pretend otherwise. Taleb's examples range widely. A little-known book becomes a best seller, a handful of firms grow into giants, markets crash and wars break out, and the attacks of September 2001 change the course of politics. In each case the surprise was the event itself, while the explanations that followed sounded far more certain than the forecasts that came before.",
+    "Taleb writes as a former options trader who spent years making money from the things that other people insisted could not happen. That background shapes his tone. He is less interested in the abstract theory of probability than in the practical damage done by people who use it badly, from bankers with risk models to pundits with forecasts. He is blunt about the experts who fill newspapers and conferences, and he does not expect them to thank him.",
+    "The idea rests on three features. A black swan is rare, it has an extreme impact, and, once it has happened, we make it seem predictable. Taleb regards the third feature as the most dangerous. After the event we build a neat account of why it occurred, and that account convinces us that the world is more orderly than it is. The rest of the book is an attack on that comfort, and an argument for living with what cannot be foreseen.",
+    "The chapters that follow move from swans to markets, and from history to the everyday decisions of a person choosing a career or a house. Taleb does not claim that every event is a black swan. Most days are ordinary, and most of what happens can be explained reasonably well. His argument is narrower and more useful: the events that matter most to a society are the ones that routine knowledge handles worst."
+   ]
+  },
+  {
+   "title": "The turkey and its confidence",
+   "text": [
+    "To make the problem concrete, Taleb tells the story of a turkey. A farmer feeds it every morning, and each feeding is a small piece of evidence that the farmer is a kind and reliable provider. Day after day the record grows, and so does the turkey's confidence. From the bird's point of view, nothing could look safer. Then comes the day before Thanksgiving. The food does not arrive, and the turkey learns what its data could never have shown it.",
+    "The turkey is not foolish. Its reasoning is sound on everything it has observed, which is exactly the trouble. A long run of past regularity is a weak guide when the process producing it is about to change. Taleb aims the lesson at anyone whose sense of security rests on a quiet record: the trader whose risk model has never seen a crash, the engineer who has never seen a flood large enough to topple a levee, the citizen who assumes that the peace of recent decades will simply continue. A calm history is not evidence that the danger has gone.",
+    "Taleb connects this to the old problem of induction, the philosophical puzzle that no number of observations proves a general rule. The problem bites hardest in practice when the observations are the wrong kind. A sample that contains no extreme events will produce a model that assigns them almost no weight. The model then looks precise and reassuring, and it is most dangerous exactly when the rare event finally arrives, because the people relying on it have no plan for that day.",
+    "The turkey teaches a lesson about the gap between what we have seen and what could happen. Taleb asks his readers to notice how much of their knowledge is built across that gap without their noticing it. The useful question is not how reliable the past has been, but what the day before Thanksgiving would look like in one's own life, and whether anyone would recognise it in time.",
+    "The turkey's error was not in its arithmetic but in its assumptions about the world. A better question for the turkey would have been what kind of world feeds animals on a fixed schedule, and what the farmer's purpose might be. Taleb wants readers to ask that second kind of question about their own sources of comfort."
+   ]
+  },
+  {
+   "title": "Mediocristan and Extremistan",
+   "text": [
+    "Taleb draws a distinction between two kinds of world. In Mediocristan, no single item can change the total very much. Gather a thousand adults and add the tallest of them to the group, and the average height barely moves. Human height and weight, and most ordinary measurements, live here. The familiar bell curve describes them well, and the future of such quantities is tame. Few surprises can be large enough to matter.",
+    "In Extremistan, one observation can dominate everything. Wealth is the obvious case. Put a billionaire into a room of ordinary people and the average fortune soars, while the typical person in the room is unchanged. Book sales, the sizes of cities, the number of citations a paper receives and the earnings of authors follow the same pattern. A few enormous winners account for most of the total, and no amount of routine observation tells you when the next giant will appear.",
+    "The mistake Taleb warns against is applying the tools of Mediocristan to the problems of Extremistan. Economists and risk managers often fit bell curves to financial prices, and the curves say that large moves are almost impossible. Yet markets move in jumps and clusters that such curves cannot produce. Taleb argues that the models are most confident where they have the least right to be, and that the costs of their errors fall on everyone except the people who built them.",
+    "He also describes what he calls the ludic fallacy, the habit of treating the real world as if it were a casino. In a casino the odds are known, the outcomes are listed and the dice are fair. Games are useful for teaching probability, but they flatter us. A gambler knows exactly what might come up, whereas a publisher, a doctor or a policymaker usually does not, and the unknown outcomes are the ones that matter most.",
+    "Taleb's point is not that probability is useless. It is that the tools must match the territory. A thermometer is excellent for temperature and poor for judging a novel, and a model built on routine variation is excellent for routine variation and dangerous when extremes dominate. Knowing which kind of world one is in is the first and often the hardest step."
+   ]
+  },
+  {
+   "title": "Stories we tell after the fact",
+   "text": [
+    "Humans are storytellers, and Taleb thinks this is both our gift and our weakness. We take a sequence of events and fit it into a tidy account with a cause, a hero and a moral. The story gives us a feeling of understanding, which is comforting and reduces anxiety. But these accounts are usually assembled after the outcome is known, so they mistake luck for design and make the past look more inevitable than it was.",
+    "Taleb calls this the narrative fallacy. Before an event, many outcomes were possible. Afterwards, one of them dominates our memory and our explanations. Ask people why a company succeeded and they will point to its vision and discipline. Those qualities may be real, but many firms with the same vision and discipline failed, and those failures are forgotten because they make no good story. The survivors become the examples, and the rest disappear from view.",
+    "The problem is worst in journalism and history. Newspapers explain each day's market movement with a cause, although the same movement might have had no cause at all. Biographies of successful people present a sequence of wise decisions and leave out the countless gambles that went nowhere. The survivors write the books, and the failures stay unread. Taleb suggests that this filtering makes us systematically overconfident about how much skill and foresight can achieve.",
+    "Taleb's remedy is not to stop telling stories, which would be impossible, but to remember that they are stories. When we hear an explanation of why something happened, we should ask what else might have happened, and how much of the outcome was chance. The question is a small habit of mind. It guards against the most common error the book describes, which is the belief that the past was always going to turn out the way it did.",
+    "Ask any group of people to explain a famous financial crisis and each will offer a tidy account, usually one that fits their existing views. The more confident the explanation, the more it deserves a second look. Taleb would have them test it by asking what the account predicts that they had not already seen."
+   ]
+  },
+  {
+   "title": "Black swans, good and bad",
+   "text": [
+    "Black swans are not always disasters. Taleb distinguishes negative black swans, such as wars and financial crashes, from positive ones, such as the printing press, the spread of personal computers and the rise of the internet. Each reshaped the world in ways almost nobody had foreseen, and each arrived as a surprise to the people living through it. Taleb is interested in both kinds, because the same mechanism drives them.",
+    "The mechanism is that a few events produce most of the effects. In a world of extremes, a handful of winners carry the total, and the gains from one important idea can dwarf everything that came before it. Taleb's own career in options rested on this asymmetry. Cheap protection against rare disasters can pay off enormously when a disaster occurs, although in most years it simply costs a little money. He admits that this is a bet on the unexpected, and he sees it as a bet worth making in some form.",
+    "Taleb is hard on forecasters who predict the future in detail. Their predictions tend to be wrong on the events that matter most, and their confidence makes it harder to prepare for the events they missed. He cites evidence that many experts forecast little better than chance within their own fields, while remaining sure of themselves. The lesson is to stop asking for precise predictions and to ask instead which errors would be catastrophic, and how to survive them.",
+    "The approach he recommends is often called the barbell. Keep most of your resources in extremely safe assets, and place a small portion in high-risk bets whose losses are limited and whose gains could be large. Avoid the middle ground, where moderate risks look sensible but a single bad event can ruin you. The barbell accepts that the future will surprise us, and arranges a life so that surprises are survivable and occasionally useful.",
+    "A practical version of the barbell might be a steady job alongside a small venture whose failure would not ruin anyone. The principle is the same in both cases: protect the base thoroughly, and keep the risky part genuinely small. The mistake is to let a moderate risk grow large enough that one bad year decides everything."
+   ]
+  },
+  {
+   "title": "Living with what we cannot predict",
+   "text": [
+    "If prediction is weak, what should a sensible person do? Taleb's answer begins with humility. Accept that large parts of the future are unknowable, and build systems that cope with shocks rather than systems that depend on forecasts being right. Buffers, redundancy and margins of safety do more good than a more refined model. A bridge with generous margins survives an unusual load, while a bridge designed to the exact expected load does not.",
+    "He also recommends a change in how we treat our own knowledge. Taleb suggests building what he calls an antilibrary: a home filled with books one has not yet read. The unread books are a reminder of how much remains outside our knowledge, and they counter the vanity of a shelf that displays only what we have already mastered. The aim is to keep curiosity alive in a house full of certainties.",
+    "Another piece of advice concerns our most cherished beliefs. Taleb warns against falling in love with a theory, a model or an identity. The more settled a belief feels, the more likely it is to fail in the one case that matters. Keeping an open mind does not mean holding no views. It is a habit of asking what evidence would change them, and of noticing when we have stopped asking.",
+    "The book ends by asking for a different attitude toward the unforeseen. The next black swan will arrive whether or not we predict it, so the useful response is to become someone who can absorb a surprise, learn from it and resist the urge to pretend afterwards that it was obvious. Taleb's recurring message is that the world is more random than our stories about it. Acknowledging that is the first step toward sound judgement, and perhaps the only one available.",
+    "Taleb's advice is not a call for despair. Most of life is lived in the ordinary middle of the distribution, where planning works well, and the aim is to plan for that middle sensibly while keeping enough reserve to survive the rest."
+   ]
+  }
+ ],
+ "sources": [
+  "Nassim Nicholas Taleb, The Black Swan: The Impact of the Highly Improbable (Random House, 2007), ISBN 9781400063512, https://openlibrary.org/isbn/9781400063512"
+ ],
+ "written": "2026-12-12"
+}

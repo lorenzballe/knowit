@@ -1,0 +1,73 @@
+{
+  "book": "the-language-instinct",
+  "title": "The Language Instinct",
+  "author": "Steven Pinker",
+  "year": 1994,
+  "language": "en",
+  "parts": [
+    {
+      "title": "A language nobody taught",
+      "text": [
+        "Steven Pinker opens with a simple observation. Every normal child learns to speak, usually without lessons, and within a few years masters a system of sounds, words and rules more intricate than most adults could describe. A four-year-old uses grammar she has never been taught and could not state if asked. Pinker takes this as evidence that language is not a cultural artefact passed down like a recipe, but a biological ability as natural to humans as walking.",
+        "He calls it the language instinct, and the phrase is deliberate. An instinct, in his sense, is a complex mental skill that develops in a species without being consciously learned. Spiders spin webs and birds build nests without instruction. Humans speak, and the ability appears in every culture, in deaf children who invent signs, and in children surrounded by a language their parents barely use.",
+        "The claim is not that children are born knowing English or Swahili. It is that they arrive with mental equipment that makes any human language easy to acquire, and that this equipment has a definite shape. The scientist's question is what that shape is, and how the mind turns a jumble of sounds into meaning within a few years.",
+        "Pinker's example of the child is chosen with care. Children are not studying grammar at a desk, and nobody sits them down to explain that a verb must agree with its subject. Yet the same child who cannot tie a tidy knot or read a clock can produce, and understand, sentences of real complexity. Most of what she knows was never said aloud by anyone. That gap between effort and result is what Pinker wants the reader to notice, because it points to a mind that comes prepared.",
+        "Pinker writes with wit and a clear view of his opponents. He uses the subject to show that the study of language reveals something general about the mind, and his chapters move from sounds to words to sentences to meaning, building a picture of a faculty that most people use every day without ever noticing its complexity."
+      ]
+    },
+    {
+      "title": "Against the blank slate",
+      "text": [
+        "Pinker's main target is the idea that the mind starts as a blank slate, shaped entirely by culture and experience. In the middle of the twentieth century the psychologist B. F. Skinner argued that language was learned by reinforcement, like any other habit, and that children acquire speech by imitating and being rewarded for it. Pinker thinks this picture is simply wrong, and he shows why with examples that anyone can check.",
+        "The most influential objection came from Noam Chomsky, who argued that the input a child hears is too messy and too incomplete to explain how grammar is learned. Adults make false starts, interrupt themselves and speak in fragments, yet children extract rules that apply to sentences they have never heard. Chomsky called this the problem of the poverty of the stimulus, and it is one of the foundations of the book.",
+        "Pinker accepts the argument and extends it. If the mind does not start empty, the question becomes what it starts with. He describes a set of innate expectations about the parts of speech, about the sounds a language can use, and about the way sentences are built from smaller pieces. A child does not need to be told that a sentence has a subject and a verb, because the mind already looks for them.",
+        "The argument also has an experimental side. Researchers have shown that infants attend to the structure of speech before they understand its meaning, and that they detect patterns in sound that a blank mind would have no reason to notice. Pinker treats such findings as signs of machinery already switched on, waiting for the right input to set it working. The blank slate, in other words, is a theory that the evidence has been slowly wearing away.",
+        "Pinker is also wary of the political stakes of the blank slate. Claims about innate ability can be misused, and he insists that facts about how the mind works do not settle questions of value. The point of the argument is to describe human nature accurately, so that policy and morality can be argued from something solid rather than from a comfortable assumption."
+      ]
+    },
+    {
+      "title": "Grammar in every child",
+      "text": [
+        "Pinker's evidence comes largely from the study of children, and some of his best examples are small and striking. Babies babble in the sounds of their parents' language long before they say a word. They then move through predictable stages, first single words, then two-word phrases, then full sentences with the parts in the right order. These stages appear in children learning very different languages.",
+        "A famous feature of this development is overregularisation. A child who has learned that many verbs take an -ed ending in the past tense will say \"goed\" and \"comed\", having never heard those forms from an adult. The mistake shows that the child is not copying speech. She is working out a rule and applying it to cases she has not been taught, which is exactly what a learner equipped with a rule-making system would do.",
+        "Parents rarely correct such errors, and when they do, the correction often has little effect. Children keep their rule until they absorb the exceptions over time, and then the mistake fades. Pinker takes this as evidence that the rules are built by the child, using a general ability to find patterns, rather than installed by instruction.",
+        "Pinker also points out how adults respond to children's speech. Parents are far more concerned with whether a child's statement is true than with whether it is well formed, and their corrections often target content rather than grammar. A child can therefore learn a great deal of syntax from input that offers little explicit teaching. The lessons come from the child's own attempts, tested against the speech of the people around her. Her errors are a form of research.",
+        "The broader lesson is that children are not passive recorders of their surroundings. They are active learners who test and refine hypotheses. Their language grows from inside, shaped by what they hear but organised by a mind that already expects language to have structure. The same process is at work when a toddler first combines two words, and when a teenager learns a second language with an accent that lingers."
+      ]
+    },
+    {
+      "title": "Sounds, words and exceptions",
+      "text": [
+        "Pinker's account of language goes down to the level of sound. Every language uses a small set of phonemes, the units that distinguish one word from another, and the sets differ from language to language. English speakers hear the difference between \"bit\" and \"beat\" without thinking, yet many languages do not mark that contrast at all. The child learns which contrasts matter for her language and ignores the rest.",
+        "Words are stored in the mind as a kind of mental dictionary, which holds the arbitrary pairings of sound and meaning that have to be learned one by one. Here the instinct meets memory. Words are acquired by exposure and by rote, and there are many thousands of them, but the rules for combining them are general and can be applied to words never heard before.",
+        "Irregular verbs show the division clearly. English has a handful of verbs whose past tenses are irregular, such as \"ran\" or \"went\", and these must be memorised. Regular verbs follow a rule that applies to new words automatically. When a new verb enters the language, speakers give it the regular ending without being told to. Pinker uses this contrast to argue that the mind keeps lists for exceptions and rules for everything else.",
+        "Pinker notes that children learn the sound system before they learn much vocabulary. An infant who cannot yet say a word can already distinguish sounds that matter in her language, and ignore differences that do not. This early sorting is a clear example of the instinct at work. The child is not simply memorising noises, but building categories that will make later learning efficient. Such categories are the scaffolding on which words are hung.",
+        "That split matters for the book's argument. Language is not one undifferentiated skill. It combines a store of arbitrary facts with a powerful system of combination, and the child has to master both. The instinct supplies the system, while the vocabulary and its exceptions are learned by listening, repeating and slowly noticing where the rule fails."
+      ]
+    },
+    {
+      "title": "A language born in a schoolroom",
+      "text": [
+        "The most dramatic evidence Pinker presents comes from Nicaragua. Before schools for deaf children were opened there in the early 1980s, deaf people had little access to education, and they mostly used home gestures that were not a full language. When the schools opened, the children came together in large numbers for the first time, and they began to communicate with one another in signs.",
+        "What happened next surprised the teachers. The children developed a shared sign system, and it did not stay a rough pidgin. Younger children who joined the school and absorbed the signs from their peers expanded them into a language with grammar of its own. Those who arrived earliest had learned a simpler form, while the youngest learners used the most complex and fluent grammar.",
+        "Pinker uses this to illustrate a general pattern. When a population without a shared language is brought together, its children tend to turn a rough mixture into a real language, a process linguists call creolisation. A similar pattern appeared with plantation pidgins in Hawaii, where children born to speakers of a mixed language made it grammatically full. The children were not simply reproducing what their elders said.",
+        "The story also shows how quickly a shared need can produce a shared system. The children were not given a grammar to learn, and their teachers did not design the signs. The language grew out of constant use, with each new group of learners reshaping what it inherited. Pinker's reading is that the pressure to communicate, combined with a mind ready to organise what it hears, can create a language within a single generation. No dictionary was needed.",
+        "The Nicaraguan case matters because it shows the instinct at work in real time. Children were not copying a complete model. They were building one, and the younger the learner, the more fully the grammar appeared. Pinker treats this as direct evidence that the human mind is primed to create language when it needs one, and that the need to talk can be enough to start the process."
+      ]
+    },
+    {
+      "title": "Language, thought and the myth of snow",
+      "text": [
+        "Pinker ends by asking how language relates to thought. An influential idea, associated with Benjamin Lee Whorf, holds that the language you speak shapes what you can think. Pinker rejects the strong form of this claim. His favourite target is the myth that Eskimo languages have many words for snow, a claim he shows to have been repeated far beyond what the evidence supports.",
+        "His alternative is the idea of mentalese, a language of thought that the mind uses before words are chosen. In this view we think in a structured representation that is not English or any other tongue, and the words we speak package that representation for another person. Pinker thinks this explains why translation is possible, and why people can usually say what they mean even when the words are imperfect.",
+        "The point has consequences for how we judge speech. A careless word can mislead, and a euphemism can soften a fact, but the mind underneath is still working in its own terms. Pinker is interested in how language is used to hide and to reveal, and he shows that the choice of words is never neutral, even when it is made without thought.",
+        "Pinker's view of thought has a practical side. If the mind works in a representation of meaning that is independent of any one language, then people who speak different languages can still reason about the same things, and can learn to express those thoughts in unfamiliar words. The difficulty of translation lies in matching packages, not in the absence of anything to package. That is why a good translator must understand the message before choosing the words.",
+        "The book closes with a sense of wonder. The language instinct is one of the most complicated things the mind does, and most people do it effortlessly every day. Pinker's achievement is to make that ordinary miracle legible, and to show how much of human life depends on it."
+      ]
+    }
+  ],
+  "sources": [
+    "Steven Pinker, The Language Instinct: How the Mind Creates Language (Harper Perennial, first published 1994), ISBN 9780060958336, https://openlibrary.org/isbn/9780060958336"
+  ],
+  "written": "2026-12-12"
+}

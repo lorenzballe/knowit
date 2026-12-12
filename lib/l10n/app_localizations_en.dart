@@ -8096,6 +8096,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personalWhyTitle => 'Why do you want to learn?';
 
   @override
+  String get personalWhyLine => 'Pick one. We\'ll shape your cards around it.';
+
+  @override
   String get personalWhyWork => 'For work';
 
   @override
@@ -8115,6 +8118,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personalTimeTitle => 'How much time a day?';
+
+  @override
+  String get personalTimeLine => 'Small and steady beats long and rare.';
 
   @override
   String personalMinutes(int minutes) {
