@@ -8359,4 +8359,17 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Jede Aussage daran geprüft';
+
+  @override
+  String get profileTipTitle => 'Mach es zu deinem';
+
+  @override
+  String get profileTipLine =>
+      'Du hast drei Themen gewählt. Füge im Profil weitere hinzu, stell manche leiser oder ändere deine Erinnerung.';
+
+  @override
+  String get profileTipOpen => 'Profil öffnen';
+
+  @override
+  String get profileTipLater => 'Später';
 }

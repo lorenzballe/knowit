@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Все",
   "newsLead": "Главное",
   "newsMoreLikeThis": "Больше таких новостей?",
-  "newsSourcesChecked": "Каждый факт сверен с ними"
+  "newsSourcesChecked": "Каждый факт сверен с ними",
+  "profileTipTitle": "Под себя",
+  "profileTipLine": "Вы выбрали три темы. В профиле можно добавить ещё, приглушить некоторые или изменить напоминание.",
+  "profileTipOpen": "Открыть профиль",
+  "profileTipLater": "Позже"
 }

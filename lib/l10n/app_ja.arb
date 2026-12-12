@@ -1892,5 +1892,9 @@
   "newsSeeAll": "すべて見る",
   "newsLead": "トップ",
   "newsMoreLikeThis": "このような記事をもっと？",
-  "newsSourcesChecked": "すべての事実を照合済み"
+  "newsSourcesChecked": "すべての事実を照合済み",
+  "profileTipTitle": "自分好みに",
+  "profileTipLine": "選んだテーマは3つ。プロフィールでテーマを増やしたり、減らしたり、リマインダーを変えたりできます。",
+  "profileTipOpen": "プロフィールを開く",
+  "profileTipLater": "あとで"
 }

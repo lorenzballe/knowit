@@ -8291,4 +8291,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Every claim checked against them';
+
+  @override
+  String get profileTipTitle => 'Make it yours';
+
+  @override
+  String get profileTipLine =>
+      'You picked three subjects. Add more, turn some down, or change your reminder in Profile.';
+
+  @override
+  String get profileTipOpen => 'Open Profile';
+
+  @override
+  String get profileTipLater => 'Later';
 }

@@ -8173,4 +8173,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Her iddia onlarla doğrulandı';
+
+  @override
+  String get profileTipTitle => 'Kendine göre ayarla';
+
+  @override
+  String get profileTipLine =>
+      'Üç konu seçtin. Profil\'de yenilerini ekleyebilir, bazılarını azaltabilir ya da hatırlatıcını değiştirebilirsin.';
+
+  @override
+  String get profileTipOpen => 'Profili aç';
+
+  @override
+  String get profileTipLater => 'Sonra';
 }

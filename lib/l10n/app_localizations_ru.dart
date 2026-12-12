@@ -8911,4 +8911,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Каждый факт сверен с ними';
+
+  @override
+  String get profileTipTitle => 'Под себя';
+
+  @override
+  String get profileTipLine =>
+      'Вы выбрали три темы. В профиле можно добавить ещё, приглушить некоторые или изменить напоминание.';
+
+  @override
+  String get profileTipOpen => 'Открыть профиль';
+
+  @override
+  String get profileTipLater => 'Позже';
 }

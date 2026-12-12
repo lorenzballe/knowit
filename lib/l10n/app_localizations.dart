@@ -11474,6 +11474,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every claim checked against them'**
   String get newsSourcesChecked;
+
+  /// Profile tip after the first day: title of the coach mark pointing at the Profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get profileTipTitle;
+
+  /// Profile tip: one line saying subjects and the reminder can be changed in Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'You picked three subjects. Add more, turn some down, or change your reminder in Profile.'**
+  String get profileTipLine;
+
+  /// Profile tip: button that opens Profile's subject mix.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile'**
+  String get profileTipOpen;
+
+  /// Profile tip: button that closes the tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get profileTipLater;
 }
 
 class _AppLocalizationsDelegate

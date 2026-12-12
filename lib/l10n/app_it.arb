@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Vedi tutto",
   "newsLead": "In apertura",
   "newsMoreLikeThis": "Altre notizie come questa?",
-  "newsSourcesChecked": "Ogni fatto verificato su di esse"
+  "newsSourcesChecked": "Ogni fatto verificato su di esse",
+  "profileTipTitle": "Rendila tua",
+  "profileTipLine": "Hai scelto tre argomenti. Nel Profilo puoi aggiungerne altri, ridurne alcuni o cambiare il promemoria.",
+  "profileTipOpen": "Apri il profilo",
+  "profileTipLater": "Più tardi"
 }

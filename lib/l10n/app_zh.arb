@@ -1892,5 +1892,9 @@
   "newsSeeAll": "查看全部",
   "newsLead": "头条",
   "newsMoreLikeThis": "想看更多这类新闻吗？",
-  "newsSourcesChecked": "每条说法均已核对"
+  "newsSourcesChecked": "每条说法均已核对",
+  "profileTipTitle": "按你的喜好",
+  "profileTipLine": "你选了三个主题。在“个人资料”中可以添加更多、减少一些，或更改提醒时间。",
+  "profileTipOpen": "打开个人资料",
+  "profileTipLater": "稍后"
 }

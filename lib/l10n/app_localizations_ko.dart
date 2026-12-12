@@ -7961,4 +7961,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => '모든 사실을 대조 확인';
+
+  @override
+  String get profileTipTitle => '나에게 맞게';
+
+  @override
+  String get profileTipLine =>
+      '주제를 세 개 골랐어요. 프로필에서 주제를 더하거나 줄이고, 알림 시간도 바꿀 수 있어요.';
+
+  @override
+  String get profileTipOpen => '프로필 열기';
+
+  @override
+  String get profileTipLater => '나중에';
 }

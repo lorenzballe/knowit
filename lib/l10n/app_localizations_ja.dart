@@ -7924,4 +7924,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'すべての事実を照合済み';
+
+  @override
+  String get profileTipTitle => '自分好みに';
+
+  @override
+  String get profileTipLine =>
+      '選んだテーマは3つ。プロフィールでテーマを増やしたり、減らしたり、リマインダーを変えたりできます。';
+
+  @override
+  String get profileTipOpen => 'プロフィールを開く';
+
+  @override
+  String get profileTipLater => 'あとで';
 }

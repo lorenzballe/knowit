@@ -7918,4 +7918,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => '每条说法均已核对';
+
+  @override
+  String get profileTipTitle => '按你的喜好';
+
+  @override
+  String get profileTipLine => '你选了三个主题。在“个人资料”中可以添加更多、减少一些，或更改提醒时间。';
+
+  @override
+  String get profileTipOpen => '打开个人资料';
+
+  @override
+  String get profileTipLater => '稍后';
 }

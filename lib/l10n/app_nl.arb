@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Alles",
   "newsLead": "Opening",
   "newsMoreLikeThis": "Meer berichten zoals dit?",
-  "newsSourcesChecked": "Elke bewering ermee gecontroleerd"
+  "newsSourcesChecked": "Elke bewering ermee gecontroleerd",
+  "profileTipTitle": "Maak het van jou",
+  "profileTipLine": "Je koos drie onderwerpen. Voeg er meer toe, zet er een paar zachter of wijzig je herinnering in Profiel.",
+  "profileTipOpen": "Profiel openen",
+  "profileTipLater": "Later"
 }

@@ -8342,4 +8342,17 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Ogni fatto verificato su di esse';
+
+  @override
+  String get profileTipTitle => 'Rendila tua';
+
+  @override
+  String get profileTipLine =>
+      'Hai scelto tre argomenti. Nel Profilo puoi aggiungerne altri, ridurne alcuni o cambiare il promemoria.';
+
+  @override
+  String get profileTipOpen => 'Apri il profilo';
+
+  @override
+  String get profileTipLater => 'Più tardi';
 }

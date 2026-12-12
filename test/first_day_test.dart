@@ -17,8 +17,11 @@
 //   flutter test test/first_day_test.dart
 import 'dart:async' show unawaited;
 import 'dart:convert';
+import 'dart:io' show File, Platform;
+import 'dart:ui' show ImageByteFormat;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,6 +42,7 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/explore_screen.dart';
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/purchase_success_screen.dart';
+import 'package:astuto/screens/tune_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/sync/invite.dart';
@@ -48,6 +52,7 @@ import 'package:astuto/widgets/confetti.dart';
 import 'package:astuto/widgets/first_day.dart';
 import 'package:astuto/widgets/level_up.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
+import 'package:astuto/widgets/profile_tip.dart';
 import 'package:astuto/widgets/skill_score.dart' show scoreBookOf;
 
 import 'explore/core_harness.dart' show loadFonts, readyApp;
@@ -1415,6 +1420,163 @@ void main() {
       expect(said.events.where((e) => e.$1.startsWith('first day')), isEmpty);
       expect(app.firstDayCelebratedOn, isNull);
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  group('the tip that Profile holds the rest', () {
+    final Finder tip = find.byKey(const ValueKey('profile-tip'));
+    final Finder later = find.byKey(const ValueKey('profile-tip-later'));
+    final Finder open = find.byKey(const ValueKey('profile-tip-open'));
+
+    /// The reminder's sheet, which comes first on this evening, put by.
+    Future<void> pastReminder(WidgetTester tester) async {
+      await _wait(tester);
+      if (_sheet.evaluate().isEmpty) return;
+      expect(tip, findsNothing, reason: 'never over the reminder sheet');
+      await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
+      await _wait(tester);
+    }
+
+    testWidgets('shown once the first five are read and the evening is at '
+        'rest; never before, never twice', (tester) async {
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues(_installed());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      for (var i = 0; i < kPillsPerDay - 1; i++) {
+        await _throw(tester);
+      }
+      await _wait(tester);
+      expect(tip, findsNothing, reason: 'not during the five');
+      await _throw(tester);
+      await _wait(tester);
+      expect(_celebration, findsOneWidget);
+      expect(tip, findsNothing, reason: 'not over the celebration');
+      await tester.tap(_close);
+      await _wait(tester);
+      expect(_offer, findsOneWidget);
+      expect(tip, findsNothing, reason: 'not over the card after the fifth');
+      await _throw(tester);
+      await pastReminder(tester);
+      expect(tip, findsOneWidget);
+      expect(find.text(_en.profileTipTitle), findsOneWidget);
+      expect(said.of('profile tip shown'), hasLength(1));
+      expect(_appOf(tester).profileTipShown, isTrue);
+
+      await tester.tap(later);
+      await _wait(tester);
+      expect(tip, findsNothing);
+      expect(said.of('profile tip answered').single['choice'], 'later');
+
+      // Opened again that evening: not again.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(const AstutoApp());
+      await _wait(tester, seconds: 5);
+      expect(tip, findsNothing);
+      expect(said.of('profile tip shown'), hasLength(1));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('never over the reminder sheet: it waits for it to go', (
+      tester,
+    ) async {
+      _noWidgets(tester);
+      _serverSays();
+      SharedPreferences.setMockInitialValues(_installed());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _readFive(tester);
+      await tester.tap(_close);
+      await _settle(tester);
+      await _throw(tester);
+      await _wait(tester, seconds: 5);
+      expect(_sheet, findsOneWidget);
+      expect(tip, findsNothing, reason: 'not over the reminder sheet');
+      await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
+      await _wait(tester);
+      expect(_sheet, findsNothing);
+      expect(tip, findsOneWidget, reason: 'after it');
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('"Open Profile" goes to Profile, Tune your mix over it', (
+      tester,
+    ) async {
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues(_installed());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _readFive(tester);
+      await tester.tap(_close);
+      await _settle(tester);
+      await _throw(tester);
+      await pastReminder(tester);
+      await tester.tap(open);
+      await _wait(tester);
+      expect(tip, findsNothing);
+      expect(find.byType(TuneScreen), findsOneWidget);
+      expect(said.of('profile tip answered').single['choice'], 'open');
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('never on a day not finished, nor once seen', (tester) async {
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues({
+        ..._installed(),
+        ..._readYesterday(),
+        'knowit.profileTipShown': true,
+      });
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _readFive(tester);
+      await _throw(tester);
+      await _wait(tester, seconds: 5);
+      expect(tip, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    // The review shot, in an iPhone's frame: SHOTS=1 writes it.
+    for (final String theme in ['dark', 'light']) {
+      testWidgets('as drawn, $theme', (tester) async {
+        _noWidgets(tester);
+        SharedPreferences.setMockInitialValues({
+          ..._installed(),
+          'knowit.theme': theme,
+        });
+        final GlobalKey frame = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(key: frame, child: const AstutoApp()),
+        );
+        await _settle(tester);
+        await _readFive(tester);
+        await tester.tap(_close);
+        await _settle(tester);
+        await _throw(tester);
+        await pastReminder(tester);
+        expect(tip, findsOneWidget);
+        expect(tester.takeException(), isNull);
+        if (Platform.environment['SHOTS'] == '1') {
+          await tester.runAsync(() async {
+            final RenderRepaintBoundary b =
+                frame.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final image = await b.toImage(pixelRatio: 3);
+            final png = await image.toByteData(format: ImageByteFormat.png);
+            final String name = theme == 'dark'
+                ? 'tip-profile'
+                : 'tip-profile-light';
+            File('assets/brand/review/$name.png')
+                .writeAsBytesSync(png!.buffer.asUint8List());
+          });
+        }
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
+
+    test('points at the bar\'s right third', () {
+      final Offset at = profileTabCentre(const Size(402, 874), 34, glass: true);
+      expect(at.dx, closeTo(22 + 358 * 5 / 6, 0.01));
+      expect(at.dy, closeTo(874 - 22 - 32, 0.01));
     });
   });
 }

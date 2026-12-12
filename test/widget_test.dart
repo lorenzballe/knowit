@@ -151,6 +151,9 @@ Map<String, Object> _installed({bool plus = false, List<String>? saved}) => {
   'knowit.onboarded': true,
   'knowit.plus': plus,
   'knowit.savedIds': ?saved,
+  // The tip after the first day (lib/widgets/profile_tip.dart) has its own
+  // tests in first_day_test.dart; here it has been seen.
+  'knowit.profileTipShown': true,
 };
 
 /// Throws the top card off the deck, which is how a reader moves on now that

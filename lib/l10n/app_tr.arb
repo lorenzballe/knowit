@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Tümünü gör",
   "newsLead": "Manşet",
   "newsMoreLikeThis": "Bunun gibi daha fazla haber?",
-  "newsSourcesChecked": "Her iddia onlarla doğrulandı"
+  "newsSourcesChecked": "Her iddia onlarla doğrulandı",
+  "profileTipTitle": "Kendine göre ayarla",
+  "profileTipLine": "Üç konu seçtin. Profil'de yenilerini ekleyebilir, bazılarını azaltabilir ya da hatırlatıcını değiştirebilirsin.",
+  "profileTipOpen": "Profili aç",
+  "profileTipLater": "Sonra"
 }

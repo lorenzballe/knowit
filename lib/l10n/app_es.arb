@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Ver todo",
   "newsLead": "Portada",
   "newsMoreLikeThis": "¿Más noticias como esta?",
-  "newsSourcesChecked": "Cada dato contrastado con ellas"
+  "newsSourcesChecked": "Cada dato contrastado con ellas",
+  "profileTipTitle": "Hazlo tuyo",
+  "profileTipLine": "Elegiste tres temas. En Perfil puedes añadir más, bajar otros o cambiar tu recordatorio.",
+  "profileTipOpen": "Abrir Perfil",
+  "profileTipLater": "Más tarde"
 }

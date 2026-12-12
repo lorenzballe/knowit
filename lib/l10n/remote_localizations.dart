@@ -7858,4 +7858,20 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get newsSourcesChecked =>
       _words.text('newsSourcesChecked') ?? _base.newsSourcesChecked;
+
+  @override
+  String get profileTipTitle =>
+      _words.text('profileTipTitle') ?? _base.profileTipTitle;
+
+  @override
+  String get profileTipLine =>
+      _words.text('profileTipLine') ?? _base.profileTipLine;
+
+  @override
+  String get profileTipOpen =>
+      _words.text('profileTipOpen') ?? _base.profileTipOpen;
+
+  @override
+  String get profileTipLater =>
+      _words.text('profileTipLater') ?? _base.profileTipLater;
 }

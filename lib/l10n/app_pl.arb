@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Zobacz wszystko",
   "newsLead": "Czołówka",
   "newsMoreLikeThis": "Więcej takich wiadomości?",
-  "newsSourcesChecked": "Każdy fakt z nimi sprawdzony"
+  "newsSourcesChecked": "Każdy fakt z nimi sprawdzony",
+  "profileTipTitle": "Dopasuj do siebie",
+  "profileTipLine": "Wybrałeś trzy tematy. W Profilu dodasz kolejne, ściszysz niektóre lub zmienisz przypomnienie.",
+  "profileTipOpen": "Otwórz Profil",
+  "profileTipLater": "Później"
 }

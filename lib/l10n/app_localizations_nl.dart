@@ -8344,4 +8344,17 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Elke bewering ermee gecontroleerd';
+
+  @override
+  String get profileTipTitle => 'Maak het van jou';
+
+  @override
+  String get profileTipLine =>
+      'Je koos drie onderwerpen. Voeg er meer toe, zet er een paar zachter of wijzig je herinnering in Profiel.';
+
+  @override
+  String get profileTipOpen => 'Profiel openen';
+
+  @override
+  String get profileTipLater => 'Later';
 }

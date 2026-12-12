@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Alle",
   "newsLead": "Aufmacher",
   "newsMoreLikeThis": "Mehr Meldungen wie diese?",
-  "newsSourcesChecked": "Jede Aussage daran geprüft"
+  "newsSourcesChecked": "Jede Aussage daran geprüft",
+  "profileTipTitle": "Mach es zu deinem",
+  "profileTipLine": "Du hast drei Themen gewählt. Füge im Profil weitere hinzu, stell manche leiser oder ändere deine Erinnerung.",
+  "profileTipOpen": "Profil öffnen",
+  "profileTipLater": "Später"
 }

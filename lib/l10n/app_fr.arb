@@ -1892,5 +1892,9 @@
   "newsSeeAll": "Tout voir",
   "newsLead": "À la une",
   "newsMoreLikeThis": "Plus d'articles comme celui-ci ?",
-  "newsSourcesChecked": "Chaque fait vérifié auprès d'elles"
+  "newsSourcesChecked": "Chaque fait vérifié auprès d'elles",
+  "profileTipTitle": "À votre façon",
+  "profileTipLine": "Vous avez choisi trois sujets. Dans Profil, ajoutez-en, réduisez-en certains ou changez votre rappel.",
+  "profileTipOpen": "Ouvrir le profil",
+  "profileTipLater": "Plus tard"
 }
