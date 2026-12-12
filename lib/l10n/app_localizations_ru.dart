@@ -8791,6 +8791,46 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'Первая проба';
+
+  @override
+  String get personalGoalMeaning3Line =>
+      'Достаточно, чтобы понять, твоё ли это.';
+
+  @override
+  String get personalGoalMeaning7 => 'Привычка зарождается';
+
+  @override
+  String get personalGoalMeaning7Line => 'За неделю привычка пускает корни.';
+
+  @override
+  String get personalGoalMeaning14 => 'Это закрепляется';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'Две недели — и в выходной тебе будет этого не хватать.';
+
+  @override
+  String get personalGoalMeaning30 => 'Часть тебя';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'Через месяц это просто то, что ты делаешь.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count новой вещи, которые ты узнаешь',
+      many: '$count новых вещей, которые ты узнаешь',
+      few: '$count новые вещи, которые ты узнаешь',
+      one: '$count новая вещь, которую ты узнаешь',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'Острее на работе, каждый день.';
 
   @override
@@ -8940,10 +8980,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTipReminder => 'Напоминание';
 
   @override
+  String get profileGuideTitle => 'Здесь вы настраиваете Astute';
+
+  @override
+  String get profileGuideLine => 'Ваши темы, навыки и напоминание — чуть ниже.';
+
+  @override
+  String get profileGuideClose => 'Закрыть';
+
+  @override
   String get learnTitle => 'Учиться';
 
   @override
-  String get learnLine => 'Три способа — смотря сколько у тебя времени.';
+  String get learnLine =>
+      'От десяти минут до часа: выбирай по свободному времени.';
 
   @override
   String get learnMiniTitle => 'Мини-курсы';

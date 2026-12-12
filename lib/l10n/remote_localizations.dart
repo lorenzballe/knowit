@@ -7736,6 +7736,45 @@ class RemoteLocalizations extends AppLocalizations {
       _base.personalGoalCommit(days);
 
   @override
+  String get personalGoalMeaning3 =>
+      _words.text('personalGoalMeaning3') ?? _base.personalGoalMeaning3;
+
+  @override
+  String get personalGoalMeaning3Line =>
+      _words.text('personalGoalMeaning3Line') ?? _base.personalGoalMeaning3Line;
+
+  @override
+  String get personalGoalMeaning7 =>
+      _words.text('personalGoalMeaning7') ?? _base.personalGoalMeaning7;
+
+  @override
+  String get personalGoalMeaning7Line =>
+      _words.text('personalGoalMeaning7Line') ?? _base.personalGoalMeaning7Line;
+
+  @override
+  String get personalGoalMeaning14 =>
+      _words.text('personalGoalMeaning14') ?? _base.personalGoalMeaning14;
+
+  @override
+  String get personalGoalMeaning14Line =>
+      _words.text('personalGoalMeaning14Line') ??
+      _base.personalGoalMeaning14Line;
+
+  @override
+  String get personalGoalMeaning30 =>
+      _words.text('personalGoalMeaning30') ?? _base.personalGoalMeaning30;
+
+  @override
+  String get personalGoalMeaning30Line =>
+      _words.text('personalGoalMeaning30Line') ??
+      _base.personalGoalMeaning30Line;
+
+  @override
+  String personalGoalCards(int count) =>
+      _words.format('personalGoalCards', localeName, {'count': count}) ??
+      _base.personalGoalCards(count);
+
+  @override
   String get paywallWhyWorkTitle =>
       _words.text('paywallWhyWorkTitle') ?? _base.paywallWhyWorkTitle;
 
@@ -7898,6 +7937,18 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get profileTipReminder =>
       _words.text('profileTipReminder') ?? _base.profileTipReminder;
+
+  @override
+  String get profileGuideTitle =>
+      _words.text('profileGuideTitle') ?? _base.profileGuideTitle;
+
+  @override
+  String get profileGuideLine =>
+      _words.text('profileGuideLine') ?? _base.profileGuideLine;
+
+  @override
+  String get profileGuideClose =>
+      _words.text('profileGuideClose') ?? _base.profileGuideClose;
 
   @override
   String get learnTitle => _words.text('learnTitle') ?? _base.learnTitle;

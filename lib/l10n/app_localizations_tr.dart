@@ -8055,6 +8055,44 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'İlk tadım';
+
+  @override
+  String get personalGoalMeaning3Line =>
+      'Sana göre olup olmadığını anlamaya yeter.';
+
+  @override
+  String get personalGoalMeaning7 => 'Alışkanlık başlıyor';
+
+  @override
+  String get personalGoalMeaning7Line =>
+      'Bir haftada bir alışkanlık kök salar.';
+
+  @override
+  String get personalGoalMeaning14 => 'Kalıcı oluyor';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'İki hafta sonra ara verdiğin günü özlersin.';
+
+  @override
+  String get personalGoalMeaning30 => 'Senin bir parçan';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'Bir ay sonra bu, sadece yaptığın şey olur.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Öğreneceğin $count yeni şey',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'İşte daha keskin, her gün.';
 
   @override
@@ -8201,10 +8239,20 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileTipReminder => 'Hatırlatıcı';
 
   @override
+  String get profileGuideTitle => 'Astute\'u burada kendine göre ayarla';
+
+  @override
+  String get profileGuideLine =>
+      'Konuların, becerilerin ve hatırlatıcın hemen aşağıda.';
+
+  @override
+  String get profileGuideClose => 'Kapat';
+
+  @override
   String get learnTitle => 'Öğren';
 
   @override
-  String get learnLine => 'Ne kadar vaktin olduğuna göre üç yol.';
+  String get learnLine => 'On dakikadan bir saate: vaktine göre seç.';
 
   @override
   String get learnMiniTitle => 'Mini kurslar';

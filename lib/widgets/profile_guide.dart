@@ -1,0 +1,372 @@
+/// Where the Profile tip's "Open Profile" lands (lib/widgets/profile_tip.dart):
+/// Profile itself, not a page pushed over it. The tip showed three things —
+/// subjects, skills, the reminder — and the reader arrives on exactly those,
+/// in that order: the page glides until the subjects stand near the top, and
+/// each of the three is lit in turn with a soft glow that fades by itself,
+/// the page following gently so the next one is on screen when its turn
+/// comes. Over it, a slim line says what this place is, and goes away on its
+/// own (or at a tap). No sheet, nothing to dismiss before reading on: the
+/// tab bar is the way back, as always.
+///
+/// [GuideCue] is the timeline, owned by the shell and started once per tap
+/// on "Open Profile".
+library;
+
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
+import 'package:flutter/services.dart';
+
+import '../l10n/l10n.dart';
+import '../theme.dart';
+
+/// The guide's timeline: which of the three is lit now (0 the subjects,
+/// 1 the skills, 2 the reminder), or null. Kept outside the page, so a
+/// section built only once the page has come to it still takes its turn.
+class GuideCue extends ValueNotifier<int?> {
+  GuideCue() : super(null);
+
+  /// Counts the arrivals, so the line over the page knows a new one.
+  int arrivals = 0;
+  final List<Timer> _steps = [];
+
+  /// Starts the guide: the tab arrives, then each section's turn.
+  void start() {
+    for (final Timer t in _steps) {
+      t.cancel();
+    }
+    _steps.clear();
+    arrivals++;
+    value = null;
+    notifyListeners();
+    for (int i = 0; i < 3; i++) {
+      _steps.add(Timer(kGuideArrive + kGuideStep * i, () => value = i));
+    }
+    _steps.add(Timer(kGuideArrive + kGuideStep * 3, () => value = null));
+  }
+
+  @override
+  void dispose() {
+    for (final Timer t in _steps) {
+      t.cancel();
+    }
+    super.dispose();
+  }
+}
+
+/// How long the tab change takes before the guide starts.
+const Duration kGuideArrive = Duration(milliseconds: 460);
+
+/// How far apart the three glows start.
+const Duration kGuideStep = Duration(milliseconds: 900);
+
+/// One of the sections the guide lights, [order] 0 first. The first one
+/// brings the page to it; the others make sure they are on screen when
+/// their turn comes, moving the page as little as they can.
+class GuideSpot extends StatefulWidget {
+  const GuideSpot({
+    super.key,
+    required this.guide,
+    required this.order,
+    required this.child,
+  });
+
+  final GuideCue? guide;
+  final int order;
+  final Widget child;
+
+  @override
+  State<GuideSpot> createState() => _GuideSpotState();
+}
+
+class _GuideSpotState extends State<GuideSpot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _glow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1700),
+  );
+  @override
+  void initState() {
+    super.initState();
+    widget.guide?.addListener(_arrived);
+    // Built only as the page came to it, its turn already here.
+    if (widget.guide?.value == widget.order) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _play());
+    }
+  }
+
+  @override
+  void didUpdateWidget(GuideSpot old) {
+    super.didUpdateWidget(old);
+    if (old.guide != widget.guide) {
+      old.guide?.removeListener(_arrived);
+      widget.guide?.addListener(_arrived);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.guide?.removeListener(_arrived);
+    _glow.dispose();
+    super.dispose();
+  }
+
+  void _arrived() {
+    if (widget.guide?.value == widget.order) _play();
+  }
+
+  Future<void> _play() async {
+    if (!mounted) return;
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    final ScrollableState? scroll = Scrollable.maybeOf(context);
+    final Duration glide = still
+        ? Duration.zero
+        : const Duration(milliseconds: 620);
+    final RenderObject? box = context.findRenderObject();
+    final RenderAbstractViewport? viewport = box == null
+        ? null
+        : RenderAbstractViewport.maybeOf(box);
+    if (scroll != null && box != null && viewport != null) {
+      final ScrollPosition at = scroll.position;
+      final EdgeInsets safe = MediaQuery.paddingOf(context);
+      // The first: its top just under the guide's line, the rest of the
+      // page following below it. The others: only as far as it takes to
+      // have them whole on screen, clear of the tab bar.
+      final double to = widget.order == 0
+          ? viewport.getOffsetToReveal(box, 0).offset - (safe.top + 108)
+          : math.max(
+              at.pixels,
+              viewport.getOffsetToReveal(box, 1).offset + safe.bottom + 24,
+            );
+      final double clamped = to.clamp(at.minScrollExtent, at.maxScrollExtent);
+      if ((clamped - at.pixels).abs() > 1) {
+        if (glide == Duration.zero) {
+          at.jumpTo(clamped);
+        } else {
+          await at.animateTo(
+            clamped,
+            duration: glide,
+            curve: Curves.easeInOutCubic,
+          );
+        }
+      }
+    }
+    if (!mounted) return;
+    HapticFeedback.selectionClick();
+    _glow.forward(from: 0);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Color tint = context.p.link;
+    return AnimatedBuilder(
+      animation: _glow,
+      child: widget.child,
+      builder: (context, child) {
+        final double t = _glow.value;
+        // Up quickly, held a moment, down slowly: a breath, not a blink.
+        final double a = t == 0
+            ? 0
+            : t < 0.18
+            ? Curves.easeOut.transform(t / 0.18)
+            : t < 0.45
+            ? 1
+            : 1 - Curves.easeInOut.transform((t - 0.45) / 0.55);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            if (a > 0)
+              Positioned(
+                left: -12,
+                right: -12,
+                top: -10,
+                bottom: -10,
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: tint.withValues(alpha: 0.08 * a),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(
+                        color: tint.withValues(alpha: 0.55 * a),
+                        width: 1.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: tint.withValues(alpha: 0.22 * a),
+                          blurRadius: 24,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            child!,
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// The slim line over Profile as the reader arrives from the tip: what this
+/// place is, and what is lit below. It slides down from under the status
+/// bar, stays a few seconds and slides away; a tap puts it away sooner.
+class GuideBanner extends StatefulWidget {
+  const GuideBanner({super.key, required this.guide});
+
+  final GuideCue? guide;
+
+  @override
+  State<GuideBanner> createState() => _GuideBannerState();
+}
+
+class _GuideBannerState extends State<GuideBanner>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _show = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 380),
+    reverseDuration: const Duration(milliseconds: 300),
+  );
+  Timer? _out;
+  int _seen = 0;
+
+  /// How long it stays: read, then out of the way before the page moves on
+  /// to the reminder.
+  static const Duration _stay = Duration(milliseconds: 2600);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.guide?.addListener(_arrived);
+  }
+
+  @override
+  void didUpdateWidget(GuideBanner old) {
+    super.didUpdateWidget(old);
+    if (old.guide != widget.guide) {
+      old.guide?.removeListener(_arrived);
+      widget.guide?.addListener(_arrived);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.guide?.removeListener(_arrived);
+    _out?.cancel();
+    _show.dispose();
+    super.dispose();
+  }
+
+  void _arrived() {
+    final GuideCue? cue = widget.guide;
+    if (cue == null || cue.value != 0 || cue.arrivals == _seen) return;
+    _seen = cue.arrivals;
+    _out?.cancel();
+    _show.forward();
+    _out = Timer(_stay, _hide);
+  }
+
+  void _hide() {
+    _out?.cancel();
+    if (mounted) _show.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return AnimatedBuilder(
+      animation: _show,
+      builder: (context, child) {
+        final double t = still
+            ? (_show.value > 0 ? 1 : 0)
+            : Curves.easeOutCubic.transform(_show.value);
+        if (t == 0) return const SizedBox.shrink();
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, -14 * (1 - t)),
+            child: child,
+          ),
+        );
+      },
+      child: Semantics(
+        liveRegion: true,
+        container: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: const ValueKey('profile-guide'),
+            borderRadius: BorderRadius.circular(18),
+            onTap: _hide,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(16, 12, 10, 12),
+              decoration: BoxDecoration(
+                color: context.p.inverse,
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.22),
+                    blurRadius: 22,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.tune_rounded,
+                    size: 20,
+                    color: context.p.onInverse,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l.profileGuideTitle,
+                          style: AppText.body(
+                            size: 14.5,
+                            weight: FontWeight.w700,
+                            height: 1.2,
+                            color: context.p.onInverse,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l.profileGuideLine,
+                          style: AppText.body(
+                            size: 12.5,
+                            height: 1.3,
+                            color: context.p.onInverse.withValues(alpha: 0.72),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Semantics(
+                    button: true,
+                    label: l.profileGuideClose,
+                    excludeSemantics: true,
+                    child: SizedBox.square(
+                      dimension: 40,
+                      child: Icon(
+                        Icons.close_rounded,
+                        size: 18,
+                        color: context.p.onInverse.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

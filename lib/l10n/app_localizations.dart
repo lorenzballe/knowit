@@ -11283,6 +11283,60 @@ abstract class AppLocalizations {
   /// **'I\'ll do {days} days'**
   String personalGoalCommit(int days);
 
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'A first taste'**
+  String get personalGoalMeaning3;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough to see if it\'s for you.'**
+  String get personalGoalMeaning3Line;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit starts'**
+  String get personalGoalMeaning7;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'A week is where a habit takes root.'**
+  String get personalGoalMeaning7Line;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'It sticks'**
+  String get personalGoalMeaning14;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks, and you\'ll miss it on a day off.'**
+  String get personalGoalMeaning14Line;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of you'**
+  String get personalGoalMeaning30;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'A month in, it\'s simply what you do.'**
+  String get personalGoalMeaning30Line;
+
+  /// Under the streak goal in the first run: what the goal adds up to. {count} is the days times the cards a day.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new thing you\'ll know} other{{count} new things you\'ll know}}'**
+  String personalGoalCards(int count);
+
   /// First-run personalization and card back: see lib/state/personal_answers.dart.
   ///
   /// In en, this message translates to:
@@ -11487,7 +11541,7 @@ abstract class AppLocalizations {
   /// **'In Profile you can change your subjects, pick the skills you want to build, and move your reminder.'**
   String get profileTipLine;
 
-  /// Profile tip: button that opens Profile's subject mix.
+  /// Profile tip: button that opens Profile, where subjects, skills and the reminder are lit in turn.
   ///
   /// In en, this message translates to:
   /// **'Open Profile'**
@@ -11523,6 +11577,24 @@ abstract class AppLocalizations {
   /// **'Reminder'**
   String get profileTipReminder;
 
+  /// Profile, arriving from the Profile tip: title of the slim self-dismissing line at the top saying this is where the app is tuned.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s where you tune Astute'**
+  String get profileGuideTitle;
+
+  /// Profile, arriving from the Profile tip: one line under the title pointing at the subjects, skills and reminder sections lit below.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subjects, skills and reminder, right below.'**
+  String get profileGuideLine;
+
+  /// Profile, arriving from the Profile tip: accessibility label of the button that closes the line at the top.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get profileGuideClose;
+
   /// Explore, Learn section: learnTitle
   ///
   /// In en, this message translates to:
@@ -11532,7 +11604,7 @@ abstract class AppLocalizations {
   /// Explore, Learn section: learnLine
   ///
   /// In en, this message translates to:
-  /// **'Three ways in, by the time you have.'**
+  /// **'From ten minutes to an hour: pick by the time you have.'**
   String get learnLine;
 
   /// Explore, Learn section: learnMiniTitle

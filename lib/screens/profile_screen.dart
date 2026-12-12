@@ -52,6 +52,7 @@ import 'topics_screen.dart';
 import 'tune_screen.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
+import '../widgets/profile_guide.dart';
 
 class ProfileScreen extends StatelessWidget {
   final AppState app;
@@ -64,12 +65,19 @@ class ProfileScreen extends StatelessWidget {
   /// where Profile stands alone.
   final ValueChanged<Rect?>? onToday;
 
+  /// Bumped once each time the reader comes here from the Profile tip's
+  /// "Open Profile": the page brings the subjects up and lights them, the
+  /// skills and the reminder in turn, under a slim line saying what this
+  /// place is (lib/widgets/profile_guide.dart).
+  final GuideCue? guide;
+
   const ProfileScreen({
     super.key,
     required this.app,
     required this.account,
     required this.onSignedOut,
     this.onToday,
+    this.guide,
   });
 
   /// Opens the privacy policy or the terms, and says which.
@@ -321,7 +329,7 @@ class ProfileScreen extends StatelessWidget {
     // The list runs on under the status bar, going soft and dissolving into
     // the page there as Explore's shelves do, rather than being cut at a
     // line under the time.
-    return UnderStatusBar(
+    final Widget page = UnderStatusBar(
       child: ListView(
         // The foot clears a glass tab bar the list runs under, and the
         // small player while a book plays.
@@ -365,82 +373,88 @@ class ProfileScreen extends StatelessWidget {
           // The whole block opens the editor. "Edit" alone was a target
           // 24 points by 18, beside chips that looked like buttons and did
           // nothing; now the chips are the way in, and "Edit" says so.
-          Semantics(
-            container: true,
-            button: true,
-            label: context.l10n.yourTopics,
-            hint: context.l10n.edit,
-            excludeSemantics: true,
-            child: GestureDetector(
-              key: const ValueKey('profile-topics'),
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _editTopics(context),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Eyebrow(context.l10n.yourTopics),
-                      Text(
-                        context.l10n.edit,
-                        style: AppText.body(
-                          size: 12.5,
-                          weight: FontWeight.w500,
-                          color: context.p.link,
+          GuideSpot(
+            guide: guide,
+            order: 0,
+            child: Semantics(
+              container: true,
+              button: true,
+              label: context.l10n.yourTopics,
+              hint: context.l10n.edit,
+              excludeSemantics: true,
+              child: GestureDetector(
+                key: const ValueKey('profile-topics'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _editTopics(context),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Eyebrow(context.l10n.yourTopics),
+                        Text(
+                          context.l10n.edit,
+                          style: AppText.body(
+                            size: 12.5,
+                            weight: FontWeight.w500,
+                            color: context.p.link,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 11),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    // All of them, in the onboarding's own order — the ones in the
-                    // mix in their colour, the ones out of it dark. Showing only what
-                    // was chosen made this a list with nothing to compare against:
-                    // you could not see what you had turned off, or that there was
-                    // anything else to turn on.
-                    children: kMixSubjects.map((subject) {
-                      final bool live = app.pickedTopics.contains(subject.key);
-                      final Color ink = live
-                          ? inkOn(subject.color)
-                          : context.p.ink.withValues(alpha: 0.34);
-                      return Container(
-                        padding: const EdgeInsets.fromLTRB(10, 9, 13, 9),
-                        decoration: BoxDecoration(
-                          color: live
-                              ? subject.color
-                              : context.p.inverse.withValues(alpha: 0.06),
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        // The subject's own mark before its name, as on the
-                        // mix it was chosen on: the colour says which one at
-                        // a glance, the mark says it to anyone who does not
-                        // remember the colours.
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SubjectIcon(
-                              subject: subject.name,
-                              size: 14,
-                              ink: ink,
-                            ),
-                            const SizedBox(width: 6),
-                            Text(
-                              context.l10n.subjectOf(subject.name),
-                              style: AppText.body(
-                                size: 12.5,
-                                weight: FontWeight.w500,
-                                color: ink,
+                      ],
+                    ),
+                    const SizedBox(height: 11),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      // All of them, in the onboarding's own order — the ones in the
+                      // mix in their colour, the ones out of it dark. Showing only what
+                      // was chosen made this a list with nothing to compare against:
+                      // you could not see what you had turned off, or that there was
+                      // anything else to turn on.
+                      children: kMixSubjects.map((subject) {
+                        final bool live = app.pickedTopics.contains(
+                          subject.key,
+                        );
+                        final Color ink = live
+                            ? inkOn(subject.color)
+                            : context.p.ink.withValues(alpha: 0.34);
+                        return Container(
+                          padding: const EdgeInsets.fromLTRB(10, 9, 13, 9),
+                          decoration: BoxDecoration(
+                            color: live
+                                ? subject.color
+                                : context.p.inverse.withValues(alpha: 0.06),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          // The subject's own mark before its name, as on the
+                          // mix it was chosen on: the colour says which one at
+                          // a glance, the mark says it to anyone who does not
+                          // remember the colours.
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SubjectIcon(
+                                subject: subject.name,
+                                size: 14,
+                                ink: ink,
                               ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ],
+                              const SizedBox(width: 6),
+                              Text(
+                                context.l10n.subjectOf(subject.name),
+                                style: AppText.body(
+                                  size: 12.5,
+                                  weight: FontWeight.w500,
+                                  color: ink,
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -456,7 +470,11 @@ class ProfileScreen extends StatelessWidget {
           // wall of coloured pills, but the skills picked with their levels;
           // or what What to learn's look the developer tools try puts here
           // (lib/widgets/learn_looks.dart), with the gap above it.
-          LearnProfileBox(app: app),
+          GuideSpot(
+            guide: guide,
+            order: 1,
+            child: LearnProfileBox(app: app),
+          ),
           // Nothing to cover until something has been read: a list of
           // twenty subjects all reading zero is the same wall of nothing
           // the four tiles used to be. Under the topics, because it is the
@@ -475,97 +493,110 @@ class ProfileScreen extends StatelessWidget {
           // — is the journey, whose way in now sits under the score at the
           // top: a second button down here said the same thing twice.
           const SizedBox(height: 22),
-          Eyebrow(context.l10n.dailyNudge),
-          const SizedBox(height: 11),
-          PaperCard(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-            radius: 18,
-            child: Row(
+          GuideSpot(
+            guide: guide,
+            order: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  // The time is the reader's to move while the nudge is on:
-                  // a tap on it opens the clock.
-                  child: Semantics(
-                    button: app.nudgeShownOn,
-                    child: GestureDetector(
-                      key: const ValueKey('nudge-time'),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: app.nudgeShownOn
-                          ? () => _pickNudgeTime(context)
-                          : null,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  context.l10n.everyDayAt(
-                                    clockTime(context, app.notifyTime),
-                                  ),
-                                  style: AppText.body(
-                                    size: 14.5,
-                                    weight: FontWeight.w500,
-                                    height: 1.2,
-                                    color: context.p.ink,
-                                  ),
+                Eyebrow(context.l10n.dailyNudge),
+                const SizedBox(height: 11),
+                PaperCard(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 16,
+                  ),
+                  radius: 18,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        // The time is the reader's to move while the nudge is on:
+                        // a tap on it opens the clock.
+                        child: Semantics(
+                          button: app.nudgeShownOn,
+                          child: GestureDetector(
+                            key: const ValueKey('nudge-time'),
+                            behavior: HitTestBehavior.opaque,
+                            onTap: app.nudgeShownOn
+                                ? () => _pickNudgeTime(context)
+                                : null,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        context.l10n.everyDayAt(
+                                          clockTime(context, app.notifyTime),
+                                        ),
+                                        style: AppText.body(
+                                          size: 14.5,
+                                          weight: FontWeight.w500,
+                                          height: 1.2,
+                                          color: context.p.ink,
+                                        ),
+                                      ),
+                                    ),
+                                    if (app.nudgeShownOn) ...[
+                                      const SizedBox(width: 2),
+                                      Icon(
+                                        Icons.expand_more_rounded,
+                                        size: 18,
+                                        color: context.p.inkMuted,
+                                      ),
+                                    ],
+                                  ],
                                 ),
-                              ),
-                              if (app.nudgeShownOn) ...[
-                                const SizedBox(width: 2),
-                                Icon(
-                                  Icons.expand_more_rounded,
-                                  size: 18,
-                                  color: context.p.inkMuted,
+                                const SizedBox(height: 4),
+                                // The first coffee only where the nudge comes
+                                // before ten: the sheet now starts on the hour the
+                                // reader reads at, and for most that is evening.
+                                Text(
+                                  !remindersSupported
+                                      ? context.l10n.browserOnlySpeaksOpen
+                                      : app.notifyTime.compareTo('10:00') < 0 &&
+                                            app.notifyTime.compareTo('05:00') >=
+                                                0
+                                      ? context.l10n.yourFivePillsBeforeCoffee
+                                      : context.l10n.reminderAskLine,
+                                  style: AppText.body(
+                                    size: 12,
+                                    height: 1.3,
+                                    color: context.p.inkMuted,
+                                  ),
                                 ),
                               ],
-                            ],
-                          ),
-                          const SizedBox(height: 4),
-                          // The first coffee only where the nudge comes
-                          // before ten: the sheet now starts on the hour the
-                          // reader reads at, and for most that is evening.
-                          Text(
-                            !remindersSupported
-                                ? context.l10n.browserOnlySpeaksOpen
-                                : app.notifyTime.compareTo('10:00') < 0 &&
-                                      app.notifyTime.compareTo('05:00') >= 0
-                                ? context.l10n.yourFivePillsBeforeCoffee
-                                : context.l10n.reminderAskLine,
-                            style: AppText.body(
-                              size: 12,
-                              height: 1.3,
-                              color: context.p.inkMuted,
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                NudgeSwitch(
-                  value: app.nudgeShownOn,
-                  label: context.l10n.dailyNudge,
-                  onChanged: (v) async {
-                    await app.setNotifications(v);
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          !v
-                              ? context.l10n.nudgeOff
-                              : app.remindersLive
-                              ? context.l10n.nudgeOnEveryDayAt(
-                                  clockTime(context, app.notifyTime),
-                                )
-                              : remindersSupported
-                              ? context.l10n.nudgeOnSystemSaidNo
-                              : context.l10n.nudgeOnNeedsPhone,
                         ),
                       ),
-                    );
-                  },
+                      const SizedBox(width: 14),
+                      NudgeSwitch(
+                        value: app.nudgeShownOn,
+                        label: context.l10n.dailyNudge,
+                        onChanged: (v) async {
+                          await app.setNotifications(v);
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                !v
+                                    ? context.l10n.nudgeOff
+                                    : app.remindersLive
+                                    ? context.l10n.nudgeOnEveryDayAt(
+                                        clockTime(context, app.notifyTime),
+                                      )
+                                    : remindersSupported
+                                    ? context.l10n.nudgeOnSystemSaidNo
+                                    : context.l10n.nudgeOnNeedsPhone,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -949,6 +980,20 @@ class ProfileScreen extends StatelessWidget {
           ],
         ],
       ),
+    );
+    if (guide == null) return page;
+    // The guide's line, over the page under the status bar as the reader
+    // arrives from the tip; nothing at any other time.
+    return Stack(
+      children: [
+        page,
+        Positioned(
+          left: 16,
+          right: 16,
+          top: MediaQuery.paddingOf(context).top + 8,
+          child: GuideBanner(guide: guide),
+        ),
+      ],
     );
   }
 }

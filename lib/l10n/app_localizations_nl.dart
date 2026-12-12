@@ -8226,6 +8226,45 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'Een eerste proefje';
+
+  @override
+  String get personalGoalMeaning3Line =>
+      'Genoeg om te zien of het iets voor je is.';
+
+  @override
+  String get personalGoalMeaning7 => 'De gewoonte begint';
+
+  @override
+  String get personalGoalMeaning7Line =>
+      'In een week schiet een gewoonte wortel.';
+
+  @override
+  String get personalGoalMeaning14 => 'Het blijft hangen';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'Twee weken, en je mist het op een vrije dag.';
+
+  @override
+  String get personalGoalMeaning30 => 'Een deel van jou';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'Na een maand is het gewoon wat je doet.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nieuwe dingen die je weet',
+      one: '1 nieuw ding dat je weet',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'Scherper op je werk, elke dag.';
 
   @override
@@ -8372,10 +8411,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get profileTipReminder => 'Herinnering';
 
   @override
+  String get profileGuideTitle => 'Hier stem je Astute af';
+
+  @override
+  String get profileGuideLine =>
+      'Je onderwerpen, vaardigheden en herinnering, direct hieronder.';
+
+  @override
+  String get profileGuideClose => 'Sluiten';
+
+  @override
   String get learnTitle => 'Leren';
 
   @override
-  String get learnLine => 'Drie manieren, naar de tijd die je hebt.';
+  String get learnLine =>
+      'Van tien minuten tot een uur: kies naar de tijd die je hebt.';
 
   @override
   String get learnMiniTitle => 'Minicursussen';

@@ -568,17 +568,17 @@ class _DailyStep extends StatelessWidget {
             key: ValueKey('three-lock-${pill.id}'),
             label: ready ? l.betsLockIn : l.betsPickFirst,
             ink: ink,
-            height: 50,
+            height: 48,
             expand: true,
             onTap: ready ? lockIn : null,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         Center(
           child: Text(
             game.kind == DailyGameKind.five ? l.fiveSame : l.threeSame,
             textAlign: TextAlign.center,
-            style: AppText.body(size: 12.5, color: ink.sub),
+            style: AppText.body(size: 12, color: ink.sub),
           ),
         ),
       ];
@@ -625,7 +625,7 @@ class _DailyStep extends StatelessWidget {
                   context,
                   pill.question,
                   box.maxWidth,
-                  max: 24,
+                  max: 22,
                   min: 17,
                   lines: 4,
                 ),
@@ -635,7 +635,7 @@ class _DailyStep extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           game0,
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           ...foot,
         ],
       ),
@@ -717,6 +717,42 @@ class _PickGame extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final PickOne pick = pill.challenge as PickOne;
+    Widget option(int i) => _Option(
+      key: ValueKey('three-option-${pill.id}-$i'),
+      label: pick.options[i],
+      ink: ink,
+      state: !laid
+          ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
+          : i == pick.correct
+          ? _OptionState.right
+          : i == chosen
+          ? _OptionState.wrong
+          : _OptionState.out,
+      said: !laid
+          ? null
+          : i == pick.correct
+          ? l.betsRight
+          : i == chosen
+          ? l.betsYourPick
+          : null,
+      onTap: laid ? null : () => onPick(i),
+    );
+    // Two short answers (true or false, yes or no) side by side: the same
+    // targets in half the height, so the day's challenge stays compact.
+    if (pick.options.length == 2 &&
+        pick.options.every((o) => o.characters.length <= 12) &&
+        MediaQuery.textScalerOf(context).scale(1) <= 1.3) {
+      return IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: option(0)),
+            const SizedBox(width: 8),
+            Expanded(child: option(1)),
+          ],
+        ),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

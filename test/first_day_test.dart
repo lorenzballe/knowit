@@ -1499,7 +1499,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('"Open Profile" goes to Profile, Tune your mix over it', (
+    testWidgets('"Open Profile" lands on Profile, guided, nothing over it', (
       tester,
     ) async {
       _noWidgets(tester);
@@ -1512,10 +1512,19 @@ void main() {
       await _throw(tester);
       await pastReminder(tester);
       await tester.tap(open);
-      await _wait(tester);
+      for (var i = 0; i < 15; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(tip, findsNothing);
-      expect(find.byType(TuneScreen), findsOneWidget);
+      // Profile itself, with the slim line saying what it is, and no page
+      // pushed over it: the tab bar stays the way back.
+      expect(find.byType(TuneScreen), findsNothing);
+      expect(find.byKey(const ValueKey('profile-guide')), findsOneWidget);
+      expect(find.text(_en.profileGuideTitle), findsOneWidget);
       expect(said.of('profile tip answered').single['choice'], 'open');
+      // It goes away on its own.
+      await _wait(tester, seconds: 5);
+      expect(find.byKey(const ValueKey('profile-guide')), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
 

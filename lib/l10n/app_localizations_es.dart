@@ -8224,6 +8224,44 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'Un primer sorbo';
+
+  @override
+  String get personalGoalMeaning3Line => 'Suficiente para ver si es para ti.';
+
+  @override
+  String get personalGoalMeaning7 => 'Nace el hábito';
+
+  @override
+  String get personalGoalMeaning7Line =>
+      'En una semana, un hábito echa raíces.';
+
+  @override
+  String get personalGoalMeaning14 => 'Se queda contigo';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'Dos semanas, y lo echarás de menos el día que pares.';
+
+  @override
+  String get personalGoalMeaning30 => 'Parte de ti';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'Al mes, es simplemente lo que haces.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cosas nuevas que sabrás',
+      one: '1 cosa nueva que sabrás',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'Más agudo en el trabajo, cada día.';
 
   @override
@@ -8371,11 +8409,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileTipReminder => 'Recordatorio';
 
   @override
+  String get profileGuideTitle => 'Aquí ajustas Astute a tu medida';
+
+  @override
+  String get profileGuideLine =>
+      'Tus temas, habilidades y recordatorio, justo debajo.';
+
+  @override
+  String get profileGuideClose => 'Cerrar';
+
+  @override
   String get learnTitle => 'Aprende';
 
   @override
   String get learnLine =>
-      'Tres formas de aprender, según el tiempo que tengas.';
+      'De diez minutos a una hora: elige según el tiempo que tengas.';
 
   @override
   String get learnMiniTitle => 'Minicursos';

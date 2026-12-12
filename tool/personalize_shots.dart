@@ -89,10 +89,12 @@ Widget _framed({
   required EdgeInsets padding,
   required Locale locale,
   required Widget child,
+  Brightness brightness = Brightness.dark,
 }) {
   final bool modern = padding.top > 40;
   return MaterialApp(
     locale: locale,
+    theme: buildAstutoTheme(brightness),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     debugShowCheckedModeBanner: false,
@@ -196,22 +198,47 @@ void main() {
 
   // The four, each inside a phone: a big one in English, an SE-sized one
   // in Italian (the longer words, the shorter screen).
-  for (final (String device, Size size, EdgeInsets pad, Locale locale) in [
-    ('', phone, insets, const Locale('en')),
-    (
-      '-it-se',
-      const Size(375, 667),
-      const EdgeInsets.only(top: 20),
-      const Locale('it'),
-    ),
-  ]) {
+  // The four, each inside a phone: a 390 in English, an SE-sized one in
+  // Italian (the longer words, the shorter screen), and the goal on paper
+  // and on the biggest phone too.
+  const Size p390 = Size(390, 844);
+  const EdgeInsets i390 = EdgeInsets.only(top: 47, bottom: 34);
+  for (final (
+        String device,
+        Size size,
+        EdgeInsets pad,
+        Locale locale,
+        Brightness b,
+        Set<int> pages,
+      )
+      in [
+        ('', p390, i390, const Locale('en'), Brightness.dark, {0, 1, 2, 3}),
+        (
+          '-it',
+          const Size(375, 667),
+          const EdgeInsets.only(top: 20),
+          const Locale('it'),
+          Brightness.dark,
+          {0, 1, 2, 3},
+        ),
+        ('-light', p390, i390, const Locale('en'), Brightness.light, {3}),
+        (
+          '-max',
+          const Size(430, 932),
+          const EdgeInsets.only(top: 59, bottom: 34),
+          const Locale('en'),
+          Brightness.dark,
+          {3},
+        ),
+      ]) {
     for (final (int page, String name, String? tap) in [
       (0, 'why', 'personal-why-curiosity'),
       (1, 'time', 'personal-minutes-5'),
       (2, 'when', 'personal-when-evening'),
       (3, 'goal', 'personal-goal-14'),
     ]) {
-      testWidgets('onboarding-v3-$name$device', (tester) async {
+      if (!pages.contains(page)) continue;
+      testWidgets('onboarding-v4-$name$device', (tester) async {
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
         final Size frame = Size(size.width + 72, size.height + 72);
         await tester.binding.setSurfaceSize(frame);
@@ -221,6 +248,7 @@ void main() {
             size: size,
             padding: pad,
             locale: locale,
+            brightness: b,
             child: PersonalizeScreen(app: app, onDone: () {}, startAt: page),
           ),
         );
@@ -235,7 +263,7 @@ void main() {
         }
         await expectLater(
           find.byKey(const ValueKey('phone-frame')),
-          matchesGoldenFile('shots/personalize/onboarding-v3-$name$device.png'),
+          matchesGoldenFile('shots/personalize/onboarding-v4-$name$device.png'),
         );
         await tester.pumpWidget(const SizedBox());
         await _settle(tester);
