@@ -1630,7 +1630,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n 条路线 · 每条十张卡片',
+      other: '$n 门微课程 · 每门十张卡片',
     );
     return '$_temp0';
   }
@@ -1642,7 +1642,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get areaMoreCards => '更多相关卡片';
 
   @override
-  String get pathKicker => '路线';
+  String get pathKicker => '微课程';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1651,7 +1651,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pathPartOf(int part, int parts) {
-    return '第 $part 部分，共 $parts 部分';
+    return '第 $part 级，共 $parts 级';
   }
 
   @override
@@ -1668,7 +1668,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pathFreeTag => '免费';
 
   @override
-  String get pathStart => '开始这条路线';
+  String get pathStart => '开始这门微课程';
 
   @override
   String pathContinueAt(int n) {
@@ -1703,14 +1703,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notesEmpty => '还没有笔记。打开一张你收藏的卡片，写下你想记住的内容。';
 
   @override
-  String get pathUnlock => '解锁所有路线';
+  String get pathUnlock => '解锁所有微课程';
 
   @override
-  String get pathFreeLine => '每条路线的前两张卡片免费。';
+  String get pathFreeLine => '每门微课程的前两张卡片免费。';
 
   @override
   String pathNextPart(int n) {
-    return '第 $n 部分：更深入';
+    return '第 $n 级：更深入';
   }
 
   @override
@@ -2037,7 +2037,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aimOpen => '这个目标的全部内容';
 
   @override
-  String get aimPlus => '有了 Astute+：这方面的全部路径完整开放，还有一位陪你练习的教练。';
+  String get aimPlus => '有了 Astute+：这方面的全部微课程完整开放，还有一位陪你练习的教练。';
 
   @override
   String get aimNone => '选出你想看得更清楚的方面：每天都有为它准备的卡片。';
@@ -2225,7 +2225,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perkFiveShort => '每天，按你的水平。';
 
   @override
-  String get perkShelvesTitle => '每条路径，每本书';
+  String get perkShelvesTitle => '每门微课程，每本书';
 
   @override
   String get perkShelvesLine => '完整开放，每周上新。';
@@ -6093,23 +6093,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return '这条路线还有$n张。';
+    return '这门微课程还有$n张。';
   }
 
   @override
-  String get pathMoreLine => '每条路线完整解锁，从最简单的卡片到最难的，每周还有一排新路线。';
+  String get pathMoreLine => '每门微课程完整解锁，从最简单的卡片到最难的，每周还有一排新的微课程。';
 
   @override
-  String get pathMoreGo => '读完整条路线';
+  String get pathMoreGo => '读完整门微课程';
 
   @override
-  String get paywallPathsTitle => '每条路线，十张全看。';
+  String get paywallPathsTitle => '每门微课程，十张全看。';
 
   @override
   String get paywallPathsMark => '十张全看。';
 
   @override
-  String get paywallPathsLine => '一个主题十张卡片，从最简单到最难。每周都有新路线，今天的五张也按你的水平来。';
+  String get paywallPathsLine => '一个主题十张卡片，从最简单到最难。每周都有新的微课程，今天的五张也按你的水平来。';
 
   @override
   String get widgetAskTitle => '明天的第一张卡片，放在主屏幕上。';
@@ -6150,7 +6150,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => '这条路的下一张';
+  String get pathDoorNext => '微课程的下一张';
 
   @override
   String get shareSendCard => '发送卡片';
@@ -6197,10 +6197,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openTheCard => '打开卡片';
 
   @override
-  String get perkPathsTitle => '每条路径，完整开放';
+  String get perkPathsTitle => '每门微课程，完整开放';
 
   @override
-  String get perkPathsLine => '同一主题的十张卡片，从最简单到最难。每周都有新路径。';
+  String get perkPathsLine => '同一主题的十张卡片，从最简单到最难。每周都有新的微课程。';
 
   @override
   String get journeyStrongest => '最擅长';
@@ -6960,7 +6960,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine => '每天五张属于你的卡片，每条路径和每本书，还有你每周的数字。';
+  String get firstOfferPlusLine => '每天五张属于你的卡片，每门微课程和每本书，还有你每周的数字。';
 
   @override
   String get firstOfferNotNow => '暂不';
@@ -7918,4 +7918,68 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => '每条说法均已核对';
+
+  @override
+  String get profileTipTitle => '按你的喜好';
+
+  @override
+  String get profileTipLine => '你选了三个主题。在“个人资料”中可以添加更多、减少一些，或更改提醒时间。';
+
+  @override
+  String get profileTipOpen => '打开个人资料';
+
+  @override
+  String get profileTipLater => '稍后';
+
+  @override
+  String get learnTitle => '学习';
+
+  @override
+  String get learnLine => '按你有的时间，三种学法。';
+
+  @override
+  String get learnMiniTitle => '微课程';
+
+  @override
+  String get learnMiniLine => '一个主题十张卡片，由易到难。';
+
+  @override
+  String get learnMiniDuration => '10 张卡片 · 约 10 分钟';
+
+  @override
+  String learnLevel(int n) {
+    return '第 $n 级';
+  }
+
+  @override
+  String get learnCoursesTitle => '课程';
+
+  @override
+  String get learnCoursesLine => '可以读、听、看的长课。';
+
+  @override
+  String learnCourseDuration(int n, int minutes) {
+    return '$n 节课 · $minutes 分钟';
+  }
+
+  @override
+  String get learnBooksTitle => '书';
+
+  @override
+  String get learnBooksLine => '大约 15 分钟读完一整本书。';
+
+  @override
+  String get learnBookDuration => '约 15 分钟 · 读或听';
+
+  @override
+  String get learnContinueCourse => '继续学习完整课程';
+
+  @override
+  String get learnSeeAll => '查看全部';
+
+  @override
+  String get learnMiniKicker => '微课程';
+
+  @override
+  String get learnCourseKicker => '这个主题的课程';
 }

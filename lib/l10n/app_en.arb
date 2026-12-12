@@ -1743,7 +1743,7 @@
  "@areaUsefulFor": {
   "description": "Over an area's page: the area of life its cards help with. Shown in capitals, before the area's name below it."
  },
- "areaPaths": "{n, plural, =1{One path · ten cards} other{{n} paths · ten cards each}}",
+ "areaPaths": "{n, plural, =1{One mini-course · ten cards} other{{n} mini-courses · ten cards each}}",
  "@areaPaths": {
   "description": "On an area's page, over its paths (ten cards on one theme). Shown in capitals.",
   "placeholders": {
@@ -1760,7 +1760,7 @@
  "@areaMoreCards": {
   "description": "On an area's page: title over more cards for that area."
  },
- "pathKicker": "Path",
+ "pathKicker": "Mini-course",
  "@pathKicker": {
   "description": "Over a path's own page: the word for a path (ten cards on one theme, easy to hard). Shown in capitals."
  },
@@ -1779,7 +1779,7 @@
    }
   }
  },
- "pathPartOf": "Part {part} of {parts}",
+ "pathPartOf": "Level {part} of {parts}",
  "@pathPartOf": {
   "description": "A theme with many cards goes on in parts of ten: which part this is.",
   "placeholders": {
@@ -1816,7 +1816,7 @@
  "@pathFreeTag": {
   "description": "A small tag on a card of a path that the free plan opens. One short word, shown in capitals."
  },
- "pathStart": "Start the path",
+ "pathStart": "Start the mini-course",
  "@pathStart": {
   "description": "Button on a path's page, nothing read yet."
  },
@@ -1865,15 +1865,15 @@
  "@notesEmpty": {
   "description": "The notes page before the reader has written any."
  },
- "pathUnlock": "Unlock every path",
+ "pathUnlock": "Unlock every mini-course",
  "@pathUnlock": {
   "description": "Button on a path's page on the free plan, its free cards read: opens Astute+."
  },
- "pathFreeLine": "The first two cards of every path are free.",
+ "pathFreeLine": "The first two cards of every mini-course are free.",
  "@pathFreeLine": {
   "description": "Under that button."
  },
- "pathNextPart": "Part {n}: go deeper",
+ "pathNextPart": "Level {n}: go deeper",
  "@pathNextPart": {
   "description": "Button or row: the next part of the same theme, deeper.",
   "placeholders": {
@@ -2299,7 +2299,7 @@
  "@aimOpen": {
   "description": "Look B, Your journey: link under the reader's aim that opens its page (its paths, the moves it trains, more of its cards)."
  },
- "aimPlus": "With Astute+: every path for it, whole, and a coach who works on it with you.",
+ "aimPlus": "With Astute+: every mini-course for it, whole, and a coach who works on it with you.",
  "@aimPlus": {
   "description": "Look B, on the free plan, under the reader's aim on the profile beside a small Astute+ tag: what Astute+ adds for it. Opens the plans."
  },
@@ -2528,7 +2528,7 @@
  "@perkFiveShort": {
   "description": "Paywall feature line under perkOwnFiveTitle: one short line."
  },
- "perkShelvesTitle": "Every path and every book",
+ "perkShelvesTitle": "Every mini-course and every book",
  "@perkShelvesTitle": {
   "description": "Paywall feature: every path and every book in pills, whole (Astute+)."
  },
@@ -7137,7 +7137,7 @@
    }
   }
  },
- "pathMoreTitle": "{n} more in this path.",
+ "pathMoreTitle": "{n} more in this mini-course.",
  "@pathMoreTitle": {
   "description": "The card after a path's free cards, on the free plan: how many of the path's cards are left, read with Astute+.",
   "placeholders": {
@@ -7146,15 +7146,15 @@
    }
   }
  },
- "pathMoreLine": "Every path whole, from the easiest card to the hardest, and a new row of them every week.",
+ "pathMoreLine": "Every mini-course whole, from the easiest card to the hardest, and a new row of them every week.",
  "@pathMoreLine": {
   "description": "Under pathMoreTitle: what Astute+ gives of the paths."
  },
- "pathMoreGo": "Read the whole path",
+ "pathMoreGo": "Read the whole mini-course",
  "@pathMoreGo": {
   "description": "The button on the card after a path's free cards: opens the plans, then the rest of the path."
  },
- "paywallPathsTitle": "Every path, all ten.",
+ "paywallPathsTitle": "Every mini-course, all ten.",
  "@paywallPathsTitle": {
   "description": "The paywall's headline when it is opened from a path: every path, all ten cards."
  },
@@ -7162,7 +7162,7 @@
  "@paywallPathsMark": {
   "description": "The words of paywallPathsTitle painted in the lights: must be its exact ending, as written there."
  },
- "paywallPathsLine": "Ten cards on one theme, from the easiest to the hardest. A new row of paths every week, and your five of the day at your level.",
+ "paywallPathsLine": "Ten cards on one theme, from the easiest to the hardest. A new row of mini-courses every week, and your five of the day at your level.",
  "@paywallPathsLine": {
   "description": "Under paywallPathsTitle."
  },
@@ -7222,7 +7222,7 @@
    }
   }
  },
- "pathDoorNext": "Next in the path",
+ "pathDoorNext": "Next in the mini-course",
  "@pathDoorNext": {
   "description": "Under a card read from Explore that belongs to a path, after the path's name and where the card sits in it (\"Physics · 4/10\"): the way on to the path's next card. Short."
  },
@@ -7279,11 +7279,11 @@
  "@openTheCard": {
   "description": "On a card in words opened from saved, liked or the archive: opens the card itself at full size, to turn over again."
  },
- "perkPathsTitle": "Every path, whole",
+ "perkPathsTitle": "Every mini-course, whole",
  "@perkPathsTitle": {
   "description": "A perk on the paywall: Astute+ opens every ten-card path whole (the free plan opens the first two cards of each)."
  },
- "perkPathsLine": "Ten cards on one theme, from the easiest to the hardest. New paths every week.",
+ "perkPathsLine": "Ten cards on one theme, from the easiest to the hardest. New mini-courses every week.",
  "@perkPathsLine": {
   "description": "Under the paths perk on the paywall: what a path is."
  },
@@ -8206,7 +8206,7 @@
    }
   }
  },
- "firstOfferPlusLine": "Five cards of your own every day, every path and book, and your numbers week by week.",
+ "firstOfferPlusLine": "Five cards of your own every day, every mini-course and book, and your numbers week by week.",
  "@firstOfferPlusLine": {
   "description": "Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week."
  },
@@ -9359,5 +9359,45 @@
   "newsMoreLikeThis": "More stories like this?",
   "@newsMoreLikeThis": {"description": "Explore's news: Quiet question over the Less / More buttons at the foot of a story."},
   "newsSourcesChecked": "Every claim checked against them",
-  "@newsSourcesChecked": {"description": "Explore's news: Small line beside the Sources heading on a story's page."}
+  "@newsSourcesChecked": {"description": "Explore's news: Small line beside the Sources heading on a story's page."},
+  "profileTipTitle": "Make it yours",
+  "@profileTipTitle": {"description": "Profile tip after the first day: title of the coach mark pointing at the Profile tab."},
+  "profileTipLine": "You picked three subjects. Add more, turn some down, or change your reminder in Profile.",
+  "@profileTipLine": {"description": "Profile tip: one line saying subjects and the reminder can be changed in Profile."},
+  "profileTipOpen": "Open Profile",
+  "@profileTipOpen": {"description": "Profile tip: button that opens Profile's subject mix."},
+  "profileTipLater": "Later",
+  "@profileTipLater": {"description": "Profile tip: button that closes the tip."},
+ "learnTitle": "Learn",
+ "@learnTitle": {"description": "Explore, Learn section: learnTitle"},
+ "learnLine": "Three ways in, by the time you have.",
+ "@learnLine": {"description": "Explore, Learn section: learnLine"},
+ "learnMiniTitle": "Mini-courses",
+ "@learnMiniTitle": {"description": "Explore, Learn section: learnMiniTitle"},
+ "learnMiniLine": "One theme in ten cards, easy to hard.",
+ "@learnMiniLine": {"description": "Explore, Learn section: learnMiniLine"},
+ "learnMiniDuration": "10 cards · ~10 min",
+ "@learnMiniDuration": {"description": "Explore, Learn section: learnMiniDuration"},
+ "learnLevel": "Level {n}",
+ "@learnLevel": {"description": "Explore, Learn section: learnLevel", "placeholders": {"n": {"type": "int"}}},
+ "learnCoursesTitle": "Courses",
+ "@learnCoursesTitle": {"description": "Explore, Learn section: learnCoursesTitle"},
+ "learnCoursesLine": "Long lessons to read, listen to and watch.",
+ "@learnCoursesLine": {"description": "Explore, Learn section: learnCoursesLine"},
+ "learnCourseDuration": "{n} lessons · {minutes} min",
+ "@learnCourseDuration": {"description": "Explore, Learn section: learnCourseDuration", "placeholders": {"n": {"type": "int"}, "minutes": {"type": "int"}}},
+ "learnBooksTitle": "Books",
+ "@learnBooksTitle": {"description": "Explore, Learn section: learnBooksTitle"},
+ "learnBooksLine": "A whole book in about 15 minutes.",
+ "@learnBooksLine": {"description": "Explore, Learn section: learnBooksLine"},
+ "learnBookDuration": "~15 min · read or listen",
+ "@learnBookDuration": {"description": "Explore, Learn section: learnBookDuration"},
+ "learnContinueCourse": "Continue with the course",
+ "@learnContinueCourse": {"description": "Explore, Learn section: learnContinueCourse"},
+ "learnSeeAll": "See all",
+ "@learnSeeAll": {"description": "Explore, Learn section: learnSeeAll"},
+ "learnMiniKicker": "Mini-course",
+ "@learnMiniKicker": {"description": "Explore, Learn section: learnMiniKicker"},
+ "learnCourseKicker": "A course on this theme",
+ "@learnCourseKicker": {"description": "Explore, Learn section: learnCourseKicker"}
 }

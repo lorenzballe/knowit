@@ -1636,7 +1636,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$nつのコース・各10枚',
+      other: '$nつのミニコース・各10枚',
     );
     return '$_temp0';
   }
@@ -1648,7 +1648,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get areaMoreCards => 'ほかのカード';
 
   @override
-  String get pathKicker => 'コース';
+  String get pathKicker => 'ミニコース';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1657,7 +1657,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pathPartOf(int part, int parts) {
-    return 'パート$part／$parts';
+    return 'レベル$part／$parts';
   }
 
   @override
@@ -1674,7 +1674,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pathFreeTag => '無料';
 
   @override
-  String get pathStart => 'コースを始める';
+  String get pathStart => 'ミニコースを始める';
 
   @override
   String pathContinueAt(int n) {
@@ -1709,14 +1709,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notesEmpty => 'まだメモはありません。保存したカードを開いて、覚えておきたいことを書きましょう。';
 
   @override
-  String get pathUnlock => 'すべてのコースを解放';
+  String get pathUnlock => 'すべてのミニコースを解放';
 
   @override
-  String get pathFreeLine => 'どのコースも最初の2枚は無料です。';
+  String get pathFreeLine => 'どのミニコースも最初の2枚は無料です。';
 
   @override
   String pathNextPart(int n) {
-    return 'パート$n：さらに深く';
+    return 'レベル$n：さらに深く';
   }
 
   @override
@@ -2044,7 +2044,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aimOpen => 'この目標のためのすべて';
 
   @override
-  String get aimPlus => 'Astute+ なら：このテーマのパスをすべて最後まで、そして一緒に取り組むコーチ。';
+  String get aimPlus => 'Astute+ なら：このテーマのミニコースをすべて最後まで、そして一緒に取り組むコーチ。';
 
   @override
   String get aimNone => 'どこでもっと見抜けるようになりたいか選ぶと、毎日そのためのカードが届きます。';
@@ -2233,7 +2233,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get perkFiveShort => '毎日、あなたのレベルで。';
 
   @override
-  String get perkShelvesTitle => 'すべてのパスと本';
+  String get perkShelvesTitle => 'すべてのミニコースと本';
 
   @override
   String get perkShelvesLine => 'まるごと。毎週新しいものも。';
@@ -6101,24 +6101,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return 'このコースにはあと$n枚。';
+    return 'このミニコースにはあと$n枚。';
   }
 
   @override
-  String get pathMoreLine => 'すべてのコースを最後まで。やさしいカードから難しいカードへ、毎週新しいコースも。';
+  String get pathMoreLine => 'すべてのミニコースを最後まで。やさしいカードから難しいカードへ、毎週新しいミニコースも。';
 
   @override
-  String get pathMoreGo => 'コースを最後まで読む';
+  String get pathMoreGo => 'ミニコースを最後まで読む';
 
   @override
-  String get paywallPathsTitle => 'どのコースも、10枚すべて。';
+  String get paywallPathsTitle => 'どのミニコースも、10枚すべて。';
 
   @override
   String get paywallPathsMark => '10枚すべて。';
 
   @override
   String get paywallPathsLine =>
-      'ひとつのテーマを10枚で、やさしいものから難しいものへ。毎週新しいコース、そして今日の5枚はあなたのレベルで。';
+      'ひとつのテーマを10枚で、やさしいものから難しいものへ。毎週新しいミニコース、そして今日の5枚はあなたのレベルで。';
 
   @override
   String get widgetAskTitle => '明日の最初のカードを、ホーム画面に。';
@@ -6160,7 +6160,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'コースの次へ';
+  String get pathDoorNext => 'ミニコースの次へ';
 
   @override
   String get shareSendCard => 'カードを送る';
@@ -6207,10 +6207,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openTheCard => 'カードを開く';
 
   @override
-  String get perkPathsTitle => 'すべてのパスを最後まで';
+  String get perkPathsTitle => 'すべてのミニコースを最後まで';
 
   @override
-  String get perkPathsLine => 'ひとつのテーマで10枚、やさしい順から難しい順へ。毎週新しいパス。';
+  String get perkPathsLine => 'ひとつのテーマで10枚、やさしい順から難しい順へ。毎週新しいミニコース。';
 
   @override
   String get journeyStrongest => '得意';
@@ -6963,7 +6963,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine => '毎日あなただけの5枚、すべてのパスと本、そして週ごとのあなたの数字。';
+  String get firstOfferPlusLine => '毎日あなただけの5枚、すべてのミニコースと本、そして週ごとのあなたの数字。';
 
   @override
   String get firstOfferNotNow => '今はしない';
@@ -7924,4 +7924,69 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'すべての事実を照合済み';
+
+  @override
+  String get profileTipTitle => '自分好みに';
+
+  @override
+  String get profileTipLine =>
+      '選んだテーマは3つ。プロフィールでテーマを増やしたり、減らしたり、リマインダーを変えたりできます。';
+
+  @override
+  String get profileTipOpen => 'プロフィールを開く';
+
+  @override
+  String get profileTipLater => 'あとで';
+
+  @override
+  String get learnTitle => '学ぶ';
+
+  @override
+  String get learnLine => '使える時間に合わせて、3つの学び方。';
+
+  @override
+  String get learnMiniTitle => 'ミニコース';
+
+  @override
+  String get learnMiniLine => 'ひとつのテーマを10枚で、やさしい順に。';
+
+  @override
+  String get learnMiniDuration => '10枚・約10分';
+
+  @override
+  String learnLevel(int n) {
+    return 'レベル$n';
+  }
+
+  @override
+  String get learnCoursesTitle => 'コース';
+
+  @override
+  String get learnCoursesLine => '読む・聴く・観る、長めのレッスン。';
+
+  @override
+  String learnCourseDuration(int n, int minutes) {
+    return '$nレッスン・$minutes分';
+  }
+
+  @override
+  String get learnBooksTitle => '本';
+
+  @override
+  String get learnBooksLine => '1冊まるごと約15分で。';
+
+  @override
+  String get learnBookDuration => '約15分・読むか聴くか';
+
+  @override
+  String get learnContinueCourse => 'コースで続ける';
+
+  @override
+  String get learnSeeAll => 'すべて見る';
+
+  @override
+  String get learnMiniKicker => 'ミニコース';
+
+  @override
+  String get learnCourseKicker => 'このテーマのコース';
 }
