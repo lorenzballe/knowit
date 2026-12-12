@@ -9018,4 +9018,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Kurs na ten temat';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Minikurs · $n kart';
+  }
+
+  @override
+  String get coverCourseLabel => 'Kurs';
 }

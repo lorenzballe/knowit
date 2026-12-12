@@ -1912,5 +1912,7 @@
   "learnContinueCourse": "Verder met de cursus",
   "learnSeeAll": "Alles bekijken",
   "learnMiniKicker": "Minicursus",
-  "learnCourseKicker": "Een cursus over dit thema"
+  "learnCourseKicker": "Een cursus over dit thema",
+  "coverMiniLabel": "Minicursus · {n} kaarten",
+  "coverCourseLabel": "Cursus"
 }

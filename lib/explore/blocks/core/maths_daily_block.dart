@@ -43,11 +43,7 @@ class MathsDailyBlock extends ExploreBlock with SectionLayout {
       line: section.subtitle(host.language),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: _Problem(
-          host: host,
-          section: section,
-          pill: pill,
-        ),
+        child: _Problem(host: host, section: section, pill: pill),
       ),
     );
   }
@@ -269,14 +265,15 @@ class _Problem extends StatelessWidget {
                               },
                               child: Text(
                                 '${l.mathsDailyAnother} →',
-                                style: AppText.body(
-                                  size: 13.5,
-                                  weight: FontWeight.w800,
-                                  color: Colors.white,
-                                ).copyWith(
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: Colors.white54,
-                                ),
+                                style:
+                                    AppText.body(
+                                      size: 13.5,
+                                      weight: FontWeight.w800,
+                                      color: Colors.white,
+                                    ).copyWith(
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: Colors.white54,
+                                    ),
                               ),
                             ),
                           ],

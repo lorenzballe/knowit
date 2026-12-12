@@ -30,12 +30,14 @@ class CoverSpec {
   });
 
   /// The cover of [course].
-  factory CoverSpec.of(Course course) => CoverSpec(
+  /// The cover of [course]; [eyebrow], the subject in the reader's
+  /// language where there is one.
+  factory CoverSpec.of(Course course, {String? eyebrow}) => CoverSpec(
     color: course.color,
     seed: course.id,
     subject: course.subject.name,
     title: course.title,
-    eyebrow: course.subject.name,
+    eyebrow: eyebrow ?? course.subject.name,
   );
 
   /// A cover for something heard outside a course.
@@ -56,10 +58,12 @@ class CoverSpec {
       other is CoverSpec &&
       other.color == color &&
       other.seed == seed &&
-      other.title == title;
+      other.title == title &&
+      other.eyebrow == eyebrow &&
+      other.subject == subject;
 
   @override
-  int get hashCode => Object.hash(color, seed, title);
+  int get hashCode => Object.hash(color, seed, title, eyebrow, subject);
 }
 
 final Map<String, Path> _marks = {};
@@ -112,19 +116,40 @@ Color _shift(Color c, {double hue = 0, double light = 1, double sat = 1}) {
       .toColor();
 }
 
-/// Paints [spec]'s cover over [size].
+/// Paints [spec]'s cover over [size]. Square for the lock screen and the
+/// small covers, portrait (taller than wide) for a cover on a shelf, which
+/// also gets a book's spine down its left edge.
 void paintCover(Canvas canvas, Size size, CoverSpec spec) {
   final double s = size.shortestSide;
   final Rect r = Offset.zero & size;
   final math.Random rnd = math.Random(_hash(spec.seed));
   final Color c = spec.color;
   final bool small = s < 90;
+  final bool tall = size.height > size.width * 1.15;
+  // Which of four patterns, and which of three places for the mark: from
+  // the id, so two covers of one subject differ in more than their lights.
+  final int pattern = rnd.nextInt(4);
+  final int place = rnd.nextInt(3);
 
   canvas.save();
   canvas.clipRect(r);
 
-  // The ground: the colour, deep.
-  canvas.drawRect(r, Paint()..color = _shift(c, light: 0.42, sat: 0.95));
+  // The ground: the colour, deep, falling from a lit corner to a dark one.
+  final bool fromLeft = rnd.nextBool();
+  canvas.drawRect(
+    r,
+    Paint()
+      ..shader = LinearGradient(
+        begin: fromLeft ? Alignment.topLeft : Alignment.topRight,
+        end: fromLeft ? Alignment.bottomRight : Alignment.bottomLeft,
+        colors: [
+          _shift(c, light: 0.62, sat: 0.95),
+          _shift(c, light: 0.42, sat: 0.95),
+          _shift(c, hue: -12, light: 0.26, sat: 0.9),
+        ],
+        stops: const [0, 0.5, 1],
+      ).createShader(r),
+  );
 
   // The mesh: three soft lights in hues either side of the colour, placed
   // from the course's id, and one shadow.
@@ -147,61 +172,115 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
     size.height * (y0 + (y1 - y0) * rnd.nextDouble()),
   );
 
-  blob(at(0.0, 0.45, 0.0, 0.4), s * 0.95, _shift(c, light: 1.0), 0.8);
+  final double reach = tall ? size.longestSide * 0.72 : s;
+  blob(at(0.0, 0.45, 0.0, 0.4), reach * 0.95, _shift(c, light: 1.0), 0.8);
   blob(
     at(0.55, 1.0, 0.05, 0.55),
-    s * 0.75,
+    reach * 0.75,
     _shift(c, hue: 28 + 20 * rnd.nextDouble(), light: 1.1, sat: 1.05),
     0.75,
   );
   blob(
     at(0.2, 0.9, 0.6, 1.05),
-    s * 0.7,
+    reach * 0.7,
     _shift(c, hue: -(30 + 20 * rnd.nextDouble()), light: 0.8),
     0.7,
   );
-  blob(at(0.6, 1.1, 0.75, 1.15), s * 0.6, Colors.black, 0.45);
+  blob(at(0.6, 1.1, 0.75, 1.15), reach * 0.6, Colors.black, 0.45);
+
+  // The pattern: fine, quiet, printed rather than drawn.
+  if (!small) {
+    final Paint line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(0.6, s * 0.004)
+      ..color = Colors.white.withValues(alpha: 0.075);
+    switch (pattern) {
+      case 0: // Rings from a point, as a record's grooves.
+        final Offset o = at(0.4, 1.0, 0.05, 0.5);
+        for (int i = 1; i <= 9; i++) {
+          canvas.drawCircle(o, s * 0.09 * i, line);
+        }
+      case 1: // Fine diagonal rules.
+        final double step = s * 0.05;
+        final double h = size.height;
+        for (double x = -h; x < size.width; x += step) {
+          canvas.drawLine(Offset(x, h), Offset(x + h, 0), line);
+        }
+      case 2: // A grid of dots.
+        final double step = s * 0.075;
+        final List<Offset> dots = [
+          for (double y = step / 2; y < size.height; y += step)
+            for (double x = step / 2; x < size.width; x += step) Offset(x, y),
+        ];
+        canvas.drawPoints(
+          ui.PointMode.points,
+          dots,
+          Paint()
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = math.max(1.2, s * 0.012)
+            ..color = Colors.white.withValues(alpha: 0.10),
+        );
+      default: // Arcs rising from the foot, as a sun on a horizon.
+        final Offset o = Offset(
+          size.width * (0.2 + 0.6 * rnd.nextDouble()),
+          size.height * 1.02,
+        );
+        for (int i = 1; i <= 7; i++) {
+          canvas.drawCircle(o, s * 0.13 * i, line);
+        }
+    }
+  }
 
   // The motif: the subject's mark, large, running off an edge.
   final Path? mark = _markOf(spec.subject);
   if (mark != null) {
     final double k =
-        s * (small ? 0.028 : 0.042) * (0.9 + 0.2 * rnd.nextDouble());
-    final double dx = small
-        ? size.width / 2 - 12 * k
-        : size.width * (0.28 + 0.2 * rnd.nextDouble()) - 2 * k;
-    final double dy = small
-        ? size.height / 2 - 12 * k
-        : -size.height * (0.06 + 0.12 * rnd.nextDouble());
-    final double turn = small ? 0 : (rnd.nextDouble() - 0.5) * 0.35;
+        s *
+        (small ? 0.028 : (place == 1 ? 0.05 : 0.042)) *
+        (0.9 + 0.2 * rnd.nextDouble());
+    double dx, dy;
+    if (small) {
+      dx = size.width / 2 - 12 * k;
+      dy = size.height / 2 - 12 * k;
+    } else if (place == 0) {
+      // Off the top, towards the right.
+      dx = size.width * (0.28 + 0.2 * rnd.nextDouble()) - 2 * k;
+      dy = -size.height * (0.06 + 0.12 * rnd.nextDouble()) * (tall ? 0.6 : 1);
+    } else if (place == 1) {
+      // Large, off the left edge, in the middle.
+      dx = -size.width * (0.22 + 0.12 * rnd.nextDouble());
+      dy = size.height * (tall ? 0.08 : -0.05) + s * 0.1 * rnd.nextDouble();
+    } else {
+      // Off the right edge, a little high.
+      dx = size.width - 15 * k;
+      dy = size.height * (tall ? 0.12 : 0.02) + s * 0.08 * rnd.nextDouble();
+    }
+    final double turn = small ? 0 : (rnd.nextDouble() - 0.5) * 0.4;
     canvas.save();
     canvas.translate(dx + 12 * k, dy + 12 * k);
     canvas.rotate(turn);
     canvas.translate(-12 * k, -12 * k);
     canvas.scale(k);
+    final Paint stroke = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = small ? 1.9 : 0.9;
+    if (!small) {
+      // Its shadow first, a touch below, so it sits on the colour.
+      canvas.save();
+      canvas.translate(0.25, 0.35);
+      canvas.drawPath(
+        mark,
+        stroke..color = Colors.black.withValues(alpha: 0.16),
+      );
+      canvas.restore();
+    }
     canvas.drawPath(
       mark,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..strokeWidth = small ? 1.9 : 0.9
-        ..color = Colors.white.withValues(alpha: small ? 0.92 : 0.2),
+      stroke..color = Colors.white.withValues(alpha: small ? 0.92 : 0.24),
     );
     canvas.restore();
-  }
-
-  // A thin ring, as on a record sleeve, for the larger covers.
-  if (!small) {
-    final Offset o = at(0.55, 0.95, 0.1, 0.45);
-    canvas.drawCircle(
-      o,
-      s * (0.32 + 0.12 * rnd.nextDouble()),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.004
-        ..color = Colors.white.withValues(alpha: 0.12),
-    );
   }
 
   // The words sit on a darker foot.
@@ -214,9 +293,9 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
         colors: [
           Colors.white.withValues(alpha: 0.08),
           Colors.transparent,
-          Colors.black.withValues(alpha: small ? 0.12 : 0.42),
+          Colors.black.withValues(alpha: small ? 0.12 : 0.5),
         ],
-        stops: const [0, 0.45, 1],
+        stops: [0, tall ? 0.4 : 0.45, 1],
       ).createShader(r),
   );
 
@@ -247,62 +326,294 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
       ..strokeWidth = dot,
   );
 
+  // A book's spine: a shadowed fold down the left, a lit crease beside it.
+  if (tall) {
+    final double w = size.width * 0.06;
+    final Rect spine = Rect.fromLTWH(0, 0, w, size.height);
+    canvas.drawRect(
+      spine,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            Colors.black.withValues(alpha: 0.34),
+            Colors.black.withValues(alpha: 0.08),
+            Colors.white.withValues(alpha: 0.10),
+          ],
+          stops: const [0, 0.7, 1],
+        ).createShader(spine),
+    );
+    canvas.drawLine(
+      Offset(w + 0.5, 0),
+      Offset(w + 0.5, size.height),
+      Paint()
+        ..strokeWidth = 1
+        ..color = Colors.black.withValues(alpha: 0.18),
+    );
+  }
+
   if (!small) {
     final double pad = s * 0.075;
-    // The small A, top left.
-    final TextPainter a = TextPainter(
-      text: TextSpan(
-        text: 'A',
-        style: AppText.display(
-          size: s * 0.085,
-          weight: FontWeight.w600,
-          height: 1,
-          color: Colors.white.withValues(alpha: 0.92),
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    a.paint(canvas, Offset(pad, pad * 0.9));
-
-    // The title, and the subject over it.
-    final String? title = spec.title;
-    if (title != null) {
-      final TextPainter t = TextPainter(
+    final double left = tall ? size.width * 0.06 + pad * 0.9 : pad;
+    final double room = size.width - left - pad;
+    // The small A, top left; a cover on a shelf leaves that corner to its
+    // label, and its spine says it is ours.
+    if (!tall) {
+      final TextPainter a = TextPainter(
         text: TextSpan(
-          text: title,
+          text: 'A',
           style: AppText.display(
-            size: s * 0.118,
+            size: s * 0.085,
             weight: FontWeight.w600,
-            height: 1.02,
-            spacing: -s * 0.002,
-            color: Colors.white,
+            height: 1,
+            color: Colors.white.withValues(alpha: 0.92),
           ),
         ),
         textDirection: TextDirection.ltr,
-        maxLines: 3,
+      )..layout();
+      a.paint(canvas, Offset(pad, pad * 0.9));
+    }
+
+    // The title, and the subject over it with a short rule.
+    final String? title = spec.title;
+    if (title != null) {
+      // A long word is set smaller rather than broken in two.
+      double big = s * (tall ? 0.17 : 0.118);
+      if (tall) {
+        final String longest = title
+            .split(' ')
+            .fold('', (String m, String w) => w.length > m.length ? w : m);
+        for (int i = 0; i < 8; i++) {
+          final TextPainter w = TextPainter(
+            text: TextSpan(
+              text: longest,
+              style: AppText.display(size: big, weight: FontWeight.w600),
+            ),
+            textDirection: TextDirection.ltr,
+          )..layout();
+          if (w.width <= room) break;
+          big *= 0.92;
+        }
+      }
+      final TextPainter t = TextPainter(
+        text: TextSpan(
+          text: title,
+          style:
+              AppText.display(
+                size: big,
+                weight: FontWeight.w600,
+                height: 1.04,
+                spacing: -s * 0.002,
+                color: Colors.white,
+              ).copyWith(
+                shadows: [
+                  Shadow(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    blurRadius: s * 0.03,
+                    offset: Offset(0, s * 0.006),
+                  ),
+                ],
+              ),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: tall ? 4 : 3,
         ellipsis: '…',
-      )..layout(maxWidth: size.width - pad * 2);
-      final double ty = size.height - pad - t.height;
-      t.paint(canvas, Offset(pad, ty));
+      )..layout(maxWidth: room);
+      final double ty = size.height - pad * (tall ? 1.25 : 1) - t.height;
+      t.paint(canvas, Offset(left, ty));
       final String? eyebrow = spec.eyebrow;
       if (eyebrow != null) {
         final TextPainter e = TextPainter(
           text: TextSpan(
             text: eyebrow.toUpperCase(),
             style: AppText.label(
-              size: s * 0.04,
+              size: s * (tall ? 0.062 : 0.04),
               spacing: s * 0.008,
               weight: FontWeight.w700,
-              color: Colors.white.withValues(alpha: 0.78),
+              color: Colors.white.withValues(alpha: 0.82),
             ),
           ),
           textDirection: TextDirection.ltr,
-        )..layout(maxWidth: size.width - pad * 2);
-        e.paint(canvas, Offset(pad, ty - e.height - s * 0.025));
+          maxLines: 1,
+          ellipsis: '…',
+        )..layout(maxWidth: room);
+        final double ey = ty - e.height - s * (tall ? 0.05 : 0.025);
+        e.paint(canvas, Offset(left, ey));
+        if (tall) {
+          canvas.drawLine(
+            Offset(left, ey - s * 0.04),
+            Offset(left + s * 0.14, ey - s * 0.04),
+            Paint()
+              ..strokeWidth = math.max(1, s * 0.01)
+              ..strokeCap = StrokeCap.round
+              ..color = Colors.white.withValues(alpha: 0.7),
+          );
+        }
       }
     }
   }
   canvas.restore();
+}
+
+/// A cover standing on a shelf: portrait, rounded, with a soft shadow under
+/// it and, in its top left corner, a small label that says what it is
+/// ("Mini-course · 10 cards", "Course"), so the two read apart at a glance.
+class ShelfCover extends StatelessWidget {
+  const ShelfCover({
+    super.key,
+    required this.spec,
+    required this.width,
+    this.label,
+    this.labelIcon,
+    this.aspect = 1.42,
+    this.semanticLabel,
+  });
+
+  final CoverSpec spec;
+  final double width;
+  final String? label;
+  final IconData? labelIcon;
+
+  /// Height over width.
+  final double aspect;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final double height = width * aspect;
+    final double radius = width * 0.07;
+    final BorderRadius br = BorderRadius.only(
+      topLeft: Radius.circular(radius * 0.45),
+      bottomLeft: Radius.circular(radius * 0.45),
+      topRight: Radius.circular(radius),
+      bottomRight: Radius.circular(radius),
+    );
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final String? text = label;
+    return Semantics(
+      image: true,
+      label: semanticLabel,
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          borderRadius: br,
+          boxShadow: [
+            // A close, dark contact shadow and a wide, soft one in the
+            // cover's own colour, as a book standing on a lit shelf.
+            BoxShadow(
+              color: Colors.black.withValues(alpha: dark ? 0.5 : 0.22),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+            BoxShadow(
+              color: Color.lerp(
+                spec.color,
+                Colors.black,
+                dark ? 0.55 : 0.3,
+              )!.withValues(alpha: dark ? 0.55 : 0.2),
+              blurRadius: 22,
+              spreadRadius: -6,
+              offset: const Offset(0, 12),
+            ),
+          ],
+        ),
+        foregroundDecoration: BoxDecoration(
+          borderRadius: br,
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.12),
+            width: 0.5,
+          ),
+        ),
+        child: ClipRRect(
+          borderRadius: br,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              RepaintBoundary(
+                child: CustomPaint(
+                  size: Size(width, height),
+                  painter: _CoverPainter(spec),
+                ),
+              ),
+              if (text != null)
+                Positioned(
+                  left: width * 0.06 + 7,
+                  top: 8,
+                  right: 6,
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: _CornerLabel(text: text, icon: labelIcon),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The small label in a shelf cover's corner: dark glass, white type. A
+/// label in two parts ("Mini-course · 10 cards") sets the second under the
+/// first, lighter, so it fits a narrow cover in every language.
+class _CornerLabel extends StatelessWidget {
+  const _CornerLabel({required this.text, this.icon});
+  final String text;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final int cut = text.indexOf(' · ');
+    final String head = cut < 0 ? text : text.substring(0, cut);
+    final String? tail = cut < 0 ? null : text.substring(cut + 3);
+    Text line(String t, {required bool strong}) => Text(
+      t,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textScaler: TextScaler.noScaling,
+      style: AppText.label(
+        size: strong ? 9 : 8.5,
+        weight: strong ? FontWeight.w800 : FontWeight.w600,
+        spacing: 0.1,
+        height: 1.15,
+        color: Colors.white.withValues(alpha: strong ? 1 : 0.8),
+      ),
+    );
+    return Container(
+      padding: const EdgeInsets.fromLTRB(6, 3.5, 7, 3.5),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.34),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.22),
+          width: 0.6,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (icon != null) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 0.5),
+              child: Icon(icon, size: 10, color: Colors.white),
+            ),
+            const SizedBox(width: 3),
+          ],
+          Flexible(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                line(head, strong: true),
+                if (tail != null) line(tail, strong: false),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// A course's cover as a widget: [size] wide, square, with a hairline edge.

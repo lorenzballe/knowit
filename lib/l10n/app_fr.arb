@@ -1912,5 +1912,7 @@
   "learnContinueCourse": "Continuer avec le cours",
   "learnSeeAll": "Tout voir",
   "learnMiniKicker": "Mini-cours",
-  "learnCourseKicker": "Un cours sur ce thème"
+  "learnCourseKicker": "Un cours sur ce thème",
+  "coverMiniLabel": "Mini-cours · {n} cartes",
+  "coverCourseLabel": "Cours"
 }

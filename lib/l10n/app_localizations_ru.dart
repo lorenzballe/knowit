@@ -8979,4 +8979,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Курс на эту тему';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Мини-курс · $n карт.';
+  }
+
+  @override
+  String get coverCourseLabel => 'Курс';
 }

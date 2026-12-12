@@ -8026,4 +8026,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get learnCourseKicker => '이 주제의 코스';
+
+  @override
+  String coverMiniLabel(int n) {
+    return '미니 코스 · 카드 $n장';
+  }
+
+  @override
+  String get coverCourseLabel => '코스';
 }

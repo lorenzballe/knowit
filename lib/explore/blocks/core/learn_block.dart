@@ -30,7 +30,6 @@ import '../../../l10n/l10n.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
-import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
 import 'books_block.dart' show BookCover, openBookPage, openLibrary;
 import 'layout.dart';
@@ -103,7 +102,8 @@ class LearnBlock extends ExploreBlock with SectionLayout {
         )
         ..add(
           _Row(
-            height: MiniCourseTile.height,
+            height: MiniCourseTile.heightFor(context),
+            gap: 14,
             count: minis.length,
             builder: (context, i) => MiniCourseTile(
               path: minis[i],
@@ -145,7 +145,8 @@ class LearnBlock extends ExploreBlock with SectionLayout {
           ListenableBuilder(
             listenable: CourseProgress.instance,
             builder: (context, _) => _Row(
-              height: _CourseCard.height,
+              height: _CourseCard.heightFor(context),
+              gap: 14,
               count: courses.length,
               builder: (context, i) => _CourseCard(
                 course: courses[i],
@@ -390,8 +391,16 @@ class GlassChip extends StatelessWidget {
   }
 }
 
-/// One mini-course: its subject's colour and mark, its level, its name, how
-/// long it takes, its ten, and how far the reader has gone in it.
+/// The words under a cover on a shelf: a line of 13 and one of 11.5, at the
+/// reader's text size, with the bar and the room round them.
+double _footHeight(BuildContext context) {
+  final TextScaler t = MediaQuery.textScalerOf(context);
+  return (10 + 4 + 8 + t.scale(12.5) * 1.3 + 4).ceilToDouble();
+}
+
+/// One mini-course, as a book on a shelf: a drawn cover with its theme on
+/// it and "Mini-course · 10 cards" in its corner; under it, its ten steps,
+/// its level, and whether it leads to a course or is locked.
 class MiniCourseTile extends StatelessWidget {
   const MiniCourseTile({
     super.key,
@@ -406,20 +415,21 @@ class MiniCourseTile extends StatelessWidget {
   final bool locked;
   final VoidCallback onTap;
 
-  static const double height = 214;
-  static const double width = 172;
+  static const double width = 132;
+  static const double coverHeight = width * 1.42;
+
+  static double heightFor(BuildContext context) =>
+      coverHeight + _footHeight(context);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final Palette p = context.p;
     final TopicStyle style = kTopics[path.topicKey]!;
-    final Color ink = style.ink;
     final bool course = courseForTheme(path.genre.id) != null;
-    final String theme = l.themeOf(path.genre);
-    // A long word is set smaller rather than broken in two.
-    final int longest = theme
-        .split(' ')
-        .fold(0, (int m, String w) => w.length > m ? w.length : m);
+    final Color tint = p.isDark
+        ? style.color
+        : Color.lerp(style.color, p.ink, 0.35)!;
     return Semantics(
       button: true,
       label: [
@@ -429,127 +439,68 @@ class MiniCourseTile extends StatelessWidget {
         l.learnMiniDuration,
         if (locked) l.pathFree(kPathFree),
       ].join(', '),
+      excludeSemantics: true,
       child: GestureDetector(
         key: ValueKey('path-${path.genre.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
+        child: SizedBox(
           width: width,
-          height: height,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.lerp(style.color, Colors.white, 0.10)!,
-                style.color,
-                Color.lerp(style.color, Colors.black, 0.10)!,
-              ],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: style.color.withValues(alpha: 0.28),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  SubjectIcon(subject: style.name, size: 18, ink: ink),
-                  const Spacer(),
-                  GlassChip(
-                    key: ValueKey('level-${path.genre.id}'),
-                    label: l.learnLevel(path.part),
-                    ink: ink,
-                    strong: true,
-                  ),
-                ],
-              ),
-              const Spacer(),
-              Text(
-                theme,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.display(
-                  size: longest > 11 ? 16 : (longest > 9 ? 18 : 20),
-                  weight: FontWeight.w700,
-                  height: 1.06,
-                  spacing: -0.4,
-                  color: ink,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                l.subjectOf(style.name).toUpperCase(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.label(
-                  size: 9.5,
-                  weight: FontWeight.w700,
-                  spacing: 1.1,
-                  color: ink.withValues(alpha: 0.7),
-                ),
+              ShelfCover(
+                spec: miniCourseCover(context, path),
+                width: width,
+                label: l.coverMiniLabel(path.cards.length),
+                labelIcon: Icons.bolt_rounded,
               ),
               const SizedBox(height: 10),
+              // Ten steps, the read ones filled: the mini-course at a glance.
+              Row(
+                children: [
+                  for (int i = 0; i < path.cards.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 2.5),
+                    Expanded(
+                      child: Container(
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: i < read
+                              ? tint
+                              : p.ink.withValues(
+                                  alpha: locked && i >= kPathFree ? 0.07 : 0.16,
+                                ),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: GlassChip(
-                        label: l.learnMiniDuration,
-                        ink: ink,
-                        strong: true,
+                    child: Text(
+                      l.learnLevel(path.part),
+                      key: ValueKey('level-${path.genre.id}'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(
+                        size: 12.5,
+                        weight: FontWeight.w700,
+                        height: 1.3,
+                        color: p.inkMuted,
                       ),
                     ),
                   ),
                   if (course)
-                    Icon(
-                      Icons.school_rounded,
-                      size: 15,
-                      color: ink.withValues(alpha: 0.75),
-                    ),
+                    Icon(Icons.school_rounded, size: 14, color: p.inkMuted),
                   if (locked) ...[
                     const SizedBox(width: 4),
-                    Icon(
-                      Icons.lock_rounded,
-                      size: 14,
-                      color: ink.withValues(alpha: 0.7),
-                    ),
+                    Icon(Icons.lock_rounded, size: 13, color: p.inkMuted),
                   ],
                 ],
-              ),
-              const SizedBox(height: 10),
-              // Ten steps, the read ones filled: the mini-course at a glance.
-              ExcludeSemantics(
-                child: Row(
-                  children: [
-                    for (int i = 0; i < path.cards.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 3),
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: ink.withValues(
-                              alpha: i < read
-                                  ? 0.9
-                                  : locked && i >= kPathFree
-                                  ? 0.12
-                                  : 0.24,
-                            ),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
               ),
             ],
           ),
@@ -559,15 +510,18 @@ class MiniCourseTile extends StatelessWidget {
   }
 }
 
-/// One course: its cover, its subject, its name, how long, how far.
+/// One course, as a book on a shelf: its drawn cover with "Course" in the
+/// corner; under it how far, and its lessons and minutes.
 class _CourseCard extends StatelessWidget {
   const _CourseCard({required this.course, required this.onTap});
 
   final Course course;
   final VoidCallback onTap;
 
-  static const double height = 132;
-  static const double width = 286;
+  static const double width = 132;
+
+  static double heightFor(BuildContext context) =>
+      MiniCourseTile.heightFor(context);
 
   @override
   Widget build(BuildContext context) {
@@ -577,91 +531,56 @@ class _CourseCard extends StatelessWidget {
     final int done = CourseProgress.instance.doneIn(all.map((x) => x.id));
     return Semantics(
       button: true,
+      label: [
+        l.coverCourseLabel,
+        course.title,
+        l.learnCourseDuration(all.length, course.minutes),
+      ].join(', '),
+      excludeSemantics: true,
       child: GestureDetector(
         key: ValueKey('course-${course.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
+        child: SizedBox(
           width: width,
-          height: height,
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [course.color.withValues(alpha: 0.16), p.surfaceRaised],
-            ),
-            border: Border.all(color: course.color.withValues(alpha: 0.35)),
-          ),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 5),
-                    ),
-                  ],
+              ShelfCover(
+                spec: CoverSpec.of(
+                  course,
+                  eyebrow: l.subjectName(course.subject.key),
                 ),
-                child: CourseCover(
-                  spec: CoverSpec.of(course),
-                  size: 106,
-                  radius: 14,
-                ),
+                width: width,
+                label: l.coverCourseLabel,
+                labelIcon: Icons.headphones_rounded,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.subjectName(course.subject.key).toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.label(
-                        size: 10,
-                        weight: FontWeight.w700,
-                        // The subject's own colour by night; on paper a
-                        // pale subject (yellow) would not read.
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? course.color
-                            : Color.lerp(course.color, p.ink, 0.55),
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      course.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.display(
-                        size: 17,
-                        height: 1.1,
-                        spacing: -0.3,
-                        color: p.ink,
-                      ),
-                    ),
-                    const Spacer(),
-                    GlassChip(
-                      label: l.learnCourseDuration(all.length, course.minutes),
-                      ink: p.ink,
-                    ),
-                    if (done > 0) ...[
-                      const SizedBox(height: 7),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(2),
-                        child: LinearProgressIndicator(
-                          value: done / all.length,
-                          minHeight: 4,
-                          color: course.color,
-                          backgroundColor: p.ink.withValues(alpha: 0.1),
-                        ),
-                      ),
-                    ],
-                  ],
+              const SizedBox(height: 10),
+              // How far, once begun; before, the room it will take.
+              if (done == 0)
+                const SizedBox(height: 4)
+              else
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(2),
+                  child: LinearProgressIndicator(
+                    value: done / all.length,
+                    minHeight: 4,
+                    color: p.isDark
+                        ? course.color
+                        : Color.lerp(course.color, p.ink, 0.35),
+                    backgroundColor: p.ink.withValues(alpha: 0.12),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(
+                l.learnCourseDuration(all.length, course.minutes),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.body(
+                  size: 12.5,
+                  weight: FontWeight.w700,
+                  height: 1.3,
+                  color: p.inkMuted,
                 ),
               ),
             ],

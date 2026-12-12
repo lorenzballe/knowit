@@ -1912,5 +1912,7 @@
   "learnContinueCourse": "Продолжить в курсе",
   "learnSeeAll": "Все",
   "learnMiniKicker": "Мини-курс",
-  "learnCourseKicker": "Курс на эту тему"
+  "learnCourseKicker": "Курс на эту тему",
+  "coverMiniLabel": "Мини-курс · {n} карт.",
+  "coverCourseLabel": "Курс"
 }

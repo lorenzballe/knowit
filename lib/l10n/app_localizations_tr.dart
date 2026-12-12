@@ -8239,4 +8239,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Bu konuda bir kurs';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Mini kurs · $n kart';
+  }
+
+  @override
+  String get coverCourseLabel => 'Kurs';
 }

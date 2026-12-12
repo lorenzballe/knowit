@@ -8467,4 +8467,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Um curso sobre este tema';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Minicurso · $n cartões';
+  }
+
+  @override
+  String get coverCourseLabel => 'Curso';
 }
