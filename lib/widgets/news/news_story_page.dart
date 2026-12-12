@@ -149,6 +149,12 @@ class NewsStoryPage extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
+            bottom: 0,
+            child: NewsSoftBottom(height: safe.bottom + 96),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
             bottom: safe.bottom + 14,
             child: Center(child: _Bar(pill: pill)),
           ),

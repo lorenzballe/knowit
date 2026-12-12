@@ -209,6 +209,7 @@ class NewsField extends StatelessWidget {
     required this.child,
     this.radius = 24,
     this.strength = 1,
+    this.image,
   });
 
   final Pill pill;
@@ -216,9 +217,42 @@ class NewsField extends StatelessWidget {
   final double radius;
   final double strength;
 
+  /// The story's photograph, when it has one: laid under a scrim so the
+  /// words stay legible. Without it the desk's drawn field stands in.
+  final ImageProvider? image;
+
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    final ImageProvider? photo = image;
+    if (photo != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: p.surfaceRaised,
+            image: DecorationImage(image: photo, fit: BoxFit.cover),
+          ),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(radius),
+              border: Border.all(color: p.line),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0, 0.35, 1],
+                colors: [
+                  p.surface.withValues(alpha: 0.15),
+                  p.surface.withValues(alpha: 0.35),
+                  p.surface.withValues(alpha: 0.95),
+                ],
+              ),
+            ),
+            child: child,
+          ),
+        ),
+      );
+    }
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: CustomPaint(
@@ -385,11 +419,15 @@ class NewsRowCard extends StatelessWidget {
     required this.onTap,
     this.lead = false,
     this.title = 20,
+    this.image,
   });
 
   final Pill pill;
   final bool read;
   final VoidCallback onTap;
+
+  /// The story's photograph, when it has one ([NewsField.image]).
+  final ImageProvider? image;
 
   /// The lead of the day: marked so, and its summary in two lines.
   final bool lead;
@@ -413,6 +451,7 @@ class NewsRowCard extends StatelessWidget {
         onTap: onTap,
         child: NewsField(
           pill: pill,
+          image: image,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
             child: Column(
@@ -550,11 +589,17 @@ class _NewsCarouselState extends State<NewsCarousel> {
     super.dispose();
   }
 
+  /// Where the first card's edge stands, and the gap between two cards.
+  static const double _gutter = 16, _gap = 10;
+
   PageController _controller(double width) {
-    // A card about as wide as a phone allows less the next one's edge,
-    // never wider than a reading width.
-    final double card = math.min(width - 56, 360);
-    final double fraction = ((card + 10) / width).clamp(0.3, 1.0);
+    // The pages start [_gap] short of the gutter, each card after a gap, so
+    // every card that settles stands at the gutter and the one before it
+    // is out of sight. A card is as wide as leaves the next one's edge
+    // peeking, never wider than a reading width.
+    final double view = width - (_gutter - _gap);
+    final double card = math.min(width - _gutter - 44, 360);
+    final double fraction = ((card + _gap) / view).clamp(0.3, 1.0);
     if (_pages == null || (fraction - _fraction).abs() > 0.001) {
       final int at = _pages?.hasClients == true
           ? (_pages!.page ?? 0).round()
@@ -583,20 +628,25 @@ class _NewsCarouselState extends State<NewsCarousel> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SizedBox(
+            Container(
               height: widget.height,
-              child: PageView.builder(
-                key: PageStorageKey<String>(widget.name),
-                controller: pages,
-                padEnds: false,
-                itemCount: count,
-                onPageChanged: _say,
-                itemBuilder: (context, i) => Padding(
-                  padding: EdgeInsets.only(left: i == 0 ? 16 : 5, right: 5),
-                  child: NewsRowCard(
-                    pill: widget.stories[i],
-                    read: widget.isRead(widget.stories[i]),
-                    onTap: () => widget.onOpen(widget.stories[i]),
+              padding: const EdgeInsets.only(left: _gutter - _gap),
+              child: NewsSideFade(
+                start: 6,
+                end: 24,
+                child: PageView.builder(
+                  key: PageStorageKey<String>(widget.name),
+                  controller: pages,
+                  padEnds: false,
+                  itemCount: count,
+                  onPageChanged: _say,
+                  itemBuilder: (context, i) => Padding(
+                    padding: const EdgeInsets.only(left: _gap),
+                    child: NewsRowCard(
+                      pill: widget.stories[i],
+                      read: widget.isRead(widget.stories[i]),
+                      onTap: () => widget.onOpen(widget.stories[i]),
+                    ),
                   ),
                 ),
               ),
@@ -648,7 +698,7 @@ class NewsDeskChips extends StatelessWidget {
             onTap: () => onPick(key),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
-              height: 36,
+              constraints: const BoxConstraints(minHeight: 36),
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: on ? p.ink : p.surfaceRaised,
@@ -686,13 +736,89 @@ class NewsDeskChips extends StatelessWidget {
       );
     }
 
+    // The row fades out at its edges, so a chip cut by the screen reads
+    // as more to swipe to, not as a mistake.
     return SizedBox(
-      height: 36,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        children: [chip(null), for (final String d in desks) chip(d)],
+      height: MediaQuery.textScalerOf(context).scale(36).clamp(36, 54),
+      child: NewsSideFade(
+        child: ListView(
+          key: const ValueKey('news-chips'),
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(20, 0, 28, 0),
+          children: [chip(null), for (final String d in desks) chip(d)],
+        ),
       ),
     );
   }
+}
+
+/// The foot of a page of the news: what scrolls down goes soft and
+/// dissolves into the page's colour over the home bar, in many steps so
+/// the fade shows no bands. Lay it over the page; it takes no taps.
+class NewsSoftBottom extends StatelessWidget {
+  const NewsSoftBottom({super.key, required this.height});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ground = context.p.surface;
+    const int steps = 12;
+    return IgnorePointer(
+      child: SizedBox(
+        height: height,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                for (int i = 0; i <= steps; i++)
+                  // Eased, so the fade starts gently and has no edge.
+                  ground.withValues(
+                    alpha: Curves.easeInOutSine.transform(i / steps) * 0.96,
+                  ),
+              ],
+              stops: [for (int i = 0; i <= steps; i++) i / steps],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// [child], a row that swipes sideways, fading out at both its edges: by
+/// [start] on the left, [end] on the right.
+class NewsSideFade extends StatelessWidget {
+  const NewsSideFade({
+    super.key,
+    required this.child,
+    this.start = 12,
+    this.end = 28,
+  });
+
+  final Widget child;
+  final double start;
+  final double end;
+
+  @override
+  Widget build(BuildContext context) => ShaderMask(
+    blendMode: BlendMode.dstIn,
+    shaderCallback: (rect) => LinearGradient(
+      stops: [
+        0,
+        (start / rect.width).clamp(0.0, 0.5),
+        (1 - end / rect.width).clamp(0.5, 1.0),
+        1,
+      ],
+      colors: const [
+        Color(0x00000000),
+        Color(0xFF000000),
+        Color(0xFF000000),
+        Color(0x00000000),
+      ],
+    ).createShader(rect),
+    child: child,
+  );
 }
