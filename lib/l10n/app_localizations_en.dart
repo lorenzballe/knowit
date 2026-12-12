@@ -8298,7 +8298,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'You picked three subjects. Add more, turn some down, or change your reminder in Profile.';
+      'In Profile you can change your subjects, pick the skills you want to build, and move your reminder.';
 
   @override
   String get profileTipOpen => 'Open Profile';

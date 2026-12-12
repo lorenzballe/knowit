@@ -7923,7 +7923,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileTipTitle => '按你的喜好';
 
   @override
-  String get profileTipLine => '你选了三个主题。在“个人资料”中可以添加更多、减少一些，或更改提醒时间。';
+  String get profileTipLine => '在个人资料中，你可以更换主题、选择想培养的能力，并调整提醒时间。';
 
   @override
   String get profileTipOpen => '打开个人资料';

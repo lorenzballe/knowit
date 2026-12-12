@@ -11481,10 +11481,10 @@ abstract class AppLocalizations {
   /// **'Make it yours'**
   String get profileTipTitle;
 
-  /// Profile tip: one line saying subjects and the reminder can be changed in Profile.
+  /// Profile tip: one line saying subjects, skills and the reminder can be changed in Profile.
   ///
   /// In en, this message translates to:
-  /// **'You picked three subjects. Add more, turn some down, or change your reminder in Profile.'**
+  /// **'In Profile you can change your subjects, pick the skills you want to build, and move your reminder.'**
   String get profileTipLine;
 
   /// Profile tip: button that opens Profile's subject mix.

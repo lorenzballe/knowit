@@ -7967,7 +7967,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      '주제를 세 개 골랐어요. 프로필에서 주제를 더하거나 줄이고, 알림 시간도 바꿀 수 있어요.';
+      '프로필에서 주제를 바꾸고, 키우고 싶은 능력을 고르고, 알림 시간을 옮길 수 있어요.';
 
   @override
   String get profileTipOpen => '프로필 열기';

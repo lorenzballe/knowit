@@ -957,10 +957,9 @@ class _AstutoRootState extends State<AstutoRoot> {
   bool _profileTipDue() {
     if (!_app.ready || _stage != _Stage.shell || !_onTop) return false;
     if (!_app.dayClosed) _sawDayOpen = true;
-    // Only the first finished day, its five read in this sitting: the
-    // shelf's own asks (the usage question among them) come on later days.
+    // Once ever, after a day's five read in this sitting: the first day for
+    // a new reader, the next finished day for one who came before the tip.
     if (_app.profileTipShown || !_sawDayOpen) return false;
-    if (_app.completedDates.length != 1) return false;
     if (!_app.dayClosed || _deckOnTable || _shellTab != 0) return false;
     if (_askingForPush || _askingForPlace || _askingForAccount) return false;
     if (_askingForWeek || _askingForWidget || _askingForUpdate) return false;

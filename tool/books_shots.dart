@@ -25,6 +25,7 @@ import 'package:astuto/main.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/ui.dart' show BackCircle;
+import 'package:astuto/sync/book_audio_client.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 import '../test/explore/core_harness.dart';
@@ -75,6 +76,8 @@ void main() {
   testWidgets('books in pills', (tester) async {
     // The covers from the site's folder, as the site publishes them.
     final Map<String, ImageProvider> covers = {};
+    // The voice that reads a book aloud, there as on a phone online.
+    BookAudioClient.reachable = () => true;
     CardThumb.image = (url) => covers.putIfAbsent(
       url.pathSegments.last,
       () => MemoryImage(

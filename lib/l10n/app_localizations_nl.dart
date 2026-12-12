@@ -8351,7 +8351,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Je koos drie onderwerpen. Voeg er meer toe, zet er een paar zachter of wijzig je herinnering in Profiel.';
+      'In je Profiel kun je je onderwerpen wijzigen, de vaardigheden kiezen die je wilt opbouwen en je herinnering verplaatsen.';
 
   @override
   String get profileTipOpen => 'Profiel openen';

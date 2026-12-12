@@ -8957,7 +8957,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Wybrałeś trzy tematy. W Profilu dodasz kolejne, ściszysz niektóre lub zmienisz przypomnienie.';
+      'W Profilu możesz zmienić tematy, wybrać umiejętności, które chcesz rozwijać, i przesunąć przypomnienie.';
 
   @override
   String get profileTipOpen => 'Otwórz Profil';

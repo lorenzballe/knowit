@@ -32,6 +32,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
+import '../../../sync/book_audio_client.dart' show BookAudioClient;
 import '../../../books/book_player_view.dart' show bookPlayerRoom;
 import '../../../courses/cover.dart' show CoverSpec, paintCover;
 import '../../../books/book_player.dart';
@@ -210,7 +211,7 @@ class WeekBook extends StatelessWidget {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      BookCover(book: book, width: cover),
+                      BookCover(book: book, width: cover, listenMark: true),
                       if (read >= book.cards.length)
                         const Positioned(
                           right: 6,
@@ -368,10 +369,26 @@ Uri bookCoverUrl(PillBook book) => CardThumb.urlOf('covers/${book.id}.jpg');
 /// drawn instead: the subject's colour, its mark, the title in the app's
 /// serif and the author (lib/courses/cover.dart).
 class BookCover extends StatelessWidget {
-  const BookCover({super.key, required this.book, required this.width});
+  const BookCover({
+    super.key,
+    required this.book,
+    required this.width,
+    this.listenMark = false,
+  });
 
   final CardBook book;
   final double width;
+
+  /// Whether a shelf's cover says, with headphones on its foot, that the
+  /// book can be heard as well as read (it has a summary, and the voice is
+  /// there to read it).
+  final bool listenMark;
+
+  /// Whether [book] can be heard: a summary, and a voice to read it.
+  static bool canListen(CardBook book) =>
+      PillBank.summaryOf(book.id) != null &&
+      BookAudioClient.reachable() &&
+      !BookAudioClient.unconfigured.value;
 
   /// What the cover shows.
   static CoverSpec specOf(CardBook book) => CoverSpec(
@@ -391,7 +408,7 @@ class BookCover extends StatelessWidget {
         painter: _BookCoverPainter(specOf(book)),
       ),
     );
-    return Semantics(
+    final Widget cover = Semantics(
       image: true,
       label: '${book.book.title}, ${book.book.author}',
       child: Container(
@@ -429,7 +446,45 @@ class BookCover extends StatelessWidget {
         ),
       ),
     );
+    if (!listenMark || !canListen(book)) return cover;
+    return Stack(
+      children: [
+        cover,
+        Positioned(
+          left: width * 0.06,
+          bottom: width * 0.06,
+          child: _ListenMark(size: width < 100 ? 22 : 26),
+        ),
+      ],
+    );
   }
+}
+
+/// Headphones on a dark glass disc: this book can be heard.
+class _ListenMark extends StatelessWidget {
+  const _ListenMark({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const ValueKey('book-listen-mark'),
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: Colors.black.withValues(alpha: 0.62),
+      border: Border.all(
+        color: Colors.white.withValues(alpha: 0.22),
+        width: 0.8,
+      ),
+    ),
+    child: Icon(
+      Icons.headphones_rounded,
+      size: size * 0.58,
+      color: Colors.white,
+    ),
+  );
 }
 
 class _BookCoverPainter extends CustomPainter {
@@ -598,7 +653,7 @@ class _BookTile extends StatelessWidget {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  BookCover(book: book, width: width),
+                  BookCover(book: book, width: width, listenMark: true),
                   // A book read whole says so, where a locked one shows
                   // its lock.
                   if (read >= book.cards.length)

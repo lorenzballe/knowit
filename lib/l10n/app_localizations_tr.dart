@@ -8179,7 +8179,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Üç konu seçtin. Profil\'de yenilerini ekleyebilir, bazılarını azaltabilir ya da hatırlatıcını değiştirebilirsin.';
+      'Profilde konularını değiştirebilir, geliştirmek istediğin becerileri seçebilir ve hatırlatıcını kaydırabilirsin.';
 
   @override
   String get profileTipOpen => 'Profili aç';

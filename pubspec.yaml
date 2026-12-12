@@ -230,3 +230,9 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# native_liquid_glass 0.3.2 with the lit tab drawn filled and bolder on
+# iOS 26 (its UITab ignores selectedImage): packages/native_liquid_glass.
+dependency_overrides:
+  native_liquid_glass:
+    path: packages/native_liquid_glass
