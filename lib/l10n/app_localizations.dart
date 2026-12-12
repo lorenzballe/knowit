@@ -11487,7 +11487,7 @@ abstract class AppLocalizations {
   /// **'In Profile you can change your subjects, pick the skills you want to build, and move your reminder.'**
   String get profileTipLine;
 
-  /// Profile tip: button that opens Profile's subject mix.
+  /// Profile tip: button that opens Profile, where subjects, skills and the reminder are lit in turn.
   ///
   /// In en, this message translates to:
   /// **'Open Profile'**
@@ -11522,6 +11522,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder'**
   String get profileTipReminder;
+
+  /// Profile, arriving from the Profile tip: title of the slim self-dismissing line at the top saying this is where the app is tuned.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s where you tune Astute'**
+  String get profileGuideTitle;
+
+  /// Profile, arriving from the Profile tip: one line under the title pointing at the subjects, skills and reminder sections lit below.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subjects, skills and reminder, right below.'**
+  String get profileGuideLine;
+
+  /// Profile, arriving from the Profile tip: accessibility label of the button that closes the line at the top.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get profileGuideClose;
 
   /// Explore, Learn section: learnTitle
   ///

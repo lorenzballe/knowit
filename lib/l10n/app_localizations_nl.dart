@@ -8372,6 +8372,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get profileTipReminder => 'Herinnering';
 
   @override
+  String get profileGuideTitle => 'Hier stem je Astute af';
+
+  @override
+  String get profileGuideLine =>
+      'Je onderwerpen, vaardigheden en herinnering, direct hieronder.';
+
+  @override
+  String get profileGuideClose => 'Sluiten';
+
+  @override
   String get learnTitle => 'Leren';
 
   @override

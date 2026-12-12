@@ -8428,6 +8428,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileTipReminder => 'Lembrete';
 
   @override
+  String get profileGuideTitle => 'É aqui que ajustas o Astute';
+
+  @override
+  String get profileGuideLine =>
+      'Os teus temas, competências e lembrete, logo abaixo.';
+
+  @override
+  String get profileGuideClose => 'Fechar';
+
+  @override
   String get learnTitle => 'Aprende';
 
   @override

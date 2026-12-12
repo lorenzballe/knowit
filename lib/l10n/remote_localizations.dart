@@ -7900,6 +7900,18 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('profileTipReminder') ?? _base.profileTipReminder;
 
   @override
+  String get profileGuideTitle =>
+      _words.text('profileGuideTitle') ?? _base.profileGuideTitle;
+
+  @override
+  String get profileGuideLine =>
+      _words.text('profileGuideLine') ?? _base.profileGuideLine;
+
+  @override
+  String get profileGuideClose =>
+      _words.text('profileGuideClose') ?? _base.profileGuideClose;
+
+  @override
   String get learnTitle => _words.text('learnTitle') ?? _base.learnTitle;
 
   @override

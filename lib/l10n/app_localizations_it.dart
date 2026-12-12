@@ -8371,6 +8371,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profileTipReminder => 'Promemoria';
 
   @override
+  String get profileGuideTitle => 'Qui regoli Astute come vuoi';
+
+  @override
+  String get profileGuideLine => 'Materie, abilità e promemoria, qui sotto.';
+
+  @override
+  String get profileGuideClose => 'Chiudi';
+
+  @override
   String get learnTitle => 'Impara';
 
   @override

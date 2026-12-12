@@ -7988,6 +7988,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileTipReminder => '알림';
 
   @override
+  String get profileGuideTitle => '여기서 Astute를 맞춤 설정하세요';
+
+  @override
+  String get profileGuideLine => '주제, 기술, 알림이 바로 아래에 있어요.';
+
+  @override
+  String get profileGuideClose => '닫기';
+
+  @override
   String get learnTitle => '배우기';
 
   @override

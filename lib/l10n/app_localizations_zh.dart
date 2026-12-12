@@ -7944,6 +7944,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileTipReminder => '提醒';
 
   @override
+  String get profileGuideTitle => '在这里调整 Astute';
+
+  @override
+  String get profileGuideLine => '你的科目、技能和提醒就在下方。';
+
+  @override
+  String get profileGuideClose => '关闭';
+
+  @override
   String get learnTitle => '学习';
 
   @override

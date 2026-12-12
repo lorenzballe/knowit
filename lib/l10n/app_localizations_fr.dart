@@ -8413,6 +8413,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileTipReminder => 'Rappel';
 
   @override
+  String get profileGuideTitle => 'C\'est ici que vous réglez Astute';
+
+  @override
+  String get profileGuideLine =>
+      'Vos sujets, compétences et rappel, juste en dessous.';
+
+  @override
+  String get profileGuideClose => 'Fermer';
+
+  @override
   String get learnTitle => 'Apprendre';
 
   @override
