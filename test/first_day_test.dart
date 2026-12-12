@@ -1536,12 +1536,16 @@ void main() {
     });
 
     // The review shot, in an iPhone's frame: SHOTS=1 writes it.
-    for (final String theme in ['dark', 'light']) {
+    for (final String theme in ['dark', 'light', 'it']) {
       testWidgets('as drawn, $theme', (tester) async {
         _noWidgets(tester);
+        if (theme == 'it') {
+          tester.platformDispatcher.localesTestValue = const [Locale('it')];
+          addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+        }
         SharedPreferences.setMockInitialValues({
           ..._installed(),
-          'knowit.theme': theme,
+          'knowit.theme': theme == 'it' ? 'dark' : theme,
         });
         final GlobalKey frame = GlobalKey();
         await tester.pumpWidget(
@@ -1556,15 +1560,22 @@ void main() {
         expect(tip, findsOneWidget);
         expect(tester.takeException(), isNull);
         if (Platform.environment['SHOTS'] == '1') {
+          // The subjects' marks decode off the frame clock.
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 400)),
+          );
+          await _settle(tester, 3);
           await tester.runAsync(() async {
             final RenderRepaintBoundary b =
                 frame.currentContext!.findRenderObject()!
                     as RenderRepaintBoundary;
             final image = await b.toImage(pixelRatio: 3);
             final png = await image.toByteData(format: ImageByteFormat.png);
-            final String name = theme == 'dark'
-                ? 'tip-profile'
-                : 'tip-profile-light';
+            final String name = switch (theme) {
+              'dark' => 'tip-profile',
+              'light' => 'tip-profile-light',
+              _ => 'tip-profile-it',
+            };
             File('assets/brand/review/$name.png')
                 .writeAsBytesSync(png!.buffer.asUint8List());
           });

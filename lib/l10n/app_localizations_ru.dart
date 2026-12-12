@@ -8927,6 +8927,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTipLater => 'Позже';
 
   @override
+  String get profileTipShort =>
+      'Всё это можно изменить в профиле в любой момент.';
+
+  @override
+  String get profileTipSubjects => 'Темы';
+
+  @override
+  String get profileTipSkills => 'Навыки';
+
+  @override
+  String get profileTipReminder => 'Напоминание';
+
+  @override
   String get learnTitle => 'Учиться';
 
   @override

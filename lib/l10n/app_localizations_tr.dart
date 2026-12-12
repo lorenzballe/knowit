@@ -8188,6 +8188,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileTipLater => 'Sonra';
 
   @override
+  String get profileTipShort =>
+      'Bunların hepsini istediğin zaman Profil\'de değiştirebilirsin.';
+
+  @override
+  String get profileTipSubjects => 'Konular';
+
+  @override
+  String get profileTipSkills => 'Beceriler';
+
+  @override
+  String get profileTipReminder => 'Hatırlatıcı';
+
+  @override
   String get learnTitle => 'Öğren';
 
   @override

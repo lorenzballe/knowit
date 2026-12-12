@@ -8358,6 +8358,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profileTipLater => 'Más tarde';
 
   @override
+  String get profileTipShort =>
+      'Todo esto lo cambias cuando quieras en Perfil.';
+
+  @override
+  String get profileTipSubjects => 'Temas';
+
+  @override
+  String get profileTipSkills => 'Habilidades';
+
+  @override
+  String get profileTipReminder => 'Recordatorio';
+
+  @override
   String get learnTitle => 'Aprende';
 
   @override

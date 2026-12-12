@@ -8375,6 +8375,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileTipLater => 'Später';
 
   @override
+  String get profileTipShort => 'All das änderst du jederzeit im Profil.';
+
+  @override
+  String get profileTipSubjects => 'Fächer';
+
+  @override
+  String get profileTipSkills => 'Fähigkeiten';
+
+  @override
+  String get profileTipReminder => 'Erinnerung';
+
+  @override
   String get learnTitle => 'Lernen';
 
   @override

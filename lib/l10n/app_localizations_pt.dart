@@ -8416,6 +8416,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileTipLater => 'Depois';
 
   @override
+  String get profileTipShort => 'Tudo isto você muda quando quiser no Perfil.';
+
+  @override
+  String get profileTipSubjects => 'Temas';
+
+  @override
+  String get profileTipSkills => 'Habilidades';
+
+  @override
+  String get profileTipReminder => 'Lembrete';
+
+  @override
   String get learnTitle => 'Aprende';
 
   @override

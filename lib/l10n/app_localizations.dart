@@ -11499,6 +11499,30 @@ abstract class AppLocalizations {
   /// **'Later'**
   String get profileTipLater;
 
+  /// Profile tip: one short line under the title saying the three things shown can be changed in Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'All of this, yours to change in Profile.'**
+  String get profileTipShort;
+
+  /// Profile tip: one-word label under the subject discs.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get profileTipSubjects;
+
+  /// Profile tip: one-word label under the skill badges.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get profileTipSkills;
+
+  /// Profile tip: one-word label under the reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get profileTipReminder;
+
   /// Explore, Learn section: learnTitle
   ///
   /// In en, this message translates to:
