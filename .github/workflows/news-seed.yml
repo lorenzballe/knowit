@@ -1,0 +1,25 @@
+# TEMPORARY (2026-12-12): puts the sample news paper on the server as today's,
+# so the news pages can be seen on a phone while the morning pipeline makes
+# none (tool/news/seed_sample.mjs). Run by hand only. Remove once fixed.
+name: News sample (temporary)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save firebase-admin@13
+      - env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          test -n "$KEY" || { echo "FIREBASE_SERVICE_ACCOUNT is not set"; exit 1; }
+          printf '%s' "$KEY" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          node tool/news/seed_sample.mjs
