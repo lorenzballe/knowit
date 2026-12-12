@@ -24,6 +24,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'cover.dart';
+import 'listen_controls.dart';
 import 'courses.dart';
 import 'voice_background.dart';
 
@@ -266,7 +267,7 @@ class VoiceItem {
 
 /// The one player the whole app speaks through: one thing at a time, and
 /// what it is, so any screen can show it.
-class VoicePlayer extends ChangeNotifier {
+class VoicePlayer extends ChangeNotifier implements ListenControls {
   VoicePlayer._();
 
   /// The app's player.
@@ -276,7 +277,7 @@ class VoicePlayer extends ChangeNotifier {
   static const String testClip = 'assets/audio/voice_test.m4a';
 
   /// The speeds offered, slowest first.
-  static const List<double> speeds = [0.8, 1, 1.25, 1.5, 1.75, 2];
+  static const List<double> speeds = ListenControls.speeds;
 
   /// Whether a real audio player is made. Off in the tests, which have no
   /// platform behind them: loading then only says what is on.
@@ -417,7 +418,11 @@ class VoicePlayer extends ChangeNotifier {
   bool loading = false;
   Duration position = Duration.zero;
   Duration duration = Duration.zero;
+  @override
   double speed = 1;
+
+  @override
+  String get endLabel => 'End of this lesson';
 
   /// Whether the next lesson of the course follows on its own.
   bool autoContinue = true;
@@ -431,9 +436,11 @@ class VoicePlayer extends ChangeNotifier {
   DateTime? sleepAt;
 
   /// How long the sleep timer was set for, when it is set to a time.
+  @override
   Duration? sleepFor;
 
   /// Whether the sleep timer stops the voice at the end of this lesson.
+  @override
   bool sleepAtEnd = false;
   Timer? _sleep;
   DateTime _savedAt = DateTime.fromMillisecondsSinceEpoch(0);
@@ -467,6 +474,7 @@ class VoicePlayer extends ChangeNotifier {
 
   /// What the sleep timer has left, or null when it is off or set to the
   /// lesson's end.
+  @override
   Duration? get sleepLeft {
     final DateTime? at = sleepAt;
     if (at == null) return null;
@@ -698,6 +706,7 @@ class VoicePlayer extends ChangeNotifier {
     await _playItem(back);
   }
 
+  @override
   Future<void> setSpeed(double value) async {
     speed = value;
     _changed();
@@ -711,6 +720,7 @@ class VoicePlayer extends ChangeNotifier {
   }
 
   /// Stops the voice after [after]; or, with [atEnd], when this lesson ends.
+  @override
   void setSleep({Duration? after, bool atEnd = false}) {
     _sleep?.cancel();
     sleepAtEnd = atEnd;
@@ -727,6 +737,7 @@ class VoicePlayer extends ChangeNotifier {
     _changed();
   }
 
+  @override
   void cancelSleep() {
     _sleep?.cancel();
     _sleep = null;

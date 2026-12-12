@@ -87,6 +87,10 @@ abstract class ListenAudio {
   /// "back 15 seconds" (lib/books/book_player.dart).
   Future<void> seek(Duration position);
 
+  /// Plays at [speed] (1 is as read): the books' player's speed, the same
+  /// choices as a lesson's (lib/courses/listen_controls.dart).
+  Future<void> setSpeed(double speed);
+
   /// Where the queue is, as it changes.
   Stream<ListenAudioState> get states;
 
@@ -192,6 +196,13 @@ class JustAudioListen implements ListenAudio {
   Future<void> seek(Duration position) async {
     try {
       await _player.seek(position < Duration.zero ? Duration.zero : position);
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> setSpeed(double speed) async {
+    try {
+      await _player.setSpeed(speed);
     } catch (_) {}
   }
 

@@ -21,6 +21,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../analytics.dart';
+import '../courses/listen_controls.dart';
 import '../data/book_summaries.dart';
 import '../data/books.dart';
 import '../listen/listen_audio.dart';
@@ -63,7 +64,7 @@ enum BookPartState {
   unavailable,
 }
 
-class BookPlayer extends ChangeNotifier {
+class BookPlayer extends ChangeNotifier implements ListenControls {
   BookPlayer({
     required this.book,
     required this.summary,
@@ -313,6 +314,7 @@ class BookPlayer extends ChangeNotifier {
   Future<void> stop() async {
     if (_closed) return;
     _closed = true;
+    _sleep?.cancel();
     if (!_finished && _startedAt != null) {
       Analytics.capture('book audio stopped', {
         'book': book.id,
@@ -476,7 +478,10 @@ class BookPlayer extends ChangeNotifier {
         _keepPlace(k);
         unawaited(_prefetch(k + 1));
       }
-      if (breath) _heard(k);
+      if (breath) {
+        _heard(k);
+        _sleepAtPartEnd();
+      }
       if (!s.ended && _phase != BookPlayerPhase.offer) {
         _setPhase(BookPlayerPhase.playing);
       }
@@ -525,6 +530,75 @@ class BookPlayer extends ChangeNotifier {
       if (heard == summary.parts.length) unawaited(shelf?.finish(book.id));
     }
     _setPhase(BookPlayerPhase.done);
+  }
+
+  // The speed and the sleep timer: the same as a lesson's, from the same
+  // sheet (lib/courses/listen_controls.dart).
+
+  @override
+  double get speed => _speed;
+  double _speed = 1;
+
+  @override
+  Future<void> setSpeed(double value) async {
+    _speed = value;
+    notifyListeners();
+    await _audio.setSpeed(value);
+  }
+
+  @override
+  String get endLabel => 'End of this part';
+
+  @override
+  Duration? get sleepFor => _sleepFor;
+  Duration? _sleepFor;
+  DateTime? _sleepAt;
+  Timer? _sleep;
+
+  @override
+  bool get sleepAtEnd => _sleepAtEnd;
+  bool _sleepAtEnd = false;
+
+  @override
+  Duration? get sleepLeft {
+    final DateTime? at = _sleepAt;
+    if (at == null) return null;
+    final Duration d = at.difference(_clock());
+    return d.isNegative ? Duration.zero : d;
+  }
+
+  @override
+  void setSleep({Duration? after, bool atEnd = false}) {
+    _sleep?.cancel();
+    _sleepAtEnd = atEnd;
+    _sleepAt = after == null ? null : _clock().add(after);
+    _sleepFor = after;
+    if (after != null) {
+      _sleep = Timer(after, () {
+        _sleepAt = null;
+        _sleepFor = null;
+        if (_playing) unawaited(_audio.pause());
+        notifyListeners();
+      });
+    }
+    notifyListeners();
+  }
+
+  @override
+  void cancelSleep() {
+    _sleep?.cancel();
+    _sleep = null;
+    _sleepAt = null;
+    _sleepFor = null;
+    _sleepAtEnd = false;
+    notifyListeners();
+  }
+
+  /// A part heard through with the timer set to its end: the voice stops.
+  void _sleepAtPartEnd() {
+    if (!_sleepAtEnd) return;
+    cancelSleep();
+    unawaited(_audio.pause());
   }
 
   /// The first part of the queue playing now: for a test's eyes.
