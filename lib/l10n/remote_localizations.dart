@@ -7641,6 +7641,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('personalWhyTitle') ?? _base.personalWhyTitle;
 
   @override
+  String get personalWhyLine =>
+      _words.text('personalWhyLine') ?? _base.personalWhyLine;
+
+  @override
   String get personalWhyWork =>
       _words.text('personalWhyWork') ?? _base.personalWhyWork;
 
@@ -7667,6 +7671,10 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get personalTimeTitle =>
       _words.text('personalTimeTitle') ?? _base.personalTimeTitle;
+
+  @override
+  String get personalTimeLine =>
+      _words.text('personalTimeLine') ?? _base.personalTimeLine;
 
   @override
   String personalMinutes(int minutes) =>
