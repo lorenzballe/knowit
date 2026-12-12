@@ -7805,6 +7805,40 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => '初次尝试';
+
+  @override
+  String get personalGoalMeaning3Line => '足够让你知道它是否适合你。';
+
+  @override
+  String get personalGoalMeaning7 => '习惯开始了';
+
+  @override
+  String get personalGoalMeaning7Line => '一周时间，习惯就会扎根。';
+
+  @override
+  String get personalGoalMeaning14 => '坚持下来';
+
+  @override
+  String get personalGoalMeaning14Line => '两周后，休息一天你都会想念它。';
+
+  @override
+  String get personalGoalMeaning30 => '成为你的一部分';
+
+  @override
+  String get personalGoalMeaning30Line => '一个月后，这就是你的日常。';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '你将知道的 $count 件新事物',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => '每天，在工作上更敏锐。';
 
   @override

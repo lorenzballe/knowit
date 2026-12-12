@@ -8266,6 +8266,44 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'Un premier goût';
+
+  @override
+  String get personalGoalMeaning3Line => 'Assez pour voir si c\'est pour toi.';
+
+  @override
+  String get personalGoalMeaning7 => 'L\'habitude naît';
+
+  @override
+  String get personalGoalMeaning7Line =>
+      'En une semaine, une habitude prend racine.';
+
+  @override
+  String get personalGoalMeaning14 => 'Ça s\'installe';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'Deux semaines, et un jour sans te manquera.';
+
+  @override
+  String get personalGoalMeaning30 => 'Une part de toi';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'Au bout d\'un mois, c\'est simplement ce que tu fais.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count choses nouvelles que tu sauras',
+      one: '1 chose nouvelle que tu sauras',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'Plus affûté au travail, chaque jour.';
 
   @override

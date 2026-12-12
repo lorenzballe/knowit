@@ -68,6 +68,33 @@ Duration _ms(BuildContext context, int ms) =>
 /// damped.
 const Curve _spring = Curves.easeOutCubic;
 
+/// A spring that passes its mark a little and comes back: for the goal's
+/// sliding pick, where a touch of give reads as alive.
+const Curve _bouncy = Cubic(0.34, 1.32, 0.64, 1);
+
+/// The streak's colours, warm to hot, the way a flame burns.
+const Color _ember = Color(0xFFFFC23C);
+const Color _hot = Color(0xFFFF3D7F);
+
+/// Along the flame's run: yellow at the start, orange, then hot pink.
+Color _heat(double t) => t < 0.5
+    ? Color.lerp(_ember, _flame, t * 2)!
+    : Color.lerp(_flame, _hot, (t - 0.5) * 2)!;
+
+extension _Look on BuildContext {
+  bool get dark => p.isDark;
+
+  /// Ink at [a] of its strength: white on the dark, near black on paper.
+  Color ink([double a = 1]) => p.ink.withValues(alpha: a);
+}
+
+/// Cards a day for the minutes picked: said back on the goal.
+int _cardsADay(int minutes) => minutes <= 2
+    ? 1
+    : minutes <= 5
+    ? 3
+    : 5;
+
 class _PersonalizeScreenState extends State<PersonalizeScreen> {
   late int _page = widget.startAt;
   bool _forward = true;
@@ -145,17 +172,27 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
     final EdgeInsets safe = MediaQuery.paddingOf(context);
     final Size screen = MediaQuery.sizeOf(context);
     final double side = screen.width < 380 ? 20 : 24;
+    final Brightness b = Theme.of(context).brightness;
+    final bool dark = b == Brightness.dark;
+    final Color ground = dark ? Colors.black : Palette.light.surface;
     return Theme(
-      data: buildAstutoTheme(Brightness.dark),
+      data: buildAstutoTheme(b),
       child: Scaffold(
         key: const ValueKey('personalize-page'),
-        backgroundColor: Colors.black,
+        backgroundColor: ground,
         body: Stack(
           children: [
-            Positioned.fill(child: AmbientBlooms(colors: _blooms)),
-            const Positioned.fill(child: Bokeh()),
-            // The light goes dark under the words, as on the welcome.
-            const Positioned.fill(
+            Positioned.fill(
+              child: Opacity(
+                opacity: dark ? 1 : 0.55,
+                child: AmbientBlooms(colors: _blooms),
+              ),
+            ),
+            if (dark) const Positioned.fill(child: Bokeh()),
+            // The light settles under the words, as on the welcome: it
+            // stays at the top, where the page is about it, and gives way
+            // to the ground where the choices are.
+            Positioned.fill(
               child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -163,11 +200,11 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Color(0x33000000),
-                        Color(0x99000000),
-                        Color(0xE6000000),
+                        ground.withValues(alpha: 0.1),
+                        ground.withValues(alpha: 0.55),
+                        ground.withValues(alpha: 0.9),
                       ],
-                      stops: [0, 0.45, 1],
+                      stops: const [0, 0.5, 1],
                     ),
                   ),
                 ),
@@ -189,7 +226,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                     onBack: _page > 0 ? _back : null,
                     onSkip: () => _finish(skipped: true),
                   ),
-                  SizedBox(height: screen.height < 700 ? 20 : 28),
+                  SizedBox(height: screen.height < 700 ? 18 : 26),
                   Expanded(
                     child: AnimatedSwitcher(
                       duration: _ms(context, 480),
@@ -343,7 +380,11 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           goal: _goal,
           minutes: _minutes ?? 5,
           onPick: (g) {
-            HapticFeedback.selectionClick();
+            if (g == _goal) return;
+            // The biggest goal lands harder: the pick is a promise.
+            g == kStreakGoals.last
+                ? HapticFeedback.mediumImpact()
+                : HapticFeedback.selectionClick();
             setState(() => _goal = g);
           },
           onCommit: _finish,
@@ -414,7 +455,7 @@ class _Header extends StatelessWidget {
               SkipCorner(
                 key: const ValueKey('personalize-skip'),
                 onTap: onSkip,
-                color: Colors.white,
+                color: context.ink(),
                 inset: SkipCorner.edge - 2,
               ),
             ],
@@ -447,9 +488,13 @@ class _Dots extends StatelessWidget {
               height: 7,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(4),
-                color: i == active
-                    ? Colors.white
-                    : Colors.white.withValues(alpha: i < active ? 0.6 : 0.26),
+                color: context.ink(
+                  i == active
+                      ? 1
+                      : i < active
+                      ? 0.55
+                      : 0.2,
+                ),
               ),
             ),
           ),
@@ -479,17 +524,17 @@ class _GlassBack extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.1),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+                color: context.ink(context.dark ? 0.1 : 0.06),
+                border: Border.all(color: context.ink(0.14)),
               ),
               alignment: Alignment.center,
               // Optically centred: a chevron's weight sits to its left.
-              child: const Padding(
-                padding: EdgeInsets.only(right: 1.5),
+              child: Padding(
+                padding: const EdgeInsets.only(right: 1.5),
                 child: SizedBox(
                   width: 16,
                   height: 16,
-                  child: CustomPaint(painter: _ChevronPainter()),
+                  child: CustomPaint(painter: _ChevronPainter(context.ink())),
                 ),
               ),
             ),
@@ -501,7 +546,9 @@ class _GlassBack extends StatelessWidget {
 }
 
 class _ChevronPainter extends CustomPainter {
-  const _ChevronPainter();
+  const _ChevronPainter(this.colour);
+
+  final Color colour;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -512,7 +559,7 @@ class _ChevronPainter extends CustomPainter {
         ..lineTo(4.5 * u, 8 * u)
         ..lineTo(10 * u, 13.5 * u),
       Paint()
-        ..color = Colors.white
+        ..color = colour
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2.2 * u
         ..strokeCap = StrokeCap.round
@@ -521,7 +568,7 @@ class _ChevronPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  bool shouldRepaint(covariant _ChevronPainter old) => old.colour != colour;
 }
 
 /// Text set the way a headline is: its lines as even as they will go, so
@@ -594,26 +641,48 @@ class _Question extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool small = MediaQuery.sizeOf(context).height < 700;
-    return SingleChildScrollView(
-      physics: const ClampingScrollPhysics(),
-      clipBehavior: Clip.none,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _Title(title),
-          if (line != null) ...[const SizedBox(height: 10), _Subline(line!)],
-          SizedBox(height: small ? 20 : 28),
-          for (int i = 0; i < options.length; i++) ...[
-            if (i > 0) const SizedBox(height: 12),
-            staggered
-                ? _In(
-                    delay: Duration(milliseconds: 90 + 70 * i),
-                    child: options[i],
-                  )
-                : options[i],
-          ],
-          const SizedBox(height: 12),
-        ],
+    // The words at the top, the choices where the thumb is: in the middle
+    // of what is left, so nothing floats in an empty half of the screen; and
+    // scrolling, only when large text leaves no room at all.
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        physics: const ClampingScrollPhysics(),
+        clipBehavior: Clip.none,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _Title(title),
+                  if (line != null) ...[
+                    const SizedBox(height: 10),
+                    _Subline(line!),
+                  ],
+                  SizedBox(height: small ? 18 : 28),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (int i = 0; i < options.length; i++) ...[
+                    if (i > 0) SizedBox(height: small ? 10 : 14),
+                    staggered
+                        ? _In(
+                            delay: Duration(milliseconds: 90 + 70 * i),
+                            child: options[i],
+                          )
+                        : options[i],
+                  ],
+                ],
+              ),
+              SizedBox(height: small ? 8 : 14),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -626,7 +695,8 @@ class _Title extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double size = MediaQuery.sizeOf(context).width < 380 ? 32 : 35;
+    final Size screen = MediaQuery.sizeOf(context);
+    final double size = screen.width < 380 || screen.height < 700 ? 33 : 38;
     return Semantics(
       header: true,
       child: _Balanced(
@@ -635,9 +705,9 @@ class _Title extends StatelessWidget {
         style: AppText.display(
           size: size,
           weight: FontWeight.w600,
-          height: 1.06,
-          spacing: -1.1,
-          color: Colors.white,
+          height: 1.04,
+          spacing: -1.3,
+          color: context.ink(),
         ),
       ),
     );
@@ -653,11 +723,7 @@ class _Subline extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Balanced(
       text,
-      style: AppText.body(
-        size: 15.5,
-        height: 1.4,
-        color: Colors.white.withValues(alpha: 0.62),
-      ),
+      style: AppText.body(size: 16.5, height: 1.4, color: context.ink(0.62)),
     );
   }
 }
@@ -766,7 +832,7 @@ class _WhyCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 360),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(20, 16, 16, 18),
+        padding: const EdgeInsets.fromLTRB(20, 20, 18, 24),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           gradient: LinearGradient(
@@ -783,7 +849,7 @@ class _WhyCard extends StatelessWidget {
             BoxShadow(
               color: picked
                   ? s.color.withValues(alpha: 0.38)
-                  : Colors.black.withValues(alpha: 0.45),
+                  : Colors.black.withValues(alpha: context.dark ? 0.45 : 0.14),
               blurRadius: picked ? 30 : 16,
               spreadRadius: picked ? -8 : -4,
               offset: Offset(0, picked ? 10 : 6),
@@ -817,7 +883,7 @@ class _WhyCard extends StatelessWidget {
             Text(
               title,
               style: AppText.display(
-                size: 23,
+                size: 25,
                 weight: FontWeight.w600,
                 height: 1.1,
                 spacing: -0.5,
@@ -901,15 +967,43 @@ class _CheckPainter extends CustomPainter {
 /// Glass, drawn by hand: the black under it blurred, a breath of white, a
 /// hairline; picked, a white ring.
 class _Glass extends StatelessWidget {
-  const _Glass({required this.child, this.picked = false, this.radius = 24});
+  const _Glass({required this.child, this.picked = false});
 
   final Widget child;
   final bool picked;
-  final double radius;
+  static const double radius = 24;
 
   @override
   Widget build(BuildContext context) {
     final BorderRadius r = BorderRadius.circular(radius);
+    final bool dark = context.dark;
+    if (!dark) {
+      // On paper there is nothing to blur: a raised white card instead,
+      // a soft shadow under it, and the ink ring when picked.
+      return AnimatedContainer(
+        duration: _ms(context, 260),
+        curve: _spring,
+        foregroundDecoration: BoxDecoration(
+          borderRadius: r,
+          border: Border.all(
+            color: context.ink(picked ? 0.9 : 0.07),
+            width: picked ? 1.6 : 1,
+          ),
+        ),
+        decoration: BoxDecoration(
+          borderRadius: r,
+          color: Colors.white.withValues(alpha: picked ? 1 : 0.82),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: picked ? 0.1 : 0.05),
+              blurRadius: picked ? 24 : 14,
+              offset: Offset(0, picked ? 8 : 4),
+            ),
+          ],
+        ),
+        child: ClipRRect(borderRadius: r, child: child),
+      );
+    }
     return ClipRRect(
       borderRadius: r,
       child: BackdropFilter(
@@ -979,11 +1073,11 @@ class _TimeOption extends StatelessWidget {
       child: _Glass(
         picked: picked,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(14, 20, 18, 20),
           child: Row(
             children: [
-              SizedBox(width: 92, height: 72, child: _Deck(cards: cards)),
-              const SizedBox(width: 12),
+              SizedBox(width: 100, height: 78, child: _Deck(cards: cards)),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -991,27 +1085,31 @@ class _TimeOption extends StatelessWidget {
                     Text(
                       title,
                       style: AppText.display(
-                        size: 24,
+                        size: 26,
                         weight: FontWeight.w600,
                         height: 1.05,
                         spacing: -0.6,
-                        color: Colors.white,
+                        color: context.ink(),
                       ),
                     ),
                     const SizedBox(height: 4),
                     _Balanced(
                       line,
                       style: AppText.body(
-                        size: 14,
+                        size: 14.5,
                         height: 1.3,
-                        color: Colors.white.withValues(alpha: 0.62),
+                        color: context.ink(0.62),
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: 10),
-              _Tick(picked: picked, ink: Colors.white, ground: Colors.black),
+              _Tick(
+                picked: picked,
+                ink: context.ink(),
+                ground: context.p.surface,
+              ),
             ],
           ),
         ),
@@ -1115,7 +1213,7 @@ class _WhenChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = picked ? inkOn(colour) : Colors.white;
+    final Color ink = picked ? inkOn(colour) : context.ink();
     return _Lift(
       onTap: onTap,
       picked: picked,
@@ -1125,9 +1223,13 @@ class _WhenChoice extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(8, 16, 8, 14),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-          color: picked ? colour : Colors.white.withValues(alpha: 0.07),
+          color: picked
+              ? colour
+              : context.dark
+              ? Colors.white.withValues(alpha: 0.07)
+              : Colors.white.withValues(alpha: 0.85),
           border: Border.all(
-            color: picked ? colour : Colors.white.withValues(alpha: 0.12),
+            color: picked ? colour : context.ink(context.dark ? 0.12 : 0.07),
           ),
           boxShadow: [
             BoxShadow(
@@ -1148,15 +1250,19 @@ class _WhenChoice extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Text(
-              time,
-              style: AppText.display(
-                size: 21,
-                weight: FontWeight.w600,
-                height: 1,
-                spacing: -0.4,
-                color: ink,
-              ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                time,
+                maxLines: 1,
+                style: AppText.display(
+                  size: 21,
+                  weight: FontWeight.w600,
+                  height: 1,
+                  spacing: -0.4,
+                  color: ink,
+                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
             ),
             const SizedBox(height: 6),
             Text(
@@ -1177,8 +1283,9 @@ class _WhenChoice extends StatelessWidget {
   }
 }
 
-/// The goal, as the streak's own moment draws a streak: the days as a big
-/// number, and under it the cards to come, today's dealt and lit.
+/// The goal: a flame that grows with the days picked, what that many days
+/// mean in plain words, the month as a trail of days that lights up to the
+/// goal, and what it adds up to. Then the pick, and the promise.
 class _Goal extends StatelessWidget {
   const _Goal({
     required this.goal,
@@ -1195,295 +1302,817 @@ class _Goal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final bool small = MediaQuery.sizeOf(context).height < 700;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Title(l.personalGoalTitle),
         const SizedBox(height: 10),
         _Subline(l.personalGoalLine(minutes)),
+        SizedBox(height: small ? 14 : 22),
         Expanded(
           child: _In(
             delay: const Duration(milliseconds: 80),
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AnimatedSwitcher(
-                        duration: _ms(context, 280),
-                        switchInCurve: _spring,
-                        transitionBuilder: (child, a) => FadeTransition(
-                          opacity: a,
-                          child: SlideTransition(
-                            position: Tween(
-                              begin: const Offset(0, 0.12),
-                              end: Offset.zero,
-                            ).animate(a),
-                            child: child,
-                          ),
-                        ),
-                        child: KeyedSubtree(
-                          key: ValueKey(goal),
-                          child: Text(
-                            '$goal',
-                            key: const ValueKey('personal-goal-number'),
-                            style: AppText.display(
-                              size: 112,
-                              weight: FontWeight.w500,
-                              height: 1,
-                              spacing: -4,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Text(
-                        l.personalGoalUnit,
-                        style: AppText.display(
-                          size: 26,
-                          weight: FontWeight.w400,
-                          height: 1.2,
-                          color: Colors.white.withValues(alpha: 0.86),
-                        ),
-                      ),
-                      const SizedBox(height: 28),
-                      _Days(goal: goal),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            child: _GoalStage(goal: goal, cardsADay: _cardsADay(minutes)),
           ),
         ),
+        SizedBox(height: small ? 16 : 22),
         _In(
           delay: const Duration(milliseconds: 160),
-          child: Row(
-            children: [
-              for (final int g in kStreakGoals) ...[
-                if (g != kStreakGoals.first) const SizedBox(width: 10),
-                Expanded(
-                  child: _GoalChoice(
-                    key: ValueKey('personal-goal-$g'),
-                    days: g,
-                    popular: g == kDefaultStreakGoal
-                        ? l.personalGoalPopular
-                        : null,
-                    picked: g == goal,
-                    onTap: () => onPick(g),
-                  ),
-                ),
-              ],
-            ],
-          ),
+          child: _GoalPicker(goal: goal, onPick: onPick),
         ),
-        const SizedBox(height: 20),
-        _WhiteButton(
-          key: const ValueKey('personal-commit'),
-          label: l.personalGoalCommit(goal),
-          onTap: onCommit,
+        SizedBox(height: small ? 12 : 16),
+        _In(
+          delay: const Duration(milliseconds: 220),
+          child: _WhiteButton(
+            key: const ValueKey('personal-commit'),
+            label: l.personalGoalCommit(goal),
+            leading: const SizedBox(
+              width: 18,
+              height: 18,
+              child: CustomPaint(painter: _MarkPainter(_Mark.flame, _flame)),
+            ),
+            onTap: onCommit,
+          ),
         ),
       ],
     );
   }
 }
 
-class _GoalChoice extends StatelessWidget {
-  const _GoalChoice({
-    super.key,
-    required this.days,
-    required this.picked,
-    required this.onTap,
-    this.popular,
-  });
-
-  final int days;
-  final String? popular;
-  final bool picked;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return _Lift(
-      onTap: onTap,
-      picked: picked,
-      child: _Glass(
-        picked: picked,
-        radius: 18,
-        child: SizedBox(
-          height: 64,
-          child: Stack(
-            children: [
-              Align(
-                alignment: Alignment(0, popular == null ? 0 : -0.34),
-                child: Text(
-                  '$days',
-                  style: AppText.display(
-                    size: 24,
-                    weight: FontWeight.w600,
-                    height: 1,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-              if (popular != null)
-                Positioned(
-                  left: 4,
-                  right: 4,
-                  bottom: 10,
-                  child: Text(
-                    popular!,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.body(
-                      size: 10.5,
-                      weight: FontWeight.w700,
-                      color: const Color(0xFFFFB000),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+/// How far along the goals [days] is, 0 at three days and 1 at thirty, in
+/// even steps between the four: the flame grows as much from 3 to 7 as
+/// from 14 to 30.
+double _reach(double days) {
+  if (days <= 7) return ((days - 3) / 4 * 0.33).clamp(0, 0.33);
+  if (days <= 14) return 0.33 + (days - 7) / 7 * 0.33;
+  return (0.66 + (days - 14) / 16 * 0.34).clamp(0, 1);
 }
 
-/// The days of the goal as cards to come, seven to a row: today's dealt
-/// face up in the flame's colour, the rest their outlines.
-class _Days extends StatelessWidget {
-  const _Days({required this.goal});
+/// The goal's colour: warmer the further it reaches.
+Color _goalHeat(int days) => _heat(0.2 + 0.8 * _reach(days.toDouble()));
+
+/// What a number of days means, said plainly.
+(String, String) _meaning(BuildContext context, int days) {
+  final l = context.l10n;
+  return switch (days) {
+    3 => (l.personalGoalMeaning3, l.personalGoalMeaning3Line),
+    7 => (l.personalGoalMeaning7, l.personalGoalMeaning7Line),
+    14 => (l.personalGoalMeaning14, l.personalGoalMeaning14Line),
+    _ => (l.personalGoalMeaning30, l.personalGoalMeaning30Line),
+  };
+}
+
+class _GoalStage extends StatefulWidget {
+  const _GoalStage({required this.goal, required this.cardsADay});
 
   final int goal;
-
-  static const double w = 22, h = 30, gap = 9;
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedSize(
-      duration: _ms(context, 360),
-      curve: _spring,
-      alignment: Alignment.topCenter,
-      child: SizedBox(
-        width: 7 * w + 6 * gap,
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (int i = 0; i < goal; i++)
-              _Deal(
-                key: ValueKey('day-$i'),
-                delay: Duration(milliseconds: 14 * (i % 30)),
-                child: i == 0 ? const _Today() : const _Ghost(),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Today extends StatelessWidget {
-  const _Today();
+  final int cardsADay;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: _Days.w,
-      height: _Days.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFFFB000), _flame],
-        ),
-        boxShadow: [
-          BoxShadow(color: _flame.withValues(alpha: 0.6), blurRadius: 14),
-        ],
-      ),
-      padding: const EdgeInsets.all(4),
-      child: const CustomPaint(
-        painter: _MarkPainter(_Mark.flame, Colors.white),
-      ),
-    );
-  }
+  State<_GoalStage> createState() => _GoalStageState();
 }
 
-class _Ghost extends StatelessWidget {
-  const _Ghost();
+class _GoalStageState extends State<_GoalStage> with TickerProviderStateMixin {
+  /// The days lit, run from [_from] to [_to] each time the goal changes.
+  late final AnimationController _fill = AnimationController(vsync: this);
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: _Days.w,
-      height: _Days.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(6),
-        color: Colors.white.withValues(alpha: 0.05),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.22),
-          width: 1.2,
-        ),
-      ),
-    );
-  }
-}
-
-/// Dealt into place once, after [delay]: up and in, no overshoot.
-class _Deal extends StatefulWidget {
-  const _Deal({super.key, required this.delay, required this.child});
-
-  final Duration delay;
-  final Widget child;
-
-  @override
-  State<_Deal> createState() => _DealState();
-}
-
-class _DealState extends State<_Deal> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
+  /// The flame's breath, for as long as the page is open.
+  late final AnimationController _breath = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 380),
+    duration: const Duration(milliseconds: 2400),
   );
-  Timer? _t;
+  double _from = 0;
+  late double _to = widget.goal.toDouble();
+  bool _started = false;
+
+  double get _lit =>
+      _from + (_to - _from) * Curves.easeOutCubic.transform(_fill.value);
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_c.isAnimating || _c.value > 0 || _t != null) return;
+    if (_started) return;
+    _started = true;
     if (MediaQuery.disableAnimationsOf(context)) {
-      _c.value = 1;
+      _fill.value = 1;
     } else {
-      _t = Timer(widget.delay, () {
-        if (mounted) _c.forward();
+      _fill.duration = const Duration(milliseconds: 900);
+      Future<void>.delayed(const Duration(milliseconds: 260), () {
+        if (mounted) _fill.forward(from: 0);
       });
+      _breath.repeat(reverse: true);
     }
   }
 
   @override
+  void didUpdateWidget(covariant _GoalStage old) {
+    super.didUpdateWidget(old);
+    if (old.goal == widget.goal) return;
+    final bool up = widget.goal > old.goal;
+    _from = _lit;
+    _to = widget.goal.toDouble();
+    final int span = (_to - _from).abs().round();
+    _fill.duration = _ms(context, (300 + 24 * span).clamp(300, 900));
+    _fill.forward(from: 0).then((_) {
+      // The last day lit lands under the finger.
+      if (mounted && up) HapticFeedback.lightImpact();
+    });
+  }
+
+  @override
   void dispose() {
-    _t?.cancel();
-    _c.dispose();
+    _fill.dispose();
+    _breath.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final Animation<double> a = CurvedAnimation(parent: _c, curve: _spring);
-    return FadeTransition(
+    final bool dark = context.dark;
+    final BorderRadius r = BorderRadius.circular(30);
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: r,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: dark
+                ? [
+                    Colors.white.withValues(alpha: 0.075),
+                    Colors.white.withValues(alpha: 0.03),
+                  ]
+                : [Colors.white.withValues(alpha: 1), const Color(0xFFFCFBF8)],
+          ),
+          border: Border.all(color: context.ink(dark ? 0.1 : 0.06)),
+          boxShadow: dark
+              ? null
+              : [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.07),
+                    blurRadius: 28,
+                    spreadRadius: -8,
+                    offset: const Offset(0, 12),
+                  ),
+                ],
+        ),
+        child: ClipRRect(
+          borderRadius: r,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              const double pad = 20;
+              final double w = box.maxWidth - 2 * pad;
+              // On a short phone the flame and words come down a size
+              // rather than the whole stage shrinking.
+              final bool compact = box.maxHeight < 420;
+              final double h = math.max(
+                box.maxHeight - 2 * pad,
+                compact ? 352 : 400,
+              );
+              return AnimatedBuilder(
+                animation: Listenable.merge([_fill, _breath]),
+                builder: (context, _) {
+                  final double lit = _lit;
+                  final double reach = _reach(math.max(lit, 3));
+                  return Stack(
+                    children: [
+                      // The flame's warmth on the panel, stronger as the
+                      // goal grows.
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: -box.maxWidth * 0.35,
+                        child: Center(
+                          child: Container(
+                            width: box.maxWidth * 1.1,
+                            height: box.maxWidth * 1.1,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: RadialGradient(
+                                colors: [
+                                  _heat(0.2 + 0.8 * reach).withValues(
+                                    alpha: (dark ? 0.22 : 0.16) + 0.18 * reach,
+                                  ),
+                                  _heat(0.2 + 0.8 * reach).withValues(alpha: 0),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(pad),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: SizedBox(
+                            width: w,
+                            height: h,
+                            child: _stage(context, w, lit, reach, compact),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _stage(
+    BuildContext context,
+    double w,
+    double lit,
+    double reach,
+    bool compact,
+  ) {
+    final l = context.l10n;
+    final int goal = widget.goal;
+    final (String name, String line) = _meaning(context, goal);
+    final Duration swap = _ms(context, 320);
+    Widget swapIn(Widget child, Animation<double> a) => FadeTransition(
       opacity: a,
       child: SlideTransition(
         position: Tween(
-          begin: const Offset(0, 0.35),
+          begin: const Offset(0, 0.18),
           end: Offset.zero,
-        ).animate(a),
-        child: widget.child,
+        ).animate(CurvedAnimation(parent: a, curve: _spring)),
+        child: child,
+      ),
+    );
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        SizedBox(
+          width: compact ? 124 : 170,
+          height: compact ? 128 : 176,
+          child: _LiveFlame(
+            reach: reach,
+            breath: _breath.value,
+            number: AnimatedSwitcher(
+              key: const ValueKey('personal-goal-number'),
+              duration: swap,
+              transitionBuilder: swapIn,
+              child: Text(
+                '$goal',
+                key: ValueKey(goal),
+                style:
+                    AppText.display(
+                      size: 54,
+                      weight: FontWeight.w600,
+                      height: 1,
+                      spacing: -2,
+                      color: Colors.white,
+                    ).copyWith(
+                      shadows: [
+                        Shadow(
+                          color: Colors.black.withValues(alpha: 0.25),
+                          blurRadius: 12,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+              ),
+            ),
+          ),
+        ),
+        Text(
+          l.personalGoalUnit.toUpperCase(),
+          textAlign: TextAlign.center,
+          style: AppText.label(
+            size: 12,
+            weight: FontWeight.w700,
+            spacing: 1.6,
+            color: context.ink(0.55),
+          ),
+        ),
+        AnimatedSwitcher(
+          duration: swap,
+          transitionBuilder: swapIn,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [...previous, ?current],
+          ),
+          child: Column(
+            key: ValueKey('meaning-$goal'),
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                name,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.display(
+                  size: compact ? 23 : 27,
+                  weight: FontWeight.w600,
+                  height: 1.1,
+                  spacing: -0.7,
+                  color: context.ink(),
+                ),
+              ),
+              const SizedBox(height: 6),
+              SizedBox(
+                height: 42,
+                child: Text(
+                  line,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 15,
+                    height: 1.35,
+                    color: context.ink(0.64),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        _Trail(width: w, lit: lit, goal: goal),
+        _Adds(count: goal * widget.cardsADay, swap: swap, swapIn: swapIn),
+      ],
+    );
+  }
+}
+
+/// The streak's flame, drawn: its tip warm yellow, its body hotter the
+/// further the goal reaches, a bright core, and the days in it. It grows
+/// with the goal and breathes while it waits.
+class _LiveFlame extends StatelessWidget {
+  const _LiveFlame({
+    required this.reach,
+    required this.breath,
+    required this.number,
+  });
+
+  final double reach;
+  final double breath;
+  final Widget number;
+
+  @override
+  Widget build(BuildContext context) {
+    final double size = 0.66 + 0.34 * reach;
+    final double b = Curves.easeInOut.transform(breath);
+    return Transform.scale(
+      scale: size,
+      alignment: Alignment.bottomCenter,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned.fill(
+            child: Transform(
+              alignment: Alignment.bottomCenter,
+              transform: Matrix4.diagonal3Values(
+                1 - 0.012 * b,
+                1 + 0.035 * b,
+                1,
+              ),
+              child: CustomPaint(painter: _FlamePainter(reach)),
+            ),
+          ),
+          Align(alignment: const Alignment(0, 0.62), child: number),
+        ],
+      ),
+    );
+  }
+}
+
+class _FlamePainter extends CustomPainter {
+  const _FlamePainter(this.reach);
+
+  final double reach;
+
+  static Path _shape(double u, Offset o) => Path()
+    ..moveTo(o.dx + 12 * u, o.dy + 0.5 * u)
+    ..cubicTo(
+      o.dx + 13.2 * u,
+      o.dy + 5.5 * u,
+      o.dx + 20.5 * u,
+      o.dy + 8.5 * u,
+      o.dx + 20.5 * u,
+      o.dy + 15 * u,
+    )
+    ..cubicTo(
+      o.dx + 20.5 * u,
+      o.dy + 20 * u,
+      o.dx + 16.6 * u,
+      o.dy + 23.5 * u,
+      o.dx + 12 * u,
+      o.dy + 23.5 * u,
+    )
+    ..cubicTo(
+      o.dx + 7.4 * u,
+      o.dy + 23.5 * u,
+      o.dx + 3.5 * u,
+      o.dy + 20 * u,
+      o.dx + 3.5 * u,
+      o.dy + 15 * u,
+    )
+    ..cubicTo(
+      o.dx + 3.5 * u,
+      o.dy + 11 * u,
+      o.dx + 5.8 * u,
+      o.dy + 8.6 * u,
+      o.dx + 7 * u,
+      o.dy + 7 * u,
+    )
+    ..cubicTo(
+      o.dx + 7.6 * u,
+      o.dy + 9.2 * u,
+      o.dx + 8.7 * u,
+      o.dy + 10.6 * u,
+      o.dx + 9.8 * u,
+      o.dy + 11 * u,
+    )
+    ..cubicTo(
+      o.dx + 9.3 * u,
+      o.dy + 7.2 * u,
+      o.dx + 10.4 * u,
+      o.dy + 3.4 * u,
+      o.dx + 12 * u,
+      o.dy + 0.5 * u,
+    )
+    ..close();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double u = math.min(size.width, size.height) / 24;
+    final Offset o = Offset((size.width - 24 * u) / 2, size.height - 24 * u);
+    final Rect box = o & Size.square(24 * u);
+    final Color body = _heat(0.45 + 0.55 * reach);
+    // The glow it throws.
+    canvas.drawPath(
+      _shape(u, o),
+      Paint()
+        ..color = body.withValues(alpha: 0.55)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 8 * u / 6),
+    );
+    canvas.drawPath(
+      _shape(u, o),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [_ember, Color.lerp(_ember, body, 0.6)!, body],
+          stops: const [0, 0.45, 1],
+        ).createShader(box),
+    );
+    // The core: the same flame, smaller and brighter, low in the body.
+    final double k = 0.46;
+    final Offset co = Offset(
+      o.dx + 12 * u * (1 - k),
+      o.dy + 24 * u * (1 - k) - 0.6 * u,
+    );
+    canvas.drawPath(
+      _shape(u * k, co),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            const Color(0xFFFFF1B8).withValues(alpha: 0.6),
+            _ember.withValues(alpha: 0.0),
+          ],
+        ).createShader(co & Size.square(24 * u * k)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _FlamePainter old) => old.reach != reach;
+}
+
+/// The month as thirty days, ten to a row: those up to the goal light up
+/// one after another, in the flame's run of colour, the first with the
+/// flame and the goal's own day with a star. The days of the other goals
+/// wait as faint stars, so that the next one is always in sight.
+class _Trail extends StatelessWidget {
+  const _Trail({required this.width, required this.lit, required this.goal});
+
+  final double width;
+  final double lit;
+  final int goal;
+
+  @override
+  Widget build(BuildContext context) {
+    const int perRow = 10;
+    final double gap = width < 300 ? 5 : 7;
+    final double cell = math.min(26, (width - (perRow - 1) * gap) / perRow);
+    final bool dark = context.dark;
+    return Semantics(
+      label: '$goal / 30',
+      child: SizedBox(
+        width: perRow * cell + (perRow - 1) * gap,
+        child: Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (int i = 0; i < 30; i++)
+              _day(context, i, cell, (lit - i).clamp(0.0, 1.0), dark),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _day(BuildContext context, int i, double cell, double a, bool dark) {
+    final bool milestone = kStreakGoals.contains(i + 1);
+    final bool head = i == goal - 1;
+    final Color c = _heat(i / 29);
+    final BorderRadius r = BorderRadius.circular(cell * 0.3);
+    final _Mark? mark = i == 0
+        ? _Mark.flame
+        : head
+        ? _Mark.star
+        : null;
+    return SizedBox(
+      width: cell,
+      height: cell,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: r,
+              color: context.ink(dark ? 0.07 : 0.05),
+              border: Border.all(color: context.ink(dark ? 0.1 : 0.08)),
+            ),
+            child: SizedBox.square(
+              dimension: cell,
+              child: milestone && a < 1
+                  ? Padding(
+                      padding: EdgeInsets.all(cell * 0.3),
+                      child: CustomPaint(
+                        painter: _MarkPainter(_Mark.star, context.ink(0.28)),
+                      ),
+                    )
+                  : null,
+            ),
+          ),
+          if (a > 0)
+            Opacity(
+              opacity: a,
+              child: Transform.scale(
+                scale: 0.55 + 0.45 * Curves.easeOutBack.transform(a),
+                child: Container(
+                  width: cell,
+                  height: cell,
+                  padding: EdgeInsets.all(
+                    cell * (mark == _Mark.star ? 0.24 : 0.2),
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: r,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color.lerp(c, Colors.white, 0.25)!, c],
+                    ),
+                    boxShadow: head || i == 0
+                        ? [
+                            BoxShadow(
+                              color: c.withValues(alpha: 0.6 * a),
+                              blurRadius: 12,
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: mark == null
+                      ? null
+                      : CustomPaint(painter: _MarkPainter(mark, Colors.white)),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What the goal adds up to: a little fan of cards, and the count.
+class _Adds extends StatelessWidget {
+  const _Adds({required this.count, required this.swap, required this.swapIn});
+
+  final int count;
+  final Duration swap;
+  final AnimatedSwitcherTransitionBuilder swapIn;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 7, 14, 7),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(40),
+        color: context.ink(context.dark ? 0.07 : 0.05),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 30,
+            height: 22,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
+                for (int i = 2; i >= 0; i--)
+                  Transform.translate(
+                    offset: Offset(i * 5.0 - 5, 0),
+                    child: Transform.rotate(
+                      angle: (i - 1) * 0.2,
+                      child: _MiniCard(
+                        subject: _deckSubjects[i],
+                        width: 15,
+                        height: 20,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: AnimatedSwitcher(
+              duration: swap,
+              transitionBuilder: swapIn,
+              child: Text(
+                context.l10n.personalGoalCards(count),
+                key: ValueKey(count),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  color: context.ink(0.82),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The four goals on one track, the pick a flame-coloured pill that springs
+/// from one to the next; "Popular" rides on the seven.
+class _GoalPicker extends StatelessWidget {
+  const _GoalPicker({required this.goal, required this.onPick});
+
+  final int goal;
+  final ValueChanged<int> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = context.dark;
+    final int at = kStreakGoals.indexOf(goal).clamp(0, kStreakGoals.length);
+    final double h = math.max(
+      62,
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4).scale(26) +
+          30,
+    );
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.4,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final double seg = box.maxWidth / kStreakGoals.length;
+          final Color heat = _goalHeat(goal);
+          return SizedBox(
+            height: h + 10,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: h,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(22),
+                      color: dark
+                          ? Colors.white.withValues(alpha: 0.07)
+                          : Colors.white,
+                      border: Border.all(color: context.ink(dark ? 0.1 : 0.06)),
+                      boxShadow: dark
+                          ? null
+                          : [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.06),
+                                blurRadius: 18,
+                                spreadRadius: -6,
+                                offset: const Offset(0, 6),
+                              ),
+                            ],
+                    ),
+                  ),
+                ),
+                AnimatedPositioned(
+                  duration: _ms(context, 460),
+                  curve: _bouncy,
+                  left: at * seg + 5,
+                  width: seg - 10,
+                  bottom: 5,
+                  height: h - 10,
+                  child: AnimatedContainer(
+                    duration: _ms(context, 360),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(17),
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color.lerp(heat, _ember, 0.55)!, heat],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: heat.withValues(alpha: 0.45),
+                          blurRadius: 18,
+                          spreadRadius: -4,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: h,
+                  child: Row(
+                    children: [
+                      for (final int g in kStreakGoals)
+                        Expanded(
+                          child: Semantics(
+                            button: true,
+                            selected: g == goal,
+                            child: GestureDetector(
+                              key: ValueKey('personal-goal-$g'),
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => onPick(g),
+                              child: Center(
+                                child: AnimatedDefaultTextStyle(
+                                  duration: _ms(context, 240),
+                                  style: AppText.display(
+                                    size: g == goal ? 27 : 24,
+                                    weight: FontWeight.w600,
+                                    height: 1,
+                                    spacing: -0.6,
+                                    color: g == goal
+                                        ? Colors.white
+                                        : context.ink(0.86),
+                                  ),
+                                  child: Text('$g'),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  left: seg * kStreakGoals.indexOf(kDefaultStreakGoal) - 12,
+                  width: seg + 24,
+                  top: 0,
+                  child: IgnorePointer(
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2.5,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: dark
+                                ? Colors.white
+                                : const Color(0xFF131316),
+                          ),
+                          child: Text(
+                            context.l10n.personalGoalPopular.toUpperCase(),
+                            maxLines: 1,
+                            softWrap: false,
+                            style: AppText.label(
+                              size: 9,
+                              weight: FontWeight.w800,
+                              spacing: 0.8,
+                              color: dark ? Colors.black : Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -1491,9 +2120,15 @@ class _DealState extends State<_Deal> with SingleTickerProviderStateMixin {
 
 /// The welcome's white button: the same height, corner and words.
 class _WhiteButton extends StatefulWidget {
-  const _WhiteButton({super.key, required this.label, required this.onTap});
+  const _WhiteButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.leading,
+  });
 
   final String label;
+  final Widget? leading;
   final VoidCallback onTap;
 
   @override
@@ -1522,22 +2157,33 @@ class _WhiteButtonState extends State<_WhiteButton> {
             opacity: _down ? 0.86 : 1,
             duration: const Duration(milliseconds: 120),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 57),
+              constraints: const BoxConstraints(minHeight: 58),
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(15),
+                color: context.p.inverse,
+                borderRadius: BorderRadius.circular(18),
               ),
-              child: Text(
-                widget.label,
-                textAlign: TextAlign.center,
-                style: AppText.body(
-                  size: 17,
-                  weight: FontWeight.w600,
-                  spacing: -0.2,
-                  color: Colors.black,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (widget.leading != null) ...[
+                    widget.leading!,
+                    const SizedBox(width: 9),
+                  ],
+                  Flexible(
+                    child: Text(
+                      widget.label,
+                      textAlign: TextAlign.center,
+                      style: AppText.body(
+                        size: 17,
+                        weight: FontWeight.w600,
+                        spacing: -0.2,
+                        color: context.p.onInverse,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -1549,7 +2195,7 @@ class _WhiteButtonState extends State<_WhiteButton> {
 
 /// The marks for the times of day and the streak, drawn on a 24-unit grid
 /// the way the subjects' are: round caps, one weight.
-enum _Mark { sunrise, coffee, moon, flame }
+enum _Mark { sunrise, coffee, moon, flame, star }
 
 class _MarkPainter extends CustomPainter {
   const _MarkPainter(this.mark, this.colour);
@@ -1630,6 +2276,8 @@ class _MarkPainter extends CustomPainter {
           fill,
         );
         canvas.drawPath(_star(const Offset(18.5, 4.5), 2.6), fill);
+      case _Mark.star:
+        canvas.drawPath(_star(const Offset(12, 12), 10), fill);
       case _Mark.flame:
         canvas.drawPath(
           Path()

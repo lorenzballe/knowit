@@ -7844,6 +7844,40 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => '첫 맛보기';
+
+  @override
+  String get personalGoalMeaning3Line => '나에게 맞는지 알아보기에 충분해요.';
+
+  @override
+  String get personalGoalMeaning7 => '습관이 시작돼요';
+
+  @override
+  String get personalGoalMeaning7Line => '일주일이면 습관이 뿌리를 내려요.';
+
+  @override
+  String get personalGoalMeaning14 => '몸에 배요';
+
+  @override
+  String get personalGoalMeaning14Line => '2주면 쉬는 날이 허전해질 거예요.';
+
+  @override
+  String get personalGoalMeaning30 => '나의 일부로';
+
+  @override
+  String get personalGoalMeaning30Line => '한 달이 지나면 그냥 하는 일이 돼요.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '새로 알게 될 것 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => '일에서 매일 더 날카롭게.';
 
   @override

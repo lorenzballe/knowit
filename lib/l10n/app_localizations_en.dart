@@ -8173,6 +8173,43 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'A first taste';
+
+  @override
+  String get personalGoalMeaning3Line => 'Enough to see if it\'s for you.';
+
+  @override
+  String get personalGoalMeaning7 => 'The habit starts';
+
+  @override
+  String get personalGoalMeaning7Line => 'A week is where a habit takes root.';
+
+  @override
+  String get personalGoalMeaning14 => 'It sticks';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'Two weeks, and you\'ll miss it on a day off.';
+
+  @override
+  String get personalGoalMeaning30 => 'Part of you';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'A month in, it\'s simply what you do.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new things you\'ll know',
+      one: '1 new thing you\'ll know',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'Get sharper at work, every day.';
 
   @override

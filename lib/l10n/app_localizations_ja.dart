@@ -7811,6 +7811,40 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'まずはお試し';
+
+  @override
+  String get personalGoalMeaning3Line => '自分に合うか確かめるのに十分。';
+
+  @override
+  String get personalGoalMeaning7 => '習慣が始まる';
+
+  @override
+  String get personalGoalMeaning7Line => '1週間で、習慣は根を張ります。';
+
+  @override
+  String get personalGoalMeaning14 => '身につく';
+
+  @override
+  String get personalGoalMeaning14Line => '2週間続ければ、休みの日が物足りなくなります。';
+
+  @override
+  String get personalGoalMeaning30 => 'あなたの一部に';
+
+  @override
+  String get personalGoalMeaning30Line => '1か月後には、それが当たり前になります。';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '新しく知ることが$count個',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => '仕事で、毎日もっと鋭く。';
 
   @override
