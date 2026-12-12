@@ -11340,7 +11340,7 @@ abstract class AppLocalizations {
   /// Heading of the screen before the system notification prompt, after the first day's five cards.
   ///
   /// In en, this message translates to:
-  /// **'One card a day, right on time'**
+  /// **'Your five, right on time'**
   String get notifPreTitle;
 
   /// Line under that heading: what the notification is and how often.

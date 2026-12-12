@@ -50,6 +50,38 @@ class _Letter extends StatelessWidget {
   }
 }
 
+/// Marks where the opening's A comes to rest: the welcome's own mark, the
+/// A on its square. The opening flies its A there and hands over to it, so
+/// the launch and the welcome are one motion.
+class LaunchLanding extends StatefulWidget {
+  const LaunchLanding({super.key, required this.child});
+
+  final Widget child;
+
+  /// The landing on screen now, if any.
+  static BuildContext? _current;
+
+  @override
+  State<LaunchLanding> createState() => _LaunchLandingState();
+}
+
+class _LaunchLandingState extends State<LaunchLanding> {
+  @override
+  void initState() {
+    super.initState();
+    LaunchLanding._current = context;
+  }
+
+  @override
+  void dispose() {
+    if (LaunchLanding._current == context) LaunchLanding._current = null;
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
 /// On a first open, the A comes alive and opens into [child], the welcome;
 /// once per run, and never for whoever asked for less motion, who gets the
 /// welcome at once.
@@ -85,6 +117,12 @@ class _LaunchIntroState extends State<LaunchIntro>
 
   bool _welcome = false;
 
+  /// The welcome keeps its state as the opening leaves it: laid under the
+  /// opening and then standing alone are two places in the tree, and
+  /// without this the welcome was built afresh the moment the opening
+  /// ended — its own first beats played twice, a visible jump.
+  final GlobalKey _welcomeKey = GlobalKey(debugLabel: 'launch-welcome');
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -99,9 +137,36 @@ class _LaunchIntroState extends State<LaunchIntro>
     }
   }
 
+  /// Where the welcome's mark stands, from the middle of the opening, and
+  /// how large its A is against the opening's: found once the welcome is
+  /// laid under the opening.
+  Offset _shift = Offset.zero;
+  double _land = 1;
+
+  void _findLanding() {
+    final BuildContext? landing = LaunchLanding._current;
+    final RenderObject? self = context.findRenderObject();
+    final RenderObject? mark = landing?.findRenderObject();
+    if (self is! RenderBox || mark is! RenderBox || !mark.attached) return;
+    final Offset at = mark.localToGlobal(
+      mark.size.center(Offset.zero),
+      ancestor: self,
+    );
+    // The two pictures draw their A at the same share of their square
+    // (assets/brand/launch-a.png, mark-light.png), so the A lands at the
+    // mark's width over the opening's.
+    setState(() {
+      _shift = at - self.size.center(Offset.zero);
+      _land = mark.size.width / kLaunchSquare;
+    });
+  }
+
   void _tick() {
     if (!_welcome && _c.value >= _welcomeFrom) {
       setState(() => _welcome = true);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _findLanding();
+      });
     }
     if (_c.isCompleted) setState(() => _plays = false);
   }
@@ -114,7 +179,8 @@ class _LaunchIntroState extends State<LaunchIntro>
 
   @override
   Widget build(BuildContext context) {
-    if (_plays != true) return widget.child;
+    final Widget welcome = KeyedSubtree(key: _welcomeKey, child: widget.child);
+    if (_plays != true) return welcome;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -122,7 +188,7 @@ class _LaunchIntroState extends State<LaunchIntro>
         if (_welcome)
           AnimatedBuilder(
             animation: _c,
-            child: widget.child,
+            child: welcome,
             builder: (context, child) {
               final double t = Curves.easeOut.transform(
                 ((_c.value - _welcomeFrom) / (1 - _welcomeFrom)).clamp(
@@ -141,7 +207,8 @@ class _LaunchIntroState extends State<LaunchIntro>
         IgnorePointer(
           child: AnimatedBuilder(
             animation: _c,
-            builder: (context, _) => LaunchFrame(t: _c.value),
+            builder: (context, _) =>
+                LaunchFrame(t: _c.value, shift: _shift, land: _land),
           ),
         ),
       ],
@@ -152,9 +219,20 @@ class _LaunchIntroState extends State<LaunchIntro>
 /// One frame of the opening, [t] of the way through it, 0 to 1: drawn on
 /// its own so a camera can take any frame of it (tool/launch_shots.dart).
 class LaunchFrame extends StatelessWidget {
-  const LaunchFrame({super.key, required this.t, this.ground = false});
+  const LaunchFrame({
+    super.key,
+    required this.t,
+    this.ground = false,
+    this.shift = Offset.zero,
+    this.land = 1,
+  });
 
   final double t;
+
+  /// Where the A comes to rest, from the middle, and at what size: the
+  /// welcome's mark. Without one it goes up and away into the light.
+  final Offset shift;
+  final double land;
 
   /// Whether to lay black under it: the camera wants the frame whole.
   final bool ground;
@@ -178,11 +256,19 @@ class LaunchFrame extends StatelessWidget {
     final double breath = Curves.easeInOut.transform(
       _span(t, _fanTo, _ringFrom),
     );
-    final double away = Curves.easeIn.transform(
-      _span(t, _ringFrom + 0.12, _ringFrom + 0.34),
-    );
-    final double scale = 1 + 0.035 * breath + 0.35 * away;
-    final double letter = 1 - away;
+    final bool lands = shift != Offset.zero;
+    final double away = lands
+        ? 0
+        : Curves.easeIn.transform(_span(t, _ringFrom + 0.12, _ringFrom + 0.34));
+    // Landing: the A glides to the welcome's mark and settles at its size,
+    // then gives way to it as the welcome finishes coming up.
+    final double move = lands
+        ? Curves.easeInOutCubic.transform(_span(t, _ringFrom, 0.9))
+        : 0;
+    final double handOver = lands ? _span(t, 0.9, 1.0) : 0;
+    final double grown = 1 + 0.035 * breath + 0.35 * away;
+    final double scale = grown + (land - grown) * move;
+    final double letter = (1 - away) * (1 - handOver);
     // The cards go last, once the welcome has come up through the ring.
     final double cardsGone = Curves.easeIn.transform(
       _span(t, _ringTo - 0.08, _goneTo),
@@ -215,36 +301,42 @@ class LaunchFrame extends StatelessWidget {
             ),
           ),
         ),
-        Opacity(
-          opacity: 1 - cardsGone,
-          child: CustomPaint(
-            painter: _FanPainter(t: t, ring: ring),
-            size: Size.infinite,
+        Transform.translate(
+          offset: shift * move,
+          child: Opacity(
+            opacity: 1 - cardsGone,
+            child: CustomPaint(
+              painter: _FanPainter(t: t, ring: ring),
+              size: Size.infinite,
+            ),
           ),
         ),
         if (letter > 0)
           Center(
-            child: Opacity(
-              opacity: letter,
-              child: Transform.scale(
-                scale: scale,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // The letter's inside, black, so the cards never show
-                    // through it, as on the icon; gone with the fan, so the
-                    // ring is never cut by it.
-                    Opacity(
-                      opacity: letter,
-                      child: Image.asset(
-                        'assets/brand/launch-hull.png',
-                        width: kLaunchSquare,
-                        height: kLaunchSquare,
-                        gaplessPlayback: true,
+            child: Transform.translate(
+              offset: shift * move,
+              child: Opacity(
+                opacity: letter,
+                child: Transform.scale(
+                  scale: scale,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // The letter's inside, black, so the cards never show
+                      // through it, as on the icon; gone with the fan, so the
+                      // ring is never cut by it.
+                      Opacity(
+                        opacity: letter,
+                        child: Image.asset(
+                          'assets/brand/launch-hull.png',
+                          width: kLaunchSquare,
+                          height: kLaunchSquare,
+                          gaplessPlayback: true,
+                        ),
                       ),
-                    ),
-                    const _Letter(),
-                  ],
+                      const _Letter(),
+                    ],
+                  ),
                 ),
               ),
             ),

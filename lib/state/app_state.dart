@@ -643,6 +643,10 @@ class AppState extends ChangeNotifier {
     // in grey to a reader who has a Today, and nothing to a first open,
     // which goes to the welcome.
     onboarded = _prefs.getBool(_kOnboarded) ?? false;
+    // And in the reader's own light or dark from the first frame: read with
+    // the rest, a reader in light saw the opening drawn dark and then
+    // switched, a flash on every open.
+    themeMode = _decodeTheme(_prefs.getString(_kTheme));
     notifyListeners();
     // The newest bank the last run downloaded, before a card is dealt from
     // the one built in. Adopting later, mid-day, would re-deal the table.

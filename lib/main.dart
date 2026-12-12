@@ -131,13 +131,53 @@ Future<void> main() async {
   // Session replay takes its pictures from under this widget. Only in a
   // build that records (kSessionReplay, off in every store build), for a
   // reader who said yes, where the platform records at all.
+  // The phone's launch screen stays up until Flutter's first frame, and that
+  // frame is the same A on the same black (LaunchMark) — but only once its
+  // picture is decoded. Drawn before, it was black without the A for a
+  // frame or two, on every open: the flash. So the first frame waits for
+  // the picture, never longer than a moment.
+  final WidgetsBinding binding = WidgetsBinding.instance..deferFirstFrame();
   runApp(
     Analytics.ready && kSessionReplay && !kIsWeb
         ? const PostHogWidget(child: AstutoApp())
         : const AstutoApp(),
   );
+  await _launchMarkDecoded(binding);
+  binding.allowFirstFrame();
   WidgetsBinding.instance.addPostFrameCallback((_) => _saidStarted());
 }
+
+/// Waits, at most [kLaunchMarkWait], until the A the first frame draws is
+/// decoded and in the image cache, so the frame that replaces the phone's
+/// launch screen is that screen exactly.
+Future<void> _launchMarkDecoded(WidgetsBinding binding) async {
+  final double ratio =
+      binding.platformDispatcher.implicitView?.devicePixelRatio ?? 3;
+  final ImageConfiguration config = ImageConfiguration(
+    devicePixelRatio: ratio,
+    bundle: rootBundle,
+  );
+  // The A's dark inside, which the first open's fan draws over it, is read
+  // now too, so it never arrives a frame after the A.
+  const AssetImage('assets/brand/launch-hull.png').resolve(config);
+  final ImageStream stream = const AssetImage('assets/brand/launch-a.png')
+      .resolve(config);
+  final Completer<void> done = Completer<void>();
+  final ImageStreamListener listener = ImageStreamListener(
+    (_, _) {
+      if (!done.isCompleted) done.complete();
+    },
+    onError: (_, _) {
+      if (!done.isCompleted) done.complete();
+    },
+  );
+  stream.addListener(listener);
+  await done.future.timeout(kLaunchMarkWait, onTimeout: () {});
+  stream.removeListener(listener);
+}
+
+/// The longest the first frame waits for the launch A's picture.
+const Duration kLaunchMarkWait = Duration(milliseconds: 600);
 
 /// Sets the build number every audience is measured by (Remote.build),
 /// takes up the document the last run kept, with what the gate keeps
@@ -437,6 +477,11 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// A trial started in this session, while the system's prompt was still
   /// unasked: the sheet is offered for it once the purchase's screens close.
   bool _trialAskDue = false;
+
+  /// The tab in front (AstutoShell.onTab): the finished day's reminder
+  /// sheet rises over Today's shelf, never over a challenge being played
+  /// on Explore or anything on the profile.
+  int _shellTab = 0;
 
   /// Whether the reader was in a trial when the app last looked, so one that
   /// starts in this session can be told from one the phone already knew.
@@ -843,7 +888,15 @@ class _AstutoRootState extends State<AstutoRoot> {
     // the update sheet, nor in its sitting.
     if (_askingForPlace || _placeAskedThisSitting) return null;
     if (_askingForUpdate || _updateAskedThisSitting) return null;
-    if (_trialAskDue) return 'trial';
+    // A trial started in the onboarding comes before the first card: the
+    // sheet then waited for nothing and rose over card one of five. Until
+    // a first day is finished, the trial's sheet waits for the day's own
+    // moment — the five read, nothing on the table — like the rest.
+    if (_trialAskDue &&
+        (_app.completedDates.isNotEmpty ||
+            (_app.dayClosed && !_deckOnTable && _shellTab == 0))) {
+      return 'trial';
+    }
     // Not the evening the first day was celebrated: the celebration was the
     // day's moment, and asked from there or passed over, the reminder is
     // not asked twice in an evening. It comes back on a day finished later,
@@ -853,6 +906,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_app.shouldAskForPush &&
         _app.dayClosed &&
         !_deckOnTable &&
+        _shellTab == 0 &&
         (!_app.celebratedToday || _app.completedDates.length == 1)) {
       return 'day done';
     }
@@ -1592,6 +1646,11 @@ class _AstutoRootState extends State<AstutoRoot> {
           // shell's own road, so it is asked once on that evening.
           mayRemindOnFirstDay: _celebrationMayRemind,
           remindOnFirstDay: _remindFromCelebration,
+          onTab: (tab) {
+            if (tab == _shellTab) return;
+            _shellTab = tab;
+            _considerReminderAsk();
+          },
           onDeckOnTable: (onTable) {
             _deckOnTable = onTable;
             _considerReminderAsk();
@@ -1617,13 +1676,25 @@ class _AstutoRootState extends State<AstutoRoot> {
 
 /// The opening frame: the wordmark on paper, so the app never shows a bare
 /// spinner while stored state loads.
-class _Splash extends StatelessWidget {
+class _Splash extends StatefulWidget {
   const _Splash({super.key, required this.today});
 
   /// Whether the reader has a Today to open on. A first open goes to the
   /// welcome, and shows nothing of a screen it will not see.
   final bool today;
 
+  /// How long a reader coming back sees only the A the phone's launch
+  /// screen drew before the outline of Today is shown under it. Most opens
+  /// are ready well inside it, and go from the A to the day in one fade:
+  /// the outline that once came up at once and went again a moment later
+  /// was the flicker on every open.
+  static const Duration patience = Duration(milliseconds: 700);
+
+  @override
+  State<_Splash> createState() => _SplashState();
+}
+
+class _SplashState extends State<_Splash> {
   /// No tab is lit yet, and none answers: the bar is the bar the app opens
   /// on, drawn before the day has come.
   static final ValueNotifier<List<double>> _unlit = ValueNotifier(const [
@@ -1632,17 +1703,33 @@ class _Splash extends StatelessWidget {
     0,
   ]);
 
+  Timer? _wait;
+  bool _slow = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _wait = Timer(_Splash.patience, () {
+      if (mounted) setState(() => _slow = true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     // A first open: the A on black, exactly where the phone's launch
     // screen left it, until the welcome opens from it.
-    if (!today) return const LaunchMark();
-    // The app's own screen before its day has come: the shell, the bar and
-    // Today in grey, where the cards will stand, as a feed opens on the
-    // outline of its posts and never on a wheel. The same frame as
-    // [_AstutoShellState.build], so nothing moves when the day lands.
-    // A reader coming back: the A the launch screen drew melts into the
-    // app's own outline, so black never snaps to the page.
+    if (!widget.today || !_slow) return const LaunchMark();
+    // A slow start (a server slow to answer): the app's own screen before
+    // its day has come, the shell, the bar and Today in grey where the
+    // cards will stand, as a feed opens on the outline of its posts and
+    // never on a wheel. The same frame as [_AstutoShellState.build], so
+    // nothing moves when the day lands. The A melts into it.
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -1666,7 +1753,7 @@ class _Splash extends StatelessWidget {
         IgnorePointer(
           child: TweenAnimationBuilder<double>(
             tween: Tween(begin: 1, end: 0),
-            duration: const Duration(milliseconds: 520),
+            duration: const Duration(milliseconds: 420),
             curve: Curves.easeInCubic,
             builder: (context, shown, mark) => shown <= 0
                 ? const SizedBox.shrink()
@@ -1692,6 +1779,10 @@ class AstutoShell extends StatefulWidget {
   /// or the card after them — or the shelf.
   final ValueChanged<bool>? onDeckOnTable;
 
+  /// Told which tab is in front whenever it changes: 0 Today, 1 Explore,
+  /// 2 the profile.
+  final ValueChanged<int>? onTab;
+
   /// Whether the celebration of the first finished day may offer the
   /// reminder, and the way it asks: the root's own, which keeps the
   /// questions of an evening in order (lib/widgets/first_day.dart).
@@ -1705,6 +1796,7 @@ class AstutoShell extends StatefulWidget {
     required this.onSignedOut,
     this.widgetOpen,
     this.onDeckOnTable,
+    this.onTab,
     this.mayRemindOnFirstDay,
     this.remindOnFirstDay,
   });
@@ -2031,6 +2123,7 @@ class _AstutoShellState extends State<AstutoShell>
   /// front, where it must not cover a card (lib/books/book_player_view.dart).
   void _sayDeck() {
     BookPlayerRoom.todayDeck.value = _tab == 0 && _deckOnTable;
+    widget.onTab?.call(_tab);
   }
 
   /// The three tabs, by the names their screens go by.
@@ -2339,31 +2432,28 @@ class _AstutoTabBar extends StatelessWidget {
           height: 64,
           showLabels: true,
           selectedItemColor: context.p.ink,
+          // SF Symbols, drawn by the system at the bar's own size: thin when
+          // off, filled when lit, as Apple's apps are. (A Flutter IconData
+          // reaches the plugin as a 64-logical-pixel PNG decoded at scale 1,
+          // so with no iconSize it was laid out at 64 x 3 points — the giant
+          // icons. A symbol has no such picture to mis-scale.)
           items: [
             LiquidGlassTabItem(
               label: l.tabToday,
-              icon: const NativeLiquidGlassIcon.iconData(
-                Icons.wb_sunny_outlined,
-              ),
-              selectedIcon: const NativeLiquidGlassIcon.iconData(
-                Icons.wb_sunny_rounded,
+              icon: const NativeLiquidGlassIcon.sfSymbol('sun.max'),
+              selectedIcon: const NativeLiquidGlassIcon.sfSymbol(
+                'sun.max.fill',
               ),
             ),
             LiquidGlassTabItem(
               label: l.tabExplore,
-              icon: const NativeLiquidGlassIcon.iconData(
-                Icons.explore_outlined,
-              ),
-              selectedIcon: const NativeLiquidGlassIcon.iconData(Icons.explore),
+              icon: const NativeLiquidGlassIcon.sfSymbol('safari'),
+              selectedIcon: const NativeLiquidGlassIcon.sfSymbol('safari.fill'),
             ),
             LiquidGlassTabItem(
               label: l.tabProfile,
-              icon: const NativeLiquidGlassIcon.iconData(
-                Icons.person_outline_rounded,
-              ),
-              selectedIcon: const NativeLiquidGlassIcon.iconData(
-                Icons.person_rounded,
-              ),
+              icon: const NativeLiquidGlassIcon.sfSymbol('person'),
+              selectedIcon: const NativeLiquidGlassIcon.sfSymbol('person.fill'),
             ),
           ],
         );

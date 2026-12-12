@@ -183,7 +183,11 @@ class TodayDoneView extends StatefulWidget {
     required this.at,
     required this.onPick,
     this.heading,
+    this.asideQuiet = false,
   });
+
+  /// Whether the aside is drawn faded out, its room kept.
+  final bool asideQuiet;
 
   @override
   State<TodayDoneView> createState() => _TodayDoneViewState();
@@ -551,7 +555,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
                   },
                 ),
               ),
-              _Aside(text: aside),
+              _Aside(text: aside, quiet: widget.asideQuiet),
             ],
           ),
         );
@@ -560,7 +564,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // a little air, so the card does not meet the status bar.
         return Padding(
           padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
-          child: _Aside(text: aside, centred: true),
+          child: _Aside(text: aside, centred: true, quiet: widget.asideQuiet),
         );
       case DoneHead.masthead:
         return Padding(
@@ -2294,10 +2298,13 @@ double _textHeight(BuildContext context, String text, TextStyle style) {
 /// as a count here. It goes the moment the reader's first card is liked,
 /// and the shelf under it closes up in a beat, not a jump.
 class _Aside extends StatelessWidget {
-  const _Aside({required this.text, this.centred = false});
+  const _Aside({required this.text, this.centred = false, this.quiet = false});
 
   final String? text;
   final bool centred;
+
+  /// Faded out, its room kept, so nothing under it moves.
+  final bool quiet;
 
   @override
   Widget build(BuildContext context) {
@@ -2305,17 +2312,21 @@ class _Aside extends StatelessWidget {
     final String? text = this.text;
     final Widget line = text == null
         ? const SizedBox(width: double.infinity)
-        : FitText(
-            text,
-            key: const ValueKey('shelf-aside'),
-            maxLines: 2,
-            minSize: 11,
-            textAlign: centred ? TextAlign.center : TextAlign.start,
-            style: AppText.body(
-              size: 12,
-              weight: FontWeight.w500,
-              height: 1.25,
-              color: context.p.ink.withValues(alpha: 0.42),
+        : AnimatedOpacity(
+            opacity: quiet ? 0 : 1,
+            duration: still ? Duration.zero : const Duration(milliseconds: 220),
+            child: FitText(
+              text,
+              key: const ValueKey('shelf-aside'),
+              maxLines: 2,
+              minSize: 11,
+              textAlign: centred ? TextAlign.center : TextAlign.start,
+              style: AppText.body(
+                size: 12,
+                weight: FontWeight.w500,
+                height: 1.25,
+                color: context.p.ink.withValues(alpha: 0.42),
+              ),
             ),
           );
     // For a reader who asked for less motion, the shelf closes up at once:

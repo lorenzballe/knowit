@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../state/debug_looks.dart' show IntroLook;
 import '../theme.dart';
 import '../widgets/ambient.dart';
+import '../widgets/launch_intro.dart' show LaunchIntro, LaunchLanding;
 import '../widgets/subject_icon.dart';
 import 'intro_more_scenes.dart';
 import 'mix_screen.dart' show MixSubject, kMixSubjects;
@@ -212,7 +213,12 @@ class IntroOrbits extends StatelessWidget {
                 ),
               ),
             ),
-            _Pop(t: _part(t, .05, .5), child: const _Mark(size: 82)),
+            // Where the A of the opening lands (LaunchIntro): drawn there already,
+            // not popped in under it.
+            _Pop(
+              t: LaunchIntro.played ? 1 : _part(t, .05, .5),
+              child: const LaunchLanding(child: _Mark(size: 82)),
+            ),
           ],
         );
       },

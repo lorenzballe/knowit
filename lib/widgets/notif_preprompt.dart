@@ -15,7 +15,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
-import 'hand_glass.dart' show LiquidGlass, handGlass;
+import 'hand_glass.dart' show LiquidGlass;
 import 'reminder_ask.dart'
     show ReminderMoment, ReminderPreview, habitReminderTime, reminderTimes;
 import 'ui.dart' show clockTime;
@@ -203,7 +203,35 @@ class GlassAnswer extends StatelessWidget {
     final bool primary = tint != null;
     // On glass the words are the page's ink; on the solid primary, the
     // ink of the reversed pair.
-    final Color ink = handGlass || !primary ? p.ink : p.onInverse;
+    final Color ink = primary ? p.onInverse : p.ink;
+    final Widget words = Center(
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppText.body(size: 16, weight: FontWeight.w600, color: ink),
+      ),
+    );
+    // The answer that goes ahead is solid, the page's ink reversed, as
+    // Apple's own sheets set their one prominent button. Glass tinted in
+    // the moment's colour read as a muddy olive over the dark sheet.
+    if (primary) {
+      return Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+            height: 52,
+            decoration: BoxDecoration(
+              color: p.inverse,
+              borderRadius: BorderRadius.circular(26),
+            ),
+            child: words,
+          ),
+        ),
+      );
+    }
     return Semantics(
       button: true,
       child: GestureDetector(
@@ -220,18 +248,7 @@ class GlassAnswer extends StatelessWidget {
               borderRadius: BorderRadius.circular(26),
               border: primary ? null : Border.all(color: p.lineStrong),
             ),
-            child: Center(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.body(
-                  size: 16,
-                  weight: FontWeight.w600,
-                  color: ink,
-                ),
-              ),
-            ),
+            child: words,
           ),
         ),
       ),

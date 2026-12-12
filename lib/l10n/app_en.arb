@@ -9314,7 +9314,7 @@
  "@moreOfSubject": {"description": "A tiny confirmation after tapping More like this on a card. {subject} is the card's subject.", "placeholders": {"subject": {"type": "String"}}},
  "lessOfSubject": "Less {subject}",
  "@lessOfSubject": {"description": "A tiny confirmation after tapping Less like this on a card. {subject} is the card's subject.", "placeholders": {"subject": {"type": "String"}}},
-  "notifPreTitle": "One card a day, right on time",
+  "notifPreTitle": "Your five, right on time",
   "@notifPreTitle": {"description": "Heading of the screen before the system notification prompt, after the first day's five cards."},
   "notifPreLine": "One notification a day with the question waiting for you. You can change the time in Profile.",
   "@notifPreLine": {"description": "Line under that heading: what the notification is and how often."},
