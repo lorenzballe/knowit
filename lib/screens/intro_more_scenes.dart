@@ -1152,18 +1152,16 @@ class IntroTwentyChips extends StatelessWidget {
         fit: BoxFit.scaleDown,
         child: SizedBox(
           width: kIntroBandWidth,
-          child: Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 7,
-            runSpacing: 8,
-            children: [
-              for (int i = 0; i < kMixSubjects.length; i++)
-                _Arrive(
-                  key: ValueKey('intro-chip-${kMixSubjects[i].key}'),
-                  delay: Duration(milliseconds: 120 + i * 42),
-                  child: _chip(context, kMixSubjects[i]),
-                ),
-            ],
+          child: RepaintBoundary(
+            child: _Arrivals(
+              children: [
+                for (int i = 0; i < kMixSubjects.length; i++)
+                  KeyedSubtree(
+                    key: ValueKey('intro-chip-${kMixSubjects[i].key}'),
+                    child: _chip(context, kMixSubjects[i]),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1206,28 +1204,29 @@ class IntroTwentyChips extends StatelessWidget {
   }
 }
 
-/// A chip arriving in its place: it fades in, rises a few points and grows
-/// from a touch smaller, on a curve that settles without overshooting. The
-/// chips come in order, so the arrival runs round the colour wheel as a
-/// wave rather than raining down.
-class _Arrive extends StatefulWidget {
-  const _Arrive({super.key, required this.child, this.delay = Duration.zero});
+/// The twenty arriving in their places, all on one clock. Every chip is
+/// laid out from the first frame, so none moves another as it comes: only
+/// transforms and opacity change. They come from the middle of the cloud
+/// outwards, a ripple, each on a damped spring — up from a little below,
+/// small, a touch turned — overshooting a hair and settling; then the
+/// whole cloud breathes once, a soft settle, and holds still.
+class _Arrivals extends StatefulWidget {
+  const _Arrivals({required this.children});
 
-  final Widget child;
-  final Duration delay;
+  final List<Widget> children;
 
   @override
-  State<_Arrive> createState() => _ArriveState();
+  State<_Arrivals> createState() => _ArrivalsState();
 }
 
-class _ArriveState extends State<_Arrive> with SingleTickerProviderStateMixin {
-  static const Duration _rise = Duration(milliseconds: 760);
-  late final Duration _total = widget.delay + _rise;
-  late final double _start =
-      widget.delay.inMicroseconds / _total.inMicroseconds;
+class _ArrivalsState extends State<_Arrivals>
+    with SingleTickerProviderStateMixin {
+  static const int _lead = 80, _step = 38, _rise = 720, _breath = 520;
+  late final int _n = widget.children.length;
+  late final int _total = _lead + _step * (_n ~/ 2) + _rise + _breath;
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: _total,
+    duration: Duration(milliseconds: _total),
   )..forward();
 
   @override
@@ -1236,25 +1235,55 @@ class _ArriveState extends State<_Arrive> with SingleTickerProviderStateMixin {
     super.dispose();
   }
 
+  /// A damped spring from 0 to 1: a few per cent over, back, still by 1.
+  static double _spring(double t) {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return 1 - math.exp(-6.5 * t) * math.cos(9.5 * t);
+  }
+
+  Widget _one(int i, double ms) {
+    // Middle first: the two middle chips, then out a pair at a time.
+    final double off = i - (_n - 1) / 2;
+    final double start = _lead + _step * off.abs();
+    final double raw = ((ms - start) / _rise).clamp(0.0, 1.0);
+    final double s = _spring(raw);
+    final double fade = Curves.easeOut.transform(math.min(1, raw * 2.6));
+    final double turn = (i.isEven ? 1 : -1) * 0.10 * (1 - s);
+    final double size = 0.55 + 0.45 * s;
+    return Opacity(
+      opacity: fade,
+      child: Transform(
+        alignment: Alignment.center,
+        transform: Matrix4.identity()
+          ..translateByDouble(off * 1.6 * (1 - s), 28 * (1 - s), 0, 1)
+          ..rotateZ(turn)
+          ..scaleByDouble(size, size, 1, 1),
+        child: widget.children[i],
+      ),
+    );
+  }
+
+  Widget _wrap(List<Widget> children) => Wrap(
+    alignment: WrapAlignment.center,
+    spacing: 7,
+    runSpacing: 8,
+    children: children,
+  );
+
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
+    if (MediaQuery.disableAnimationsOf(context)) return _wrap(widget.children);
     return AnimatedBuilder(
       animation: _c,
-      child: widget.child,
-      builder: (context, child) {
-        final double raw = _c.value < _start
-            ? 0
-            : (_c.value - _start) / (1 - _start);
-        if (raw <= 0) return const Opacity(opacity: 0, child: SizedBox());
-        final double t = Curves.easeOutCubic.transform(raw);
-        final double fade = Curves.easeOut.transform(math.min(1, raw * 1.6));
-        return Opacity(
-          opacity: fade,
-          child: Transform.translate(
-            offset: Offset(0, 14 * (1 - t)),
-            child: Transform.scale(scale: 0.9 + 0.1 * t, child: child),
-          ),
+      builder: (context, _) {
+        if (_c.isCompleted) return _wrap(widget.children);
+        final double ms = _c.value * _total;
+        // The breath: the cloud, all in, eases a touch larger and back.
+        final double b = ((ms - (_total - _breath)) / _breath).clamp(0.0, 1.0);
+        return Transform.scale(
+          scale: 1 + 0.025 * math.sin(math.pi * b),
+          child: _wrap([for (int i = 0; i < _n; i++) _one(i, ms)]),
         );
       },
     );
@@ -1311,7 +1340,7 @@ class _IntroFadeAwayState extends State<IntroFadeAway>
 }
 
 /// Behind the twenty: cards in the subjects' colours, falling, always, at
-/// their own speeds and turns, dimmed so the names stay first.
+/// their own speeds and turns, dimmed well back so the names stay first.
 class _CardRain extends StatefulWidget {
   const _CardRain();
 
@@ -1398,7 +1427,7 @@ class _CardRainState extends State<_CardRain>
       child: Transform.rotate(
         angle: spin * (0.4 + u * 2),
         child: Opacity(
-          opacity: 0.42,
+          opacity: 0.26,
           child: Container(
             width: size,
             height: size * 1.4,
