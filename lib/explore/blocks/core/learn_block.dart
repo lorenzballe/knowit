@@ -166,6 +166,24 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language) ?? l.learnTitle,
       line: section.subtitle(host.language) ?? l.learnLine,
+      // The way to every course, as the books' row has to the library.
+      trailing: shelf.isEmpty
+          ? null
+          : IconButton(
+              key: const ValueKey('learn-all'),
+              tooltip: l.learnSeeAll,
+              onPressed: () {
+                host.note(section, 'courses opened', const {});
+                openCourses(context, subject: key);
+              },
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 40, height: 28),
+              icon: Icon(
+                Icons.arrow_forward_rounded,
+                size: 20,
+                color: context.p.inkMuted,
+              ),
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: rows,
