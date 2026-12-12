@@ -170,10 +170,48 @@ const List<Map<String, Object?>> kOwnExploreJson = [
       'zh': '和你收藏的相似',
     },
   },
+  // Learn: one section, three formats, each with how long it takes:
+  // mini-courses of ten cards, long courses, books in fifteen minutes.
+  {
+    'id': 'learn',
+    'block': 'learn',
+    'title': {
+      'en': 'Learn',
+      'it': 'Impara',
+      'de': 'Lernen',
+      'es': 'Aprende',
+      'fr': 'Apprendre',
+      'pt': 'Aprende',
+      'nl': 'Leren',
+      'pl': 'Ucz się',
+      'ru': 'Учиться',
+      'tr': 'Öğren',
+      'ja': '学ぶ',
+      'ko': '배우기',
+      'zh': '学习',
+    },
+    'subtitle': {
+      'en': 'Three ways in, by the time you have.',
+      'it': 'Tre modi per imparare, secondo il tempo che hai.',
+      'de': 'Drei Wege, je nachdem, wie viel Zeit du hast.',
+      'es': 'Tres formas de aprender, según el tiempo que tengas.',
+      'fr': 'Trois façons d’apprendre, selon le temps que tu as.',
+      'pt': 'Três formas de aprender, conforme o tempo que tens.',
+      'nl': 'Drie manieren, naar de tijd die je hebt.',
+      'pl': 'Trzy sposoby, zależnie od tego, ile masz czasu.',
+      'ru': 'Три способа — смотря сколько у тебя времени.',
+      'tr': 'Ne kadar vaktin olduğuna göre üç yol.',
+      'ja': '使える時間に合わせて、3つの学び方。',
+      'ko': '가진 시간에 맞춰 고르는 세 가지 방법.',
+      'zh': '按你有的时间，三种学法。',
+    },
+  },
+  // Before Learn, kept for builds that do not know it (`replacedBy`).
   // Courses: long paths to read, hear and watch (lib/courses/).
   {
     'id': 'courses',
     'block': 'courses',
+    'replacedBy': 'learn',
     'title': {'en': 'Courses', 'it': 'Percorsi'},
     'subtitle': {
       'en': 'Long paths to read, listen to and watch.',
@@ -185,6 +223,7 @@ const List<Map<String, Object?>> kOwnExploreJson = [
   {
     'id': 'paths',
     'block': 'paths',
+    'replacedBy': 'learn',
     'title': {
       'en': 'Ten-card paths',
       'it': 'Percorsi da 10 carte',

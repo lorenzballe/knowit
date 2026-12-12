@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "book": "moneyball",
+ "title": "Moneyball",
+ "author": "Michael Lewis",
+ "year": 2003,
+ "language": "en",
+ "words": 2075,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A small budget, a big rival",
+   "text": [
+    "Michael Lewis opens with the problem that faced the Oakland Athletics. They were a small-market team with a payroll far below that of the New York Yankees and other wealthy clubs, and they could not hope to buy the best players available. Their general manager, Billy Beane, had to find another way to win. The book follows how he did it, and how the method both succeeded and fell short.",
+    "Beane had once been a highly regarded prospect himself. He was a first-round draft pick out of high school, and he had hoped to become a star, but his playing career never delivered what the scouts had promised. Lewis presents this as the source of Beane's unusual perspective. He had been judged by the eye of the scout, and he had seen how far that judgement could mislead.",
+    "Beane's task was to find players whom other teams undervalued, because the market for well-known players was priced beyond his budget. Lewis describes him as a man willing to break with the conventional wisdom of the baseball world, including the advice of the scouts he worked beside every day. That willingness was not popular inside the organisation, and it made him many enemies in the game.",
+    "The method he adopted came from an unlikely place. Beane turned to statistics, and in particular to the work of an outsider named Bill James, who had spent years analysing baseball numbers that the game's insiders largely ignored. James wrote a series of yearly books filled with what he called sabermetrics, and his ideas had a small but devoted audience among readers who suspected that much of conventional baseball wisdom was simply wrong.",
+    "The setting matters for understanding the book. Salaries in the game had risen sharply, and the richest teams could buy talent at will. Lewis shows that a poor club was not simply unlucky. Its problem was structural, and the only realistic answer was to find an edge that money could not purchase."
+   ]
+  },
+  {
+   "title": "Bill James and the numbers nobody read",
+   "text": [
+    "Bill James was a self-taught analyst who worked for years as a night watchman at a factory in Kansas while writing about baseball. He argued that most of the statistics the game relied on said little about how many runs a team scored or allowed. Players were judged by batting average, runs batted in and fielding reputations that owed more to tradition than to evidence. James wanted to measure what actually produced wins.",
+    "His most important finding concerned on-base percentage. Batting average counts only hits, and treats a walk as nothing at all. A batter who draws walks reaches base and gives his team a chance to score, yet the conventional wisdom gave him little credit. James and those who followed him showed that on-base percentage predicted runs far better than batting average did, and that it was undervalued in the market for players.",
+    "The insight sounds simple, but it cut against habits that ran deep. Scouts and managers had grown up with batting average as the measure of a hitter, and a player with a high on-base percentage but an unattractive batting average looked like a bad bet. Lewis shows that the Athletics' analysts were able to exploit this gap, buying players whose on-base skill the market had discounted because the numbers were unfashionable.",
+    "Lewis is careful to present the numbers as tools rather than as a replacement for judgement. The statistics did not play the games. They identified where the value was, and the team still had to decide which players to buy and how to use them. The book shows Beane and his staff as people who asked better questions of the same evidence that everyone else had, and who were willing to act on the answers.",
+    "James's writing also changed how fans talked about the game. Readers who had never thought of a box score as a puzzle began to ask why a team's runs did not follow its batting averages, and why a pitcher's wins said so little about his skill. Lewis suggests that this change in conversation mattered almost as much as the analysis itself, because it created an audience ready to question old assumptions."
+   ]
+  },
+  {
+   "title": "Scouts, looks and the body",
+   "text": [
+    "The scouts of the baseball world judged players in ways that Lewis describes as deeply intuitive. They watched young men run, throw and swing, and they relied on their experience to read a body and predict its future. Physical appearance counted heavily. A player who looked like a ballplayer, with a good build and an easy swing, was often considered a better prospect than one whose body seemed awkward, however his numbers read.",
+    "Lewis describes the scouts' language, in which players were assessed by their tools, meaning speed, arm strength, power and the rest. These qualities are real, but the scouts tended to weigh them in a way that rewarded the eye more than the record. A slow, unpromising-looking hitter who got on base constantly was easy to overlook, because he did not look the part of a star. The method favoured the attractive player over the productive one.",
+    "Beane and his analysts argued that the scouts were seeing what they expected to see. Their judgements about youth and potential were shaped by appearance, by stories about players and by the confidence of the people giving them. The statistics were not free from error, but they had the advantage of being consistent. A number recorded the same way every season could be compared across players in a manner that an impression could not.",
+    "The conflict between the two approaches runs through the book, and Lewis gives the scouts their due. They had experience that the numbers could not capture, and some of their observations about injury, character and effort were valuable. Still, the story shows how easily a sport's traditions can make a costly mistake look like common sense, and how much a team can gain by testing those traditions against the record.",
+    "Lewis also notes that the scouts had a real stake in the old system. Their careers depended on being right about young players, and admitting that a statistic could do part of their job was uncomfortable. The conflict was therefore about status as much as evidence, about who was trusted to decide what a player was worth."
+   ]
+  },
+  {
+   "title": "Buying what the market ignored",
+   "text": [
+    "Armed with the new approach, Beane set about assembling a team from players that other clubs had passed over. Lewis gives the example of Scott Hatteberg, a catcher whose elbow injury made it hard for him to throw runners out. Most teams saw a player who could no longer do his job. Beane saw a hitter with an excellent on-base percentage, and he moved Hatteberg to first base, where the throwing problem did not matter.",
+    "Another example is Chad Bradford, a reliever who threw from an unusually low angle, a delivery often compared to a submarine. His arm motion looked strange, and his stuff was unremarkable by the standards that scouts usually applied, so many of them discounted him. Lewis shows that Bradford's results were nonetheless strong, because batters found his pitches hard to hit. The Athletics kept him in the bullpen, and his performance justified the choice.",
+    "The principle behind these choices was that the market for players was inefficient. Teams paid for qualities they admired, such as a fine swing or an athletic body, and underpaid for qualities that produced runs and wins, such as walks and command of the strike zone. A team that understood the difference could assemble a roster of undervalued productive players at prices its rivals would not accept.",
+    "Lewis makes clear that the approach was not a formula that guaranteed success. It required people willing to take unpopular decisions, and it depended on the discipline to keep choosing players that the crowd would overlook. The Athletics were rewarded when the strategy worked, but the risks were real, and any team that copied the surface of the method without its understanding would have found the results hard to reproduce.",
+    "Lewis also describes a market in which the A's had to sell as well as buy. A player whose value to rivals exceeded his value to Oakland could be traded, and the club had to apply the same arithmetic in reverse. The approach treated every player as a bundle of abilities with a price, and it asked whether that price was right in both directions."
+   ]
+  },
+  {
+   "title": "Twenty wins in a row",
+   "text": [
+    "The 2002 season showed the method at its most striking. In late summer the Athletics won twenty consecutive games, a run that electrified their fans and drew national attention to a team with a modest payroll. Lewis describes the streak with real excitement, and it became the public proof that the approach worked. Commentators who had doubted Beane's choices now had a record to point to.",
+    "Lewis does not let the success carry the argument. The Athletics won their division with a lineup built on on-base skill, and they showed that the numbers could produce results on the field. Yet the same team's postseason was less happy. They lost their Division Series to the Minnesota Twins, and the playoffs, with their small samples and short series, reminded everyone how much chance shapes October.",
+    "Lewis uses this contrast to make a subtle point. A method that improves a team's odds across a long season can still lose a short series, because the variance of baseball is high and the sample of games is small. The statistics do not guarantee outcomes. They tilt probabilities, and a tilted probability is still a probability, which means a good process can produce bad results in any particular year.",
+    "For Beane and his staff, the lesson was to trust the process while staying honest about its limits. For the reader, the story reveals how rarely a sport tests its own assumptions, and how much a single season can distort the judgement of those watching it. A winning streak is a vivid story, but the underlying evidence is a slow accumulation of small advantages, and those are visible only to people who look for them.",
+    "The streak also put the spotlight on the people who had to turn analysis into games. The manager's day-to-day decisions had to fit a roster built on unfamiliar assumptions, and the front office's numbers were useful only when they were translated into a lineup card. Lewis shows that the team's success depended on that translation working every night."
+   ]
+  },
+  {
+   "title": "Beane's dilemma and the limits of the method",
+   "text": [
+    "Lewis's later chapters turn to the costs of the approach. Beane's success attracted imitators, and the advantage that came from seeing undervalued players narrowed as other teams adopted similar methods. Richer clubs could also hire analysts of their own, which closed much of the gap that the Athletics had exploited. The Athletics had to keep finding new edges just to stay in the race.",
+    "The story also raises questions about the human side of the game. Lewis shows that the method sometimes required hard decisions about people, including players who had worked hard for the club and were let go in favour of cheaper alternatives. Beane was willing to make those calls, and his willingness to trade on the numbers meant that loyalty and reputation counted for less than they had in the traditional scouting world.",
+    "The book does not conclude that numbers are all that matter. Lewis is clear that scouts, managers and players still shape outcomes, and that the approach works best when it is combined with an understanding of the game as it is played. The mistake, he suggests, is to treat analysis as a substitute for thinking, or to believe that any single method can remove uncertainty from a sport that is built on it.",
+    "The central message of Moneyball is that good decisions can be made by people who look more carefully at evidence than their rivals do, and who are prepared to be unconventional in doing so. The Athletics were an example of that idea in action, however briefly. Their story is useful not because it offers a formula but because it shows how an organisation can gain an edge by asking what the crowd has stopped questioning.",
+    "For the reader, the most useful lesson may be how little of the approach depends on baseball itself. Any organisation that spends money on people faces the same question: are its judgements based on evidence, or on appearances and habit? Lewis's story offers a model for asking that question honestly, and a warning about how comfortable it is to keep answering it the old way."
+   ]
+  }
+ ],
+ "sources": [
+  "Michael Lewis, Moneyball: The Art of Winning an Unfair Game (W. W. Norton, 2003), ISBN 9780393324815, https://openlibrary.org/isbn/9780393324815"
+ ]
+}

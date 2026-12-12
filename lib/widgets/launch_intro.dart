@@ -91,7 +91,7 @@ class LaunchIntro extends StatefulWidget {
   final Widget child;
 
   /// How long the whole opening takes.
-  static const Duration length = Duration(milliseconds: 1700);
+  static const Duration length = Duration(milliseconds: 2400);
 
   /// Whether it has played in this run: going back to the welcome later
   /// (after signing out) does not play it again.
@@ -113,7 +113,7 @@ class _LaunchIntroState extends State<LaunchIntro>
 
   /// Where in the opening the welcome is laid under it and starts to come
   /// up, as a share of [LaunchIntro.length].
-  static const double _welcomeFrom = 0.6;
+  static const double _welcomeFrom = 0.29;
 
   bool _welcome = false;
 
@@ -189,15 +189,8 @@ class _LaunchIntroState extends State<LaunchIntro>
           AnimatedBuilder(
             animation: _c,
             child: welcome,
-            builder: (context, child) {
-              final double t = Curves.easeOut.transform(
-                ((_c.value - _welcomeFrom) / (1 - _welcomeFrom)).clamp(
-                  0.0,
-                  1.0,
-                ),
-              );
-              return Opacity(opacity: t, child: child);
-            },
+            builder: (context, child) =>
+                LaunchReveal(t: _c.value, child: child!),
           ),
         // A tap anywhere skips straight to the welcome.
         GestureDetector(
@@ -237,41 +230,39 @@ class LaunchFrame extends StatelessWidget {
   /// Whether to lay black under it: the camera wants the frame whole.
   final bool ground;
 
-  // The timeline, in shares of the whole: the A held as the phone drew
-  // it, the fan opening, the fan held, then the ring and the A going.
-  static const double _fanFrom = 0.07, _fanTo = 0.40;
-  static const double _ringFrom = 0.50, _ringTo = 0.86;
-  static const double _goneTo = 1.0;
+  // The timeline, in milliseconds of [LaunchIntro.length]: the A held as
+  // the phone drew it, the fan opening, a breath, then one long calm glide
+  // of the A to the welcome's mark while the fan swings round into the
+  // wheel, and last the hand-over.
+  static const double _ms = 2400;
+  static const double _fanFrom = 100, _fanTo = 700;
+  static const double _moveFrom = 800, _moveTo = 1760;
+  static const double _goneFrom = 1720, _goneTo = 2300;
+  static const double _handFrom = 2200, _handTo = 2400;
+
+  /// The glide: quick to leave, long to settle, never past the mark.
+  static const Curve glide = Cubic(0.2, 0, 0, 1);
 
   static double _span(double t, double from, double to) =>
-      ((t - from) / (to - from)).clamp(0.0, 1.0);
+      ((t * _ms - from) / (to - from)).clamp(0.0, 1.0);
 
   @override
   Widget build(BuildContext context) {
-    final double ring = Curves.easeInOutCubic.transform(
-      _span(t, _ringFrom, _ringTo),
-    );
-    // The A: still, then a breath larger as the fan holds, then up and away
-    // into the light as the cards swing out.
+    final double ring = glide.transform(_span(t, _moveFrom, _moveTo));
     final double breath = Curves.easeInOut.transform(
-      _span(t, _fanTo, _ringFrom),
+      _span(t, _fanTo - 100, _moveFrom),
     );
     final bool lands = shift != Offset.zero;
     final double away = lands
         ? 0
-        : Curves.easeIn.transform(_span(t, _ringFrom + 0.12, _ringFrom + 0.34));
-    // Landing: the A glides to the welcome's mark and settles at its size,
-    // then gives way to it as the welcome finishes coming up.
-    final double move = lands
-        ? Curves.easeInOutCubic.transform(_span(t, _ringFrom, 0.9))
-        : 0;
-    final double handOver = lands ? _span(t, 0.9, 1.0) : 0;
-    final double grown = 1 + 0.035 * breath + 0.35 * away;
-    final double scale = grown + (land - grown) * move;
+        : Curves.easeIn.transform(_span(t, _moveFrom + 200, _moveTo));
+    final double move = lands ? ring : 0;
+    final double handOver = lands ? _span(t, _handFrom, _handTo) : 0;
+    final double grown = 1 + 0.03 * breath * (1 - move) + 0.35 * away;
+    final double scale = grown + (land - 1) * move;
     final double letter = (1 - away) * (1 - handOver);
-    // The cards go last, once the welcome has come up through the ring.
-    final double cardsGone = Curves.easeIn.transform(
-      _span(t, _ringTo - 0.08, _goneTo),
+    final double cardsGone = Curves.easeInOut.transform(
+      _span(t, _goneFrom, _goneTo),
     );
     return Stack(
       fit: StackFit.expand,
@@ -306,7 +297,7 @@ class LaunchFrame extends StatelessWidget {
           child: Opacity(
             opacity: 1 - cardsGone,
             child: CustomPaint(
-              painter: _FanPainter(t: t, ring: ring),
+              painter: _FanPainter(t: t * _ms),
               size: Size.infinite,
             ),
           ),
@@ -349,10 +340,10 @@ class LaunchFrame extends StatelessWidget {
 /// The twenty cards: tucked behind the A, fanned out one after another in
 /// the colour wheel's order, then swung out into a ring.
 class _FanPainter extends CustomPainter {
-  _FanPainter({required this.t, required this.ring});
+  _FanPainter({required this.t});
 
+  /// Milliseconds into the opening.
   final double t;
-  final double ring;
 
   static const int n = 20;
 
@@ -371,48 +362,57 @@ class _FanPainter extends CustomPainter {
       for (int i = 0; i < n; i++) ((i - (n - 1) / 2).abs(), i),
     ]..sort((a, b) => b.$1.compareTo(a.$1));
 
-    for (final (_, int i) in order) {
+    for (final (double off, int i) in order) {
       // Each card opens on its own beat, round the wheel from yellow.
-      final double from = 0.07 + i * 0.0105;
+      final double from = LaunchFrame._fanFrom + i * 12;
       final double open = Curves.easeOutCubic.transform(
-        ((t - from) / 0.2).clamp(0.0, 1.0),
+        ((t - from) / 360).clamp(0.0, 1.0),
       );
       if (open <= 0) continue;
+      // Into the wheel, the ring blooming open and turning on as one, so
+      // no card ever crosses another: the last of the fan, with furthest
+      // to go, a beat first.
+      final double ring = LaunchFrame.glide.transform(
+        ((t - LaunchFrame._moveFrom - (n - 1 - i) * 5) /
+                (LaunchFrame._moveTo - LaunchFrame._moveFrom))
+            .clamp(0.0, 1.0),
+      );
       final double side = (i / (n - 1)) * 2 - 1;
       final double angle = side * spread * open;
       final Offset fanAt =
           pivot + Offset(math.sin(angle), -math.cos(angle)) * reach;
 
-      // The ring: round the middle, turning a little as it forms.
-      final double a = -math.pi / 2 + i / n * 2 * math.pi + ring * 0.5;
-      const double radius = 132;
+      // The ring: on the welcome's wheel, each card on its own segment.
+      final double a = -math.pi / 2 + (i + 0.5) / n * 2 * math.pi;
+      const double radius = 102;
       final Offset ringAt = mid + Offset(math.cos(a), math.sin(a)) * radius;
-      // Round the middle, not across it: the radius and the bearing move,
-      // so every card comes out from behind the A and none crosses it.
+      // Round the middle, never across it: the radius and the bearing
+      // move, every bearing turning the same way.
       final Offset fromMid = fanAt - mid, toMid = ringAt - mid;
       final double r0 = fromMid.distance, r1 = toMid.distance;
       final double b0 = math.atan2(fromMid.dy, fromMid.dx);
       double b1 = math.atan2(toMid.dy, toMid.dx);
-      while (b1 - b0 > math.pi) {
-        b1 -= 2 * math.pi;
-      }
-      while (b1 - b0 < -math.pi) {
+      while (b1 < b0) {
         b1 += 2 * math.pi;
+      }
+      while (b1 - b0 >= 2 * math.pi) {
+        b1 -= 2 * math.pi;
       }
       final double r = r0 + (r1 - r0) * ring;
       final double b = b0 + (b1 - b0) * ring;
       final Offset at = mid + Offset(math.cos(b), math.sin(b)) * r;
-      final double turn = angle + (a + math.pi / 2 - angle) * ring;
-      final double scale = 1 - 0.52 * ring;
+      final double turn = angle + (b1 + math.pi / 2 - angle) * ring;
+      // From a card to the wheel's segment: long along the ring, thin.
+      final double w = cw + (28 - cw) * ring;
+      final double h = ch + (7 - ch) * ring;
 
       final Color colour = kMixSubjects[i].color;
       canvas.save();
       canvas.translate(at.dx, at.dy);
       canvas.rotate(turn);
-      canvas.scale(scale);
       final RRect card = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset.zero, width: cw, height: ch),
-        const Radius.circular(cw * 0.2),
+        Rect.fromCenter(center: Offset.zero, width: w, height: h),
+        Radius.circular(math.min(w, h) * 0.5 * ring + cw * 0.2 * (1 - ring)),
       );
       // Fading in as it leaves the A, so none pops out of nothing.
       final double alpha = (open * 2.2).clamp(0.0, 1.0);
@@ -442,5 +442,47 @@ class _FanPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FanPainter old) => old.t != t || old.ring != ring;
+  bool shouldRepaint(_FanPainter old) => old.t != t;
+}
+
+/// The welcome coming up under the opening, [t] of the way through it: once
+/// the A has all but landed, top to bottom, the name first, then the words,
+/// then the button, each a breath after the one above, rising a little.
+class LaunchReveal extends StatelessWidget {
+  const LaunchReveal({super.key, required this.t, required this.child});
+
+  final double t;
+  final Widget child;
+
+  static const double _from = 1380, _to = 2300;
+
+  @override
+  Widget build(BuildContext context) {
+    final double r = ((t * LaunchFrame._ms - _from) / (_to - _from)).clamp(
+      0.0,
+      1.0,
+    );
+    if (r <= 0) return Opacity(opacity: 0, child: child);
+    if (r >= 1) return child;
+    // Each height on the screen comes up over 0.6 of the reveal, the foot
+    // of the screen 0.4 behind the top: about 110 ms between the name, the
+    // words and the button.
+    double at(double f) =>
+        Curves.easeOut.transform(((r - 0.4 * f) / 0.6).clamp(0.0, 1.0));
+    const int k = 9;
+    final List<double> stops = [for (int j = 0; j < k; j++) j / (k - 1)];
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [for (final f in stops) Colors.white.withValues(alpha: at(f))],
+        stops: stops,
+      ).createShader(rect),
+      child: Transform.translate(
+        offset: Offset(0, 6 * (1 - Curves.easeOut.transform(r))),
+        child: child,
+      ),
+    );
+  }
 }

@@ -1,0 +1,69 @@
+{
+ "book": "a-brief-history-of-time",
+ "title": "A Brief History of Time",
+ "author": "Stephen Hawking",
+ "year": 1988,
+ "language": "en",
+ "parts": [
+  {
+   "title": "A question about the universe",
+   "text": [
+    "Stephen Hawking opens his book with a story. A famous scientist gave a public lecture on astronomy, describing how the earth orbits the sun and how the sun itself moves around the centre of a vast cluster of stars. An elderly woman at the back stood up and told him that the world was really a flat plate resting on the back of a giant tortoise. When he asked what the tortoise stood on, she replied that it was turtles all the way down. Hawking uses the tale to make a point: most of our pictures of the universe rest on assumptions that feel obvious until someone questions them.",
+    "His subject is how the universe began and whether it has a boundary in time or space. He wants a complete theory that describes everything, from the smallest particles to the largest structures, and he is careful about what such a theory would and would not explain. Physicists already have two powerful frameworks. General relativity describes gravity on large scales, and quantum mechanics describes the very small, but the two do not fit together. Finding a unified description is the central task he sets himself.",
+    "The history he traces begins with the Greeks and their picture of a fixed earth at the centre. Ptolemy refined a system of circles upon circles to predict the motions of the planets, and it worked well enough for centuries. Copernicus proposed that the sun sat at the centre instead, and the observations of Galileo and the planetary laws of Kepler made the case more convincing. Isaac Newton then explained both falling apples and orbiting planets with one law of gravity, so that the heavens looked like a machine that could be calculated.",
+    "Newton's universe was static and infinite, and it had an absolute time that flowed evenly for everyone. That picture held until the twentieth century. Hawking argues that each change in the picture came from someone asking a sharp question about what we assume we can measure. The rest of the book follows that pattern, from Einstein's view of space and time to the strange behaviour of matter at the smallest scales and the hidden history of black holes."
+   ]
+  },
+  {
+   "title": "From spheres to curved space",
+   "text": [
+    "The first great change came from Albert Einstein. In 1905 his special theory of relativity showed that the speed of light is the same for every observer, however fast each of them is moving. To keep that true, time must stretch and slow for a moving clock, and length must shrink along the direction of motion. Time was no longer a single clock running at the same pace for everyone. Einstein also showed that mass and energy are two forms of one quantity, which explains why a small amount of matter can release a great deal of energy.",
+    "Ten years later his general theory of relativity described gravity in a new way. Matter and energy bend the shape of space and time, and bodies move along the bent paths that result. Light from distant stars should bend as it passes the sun, and when an eclipse in 1919 let astronomers measure the effect, the bending was there. Hawking treats curved space-time as one of the great achievements of physics, but he wants us to notice what it implies. The universe is a system that changes with its contents, not a fixed stage on which events take place.",
+    "The second clue came from the sky itself. In the late 1920s Edwin Hubble showed that distant galaxies are moving away from us, and that the farther a galaxy lies, the faster it recedes. The universe is expanding. Run that expansion backwards and everything was once squeezed together into a hot, dense state, which is the origin of the name Big Bang. Hawking explains that this model places a beginning in the past, at a moment when the laws of physics as we know them seem to break down.",
+    "The expanding universe also raised an uncomfortable question for theorists. If the early universe was hot and dense, what set its starting conditions, and why did they take the form they did? Hawking notes that the answer cannot be found by looking only at the present sky. It requires a theory that joins the large-scale behaviour of gravity to the physics of the very small, and that problem drives the rest of the book."
+   ]
+  },
+  {
+   "title": "Uncertainty and many histories",
+   "text": [
+    "Quantum mechanics, developed in the 1920s, replaced the idea of exact trajectories with probabilities. Heisenberg's uncertainty principle says that you cannot know both the position and the speed of a particle exactly. The more precisely one is fixed, the less precisely the other can be known. This is no defect in our instruments. It reflects the way nature behaves at small scales, and any honest theory of the universe has to account for it.",
+    "The same principle means that empty space is never truly empty. Quantum fluctuations constantly create and destroy pairs of particles, and the lowest energy a region can hold is never exactly zero. Hawking uses this point to show that the vacuum is an active place, and that it matters when we come to the question of what black holes do.",
+    "Richard Feynman offered a way to picture this. In his sum over histories, a particle is considered to take every possible path between two points, and each path adds its own contribution to the outcome. Most paths cancel one another out, and the ones that remain lie close to the path that classical physics would predict. Hawking uses the idea to show how one theory can give both the familiar behaviour of everyday objects and the odd results found at the quantum scale.",
+    "Quantum theory also changes what we mean by the history of the universe. Hawking describes a proposal, which he developed with James Hartle, in which time behaves like one of the directions of space once it is measured in imaginary numbers. In that picture the universe has no sharp starting point, and asking what happened before the Big Bang becomes like asking what lies north of the North Pole. He presents the idea as one attempt among several, not as an established fact.",
+    "The picture also sharpens the question of what a theory must do. A complete theory has to do more than fit the data we already have. It must say what the universe was like at its beginning, and it must make predictions that observation could prove wrong. Hawking treats this demand as the test that separates a serious theory from a mathematical story that happens to be elegant."
+   ]
+  },
+  {
+   "title": "Black holes leak",
+   "text": [
+    "Black holes are the most extreme consequence of general relativity. When a star much heavier than the sun exhausts its fuel, nothing in its own pressure stops it from collapsing under gravity. Subrahmanyan Chandrasekhar showed that stars above a certain mass cannot settle into a stable state, and Roger Penrose later proved that once a star has collapsed past a certain point, its surface becomes trapped and collapses into a singularity. Light cannot escape from inside that boundary, which is why these objects are black.",
+    "For years physicists treated black holes as one-way traps. Hawking changed that in 1974, when he combined general relativity with quantum mechanics and found that black holes should radiate. Pairs of particles that arise near the edge of a hole can leave with one escaping and one falling in, so the hole slowly loses mass. The radiation is thermal, which means a black hole has a temperature, and as it loses mass it grows hotter. Over immensely long spans of time, a black hole would evaporate away entirely.",
+    "The discovery raised a puzzle that Hawking calls the information paradox. Quantum theory says that information about what fell into a black hole cannot simply be destroyed, yet the radiation that emerges seems to carry no trace of it. If the hole disappears, the information appears to vanish with it. Hawking treats this as a deep and unresolved problem, and he discusses the possibility that the information is encoded in the radiation in some subtle form.",
+    "The black hole story matters to his larger aim because it joins gravity and quantum theory in one place. A theory of everything must describe the interior of a hole, where the curvature of space-time becomes extreme and quantum effects cannot be ignored. Hawking admits that such a theory is not yet complete, and he sees the search for it as the central work of modern physics.",
+    "Hawking also points out how small the effect is for ordinary black holes. A hole formed from a collapsed star has a temperature so low that its radiation is far too faint to detect, so the evaporation is a theoretical prediction rather than an observed event. Only very small black holes would be hot enough to lose mass quickly, and that makes the early universe a possible place to look for them. The idea connects the largest questions of cosmology with the smallest scales of physics."
+   ]
+  },
+  {
+   "title": "Why time has a direction",
+   "text": [
+    "Hawking's chapter on the arrow of time begins with an everyday fact. We remember the past, and we cannot remember the future. Eggs break but do not unbreak, and a cup of coffee cools in a room but does not spontaneously heat up. Hawking identifies three arrows: a thermodynamic arrow, a psychological arrow and a cosmological arrow. They seem to point in the same direction, and he asks why that should be so.",
+    "The thermodynamic arrow is the direction in which disorder, measured as entropy, increases. A broken egg is more disordered than an unbroken one, and the second law of thermodynamics says that the disorder of an isolated system does not decrease. Entropy grows because there are vastly more disordered arrangements than ordered ones. The laws of physics do not single out a direction in themselves, so the arrow must come from the conditions of the universe, which began in a state of very low entropy.",
+    "The psychological arrow follows from the thermodynamic one. Our memories are records of events, and a record is itself a physical structure that forms as entropy increases. Hawking argues that the brain stores information in a way that depends on this increase, so that we remember the past and not the future. The two arrows must therefore point the same way, because memory cannot exist without the change that the second law describes.",
+    "The cosmological arrow is the expansion of the universe itself. Hawking argues that the most sensible way to link the three arrows is to say that a universe with a low-entropy beginning produces an arrow pointing in the direction of expansion. The argument is subtle, and he offers it as a way of making sense of why time seems to move in one direction at all, rather than as a settled answer to the question."
+   ]
+  },
+  {
+   "title": "A theory we could all understand",
+   "text": [
+    "The closing chapter returns to the goal. Hawking believes that a complete theory of the universe might be within reach in the coming decades, though he admits that earlier generations of physicists also thought it was close. A theory that combined general relativity and quantum theory would describe the universe's earliest moments and the physics of black holes within one framework, and it might explain why the constants of nature take the values they do.",
+    "He is careful about what such a theory could explain. Even a complete set of laws would not tell us everything, because we would still need to know the state of the universe at the start, and the laws alone cannot settle that. The theory would show how the cosmos evolves from a given starting condition, and it might show why that starting point is the only consistent one. Hawking also grants that some questions may lie beyond the reach of physics.",
+    "His most quoted hope is that such a theory should be \"understandable in broad principle by everyone\". He wants the ideas of physics to be shared, not reserved for specialists, and he believes ordinary readers deserve to know how the universe works. The book is written with that reader in mind. It avoids equations almost entirely, and relies on pictures, analogies and the history of ideas instead.",
+    "The final pages ask the question that gives the book its force. Hawking asks what it is that \"breathes fire into the equations\" and makes a universe for them to describe. He does not claim to answer it. He leaves the reader with the possibility that understanding the laws of the universe would tell us something about why we are here, and that such knowledge, if we reach it, belongs to everyone."
+   ]
+  }
+ ],
+ "sources": [
+  "Stephen Hawking, A Brief History of Time (Bantam Books, 1988), ISBN 9780553380163, https://openlibrary.org/isbn/9780553380163"
+ ],
+ "written": "2026-12-12"
+}

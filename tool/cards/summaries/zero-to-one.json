@@ -1,0 +1,72 @@
+{
+ "book": "zero-to-one",
+ "title": "Zero to One",
+ "author": "Peter Thiel with Blake Masters",
+ "year": 2014,
+ "language": "en",
+ "parts": [
+  {
+   "title": "Going from zero to one",
+   "text": [
+    "Peter Thiel and Blake Masters begin with a distinction. Progress can mean going from one to n, which is copying something that already works, or it can mean going from zero to one, which is creating something new. The first is horizontal progress, spreading known ideas across more places. The second is vertical progress, building things that did not exist before. Thiel argues that vertical progress is what truly moves the world forward.",
+    "The example Thiel gives is China. Its economy can grow rapidly by copying the technologies and business models of more advanced countries, a process of going from one to n. That may produce large gains, but it teaches little about how to create something new. Thiel contrasts this with the tradition of inventing and founding companies around novel products, which is where the next great advances, in his view, come from.",
+    "The book is written as a series of short chapters, each giving a lesson for founders. Thiel draws on his experience at PayPal and as an early investor in Facebook, along with his thinking about monopoly and technology. He is writing for people who want to start companies, but also for anyone who wonders why the pace of innovation seems to have slowed in some fields while information technology has raced ahead.",
+    "Thiel's argument is that the future does not simply unfold. People make it, and they can choose to make something new rather than something similar. The founder's first task is to see where that difference lies. The rest of the book looks at how a company can make a new thing, and why a business that does so may end up dominating its market for a long time.",
+    "Thiel's distinction also explains why he is wary of the idea that progress is simply more of the same. A world that only copies can grow for a long time, and its growth looks impressive in the statistics. Yet such growth depends on the existence of models to copy. Once the models run out, a society that never learned to create has nothing left to imitate."
+   ]
+  },
+  {
+   "title": "Competition is for losers",
+   "text": [
+    "Thiel's most provocative claim is that \"competition is for losers.\" In most industries, companies compete so hard for customers that their profits shrink to almost nothing. Thiel argues that the better aim is to build a business so distinct that it faces no real rival. Such a company can set prices, plan for the long run and invest in its future, because it has no need to match whatever its neighbours do.",
+    "Thiel acknowledges that this sounds odd. Economics textbooks describe competitive markets as healthy and monopolies as harmful, and in many cases that is right. But he argues that the textbooks describe a world that already exists, where most products have been copied many times. A monopoly, in his sense, is a business that has something truly new, protected by technology, network effects or scale, and that is why its position can last.",
+    "The argument rests on a rule of thumb. A new product should be far better than what it replaces, not slightly better, because a small improvement invites direct comparison and a price war. Thiel suggests that a product needs to be roughly ten times better to win a market, since only a large difference pulls customers away from habits they already have. Firms that chase small advantages tend to spend their energy fighting rivals rather than building something valuable.",
+    "Thiel's defence of monopoly carries a warning. Monopolies can become complacent, and a company that enjoys one should not assume it will last without effort. The question is whether the monopoly is built on real value that customers are glad to pay for. A monopoly that serves customers well and keeps innovating is, in Thiel's view, very different from one that simply shields itself from competition.",
+    "Thiel also argues that competition distorts the thinking of those caught up in it. Founders in a crowded market spend their attention on rivals, price cuts and marginal features, and lose sight of the customers and the problems that might justify a new company. He suggests that the most important question is not who is winning the existing race but whether a race is worth running at all."
+   ]
+  },
+  {
+   "title": "Seven questions every business must answer",
+   "text": [
+    "Thiel organises much of the book around seven questions that every founder should be able to answer. The engineering question asks whether the company can build a product that works and is dramatically better than what exists. The timing question asks whether now is the right moment to start. The monopoly question asks how large the market is and how durable the position will be. The remaining questions fill out the picture of a business.",
+    "The people question asks who the team is and whether they can work well together, since the right people matter more than any plan. The distribution question asks how the product will reach customers, and Thiel argues that a great product with no effective channel to market will fail. The durability question asks whether the company will still be strong in ten or twenty years, which depends on its position against change and competition.",
+    "The last question is the secret question, and it is the one Thiel regards as most important. It asks which important truth very few people agree with you on. Every valuable business rests on a secret of this kind, a fact about the world that the rest of the market has missed. Thiel's advice is to look for such truths rather than follow consensus, because a consensus is already priced in and is therefore worth little.",
+    "Taken together, the seven questions form a checklist for thinking clearly before spending money. They push a founder to ask hard questions about the market, the team and the product before any of them has been tested. Thiel does not claim the list is exhaustive. He offers it as a way to force an honest account of where a new business stands, and where it is weakest.",
+    "Thiel's questions are also a test of honesty for the founder. A team that cannot answer the distribution question has not yet found its customers, and one that cannot describe its durability has probably not thought beyond launch. The list does not guarantee success, but it makes the weak points visible early, when they are still cheap to fix."
+   ]
+  },
+  {
+   "title": "Plans, planning and the lean startup",
+   "text": [
+    "Thiel's view of planning will surprise readers who have absorbed the conventional wisdom of start-up culture. Many founders are told to iterate quickly, test ideas cheaply and avoid long plans, in the spirit of the lean startup approach popularised by Eric Ries. Thiel is sceptical of much of that advice, and in particular of the idea that a company can be built by responding to customer feedback alone. He argues that a clear view of where the business is heading matters more than fast adjustment.",
+    "His reasoning is that a company should aim at a definite future. Thiel contrasts definite optimism, which believes the future can be planned and worked toward, with indefinite optimism, which expects things to get better without a clear plan for how. He thinks the second is common in Silicon Valley and leads to drift. A founder who knows what the company will look like in a decade can make choices that a founder merely reacting to the market cannot.",
+    "Thiel also argues that a startup should not spend its early life chasing small markets to validate an idea before reaching for a larger one. He points out that many companies begin with a narrow niche and a strong plan to expand, yet the expansion often fails to happen. The better path, in his account, is to start with a market small enough to dominate and then grow from that base, rather than to enter a large crowded market and hope to stand out.",
+    "These views are open to challenge, and Thiel knows it. The lesson for a reader is not that every plan works, but that a founder should be able to say what the company will look like when it succeeds, and why its path there is distinct. Iteration is useful, but it cannot replace a judgement about direction, and the companies that last tend to have been built by people who held one."
+   ]
+  },
+  {
+   "title": "Looking for secrets, not consensus",
+   "text": [
+    "Thiel returns to the secret question to show how new businesses begin. Almost every great company, he argues, rests on a truth that its founders understood before others did. His examples are companies whose founders took a view on the future that most people rejected at the time. The secret is not a fact that is hard to know. It is a fact that most people have not yet bothered to believe.",
+    "Finding a secret is not the same as being contrarian for its own sake. Thiel warns against taking unpopular views simply to seem bold. A real secret has evidence behind it, and it points to a specific opportunity that others have overlooked. The useful contrarian asks what the crowd gets wrong about a particular market, and then tests that belief against the world rather than against the company's own wishes.",
+    "Thiel argues that the most valuable secrets often concern technology. Breakthroughs in fields such as software, biology or energy can change what is possible, and the companies that exploit them can reach a scale that more cautious competitors never achieve. He also notes that the people best placed to find these secrets are often those who have worked closely with the technology and seen its potential first hand.",
+    "The secret question therefore connects back to the earlier chapters. A company with a real secret can build something new, sell it into a market it understands and keep its position longer than rivals expect. Thiel's aim is to help the reader find that secret, and then to have the discipline to act on it when the crowd disagrees.",
+    "Thiel treats the secret as a question to be answered, not a slogan to be repeated. A founder who has one should be able to state it briefly, explain the evidence behind it and say how they would be proved wrong. A secret that cannot be tested is only an opinion, and the discipline lies in separating the two."
+   ]
+  },
+  {
+   "title": "Globalisation, technology and the future",
+   "text": [
+    "The final section steps back to the big picture. Thiel frames the future of the world as a choice between two paths: globalisation, in which the world becomes more similar as ideas and goods spread everywhere, and technology, in which new things are created and the world becomes more different. He argues that globalisation alone cannot make the future better, and that the decisive variable is technological progress, the vertical kind.",
+    "Thiel's concern is that many people have confused the two. Trade and copying can raise living standards, and globalisation has lifted many people out of poverty. But copying does not expand the frontier of what is possible. He suggests that a world satisfied with horizontal progress will stagnate in the places where it matters most, and that the cure is a renewed commitment to founders who build new things.",
+    "The book ends with a call for what Thiel calls definite optimism. It is a belief that the future can be better, and that people can shape it through deliberate effort, rather than a faith that good things will happen automatically. He invites readers to consider what they would build if they took that belief seriously, and to see the difference between a company that copies the world and one that creates something the world has not yet seen.",
+    "Zero to one is therefore a way of thinking as much as a business idea. Thiel asks founders to be honest about where their value comes from, to look for truths others have missed and to build something that is genuinely new. The future, he suggests, will be made by people who take that challenge seriously, and the rest of the economy will follow where they lead.",
+    "Thiel's closing vision is hopeful but not naive. He acknowledges that technology can be misused and that not every new thing is an improvement. The point is not that every invention is good, but that the capacity to build something new is what separates a future that merely continues the past from one that surpasses it."
+   ]
+  }
+ ],
+ "sources": [
+  "Peter Thiel with Blake Masters, Zero to One: Notes on Startups, or How to Build the Future (Crown Business, 2014), ISBN 9780804139298, https://openlibrary.org/isbn/9780804139298"
+ ],
+ "written": "2026-12-12"
+}

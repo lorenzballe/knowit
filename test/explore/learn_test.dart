@@ -1,0 +1,110 @@
+// Learn: one section, three formats, each with how long it takes.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:astuto/courses/theme_course.dart';
+import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/blocks/core/paths_block.dart';
+import 'package:astuto/explore/catalogue.dart';
+import 'package:astuto/explore/explore_block.dart';
+import 'package:astuto/widgets/explore/explore_engine.dart' show isReplaced;
+import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/theme.dart';
+import 'package:astuto/screens/card_path_screen.dart';
+import 'package:astuto/state/app_state.dart';
+
+import 'core_harness.dart';
+
+void main() {
+  learnCompat();
+  testWidgets('Learn shows mini-courses, courses and books, each with its '
+      'time, and mini-courses carry their level', (tester) async {
+    final AppState app = await readyApp();
+    await pumpSections(tester, CoreHost(app), [
+      ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
+    ]);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Learn'), findsOneWidget);
+    expect(find.text('Mini-courses'), findsOneWidget);
+    expect(find.text('Courses'), findsOneWidget);
+    expect(find.text('10 cards · ~10 min'), findsWidgets);
+    expect(find.textContaining('Level '), findsWidgets);
+    expect(find.byKey(const ValueKey('learn-courses')), findsOneWidget);
+  });
+
+  test('every theme mapped to a course names a real course and theme', () {
+    for (final String genre in kThemeCourse.keys) {
+      expect(courseForTheme(genre), isNotNull, reason: genre);
+    }
+  });
+
+  testWidgets('a mini-course whose theme has a course ends on "Continue '
+      'with the course"', (tester) async {
+    final AppState app = await readyApp();
+    final CardPath path = pathsOf(
+      PillBank.live,
+      today: DateTime(2026, 11, 16),
+      limit: 400,
+    ).firstWhere((p) => courseForTheme(p.genre.id) != null);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.dark),
+        home: CardPathScreen(app: app, path: path),
+      ),
+    );
+    await tester.pump();
+    await tester.scrollUntilVisible(
+      find.text('CONTINUE WITH THE COURSE'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('CONTINUE WITH THE COURSE'), findsOneWidget);
+  });
+}
+
+/// The sections of the served Explore document.
+List<ExploreSection> _served(String path) => [
+  for (final Object? s
+      in (jsonDecode(File(path).readAsStringSync()) as Map)['sections'] as List)
+    ExploreSection.fromJson((s as Map).cast<String, Object?>()),
+];
+
+void learnCompat() {
+  for (final String doc in [
+    'remote/explore.json',
+    'remote/examples/explore-today.json',
+  ]) {
+    test('$doc: a build without the learn block still gets paths and '
+        'courses; a build with it gets learn alone', () {
+      final List<ExploreSection> all = _served(doc);
+      bool drawable(ExploreSection s) =>
+          kExploreBlocks.containsKey(s.block) && !isReplaced(s);
+      // An old build: it does not know `learn`, and reads no `replacedBy`.
+      final ExploreBlock learn = kExploreBlocks.remove('learn')!;
+      try {
+        final Set<String> old = {
+          for (final s in all)
+            if (kExploreBlocks.containsKey(s.block)) s.block,
+        };
+        expect(old, containsAll(['paths', 'courses']));
+        expect(old, isNot(contains('learn')));
+        // Even a parser that did read it keeps them while learn is unknown.
+        expect(all.where((s) => s.block == 'paths' && drawable(s)), isNotEmpty);
+      } finally {
+        kExploreBlocks['learn'] = learn;
+      }
+      final Set<String> now = {
+        for (final s in all)
+          if (drawable(s)) s.block,
+      };
+      expect(now, contains('learn'));
+      expect(now, isNot(contains('paths')));
+      expect(now, isNot(contains('courses')));
+    });
+  }
+}

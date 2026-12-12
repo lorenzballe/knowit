@@ -30,6 +30,7 @@ import '../books/book_player_view.dart' show MiniBookPlayer;
 import '../books/player_room.dart';
 import '../theme.dart';
 import 'cover.dart';
+import 'listen_controls.dart';
 import 'courses.dart';
 import 'voice.dart';
 
@@ -1752,23 +1753,33 @@ class _ScrubberState extends State<_Scrubber> {
 // ── Sleep timer ─────────────────────────────────────────────────────────
 
 /// The sleep timer's choices: off, minutes, or the end of the lesson.
-Future<void> showSleepTimer(BuildContext context) => showModalBottomSheet<void>(
+Future<void> showSleepTimer(
+  BuildContext context, {
+  ListenControls? controls,
+  Color? tint,
+}) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
   barrierColor: Colors.black.withValues(alpha: 0.35),
-  builder: (_) => const SleepTimerSheet(),
+  builder: (_) => SleepTimerSheet(controls: controls, tint: tint),
 );
 
 class SleepTimerSheet extends StatelessWidget {
-  const SleepTimerSheet({super.key});
+  const SleepTimerSheet({super.key, this.controls, this.tint});
+
+  /// What the timer stops: the lesson's voice unless a book's is given.
+  final ListenControls? controls;
+
+  /// The colour of what plays, when it is not the lesson's cover.
+  final Color? tint;
 
   static const List<int> minutes = [5, 10, 15, 30, 45, 60];
 
   @override
   Widget build(BuildContext context) {
-    final VoicePlayer v = VoicePlayer.instance;
-    final Color c = v.cover.color;
+    final ListenControls v = controls ?? VoicePlayer.instance;
+    final Color c = tint ?? VoicePlayer.instance.cover.color;
     return ListenableBuilder(
       listenable: v,
       builder: (context, _) {
@@ -1920,7 +1931,7 @@ class SleepTimerSheet extends StatelessWidget {
                   ],
                   _Press(
                     key: const ValueKey('sleep-end'),
-                    label: 'End of this lesson',
+                    label: v.endLabel,
                     scale: 0.97,
                     onTap: () => pick(atEnd: true),
                     child: AnimatedContainer(
@@ -1948,7 +1959,7 @@ class SleepTimerSheet extends StatelessWidget {
                           ),
                           const SizedBox(width: 12),
                           Text(
-                            'End of this lesson',
+                            v.endLabel,
                             style: AppText.body(
                               size: 15.5,
                               weight: FontWeight.w700,

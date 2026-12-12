@@ -22,6 +22,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../courses/listen_controls.dart';
+import '../courses/voice_player_view.dart' show showSleepTimer, speedLabel;
 import '../data/books.dart';
 import '../data/pills_repository.dart' show dateKey;
 import '../explore/blocks/core/books_block.dart' show BookCover;
@@ -784,6 +786,8 @@ class _Foot extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: 14),
+        _Tools(player: player),
         if (!player.whole) ...[
           const SizedBox(height: 14),
           Text(
@@ -798,6 +802,105 @@ class _Foot extends StatelessWidget {
             ),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// The speed and the sleep timer, as a lesson's player has them: the speed
+/// steps through the same choices, and the timer opens the same sheet
+/// (lib/courses/voice_player_view.dart), so a book and a course are heard
+/// through one player.
+class _Tools extends StatelessWidget {
+  const _Tools({required this.player});
+
+  final BookPlayer player;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Duration? left = player.sleepLeft;
+    final bool sleeping = player.sleepAtEnd || left != null;
+    Widget chip({
+      required Key key,
+      required String label,
+      required Widget lead,
+      required bool lit,
+      required VoidCallback onTap,
+    }) => Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        key: key,
+        borderRadius: BorderRadius.circular(999),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: lit ? p.ink.withValues(alpha: 0.1) : Colors.transparent,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: p.ink.withValues(alpha: 0.12)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              lead,
+              const SizedBox(width: 6),
+              ExcludeSemantics(
+                child: Text(
+                  label,
+                  style: AppText.body(
+                    size: 13,
+                    weight: FontWeight.w600,
+                    color: p.ink.withValues(alpha: lit ? 0.9 : 0.6),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        chip(
+          key: const ValueKey('book-player-speed'),
+          label: 'Speed',
+          lit: player.speed != 1,
+          onTap: () => player.setSpeed(ListenControls.after(player.speed)),
+          lead: Text(
+            speedLabel(player.speed),
+            style: AppText.body(
+              size: 13,
+              weight: FontWeight.w800,
+              color: p.ink,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        chip(
+          key: const ValueKey('book-player-sleep'),
+          label: player.sleepAtEnd
+              ? 'End of part'
+              : left != null
+              ? '${(left.inSeconds / 60).ceil()} min'
+              : 'Sleep',
+          lit: sleeping,
+          onTap: () => showSleepTimer(
+            context,
+            controls: player,
+            tint: player.book.first.color,
+          ),
+          lead: Icon(
+            sleeping ? Icons.bedtime_rounded : Icons.bedtime_outlined,
+            size: 16,
+            color: p.ink.withValues(alpha: 0.8),
+          ),
+        ),
       ],
     );
   }

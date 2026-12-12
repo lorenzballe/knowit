@@ -19,7 +19,7 @@ PHONE = 375
 ACROSS = PHONE - 40
 
 # What every section may carry, whatever its block.
-BASE = {"id", "block", "audience", "gap", "subjectPages"}
+BASE = {"id", "block", "audience", "gap", "subjectPages", "replacedBy"}
 WORDS = {"title", "subtitle"}
 
 
@@ -458,6 +458,9 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "courses": shelf(),
     # Ten cards on a theme, easy to hard, a row of them: Astute+.
     "paths": shelf("limit"),
+    # Learn: mini-courses (the paths, renamed), courses and books, a row
+    # each, each with how long it takes. `limit` is the mini-courses'.
+    "learn": shelf("limit"),
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
     "books": shelf(),

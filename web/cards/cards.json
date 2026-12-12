@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202612112109,
- "built": "2026-12-11T21:09:02Z",
+ "version": 202612121111,
+ "built": "2026-12-12T11:11:39Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -235217,7 +235217,8 @@
   "499": "thinking-10",
   "500": "thinking-a2",
   "501": "thinking-a1",
-  "502": "thinking-z39"
+  "502": "thinking-z39",
+  "503": "thinking-z35"
  },
  "commons": {
   "1": [
@@ -240049,6 +240050,15 @@
    "art-patrons-4",
    "philosophy-determinism-10",
    "sport-rest-days-1"
+  ],
+  "503": [
+   "nature-chain-reactions-1",
+   "life-big-choices-3",
+   "economics-book-nudge-4",
+   "food-gluten-claims-2",
+   "medicine-pandemics-2",
+   "history-book-guns-germs-and-steel-5",
+   "music-hooks-4"
   ]
  }
 }

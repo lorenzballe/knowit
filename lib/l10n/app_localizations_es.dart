@@ -1705,8 +1705,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n recorridos · diez cartas cada uno',
-      one: 'Un recorrido · diez cartas',
+      other: '$n minicursos · diez cartas cada uno',
+      one: 'Un minicurso · diez cartas',
     );
     return '$_temp0';
   }
@@ -1718,7 +1718,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get areaMoreCards => 'Más cartas para esto';
 
   @override
-  String get pathKicker => 'Recorrido';
+  String get pathKicker => 'Minicurso';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1727,7 +1727,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pathPartOf(int part, int parts) {
-    return 'Parte $part de $parts';
+    return 'Nivel $part de $parts';
   }
 
   @override
@@ -1744,7 +1744,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pathFreeTag => 'Gratis';
 
   @override
-  String get pathStart => 'Empezar el recorrido';
+  String get pathStart => 'Empezar el minicurso';
 
   @override
   String pathContinueAt(int n) {
@@ -1780,15 +1780,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aún no hay notas. Abre una tarjeta que hayas guardado y escribe lo que quieras recordar.';
 
   @override
-  String get pathUnlock => 'Desbloquea todos los recorridos';
+  String get pathUnlock => 'Desbloquea todos los minicursos';
 
   @override
   String get pathFreeLine =>
-      'Las dos primeras cartas de cada recorrido son gratis.';
+      'Las dos primeras cartas de cada minicurso son gratis.';
 
   @override
   String pathNextPart(int n) {
-    return 'Parte $n: más a fondo';
+    return 'Nivel $n: más a fondo';
   }
 
   @override
@@ -2131,7 +2131,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Con Astute+: todas sus rutas completas, y un coach que trabaja en ello contigo.';
+      'Con Astute+: todos sus minicursos completos, y un coach que trabaja en ello contigo.';
 
   @override
   String get aimNone =>
@@ -2333,7 +2333,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get perkFiveShort => 'Cada día, a tu nivel.';
 
   @override
-  String get perkShelvesTitle => 'Cada ruta y cada libro';
+  String get perkShelvesTitle => 'Cada minicurso y cada libro';
 
   @override
   String get perkShelvesLine => 'Enteros, y nuevos cada semana.';
@@ -6398,25 +6398,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return '$n más en este recorrido.';
+    return '$n más en este minicurso.';
   }
 
   @override
   String get pathMoreLine =>
-      'Cada recorrido entero, de la carta más fácil a la más difícil, y una fila nueva cada semana.';
+      'Cada minicurso entero, de la carta más fácil a la más difícil, y una fila nueva cada semana.';
 
   @override
-  String get pathMoreGo => 'Leer el recorrido entero';
+  String get pathMoreGo => 'Leer el minicurso entero';
 
   @override
-  String get paywallPathsTitle => 'Cada recorrido, las diez.';
+  String get paywallPathsTitle => 'Cada minicurso, las diez.';
 
   @override
   String get paywallPathsMark => 'las diez.';
 
   @override
   String get paywallPathsLine =>
-      'Diez cartas sobre un tema, de la más fácil a la más difícil. Recorridos nuevos cada semana y tus cinco del día a tu nivel.';
+      'Diez cartas sobre un tema, de la más fácil a la más difícil. Minicursos nuevos cada semana y tus cinco del día a tu nivel.';
 
   @override
   String get widgetAskTitle =>
@@ -6463,7 +6463,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'Siguiente del recorrido';
+  String get pathDoorNext => 'Siguiente del minicurso';
 
   @override
   String get shareSendCard => 'Enviar la carta';
@@ -6512,11 +6512,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openTheCard => 'Abrir la carta';
 
   @override
-  String get perkPathsTitle => 'Cada ruta, entera';
+  String get perkPathsTitle => 'Cada minicurso, entero';
 
   @override
   String get perkPathsLine =>
-      'Diez cartas sobre un tema, de la más fácil a la más difícil. Rutas nuevas cada semana.';
+      'Diez cartas sobre un tema, de la más fácil a la más difícil. Minicursos nuevos cada semana.';
 
   @override
   String get journeyStrongest => 'Tu punto fuerte';
@@ -7319,7 +7319,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Cinco tarjetas tuyas cada día, cada ruta y cada libro, y tus números semana a semana.';
+      'Cinco tarjetas tuyas cada día, cada minicurso y cada libro, y tus números semana a semana.';
 
   @override
   String get firstOfferNotNow => 'Ahora no';
@@ -8146,6 +8146,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get personalWhyTitle => '¿Por qué quieres aprender?';
 
   @override
+  String get personalWhyLine => 'Elige uno. Tus tarjetas se adaptarán a ello.';
+
+  @override
   String get personalWhyWork => 'Por trabajo';
 
   @override
@@ -8166,6 +8169,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get personalTimeTitle => '¿Cuánto tiempo al día?';
+
+  @override
+  String get personalTimeLine =>
+      'Poco y constante gana a mucho y de vez en cuando.';
 
   @override
   String personalMinutes(int minutes) {
@@ -8336,4 +8343,71 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get newsSourcesChecked => 'Cada dato contrastado con ellas';
+
+  @override
+  String get profileTipTitle => 'Hazlo tuyo';
+
+  @override
+  String get profileTipLine =>
+      'Elegiste tres temas. En Perfil puedes añadir más, bajar otros o cambiar tu recordatorio.';
+
+  @override
+  String get profileTipOpen => 'Abrir Perfil';
+
+  @override
+  String get profileTipLater => 'Más tarde';
+
+  @override
+  String get learnTitle => 'Aprende';
+
+  @override
+  String get learnLine =>
+      'Tres formas de aprender, según el tiempo que tengas.';
+
+  @override
+  String get learnMiniTitle => 'Minicursos';
+
+  @override
+  String get learnMiniLine =>
+      'Un tema en diez cartas, de la más fácil a la más difícil.';
+
+  @override
+  String get learnMiniDuration => '10 cartas · ~10 min';
+
+  @override
+  String learnLevel(int n) {
+    return 'Nivel $n';
+  }
+
+  @override
+  String get learnCoursesTitle => 'Cursos';
+
+  @override
+  String get learnCoursesLine => 'Lecciones largas para leer, escuchar y ver.';
+
+  @override
+  String learnCourseDuration(int n, int minutes) {
+    return '$n lecciones · $minutes min';
+  }
+
+  @override
+  String get learnBooksTitle => 'Libros';
+
+  @override
+  String get learnBooksLine => 'Un libro entero en unos 15 minutos.';
+
+  @override
+  String get learnBookDuration => '~15 min · lee o escucha';
+
+  @override
+  String get learnContinueCourse => 'Sigue con el curso';
+
+  @override
+  String get learnSeeAll => 'Ver todo';
+
+  @override
+  String get learnMiniKicker => 'Minicurso';
+
+  @override
+  String get learnCourseKicker => 'Un curso sobre este tema';
 }

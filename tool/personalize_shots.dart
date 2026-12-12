@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
@@ -82,6 +83,68 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
+/// [child] on a phone of [size]: a black bezel, rounded glass, an island.
+Widget _framed({
+  required Size size,
+  required EdgeInsets padding,
+  required Locale locale,
+  required Widget child,
+}) {
+  final bool modern = padding.top > 40;
+  return MaterialApp(
+    locale: locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    debugShowCheckedModeBanner: false,
+    home: Container(
+      key: const ValueKey('phone-frame'),
+      alignment: Alignment.center,
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF2A2A2E), Color(0xFF141416)],
+        ),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: Colors.black,
+          borderRadius: BorderRadius.circular(modern ? 66 : 44),
+          border: Border.all(color: const Color(0xFF4A4A4F), width: 2),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(modern ? 54 : 32),
+          child: SizedBox.fromSize(
+            size: size,
+            child: Stack(
+              children: [
+                MediaQuery(
+                  data: MediaQueryData(size: size, padding: padding),
+                  child: child,
+                ),
+                if (modern)
+                  Align(
+                    alignment: Alignment.topCenter,
+                    child: Container(
+                      margin: const EdgeInsets.only(top: 11),
+                      width: 124,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 /// A card from the bank whose back asks More / Less.
 Pill _asking() {
   final List<File> files =
@@ -131,31 +194,54 @@ void main() {
     );
   });
 
-  for (final (int page, String name, String? tap) in [
-    (0, 'onboarding-q-why', 'personal-why-curiosity'),
-    (1, 'onboarding-q-time', 'personal-minutes-5'),
-    (2, 'onboarding-q-when', null),
-    (3, 'goal', null),
+  // The four, each inside a phone: a big one in English, an SE-sized one
+  // in Italian (the longer words, the shorter screen).
+  for (final (String device, Size size, EdgeInsets pad, Locale locale) in [
+    ('', phone, insets, const Locale('en')),
+    (
+      '-it-se',
+      const Size(375, 667),
+      const EdgeInsets.only(top: 20),
+      const Locale('it'),
+    ),
   ]) {
-    testWidgets(name, (tester) async {
-      await tester.binding.setSurfaceSize(phone);
-      final AppState app = await _state(tester);
-      await tester.pumpWidget(
-        _app(PersonalizeScreen(app: app, onDone: () {}, startAt: page)),
-      );
-      await _settle(tester);
-      if (tap != null) {
-        await tester.tap(find.byKey(ValueKey(tap)));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 240));
-      }
-      await expectLater(
-        find.byType(PersonalizeScreen),
-        matchesGoldenFile('shots/personalize/$name.png'),
-      );
-      await tester.pumpWidget(const SizedBox());
-      await _settle(tester);
-    });
+    for (final (int page, String name, String? tap) in [
+      (0, 'why', 'personal-why-curiosity'),
+      (1, 'time', 'personal-minutes-5'),
+      (2, 'when', 'personal-when-evening'),
+      (3, 'goal', 'personal-goal-14'),
+    ]) {
+      testWidgets('onboarding-v3-$name$device', (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        final Size frame = Size(size.width + 72, size.height + 72);
+        await tester.binding.setSurfaceSize(frame);
+        final AppState app = await _state(tester);
+        await tester.pumpWidget(
+          _framed(
+            size: size,
+            padding: pad,
+            locale: locale,
+            child: PersonalizeScreen(app: app, onDone: () {}, startAt: page),
+          ),
+        );
+        await _settle(tester);
+        await _images(tester);
+        if (tap != null) {
+          await tester.tap(find.byKey(ValueKey(tap)));
+          await tester.pump();
+          // Caught on the pick, just before it moves on by itself.
+          await tester.pump(const Duration(milliseconds: 380));
+          if (page == 3) await _settle(tester);
+        }
+        await expectLater(
+          find.byKey(const ValueKey('phone-frame')),
+          matchesGoldenFile('shots/personalize/onboarding-v3-$name$device.png'),
+        );
+        await tester.pumpWidget(const SizedBox());
+        await _settle(tester);
+        debugDefaultTargetPlatformOverride = null;
+      });
+    }
   }
 
   testWidgets('more-less', (tester) async {

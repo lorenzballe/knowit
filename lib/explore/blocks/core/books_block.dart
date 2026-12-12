@@ -33,6 +33,7 @@ import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
 import '../../../books/book_player_view.dart' show bookPlayerRoom;
+import '../../../courses/cover.dart' show CoverSpec, paintCover;
 import '../../../books/book_player.dart';
 import '../../../books/summary_entry.dart';
 import '../../../data/founders.dart';
@@ -362,163 +363,67 @@ Future<void> openBook(
 /// (`web/cards/covers/<id>.jpg`, the edition its `isbn` names).
 Uri bookCoverUrl(PillBook book) => CardThumb.urlOf('covers/${book.id}.jpg');
 
-/// A book's cover: the edition's own, fetched like a card's picture, and
-/// while it comes or where it will not, one drawn in the subject's colour
-/// with the title and the author in the app's type.
+/// A book's cover, drawn and never the edition's art: the subject's colour
+/// with depth, the subject's mark large across it, the title set in the
+/// app's serif and the author over it, as a course's cover is drawn
+/// (lib/courses/cover.dart), so books and courses sit on one shelf and the
+/// same cover is the lock screen's artwork while the book is heard.
 class BookCover extends StatelessWidget {
   const BookCover({super.key, required this.book, required this.width});
 
   final CardBook book;
   final double width;
 
+  /// What the cover shows.
+  static CoverSpec specOf(CardBook book) => CoverSpec(
+    color: book.first.color,
+    seed: book.id,
+    subject: book.first.topic,
+    title: book.book.title,
+    eyebrow: book.book.author,
+  );
+
   @override
   Widget build(BuildContext context) {
     final double height = width * 1.5;
-    final Pill first = book.first;
-    final Widget drawn = _DrawnCover(book: book, width: width);
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.06),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.28),
-            blurRadius: width * 0.12,
-            offset: Offset(0, width * 0.04),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Image(
-        image: CardThumb.image(bookCoverUrl(book.book)),
-        fit: BoxFit.cover,
+    return Semantics(
+      image: true,
+      label: '${book.book.title}, ${book.book.author}',
+      child: Container(
         width: width,
         height: height,
-        semanticLabel: '${book.book.title}, ${book.book.author}',
-        frameBuilder: (context, child, frame, synchronous) => Stack(
-          fit: StackFit.expand,
-          children: [
-            ColoredBox(color: first.color),
-            if (frame == null && !synchronous) drawn,
-            AnimatedOpacity(
-              opacity: frame == null ? 0 : 1,
-              duration: const Duration(milliseconds: 220),
-              child: child,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(width * 0.06),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.28),
+              blurRadius: width * 0.12,
+              offset: Offset(0, width * 0.04),
             ),
           ],
         ),
-        errorBuilder: (context, error, stack) => drawn,
+        clipBehavior: Clip.antiAlias,
+        child: RepaintBoundary(
+          child: CustomPaint(
+            size: Size(width, height),
+            painter: _BookCoverPainter(specOf(book)),
+          ),
+        ),
       ),
     );
   }
 }
 
-class _DrawnCover extends StatelessWidget {
-  const _DrawnCover({required this.book, required this.width});
+class _BookCoverPainter extends CustomPainter {
+  _BookCoverPainter(this.spec);
 
-  final CardBook book;
-  final double width;
+  final CoverSpec spec;
 
   @override
-  Widget build(BuildContext context) {
-    final Pill first = book.first;
-    final Color ink = first.ink;
-    final double k = width / 120;
-    return Container(
-      color: first.color,
-      padding: EdgeInsets.fromLTRB(12 * k, 14 * k, 12 * k, 12 * k),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            // A word is never broken across two lines ("Destructio / n"):
-            // the title comes down a size, its optical size with it, until
-            // its widest word fits the cover's width.
-            child: LayoutBuilder(
-              builder: (context, box) {
-                TextStyle style(double size) => AppText.display(
-                  size: size,
-                  weight: FontWeight.w600,
-                  height: 1.08,
-                  color: ink,
-                );
-                final TextScaler scaler = MediaQuery.textScalerOf(context);
-                double widest(double size) {
-                  double most = 0;
-                  for (final String word in book.book.title.split(
-                    RegExp(r'\s+'),
-                  )) {
-                    // Measured in the style the title is drawn in: the
-                    // page's own, under the cover's.
-                    final TextPainter painter = TextPainter(
-                      text: TextSpan(
-                        text: word,
-                        style: DefaultTextStyle.of(context).style
-                            .merge(style(size)),
-                      ),
-                      textDirection: Directionality.of(context),
-                      textScaler: scaler,
-                      maxLines: 1,
-                    )..layout();
-                    most = math.max(most, painter.width);
-                    painter.dispose();
-                  }
-                  return most;
-                }
+  void paint(Canvas canvas, Size size) => paintCover(canvas, size, spec);
 
-                // How tall the whole title stands at [size].
-                double tall(double size) {
-                  final TextPainter painter = TextPainter(
-                    text: TextSpan(
-                      text: book.book.title,
-                      style: DefaultTextStyle.of(context).style
-                          .merge(style(size)),
-                    ),
-                    textDirection: Directionality.of(context),
-                    textScaler: scaler,
-                  )..layout(maxWidth: box.maxWidth);
-                  final double height = painter.height;
-                  painter.dispose();
-                  return height;
-                }
-
-                double size = 17 * k;
-                // Down a step at a time, measured again at each, since the
-                // face's optical size changes its widths with its size.
-                while (size > 11 * k &&
-                    box.maxWidth.isFinite &&
-                    widest(size) > box.maxWidth * 0.98) {
-                  size -= 0.5 * k;
-                }
-                // And on down, to a floor, until the whole title stands on
-                // the cover: a title is never cut short.
-                while (size > 7 * k &&
-                    box.maxWidth.isFinite &&
-                    box.maxHeight.isFinite &&
-                    tall(size) > box.maxHeight) {
-                  size -= 0.5 * k;
-                }
-                return Text(
-                  book.book.title,
-                  overflow: TextOverflow.clip,
-                  style: style(size),
-                );
-              },
-            ),
-          ),
-          Text(
-            book.book.author,
-            style: AppText.body(
-              size: 10.5 * k,
-              weight: FontWeight.w600,
-              color: ink.withValues(alpha: 0.75),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  @override
+  bool shouldRepaint(_BookCoverPainter old) => old.spec != spec;
 }
 
 /// A book read whole (a tick), or one for Astute+ (a lock), on its cover's

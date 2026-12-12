@@ -1,0 +1,75 @@
+{
+ "book": "superforecasting",
+ "title": "Superforecasting",
+ "author": "Philip Tetlock and Dan Gardner",
+ "year": 2015,
+ "language": "en",
+ "parts": [
+  {
+   "title": "A tournament of forecasters",
+   "text": [
+    "In 2011 the Intelligence Advanced Research Projects Activity, a research arm of the United States intelligence community, began a forecasting tournament. Its aim was to find better ways of predicting world events, from elections and wars to economic shifts. Teams of researchers competed to produce the most accurate forecasts, and one of them, the Good Judgment Project, was led by the psychologist Philip Tetlock.",
+    "The project recruited ordinary volunteers, who answered questions such as whether a country would leave the euro or whether a particular treaty would be signed by a set date. Forecasters were scored on how well their probabilities matched what happened, and the scores were fed back to them, so that each could learn from errors. Over several years the project gathered a large body of evidence about who forecast well, and why.",
+    "A small group of volunteers stood out. Tetlock and his co-author Dan Gardner call them superforecasters. They were not drawn from a single profession, and they came from many walks of life. What they shared was a habit of reading the news carefully and working through the numbers in their spare time. In each year of the tournament, the best of them outperformed the rest by a wide margin.",
+    "Tetlock and Gardner argue that the superforecasters' success was not luck, and that it can be explained by how they thought. The rest of the book follows that question. It shows that good judgement is a skill that can be measured, taught and improved, and that the methods behind it are open to people who have no special access to secret information.",
+    "The tournament also showed the value of feedback. Forecasters who knew their scores could compare their results with others and see where their reasoning had gone wrong. Without that loop, the most confident people often learn least, because nothing in their experience tells them when they have missed.",
+    "The tournament scored forecasts for accuracy, not for how confident they sounded, and that rule mattered. A forecast scored after the event cannot be argued away by a good speech. Over a year the record speaks for itself, and the people who did well could be identified by their results rather than by their reputation."
+   ]
+  },
+  {
+   "title": "Experts barely beating chance",
+   "text": [
+    "Tetlock's interest in forecasting began much earlier. In a study that ran for about two decades, he asked a group of experts, mostly academics and commentators on world affairs, to make predictions about the future of countries and the world. He recorded what they expected and checked the results years later. The findings were sobering, and they set the stage for the tournament that followed.",
+    "The experts did only slightly better than chance, and some did no better than a dart-throwing chimp. Tetlock used the image to make a point: many confident predictions in public life are not much more accurate than random guesses. Fame did not reliably predict accuracy either. A well-known voice could be as wrong as an unknown one, and often more confidently so, because a reputation rewards boldness.",
+    "Tetlock divided the experts into two types, drawing on a line from the philosopher Isaiah Berlin. Hedgehogs know one big idea and fit every event to it. Foxes know many small things and are willing to change their minds. The hedgehogs were less accurate and more confident. The foxes were more cautious and more often right, because they weighed more evidence before settling on a view.",
+    "The lesson is not that expertise is worthless. Experts know a lot, and that knowledge is valuable. The problem is that a deep theory can make an expert less willing to see evidence that contradicts it. Forecasting well depends less on how much a person knows than on how they handle what they know when the facts do not fit. That handling is what the superforecasters did differently.",
+    "Tetlock found that experts tended to be overconfident in their predictions, and that confidence was a poor guide to accuracy. A forecaster who feels certain has not thereby earned the right to be right. What counts is a record of forecasts checked against outcomes, which a reputation alone cannot supply."
+   ]
+  },
+  {
+   "title": "Thinking like a fox",
+   "text": [
+    "What did the superforecasters do differently? Tetlock and Gardner describe a cluster of habits. They were open-minded, willing to consider reasons that cut against their first view. They were humble about how much could be known in advance. They were numerate, comfortable with probabilities and simple arithmetic, and curious about the world in a way that made them read widely.",
+    "They also tended to hold their views with a measured degree of doubt. Rather than declaring that a war would or would not happen, a superforecaster would say that the chance was, for example, one in five, and then revise that figure as news came in. The authors describe this as thinking in probabilities, not in certainties, and it has a practical virtue: a forecast stated as a probability can be tested against what happens.",
+    "Tetlock and Gardner stress that these habits can be practised. Superforecasters were not born with special gifts. They worked at it, reviewed their errors and compared their forecasts with the outcomes. Their results improved as they learned, which suggests that judgement is a set of learnable habits rather than a fixed trait. A person who keeps score and studies the misses can get better over time.",
+    "The contrast with the hedgehog is clear. A forecaster who fits everything into one theory will often be wrong with great confidence, and will struggle to notice why. A forecaster who holds many ideas loosely, and weighs them against the evidence, has a better chance of getting the answer right. The fox's method is slower and less dramatic, but it is the one that holds up in the long run.",
+    "Tetlock and Gardner also suggest that the habits of a forecaster matter more than their credentials. A quiet professional who checks a claim before repeating it may do better than a famous commentator who never tests a view against the record. The skill is a matter of method, and method is something that can be explained to others and copied."
+   ]
+  },
+  {
+   "title": "Breaking problems into pieces",
+   "text": [
+    "One of the book's clearest tools is the Fermi estimate, named after the physicist Enrico Fermi, who was known for making rough calculations of quantities he could not look up. Tetlock and Gardner ask how many piano tuners work in Chicago. Nobody knows the answer offhand, but a reasonable guess can be built from estimates of the city's population, how many pianos there are and how often each one needs tuning.",
+    "The method breaks a hard question into smaller questions that can be estimated, and then combines the answers. Each estimate can be checked or adjusted, and the final figure is usually far more reliable than a single intuitive guess. Superforecasters used the same approach on political questions, asking what a larger class of similar events had done in the past before they considered the particulars of the case in front of them.",
+    "This leads to a key distinction in the book: the outside view and the inside view. The inside view looks at the details of the case in front of you. The outside view asks how often things of this kind usually happen. Tetlock and Gardner argue that forecasters tend to lean too heavily on the inside view, because the details are vivid and the story is compelling, and that starting from the outside view often gives a better anchor.",
+    "The method is simple to describe and hard to apply, because it forces a forecaster to resist a story. A good story can be persuasive and wrong. The discipline of starting from base rates, and then adjusting for what is genuinely unusual about the case, keeps the forecast honest. It also makes the reasoning visible, so that others can see where an estimate came from and challenge it.",
+    "Breaking a question into parts also reveals which pieces matter most. A forecaster who finds that a single unknown drives the whole estimate can concentrate research on that one question. The method guides effort as well as producing a number, which is one reason it is so useful to people who must act on what they predict."
+   ]
+  },
+  {
+   "title": "Updating in small steps",
+   "text": [
+    "Good forecasters do not wait for a perfect moment to change their minds. Tetlock and Gardner describe their habit of updating: each new piece of evidence moves a forecast a little, up or down, rather than being ignored or treated as decisive. The approach resembles Bayesian reasoning, in which a prior belief is revised in proportion to how well new information fits it, as the evidence arrives.",
+    "The authors also value fine-grained probabilities. A forecaster who can say sixty-five per cent, rather than only that something is likely, records more detail and can be scored more finely. The tournament scored forecasts with the Brier score, which rewards accuracy and penalises confident errors. Over time, a forecaster who holds too much confidence is found out, and one who hedges everything is found out too.",
+    "Teamwork helped as well. Superforecasters who discussed their reasoning with others often improved their forecasts, provided the discussion was respectful and aimed at finding the truth. A team could catch errors that an individual would miss, and could combine different views into a more balanced estimate. The gains came from argument that was careful and open, not from simple agreement with the most confident member.",
+    "The authors use the phrase perpetual beta, borrowed from software, for the attitude they admire. A forecast is always a work in progress, to be improved when the evidence changes. Few people enjoy admitting they were wrong, yet the willingness to revise is what separates the superforecasters from the rest. They treat a changed mind as a result of learning, not as a defeat.",
+    "Tetlock and Gardner give a sense of how small updates work in practice. A forecaster who begins at a moderate probability may move a little after each report, rather than swinging to certainty on one headline. Over many small corrections the estimate settles toward what the evidence supports, and it is less exposed to the drama of any single story.",
+    "Good updating also means noticing when the evidence stops moving. A forecaster who has been revising steadily may find that a question has settled, and the right response is to stop adjusting and accept the result. Knowing when to let a forecast rest is part of the same discipline that makes the revisions useful."
+   ]
+  },
+  {
+   "title": "Practise, measure, improve",
+   "text": [
+    "The book closes with advice for anyone who wants to forecast better. Tetlock and Gardner set out a list of habits, which they present as commandments for aspiring forecasters. They include keeping score, breaking problems into parts, seeking out other views and being willing to say when you were wrong. None of these requires special training, and each can be applied to everyday decisions, from a career move to a household budget.",
+    "The authors are clear that forecasting has limits. Some questions cannot be answered well, because the outcome depends on events too random or too complex to predict with any confidence. The aim is not to become certain, but to be less wrong than the people who make confident claims without checking them. A forecaster who knows where their skill runs out is more useful than one who claims to know everything.",
+    "Tetlock and Gardner also argue that forecasting should have a place in public life. Politicians, journalists and officials make predictions all the time, often without any record of how accurate they were. Keeping score, as the tournament did, would give the public a way to judge which claims deserve attention and which deserve doubt. A simple track record would reward careful thinkers and make careless ones easier to spot.",
+    "The book's larger hope is that good judgement can be spread. The habits of the superforecasters are open to anyone willing to practise them, measure the results and learn from the errors. In a world full of confident predictions, that is a modest aim, but it is one that can be pursued by ordinary people in their own homes and workplaces, and it is worth pursuing.",
+    "The authors also warn against treating forecasting as a contest of nerve. A forecaster who wants to look decisive may drop the hedges that make a forecast honest. The superforecasters resisted that temptation and kept their probabilities as they were, even when a vivid story seemed to demand something bolder. Keeping an honest number is harder than sounding sure."
+   ]
+  }
+ ],
+ "sources": [
+  "Philip E. Tetlock and Dan Gardner, Superforecasting: The Art and Science of Prediction (Crown Publishers, 2015), ISBN 9780804136693, https://openlibrary.org/isbn/9780804136693"
+ ],
+ "written": "2026-12-12"
+}

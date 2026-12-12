@@ -5,6 +5,236 @@
 /// it (`summaries/<book>.json?v=<hash>`) and in the bytes the site
 /// publishes. Read by BookSummaries (lib/data/book_summaries.dart).
 const Map<String, String> kEmbeddedSummaries = {
+  'summaries/a-brief-history-of-time.json?v=7c238f81a7e2': r'''
+{
+ "format": 1,
+ "book": "a-brief-history-of-time",
+ "title": "A Brief History of Time",
+ "author": "Stephen Hawking",
+ "year": 1988,
+ "language": "en",
+ "words": 2096,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A question about the universe",
+   "text": [
+    "Stephen Hawking opens his book with a story. A famous scientist gave a public lecture on astronomy, describing how the earth orbits the sun and how the sun itself moves around the centre of a vast cluster of stars. An elderly woman at the back stood up and told him that the world was really a flat plate resting on the back of a giant tortoise. When he asked what the tortoise stood on, she replied that it was turtles all the way down. Hawking uses the tale to make a point: most of our pictures of the universe rest on assumptions that feel obvious until someone questions them.",
+    "His subject is how the universe began and whether it has a boundary in time or space. He wants a complete theory that describes everything, from the smallest particles to the largest structures, and he is careful about what such a theory would and would not explain. Physicists already have two powerful frameworks. General relativity describes gravity on large scales, and quantum mechanics describes the very small, but the two do not fit together. Finding a unified description is the central task he sets himself.",
+    "The history he traces begins with the Greeks and their picture of a fixed earth at the centre. Ptolemy refined a system of circles upon circles to predict the motions of the planets, and it worked well enough for centuries. Copernicus proposed that the sun sat at the centre instead, and the observations of Galileo and the planetary laws of Kepler made the case more convincing. Isaac Newton then explained both falling apples and orbiting planets with one law of gravity, so that the heavens looked like a machine that could be calculated.",
+    "Newton's universe was static and infinite, and it had an absolute time that flowed evenly for everyone. That picture held until the twentieth century. Hawking argues that each change in the picture came from someone asking a sharp question about what we assume we can measure. The rest of the book follows that pattern, from Einstein's view of space and time to the strange behaviour of matter at the smallest scales and the hidden history of black holes."
+   ]
+  },
+  {
+   "title": "From spheres to curved space",
+   "text": [
+    "The first great change came from Albert Einstein. In 1905 his special theory of relativity showed that the speed of light is the same for every observer, however fast each of them is moving. To keep that true, time must stretch and slow for a moving clock, and length must shrink along the direction of motion. Time was no longer a single clock running at the same pace for everyone. Einstein also showed that mass and energy are two forms of one quantity, which explains why a small amount of matter can release a great deal of energy.",
+    "Ten years later his general theory of relativity described gravity in a new way. Matter and energy bend the shape of space and time, and bodies move along the bent paths that result. Light from distant stars should bend as it passes the sun, and when an eclipse in 1919 let astronomers measure the effect, the bending was there. Hawking treats curved space-time as one of the great achievements of physics, but he wants us to notice what it implies. The universe is a system that changes with its contents, not a fixed stage on which events take place.",
+    "The second clue came from the sky itself. In the late 1920s Edwin Hubble showed that distant galaxies are moving away from us, and that the farther a galaxy lies, the faster it recedes. The universe is expanding. Run that expansion backwards and everything was once squeezed together into a hot, dense state, which is the origin of the name Big Bang. Hawking explains that this model places a beginning in the past, at a moment when the laws of physics as we know them seem to break down.",
+    "The expanding universe also raised an uncomfortable question for theorists. If the early universe was hot and dense, what set its starting conditions, and why did they take the form they did? Hawking notes that the answer cannot be found by looking only at the present sky. It requires a theory that joins the large-scale behaviour of gravity to the physics of the very small, and that problem drives the rest of the book."
+   ]
+  },
+  {
+   "title": "Uncertainty and many histories",
+   "text": [
+    "Quantum mechanics, developed in the 1920s, replaced the idea of exact trajectories with probabilities. Heisenberg's uncertainty principle says that you cannot know both the position and the speed of a particle exactly. The more precisely one is fixed, the less precisely the other can be known. This is no defect in our instruments. It reflects the way nature behaves at small scales, and any honest theory of the universe has to account for it.",
+    "The same principle means that empty space is never truly empty. Quantum fluctuations constantly create and destroy pairs of particles, and the lowest energy a region can hold is never exactly zero. Hawking uses this point to show that the vacuum is an active place, and that it matters when we come to the question of what black holes do.",
+    "Richard Feynman offered a way to picture this. In his sum over histories, a particle is considered to take every possible path between two points, and each path adds its own contribution to the outcome. Most paths cancel one another out, and the ones that remain lie close to the path that classical physics would predict. Hawking uses the idea to show how one theory can give both the familiar behaviour of everyday objects and the odd results found at the quantum scale.",
+    "Quantum theory also changes what we mean by the history of the universe. Hawking describes a proposal, which he developed with James Hartle, in which time behaves like one of the directions of space once it is measured in imaginary numbers. In that picture the universe has no sharp starting point, and asking what happened before the Big Bang becomes like asking what lies north of the North Pole. He presents the idea as one attempt among several, not as an established fact.",
+    "The picture also sharpens the question of what a theory must do. A complete theory has to do more than fit the data we already have. It must say what the universe was like at its beginning, and it must make predictions that observation could prove wrong. Hawking treats this demand as the test that separates a serious theory from a mathematical story that happens to be elegant."
+   ]
+  },
+  {
+   "title": "Black holes leak",
+   "text": [
+    "Black holes are the most extreme consequence of general relativity. When a star much heavier than the sun exhausts its fuel, nothing in its own pressure stops it from collapsing under gravity. Subrahmanyan Chandrasekhar showed that stars above a certain mass cannot settle into a stable state, and Roger Penrose later proved that once a star has collapsed past a certain point, its surface becomes trapped and collapses into a singularity. Light cannot escape from inside that boundary, which is why these objects are black.",
+    "For years physicists treated black holes as one-way traps. Hawking changed that in 1974, when he combined general relativity with quantum mechanics and found that black holes should radiate. Pairs of particles that arise near the edge of a hole can leave with one escaping and one falling in, so the hole slowly loses mass. The radiation is thermal, which means a black hole has a temperature, and as it loses mass it grows hotter. Over immensely long spans of time, a black hole would evaporate away entirely.",
+    "The discovery raised a puzzle that Hawking calls the information paradox. Quantum theory says that information about what fell into a black hole cannot simply be destroyed, yet the radiation that emerges seems to carry no trace of it. If the hole disappears, the information appears to vanish with it. Hawking treats this as a deep and unresolved problem, and he discusses the possibility that the information is encoded in the radiation in some subtle form.",
+    "The black hole story matters to his larger aim because it joins gravity and quantum theory in one place. A theory of everything must describe the interior of a hole, where the curvature of space-time becomes extreme and quantum effects cannot be ignored. Hawking admits that such a theory is not yet complete, and he sees the search for it as the central work of modern physics.",
+    "Hawking also points out how small the effect is for ordinary black holes. A hole formed from a collapsed star has a temperature so low that its radiation is far too faint to detect, so the evaporation is a theoretical prediction rather than an observed event. Only very small black holes would be hot enough to lose mass quickly, and that makes the early universe a possible place to look for them. The idea connects the largest questions of cosmology with the smallest scales of physics."
+   ]
+  },
+  {
+   "title": "Why time has a direction",
+   "text": [
+    "Hawking's chapter on the arrow of time begins with an everyday fact. We remember the past, and we cannot remember the future. Eggs break but do not unbreak, and a cup of coffee cools in a room but does not spontaneously heat up. Hawking identifies three arrows: a thermodynamic arrow, a psychological arrow and a cosmological arrow. They seem to point in the same direction, and he asks why that should be so.",
+    "The thermodynamic arrow is the direction in which disorder, measured as entropy, increases. A broken egg is more disordered than an unbroken one, and the second law of thermodynamics says that the disorder of an isolated system does not decrease. Entropy grows because there are vastly more disordered arrangements than ordered ones. The laws of physics do not single out a direction in themselves, so the arrow must come from the conditions of the universe, which began in a state of very low entropy.",
+    "The psychological arrow follows from the thermodynamic one. Our memories are records of events, and a record is itself a physical structure that forms as entropy increases. Hawking argues that the brain stores information in a way that depends on this increase, so that we remember the past and not the future. The two arrows must therefore point the same way, because memory cannot exist without the change that the second law describes.",
+    "The cosmological arrow is the expansion of the universe itself. Hawking argues that the most sensible way to link the three arrows is to say that a universe with a low-entropy beginning produces an arrow pointing in the direction of expansion. The argument is subtle, and he offers it as a way of making sense of why time seems to move in one direction at all, rather than as a settled answer to the question."
+   ]
+  },
+  {
+   "title": "A theory we could all understand",
+   "text": [
+    "The closing chapter returns to the goal. Hawking believes that a complete theory of the universe might be within reach in the coming decades, though he admits that earlier generations of physicists also thought it was close. A theory that combined general relativity and quantum theory would describe the universe's earliest moments and the physics of black holes within one framework, and it might explain why the constants of nature take the values they do.",
+    "He is careful about what such a theory could explain. Even a complete set of laws would not tell us everything, because we would still need to know the state of the universe at the start, and the laws alone cannot settle that. The theory would show how the cosmos evolves from a given starting condition, and it might show why that starting point is the only consistent one. Hawking also grants that some questions may lie beyond the reach of physics.",
+    "His most quoted hope is that such a theory should be \"understandable in broad principle by everyone\". He wants the ideas of physics to be shared, not reserved for specialists, and he believes ordinary readers deserve to know how the universe works. The book is written with that reader in mind. It avoids equations almost entirely, and relies on pictures, analogies and the history of ideas instead.",
+    "The final pages ask the question that gives the book its force. Hawking asks what it is that \"breathes fire into the equations\" and makes a universe for them to describe. He does not claim to answer it. He leaves the reader with the possibility that understanding the laws of the universe would tell us something about why we are here, and that such knowledge, if we reach it, belongs to everyone."
+   ]
+  }
+ ],
+ "sources": [
+  "Stephen Hawking, A Brief History of Time (Bantam Books, 1988), ISBN 9780553380163, https://openlibrary.org/isbn/9780553380163"
+ ]
+}
+''',
+  'summaries/amusing-ourselves-to-death.json?v=8eda28851f8b': r'''
+{
+ "format": 1,
+ "book": "amusing-ourselves-to-death",
+ "title": "Amusing Ourselves to Death",
+ "author": "Neil Postman",
+ "year": 1985,
+ "language": "en",
+ "words": 2111,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Two warnings about the future",
+   "text": [
+    "In 1985 Neil Postman opened his book by setting two novelists side by side. George Orwell, in Nineteen Eighty-Four, feared that the state would ban books. Aldous Huxley, in Brave New World, feared something quieter: that people would lose interest in what they were allowed to know, and be entertained into submission. Postman thought Huxley had the better guess about the America of his own day. Nobody needs to burn books in a country where nobody wants to read them.",
+    "Postman was a media scholar at New York University, and his argument was not that television was evil. He was more interested in how a medium shapes what can be said through it. Each technology of communication makes some ideas easy to express and others hard to carry. A smoke signal cannot hold a legal argument, and a telegram cannot hold a long sermon. The question he asked of television was not which programmes it showed, but what kind of public talk it made possible.",
+    "His answer was blunt. American public life, he argued, was turning into show business. Politics, news, religion and education were increasingly judged by how well they entertained, and they changed their shape to suit. Postman did not claim that people had become stupid. He claimed that the habits of the medium had quietly become the habits of the culture, so that nobody needed to be ordered to think in a particular way.",
+    "Postman's worry was that Huxley's world would arrive without any single moment of decision. Nobody would vote for triviality, and nobody would be forced to swallow it. Each person would simply find that serious material was harder to follow, and would drift toward whatever asked less of them. For Postman a culture can lose its capacity for serious talk without any law being passed, and that quiet surrender seemed the more realistic danger in a country that prized free expression above almost everything else.",
+    "Orwell and Huxley are useful to Postman because they disagree about the mechanism of control. One expects the state to hide the truth and punish those who speak it. The other expects the truth to be buried under so much pleasure that no one bothers to dig. Postman's book is an argument that a free society can end up closer to the second picture while believing it is safe from the first.",
+    "The book therefore reads less like a complaint about particular programmes and more like an inquiry into a way of thinking. Postman asks what a serious idea needs, what a television screen offers, and where the two fail to meet."
+   ]
+  },
+  {
+   "title": "How print shaped public talk",
+   "text": [
+    "For several centuries, Postman argued, public argument ran on print. A reader could pause, go back a sentence, check one claim against another page, and set one argument against its rival. Print rewarded sequence and logic. A long paragraph assumed the reader could follow reasoning from premise to conclusion, and a long speech assumed an audience with the patience to listen to it.",
+    "He traced this to the rise of the printed word, when newspapers, pamphlets and books gave ordinary citizens a way into political debate. The public that grew up around them expected readers to weigh evidence, and the people who wrote for them expected to be checked. That public was not wiser than ours, and Postman did not present print as a golden age. But its habits were built around the written word, and its entertainments and its arguments shared the same grammar.",
+    "This matters because a medium trains attention without anyone noticing. Print makes the reader slow and linear. Its typography is a discipline: lines of type, arranged in order, asking you to keep up. Someone who has spent years with that discipline expects an argument to have a shape, and feels uneasy when a claim arrives with no reasons attached.",
+    "Postman's account of print also explains why written argument could feel so demanding. A page offers no way to hurry the reader along. Its authors could assume that a claim would be read in order, that a term defined earlier would still be remembered, and that an objection could be raised and answered in the next paragraph. Those assumptions shaped the arguments people made, and they shaped the public who learned to make them.",
+    "The point is narrow but important. The forms of public talk depend on the tools that carry them. When the tools change, the expectations change with them, often before anyone has decided that they should."
+   ]
+  },
+  {
+   "title": "Television and the form of ideas",
+   "text": [
+    "Television, Postman argued, asks for something different. Its basic unit is the image, and its basic rule is speed. A picture arrives whole and asks for no sequence. A programme cuts from one scene to the next, and a viewer who looks away for a moment loses little more than the mood. Ideas that need a paragraph to unfold have no natural home on a screen.",
+    "He drew on Marshall McLuhan, the Canadian thinker who had argued that the medium is itself a kind of message. Postman accepted the core of that idea, though he cared less about the machinery than about the habits it builds. A medium's form makes its own claims about truth, about what matters, and about how we should spend our attention. Television tells us that what matters is what is vivid, brief and happening now.",
+    "The consequence is that content has to adapt. A politician on television must look at ease, a teacher must hold attention, and a preacher must be quick and warm. The message is not destroyed, but it is reshaped to fit the screen, and after years of that reshaping the audience begins to expect it everywhere.",
+    "Consider how a single image works. A picture of a flood or a famous face conveys a feeling at once, but it cannot show a cause, a range of options or a qualification. To include those things, the broadcaster must add speech, and speech on a screen is usually subordinate to the picture. The viewer is left with a strong impression that arrives quickly and leaves just as quickly, and little reason to test it.",
+    "Postman was not against pictures. He was asking what the habit of watching does over time. Each medium changes which questions seem natural to ask, and television made the question of whether something is interesting more pressing than the question of whether it is true."
+   ]
+  },
+  {
+   "title": "News as a stream of unrelated items",
+   "text": [
+    "Postman's best-known example comes from the news. Broadcasters often moved from one item to the next with a stock phrase, \"Now... this\". A report of a terrible event would be followed by a cheerful advertisement for a holiday or a car. The phrase announced that the two had nothing to do with each other, and it asked the viewer to feel the first and forget it when the second arrived.",
+    "For Postman the phrase revealed the logic of the whole medium. News on television was not organised to explain the world. It was organised to hold attention, and the easiest way to hold attention is to keep the stream moving. A story about a crisis is kept only long enough to be felt, then replaced by one that is new and bright. Nothing connects, so nothing needs to be understood.",
+    "He described the result as a kind of peek-a-boo world, in which things appear and vanish and nobody asks where they went. The viewer learns to be a spectator of many small emergencies, each lasting a few seconds, none demanding a response.",
+    "The effect is strongest when the items are chosen for their emotional force. A flood in one country, a scandal in another and a sporting result are presented in the same tone and given the same few seconds. Whatever the viewer felt during the first item is replaced by the next, and the sequence begins to look natural. Postman argued that this is how a medium teaches its audience to accept a world without order.",
+    "Postman also noticed how little the news asked of its audience. A viewer was not required to take notes, to check a figure or to remember what was said the night before. The programme needed only attention for a few seconds at a time. Over years, that low demand can become an expectation, so that a serious subject feels out of place unless it is delivered with the same ease as everything else.",
+    "His concern was not that the news was false. It was that the form trains people to treat the world as a series of disconnected feelings. A newspaper reader can see that one story belongs with another. A viewer of the evening broadcast often has to supply those links alone, and most of the time nobody asks them to."
+   ]
+  },
+  {
+   "title": "Politics as a performance",
+   "text": [
+    "The clearest case, for Postman, was politics. He compared the debates between Abraham Lincoln and Stephen Douglas in 1858, when speeches ran for hours and crowds followed long arguments about slavery and the law. Those audiences expected sustained reasoning. A candidate had to be understood, not simply seen, and the listeners were equipped to judge the difference.",
+    "Set beside them the campaigns of the television era, where a candidacy might be shaped by a series of short advertisements. The question shifts from what a candidate argues to how the candidate looks, sounds and seems to the viewer. Image, humour and tone become the substance, because those are what the medium carries well.",
+    "Postman was not claiming that nineteenth-century politicians were wiser people. He was pointing out that they operated in a medium that allowed argument at length, and that their audiences had been trained to follow it. When the medium changed, the rules of persuasion changed too, and voters learned to judge a campaign as they would judge a show.",
+    "The contrast is not that the earlier debates were free of rhetoric or flattery. Postman knew that nineteenth-century speakers exaggerated and insulted one another. The difference lay in what the audience was prepared to tolerate. A long speech on a single question was a normal thing to hear, and a crowd that listened for hours was judging the argument itself rather than the speaker's appearance.",
+    "Postman's example of the campaign is not a plea for the old speeches. It is a question about what a democracy needs from the people who choose its leaders. A public that can follow a complicated argument for an hour is harder to manipulate than one that responds only to a face and a slogan. The medium decides which capacity is exercised, and the habit of exercising it is passed on.",
+    "This is where his analysis becomes uncomfortable. A politician who wants to be heard must play to the form. One who refuses is seen as dull, and dullness can be read as a failure of nerve rather than a sign of seriousness."
+   ]
+  },
+  {
+   "title": "Schools, churches and the screen",
+   "text": [
+    "Postman extended the argument beyond politics, to education and religion. Schools, he thought, were starting to compete with the screen for attention, and some teachers had begun to imitate its style, with quick cuts, bright visuals and lessons short enough not to bore. A student raised on television may come to expect that learning should feel like being entertained, and find the slow work of a textbook unbearable.",
+    "Religion faced a similar pressure. Preachers and television evangelists learned to package faith as an experience that would hold a viewer for an hour. Once faith is offered as entertainment, it becomes a product to consume rather than a practice to take up. Postman was describing the strain any serious discipline faces when it must be delivered through a show.",
+    "What did he propose in return? He did not call for a return to an earlier age, and he did not offer a list of banned programmes. His remedy was awareness. Readers, viewers and especially teachers should ask what a form does before they ask what it says. They should notice when a medium rewards speed over thought, and decide when to step away from it.",
+    "Postman's point about schooling also concerned the purpose of learning. If a lesson is valued mainly for its entertainment, then the hard parts of a subject, such as memorising dates, practising grammar or working through proofs, appear to have no value. The student learns to measure education by how it feels, and the teacher is pressed to supply the feeling. Postman saw this as a quiet shift in what people believed schools were for.",
+    "The book's lasting value lies in that question. Before you judge a news item, an election or a sermon, ask what the medium demands of its audience. Postman's warning was that we would stop asking, and notice the loss only once the amusement was complete."
+   ]
+  }
+ ],
+ "sources": [
+  "Neil Postman, Amusing Ourselves to Death: Public Discourse in the Age of Show Business (Penguin Books, first published 1985), ISBN 9780140094381, https://openlibrary.org/isbn/9780140094381"
+ ]
+}
+''',
+  'summaries/atomic-habits.json?v=2fcf5ec96394': r'''
+{
+ "format": 1,
+ "book": "atomic-habits",
+ "title": "Atomic Habits",
+ "author": "James Clear",
+ "year": 2018,
+ "language": "en",
+ "words": 2130,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Small changes that compound",
+   "text": [
+    "James Clear opens with a lesson in arithmetic. If you improve by a small fraction each day, you end the year far better than you started, and if you slip by the same fraction each day, you decline almost to nothing. The sums look trivial in any single moment and enormous over time. Clear uses this compounding effect to argue that habits, the small actions we repeat with little thought, are the units of our lives in which progress accumulates.",
+    "He defines a habit as a behaviour that has become automatic through repetition. Brushing your teeth, checking your phone on waking, or reaching for a snack at the same time each afternoon are all habits, and together they account for a large share of what we do each day. Clear suggests that the useful question is not whether we have habits but which ones we have, since the habits we keep shape the person we become over the years.",
+    "The book rests on the idea that results come from the systems behind them. Clear describes a trap in which people set a goal, such as losing weight or writing a book, and then drift back to their old routines once the goal is announced. A goal tells you where you want to be. A system is the set of daily habits that moves you in that direction, whether or not you feel motivated on a given day. Clear puts it bluntly: under pressure we \"fall to the level of your systems\" rather than rise to the level of our goals.",
+    "Clear illustrates the point with the British cycling team, which after years of poor results began to pursue what its coach called the aggregation of marginal gains. The idea was a series of small improvements, in sleep, equipment, hand washing and many other details, each too small to notice alone. The team's later success in major championships showed how small gains add up. For a reader, the lesson is that progress rarely needs a dramatic change. It needs a steady refinement of what one does every day.",
+    "The same logic applies to learning. Reading one useful idea a day changes little in a week, but the habit of reviewing one idea a day becomes a substantial body of knowledge over a year. Clear's point is that the size of a single change matters less than whether it can be repeated often enough to compound."
+   ]
+  },
+  {
+   "title": "The loop behind every habit",
+   "text": [
+    "Clear describes every habit as a loop with four stages: a cue that signals an opportunity, a craving for the reward the habit promises, a response that is the action itself, and a reward that satisfies the craving. The loop explains why habits feel automatic. Once the cue appears, the craving rises almost without thought, and the response follows. The reward closes the loop and teaches the brain that the behaviour is worth repeating.",
+    "Because the loop runs on cues, cues matter more than our good intentions. Someone who hopes to read before bed will struggle if the book sits on a high shelf and the phone rests on the pillow. The phone is visible, the response is easy, and the reward, a few minutes of scrolling, arrives at once. To change a habit, Clear suggests changing the cues that trigger it, rather than relying on willpower alone to win each contest.",
+    "He distinguishes between habits tied to a result and habits tied to an identity, a theme he develops later. Some habits attach themselves to a particular outcome, such as running a race, and fade once that outcome is reached. Others express a belief about who one is, and they tend to last. Clear argues that the most durable habits begin with the question of what kind of person one wants to become, and then act that person out in small ways.",
+    "Finally he argues for patience with the process. Progress often looks flat for a long time and then changes suddenly. He uses water as an example: heated to 211 degrees Fahrenheit it is hot but still liquid, and at 212 degrees it boils. The extra degree looks trivial, yet it produces a visible change. Many people quit during the flat stretch, just before their effort begins to show results. Clear calls this stretch a plateau of latent potential.",
+    "The lesson for anyone building a habit is that a plateau is not evidence of failure. It is the stage at which the work is being stored, even though nothing visible has changed yet. Clear encourages readers to keep the routine going through this period, because results tend to arrive later than the effort that produced them."
+   ]
+  },
+  {
+   "title": "Making the habit obvious",
+   "text": [
+    "The first of Clear's four laws is to make the habit obvious. He recommends starting with an inventory of your current habits, written down, with the cues around each one noted. A habit scorecard, on which each daily behaviour is marked as good, bad or neutral, makes the pattern visible. Most people are surprised by how much of their day is run by habits they never chose consciously.",
+    "Once the inventory is clear, the next step is to plan the new habit in advance by stating when and where it will happen. Clear calls this an implementation intention, a sentence that names a time and a place. A plan that says a habit will happen in the kitchen after breakfast is far more likely to be carried out than a vague wish to read more someday.",
+    "Clear's best-known tool is habit stacking, which attaches a new habit to one that is already established. The formula is to say, after a current habit, I will do the new one. After I pour my morning coffee, I will write down one priority for the day. The existing habit becomes the cue, and the new one rides along with it, so no extra reminder is needed.",
+    "Environment is the quiet partner of this law. Clear argues that we are more influenced by what we see than we admit, so arranging a space around good habits matters. Keeping fruit on the counter and hiding the biscuit tin, placing running shoes beside the bed, or leaving a book open on the sofa all make the right action the obvious next step. Changing the room is often easier than changing the person who lives in it.",
+    "Clear also recommends making the first step visible. A book left on the pillow, a pair of shoes by the door or a glass of water set out the night before each lower the barrier to starting. The habit then begins with an action that takes almost no thought, and that is the easiest way to get it going."
+   ]
+  },
+  {
+   "title": "Making the habit attractive and easy",
+   "text": [
+    "The second law is to make the habit attractive. Clear notes that habits spread through social norms, because we copy the behaviour of people we admire and belong to. Joining a group whose members already do the thing you want makes it feel normal. He also describes temptation bundling, which pairs an action you need with one you enjoy, such as listening to a favourite audiobook only while on the treadmill.",
+    "The third law is to make the habit easy. Clear argues that most people overestimate how much they will accomplish in a day and underestimate the friction a new routine creates. The remedy is to shrink a habit until it takes two minutes or less to start. Reading one page instead of a chapter, or putting on the running kit before deciding whether to run, keeps the first step small and lets the habit take root.",
+    "Clear also argues that the level of difficulty matters. Tasks that are too easy bore us, and tasks that are too hard make us quit. He suggests aiming for the point where a task is challenging but still within reach, where success comes most of the time. He treats this as a sign that habits last when they stretch us only slightly, and he returns to the idea in several chapters.",
+    "The fourth law is to make the habit satisfying. Humans repeat what feels rewarding, and a habit with an immediate payoff survives longer than one with a distant reward. Clear recommends tracking progress, since seeing a row of ticks on a calendar gives a small hit of satisfaction. He also suggests a habit contract or an accountability partner, because the discomfort of letting someone down can be strong enough to carry a habit through a bad week.",
+    "Clear notes that the right reward depends on the person, so readers should choose what feels satisfying to them rather than copying someone else's motivation. What matters is that the experience of the habit feels good enough to repeat, and that the reward arrives close to the action rather than months later."
+   ]
+  },
+  {
+   "title": "Becoming the person you want",
+   "text": [
+    "Clear's most distinctive idea is that habits work best when they are linked to identity. Every action can be treated as a vote for the sort of person one wants to be. A single vote seems to change nothing, but repeated votes decide the outcome. Someone who keeps choosing to exercise, read or write gradually stops thinking of these acts as chores and starts to see themselves as a runner, a reader or a writer.",
+    "The approach begins with the question of which identity is worth building. Clear suggests writing down the beliefs one wants to hold about oneself, such as being healthy or being someone who keeps promises, and then looking for small actions that prove them. Each completed habit is evidence for the new identity, and evidence is what makes a belief stick. He presents identity as something that grows from action, rather than something that has to be settled before action can begin.",
+    "Clear pairs this with the idea that environment shapes identity too. People who belong to a community that reads, trains or saves money find those habits easier to keep, because the community confirms who they are. Surroundings signal what is normal, and Clear suggests choosing where one spends time with the same care as choosing what one does each day.",
+    "The chapter also warns against basing identity on outcomes. A person who calls themselves a writer only after publishing a book is waiting for permission. A person who writes a page every morning already is one. Clear's advice is to define the identity by the behaviour, so that each day offers a chance to prove it, rather than waiting for a result that may take years to arrive.",
+    "Clear also warns that an identity can become an excuse. Saying that one is simply not a morning person can close the door before anyone has tried. The alternative is to ask what a person who did enjoy mornings would do, and then to do one small version of it. The identity becomes a question to act on, rather than a verdict to accept."
+   ]
+  },
+  {
+   "title": "Breaking bad habits and staying on track",
+   "text": [
+    "The second half of the book turns the four laws around. To break a bad habit, make it invisible, unattractive, difficult and unsatisfying. Clear suggests removing the cues that trigger the behaviour, such as unsubscribing from shopping emails or keeping sweets out of sight. The aim is to make the wrong action harder to reach, so the brain never receives the signal it needs.",
+    "He advises making the harmful action unattractive by seeing its true cost, in money, time or health, which weakens the craving. He suggests pairing the habit with a consequence that stings, and making it difficult by adding steps between the impulse and the act. Each added step is a moment in which the old impulse can fade, and in many cases it does not return.",
+    "Relapse is part of the process, and Clear argues that how one responds to a slip matters more than the slip itself. His rule is never to miss twice. One missed day is an accident, but two in a row start a new pattern. Returning quickly keeps the identity and the system intact, and the habit regains its place in the loop.",
+    "The book ends by returning to small steps. Clear asks readers to focus on the next action rather than the finish line, to design their environment and identity together, and to accept that a good system carries them over the days when motivation is low. His final point is that a better life is built from ordinary actions repeated with care, and that the people who change most are those who attend to the system rather than the goal alone.",
+    "Clear also suggests reviewing habits regularly, perhaps once a week, to see which ones are working and which need a new cue or a smaller first step. The review is not a test of character. It is a chance to adjust the system, and he believes that is where lasting change is made."
+   ]
+  }
+ ],
+ "sources": [
+  "James Clear, Atomic Habits (Avery, 2018), ISBN 9780735211292, https://openlibrary.org/isbn/9780735211292"
+ ]
+}
+''',
   'summaries/business-adventures.json?v=db3c356ef882': r'''
 {
  "format": 1,
@@ -92,6 +322,232 @@ const Map<String, String> kEmbeddedSummaries = {
  "sources": [
   "John Brooks, Business Adventures: Twelve Classic Tales from the World of Wall Street (Open Road Media, 2014), ISBN 9781497644892, https://openlibrary.org/isbn/9781497644892",
   "Bill Gates, The best business book I've ever read, GatesNotes, 2014, https://www.gatesnotes.com/Business-Adventures"
+ ]
+}
+''',
+  'summaries/cosmos.json?v=66b83359b747': r'''
+{
+ "format": 1,
+ "book": "cosmos",
+ "title": "Cosmos",
+ "author": "Carl Sagan",
+ "year": 1980,
+ "language": "en",
+ "words": 2113,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A calendar for the universe",
+   "text": [
+    "Carl Sagan opens Cosmos with a thought experiment. Imagine the whole history of the universe squeezed into a single calendar year. The Big Bang falls on the first of January. The dinosaurs rise around Christmas and vanish a day or two before the year ends. Our own human ancestors appear only in the final hour of December 31, and our species only in the last few minutes. All of recorded history fits into the final seconds before midnight.",
+    "The calendar is an exercise in proportion. Ordinary measures of time, a lifetime or a century, are far too short to hold the cosmos, and a figure such as more than ten billion years means little until it is set against something we can picture. Sagan's method is to find a scale the mind can grasp and stretch it until the universe fits. Each month of the calendar stands for more than a billion years of cosmic history. The exercise flatters no one. It asks how much of the story belongs to us, and the honest answer is a very small part.",
+    "Sagan does not stop at numbers. He takes the reader on a tour of the solar system, imagines a ship that carries us from planet to planet, and argues that a true picture of the cosmos changes the person who holds it. Science, for him, is less a store of facts than a way of checking what we believe against what happens. Each later chapter builds on that method, moving from ancient astronomers to the planets, then to the stars that forged the chemical elements, and finally to the responsibilities that knowledge brings. The book is written as an invitation rather than a catalogue of discoveries.",
+    "Sagan's tone matters here. He writes as someone who has spent a lifetime looking at the sky and still finds it astonishing, and he trusts the reader to share that feeling without being told how to feel. The calendar, the imagined ship and the tour of the planets are invitations to look again at what seems ordinary. A reader who accepts them comes away with a changed sense of scale, and that change is the first step toward the responsibility Sagan discusses at the end."
+   ]
+  },
+  {
+   "title": "Measuring what cannot be touched",
+   "text": [
+    "The history of astronomy in Cosmos begins in Alexandria, where a great library gathered scrolls from across the Mediterranean world. Among its scholars was Eratosthenes, who learned that at noon on the summer solstice the sun shone straight down a well in Syene, far to the south, while at Alexandria a vertical stick cast a shadow. Assuming the Earth was round and the sun very distant, he could work out the angle of that shadow and the distance between the two cities. From this he estimated the circumference of the Earth, and his figure came remarkably close to the true value.",
+    "Sagan admires the method. Nobody needed to walk to Syene to learn the size of the planet. A careful observer with a stick, a few assumptions and some geometry could measure what could not be touched. Astronomy, in this telling, is largely the art of reasoning from shadows, light and motion. The same spirit shows in Aristarchus of Samos, who proposed that the Earth travels around the sun. His idea was set aside for many centuries, partly because it seemed to clash with everyday experience and with the apparent motion of the stars. Some ancient ideas were not foolish. They were simply ahead of their evidence.",
+    "Sagan also dwells on the library itself. Its collections were eventually lost through war, neglect and fire, so that much of what its scholars knew survived only in fragments and in the works of later writers. He presents this as a warning. Knowledge is not a permanent possession. It has to be copied, taught and argued over, or it can vanish. The loss of Alexandria was not a single catastrophe but a slow erosion, and Sagan returns to the theme when he considers the spread of ignorance in his own time.",
+    "The calendar and the library share a lesson. Human knowledge is young, fragile and built from many small measurements. Eratosthenes did not need to know the size of the Earth exactly to make progress. What he had was a method that others could test and improve. Sagan wants readers to see the history of science as a conversation carried on across centuries, in which each generation inherits a partial map and extends it."
+   ]
+  },
+  {
+   "title": "Worlds seen and unseen",
+   "text": [
+    "The next revolution in Cosmos arrives with Johannes Kepler and Galileo Galilei. Working from the careful observations of Tycho Brahe, Kepler found that the planets move in ellipses rather than perfect circles, and that a planet's speed changes along its orbit. Sagan describes Kepler's delight in discovering mathematical order in the heavens, even though Kepler's own search for harmony mixed sound mathematics with mystical ideas about the spheres.",
+    "Galileo's telescope, turned on the sky in 1609, revealed mountains on the Moon, moons circling Jupiter and the changing phases of Venus. Each observation ran against the authority of Aristotle and of the Church, which held that the heavens were perfect and the Earth lay at the centre. Sagan treats Galileo as a figure who understood that the evidence of the senses, extended by instruments, could overturn received doctrine. The trial that followed in 1633 forced him to recant, but the observations stood.",
+    "Sagan also tells the story of Giordano Bruno, burned in Rome in 1600 for teaching that the stars were distant suns with worlds of their own. Bruno had gone further than the evidence allowed, yet his imagination pointed in a direction that later science would confirm. Once the Earth was seen as one planet among others, the question of whether other worlds existed became an open scientific question. Sagan returns to it again and again, because it remains open.",
+    "The part ends with a reflection on how quickly our picture of the universe changed. Within a few centuries the sky went from a dome with the Earth at its centre to a vast and mostly empty space holding billions of galaxies. The pace of that change is itself a lesson. Human beings have been wrong about the cosmos many times and have corrected themselves. The corrections came from instruments, arithmetic and a willingness to let the evidence decide."
+   ]
+  },
+  {
+   "title": "Stars that made us",
+   "text": [
+    "The chapter on stars holds the most famous argument in the book. Sagan explains that stars shine by fusing light elements, mostly hydrogen, into heavier ones. The Sun turns hydrogen into helium, and in the hearts of larger stars helium is built into carbon, oxygen and, eventually, iron. When such stars die, some scatter these elements into space, where they later become part of new stars, planets and living things. The carbon in our bodies and the iron in our blood were made inside stars.",
+    "Sagan describes this as a kind of kinship with the cosmos. Our atoms did not come from nowhere, and they were not placed in us by a special act of creation. They were forged in ordinary processes that run everywhere in the universe. He is not claiming that matter is alive. His claim is that the material of life is the material of the stars, and that a universe which has produced beings able to ask where they came from has, in some sense, become aware of itself.",
+    "From there Sagan moves to life on Earth. He traces how simple chemistry produced molecules able to copy themselves, and how these gave rise over billions of years to bacteria, then to plants and animals, through the process of natural selection. He stresses the timescale. Most of the Earth's history passed with only microscopic life, and the vast diversity of today's species is a late development. The timescale makes plain that evolution has no goal in view. It is the slow consequence of variation and survival.",
+    "The chapter also leads Sagan to ask why we bother to know these things at all. Knowing where the elements came from changes how a person sees a pebble, a meal or a night sky. Sagan argues that such knowledge carries an ethical weight. If we are made of the same stuff as the stars, then we are part of a larger process, and we have a stake in what that process produces next. The scientific view does not diminish human life. It places it in a setting that is larger and more interesting."
+   ]
+  },
+  {
+   "title": "Worlds next door",
+   "text": [
+    "Sagan's own research on planets appears in this part. He describes Venus, the planet closest in size to the Earth, whose thick clouds of carbon dioxide trap heat so effectively that its surface is hot enough to melt lead. Venus is a warning about the greenhouse effect, the process by which a planet's atmosphere holds in heat from the sun. Sagan had studied this process for years, and he used Venus to show that a world can be transformed by chemistry operating over long periods.",
+    "Mars receives similar attention. Sagan describes the canals that earlier observers claimed to see, and how spacecraft, beginning with the Mariner flights, revealed a cratered, dry and cold world. He does not rule out life. He describes the Viking landers of 1976, which searched Martian soil for signs of microbes. The results were ambiguous, and Sagan treats that ambiguity honestly. The question of whether life exists beyond the Earth remains open, and it deserves the same care as any other scientific question.",
+    "Sagan turns next to the outer planets, and to Titan, the largest moon of Saturn, whose thick atmosphere is mostly nitrogen and which Sagan regarded as a place of interesting chemistry. The outer planets are cold and remote, yet he argues that the solar system is an open laboratory for comparative planetology. Each world offers a test of ideas about climate, chemistry and the conditions that make life possible, and each test sharpens our understanding of the one world we can live on.",
+    "The part closes with an argument about perspective. Venus and Mars show how easily the fate of a planet can tip. The Earth's climate depends on a delicate balance of gases and sunlight, and small changes accumulate. Sagan does not say that the Earth will become Venus. He says its condition is fragile enough to deserve care, and that knowing how other worlds came to be as they are is part of knowing how to keep this one habitable.",
+    "Sagan's comparative method also carried a warning about certainty. Early observers described Venus as a possible tropical paradise and reported canals on Mars, and they were careful people using the best instruments of their day. Better data corrected them. Sagan wants readers to hold their own conclusions with the same provisional confidence, ready to revise them when a new spacecraft or a new measurement arrives."
+   ]
+  },
+  {
+   "title": "Who speaks for Earth",
+   "text": [
+    "The final chapters turn from planets to people. Sagan describes the arms race of the Cold War and the stockpiles of nuclear weapons, numbering in the tens of thousands, held by the two superpowers. He argues that decisions about these weapons are made by very few people with a narrow view of the stakes. The scale of possible destruction is beyond what any individual can comprehend, and yet individuals are the ones who must choose to stop it.",
+    "Sagan's chief concern is what he calls a planetary perspective. A nuclear war would damage the living systems that support every nation at once, and its harm would not respect borders. The Earth is one system, and the people who understand that system have a duty to say so. Sagan does not see this as a matter for specialists alone. He sees it as a question that every citizen can grasp once the scale of the cosmos has been felt.",
+    "He returns to the Library of Alexandria as a parable. The knowledge gathered there was lost not in one act of destruction but through neglect, conflict and the decline of the institutions that kept it alive. A civilisation can forget how to do what it once knew. Sagan asks his readers to guard the tools of science, schools, libraries and free inquiry, because these are what allow a species to remember and to correct its mistakes.",
+    "The book ends with a question rather than a verdict. Sagan asks who speaks for the Earth, and answers that the task falls to anyone who knows the planet's scale and fragility and is willing to say so. He does not ask readers to become experts. He asks them to take seriously what the cosmic perspective shows: that the planet is small, rare and shared. He asks them to act as though the future depends on that knowledge, because it does."
+   ]
+  }
+ ],
+ "sources": [
+  "Carl Sagan, Cosmos (1980), ISBN 9780345539434, https://openlibrary.org/isbn/9780345539434"
+ ]
+}
+''',
+  'summaries/deep-work.json?v=9ec8a24a45cc': r'''
+{
+ "format": 1,
+ "book": "deep-work",
+ "title": "Deep Work",
+ "author": "Cal Newport",
+ "year": 2016,
+ "language": "en",
+ "words": 2063,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "The value of focus",
+   "text": [
+    "Cal Newport opens with a claim that sounds old-fashioned: the ability to focus without distraction on a demanding task is becoming both rarer and more valuable. He calls this deep work, professional activity performed in a state of distraction-free concentration that pushes cognitive abilities to their limit. Deep work creates new value, improves skill and is hard for others to copy. Shallow work, by contrast, is logistical, is usually done while distracted, and rarely creates much that is new.",
+    "Newport, a computer science professor at Georgetown University, builds the case from his own field and from people who work at the edge of their knowledge. He argues that the economy rewards those who can master hard material quickly, and that the ability to learn complicated things is a skill that can be trained. Those who learn fast and produce high quality work can capture a large share of the rewards, while those who spend their days answering messages are easy to replace.",
+    "He states a hypothesis at the heart of the book: those who cultivate a deep life will thrive. The hypothesis has two parts. The first is that the ability to focus deeply is a real productivity advantage. The second is that this ability is fragile, because modern tools and habits, especially constant email and social media, train the mind to seek small rewards and to resist sustained effort.",
+    "Newport does not reject technology. He argues that the way we use it matters, and that many people adopt tools without asking whether those tools serve their goals. The chapters that follow give readers a way to decide what deserves their attention, and then to protect the time needed to give it. The first step is to recognise that focus is a skill, and a skill that can be lost through neglect.",
+    "Newport's hypothesis has a practical side. Readers are asked to notice how often their attention moves during a working hour, and to count the number of times they switch tasks. Most people are surprised by the total. The count gives a baseline, and a baseline makes it possible to decide which habits to change first and how much time to protect."
+   ]
+  },
+  {
+   "title": "The hive mind and the scarce mind",
+   "text": [
+    "Newport describes a style of work he calls the hyperactive hive mind. In offices built around email and instant messages, people spend much of the day responding to requests, checking inboxes and trying to guess what colleagues need from them. The approach feels productive, because each reply is visible, but it crowds out the sustained thinking that produces real results. Newport argues that many organisations have made the hive mind their default without any evidence that it works well.",
+    "The second reason focus is scarce concerns the way people handle time. When every spare moment is filled with a quick check, the mind never settles into the state a hard problem requires. Newport notes that switching tasks carries a cost, because part of the attention lingers on the task just left. A person who checks email between paragraphs of a report writes more slowly and with less clarity, even when each break lasts only seconds.",
+    "Newport's answer is not to work harder in the same way, but to work differently. He points out that many accomplished people guard their concentration fiercely, and that some of them produce only a few high quality results each year. The aim is not the volume of output but its depth, measured by what the work makes possible and how much it is worth to others who depend on it.",
+    "This section of the book also argues that the market has begun to notice. People who can produce excellent work in a few focused hours are rare, and so their time becomes valuable. Newport wants readers to see deep work as an advantage they can build, rather than as a luxury reserved for monks or for professors with generous schedules.",
+    "Newport also points out that deep work is hard to measure with the tools managers commonly use, such as counts of messages sent or hours logged in meetings. Work that produces one important idea may look slower than work that produces a dozen small replies, even when the first is worth far more. Seeing this gap is the first step toward valuing depth."
+   ]
+  },
+  {
+   "title": "Four ways to schedule depth",
+   "text": [
+    "Newport describes four philosophies for fitting deep work into a working life. The monastic philosophy removes shallow obligations almost entirely, much as religious orders once did, and organises life around the work that matters most. It suits people whose jobs allow such a choice, and Newport acknowledges that most people cannot simply cut their commitments. The rest of the chapter shows how to work within the constraints people actually face.",
+    "The bimodal philosophy divides time into two modes: long stretches for deep work, and the rest for everything else. Newport gives the example of Bill Gates, who was known for taking a week alone, away from distractions, twice a year to read and think. The bimodal approach fits people with flexible calendars who can protect a block of days or weeks, and it works best when the deep period is clearly fenced off from the shallow one.",
+    "The rhythmic philosophy turns deep work into a habit. Instead of waiting for large blocks of free time, a person commits to a fixed daily period, perhaps the first hour of the morning, and does the deep work at the same time each day. Newport argues that rhythm lowers the cost of starting, because the mind knows what the time is for. For most people this is the most practical of the four, since it builds the habit without requiring a special holiday.",
+    "The journalistic philosophy is the most flexible and the most demanding. It asks people to switch into deep work whenever a gap appears, such as a train journey or an hour between meetings, and to do it well despite the interruptions. Newport admits this is hard, but he argues that a practised mind can slip into focus quickly. He presents the four philosophies as options, so that readers can choose the one that fits their work and then adjust it over time.",
+    "Newport adds a practical caution. Whichever philosophy a person chooses, the plan needs to say where and when deep work takes place, and it should be reviewed when circumstances change. A schedule that works in a quiet season may fail during a busy project, and a good plan is one that can be adapted without being abandoned."
+   ]
+  },
+  {
+   "title": "Rituals, rules and shutdowns",
+   "text": [
+    "Newport argues that success in deep work depends on rituals. A ritual is a set of conditions that signals to the mind that focus is about to begin: the same place, the same duration and the same routine of preparation. He suggests asking three questions: where will I work, how long will I work and what will the rules be. Once these choices are made, the struggle to begin shrinks and the state of concentration becomes easier to enter.",
+    "The rules he recommends are specific. Some people allow no internet access during deep work, some permit only a single pre-set goal, and some keep the phone out of the room altogether. Newport notes that a grand gesture, such as booking a hotel room to finish a manuscript, can raise the stakes. The key lies in making the rules explicit, so that the decision to be distracted is settled in advance rather than at the moment of temptation.",
+    "He also describes the shutdown ritual, which he uses at the end of each workday. The person reviews every open commitment, notes what needs to happen tomorrow, and then declares the workday finished. Newport argues that an explicit shutdown lets the mind stop worrying about unfinished tasks. Without one, the thoughts return in the evening, and the attention that should be resting drifts back to work.",
+    "Newport accepts that rituals will sometimes fail, and he suggests that the practical response is to adjust the ritual rather than abandon it. He presents scheduling as a tool rather than a punishment. Every part of the working day should have an assigned purpose, even if that purpose is rest or a meal, so that time is spent by choice rather than driven by the pressure of the next message.",
+    "Newport also suggests keeping the ritual as simple as possible. A long checklist before each session can become a reason to skip the session. A few clear steps, such as clearing the desk, setting a timer and opening the one document needed, are usually enough to mark the move into focus."
+   ]
+  },
+  {
+   "title": "Quitting the shallow",
+   "text": [
+    "The fifth part of the book addresses shallow work: the emails, meetings and small tasks that fill most professional days. Newport suggests that people should ask how much time shallow work deserves, and then keep it within that budget. Every new commitment consumes a share of attention that could have gone to deep work, so the choice about what to accept deserves deliberate thought.",
+    "He recommends making a clear decision about each message, and suggests that busy people check their inboxes on a fixed schedule rather than leaving them open all day. He points out that replies which can wait a few hours rarely cause real harm, and that the expectation of an instant answer is often created by habit rather than by any genuine need.",
+    "Newport also argues for different communication norms within teams. Instead of a constant stream of chat, a team can agree on a clear process for requests, with expected response times and specific channels for urgent matters. The aim is a shared rhythm rather than a permanent state of availability. The benefit reaches beyond any one person, since a team that protects deep work has more of it to share.",
+    "Shallow work is not always wasteful, Newport concedes, since much of it is necessary. The question is whether it is done on purpose, in a way that leaves room for the work that matters most. He proposes a simple test. A person should be able to say what their deep work is for, and then ensure that the rest of the schedule does not crowd it out.",
+    "Newport adds that saying no becomes easier when a person knows what their deep work is for. A clear purpose makes it simpler to decline a request that serves someone else's convenience more than the work that matters. The skill is less about rudeness than about being honest regarding what can be done well in the time available."
+   ]
+  },
+  {
+   "title": "Boredom, craft and the long run",
+   "text": [
+    "The final part of the book takes up the question of how to sustain depth over the long term. Newport argues that the ability to concentrate can be trained, much like physical fitness, and that it weakens when it goes unused. He recommends regular practice, and he says the mind learns to resist distraction when it is repeatedly asked to stay with a difficult thought.",
+    "He is especially direct about social media. Newport recommends a digital declutter: a period, around thirty days, in which people stop using optional technologies that add little value, and then reintroduce only those that clearly serve their goals. He argues that most tools are adopted for small benefits that add up to a large cost in attention, and that a deliberate test is the only reliable way to know which ones deserve a place.",
+    "Boredom also has a role. Newport suggests that people who never allow themselves a quiet moment lose the capacity for sustained thought. Walks, unhurried meals and time without a screen give the mind room to wander and to connect ideas. He presents boredom not as a problem to be solved but as the condition in which deep thinking often begins.",
+    "The book ends with an argument about craft. Newport believes that people who spend time on demanding work become more skilled, more satisfied and more useful to others. Deep work, in his account, is a way of making things that matter, and the willingness to focus on them is a choice open to anyone who decides to protect the time for it.",
+    "Newport also recommends reviewing one's progress with the same seriousness given to any craft. A person who keeps a simple record of hours spent in deep work, and of what that work produced, can see whether the practice is improving. The record turns a vague wish to be more focused into something that can be checked and refined."
+   ]
+  }
+ ],
+ "sources": [
+  "Cal Newport, Deep Work: Rules for Focused Success in a Distracted World (Grand Central Publishing, 2016), ISBN 9781455586691, https://openlibrary.org/isbn/9781455586691"
+ ]
+}
+''',
+  'summaries/factfulness.json?v=7b83521173d9': r'''
+{
+ "format": 1,
+ "book": "factfulness",
+ "title": "Factfulness",
+ "author": "Hans Rosling",
+ "year": 2018,
+ "language": "en",
+ "words": 2045,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Why we get the world wrong",
+   "text": [
+    "Hans Rosling, a Swedish doctor and public health researcher, spent years asking people simple questions about the world. He wrote the book with his son Ola and his daughter-in-law Anna Rosling Rönnlund. The questions covered population, health, poverty and education. The answers were consistently gloomy, and the people giving them included university graduates who were well read and quite sure of themselves. Factfulness is the term Rosling uses for the habit of seeing the world through facts.",
+    "The best-known part of the book is a quiz with three possible answers to each question. A chimpanzee choosing at random would get about a third of the questions right. Rosling's point is that a random guesser would beat most of the people he tested, and that the errors were not random at all. They leaned in one direction, toward a bleaker view of the world than the data show.",
+    "Rosling argues that these mistakes come from instincts, not from stupidity. Our minds evolved to notice danger, to form quick groups and to rely on stories. Those instincts helped our ancestors on the savannah, but they lead us to misjudge a world where most people live in relative safety and comfort. He names ten of them and gives each a chapter, and the book's aim is to make them visible so that they can be checked against evidence.",
+    "The method is simple to state. Before reacting to a claim, ask what the facts say, and check them against a sound source. Rosling does not ask readers to trust him. He asks them to test their own assumptions against the numbers, which he presents in graphs that show how things have changed over time. The instincts he describes fall into a few groups, and taking them in turn shows how each one distorts a different part of our view.",
+    "Taking one instinct at a time makes it easier to notice when it is at work in our own reading of the news. The instincts also tend to reinforce one another, so a single misleading story can trigger several at once. Seeing the separate parts makes it possible to check each one, rather than accepting the whole picture on feeling alone."
+   ]
+  },
+  {
+   "title": "The gap and the negative",
+   "text": [
+    "The first instinct is the gap instinct. We divide the world into two camps, the rich West and the poor rest, and assume that the gap between them is wide and fixed. Rosling argues that most of the world now sits in the middle. Using income and health data, he shows that a large share of people live in middle-income countries, with lives that differ from the rich world in degree rather than in kind. The old picture of two worlds is out of date.",
+    "The negativity instinct is the tendency to notice bad news and remember it. Rosling observes that news reports events, and events are by nature things that happen suddenly. A steady improvement, such as a fall in child deaths, is invisible in the news because nothing dramatic occurs. Over time, people hear more about disasters than about progress, and their picture of the world darkens even as conditions improve.",
+    "Rosling is not asking people to ignore suffering. He argues that the purpose of knowing the trend is to act sensibly on it. A world that is improving still has many problems, and knowing that a problem is shrinking shows where effort has worked and where it needs to go. The aim is accuracy, not complacency, and an accurate view helps people decide where to spend their time and money.",
+    "He also offers a practical check. When hearing a bad news story, ask whether it reports a change or a condition, and whether the condition is improving. A story about a disaster can be true and still sit within a trend that is good. Keeping both in mind prevents the negativity instinct from turning a series of bad events into an overall verdict on the world.",
+    "Rosling reminds readers that a trend is not a promise. Progress can stall or reverse when wars, epidemics or poor policies intervene, so the point of tracking the numbers is to see clearly what has happened and to notice when it stops. A trend is a reason to look more carefully, not a reason to stop looking."
+   ]
+  },
+  {
+   "title": "Straight lines and fear",
+   "text": [
+    "The straight line instinct is the habit of assuming that a trend will continue in a straight line. Rosling notes that a population graph curving upward looks as if it will climb forever, when many such curves in fact level off. World population is still growing, but it is expected to slow as families have fewer children. Reading a curve as a bend rather than a line is a more accurate habit, and it changes what one expects the future to look like.",
+    "The fear instinct makes us attend to risks that feel frightening, even when they are rare. Rosling discusses the way people fear dramatic and sudden dangers, such as plane crashes or terrorism, more than common ones, such as disease, road accidents or everyday hazards. The result is that attention and money flow to the wrong problems. He suggests comparing the size of a risk with the size of its harm, and asking whether the fear fits the numbers.",
+    "The size instinct is the tendency to focus on the size of a number without considering what it is compared with. Rosling gives examples of large numbers that sound impressive until they are set beside the population they belong to. A thousand deaths in a country of a hundred million people is a different fact from a thousand deaths in a small town. The habit is to ask for the proportion, rather than the total alone.",
+    "Rosling's advice on these three instincts is similar. Rather than letting a line, a fear or a large number steer the judgement, look for a second number that puts it in context. Compare the trend with its starting point, compare the risk with its usual rate, and compare the total with the population it describes. The extra step costs little, and it often changes the conclusion.",
+    "Rosling's examples often come from his own work in public health, where a single number could mislead an entire committee. Asking for a second figure is a habit anyone can adopt in a meeting, in a newspaper or in a conversation with a friend, and it costs no more than a moment of attention."
+   ]
+  },
+  {
+   "title": "Generalising and destiny",
+   "text": [
+    "The generalisation instinct is the tendency to sort the world into groups and assume that everyone in a group is alike. Rosling admits that categories are useful, and he uses them himself. The danger comes when a category hides differences that matter. Countries, cultures and continents contain wide variety, and a generalisation that describes an average can be badly wrong about any particular case.",
+    "The destiny instinct is the belief that some countries or peoples are fixed in their situation by culture, religion or geography. Rosling argues that such explanations are often offered after the fact, and that they fail to predict change. He points to countries that have transformed their health and income within a few decades, and he says the transformation was driven by policies, schools and public institutions rather than by an unchangeable national character.",
+    "The single perspective instinct is the habit of seeing every problem through one lens, whether that is a single cause, a single solution or a single professional view. Rosling recommends using several lenses on the same problem, and he urges readers to consult more than one source. A doctor, an economist and a local worker may each see something the others miss, and a single view tends to produce a single answer.",
+    "Rosling suggests a simple habit to counter these instincts. When a statement sweeps across a whole group, ask whether it holds for everyone in it, and if not, what the spread looks like. When a story seems to predict a fixed future, ask what has changed in the past and whether the same forces could change things again. The discipline is to keep categories useful without letting them do the thinking.",
+    "Rosling is careful to say that groups are not the enemy. The point is to notice when a group label stands in for an individual fact, and to test the label against the data that describes the people inside it. A category can start an inquiry, but it should never end one."
+   ]
+  },
+  {
+   "title": "Blame, urgency and experts",
+   "text": [
+    "The blame instinct is the habit of looking for a villain whenever something goes wrong. Rosling observes that a single cause and a single guilty party make a neat story, and neat stories spread. Real problems usually have many causes, and blaming a group or a leader can stop people from examining the systems that produced the outcome. He recommends asking what happened and why, rather than who is to blame.",
+    "The urgency instinct tells us that we must act right away, often before we have the facts. Rosling accepts that some crises need fast responses. But most urgent calls are presented as if the decision cannot wait, which leaves little room for thought. He suggests asking what would happen if the decision waited a week, and what the cost of being wrong would be, before committing to a course of action.",
+    "Rosling is also wary of experts who speak with confidence about matters outside their field. He argues that people should trust experts within their expertise, and should check whether an expert's claim fits the broader data. A specialist can still be wrong, and the habit of testing a claim against a wider sample of facts is part of being factful. Expertise is a source of facts, but it does not replace them.",
+    "Rosling's last two instincts share a common cure, which is to slow down. A decision made in haste is more likely to rest on a single story and a single villain, while a calmer look at the figures tends to reveal more complicated causes and more options. Rosling does not ask for indifference. He asks for a pause long enough to get the picture right.",
+    "A pause also helps with the emotional pull of a story. Rosling suggests that fear and anger are strongest in the first moments after a headline, and that a few minutes spent with the figures often makes the story both more accurate and less alarming."
+   ]
+  },
+  {
+   "title": "Living with the facts",
+   "text": [
+    "The final part of the book collects practical habits. Rosling suggests checking your own knowledge before accepting any claim, and asking which facts would change your mind. He recommends seeing the world as a set of numbers that can change, rather than as a fixed picture. The numbers he uses are a reminder that good news often goes unreported and that progress is slow, uneven and real.",
+    "He encourages readers to look for the most reliable data, and to be honest about the limits of their sources. Many statistics are estimates, and some are missing for poorer countries. Rosling argues that acknowledging uncertainty is better than presenting a false precision, and that a range is often more useful than a single figure. Honest doubt, in his view, is part of good thinking.",
+    "The book also argues against despair. Rosling wants readers to see that the world has made real progress in health, education and income over recent decades, and that this progress came from people making decisions and learning from them. Knowing this does not make problems disappear. It gives a more accurate map, and a map that shows progress can encourage people to keep working on what remains.",
+    "Factfulness, in the end, is a way of holding one's view of the world lightly and checking it often. Rosling asks readers to notice when their instincts are doing the thinking, to replace a feeling with a number, and to ask what the number means. The reward is a clearer picture of a world that is more complicated, and also better, than most people believe.",
+    "Rosling hoped that readers would leave the book with a few simple questions to ask of any claim. Where does this number come from? What does it compare with? Has the trend changed? Asking them in order, he argued, turns a stream of alarming headlines into a clearer understanding of the world as it is."
+   ]
+  }
+ ],
+ "sources": [
+  "Hans Rosling, Ola Rosling and Anna Rosling Rönnlund, Factfulness (Flatiron Books, 2018), ISBN 9781250107817, https://openlibrary.org/isbn/9781250107817"
  ]
 }
 ''',
@@ -184,6 +640,164 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
+  'summaries/high-output-management.json?v=f8d05fd57191': r'''
+{
+ "format": 1,
+ "book": "high-output-management",
+ "title": "High Output Management",
+ "author": "Andrew S. Grove",
+ "year": 1983,
+ "language": "en",
+ "words": 2049,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Output as the measure of managing",
+   "text": [
+    "Andrew Grove wrote High Output Management in 1983, drawing on his own experience at Intel. He had joined the young semiconductor company as one of its early employees, and he later ran it as its chief executive. The book is a practical guide for people who manage others, and it is unusually direct about what managers are for. Grove's answer is that a manager's job is to produce output, and that a manager's output is measured by what the organisation achieves under his influence.",
+    "This definition changes the way a manager thinks about the working day. Activity is not output. Attending meetings, writing reports and reviewing plans all have value only if they make the organisation do something it would not otherwise do. Grove asks managers to test their work against that standard and to notice which of their hours produce results and which merely fill the calendar.",
+    "He also insists that managers are responsible for the output of other people. Their success depends on the people who work for them, on how well those people are directed and developed, and on how the manager divides attention among competing tasks. A manager who does everything personally may look busy, but the organisation's output is limited by what one person can do with his own hands and head.",
+    "The rest of the book is an attempt to show how a manager can raise output. The main levers are leverage, the way a manager's time is spent, the conduct of meetings, the matching of direction to the people being directed, the use of indicators and feedback, and the handling of rewards and of the manager's own boss. Each of these is a practical matter, and Grove treats each one as something that can be learned and improved.",
+    "Grove writes as someone who had made the transition from engineer to manager and who had seen many colleagues struggle with it. His tone is blunt, and his examples come from the work of making chips, but his argument applies to any organisation in which knowledge work is done by teams. The question he asks is simple and demanding: what has this manager's organisation produced, and how much of it is due to him?"
+   ]
+  },
+  {
+   "title": "Leverage and the manager's time",
+   "text": [
+    "Grove's central tool is leverage. A manager's time is limited, but its effect can be multiplied through the work of others. He distinguishes between the output a manager produces with his own effort and the output that can be extended through the people, tools and routines he sets up. A good manager is one who makes each hour count for many hours of other people's work.",
+    "Delegation is the most obvious way to create leverage, and Grove's advice on it is practical. The manager should decide which tasks truly need his attention, hand the rest to people who can do them, and then leave those people to get on with the work. A manager who cannot let go loses leverage, and the organisation suffers, because the bottleneck is always the person at the top of it.",
+    "He also writes about how managers spend their time. Much of it goes to reactive work, responding to requests and crises that arrive from outside. Grove argues that managers should set aside time for proactive work, the planning, coaching and thinking that shape what will happen next, and resist the pressure to let the urgent crowd it out. Without that deliberate allocation, a manager's calendar will be decided by whoever shouts loudest.",
+    "Leverage is not a trick. It is the result of deliberate choices about where attention goes, and it compounds over time. A manager who builds a team able to work without constant supervision gains hours that he can spend on the work only he can do. The early effort of training and trust is repaid many times in the years that follow.",
+    "Grove also suggests reviewing one's own calendar on a regular basis. The question is which commitments serve the output of the team and which serve only the manager's comfort. The exercise often reveals meetings, reports and reviews that have outlived their purpose, and they can be dropped without loss to anyone.",
+    "Grove's discussion of leverage also includes a warning. A manager who measures his success by how much he personally handles will drift toward doing the work of his subordinates, because it is familiar and feels productive. The discipline is to ask, each week, which tasks have been taken over by the manager that could have been done by someone who reports to him."
+   ]
+  },
+  {
+   "title": "Meetings as the manager's work",
+   "text": [
+    "One of Grove's more surprising claims is that meetings are not an interruption of the manager's work. They are the work. In a knowledge organisation, information must move, decisions must be made and people must be aligned, and meetings are the medium through which all of this happens. A manager who treats meetings as a nuisance has misunderstood the job he has been given.",
+    "Grove distinguishes between different kinds of meetings and asks managers to run them well. A meeting should have a clear purpose, a defined output and participants who are there because they can contribute. Badly run meetings waste the time of everyone present, while well-run ones are among the most productive uses of a manager's day. The difference lies in preparation and follow-through.",
+    "He gives particular weight to the regular one-on-one meeting between a manager and each person who reports to him. These conversations allow the manager to understand the person's problems, to coach and to make expectations explicit. Grove sees them as a routine and structured part of managing, not as a reward reserved for good performance or a chore reserved for crises.",
+    "The discipline Grove recommends is to prepare for meetings, to follow up on what they decide, and to judge them by the output they produce. A meeting that ends without anyone knowing what to do next has failed, however pleasant the conversation was. Grove's test is whether something changed in the organisation because the meeting took place.",
+    "Grove's view of meetings also reflects his view of information. Information that stays in one person's head or one person's inbox has little value to the organisation. Meetings are one of the places where information is shared, tested and turned into action, and a manager who understands this will treat the calendar as a tool for the output of the whole team."
+   ]
+  },
+  {
+   "title": "Matching direction to task maturity",
+   "text": [
+    "Grove describes how a manager should adapt to the people he manages. The right style depends on what he calls task-relevant maturity, meaning a person's ability and willingness to do a particular job. A new employee with little experience needs close direction. A seasoned professional with a good record may need only a clear goal and room to act.",
+    "Grove's advice is to match the level of direction to the level of maturity. Too much direction with an experienced person breeds resentment and wastes talent. Too little with a novice leads to errors and frustration. The manager's skill lies in reading the person and the task, and adjusting between the two as circumstances change.",
+    "He stresses that maturity is specific to a task rather than a general judgement of a person. The same engineer can be highly capable in one area and new in another. A manager should therefore revisit the question as tasks change, and should avoid labels that become self-fulfilling. A person who has been treated as unable to do something is unlikely to learn to do it.",
+    "The approach resembles the situational leadership models that were popular in the same decades, and Grove presents it as an everyday tool rather than as a theory. It asks the manager to be honest about what each person can do at present, and generous enough to give them the chance to grow into more. The honesty protects the work, and the generosity protects the person.",
+    "Grove also notes that a manager can misjudge a person by their most recent visible result. A capable person who has had one bad quarter may be low in maturity on one task and high on another, and the manager's job is to find out which before deciding how much to direct.",
+    "Grove's approach also shows that delegation is not a single decision. The manager makes many small decisions about how much to explain, how closely to check and how much to leave alone. Each of these should follow from the maturity of the person on that task, and each should change as the person grows."
+   ]
+  },
+  {
+   "title": "Indicators and the feedback loop",
+   "text": [
+    "Grove argues that managers need reliable indicators of how the organisation is doing, measures that show the state of the work before it becomes a crisis. He treats indicators as the instruments of management, comparable to the gauges on a machine. A manager who runs an organisation without them is guessing, however experienced he may be.",
+    "Indicators must be tied to output. Grove warns against measures that are easy to count but do not reflect results, because people tend to optimise whatever is measured. The right indicator tells the manager something useful about the work and encourages the behaviour the organisation actually needs. A poor indicator can reward activity that undermines the goal it was meant to serve.",
+    "He links indicators to feedback. Feedback is the process by which an organisation learns, and it works best when it is frequent, specific and acted upon. Performance reviews, in Grove's account, should be a continuing conversation about results and how to improve them, not a yearly verdict that arrives too late to change anything.",
+    "Grove also describes management by objectives as a way of setting goals that can be measured, agreed between manager and employee, and reviewed regularly. The aim is to give people a clear target, a way of seeing their progress and an understanding of what happens when a target is missed. Objectives set in this way become a shared map of the work rather than a stick used after the fact.",
+    "The practical discipline is to review indicators on a set rhythm, to ask what they are saying, and to change the work when they show a problem. A manager who looks at the instruments only when something has already gone wrong has missed the purpose of having them.",
+    "Grove also points out that an indicator is only as good as the attention paid to it. A dashboard that nobody discusses has no effect on the work, while a single number reviewed every week can steer a team for years. The habit of looking, and of acting on what is seen, matters more than the sophistication of the measure."
+   ]
+  },
+  {
+   "title": "Rewards and managing your boss",
+   "text": [
+    "Grove examines what motivates people at work and how rewards should be linked to output. He argues that recognition and pay should reflect what a person contributed to the organisation's results, and that managers should be clear about how decisions are made. Unclear rewards breed suspicion, and suspicion undermines the work that the organisation depends on.",
+    "He also writes about managing your own manager. A good employee, in Grove's view, understands what the boss is trying to achieve, supplies the information the boss needs, and raises problems early instead of hiding them. The relationship is a joint effort to produce output, and both parties carry responsibilities for making it work.",
+    "Grove's view of rewards is also practical. Recognition should be timely and specific, and it should reinforce the behaviour the organisation needs rather than the behaviour that is easiest to notice. A manager who wants to be useful to his own boss does well to bring options along with problems, so that the conversation moves toward a decision rather than a complaint.",
+    "Grove returns at the end to the theme of leverage. A manager who coaches well, runs productive meetings, measures what matters and builds trust extends his reach across the whole organisation. The point of these habits is not personal efficiency but the output that only the organisation as a whole can produce, and that no single person could produce alone.",
+    "The closing message is that managing is a learnable craft. Its tools are simple, its demands are constant, and its results show in the work of others. Grove's book remains useful because it asks managers to judge themselves by what their organisations achieve, and to accept that every hour has to earn its place in that record."
+   ]
+  }
+ ],
+ "sources": [
+  "Andrew S. Grove, High Output Management, ISBN 9780679762881, https://openlibrary.org/isbn/9780679762881"
+ ]
+}
+''',
+  'summaries/how-not-to-be-wrong.json?v=1087277ebac5': r'''
+{
+ "format": 1,
+ "book": "how-not-to-be-wrong",
+ "title": "How Not to Be Wrong",
+ "author": "Jordan Ellenberg",
+ "year": 2014,
+ "language": "en",
+ "words": 2066,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Mathematics as a habit of mind",
+   "text": [
+    "Jordan Ellenberg's book starts from a complaint. Many people think of mathematics as a subject for the few, a set of rules to memorise and then forget. Ellenberg argues that mathematics is in fact a way of reasoning, and that its most useful parts are the ones that help you avoid being fooled. The title is a promise: the book is about the errors that clear thinking can prevent.",
+    "He describes this reasoning as common sense made more precise. The mathematician asks what follows from an assumption, what would have to be true for a claim to hold, and whether the evidence could have turned out differently. These questions are not restricted to equations. They apply to a news story about crime, a claim about a diet, or a political poll read on a phone.",
+    "Ellenberg writes with a conversational warmth and a good supply of jokes, and his examples come from history, sport and everyday life as well as from research. The aim is not to turn readers into statisticians. It is to give them a few concepts and a habit of checking, so they can see when a conclusion has outrun its support and ask what the claim would look like if it were false.",
+    "Ellenberg is also clear that the habit he describes is teachable. It does not require genius or a head for formulas. It requires the willingness to ask a second question after the first answer seems satisfying, and to notice when an argument depends on an assumption nobody has stated. Those are skills a reader can practise on any headline. The mathematical vocabulary is useful mainly as a set of names for these moves.",
+    "Throughout, the book returns to one idea: the most dangerous errors in reasoning are the ones that feel like insight. A neat pattern, a striking number or a confident expert can make a weak argument seem strong. Mathematics, used well, is a way of slowing down at exactly those points, and of asking whether the feeling of certainty has been earned."
+   ]
+  },
+  {
+   "title": "Survivors and the missing planes",
+   "text": [
+    "During the Second World War the statistician Abraham Wald was asked to help the military decide where to add armour to bombers. Planes that returned from missions showed bullet holes in certain places, such as the wings and the fuselage, and the obvious suggestion was to reinforce those spots. Wald saw the flaw in that reasoning. The planes he had data on were the ones that survived, and the ones hit in other places had not come back to be counted.",
+    "His advice was to armour the areas that showed few holes, since a plane hit there was the one most likely to be lost. The damage on returning planes was evidence of where a plane could be hit and still get home. The missing planes carried the information that mattered most, and nobody had been looking at them.",
+    "Ellenberg uses this story to introduce survivorship bias, the error of studying only the successes that remain visible and drawing conclusions about the whole. The error is easy to make because the failures are quiet. They leave no photographs, no interviews and no records to count, so the sample looks complete when it is not.",
+    "Wald's insight has a counterintuitive edge. The most important information in the problem was the absence of data, and the armour decision depended on reasoning about what that absence meant. Wald's method was to reason about the hidden planes from the visible ones. Ellenberg's point is that careful thinking often means asking what you cannot see, and estimating its shape from the logic of how the sample was selected. Few people do that unless they have been trained to.",
+    "The same mistake turns up in business advice, in books about successful companies and in arguments about which habits lead to a long life. Anyone who asks what the survivors have in common should also ask what happened to those who did not survive, and whether anyone recorded them at all."
+   ]
+  },
+  {
+   "title": "Chance finds patterns",
+   "text": [
+    "Suppose you test one thing, and it turns out to be significant at a conventional level. Most people would take that as a real finding. Now suppose you test a thousand things, and one of them lights up. The chance of at least one false alarm has grown sharply, and a careful reasoner knows that a fair share of striking results are noise.",
+    "Ellenberg explains the problem with a memorable example from neuroscience. In 2009 a group of researchers placed a dead salmon in a brain scanner, showed it photographs of people in different situations, and then analysed the scan. Certain small regions of the fish's brain appeared to show activity. The study was meant as a warning, and it made a serious point: a scan contains thousands of tiny spots, and when many are tested, some will look active by chance.",
+    "The correction is known as adjusting for multiple comparisons. Researchers can demand stricter thresholds when they test many hypotheses, or they can plan their analysis in advance so the search for significance is limited. Without such care, a study can find almost anything, and the published result is the one that happened to survive the search.",
+    "The same logic applies to the everyday world of advice and news. A writer who lists twenty traits of successful people has usually tested twenty hypotheses, even if only one is reported. Asking how many things were examined, and how many were reported, is a simple way to judge whether a finding is likely to hold. Few summaries of research say either number, and Ellenberg would ask for both. That single habit would save readers a great deal of misplaced confidence.",
+    "Ellenberg's broader lesson is that a pattern is not evidence until you know how many patterns you were looking for. This is a habit worth applying to headlines, to lists of health findings and to any study that reports one surprising result from a long list of possible ones. The question to ask is how many chances the result had to appear."
+   ]
+  },
+  {
+   "title": "Jinxes and regression to the mean",
+   "text": [
+    "Sports writers have long noticed that an athlete pictured on the cover of a magazine often has a bad season afterwards. Many fans believe in a jinx, a curse caused by the cover itself. Ellenberg argues that the better explanation is regression to the mean, a feature of noisy measurements that statisticians have understood for well over a century.",
+    "Here is the logic. An athlete becomes a cover story because of an exceptional run of performances. Some of that performance reflects skill, and some reflects good luck. Luck does not last, so the next season tends to be closer to the athlete's usual level. The cover did not cause the slump. The selection of the moment did, because editors chose to feature someone at a peak.",
+    "The same effect appears everywhere. A child who scores very high on one test will often score a little lower on the next, and a company with an extraordinary year often has a less extraordinary one after. People who pick out extreme cases and then watch them change may conclude that their intervention caused the change, when the drift would have happened anyway.",
+    "Regression to the mean also explains a common disappointment in business and sport. A manager who replaces a team after a bad season often sees improvement, and credits the new arrival. A coach who praises a player after a brilliant game may be surprised when the next game is ordinary. In each case the extreme result was partly luck, and the reversion is not a verdict on anyone's choices. Recognising that is harder than telling a neat story about cause.",
+    "Ellenberg's point is that intuition struggles with this pattern, because a story about a cause feels more satisfying than a story about noise. A good reasoner asks whether a change would have happened without any action at all, and whether the people being studied were picked precisely because they were extreme. Those two questions settle a surprising number of supposed miracles."
+   ]
+  },
+  {
+   "title": "Changing your mind with evidence",
+   "text": [
+    "Many arguments turn on what a test or a sign actually proves. Ellenberg explains the logic through examples about screening, and the lesson is that the chance a positive result is correct depends on how common the condition is to begin with. This is the core of Bayesian reasoning, the method of updating a belief as evidence arrives.",
+    "Take a rare condition that affects one person in a thousand, and a test that is right nine times in ten. A positive result sounds alarming, but most of the people who receive it will be healthy. The test flags many more healthy people than sick ones, simply because there are so many more healthy people to flag. The base rate matters as much as the test.",
+    "The Bayesian habit is to start from a prior estimate, weigh each new piece of evidence by how likely it would be under each possibility, and revise accordingly. A reader does not need the formula to adopt the habit. Ask how common something is before being impressed by a match, and ask how the evidence would look if the claim were false.",
+    "The same reasoning helps with everyday risks. A test for a rare problem, a fraud alert or a warning about a product should be read with the base rate in mind. Ask how many people are in the group being flagged, how many would be flagged by chance, and how many are truly at risk. The answers often change the emotional force of the result considerably. Numbers can calm a fear as easily as they can raise one, and that symmetry is part of their value.",
+    "This way of thinking changes how one reacts to dramatic news. A surprising result should move your belief some distance, not all the way. The question is always how much the evidence shifts the odds, and what the odds were to begin with. A reasoner who keeps that question in view is harder to rattle and harder to fool."
+   ]
+  },
+  {
+   "title": "Polls, averages and the shape of claims",
+   "text": [
+    "The last part of the book applies the same discipline to the numbers that fill public life. Polls, averages and rankings all seem precise, yet each depends on choices about who was asked, what was measured and how the figures were combined. Ellenberg shows that a sample can be large and still be wrong if it is drawn from the wrong place.",
+    "A famous case is the 1936 poll by the Literary Digest, which predicted a landslide for the Republican Alf Landon over Franklin Roosevelt. The magazine had collected an enormous number of responses, but they came from lists of car owners and telephone subscribers, groups that leaned toward one side in that election. The size of the sample was impressive, and the design was the problem.",
+    "Averages can mislead too. A single number can hide a wide spread, and a comparison of averages can conceal the fact that most of the change came from a few extreme cases. Ellenberg encourages readers to ask what a figure is an average of, and whether the spread matters more than the centre.",
+    "Ellenberg's cautions about polls also apply to rankings and league tables. A ranking can be sensitive to which measures are chosen, how they are weighted and how missing data are handled. Two rankings of the same things can disagree sharply without either being dishonest, simply because their designers made different decisions. The number at the top is a choice as much as a fact. Anyone who publishes one owes readers that method.",
+    "The same caution applies to averages of averages, and to comparisons made across groups of different sizes. A figure that looks steady can hide a change in who is counted, and a rise in a headline number can come from the way a category was redefined. Ellenberg's advice is to slow down at the moment a single number is offered as the answer, and to look at what the number is made from before deciding what it shows.",
+    "Finally, the book warns against sliding from correlation to cause. When two things move together, a third factor may be responsible, or the link may run in the other direction. The discipline of not being wrong is, in the end, an attitude: ask how the claim was produced, what it would look like if it were false, and what you would need to see before changing your mind."
+   ]
+  }
+ ],
+ "sources": [
+  "Jordan Ellenberg, How Not to Be Wrong (Penguin Press, first published 2014), ISBN 9780143127536, https://openlibrary.org/isbn/9780143127536"
+ ]
+}
+''',
   'summaries/influence.json?v=760656fbd546': r'''
 {
  "format": 1,
@@ -264,6 +878,461 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
+  'summaries/justice.json?v=f2c61f4f1582': r'''
+{
+ "format": 1,
+ "book": "justice",
+ "title": "Justice",
+ "author": "Michael J. Sandel",
+ "year": 2009,
+ "language": "en",
+ "words": 2101,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Trolleys and hard choices",
+   "text": [
+    "Michael Sandel opens his book with a runaway trolley. Five workers stand on the main track, unable to move, and the trolley is hurtling towards them. You stand beside a lever that can divert it onto a side track, where it will kill one worker instead. Most people say they would pull the lever. Sandel then changes the story. You are on a footbridge above the track, and the only way to stop the trolley is to push a large stranger off the bridge and onto the rails. Most people refuse, although the arithmetic is the same.",
+    "The puzzle is an old one in moral philosophy, and Sandel uses it to show that our judgements do not come from counting alone. They reflect something about what we think it means to kill, to use another person or to be responsible for an outcome we did not intend. His aim is not to settle the trolley problem. It is to show that thinking about justice requires us to examine our intuitions, rather than trust them blindly or dismiss them as noise.",
+    "The book grew out of a popular course at Harvard and is organised around a simple question: what is the right thing to do? Sandel notes that people argue about justice all the time, over taxes, wages, university admissions, war and punishment, but seldom stop to ask what their arguments assume. Each chapter brings out a different theory of justice, tests it against concrete cases and asks readers to say where they stand.",
+    "Sandel asks readers to be honest about their reactions. If you would pull the lever but would not push the stranger, something other than the number of lives is at work. Working out what that something is becomes the way into the major theories that follow. It also sets the standard for the book as a whole: moral reasoning should be argued openly, with reasons, and should be ready to revise itself when a case exposes a flaw."
+   ]
+  },
+  {
+   "title": "Maximising happiness",
+   "text": [
+    "The first major theory Sandel examines holds that the right action is the one that produces the greatest happiness for the greatest number. Jeremy Bentham built his reform of law and punishment on this principle, and John Stuart Mill refined it, arguing that the quality of pleasures matters as well as their quantity. For a utilitarian the trolley decision is easy. Five lives outweigh one, and the footbridge case differs only in how we feel about it.",
+    "Sandel shows the appeal of the view. It is democratic in spirit, since everyone's happiness counts equally, and it promises a rational method for public policy: weigh the costs and benefits and choose the option that does the most good. Governments and economists reason this way constantly, and it is hard to object to a policy that prevents more suffering than it causes.",
+    "The difficulties appear when the theory meets the details of ordinary life. Sandel uses the sale of tickets to show this. When a popular event sells out, a scalper can resell a ticket at a higher price, and a buyer may be willing to pay it. A utilitarian might conclude that the sale makes everyone better off, since both sides prefer the trade. Yet many people feel that something is wrong with profiting from another person's desire for a seat, and the calculation of happiness struggles to explain that feeling.",
+    "Sandel's most serious objection is that utilitarianism has trouble respecting rights. If a majority would be happier by punishing an innocent person, or by sacrificing a minority, the theory seems to permit it, unless some further calculation intervenes. Sandel does not say the theory is worthless. He says that a view which can be satisfied by adding up feelings struggles to respect the individual, and that the trolley intuition may be a sign of that deeper concern.",
+    "Sandel also notes a difficulty of measurement. Utilitarian reasoning requires that the pleasures and pains of different people can be weighed on a common scale, yet feelings resist precise comparison. A policy that looks sound on one estimate of happiness may look very different on another, and the choice of measure can quietly decide the result."
+   ]
+  },
+  {
+   "title": "Freedom and what we owe",
+   "text": [
+    "The second theory starts from a different intuition. Libertarians hold that people own themselves and the fruits of their labour, and that justice means respecting voluntary exchanges. Robert Nozick, in Anarchy, State, and Utopia, argued that a state limited to protecting rights is the only legitimate state, and that taking part of people's earnings in taxes is a kind of forced labour.",
+    "Nozick's best-known illustration uses the basketball player Wilt Chamberlain. Suppose a distribution of wealth is just. Then fans freely pay to watch Chamberlain play, a small sum each, and they are happy to do so. Over a season he earns far more than anyone else. Nozick argues that the new distribution is just too, since it arose from free choices, and that restoring the original pattern would require interfering with those choices.",
+    "Sandel takes the argument seriously because it captures something real. People do have a claim to what they earn through their own efforts, and a free society values choice. But he asks whether the libertarian view can explain why we should care about the conditions in which choices are made. A market can be free and still rest on unequal starting points, inherited wealth and luck. A theory of justice has to say something about these, and the libertarian account has little to offer.",
+    "The libertarian also has difficulty with obligations we did not choose. Sandel points out that people are born into families, communities and countries whose histories shape them, and that many of their duties, to parents, neighbours or fellow citizens, do not come from contracts. A theory that counts only voluntary agreements may miss much of what we owe one another.",
+    "Sandel also points out that the market is not a natural order standing apart from politics. Even when every transaction is voluntary, the rules of property, contract and inheritance were set by a political community. Someone decides what can be owned, what can be sold and what protections workers receive, and those decisions reflect moral and political judgements. The libertarian treats the market as a given, but it is a human arrangement that can be designed in many ways."
+   ]
+  },
+  {
+   "title": "Fairness behind a veil",
+   "text": [
+    "John Rawls offered the most influential response to both views in A Theory of Justice, published in 1971. His method was a thought experiment. Imagine choosing the principles that will govern society from behind a veil of ignorance, not knowing your talents, class, religion, race or place in the order of things. Rawls argued that rational people in that position would choose fair principles, because they could not know whether they would end up advantaged or disadvantaged.",
+    "From behind the veil, Rawls argued, people would agree to two principles. The first guarantees equal basic liberties for everyone. The second allows social and economic inequalities only if they benefit the least advantaged and are attached to positions open to all. This second principle, often called the difference principle, lets people earn more, but only in ways that also raise the position of those at the bottom.",
+    "Sandel explains why the idea is so attractive. It takes the intuition of fairness seriously, because it asks us to set aside advantages we did not earn. It is also a more modest standard than the utilitarian's, since a large gain for the many cannot override the basic rights of the few. Many readers find that when they imagine themselves unsure of their place in society, their sense of justice shifts towards protecting the weakest.",
+    "Sandel presses the critics too. Communitarian thinkers argue that the veil describes a self with no history, no attachments and no loyalties, a person who chooses without belonging to anything. Sandel suggests that this picture of the self is thin. Our obligations come from the communities we live in and the stories we inherit, and a theory of justice that ignores them may fail to explain why we owe anything to people we did not choose.",
+    "Sandel also notes that the veil is a device for reasoning rather than a historical event. Nobody chooses principles from behind it in ordinary life. Rawls's purpose is to help people set aside the advantages and prejudices that distort their judgement. Sandel accepts the value of that discipline while doubting that it can be pursued without some account of the shared community in which the principles will apply."
+   ]
+  },
+  {
+   "title": "What we deserve",
+   "text": [
+    "The fifth part turns to desert. Many arguments about justice assume that people deserve what they achieve, or what they lack. Sandel asks what that assumption means. Aristotle argued that the best flute players should get the best flutes, because flutes exist to be played well, and a reward should match the excellence that serves the purpose of the thing. The idea that rewards should follow merit has deep roots.",
+    "Modern societies also reward merit, but merit is hard to define. Talent is partly a matter of luck. Nobody chooses their genes, their early schooling or the economy that happens to value their skills. Sandel argues that a meritocracy can lead winners to believe they earned their success entirely, and so to look down on those who did not succeed. That belief can corrode solidarity, and it can persuade the losers that their failures are their own fault.",
+    "Immanuel Kant offers a different foundation for justice, centred on respect for persons as ends rather than as means. For Kant, people must never be treated merely as instruments, and their dignity is not a reward for their achievements. Sandel finds in this idea a way of answering the meritocratic temptation, because dignity is owed to everyone, whatever their talent or wealth.",
+    "Sandel asks readers to see that disputes about desert and dignity cannot be settled by formulas. Whether a surgeon deserves a higher income than a nurse, or whether a struggling family should receive help, depends on judgements about what the economy is for and what people owe one another. These are moral judgements, and treating them as technical problems hides the choices they contain.",
+    "Sandel's concern with meritocracy is also a concern about how success is explained. When people believe that their position is the product of their own effort alone, they may treat public support as charity rather than as a shared obligation. He suggests that a more humble understanding of talent, one that recognises the role of luck and community, would make it easier to sustain the solidarity a fair society needs."
+   ]
+  },
+  {
+   "title": "A public life of argument",
+   "text": [
+    "The final chapters argue that justice is a question for citizens as much as for philosophers. Sandel holds that the most important public disputes are disputes about what the common good requires. Citizens who avoid moral argument leave the field to markets and to whoever is loudest. He regards a readiness to argue about values as the heart of democratic life.",
+    "His own position leans towards a politics of the common good. He believes that a just society cultivates civic virtue, so that people care about the shared life they hold together, rather than leaving every good to private choice. This does not mean imposing one vision of the good life. It means giving citizens the chance to deliberate publicly about what their institutions honour and what they neglect.",
+    "He warns against two dangers. One is the hope that markets can settle questions of value, so that whatever can be bought is treated as properly allocated. The other is a politics without argument, where disagreements are treated as matters of taste or identity and nobody expects to be persuaded. Both avoid the harder work of asking what the good life requires and what we owe each other.",
+    "Sandel's appeal to public argument does not require agreement on every question. It requires a willingness to examine reasons together, to accept that fellow citizens may hold serious convictions, and to look for common ground where it exists. A politics of this kind is slower and less tidy than one run by markets or by opinion polls, but Sandel argues it is the way a diverse society must decide together what justice demands.",
+    "Sandel closes by urging readers to take part. Justice is a matter of argument, and argument requires listening to people with whom one disagrees and being open to changing one's mind. The trolley that opened the book stays with the reader because it forced a choice. Sandel hopes readers will carry the habit of asking why they think what they think, and whether their reasons would hold up in front of others."
+   ]
+  }
+ ],
+ "sources": [
+  "Michael J. Sandel, Justice: What's the Right Thing to Do? (2009), ISBN 9780374532505, https://openlibrary.org/isbn/9780374532505"
+ ]
+}
+''',
+  'summaries/mans-search-for-meaning.json?v=1cff22b4928c': r'''
+{
+ "format": 1,
+ "book": "mans-search-for-meaning",
+ "title": "Man's Search for Meaning",
+ "author": "Viktor E. Frankl",
+ "year": 1946,
+ "language": "en",
+ "words": 2014,
+ "minutes": 13,
+ "parts": [
+  {
+   "title": "Arriving at the camp",
+   "text": [
+    "Viktor Frankl opens with his arrival at a concentration camp in 1944. He was a Viennese neurologist and psychiatrist who had already built his thinking on the idea that the search for meaning is a central human drive. Before his deportation he had written a manuscript on that idea, and it was taken from him on arrival. He describes the shock of the first hours, the separation from his family and the stripping of every possession, including clothes and hair.",
+    "His account is calm and observant, which is part of its force. He writes as a psychiatrist watching other men and himself, noticing how prisoners reacted to hunger, cold, beatings and the constant threat of selection. He does not describe the camp as a single horror. He describes a world with its own rules, its own economy of bread and cigarettes, and its own hierarchies among prisoners, in which ordinary decency could become a rare and precious thing.",
+    "Frankl records a moment in the camp when he found himself thinking of his wife. He came to understand that love could reach across any distance, and that the image of a beloved person could sustain a man in the middle of brutality. This small insight became part of his method. The inner life that the camp tried to destroy was not simply a fantasy. It was a real resource, and some men used it to survive.",
+    "Frankl was not a casual observer of suffering. Before the war he had trained as a doctor who believed that people could be helped to find purpose, and in the camp that belief was tested every day. The first part of his book is a record of that test. It explains why he later wrote about meaning, and why he thought the lessons were worth offering to people who had never known a camp.",
+    "Frankl presents the account not as a memoir of heroism but as a study of how a mind holds on, or fails to, under pressure. That choice of stance shapes the whole first part of the book, and it makes the account useful to anyone who has faced a crisis or watched someone else face one."
+   ]
+  },
+  {
+   "title": "The stages of inner collapse",
+   "text": [
+    "Frankl describes the typical reactions of new prisoners in stages. The first is shock, when the newcomer cannot believe what is happening. The second is a withdrawal into a kind of emotional numbness, in which feelings are muted to protect the person from pain. Frankl notes that many prisoners, after weeks of hunger and fear, stopped caring about most things, including their own safety and the fate of others.",
+    "The third stage was apathy, which Frankl saw as the most dangerous. Apathetic prisoners lost interest in food, in washing and in the small acts that keep a person human. They might stop working, and they were often the first to die. Frankl observed that some men gave up almost entirely, lying down and refusing to stir, while others kept a degree of care for themselves, and that the difference was not always a matter of physical strength.",
+    "Frankl also describes the effect of the camp on personality. Prisoners grew irritable, selfish and suspicious. Some became brutal toward fellow prisoners, and others were kind even while starving. Frankl does not excuse the brutality, but he explains that people under extreme pressure lose many of the layers they once relied on, and that what remains shows what they valued most.",
+    "The chapter argues that the camp creates a psychology of its own, and that a prisoner who understood it had a better chance of holding on. Frankl hoped that describing the stages would make them easier to recognise, both in oneself and in others. Knowing that numbness and apathy were common reactions, rather than personal failings, gave some men a way to resist them.",
+    "Frankl also suggests that the end of the camp did not end the inner struggle. Freedom raised its own question, about what life was now for, and some former prisoners found that question harder to answer than the ones the camp had posed. He treats this as further evidence that inner life needs something to aim at."
+   ]
+  },
+  {
+   "title": "What kept some alive",
+   "text": [
+    "Frankl's most important observation concerns why some prisoners survived when others, who seemed stronger, did not. He noticed that men who had a reason to live, a task or a person waiting for them, were more likely to hold on. Their future gave them something to strive toward, even when the present was unbearable.",
+    "He recalls prisoners who had someone waiting for them, and others who were in the middle of an unfinished piece of work that only they could complete. Frankl does not romanticise these hopes. He notes that many people who held them died anyway, and that luck and disease mattered enormously. But a person who believed their life still had a purpose was able to endure more, and to make small decisions that protected their health.",
+    "Frankl draws on Nietzsche's old observation that a person with a reason to live can bear almost any hardship. The thought was in his mind in the camp, and he came to see that a purpose strong enough could help a prisoner endure conditions that would otherwise break them. The word why referred not to a wish for relief but to a commitment that gave the present some direction.",
+    "Frankl's point was not that suffering is good or that prisoners should be grateful for it. He argued that meaning is what allows a person to face suffering with dignity, and that the camp showed the truth of this with brutal clarity. The lesson he drew was not about the camp alone. It was about the human need for a reason to continue, which he believed did not disappear even in the worst places.",
+    "Frankl points out that this kind of purpose is not a matter of optimism. A prisoner could be pessimistic about the war and still hold a task that required him to live. The purpose was concrete and personal, and it was more powerful for being small, because a small task can be finished on a given day and then renewed."
+   ]
+  },
+  {
+   "title": "Finding meaning in suffering",
+   "text": [
+    "Frankl argues that meaning can be found in three ways. The first is through creating a work or doing a deed. The second is through experiencing something, such as beauty or nature, or through loving another person. The third is through the attitude a person takes toward a suffering that cannot be avoided. Each route stays open even when circumstances are terrible, which is why Frankl insists that meaning cannot be taken from a person by force.",
+    "The third route is the most striking. Frankl says the question changes: a person no longer asks what they can expect from life, but what life expects from them. Suffering, rightly faced, becomes a task, and the way it is borne can be an achievement in itself. The change is not easy, and Frankl does not pretend that it cures the pain. He insists only that the pain can still be given a direction.",
+    "Frankl describes a man in despair over the death of his wife. Asked what would have happened had he died first and she had been left to live on without him, the man realised that she would have suffered far more. His grief did not vanish, but it took on a meaning, because his suffering had spared her something. Frankl uses the story to show that love reaches beyond physical presence, and that a relationship can continue inside a person.",
+    "Frankl does not say that suffering is necessary for meaning. He says that when suffering is unavoidable, the way a person meets it is still open to choice. Even under the worst conditions, he argues, a person keeps the freedom to decide what attitude to take, and that freedom is the last of the human freedoms.",
+    "He adds that this freedom is not a licence for indifference. A person who chooses an attitude of courage, patience or kindness toward suffering is still responsible for how they act, and the inner choice shapes what they do next. The freedom is real because it governs the response, even when it cannot govern the circumstances."
+   ]
+  },
+  {
+   "title": "Logotherapy in brief",
+   "text": [
+    "The second half of Frankl's book sets out logotherapy, the approach he developed after the war. The word comes from the Greek for meaning, and the approach rests on three ideas: the freedom of will, the will to meaning, and the meaning of life. Frankl believed that human beings are not driven mainly by a search for pleasure, as Freud held, but by a need to find meaning in their lives.",
+    "Frankl described an existential vacuum, a feeling of emptiness that spreads when people lose the traditions, instincts and purposes that once guided them. He saw it in modern life, where people have comfort and freedom but do not know what to do with them. The vacuum can lead to boredom, depression and a sense that nothing matters. He called the resulting distress noogenic, from the Greek for mind, to separate it from illnesses with a physical cause.",
+    "Logotherapy treats these conditions by helping people find a meaning that is their own. Frankl describes two techniques. Paradoxical intention asks a patient to intend the very thing they fear, which can break the cycle of anxiety. Dereflection asks the patient to turn attention away from their symptom and toward something outside themselves. Both aim at restoring a person's focus on the world rather than on their own distress.",
+    "Frankl was clear that meaning cannot be handed to someone. A therapist can ask questions that open a path, but the answer must come from the person. He preferred a Socratic style of dialogue, in which the patient discovers their own reasons. The approach respects the individual, and it reflects his conviction that people are responsible for choosing the meaning of their lives.",
+    "Frankl's method depends on trust and on open questions. He believed that a therapist's role was to widen what the patient could see, rather than to supply answers. The work is slow, and it often begins with small observations about what the patient already cares about, since those values are the material from which meaning is made."
+   ]
+  },
+  {
+   "title": "Meaning in ordinary life",
+   "text": [
+    "The last part of the book applies these ideas to everyday life. Frankl argues that people often look for meaning in grand achievements, but that it can be found in ordinary tasks done with care, in a conversation, in raising a child or in the work a person does each day. He does not claim that meaning comes only from success, and he suggests that a humble job can be as meaningful as a famous one.",
+    "He also addresses the common complaint that life lacks purpose. Frankl would ask the person to consider what the world expects from them now, and what responsibilities they hold. The question moves attention away from self-absorption, which he regarded as a source of neurosis, and toward other people and the tasks that are waiting.",
+    "His view of suffering returns here as well. Life includes pain, guilt, loss and death, and these cannot be argued away. Facing them honestly is part of finding meaning, because it makes present choices count. A life that ends in suffering is not for that reason meaningless, since the attitude a person takes toward suffering can express their values to the end.",
+    "The book closes with a conviction that Frankl had formed in the camp and carried for the rest of his life. Meaning can be found in every situation, even the worst, because every situation offers a choice about how to act and how to stand. Frankl hoped that readers would take this lesson into their own lives, and recognise that the search for meaning belongs to everyone.",
+    "Frankl's final chapters return to a practical standard. A person who wants to live meaningfully does not need to wait for dramatic events. Each day presents tasks, people and choices, and taking them seriously is the most direct way of answering the question that life puts to each person."
+   ]
+  }
+ ],
+ "sources": [
+  "Viktor E. Frankl, Man's Search for Meaning (Beacon Press), ISBN 9780807014295, https://openlibrary.org/isbn/9780807014295"
+ ]
+}
+''',
+  'summaries/moneyball.json?v=095bd95d0dda': r'''
+{
+ "format": 1,
+ "book": "moneyball",
+ "title": "Moneyball",
+ "author": "Michael Lewis",
+ "year": 2003,
+ "language": "en",
+ "words": 2075,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A small budget, a big rival",
+   "text": [
+    "Michael Lewis opens with the problem that faced the Oakland Athletics. They were a small-market team with a payroll far below that of the New York Yankees and other wealthy clubs, and they could not hope to buy the best players available. Their general manager, Billy Beane, had to find another way to win. The book follows how he did it, and how the method both succeeded and fell short.",
+    "Beane had once been a highly regarded prospect himself. He was a first-round draft pick out of high school, and he had hoped to become a star, but his playing career never delivered what the scouts had promised. Lewis presents this as the source of Beane's unusual perspective. He had been judged by the eye of the scout, and he had seen how far that judgement could mislead.",
+    "Beane's task was to find players whom other teams undervalued, because the market for well-known players was priced beyond his budget. Lewis describes him as a man willing to break with the conventional wisdom of the baseball world, including the advice of the scouts he worked beside every day. That willingness was not popular inside the organisation, and it made him many enemies in the game.",
+    "The method he adopted came from an unlikely place. Beane turned to statistics, and in particular to the work of an outsider named Bill James, who had spent years analysing baseball numbers that the game's insiders largely ignored. James wrote a series of yearly books filled with what he called sabermetrics, and his ideas had a small but devoted audience among readers who suspected that much of conventional baseball wisdom was simply wrong.",
+    "The setting matters for understanding the book. Salaries in the game had risen sharply, and the richest teams could buy talent at will. Lewis shows that a poor club was not simply unlucky. Its problem was structural, and the only realistic answer was to find an edge that money could not purchase."
+   ]
+  },
+  {
+   "title": "Bill James and the numbers nobody read",
+   "text": [
+    "Bill James was a self-taught analyst who worked for years as a night watchman at a factory in Kansas while writing about baseball. He argued that most of the statistics the game relied on said little about how many runs a team scored or allowed. Players were judged by batting average, runs batted in and fielding reputations that owed more to tradition than to evidence. James wanted to measure what actually produced wins.",
+    "His most important finding concerned on-base percentage. Batting average counts only hits, and treats a walk as nothing at all. A batter who draws walks reaches base and gives his team a chance to score, yet the conventional wisdom gave him little credit. James and those who followed him showed that on-base percentage predicted runs far better than batting average did, and that it was undervalued in the market for players.",
+    "The insight sounds simple, but it cut against habits that ran deep. Scouts and managers had grown up with batting average as the measure of a hitter, and a player with a high on-base percentage but an unattractive batting average looked like a bad bet. Lewis shows that the Athletics' analysts were able to exploit this gap, buying players whose on-base skill the market had discounted because the numbers were unfashionable.",
+    "Lewis is careful to present the numbers as tools rather than as a replacement for judgement. The statistics did not play the games. They identified where the value was, and the team still had to decide which players to buy and how to use them. The book shows Beane and his staff as people who asked better questions of the same evidence that everyone else had, and who were willing to act on the answers.",
+    "James's writing also changed how fans talked about the game. Readers who had never thought of a box score as a puzzle began to ask why a team's runs did not follow its batting averages, and why a pitcher's wins said so little about his skill. Lewis suggests that this change in conversation mattered almost as much as the analysis itself, because it created an audience ready to question old assumptions."
+   ]
+  },
+  {
+   "title": "Scouts, looks and the body",
+   "text": [
+    "The scouts of the baseball world judged players in ways that Lewis describes as deeply intuitive. They watched young men run, throw and swing, and they relied on their experience to read a body and predict its future. Physical appearance counted heavily. A player who looked like a ballplayer, with a good build and an easy swing, was often considered a better prospect than one whose body seemed awkward, however his numbers read.",
+    "Lewis describes the scouts' language, in which players were assessed by their tools, meaning speed, arm strength, power and the rest. These qualities are real, but the scouts tended to weigh them in a way that rewarded the eye more than the record. A slow, unpromising-looking hitter who got on base constantly was easy to overlook, because he did not look the part of a star. The method favoured the attractive player over the productive one.",
+    "Beane and his analysts argued that the scouts were seeing what they expected to see. Their judgements about youth and potential were shaped by appearance, by stories about players and by the confidence of the people giving them. The statistics were not free from error, but they had the advantage of being consistent. A number recorded the same way every season could be compared across players in a manner that an impression could not.",
+    "The conflict between the two approaches runs through the book, and Lewis gives the scouts their due. They had experience that the numbers could not capture, and some of their observations about injury, character and effort were valuable. Still, the story shows how easily a sport's traditions can make a costly mistake look like common sense, and how much a team can gain by testing those traditions against the record.",
+    "Lewis also notes that the scouts had a real stake in the old system. Their careers depended on being right about young players, and admitting that a statistic could do part of their job was uncomfortable. The conflict was therefore about status as much as evidence, about who was trusted to decide what a player was worth."
+   ]
+  },
+  {
+   "title": "Buying what the market ignored",
+   "text": [
+    "Armed with the new approach, Beane set about assembling a team from players that other clubs had passed over. Lewis gives the example of Scott Hatteberg, a catcher whose elbow injury made it hard for him to throw runners out. Most teams saw a player who could no longer do his job. Beane saw a hitter with an excellent on-base percentage, and he moved Hatteberg to first base, where the throwing problem did not matter.",
+    "Another example is Chad Bradford, a reliever who threw from an unusually low angle, a delivery often compared to a submarine. His arm motion looked strange, and his stuff was unremarkable by the standards that scouts usually applied, so many of them discounted him. Lewis shows that Bradford's results were nonetheless strong, because batters found his pitches hard to hit. The Athletics kept him in the bullpen, and his performance justified the choice.",
+    "The principle behind these choices was that the market for players was inefficient. Teams paid for qualities they admired, such as a fine swing or an athletic body, and underpaid for qualities that produced runs and wins, such as walks and command of the strike zone. A team that understood the difference could assemble a roster of undervalued productive players at prices its rivals would not accept.",
+    "Lewis makes clear that the approach was not a formula that guaranteed success. It required people willing to take unpopular decisions, and it depended on the discipline to keep choosing players that the crowd would overlook. The Athletics were rewarded when the strategy worked, but the risks were real, and any team that copied the surface of the method without its understanding would have found the results hard to reproduce.",
+    "Lewis also describes a market in which the A's had to sell as well as buy. A player whose value to rivals exceeded his value to Oakland could be traded, and the club had to apply the same arithmetic in reverse. The approach treated every player as a bundle of abilities with a price, and it asked whether that price was right in both directions."
+   ]
+  },
+  {
+   "title": "Twenty wins in a row",
+   "text": [
+    "The 2002 season showed the method at its most striking. In late summer the Athletics won twenty consecutive games, a run that electrified their fans and drew national attention to a team with a modest payroll. Lewis describes the streak with real excitement, and it became the public proof that the approach worked. Commentators who had doubted Beane's choices now had a record to point to.",
+    "Lewis does not let the success carry the argument. The Athletics won their division with a lineup built on on-base skill, and they showed that the numbers could produce results on the field. Yet the same team's postseason was less happy. They lost their Division Series to the Minnesota Twins, and the playoffs, with their small samples and short series, reminded everyone how much chance shapes October.",
+    "Lewis uses this contrast to make a subtle point. A method that improves a team's odds across a long season can still lose a short series, because the variance of baseball is high and the sample of games is small. The statistics do not guarantee outcomes. They tilt probabilities, and a tilted probability is still a probability, which means a good process can produce bad results in any particular year.",
+    "For Beane and his staff, the lesson was to trust the process while staying honest about its limits. For the reader, the story reveals how rarely a sport tests its own assumptions, and how much a single season can distort the judgement of those watching it. A winning streak is a vivid story, but the underlying evidence is a slow accumulation of small advantages, and those are visible only to people who look for them.",
+    "The streak also put the spotlight on the people who had to turn analysis into games. The manager's day-to-day decisions had to fit a roster built on unfamiliar assumptions, and the front office's numbers were useful only when they were translated into a lineup card. Lewis shows that the team's success depended on that translation working every night."
+   ]
+  },
+  {
+   "title": "Beane's dilemma and the limits of the method",
+   "text": [
+    "Lewis's later chapters turn to the costs of the approach. Beane's success attracted imitators, and the advantage that came from seeing undervalued players narrowed as other teams adopted similar methods. Richer clubs could also hire analysts of their own, which closed much of the gap that the Athletics had exploited. The Athletics had to keep finding new edges just to stay in the race.",
+    "The story also raises questions about the human side of the game. Lewis shows that the method sometimes required hard decisions about people, including players who had worked hard for the club and were let go in favour of cheaper alternatives. Beane was willing to make those calls, and his willingness to trade on the numbers meant that loyalty and reputation counted for less than they had in the traditional scouting world.",
+    "The book does not conclude that numbers are all that matter. Lewis is clear that scouts, managers and players still shape outcomes, and that the approach works best when it is combined with an understanding of the game as it is played. The mistake, he suggests, is to treat analysis as a substitute for thinking, or to believe that any single method can remove uncertainty from a sport that is built on it.",
+    "The central message of Moneyball is that good decisions can be made by people who look more carefully at evidence than their rivals do, and who are prepared to be unconventional in doing so. The Athletics were an example of that idea in action, however briefly. Their story is useful not because it offers a formula but because it shows how an organisation can gain an edge by asking what the crowd has stopped questioning.",
+    "For the reader, the most useful lesson may be how little of the approach depends on baseball itself. Any organisation that spends money on people faces the same question: are its judgements based on evidence, or on appearances and habit? Lewis's story offers a model for asking that question honestly, and a warning about how comfortable it is to keep answering it the old way."
+   ]
+  }
+ ],
+ "sources": [
+  "Michael Lewis, Moneyball: The Art of Winning an Unfair Game (W. W. Norton, 2003), ISBN 9780393324815, https://openlibrary.org/isbn/9780393324815"
+ ]
+}
+''',
+  'summaries/nudge.json?v=206ad8aa862d': r'''
+{
+ "format": 1,
+ "book": "nudge",
+ "title": "Nudge",
+ "author": "Richard Thaler and Cass Sunstein",
+ "year": 2008,
+ "language": "en",
+ "words": 2018,
+ "minutes": 13,
+ "parts": [
+  {
+   "title": "Humans, not Econs",
+   "text": [
+    "Richard Thaler, an economist, and Cass Sunstein, a legal scholar, argue that much of economic and political thinking rests on a flattering picture of people. Standard theory describes us as rational calculators, whom Thaler and Sunstein call Econs. Econs weigh every option, see through every framing and never forget to save. Real people, the authors point out, are Humans. Humans put things off, copy their neighbours, skip the small print and find it hard to stick with good intentions. Their book is about what follows once we take the Humans seriously.",
+    "Their starting point is the gap between what people intend and what they do. Most of us want to save for retirement, eat sensibly and give to good causes, yet many of us delay all three. The authors do not blame a lack of intelligence. Clever people fall into the same traps, because the mind relies on quick judgements that work most of the time and fail in predictable ways. Behavioural economists had documented these habits for decades. Thaler and Sunstein asked a different question: what can governments, employers and companies do about them?",
+    "Their answer begins with the observation that no choice is presented in a neutral way. Someone always decides how options are listed, which one comes first and what happens if a person does nothing. Thaler and Sunstein call this design choice architecture, and they argue that it cannot be avoided. A form, a menu and a website all make decisions for people unless they are built with care. Since the architecture exists anyway, the real issue is whether it is designed for the people who use it.",
+    "Nudging, the authors stress, is not new. Parents who put the vegetables on a child's plate first, and employers who ask staff to sign up for a pension, already shape what people choose. What is new is the deliberate use of that influence, guided by evidence about how people actually behave. The aim is to make the better choice the easy one. People who already know what they want find it simple to get, and people who do not are gently helped toward something they would probably endorse on reflection."
+   ]
+  },
+  {
+   "title": "Every choice has an architecture",
+   "text": [
+    "The school cafeteria is their favourite illustration. A canteen has to put its food in some order along the counter, and that order matters. If the fruit comes first, at eye level, and the desserts sit at the far end, more children end up with fruit. Nobody is forbidden from taking the cake. The layout simply makes the healthier option the path of least resistance, and no one has lost any freedom in the process. Every cafeteria, the authors observe, has a layout, so the only question is whether that layout was chosen with thought.",
+    "The same logic applies well beyond food. A form that asks people to tick a box to opt out of a mailing list will catch many who would rather not be on it. A bill that shows how much energy a household has used, and how that compares with its neighbours, can change behaviour in a way that a lecture rarely does. Thaler and Sunstein's point is that someone made each of these decisions, whether a designer, a manager or a legislator, and the effects are real even when nobody intended them. Choice architects therefore have a responsibility to think about what their designs do.",
+    "Their toolkit includes giving people feedback about their own behaviour, so that an abstract habit becomes something they can see. Simpler presentation helps too. A clear summary of what a loan costs over its life does more good than a dense contract that few people read to the end. The authors call these moves nudges, borrowing the everyday sense of a gentle push rather than a shove. A nudge works through the way a choice is framed and presented. An order backed by force would not count, because the chooser would no longer be free to choose.",
+    "Thaler and Sunstein insist that a nudge must be easy to resist. A person who wants the cake should be able to take it without a lecture or a fine. A good architect leaves the menu intact and changes only the way it is read, so that people's own preferences, when they have them, can win out. Where a choice is hard to reverse, or where the designer's interest differs from the chooser's, the case for care is stronger still."
+   ]
+  },
+  {
+   "title": "Why defaults decide so much",
+   "text": [
+    "The most powerful nudge, Thaler and Sunstein argue, is the default: the option that happens when someone does nothing. Defaults are strong because inaction is common, and because a default can look like a recommendation. People often assume that whoever set it knew best, and that changing it would take effort they would rather avoid. A default is therefore not a neutral starting point. It is a choice that most people will keep.",
+    "Organ donation shows the effect. In Austria, people are presumed to be donors unless they opt out, and almost everyone stays on the register. In Germany, people must actively opt in, and only a small minority do. The two countries are culturally similar, so the gap is hard to explain by a difference in the character of their citizens. The authors suggest that the default, rather than the people, does most of the work. Those who consider organ donation an important gift are poorly served by a system that leaves the decision to inertia.",
+    "Retirement saving follows the same pattern. When employers enrol staff automatically in a pension plan, unless they opt out, far more people save. Many employees who would never have filled in a form end up with a pension, and most of them do not withdraw from it. The default can also set the amount. A contribution fixed at a sensible level tends to stick, while a blank form asks each worker to work out a figure they may never have considered.",
+    "Defaults are not neutral, however, and the authors accept that a default can be set badly. The question for a designer is which result the default serves, and whether people could easily see it and change it. A good default is one that most people would choose for themselves if they had the time to think, and that a person who thinks otherwise can change without trouble. Setting the default is an act of design, and it deserves the same care as any other."
+   ]
+  },
+  {
+   "title": "Feedback, mapping and gentle prompts",
+   "text": [
+    "Beyond defaults, Thaler and Sunstein describe a set of smaller tools. Feedback is one of the most useful. Drivers who see their speed displayed often slow down, and households that see their electricity use tend to cut back. Feedback works because it turns an abstract cost into something felt in the moment, when a decision is still being made. The same information printed on a bill, weeks later, has far less effect.",
+    "Mapping is another. It means connecting a choice to what it means in ordinary terms. A retirement statement that shows the monthly income a saver can expect, rather than a list of fund names and percentages, helps people see what they are deciding. Many choices fail not because people do not care, but because the consequences are hard to picture. A good design brings the consequences forward in a form that a busy person can understand at a glance.",
+    "Thaler and Sunstein also praise the fly. Schiphol Airport in Amsterdam reportedly etched a small image of a fly into its urinals, and men aimed at it, which cut spills considerably. The example is memorable because it is cheap and needs no instruction. Nobody was told to be tidy. The target gave men something to aim at, and the cleaning bill fell as a result. The authors see such small prompts as a model of what good design can achieve without any cost to freedom.",
+    "Incentives appear too, though the authors are wary of them. Money can work, but it can also crowd out other motives and cost a great deal to sustain. A nudge that changes the setting, rather than the price, is often a better bargain. Sometimes the simplest intervention is to make the right action easy to notice, and to make the wrong one a little harder to take without thinking."
+   ]
+  },
+  {
+   "title": "Saving more tomorrow",
+   "text": [
+    "One of the book's best-known proposals is Save More Tomorrow, developed with the economist Shlomo Benartzi. Employees are invited, well before any pay rise, to commit a share of their future raises to a pension. Because the increase arrives with the pay cheque, it never feels like a loss, and people rarely cancel it. The plan asks for a decision now about a choice that lies in the future, which is exactly the kind of decision people tend to postpone.",
+    "The results were encouraging. Participants' savings rates rose substantially over a few years, and most of those offered the plan took it up and kept it. The scheme works with several human quirks at once. People dislike losses, they put off decisions, and they tend to stick with what they have already agreed. The authors call it a nudge built on how people actually are, rather than on how economists would like them to be. It respects the saver's own goal while removing the friction that usually defeats it.",
+    "A second idea is mandated choice. Rather than leaving a question to be ignored, a system can ask for an answer. When a licence is renewed, for example, the holder can be asked whether they wish to donate organs. This gives people a prompt to think and produces a clearer record than a question that is never asked. The authors add that a required choice should never be a trap. Those who refuse to decide must be told what the lack of a decision means, and they should not be pushed by a clever form.",
+    "Their broader lesson concerns feedback in policy itself. Nudges should be tested, measured and refined. A good designer tries a change, watches what happens and adjusts. A nudge that does not work should be dropped, however clever it seemed on paper. The authors are confident that the evidence will decide between a promising idea and a disappointing one, and they trust experiment more than intuition."
+   ]
+  },
+  {
+   "title": "Freedom with a gentle push",
+   "text": [
+    "The authors give their approach a name that sounds like a contradiction: \"libertarian paternalism\". Paternalism means steering people toward what is good for them. Libertarianism means respecting their freedom to choose otherwise. Thaler and Sunstein argue that the two can be combined, because a good nudge leaves every option open and merely makes the better one easier to reach. The person who wants to ignore the nudge can do so without penalty.",
+    "Critics object on two grounds. Some say that any nudge is manipulation, because it works through people's biases rather than their reason. The authors reply that the choice architect cannot avoid shaping the environment, so the issue is whether the shaping is honest and aimed at the chooser's own good. They suggest that a nudge which people would reject if they understood it deserves suspicion. Transparency, in this view, is a test that good nudges pass easily.",
+    "The second objection concerns who does the nudging. Governments, employers and firms all have interests, and a nudge aimed at profit may not serve the person being nudged. Thaler and Sunstein accept that the design of nudges must be scrutinised. They propose that choice architects be held accountable for their designs, with clear reasons given and a plain way for people to opt out. Defaults should serve the purposes that people themselves would name, not the convenience of whoever holds the pen.",
+    "The book's closing argument is a modest one. People make mistakes, the world is full of choices designed by someone, and nudges can help people choose well while keeping them free. The lesson is not that experts should decide for us. It is that the way choices are presented matters, and that presenting them well is a responsibility worth taking seriously. Anyone who designs a form, a menu or a pension scheme already holds that responsibility, whether they accept it or not."
+   ]
+  }
+ ],
+ "sources": [
+  "Richard H. Thaler and Cass R. Sunstein, Nudge: Improving Decisions About Health, Wealth, and Happiness (Yale University Press, 2008), ISBN 9780300122237, https://openlibrary.org/isbn/9780300122237"
+ ]
+}
+''',
+  'summaries/quiet.json?v=43b3df816783': r'''
+{
+ "format": 1,
+ "book": "quiet",
+ "title": "Quiet",
+ "author": "Susan Cain",
+ "year": 2012,
+ "language": "en",
+ "words": 2134,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A culture of personality",
+   "text": [
+    "Susan Cain's book begins from a simple observation. A large share of people are quiet, yet the world is built as if they were not. Cain, a former lawyer, writes about introverts, the people who prefer quiet and solitude to crowds and constant company. She argues that our culture has come to prize one style of personality, loud, fast and sociable, and that the style deserves a close look because it is more recent than it seems.",
+    "The history she traces starts around 1900. Before then, Cain argues, Americans lived in what she calls a \"culture of character\", where a good life depended on being honourable, modest and disciplined. Advice books stressed the qualities that made a person trustworthy. As people moved to cities and into offices, where they met strangers and had to make an impression quickly, the advice changed. Being magnetic and likeable began to matter more than being good in a quiet way.",
+    "Dale Carnegie is her emblem of the shift. His course in public speaking, and his book How to Win Friends and Influence People, taught readers to project confidence, to smile and to perform in front of others. The advice was practical and it sold well. Cain sees it as the start of what she calls a \"culture of personality\", which measures a person by how they come across. That culture did not disappear. It became the background against which later generations judge themselves.",
+    "Cain's point is not that personality was invented in 1900. It is that the ideal of the magnetic self became the default, and that a default, like any other, can be questioned. Once we see that a model of the good self has a history, we can ask whether it serves us. We can also ask whether other strengths, the patient, the careful and the reflective, deserve more room than they have been given."
+   ]
+  },
+  {
+   "title": "The Extrovert Ideal",
+   "text": [
+    "Cain gives the dominant ideal a name, the Extrovert Ideal: the belief that the best self is gregarious, assertive and at ease in the middle of the room. The ideal shows up in schools that reward group work and oral participation, in workplaces that favour the confident talker in interviews, and in the public figures we are encouraged to admire. Because it is so familiar, most of us have stopped noticing it.",
+    "Cain pays particular attention to the workplace. Open-plan offices, which many companies adopted to encourage collaboration, can leave quiet workers without the privacy they need to concentrate. Those who do their best thinking alone are often judged for not speaking up in meetings, even when their ideas are sound. She argues that the assumption that the most vocal person has the best idea is worth testing, rather than taking for granted.",
+    "The ideal also shapes how we see ourselves. Many introverts come to believe that they must change their nature, learning to speak up and to enjoy parties, and they feel ashamed when they cannot. Cain describes the common experience of hearing that a quiet person seems shy, reserved or unfriendly, as though these traits were faults to be corrected. Children hear the same messages, and some learn early that their natural way of being is a problem.",
+    "Cain does not think extroverts are bad, and she does not argue that introverts should take over. Her target is the assumption that one style is the norm and the other a defect. A culture that gives both styles a place, she argues, gets more from its people, because each style does some things better than the other. The aim is a fairer balance, not a reversal of the old hierarchy.",
+    "Schools show the ideal too. Classrooms that reward the child who answers first, and treat silence as disengagement, teach every pupil the same lesson. A quiet student who thinks carefully before answering can be marked down for slowness, while a fluent talker who has not thought much is praised. Cain's concern is that participation is often graded by volume rather than by understanding."
+   ]
+  },
+  {
+   "title": "Born quiet, or shaped",
+   "text": [
+    "What makes someone introverted? Cain turns to the psychology of temperament. Introversion and extroversion are, in her account, a matter of how people respond to stimulation. Introverts tend to feel more comfortable at a lower level of it, and they often find long social evenings tiring. Extroverts seek more stimulation and feel energised by it. The difference is one of degree, and most people sit somewhere along a spectrum rather than at either end.",
+    "The psychologist Jerome Kagan's research on temperament offers one line of evidence. Kagan studied infants and found that some were more reactive to new sights and sounds from an early age, and that a number of these children grew into more cautious and reserved adults. His work suggests a biological basis for the trait, though not a fixed destiny. Temperament interacts with experience, and a child can learn to act in more outgoing ways without ceasing to be who they are.",
+    "Cain also stresses that introversion is not the same as shyness. Shyness is a fear of social judgement; introversion is a preference for less stimulation. A person can be introverted and confident, or extroverted and anxious. Keeping the two apart matters, because a quiet person who is not shy may need no cure at all. The confusion between them is one reason the quiet are so often advised to change.",
+    "The nature and nurture question has a practical answer. Temperament sets a starting point, and upbringing, culture and choice shape what people do with it. Cain's advice is that people who understand their temperament can build a life that suits it, and can stretch into the behaviour a situation requires without pretending to be someone else. Knowing where one's energy comes from is the first step toward using it well.",
+    "Cain points to the many writers and thinkers who described their own need for solitude. She treats such testimony as evidence that a quiet disposition is not a passing mood, but a stable way of meeting the world that many people share across their lives, and that it tends to show itself early."
+   ]
+  },
+  {
+   "title": "Brainstorming in silence",
+   "text": [
+    "Group work is where the Extrovert Ideal does much of its damage, Cain argues. The brainstorm, popularised by the advertising executive Alex Osborn, is a famous case. Participants call out ideas freely, with criticism suspended, on the belief that more voices produce more ideas. Cain points out that the evidence for this is weaker than the method's popularity suggests, and that the format rewards speed and volume over depth.",
+    "Researchers who compared brainstorming groups with the same number of people working alone found that the individuals usually produced more and better ideas. Group members were distracted by one another, competed for airtime and tended to settle on whatever the most forceful person said. Cain's conclusion is not that teams are useless. It is that groups should be built to let solitary thinkers prepare before they meet, so that the discussion starts from real thought.",
+    "Cain describes Steve Wozniak, the engineer who designed the early Apple computers, as a man who worked late at night and preferred to work alone. His solitude was not a failing. It gave him the focus to design hardware that others could build on, and it was among the reasons his work had such clarity. Cain uses his story to show that a quiet temperament can be the source of an invention, not an obstacle to one.",
+    "She suggests simple changes that would help any group. Give people time alone with a problem before a meeting. Ask them to write their ideas down before anyone speaks. Let quieter members speak first, so that their views are not drowned out by the first confident answer. These changes help the whole group, because the best ideas often come from people who have had room to think them through before they are asked to defend them.",
+    "The same pattern shows up in meetings where the loudest person sets the agenda. Ideas raised early tend to anchor the rest of the discussion, and a quiet colleague with a different view may stay silent rather than interrupt. Cain's point is that the structure of a meeting, as much as the people in it, decides whose thinking reaches the table."
+   ]
+  },
+  {
+   "title": "Quiet leadership works too",
+   "text": [
+    "Cain argues that the quiet are often effective leaders when they lead in their own way. Her examples include Mahatma Gandhi and Rosa Parks, neither of whom fits the loud and magnetic model of the charismatic leader. Gandhi's movement relied on discipline, patience and persuasion. Parks's calm refusal to give up her seat became a symbol precisely because she did not perform outrage. Her steadiness made the moment hard to dismiss.",
+    "Cain also looks at managers who lead by listening. Quiet leaders, she suggests, are often better at drawing out the ideas of others. A leader who speaks less may leave room for people who would otherwise stay silent. Research she cites suggests that the most talkative leader is not always the best match for a team, especially when the team members are self-starters who need space to act on their own initiative.",
+    "Quiet strengths include concentration, careful listening, persistence and a tendency to think before acting. These are the qualities of the scientist, the writer and the careful negotiator. Cain's argument is that a society which discounts these strengths loses them, and that people who would contribute most can end up on the sidelines, not because they lack ability but because the room rewards a different style.",
+    "She does not ask the quiet to become loud. She asks that quiet leadership be seen as leadership, and that the qualities it draws on be valued as much as the qualities of the loudest person in the room. A team that can hear its quiet members has access to more of its own judgement, and a leader who listens can learn things that a dominant voice would have drowned out.",
+    "Cain also notes that a leader who listens well earns a particular kind of trust. People who feel heard are more willing to bring bad news, to disagree honestly and to offer ideas that go against the prevailing view. That openness is hard to build in a room where the loudest voice always wins, and it is one of the quiet leader's most practical advantages."
+   ]
+  },
+  {
+   "title": "Making room for quiet",
+   "text": [
+    "The last part of Quiet is practical. Cain draws on the psychologist Brian Little's idea of free trait theory: people can act out of character when they have a reason to, such as a cause they care about. A quiet person can give a speech that matters to them, and then return to solitude afterwards. The skill is knowing one's limits and planning time to recover from the effort, rather than pretending the effort costs nothing.",
+    "Cain offers advice for introverts at work and at home. Choose your environment where you can, prepare for meetings, and let colleagues know how you work best. Ask for written follow-up when a conversation has been busy. For parents, she suggests that a quiet child be given room to find their own interests, rather than being pushed toward noisier activities. She is also clear that these adjustments are easier when the culture around them has begun to change.",
+    "For managers and educators, the message is to design spaces and tasks that suit a mix of temperaments. Offer quiet rooms and written options alongside discussion, and make sure the people who speak least are not ignored. A workplace that makes room for quiet hears from more of its people, and that is worth something in its own right, whatever the effect on any single decision.",
+    "The book ends with a hope rather than a rule. Cain wants people to stop apologising for their temperaments, and to see that a world full of talk also needs listeners. Quiet, she suggests, is a source of strength rather than a flaw to be hidden. Her final message is that the people who think before they speak have something to give, and that a culture which hears them will be better for it.",
+    "Cain also suggests that introverts take care with their own energy. Planning a quiet afternoon after a demanding presentation, or choosing a meeting time that allows a break, can make the difference between sustained performance and burnout. She presents such choices as ordinary self-knowledge rather than a retreat from the world.",
+    "Cain's final chapters also offer a note on speaking up. Preparation helps. A person who has written out a point, rehearsed a first sentence and chosen a moment to speak can be heard more easily than one who waits for a gap that never comes. Cain presents this as a skill to be learned rather than a change of personality, and as one that lets a quiet voice carry its own weight."
+   ]
+  }
+ ],
+ "sources": [
+  "Susan Cain, Quiet: The Power of Introverts in a World That Can't Stop Talking (Crown, 2012), ISBN 9780307352156, https://openlibrary.org/isbn/9780307352156"
+ ]
+}
+''',
+  'summaries/range.json?v=85769ff8982a': r'''
+{
+ "format": 1,
+ "book": "range",
+ "title": "Range",
+ "author": "David Epstein",
+ "year": 2019,
+ "language": "en",
+ "words": 2091,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "The specialist's head start",
+   "text": [
+    "David Epstein begins with a puzzle. Tiger Woods began golf as a toddler, practising almost daily under a father determined to make him a champion. Roger Federer, by contrast, played several sports as a boy and settled on tennis only later. Woods became the defining golfer of his generation, and Federer one of the greatest tennis players of all time. Epstein uses the contrast to ask whether early, narrow specialisation is the best route to mastery.",
+    "The story of the early specialist is powerful, and Epstein takes it seriously. Early practice can build skills that are hard to acquire later, and the sporting and musical worlds are full of prodigies who were drilled from a young age. Specialisation has real benefits. No one should pretend that a child who plays three sports will become a champion in all of them, or that a late starter will catch up with ease.",
+    "The pattern is not universal, however. Epstein notes that many of the most successful people in many fields started late, switched careers or came to their work by an unusual path. Their stories are harder to tell as neat narratives, which may be why we notice the early starters more readily. The question that matters for Epstein is what kind of learning produces the best results over a whole working life, and whether the answer changes from one field to another.",
+    "The rest of the book pursues that question across sport, music, science and business. Epstein's answer is that the best path depends on the kind of world a person is trying to master. Many of the most important fields reward breadth more than early focus, because they are unpredictable, shift over time and seldom repeat the same problem twice. In those fields, a narrow head start can turn into a narrow rut.",
+    "Epstein also points out that the early-specialisation story has a survivorship problem. We hear about the child who became a champion, and rarely about the many who trained just as hard and then burned out or drifted away. The success stories that reach us are a selected sample, and a fair account of what works has to include the people who did not make it."
+   ]
+  },
+  {
+   "title": "Sampling before settling",
+   "text": [
+    "The clearest evidence Epstein draws on comes from the educational researcher Benjamin Bloom, who studied world-class performers in several fields in the 1980s. Bloom and his team interviewed the families and teachers of elite pianists, sculptors and swimmers, and found a common pattern. The early years were spent sampling activities and playing, and only later did the training narrow toward a single goal.",
+    "Bloom's sample was small, and Epstein is careful to say so. Still, the finding fits a larger idea: the early years are often a time of exploring, and the later years are when a person commits. Children who try many things build a range of skills, and they learn what they enjoy and what they are good at. A period of sampling can make the eventual choice better informed, because the person choosing has seen more of the options.",
+    "Epstein's point is not that narrow practice is wasted. It is that the best age to specialise varies by field. Sports that reward early technical mastery, such as some gymnastics events, differ from careers in which judgement and the transfer of ideas matter more. A field where the rules are fixed and the body develops early may demand an early start. A field where the problems are open may reward someone who arrives later with a broader toolkit.",
+    "For a learner, this suggests a practical rule. Try a range of activities while the stakes are low, and narrow down when there is a clear reason to do so. Early breadth is not a sign of indecision. It is a way of building the raw material that later focus can use, and it protects a person from committing to a path that does not suit them before they know what they want.",
+    "The sampling idea also has a social side. Children who try many activities meet a wider range of peers and mentors, and they are less likely to feel that a single path is their only option. Epstein's account suggests that a varied early life can build resilience as well as skill, which helps when a first ambition turns out not to suit."
+   ]
+  },
+  {
+   "title": "Kind and wicked worlds",
+   "text": [
+    "Epstein borrows a distinction from the psychologist Robin Hogarth between kind and wicked learning environments. In a kind environment, the rules are stable, feedback is fast and accurate, and patterns repeat, so practice quickly builds reliable intuition. Chess and golf are examples. The same positions and the same shots come back again and again, and the results tell the player what went wrong, often within moments.",
+    "Wicked environments are different. The rules are unclear or change, feedback is delayed or misleading, and the same situation rarely appears twice. Many important real-world problems are wicked. A business strategy, a medical diagnosis or a policy decision may take years to show whether it worked, and even then the cause is hard to prove. Practice in such a setting does not automatically produce better judgement, because the lessons arrive too late or too muddled to learn from.",
+    "The danger is that people trained in kind environments expect wicked ones to behave the same way. A specialist who has mastered a narrow field learns rules that work well there, then applies them confidently where they do not fit. Epstein argues that this overconfidence is often the price of narrow expertise, and that the expert does not notice the mismatch because the feedback that would reveal it never arrives in time.",
+    "Wicked problems reward a different habit. Broad experience gives a person more models to choose from, and a better sense of when a familiar rule has stopped working. The generalist, in Epstein's terms, has learned to ask whether a new problem resembles the kind of problem they already know before trusting their first answer. That question, asked early, is often the most useful thing a thinker can do.",
+    "Epstein also observes that wicked problems often hide their feedback. A decision made in one year may look wise or foolish only much later, when other factors have changed. Learners in such settings need to build their own checks, such as writing down the reasons for a choice before the result is known, so that they can judge their judgement over time."
+   ]
+  },
+  {
+   "title": "Thinking across fields",
+   "text": [
+    "Epstein's chapter on analogy turns to an old experiment. In a study by Mary Gick and Keith Holyoak, participants were given a puzzle known as Duncker's radiation problem: how to destroy a tumour with rays strong enough to harm the healthy tissue around it. Most struggled to find the answer. When a different story was told first, about a general who split his army to approach a fortress from many directions at once, far more participants saw the solution.",
+    "The lesson is that solutions travel. A person who knows a clever answer in one field can apply it in another, if they recognise the underlying structure of the problem. Epstein argues that people from broad backgrounds are better placed to spot these matches, because they have more stories and methods in their store. Their experience is less narrow, so the resemblance between a new problem and an old one is more likely to catch their attention.",
+    "Gunpei Yokoi, the Nintendo engineer behind the Game and Watch and the Game Boy, is a famous example. Yokoi made a habit of using old, cheap components in new ways, a method he called \"lateral thinking with withered technology\". Rather than chase the newest chips, he took parts that were no longer fashionable and found uses for them that his rivals had not considered. The result was a string of successful products built on modest hardware.",
+    "The method is not reckless. It depends on knowing a great deal about the materials and about the problem they are meant to solve. Epstein's point is that breadth of experience and depth of knowledge can work together. The generalist's advantage often lies in seeing where a tool from another field could fit, and the specialist's advantage lies in knowing whether it will actually hold.",
+    "Epstein also notes that analogies cut both ways. A familiar structure can illuminate a new problem, but a misleading resemblance can send a thinker down the wrong road. The skill lies in testing the match, asking where the analogy breaks, and keeping the borrowed idea only for as long as it keeps earning its place."
+   ]
+  },
+  {
+   "title": "Outsiders and open problems",
+   "text": [
+    "Epstein describes InnoCentive, an online platform on which companies post scientific and technical problems and offer rewards for solutions. The problems are, by definition, ones that the company's own experts have failed to solve. Epstein's interest is in who solves them. Many of the successful answers came from people outside the field of the problem, who approached it with tools and habits that the specialists had never tried.",
+    "This fits a wider pattern. Outsiders are less bound by the assumptions that shape an expert's thinking. They do not know which approaches have been tried and rejected, so they try new ones. The same person who would be dismissed as a dilettante in a specialist meeting may be the one who sees the problem plainly, because they are not preoccupied with the orthodox way of framing it.",
+    "Epstein's conclusion is that organisations should look beyond their own specialists when a problem is stuck. A company, a laboratory or a team can invite people with distant experience, or ask them to comment on a question. The cost is small, and the chance of a fresh angle can be worth a great deal. Asking for an outside view is a habit that any group can adopt without a large budget.",
+    "Specialists are not to blame for their narrowness, Epstein suggests. Their deep knowledge is what makes them productive, and most of the time it serves them well. The problem arises when deep knowledge becomes the only tool an organisation uses on every problem, including those it cannot solve by working harder at the same thing. A team that combines narrow and broad perspectives is better equipped for the problems that resist the usual methods.",
+    "The same logic applies to teams. A group whose members have all trained in the same way tends to share the same blind spots, and it may not notice them until a problem arrives that none of its members can recognise. Deliberately adding a different background is a cheap form of insurance against that kind of collective narrowness."
+   ]
+  },
+  {
+   "title": "Making room for range",
+   "text": [
+    "The final part of Range turns to practice. Epstein recommends sampling widely early, delaying firm commitments when feedback is poor, and seeking out problems from other fields. He also argues for deliberate variety in training: mixing different kinds of practice rather than repeating one drill until it is perfect. Variety can feel slower in the short run, but it tends to help people apply what they have learned when the situation changes.",
+    "Epstein is honest about the limits of his case. Specialisation is necessary in many fields, and a surgeon or an airline pilot needs deep, repeated training with clear feedback. The aim is not to replace experts with generalists. It is to recognise which problems suit which approach, and to build teams that combine both. A good organisation knows when a narrow expert is the right person and when a broader thinker is needed.",
+    "He suggests that individuals can hold themselves to a few habits. Take on projects outside your own field. Ask what a problem resembles before you assume its answer. Notice when the rules of your field have stopped working, and be willing to borrow from elsewhere. These habits cost little, and they widen the range of ideas a person can draw on when the familiar approach fails.",
+    "Range, in the end, is an argument for patience. The early specialist may look ahead quickly, but the broad learner often finds the better route, once the problem has been understood from more than one side. Epstein's book asks readers to value that breadth before they are told that they must choose a single path, and to treat exploration as a form of preparation rather than a delay.",
+    "A practical suggestion follows. When a project is stuck, bring in someone whose training is different, and ask them to describe the problem in their own terms. Their language will expose assumptions that the team has stopped noticing, and their questions may open a route that the familiar framing had closed off."
+   ]
+  }
+ ],
+ "sources": [
+  "David Epstein, Range: Why Generalists Triumph in a Specialized World (Riverhead Books, 2019), ISBN 9780735214484, https://openlibrary.org/isbn/9780735214484"
+ ]
+}
+''',
   'summaries/sapiens.json?v=72ca179a1108': r'''
 {
  "format": 1,
@@ -341,6 +1410,1013 @@ const Map<String, String> kEmbeddedSummaries = {
  ],
  "sources": [
   "Yuval Noah Harari, Sapiens: A Brief History of Humankind (Harper, 2015), ISBN 9780062316097, https://openlibrary.org/isbn/9780062316097"
+ ]
+}
+''',
+  'summaries/shoe-dog.json?v=0be735c5dca8': r'''
+{
+ "format": 1,
+ "book": "shoe-dog",
+ "title": "Shoe Dog",
+ "author": "Phil Knight",
+ "year": 2016,
+ "language": "en",
+ "words": 2069,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A runner who could not sell",
+   "text": [
+    "Phil Knight begins his memoir as a young man who was not yet sure what he was for. He ran on the track team at the University of Oregon, where he trained under the coach Bill Bowerman, and he kept a stubborn love of distance running. He was not a natural salesman. His attempts to earn money by selling were unhappy, and door-to-door work for encyclopaedias went badly enough that he was ready to try something else.",
+    "He went to Stanford for an MBA, a sensible choice for a man who did not yet know what he wanted. The degree gave him a language of numbers and markets, and it prepared him for a life of counting every dollar. Knight writes without self-pity about how uncertain his path was, and he presents his early years as a search rather than a plan.",
+    "The turn came with a trip abroad. After Stanford he went to Japan, where he became interested in running shoes made by a company that seemed to him better than the options then available to American runners. The idea that he could bring those shoes home and sell them was the seed of the business, although it was far from clear that it would grow.",
+    "Knight's sense of himself as an outsider runs through the early chapters. He was not a star athlete, and he was not sure which professional path would fit. The running itself gave him a discipline that he later brought into business: a routine of effort, an honest view of his own times, and a willingness to keep going when results were slow to come. Those habits mattered more than any particular talent he possessed, and they gave him something to lean on when plans failed.",
+    "Knight's story is a reminder that many careers begin with a restlessness that looks like drift. The important thing was not a clear vision at twenty-five. It was the willingness to try something concrete and see whether it worked, and to keep looking when the first idea was not enough."
+   ]
+  },
+  {
+   "title": "A shoe from Japan",
+   "text": [
+    "In 1962 Knight met Kihachiro Onitsuka, who ran a Japanese company making athletic footwear under the Tiger name. Knight proposed that he import the shoes into the United States and sell them himself. The arrangement was modest. He would act as the distributor, and the Japanese company would supply the product. It was a plan that depended on trust, on a shared belief that serious runners would want better shoes.",
+    "Back in Oregon, Knight worked with Bill Bowerman, the coach who knew what runners needed from a shoe. In 1964 the two founded Blue Ribbon Sports, a company that began as little more than a supply line for imported footwear. Bowerman brought knowledge of the athletes, and Knight brought the stubbornness to pursue the business despite its small margins and uncertain prospects.",
+    "The early work was about proving that the shoes sold. Knight used every contact he had, from former teammates to coaches who would listen. The company was not yet an enterprise with a plan for growth. It was a set of relationships, each one fragile, and each one dependent on whether a runner who tried the shoe felt that they worked.",
+    "The partnership with Bowerman was built on different strengths. Knight was the one who worried about money and the practical details of importing, while Bowerman was restless about the product and eager to test new ideas on the athletes he coached. Each man needed the other to make the business work. The book suggests that the arrangement was never tidy, and that the friction between them was part of what kept the company moving forward.",
+    "The book makes clear that this period was built on personal ties as much as on any formal structure. Knight's early decisions were practical and quick. He went where the customers were and tried to solve problems as they arrived, rather than waiting for a complete picture of the market."
+   ]
+  },
+  {
+   "title": "Selling from the trunk",
+   "text": [
+    "The early business ran from a car. Knight drove to track meets across the Pacific Northwest, set up a table and sold shoes to runners and coaches. He had little experience at this and was not a polished salesman. What worked was enthusiasm, and a sincere belief that the shoes were good. Customers could tell when the person selling them cared about the product.",
+    "Shoe Dog gives this idea a memorable form. Knight's conviction did more than any pitch. When he spoke about a product he believed in, people wanted to share the belief, and his sales came more easily than his earlier attempts at selling had. He sums it up in a short phrase: \"Belief is irresistible.\" The line reads almost like a motto, and the book backs it with the experience of the track meets.",
+    "Some of the success was luck, and Knight knows it. Two sports shops had turned him away, and the rejection stung. Yet the people who bought from the car were buying from someone who ran, who cared, and who could explain why the shoes were different from the ones they already owned.",
+    "The track meets were long days. A seller had to carry stock, set up a table, talk to strangers and stay for the whole event, with no guarantee of a sale. Knight describes the routine with the weariness of someone who did it himself. The work was physical and unglamorous, and it taught him that a small business is made of many repeated small acts, each one shaped by how well the seller understood the customer standing in front of him.",
+    "The lesson is about what a seller can credibly offer. Persuasion is easier when the seller believes the product works, because doubt leaks into voice and posture. A product you cannot stand behind is hard to sell well, however clever the pitch, and conviction backed by real quality carries much of the effort."
+   ]
+  },
+  {
+   "title": "Cash, banks and near ruin",
+   "text": [
+    "Growth brought problems that enthusiasm could not solve. The company needed cash to buy shoes in advance, and it could not always pay on time. Banks were reluctant to lend to a small firm selling imported footwear with little track record. Knight describes a series of anxious moments in which orders outran money, and he kept track of debts with the care of a man walking a tightrope.",
+    "The relationship with the Japanese supplier was a source of both gain and strain. Onitsuka's company was a partner, but it was also a separate business with its own interests, and it did not welcome the idea of a distributor becoming a rival. In the early 1970s the partnership came under pressure, and Knight had to find a way to make his own product rather than depend on another company's shoes.",
+    "The book does not hide how close the company came to failure. There were nights of worry, quarrels with creditors and months when the future looked uncertain. Knight writes about these periods with a candour that makes the eventual success feel earned rather than inevitable. He does not pretend the outcome was secure at any point along the way.",
+    "The company's financial worries also forced practical habits. Knight tracked orders, shipments and payments closely, and he learned that a sale is not finished until the money arrives. Every shipment was a bet on future demand, and every delay in payment could ripple through the business. The discipline of watching those numbers became part of the company's culture, and it was one of the less glamorous reasons it survived the lean years.",
+    "The Japanese shoes also carried an argument about value. Knight believed that a runner who wanted a good shoe would pay a fair price for one, and that the market was waiting for an alternative to the expensive options dominated by a few big brands. That belief was a hypothesis rather than a fact, and the early sales were the first test of it. Knight treated each order as evidence, watching what sold and what sat on the shelf.",
+    "The episode shows that a business can be persuasive and still fragile. Belief sells, but it does not pay the bills. A firm that grows faster than its cash flow can be ruined by its own success, and the sensible response is often to slow down, economise and face the numbers, even when that feels like a betrayal of the dream."
+   ]
+  },
+  {
+   "title": "A name, a swoosh and a new sole",
+   "text": [
+    "By the early 1970s the company needed its own identity. Knight and his partners chose the name Nike, after the Greek goddess of victory, and the business began to design its own shoes. Bowerman's experiments with rubber and a waffle iron produced a new kind of sole that gripped better and cushioned the foot. The book presents this as practical invention by a coach who wanted to solve a real problem for his runners.",
+    "The logo came from outside. A graphic design student, Carolyn Davidson, was paid a modest fee for a simple curved mark, and the swoosh grew into one of the most recognised symbols in the world. The design was not an overnight triumph inside the company. It became iconic gradually, as the products that carried it proved themselves on the road and on the track.",
+    "Advertising was a later and different challenge. The company worked with agencies, and the slogan \"Just Do It\", written by the copywriter Dan Wieden in 1988, became shorthand for the brand. Knight's account of that world shows a man who valued athletes and performance more than polish, and who was willing to trust people whose craft he did not fully share.",
+    "Naming a product changed how people saw it. A name gives a company something to defend and something to promise, and it turns shoes from a catalogue item into an identity. Knight's account of choosing one shows a team trying to build a brand from scratch, with limited money and no reputation to fall back on. They accepted the risk of a bold choice because the safer alternatives seemed weaker, and because they believed that people would learn to associate the name with performance.",
+    "These steps show a pattern. Each stage of the company required a new skill, and Knight learned it under pressure. Products came first, then identity, then marketing. Each one grew from a real need, such as a sole that worked or a shoe that sold, rather than from an abstract plan written in advance."
+   ]
+  },
+  {
+   "title": "What the long run teaches",
+   "text": [
+    "Shoe Dog ends with the sense of a career built more by stamina than by genius. Knight writes about the people who helped him, the employees who stayed through lean years and the partners who shared the risk. He is generous to them and frank about his own mistakes, including stubbornness and a habit of postponing painful decisions. The memoir reads as a record of people as much as of shoes.",
+    "For readers in business, the book offers a few practical lessons. Pick a product you believe in, and learn how it is made. Keep the cash position honest, because growth without money is dangerous. Treat suppliers as partners with interests of their own, and expect that the relationship will change as your business grows.",
+    "The book is also a lesson in persistence. Knight describes repeated near misses and long nights, and he shows that the company survived because the team refused to give up at moments when quitting seemed sensible. He does not present this as heroism. He presents it as the grinding work of running a business day by day, with decisions made under uncertainty and rarely with a clear answer.",
+    "The memoir is candid about the cost of this work. Long hours, strained relationships and constant uncertainty were the price of building a company from nothing. Knight does not romanticise the struggle. He suggests that the reward lay as much in the daily effort to make something useful, and to see whether others would value it, as in the eventual results. A reader who finishes the book is left with a sense of how much of a business is simply showing up.",
+    "Above all, the memoir is a study in conviction joined to honest arithmetic. Belief opened the first doors, and the discipline of counting kept the company alive. A reader who wants to build something should take both halves seriously, and remember that the enthusiasm which sells a product must be matched by a clear view of what it costs to make and to keep."
+   ]
+  }
+ ],
+ "sources": [
+  "Phil Knight, Shoe Dog: A Memoir by the Creator of Nike (Scribner, 2016), ISBN 9781501135910, https://openlibrary.org/isbn/9781501135910"
+ ]
+}
+''',
+  'summaries/silent-spring.json?v=9f5474858708': r'''
+{
+ "format": 1,
+ "book": "silent-spring",
+ "title": "Silent Spring",
+ "author": "Rachel Carson",
+ "year": 1962,
+ "language": "en",
+ "words": 2112,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A town without birds",
+   "text": [
+    "Rachel Carson opens Silent Spring with a fable. A town in the heart of America, surrounded by farms, woods and streams, is struck by a strange blight. Birds vanish, fish die, livestock sicken and children fall ill. Nothing in the town's past explains the change, and no enemy has attacked it. Carson's town is imaginary, but she writes it to show that the poisons sprayed on farms and gardens could produce a world just like it.",
+    "Carson was a marine biologist who had worked for the United States Fish and Wildlife Service and had written The Sea Around Us, a bestseller about the ocean. She turned to pesticides after a letter from a friend in Massachusetts, whose birds had died after aerial spraying against mosquitoes. The letter showed her that the chemicals were reaching living things far beyond their intended targets, and that the people responsible did not always know it.",
+    "The book's power lies in its evidence. Carson drew on reports from government scientists, state agencies and researchers across the country. She documented how the chemicals were used, what they did and who had complained. She separated what had been established from what was only feared, and she wrote with fierce conviction, but her case rests on observations that others could check.",
+    "Silent Spring was serialised in The New Yorker in June 1962, before its publication as a book, and it reached a wide public. Carson wanted readers to see that pesticides were not a technical matter for specialists alone. The question concerned the living world they shared, and the people who depended on it for food, water and the simple pleasure of a garden with birds in it.",
+    "Carson wrote for readers who were not scientists, and she chose her words with care. She used plain description to build her picture and let the observations carry the weight. Her tone was calmer than her critics later claimed, and that calm made the warnings harder to dismiss as the rant of a crank."
+   ]
+  },
+  {
+   "title": "Poison moving up the chain",
+   "text": [
+    "Carson's central argument is about movement. A chemical sprayed on a field does not stay on the field. It washes into streams, is taken up by plants and insects, and passes into the animals that eat them. Each step can concentrate the poison, so that the predators at the top of a food chain carry far more of it than the organisms at the bottom. Scientists now call this bioaccumulation, and Carson described its workings in detail.",
+    "The clearest case is the robin. Carson describes how birds in towns where elms had been sprayed to control Dutch elm disease ate earthworms that had taken in the chemical, and then died. Other birds, and fish, suffered in similar ways. The poison did not kill only the target insects. It reached every creature that depended on the ones it struck, and the damage spread through the community in ways that a single spray could not contain.",
+    "Carson also followed the chemicals into the body. She described DDT stored in fat, and traces of it found in human milk. Her point was that a substance which moved through every link of the food chain would eventually reach people. Workers who handled the sprays were at risk, and so were families whose food and water had been treated. The harm was not hypothetical, she argued, because it could already be measured in living tissue.",
+    "Her argument was not a rejection of all chemistry. It was a demand that the consequences be measured, and that the people who sprayed be made to think beyond the target. A pesticide that kills a pest and poisons a river has not solved a problem. It has moved the harm somewhere else, often somewhere harder to see, and the cost of that move falls on people who never chose it.",
+    "The effects she described were not limited to one species or one region. Fish in streams, birds that fed on insects and livestock on treated land were all affected in the cases she reviewed. Her broad survey made the argument harder to answer, because it showed a pattern across many places rather than a single disputed incident."
+   ]
+  },
+  {
+   "title": "The fix that breeds resistance",
+   "text": [
+    "Carson's account of resistance is among the most important parts of the book. Insects vary. When a spray is applied, most of a pest population dies, but a few individuals carry a natural tolerance to the chemical. Those few survive, breed and pass on their tolerance. Over successive seasons the spray works less well, and farmers apply more of it, which speeds the process along.",
+    "At the same time, the spray kills the natural enemies of the pests. Predatory insects and the birds that feed on insects are often more sensitive than the pests themselves. Once they are gone, the pests return faster, with fewer checks on their numbers. The grower is then trapped in a cycle, spraying more to fight a problem that the spraying has made worse, and each round removes another safeguard.",
+    "Carson does more than catalogue these effects. She argues that the ecological picture should guide pest control. Growers should understand the life cycles of the insects they face, use selective methods and keep the predators that help them. Some of her proposals drew on biological control, which uses the natural enemies of a pest rather than poisons to hold its numbers down. The approach asks more thought but leaves fewer casualties.",
+    "Her logic applies beyond insects. The same process of selection is now familiar from antibiotics and weedkillers, where overuse leaves the toughest survivors to multiply. Carson's warning is that a tool which removes most of a problem while selecting for the strongest remnants will eventually leave a tougher problem behind, and that a sensible strategy looks at the whole system before it reaches for the strongest spray.",
+    "Carson also understood that resistance depends on how land is farmed as well as on the chemicals used. Large fields of a single crop give pests a steady supply of food and a short path to success, and the problem grows with each season of heavy spraying. Varied planting gives pests fewer easy routes, and reduces the pressure that drives resistance in the first place."
+   ]
+  },
+  {
+   "title": "The arrogance of control",
+   "text": [
+    "Carson's most quoted line is a challenge to the idea of human mastery over nature. She writes that \"The control of nature is a phrase conceived in arrogance\". The phrase, she argues, came from an earlier age of biology and philosophy, when people believed that the natural world existed to be managed for human ends, and that any harm caused along the way was an acceptable price.",
+    "Her alternative is ecological thinking: an understanding that every organism lives in relation to others, and that a change to one part of the web will echo through the rest. Carson had been trained as a biologist, and she had long believed that nature works as a set of connections rather than a set of separate objects. Pesticide use, in her view, ignored those connections altogether, treating the living world as a list of pests to be removed.",
+    "The idea is easy to state and hard to practise. Farmers and officials were under pressure to protect crops quickly and cheaply, and a spray offered a fast, visible result. Carson's argument was that visible short-term gains could hide long-term costs, and that a sound policy had to look past the first season. A dead insect on the day of spraying is a clear success, while a silent river a year later is easy to overlook.",
+    "Her wider point was about humility. Humans are part of the living world, not outside it. Carson asked her readers to accept that the tools of control they had grown proud of might be doing damage that they could not see, and to take that possibility seriously before spraying again. The request was modest in form, but it challenged a whole way of thinking about progress.",
+    "The argument also rested on the scale of the enterprise. Carson pointed out that the chemical industry had grown quickly after the war, and that new compounds were being released in large quantities across farms, forests and towns. The speed of that expansion, she argued, had outrun any careful study of what the compounds did once they were in the world.",
+    "Carson was not writing about nature as a sentimental idea. She had studied living systems closely, and she knew how much remained unknown about the connections among species. Her respect for that uncertainty was part of her case, because it meant that people should be cautious about releasing powerful chemicals into systems they did not fully understand."
+   ]
+  },
+  {
+   "title": "Facing the chemical industry",
+   "text": [
+    "Carson's book provoked fierce resistance. The chemical industry and some agricultural interests attacked her work, and she was called alarmist, unscientific and a threat to progress. Critics questioned her training and her motives, and some tried to make her a figure of ridicule. Carson, who was already ill while she wrote, faced the campaign with careful argument rather than with anger, and she kept returning to the evidence.",
+    "Her method was to meet the critics on the evidence. Carson had worked for years with government scientists, and she quoted their reports, their field observations and their own expressions of concern. She insisted that the question was not whether a particular chemical was useful, but whether its effects on wildlife and people had been studied before it was released into the environment. That distinction was hard to dismiss, and it made her opponents look evasive.",
+    "Other scientists and writers defended her, and the book found a large public. The Kennedy administration asked its scientific advisers to examine the questions Carson had raised, and the resulting report supported much of her concern. Carson testified before a Senate subcommittee in 1963 and called for better testing, clearer labels and stronger controls on the chemicals in use. Her testimony added weight to a debate that had already moved into the public arena.",
+    "Carson died in April 1964, about two years after the book appeared. She did not live to see the regulatory results. Yet her argument had changed the terms of the debate, and the public had come to expect that pesticides be judged by their effects on wildlife and people, rather than by their success in killing pests alone. That expectation was among her most lasting achievements.",
+    "Carson's critics also argued that the risks were overstated, and that harm to birds was rare. She answered with cases, not slogans. Her approach forced the debate onto the question of evidence: what had been observed, what had been measured and what remained unknown. That shift in the argument was one of the book's quiet achievements."
+   ]
+  },
+  {
+   "title": "A lasting legacy",
+   "text": [
+    "The United States banned most uses of DDT in 1972, through the Environmental Protection Agency, which had been created two years earlier. The ban was the product of many years of argument, research and campaigning, and Carson's book is widely credited with starting that process. It did not end the use of pesticides, but it changed the way regulators judged them and the kinds of evidence they were expected to demand.",
+    "Silent Spring is often called the start of the modern environmental movement. It helped make ecology a public concern, and it linked the health of wildlife with the health of people. Readers who had never thought about a bird's place in a food chain began to ask questions about the chemicals in their gardens and their water, and those questions have stayed on the public agenda ever since.",
+    "The book also left a method. Carson showed how to read evidence across disciplines, joining field observations, laboratory results and medical concerns into a single picture. That habit, together with her insistence that the costs of a technology be counted before it is widely used, remains part of environmental and public health policy. Her approach is now routine in many fields, but it was far from routine when she wrote.",
+    "Carson's warning still reads as a warning about the future. Her fable of a town without birds was fiction, but the questions it raised are real. Her book asks a plain question that remains useful: what else does this poison touch, and who will bear the cost when it does? Anyone who makes decisions about the living world can start with that question, and keep asking it after the spray has dried.",
+    "Her influence also reached the way officials talked about risk. After her book, questions about a chemical's effects on wildlife became a normal part of regulatory debate, rather than an afterthought. That change in expectations, more than any single rule, is the lasting sign of a book that asked the right question at the right time."
+   ]
+  }
+ ],
+ "sources": [
+  "Rachel Carson, Silent Spring (Houghton Mifflin, 2002), ISBN 9780618249060, https://openlibrary.org/isbn/9780618249060"
+ ]
+}
+''',
+  'summaries/stumbling-on-happiness.json?v=cfa82b8bd551': r'''
+{
+ "format": 1,
+ "book": "stumbling-on-happiness",
+ "title": "Stumbling on Happiness",
+ "author": "Daniel Gilbert",
+ "year": 2006,
+ "language": "en",
+ "words": 2097,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "The mind as a time machine",
+   "text": [
+    "Daniel Gilbert, a psychologist at Harvard, opens with an ability most of us take for granted. Humans can imagine the future, picturing a holiday, a new job or the loss of a loved one, and feel something about it before it happens. Gilbert argues that this mental time travel is one of the brain's great achievements, because it lets us act on events that have not yet occurred. It is also the source of many of our mistakes.",
+    "Psychologists call the forecasting of our own emotional reactions affective forecasting, and much of Gilbert's book is a survey of its failures. We are constantly predicting what will make us happy, and we often predict badly. We choose careers, partners, houses and holidays on the strength of these forecasts, and the forecasts frequently miss what the experience turns out to feel like once it arrives.",
+    "Gilbert's aim is to explain why. He is less interested in pleasure in the abstract than in the way the mind builds the future, and in the errors it makes along the way. He draws on experiments in psychology, neuroscience and economics, and on everyday observations that most readers will recognise from their own lives, such as the holiday that felt better in prospect than in fact.",
+    "His message is not that we should stop imagining the future. Imagination is useful, and most of what we do depends on it. The point is that we should understand how imagination works, and check its predictions against other sources of information before we commit to a course of action that will be hard to reverse.",
+    "The book's tone is light, and its examples are often funny, but its argument is serious. Gilbert believes that the gap between what we expect to feel and what we actually feel is one of the main reasons people make choices they later regret. Understanding the gap is the first step toward closing it."
+   ]
+  },
+  {
+   "title": "Why our forecasts go wrong",
+   "text": [
+    "The first error Gilbert describes is the impact bias. We expect future events to affect our feelings more intensely and for longer than they actually do. A person who loses a job, a contest or a romance imagines a long period of misery, and is often surprised that the misery is shorter and milder than predicted.",
+    "Part of the cause is what Gilbert calls focusing. When we imagine a future event, we concentrate on its most vivid feature and ignore the many other things that will be going on in a life. A person who imagines moving to a sunnier city thinks about the weather and not about the traffic, the friends, the work and the thousand daily routines that will fill the years ahead.",
+    "Gilbert illustrates this with the way people think about a change of circumstance. Those who expect that a new car or a larger home will make them happy tend to underestimate how quickly the novelty wears off, and how seldom they give the thing a thought after a few months. It is wanted intensely before it is owned, and noticed rarely afterwards.",
+    "The lesson is that our forecasts are built from thin evidence. We imagine the event in isolation, without the ordinary life around it, and we fill the gap with the emotions of the moment we are picturing. Gilbert argues that more accurate forecasts come from thinking about the whole of life the event would enter, and from asking people who have already lived through it.",
+    "Gilbert also notes that people are poor at predicting how they will feel about things they have not yet tried. Experience is hard to imagine in advance, and the imagined version is usually a caricature. This is why a sensible decision-maker looks for evidence from real experience, not from the vivid pictures that come most easily to mind.",
+    "The errors are not random, and that is encouraging. They tilt in a consistent direction, toward overestimating the intensity and the length of feelings, and so a person who knows the pattern can correct for it. Gilbert's point is that a forecast should be adjusted downward for the drama of an imagined event, and then adjusted again for the ordinary life that will surround it."
+   ]
+  },
+  {
+   "title": "The mind's immune system",
+   "text": [
+    "Gilbert describes the psychological immune system, the set of mental processes that help us recover from disappointment and loss. When something bad happens, we tend to reinterpret it, find its silver lining, change our focus or conclude that it was for the best. These processes operate largely without our awareness, and they are often powerful.",
+    "Because of this system, we also misjudge how bad bad events will feel. Gilbert calls this immune neglect. We fail to appreciate how much the mind will work to make a painful experience bearable, and so we overestimate the pain. A person who imagines the end of a relationship forgets that the mind will begin, soon enough, to rebuild its story and to find reasons to be content.",
+    "Gilbert notes that people who lose elections, lose jobs or face a serious illness often report that their lives recovered more fully than they had predicted. Their emotional forecasts were built on the assumption that the injury would stay as sharp as it was at the start. The mind's repairs happened quietly, and the forecasts had no room for them.",
+    "Gilbert separates two ways of coping. One is denial, in which the mind refuses to see a loss at all. The other is reinterpretation, in which the loss is seen clearly and then given a meaning that the person can live with. He suggests the second is usually healthier, because it lets a person keep facing the facts while still recovering from them.",
+    "The immune system is a remarkable gift, and it has a price. Because we expect bad events to hurt more than they do, we can allow the fear of an imagined loss to shape decisions that would otherwise be sound. Gilbert suggests that a person who understands the system can take risks with more confidence, since the consequences of a mistake are usually less lasting than the imagination suggests.",
+    "The same system also helps us justify what we have already chosen. Once a decision has been made, the mind looks for the pleasures of the chosen option and the faults of the rejected one. This is not always a failing, since it helps us live with the results, but it means that our later reports of satisfaction may tell us more about our defences than about the choice itself."
+   ]
+  },
+  {
+   "title": "Natural and synthetic happiness",
+   "text": [
+    "Gilbert distinguishes two kinds of happiness. Natural happiness is the kind that nature and circumstance deliver: the birth of a child, a good meal, the warmth of a sunny day. Synthetic happiness is the kind the mind manufactures when the world does not provide what we want. It is the happiness we make by changing our view of what we have.",
+    "Many people assume that natural happiness is genuine and that synthetic happiness is a poor substitute. Gilbert argues that the distinction matters less than we think. Once we experience the feeling, the brain does not check its origin. Synthetic happiness feels as real as natural happiness, and we can be as satisfied with the one as with the other.",
+    "He supports this with the observation that people who suffer a serious injury, or who lose a contest they cared about, often come to be content with what they have. They have not been deceived. They have adjusted their view of what matters and found real pleasure in the things that remain. The mind is a capable source of happiness, and it does not need every condition to be ideal.",
+    "The practical implication is that happiness is partly a matter of getting what we want, and partly a matter of how we interpret what we have. Gilbert suggests that we can produce a good deal of contentment through the way we think about our circumstances, and that we are often better at making happiness out of what we have than at predicting which external changes will bring it.",
+    "Gilbert is careful not to suggest that all unhappiness can be talked away. Some conditions are too severe, and some losses too deep, for any change of view to repair. His claim is narrower and more useful: the mind has more ways of creating satisfaction than we tend to assume, and we should not treat every shortfall as a permanent verdict on our lives."
+   ]
+  },
+  {
+   "title": "Presentism and the end of history",
+   "text": [
+    "Gilbert describes a bias he calls the end of history illusion. People look back on their past selves and see a steady process of change that has now stopped. A person in their thirties may look back on the tastes of their teenage years with amusement, yet assume that the person they are now will remain much the same. Gilbert argues that people tend to make the same assumption at every stage of adult life, and that the assumption is usually mistaken. The sense of being finished is a feeling, not a fact about the future.",
+    "He links this to presentism, the habit of treating the present self as the final version. We imagine that the preferences we have now will last, and so we choose goals, partners and possessions on the assumption that our tastes are fixed. That assumption makes our forecasts about the future flawed in another way, since the person who will live with the choice is likely to be different from the one who made it.",
+    "The consequence is that people often commit to plans that their future selves will not share. Gilbert suggests that this is one reason for the regret that follows many decisions. We have not foreseen the changes in ourselves, and so we are surprised when the things we chose stop pleasing us, or when we find that we want something else entirely.",
+    "He does not conclude that we should stop planning. He suggests that we accept that we will change, and that the change is likely to be real rather than a fall from grace. Holding our present tastes more lightly makes our choices less brittle, and it makes the prospect of change less frightening than it would otherwise be.",
+    "The idea has a comic side. Gilbert's readers are invited to laugh at the confidence with which they once described their own future, and to notice how the same confidence now shapes their plans. The humour is useful, because a person who can see the pattern in their own past is better placed to forecast their future with some humility."
+   ]
+  },
+  {
+   "title": "Choosing well and living with choices",
+   "text": [
+    "Gilbert's practical advice follows from his account of the errors. Because we forecast poorly from imagination alone, we should seek better evidence. The most useful source is the experience of people who have already done what we are thinking of doing. Their accounts are imperfect, but they reveal the ordinary texture of life that our imaginations leave out.",
+    "He also suggests that we should be wary of choices that seem permanent. Many options that feel irreversible turn out to be less consequential than they seemed, and the mind's immune system often helps us come to terms with the decisions we have made. The fear of a wrong choice can be greater than the cost of the choice itself, and the cost of waiting for certainty can be greater still.",
+    "Gilbert describes the way people justify their decisions after making them. Once a choice is made, the mind looks for reasons to show that it was right, and tends to find the pleasures of the chosen option and the faults of the rejected one. This can lead us to overstate how happy a choice has made us, and it can also make it harder to see when a choice should be reconsidered.",
+    "His advice is to look for the common features of a good life rather than for the single perfect option. Relationships, work that engages us, time with people we like and a sense of purpose tend to matter across many lives, and they are easier to forecast than the particular details of any one plan. Attending to these features gives a sturdier basis for choice than the picture of a dramatic change.",
+    "The book's closing argument is that happiness is less a destination we steer toward than a product of how we understand our experience. We will stumble on it often and miss some of it, but a better grasp of how the mind predicts and recovers gives us a fairer chance of finding it. The aim is not to become a perfect forecaster, but to be a little less surprised by our own lives."
+   ]
+  }
+ ],
+ "sources": [
+  "Daniel Gilbert, Stumbling on Happiness, ISBN 9781400077427, https://openlibrary.org/isbn/9781400077427"
+ ]
+}
+''',
+  'summaries/superforecasting.json?v=c81b98788ef0': r'''
+{
+ "format": 1,
+ "book": "superforecasting",
+ "title": "Superforecasting",
+ "author": "Philip Tetlock and Dan Gardner",
+ "year": 2015,
+ "language": "en",
+ "words": 2077,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A tournament of forecasters",
+   "text": [
+    "In 2011 the Intelligence Advanced Research Projects Activity, a research arm of the United States intelligence community, began a forecasting tournament. Its aim was to find better ways of predicting world events, from elections and wars to economic shifts. Teams of researchers competed to produce the most accurate forecasts, and one of them, the Good Judgment Project, was led by the psychologist Philip Tetlock.",
+    "The project recruited ordinary volunteers, who answered questions such as whether a country would leave the euro or whether a particular treaty would be signed by a set date. Forecasters were scored on how well their probabilities matched what happened, and the scores were fed back to them, so that each could learn from errors. Over several years the project gathered a large body of evidence about who forecast well, and why.",
+    "A small group of volunteers stood out. Tetlock and his co-author Dan Gardner call them superforecasters. They were not drawn from a single profession, and they came from many walks of life. What they shared was a habit of reading the news carefully and working through the numbers in their spare time. In each year of the tournament, the best of them outperformed the rest by a wide margin.",
+    "Tetlock and Gardner argue that the superforecasters' success was not luck, and that it can be explained by how they thought. The rest of the book follows that question. It shows that good judgement is a skill that can be measured, taught and improved, and that the methods behind it are open to people who have no special access to secret information.",
+    "The tournament also showed the value of feedback. Forecasters who knew their scores could compare their results with others and see where their reasoning had gone wrong. Without that loop, the most confident people often learn least, because nothing in their experience tells them when they have missed.",
+    "The tournament scored forecasts for accuracy, not for how confident they sounded, and that rule mattered. A forecast scored after the event cannot be argued away by a good speech. Over a year the record speaks for itself, and the people who did well could be identified by their results rather than by their reputation."
+   ]
+  },
+  {
+   "title": "Experts barely beating chance",
+   "text": [
+    "Tetlock's interest in forecasting began much earlier. In a study that ran for about two decades, he asked a group of experts, mostly academics and commentators on world affairs, to make predictions about the future of countries and the world. He recorded what they expected and checked the results years later. The findings were sobering, and they set the stage for the tournament that followed.",
+    "The experts did only slightly better than chance, and some did no better than a dart-throwing chimp. Tetlock used the image to make a point: many confident predictions in public life are not much more accurate than random guesses. Fame did not reliably predict accuracy either. A well-known voice could be as wrong as an unknown one, and often more confidently so, because a reputation rewards boldness.",
+    "Tetlock divided the experts into two types, drawing on a line from the philosopher Isaiah Berlin. Hedgehogs know one big idea and fit every event to it. Foxes know many small things and are willing to change their minds. The hedgehogs were less accurate and more confident. The foxes were more cautious and more often right, because they weighed more evidence before settling on a view.",
+    "The lesson is not that expertise is worthless. Experts know a lot, and that knowledge is valuable. The problem is that a deep theory can make an expert less willing to see evidence that contradicts it. Forecasting well depends less on how much a person knows than on how they handle what they know when the facts do not fit. That handling is what the superforecasters did differently.",
+    "Tetlock found that experts tended to be overconfident in their predictions, and that confidence was a poor guide to accuracy. A forecaster who feels certain has not thereby earned the right to be right. What counts is a record of forecasts checked against outcomes, which a reputation alone cannot supply."
+   ]
+  },
+  {
+   "title": "Thinking like a fox",
+   "text": [
+    "What did the superforecasters do differently? Tetlock and Gardner describe a cluster of habits. They were open-minded, willing to consider reasons that cut against their first view. They were humble about how much could be known in advance. They were numerate, comfortable with probabilities and simple arithmetic, and curious about the world in a way that made them read widely.",
+    "They also tended to hold their views with a measured degree of doubt. Rather than declaring that a war would or would not happen, a superforecaster would say that the chance was, for example, one in five, and then revise that figure as news came in. The authors describe this as thinking in probabilities, not in certainties, and it has a practical virtue: a forecast stated as a probability can be tested against what happens.",
+    "Tetlock and Gardner stress that these habits can be practised. Superforecasters were not born with special gifts. They worked at it, reviewed their errors and compared their forecasts with the outcomes. Their results improved as they learned, which suggests that judgement is a set of learnable habits rather than a fixed trait. A person who keeps score and studies the misses can get better over time.",
+    "The contrast with the hedgehog is clear. A forecaster who fits everything into one theory will often be wrong with great confidence, and will struggle to notice why. A forecaster who holds many ideas loosely, and weighs them against the evidence, has a better chance of getting the answer right. The fox's method is slower and less dramatic, but it is the one that holds up in the long run.",
+    "Tetlock and Gardner also suggest that the habits of a forecaster matter more than their credentials. A quiet professional who checks a claim before repeating it may do better than a famous commentator who never tests a view against the record. The skill is a matter of method, and method is something that can be explained to others and copied."
+   ]
+  },
+  {
+   "title": "Breaking problems into pieces",
+   "text": [
+    "One of the book's clearest tools is the Fermi estimate, named after the physicist Enrico Fermi, who was known for making rough calculations of quantities he could not look up. Tetlock and Gardner ask how many piano tuners work in Chicago. Nobody knows the answer offhand, but a reasonable guess can be built from estimates of the city's population, how many pianos there are and how often each one needs tuning.",
+    "The method breaks a hard question into smaller questions that can be estimated, and then combines the answers. Each estimate can be checked or adjusted, and the final figure is usually far more reliable than a single intuitive guess. Superforecasters used the same approach on political questions, asking what a larger class of similar events had done in the past before they considered the particulars of the case in front of them.",
+    "This leads to a key distinction in the book: the outside view and the inside view. The inside view looks at the details of the case in front of you. The outside view asks how often things of this kind usually happen. Tetlock and Gardner argue that forecasters tend to lean too heavily on the inside view, because the details are vivid and the story is compelling, and that starting from the outside view often gives a better anchor.",
+    "The method is simple to describe and hard to apply, because it forces a forecaster to resist a story. A good story can be persuasive and wrong. The discipline of starting from base rates, and then adjusting for what is genuinely unusual about the case, keeps the forecast honest. It also makes the reasoning visible, so that others can see where an estimate came from and challenge it.",
+    "Breaking a question into parts also reveals which pieces matter most. A forecaster who finds that a single unknown drives the whole estimate can concentrate research on that one question. The method guides effort as well as producing a number, which is one reason it is so useful to people who must act on what they predict."
+   ]
+  },
+  {
+   "title": "Updating in small steps",
+   "text": [
+    "Good forecasters do not wait for a perfect moment to change their minds. Tetlock and Gardner describe their habit of updating: each new piece of evidence moves a forecast a little, up or down, rather than being ignored or treated as decisive. The approach resembles Bayesian reasoning, in which a prior belief is revised in proportion to how well new information fits it, as the evidence arrives.",
+    "The authors also value fine-grained probabilities. A forecaster who can say sixty-five per cent, rather than only that something is likely, records more detail and can be scored more finely. The tournament scored forecasts with the Brier score, which rewards accuracy and penalises confident errors. Over time, a forecaster who holds too much confidence is found out, and one who hedges everything is found out too.",
+    "Teamwork helped as well. Superforecasters who discussed their reasoning with others often improved their forecasts, provided the discussion was respectful and aimed at finding the truth. A team could catch errors that an individual would miss, and could combine different views into a more balanced estimate. The gains came from argument that was careful and open, not from simple agreement with the most confident member.",
+    "The authors use the phrase perpetual beta, borrowed from software, for the attitude they admire. A forecast is always a work in progress, to be improved when the evidence changes. Few people enjoy admitting they were wrong, yet the willingness to revise is what separates the superforecasters from the rest. They treat a changed mind as a result of learning, not as a defeat.",
+    "Tetlock and Gardner give a sense of how small updates work in practice. A forecaster who begins at a moderate probability may move a little after each report, rather than swinging to certainty on one headline. Over many small corrections the estimate settles toward what the evidence supports, and it is less exposed to the drama of any single story.",
+    "Good updating also means noticing when the evidence stops moving. A forecaster who has been revising steadily may find that a question has settled, and the right response is to stop adjusting and accept the result. Knowing when to let a forecast rest is part of the same discipline that makes the revisions useful."
+   ]
+  },
+  {
+   "title": "Practise, measure, improve",
+   "text": [
+    "The book closes with advice for anyone who wants to forecast better. Tetlock and Gardner set out a list of habits, which they present as commandments for aspiring forecasters. They include keeping score, breaking problems into parts, seeking out other views and being willing to say when you were wrong. None of these requires special training, and each can be applied to everyday decisions, from a career move to a household budget.",
+    "The authors are clear that forecasting has limits. Some questions cannot be answered well, because the outcome depends on events too random or too complex to predict with any confidence. The aim is not to become certain, but to be less wrong than the people who make confident claims without checking them. A forecaster who knows where their skill runs out is more useful than one who claims to know everything.",
+    "Tetlock and Gardner also argue that forecasting should have a place in public life. Politicians, journalists and officials make predictions all the time, often without any record of how accurate they were. Keeping score, as the tournament did, would give the public a way to judge which claims deserve attention and which deserve doubt. A simple track record would reward careful thinkers and make careless ones easier to spot.",
+    "The book's larger hope is that good judgement can be spread. The habits of the superforecasters are open to anyone willing to practise them, measure the results and learn from the errors. In a world full of confident predictions, that is a modest aim, but it is one that can be pursued by ordinary people in their own homes and workplaces, and it is worth pursuing.",
+    "The authors also warn against treating forecasting as a contest of nerve. A forecaster who wants to look decisive may drop the hedges that make a forecast honest. The superforecasters resisted that temptation and kept their probabilities as they were, even when a vivid story seemed to demand something bolder. Keeping an honest number is harder than sounding sure."
+   ]
+  }
+ ],
+ "sources": [
+  "Philip E. Tetlock and Dan Gardner, Superforecasting: The Art and Science of Prediction (Crown Publishers, 2015), ISBN 9780804136693, https://openlibrary.org/isbn/9780804136693"
+ ]
+}
+''',
+  'summaries/the-black-swan.json?v=fed60c61182c': r'''
+{
+ "format": 1,
+ "book": "the-black-swan",
+ "title": "The Black Swan",
+ "author": "Nassim Nicholas Taleb",
+ "year": 2007,
+ "language": "en",
+ "words": 2239,
+ "minutes": 15,
+ "parts": [
+  {
+   "title": "A bird that should not exist",
+   "text": [
+    "Nassim Nicholas Taleb opens with a simple observation about swans. For centuries, Europeans had seen only white ones, so the sentence \"all swans are white\" carried the weight of a law of nature. Then explorers reached Australia and found black swans there. One sighting ended a belief that no number of white swans could ever have proved. Taleb uses the episode to introduce his central idea, the black swan: an event that lies outside what we expect, carries a massive impact, and is explained afterwards as if it had been predictable all along.",
+    "The book is about how little we know about the events that shape history, and how confidently we pretend otherwise. Taleb's examples range widely. A little-known book becomes a best seller, a handful of firms grow into giants, markets crash and wars break out, and the attacks of September 2001 change the course of politics. In each case the surprise was the event itself, while the explanations that followed sounded far more certain than the forecasts that came before.",
+    "Taleb writes as a former options trader who spent years making money from the things that other people insisted could not happen. That background shapes his tone. He is less interested in the abstract theory of probability than in the practical damage done by people who use it badly, from bankers with risk models to pundits with forecasts. He is blunt about the experts who fill newspapers and conferences, and he does not expect them to thank him.",
+    "The idea rests on three features. A black swan is rare, it has an extreme impact, and, once it has happened, we make it seem predictable. Taleb regards the third feature as the most dangerous. After the event we build a neat account of why it occurred, and that account convinces us that the world is more orderly than it is. The rest of the book is an attack on that comfort, and an argument for living with what cannot be foreseen.",
+    "The chapters that follow move from swans to markets, and from history to the everyday decisions of a person choosing a career or a house. Taleb does not claim that every event is a black swan. Most days are ordinary, and most of what happens can be explained reasonably well. His argument is narrower and more useful: the events that matter most to a society are the ones that routine knowledge handles worst."
+   ]
+  },
+  {
+   "title": "The turkey and its confidence",
+   "text": [
+    "To make the problem concrete, Taleb tells the story of a turkey. A farmer feeds it every morning, and each feeding is a small piece of evidence that the farmer is a kind and reliable provider. Day after day the record grows, and so does the turkey's confidence. From the bird's point of view, nothing could look safer. Then comes the day before Thanksgiving. The food does not arrive, and the turkey learns what its data could never have shown it.",
+    "The turkey is not foolish. Its reasoning is sound on everything it has observed, which is exactly the trouble. A long run of past regularity is a weak guide when the process producing it is about to change. Taleb aims the lesson at anyone whose sense of security rests on a quiet record: the trader whose risk model has never seen a crash, the engineer who has never seen a flood large enough to topple a levee, the citizen who assumes that the peace of recent decades will simply continue. A calm history is not evidence that the danger has gone.",
+    "Taleb connects this to the old problem of induction, the philosophical puzzle that no number of observations proves a general rule. The problem bites hardest in practice when the observations are the wrong kind. A sample that contains no extreme events will produce a model that assigns them almost no weight. The model then looks precise and reassuring, and it is most dangerous exactly when the rare event finally arrives, because the people relying on it have no plan for that day.",
+    "The turkey teaches a lesson about the gap between what we have seen and what could happen. Taleb asks his readers to notice how much of their knowledge is built across that gap without their noticing it. The useful question is not how reliable the past has been, but what the day before Thanksgiving would look like in one's own life, and whether anyone would recognise it in time.",
+    "The turkey's error was not in its arithmetic but in its assumptions about the world. A better question for the turkey would have been what kind of world feeds animals on a fixed schedule, and what the farmer's purpose might be. Taleb wants readers to ask that second kind of question about their own sources of comfort."
+   ]
+  },
+  {
+   "title": "Mediocristan and Extremistan",
+   "text": [
+    "Taleb draws a distinction between two kinds of world. In Mediocristan, no single item can change the total very much. Gather a thousand adults and add the tallest of them to the group, and the average height barely moves. Human height and weight, and most ordinary measurements, live here. The familiar bell curve describes them well, and the future of such quantities is tame. Few surprises can be large enough to matter.",
+    "In Extremistan, one observation can dominate everything. Wealth is the obvious case. Put a billionaire into a room of ordinary people and the average fortune soars, while the typical person in the room is unchanged. Book sales, the sizes of cities, the number of citations a paper receives and the earnings of authors follow the same pattern. A few enormous winners account for most of the total, and no amount of routine observation tells you when the next giant will appear.",
+    "The mistake Taleb warns against is applying the tools of Mediocristan to the problems of Extremistan. Economists and risk managers often fit bell curves to financial prices, and the curves say that large moves are almost impossible. Yet markets move in jumps and clusters that such curves cannot produce. Taleb argues that the models are most confident where they have the least right to be, and that the costs of their errors fall on everyone except the people who built them.",
+    "He also describes what he calls the ludic fallacy, the habit of treating the real world as if it were a casino. In a casino the odds are known, the outcomes are listed and the dice are fair. Games are useful for teaching probability, but they flatter us. A gambler knows exactly what might come up, whereas a publisher, a doctor or a policymaker usually does not, and the unknown outcomes are the ones that matter most.",
+    "Taleb's point is not that probability is useless. It is that the tools must match the territory. A thermometer is excellent for temperature and poor for judging a novel, and a model built on routine variation is excellent for routine variation and dangerous when extremes dominate. Knowing which kind of world one is in is the first and often the hardest step."
+   ]
+  },
+  {
+   "title": "Stories we tell after the fact",
+   "text": [
+    "Humans are storytellers, and Taleb thinks this is both our gift and our weakness. We take a sequence of events and fit it into a tidy account with a cause, a hero and a moral. The story gives us a feeling of understanding, which is comforting and reduces anxiety. But these accounts are usually assembled after the outcome is known, so they mistake luck for design and make the past look more inevitable than it was.",
+    "Taleb calls this the narrative fallacy. Before an event, many outcomes were possible. Afterwards, one of them dominates our memory and our explanations. Ask people why a company succeeded and they will point to its vision and discipline. Those qualities may be real, but many firms with the same vision and discipline failed, and those failures are forgotten because they make no good story. The survivors become the examples, and the rest disappear from view.",
+    "The problem is worst in journalism and history. Newspapers explain each day's market movement with a cause, although the same movement might have had no cause at all. Biographies of successful people present a sequence of wise decisions and leave out the countless gambles that went nowhere. The survivors write the books, and the failures stay unread. Taleb suggests that this filtering makes us systematically overconfident about how much skill and foresight can achieve.",
+    "Taleb's remedy is not to stop telling stories, which would be impossible, but to remember that they are stories. When we hear an explanation of why something happened, we should ask what else might have happened, and how much of the outcome was chance. The question is a small habit of mind. It guards against the most common error the book describes, which is the belief that the past was always going to turn out the way it did.",
+    "Ask any group of people to explain a famous financial crisis and each will offer a tidy account, usually one that fits their existing views. The more confident the explanation, the more it deserves a second look. Taleb would have them test it by asking what the account predicts that they had not already seen."
+   ]
+  },
+  {
+   "title": "Black swans, good and bad",
+   "text": [
+    "Black swans are not always disasters. Taleb distinguishes negative black swans, such as wars and financial crashes, from positive ones, such as the printing press, the spread of personal computers and the rise of the internet. Each reshaped the world in ways almost nobody had foreseen, and each arrived as a surprise to the people living through it. Taleb is interested in both kinds, because the same mechanism drives them.",
+    "The mechanism is that a few events produce most of the effects. In a world of extremes, a handful of winners carry the total, and the gains from one important idea can dwarf everything that came before it. Taleb's own career in options rested on this asymmetry. Cheap protection against rare disasters can pay off enormously when a disaster occurs, although in most years it simply costs a little money. He admits that this is a bet on the unexpected, and he sees it as a bet worth making in some form.",
+    "Taleb is hard on forecasters who predict the future in detail. Their predictions tend to be wrong on the events that matter most, and their confidence makes it harder to prepare for the events they missed. He cites evidence that many experts forecast little better than chance within their own fields, while remaining sure of themselves. The lesson is to stop asking for precise predictions and to ask instead which errors would be catastrophic, and how to survive them.",
+    "The approach he recommends is often called the barbell. Keep most of your resources in extremely safe assets, and place a small portion in high-risk bets whose losses are limited and whose gains could be large. Avoid the middle ground, where moderate risks look sensible but a single bad event can ruin you. The barbell accepts that the future will surprise us, and arranges a life so that surprises are survivable and occasionally useful.",
+    "A practical version of the barbell might be a steady job alongside a small venture whose failure would not ruin anyone. The principle is the same in both cases: protect the base thoroughly, and keep the risky part genuinely small. The mistake is to let a moderate risk grow large enough that one bad year decides everything."
+   ]
+  },
+  {
+   "title": "Living with what we cannot predict",
+   "text": [
+    "If prediction is weak, what should a sensible person do? Taleb's answer begins with humility. Accept that large parts of the future are unknowable, and build systems that cope with shocks rather than systems that depend on forecasts being right. Buffers, redundancy and margins of safety do more good than a more refined model. A bridge with generous margins survives an unusual load, while a bridge designed to the exact expected load does not.",
+    "He also recommends a change in how we treat our own knowledge. Taleb suggests building what he calls an antilibrary: a home filled with books one has not yet read. The unread books are a reminder of how much remains outside our knowledge, and they counter the vanity of a shelf that displays only what we have already mastered. The aim is to keep curiosity alive in a house full of certainties.",
+    "Another piece of advice concerns our most cherished beliefs. Taleb warns against falling in love with a theory, a model or an identity. The more settled a belief feels, the more likely it is to fail in the one case that matters. Keeping an open mind does not mean holding no views. It is a habit of asking what evidence would change them, and of noticing when we have stopped asking.",
+    "The book ends by asking for a different attitude toward the unforeseen. The next black swan will arrive whether or not we predict it, so the useful response is to become someone who can absorb a surprise, learn from it and resist the urge to pretend afterwards that it was obvious. Taleb's recurring message is that the world is more random than our stories about it. Acknowledging that is the first step toward sound judgement, and perhaps the only one available.",
+    "Taleb's advice is not a call for despair. Most of life is lived in the ordinary middle of the distribution, where planning works well, and the aim is to plan for that middle sensibly while keeping enough reserve to survive the rest."
+   ]
+  }
+ ],
+ "sources": [
+  "Nassim Nicholas Taleb, The Black Swan: The Impact of the Highly Improbable (Random House, 2007), ISBN 9781400063512, https://openlibrary.org/isbn/9781400063512"
+ ]
+}
+''',
+  'summaries/the-demon-haunted-world.json?v=62d3746a6ede': r'''
+{
+ "format": 1,
+ "book": "the-demon-haunted-world",
+ "title": "The Demon-Haunted World",
+ "author": "Carl Sagan",
+ "year": 1995,
+ "language": "en",
+ "words": 2080,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A candle in the dark",
+   "text": [
+    "Carl Sagan's book is an argument for science as a way of seeing, and its subtitle makes the point with an image: Science as a Candle in the Dark. Sagan worries that the dark is coming back. He had spent his career bringing the telescopes and spacecraft of the modern age to a public, and he watched a society that seemed increasingly willing to believe claims that could not be checked. His book is a defence of the candle, and a guide to lighting it in a world full of shadows.",
+    "The phrase \"demon-haunted world\" describes a society in which people cannot tell a true claim from a false one, and where the only protection is a fearful credulity about the unseen. In such a world, superstition is not a harmless hobby. It shapes votes, medicine, education and the treatment of people accused of wrongdoing. Sagan argues that science is the best tool humans have found for telling the difference, not because scientists are wiser than others, but because science has a method for correcting its own errors.",
+    "The method is simple to state and hard to practise. Claims should be tested against evidence. Those who make them should be willing to be proven wrong. Ideas should be open to challenge from people who want them to fail. Sagan saw this openness as the reason science has advanced where other systems of knowledge stalled. A scientist who has been fooled is expected to say so, and the community eventually notices.",
+    "Sagan is also clear that the book is not a sermon against imagination. He loved wonder and wrote about the universe with joy. His concern is that wonder without skepticism makes people easy to manipulate. The candle does not dim the sky. It helps a reader see the sky more clearly, and see the people who try to sell a false one."
+   ]
+  },
+  {
+   "title": "Why strange beliefs feel true",
+   "text": [
+    "Sagan begins his diagnosis with the human mind, which he presents as an instrument built for survival rather than for accuracy. We are pattern seekers. On the savanna, the rustle that might be a predator was worth a startled jump, even when it was only wind, so natural selection favoured jumping at shadows. That bias now shows up as a readiness to see faces in clouds, messages in coincidences and intention in events that have no agent behind them.",
+    "Sagan also stresses the emotional pull of certain beliefs. People want to know that their lives matter, that the universe is not indifferent to them, that the dead are not simply gone and that misfortune has a reason. Claims that offer these comforts are believed not because they are supported but because they are wanted. Sagan does not mock this need. He argues that a healthy society meets it with honest answers rather than appealing fictions, since fictions eventually collapse on the people who rely on them.",
+    "Personal experience is another source of trust, and Sagan is careful about it. A vivid testimony feels like evidence, and in many cases it is sincere. But memory is reconstructive, expectation shapes perception, and hypnosis can plant detailed recollections that feel entirely real. The witness is usually not lying, yet a sincere witness can still be wrong. The sincerity of a claim is a separate matter from its truth, and a good reasoner keeps the two apart.",
+    "Authority is the last habit Sagan examines. We rely on experts for things we cannot check ourselves, and that reliance is reasonable. The trouble comes when a title or a confident manner stands in for the evidence it is supposed to represent. Sagan's point is not that authorities should be dismissed. A claim should be weighed on its support, and an appeal to who said it is no substitute for showing how it is known."
+   ]
+  },
+  {
+   "title": "Witches, abductions and astrology",
+   "text": [
+    "Sagan illustrates the cost of unexamined belief with the Salem witch trials of 1692. The accusations of young girls, the fears of a Puritan community and the willingness of the court to accept spectral evidence led to executions. The accusers were not testing claims. They were confirming fears, and the procedures of the court rewarded them for it. Sagan treats Salem as a case study in how a community can reason its way to disaster while believing it is being rigorous.",
+    "Accounts of alien abduction receive similar scrutiny. Sagan describes people who report being taken aboard craft and examined, and who recall details under hypnosis that they could not recall before. He does not dismiss the sincerity of those who tell these stories. He points out that the accounts share features that suggest culture and suggestion at work, that no physical evidence has been produced, and that the most likely source of the images is a mind shaped by films, books and expectation.",
+    "Astrology is the third example. Sagan notes that astrologers' predictions have not survived careful tests, that the gravitational effects of the planets on a newborn are negligible, and that the twelve signs of the zodiac no longer line up with the constellations after the slow shift of the equinoxes. Astrology persists, he argues, because its statements are vague enough to fit almost anyone, and people remember the hits while forgetting the misses. The lesson concerns the design of a claim as much as the stars.",
+    "Taken together, these cases show the pattern Sagan wants readers to notice. Each claim is protected from testing. The guilt of the accused is confirmed by the court's own procedures, the abductee's memory cannot be checked and the astrologer's prediction is loose enough to fit any outcome. A claim that cannot in principle be shown false is not a discovery, and Sagan returns to that point throughout the book.",
+    "The same test works at the dinner table. When a friend repeats a remarkable story, the useful question is what evidence would separate it from ordinary alternatives, and whether anyone has checked."
+   ]
+  },
+  {
+   "title": "Telling baloney from good sense",
+   "text": [
+    "Sagan's most practical chapter gives readers a set of tools he calls a baloney detection kit. The name is deliberately informal, but the tools are serious. He wants people to carry them the way a carpenter carries a level, and to use them in ordinary conversation, at the dinner table and in front of the television, where most beliefs are formed.",
+    "The first tool is independent confirmation. A fact checked by people with no stake in the outcome is worth more than one repeated by its promoters. The second is open debate. An idea should be tested by people who want it to fail, and a claim its believers refuse to discuss has already revealed something about itself. Sagan also recommends that people consider more than one hypothesis for any observation, so that they do not fall in love with the first explanation that comes to mind.",
+    "Other tools concern reasoning itself. Sagan urges quantification, asking how much, how often and compared with what. He asks whether a hypothesis could in principle be disproved, and whether a chain of argument holds at every link, since one weak link breaks the whole. He also recommends the old razor associated with William of Occam, preferring the simpler explanation when both fit the facts, and he reminds the reader that the burden of proof sits with the person making the claim.",
+    "The kit is a way of disciplining the reasoning of a single mind. Sagan is aware that no one follows it perfectly, and he says as much about himself. The aim is not to produce a machine that never errs. It is to make error easier to notice, and to make it harder for a comfortable belief to escape examination.",
+    "Sagan also lists a set of familiar fallacies that the kit helps to catch. The personal attack dismisses an argument by attacking the person who makes it. The appeal to authority treats a famous name as if it settled the question. The slippery slope assumes that a single step must lead to disaster, and post hoc reasoning mistakes the order of events for their cause. Each fallacy draws attention away from the evidence, and each becomes easier to spot once the reader knows its shape."
+   ]
+  },
+  {
+   "title": "The dragon in the garage",
+   "text": [
+    "To show how a claim can escape testing, Sagan tells a parable about a neighbour who says there is a dragon in his garage. The skeptic asks to see it, and the neighbour says the creature is invisible. The skeptic proposes to scatter flour on the floor to catch its footprints, and the neighbour says the dragon floats. Each test is answered by a new modification to the claim, until the dragon has been made so elusive that no evidence could count against it.",
+    "The parable is not really about dragons. The garage holds nothing, and the neighbour's modifications have removed every means of checking. A belief that explains everything and predicts nothing has stopped being a claim about the world and has become a claim about the believer. Sagan thinks this is a central trick of much pseudoscience. It survives by turning every failure into a further mystery.",
+    "The lesson applies to the practices Sagan criticises throughout the book. A healthy belief tells you what would count against it. A claim about an unseen force should say what its absence would look like. When a believer answers a failed test by explaining why the test could not work, the reader should notice that the claim has become unfalsifiable, and that such claims cannot be separated from nonsense by any evidence.",
+    "Sagan does not ask readers to be cynical about the unknown. Many real discoveries began as strange observations. The difference is that a real discovery usually sharpens its predictions as it develops, while an invented one loosens them to protect itself. He invites readers to ask of any extraordinary claim what the world would look like if the claim were false, and whether anyone has actually looked.",
+    "Sagan applies the same test to claims that cannot be checked at all. Some people insist that a hidden force shapes events while refusing to say how it could ever be detected. Such a claim may sound profound, yet it has no consequences that anyone could observe. When a belief is built to be immune from every possible check, the sensible response is to recognise that it describes the feelings of its supporters rather than the world."
+   ]
+  },
+  {
+   "title": "A democracy that can think",
+   "text": [
+    "The final part widens the scope from individual reasoning to public life. Sagan argues that democracy depends on citizens who can evaluate claims about medicine, energy, the environment and the economy. Voters who cannot tell evidence from advertising will be governed by whoever is most persuasive. He worries that the decline of science education, combined with the appeal of simple answers, leaves the public exposed.",
+    "He writes with particular concern about the way ideas travel. Television, newspapers and advertising tend to reward the vivid and the flattering over the careful and the qualified. A scientist who says the evidence is mixed rarely gets the airtime given to someone with a bold story. Sagan regards this as a structural problem rather than a personal failing, and he asks that the habit of scientific thinking be taught as a civic skill.",
+    "Sagan also links skepticism to freedom. A society that cannot question its leaders, its myths or its experts is easier to control, and the same credulity that welcomes a fraudulent healer can welcome a demagogue. He does not present this as a partisan point. He presents it as a reason to value a free press, open records and the right to ask for evidence, because these are the institutions that allow errors to be found.",
+    "Sagan's warning is that a society which lacks these habits can drift into a state where the public cannot tell a sound plan from a sales pitch. Schools have a large part to play, and so do journalists who explain how a conclusion was reached as well as what it says. A citizen who asks how an answer was found, and who accepts that the answer may be uncertain, is doing the work that self-government requires.",
+    "The book ends on a note of hope rather than despair. The candle is small, but it is enough to see by when many people light their own. Sagan asks readers to keep their sense of wonder, to be ready to be wrong, and to insist on evidence even when the answer on offer is comforting. A civilisation that does so, he believes, can meet its dark places without being consumed by them."
+   ]
+  }
+ ],
+ "sources": [
+  "Carl Sagan, The Demon-Haunted World: Science as a Candle in the Dark (1995), ISBN 9780394535128, https://openlibrary.org/isbn/9780394535128"
+ ]
+}
+''',
+  'summaries/the-double-helix.json?v=612f2de8d8d6': r'''
+{
+ "format": 1,
+ "book": "the-double-helix",
+ "title": "The Double Helix",
+ "author": "James D. Watson",
+ "year": 1968,
+ "language": "en",
+ "words": 2056,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A model that was wrong",
+   "text": [
+    "In 1951 James Watson, a young American biologist, and Francis Crick, a British physicist who had not yet finished his doctorate, were working at the Cavendish Laboratory in Cambridge. Their interest was the structure of DNA, a molecule whose role in heredity was becoming clearer but whose shape was unknown. Their first model was built from metal pieces, with three chains twisting around one another and the sugar and phosphate backbone placed in the centre.",
+    "The model was wrong, and the mistake was public. Rosalind Franklin, working at King's College London, saw at once that it could not match her measurements. The molecule, she showed, held far too little water to fit the data. Lawrence Bragg, who led the Cambridge lab, was embarrassed by the episode and told the two men to stop working on DNA. Watson recounts this with a candour that still surprises.",
+    "What is useful about the story is what they did next. Instead of retreating, they went back to the problem. Crick had been reading about the structure of proteins, Watson had been studying viruses, and both were restless. Bragg's order sent them away from the most promising work, but it did not end their interest.",
+    "Their early confidence also had a social side. Watson was young and eager, Crick was older and more talkative, and the pair worked in a laboratory where the experts on the molecule were elsewhere. They were not the people officially doing the work on DNA, and they took up the problem partly because the senior figures had not made it their own. That outsider position gave them freedom, and it also made every error easier to see.",
+    "The episode shows how a failure can be an education. The first model taught them what a good model could not look like, and it gave them a reason to think harder about the chemistry they had been skipping."
+   ]
+  },
+  {
+   "title": "Rivals in the race",
+   "text": [
+    "The race was not a simple contest between two men. Linus Pauling, the American chemist who had explained the structure of protein, was also working on DNA, and in early 1953 he proposed a triple helix that he believed was correct. Watson admits that he feared Pauling would arrive first, and that each week of delay felt costly.",
+    "Maurice Wilkins, at King's, had been working on DNA alongside Franklin, though the two did not get along and divided the work awkwardly. Franklin was an expert in X-ray diffraction, and she had been producing images of DNA fibres that pointed to a regular helical structure. Her methods were careful and patient, and her data were far richer than the rough impressions Watson and Crick had to work with.",
+    "Watson's account of this rivalry is frank. He writes about the petty irritations, about his dislike of Franklin's manner, and about the sense that the King's group was guarding its results. The book makes plain that the discovery depended on access to other people's work as much as on any single insight.",
+    "Pauling's reputation made him a formidable opponent. He had already shown that the shape of protein chains could be predicted from chemical principles, and his proposals were read with care. Watson knew that a rival working from strong chemistry could win within months, and that a wrong guess published first would still shape what others believed. That pressure is one of the quiet engines of many discoveries.",
+    "Watson's account of his early years also shows the value of a wandering education. His training in genetics, his reading in physics and his interest in birds all fed into the work, and the problem appealed to him because it cut across fields. Discoveries of this kind often come from someone who has arrived from elsewhere with an unfamiliar set of tools. Watson had those tools, and Crick brought others.",
+    "For a reader, the lesson is less about personalities than about the structure of competition in science. Several teams working on one problem bring errors to light sooner, but they also reward whoever sees the shortcut first. Watson's race shows both the value of rivals and the temptation that comes with them."
+   ]
+  },
+  {
+   "title": "A photograph and a borrowed glance",
+   "text": [
+    "The turning point came in January 1953, when Wilkins showed Watson an X-ray diffraction photograph of DNA. The image, which Franklin had made with her student Raymond Gosling the previous year, had a distinctive cross-shaped pattern that suggested a helix of a particular width and repeat. Franklin was away from the laboratory that day, and Watson looked at the picture without her knowledge.",
+    "Watson's account makes the moment vivid. He describes the pattern and quickly works out what its spacing implies for the shape of the molecule. The photograph did not give them the answer by itself, but it fixed constraints that any correct structure had to satisfy. Good evidence narrows the possibilities, and this image narrowed them sharply.",
+    "Historians have since argued about how much credit Franklin deserves and how the photograph came to be shared. Watson's book, published in 1968, is one of the most personal sources for that story, and also one of the most contested. Franklin appears through the eyes of a rival who found her unappealing and unwilling to play along, and many readers have judged that portrait unfair.",
+    "The photograph also showed the limits of a single image. It suggested a helix and gave measurements, but it could not reveal which atoms sat where, or how many chains the molecule contained. Those details had to be inferred by building models and checking them against the pattern. The image told the two men what their structure had to look like, and the model told them whether it could look like that.",
+    "Watson's narration of the photograph also shows how a scientist reads evidence in a hurry. He is excited, a little reckless, and quick to draw conclusions that the data could only partly support. The book does not hide that. The reader sees the speed of the thinking, and the gap between a hunch and a demonstration that later work had to close.",
+    "Those debates matter for how one reads the book. A memoir is a source, and a source has a point of view. Watson's narrative is valuable for its candour about how science really moves, and it should be read alongside the accounts of the people he describes."
+   ]
+  },
+  {
+   "title": "Cardboard, metal and a pattern of pairs",
+   "text": [
+    "Once they had the photograph, the work became an exercise in building. Watson and Crick spent much of their time with cardboard cut-outs and metal plates, testing which shapes of the bases could sit inside a helix without clashing. The method was slow and tactile, and it rewarded anyone who could see where pieces would not fit.",
+    "The breakthrough also depended on facts from another group. Erwin Chargaff had shown that in DNA the amount of adenine matched the amount of thymine, and the amount of guanine matched the amount of cytosine. Watson and Crick saw that these matching amounts suggested pairs of bases, each pair held together by hydrogen bonds. Adenine with thymine, and guanine with cytosine, gave a shape that fitted the helix neatly.",
+    "The double helix that resulted had two chains running in opposite directions. The bases pointed inward and paired like the rungs of a ladder, while the sugar and phosphate backbones formed the outside. The model also explained how the molecule could be copied, because each strand could serve as a template for its partner.",
+    "Their confidence grew as the pieces began to fit. Each base had to be drawn in the right chemical form, and that was itself a matter of care. A mistake about the arrangement of atoms in a base could ruin an otherwise elegant model, so they checked their drawings against chemical knowledge as well as against the patterns of the photograph. The model stood or fell on details that most readers would never notice.",
+    "They wrote a short paper for the journal Nature, which appeared in April 1953. Its power came from the fit between the pieces and the known facts, not from a mass of new experiments. It was the kind of result that makes a reader ask why nobody had seen it earlier."
+   ]
+  },
+  {
+   "title": "The story Watson chose to tell",
+   "text": [
+    "The book appeared in 1968, fifteen years after the paper and six years after the Nobel prize that Watson shared with Crick and Wilkins in 1962. Franklin had died in 1958, and she was not among the laureates, since Nobel prizes are not awarded after death. Her absence from the prize is one reason her role has been reassessed.",
+    "The book's form is a personal narrative rather than a formal scientific report. Watson writes with a young man's frankness about his ambitions, his impatience with colleagues and his fear of losing. That voice gives the story energy, but it also limits what the reader can see. The discovery is seen through the author's eyes, and the author was not a neutral witness.",
+    "Later historians have shown how much Franklin's own crystallographic work mattered. Anne Sayre's 1975 biography of Franklin was an early and influential corrective. Her measurements and images were not simply raw material that others happened to use. Watson's portrait of her as a difficult rival has been widely criticised, and it has shaped how the discovery is remembered.",
+    "The question of who deserves credit is not settled by one account. Maurice Wilkins had worked on the same problem for years, and his share of the prize reflected the experimental work his group had done. Franklin's achievements belong in the story alongside Watson's, and a reader who finishes the memoir should look for the other sides of it, including the letters and records that later historians have examined.",
+    "The episode is also a reminder that scientific credit is shaped by institutions. Journals, laboratory heads, funding bodies and prize committees all decide whose work is seen and rewarded. Watson's account of Bragg, of the King's laboratory and of the Nobel years makes those structures visible, even where the author is not aware of how much they shaped his own story.",
+    "Yet the book remains a rare document of how discoveries feel from the inside. It shows the anxiety, the gossip and the sudden turns that a published paper hides. A reader should take the account seriously while checking it against other sources."
+   ]
+  },
+  {
+   "title": "What the discovery teaches",
+   "text": [
+    "Whatever its flaws, the book offers a clear picture of how science can move. Progress came from a mix of luck, rivalry, borrowed data and stubborn attention to one question. No single ingredient was sufficient. Watson and Crick could hardly have succeeded without Franklin's images and Chargaff's ratios, and those facts would have sat unused without people willing to build models.",
+    "The story also shows the value of cheap, fast testing. Cardboard and wire let two people try a dozen shapes in an afternoon. A model that fails is informative, provided it fails clearly. The early embarrassment was useful precisely because it was quick, and it showed the team where its reasoning had broken.",
+    "There is a practical lesson for anyone working on a hard problem. Look closely at what others already know, and treat their data as a serious resource. Keep the question narrow enough to attack. When a first attempt is rejected, take the reason seriously and return to the problem with better information.",
+    "Watson's story also shows how much of research is ordinary. Long periods of calculation, failed experiments and uncertain hypotheses fill most days, and only a few moments make a name. A reader who will never work in a laboratory can still take from the book an honest sense of how slowly a true idea arrives, and how much depends on persistence after the first mistakes.",
+    "The paper also rewards a slower kind of reading. Its authors wrote with restraint, presenting the pairing as a consequence of the known facts rather than as a triumph. A reader who goes back to the short article after the memoir sees how much of the argument rests on the match between the model and the chemistry, and how little rests on rhetoric.",
+    "Finally, the book warns that credit in science is unevenly distributed. The people who made key contributions are not always the ones who receive recognition, so a careful reader will check the names against the evidence. The book is worth reading for the story, and for the discipline of asking whose work made the result possible."
+   ]
+  }
+ ],
+ "sources": [
+  "James D. Watson, The Double Helix: A Personal Account of the Discovery of the Structure of DNA (Touchstone, first published 1968), ISBN 9780743216302, https://openlibrary.org/isbn/9780743216302"
+ ]
+}
+''',
+  'summaries/the-intelligent-investor.json?v=ed730a4e04eb': r'''
+{
+ "format": 1,
+ "book": "the-intelligent-investor",
+ "title": "The Intelligent Investor",
+ "author": "Benjamin Graham",
+ "year": 1949,
+ "language": "en",
+ "words": 2016,
+ "minutes": 13,
+ "parts": [
+  {
+   "title": "A partner named Mr Market",
+   "text": [
+    "Benjamin Graham wrote The Intelligent Investor in 1949 for ordinary people who wanted their savings to grow without being wrecked by the stock market. He had worked for years as an analyst and teacher on Wall Street, and he had lost a large part of his own fortune in the crash of 1929 and the slump that followed. The book that came out of that experience is less a list of tips than a set of principles about temperament, price and discipline.",
+    "His most famous image is Mr Market, a business partner who turns up every day offering to buy your share of a company or to sell you his. Some days Mr Market names a cheerful price and some days a gloomy one, and his moods have little to do with what the business is actually worth. Graham's lesson is that you are free to ignore him. You may trade with him when his prices suit you, but nothing obliges you to take his offer.",
+    "The trouble starts when an investor treats the daily quotation as a verdict on the company. Graham saw that people tend to buy after prices have risen, when the news is cheerful and everyone seems to be getting rich, and to sell after prices have fallen, when fear is at its height. The price of a share can change from one hour to the next. The earning power of a business changes far more slowly, and that slower measure is the one an investor should watch.",
+    "Graham wrote for a patient reader with a steady income, a clear view of his own needs, and the willingness to read the company reports that stand behind every share. He did not expect that reader to forecast the economy or to follow the day's news closely, and he thought such habits did more harm than good.",
+    "Graham does not ask readers to predict the market. He asks them to use it. A sensible investor can take advantage of Mr Market's gloomy lows and reckless highs, buying when the gap between price and value opens up and selling when it closes, while paying the daily noise very little attention. The rest of the book builds on that stance. The market serves the investor, and it becomes a master only when the investor lets it set the terms of his thinking."
+   ]
+  },
+  {
+   "title": "Investing and speculating apart",
+   "text": [
+    "Graham begins his argument with a definition. An investment operation, he writes, is one that, on thorough analysis, promises safety of principal and an adequate return. Operations that do not meet those standards are speculative. The distinction turns on how a purchase is made and why, not on the kind of security bought, so a share can be an investment in one person's hands and a speculation in another's.",
+    "Speculation is not wicked in Graham's view, but it should be understood for what it is. A speculator buys a rising stock in the hope of selling it to someone else at a still higher price, and so he is betting on the mood of the crowd rather than on the business. Graham's concern is that most amateurs who speculate do not know that they are doing so. They mistake a hot tip or a fashionable sector for a plan, and they discover their error only when the price falls.",
+    "He was especially wary of new issues, the shares sold to the public in the flush of a boom. Those who sell a new issue know a great deal about the business and have every reason to sell at the most favourable price, while the buyer usually has less information. Graham regarded the enthusiasm around such offerings as a warning sign rather than an invitation to join in.",
+    "The practical consequence is simple. Before buying, decide which kind of operation you are undertaking, how much you could lose without lasting harm, and what result would justify the purchase. An investor who can answer those three questions has begun to separate the careful buyer from the gambler, even when both end up holding the same shares.",
+    "Graham also showed that a label can change with the price. A bond bought at a high price, or a respectable stock bought with borrowed money, may carry speculative risk even though the security itself is sound. The label depends on the price paid and the margin left for error, not on the name of the company or the reputation of the market in which it trades."
+   ]
+  },
+  {
+   "title": "Building a defensive portfolio",
+   "text": [
+    "Graham divides investors into two groups. The defensive investor wants a sound result with little effort, freedom from annoyance, and protection against serious mistakes. The enterprising investor is willing to devote time and skill to the work, and to accept more trouble in exchange for the chance of better returns. Most people, Graham believed, belong in the first group, and the book gives the defensive investor the greater share of its advice.",
+    "The central decision for the defensive investor is how to divide money between shares and bonds. Graham suggested that the mix should stay within a range of roughly a quarter to three quarters in shares, with an even split as the sensible starting point. Within that band the investor adjusts. When shares have risen until they dominate the portfolio, some should be sold and the proceeds moved into bonds, and when they have fallen, the reverse makes sense. The adjustment forces a sale of what has risen and a purchase of what has fallen, which runs against the instincts of most people.",
+    "Graham also describes a method he called dollar-cost averaging. The investor puts a fixed sum into shares at regular intervals, whatever the price. Over time the same money buys more shares when prices are low and fewer when they are high, so the average cost per share can end up below the average price. The method does not require forecasting, and it turns the market's swings into something the investor can use.",
+    "For the shares themselves, Graham favoured a broad, diversified list rather than a few favourites. The defensive investor is not trying to find the one great company. He is trying to avoid being ruined by the failure of a single one. Diversification is the defence against the mistakes that every investor makes, including the ones that cannot be foreseen.",
+    "Graham also warned against switching plans as fashions change. Abandoning a policy every time the market moves produces the same errors as having no policy at all, only at a higher cost in fees and taxes. A plan is worth having precisely because it was written before the excitement or the fear arrived."
+   ]
+  },
+  {
+   "title": "Choosing companies worth owning",
+   "text": [
+    "Graham gave the defensive investor a set of tests for selecting common shares. The first is adequate size. A large company, he argued, has more resources to survive hard times than a small one, so the investor should look at firms of real substance rather than at the obscure and the fragile.",
+    "The second test is financial condition. Graham looked for current assets at least twice current liabilities, which means the firm can meet its short-term bills with room to spare, and for long-term debt that is modest in relation to the capital the business has. A firm that can pay its bills in a bad year is one that can still be standing when its rivals are not.",
+    "The third and fourth tests concern earnings and dividends. The company should have reported positive earnings in each of the previous ten years, and should have paid a dividend without interruption for at least twenty years. Graham wanted a record that had survived several business cycles, not a single good year that might be an accident.",
+    "The fifth test is growth. Earnings per share should have risen meaningfully over the previous decade, enough to show that the business is expanding rather than stagnating. Growth is judged over long periods so that one unusual year does not decide the matter. The last test concerns price. The price should not be more than about fifteen times the average earnings of the past three years, and the price to earnings ratio multiplied by the price to book value should not exceed about 22.5. The tests are blunt, and Graham admitted that they would sometimes exclude good companies. Their purpose is to stop the defensive investor from paying too much for a story."
+   ]
+  },
+  {
+   "title": "The enterprising investor's extra work",
+   "text": [
+    "The enterprising investor can look for opportunities that the crowd has overlooked. Graham describes several kinds. One is the bargain issue, a share that sells for clearly less than its value on any sound measure. Another is the purchase of companies trading below the value of their net current assets, meaning cash and other assets after subtracting all of the firm's liabilities. A third is the special situation, such as a merger, a reorganisation or a liquidation, where the likely outcome can be reasoned through.",
+    "These are real opportunities, but they demand work. The investor must read company accounts closely, distinguish a bargain from a trap, and judge whether an apparent discount reflects real problems. Graham warned that many cheap-looking shares are cheap for good reason, and that the enterprising investor needs both skill and temperament to tell them apart.",
+    "He was also clear that most people who try to be enterprising do poorly. The reasons are familiar. They chase recent performance, buy after a rise, trade too often, and pay fees that eat the gains. Graham offered a test of honesty: is the investor doing the work, or merely hoping? If the honest answer is hope, the defensive approach is the safer one.",
+    "The enterprising path, then, is not a shortcut to higher returns. It is a demanding discipline in which the investor should expect modest rewards for a great deal of effort, and should be prepared to stop when the opportunities thin out. Many readers who begin in this spirit end up as defensive investors after all, and the book treats that outcome as a success rather than a retreat."
+   ]
+  },
+  {
+   "title": "Margin of safety and a steady mind",
+   "text": [
+    "The idea Graham placed at the centre of the book is the margin of safety. An investor should buy only when the price is well below the value he can reasonably estimate for the business. The gap is a cushion. It protects against errors in the estimate, against bad luck, and against the unforeseen events that every business meets sooner or later.",
+    "Graham illustrated the idea with an engineer's comparison. A bridge built to carry a load far heavier than it will ever bear is safe, whatever the weather or the traffic. An investor who buys only with a wide margin does not need to be right about everything. He needs only to avoid disaster on the occasions when he is wrong.",
+    "The margin also guards against the investor's own temperament. Graham returned again and again to the idea that the greatest danger in investing is the person doing it. Impatience, greed and fear lead people to buy near the top and sell near the bottom, and the discipline of a margin keeps them from acting on those feelings when prices are at their most extreme.",
+    "In the later chapters Graham advised investors to settle their policy in advance, to write it down, and to keep to it through rises and falls alike. A sensible investor should be prepared to see large paper losses without panic, and should judge his results over years rather than over months.",
+    "Warren Buffett, who studied under Graham and later ran a large investment company, has called The Intelligent Investor the best book about investing ever written. Its lessons are plain and not easy to follow: treat the market as a servant, buy with a margin of safety, and keep a steady mind when Mr Market is in his most extravagant mood.",
+    "Graham is modest about what his method can promise. He does not claim that careful investors will always beat the market, and he admits that the defensive approach will sometimes disappoint. What it offers is a better chance of avoiding the large, avoidable mistakes that ruin most people's savings, and a calmer way of living with the results."
+   ]
+  }
+ ],
+ "sources": [
+  "Benjamin Graham, The Intelligent Investor, ISBN 9780063423527, https://openlibrary.org/isbn/9780063423527"
+ ]
+}
+''',
+  'summaries/the-language-instinct.json?v=8562362bd596': r'''
+{
+ "format": 1,
+ "book": "the-language-instinct",
+ "title": "The Language Instinct",
+ "author": "Steven Pinker",
+ "year": 1994,
+ "language": "en",
+ "words": 2053,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A language nobody taught",
+   "text": [
+    "Steven Pinker opens with a simple observation. Every normal child learns to speak, usually without lessons, and within a few years masters a system of sounds, words and rules more intricate than most adults could describe. A four-year-old uses grammar she has never been taught and could not state if asked. Pinker takes this as evidence that language is not a cultural artefact passed down like a recipe, but a biological ability as natural to humans as walking.",
+    "He calls it the language instinct, and the phrase is deliberate. An instinct, in his sense, is a complex mental skill that develops in a species without being consciously learned. Spiders spin webs and birds build nests without instruction. Humans speak, and the ability appears in every culture, in deaf children who invent signs, and in children surrounded by a language their parents barely use.",
+    "The claim is not that children are born knowing English or Swahili. It is that they arrive with mental equipment that makes any human language easy to acquire, and that this equipment has a definite shape. The scientist's question is what that shape is, and how the mind turns a jumble of sounds into meaning within a few years.",
+    "Pinker's example of the child is chosen with care. Children are not studying grammar at a desk, and nobody sits them down to explain that a verb must agree with its subject. Yet the same child who cannot tie a tidy knot or read a clock can produce, and understand, sentences of real complexity. Most of what she knows was never said aloud by anyone. That gap between effort and result is what Pinker wants the reader to notice, because it points to a mind that comes prepared.",
+    "Pinker writes with wit and a clear view of his opponents. He uses the subject to show that the study of language reveals something general about the mind, and his chapters move from sounds to words to sentences to meaning, building a picture of a faculty that most people use every day without ever noticing its complexity."
+   ]
+  },
+  {
+   "title": "Against the blank slate",
+   "text": [
+    "Pinker's main target is the idea that the mind starts as a blank slate, shaped entirely by culture and experience. In the middle of the twentieth century the psychologist B. F. Skinner argued that language was learned by reinforcement, like any other habit, and that children acquire speech by imitating and being rewarded for it. Pinker thinks this picture is simply wrong, and he shows why with examples that anyone can check.",
+    "The most influential objection came from Noam Chomsky, who argued that the input a child hears is too messy and too incomplete to explain how grammar is learned. Adults make false starts, interrupt themselves and speak in fragments, yet children extract rules that apply to sentences they have never heard. Chomsky called this the problem of the poverty of the stimulus, and it is one of the foundations of the book.",
+    "Pinker accepts the argument and extends it. If the mind does not start empty, the question becomes what it starts with. He describes a set of innate expectations about the parts of speech, about the sounds a language can use, and about the way sentences are built from smaller pieces. A child does not need to be told that a sentence has a subject and a verb, because the mind already looks for them.",
+    "The argument also has an experimental side. Researchers have shown that infants attend to the structure of speech before they understand its meaning, and that they detect patterns in sound that a blank mind would have no reason to notice. Pinker treats such findings as signs of machinery already switched on, waiting for the right input to set it working. The blank slate, in other words, is a theory that the evidence has been slowly wearing away.",
+    "Pinker is also wary of the political stakes of the blank slate. Claims about innate ability can be misused, and he insists that facts about how the mind works do not settle questions of value. The point of the argument is to describe human nature accurately, so that policy and morality can be argued from something solid rather than from a comfortable assumption."
+   ]
+  },
+  {
+   "title": "Grammar in every child",
+   "text": [
+    "Pinker's evidence comes largely from the study of children, and some of his best examples are small and striking. Babies babble in the sounds of their parents' language long before they say a word. They then move through predictable stages, first single words, then two-word phrases, then full sentences with the parts in the right order. These stages appear in children learning very different languages.",
+    "A famous feature of this development is overregularisation. A child who has learned that many verbs take an -ed ending in the past tense will say \"goed\" and \"comed\", having never heard those forms from an adult. The mistake shows that the child is not copying speech. She is working out a rule and applying it to cases she has not been taught, which is exactly what a learner equipped with a rule-making system would do.",
+    "Parents rarely correct such errors, and when they do, the correction often has little effect. Children keep their rule until they absorb the exceptions over time, and then the mistake fades. Pinker takes this as evidence that the rules are built by the child, using a general ability to find patterns, rather than installed by instruction.",
+    "Pinker also points out how adults respond to children's speech. Parents are far more concerned with whether a child's statement is true than with whether it is well formed, and their corrections often target content rather than grammar. A child can therefore learn a great deal of syntax from input that offers little explicit teaching. The lessons come from the child's own attempts, tested against the speech of the people around her. Her errors are a form of research.",
+    "The broader lesson is that children are not passive recorders of their surroundings. They are active learners who test and refine hypotheses. Their language grows from inside, shaped by what they hear but organised by a mind that already expects language to have structure. The same process is at work when a toddler first combines two words, and when a teenager learns a second language with an accent that lingers."
+   ]
+  },
+  {
+   "title": "Sounds, words and exceptions",
+   "text": [
+    "Pinker's account of language goes down to the level of sound. Every language uses a small set of phonemes, the units that distinguish one word from another, and the sets differ from language to language. English speakers hear the difference between \"bit\" and \"beat\" without thinking, yet many languages do not mark that contrast at all. The child learns which contrasts matter for her language and ignores the rest.",
+    "Words are stored in the mind as a kind of mental dictionary, which holds the arbitrary pairings of sound and meaning that have to be learned one by one. Here the instinct meets memory. Words are acquired by exposure and by rote, and there are many thousands of them, but the rules for combining them are general and can be applied to words never heard before.",
+    "Irregular verbs show the division clearly. English has a handful of verbs whose past tenses are irregular, such as \"ran\" or \"went\", and these must be memorised. Regular verbs follow a rule that applies to new words automatically. When a new verb enters the language, speakers give it the regular ending without being told to. Pinker uses this contrast to argue that the mind keeps lists for exceptions and rules for everything else.",
+    "Pinker notes that children learn the sound system before they learn much vocabulary. An infant who cannot yet say a word can already distinguish sounds that matter in her language, and ignore differences that do not. This early sorting is a clear example of the instinct at work. The child is not simply memorising noises, but building categories that will make later learning efficient. Such categories are the scaffolding on which words are hung.",
+    "That split matters for the book's argument. Language is not one undifferentiated skill. It combines a store of arbitrary facts with a powerful system of combination, and the child has to master both. The instinct supplies the system, while the vocabulary and its exceptions are learned by listening, repeating and slowly noticing where the rule fails."
+   ]
+  },
+  {
+   "title": "A language born in a schoolroom",
+   "text": [
+    "The most dramatic evidence Pinker presents comes from Nicaragua. Before schools for deaf children were opened there in the early 1980s, deaf people had little access to education, and they mostly used home gestures that were not a full language. When the schools opened, the children came together in large numbers for the first time, and they began to communicate with one another in signs.",
+    "What happened next surprised the teachers. The children developed a shared sign system, and it did not stay a rough pidgin. Younger children who joined the school and absorbed the signs from their peers expanded them into a language with grammar of its own. Those who arrived earliest had learned a simpler form, while the youngest learners used the most complex and fluent grammar.",
+    "Pinker uses this to illustrate a general pattern. When a population without a shared language is brought together, its children tend to turn a rough mixture into a real language, a process linguists call creolisation. A similar pattern appeared with plantation pidgins in Hawaii, where children born to speakers of a mixed language made it grammatically full. The children were not simply reproducing what their elders said.",
+    "The story also shows how quickly a shared need can produce a shared system. The children were not given a grammar to learn, and their teachers did not design the signs. The language grew out of constant use, with each new group of learners reshaping what it inherited. Pinker's reading is that the pressure to communicate, combined with a mind ready to organise what it hears, can create a language within a single generation. No dictionary was needed.",
+    "The Nicaraguan case matters because it shows the instinct at work in real time. Children were not copying a complete model. They were building one, and the younger the learner, the more fully the grammar appeared. Pinker treats this as direct evidence that the human mind is primed to create language when it needs one, and that the need to talk can be enough to start the process."
+   ]
+  },
+  {
+   "title": "Language, thought and the myth of snow",
+   "text": [
+    "Pinker ends by asking how language relates to thought. An influential idea, associated with Benjamin Lee Whorf, holds that the language you speak shapes what you can think. Pinker rejects the strong form of this claim. His favourite target is the myth that Eskimo languages have many words for snow, a claim he shows to have been repeated far beyond what the evidence supports.",
+    "His alternative is the idea of mentalese, a language of thought that the mind uses before words are chosen. In this view we think in a structured representation that is not English or any other tongue, and the words we speak package that representation for another person. Pinker thinks this explains why translation is possible, and why people can usually say what they mean even when the words are imperfect.",
+    "The point has consequences for how we judge speech. A careless word can mislead, and a euphemism can soften a fact, but the mind underneath is still working in its own terms. Pinker is interested in how language is used to hide and to reveal, and he shows that the choice of words is never neutral, even when it is made without thought.",
+    "Pinker's view of thought has a practical side. If the mind works in a representation of meaning that is independent of any one language, then people who speak different languages can still reason about the same things, and can learn to express those thoughts in unfamiliar words. The difficulty of translation lies in matching packages, not in the absence of anything to package. That is why a good translator must understand the message before choosing the words.",
+    "The book closes with a sense of wonder. The language instinct is one of the most complicated things the mind does, and most people do it effortlessly every day. Pinker's achievement is to make that ordinary miracle legible, and to show how much of human life depends on it."
+   ]
+  }
+ ],
+ "sources": [
+  "Steven Pinker, The Language Instinct: How the Mind Creates Language (Harper Perennial, first published 1994), ISBN 9780060958336, https://openlibrary.org/isbn/9780060958336"
+ ]
+}
+''',
+  'summaries/the-psychology-of-money.json?v=b8d54114658f': r'''
+{
+ "format": 1,
+ "book": "the-psychology-of-money",
+ "title": "The Psychology of Money",
+ "author": "Morgan Housel",
+ "year": 2020,
+ "language": "en",
+ "words": 2128,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Behaviour matters more than facts",
+   "text": [
+    "Morgan Housel begins from an uncomfortable premise: financial success depends less on what people know than on how they behave. Plenty of clever people go broke, and some people with modest education build lasting wealth. The gap, he argues, is psychology. Money decisions are made by human beings with fears, habits and memories, and those shape outcomes more than spreadsheets and formulas do. The book is a set of short stories that try to show this from many angles.",
+    "Housel's first idea is that nobody is crazy, at least from the inside. Each person's view of money is built from a particular history: the hardships of a childhood, the crash they lived through at twenty-five, the friend who got rich by taking a risk and was praised for it. Two people can see the same economy and draw opposite lessons, and both can be reasonable given what they have experienced. Judging someone's money choices without knowing that history is usually a mistake.",
+    "This matters because financial advice tends to assume that everyone should behave like a calculator. Housel doubts that this is realistic. A plan that ignores emotion will be abandoned at the first panic, and the person who abandons it will feel they have failed. A better plan is one a person can actually keep, including during bad years, even when a purely mathematical analysis would recommend something slightly different.",
+    "The chapters that follow return to this theme in different settings: luck, risk, greed, patience, saving and humility. Each is a reminder that the hard part of money is not the arithmetic. It is the behaviour a person repeats for decades, through good markets and bad ones, while the world keeps changing around them.",
+    "Housel is not arguing that facts are irrelevant. Someone who wants to retire comfortably still needs to understand how savings grow and how inflation erodes spending power. His point is that knowledge is rarely the binding constraint. Most people already know they should spend less than they earn, and the difficulty lies in acting on that knowledge when friends, news and their own moods pull the other way."
+   ]
+  },
+  {
+   "title": "Luck, risk and a janitor's fortune",
+   "text": [
+    "Housel tells the story of Ronald Read, a janitor and gas station attendant from Brattleboro, Vermont. When he died in 2014, at the age of ninety-two, he left an estate of about eight million dollars. Read had not earned a high salary or run a company. He had bought shares steadily, held them through decades of market swings and let the gains accumulate. His neighbours were surprised, because nothing about his job suggested such a result.",
+    "Housel does not claim that Read was a financial genius. He suggests that the story is instructive mainly because it is unusual, and that it shows how much outcomes depend on time and restraint rather than brilliance. Read's savings were unremarkable from one year to the next. Their power came from being left alone for a very long time. Most people who try a similar approach give up long before compounding has time to do its work.",
+    "Luck and risk run through every financial outcome, and Housel asks readers to take both seriously. Two people can make identical decisions and end up in very different places because of events outside their control. Success is therefore a weak guide to skill, and a bad result is not proof of foolishness. Housel's advice is to judge decisions by the process that produced them as well as by how they turned out.",
+    "Risk is the other half of the equation. Housel points out that the price of higher returns is volatility, the lurches that make holding an investment uncomfortable. Investors who cannot bear those lurches tend to sell at the bottom and miss the recovery, so their returns fall well short of what the investment itself delivered. The sensible question is not whether a risk exists, but whether one can endure it without being forced to sell.",
+    "Read's example also shows the value of ordinary habits. He did not chase fashionable stocks or rely on tips, and the lack of drama in his approach was part of its strength. Quiet, repeated behaviour, carried out for decades, often beats a brilliant decision made once."
+   ]
+  },
+  {
+   "title": "The trap of never having enough",
+   "text": [
+    "Housel describes greed as one of the most dangerous forces in personal finance, and he frames it through a famous anecdote. John D. Rockefeller was once asked how much money would be enough. He replied that people always want \"just a little bit more.\" The reply is short, but it names a trap. Once a person's standard of comparison is other people's wealth, no level of income ever feels sufficient.",
+    "Housel argues that wanting more is natural and sometimes useful, since it drives effort and innovation. The danger lies in the gap between what a person has and what they believe they need, and in how quickly that gap reopens. A raise becomes the new normal within months. A neighbour's new car restarts the comparison. Many people who earn a great deal spend all of it, because their spending rises to meet their income, and they never reach the point of feeling safe.",
+    "The remedy is to define enough in advance. Housel suggests that wealth is a means to ends a person cares about, such as freedom, time with family or the ability to absorb a setback. Those ends can be named and measured in a way that a vague feeling of wanting more cannot. Someone who knows what enough means can stop pursuing more without guilt, and can spend on what they value rather than on what impresses others.",
+    "He also notes that the habit of comparison is hard to escape in a world of constant display, where other people's lives arrive through screens. The most practical defence is to make the comparison smaller. Measure progress against your own past and your own goals, and treat other people's apparent success as information about their circumstances, not as a benchmark for your own life.",
+    "Housel also notes that the appetite for more often grows after a success rather than before it. A person who has just doubled their income tends to raise their expectations to match, so the original gain never feels as large as it was. Recognising this pattern in oneself is a first step, because it allows a person to decide in advance how much is enough rather than discovering it too late."
+   ]
+  },
+  {
+   "title": "Compounding and the long game",
+   "text": [
+    "Compounding is the idea that growth builds on itself. A return earned in one year earns a return of its own in the next, and the effect grows quietly for a long time before it looks impressive. Housel treats compounding as one of the most underrated forces in finance, partly because it is hard to see from one year to the next. Its results appear mainly in hindsight, when a long run of modest gains has become something large.",
+    "Warren Buffett is Housel's central example. Most of Buffett's fortune was built after his fiftieth birthday, not in the decades when he was first making money. Housel's point is not that Buffett was unusually lucky to live long, though longevity helped. It is that his wealth reflects decades of compounding left undisturbed. Early returns were small in absolute terms, and their later size depended on time that could not be rushed.",
+    "The practical lesson is that the length of time matters more than people expect. Housel emphasises how often a long investment record includes sharp falls, and how often investors who sold during those falls missed the rebound that made the record. Compounding rewards staying invested through bad periods. It punishes anyone who keeps interrupting the process, whether by selling in a panic or by chasing a fashionable idea that promises faster results.",
+    "Patience is therefore a financial skill that can be practised, and it grows more valuable the longer a person can sustain it. The people who benefit most from compounding are usually those who decided early to leave their savings alone and then, for the most part, forgot about them. Their advantage was never a secret formula. It was the willingness to let time do the work that impatience keeps interrupting.",
+    "The same logic applies to saving. Money put aside at twenty-five has far more years to grow than money put aside at forty-five, so starting early can matter more than saving large sums late. The difference is rarely visible in any single year, which is precisely why it is so easy to postpone."
+   ]
+  },
+  {
+   "title": "Wealth is what you don't see",
+   "text": [
+    "Housel makes a distinction that is easy to miss. Getting wealthy and staying wealthy are different skills. Earning a high income can produce a visible lifestyle, but a visible lifestyle is not the same as wealth. Wealth, in his telling, is the money a person has not yet spent. It is the car that was never bought, the house that was never upgraded and the investment account that kept growing because nobody touched it.",
+    "He sums up the point in a line that gets to the heart of the matter: wealth is what you don't see. Many people who look rich are spending nearly all their income, and so have little left when a job disappears or a market falls. Others who look ordinary have quietly accumulated savings, and that hidden reserve gives them time, choices and calm when others are forced into bad decisions.",
+    "Housel argues that the ability to stop spending is worth more than the ability to earn. Income has a ceiling set by circumstances, while the gap between income and spending can be widened at any income level. Saving therefore depends on restraint, and restraint is hard, because the rewards of spending are immediate and visible while the rewards of saving are deferred and invisible. Few people are rewarded for a car they chose not to buy.",
+    "A healthy financial life, on this view, has less to do with impressive purchases than with a steady habit of keeping some distance between what comes in and what goes out. Housel's advice is modest and practical. Decide on a savings rate you can live with, automate it where possible, and let the unseen part of your wealth do its work, quietly, for years.",
+    "Housel notes that people tend to remember the wealthy in a way that highlights their results and forgets their risks. The visible success of a few people who took large gambles and won is common knowledge, while the far larger number who took similar gambles and lost are rarely discussed. Quiet saving never makes headlines, which is part of why it is so rarely praised."
+   ]
+  },
+  {
+   "title": "Room for error and the value of surprise",
+   "text": [
+    "Housel's concept of room for error is perhaps the most useful idea in the book. The future is unpredictable, so a plan should leave space for things to go wrong. A person who needs a specific return by a specific date has no margin when markets fall, and the plan breaks. A person with savings, flexible goals and a manageable debt load can absorb a bad year and keep going. Margin of safety is the goal, not optimal efficiency.",
+    "Housel also argues that surprises are normal. Over a long life, a person will almost certainly face events they did not plan for, such as illness, job loss, a change in family circumstances or a sudden shift in their own tastes. Plans that assume the future will look like the recent past are fragile. Good planning accepts that preferences change, and that a goal chosen at thirty may look different at fifty.",
+    "Risk taking, in this framework, is about survival first. Housel's examples show people who were right about an investment and still ruined themselves, because they borrowed too much or had no cash reserve when the market fell. Being right on paper is not enough if you cannot hold the position through the downturn. The aim is to stay in the game long enough for the favourable outcomes to arrive.",
+    "Housel closes his argument where it began, with humility about what we know and about what we can control. We cannot choose the markets we are given or the luck we receive. We can choose how much margin we leave, how steady our savings are, and how calmly we respond when events go badly. Those choices, repeated for decades, make the difference between a financial life that breaks under surprise and one that absorbs it.",
+    "None of this means that risk should be avoided altogether. Housel is clear that some risk is the price of growth. The lesson is to choose risks that a person can survive, to keep enough cash for the bad years and to accept that a plan which works in most scenarios may still fail in a few. A plan that survives its failures is worth more than one that is optimal only on paper."
+   ]
+  }
+ ],
+ "sources": [
+  "Morgan Housel, The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness (Harriman House, 2020), ISBN 9780857197689, https://openlibrary.org/isbn/9780857197689"
+ ]
+}
+''',
+  'summaries/the-selfish-gene.json?v=f96cf6acda19': r'''
+{
+ "format": 1,
+ "book": "the-selfish-gene",
+ "title": "The Selfish Gene",
+ "author": "Richard Dawkins",
+ "year": 1976,
+ "language": "en",
+ "words": 2097,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Survival machines built by genes",
+   "text": [
+    "Richard Dawkins opens with a reversal of the usual picture. We tend to see the individual animal as the thing that matters, the star of evolution, with genes as tiny instructions tucked inside. Dawkins asks readers to look the other way round. Genes are the basic units of natural selection, and bodies are the temporary vehicles they build to survive and copy themselves. Animals, plants and people are, in his well-known phrase, \"survival machines\" for their genes.",
+    "The word selfish causes much confusion, and Dawkins uses it as a metaphor. A gene is selfish in the sense that it tends to increase its own numbers in the gene pool, whatever the consequences for the body it sits in. It has no intentions and no awareness. The claim is that natural selection favours genes that replicate well, and that many features of animals make sense only when we ask which genes they serve.",
+    "This shift in viewpoint explains things that the individual-centred picture struggles with. An animal may sacrifice itself for its young, sharing the genes it carries with its offspring, and that sacrifice becomes intelligible once we see the replicators at work. Dawkins treats the body as a temporary arrangement, assembled from genes for a single generation and then broken up, while the genes themselves may persist through many generations.",
+    "Dawkins is careful to say that this is a way of seeing, not a claim that genes control everything. Environment, development and chance all shape how a body turns out. But the question of why a body is built the way it is, and why it behaves as it does, is best answered by asking how that arrangement helped the genes that built it survive. The rest of the book follows that question through a range of animal behaviour.",
+    "Dawkins's background as a zoologist shows in his choice of examples. He draws on animal behaviour, such as the care that birds give their young and the organisation of insect colonies, to test each idea against observable facts. The method is to ask of any trait what it does for the genes that produce it, and then to see whether the answer predicts what animals actually do."
+   ]
+  },
+  {
+   "title": "Replicators, copies and errors",
+   "text": [
+    "Dawkins defines a replicator as anything that can make copies of itself, and the gene is the best example on our planet. A replicator survives by making faithful copies, and copies can only be made from something that already exists. A gene is a stretch of chemical code that is copied when cells divide and when organisms reproduce. The copying is usually accurate, and that accuracy is why a gene can persist across vast spans of time.",
+    "Copying is never perfect. Errors, or mutations, occur now and then, and they provide the raw material for change. Most mutations are harmful and disappear, but occasionally one improves a body's chances, and such a gene can spread through a population. Over many generations the accumulated results of this process produce the diversity of living things. Dawkins stresses that evolution is a matter of which copies survive, rather than a plan being carried out.",
+    "The gene pool is the collection of genes in a population, and natural selection works by changing their frequencies. A gene that helps its bearers leave more copies becomes common, while one that hinders them declines. Dawkins uses the image of a vast number of copies competing for limited space. The bodies that carry them are the means through which the contest is fought, and the bodies themselves are short-lived.",
+    "This picture makes the individual body look less central than we might like. Each generation is a fresh assembly of genes drawn from the previous one, shuffled by reproduction and tested in the world. A gene's longevity depends not on the lifetime of any single animal but on the many bodies it helps to build. Dawkins suggests that the long reach of a replicator, through countless copies in countless bodies, is what makes it the true protagonist of the story.",
+    "Dawkins also stresses that a gene does not act alone. Its effects depend on the other genes in the body and on the environment in which the body develops. The same gene may produce different results in different surroundings, so it is more accurate to speak of genes as carrying instructions whose effects are shaped by context. This is one reason the replicator picture is a way of organising thought rather than a list of simple causes."
+   ]
+  },
+  {
+   "title": "Kin, and the genes they share",
+   "text": [
+    "If genes are the things that matter, then an animal can help a gene by helping any other animal that carries copies of it. Parents share half their genes with each child, and full siblings share on average the same proportion. Helping a close relative therefore spreads copies of the same genes, even when the helper gains nothing directly. The idea, developed by W. D. Hamilton and treated by Dawkins as central, is known as kin selection.",
+    "Dawkins illustrates the point with the social insects. In bees, ants and wasps, males develop from unfertilised eggs and females from fertilised ones. A worker female therefore shares, on average, three quarters of her genes with her full sisters, which is more than she would share with her own offspring. Hamilton's insight was that this unusual arrangement can make it genetically profitable for workers to devote their lives to a colony rather than to reproduce themselves.",
+    "The principle is not that animals calculate their relatives' genes. Dawkins is clear that the mechanism can be simple, such as a tendency to care for nearby young, shaped by selection over generations. A behaviour that tends to help copies of the same genes will spread, whether or not the animal understands why. Kin selection explains a range of cooperative and self-sacrificing behaviour that looked puzzling when judged only by the individual.",
+    "The idea also has a hard edge. Because helping is directed toward those who share genes, altruism can become narrow and selective. A gene that promotes care for relatives will often be better served by discriminating between relatives and strangers. Dawkins suggests that much of what looks like kindness in nature is the expression of genes that are, at bottom, looking after themselves through the bodies of others.",
+    "Dawkins also gives a warning about how such models should be read. A strategy is stable only relative to the alternatives present in a population. Introduce a new kind of behaviour, and the balance can shift, sometimes quickly. Evolution therefore never settles into a final state, but keeps adjusting the mix as the cast of strategies changes."
+   ]
+  },
+  {
+   "title": "Evolutionarily stable strategies",
+   "text": [
+    "Not every contest in nature is decided by brute strength. Dawkins draws on the work of John Maynard Smith to explain how behaviours can be stable in a population without any single animal planning them. Consider a contest over food. One strategy is to fight hard for every prize, which Dawkins calls the hawk. The other is to display and retreat if the opponent escalates, which he calls the dove.",
+    "The outcome depends on the mix. Hawks win against doves, and doves avoid serious injury, but hawks fight each other and risk being badly hurt. In a population made only of hawks, every fight is costly, so the average payoff is poor. A population of doves is vulnerable to a hawk that invades and wins every contest. Maynard Smith's insight was that a particular mixture can be stable, because neither strategy does better than the other when it is common.",
+    "This concept is an evolutionarily stable strategy, a behaviour which, once established, cannot be bettered by any alternative. Dawkins uses it to explain why animals fight in stylised ways, why aggression is often restrained and why contests can be settled by display rather than injury. The important point is that the strategy is a property of the population's mix, and that no animal needs to know the calculation for it to hold.",
+    "The same logic applies to the sexes. A male and a female may each do best by investing differently in their young, and the balance struck between them reflects what pays in the long run. Dawkins shows that patterns of parental care, mate choice and conflict can be understood as the stable outcome of genes competing against other genes. The stability is not a peace treaty. It is the equilibrium that remains when every alternative has been tried and beaten.",
+    "Dawkins returns repeatedly to the importance of reputation. Where animals meet many times and can recognise one another, a cheat can be identified and punished by withdrawing cooperation. Where encounters are one-off and anonymous, the logic weakens, and selfish behaviour is easier to sustain. This helps explain why cooperation is easier to keep going in stable groups than among animals that meet only briefly."
+   ]
+  },
+  {
+   "title": "Cooperation between strangers",
+   "text": [
+    "Cooperation among unrelated animals raises a separate problem. If helping a relative is genetically sensible, why would an animal help a stranger who shares no genes with it? Dawkins examines reciprocal altruism, an idea developed by Robert Trivers, in which one animal helps another on the expectation that the favour will be returned later. Cooperation can be stable when animals meet again and remember how each behaved.",
+    "The problem is a version of the prisoner's dilemma. Two players each gain by defecting while the other cooperates, yet both lose if each defects. Dawkins describes the computer tournaments organised by Robert Axelrod, in which programs played this game repeatedly against one another. The strategies that did best were not the most ruthless. The simplest winner, tit for tat, cooperated on its first move and afterwards copied whatever its opponent had done the previous time.",
+    "Tit for tat succeeded because it was nice, retaliatory and forgiving. It never started a fight, it punished defection promptly, and it returned to cooperation as soon as its partner did. Dawkins uses this to argue that cooperation can evolve among selfish replicators, provided interactions are repeated and reputations matter. The lesson is less about virtue than about a long memory and a willingness to respond.",
+    "Animals in nature rarely play a tournament, but the principle can be seen in grooming partners, shared hunts and many other exchanges where an animal can return a favour later. Dawkins's point is that a gene for cooperation can spread when its bearers reliably cooperate with others who do the same, and that a population of such bearers resists exploitation. Selfishness at the level of the gene is compatible with a great deal of cooperation at the level of the body."
+   ]
+  },
+  {
+   "title": "Memes, the new replicators",
+   "text": [
+    "The final chapter widens the idea beyond biology. Dawkins proposes that culture also has replicators. He calls them memes, coining a word from a Greek root that means something imitated, and gives as examples tunes, catchphrases, ways of making pots and beliefs about gods. A meme spreads from mind to mind by imitation, and like a gene it is copied with variation and selected by its success at being copied.",
+    "Dawkins is explicit that memes are not gene-like in every detail. They are not stored in a physical code the way genes are, and their copying is looser. Yet he argues that the same Darwinian logic applies. Some ideas survive because they are memorable, easy to pass on or appealing to the mind that receives them, whatever their truth. A tune can outlast its composer, and a rumour can outlast the facts that started it.",
+    "This is where the book becomes a warning as well as an explanation. Dawkins suggests that human culture can carry memes that harm their hosts, much as parasites exploit bodies. A belief that spreads because it is compelling may be of no use at all. Humans, he proposes, have a unique capacity to think about their own replicators and to choose against them, which is a kind of freedom that genes never had.",
+    "The book's final argument is in keeping with that message. We are born as replicators, and we can learn to act against our own selfish programming, to be kind in ways that no gene could enforce. Dawkins does not present this as easy. He presents it as the one real choice humans have, and the choice that makes the study of selfish genes useful rather than depressing.",
+    "Dawkins's wider point is that human culture can accumulate and revise ideas far faster than genes ever change. A meme can spread across a continent in a year, while a gene may take many generations to shift. This speed is what makes culture so powerful, and it is also why cultural replicators can spread faster than the wisdom needed to judge them."
+   ]
+  }
+ ],
+ "sources": [
+  "Richard Dawkins, The Selfish Gene, 40th anniversary edition (Oxford University Press, 2016), ISBN 9780198788607, https://openlibrary.org/isbn/9780198788607"
+ ]
+}
+''',
+  'summaries/the-shallows.json?v=aca40285bbf5': r'''
+{
+ "format": 1,
+ "book": "the-shallows",
+ "title": "The Shallows",
+ "author": "Nicholas Carr",
+ "year": 2010,
+ "language": "en",
+ "words": 2092,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A mind that stopped reading",
+   "text": [
+    "Nicholas Carr begins The Shallows with a confession. He had always been a reader of long books, and he noticed that he could no longer sit through one. His attention drifted, he skimmed pages, and he reached for the browser whenever a passage grew difficult. The change coincided with his heavy use of the internet for research and writing. In 2008 he published an essay titled \"Is Google Making Us Stupid?\", and this book grew out of the worries it raised.",
+    "Carr is not a critic of technology in general. He values the speed and reach of the web, the ability to find an obscure fact in seconds, and the new forms of collaboration it allows. His concern is narrower. The medium's constant demands for attention may be changing the way the mind works, and the changes may be hard to notice from the inside, because the mind that judges them is the one that is changing.",
+    "The book sets out to examine that possibility with evidence. Carr draws on neuroscience, the history of writing and printing, the psychology of attention and the design of software and workplaces. He takes care to separate what has been shown from what is only suspected, and he admits that research on the internet is still young. The question he asks is not whether the web is bad. It is what the web does to the habits of thought it encourages.",
+    "Carr's own story gives the book its tone. It is written by a writer who wants to keep reading long texts and who feels his capacity slipping. The argument therefore has a personal stake, and it asks readers to notice their own experience of distraction. It invites them to consider whether the constant pull of links and alerts has made sustained attention feel like a chore.",
+    "Carr's argument has a long pedigree. Writers and critics have worried about the effects of every new medium on the mind, from the printing press to the radio and the television. Carr does not claim that the internet is the first technology to provoke such concerns. He argues that its speed, reach and constant demands for attention make the question more pressing than before, and that the older worries deserve a hearing now."
+   ]
+  },
+  {
+   "title": "The brain reshapes itself",
+   "text": [
+    "The idea at the centre of Carr's argument is neuroplasticity, the discovery that the adult brain is not fixed. Neurons form new connections and strengthen or weaken existing ones in response to experience. Carr draws on neuroscientists who showed that the brain's maps of the body and of sound change with practice. When a person repeatedly uses one skill, the circuits supporting it are reinforced. When a skill is neglected, those circuits weaken.",
+    "The consequence is that habits of mind are literal physical patterns. Reading a long book, following a sustained argument or solving a difficult problem requires training the brain to hold attention, to ignore distraction and to link ideas over time. Carr argues that these abilities are cultivated rather than innate, and that the environment shapes which abilities grow. A mind that practises skimming becomes good at skimming.",
+    "Carr also draws attention to a practical consequence. Because the brain is shaped by what it repeatedly does, the most important choice a reader makes is often how to read rather than what to read. Someone who reads a page in short bursts while answering messages is building different habits from someone who settles into a chapter without interruption. Both are reading, but they are training different minds.",
+    "He notes that the internet presents the mind with a steady stream of short, interrupting and rewarding stimuli. Each click brings a small reward, and the expectation of the next one makes it hard to stay with a single task. Over time the habits of scanning and switching may become the default. The brain, in this account, learns the environment it lives in, and the environment of the web favours quick and shallow processing.",
+    "Carr is careful not to exaggerate. Plasticity is not the same as damage, and a brain that adapts to new tools is doing what brains have always done. The question is which adaptations are valuable and which cost us a capacity we would prefer to keep. A reader who learns to scan the web efficiently has gained something. If the same habits crowd out patient reading, though, the trade may be less favourable than it first appears."
+   ]
+  },
+  {
+   "title": "Tools that think for us",
+   "text": [
+    "Carr places the present moment in a long history of tools that shape thinking as well as what is thought. Plato's dialogue Phaedrus tells of the Egyptian god Theuth, who offers writing to the king Thamus as an aid to memory. Thamus replies that writing will produce forgetfulness, because people will rely on external marks instead of their own minds. Carr notes that the criticism was partly right, since writing did change memory. But writing also made possible law, history and philosophy on a scale no oral culture could sustain.",
+    "The mechanical clock offers a second case. Carr describes how the spread of clocks changed the rhythm of daily life, dividing the day into regular units and turning punctuality into a habit. Maps are a third. People who rely on digital navigation may lose the mental map that comes from wandering and orienting oneself, a skill tied to memory and to a sense of place. Each tool brought benefits and quiet losses, and few of the losses were visible at the time.",
+    "The pattern is that tools are never neutral. They invite certain ways of working and discourage others. Carr's point is that the internet is among the most powerful intellectual technologies yet built, and that its effects will be shaped by its design. Speed, linking and constant updating reward a particular kind of attention, and the people who design the tools know this well. Their choices are, in effect, choices about how minds will be trained.",
+    "Recognising this pattern does not mean rejecting new tools. It means asking what a tool asks of us in return. A map that shows every street obliges us to look at nothing in particular. A notebook that demands sentences forces us to finish a thought. Carr asks readers to notice the demands their own tools make, because those demands gradually become the habits of the mind that uses them.",
+    "Technologies can make some tasks easier while quietly changing the habits that supported the tasks they replace. A careful user notices both effects, the gain and the loss, and asks which one matters more for the kind of thinking they want to keep."
+   ]
+  },
+  {
+   "title": "Deep reading and the printed page",
+   "text": [
+    "The printing press was another turning point, and Carr shows that it fostered a particular kind of attention. Printed books were stable, portable and detailed, and they encouraged readers to move slowly, to return to passages and to compare ideas across distant texts. This deep reading, as Carr calls it, sustained a culture of contemplation and of argument carried on over time.",
+    "Carr recalls the monastic reader, who read sacred texts slowly and repeatedly, often aloud, a practice that built memory and an inner life. The later reader of novels and essays learned to lose herself in a long text and to think alongside an author over many pages. Carr suggests that such reading is a form of mental discipline, and that it is difficult to acquire without regular practice.",
+    "Carr also notes that Friedrich Nietzsche, whose eyesight was failing, took up a typewriter and remarked that the machine had begun to shape the style of his writing. Nietzsche's remark suggests that writers feel their tools working on their thoughts. Carr uses the example to argue that reading and writing are never separate from the instruments that carry them, and that a change in the instrument can change the mind that uses it.",
+    "In Carr's account, the printed page made it possible for readers to think at length without interruption. That capacity is not automatic. It depends on habits that the web may weaken, and Carr fears that a generation raised on hyperlinks may find long books harder to read. The reason would not be a lack of intelligence. It would be that they had been trained for another kind of attention.",
+    "Carr also shows that the habits of reading changed gradually over the centuries. Silent reading, now so ordinary that it seems natural, was uncommon in the ancient world, where texts were usually read aloud. As private reading spread, readers gained a new inward attention, able to pause, reflect and argue with a text in solitude. Such habits were learned, not inherited, and Carr's point is that they can be lost as easily as they were gained."
+   ]
+  },
+  {
+   "title": "Efficiency and the factory mind",
+   "text": [
+    "Carr turns to the early twentieth century to show how a tool of efficiency can reshape the mind. Frederick Winslow Taylor timed factory workers with a stopwatch, broke their tasks into measured motions and taught managers to design work for speed. Taylor's methods were hugely influential. Carr argues that their logic has spread beyond the factory into offices, classrooms and the ways people think about themselves.",
+    "The internet, Carr suggests, extends Taylor's principle into the mind. Its interfaces are built to move information quickly, to reward the quick glance and the instant reply, and to treat attention as a resource to be harvested. Advertising, which pays for much of the web, depends on keeping people's eyes moving from one screen to the next.",
+    "Carr reviews research on multitasking and interruption, which suggests that switching between tasks carries a cost. People who juggle several streams of information tend to perform worse on tasks that require sustained thought, and they often feel busier without accomplishing more. The problem is familiar to anyone who has sat down to write while a mailbox refreshed in the corner of the screen.",
+    "The factory mind, in Carr's account, is not one that works hard but one that works in fragments. It measures progress in items processed rather than ideas developed. He suggests that the speed of modern information puts a kind of pressure on people, and that those most affected are often the ones with the least control over their working hours. Efficiency is valuable, but efficiency is not the same as understanding.",
+    "The same logic applies to the modern office. Carr describes workplaces in which employees are interrupted by messages, meetings and notifications, and in which the feeling of being busy is taken as a sign of value. A worker who switches constantly between tasks may complete many small jobs while finding it hard to make progress on the one that matters most. The price of this arrangement is paid in quieter forms of thought that nobody measures."
+   ]
+  },
+  {
+   "title": "Choosing what to keep",
+   "text": [
+    "Carr's conclusion is not a call to abandon the web. He acknowledges its gifts and says he would not give them up. His aim is to encourage deliberate choices about the habits we form, since the default settings of technology are rarely made with our long-term intellectual life in mind.",
+    "The remedy begins with awareness. People who notice how they read, how often they check their devices and how they feel when a long text becomes difficult can begin to make different decisions. Small practices, such as reading printed books, setting aside time without screens and writing by hand, can preserve the capacities that deep attention requires.",
+    "Carr also points to the responsibility of designers, educators and employers. Software that rewards constant interruption serves commercial goals more than human ones, and schools that teach students only to skim may be preparing them for a world that values speed over depth. He hopes that the people who build and manage these systems will ask what kind of minds they are cultivating.",
+    "Carr also reminds readers that the web is not a single thing. It offers reference works, archives, conversations and entertainment, and much of this is valuable. The problem lies in the pattern of use. A reader can search for a fact and then close the browser, or can open the browser and spend an hour moving from link to link. The first use leaves the mind intact, while the second slowly trains it to expect a new distraction every few seconds.",
+    "The title suggests the shallows, where a mind can drift without ever going under. Carr's final message is that depth is a choice. The mind can learn to stay with difficult ideas if it is given time and encouragement, and a reader who follows a long argument to its end is doing something the medium does not make easy. That effort, he believes, is worth protecting."
+   ]
+  }
+ ],
+ "sources": [
+  "Nicholas Carr, The Shallows: What the Internet Is Doing to Our Brains (2010), ISBN 9780393339758, https://openlibrary.org/isbn/9780393339758"
+ ]
+}
+''',
+  'summaries/the-signal-and-the-noise.json?v=7d4e0506c7e8': r'''
+{
+ "format": 1,
+ "book": "the-signal-and-the-noise",
+ "title": "The Signal and the Noise",
+ "author": "Nate Silver",
+ "year": 2012,
+ "language": "en",
+ "words": 2032,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Too much data, too few predictions",
+   "text": [
+    "Nate Silver's book starts with a paradox. The world produces more data than at any time in history, and yet many predictions remain poor. Silver points to the financial crisis of 2008, when the models used to rate mortgage securities failed to anticipate a collapse, and to the earthquake forecasts in Japan before the disaster of 2011, which had underestimated the risk of a very large quake. In both cases the information existed, and the forecasters did not use it well.",
+    "Silver's central idea is the distinction between signal and noise. The signal is the part of the data that reflects the underlying truth. The noise is the random variation and distraction that surrounds it. Good forecasting means finding the signal and filtering out the noise, and the difficulty is that people tend to see patterns in the noise and miss the signal beneath it.",
+    "He argues that the problem is not a shortage of information but a shortage of humility. Forecasters often believe that more data or more powerful computers will automatically produce better answers. In his view the reverse can be true. The more data we have, the easier it becomes to find false patterns, and the more important it is to test our assumptions against what actually happens.",
+    "The book moves between examples from baseball, poker, weather, politics, economics, chess and climate science. Silver uses them to show that prediction is a practical skill rather than a mystical gift. The best predictors share a set of habits, including a willingness to examine their own errors, and those habits can be learned by anyone who is prepared to keep score.",
+    "Silver's own work as a forecaster of elections runs through the book as a case study. He describes how a model can combine polls, historical patterns and an honest account of uncertainty into a probability, and why such a probability is easy to misread. A forecast that gives one candidate a seventy per cent chance has not failed when the other candidate wins, but a forecaster who never gives any chance to the unlikely outcome has learned nothing from the exercise."
+   ]
+  },
+  {
+   "title": "Why experts often miss",
+   "text": [
+    "Silver draws on the research of Philip Tetlock, a psychologist who spent many years recording the predictions of experts in politics and economics. Tetlock found that many experts did little better than chance on the questions he asked, and that the most famous pundits were often among the least accurate. They were rewarded for confident stories rather than for careful forecasts, and their fame depended on being interesting rather than being right.",
+    "Tetlock divided forecasters into two types, using a distinction taken from an old Greek fragment about the fox and the hedgehog. Hedgehogs hold a single grand theory and apply it to everything. Foxes draw on many small ideas, admit uncertainty and revise their views when the evidence changes. The hedgehogs were more confident and more often wrong, while the foxes were less dramatic and more accurate.",
+    "Silver's lesson is that overconfidence is the main hazard. A forecaster who is sure of a result tends to ignore evidence that does not fit, to round off uncertainty, and to present a single answer when a range of outcomes is possible. Good forecasters, by contrast, give probabilities, update them as new information arrives, and accept that they will sometimes be surprised.",
+    "He also notes the role of incentives. Commentators who make dramatic predictions are noticed and invited back, whether or not they were right, so the market for forecasts rewards style over accuracy. Silver suggests that anyone who makes predictions should keep a record of them, since a record is the surest way to find out where judgement fails and where it is reliable.",
+    "The problem is not confined to pundits. Silver describes how experienced professionals in many fields can become confident in methods that have never been checked against outcomes. The remedy is to measure, to publish the results, and to be willing to see one's reputation fall when the measurements are unkind. Few people find this comfortable, which is one reason the habit is rare."
+   ]
+  },
+  {
+   "title": "Bayes and the updating of belief",
+   "text": [
+    "At the heart of the book is Bayes' theorem, a rule from the eighteenth century for updating belief in the light of new evidence. The theorem says that a sensible estimate combines what was believed before the evidence arrived with how likely that evidence would be if the belief were true. Silver presents it as the logic that good forecasters follow instinctively when they revise a view.",
+    "A simple example shows why it matters. Suppose a test for a rare condition is quite accurate but gives an occasional false alarm among the many healthy people tested. A positive result sounds alarming, yet if the condition is rare, most positive results may still come from healthy people. The starting frequency of the condition, before any test is taken, must be part of the calculation, and people who ignore it routinely overstate what the test shows.",
+    "Silver stresses that the prior belief should be a starting point rather than a fixed conviction. A forecaster who refuses to revise a belief in the face of new data is not being rigorous. He is being stubborn. The Bayesian approach asks the forecaster to say how strongly the evidence should move the estimate, and then to let it do so, even when the change is uncomfortable.",
+    "This is also why Silver favours probability over certainty. A forecast that says something is likely can be judged over many cases, and it can be revised quickly when conditions change. A forecast that declares an outcome certain offers no such check and leaves no room for learning. When the certain forecast fails, the failure is complete, and the forecaster rarely learns what the error was.",
+    "The same method applies to the way we judge the news. A dramatic report should move our beliefs only as far as the report is likely to be true, given how often such reports prove accurate and how often they do not. Silver's point is that ordinary judgement can be sharpened by asking, each time, how much the new information really changes the odds, and how much it merely feels as though it does."
+   ]
+  },
+  {
+   "title": "Weather, calibration and steady progress",
+   "text": [
+    "Silver turns to the weather as an example of a field that has improved greatly over decades. Forecasters at the United States National Weather Service and elsewhere have made steady gains in accuracy, helped by better satellites, faster computers and more careful models. Their progress came from testing forecasts against outcomes year after year, rather than from a single clever insight.",
+    "The key virtue of weather forecasting is calibration. When a forecaster says there is a given chance of rain, rain should fall on about that share of the days he gives that chance. Silver describes forecasters who have learned this habit and who are honest about their uncertainty. Many other fields present forecasts as certainties, and their practitioners are never asked to show how often they were right.",
+    "He contrasts this with the sort of prediction that tells audiences what they want to hear. Weather forecasters have a clear and quick feedback loop, since each day brings a verdict. Economists and political analysts often receive no such feedback, or receive it only years later, and so they can go on making the same mistakes without penalty. The absence of feedback is itself a reason for the poor record.",
+    "Silver's point is that progress is possible in prediction, but only where forecasters measure their results, correct their methods and accept that a forecast is a probability and not a promise. A forecaster who is willing to be scored is one who can improve. A forecaster who avoids being scored can remain confident indefinitely, which is a comfortable position and a poor guide to the future.",
+    "The weather example also shows the value of many small improvements. No single change transformed the forecast. Better observation, better models and better communication each added a little, and together they moved the accuracy of a three-day forecast well beyond what earlier generations could achieve. Silver suggests that the same patience is available in other fields, though it is less often practised."
+   ]
+  },
+  {
+   "title": "Models that break",
+   "text": [
+    "Models are indispensable, Silver writes, but they can give false comfort. He describes the mortgage market before 2008, when rating agencies assigned top grades to securities built from risky loans. The models assumed that defaults in different regions were largely unconnected, so a fall in one area was thought unlikely to spread. When house prices fell across the country at once, the assumption collapsed and the ratings proved badly wrong.",
+    "Silver's account of earthquake prediction makes a similar point. Scientists had relied on a statistical pattern that linked the frequency of large quakes to the frequency of smaller ones. The pattern fits much of the past record, but it can mislead when extreme events occur more often than the model allows. The coast of Japan had been assessed as less dangerous than it turned out to be, and the models gave planners a false sense of security.",
+    "A third example is the attempt to predict influenza from internet search queries. The early results were impressive, but the method later over-predicted outbreaks, because it had fitted patterns that were partly accidental. Silver presents this as overfitting: a model that matches the past so closely that it mistakes noise for signal, and then fails when the future departs from the old pattern.",
+    "The remedy is to test models on data they were not built from, to prefer simpler explanations where they work as well as complicated ones, and to ask openly what the model assumes. A model is a simplified map. The danger lies in forgetting where its simplifications fail, and in treating its output as a fact about the world rather than as a claim that needs checking.",
+    "Silver also warns about the pull of big datasets. When there is a great deal of information, it is easy to find correlations that look meaningful and are not. Testing a hypothesis on the same data that suggested it is one of the commonest ways to deceive oneself, and the discipline of holding back fresh data for the test is one of the simplest protections a forecaster can use."
+   ]
+  },
+  {
+   "title": "Learning to find the signal",
+   "text": [
+    "Silver closes with a call for humility and effort. Prediction is hard, and no method removes the uncertainty of a complex world. But the disciplines that help are available to anyone. They include stating probabilities, gathering evidence from several sources, testing ideas against outcomes, and keeping track of one's own errors.",
+    "He argues that science itself has a noise problem. He discusses the claim, made by the epidemiologist John Ioannidis, that many published research findings are likely to be false, because of small samples, flexible analysis and a bias toward exciting results. The remedy is a scientific culture that values replication, openness about uncertainty and the publication of negative results, so that the signal can be told apart from the noise over time.",
+    "Silver returns often to the lessons of poker and of sport, where feedback is quick and results are measured. Those fields teach that skill shows up in the long run, that luck can dominate short periods, and that the best players study their mistakes rather than defending their reputations. They also show that a good player can lose a great deal of money in a single evening without having played badly.",
+    "The book's practical message is that prediction is a discipline rather than a gift. Those who approach the future with caution, a willingness to revise their views and a habit of checking their own work can gain a real edge. The edge is seldom dramatic. It is the steady accumulation of small corrections that separates a reliable forecaster from one who is merely confident.",
+    "The final lesson is that the signal is worth the search, even when it is never perfectly clear. Silver's message to readers is to stop expecting certainty from the world and to start demanding honest estimates from themselves and from those who advise them. A world full of data offers a great deal of noise, and the people who learn to tell the two apart are the ones who see furthest."
+   ]
+  }
+ ],
+ "sources": [
+  "Nate Silver, The Signal and the Noise: Why So Many Predictions Fail but Some Don't, ISBN 9780143125082, https://openlibrary.org/isbn/9780143125082"
  ]
 }
 ''',
@@ -505,6 +2581,236 @@ const Map<String, String> kEmbeddedSummaries = {
  "sources": [
   "Daniel Kahneman, Thinking, Fast and Slow (Farrar, Straus and Giroux, paperback 2013; first published 2011), ISBN 9780374533557, https://openlibrary.org/isbn/9780374533557",
   "Ed Yong, \"Nobel laureate challenges psychologists to clean up their act\", Nature, 3 October 2012, doi:10.1038/nature.2012.11535"
+ ]
+}
+''',
+  'summaries/thinking-in-bets.json?v=db805f5a3995': r'''
+{
+ "format": 1,
+ "book": "thinking-in-bets",
+ "title": "Thinking in Bets",
+ "author": "Annie Duke",
+ "year": 2018,
+ "language": "en",
+ "words": 2126,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Every decision is a bet",
+   "text": [
+    "Annie Duke spent many years as a professional poker player before she became a writer and speaker on decision making. She had studied cognitive psychology before she turned to cards, and that background shows in the book's habit of asking how the mind forms and tests its beliefs. Her book Thinking in Bets begins from a simple observation that poker players learn early: every choice is made with incomplete information, and the outcome of any single hand says less than people assume.",
+    "A player who bets on a strong hand can still lose to a lucky draw, and a poor bet can still win. The skill lies in the quality of the decision, not in the result it happens to produce on a given night. Duke argues that a good poker player learns to hold two ideas at once. The result matters, because it is the only feedback the game provides, but the result is also noisy, and a single hand cannot prove that a play was good or bad.",
+    "Duke argues that most of life works in the same way. Careers, relationships, health and money are shaped by choices made without full knowledge of what will follow. Each choice is, in effect, a bet on a future that has not yet arrived. The people who do well over time are not those who are always right, since nobody is always right, but those who think about their bets more clearly than their rivals do.",
+    "The book's aim is to bring the habits of a good poker player into ordinary life. A player asks what the odds are, what is likely to happen, how confident he should be, and what he would do differently next time. Duke suggests that everyone can ask the same questions about their own decisions, and that asking them regularly is what makes learning from experience possible at all.",
+    "She frames this as a move from certainty toward accuracy. Certainty feels good and protects our sense of who we are, but it leaves little room to learn. Treating beliefs as bets, held with a degree of confidence that matches the evidence, makes it easier to change one's mind when the facts change, and it makes a loss easier to bear, because a bet can lose and still have been a sound bet."
+   ]
+  },
+  {
+   "title": "Judging decisions by outcomes",
+   "text": [
+    "Duke calls the tendency to judge a decision by how it turned out resulting. Results are the only thing we directly see, so we treat them as proof of the quality of the choices that produced them. A surgeon whose patient recovers is praised, and a surgeon whose patient dies is blamed, even when both made the same sound choice. The mind takes a shortcut from outcome to judgement, and in doing so it confuses luck with skill.",
+    "Poker makes the problem visible. A player can make the best possible play and lose a hand when an unlikely card appears, and another can play badly and win through luck. A player who learns the wrong lesson from the second hand will repeat the poor play until it finally costs him. Duke argues that the same thing happens in business, in sport and in personal life, where people keep habits that happen to be rewarded by chance.",
+    "Hindsight makes matters worse. Once the outcome is known, it seems obvious that it was bound to happen, and the decisions that led to it look either inevitable or foolish. Duke asks readers to rebuild a decision as it looked at the time, with only the information that was available then, and to keep separate what was known in advance from what was learned afterwards.",
+    "Duke is also clear that outcomes are not worthless. Over many decisions, good choices do tend to pay, and a long record of results is evidence of skill. The trouble lies in the single case, where noise can overwhelm the signal. The sensible use of results is to look across many decisions, and to be wary of drawing firm conclusions from one.",
+    "A better habit is to ask two questions after any result. The first is whether the decision was sound given what the person knew at the time. The second is whether the outcome was a fair reflection of that soundness. Often the answer to the second is no. Keeping the two apart lets a person learn from skill and forgive luck, which is the posture a thoughtful bettor adopts when the cards go against him."
+   ]
+  },
+  {
+   "title": "Wanting to be right",
+   "text": [
+    "Duke's second theme is the way we protect our beliefs from evidence. We are good at explaining our successes as the result of our own skill, and our failures as the result of bad luck or of other people. This self-serving bias allows us to feel competent while learning very little. Once formed, our beliefs become part of our identity, and we defend them as though our standing depended on it.",
+    "She describes the difference between wanting to be right and wanting to be accurate. A person who wants to be right looks for evidence that confirms what he already thinks, discounts evidence against it, and feels threatened by disagreement. A person who wants to be accurate looks for the truth, even when that means admitting an error. The two aims feel similar in the moment, but they lead in opposite directions.",
+    "Duke notes that the mind does this even when we have no stake in the answer, because we are motivated to see our own views as sensible. Motivated reasoning works quietly. It shapes which studies we read closely, which arguments we find convincing, and which friends we consult when we are unsure. Her remedy is not to become emotionless, which she thinks is impossible, but to set up habits that expose our reasoning to the judgement of others and to the facts.",
+    "She also points out that the feeling of being right is pleasant and that the feeling of being wrong is painful. Learning to notice that pain, and to treat it as information rather than as a threat, is a skill that can be practised. Each time someone changes a view because the evidence required it, the habit becomes a little easier, and the cost of admitting an error begins to fall.",
+    "Duke suggests a simple test. When a person finds himself arguing hard against a new idea, he should ask whether he would have reacted the same way if the idea had come from someone he respected, and whether he would be willing to say what evidence would change his mind. If he cannot name any, the belief is no longer a bet at all. It is a possession, and it deserves to be examined like one."
+   ]
+  },
+  {
+   "title": "The value of dissent",
+   "text": [
+    "If individuals struggle to look at their own bets honestly, groups can help, but only if they are designed to do so. Duke argues that most groups are poor at finding the truth because they reward agreement. People who speak up risk social cost, and the group drifts toward the view of its most confident member, whether or not that view is right.",
+    "She suggests building groups that welcome disagreement. The idea is to invite critics on purpose, to ask people to argue against a plan before it is adopted, and to reward those who point out flaws. A good team, in her account, treats dissent as a service rather than as disloyalty, and is candid about what it does not yet know. Dissent is part of the work, not a sign that the group has failed.",
+    "Duke also encourages people to find their own sounding boards: friends and colleagues who will tell them the truth about a decision and who have no reason to flatter them. She describes the value of asking such people for a fair account of how a bet looked at the time, rather than simply asking whether the outcome was good. The question changes the conversation from praise or blame toward the reasoning itself.",
+    "Dissent works best when it is specific. A vague challenge invites a vague defence. A question such as what would have to be true for this plan to fail gives everyone something concrete to test, and it is easier for the person who made the bet to hear and to answer. Specific questions also make it clearer when a criticism has been met and when it has been brushed aside.",
+    "The discipline of dissent is hard to keep, because disagreement is uncomfortable and agreement is pleasant. Duke's point is that the discomfort is the price of better decisions. A group that can disagree without hostility, and a person who can hear a challenge without taking it as an attack, will find errors before they become expensive."
+   ]
+  },
+  {
+   "title": "Planning for what could go wrong",
+   "text": [
+    "Duke describes several practical tools for making better bets. One is the premortem, a method developed by the psychologist Gary Klein. Before a project begins, the team imagines that it has failed badly, and each member writes down the reasons. The exercise gives people permission to voice doubts that a cheerful meeting would otherwise suppress, and it reveals risks that optimism had hidden.",
+    "A related method is backcasting. Instead of asking how a plan will succeed, the planner pictures a successful outcome in the future and asks what steps must have been taken to reach it. The exercise makes the path concrete, and it can show that a goal is further away than it seemed, or that a key step has no owner.",
+    "Duke also writes about Ulysses contracts, named after the hero who had himself bound to the mast so that he could hear the Sirens without steering onto the rocks. A Ulysses contract is an arrangement made in advance that limits later choices when the person is likely to be tempted. Examples include setting up automatic savings, handing a password to a friend, or agreeing a penalty for missing a target. The contract works because the person who makes it is calmer than the person who will later have to keep it.",
+    "These tools share a purpose. They move the thinking to a moment when the person is calm and clear, and they build in protection for the moments when judgement is clouded by emotion, fatigue or the wish to be proved right. They also make it easier to disagree with oneself, since the plan carries the doubts that were written down before the excitement of the start took hold.",
+    "Duke's wider point is that good decisions are often the product of good preparation. A bet that has been tested against imagined failures, written down with its reasons and protected from later temptation is more likely to produce a good result, and it is far easier to learn from when the result disappoints."
+   ]
+  },
+  {
+   "title": "Calibrating belief and keeping a journal",
+   "text": [
+    "The final theme is calibration. A well-calibrated person's confidence matches the frequency with which they are right. If she says she is ninety per cent sure of many things, about ninety per cent of those things should turn out to be true. Most people are overconfident, and they discover this only when they check their predictions against what actually happened.",
+    "Duke suggests stating beliefs as probabilities rather than as flat statements. Instead of saying that a deal will close, a person says that it is likely, and gives a rough sense of how likely. Over time the record can be checked, and the person learns where their judgement is reliable and where it is not. Vague language makes this impossible, because a vague prediction can never be shown to be wrong.",
+    "A decision journal is the practical record of this habit. Before a choice is made, the person writes down the decision, the reasons, the alternatives considered, the confidence level and what is expected to happen. When results arrive, they return to the entry and compare. The journal guards against hindsight, because the reasoning is fixed before the outcome is known, and it allows a person to see patterns in their own errors.",
+    "Calibration also applies to the way we talk about other people's bets. Duke encourages readers to ask for probabilities from the people they consult, and to treat a confident forecast with the same scrutiny as their own. A group that asks everyone to state confidence levels will usually find that its members hold very different views of the same uncertainty, and that the differences are worth discussing.",
+    "Duke closes with the hope that people can become better at deciding by treating life as a series of bets. The bets will still sometimes lose. What changes is the quality of the reasoning behind them, the willingness to learn from results without mistaking luck for wisdom, and the habit of saying in advance how sure one is. Those habits are open to anyone who is willing to keep score honestly."
+   ]
+  }
+ ],
+ "sources": [
+  "Annie Duke, Thinking in Bets: Making Smarter Decisions When You Don't Have All the Facts, ISBN 9780735216358, https://openlibrary.org/isbn/9780735216358"
+ ]
+}
+''',
+  'summaries/weapons-of-math-destruction.json?v=7a45d87ae5c0': r'''
+{
+ "format": 1,
+ "book": "weapons-of-math-destruction",
+ "title": "Weapons of Math Destruction",
+ "author": "Cathy O'Neil",
+ "year": 2016,
+ "language": "en",
+ "words": 2064,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Models that run on automatic",
+   "text": [
+    "Cathy O'Neil opens her book with a definition. A model is a simplified representation of reality, built to make predictions and guide decisions. Models are everywhere: in the credit score that decides a loan, the algorithm that ranks a job application, and the formula that helps decide how long a person stays in prison. O'Neil, who worked as a quantitative analyst before turning to public writing, argues that most of these models are not neutral. They embed the opinions of the people who built them.",
+    "The word model can sound technical, but people meet models daily without noticing. A ranking, a score or a recommendation is a model at work. What matters most is not whether a model uses mathematics but whether anyone can account for it. A model built by a team that never explains its reasoning, and applied to people who cannot inspect it, deserves the same scrutiny as any other powerful institution.",
+    "Some models are harmless. A spreadsheet that estimates the cost of a shipment is useful, and its errors can be corrected quickly. O'Neil reserves the name \"weapons of math destruction\" for a narrower group, models that share three features. They are opaque, so the people they judge cannot see how decisions are made. They operate at scale, so a single model touches thousands or millions of lives. And they are damaging, often falling hardest on people with the least power to contest them.",
+    "The three features reinforce one another. An opaque model cannot be challenged, a scalable model spreads its mistakes widely, and a damaging model turns those mistakes into lost jobs, homes or freedom. O'Neil's point is that the destructive force of such models comes less from the mathematics than from the institutions that deploy them without accountability.",
+    "O'Neil also stresses the feedback loops that make these systems self-confirming. A model that predicts failure can help produce the failure it predicts, if it denies the opportunities that would have prevented it. The cases that follow show how this happens in education, lending, criminal justice and policing. They begin with a teacher who was dismissed on the strength of a score."
+   ]
+  },
+  {
+   "title": "A teacher and a score",
+   "text": [
+    "O'Neil's first detailed case concerns teacher evaluation. In Washington, D.C., a school district introduced a system called IMPACT, which rated teachers partly with a value-added model. The model estimated how much a teacher's students improved on standardised tests, compared with what would be expected from their backgrounds, and turned that estimate into a numerical score that could lead to dismissal.",
+    "One teacher rated poorly was Sarah Wysocki, who had received strong reviews from her principal and was regarded as an effective teacher. Under the system's numbers she was ranked low and was dismissed. The district defended the model as objective, and its designers argued that the score was a statistical signal rather than a verdict on any person. Wysocki's case showed how little the people affected could learn about the reasons behind their score.",
+    "O'Neil points to several problems. Value-added estimates rest on small numbers of students, so they swing widely from year to year and carry large margins of error. The model's workings were hard for educators to examine, and the district did not make clear how the scores were computed in a form teachers could check. A system that punishes people on the basis of an estimate that cannot be verified is the kind of model O'Neil has in mind.",
+    "The case also shows a feedback loop. Teachers who fear low scores may teach to the test, narrowing the curriculum, and the scores then reflect that narrowing rather than real learning. A model meant to measure quality begins to shape the thing it measures. O'Neil asks what it means for a society to hand a judgement of professional worth to a process that nobody can fully explain.",
+    "The teacher's case also shows how a model can be defended by its overall results. Supporters pointed to the system's general aims and argued that it was improving schools, while critics pointed to the particular teachers who had been wrongly labelled. O'Neil notes that averages can hide individual injustice, and that a model judged only by its overall performance may still do serious harm to the people it rates unfairly."
+   ]
+  },
+  {
+   "title": "Rankings, prisons and proxies",
+   "text": [
+    "A second family of models is built on proxies. A proxy is a stand-in for something hard to measure, and a model's accuracy depends on how well the stand-in tracks the real target. O'Neil shows how the choice of proxies can quietly encode bias. Postal code is a common example. Lenders and insurers have used where a person lives as a predictor of risk, and because residential patterns follow race and income, the postal code can carry those inequalities into the price of a loan or a policy.",
+    "College rankings work in a similar way. The widely read rankings of American universities reward factors such as selectivity, spending and graduation rates, and schools respond by optimising for those measures. The rankings reward selectivity, so schools encourage applications they expect to reject, and they spend on amenities that impress the people compiling the tables. The model shapes the institution it claims only to describe.",
+    "Criminal justice offers the most consequential example. Recidivism models are used to help estimate how likely a defendant is to be arrested again, and the results can inform decisions about bail, sentences and parole. O'Neil shows that such models often lean on features such as neighbourhood and family history. A person can be judged by the circumstances of the people around them, and by records that reflect earlier police and court choices, rather than by anything they have done.",
+    "The common thread is the proxy problem. A model that uses postal codes, purchase histories or past arrests does not measure guilt, ability or risk directly. It measures correlates, and when those correlates reflect old inequalities, the model reproduces them with an appearance of scientific neutrality. O'Neil asks readers to consider what a model is really measuring before accepting its verdict.",
+    "Credit scores and insurance models show how such proxies spread. A model that treats a person's past borrowing and payment record as a verdict on character can penalise people who lack steady incomes, who live far from a bank or who were treated unfairly in the past. Because many institutions use the same scores, one poor rating can close doors across an economy, and the person affected may never learn which number was responsible."
+   ]
+  },
+  {
+   "title": "Profiting from the vulnerable",
+   "text": [
+    "Some models are built to find customers rather than to judge them, and O'Neil shows how these can prey on people in need. Online advertising and data brokers sort people into categories. A person who searches for debt relief, or who clicks on an advertisement for quick money, may end up on a list sold to lead generators, who pass the names on to lenders or colleges.",
+    "For-profit colleges are a striking example. O'Neil describes how companies used targeting to find prospective students who appeared to be struggling financially or had recently lost work, and then sold them places on programmes whose value was uncertain. Many students borrowed heavily and left without degrees or jobs, and the loans remained. From the company's point of view the system worked, since it found people willing to sign.",
+    "Payday lending and other high-cost credit follow similar logic. A model can learn that people in a precarious position will accept terms they would reject if they had time to think, and it can offer them loans at high interest. The model is tuned to the lender's return, and the borrower's wellbeing appears nowhere in the calculation. Each loan that rolls over adds to the profit and to the damage.",
+    "O'Neil stresses that these models are rational from the perspective of the firms that use them. A company that maximises the return on its marketing has no incentive to ask whether the customers it finds are being helped. The result is a system in which the most vulnerable people are the most valuable targets, and the cost of being found is paid by those with the least protection.",
+    "The same techniques can be turned on people in crisis. A model that learns which users respond to urgent messages can send them at the moments when they are least able to resist. O'Neil argues that the people who build such systems rarely intend harm. The harm arises because the goal is narrow, the feedback is measured in sales, and the people affected by the outcome took no part in the design."
+   ]
+  },
+  {
+   "title": "Feedback loops in policing",
+   "text": [
+    "Policing offers the clearest illustration of a feedback loop. Predictive policing software promises to forecast where crime will occur, so that patrols can be sent to the right places. O'Neil explains that such systems are typically trained on historical crime data, and that crime data records arrests and reports, not the offences that go unreported or unseen.",
+    "A model trained on arrests therefore learns about policing as much as about crime. It inherits the choices that produced the arrests in the first place, and nothing in the data marks which records reflect where officers were sent rather than where offences happened.",
+    "If police have historically patrolled poor neighbourhoods more heavily, those neighbourhoods will have more recorded arrests. The model reads those records as a sign of higher crime and sends more officers to the same streets. More patrols produce more arrests, and those arrests feed the model again. The loop confirms itself. The model appears accurate because it is measuring the consequences of its own earlier decisions.",
+    "O'Neil points out that the loop has human costs. Residents of heavily patrolled areas face more stops, searches and arrests, many for minor offences, and a criminal record can make it harder to find work or housing. The data then looks worse for those neighbourhoods, and the next round of the model is trained on that worse data. A neighbourhood can be trapped by its own history.",
+    "The problem is not that police should never use data. It is that the data was never a neutral record of crime. O'Neil argues that departments should ask what the data represents, whether the model's predictions are checked against independent evidence, and whether residents have any say in how their neighbourhoods are policed. Without such questions, a model can make an unfair pattern look like an objective fact."
+   ]
+  },
+  {
+   "title": "Accountability for the models",
+   "text": [
+    "The final part turns to remedies. O'Neil does not argue that mathematics should be abandoned. She argues that models which affect people's lives should meet the standards of accountability that apply to other powerful institutions. A model that decides who gets a job, a loan or a sentence should be open to inspection, should be tested for harm, and should give the people it affects a way to contest its results.",
+    "She proposes that data scientists adopt a professional ethic, something like the oath taken by doctors, that would commit them to consider the effects of their work on the people it touches. Engineers who build bridges answer for their failures, and O'Neil suggests that builders of models should answer for theirs in the same way, through audits, records and the possibility of liability.",
+    "O'Neil also argues that people affected by a model deserve a way to appeal its verdict. A person rejected by an automated system should be told which factors counted against them and should be able to supply information that corrects the record. Without such routes, a model becomes a final authority with no obligation to explain itself, and the people it judges have no means of showing that it was wrong.",
+    "O'Neil is also clear that some models are good. A well-designed model that is transparent, tested against real outcomes and used to help rather than to punish can improve decisions. Her criticism is directed at a specific combination of opacity, scale and damage, and she expects that many of the most harmful models could be redesigned to avoid it. The question she asks throughout is who benefits and who pays.",
+    "The book closes with a warning that the models will not reform themselves. Companies have commercial reasons to keep their systems secret, and institutions have reasons to trust a score that spares them the work of judgement. O'Neil's hope is that citizens, regulators and the people who build these systems will insist on asking what a model is optimising for, and whether it is fair to the people it judges."
+   ]
+  }
+ ],
+ "sources": [
+  "Cathy O'Neil, Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy (2016), ISBN 9780553418835, https://openlibrary.org/isbn/9780553418835"
+ ]
+}
+''',
+  'summaries/zero-to-one.json?v=ef196bc677d2': r'''
+{
+ "format": 1,
+ "book": "zero-to-one",
+ "title": "Zero to One",
+ "author": "Peter Thiel with Blake Masters",
+ "year": 2014,
+ "language": "en",
+ "words": 2048,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Going from zero to one",
+   "text": [
+    "Peter Thiel and Blake Masters begin with a distinction. Progress can mean going from one to n, which is copying something that already works, or it can mean going from zero to one, which is creating something new. The first is horizontal progress, spreading known ideas across more places. The second is vertical progress, building things that did not exist before. Thiel argues that vertical progress is what truly moves the world forward.",
+    "The example Thiel gives is China. Its economy can grow rapidly by copying the technologies and business models of more advanced countries, a process of going from one to n. That may produce large gains, but it teaches little about how to create something new. Thiel contrasts this with the tradition of inventing and founding companies around novel products, which is where the next great advances, in his view, come from.",
+    "The book is written as a series of short chapters, each giving a lesson for founders. Thiel draws on his experience at PayPal and as an early investor in Facebook, along with his thinking about monopoly and technology. He is writing for people who want to start companies, but also for anyone who wonders why the pace of innovation seems to have slowed in some fields while information technology has raced ahead.",
+    "Thiel's argument is that the future does not simply unfold. People make it, and they can choose to make something new rather than something similar. The founder's first task is to see where that difference lies. The rest of the book looks at how a company can make a new thing, and why a business that does so may end up dominating its market for a long time.",
+    "Thiel's distinction also explains why he is wary of the idea that progress is simply more of the same. A world that only copies can grow for a long time, and its growth looks impressive in the statistics. Yet such growth depends on the existence of models to copy. Once the models run out, a society that never learned to create has nothing left to imitate."
+   ]
+  },
+  {
+   "title": "Competition is for losers",
+   "text": [
+    "Thiel's most provocative claim is that \"competition is for losers.\" In most industries, companies compete so hard for customers that their profits shrink to almost nothing. Thiel argues that the better aim is to build a business so distinct that it faces no real rival. Such a company can set prices, plan for the long run and invest in its future, because it has no need to match whatever its neighbours do.",
+    "Thiel acknowledges that this sounds odd. Economics textbooks describe competitive markets as healthy and monopolies as harmful, and in many cases that is right. But he argues that the textbooks describe a world that already exists, where most products have been copied many times. A monopoly, in his sense, is a business that has something truly new, protected by technology, network effects or scale, and that is why its position can last.",
+    "The argument rests on a rule of thumb. A new product should be far better than what it replaces, not slightly better, because a small improvement invites direct comparison and a price war. Thiel suggests that a product needs to be roughly ten times better to win a market, since only a large difference pulls customers away from habits they already have. Firms that chase small advantages tend to spend their energy fighting rivals rather than building something valuable.",
+    "Thiel's defence of monopoly carries a warning. Monopolies can become complacent, and a company that enjoys one should not assume it will last without effort. The question is whether the monopoly is built on real value that customers are glad to pay for. A monopoly that serves customers well and keeps innovating is, in Thiel's view, very different from one that simply shields itself from competition.",
+    "Thiel also argues that competition distorts the thinking of those caught up in it. Founders in a crowded market spend their attention on rivals, price cuts and marginal features, and lose sight of the customers and the problems that might justify a new company. He suggests that the most important question is not who is winning the existing race but whether a race is worth running at all."
+   ]
+  },
+  {
+   "title": "Seven questions every business must answer",
+   "text": [
+    "Thiel organises much of the book around seven questions that every founder should be able to answer. The engineering question asks whether the company can build a product that works and is dramatically better than what exists. The timing question asks whether now is the right moment to start. The monopoly question asks how large the market is and how durable the position will be. The remaining questions fill out the picture of a business.",
+    "The people question asks who the team is and whether they can work well together, since the right people matter more than any plan. The distribution question asks how the product will reach customers, and Thiel argues that a great product with no effective channel to market will fail. The durability question asks whether the company will still be strong in ten or twenty years, which depends on its position against change and competition.",
+    "The last question is the secret question, and it is the one Thiel regards as most important. It asks which important truth very few people agree with you on. Every valuable business rests on a secret of this kind, a fact about the world that the rest of the market has missed. Thiel's advice is to look for such truths rather than follow consensus, because a consensus is already priced in and is therefore worth little.",
+    "Taken together, the seven questions form a checklist for thinking clearly before spending money. They push a founder to ask hard questions about the market, the team and the product before any of them has been tested. Thiel does not claim the list is exhaustive. He offers it as a way to force an honest account of where a new business stands, and where it is weakest.",
+    "Thiel's questions are also a test of honesty for the founder. A team that cannot answer the distribution question has not yet found its customers, and one that cannot describe its durability has probably not thought beyond launch. The list does not guarantee success, but it makes the weak points visible early, when they are still cheap to fix."
+   ]
+  },
+  {
+   "title": "Plans, planning and the lean startup",
+   "text": [
+    "Thiel's view of planning will surprise readers who have absorbed the conventional wisdom of start-up culture. Many founders are told to iterate quickly, test ideas cheaply and avoid long plans, in the spirit of the lean startup approach popularised by Eric Ries. Thiel is sceptical of much of that advice, and in particular of the idea that a company can be built by responding to customer feedback alone. He argues that a clear view of where the business is heading matters more than fast adjustment.",
+    "His reasoning is that a company should aim at a definite future. Thiel contrasts definite optimism, which believes the future can be planned and worked toward, with indefinite optimism, which expects things to get better without a clear plan for how. He thinks the second is common in Silicon Valley and leads to drift. A founder who knows what the company will look like in a decade can make choices that a founder merely reacting to the market cannot.",
+    "Thiel also argues that a startup should not spend its early life chasing small markets to validate an idea before reaching for a larger one. He points out that many companies begin with a narrow niche and a strong plan to expand, yet the expansion often fails to happen. The better path, in his account, is to start with a market small enough to dominate and then grow from that base, rather than to enter a large crowded market and hope to stand out.",
+    "These views are open to challenge, and Thiel knows it. The lesson for a reader is not that every plan works, but that a founder should be able to say what the company will look like when it succeeds, and why its path there is distinct. Iteration is useful, but it cannot replace a judgement about direction, and the companies that last tend to have been built by people who held one."
+   ]
+  },
+  {
+   "title": "Looking for secrets, not consensus",
+   "text": [
+    "Thiel returns to the secret question to show how new businesses begin. Almost every great company, he argues, rests on a truth that its founders understood before others did. His examples are companies whose founders took a view on the future that most people rejected at the time. The secret is not a fact that is hard to know. It is a fact that most people have not yet bothered to believe.",
+    "Finding a secret is not the same as being contrarian for its own sake. Thiel warns against taking unpopular views simply to seem bold. A real secret has evidence behind it, and it points to a specific opportunity that others have overlooked. The useful contrarian asks what the crowd gets wrong about a particular market, and then tests that belief against the world rather than against the company's own wishes.",
+    "Thiel argues that the most valuable secrets often concern technology. Breakthroughs in fields such as software, biology or energy can change what is possible, and the companies that exploit them can reach a scale that more cautious competitors never achieve. He also notes that the people best placed to find these secrets are often those who have worked closely with the technology and seen its potential first hand.",
+    "The secret question therefore connects back to the earlier chapters. A company with a real secret can build something new, sell it into a market it understands and keep its position longer than rivals expect. Thiel's aim is to help the reader find that secret, and then to have the discipline to act on it when the crowd disagrees.",
+    "Thiel treats the secret as a question to be answered, not a slogan to be repeated. A founder who has one should be able to state it briefly, explain the evidence behind it and say how they would be proved wrong. A secret that cannot be tested is only an opinion, and the discipline lies in separating the two."
+   ]
+  },
+  {
+   "title": "Globalisation, technology and the future",
+   "text": [
+    "The final section steps back to the big picture. Thiel frames the future of the world as a choice between two paths: globalisation, in which the world becomes more similar as ideas and goods spread everywhere, and technology, in which new things are created and the world becomes more different. He argues that globalisation alone cannot make the future better, and that the decisive variable is technological progress, the vertical kind.",
+    "Thiel's concern is that many people have confused the two. Trade and copying can raise living standards, and globalisation has lifted many people out of poverty. But copying does not expand the frontier of what is possible. He suggests that a world satisfied with horizontal progress will stagnate in the places where it matters most, and that the cure is a renewed commitment to founders who build new things.",
+    "The book ends with a call for what Thiel calls definite optimism. It is a belief that the future can be better, and that people can shape it through deliberate effort, rather than a faith that good things will happen automatically. He invites readers to consider what they would build if they took that belief seriously, and to see the difference between a company that copies the world and one that creates something the world has not yet seen.",
+    "Zero to one is therefore a way of thinking as much as a business idea. Thiel asks founders to be honest about where their value comes from, to look for truths others have missed and to build something that is genuinely new. The future, he suggests, will be made by people who take that challenge seriously, and the rest of the economy will follow where they lead.",
+    "Thiel's closing vision is hopeful but not naive. He acknowledges that technology can be misused and that not every new thing is an improvement. The point is not that every invention is good, but that the capacity to build something new is what separates a future that merely continues the past from one that surpasses it."
+   ]
+  }
+ ],
+ "sources": [
+  "Peter Thiel with Blake Masters, Zero to One: Notes on Startups, or How to Build the Future (Crown Business, 2014), ISBN 9780804139298, https://openlibrary.org/isbn/9780804139298"
  ]
 }
 ''',

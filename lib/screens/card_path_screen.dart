@@ -14,6 +14,8 @@ library;
 import 'package:flutter/material.dart';
 
 import '../analytics.dart';
+import '../courses/courses.dart';
+import '../courses/theme_course.dart';
 import '../data/topics.dart';
 import '../explore/blocks/core/paths_block.dart';
 import '../data/genre_names.dart';
@@ -28,8 +30,9 @@ import '../widgets/quick_return.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart';
 
-/// About how long a card takes, for the page's "about N min".
-const double kMinutesPerCard = 1.5;
+/// About how long a card takes, for the page's "about N min": ten cards,
+/// about ten minutes, as Learn's chip says.
+const double kMinutesPerCard = 1.0;
 
 class CardPathScreen extends StatelessWidget {
   const CardPathScreen({super.key, required this.app, required this.path});
@@ -115,6 +118,8 @@ class CardPathScreen extends StatelessWidget {
     final CardPath? deeper = path.part < path.parts
         ? partOf(path, path.part + 1)
         : null;
+
+    final Course? course = courseForTheme(path.genre.id);
 
     final Widget action;
     if (next != null) {
@@ -226,6 +231,11 @@ class CardPathScreen extends StatelessWidget {
                   if (deeper != null && (next != null || !plus)) ...[
                     const SizedBox(height: 12),
                     _Deeper(app: app, path: deeper, style: style),
+                  ],
+                  // The theme has a real course: the way on from ten cards.
+                  if (course != null) ...[
+                    const SizedBox(height: 12),
+                    ContinueWithCourse(course: course),
                   ],
                 ],
               ),

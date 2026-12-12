@@ -158,13 +158,51 @@
       }
     },
     {
+      "id": "learn",
+      "block": "learn",
+      "title": {
+        "en": "Learn",
+        "it": "Impara",
+        "de": "Lernen",
+        "es": "Aprende",
+        "fr": "Apprendre",
+        "pt": "Aprende",
+        "nl": "Leren",
+        "pl": "Ucz się",
+        "ru": "Учиться",
+        "tr": "Öğren",
+        "ja": "学ぶ",
+        "ko": "배우기",
+        "zh": "学习"
+      },
+      "subtitle": {
+        "en": "Three ways in, by the time you have.",
+        "it": "Tre modi per imparare, secondo il tempo che hai.",
+        "de": "Drei Wege, je nachdem, wie viel Zeit du hast.",
+        "es": "Tres formas de aprender, según el tiempo que tengas.",
+        "fr": "Trois façons d’apprendre, selon le temps que tu as.",
+        "pt": "Três formas de aprender, conforme o tempo que tens.",
+        "nl": "Drie manieren, naar de tijd die je hebt.",
+        "pl": "Trzy sposoby, zależnie od tego, ile masz czasu.",
+        "ru": "Три способа — смотря сколько у тебя времени.",
+        "tr": "Ne kadar vaktin olduğuna göre üç yol.",
+        "ja": "使える時間に合わせて、3つの学び方。",
+        "ko": "가진 시간에 맞춰 고르는 세 가지 방법.",
+        "zh": "按你有的时间，三种学法。"
+      }
+    },
+    {
       "id": "courses",
       "block": "courses",
-      "title": {"en": "Courses", "it": "Percorsi"},
+      "title": {
+        "en": "Courses",
+        "it": "Percorsi"
+      },
       "subtitle": {
         "en": "Long paths to read, listen to and watch.",
         "it": "Percorsi lunghi da leggere, ascoltare e guardare."
-      }
+      },
+      "replacedBy": "learn"
     },
     {
       "id": "paths",
@@ -198,7 +236,8 @@
         "ru": "Одна тема — от самой лёгкой карточки до самой трудной.",
         "tr": "Tek bir konu, en kolay karttan en zoruna.",
         "zh": "一个主题，从最简单的卡片到最难的。"
-      }
+      },
+      "replacedBy": "learn"
     },
     {
       "id": "books",

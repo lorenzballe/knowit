@@ -1,0 +1,79 @@
+{
+ "format": 1,
+ "book": "the-double-helix",
+ "title": "The Double Helix",
+ "author": "James D. Watson",
+ "year": 1968,
+ "language": "en",
+ "words": 2056,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "A model that was wrong",
+   "text": [
+    "In 1951 James Watson, a young American biologist, and Francis Crick, a British physicist who had not yet finished his doctorate, were working at the Cavendish Laboratory in Cambridge. Their interest was the structure of DNA, a molecule whose role in heredity was becoming clearer but whose shape was unknown. Their first model was built from metal pieces, with three chains twisting around one another and the sugar and phosphate backbone placed in the centre.",
+    "The model was wrong, and the mistake was public. Rosalind Franklin, working at King's College London, saw at once that it could not match her measurements. The molecule, she showed, held far too little water to fit the data. Lawrence Bragg, who led the Cambridge lab, was embarrassed by the episode and told the two men to stop working on DNA. Watson recounts this with a candour that still surprises.",
+    "What is useful about the story is what they did next. Instead of retreating, they went back to the problem. Crick had been reading about the structure of proteins, Watson had been studying viruses, and both were restless. Bragg's order sent them away from the most promising work, but it did not end their interest.",
+    "Their early confidence also had a social side. Watson was young and eager, Crick was older and more talkative, and the pair worked in a laboratory where the experts on the molecule were elsewhere. They were not the people officially doing the work on DNA, and they took up the problem partly because the senior figures had not made it their own. That outsider position gave them freedom, and it also made every error easier to see.",
+    "The episode shows how a failure can be an education. The first model taught them what a good model could not look like, and it gave them a reason to think harder about the chemistry they had been skipping."
+   ]
+  },
+  {
+   "title": "Rivals in the race",
+   "text": [
+    "The race was not a simple contest between two men. Linus Pauling, the American chemist who had explained the structure of protein, was also working on DNA, and in early 1953 he proposed a triple helix that he believed was correct. Watson admits that he feared Pauling would arrive first, and that each week of delay felt costly.",
+    "Maurice Wilkins, at King's, had been working on DNA alongside Franklin, though the two did not get along and divided the work awkwardly. Franklin was an expert in X-ray diffraction, and she had been producing images of DNA fibres that pointed to a regular helical structure. Her methods were careful and patient, and her data were far richer than the rough impressions Watson and Crick had to work with.",
+    "Watson's account of this rivalry is frank. He writes about the petty irritations, about his dislike of Franklin's manner, and about the sense that the King's group was guarding its results. The book makes plain that the discovery depended on access to other people's work as much as on any single insight.",
+    "Pauling's reputation made him a formidable opponent. He had already shown that the shape of protein chains could be predicted from chemical principles, and his proposals were read with care. Watson knew that a rival working from strong chemistry could win within months, and that a wrong guess published first would still shape what others believed. That pressure is one of the quiet engines of many discoveries.",
+    "Watson's account of his early years also shows the value of a wandering education. His training in genetics, his reading in physics and his interest in birds all fed into the work, and the problem appealed to him because it cut across fields. Discoveries of this kind often come from someone who has arrived from elsewhere with an unfamiliar set of tools. Watson had those tools, and Crick brought others.",
+    "For a reader, the lesson is less about personalities than about the structure of competition in science. Several teams working on one problem bring errors to light sooner, but they also reward whoever sees the shortcut first. Watson's race shows both the value of rivals and the temptation that comes with them."
+   ]
+  },
+  {
+   "title": "A photograph and a borrowed glance",
+   "text": [
+    "The turning point came in January 1953, when Wilkins showed Watson an X-ray diffraction photograph of DNA. The image, which Franklin had made with her student Raymond Gosling the previous year, had a distinctive cross-shaped pattern that suggested a helix of a particular width and repeat. Franklin was away from the laboratory that day, and Watson looked at the picture without her knowledge.",
+    "Watson's account makes the moment vivid. He describes the pattern and quickly works out what its spacing implies for the shape of the molecule. The photograph did not give them the answer by itself, but it fixed constraints that any correct structure had to satisfy. Good evidence narrows the possibilities, and this image narrowed them sharply.",
+    "Historians have since argued about how much credit Franklin deserves and how the photograph came to be shared. Watson's book, published in 1968, is one of the most personal sources for that story, and also one of the most contested. Franklin appears through the eyes of a rival who found her unappealing and unwilling to play along, and many readers have judged that portrait unfair.",
+    "The photograph also showed the limits of a single image. It suggested a helix and gave measurements, but it could not reveal which atoms sat where, or how many chains the molecule contained. Those details had to be inferred by building models and checking them against the pattern. The image told the two men what their structure had to look like, and the model told them whether it could look like that.",
+    "Watson's narration of the photograph also shows how a scientist reads evidence in a hurry. He is excited, a little reckless, and quick to draw conclusions that the data could only partly support. The book does not hide that. The reader sees the speed of the thinking, and the gap between a hunch and a demonstration that later work had to close.",
+    "Those debates matter for how one reads the book. A memoir is a source, and a source has a point of view. Watson's narrative is valuable for its candour about how science really moves, and it should be read alongside the accounts of the people he describes."
+   ]
+  },
+  {
+   "title": "Cardboard, metal and a pattern of pairs",
+   "text": [
+    "Once they had the photograph, the work became an exercise in building. Watson and Crick spent much of their time with cardboard cut-outs and metal plates, testing which shapes of the bases could sit inside a helix without clashing. The method was slow and tactile, and it rewarded anyone who could see where pieces would not fit.",
+    "The breakthrough also depended on facts from another group. Erwin Chargaff had shown that in DNA the amount of adenine matched the amount of thymine, and the amount of guanine matched the amount of cytosine. Watson and Crick saw that these matching amounts suggested pairs of bases, each pair held together by hydrogen bonds. Adenine with thymine, and guanine with cytosine, gave a shape that fitted the helix neatly.",
+    "The double helix that resulted had two chains running in opposite directions. The bases pointed inward and paired like the rungs of a ladder, while the sugar and phosphate backbones formed the outside. The model also explained how the molecule could be copied, because each strand could serve as a template for its partner.",
+    "Their confidence grew as the pieces began to fit. Each base had to be drawn in the right chemical form, and that was itself a matter of care. A mistake about the arrangement of atoms in a base could ruin an otherwise elegant model, so they checked their drawings against chemical knowledge as well as against the patterns of the photograph. The model stood or fell on details that most readers would never notice.",
+    "They wrote a short paper for the journal Nature, which appeared in April 1953. Its power came from the fit between the pieces and the known facts, not from a mass of new experiments. It was the kind of result that makes a reader ask why nobody had seen it earlier."
+   ]
+  },
+  {
+   "title": "The story Watson chose to tell",
+   "text": [
+    "The book appeared in 1968, fifteen years after the paper and six years after the Nobel prize that Watson shared with Crick and Wilkins in 1962. Franklin had died in 1958, and she was not among the laureates, since Nobel prizes are not awarded after death. Her absence from the prize is one reason her role has been reassessed.",
+    "The book's form is a personal narrative rather than a formal scientific report. Watson writes with a young man's frankness about his ambitions, his impatience with colleagues and his fear of losing. That voice gives the story energy, but it also limits what the reader can see. The discovery is seen through the author's eyes, and the author was not a neutral witness.",
+    "Later historians have shown how much Franklin's own crystallographic work mattered. Anne Sayre's 1975 biography of Franklin was an early and influential corrective. Her measurements and images were not simply raw material that others happened to use. Watson's portrait of her as a difficult rival has been widely criticised, and it has shaped how the discovery is remembered.",
+    "The question of who deserves credit is not settled by one account. Maurice Wilkins had worked on the same problem for years, and his share of the prize reflected the experimental work his group had done. Franklin's achievements belong in the story alongside Watson's, and a reader who finishes the memoir should look for the other sides of it, including the letters and records that later historians have examined.",
+    "The episode is also a reminder that scientific credit is shaped by institutions. Journals, laboratory heads, funding bodies and prize committees all decide whose work is seen and rewarded. Watson's account of Bragg, of the King's laboratory and of the Nobel years makes those structures visible, even where the author is not aware of how much they shaped his own story.",
+    "Yet the book remains a rare document of how discoveries feel from the inside. It shows the anxiety, the gossip and the sudden turns that a published paper hides. A reader should take the account seriously while checking it against other sources."
+   ]
+  },
+  {
+   "title": "What the discovery teaches",
+   "text": [
+    "Whatever its flaws, the book offers a clear picture of how science can move. Progress came from a mix of luck, rivalry, borrowed data and stubborn attention to one question. No single ingredient was sufficient. Watson and Crick could hardly have succeeded without Franklin's images and Chargaff's ratios, and those facts would have sat unused without people willing to build models.",
+    "The story also shows the value of cheap, fast testing. Cardboard and wire let two people try a dozen shapes in an afternoon. A model that fails is informative, provided it fails clearly. The early embarrassment was useful precisely because it was quick, and it showed the team where its reasoning had broken.",
+    "There is a practical lesson for anyone working on a hard problem. Look closely at what others already know, and treat their data as a serious resource. Keep the question narrow enough to attack. When a first attempt is rejected, take the reason seriously and return to the problem with better information.",
+    "Watson's story also shows how much of research is ordinary. Long periods of calculation, failed experiments and uncertain hypotheses fill most days, and only a few moments make a name. A reader who will never work in a laboratory can still take from the book an honest sense of how slowly a true idea arrives, and how much depends on persistence after the first mistakes.",
+    "The paper also rewards a slower kind of reading. Its authors wrote with restraint, presenting the pairing as a consequence of the known facts rather than as a triumph. A reader who goes back to the short article after the memoir sees how much of the argument rests on the match between the model and the chemistry, and how little rests on rhetoric.",
+    "Finally, the book warns that credit in science is unevenly distributed. The people who made key contributions are not always the ones who receive recognition, so a careful reader will check the names against the evidence. The book is worth reading for the story, and for the discipline of asking whose work made the result possible."
+   ]
+  }
+ ],
+ "sources": [
+  "James D. Watson, The Double Helix: A Personal Account of the Discovery of the Structure of DNA (Touchstone, first published 1968), ISBN 9780743216302, https://openlibrary.org/isbn/9780743216302"
+ ]
+}

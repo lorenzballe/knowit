@@ -103,6 +103,13 @@ class ExploreSection {
   /// leaves it to the block ([ExploreBlock.onSubjectPages]).
   bool? get subjectPages => get<bool>('subjectPages');
 
+  /// The block that took this section's place: a build that knows it
+  /// leaves this section out, and draws that block's section instead. A
+  /// build from before reads no such field and keeps the section, so a
+  /// new block never takes an old one away from builds that cannot draw
+  /// it (the `paths` and `courses` rows, replaced by `learn`).
+  String? get replacedBy => get<String>('replacedBy');
+
   /// A field of the type the block expects, or null.
   T? get<T>(String key) {
     final Object? raw = json[key];

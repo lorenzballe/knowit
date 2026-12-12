@@ -1,6 +1,6 @@
 {
   "daily": true,
-  "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, charts that mislead on Wednesday, where it came from on Thursday, for the sharpest on Friday, surprise me on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; the ten-card paths on Tuesday, Thursday and Saturday. Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew.",
+  "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, charts that mislead on Wednesday, where it came from on Thursday, for the sharpest on Friday, surprise me on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew.",
   "sections": [
     {
       "id": "nothing",
@@ -520,13 +520,51 @@
       }
     },
     {
+      "id": "learn",
+      "block": "learn",
+      "title": {
+        "en": "Learn",
+        "it": "Impara",
+        "de": "Lernen",
+        "es": "Aprende",
+        "fr": "Apprendre",
+        "pt": "Aprende",
+        "nl": "Leren",
+        "pl": "Ucz się",
+        "ru": "Учиться",
+        "tr": "Öğren",
+        "ja": "学ぶ",
+        "ko": "배우기",
+        "zh": "学习"
+      },
+      "subtitle": {
+        "en": "Three ways in, by the time you have.",
+        "it": "Tre modi per imparare, secondo il tempo che hai.",
+        "de": "Drei Wege, je nachdem, wie viel Zeit du hast.",
+        "es": "Tres formas de aprender, según el tiempo que tengas.",
+        "fr": "Trois façons d’apprendre, selon le temps que tu as.",
+        "pt": "Três formas de aprender, conforme o tempo que tens.",
+        "nl": "Drie manieren, naar de tijd die je hebt.",
+        "pl": "Trzy sposoby, zależnie od tego, ile masz czasu.",
+        "ru": "Три способа — смотря сколько у тебя времени.",
+        "tr": "Ne kadar vaktin olduğuna göre üç yol.",
+        "ja": "使える時間に合わせて、3つの学び方。",
+        "ko": "가진 시간에 맞춰 고르는 세 가지 방법.",
+        "zh": "按你有的时间，三种学法。"
+      }
+    },
+    {
       "id": "courses",
       "block": "courses",
-      "title": {"en": "Courses", "it": "Percorsi"},
+      "title": {
+        "en": "Courses",
+        "it": "Percorsi"
+      },
       "subtitle": {
         "en": "Long paths to read, listen to and watch.",
         "it": "Percorsi lunghi da leggere, ascoltare e guardare."
-      }
+      },
+      "replacedBy": "learn"
     },
     {
       "id": "paths",
@@ -567,7 +605,8 @@
           4,
           6
         ]
-      }
+      },
+      "replacedBy": "learn"
     },
     {
       "id": "today",

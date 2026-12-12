@@ -2376,7 +2376,7 @@ abstract class AppLocalizations {
   /// On an area's page, over its paths (ten cards on one theme). Shown in capitals.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{One path · ten cards} other{{n} paths · ten cards each}}'**
+  /// **'{n, plural, =1{One mini-course · ten cards} other{{n} mini-courses · ten cards each}}'**
   String areaPaths(int n);
 
   /// On an area's page: title over the reasoning moves the area trains.
@@ -2394,7 +2394,7 @@ abstract class AppLocalizations {
   /// Over a path's own page: the word for a path (ten cards on one theme, easy to hard). Shown in capitals.
   ///
   /// In en, this message translates to:
-  /// **'Path'**
+  /// **'Mini-course'**
   String get pathKicker;
 
   /// In a path's head, in capitals: its subject, how many cards, about how many minutes.
@@ -2406,7 +2406,7 @@ abstract class AppLocalizations {
   /// A theme with many cards goes on in parts of ten: which part this is.
   ///
   /// In en, this message translates to:
-  /// **'Part {part} of {parts}'**
+  /// **'Level {part} of {parts}'**
   String pathPartOf(int part, int parts);
 
   /// In a path's head: the reasoning moves its cards train.
@@ -2430,7 +2430,7 @@ abstract class AppLocalizations {
   /// Button on a path's page, nothing read yet.
   ///
   /// In en, this message translates to:
-  /// **'Start the path'**
+  /// **'Start the mini-course'**
   String get pathStart;
 
   /// Button on a path's page: go on from card n.
@@ -2496,19 +2496,19 @@ abstract class AppLocalizations {
   /// Button on a path's page on the free plan, its free cards read: opens Astute+.
   ///
   /// In en, this message translates to:
-  /// **'Unlock every path'**
+  /// **'Unlock every mini-course'**
   String get pathUnlock;
 
   /// Under that button.
   ///
   /// In en, this message translates to:
-  /// **'The first two cards of every path are free.'**
+  /// **'The first two cards of every mini-course are free.'**
   String get pathFreeLine;
 
   /// Button or row: the next part of the same theme, deeper.
   ///
   /// In en, this message translates to:
-  /// **'Part {n}: go deeper'**
+  /// **'Level {n}: go deeper'**
   String pathNextPart(int n);
 
   /// Under the next part's name.
@@ -2880,7 +2880,7 @@ abstract class AppLocalizations {
   /// Look B, on the free plan, under the reader's aim on the profile beside a small Astute+ tag: what Astute+ adds for it. Opens the plans.
   ///
   /// In en, this message translates to:
-  /// **'With Astute+: every path for it, whole, and a coach who works on it with you.'**
+  /// **'With Astute+: every mini-course for it, whole, and a coach who works on it with you.'**
   String get aimPlus;
 
   /// Look B: where the reader's aim stands when they have not picked one: what an aim does.
@@ -3144,7 +3144,7 @@ abstract class AppLocalizations {
   /// Paywall feature: every path and every book in pills, whole (Astute+).
   ///
   /// In en, this message translates to:
-  /// **'Every path and every book'**
+  /// **'Every mini-course and every book'**
   String get perkShelvesTitle;
 
   /// Paywall feature line under perkShelvesTitle: one short line.
@@ -8856,25 +8856,25 @@ abstract class AppLocalizations {
   /// The card after a path's free cards, on the free plan: how many of the path's cards are left, read with Astute+.
   ///
   /// In en, this message translates to:
-  /// **'{n} more in this path.'**
+  /// **'{n} more in this mini-course.'**
   String pathMoreTitle(int n);
 
   /// Under pathMoreTitle: what Astute+ gives of the paths.
   ///
   /// In en, this message translates to:
-  /// **'Every path whole, from the easiest card to the hardest, and a new row of them every week.'**
+  /// **'Every mini-course whole, from the easiest card to the hardest, and a new row of them every week.'**
   String get pathMoreLine;
 
   /// The button on the card after a path's free cards: opens the plans, then the rest of the path.
   ///
   /// In en, this message translates to:
-  /// **'Read the whole path'**
+  /// **'Read the whole mini-course'**
   String get pathMoreGo;
 
   /// The paywall's headline when it is opened from a path: every path, all ten cards.
   ///
   /// In en, this message translates to:
-  /// **'Every path, all ten.'**
+  /// **'Every mini-course, all ten.'**
   String get paywallPathsTitle;
 
   /// The words of paywallPathsTitle painted in the lights: must be its exact ending, as written there.
@@ -8886,7 +8886,7 @@ abstract class AppLocalizations {
   /// Under paywallPathsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ten cards on one theme, from the easiest to the hardest. A new row of paths every week, and your five of the day at your level.'**
+  /// **'Ten cards on one theme, from the easiest to the hardest. A new row of mini-courses every week, and your five of the day at your level.'**
   String get paywallPathsLine;
 
   /// The sheet that shows how to put Astute's widget on the home screen, once, after the second finished day: its headline.
@@ -8964,7 +8964,7 @@ abstract class AppLocalizations {
   /// Under a card read from Explore that belongs to a path, after the path's name and where the card sits in it ("Physics · 4/10"): the way on to the path's next card. Short.
   ///
   /// In en, this message translates to:
-  /// **'Next in the path'**
+  /// **'Next in the mini-course'**
   String get pathDoorNext;
 
   /// A card's share sheet: the main button. Sends its question and the link to its page, where a friend answers it before seeing the answer.
@@ -9042,13 +9042,13 @@ abstract class AppLocalizations {
   /// A perk on the paywall: Astute+ opens every ten-card path whole (the free plan opens the first two cards of each).
   ///
   /// In en, this message translates to:
-  /// **'Every path, whole'**
+  /// **'Every mini-course, whole'**
   String get perkPathsTitle;
 
   /// Under the paths perk on the paywall: what a path is.
   ///
   /// In en, this message translates to:
-  /// **'Ten cards on one theme, from the easiest to the hardest. New paths every week.'**
+  /// **'Ten cards on one theme, from the easiest to the hardest. New mini-courses every week.'**
   String get perkPathsLine;
 
   /// Your journey: the label over the subject the reader gets right most often (of those with six answers or more).
@@ -10056,7 +10056,7 @@ abstract class AppLocalizations {
   /// Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week.
   ///
   /// In en, this message translates to:
-  /// **'Five cards of your own every day, every path and book, and your numbers week by week.'**
+  /// **'Five cards of your own every day, every mini-course and book, and your numbers week by week.'**
   String get firstOfferPlusLine;
 
   /// The first week's and the first month's page: the button that closes it, for good; a button as plain as the one that starts the trial.
@@ -11145,6 +11145,12 @@ abstract class AppLocalizations {
   /// **'Why do you want to learn?'**
   String get personalWhyTitle;
 
+  /// Under the first-run question Why do you want to learn?
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one. We\'ll shape your cards around it.'**
+  String get personalWhyLine;
+
   /// First-run personalization and card back: see lib/state/personal_answers.dart.
   ///
   /// In en, this message translates to:
@@ -11186,6 +11192,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How much time a day?'**
   String get personalTimeTitle;
+
+  /// Under the first-run question How much time a day?
+  ///
+  /// In en, this message translates to:
+  /// **'Small and steady beats long and rare.'**
+  String get personalTimeLine;
 
   /// A choice of time a day in the first run. {minutes} is 2, 5 or 10.
   ///
@@ -11462,6 +11474,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every claim checked against them'**
   String get newsSourcesChecked;
+
+  /// Profile tip after the first day: title of the coach mark pointing at the Profile tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get profileTipTitle;
+
+  /// Profile tip: one line saying subjects and the reminder can be changed in Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'You picked three subjects. Add more, turn some down, or change your reminder in Profile.'**
+  String get profileTipLine;
+
+  /// Profile tip: button that opens Profile's subject mix.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile'**
+  String get profileTipOpen;
+
+  /// Profile tip: button that closes the tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get profileTipLater;
+
+  /// Explore, Learn section: learnTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get learnTitle;
+
+  /// Explore, Learn section: learnLine
+  ///
+  /// In en, this message translates to:
+  /// **'Three ways in, by the time you have.'**
+  String get learnLine;
+
+  /// Explore, Learn section: learnMiniTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Mini-courses'**
+  String get learnMiniTitle;
+
+  /// Explore, Learn section: learnMiniLine
+  ///
+  /// In en, this message translates to:
+  /// **'One theme in ten cards, easy to hard.'**
+  String get learnMiniLine;
+
+  /// Explore, Learn section: learnMiniDuration
+  ///
+  /// In en, this message translates to:
+  /// **'10 cards · ~10 min'**
+  String get learnMiniDuration;
+
+  /// Explore, Learn section: learnLevel
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String learnLevel(int n);
+
+  /// Explore, Learn section: learnCoursesTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get learnCoursesTitle;
+
+  /// Explore, Learn section: learnCoursesLine
+  ///
+  /// In en, this message translates to:
+  /// **'Long lessons to read, listen to and watch.'**
+  String get learnCoursesLine;
+
+  /// Explore, Learn section: learnCourseDuration
+  ///
+  /// In en, this message translates to:
+  /// **'{n} lessons · {minutes} min'**
+  String learnCourseDuration(int n, int minutes);
+
+  /// Explore, Learn section: learnBooksTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get learnBooksTitle;
+
+  /// Explore, Learn section: learnBooksLine
+  ///
+  /// In en, this message translates to:
+  /// **'A whole book in about 15 minutes.'**
+  String get learnBooksLine;
+
+  /// Explore, Learn section: learnBookDuration
+  ///
+  /// In en, this message translates to:
+  /// **'~15 min · read or listen'**
+  String get learnBookDuration;
+
+  /// Explore, Learn section: learnContinueCourse
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with the course'**
+  String get learnContinueCourse;
+
+  /// Explore, Learn section: learnSeeAll
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get learnSeeAll;
+
+  /// Explore, Learn section: learnMiniKicker
+  ///
+  /// In en, this message translates to:
+  /// **'Mini-course'**
+  String get learnMiniKicker;
+
+  /// Explore, Learn section: learnCourseKicker
+  ///
+  /// In en, this message translates to:
+  /// **'A course on this theme'**
+  String get learnCourseKicker;
 }
 
 class _AppLocalizationsDelegate

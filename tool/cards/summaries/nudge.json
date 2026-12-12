@@ -1,0 +1,67 @@
+{
+ "book": "nudge",
+ "title": "Nudge",
+ "author": "Richard Thaler and Cass Sunstein",
+ "year": 2008,
+ "language": "en",
+ "parts": [
+  {
+   "title": "Humans, not Econs",
+   "text": [
+    "Richard Thaler, an economist, and Cass Sunstein, a legal scholar, argue that much of economic and political thinking rests on a flattering picture of people. Standard theory describes us as rational calculators, whom Thaler and Sunstein call Econs. Econs weigh every option, see through every framing and never forget to save. Real people, the authors point out, are Humans. Humans put things off, copy their neighbours, skip the small print and find it hard to stick with good intentions. Their book is about what follows once we take the Humans seriously.",
+    "Their starting point is the gap between what people intend and what they do. Most of us want to save for retirement, eat sensibly and give to good causes, yet many of us delay all three. The authors do not blame a lack of intelligence. Clever people fall into the same traps, because the mind relies on quick judgements that work most of the time and fail in predictable ways. Behavioural economists had documented these habits for decades. Thaler and Sunstein asked a different question: what can governments, employers and companies do about them?",
+    "Their answer begins with the observation that no choice is presented in a neutral way. Someone always decides how options are listed, which one comes first and what happens if a person does nothing. Thaler and Sunstein call this design choice architecture, and they argue that it cannot be avoided. A form, a menu and a website all make decisions for people unless they are built with care. Since the architecture exists anyway, the real issue is whether it is designed for the people who use it.",
+    "Nudging, the authors stress, is not new. Parents who put the vegetables on a child's plate first, and employers who ask staff to sign up for a pension, already shape what people choose. What is new is the deliberate use of that influence, guided by evidence about how people actually behave. The aim is to make the better choice the easy one. People who already know what they want find it simple to get, and people who do not are gently helped toward something they would probably endorse on reflection."
+   ]
+  },
+  {
+   "title": "Every choice has an architecture",
+   "text": [
+    "The school cafeteria is their favourite illustration. A canteen has to put its food in some order along the counter, and that order matters. If the fruit comes first, at eye level, and the desserts sit at the far end, more children end up with fruit. Nobody is forbidden from taking the cake. The layout simply makes the healthier option the path of least resistance, and no one has lost any freedom in the process. Every cafeteria, the authors observe, has a layout, so the only question is whether that layout was chosen with thought.",
+    "The same logic applies well beyond food. A form that asks people to tick a box to opt out of a mailing list will catch many who would rather not be on it. A bill that shows how much energy a household has used, and how that compares with its neighbours, can change behaviour in a way that a lecture rarely does. Thaler and Sunstein's point is that someone made each of these decisions, whether a designer, a manager or a legislator, and the effects are real even when nobody intended them. Choice architects therefore have a responsibility to think about what their designs do.",
+    "Their toolkit includes giving people feedback about their own behaviour, so that an abstract habit becomes something they can see. Simpler presentation helps too. A clear summary of what a loan costs over its life does more good than a dense contract that few people read to the end. The authors call these moves nudges, borrowing the everyday sense of a gentle push rather than a shove. A nudge works through the way a choice is framed and presented. An order backed by force would not count, because the chooser would no longer be free to choose.",
+    "Thaler and Sunstein insist that a nudge must be easy to resist. A person who wants the cake should be able to take it without a lecture or a fine. A good architect leaves the menu intact and changes only the way it is read, so that people's own preferences, when they have them, can win out. Where a choice is hard to reverse, or where the designer's interest differs from the chooser's, the case for care is stronger still."
+   ]
+  },
+  {
+   "title": "Why defaults decide so much",
+   "text": [
+    "The most powerful nudge, Thaler and Sunstein argue, is the default: the option that happens when someone does nothing. Defaults are strong because inaction is common, and because a default can look like a recommendation. People often assume that whoever set it knew best, and that changing it would take effort they would rather avoid. A default is therefore not a neutral starting point. It is a choice that most people will keep.",
+    "Organ donation shows the effect. In Austria, people are presumed to be donors unless they opt out, and almost everyone stays on the register. In Germany, people must actively opt in, and only a small minority do. The two countries are culturally similar, so the gap is hard to explain by a difference in the character of their citizens. The authors suggest that the default, rather than the people, does most of the work. Those who consider organ donation an important gift are poorly served by a system that leaves the decision to inertia.",
+    "Retirement saving follows the same pattern. When employers enrol staff automatically in a pension plan, unless they opt out, far more people save. Many employees who would never have filled in a form end up with a pension, and most of them do not withdraw from it. The default can also set the amount. A contribution fixed at a sensible level tends to stick, while a blank form asks each worker to work out a figure they may never have considered.",
+    "Defaults are not neutral, however, and the authors accept that a default can be set badly. The question for a designer is which result the default serves, and whether people could easily see it and change it. A good default is one that most people would choose for themselves if they had the time to think, and that a person who thinks otherwise can change without trouble. Setting the default is an act of design, and it deserves the same care as any other."
+   ]
+  },
+  {
+   "title": "Feedback, mapping and gentle prompts",
+   "text": [
+    "Beyond defaults, Thaler and Sunstein describe a set of smaller tools. Feedback is one of the most useful. Drivers who see their speed displayed often slow down, and households that see their electricity use tend to cut back. Feedback works because it turns an abstract cost into something felt in the moment, when a decision is still being made. The same information printed on a bill, weeks later, has far less effect.",
+    "Mapping is another. It means connecting a choice to what it means in ordinary terms. A retirement statement that shows the monthly income a saver can expect, rather than a list of fund names and percentages, helps people see what they are deciding. Many choices fail not because people do not care, but because the consequences are hard to picture. A good design brings the consequences forward in a form that a busy person can understand at a glance.",
+    "Thaler and Sunstein also praise the fly. Schiphol Airport in Amsterdam reportedly etched a small image of a fly into its urinals, and men aimed at it, which cut spills considerably. The example is memorable because it is cheap and needs no instruction. Nobody was told to be tidy. The target gave men something to aim at, and the cleaning bill fell as a result. The authors see such small prompts as a model of what good design can achieve without any cost to freedom.",
+    "Incentives appear too, though the authors are wary of them. Money can work, but it can also crowd out other motives and cost a great deal to sustain. A nudge that changes the setting, rather than the price, is often a better bargain. Sometimes the simplest intervention is to make the right action easy to notice, and to make the wrong one a little harder to take without thinking."
+   ]
+  },
+  {
+   "title": "Saving more tomorrow",
+   "text": [
+    "One of the book's best-known proposals is Save More Tomorrow, developed with the economist Shlomo Benartzi. Employees are invited, well before any pay rise, to commit a share of their future raises to a pension. Because the increase arrives with the pay cheque, it never feels like a loss, and people rarely cancel it. The plan asks for a decision now about a choice that lies in the future, which is exactly the kind of decision people tend to postpone.",
+    "The results were encouraging. Participants' savings rates rose substantially over a few years, and most of those offered the plan took it up and kept it. The scheme works with several human quirks at once. People dislike losses, they put off decisions, and they tend to stick with what they have already agreed. The authors call it a nudge built on how people actually are, rather than on how economists would like them to be. It respects the saver's own goal while removing the friction that usually defeats it.",
+    "A second idea is mandated choice. Rather than leaving a question to be ignored, a system can ask for an answer. When a licence is renewed, for example, the holder can be asked whether they wish to donate organs. This gives people a prompt to think and produces a clearer record than a question that is never asked. The authors add that a required choice should never be a trap. Those who refuse to decide must be told what the lack of a decision means, and they should not be pushed by a clever form.",
+    "Their broader lesson concerns feedback in policy itself. Nudges should be tested, measured and refined. A good designer tries a change, watches what happens and adjusts. A nudge that does not work should be dropped, however clever it seemed on paper. The authors are confident that the evidence will decide between a promising idea and a disappointing one, and they trust experiment more than intuition."
+   ]
+  },
+  {
+   "title": "Freedom with a gentle push",
+   "text": [
+    "The authors give their approach a name that sounds like a contradiction: \"libertarian paternalism\". Paternalism means steering people toward what is good for them. Libertarianism means respecting their freedom to choose otherwise. Thaler and Sunstein argue that the two can be combined, because a good nudge leaves every option open and merely makes the better one easier to reach. The person who wants to ignore the nudge can do so without penalty.",
+    "Critics object on two grounds. Some say that any nudge is manipulation, because it works through people's biases rather than their reason. The authors reply that the choice architect cannot avoid shaping the environment, so the issue is whether the shaping is honest and aimed at the chooser's own good. They suggest that a nudge which people would reject if they understood it deserves suspicion. Transparency, in this view, is a test that good nudges pass easily.",
+    "The second objection concerns who does the nudging. Governments, employers and firms all have interests, and a nudge aimed at profit may not serve the person being nudged. Thaler and Sunstein accept that the design of nudges must be scrutinised. They propose that choice architects be held accountable for their designs, with clear reasons given and a plain way for people to opt out. Defaults should serve the purposes that people themselves would name, not the convenience of whoever holds the pen.",
+    "The book's closing argument is a modest one. People make mistakes, the world is full of choices designed by someone, and nudges can help people choose well while keeping them free. The lesson is not that experts should decide for us. It is that the way choices are presented matters, and that presenting them well is a responsibility worth taking seriously. Anyone who designs a form, a menu or a pension scheme already holds that responsibility, whether they accept it or not."
+   ]
+  }
+ ],
+ "sources": [
+  "Richard H. Thaler and Cass R. Sunstein, Nudge: Improving Decisions About Health, Wealth, and Happiness (Yale University Press, 2008), ISBN 9780300122237, https://openlibrary.org/isbn/9780300122237"
+ ],
+ "written": "2026-12-12"
+}

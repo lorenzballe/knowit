@@ -17,6 +17,12 @@ class SilentListenAudio implements ListenAudio {
   bool ended = false;
   bool disposed = false;
 
+  /// The speed asked for, as the player last set it.
+  double speed = 1;
+
+  @override
+  Future<void> setSpeed(double value) async => speed = value;
+
   /// How far into the sound playing, for the progress line.
   Duration position = const Duration(seconds: 1);
 
