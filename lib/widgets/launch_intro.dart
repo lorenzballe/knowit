@@ -355,11 +355,15 @@ class LaunchFrame extends StatelessWidget {
   static const double _moveFrom = 800, _moveTo = 1760;
   static const double _arcFrom = 1640, _arcTo = 2000;
   static const double _goneFrom = 1720, _goneTo = 2300;
-  static const double _handFrom = 2000, _handTo = 2300;
+  static const double _handFrom = 2000;
 
   /// How far the welcome's own wheel has come up under the ring, [t] of
   /// the way through the opening.
-  static double handOver(double t) => _span(t, _handFrom, _handTo);
+  ///
+  /// A swap, never a cross-fade: the ring and the wheel are the same
+  /// pixels, so both at once would add their glow and the ring would flare
+  /// for a moment. At [_handFrom] the wheel is all there and the ring gone.
+  static double handOver(double t) => t * _ms >= _handFrom ? 1 : 0;
 
   /// The glide: quick to leave, long to settle, never past the mark.
   static const Curve glide = Cubic(0.2, 0, 0, 1);
@@ -384,7 +388,7 @@ class LaunchFrame extends StatelessWidget {
     // Landed, the ring is the welcome's wheel and stays till the end, the
     // wheel itself come up under it; without a wheel to land on, it fades.
     final double cardsGone = lands
-        ? 0
+        ? LaunchFrame.handOver(t)
         : Curves.easeInOut.transform(_span(t, _goneFrom, _goneTo));
     return Stack(
       fit: StackFit.expand,
