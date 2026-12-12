@@ -1680,7 +1680,7 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n yol · her biri on kart',
+      other: '$n mini kurs · her biri on kart',
     );
     return '$_temp0';
   }
@@ -1692,7 +1692,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get areaMoreCards => 'Bunun için daha fazla kart';
 
   @override
-  String get pathKicker => 'Yol';
+  String get pathKicker => 'Mini kurs';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1701,7 +1701,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pathPartOf(int part, int parts) {
-    return 'Bölüm $part / $parts';
+    return 'Seviye $part / $parts';
   }
 
   @override
@@ -1718,7 +1718,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pathFreeTag => 'Ücretsiz';
 
   @override
-  String get pathStart => 'Yola başla';
+  String get pathStart => 'Mini kursa başla';
 
   @override
   String pathContinueAt(int n) {
@@ -1754,14 +1754,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Henüz not yok. Kaydettiğin bir kartı aç ve hatırlamak istediğini yaz.';
 
   @override
-  String get pathUnlock => 'Tüm yolların kilidini aç';
+  String get pathUnlock => 'Tüm mini kursların kilidini aç';
 
   @override
-  String get pathFreeLine => 'Her yolun ilk iki kartı ücretsizdir.';
+  String get pathFreeLine => 'Her mini kursun ilk iki kartı ücretsizdir.';
 
   @override
   String pathNextPart(int n) {
-    return 'Bölüm $n: daha derine';
+    return 'Seviye $n: daha derine';
   }
 
   @override
@@ -2101,7 +2101,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Astute+ ile: bunun bütün yolları eksiksiz ve seninle bunun üzerine çalışan bir koç.';
+      'Astute+ ile: bunun bütün mini kursları eksiksiz ve seninle bunun üzerine çalışan bir koç.';
 
   @override
   String get aimNone =>
@@ -2303,7 +2303,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get perkFiveShort => 'Her gün, senin seviyende.';
 
   @override
-  String get perkShelvesTitle => 'Her yol ve her kitap';
+  String get perkShelvesTitle => 'Her mini kurs ve her kitap';
 
   @override
   String get perkShelvesLine => 'Eksiksiz, her hafta yenileriyle.';
@@ -6282,25 +6282,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return 'Bu yolda $n kart daha var.';
+    return 'Bu mini kursta $n kart daha var.';
   }
 
   @override
   String get pathMoreLine =>
-      'Her yol baştan sona, en kolay karttan en zoruna; her hafta da yeni bir sıra.';
+      'Her mini kurs baştan sona, en kolay karttan en zoruna; her hafta da yeni bir sıra.';
 
   @override
-  String get pathMoreGo => 'Yolun tamamını oku';
+  String get pathMoreGo => 'Mini kursun tamamını oku';
 
   @override
-  String get paywallPathsTitle => 'Her yol, onu birden.';
+  String get paywallPathsTitle => 'Her mini kurs, onu birden.';
 
   @override
   String get paywallPathsMark => 'onu birden.';
 
   @override
   String get paywallPathsLine =>
-      'Tek konuda on kart, en kolayından en zoruna. Her hafta yeni yollar ve günün beşi senin seviyende.';
+      'Tek konuda on kart, en kolayından en zoruna. Her hafta yeni mini kurslar ve günün beşi senin seviyende.';
 
   @override
   String get widgetAskTitle => 'Yarının ilk kartı, ana ekranında.';
@@ -6346,7 +6346,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'Yolda sıradaki';
+  String get pathDoorNext => 'Mini kursta sıradaki';
 
   @override
   String get shareSendCard => 'Kartı gönder';
@@ -6394,11 +6394,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get openTheCard => 'Kartı aç';
 
   @override
-  String get perkPathsTitle => 'Her yol, eksiksiz';
+  String get perkPathsTitle => 'Her mini kurs, eksiksiz';
 
   @override
   String get perkPathsLine =>
-      'Tek bir konuda on kart, en kolaydan en zora. Her hafta yeni yollar.';
+      'Tek bir konuda on kart, en kolaydan en zora. Her hafta yeni mini kurslar.';
 
   @override
   String get journeyStrongest => 'En güçlü';
@@ -7179,7 +7179,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Her gün sana ait beş kart, her yol ve her kitap, bir de hafta hafta senin sayıların.';
+      'Her gün sana ait beş kart, her mini kurs ve her kitap, bir de hafta hafta senin sayıların.';
 
   @override
   String get firstOfferNotNow => 'Şimdi değil';
@@ -8186,4 +8186,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileTipLater => 'Sonra';
+
+  @override
+  String get learnTitle => 'Öğren';
+
+  @override
+  String get learnLine => 'Ne kadar vaktin olduğuna göre üç yol.';
+
+  @override
+  String get learnMiniTitle => 'Mini kurslar';
+
+  @override
+  String get learnMiniLine => 'On kartta bir konu, kolaydan zora.';
+
+  @override
+  String get learnMiniDuration => '10 kart · ~10 dk';
+
+  @override
+  String learnLevel(int n) {
+    return 'Seviye $n';
+  }
+
+  @override
+  String get learnCoursesTitle => 'Kurslar';
+
+  @override
+  String get learnCoursesLine =>
+      'Okumak, dinlemek ve izlemek için uzun dersler.';
+
+  @override
+  String learnCourseDuration(int n, int minutes) {
+    return '$n ders · $minutes dk';
+  }
+
+  @override
+  String get learnBooksTitle => 'Kitaplar';
+
+  @override
+  String get learnBooksLine => 'Koca bir kitap yaklaşık 15 dakikada.';
+
+  @override
+  String get learnBookDuration => '~15 dk · oku ya da dinle';
+
+  @override
+  String get learnContinueCourse => 'Kursla devam et';
+
+  @override
+  String get learnSeeAll => 'Tümünü gör';
+
+  @override
+  String get learnMiniKicker => 'Mini kurs';
+
+  @override
+  String get learnCourseKicker => 'Bu konuda bir kurs';
 }

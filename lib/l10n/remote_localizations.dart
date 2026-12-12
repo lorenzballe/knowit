@@ -7882,4 +7882,69 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get profileTipLater =>
       _words.text('profileTipLater') ?? _base.profileTipLater;
+
+  @override
+  String get learnTitle => _words.text('learnTitle') ?? _base.learnTitle;
+
+  @override
+  String get learnLine => _words.text('learnLine') ?? _base.learnLine;
+
+  @override
+  String get learnMiniTitle =>
+      _words.text('learnMiniTitle') ?? _base.learnMiniTitle;
+
+  @override
+  String get learnMiniLine =>
+      _words.text('learnMiniLine') ?? _base.learnMiniLine;
+
+  @override
+  String get learnMiniDuration =>
+      _words.text('learnMiniDuration') ?? _base.learnMiniDuration;
+
+  @override
+  String learnLevel(int n) =>
+      _words.format('learnLevel', localeName, {'n': n}) ?? _base.learnLevel(n);
+
+  @override
+  String get learnCoursesTitle =>
+      _words.text('learnCoursesTitle') ?? _base.learnCoursesTitle;
+
+  @override
+  String get learnCoursesLine =>
+      _words.text('learnCoursesLine') ?? _base.learnCoursesLine;
+
+  @override
+  String learnCourseDuration(int n, int minutes) =>
+      _words.format('learnCourseDuration', localeName, {
+        'n': n,
+        'minutes': minutes,
+      }) ??
+      _base.learnCourseDuration(n, minutes);
+
+  @override
+  String get learnBooksTitle =>
+      _words.text('learnBooksTitle') ?? _base.learnBooksTitle;
+
+  @override
+  String get learnBooksLine =>
+      _words.text('learnBooksLine') ?? _base.learnBooksLine;
+
+  @override
+  String get learnBookDuration =>
+      _words.text('learnBookDuration') ?? _base.learnBookDuration;
+
+  @override
+  String get learnContinueCourse =>
+      _words.text('learnContinueCourse') ?? _base.learnContinueCourse;
+
+  @override
+  String get learnSeeAll => _words.text('learnSeeAll') ?? _base.learnSeeAll;
+
+  @override
+  String get learnMiniKicker =>
+      _words.text('learnMiniKicker') ?? _base.learnMiniKicker;
+
+  @override
+  String get learnCourseKicker =>
+      _words.text('learnCourseKicker') ?? _base.learnCourseKicker;
 }

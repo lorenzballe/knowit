@@ -304,7 +304,7 @@ void main() {
         'Your assistant',
         'A coach every week',
         'Five of your own cards',
-        'Every path and every book',
+        'Every mini-course and every book',
         'Watch the gap close',
         'What you\'ve read',
       ];
@@ -332,7 +332,7 @@ void main() {
       // The rest of it, all of it.
       for (final String title in [
         'Five of your own cards',
-        'Every path and every book',
+        'Every mini-course and every book',
         'Watch the gap close',
         'What you\'ve read',
       ]) {

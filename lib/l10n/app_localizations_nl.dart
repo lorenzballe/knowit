@@ -1705,8 +1705,8 @@ class AppLocalizationsNl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n paden · elk tien kaarten',
-      one: 'Eén pad · tien kaarten',
+      other: '$n minicursussen · elk tien kaarten',
+      one: 'Eén minicursus · tien kaarten',
     );
     return '$_temp0';
   }
@@ -1718,7 +1718,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get areaMoreCards => 'Meer kaarten hiervoor';
 
   @override
-  String get pathKicker => 'Pad';
+  String get pathKicker => 'Minicursus';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1727,7 +1727,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String pathPartOf(int part, int parts) {
-    return 'Deel $part van $parts';
+    return 'Niveau $part van $parts';
   }
 
   @override
@@ -1744,7 +1744,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pathFreeTag => 'Gratis';
 
   @override
-  String get pathStart => 'Begin het pad';
+  String get pathStart => 'Begin de minicursus';
 
   @override
   String pathContinueAt(int n) {
@@ -1780,14 +1780,15 @@ class AppLocalizationsNl extends AppLocalizations {
       'Nog geen notities. Open een kaart die je hebt bewaard en schrijf op wat je wilt onthouden.';
 
   @override
-  String get pathUnlock => 'Alle paden ontgrendelen';
+  String get pathUnlock => 'Alle minicursussen ontgrendelen';
 
   @override
-  String get pathFreeLine => 'De eerste twee kaarten van elk pad zijn gratis.';
+  String get pathFreeLine =>
+      'De eerste twee kaarten van elke minicursus zijn gratis.';
 
   @override
   String pathNextPart(int n) {
-    return 'Deel $n: dieper';
+    return 'Niveau $n: dieper';
   }
 
   @override
@@ -2132,7 +2133,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Met Astute+: elk pad hiervoor, compleet, en een coach die er met je aan werkt.';
+      'Met Astute+: elke minicursus hiervoor, compleet, en een coach die er met je aan werkt.';
 
   @override
   String get aimNone =>
@@ -2334,7 +2335,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get perkFiveShort => 'Elke dag, op jouw niveau.';
 
   @override
-  String get perkShelvesTitle => 'Elk pad en elk boek';
+  String get perkShelvesTitle => 'Elke minicursus en elk boek';
 
   @override
   String get perkShelvesLine => 'Helemaal, en elke week nieuwe.';
@@ -6396,25 +6397,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return 'Nog $n in dit pad.';
+    return 'Nog $n in deze minicursus.';
   }
 
   @override
   String get pathMoreLine =>
-      'Elk pad helemaal, van de makkelijkste kaart tot de moeilijkste, en elke week een nieuwe rij.';
+      'Elke minicursus helemaal, van de makkelijkste kaart tot de moeilijkste, en elke week een nieuwe rij.';
 
   @override
-  String get pathMoreGo => 'Lees het hele pad';
+  String get pathMoreGo => 'Lees de hele minicursus';
 
   @override
-  String get paywallPathsTitle => 'Elk pad, alle tien.';
+  String get paywallPathsTitle => 'Elke minicursus, alle tien.';
 
   @override
   String get paywallPathsMark => 'alle tien.';
 
   @override
   String get paywallPathsLine =>
-      'Tien kaarten over één thema, van de makkelijkste tot de moeilijkste. Elke week nieuwe paden, en je vijf van de dag op jouw niveau.';
+      'Tien kaarten over één thema, van de makkelijkste tot de moeilijkste. Elke week nieuwe minicursussen, en je vijf van de dag op jouw niveau.';
 
   @override
   String get widgetAskTitle => 'De eerste kaart van morgen, op je beginscherm.';
@@ -6461,7 +6462,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'Volgende in het pad';
+  String get pathDoorNext => 'Volgende in de minicursus';
 
   @override
   String get shareSendCard => 'Stuur de kaart';
@@ -6510,11 +6511,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get openTheCard => 'Open de kaart';
 
   @override
-  String get perkPathsTitle => 'Elk pad, helemaal';
+  String get perkPathsTitle => 'Elke minicursus, helemaal';
 
   @override
   String get perkPathsLine =>
-      'Tien kaarten over één thema, van de makkelijkste tot de moeilijkste. Elke week nieuwe paden.';
+      'Tien kaarten over één thema, van de makkelijkste tot de moeilijkste. Elke week nieuwe minicursussen.';
 
   @override
   String get journeyStrongest => 'Sterkst';
@@ -7316,7 +7317,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Elke dag vijf eigen kaarten, elk pad en elk boek, en je cijfers week na week.';
+      'Elke dag vijf eigen kaarten, elke minicursus en elk boek, en je cijfers week na week.';
 
   @override
   String get firstOfferNotNow => 'Niet nu';
@@ -8357,4 +8358,58 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get profileTipLater => 'Later';
+
+  @override
+  String get learnTitle => 'Leren';
+
+  @override
+  String get learnLine => 'Drie manieren, naar de tijd die je hebt.';
+
+  @override
+  String get learnMiniTitle => 'Minicursussen';
+
+  @override
+  String get learnMiniLine =>
+      'Eén thema in tien kaarten, van makkelijk naar moeilijk.';
+
+  @override
+  String get learnMiniDuration => '10 kaarten · ~10 min';
+
+  @override
+  String learnLevel(int n) {
+    return 'Niveau $n';
+  }
+
+  @override
+  String get learnCoursesTitle => 'Cursussen';
+
+  @override
+  String get learnCoursesLine =>
+      'Lange lessen om te lezen, te luisteren en te kijken.';
+
+  @override
+  String learnCourseDuration(int n, int minutes) {
+    return '$n lessen · $minutes min';
+  }
+
+  @override
+  String get learnBooksTitle => 'Boeken';
+
+  @override
+  String get learnBooksLine => 'Een heel boek in zo\'n 15 minuten.';
+
+  @override
+  String get learnBookDuration => '~15 min · lezen of luisteren';
+
+  @override
+  String get learnContinueCourse => 'Verder met de cursus';
+
+  @override
+  String get learnSeeAll => 'Alles bekijken';
+
+  @override
+  String get learnMiniKicker => 'Minicursus';
+
+  @override
+  String get learnCourseKicker => 'Een cursus over dit thema';
 }

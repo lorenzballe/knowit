@@ -748,7 +748,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(
-        find.text('${kPathLength - kPathFree} more in this path.'),
+        find.text('${kPathLength - kPathFree} more in this mini-course.'),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const ValueKey('path-more-go')));

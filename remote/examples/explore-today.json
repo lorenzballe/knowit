@@ -158,46 +158,37 @@
       }
     },
     {
-      "id": "courses",
-      "block": "courses",
-      "title": {"en": "Courses", "it": "Percorsi"},
-      "subtitle": {
-        "en": "Long paths to read, listen to and watch.",
-        "it": "Percorsi lunghi da leggere, ascoltare e guardare."
-      }
-    },
-    {
-      "id": "paths",
-      "block": "paths",
+      "id": "learn",
+      "block": "learn",
       "title": {
-        "en": "Ten-card paths",
-        "it": "Percorsi da 10 carte",
-        "de": "Pfade aus zehn Karten",
-        "es": "Recorridos de 10 cartas",
-        "fr": "Parcours de 10 cartes",
-        "ja": "10枚のコース",
-        "ko": "10장 코스",
-        "nl": "Paden van tien kaarten",
-        "pl": "Ścieżki z 10 kart",
-        "pt": "Percursos de 10 cartas",
-        "ru": "Маршруты из 10 карточек",
-        "tr": "10 kartlık yollar",
-        "zh": "十张卡片之路"
+        "en": "Learn",
+        "it": "Impara",
+        "de": "Lernen",
+        "es": "Aprende",
+        "fr": "Apprendre",
+        "pt": "Aprende",
+        "nl": "Leren",
+        "pl": "Ucz się",
+        "ru": "Учиться",
+        "tr": "Öğren",
+        "ja": "学ぶ",
+        "ko": "배우기",
+        "zh": "学习"
       },
       "subtitle": {
-        "en": "One theme, from the easiest card to the hardest.",
-        "it": "Un tema, dalla carta più facile alla più difficile.",
-        "de": "Ein Thema, von der leichtesten Karte bis zur schwersten.",
-        "es": "Un tema, de la carta más fácil a la más difícil.",
-        "fr": "Un thème, de la carte la plus facile à la plus difficile.",
-        "ja": "ひとつのテーマを、やさしいカードから難しいカードへ。",
-        "ko": "하나의 주제를 가장 쉬운 카드부터 가장 어려운 카드까지.",
-        "nl": "Eén thema, van de makkelijkste kaart tot de moeilijkste.",
-        "pl": "Jeden temat, od najłatwiejszej karty do najtrudniejszej.",
-        "pt": "Um tema, da carta mais fácil à mais difícil.",
-        "ru": "Одна тема — от самой лёгкой карточки до самой трудной.",
-        "tr": "Tek bir konu, en kolay karttan en zoruna.",
-        "zh": "一个主题，从最简单的卡片到最难的。"
+        "en": "Three ways in, by the time you have.",
+        "it": "Tre modi per imparare, secondo il tempo che hai.",
+        "de": "Drei Wege, je nachdem, wie viel Zeit du hast.",
+        "es": "Tres formas de aprender, según el tiempo que tengas.",
+        "fr": "Trois façons d’apprendre, selon le temps que tu as.",
+        "pt": "Três formas de aprender, conforme o tempo que tens.",
+        "nl": "Drie manieren, naar de tijd die je hebt.",
+        "pl": "Trzy sposoby, zależnie od tego, ile masz czasu.",
+        "ru": "Три способа — смотря сколько у тебя времени.",
+        "tr": "Ne kadar vaktin olduğuna göre üç yol.",
+        "ja": "使える時間に合わせて、3つの学び方。",
+        "ko": "가진 시간에 맞춰 고르는 세 가지 방법.",
+        "zh": "按你有的时间，三种学法。"
       }
     },
     {

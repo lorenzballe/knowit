@@ -313,6 +313,7 @@ void main() {
         'cover',
         'feed',
         'paths',
+        'learn',
         'books',
         'top',
       ]) {
@@ -375,7 +376,7 @@ void main() {
           'three',
           'cover',
           'quick-games',
-          'paths',
+          'learn',
           'theme-practical-0',
         ]),
       );

@@ -2478,7 +2478,7 @@ void main() {
       'Your assistant',
       'A coach every week',
       'Five of your own cards',
-      'Every path and every book',
+      'Every mini-course and every book',
       'Watch the gap close',
     ]) {
       expect(find.text(perk), findsOneWidget, reason: perk);
