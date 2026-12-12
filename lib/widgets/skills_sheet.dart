@@ -23,7 +23,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import 'chunky.dart' show ChunkyButton;
 import 'fit_text.dart';
-import 'top_edge.dart' show SoftTop;
+import 'quick_return.dart' show BackHeaderPage;
 import 'training.dart' show SkillBadge;
 import 'ui.dart' show BackCircle;
 
@@ -72,74 +72,67 @@ class SkillsSheet extends StatelessWidget {
     return Scaffold(
       key: const ValueKey('profile-skills-sheet'),
       backgroundColor: p.surface,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-              child: Row(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // The page runs up under the way back to the top of the screen,
+          // going soft there, as Tune your mix does (BackHeaderPage).
+          Expanded(
+            child: BackHeaderPage(
+              header: Row(
                 children: [
                   BackCircle(onPressed: () => Navigator.of(context).maybePop()),
                 ],
               ),
-            ),
-            // What scrolls goes soft under the way back, as on every other
-            // page that scrolls under a bar that stays (SoftTop).
-            Expanded(
-              child: SoftTop(
-                depth: 96,
-                child: ListView(
-                  key: const ValueKey('profile-skills-list'),
-                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l.skillsRowTitle,
-                        style: AppText.display(
-                          size: 31,
-                          weight: FontWeight.w600,
-                          height: 1.12,
-                          spacing: -0.5,
-                          color: p.ink,
-                        ),
+              builder: (context, top) => ListView(
+                key: const ValueKey('profile-skills-list'),
+                padding: EdgeInsets.fromLTRB(20, top + 18, 20, 12),
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l.skillsRowTitle,
+                      style: AppText.display(
+                        size: 31,
+                        weight: FontWeight.w600,
+                        height: 1.12,
+                        spacing: -0.5,
+                        color: p.ink,
                       ),
                     ),
-                    const SizedBox(height: 10),
-                    Text(
-                      l.trainingEmpty,
-                      style: AppText.body(
-                        size: 15,
-                        height: 1.4,
-                        color: p.ink.withValues(alpha: 0.62),
-                      ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l.trainingEmpty,
+                    style: AppText.body(
+                      size: 15,
+                      height: 1.4,
+                      color: p.ink.withValues(alpha: 0.62),
                     ),
-                    const SizedBox(height: 22),
-                    ListenableBuilder(
-                      listenable: app,
-                      builder: (context, _) =>
-                          SkillRows(picked: app.skills, onTap: _toggle),
-                    ),
-                    const SizedBox(height: 10),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: 22),
+                  ListenableBuilder(
+                    listenable: app,
+                    builder: (context, _) =>
+                        SkillRows(picked: app.skills, onTap: _toggle),
+                  ),
+                  const SizedBox(height: 10),
+                ],
               ),
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(20, 8, 20, foot > 0 ? foot : 16),
-              child: ChunkyButton(
-                key: const ValueKey('profile-skills-done'),
-                label: l.skillsDone,
-                fill: p.inverse,
-                ink: p.onInverse,
-                height: 58,
-                onPressed: () => Navigator.of(context).maybePop(),
-              ),
+          ),
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, 8, 20, foot > 0 ? foot : 16),
+            child: ChunkyButton(
+              key: const ValueKey('profile-skills-done'),
+              label: l.skillsDone,
+              fill: p.inverse,
+              ink: p.onInverse,
+              height: 58,
+              onPressed: () => Navigator.of(context).maybePop(),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

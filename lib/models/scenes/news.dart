@@ -50,6 +50,10 @@
 ///   important first.
 /// - `sides` (0 or 2 of `{who, view}`): the two sides of a contested story.
 /// - `sources` (`{outlet, title, link}`s): the reports it was made from.
+/// - `simply` (string, ≤ 220 chars): the story told simply, for a reader
+///   new to it; the story page's "Explain simply".
+/// - `context` (`{when, text}`s, 0 to 4, oldest first): how we got here,
+///   the steps that led to the news, each dated as the reports date it.
 /// - `rank` (int, from 1): its place in the day's paper, the front page
 ///   first.
 /// - `world` (bool): one of the day's most important stories in the world,
@@ -113,6 +117,14 @@ class NewsSide {
   const NewsSide(this.who, this.view);
 }
 
+/// One step of how we got here: when, as the reports date it ("2018",
+/// "Apr 2025"), and what happened.
+class NewsStep {
+  final String when;
+  final String text;
+  const NewsStep(this.when, this.text);
+}
+
 /// One report a story was made from.
 class NewsSource {
   final String outlet;
@@ -156,6 +168,12 @@ class NewsScene extends Scene {
   /// The reports it was made from, in the editor's order.
   final List<NewsSource> sources;
 
+  /// The story told simply; empty on a paper made before it.
+  final String simply;
+
+  /// How we got here, oldest first; none on a paper made before it.
+  final List<NewsStep> context;
+
   /// Its place in the day's paper, from 1; 0 when the paper did not say.
   final int rank;
 
@@ -178,6 +196,8 @@ class NewsScene extends Scene {
     this.points = const [],
     this.sides = const [],
     this.sources = const [],
+    this.simply = '',
+    this.context = const [],
     this.rank = 0,
     this.world = false,
     this.at,
@@ -315,6 +335,15 @@ class NewsScene extends Scene {
               if (Uri.tryParse(text(s['link'])) case final Uri link
                   when link.isScheme('https') || link.isScheme('http'))
                 NewsSource(text(s['outlet']), text(s['title']), link),
+      ],
+      simply: text(raw['simply']),
+      context: [
+        if (raw['context'] case final List list)
+          for (final Object? s in list)
+            if (s is Map &&
+                text(s['when']).isNotEmpty &&
+                text(s['text']).isNotEmpty)
+              NewsStep(text(s['when']), text(s['text'])),
       ],
       rank: raw['rank'] is int ? raw['rank'] as int : 0,
       world: raw['world'] == true,

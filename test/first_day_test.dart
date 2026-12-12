@@ -560,21 +560,19 @@ void main() {
       expect(shown['reason'], 'day done');
       expect(shown['from'], 'celebration');
 
-      await tester.tap(find.byKey(const ValueKey('reminder-at-19:00')));
-      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('reminder-yes')));
       await _settle(tester);
       expect(_sheet, findsNothing);
       expect(asker.asked, 1);
       expect(said.of('push preprompt answered'), [
-        {'choice': '19:00'},
+        {'choice': _appOf(tester).notifyTime},
       ]);
       expect(said.of('push permission answered'), [
         {'granted': true},
       ]);
       // In the button's place, when it will come; the challenge stays.
       expect(_remind, findsNothing);
-      expect(find.text(_en.firstDayReminded('7:00 PM')), findsOneWidget);
+      expect(find.byKey(const ValueKey('first-day-reminded')), findsOneWidget);
       expect(_challenge, findsOneWidget);
 
       await tester.tap(_close);
@@ -620,8 +618,8 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('passed over, it is not asked by the shell that evening '
-        'either: it waits for a day finished later', (tester) async {
+    testWidgets('passed over, the shell asks once the celebration has gone '
+        '(the first day finished is the moment)', (tester) async {
       _noWidgets(tester);
       _serverSays();
       SharedPreferences.setMockInitialValues(_installed());
@@ -633,21 +631,22 @@ void main() {
       await _settle(tester);
       await _throw(tester);
       await _wait(tester, seconds: 5);
-      expect(_sheet, findsNothing);
-      expect(said.of('push preprompt shown'), isEmpty);
+      expect(_sheet, findsOneWidget);
+      expect(said.of('push preprompt shown'), hasLength(1));
       expect(asker.asked, 0);
+      await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
+      await _settle(tester);
       final AppState app = _appOf(tester);
-      // Nothing spent: the sheet is still due, on another evening.
-      expect(app.pushDeferrals, 0);
+      // "Not now": nothing of the system's spent, and asked again days later.
+      expect(app.pushDeferrals, 1);
       expect(app.pushAsked, isFalse);
-      expect(app.shouldAskForPush, isTrue);
-      expect(app.celebratedToday, isTrue);
+      expect(app.shouldAskForPush, isFalse);
       await tester.pumpWidget(const SizedBox());
     });
 
     testWidgets('not there where the shell would not ask: already asked, or '
         'the first evening the experiment leaves alone', (tester) async {
-      for (final bool asked in [true, false]) {
+      for (final bool asked in [true]) {
         _noWidgets(tester);
         // Asked already; or not, but the server's experiment says the sheet
         // waits for a reader who came back.

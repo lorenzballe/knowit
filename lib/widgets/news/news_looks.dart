@@ -10,6 +10,9 @@
 /// - `pager`: one story to a card, each across the page, the next a swipe
 ///   away and dots under them that say how many there are: its headline,
 ///   its two lines, why it matters and its outlets.
+/// - `row`: compact cards on their desk's colour field in a row that
+///   swipes, the next one peeking and dots under them, and "All of today"
+///   in glass beside the section's name (news_field.dart, [NewsCarousel]).
 ///
 /// Black and quiet, as the front page is: the only colour is each story's
 /// subject, in the dot that files it and the rule beside why it matters.
@@ -29,13 +32,15 @@ import 'news_parts.dart';
 enum NewsLook {
   front,
   lead,
-  pager;
+  pager,
+  row;
 
   /// The look a section names, or the front page for one it does not, or
   /// does not know.
   static NewsLook of(String? name) => switch (name) {
     'lead' => lead,
     'pager' => pager,
+    'row' => row,
     _ => front,
   };
 }

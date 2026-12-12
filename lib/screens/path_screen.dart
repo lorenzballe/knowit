@@ -5,7 +5,7 @@ import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../state/progress.dart';
 import '../theme.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 import 'progress_text.dart';
 import 'week_screen.dart';
@@ -32,37 +32,33 @@ class PathScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: context.p.surface,
         body: SafeArea(
+          top: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // The way back stays put above what scrolls: on iOS 26 it is
-              // Apple's own glass button, a native view, and one inside a
-              // scrolling list is drawn away from its place.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
-                child: Row(
-                  children: [
-                    BackCircle(onPressed: onBack),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        l.thePath,
-                        style: AppText.display(
-                          size: 27,
-                          weight: FontWeight.w600,
-                          height: 1,
-                          spacing: -0.8,
-                          color: ink,
+              Expanded(
+                child: BackHeaderPage(
+                  side: 22,
+                  header: Row(
+                    children: [
+                      BackCircle(onPressed: onBack),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          l.thePath,
+                          style: AppText.display(
+                            size: 27,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -0.8,
+                            color: ink,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: SoftTop(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(22, 24, 22, 32),
+                    ],
+                  ),
+                  builder: (context, top) => ListView(
+                    padding: EdgeInsets.fromLTRB(22, top + 24, 22, 32),
                     children: [
                       _Trail(app: app),
                       const SizedBox(height: 22),

@@ -16,6 +16,7 @@ import '../widgets/fit_text.dart';
 import '../widgets/subject_icon.dart';
 import 'mix_screen.dart';
 import '../widgets/ui.dart';
+import '../widgets/quick_return.dart' show BackHeaderPage;
 
 /// Artboard 86a: the mix, one layer down — Which parts.
 ///
@@ -157,75 +158,74 @@ class _GenresScreenState extends State<GenresScreen> {
       child: Scaffold(
         backgroundColor: p.surface,
         body: SafeArea(
+          top: false,
           bottom: false,
           child: Column(
             children: [
-              // The way back stays put above what scrolls, as on the other
-              // pages pushed over the tabs.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackCircle(onPressed: widget.onBack),
-                ),
-              ),
               Expanded(
                 child: Stack(
                   children: [
                     // The head scrolls with the subjects rather than sitting
                     // over them: it is the first thing on the page, not a bar.
-                    ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                      itemCount: _subjects.length + 1,
-                      itemBuilder: (context, i) {
-                        if (i == 0) {
+                    BackHeaderPage(
+                      side: 16,
+                      header: Align(
+                        alignment: Alignment.centerLeft,
+                        child: BackCircle(onPressed: widget.onBack),
+                      ),
+                      builder: (context, top) => ListView.builder(
+                        padding: EdgeInsets.fromLTRB(20, top + 8, 20, 24),
+                        itemCount: _subjects.length + 1,
+                        itemBuilder: (context, i) {
+                          if (i == 0) {
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 18),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Its own question. It used to repeat the mix's
+                                  // "Your mix", so the page read as the same one
+                                  // again.
+                                  Text(
+                                    l.genresTitle,
+                                    style: AppText.display(
+                                      size: 28,
+                                      weight: FontWeight.w600,
+                                      spacing: -0.9,
+                                      color: p.ink,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    l.genresLine,
+                                    style: AppText.body(
+                                      size: 12.5,
+                                      height: 1.4,
+                                      color: p.inkMuted,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+                          final (String key, double weight) = _subjects[i - 1];
                           return Padding(
-                            padding: const EdgeInsets.only(bottom: 18),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Its own question. It used to repeat the mix's
-                                // "Your mix", so the page read as the same one
-                                // again.
-                                Text(
-                                  l.genresTitle,
-                                  style: AppText.display(
-                                    size: 28,
-                                    weight: FontWeight.w600,
-                                    spacing: -0.9,
-                                    color: p.ink,
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  l.genresLine,
-                                  style: AppText.body(
-                                    size: 12.5,
-                                    height: 1.4,
-                                    color: p.inkMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
+                            padding: EdgeInsets.only(top: i > 1 ? 20 : 0),
+                            child: weight > 0
+                                ? GenreSubject(
+                                    topicKey: key,
+                                    weight: weight,
+                                    genresOff: _genresOff,
+                                    strandsOff: _strandsOff,
+                                    open: _open,
+                                    onTapGenre: _toggleGenre,
+                                    onHoldGenre: _openGenre,
+                                    onTapStrand: _toggleStrand,
+                                  )
+                                : GenreSubjectOff(topicKey: key),
                           );
-                        }
-                        final (String key, double weight) = _subjects[i - 1];
-                        return Padding(
-                          padding: EdgeInsets.only(top: i > 1 ? 20 : 0),
-                          child: weight > 0
-                              ? GenreSubject(
-                                  topicKey: key,
-                                  weight: weight,
-                                  genresOff: _genresOff,
-                                  strandsOff: _strandsOff,
-                                  open: _open,
-                                  onTapGenre: _toggleGenre,
-                                  onHoldGenre: _openGenre,
-                                  onTapStrand: _toggleStrand,
-                                )
-                              : GenreSubjectOff(topicKey: key),
-                        );
-                      },
+                        },
+                      ),
                     ),
                     // The list runs under the footer rather than stopping short
                     // of it, so it reads as continuing rather than as ending on

@@ -195,11 +195,13 @@ const Kit = (() => {
     if (!label) return;
     const svg = label.querySelector('svg');
     if (svg && !svg.childElementCount && s.icon) { svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); mk('path', {d: s.icon, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg); }
+    // A card read back (env.past: right, wrong, said, skipped): the line under the head says how it went, as a
+    // native card says it over its question, marked with a tick, a soft cross or a turn. From December 2026.
     const name = label.querySelector('.t'); if (name && s.name) name.textContent = s.name;
     label.querySelector('.kit-chip')?.remove(); label.querySelector('.kit-hard-tag')?.remove(); card.querySelector('.kit-note')?.remove();
     if (e.chip && name) { const c = document.createElement('span'); c.className = 'kit-chip'; c.textContent = e.chip; name.after(c); }
     if (e.hard && e.hard.label && name) { const t = document.createElement('span'); t.className = 'kit-hard-tag'; t.textContent = e.hard.label; name.after(t); }
-    if (e.note) { const n = document.createElement('p'); n.className = 'kit-note'; if (bridge() && bridge().why) n.classList.add('kit-why'); n.textContent = e.note; label.after(n); }
+    if (e.note) { const n = document.createElement('p'); n.className = 'kit-note'; if (e.past) n.classList.add('kit-past', 'kit-past-' + e.past); else if (bridge() && bridge().why) n.classList.add('kit-why'); n.textContent = e.note; label.after(n); }
     fitLabel();
   }
   // The page's own tag gives way when the subject's name and the app's chip leave it no room.

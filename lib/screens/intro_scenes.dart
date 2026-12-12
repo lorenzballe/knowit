@@ -120,10 +120,10 @@ class _Cover extends StatelessWidget {
                 key: const ValueKey('intro-wordmark'),
                 textAlign: TextAlign.center,
                 style: AppText.display(
-                  size: 27,
+                  size: 32,
                   weight: FontWeight.w600,
                   height: 1,
-                  spacing: -0.9,
+                  spacing: -1.1,
                   color: Colors.white,
                 ),
               ),

@@ -2817,6 +2817,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get youAnsweredThisOne => 'На эту ты уже отвечал.';
 
   @override
+  String get reviewGotIt => 'Верно';
+
+  @override
+  String get reviewNotThisTime => 'В этот раз нет';
+
+  @override
+  String get reviewSkipped => 'Эту ты пропустил';
+
+  @override
+  String get reviewYourSide => 'Твоя сторона';
+
+  @override
+  String get reviewYourAnswer => 'Твой ответ';
+
+  @override
+  String get reviewTapForWhy => 'Нажми на ответ, чтобы узнать почему.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Твой ответ: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Легко',
@@ -8685,4 +8708,200 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gameNoBest => 'Ваш первый раунд';
+
+  @override
+  String get personalWhyTitle => 'Зачем вы хотите учиться?';
+
+  @override
+  String get personalWhyWork => 'Для работы';
+
+  @override
+  String get personalWhyWorkLine => 'Острее в своём деле';
+
+  @override
+  String get personalWhyCuriosity => 'Из любопытства';
+
+  @override
+  String get personalWhyCuriosityLine => 'Люблю знать, как всё устроено';
+
+  @override
+  String get personalWhyImpress => 'Чтобы впечатлять';
+
+  @override
+  String get personalWhyImpressLine => 'Есть что рассказать за ужином';
+
+  @override
+  String get personalTimeTitle => 'Сколько времени в день?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String get personalTime2Line => 'Пока пьёшь кофе';
+
+  @override
+  String get personalTime5Line => 'Пять карточек, не спеша';
+
+  @override
+  String get personalTime10Line => 'Пять карточек и объяснения к ним';
+
+  @override
+  String get personalWhenTitle => 'Когда вы обычно читаете?';
+
+  @override
+  String get personalWhenLine =>
+      'Тогда и напомним. Время можно изменить в любой момент.';
+
+  @override
+  String get personalWhenMorning => 'Утром';
+
+  @override
+  String get personalWhenLunch => 'В перерыв';
+
+  @override
+  String get personalWhenEvening => 'Вечером';
+
+  @override
+  String get personalGoalTitle => 'Поставьте цель';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '$minutes минут в день. Сколько дней подряд?';
+  }
+
+  @override
+  String get personalGoalUnit => 'дней подряд';
+
+  @override
+  String get personalGoalPopular => 'Популярно';
+
+  @override
+  String personalGoalCommit(int days) {
+    return 'Пройду $days дней';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'Острее на работе, каждый день.';
+
+  @override
+  String get paywallWhyWorkMark => 'Острее';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Подпитывайте любопытство каждый день.';
+
+  @override
+  String get paywallWhyCuriousMark => 'любопытство';
+
+  @override
+  String get paywallWhyImpressTitle => 'Всегда с лучшей историей.';
+
+  @override
+  String get paywallWhyImpressMark => 'лучшей историей.';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal подряд: цель достигнута.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Ваша цель: $goal подряд. Осталось $left.';
+  }
+
+  @override
+  String get moreLikeThis => 'Больше такого';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'Больше: $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Меньше: $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'Одна карточка в день, вовремя';
+
+  @override
+  String get notifPreLine =>
+      'Одно уведомление в день с вопросом, который ждёт тебя. Время можно изменить в профиле.';
+
+  @override
+  String get notifPreYes => 'Включить';
+
+  @override
+  String get notifPreNotNow => 'Не сейчас';
+
+  @override
+  String placePillNear(String place) {
+    return 'Рядом: $place';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return 'Регион: $place';
+  }
+
+  @override
+  String get newsAllOfToday => 'Всё за сегодня';
+
+  @override
+  String get newsTodaysNews => 'Новости дня';
+
+  @override
+  String get newsOverview => 'Обзор';
+
+  @override
+  String get newsExplainSimply => 'Простыми словами';
+
+  @override
+  String get newsTwoSides => 'Две стороны';
+
+  @override
+  String get newsHowWeGotHere => 'Как мы к этому пришли';
+
+  @override
+  String get newsListen => 'Слушать';
+
+  @override
+  String get newsListenAll => 'Слушать всё';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n мин';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '$desk сегодня';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n новости',
+      many: '$n новостей',
+      few: '$n новости',
+      one: '1 новость',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'Все';
+
+  @override
+  String get newsLead => 'Главное';
+
+  @override
+  String get newsMoreLikeThis => 'Больше таких новостей?';
+
+  @override
+  String get newsSourcesChecked => 'Каждый факт сверен с ними';
 }

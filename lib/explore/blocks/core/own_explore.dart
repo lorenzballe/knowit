@@ -38,6 +38,43 @@ const List<Map<String, Object?>> kOwnExploreJson = [
       'query': {'unread': true, 'perSubject': 1, 'limit': 40},
     },
   },
+  // The news: the morning's paper as compact cards to swipe, and "All of
+  // today" for the whole of it, desk by desk. No paper, no section.
+  {
+    'id': 'news-today',
+    'block': 'news-today',
+    'title': {
+      'en': 'Latest news',
+      'it': 'Ultime notizie',
+      'de': 'Neueste Nachrichten',
+      'es': 'Últimas noticias',
+      'fr': 'Dernières nouvelles',
+      'pt': 'Últimas notícias',
+      'nl': 'Laatste nieuws',
+      'pl': 'Najnowsze wiadomości',
+      'ru': 'Последние новости',
+      'tr': 'Son haberler',
+      'ja': '最新ニュース',
+      'ko': '최신 뉴스',
+      'zh': '最新消息',
+    },
+    'subtitle': {
+      'en': 'The stories of these days, and the why behind each.',
+      'it': 'Le storie di questi giorni, e il perché di ognuna.',
+      'de': 'Die Geschichten dieser Tage und das Warum dahinter.',
+      'es': 'Las historias de estos días y el porqué de cada una.',
+      'fr': 'Les histoires de ces jours-ci, et le pourquoi de chacune.',
+      'pt': 'As histórias destes dias e o porquê de cada uma.',
+      'nl': 'De verhalen van deze dagen, en het waarom erachter.',
+      'pl': 'Historie tych dni i to, dlaczego się wydarzyły.',
+      'ru': 'Истории этих дней и то, почему они случились.',
+      'tr': 'Bu günlerin haberleri ve her birinin nedeni.',
+      'ja': 'この数日のニュースと、その理由。',
+      'ko': '요 며칠의 이야기와 그 이유.',
+      'zh': '这几天的新闻，以及背后的原因。',
+    },
+    'look': 'row',
+  },
   // Today's five, the week and the streak, a tap from Today.
   // The set the reader is filling: the week's theme, a card at a time.
   {'id': 'path', 'block': 'purpose.set'},

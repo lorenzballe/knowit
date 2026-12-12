@@ -2435,6 +2435,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String get youAnsweredThisOne => '이미 답한 문제예요.';
 
   @override
+  String get reviewGotIt => '맞혔어요';
+
+  @override
+  String get reviewNotThisTime => '이번엔 아니에요';
+
+  @override
+  String get reviewSkipped => '이 문제는 건너뛰었어요';
+
+  @override
+  String get reviewYourSide => '내 입장';
+
+  @override
+  String get reviewYourAnswer => '내 답';
+
+  @override
+  String get reviewTapForWhy => '답을 누르면 이유를 볼 수 있어요.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return '내 답: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': '쉬움',
@@ -7741,4 +7764,195 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gameNoBest => '첫 번째 라운드';
+
+  @override
+  String get personalWhyTitle => '왜 배우고 싶나요?';
+
+  @override
+  String get personalWhyWork => '일 때문에';
+
+  @override
+  String get personalWhyWorkLine => '하는 일에 더 날카롭게';
+
+  @override
+  String get personalWhyCuriosity => '호기심 때문에';
+
+  @override
+  String get personalWhyCuriosityLine => '세상이 어떻게 돌아가는지 알고 싶어요';
+
+  @override
+  String get personalWhyImpress => '감탄을 사고 싶어서';
+
+  @override
+  String get personalWhyImpressLine => '저녁 자리에서 꺼낼 이야기';
+
+  @override
+  String get personalTimeTitle => '하루에 얼마나?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String get personalTime2Line => '커피 한 잔 시간';
+
+  @override
+  String get personalTime5Line => '카드 다섯 장, 여유롭게';
+
+  @override
+  String get personalTime10Line => '카드 다섯 장과 그 이유까지';
+
+  @override
+  String get personalWhenTitle => '주로 언제 읽나요?';
+
+  @override
+  String get personalWhenLine => '그 시간에 알려 드릴게요. 언제든 바꿀 수 있어요.';
+
+  @override
+  String get personalWhenMorning => '아침에';
+
+  @override
+  String get personalWhenLunch => '쉬는 시간에';
+
+  @override
+  String get personalWhenEvening => '저녁에';
+
+  @override
+  String get personalGoalTitle => '목표를 정해요';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '하루 $minutes분. 며칠 연속으로 할까요?';
+  }
+
+  @override
+  String get personalGoalUnit => '일 연속';
+
+  @override
+  String get personalGoalPopular => '인기';
+
+  @override
+  String personalGoalCommit(int days) {
+    return '$days일 해볼게요';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => '일에서 매일 더 날카롭게.';
+
+  @override
+  String get paywallWhyWorkMark => '더 날카롭게';
+
+  @override
+  String get paywallWhyCuriousTitle => '매일 호기심을 채워요.';
+
+  @override
+  String get paywallWhyCuriousMark => '호기심을';
+
+  @override
+  String get paywallWhyImpressTitle => '언제나 최고의 이야기를.';
+
+  @override
+  String get paywallWhyImpressMark => '최고의 이야기를';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal일 연속: 목표 달성.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return '목표는 $goal일 연속. $left일 남았어요.';
+  }
+
+  @override
+  String get moreLikeThis => '이런 것 더';
+
+  @override
+  String moreOfSubject(String subject) {
+    return '$subject 더';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return '$subject 덜';
+  }
+
+  @override
+  String get notifPreTitle => '하루 한 장, 제시간에';
+
+  @override
+  String get notifPreLine => '하루 한 번, 당신을 기다리는 질문을 알려 드려요. 시간은 프로필에서 바꿀 수 있어요.';
+
+  @override
+  String get notifPreYes => '켜기';
+
+  @override
+  String get notifPreNotNow => '나중에';
+
+  @override
+  String placePillNear(String place) {
+    return '$place 근처';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return '$place';
+  }
+
+  @override
+  String get newsAllOfToday => '오늘 전체';
+
+  @override
+  String get newsTodaysNews => '오늘의 뉴스';
+
+  @override
+  String get newsOverview => '개요';
+
+  @override
+  String get newsExplainSimply => '쉽게 설명';
+
+  @override
+  String get newsTwoSides => '두 입장';
+
+  @override
+  String get newsHowWeGotHere => '지금까지의 경과';
+
+  @override
+  String get newsListen => '듣기';
+
+  @override
+  String get newsListenAll => '모두 듣기';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n분';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '오늘의 $desk';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n개 기사',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => '모두 보기';
+
+  @override
+  String get newsLead => '톱';
+
+  @override
+  String get newsMoreLikeThis => '이런 기사 더 보기?';
+
+  @override
+  String get newsSourcesChecked => '모든 사실을 대조 확인';
 }

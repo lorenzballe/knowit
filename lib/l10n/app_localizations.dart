@@ -3459,6 +3459,48 @@ abstract class AppLocalizations {
   /// **'You answered this one.'**
   String get youAnsweredThisOne;
 
+  /// No description provided for @reviewGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'You got it'**
+  String get reviewGotIt;
+
+  /// No description provided for @reviewNotThisTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get reviewNotThisTime;
+
+  /// No description provided for @reviewSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'You skipped this one'**
+  String get reviewSkipped;
+
+  /// No description provided for @reviewYourSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Your side'**
+  String get reviewYourSide;
+
+  /// No description provided for @reviewYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get reviewYourAnswer;
+
+  /// No description provided for @reviewTapForWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an answer to see why.'**
+  String get reviewTapForWhy;
+
+  /// On a card read again, under an answer that was typed or placed: what the reader answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer: {answer}'**
+  String reviewYouSaid(String answer);
+
   /// No description provided for @difficultyLabel.
   ///
   /// In en, this message translates to:
@@ -11096,6 +11138,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your first round'**
   String get gameNoBest;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Why do you want to learn?'**
+  String get personalWhyTitle;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'For work'**
+  String get personalWhyWork;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharper at what I do'**
+  String get personalWhyWorkLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of curiosity'**
+  String get personalWhyCuriosity;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'I like knowing how things work'**
+  String get personalWhyCuriosityLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'To impress'**
+  String get personalWhyImpress;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Something good to say at dinner'**
+  String get personalWhyImpressLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'How much time a day?'**
+  String get personalTimeTitle;
+
+  /// A choice of time a day in the first run. {minutes} is 2, 5 or 10.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String personalMinutes(int minutes);
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'A coffee\'s worth'**
+  String get personalTime2Line;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards, unhurried'**
+  String get personalTime5Line;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards and the why behind them'**
+  String get personalTime10Line;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you usually read?'**
+  String get personalWhenTitle;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll nudge you then. You can change it any time.'**
+  String get personalWhenLine;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'In the morning'**
+  String get personalWhenMorning;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get personalWhenLunch;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'In the evening'**
+  String get personalWhenEvening;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a goal'**
+  String get personalGoalTitle;
+
+  /// Under the goal's title in the first run. {minutes} is the minutes a day the reader picked.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes a day. How many days in a row?'**
+  String personalGoalLine(int minutes);
+
+  /// Under the big number of the streak goal in the first run: the number is the days.
+  ///
+  /// In en, this message translates to:
+  /// **'days in a row'**
+  String get personalGoalUnit;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular'**
+  String get personalGoalPopular;
+
+  /// The button that sets the streak goal. {days} is 3, 7, 14 or 30.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do {days} days'**
+  String personalGoalCommit(int days);
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get sharper at work, every day.'**
+  String get paywallWhyWorkTitle;
+
+  /// The part of paywallWhyWorkTitle painted in the gradient, exactly as written there.
+  ///
+  /// In en, this message translates to:
+  /// **'sharper'**
+  String get paywallWhyWorkMark;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed your curiosity, every day.'**
+  String get paywallWhyCuriousTitle;
+
+  /// The part of paywallWhyCuriousTitle painted in the gradient, exactly as written there.
+  ///
+  /// In en, this message translates to:
+  /// **'curiosity,'**
+  String get paywallWhyCuriousMark;
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Always have the best story.'**
+  String get paywallWhyImpressTitle;
+
+  /// The part of paywallWhyImpressTitle painted in the gradient, exactly as written there.
+  ///
+  /// In en, this message translates to:
+  /// **'best story.'**
+  String get paywallWhyImpressMark;
+
+  /// On the streak's moment when the streak reaches the reader's goal. {goal} is the number of days.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} in a row: your goal, kept.'**
+  String streakGoalKept(int goal);
+
+  /// On the streak's moment, the goal and the days left.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal is {goal} in a row. {left} to go.'**
+  String streakGoalToGo(int goal, int left);
+
+  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'More like this'**
+  String get moreLikeThis;
+
+  /// A tiny confirmation after tapping More like this on a card. {subject} is the card's subject.
+  ///
+  /// In en, this message translates to:
+  /// **'More {subject}'**
+  String moreOfSubject(String subject);
+
+  /// A tiny confirmation after tapping Less like this on a card. {subject} is the card's subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {subject}'**
+  String lessOfSubject(String subject);
+
+  /// Heading of the screen before the system notification prompt, after the first day's five cards.
+  ///
+  /// In en, this message translates to:
+  /// **'One card a day, right on time'**
+  String get notifPreTitle;
+
+  /// Line under that heading: what the notification is and how often.
+  ///
+  /// In en, this message translates to:
+  /// **'One notification a day with the question waiting for you. You can change the time in Profile.'**
+  String get notifPreLine;
+
+  /// Button that turns notifications on (then the system asks).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get notifPreYes;
+
+  /// Button that leaves notifications off for now; asked again some days later.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notifPreNotNow;
+
+  /// Small pill at the top of a card about the reader's city. {place} is the city.
+  ///
+  /// In en, this message translates to:
+  /// **'Near {place}'**
+  String placePillNear(String place);
+
+  /// Small pill at the top of a card about the reader's region or country. {place} is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'In {place}'**
+  String placePillIn(String place);
+
+  /// Explore's news: Explore's news row: glass button beside the section name that opens all of the day's news.
+  ///
+  /// In en, this message translates to:
+  /// **'All of today'**
+  String get newsAllOfToday;
+
+  /// Explore's news: Title of the page with all of the day's news.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s news'**
+  String get newsTodaysNews;
+
+  /// Explore's news: A story's page: segment that shows the key points.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get newsOverview;
+
+  /// Explore's news: A story's page: segment that tells the story simply, for someone new to it.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain simply'**
+  String get newsExplainSimply;
+
+  /// Explore's news: A story's page: segment that shows the two sides of a contested story.
+  ///
+  /// In en, this message translates to:
+  /// **'Two sides'**
+  String get newsTwoSides;
+
+  /// Explore's news: A story's page: heading of the timeline of earlier steps (set in small capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'How we got here'**
+  String get newsHowWeGotHere;
+
+  /// Explore's news: Button that reads a story aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get newsListen;
+
+  /// Explore's news: Button that reads all of the day's stories aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to all'**
+  String get newsListenAll;
+
+  /// Explore's news: How long listening takes, in minutes, after Listen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String newsMinutes(int n);
+
+  /// Explore's news: Title of one desk's page, as Economy today. {desk} is the desk's name.
+  ///
+  /// In en, this message translates to:
+  /// **'{desk} today'**
+  String newsDeskToday(String desk);
+
+  /// Explore's news: How many stories a desk has today.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 story} other{{n} stories}}'**
+  String newsStories(int n);
+
+  /// Explore's news: Link beside a desk's row that opens the desk's page.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get newsSeeAll;
+
+  /// Explore's news: Small tag on the day's lead story (set in small capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Lead'**
+  String get newsLead;
+
+  /// Explore's news: Quiet question over the Less / More buttons at the foot of a story.
+  ///
+  /// In en, this message translates to:
+  /// **'More stories like this?'**
+  String get newsMoreLikeThis;
+
+  /// Explore's news: Small line beside the Sources heading on a story's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Every claim checked against them'**
+  String get newsSourcesChecked;
 }
 
 class _AppLocalizationsDelegate

@@ -61,7 +61,7 @@ ROWS = (
     ['Language', 'Human body', 'Philosophy', 'Life', 'Music', 'Maths', 'Food', 'Psychology', 'Science', 'Art',
      'Economics', 'Technology', 'Pop culture', 'Sport', 'Weird facts', 'History', 'Cinema', 'Nature', 'Medicine', 'Space'],
 )
-CHIP = re.compile(r'<li class="chip"[^>]*--c:(#[0-9A-Fa-f]{6}); --ink:([0-9 ]+)">(?:<button [^>]*>)?<svg class="mark" aria-hidden="true"><use href="#(subject-[a-z-]+)"/></svg>([^<]+)(?:</button>)?</li>')
+CHIP = re.compile(r'<li class="chip"[^>]*--c:(#[0-9A-Fa-f]{6}); --ink:([0-9 ]+)"><svg class="mark" aria-hidden="true"><use href="#(subject-[a-z-]+)"/></svg>([^<]+)</li>')
 BLOCK = re.compile(r'(  <div class="marquee-mask">\n).*?(\n  </div>\n  <ul class="chips")', re.S)
 
 

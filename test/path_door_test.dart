@@ -68,6 +68,7 @@ Future<void> _viewer(
         child: child!,
       ),
       home: DeckViewerScreen(
+        key: UniqueKey(),
         app: app,
         deck: deck,
         title: 'Explore',

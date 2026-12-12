@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 
+import '../data/goals.dart' show Goal;
 import '../data/card_pages.dart';
 import '../data/local_cards.dart';
 import '../data/pills_repository.dart';
@@ -13,6 +14,8 @@ import '../data/topics.dart' show inkOn, kThinkingWhite;
 import '../data/video_cards.dart';
 import '../explore/blocks/bets/bet_host.dart';
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
+import '../explore/daily_rows.dart';
+import '../explore/endless_deck.dart';
 import '../explore/blocks/core/shelves.dart';
 import '../explore/explore_block.dart';
 import '../models/pill.dart';
@@ -597,7 +600,7 @@ class ExploreScreenState extends State<ExploreScreen>
       slots = exploreSlots(
         context,
         this,
-        withAimShelf(widget.app, exploreSections(Remote.config)),
+        _withDay(withAimShelf(widget.app, exploreSections(Remote.config))),
         widget.app.remoteContext(language),
       );
     } finally {
@@ -944,6 +947,44 @@ class ExploreScreenState extends State<ExploreScreen>
       // Nothing here was dealt: a card read here is read.
       countsAsRead: true,
       source: 'explore',
+      // And it never runs out: after the row, more like it, then wider.
+      more: _endless(cards).next,
+    );
+  }
+
+  /// [sections] with the day's own rows (lib/explore/daily_rows.dart),
+  /// where the document asks for them (`"daily": true`, as
+  /// remote/explore.json does). A document that does not ask, and the
+  /// build's own Explore, are drawn as they are.
+  List<ExploreSection> _withDay(List<ExploreSection> sections) {
+    final Map<String, Object?> part = Remote.config.part('explore');
+    if (part['daily'] != true) return sections;
+    return withDailyRows(
+      sections,
+      widget.app.today,
+      goalPicked: Goal.of(widget.app.goal) != null,
+    );
+  }
+
+  /// The dealer after a row opened from Explore: the cards it has not
+  /// shown, nearest the row first, unread before read, read longest ago
+  /// before read lately.
+  EndlessDeal _endless(List<Pill> row) {
+    final AppState app = widget.app;
+    final Map<String, int> lastRead = {};
+    for (final MapEntry<String, List<String>> day in app.readDays.entries) {
+      final DateTime? date = DateTime.tryParse(day.key);
+      if (date == null) continue;
+      final int n = dayNumber(date);
+      for (final String id in day.value) {
+        if ((lastRead[id] ?? -1 << 30) < n) lastRead[id] = n;
+      }
+    }
+    return EndlessDeal(
+      shelf: row,
+      done: (p) => app.seenIds.contains(p.id) || app.answerFor(p.id) != null,
+      lastSeen: (p) => lastRead[p.id],
+      day: app.today,
     );
   }
 }

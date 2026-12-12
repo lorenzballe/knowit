@@ -523,9 +523,8 @@ void main() {
     expect(_back(), findsOneWidget);
   });
 
-  testWidgets('read back on the deck viewer, a page records nothing', (
-    tester,
-  ) async {
+  testWidgets('read back on the deck viewer, a page passed by can be '
+      'answered once, and its answer then stands', (tester) async {
     final List<(String, String, int?)> answers = [];
     await tester.pumpWidget(
       _Deck(deck: [_card('a')], answers: answers, stints: [], answering: false),
@@ -535,7 +534,12 @@ void main() {
       const PageAnswer(choice: 'Vaccine', correct: false, sure: 90),
     );
     await settle(tester);
-    expect(answers, isEmpty);
+    expect(answers, hasLength(1));
+    FakeWebSurface.made.single.say(
+      const PageAnswer(choice: 'Other', correct: true, sure: 50),
+    );
+    await settle(tester);
+    expect(answers, hasLength(1), reason: 'the first answer stands');
   });
 
   testWidgets('two pages at most: the card on top and the one under it, '

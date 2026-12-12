@@ -14,7 +14,7 @@ import '../../explore/explore_block.dart';
 import '../../l10n/l10n.dart';
 import '../../state/explore_play.dart';
 import '../../theme.dart';
-import '../top_edge.dart' show SoftTop;
+import '../quick_return.dart' show BackHeaderPage;
 import '../ui.dart' show BackCircle;
 import 'explore_engine.dart';
 
@@ -36,57 +36,61 @@ class ExploreSectionPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.p.surface,
       body: SafeArea(
+        top: false,
         bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: BackCircle(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-              ),
-            ),
             Expanded(
-              child: ListenableBuilder(
-                // What the reader read and answered, the day's play and the
-                // day's bets: the game is drawn again as they change.
-                listenable: Listenable.merge([
-                  host.app,
-                  ExplorePlay.instance,
-                  BetsDay.instance,
-                ]),
-                builder: (context, _) {
-                  final List<ExploreSlot> slots = exploreSlots(context, host, [
-                    section,
-                  ], host.app.remoteContext(host.language));
-                  if (slots.isEmpty) {
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
-                      child: Text(
-                        context.l10n.exploreGameNone,
-                        key: const ValueKey('section-page-none'),
-                        style: AppText.body(
-                          size: 14,
-                          height: 1.4,
-                          color: context.p.inkMuted,
-                        ),
-                      ),
+              // The page runs up under the way back to the top of the
+              // screen, going soft there, as Tune your mix does.
+              child: BackHeaderPage(
+                header: Align(
+                  alignment: Alignment.centerLeft,
+                  child: BackCircle(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                ),
+                builder: (context, top) => ListenableBuilder(
+                  // What the reader read and answered, the day's play and the
+                  // day's bets: the game is drawn again as they change.
+                  listenable: Listenable.merge([
+                    host.app,
+                    ExplorePlay.instance,
+                    BetsDay.instance,
+                  ]),
+                  builder: (context, _) {
+                    final List<ExploreSlot> slots = exploreSlots(
+                      context,
+                      host,
+                      [section],
+                      host.app.remoteContext(host.language),
                     );
-                  }
-                  return SoftTop(
-                    child: CustomScrollView(
+                    if (slots.isEmpty) {
+                      return Padding(
+                        padding: EdgeInsets.fromLTRB(20, top + 24, 20, 0),
+                        child: Text(
+                          context.l10n.exploreGameNone,
+                          key: const ValueKey('section-page-none'),
+                          style: AppText.body(
+                            size: 14,
+                            height: 1.4,
+                            color: context.p.inkMuted,
+                          ),
+                        ),
+                      );
+                    }
+                    return CustomScrollView(
                       slivers: [
+                        SliverToBoxAdapter(child: SizedBox(height: top)),
                         SliverPadding(
                           padding: const EdgeInsets.only(bottom: 40),
                           sliver: ExploreSliver(host: host, slots: slots),
                         ),
                       ],
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ],

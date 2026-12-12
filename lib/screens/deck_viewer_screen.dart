@@ -29,9 +29,15 @@ import '../widgets/glass_round.dart';
 /// Every card opens, including ones that were skipped rather than answered.
 /// Withholding those made the re-read useless — most of a deck somebody
 /// clicked through is unanswered — and it never closed the hole it was for:
-/// the deck already lets a card be passed without committing, and a finished
-/// day cannot be gone back and answered anyway. Commitment is enforced where
-/// it means something, on the card itself, the first time it is dealt.
+/// the deck already lets a card be passed without committing. Commitment is
+/// enforced where it means something, on the card itself, the first time it
+/// is dealt.
+///
+/// A card answered before shows, on its face, how it went: the reader's own
+/// option marked, the right one filled and ticked, a line over the question
+/// ("You got it", "Not this time"); a tap on an option is felt and turns the
+/// card to its why. A card passed by says so, and can be answered here, with
+/// all the feedback it would have had on the day (pill_card.dart).
 class DeckViewerScreen extends StatefulWidget {
   final AppState app;
   final List<Pill> deck;
@@ -72,6 +78,21 @@ class DeckViewerScreen extends StatefulWidget {
   /// is done: a path's free cards end on the rest of the path.
   final Widget? end;
 
+  /// More cards after [deck], [count] at a time, for a deck that does not
+  /// end: Explore's (EndlessDeal). With it the viewer deals on as the reader
+  /// nears the last card, the header says only where the reader is, never
+  /// out of how many, and there is no card that says the deck is done.
+  final List<Pill> Function(int count)? more;
+
+  /// Opened from Explore, where a card already read or answered wears a
+  /// small tick: the viewer says the same of the card open, by its place.
+  static const ValueKey<String> doneKey = ValueKey('viewer-done');
+
+  /// The height of the line under the card, whatever it holds — the
+  /// gesture, how the card went, or a path's door — so the card above it
+  /// is the same size on every card of the deck.
+  static const double footHeight = 40;
+
   const DeckViewerScreen({
     super.key,
     required this.app,
@@ -84,6 +105,7 @@ class DeckViewerScreen extends StatefulWidget {
     this.source = 'viewer',
     this.of,
     this.end,
+    this.more,
   });
 
   @override
@@ -92,6 +114,41 @@ class DeckViewerScreen extends StatefulWidget {
 
 class _DeckViewerScreenState extends State<DeckViewerScreen> {
   late int _index = widget.initialIndex;
+
+  /// The cards on the table: [DeckViewerScreen.deck], and in a deck that
+  /// does not end, the ones dealt after it.
+  late final List<Pill> _deck = [...widget.deck];
+
+  bool get _endless => widget.more != null;
+
+  /// Cards read or answered before they were dealt here: they wear the
+  /// tick. Taken as each card comes, so one read here does not turn "done"
+  /// while it is still open.
+  late final Set<String> _doneBefore = {
+    for (final Pill p in _deck)
+      if (_isDone(p)) p.id,
+  };
+
+  bool _isDone(Pill p) =>
+      widget.app.seenIds.contains(p.id) || widget.app.answerFor(p.id) != null;
+
+  /// Whether the tick says anything here: in a path or a book, where how
+  /// far the reader has got matters. A card met again in an Explore row
+  /// wears nothing, as a feed never marks a post seen.
+  bool _marks(Pill p) =>
+      marksProgress(p) ||
+      const {'path', 'path page', 'book'}.contains(widget.source);
+
+  /// Keeps a few cards ahead of the reader in a deck that does not end.
+  void _topUp() {
+    final more = widget.more;
+    if (more == null || _index + 3 < _deck.length) return;
+    final List<Pill> dealt = more(8);
+    for (final Pill p in dealt) {
+      if (_isDone(p)) _doneBefore.add(p.id);
+    }
+    _deck.addAll(dealt);
+  }
 
   /// The cards marked as back again: of a deck to answer, those the reader
   /// had read or answered before the viewer opened. Cards that came due
@@ -104,7 +161,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   /// card in it was read before, and a mark on every card says nothing.
   late final Set<String> _again = widget.answering && widget.records
       ? {
-          for (final Pill p in widget.deck)
+          for (final Pill p in _deck)
             if (widget.app.seenIds.contains(p.id) ||
                 widget.app.answerFor(p.id) != null)
               p.id,
@@ -142,11 +199,11 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   }
 
   /// Past the last card: the card that says the deck is done is on top.
-  bool get _atEnd => _index >= widget.deck.length;
+  bool get _atEnd => _index >= _deck.length;
 
   void _read(int index) {
-    if (!widget.countsAsRead || index >= widget.deck.length) return;
-    widget.app.markReadElsewhere(widget.deck[index].id);
+    if (!widget.countsAsRead || index >= _deck.length) return;
+    widget.app.markReadElsewhere(_deck[index].id);
   }
 
   /// The deck moves on. It used to go round: the eighth card thrown
@@ -156,19 +213,23 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   /// done; one card, thrown, is simply put down.
   void _advance() {
     _read(_index);
-    if (_atEnd || (widget.deck.length == 1 && widget.end == null)) {
+    if (_atEnd || (_deck.length == 1 && widget.end == null)) {
       // Past everything the deck holds, so the table stays empty while the
       // screen goes, rather than the thrown card coming back to wave.
-      setState(() => _index = widget.deck.length + 1);
+      setState(() => _index = _deck.length + 1);
       Navigator.of(context).maybePop();
       return;
     }
-    setState(() => _index += 1);
+    setState(() {
+      _index += 1;
+      _topUp();
+    });
   }
 
   @override
   void initState() {
     super.initState();
+    _topUp();
     // Cards fill the screen: a book read aloud keeps its small player out
     // of their way.
     BookPlayerRoom.cardsOpened();
@@ -193,7 +254,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   /// the first time. A card in words says it on its own back.
   String get _hint {
     if (_atEnd) return '';
-    final Pill pill = widget.deck[_index];
+    final Pill pill = _deck[_index];
     final Answer? given = widget.answering
         ? null
         : widget.app.answerFor(pill.id);
@@ -202,26 +263,27 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
           ? context.l10n.rereadRight
           : context.l10n.rereadWrong;
     }
-    return widget.deck.length == 1
+    if (_endless) return context.l10n.swipeForTheNextOne;
+    return _deck.length == 1
         ? context.l10n.thatWasTheOnlyOne
-        : _index == widget.deck.length - 1 && _total == widget.deck.length
+        : _index == _deck.length - 1 && _total == _deck.length
         ? context.l10n.lastOne
         : context.l10n.swipeForTheNextOne;
   }
 
-  int get _total => widget.of ?? widget.deck.length;
+  int get _total => widget.of ?? _deck.length;
 
   /// The card whose path's door is under it: the one open, when the deck is
   /// Explore's and the card is in a path.
   Pill? get _door {
-    if (_atEnd || _index >= widget.deck.length) return null;
+    if (_atEnd || _index >= _deck.length) return null;
     if (!widget.source.startsWith('explore')) return null;
-    final Pill pill = widget.deck[_index];
+    final Pill pill = _deck[_index];
     return pathOfCard(pill) == null ? null : pill;
   }
 
   /// Where the reader is in the deck, as the header says it.
-  String get _count => '${_index + 1}/$_total';
+  String get _count => _endless ? '${_index + 1}' : '${_index + 1}/$_total';
 
   /// Whether the door under the card counts instead of the header: a card
   /// read on its own ("1/1" says nothing) whose path's door says where in
@@ -239,7 +301,10 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   /// own width where a deck of hundreds needs more.
   double _side(BuildContext context) {
     final TextPainter t = TextPainter(
-      text: TextSpan(text: '$_total/$_total', style: _countStyle(context)),
+      text: TextSpan(
+        text: _endless ? '0000' : '$_total/$_total',
+        style: _countStyle(context),
+      ),
       textDirection: TextDirection.ltr,
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,
@@ -336,12 +401,30 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                     // stays in the middle.
                     SizedBox(
                       width: _side(context),
-                      child: Text(
-                        _atEnd || _doorCounts ? '' : _count,
-                        textAlign: TextAlign.right,
-                        maxLines: 1,
-                        softWrap: false,
-                        style: _countStyle(context),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          // A card read or answered before: the same quiet
+                          // tick its tile wears on Explore.
+                          if (!_atEnd &&
+                              _doneBefore.contains(_deck[_index].id) &&
+                              _marks(_deck[_index])) ...[
+                            DoneBadge(
+                              key: DeckViewerScreen.doneKey,
+                              color: context.p.inkMuted,
+                            ),
+                            const SizedBox(width: 5),
+                          ],
+                          Flexible(
+                            child: Text(
+                              _atEnd || _doorCounts ? '' : _count,
+                              textAlign: TextAlign.right,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: _countStyle(context),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -360,7 +443,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: kDeckMargin),
                   child: PillCardStack(
-                    deck: widget.deck,
+                    deck: _deck,
                     index: _index,
                     // Every card read here is said once per stint, however
                     // it left: thrown on, or still open when the viewer
@@ -372,10 +455,10 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                     onAdvance: _advance,
                     trailing: widget.end != null
                         ? widget.end!
-                        : widget.deck.length > 1
+                        : !_endless && _deck.length > 1
                         ? DeckEnd(
                             key: const ValueKey('deck-end'),
-                            deck: widget.deck,
+                            deck: _deck,
                             onClose: () => Navigator.of(context).maybePop(),
                             // Round again from the first: asked afresh.
                             onAgain: () => setState(() {
@@ -421,32 +504,49 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               // A card read from Explore that belongs to a path has, in place
               // of the line about the gesture, the door to the path (A5).
-              if (_door case final Pill pill)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: PathDoor(
-                    key: ValueKey('path-door-${pill.id}'),
-                    app: widget.app,
-                    pill: pill,
-                    place: _doorCounts,
-                  ),
-                )
-              else
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 260),
-                  child: Text(
-                    _hint,
-                    key: ValueKey(_hint),
-                    style: AppText.body(
-                      size: 12.5,
-                      weight: FontWeight.w500,
-                      color: context.p.inkFaint,
-                    ),
-                  ),
+              // Either sits in one slot of one height, on one line: the card
+              // above is the same size whatever is under it.
+              SizedBox(
+                key: const ValueKey('viewer-foot'),
+                height: DeckViewerScreen.footHeight,
+                width: double.infinity,
+                child: Center(
+                  child: _door != null
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 15),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: PathDoor(
+                              key: ValueKey('path-door-${_door!.id}'),
+                              app: widget.app,
+                              pill: _door!,
+                              place: _doorCounts,
+                            ),
+                          ),
+                        )
+                      : AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 260),
+                          child: Padding(
+                            key: ValueKey(_hint),
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: Text(
+                              _hint,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: AppText.body(
+                                size: 12.5,
+                                weight: FontWeight.w500,
+                                color: context.p.inkFaint,
+                              ),
+                            ),
+                          ),
+                        ),
                 ),
+              ),
             ],
           ),
         ),
@@ -697,6 +797,7 @@ Future<void> openDeckViewer(
   int initialIndex = 0,
   bool countsAsRead = false,
   String source = 'viewer',
+  List<Pill> Function(int count)? more,
 }) {
   return Navigator.of(context).push(
     MaterialPageRoute(
@@ -707,7 +808,36 @@ Future<void> openDeckViewer(
         initialIndex: initialIndex,
         countsAsRead: countsAsRead,
         source: source,
+        more: more,
       ),
+    ),
+  );
+}
+
+/// The quiet tick of a card done already: a small disc with a check, in
+/// the corner of its tile on Explore and by the count in the viewer.
+class DoneBadge extends StatelessWidget {
+  const DoneBadge({super.key, required this.color, this.size = 15});
+
+  /// The ink it is drawn in.
+  final Color color;
+
+  /// Its width and height.
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: context.l10n.readMark,
+    child: Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: color.withValues(alpha: 0.16),
+        border: Border.all(color: color.withValues(alpha: 0.42), width: 1),
+      ),
+      alignment: Alignment.center,
+      child: Icon(Icons.check_rounded, size: size * 0.66, color: color),
     ),
   );
 }

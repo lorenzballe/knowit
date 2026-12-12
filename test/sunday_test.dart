@@ -172,8 +172,8 @@ void main() {
       }
     }
 
-    testWidgets('the first of the reader\'s own cards says so under its '
-        'head, on a small and a large phone', (tester) async {
+    testWidgets('the first of the reader\'s own cards keeps it off its '
+        'front, on a small and a large phone', (tester) async {
       for (final MapEntry<String, Size> phone in phones.entries) {
         final AppState app = await _openedAt(DateTime(2026, 10, 11, 9));
         expect(app.sundayExtraToday, isTrue);
@@ -188,8 +188,9 @@ void main() {
         // Nothing over the deck any more.
         expect(find.byKey(const ValueKey('sunday-line')), findsNothing);
 
-        // Every card says why it is here now; this one says it is the
-        // Sunday's one more.
+        // The front is the question's alone: why the card is here, the
+        // Sunday's one more among it, is told on its back (Why this card),
+        // never under its head.
         final Finder note = find.descendant(
           of: find.byWidgetPredicate(
             (w) =>
@@ -199,36 +200,11 @@ void main() {
           ),
           matching: find.byKey(const ValueKey('card-note')),
         );
-        expect(note, findsOneWidget, reason: phone.key);
-        // Said as why the card is here, and opening the rest of why on a
-        // tap (lib/widgets/why_sheet.dart).
+        expect(note, findsNothing, reason: phone.key);
         expect(
           find.textContaining('Sunday: one more chosen for you'),
-          findsOneWidget,
+          findsNothing,
         );
-        // On the card in front, under its head, inside its edges.
-        final Finder card = find.byWidgetPredicate(
-          (w) =>
-              w is PillCard &&
-              w.pill.id == app.todaysDeck[first].id &&
-              !w.flipped,
-        );
-        // A hard card is drawn ringed, the card built again inside itself
-        // (hard_ring.dart): the outer one is the card's edge.
-        final Rect face = tester.getRect(card.first);
-        final Rect line = tester.getRect(note);
-        expect(line.top, greaterThan(face.top), reason: phone.key);
-        expect(line.top, lessThan(face.top + 90), reason: phone.key);
-        expect(line.left, greaterThanOrEqualTo(face.left), reason: phone.key);
-        expect(line.right, lessThanOrEqualTo(face.right), reason: phone.key);
-
-        // One card says it: the first of the reader's own, and no other.
-        // The rest say why they are here in their own words.
-        final List<PillCard> said = tester
-            .widgetList<PillCard>(find.byType(PillCard))
-            .where((c) => c.note == 'Sunday: one more chosen for you')
-            .toList();
-        expect(said.map((c) => c.pill.id).toSet(), {app.todaysDeck[first].id});
       }
     });
 

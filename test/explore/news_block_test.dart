@@ -57,6 +57,14 @@ const Map<String, Object?> _page = {
     },
     {'outlet': 'Nowhere', 'title': 'Not a page', 'link': 'javascript:alert(1)'},
   ],
+  'simply':
+      'Bird flu is killing many hens, so there are fewer eggs. People '
+      'buy them anyway, so the price doubled.',
+  'context': [
+    {'when': '2022', 'text': 'Bird flu reaches farms across the US.'},
+    {'when': 'Mar', 'text': 'A dozen eggs costs a record \$6.23.'},
+    {'when': '', 'text': 'A step with no date is left out.'},
+  ],
   'at': '2026-11-16T05:00:00Z',
 };
 
@@ -428,19 +436,90 @@ void main() {
     await tester.pump();
     expect(find.text('ECONOMICS'), findsNothing);
     expect(find.textContaining('ECONOMICS'), findsOneWidget);
+    // Overview first: the points, the why, what it means.
+    expect(find.text('Overview'), findsOneWidget);
     expect(find.text('KEY POINTS'), findsOneWidget);
     expect(find.text('BEHIND THE NEWS'), findsOneWidget);
     expect(find.textContaining('Bird flu cost American farms'), findsOneWidget);
-    expect(find.text('BOTH SIDES'), findsOneWidget);
-    expect(find.text('Egg farmers'), findsOneWidget);
     expect(find.text('WHAT IT MEANS FOR YOU'), findsOneWidget);
     expect(find.text('WHAT TO KEEP'), findsOneWidget);
     // The number the story turns on, large: not a story of the world desk.
     expect(find.text(r'$6.23'), findsOneWidget);
+    expect(find.text('Egg farmers'), findsNothing);
+    // How we got here, whichever is open; a step with no date left out.
+    expect(find.text('HOW WE GOT HERE'), findsOneWidget);
+    expect(find.text('Bird flu reaches farms across the US.'), findsOneWidget);
+    expect(find.text('A step with no date is left out.'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('news-tab-button-simply')));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Bird flu is killing many hens'),
+      findsOneWidget,
+    );
+    expect(find.text('KEY POINTS'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('news-tab-button-sides')));
+    await tester.pumpAndSettle();
+    expect(find.text('Egg farmers'), findsOneWidget);
+    expect(find.text('Shoppers'), findsOneWidget);
+
+    // The reports as chips, each opened in the browser; one that is no
+    // page is left out.
     expect(find.text('SOURCES'), findsOneWidget);
-    await tester.ensureVisible(find.text('Why eggs cost twice what they did'));
-    await tester.tap(find.text('Why eggs cost twice what they did'));
+    expect(find.byKey(const ValueKey('news-source-2')), findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('news-source-1')));
+    await tester.tap(find.byKey(const ValueKey('news-source-1')));
     expect(opened, [Uri.parse('https://www.theguardian.com/business/eggs')]);
+    // Listen and Share, in the bar at the foot; no Less / More unless the
+    // app answers it.
+    expect(find.byKey(const ValueKey('news-listen')), findsOneWidget);
+    expect(find.byKey(const ValueKey('news-share')), findsOneWidget);
+    expect(find.byKey(const ValueKey('news-more')), findsNothing);
+  });
+
+  testWidgets('a story of a paper written before the simple telling: no '
+      'Two sides, the answer told simply, no timeline; Less / More when '
+      'asked', (tester) async {
+    NewsPaper.adopt('2026-11-16', [
+      _card(
+        'news-2026-11-16-plain',
+        date: '2026-11-16',
+        expires: '2099-12-31',
+        world: true,
+        rank: 1,
+      ),
+    ]);
+    final List<bool> picked = [];
+    tester.view.physicalSize = const Size(390, 2400) * 3;
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.dark),
+        home: NewsStoryPage(
+          pill: PillBank.byId('news-2026-11-16-plain')!,
+          onMoreLess: picked.add,
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(const ValueKey('news-tab-button-sides')), findsNothing);
+    expect(find.text('HOW WE GOT HERE'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('news-tab-button-simply')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Because almost nobody'), findsOneWidget);
+    await tester.drag(
+      find.byKey(const ValueKey('news-story-news-2026-11-16-plain')),
+      const Offset(0, -3000),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('news-more')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('news-less')));
+    expect(picked, [true]);
   });
 
   testWidgets('a story read is set back; a paper past its days, or none, is '
@@ -590,5 +669,99 @@ void main() {
     expect(find.text('Sylvania votes on a new constitution'), findsOneWidget);
     expect(find.text('WHY IT MATTERS'), findsNothing);
     expect(find.textContaining('A dozen cost a record'), findsOneWidget);
+  });
+
+  /// The paper with two desks: the four of the world, and two of economics.
+  List<Map<String, Object?>> desks() => [
+    ...four(),
+    for (final (int rank, String slug, String headline) in const [
+      (5, 'ecb', 'The central bank holds its rate at 2%'),
+      (6, 'oil', 'Oil slips below \$60 a barrel'),
+    ])
+      _card(
+        'news-2026-11-16-$slug',
+        date: '2026-11-16',
+        expires: '2099-12-31',
+        headline: headline,
+        rank: rank,
+      ),
+    _card(
+      'news-2026-11-16-war',
+      date: '2026-11-16',
+      expires: '2099-12-31',
+      topic: NewsPaper.worldDesk,
+      headline: 'Talks resume between the two capitals',
+      rank: 7,
+    ),
+  ];
+
+  test("all of today: the front page's stories first, then the rest, and "
+      'the desks in the order they come', () {
+    NewsPaper.adopt('2026-11-16', desks());
+    final List<String> ids = [for (final p in NewsPaper.today()) p.id];
+    expect(ids.take(4), [
+      'news-2026-11-16-eggs',
+      'news-2026-11-16-rates',
+      'news-2026-11-16-bridge',
+      'news-2026-11-16-vote',
+    ]);
+    expect(ids.length, 7);
+    expect(NewsPaper.desksOf(NewsPaper.today()), [
+      kTopics['economics']!.name,
+      NewsPaper.worldDesk,
+    ]);
+    NewsPaper.clock = () => DateTime(2026, 11, 20);
+    expect(NewsPaper.today(), isEmpty);
+  });
+
+  testWidgets('as a row: compact cards to swipe, dots, and All of today, '
+      'which opens the day by desk, and a desk its own page', (tester) async {
+    final app = await _app({});
+    NewsPaper.adopt('2026-11-16', desks());
+    await pumpSections(
+      tester,
+      CoreHost(app),
+      looking('row'),
+      size: const Size(390, 1400),
+    );
+    final Finder first = find.byKey(
+      const ValueKey('explore-news-2026-11-16-eggs'),
+    );
+    expect(first.hitTestable(), findsOneWidget);
+    // The next card peeks at the edge.
+    final Finder second = find.byKey(
+      const ValueKey('explore-news-2026-11-16-rates'),
+    );
+    expect(second, findsOneWidget);
+    expect(tester.getRect(second).left, lessThan(390));
+    expect(find.byKey(const ValueKey('news-row-dots')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('news-play-news-2026-11-16-eggs')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('news-all-of-today')));
+    await tester.pumpAndSettle();
+    expect(find.text("Today's news"), findsOneWidget);
+    expect(find.byKey(const ValueKey('news-chip-all')), findsOneWidget);
+    expect(find.text('LEAD'), findsOneWidget);
+    expect(find.byKey(const ValueKey('news-listen-all')), findsOneWidget);
+
+    await tester.tap(
+      find.byKey(ValueKey('news-chip-${kTopics['economics']!.name}')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('today'), findsWidgets);
+    expect(find.text('The central bank holds its rate at 2%'), findsOneWidget);
+    expect(find.text('Talks resume between the two capitals'), findsNothing);
+    await tester.tap(
+      find.byKey(const ValueKey('news-chip-${NewsPaper.worldDesk}')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Talks resume between the two capitals'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('explore-news-2026-11-16-war')));
+    await tester.pumpAndSettle();
+    expect(find.byType(NewsStoryPage), findsOneWidget);
+    expect(app.seenIds, contains('news-2026-11-16-war'));
   });
 }

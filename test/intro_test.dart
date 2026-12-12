@@ -154,10 +154,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(
-          find.byType(IntroRibbon),
-          findsOneWidget,
-        );
+        expect(find.byType(IntroRibbon), findsOneWidget);
         expect(find.text('Swipe to see more'), findsOneWidget);
         expect(find.byKey(const ValueKey('intro-how')), findsNothing);
 
@@ -212,6 +209,14 @@ void main() {
       expect(find.byType(IntroTomorrow), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('intro-start')));
       await tester.pump();
+      // The few questions after the welcome, passed over.
+      if (find
+          .byKey(const ValueKey('personalize-skip'))
+          .evaluate()
+          .isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+        await tester.pump();
+      }
       expect(started, 1);
     });
   });
@@ -372,6 +377,14 @@ void main() {
       expect(find.byType(IntroScreen), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('intro-start')));
       await _settle(tester);
+      // The few questions after the welcome, passed over.
+      if (find
+          .byKey(const ValueKey('personalize-skip'))
+          .evaluate()
+          .isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+        await _settle(tester);
+      }
       expect(find.byType(LovesScreen), findsOneWidget);
       expect(
         [for (final (s, _) in sink.sent) s],

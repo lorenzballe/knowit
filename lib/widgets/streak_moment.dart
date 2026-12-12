@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
+import '../state/personal_answers.dart';
 import '../theme.dart';
 
 /// Raises the streak's moment over [context]'s route if it is due
@@ -112,6 +113,12 @@ class StreakMomentScreen extends StatefulWidget {
     final l = context.l10n;
     if (days == 7 && !plus) return l.streakMomentWeek;
     if (freezes > 0) return l.freezeCoversLine(freezes);
+    // The goal set in the first run (lib/state/personal_answers.dart): how
+    // far there is to go, or that it is kept.
+    if (PersonalAnswers.current.goal case final int goal) {
+      if (days == goal) return l.streakGoalKept(goal);
+      if (days < goal) return l.streakGoalToGo(goal, goal - days);
+    }
     return l.streakMomentNext(days + 1);
   }
 

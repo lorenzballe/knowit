@@ -57,7 +57,7 @@ import 'confetti.dart';
 import 'fit_text.dart';
 import 'glass_round.dart';
 import 'motion.dart';
-import 'reminder_ask.dart' show showReminderAsk;
+import 'notif_preprompt.dart' show showNotifPrePrompt;
 import 'skill_score.dart' show scoreBookOf, scoreNumber, signedNumber;
 import 'subject_icon.dart' show SubjectIcon;
 import 'ui.dart' show ScreenView, clockTime;
@@ -561,7 +561,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
     setState(() => _asking = true);
     String? at;
     if (widget.preview) {
-      at = await showReminderAsk(context, widget.app);
+      at = await showNotifPrePrompt(context, widget.app);
     } else {
       Analytics.capture('first day reminder tapped', {
         'ms_open': _open.elapsedMilliseconds,

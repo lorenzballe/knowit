@@ -372,7 +372,7 @@ void main() {
     // reader's: not the first answer, turned over.
     expect(find.text(card.question), findsOneWidget);
     expect(find.textContaining('Not quite.'), findsNothing);
-    expect(find.text('YOURS'), findsNothing);
+    expect(find.text('YOUR ANSWER'), findsNothing);
     for (final String option in pick.options) {
       expect(find.text(option), findsOneWidget);
     }

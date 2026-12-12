@@ -89,7 +89,7 @@ void main() {
       of: find.byWidgetPredicate(
         (w) => w is PillCard && w.pill.id == pill.id && !w.flipped,
       ),
-      matching: find.text('YOURS'),
+      matching: find.text('YOUR ANSWER'),
     );
     expect(yoursOn(two[0]), findsOneWidget);
     expect(yoursOn(two[1]), findsOneWidget, reason: 'the card underneath');

@@ -282,30 +282,37 @@ void main() {
   });
 
   group('on the first day', () {
-    testWidgets('the five are read, the day celebrated, the card after them '
-        'thrown, and nothing is asked', (tester) async {
+    testWidgets('the five are read and the day celebrated: the question is '
+        'offered there, and if passed over, comes once the card after them '
+        'is thrown', (tester) async {
       SharedPreferences.setMockInitialValues(_installed());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       for (var i = 0; i < 5; i++) {
         await _throw(tester);
       }
-      // The first day's celebration (test/first_day_test.dart), with no
-      // reminder to offer where the sheet waits for a reader who came back.
+      // The first day's celebration (test/first_day_test.dart) offers the
+      // reminder: the first day finished is the moment, never the start.
       await _settle(tester);
       expect(find.byKey(const ValueKey('first-day')), findsOneWidget);
-      expect(find.byKey(const ValueKey('first-day-remind')), findsNothing);
+      expect(find.byKey(const ValueKey('first-day-remind')), findsOneWidget);
+      expect(asker.asked, 0, reason: 'nothing asked at the start');
       await tester.tap(find.byKey(const ValueKey('first-day-close')));
       await _settle(tester);
       await _throw(tester);
       expect(_appOf(tester).dayClosed, isTrue);
       expect(find.byType(PillCardStack), findsNothing);
       await _wait(tester, seconds: 6);
-      expect(_sheet, findsNothing);
+      // Passed over there, the question comes on its own; the system is
+      // still not asked until the reader says "Turn on".
+      expect(_sheet, findsOneWidget);
+      expect(find.text('One card a day, right on time'), findsOneWidget);
       expect(asker.asked, 0);
-      expect(said.of('push preprompt shown'), isEmpty);
-      expect(_appOf(tester).shouldAskForPush, isFalse);
       expect(_appOf(tester).shouldOfferAccount, isFalse);
+      await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
+      await _settle(tester);
+      expect(_appOf(tester).shouldAskForPush, isFalse);
+      expect(asker.asked, 0);
     });
   });
 
@@ -335,11 +342,9 @@ void main() {
       expect(find.byType(PillCardStack), findsNothing);
       await _wait(tester);
       expect(_sheet, findsOneWidget);
-      expect(find.text('When should we remind you?'), findsOneWidget);
-      expect(
-        find.text('One notification a day, with a question from your cards.'),
-        findsOneWidget,
-      );
+      expect(find.text('One card a day, right on time'), findsOneWidget);
+      expect(find.text('Turn on'), findsOneWidget);
+      expect(find.text('Not now'), findsOneWidget);
       // No trial, so no word of one.
       expect(find.byKey(const ValueKey('reminder-ask-trial')), findsNothing);
       expect(asker.asked, 0, reason: 'the system is not asked yet');
@@ -411,39 +416,21 @@ void main() {
       await _wait(tester);
       expect(_sheet, findsOneWidget);
 
-      // The time the reminder is already set to is the one chosen.
-      final Semantics morning = tester.widget<Semantics>(
-        find
-            .descendant(
-              of: find.byKey(const ValueKey('reminder-at-08:30')),
-              matching: find.byType(Semantics),
-            )
-            .first,
-      );
-      expect(morning.properties.selected, isTrue);
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('reminder-at-08:30')),
-          matching: find.text('8:30 AM'),
-        ),
-        findsOneWidget,
-      );
-      // And the notification at the head of the sheet comes at it.
+      // The notification at the head of the sheet comes at the time the
+      // reminder is already set to; it can be moved in Profile.
       expect(_previewTime(tester), '8:30 AM');
 
-      await tester.tap(find.byKey(const ValueKey('reminder-at-19:00')));
-      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('reminder-yes')));
       await _settle(tester);
 
       expect(_sheet, findsNothing);
       expect(asker.asked, 1);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('knowit.notifyHour'), '19:00');
+      expect(prefs.getString('knowit.notifyHour'), '08:30');
       expect(prefs.getBool('knowit.pushAsked'), isTrue);
       expect(prefs.getStringList('knowit.pushTokens'), ['token-a']);
       expect(said.of('push preprompt answered'), [
-        {'choice': '19:00'},
+        {'choice': '08:30'},
       ]);
       expect(said.of('push permission asked'), hasLength(1));
       expect(said.of('push permission answered'), [
@@ -473,27 +460,7 @@ void main() {
       await _settle(tester);
       await _wait(tester);
 
-      expect(find.text('Another time'), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('reminder-at-own')),
-          matching: find.text('7:15 AM'),
-        ),
-        findsOneWidget,
-      );
       expect(_previewTime(tester), '7:15 AM');
-      // Away to the morning and back: the reader's own time is still there.
-      await tester.tap(find.byKey(const ValueKey('reminder-at-08:30')));
-      await _settle(tester);
-      await tester.tap(find.byKey(const ValueKey('reminder-at-own')));
-      await _settle(tester);
-      // Chosen again, a tap opens the phone's clock on it.
-      await tester.tap(find.byKey(const ValueKey('reminder-at-own')));
-      await _settle(tester);
-      expect(find.byType(TimePickerDialog), findsOneWidget);
-      await tester.tap(find.text('OK'));
-      await _settle(tester);
-
       await tester.tap(find.byKey(const ValueKey('reminder-yes')));
       await _settle(tester);
       final prefs = await SharedPreferences.getInstance();
@@ -872,7 +839,7 @@ void main() {
       expect(off.shouldAskForPush, isFalse);
     });
 
-    test('not on the first day the reader read on, however it ends', () async {
+    test('on the first day once the five are finished, never before', () async {
       final String today = _key(DateTime.now());
       final String yesterday = _key(_daysFromToday(-1));
       Future<AppState> app(Map<String, Object> prefs) async {
@@ -881,13 +848,17 @@ void main() {
         return state;
       }
 
-      // The first five, finished: nothing yet.
+      // Nothing finished yet: not asked at the start.
+      final AppState fresh = await app(const {});
+      expect(fresh.shouldAskForPush, isFalse);
+
+      // The first five, finished: asked (the account still waits).
       final AppState first = await app({
         'knowit.lastCompletionDate': today,
         'knowit.completedDates': [today],
       });
       expect(first.cameBack, isFalse);
-      expect(first.shouldAskForPush, isFalse);
+      expect(first.shouldAskForPush, isTrue);
       expect(first.shouldOfferAccount, isFalse);
 
       // A card or two yesterday, and today finished: back, so asked.

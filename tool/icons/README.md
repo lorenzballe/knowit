@@ -33,7 +33,10 @@ The in-app mark follows the theme: `assets/brand/mark-*.png` ship in both and
 
 ## Ventaglio 20
 
-The icon is the logo's A over a fan of twenty cards, one per subject colour.
+The icon is now the logo's A alone, cream on near-black (`A_ALONE` in
+`fan20.py`; the fan of twenty cards stays in its layers, off). `sizes.py` also
+cuts the public site's icons (site/favicon.png, apple-touch-icon.png,
+icon.png, assets/icon.webp) and the paywall's success-icon.png.
 Its layers are in `source/fan20-*.png` (the cards, the A, and the A with its
 inside filled, where the cards never show). Build everything from them, then
 cut the flat sizes:

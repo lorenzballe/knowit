@@ -372,12 +372,38 @@ class CardTile extends StatelessWidget {
   final bool read;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size.width,
-    padding: EdgeInsets.all(TileLook.of(size).padding),
-    decoration: cardFace(context, pill.color, radius: TileLook.of(size).radius),
-    child: TileBody(pill: pill, look: TileLook.of(size), read: read),
+  Widget build(BuildContext context) => Quieter(
+    read: read && marksProgress(pill),
+    child: Container(
+      width: size.width,
+      padding: EdgeInsets.all(TileLook.of(size).padding),
+      decoration: cardFace(
+        context,
+        pill.color,
+        radius: TileLook.of(size).radius,
+      ),
+      child: TileBody(pill: pill, look: TileLook.of(size), read: read),
+    ),
   );
+}
+
+/// A card done already, a little quieter than the ones still to read, so
+/// the eye goes to those first; it still opens like any.
+class Quieter extends StatelessWidget {
+  const Quieter({super.key, required this.read, required this.child});
+
+  /// Whether the card was read or answered.
+  final bool read;
+
+  /// The tile.
+  final Widget child;
+
+  /// How much of the tile shows through, done.
+  static const double opacity = 0.72;
+
+  @override
+  Widget build(BuildContext context) =>
+      read ? Opacity(opacity: opacity, child: child) : child;
 }
 
 /// A card in a box of any size: a cell of a grid or a mosaic, one of a pair,
@@ -452,12 +478,15 @@ class BoxTile extends StatelessWidget {
       );
     }
     final Widget words = TileBody(pill: pill, look: drawn, read: read);
-    return Container(
-      width: box.width,
-      height: box.height,
-      padding: EdgeInsets.all(drawn.padding),
-      decoration: cardFace(context, pill.color, radius: drawn.radius),
-      child: words,
+    return Quieter(
+      read: read && marksProgress(pill),
+      child: Container(
+        width: box.width,
+        height: box.height,
+        padding: EdgeInsets.all(drawn.padding),
+        decoration: cardFace(context, pill.color, radius: drawn.radius),
+        child: words,
+      ),
     );
   }
 }
@@ -494,6 +523,8 @@ class TileBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final VideoCard? film = videoCardOf(pill);
     final String subject = context.l10n.subjectOf(pill.topic).toUpperCase();
+    // The tick only where progress matters (a book's ideas).
+    final bool tick = read && marksProgress(pill);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -529,7 +560,7 @@ class TileBody extends StatelessWidget {
               final double taken =
                   look.icon +
                   look.labelGap +
-                  (read ? 6 + look.tick : 0) +
+                  (tick ? 6 + look.tick : 0) +
                   6 +
                   look.icon * 1.4 +
                   width(length);
@@ -551,8 +582,11 @@ class TileBody extends StatelessWidget {
                       SizedBox(width: look.labelGap),
                       // Beside a film's mark the name takes the room up to
                       // it, whole wherever the room allows.
+                      // Done, the tick goes to the far corner.
                       Flexible(
-                        fit: plays == null ? FlexFit.loose : FlexFit.tight,
+                        fit: plays == null && !tick
+                            ? FlexFit.loose
+                            : FlexFit.tight,
                         child: Text(
                           subject,
                           maxLines: 1,
@@ -560,7 +594,7 @@ class TileBody extends StatelessWidget {
                           style: look.labelStyle(pill),
                         ),
                       ),
-                      if (read) ...[
+                      if (tick) ...[
                         const SizedBox(width: 6),
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),
                       ],
@@ -569,10 +603,10 @@ class TileBody extends StatelessWidget {
                   : [
                       CardMark(pill: pill, size: look.icon, ink: pill.ink),
                       const Spacer(),
-                      if (read)
+                      if (tick)
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),
                       if (plays != null) ...[
-                        if (read) const SizedBox(width: 6),
+                        if (tick) const SizedBox(width: 6),
                         plays,
                       ],
                     ],

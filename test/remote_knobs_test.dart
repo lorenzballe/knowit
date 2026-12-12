@@ -525,50 +525,23 @@ void main() {
       },
     );
 
-    test('the reminder sheet on the very first evening, for the readers the '
-        'experiment gives it to', () async {
+    test('the reminder sheet on the very first evening, for every reader '
+        '(the experiment is no longer read)', () async {
       final _Said said = _Said();
       Analytics.useForTest(said);
-      final Map<String, Object> firstDay = {
+      final AppState first = await _app({
         'knowit.lastCompletionDate': _day(0),
         'knowit.completedDates': [_day(0)],
-      };
-      expect((await _app(firstDay)).shouldAskForPush, isFalse);
-      expect(said.of('experiment exposed'), isEmpty);
-      _take({
-        'experiments': {
-          'push.firstAsk': {
-            'variants': ['cameBack', 'firstDay'],
-            'weights': [0, 1],
-          },
-        },
       });
-      expect((await _app(firstDay)).shouldAskForPush, isTrue);
-      expect(said.of('experiment exposed').single['variant'], 'firstDay');
-      // Not read before the day is done, nor once the reader has come back:
-      // the two part ways on the first evening only.
-      Experiments.sittingEnded();
-      said.events.clear();
+      expect(first.shouldAskForPush, isTrue);
+      expect(said.of('experiment exposed'), isEmpty);
+      // Not on a morning before the day is done.
       final AppState morning = await _app({
         'knowit.lastCompletionDate': _day(-1),
         'knowit.completedDates': [_day(-1)],
       });
       expect(morning.shouldAskForPush, isFalse);
-      final AppState returned = await _app({
-        'knowit.lastCompletionDate': _day(0),
-        'knowit.completedDates': [_day(-1), _day(0)],
-      });
-      expect(returned.shouldAskForPush, isTrue);
-      expect(said.of('experiment exposed'), isEmpty);
-      _take({
-        'experiments': {
-          'push.firstAsk': {
-            'variants': ['cameBack', 'firstDay'],
-            'weights': [1, 0],
-          },
-        },
-      });
-      expect((await _app(firstDay)).shouldAskForPush, isFalse);
+      Analytics.useForTest(null);
     });
 
     test('the rating prompt: its streak, and held back', () async {

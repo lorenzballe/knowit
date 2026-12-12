@@ -443,6 +443,12 @@ class PillWatch {
   Map<String, Object?> toJson() => {'url': url, 'by': by};
 }
 
+/// Whether a card's done mark means anything where it shows: only where
+/// progress matters, a book's ideas (paths, series and courses keep their
+/// own count). An ordinary Explore card is not marked seen, the way a feed
+/// never marks a post seen: the eye goes to the card, not to a checklist.
+bool marksProgress(Pill pill) => pill.book != null;
+
 /// The book a card is one big idea of (Books in pills, explore/blocks/core/
 /// books_block.dart): which book, and which of its ideas, in order. The
 /// words are the card's own: an idea retold, never the book's pages.

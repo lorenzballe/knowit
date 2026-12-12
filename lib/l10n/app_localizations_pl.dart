@@ -2838,6 +2838,29 @@ class AppLocalizationsPl extends AppLocalizations {
   String get youAnsweredThisOne => 'Na tę już odpowiedziałeś.';
 
   @override
+  String get reviewGotIt => 'Dobrze';
+
+  @override
+  String get reviewNotThisTime => 'Tym razem nie';
+
+  @override
+  String get reviewSkipped => 'Tę pominąłeś';
+
+  @override
+  String get reviewYourSide => 'Twoja strona';
+
+  @override
+  String get reviewYourAnswer => 'Twoja odpowiedź';
+
+  @override
+  String get reviewTapForWhy => 'Stuknij odpowiedź, by zobaczyć dlaczego.';
+
+  @override
+  String reviewYouSaid(String answer) {
+    return 'Twoja odpowiedź: $answer';
+  }
+
+  @override
   String difficultyLabel(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
       'easy': 'Łatwa',
@@ -8723,4 +8746,201 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get gameNoBest => 'Twoja pierwsza runda';
+
+  @override
+  String get personalWhyTitle => 'Dlaczego chcesz się uczyć?';
+
+  @override
+  String get personalWhyWork => 'Do pracy';
+
+  @override
+  String get personalWhyWorkLine => 'Bystrzejszy w tym, co robię';
+
+  @override
+  String get personalWhyCuriosity => 'Z ciekawości';
+
+  @override
+  String get personalWhyCuriosityLine => 'Lubię wiedzieć, jak działa świat';
+
+  @override
+  String get personalWhyImpress => 'Żeby zaimponować';
+
+  @override
+  String get personalWhyImpressLine =>
+      'Coś ciekawego do powiedzenia przy kolacji';
+
+  @override
+  String get personalTimeTitle => 'Ile czasu dziennie?';
+
+  @override
+  String personalMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get personalTime2Line => 'Tyle co kawa';
+
+  @override
+  String get personalTime5Line => 'Pięć kart, bez pośpiechu';
+
+  @override
+  String get personalTime10Line => 'Pięć kart i to, co za nimi stoi';
+
+  @override
+  String get personalWhenTitle => 'Kiedy zwykle czytasz?';
+
+  @override
+  String get personalWhenLine =>
+      'Wtedy ci przypomnimy. Możesz to zmienić w każdej chwili.';
+
+  @override
+  String get personalWhenMorning => 'Rano';
+
+  @override
+  String get personalWhenLunch => 'W przerwie';
+
+  @override
+  String get personalWhenEvening => 'Wieczorem';
+
+  @override
+  String get personalGoalTitle => 'Wyznacz cel';
+
+  @override
+  String personalGoalLine(int minutes) {
+    return '$minutes minut dziennie. Ile dni z rzędu?';
+  }
+
+  @override
+  String get personalGoalUnit => 'dni z rzędu';
+
+  @override
+  String get personalGoalPopular => 'Popularne';
+
+  @override
+  String personalGoalCommit(int days) {
+    return 'Zrobię $days dni';
+  }
+
+  @override
+  String get paywallWhyWorkTitle => 'Bystrzejszy w pracy, każdego dnia.';
+
+  @override
+  String get paywallWhyWorkMark => 'Bystrzejszy';
+
+  @override
+  String get paywallWhyCuriousTitle => 'Karm swoją ciekawość, każdego dnia.';
+
+  @override
+  String get paywallWhyCuriousMark => 'ciekawość,';
+
+  @override
+  String get paywallWhyImpressTitle => 'Zawsze miej najlepszą historię.';
+
+  @override
+  String get paywallWhyImpressMark => 'najlepszą historię.';
+
+  @override
+  String streakGoalKept(int goal) {
+    return '$goal z rzędu: cel osiągnięty.';
+  }
+
+  @override
+  String streakGoalToGo(int goal, int left) {
+    return 'Twój cel: $goal z rzędu. Zostało $left.';
+  }
+
+  @override
+  String get moreLikeThis => 'Więcej takich';
+
+  @override
+  String moreOfSubject(String subject) {
+    return 'Więcej: $subject';
+  }
+
+  @override
+  String lessOfSubject(String subject) {
+    return 'Mniej: $subject';
+  }
+
+  @override
+  String get notifPreTitle => 'Jedna karta dziennie, punktualnie';
+
+  @override
+  String get notifPreLine =>
+      'Jedno powiadomienie dziennie z pytaniem, które na ciebie czeka. Godzinę zmienisz w Profilu.';
+
+  @override
+  String get notifPreYes => 'Włącz';
+
+  @override
+  String get notifPreNotNow => 'Nie teraz';
+
+  @override
+  String placePillNear(String place) {
+    return 'Blisko: $place';
+  }
+
+  @override
+  String placePillIn(String place) {
+    return 'Region: $place';
+  }
+
+  @override
+  String get newsAllOfToday => 'Wszystko z dziś';
+
+  @override
+  String get newsTodaysNews => 'Dzisiejsze wiadomości';
+
+  @override
+  String get newsOverview => 'Przegląd';
+
+  @override
+  String get newsExplainSimply => 'Wyjaśnione prosto';
+
+  @override
+  String get newsTwoSides => 'Dwie strony';
+
+  @override
+  String get newsHowWeGotHere => 'Jak do tego doszło';
+
+  @override
+  String get newsListen => 'Słuchaj';
+
+  @override
+  String get newsListenAll => 'Słuchaj wszystkiego';
+
+  @override
+  String newsMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String newsDeskToday(String desk) {
+    return '$desk dziś';
+  }
+
+  @override
+  String newsStories(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n wiadomości',
+      many: '$n wiadomości',
+      few: '$n wiadomości',
+      one: '1 wiadomość',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsSeeAll => 'Zobacz wszystko';
+
+  @override
+  String get newsLead => 'Czołówka';
+
+  @override
+  String get newsMoreLikeThis => 'Więcej takich wiadomości?';
+
+  @override
+  String get newsSourcesChecked => 'Każdy fakt z nimi sprawdzony';
 }

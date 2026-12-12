@@ -115,9 +115,6 @@ jobs:
           # where it is drawn; and the sitemaps that list them, from the bank
           # as it is published here, so they never fall behind it.
           python3 tool/cards/card_pages.py _site
-          # The cards the first page shows under each subject, from the bank
-          # as it is published here (the copy in site/ is for working locally).
-          python3 tool/site/subject_cards.py --out _site/assets/subject-cards.json
           # Today's challenge (/sfida, and in Italian /it/sfida): a friend
           # plays the five a reader sent, from five/ below, and sees both
           # scores.

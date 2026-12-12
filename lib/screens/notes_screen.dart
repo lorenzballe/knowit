@@ -15,7 +15,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/subject_icon.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'pill_detail_screen.dart';
 
@@ -39,6 +39,7 @@ class NotesScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: p.surface,
         body: SafeArea(
+          top: false,
           bottom: false,
           child: ListenableBuilder(
             listenable: app,
@@ -50,53 +51,50 @@ class NotesScreen extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // The way back stays put above what scrolls: on iOS 26 it
-                  // is Apple's own glass button, a native view, and one
-                  // inside a scrolling list is drawn away from its place.
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                    child: Row(
-                      children: [
-                        BackCircle(
-                          onPressed: () => Navigator.of(context).maybePop(),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: FitText(
-                            l.notesTitle,
-                            maxLines: 1,
-                            minSize: 20,
-                            style: AppText.display(
-                              size: 27,
-                              weight: FontWeight.w600,
-                              height: 1,
-                              spacing: -0.8,
-                              color: p.ink,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                   Expanded(
-                    child: cards.isEmpty
-                        ? Padding(
-                            padding: const EdgeInsets.fromLTRB(24, 28, 24, 0),
-                            child: Text(
-                              l.notesEmpty,
-                              key: const ValueKey('notes-empty'),
-                              style: AppText.body(
-                                size: 15,
-                                height: 1.45,
-                                color: p.inkMuted,
+                    child: BackHeaderPage(
+                      side: 20,
+                      header: Row(
+                        children: [
+                          BackCircle(
+                            onPressed: () => Navigator.of(context).maybePop(),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: FitText(
+                              l.notesTitle,
+                              maxLines: 1,
+                              minSize: 20,
+                              style: AppText.display(
+                                size: 27,
+                                weight: FontWeight.w600,
+                                height: 1,
+                                spacing: -0.8,
+                                color: p.ink,
                               ),
                             ),
-                          )
-                        : SoftTop(
-                            child: ListView.separated(
-                              padding: const EdgeInsets.fromLTRB(
+                          ),
+                        ],
+                      ),
+                      builder: (context, top) => cards.isEmpty
+                          ? ListView(
+                              padding: EdgeInsets.fromLTRB(24, top + 28, 24, 0),
+                              children: [
+                                Text(
+                                  l.notesEmpty,
+                                  key: const ValueKey('notes-empty'),
+                                  style: AppText.body(
+                                    size: 15,
+                                    height: 1.45,
+                                    color: p.inkMuted,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : ListView.separated(
+                              padding: EdgeInsets.fromLTRB(
                                 20,
-                                18,
+                                top + 18,
                                 20,
                                 40,
                               ),
@@ -118,7 +116,7 @@ class NotesScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          ),
+                    ),
                   ),
                 ],
               );

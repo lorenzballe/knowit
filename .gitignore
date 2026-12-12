@@ -85,3 +85,5 @@ tool/shots/site/
 # Hard cards ringed, in words and by their pictures (tool/hard_card_shots.dart, tool/hard_picture_shots.dart): looked at, not kept
 tool/shots/hard/
 tool/shots/hard-pictures/
+# The news flow prototype on phones (tool/news_flow_shots.dart): looked at, not kept
+tool/shots/newsflow/

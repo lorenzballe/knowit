@@ -1,0 +1,147 @@
+# News in Explore
+
+## Built (December 2026)
+
+The flow prototyped in `tool/news_flow_shots.dart`
+(`assets/brand/review/news-flow.png`) is in the app:
+
+- **Explore's news row**: the `row` look of the `news-today` block
+  (`NewsCarousel` in `lib/widgets/news/news_field.dart`): compact cards on
+  their desk's colour field with a small drawing (no photos), the next one
+  peeking, dots, Listen on each card, and "All of today" in glass beside
+  the section's name. On in `remote/explore.json` and the build's own list.
+- **All of today** (`lib/widgets/news/news_today_page.dart`): the date,
+  the desks as chips, the lead large, a row per desk with See all; a desk's
+  page ("Economy today") lists every story of the desk, chips to move on.
+  Listen to all, in glass at the top. Stories come from `NewsPaper.today()`.
+- **The story page**: Overview / Explain simply / Two sides in a glass
+  segmented control (Two sides only when contested), How we got here as a
+  timeline, sources as chips, Listen and Share in a glass bar at the foot,
+  and a discreet Less / More when the app answers it
+  (`NewsStoryPage.moreLess`; TODO: wire to `PersonalAnswers.moreLess`).
+- **The pipeline** writes two more fields per story in the same Haiku call:
+  `simply` (at most 220 characters) and `context` (0-4 `{when, text}`
+  steps, oldest first), held to the articles by the same checker. A desk is
+  the story's `topic` (or `world`), as before. A paper written before them
+  reads as before: no timeline, and Explain simply shows the answer behind
+  the news. Writer output cap 2,000 to 2,400 tokens: under a cent a day more.
+
+Not built from the proposal below: the map, the region bar of outlets.
+
+## The proposal (November 2026)
+
+A study, not a build. Picture: `assets/brand/review/news-proposal.png`
+(made by `tool/news_proposal_shots.dart`). The owner's Particle screenshots
+are in `docs/explore/particle/`.
+
+## What already exists
+
+Most of the machine is built and running:
+
+- **The morning paper** (`functions/src/news.ts`, `newsMorning`): from 06:00
+  in Rome it reads the RSS feeds of about fifteen outlets (BBC, Guardian,
+  NYT, NPR, DW, France 24, Le Monde, Al Jazeera, Sky, Euronews, ANSA, Il
+  Post) for the last 36 hours, keeps stories at least two outlets report,
+  reads up to three articles per story, writes it, then a checker lists
+  every claim and drops or rewrites any the articles do not carry. Up to 8
+  stories, 5 on the front page. Model: `claude-haiku-5-5`, the cheapest.
+- **The story** (`lib/models/scenes/news.dart`): headline, two-line summary,
+  3-4 points, the why, two sides when contested, "it happened before",
+  sources with links, outlets counted. Also dealt as a news card in Today,
+  expiring after 3 days.
+- **On the phone**: `lib/data/news_paper.dart`, the `news-today` Explore
+  block with three looks (`front`, `lead`, `pager`) in
+  `lib/widgets/news/news_looks.dart`, and the story page
+  `lib/widgets/news/news_story_page.dart`. Shots: `tool/news_shots.dart`.
+- **Cost today** (docs/COSTS.md): about **$0.03 a morning**, inside the AI's
+  shared daily budget; reading it costs no AI.
+
+So the proposal is not "add news": it is to make what exists as good as
+Particle at the things Particle does well, in Astute's own way.
+
+## Particle: what to take, what to avoid
+
+Seen in the owner's screenshots and in reviews (App Store ~4.7):
+
+| Good, take it | How in Astute |
+|---|---|
+| Stories clustered from many outlets, "75 articles" | We already count outlets; show it on every card ("7 outlets") |
+| Overview / **Explain like I'm 5** / **Opposite sides** tabs | Front of the card = overview; the back = how we got here, ELI5 line, two sides at their strongest |
+| Key names coloured in titles | Subject colour on one key word, sparingly |
+| Ask a question about the story | Our existing Go deeper (`askCard`, Haiku, cached per card) |
+| Audio with a "playing next" queue | Listen already exists: the day's 5 stories as one queue |
+| "Less / More of stories like this" | A two-button tuner at the end of a story, by subject |
+| Browse by topic with sub-chips | A subject's page already shows its own stories |
+
+| Bad, avoid it | Why |
+|---|---|
+| Photos everywhere | We cannot license them; use subject colours and our drawings (maps, timelines) |
+| Celebrity and gossip stories rank high | Our editor keeps stories that can be *explained* |
+| AI errors (reviewers say "double-check") | We keep the claim checker and always show sources |
+| Left/right labels on outlets | Contestable; we show **where** the coverage comes from (region), not a political verdict |
+| Infinite feed, paywalled extras | Five stories a day, finished; that is the point of Astute |
+
+## The proposal
+
+1. **A row in Explore, "Today in the world"**: the `pager` look, a story to a
+   card, swiped, five a day. Each card: desk in subject colour, how long ago,
+   headline (Fraunces), two lines, outlets counted. Already drawable today
+   by switching `look` in `remote/explore.json` - no build needed.
+2. **The story card (front)**: what happened, why it matters, the number it
+   turns on. Exists.
+3. **Its back (new)**: one tap flips or scrolls to
+   - *How we got here*: a 3-5 step timeline (year + one line), drawn;
+   - *a map* for geopolitical stories (country outlines in subject colour);
+   - *Who reports it*: a bar by region of the outlets;
+   - *Two sides, at their strongest*: each in its own words, same length;
+   - *In one line, simply* (the ELI5);
+   - sources, and "every claim checked against them".
+4. **Listen to today's five** as one queue, and **Less / More** per subject.
+
+New fields on the scene: `context` (list of `{when, what}`, ≤ 5),
+`simply` (≤ 120 chars), `places` (ISO country codes for the map). Written
+in the same writer call, checked by the same checker.
+
+## Sources, legally
+
+- Only **public RSS feeds** the outlets publish for this purpose; we store
+  headline, link and our own summary, never their text or photos.
+- Every story links to its reports; short original wording, no quotes
+  beyond a few words. This is how aggregators (Google News, Particle) work;
+  still, a lawyer should read the terms of the Italian outlets before launch
+  (EU press publishers' right, art. 15 DSM directive, covers more than very
+  short extracts).
+- Context and timeline come from the model's own knowledge **only** when
+  the checker can confirm them from the articles or from Wikipedia's page
+  for the topic (free licence, cite it); otherwise the step is dropped.
+
+## Pipeline and cost
+
+Same pipeline, one more section per story in the writer's output:
+
+| Step | Calls/day | Tokens (in/out) | Cost |
+|---|---|---|---|
+| Pick (effort medium) | 1 | 15k / 1.5k | ~$0.02 |
+| Write story + back | 8 | 6k / 1.2k each | ~$0.02 |
+| Check | 8 | 7k / 0.6k each | ~$0.02 |
+| Rewrites (about a quarter) | 2-4 | | ~$0.01 |
+
+About **$0.05-0.07 a day, under $2.50 a month**, Haiku only, held by the
+existing daily AI budget. Per-language translation of the 8 stories adds
+about $0.01 per language per day. Go deeper answers stay cached per card,
+so readers asking questions add pennies. Listen: 5 stories x ~600
+characters = 3,000 characters a day, about $0.25, made once for everyone.
+
+## Risks
+
+- **Accuracy**: a wrong fact in news hurts trust more than anywhere else.
+  Keep the checker, the two-outlet rule, sources on every story, a "report
+  a mistake" button, and drop rather than guess.
+- **Bias**: the feed list leans Western/European; add outlets from Asia,
+  Latin America and Africa (e.g. The Hindu, SCMP, AP) and show the region
+  bar honestly. Sides are written at their strongest and the same length.
+- **Tragedy and war**: no numbers set large for deaths (already a rule),
+  no images, sober tone.
+- **Legal**: RSS terms and EU press publishers' right (see above); no photos.
+- **Staleness**: the paper is daily; breaking news is not our job, the
+  reasoning is.

@@ -14,6 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'analytics.dart';
 import 'books/book_player_view.dart' show BookPlayerHost, BookPlayerRoom;
+import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
@@ -52,6 +53,7 @@ import 'utils/upright.dart';
 import 'theme.dart';
 import 'widgets/deeper_sheet.dart';
 import 'widgets/place_ask.dart';
+import 'widgets/launch_intro.dart' show LaunchIntro, LaunchMark;
 import 'widgets/widget_ask.dart';
 import 'remote/build_number.dart';
 import 'remote/gate.dart';
@@ -59,8 +61,12 @@ import 'remote/knobs.dart';
 import 'remote/remote.dart';
 import 'remote/remote_strings.dart';
 import 'screens/gate_screen.dart';
+import 'screens/personalize_screen.dart';
+import 'state/personal_answers.dart';
+import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
+import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
 import 'widgets/sign_in_sheet.dart';
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
@@ -87,6 +93,8 @@ Future<void> main() async {
   // was installed from, and waits for the answer no longer than
   // kTestFlightWait.
   await readDebugTools();
+  // The first run's answers, for the paywall and the streak to read.
+  unawaited(PersonalAnswers.load());
   // Never blocks the app: see Cloud.start.
   final Stopwatch cloud = Stopwatch()..start();
   await Cloud.start();
@@ -235,6 +243,9 @@ class _AstutoAppState extends State<AstutoApp> {
     super.initState();
     // A tap on a card's source opens Go deeper, wherever the card is.
     GoDeeper.open = (context, pill) => showDeeperSheet(context, _app, pill);
+    // More or less of a story's subject, from the foot of a news page.
+    NewsStoryPage.moreLess = (context, pill, more) =>
+        PersonalAnswers.moreLess(_app, pill.topic, more: more, card: pill.id);
     _app.addListener(_onChanged);
     // A newer remote document redraws the whole app, as a change of state
     // does: its words, its Explore and its looks are everywhere.
@@ -284,7 +295,9 @@ class _AstutoAppState extends State<AstutoApp> {
             // A book read aloud keeps a small player over every screen.
             child: BookPlayerHost(
               app: _app,
-              child: child ?? const SizedBox.shrink(),
+              // And a lesson heard keeps its own, just above the tab bar on
+              // every tab, a tap from "Now playing" (lib/courses/).
+              child: VoicePlayerHost(child: child ?? const SizedBox.shrink()),
             ),
           ),
         ),
@@ -358,6 +371,7 @@ class _PhoneFrame extends StatelessWidget {
 /// nothing sold (lib/state/gift.dart).
 enum _Stage {
   intro,
+  personalize,
   loves,
   firstCard,
   gift,
@@ -370,6 +384,7 @@ enum _Stage {
   /// reader can be lost before they have seen a single card.
   String get screen => switch (this) {
     _Stage.intro => 'intro',
+    _Stage.personalize => 'onboarding personalize',
     _Stage.loves => 'onboarding loves',
     _Stage.firstCard => 'onboarding first card',
     _Stage.gift => 'onboarding gift',
@@ -760,7 +775,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       'from_habit': habit != null,
       'from': from,
     });
-    final String? at = await showReminderAsk(context, _app);
+    final String? at = await showNotifPrePrompt(context, _app);
     if (!mounted) return null;
     Analytics.capture('push preprompt answered', {'choice': at ?? 'not now'});
     if (at == null) {
@@ -833,10 +848,12 @@ class _AstutoRootState extends State<AstutoRoot> {
     // day's moment, and asked from there or passed over, the reminder is
     // not asked twice in an evening. It comes back on a day finished later,
     // as the sheet always does (AppState.shouldAskForPush).
+    // The first day is the exception: if the celebration closed with the
+    // question unanswered there, it comes once it has gone.
     if (_app.shouldAskForPush &&
         _app.dayClosed &&
         !_deckOnTable &&
-        !_app.celebratedToday) {
+        (!_app.celebratedToday || _app.completedDates.length == 1)) {
       return 'day done';
     }
     return null;
@@ -1370,6 +1387,12 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _afterIntro() async {
     await _app.passedIntro();
     if (!mounted) return;
+    _go(_Stage.personalize);
+  }
+
+  /// The few questions that change the app answered, the first run on.
+  Future<void> _afterPersonalize() async {
+    if (!mounted) return;
     if (_app.lovesAsked) {
       _go(_Stage.loves);
     } else {
@@ -1492,14 +1515,19 @@ class _AstutoRootState extends State<AstutoRoot> {
       // The welcome, in the look the server gives this reader or the
       // developer tools picked, read once as it opens.
       case _Stage.intro:
-        return IntroScreen(
-          look: _app.introLook,
-          onContinue: _afterIntro,
-          onSignIn: (context) => showSignInSheet(
-            context,
-            account: _account,
-            app: _app,
-            door: SignInDoor.intro,
+        // Opened from the A the phone's launch screen drew: on a first
+        // open the cards fan out from behind it and the welcome comes up
+        // through them (lib/widgets/launch_intro.dart).
+        return LaunchIntro(
+          child: IntroScreen(
+            look: _app.introLook,
+            onContinue: _afterIntro,
+            onSignIn: (context) => showSignInSheet(
+              context,
+              account: _account,
+              app: _app,
+              door: SignInDoor.intro,
+            ),
           ),
         );
 
@@ -1512,6 +1540,11 @@ class _AstutoRootState extends State<AstutoRoot> {
       // more screen, and one more tap, between a new reader and the first
       // card, for a plan they had not yet seen anything of; and then Which
       // parts, two hundred genres before a single card.
+      // Why, how long, when, and a days-in-a-row goal: each answer changes
+      // the app (lib/state/personal_answers.dart).
+      case _Stage.personalize:
+        return PersonalizeScreen(app: _app, onDone: _afterPersonalize);
+
       case _Stage.loves:
         return LovesScreen(
           initial: _app.lovedTopics,
@@ -1601,27 +1634,47 @@ class _Splash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!today) return Scaffold(backgroundColor: context.p.surface);
+    // A first open: the A on black, exactly where the phone's launch
+    // screen left it, until the welcome opens from it.
+    if (!today) return const LaunchMark();
     // The app's own screen before its day has come: the shell, the bar and
     // Today in grey, where the cards will stand, as a feed opens on the
     // outline of its posts and never on a wheel. The same frame as
     // [_AstutoShellState.build], so nothing moves when the day lands.
-    return Scaffold(
-      backgroundColor: context.p.surface,
-      extendBody: true,
-      body: SafeArea(
-        bottom: false,
-        minimum: const EdgeInsets.only(top: 12),
-        child: Builder(
-          builder: (context) => Padding(
-            padding: EdgeInsets.only(
-              bottom: MediaQuery.paddingOf(context).bottom,
+    // A reader coming back: the A the launch screen drew melts into the
+    // app's own outline, so black never snaps to the page.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Scaffold(
+          backgroundColor: context.p.surface,
+          extendBody: true,
+          body: SafeArea(
+            bottom: false,
+            minimum: const EdgeInsets.only(top: 12),
+            child: Builder(
+              builder: (context) => Padding(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.paddingOf(context).bottom,
+                ),
+                child: const TodaySkeleton(),
+              ),
             ),
-            child: const TodaySkeleton(),
+          ),
+          bottomNavigationBar: _AstutoTabBar(lit: _unlit, onChanged: (_) {}),
+        ),
+        IgnorePointer(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 1, end: 0),
+            duration: const Duration(milliseconds: 520),
+            curve: Curves.easeInCubic,
+            builder: (context, shown, mark) => shown <= 0
+                ? const SizedBox.shrink()
+                : Opacity(opacity: shown, child: mark),
+            child: const LaunchMark(),
           ),
         ),
-      ),
-      bottomNavigationBar: _AstutoTabBar(lit: _unlit, onChanged: (_) {}),
+      ],
     );
   }
 }
@@ -2266,7 +2319,8 @@ class _AstutoTabBar extends StatelessWidget {
 
   /// Apple's own tab bar, on iOS 26 and later, as Instagram's is: the
   /// UIKit tab bar, so its Liquid Glass, its lens and its motion are the
-  /// system's and follow iOS; its symbols filled when lit, icons only, the
+  /// system's and follow iOS. Icons are drawn from Flutter, not SF Symbols,
+  /// since iOS fills every tab bar symbol: outlined, and filled when lit, icons only, the
   /// lit one in the ink. Nothing of its glass is ours.
   Widget _appleBar(BuildContext context) {
     final l = context.l10n;
@@ -2288,20 +2342,28 @@ class _AstutoTabBar extends StatelessWidget {
           items: [
             LiquidGlassTabItem(
               label: l.tabToday,
-              icon: const NativeLiquidGlassIcon.sfSymbol('sun.max'),
-              selectedIcon: const NativeLiquidGlassIcon.sfSymbol(
-                'sun.max.fill',
+              icon: const NativeLiquidGlassIcon.iconData(
+                Icons.wb_sunny_outlined,
+              ),
+              selectedIcon: const NativeLiquidGlassIcon.iconData(
+                Icons.wb_sunny_rounded,
               ),
             ),
             LiquidGlassTabItem(
               label: l.tabExplore,
-              icon: const NativeLiquidGlassIcon.sfSymbol('safari'),
-              selectedIcon: const NativeLiquidGlassIcon.sfSymbol('safari.fill'),
+              icon: const NativeLiquidGlassIcon.iconData(
+                Icons.explore_outlined,
+              ),
+              selectedIcon: const NativeLiquidGlassIcon.iconData(Icons.explore),
             ),
             LiquidGlassTabItem(
               label: l.tabProfile,
-              icon: const NativeLiquidGlassIcon.sfSymbol('person'),
-              selectedIcon: const NativeLiquidGlassIcon.sfSymbol('person.fill'),
+              icon: const NativeLiquidGlassIcon.iconData(
+                Icons.person_outline_rounded,
+              ),
+              selectedIcon: const NativeLiquidGlassIcon.iconData(
+                Icons.person_rounded,
+              ),
             ),
           ],
         );

@@ -194,6 +194,14 @@ void main() {
       expect(find.byType(IntroScreen), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('intro-start')));
       await _settle(tester);
+      // The few questions after the welcome, passed over.
+      if (find
+          .byKey(const ValueKey('personalize-skip'))
+          .evaluate()
+          .isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+        await _settle(tester);
+      }
       expect(find.text('2 of 3'), findsOneWidget);
       // With two picked there is no Skip to throw them away.
       final AnimatedOpacity skip = tester.widget<AnimatedOpacity>(
@@ -216,6 +224,14 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('intro-start')));
       await _settle(tester);
+      // The few questions after the welcome, passed over.
+      if (find
+          .byKey(const ValueKey('personalize-skip'))
+          .evaluate()
+          .isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+        await _settle(tester);
+      }
       await tester.tap(find.text('Skip'));
       await _settle(tester);
       final prefs = await SharedPreferences.getInstance();
@@ -336,7 +352,6 @@ void main() {
       expect(DebugLooks.introPicked, isNull);
       expect(app.introLook, DebugLooks.introShips);
     });
-
   });
 
   group('a reader who never touched the mix', () {

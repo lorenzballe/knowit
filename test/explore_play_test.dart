@@ -182,7 +182,8 @@ void main() {
 
     // The card says how it went, there and then, and counts as read.
     expect(find.byKey(ValueKey('tf-verdict-$id')), findsOneWidget);
-    expect(find.byKey(ValueKey('explore-read-$id')), findsWidgets);
+    // No tick on an ordinary card: Explore does not mark cards seen.
+    expect(find.byKey(ValueKey('explore-read-$id')), findsNothing);
     final card = PillBank.byId(id)!;
     final bool right = trueOrFalseAnswer(card);
     expect(

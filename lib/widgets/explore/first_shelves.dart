@@ -265,13 +265,26 @@ class ReadTick extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!marksProgress(pill)) return const SizedBox.shrink();
     return Semantics(
       label: context.l10n.readMark,
-      child: Icon(
-        Icons.check_circle_rounded,
+      // A small disc with a check, in the tile's corner: quiet enough to
+      // pass over, plain enough to see the card is done.
+      child: Container(
         key: ValueKey('explore-read-${pill.id}'),
-        size: size,
-        color: color.withValues(alpha: 0.8),
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: color.withValues(alpha: 0.14),
+          border: Border.all(color: color.withValues(alpha: 0.38)),
+        ),
+        alignment: Alignment.center,
+        child: Icon(
+          Icons.check_rounded,
+          size: size * 0.68,
+          color: color.withValues(alpha: 0.85),
+        ),
       ),
     );
   }

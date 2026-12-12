@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../theme.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 
 /// The disclosure screen — says up front that the cards are model-written,
@@ -38,25 +38,21 @@ class HowScreen extends StatelessWidget {
       child: Scaffold(
         backgroundColor: context.p.surface,
         body: SafeArea(
+          top: false,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // The way back stays put above what scrolls: on iOS 26 it is
-              // Apple's own glass button, a native view, and one inside a
-              // scrolling list is drawn away from its place.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(22, 12, 22, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BackCircle(
-                    onPressed: () => Navigator.of(context).pop(),
-                  ),
-                ),
-              ),
               Expanded(
-                child: SoftTop(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
+                child: BackHeaderPage(
+                  side: 22,
+                  header: Align(
+                    alignment: Alignment.centerLeft,
+                    child: BackCircle(
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                  builder: (context, top) => ListView(
+                    padding: EdgeInsets.fromLTRB(22, top + 22, 22, 24),
                     children: [
                       Text(
                         l.howTitle,

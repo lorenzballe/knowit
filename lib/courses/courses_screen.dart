@@ -11,10 +11,12 @@ import '../l10n/l10n.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
-import '../widgets/top_edge.dart' show SoftTop;
+import '../widgets/quick_return.dart' show BackHeaderPage;
+import '../widgets/ui.dart' show BackCircle;
 import 'course_progress.dart';
 import 'courses.dart';
 import 'voice.dart';
+import 'voice_player_view.dart';
 
 void openCourses(BuildContext context, {String? subject}) {
   Navigator.of(context).push(
@@ -40,35 +42,38 @@ String kindName(LessonKind k) => switch (k) {
   LessonKind.watch => 'Watch',
 };
 
-/// A plain page frame: a back arrow and a title over [child].
+/// A plain page frame: the way back and a title over the page, which runs
+/// up under them to the top of the screen and goes soft there, as Tune your
+/// mix does (BackHeaderPage). [builder] is given the room to leave at the
+/// page's top.
 class _Page extends StatelessWidget {
-  const _Page({required this.title, required this.child});
+  const _Page({required this.title, required this.builder});
   final String title;
-  final Widget child;
+  final Widget Function(BuildContext context, double top) builder;
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
     return Scaffold(
       backgroundColor: p.surface,
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          children: [
-            SizedBox(
-              height: 52,
-              child: Row(
+      body: Column(
+        children: [
+          Expanded(
+            child: BackHeaderPage(
+              side: 16,
+              header: Row(
                 children: [
-                  IconButton(
+                  BackCircle(
                     key: const ValueKey('courses-back'),
-                    icon: Icon(Icons.arrow_back_ios_new_rounded, color: p.ink),
                     onPressed: () => Navigator.of(context).maybePop(),
                   ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
                       style: AppText.body(
                         size: 16,
                         weight: FontWeight.w600,
@@ -76,14 +81,16 @@ class _Page extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 48),
+                  const SizedBox(width: 44 + 12),
                 ],
               ),
+              builder: builder,
             ),
-            Expanded(child: child),
-            const MiniVoicePlayer(),
-          ],
-        ),
+          ),
+          // The small player floats over the page's foot (VoicePlayerHost);
+          // this keeps the page's last button clear of it.
+          const VoicePlayerRoom(),
+        ],
       ),
     );
   }
@@ -120,21 +127,19 @@ class _CoursesScreenState extends State<CoursesScreen> {
     }
     return _Page(
       title: 'Courses',
-      child: SoftTop(
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) => GridView.builder(
-            key: const ValueKey('courses-list'),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
-              childAspectRatio: 1.45,
-            ),
-            itemCount: kMixSubjects.length,
-            itemBuilder: (context, i) => _SubjectTile(subject: kMixSubjects[i]),
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) => GridView.builder(
+          key: const ValueKey('courses-list'),
+          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 32),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 14,
+            crossAxisSpacing: 14,
+            childAspectRatio: 1.45,
           ),
+          itemCount: kMixSubjects.length,
+          itemBuilder: (context, i) => _SubjectTile(subject: kMixSubjects[i]),
         ),
       ),
     );
@@ -237,18 +242,16 @@ class SubjectCoursesScreen extends StatelessWidget {
     final List<Course> shown = coursesOf(subject.key);
     return _Page(
       title: context.l10n.subjectName(subject.key),
-      child: SoftTop(
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) => ListView.separated(
-            key: const ValueKey('subject-courses'),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            itemCount: shown.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, i) => CourseTile(
-              course: shown[i],
-              onTap: () => openCourse(context, shown[i]),
-            ),
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) => ListView.separated(
+          key: const ValueKey('subject-courses'),
+          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 32),
+          itemCount: shown.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          itemBuilder: (context, i) => CourseTile(
+            course: shown[i],
+            onTap: () => openCourse(context, shown[i]),
           ),
         ),
       ),
@@ -279,18 +282,22 @@ class CourseTile extends StatelessWidget {
         ),
         child: Row(
           children: [
+            // The course's cover, as an audiobook's (lib/courses/cover.dart).
             Container(
-              width: 58,
-              height: 72,
               decoration: BoxDecoration(
-                color: course.color,
                 borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.35),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
-              alignment: Alignment.center,
-              child: SubjectIcon(
-                subject: course.subject.key,
-                size: 28,
-                ink: Colors.black,
+              child: CourseCover(
+                spec: CoverSpec.of(course),
+                size: 104,
+                radius: 12,
               ),
             ),
             const SizedBox(width: 14),
@@ -395,37 +402,32 @@ class CourseScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Page(
       title: course.title,
-      child: SoftTop(
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) {
-            final List<Lesson> all = course.lessons;
-            final int done = CourseProgress.instance.doneIn(
-              all.map((l) => l.id),
-            );
-            final int nextAt = all.indexWhere(
-              (l) => !CourseProgress.instance.isDone(l.id),
-            );
-            return ListView(
-              key: const ValueKey('course-lessons'),
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 48),
-              children: [
-                _CourseHead(course: course, done: done, total: all.length),
-                for (final (int pi, CoursePart part)
-                    in course.parts.indexed) ...[
-                  const SizedBox(height: 22),
-                  _PartBanner(course: course, number: pi + 1, part: part),
-                  _Trail(
-                    course: course,
-                    lessons: part.lessons,
-                    first: all.indexOf(part.lessons.first),
-                    nextAt: nextAt,
-                  ),
-                ],
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) {
+          final List<Lesson> all = course.lessons;
+          final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
+          final int nextAt = all.indexWhere(
+            (l) => !CourseProgress.instance.isDone(l.id),
+          );
+          return ListView(
+            key: const ValueKey('course-lessons'),
+            padding: EdgeInsets.fromLTRB(16, top + 8, 16, 48),
+            children: [
+              _CourseHead(course: course, done: done, total: all.length),
+              for (final (int pi, CoursePart part) in course.parts.indexed) ...[
+                const SizedBox(height: 22),
+                _PartBanner(course: course, number: pi + 1, part: part),
+                _Trail(
+                  course: course,
+                  lessons: part.lessons,
+                  first: all.indexOf(part.lessons.first),
+                  nextAt: nextAt,
+                ),
               ],
-            );
-          },
-        ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -472,6 +474,20 @@ class _CourseHead extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
+              PlayAllButton(
+                label: done > 0 && done < total ? 'Play the rest' : 'Play all',
+                items: [
+                  for (final Lesson l in course.lessons.skip(
+                    done >= total
+                        ? 0
+                        : course.lessons.indexWhere(
+                            (l) => !CourseProgress.instance.isDone(l.id),
+                          ),
+                  ))
+                    VoiceItem.of(course, l),
+                ],
+              ),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Text(
@@ -505,7 +521,7 @@ class _CourseHead extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        SubjectIcon(subject: course.subject.key, size: 54, ink: Colors.black),
+        SubjectIcon(subject: course.subject.name, size: 54, ink: Colors.black),
       ],
     ),
   );
@@ -825,61 +841,57 @@ class LessonScreen extends StatelessWidget {
     final int n = all.indexOf(lesson) + 1;
     return _Page(
       title: course.title,
-      child: Column(
+      builder: (context, top) => Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: _Bar(share: n / all.length, color: course.color),
-          ),
           Expanded(
-            child: SoftTop(
-              child: ListView(
-                key: const ValueKey('lesson-body'),
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                children: [
-                  Text(
-                    'LESSON $n OF ${all.length} · '
-                    '${kindName(lesson.kind).toUpperCase()}',
-                    style: AppText.label(size: 11, color: course.color),
+            child: ListView(
+              key: const ValueKey('lesson-body'),
+              padding: EdgeInsets.fromLTRB(20, top + 4, 20, 24),
+              children: [
+                _Bar(share: n / all.length, color: course.color),
+                const SizedBox(height: 20),
+                Text(
+                  'LESSON $n OF ${all.length} · '
+                  '${kindName(lesson.kind).toUpperCase()}',
+                  style: AppText.label(size: 11, color: course.color),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  lesson.title,
+                  style: AppText.display(size: 28, height: 1.1, color: p.ink),
+                ),
+                const SizedBox(height: 18),
+                switch (lesson.kind) {
+                  LessonKind.watch => LessonFilm(
+                    course: course,
+                    lesson: lesson,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    lesson.title,
-                    style: AppText.display(size: 28, height: 1.1, color: p.ink),
+                  LessonKind.listen => LessonAudio(
+                    course: course,
+                    lesson: lesson,
                   ),
-                  const SizedBox(height: 18),
-                  switch (lesson.kind) {
-                    LessonKind.watch => LessonFilm(
-                      course: course,
-                      lesson: lesson,
+                  LessonKind.read => ListenButton(
+                    id: lesson.id,
+                    text: lesson.script,
+                    title: lesson.title,
+                    color: course.color,
+                  ),
+                },
+                const SizedBox(height: 22),
+                for (final String para in lesson.paragraphs) ...[
+                  Text(
+                    para,
+                    style: AppText.body(
+                      size: 17,
+                      height: 1.5,
+                      color: lesson.kind == LessonKind.read
+                          ? p.ink
+                          : p.inkMuted,
                     ),
-                    LessonKind.listen => LessonAudio(
-                      course: course,
-                      lesson: lesson,
-                    ),
-                    LessonKind.read => ListenButton(
-                      id: lesson.id,
-                      text: lesson.script,
-                      title: lesson.title,
-                      color: course.color,
-                    ),
-                  },
-                  const SizedBox(height: 22),
-                  for (final String para in lesson.paragraphs) ...[
-                    Text(
-                      para,
-                      style: AppText.body(
-                        size: 17,
-                        height: 1.5,
-                        color: lesson.kind == LessonKind.read
-                            ? p.ink
-                            : p.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                  ],
+                  ),
+                  const SizedBox(height: 14),
                 ],
-              ),
+              ],
             ),
           ),
           Padding(
@@ -1028,16 +1040,11 @@ class LessonAudio extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   GestureDetector(
-                    onTap: () => v.setSpeed(switch (v.speed) {
-                      1 => 1.25,
-                      1.25 => 1.5,
-                      1.5 => 2,
-                      _ => 1,
-                    }),
+                    onTap: () => v.setSpeed(v.nextSpeed),
                     child: SizedBox(
                       width: 52,
                       child: Text(
-                        '${v.speed}x',
+                        speedLabel(v.speed),
                         textAlign: TextAlign.center,
                         style: AppText.body(
                           size: 14,
@@ -1048,18 +1055,18 @@ class LessonAudio extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    iconSize: 30,
-                    color: p.ink,
-                    icon: const Icon(Icons.replay_10_rounded),
-                    onPressed: mine
-                        ? () => v.skip(const Duration(seconds: -10))
-                        : null,
+                    tooltip: 'Back 15 seconds',
+                    icon: Skip15Icon(
+                      forward: false,
+                      size: 30,
+                      color: mine ? p.ink : p.inkFaint,
+                    ),
+                    onPressed: mine ? () => v.skip(-VoicePlayer.skipBy) : null,
                   ),
                   const SizedBox(width: 6),
                   GestureDetector(
                     key: const ValueKey('lesson-audio-play'),
-                    onTap: () =>
-                        v.toggle(lesson.id, lesson.script, title: lesson.title),
+                    onTap: () => v.toggleLesson(course, lesson),
                     child: Container(
                       width: 68,
                       height: 68,
@@ -1076,12 +1083,13 @@ class LessonAudio extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   IconButton(
-                    iconSize: 30,
-                    color: p.ink,
-                    icon: const Icon(Icons.forward_10_rounded),
-                    onPressed: mine
-                        ? () => v.skip(const Duration(seconds: 10))
-                        : null,
+                    tooltip: 'Forward 15 seconds',
+                    icon: Skip15Icon(
+                      forward: true,
+                      size: 30,
+                      color: mine ? p.ink : p.inkFaint,
+                    ),
+                    onPressed: mine ? () => v.skip(VoicePlayer.skipBy) : null,
                   ),
                   const SizedBox(width: 52),
                 ],
@@ -1182,7 +1190,7 @@ class _LessonFilmState extends State<LessonFilm>
         );
         return GestureDetector(
           key: const ValueKey('lesson-film'),
-          onTap: () => v.toggle(l.id, l.script, title: l.title),
+          onTap: () => v.toggleLesson(widget.course, l),
           child: AspectRatio(
             aspectRatio: 16 / 10,
             child: ClipRRect(
@@ -1272,65 +1280,6 @@ class _LessonFilmState extends State<LessonFilm>
                   );
                 },
               ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// The bar at the foot of the courses' pages while something plays.
-class MiniVoicePlayer extends StatelessWidget {
-  const MiniVoicePlayer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final VoicePlayer v = VoicePlayer.instance;
-    return ListenableBuilder(
-      listenable: v,
-      builder: (context, _) {
-        if (v.current == null) return const SizedBox.shrink();
-        return Container(
-          key: const ValueKey('mini-voice-player'),
-          margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-          padding: const EdgeInsets.fromLTRB(14, 8, 6, 8),
-          decoration: BoxDecoration(
-            color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: p.line),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Row(
-              children: [
-                Icon(Icons.graphic_eq_rounded, color: p.ink, size: 20),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    v.title ?? 'Playing',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.body(
-                      size: 14,
-                      weight: FontWeight.w600,
-                      color: p.ink,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  icon: Icon(
-                    v.playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: p.ink,
-                  ),
-                  onPressed: v.playing ? v.pause : v.resume,
-                ),
-                IconButton(
-                  icon: Icon(Icons.close_rounded, color: p.inkMuted),
-                  onPressed: v.stop,
-                ),
-              ],
             ),
           ),
         );

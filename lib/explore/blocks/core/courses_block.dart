@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../courses/course_progress.dart';
 import '../../../courses/courses.dart';
 import '../../../courses/courses_screen.dart';
+import '../../../courses/voice_player_view.dart' show ContinueListeningCard;
 import '../../../data/topics.dart' show topicKeyForName;
 import '../../../theme.dart';
 import '../../explore_block.dart';
@@ -50,27 +51,39 @@ class CoursesBlock extends ExploreBlock with SectionLayout {
           ),
         ),
       ),
-      child: SizedBox(
-        height: 196,
-        child: ListenableBuilder(
-          listenable: CourseProgress.instance,
-          builder: (context, _) => ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: shown.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 12),
-            itemBuilder: (context, i) => SizedBox(
-              width: 300,
-              child: CourseTile(
-                course: shown[i],
-                onTap: () {
-                  host.note(section, 'course opened', {'course': shown[i].id});
-                  openCourse(context, shown[i]);
-                },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // The lesson last heard, picked up where it was left (4books'
+          // "Continue with"); nothing when there is none.
+          ContinueListeningCard(
+            onPlay: () => host.note(section, 'listening resumed', const {}),
+          ),
+          SizedBox(
+            height: 196,
+            child: ListenableBuilder(
+              listenable: CourseProgress.instance,
+              builder: (context, _) => ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: shown.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 12),
+                itemBuilder: (context, i) => SizedBox(
+                  width: 300,
+                  child: CourseTile(
+                    course: shown[i],
+                    onTap: () {
+                      host.note(section, 'course opened', {
+                        'course': shown[i].id,
+                      });
+                      openCourse(context, shown[i]);
+                    },
+                  ),
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

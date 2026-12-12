@@ -28,3 +28,22 @@ String? placeLineOf(BuildContext context, CardPlace? card, Place? home) {
     PlaceFit.none => card.city ?? region ?? country,
   };
 }
+
+/// The same reason, as short as the small pill at the very top of the
+/// card says it, beside the subject: "Near Como", "In Lombardy". The whole
+/// reason is on the back, under Why this card. Null on a card for
+/// everybody.
+String? placePillOf(BuildContext context, CardPlace? card, Place? home) {
+  if (card == null) return null;
+  final String? region = card.region == null
+      ? null
+      : regionDisplayName(card.region!) ?? card.region;
+  final String country = countryDisplayName(card.country);
+  final l = context.l10n;
+  return switch (placeFit(card, home)) {
+    PlaceFit.city => l.placePillNear(card.city ?? country),
+    PlaceFit.region => l.placePillIn(region ?? country),
+    PlaceFit.country => l.placePillIn(country),
+    PlaceFit.none => card.city ?? region ?? country,
+  };
+}
