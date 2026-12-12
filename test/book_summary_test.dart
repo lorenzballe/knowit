@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/analytics.dart';
 import 'package:astuto/books/book_player.dart';
+import 'package:astuto/courses/listen_controls.dart';
 import 'package:astuto/books/book_player_view.dart';
 import 'package:astuto/books/summary_reader.dart';
 import 'package:astuto/data/book_summaries.dart';
@@ -396,6 +397,31 @@ void main() {
     await bookPage(tester, app, _book(app, id), weekly: id);
     expect(find.byKey(const ValueKey('summary-free-note')), findsNothing);
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a book is heard like a lesson: the same speeds, and a sleep '
+      'timer that stops at the end of the part', (tester) async {
+    final AppState app = await readyApp({'knowit.plus': true});
+    final BookPlayer player = await play(app, 'influence');
+    await tester.pump();
+    await player.setSpeed(ListenControls.after(player.speed));
+    expect(player.speed, 1.25);
+    expect(audio.speed, 1.25);
+
+    player.setSleep(atEnd: true);
+    expect(player.sleepAtEnd, isTrue);
+    expect(audio.playing, isTrue);
+    audio.finish(); // the part read: its breath begins, and the voice stops
+    await tester.pump();
+    expect(audio.playing, isFalse);
+    expect(player.sleepAtEnd, isFalse);
+
+    player.setSleep(after: const Duration(minutes: 5));
+    expect(player.sleepLeft, isNotNull);
+    player.cancelSleep();
+    expect(player.sleepLeft, isNull);
+    await BookPlayer.stopAll();
     expect(tester.takeException(), isNull);
   });
 
