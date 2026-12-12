@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "book": "deep-work",
+ "title": "Deep Work",
+ "author": "Cal Newport",
+ "year": 2016,
+ "language": "en",
+ "words": 2063,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "The value of focus",
+   "text": [
+    "Cal Newport opens with a claim that sounds old-fashioned: the ability to focus without distraction on a demanding task is becoming both rarer and more valuable. He calls this deep work, professional activity performed in a state of distraction-free concentration that pushes cognitive abilities to their limit. Deep work creates new value, improves skill and is hard for others to copy. Shallow work, by contrast, is logistical, is usually done while distracted, and rarely creates much that is new.",
+    "Newport, a computer science professor at Georgetown University, builds the case from his own field and from people who work at the edge of their knowledge. He argues that the economy rewards those who can master hard material quickly, and that the ability to learn complicated things is a skill that can be trained. Those who learn fast and produce high quality work can capture a large share of the rewards, while those who spend their days answering messages are easy to replace.",
+    "He states a hypothesis at the heart of the book: those who cultivate a deep life will thrive. The hypothesis has two parts. The first is that the ability to focus deeply is a real productivity advantage. The second is that this ability is fragile, because modern tools and habits, especially constant email and social media, train the mind to seek small rewards and to resist sustained effort.",
+    "Newport does not reject technology. He argues that the way we use it matters, and that many people adopt tools without asking whether those tools serve their goals. The chapters that follow give readers a way to decide what deserves their attention, and then to protect the time needed to give it. The first step is to recognise that focus is a skill, and a skill that can be lost through neglect.",
+    "Newport's hypothesis has a practical side. Readers are asked to notice how often their attention moves during a working hour, and to count the number of times they switch tasks. Most people are surprised by the total. The count gives a baseline, and a baseline makes it possible to decide which habits to change first and how much time to protect."
+   ]
+  },
+  {
+   "title": "The hive mind and the scarce mind",
+   "text": [
+    "Newport describes a style of work he calls the hyperactive hive mind. In offices built around email and instant messages, people spend much of the day responding to requests, checking inboxes and trying to guess what colleagues need from them. The approach feels productive, because each reply is visible, but it crowds out the sustained thinking that produces real results. Newport argues that many organisations have made the hive mind their default without any evidence that it works well.",
+    "The second reason focus is scarce concerns the way people handle time. When every spare moment is filled with a quick check, the mind never settles into the state a hard problem requires. Newport notes that switching tasks carries a cost, because part of the attention lingers on the task just left. A person who checks email between paragraphs of a report writes more slowly and with less clarity, even when each break lasts only seconds.",
+    "Newport's answer is not to work harder in the same way, but to work differently. He points out that many accomplished people guard their concentration fiercely, and that some of them produce only a few high quality results each year. The aim is not the volume of output but its depth, measured by what the work makes possible and how much it is worth to others who depend on it.",
+    "This section of the book also argues that the market has begun to notice. People who can produce excellent work in a few focused hours are rare, and so their time becomes valuable. Newport wants readers to see deep work as an advantage they can build, rather than as a luxury reserved for monks or for professors with generous schedules.",
+    "Newport also points out that deep work is hard to measure with the tools managers commonly use, such as counts of messages sent or hours logged in meetings. Work that produces one important idea may look slower than work that produces a dozen small replies, even when the first is worth far more. Seeing this gap is the first step toward valuing depth."
+   ]
+  },
+  {
+   "title": "Four ways to schedule depth",
+   "text": [
+    "Newport describes four philosophies for fitting deep work into a working life. The monastic philosophy removes shallow obligations almost entirely, much as religious orders once did, and organises life around the work that matters most. It suits people whose jobs allow such a choice, and Newport acknowledges that most people cannot simply cut their commitments. The rest of the chapter shows how to work within the constraints people actually face.",
+    "The bimodal philosophy divides time into two modes: long stretches for deep work, and the rest for everything else. Newport gives the example of Bill Gates, who was known for taking a week alone, away from distractions, twice a year to read and think. The bimodal approach fits people with flexible calendars who can protect a block of days or weeks, and it works best when the deep period is clearly fenced off from the shallow one.",
+    "The rhythmic philosophy turns deep work into a habit. Instead of waiting for large blocks of free time, a person commits to a fixed daily period, perhaps the first hour of the morning, and does the deep work at the same time each day. Newport argues that rhythm lowers the cost of starting, because the mind knows what the time is for. For most people this is the most practical of the four, since it builds the habit without requiring a special holiday.",
+    "The journalistic philosophy is the most flexible and the most demanding. It asks people to switch into deep work whenever a gap appears, such as a train journey or an hour between meetings, and to do it well despite the interruptions. Newport admits this is hard, but he argues that a practised mind can slip into focus quickly. He presents the four philosophies as options, so that readers can choose the one that fits their work and then adjust it over time.",
+    "Newport adds a practical caution. Whichever philosophy a person chooses, the plan needs to say where and when deep work takes place, and it should be reviewed when circumstances change. A schedule that works in a quiet season may fail during a busy project, and a good plan is one that can be adapted without being abandoned."
+   ]
+  },
+  {
+   "title": "Rituals, rules and shutdowns",
+   "text": [
+    "Newport argues that success in deep work depends on rituals. A ritual is a set of conditions that signals to the mind that focus is about to begin: the same place, the same duration and the same routine of preparation. He suggests asking three questions: where will I work, how long will I work and what will the rules be. Once these choices are made, the struggle to begin shrinks and the state of concentration becomes easier to enter.",
+    "The rules he recommends are specific. Some people allow no internet access during deep work, some permit only a single pre-set goal, and some keep the phone out of the room altogether. Newport notes that a grand gesture, such as booking a hotel room to finish a manuscript, can raise the stakes. The key lies in making the rules explicit, so that the decision to be distracted is settled in advance rather than at the moment of temptation.",
+    "He also describes the shutdown ritual, which he uses at the end of each workday. The person reviews every open commitment, notes what needs to happen tomorrow, and then declares the workday finished. Newport argues that an explicit shutdown lets the mind stop worrying about unfinished tasks. Without one, the thoughts return in the evening, and the attention that should be resting drifts back to work.",
+    "Newport accepts that rituals will sometimes fail, and he suggests that the practical response is to adjust the ritual rather than abandon it. He presents scheduling as a tool rather than a punishment. Every part of the working day should have an assigned purpose, even if that purpose is rest or a meal, so that time is spent by choice rather than driven by the pressure of the next message.",
+    "Newport also suggests keeping the ritual as simple as possible. A long checklist before each session can become a reason to skip the session. A few clear steps, such as clearing the desk, setting a timer and opening the one document needed, are usually enough to mark the move into focus."
+   ]
+  },
+  {
+   "title": "Quitting the shallow",
+   "text": [
+    "The fifth part of the book addresses shallow work: the emails, meetings and small tasks that fill most professional days. Newport suggests that people should ask how much time shallow work deserves, and then keep it within that budget. Every new commitment consumes a share of attention that could have gone to deep work, so the choice about what to accept deserves deliberate thought.",
+    "He recommends making a clear decision about each message, and suggests that busy people check their inboxes on a fixed schedule rather than leaving them open all day. He points out that replies which can wait a few hours rarely cause real harm, and that the expectation of an instant answer is often created by habit rather than by any genuine need.",
+    "Newport also argues for different communication norms within teams. Instead of a constant stream of chat, a team can agree on a clear process for requests, with expected response times and specific channels for urgent matters. The aim is a shared rhythm rather than a permanent state of availability. The benefit reaches beyond any one person, since a team that protects deep work has more of it to share.",
+    "Shallow work is not always wasteful, Newport concedes, since much of it is necessary. The question is whether it is done on purpose, in a way that leaves room for the work that matters most. He proposes a simple test. A person should be able to say what their deep work is for, and then ensure that the rest of the schedule does not crowd it out.",
+    "Newport adds that saying no becomes easier when a person knows what their deep work is for. A clear purpose makes it simpler to decline a request that serves someone else's convenience more than the work that matters. The skill is less about rudeness than about being honest regarding what can be done well in the time available."
+   ]
+  },
+  {
+   "title": "Boredom, craft and the long run",
+   "text": [
+    "The final part of the book takes up the question of how to sustain depth over the long term. Newport argues that the ability to concentrate can be trained, much like physical fitness, and that it weakens when it goes unused. He recommends regular practice, and he says the mind learns to resist distraction when it is repeatedly asked to stay with a difficult thought.",
+    "He is especially direct about social media. Newport recommends a digital declutter: a period, around thirty days, in which people stop using optional technologies that add little value, and then reintroduce only those that clearly serve their goals. He argues that most tools are adopted for small benefits that add up to a large cost in attention, and that a deliberate test is the only reliable way to know which ones deserve a place.",
+    "Boredom also has a role. Newport suggests that people who never allow themselves a quiet moment lose the capacity for sustained thought. Walks, unhurried meals and time without a screen give the mind room to wander and to connect ideas. He presents boredom not as a problem to be solved but as the condition in which deep thinking often begins.",
+    "The book ends with an argument about craft. Newport believes that people who spend time on demanding work become more skilled, more satisfied and more useful to others. Deep work, in his account, is a way of making things that matter, and the willingness to focus on them is a choice open to anyone who decides to protect the time for it.",
+    "Newport also recommends reviewing one's progress with the same seriousness given to any craft. A person who keeps a simple record of hours spent in deep work, and of what that work produced, can see whether the practice is improving. The record turns a vague wish to be more focused into something that can be checked and refined."
+   ]
+  }
+ ],
+ "sources": [
+  "Cal Newport, Deep Work: Rules for Focused Success in a Distracted World (Grand Central Publishing, 2016), ISBN 9781455586691, https://openlibrary.org/isbn/9781455586691"
+ ]
+}

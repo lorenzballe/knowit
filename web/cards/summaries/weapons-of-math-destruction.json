@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "book": "weapons-of-math-destruction",
+ "title": "Weapons of Math Destruction",
+ "author": "Cathy O'Neil",
+ "year": 2016,
+ "language": "en",
+ "words": 2064,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Models that run on automatic",
+   "text": [
+    "Cathy O'Neil opens her book with a definition. A model is a simplified representation of reality, built to make predictions and guide decisions. Models are everywhere: in the credit score that decides a loan, the algorithm that ranks a job application, and the formula that helps decide how long a person stays in prison. O'Neil, who worked as a quantitative analyst before turning to public writing, argues that most of these models are not neutral. They embed the opinions of the people who built them.",
+    "The word model can sound technical, but people meet models daily without noticing. A ranking, a score or a recommendation is a model at work. What matters most is not whether a model uses mathematics but whether anyone can account for it. A model built by a team that never explains its reasoning, and applied to people who cannot inspect it, deserves the same scrutiny as any other powerful institution.",
+    "Some models are harmless. A spreadsheet that estimates the cost of a shipment is useful, and its errors can be corrected quickly. O'Neil reserves the name \"weapons of math destruction\" for a narrower group, models that share three features. They are opaque, so the people they judge cannot see how decisions are made. They operate at scale, so a single model touches thousands or millions of lives. And they are damaging, often falling hardest on people with the least power to contest them.",
+    "The three features reinforce one another. An opaque model cannot be challenged, a scalable model spreads its mistakes widely, and a damaging model turns those mistakes into lost jobs, homes or freedom. O'Neil's point is that the destructive force of such models comes less from the mathematics than from the institutions that deploy them without accountability.",
+    "O'Neil also stresses the feedback loops that make these systems self-confirming. A model that predicts failure can help produce the failure it predicts, if it denies the opportunities that would have prevented it. The cases that follow show how this happens in education, lending, criminal justice and policing. They begin with a teacher who was dismissed on the strength of a score."
+   ]
+  },
+  {
+   "title": "A teacher and a score",
+   "text": [
+    "O'Neil's first detailed case concerns teacher evaluation. In Washington, D.C., a school district introduced a system called IMPACT, which rated teachers partly with a value-added model. The model estimated how much a teacher's students improved on standardised tests, compared with what would be expected from their backgrounds, and turned that estimate into a numerical score that could lead to dismissal.",
+    "One teacher rated poorly was Sarah Wysocki, who had received strong reviews from her principal and was regarded as an effective teacher. Under the system's numbers she was ranked low and was dismissed. The district defended the model as objective, and its designers argued that the score was a statistical signal rather than a verdict on any person. Wysocki's case showed how little the people affected could learn about the reasons behind their score.",
+    "O'Neil points to several problems. Value-added estimates rest on small numbers of students, so they swing widely from year to year and carry large margins of error. The model's workings were hard for educators to examine, and the district did not make clear how the scores were computed in a form teachers could check. A system that punishes people on the basis of an estimate that cannot be verified is the kind of model O'Neil has in mind.",
+    "The case also shows a feedback loop. Teachers who fear low scores may teach to the test, narrowing the curriculum, and the scores then reflect that narrowing rather than real learning. A model meant to measure quality begins to shape the thing it measures. O'Neil asks what it means for a society to hand a judgement of professional worth to a process that nobody can fully explain.",
+    "The teacher's case also shows how a model can be defended by its overall results. Supporters pointed to the system's general aims and argued that it was improving schools, while critics pointed to the particular teachers who had been wrongly labelled. O'Neil notes that averages can hide individual injustice, and that a model judged only by its overall performance may still do serious harm to the people it rates unfairly."
+   ]
+  },
+  {
+   "title": "Rankings, prisons and proxies",
+   "text": [
+    "A second family of models is built on proxies. A proxy is a stand-in for something hard to measure, and a model's accuracy depends on how well the stand-in tracks the real target. O'Neil shows how the choice of proxies can quietly encode bias. Postal code is a common example. Lenders and insurers have used where a person lives as a predictor of risk, and because residential patterns follow race and income, the postal code can carry those inequalities into the price of a loan or a policy.",
+    "College rankings work in a similar way. The widely read rankings of American universities reward factors such as selectivity, spending and graduation rates, and schools respond by optimising for those measures. The rankings reward selectivity, so schools encourage applications they expect to reject, and they spend on amenities that impress the people compiling the tables. The model shapes the institution it claims only to describe.",
+    "Criminal justice offers the most consequential example. Recidivism models are used to help estimate how likely a defendant is to be arrested again, and the results can inform decisions about bail, sentences and parole. O'Neil shows that such models often lean on features such as neighbourhood and family history. A person can be judged by the circumstances of the people around them, and by records that reflect earlier police and court choices, rather than by anything they have done.",
+    "The common thread is the proxy problem. A model that uses postal codes, purchase histories or past arrests does not measure guilt, ability or risk directly. It measures correlates, and when those correlates reflect old inequalities, the model reproduces them with an appearance of scientific neutrality. O'Neil asks readers to consider what a model is really measuring before accepting its verdict.",
+    "Credit scores and insurance models show how such proxies spread. A model that treats a person's past borrowing and payment record as a verdict on character can penalise people who lack steady incomes, who live far from a bank or who were treated unfairly in the past. Because many institutions use the same scores, one poor rating can close doors across an economy, and the person affected may never learn which number was responsible."
+   ]
+  },
+  {
+   "title": "Profiting from the vulnerable",
+   "text": [
+    "Some models are built to find customers rather than to judge them, and O'Neil shows how these can prey on people in need. Online advertising and data brokers sort people into categories. A person who searches for debt relief, or who clicks on an advertisement for quick money, may end up on a list sold to lead generators, who pass the names on to lenders or colleges.",
+    "For-profit colleges are a striking example. O'Neil describes how companies used targeting to find prospective students who appeared to be struggling financially or had recently lost work, and then sold them places on programmes whose value was uncertain. Many students borrowed heavily and left without degrees or jobs, and the loans remained. From the company's point of view the system worked, since it found people willing to sign.",
+    "Payday lending and other high-cost credit follow similar logic. A model can learn that people in a precarious position will accept terms they would reject if they had time to think, and it can offer them loans at high interest. The model is tuned to the lender's return, and the borrower's wellbeing appears nowhere in the calculation. Each loan that rolls over adds to the profit and to the damage.",
+    "O'Neil stresses that these models are rational from the perspective of the firms that use them. A company that maximises the return on its marketing has no incentive to ask whether the customers it finds are being helped. The result is a system in which the most vulnerable people are the most valuable targets, and the cost of being found is paid by those with the least protection.",
+    "The same techniques can be turned on people in crisis. A model that learns which users respond to urgent messages can send them at the moments when they are least able to resist. O'Neil argues that the people who build such systems rarely intend harm. The harm arises because the goal is narrow, the feedback is measured in sales, and the people affected by the outcome took no part in the design."
+   ]
+  },
+  {
+   "title": "Feedback loops in policing",
+   "text": [
+    "Policing offers the clearest illustration of a feedback loop. Predictive policing software promises to forecast where crime will occur, so that patrols can be sent to the right places. O'Neil explains that such systems are typically trained on historical crime data, and that crime data records arrests and reports, not the offences that go unreported or unseen.",
+    "A model trained on arrests therefore learns about policing as much as about crime. It inherits the choices that produced the arrests in the first place, and nothing in the data marks which records reflect where officers were sent rather than where offences happened.",
+    "If police have historically patrolled poor neighbourhoods more heavily, those neighbourhoods will have more recorded arrests. The model reads those records as a sign of higher crime and sends more officers to the same streets. More patrols produce more arrests, and those arrests feed the model again. The loop confirms itself. The model appears accurate because it is measuring the consequences of its own earlier decisions.",
+    "O'Neil points out that the loop has human costs. Residents of heavily patrolled areas face more stops, searches and arrests, many for minor offences, and a criminal record can make it harder to find work or housing. The data then looks worse for those neighbourhoods, and the next round of the model is trained on that worse data. A neighbourhood can be trapped by its own history.",
+    "The problem is not that police should never use data. It is that the data was never a neutral record of crime. O'Neil argues that departments should ask what the data represents, whether the model's predictions are checked against independent evidence, and whether residents have any say in how their neighbourhoods are policed. Without such questions, a model can make an unfair pattern look like an objective fact."
+   ]
+  },
+  {
+   "title": "Accountability for the models",
+   "text": [
+    "The final part turns to remedies. O'Neil does not argue that mathematics should be abandoned. She argues that models which affect people's lives should meet the standards of accountability that apply to other powerful institutions. A model that decides who gets a job, a loan or a sentence should be open to inspection, should be tested for harm, and should give the people it affects a way to contest its results.",
+    "She proposes that data scientists adopt a professional ethic, something like the oath taken by doctors, that would commit them to consider the effects of their work on the people it touches. Engineers who build bridges answer for their failures, and O'Neil suggests that builders of models should answer for theirs in the same way, through audits, records and the possibility of liability.",
+    "O'Neil also argues that people affected by a model deserve a way to appeal its verdict. A person rejected by an automated system should be told which factors counted against them and should be able to supply information that corrects the record. Without such routes, a model becomes a final authority with no obligation to explain itself, and the people it judges have no means of showing that it was wrong.",
+    "O'Neil is also clear that some models are good. A well-designed model that is transparent, tested against real outcomes and used to help rather than to punish can improve decisions. Her criticism is directed at a specific combination of opacity, scale and damage, and she expects that many of the most harmful models could be redesigned to avoid it. The question she asks throughout is who benefits and who pays.",
+    "The book closes with a warning that the models will not reform themselves. Companies have commercial reasons to keep their systems secret, and institutions have reasons to trust a score that spares them the work of judgement. O'Neil's hope is that citizens, regulators and the people who build these systems will insist on asking what a model is optimising for, and whether it is fair to the people it judges."
+   ]
+  }
+ ],
+ "sources": [
+  "Cathy O'Neil, Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy (2016), ISBN 9780553418835, https://openlibrary.org/isbn/9780553418835"
+ ]
+}

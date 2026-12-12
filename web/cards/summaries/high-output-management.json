@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "book": "high-output-management",
+ "title": "High Output Management",
+ "author": "Andrew S. Grove",
+ "year": 1983,
+ "language": "en",
+ "words": 2049,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Output as the measure of managing",
+   "text": [
+    "Andrew Grove wrote High Output Management in 1983, drawing on his own experience at Intel. He had joined the young semiconductor company as one of its early employees, and he later ran it as its chief executive. The book is a practical guide for people who manage others, and it is unusually direct about what managers are for. Grove's answer is that a manager's job is to produce output, and that a manager's output is measured by what the organisation achieves under his influence.",
+    "This definition changes the way a manager thinks about the working day. Activity is not output. Attending meetings, writing reports and reviewing plans all have value only if they make the organisation do something it would not otherwise do. Grove asks managers to test their work against that standard and to notice which of their hours produce results and which merely fill the calendar.",
+    "He also insists that managers are responsible for the output of other people. Their success depends on the people who work for them, on how well those people are directed and developed, and on how the manager divides attention among competing tasks. A manager who does everything personally may look busy, but the organisation's output is limited by what one person can do with his own hands and head.",
+    "The rest of the book is an attempt to show how a manager can raise output. The main levers are leverage, the way a manager's time is spent, the conduct of meetings, the matching of direction to the people being directed, the use of indicators and feedback, and the handling of rewards and of the manager's own boss. Each of these is a practical matter, and Grove treats each one as something that can be learned and improved.",
+    "Grove writes as someone who had made the transition from engineer to manager and who had seen many colleagues struggle with it. His tone is blunt, and his examples come from the work of making chips, but his argument applies to any organisation in which knowledge work is done by teams. The question he asks is simple and demanding: what has this manager's organisation produced, and how much of it is due to him?"
+   ]
+  },
+  {
+   "title": "Leverage and the manager's time",
+   "text": [
+    "Grove's central tool is leverage. A manager's time is limited, but its effect can be multiplied through the work of others. He distinguishes between the output a manager produces with his own effort and the output that can be extended through the people, tools and routines he sets up. A good manager is one who makes each hour count for many hours of other people's work.",
+    "Delegation is the most obvious way to create leverage, and Grove's advice on it is practical. The manager should decide which tasks truly need his attention, hand the rest to people who can do them, and then leave those people to get on with the work. A manager who cannot let go loses leverage, and the organisation suffers, because the bottleneck is always the person at the top of it.",
+    "He also writes about how managers spend their time. Much of it goes to reactive work, responding to requests and crises that arrive from outside. Grove argues that managers should set aside time for proactive work, the planning, coaching and thinking that shape what will happen next, and resist the pressure to let the urgent crowd it out. Without that deliberate allocation, a manager's calendar will be decided by whoever shouts loudest.",
+    "Leverage is not a trick. It is the result of deliberate choices about where attention goes, and it compounds over time. A manager who builds a team able to work without constant supervision gains hours that he can spend on the work only he can do. The early effort of training and trust is repaid many times in the years that follow.",
+    "Grove also suggests reviewing one's own calendar on a regular basis. The question is which commitments serve the output of the team and which serve only the manager's comfort. The exercise often reveals meetings, reports and reviews that have outlived their purpose, and they can be dropped without loss to anyone.",
+    "Grove's discussion of leverage also includes a warning. A manager who measures his success by how much he personally handles will drift toward doing the work of his subordinates, because it is familiar and feels productive. The discipline is to ask, each week, which tasks have been taken over by the manager that could have been done by someone who reports to him."
+   ]
+  },
+  {
+   "title": "Meetings as the manager's work",
+   "text": [
+    "One of Grove's more surprising claims is that meetings are not an interruption of the manager's work. They are the work. In a knowledge organisation, information must move, decisions must be made and people must be aligned, and meetings are the medium through which all of this happens. A manager who treats meetings as a nuisance has misunderstood the job he has been given.",
+    "Grove distinguishes between different kinds of meetings and asks managers to run them well. A meeting should have a clear purpose, a defined output and participants who are there because they can contribute. Badly run meetings waste the time of everyone present, while well-run ones are among the most productive uses of a manager's day. The difference lies in preparation and follow-through.",
+    "He gives particular weight to the regular one-on-one meeting between a manager and each person who reports to him. These conversations allow the manager to understand the person's problems, to coach and to make expectations explicit. Grove sees them as a routine and structured part of managing, not as a reward reserved for good performance or a chore reserved for crises.",
+    "The discipline Grove recommends is to prepare for meetings, to follow up on what they decide, and to judge them by the output they produce. A meeting that ends without anyone knowing what to do next has failed, however pleasant the conversation was. Grove's test is whether something changed in the organisation because the meeting took place.",
+    "Grove's view of meetings also reflects his view of information. Information that stays in one person's head or one person's inbox has little value to the organisation. Meetings are one of the places where information is shared, tested and turned into action, and a manager who understands this will treat the calendar as a tool for the output of the whole team."
+   ]
+  },
+  {
+   "title": "Matching direction to task maturity",
+   "text": [
+    "Grove describes how a manager should adapt to the people he manages. The right style depends on what he calls task-relevant maturity, meaning a person's ability and willingness to do a particular job. A new employee with little experience needs close direction. A seasoned professional with a good record may need only a clear goal and room to act.",
+    "Grove's advice is to match the level of direction to the level of maturity. Too much direction with an experienced person breeds resentment and wastes talent. Too little with a novice leads to errors and frustration. The manager's skill lies in reading the person and the task, and adjusting between the two as circumstances change.",
+    "He stresses that maturity is specific to a task rather than a general judgement of a person. The same engineer can be highly capable in one area and new in another. A manager should therefore revisit the question as tasks change, and should avoid labels that become self-fulfilling. A person who has been treated as unable to do something is unlikely to learn to do it.",
+    "The approach resembles the situational leadership models that were popular in the same decades, and Grove presents it as an everyday tool rather than as a theory. It asks the manager to be honest about what each person can do at present, and generous enough to give them the chance to grow into more. The honesty protects the work, and the generosity protects the person.",
+    "Grove also notes that a manager can misjudge a person by their most recent visible result. A capable person who has had one bad quarter may be low in maturity on one task and high on another, and the manager's job is to find out which before deciding how much to direct.",
+    "Grove's approach also shows that delegation is not a single decision. The manager makes many small decisions about how much to explain, how closely to check and how much to leave alone. Each of these should follow from the maturity of the person on that task, and each should change as the person grows."
+   ]
+  },
+  {
+   "title": "Indicators and the feedback loop",
+   "text": [
+    "Grove argues that managers need reliable indicators of how the organisation is doing, measures that show the state of the work before it becomes a crisis. He treats indicators as the instruments of management, comparable to the gauges on a machine. A manager who runs an organisation without them is guessing, however experienced he may be.",
+    "Indicators must be tied to output. Grove warns against measures that are easy to count but do not reflect results, because people tend to optimise whatever is measured. The right indicator tells the manager something useful about the work and encourages the behaviour the organisation actually needs. A poor indicator can reward activity that undermines the goal it was meant to serve.",
+    "He links indicators to feedback. Feedback is the process by which an organisation learns, and it works best when it is frequent, specific and acted upon. Performance reviews, in Grove's account, should be a continuing conversation about results and how to improve them, not a yearly verdict that arrives too late to change anything.",
+    "Grove also describes management by objectives as a way of setting goals that can be measured, agreed between manager and employee, and reviewed regularly. The aim is to give people a clear target, a way of seeing their progress and an understanding of what happens when a target is missed. Objectives set in this way become a shared map of the work rather than a stick used after the fact.",
+    "The practical discipline is to review indicators on a set rhythm, to ask what they are saying, and to change the work when they show a problem. A manager who looks at the instruments only when something has already gone wrong has missed the purpose of having them.",
+    "Grove also points out that an indicator is only as good as the attention paid to it. A dashboard that nobody discusses has no effect on the work, while a single number reviewed every week can steer a team for years. The habit of looking, and of acting on what is seen, matters more than the sophistication of the measure."
+   ]
+  },
+  {
+   "title": "Rewards and managing your boss",
+   "text": [
+    "Grove examines what motivates people at work and how rewards should be linked to output. He argues that recognition and pay should reflect what a person contributed to the organisation's results, and that managers should be clear about how decisions are made. Unclear rewards breed suspicion, and suspicion undermines the work that the organisation depends on.",
+    "He also writes about managing your own manager. A good employee, in Grove's view, understands what the boss is trying to achieve, supplies the information the boss needs, and raises problems early instead of hiding them. The relationship is a joint effort to produce output, and both parties carry responsibilities for making it work.",
+    "Grove's view of rewards is also practical. Recognition should be timely and specific, and it should reinforce the behaviour the organisation needs rather than the behaviour that is easiest to notice. A manager who wants to be useful to his own boss does well to bring options along with problems, so that the conversation moves toward a decision rather than a complaint.",
+    "Grove returns at the end to the theme of leverage. A manager who coaches well, runs productive meetings, measures what matters and builds trust extends his reach across the whole organisation. The point of these habits is not personal efficiency but the output that only the organisation as a whole can produce, and that no single person could produce alone.",
+    "The closing message is that managing is a learnable craft. Its tools are simple, its demands are constant, and its results show in the work of others. Grove's book remains useful because it asks managers to judge themselves by what their organisations achieve, and to accept that every hour has to earn its place in that record."
+   ]
+  }
+ ],
+ "sources": [
+  "Andrew S. Grove, High Output Management, ISBN 9780679762881, https://openlibrary.org/isbn/9780679762881"
+ ]
+}
