@@ -11283,6 +11283,60 @@ abstract class AppLocalizations {
   /// **'I\'ll do {days} days'**
   String personalGoalCommit(int days);
 
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'A first taste'**
+  String get personalGoalMeaning3;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough to see if it\'s for you.'**
+  String get personalGoalMeaning3Line;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'The habit starts'**
+  String get personalGoalMeaning7;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'A week is where a habit takes root.'**
+  String get personalGoalMeaning7Line;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'It sticks'**
+  String get personalGoalMeaning14;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'Two weeks, and you\'ll miss it on a day off.'**
+  String get personalGoalMeaning14Line;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of you'**
+  String get personalGoalMeaning30;
+
+  /// First-run streak goal: what this many days means, in plain words.
+  ///
+  /// In en, this message translates to:
+  /// **'A month in, it\'s simply what you do.'**
+  String get personalGoalMeaning30Line;
+
+  /// Under the streak goal in the first run: what the goal adds up to. {count} is the days times the cards a day.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new thing you\'ll know} other{{count} new things you\'ll know}}'**
+  String personalGoalCards(int count);
+
   /// First-run personalization and card back: see lib/state/personal_answers.dart.
   ///
   /// In en, this message translates to:

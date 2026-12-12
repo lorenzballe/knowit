@@ -8830,6 +8830,46 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get personalGoalMeaning3 => 'Pierwszy smak';
+
+  @override
+  String get personalGoalMeaning3Line =>
+      'Wystarczy, by sprawdzić, czy to dla ciebie.';
+
+  @override
+  String get personalGoalMeaning7 => 'Rodzi się nawyk';
+
+  @override
+  String get personalGoalMeaning7Line => 'W tydzień nawyk zapuszcza korzenie.';
+
+  @override
+  String get personalGoalMeaning14 => 'Zostaje na dłużej';
+
+  @override
+  String get personalGoalMeaning14Line =>
+      'Dwa tygodnie i zatęsknisz w dzień przerwy.';
+
+  @override
+  String get personalGoalMeaning30 => 'Część ciebie';
+
+  @override
+  String get personalGoalMeaning30Line =>
+      'Po miesiącu to po prostu to, co robisz.';
+
+  @override
+  String personalGoalCards(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nowej rzeczy, które poznasz',
+      many: '$count nowych rzeczy, które poznasz',
+      few: '$count nowe rzeczy, które poznasz',
+      one: '1 nowa rzecz, którą poznasz',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get paywallWhyWorkTitle => 'Bystrzejszy w pracy, każdego dnia.';
 
   @override
