@@ -8349,7 +8349,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Hai scelto tre argomenti. Nel Profilo puoi aggiungerne altri, ridurne alcuni o cambiare il promemoria.';
+      'Nel Profilo puoi cambiare gli argomenti, scegliere le abilità da allenare e spostare il promemoria.';
 
   @override
   String get profileTipOpen => 'Apri il profilo';

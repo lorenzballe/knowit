@@ -8918,7 +8918,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Вы выбрали три темы. В профиле можно добавить ещё, приглушить некоторые или изменить напоминание.';
+      'В профиле можно сменить темы, выбрать навыки, которые хочешь развивать, и перенести напоминание.';
 
   @override
   String get profileTipOpen => 'Открыть профиль';

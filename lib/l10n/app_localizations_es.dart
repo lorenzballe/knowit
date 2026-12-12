@@ -8349,7 +8349,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Elegiste tres temas. En Perfil puedes añadir más, bajar otros o cambiar tu recordatorio.';
+      'En el Perfil puedes cambiar tus temas, elegir las habilidades que quieres desarrollar y mover tu recordatorio.';
 
   @override
   String get profileTipOpen => 'Abrir Perfil';

@@ -7930,7 +7930,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      '選んだテーマは3つ。プロフィールでテーマを増やしたり、減らしたり、リマインダーを変えたりできます。';
+      'プロフィールでは、テーマの変更、身につけたいスキルの選択、リマインダーの時間の変更ができます。';
 
   @override
   String get profileTipOpen => 'プロフィールを開く';
