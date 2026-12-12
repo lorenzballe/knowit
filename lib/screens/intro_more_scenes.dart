@@ -10,7 +10,7 @@ import '../widgets/ambient.dart';
 import '../widgets/subject_icon.dart';
 import 'mix_screen.dart' show MixSubject, kMixSubjects;
 import 'intro_scenes.dart'
-    show kIntroBandWidth, kIntroBandHeight, kIntroSourceQuestion;
+    show kIntroBandWidth, kIntroBandHeight, kIntroTomorrowQuestion;
 import 'intro_screen.dart' show kIntroSide;
 
 /// The welcome's further scenes, back from the five-scene welcome that came
@@ -742,9 +742,9 @@ class IntroTomorrow extends StatelessWidget {
               Text(day, style: meta),
             ],
           ),
-          // The first card's question, in English as the cards are.
+          // Tomorrow's card, an economics one, in English as the cards are.
           Text(
-            kIntroSourceQuestion,
+            kIntroTomorrowQuestion,
             maxLines: 2,
             style: AppText.display(
               size: 16,
@@ -1081,8 +1081,12 @@ class _IntroRibbonState extends State<IntroRibbon>
               final double wx = w / 2 + math.cos(a) * 106;
               final double wy = h / 2 + math.sin(a) * 106;
               double lerp(double p, double q) => p + (q - p) * m;
+              // Stacked by place along the ribbon, not by depth: the one
+              // further on always over the one behind it, so neighbours never
+              // trade places mid-screen. The order only turns over where u
+              // wraps (x at -0.62w / 1.62w), off either edge.
               cards.add((
-                lerp(0, depth),
+                u,
                 Positioned(
                   left: lerp(wx, x) - cw / 2,
                   top: lerp(wy, y) - ch / 2,
