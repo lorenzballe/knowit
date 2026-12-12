@@ -873,23 +873,27 @@ class _ChallengeTileState extends State<ChallengeTile> {
                             ],
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        SizedBox.square(
-                          dimension: art,
-                          child: Center(
-                            child: hasEmblem(look.mark)
-                                ? GameEmblem(
-                                    mark: look.mark,
-                                    vivid: look.tone.vivid,
-                                    size: art,
-                                  )
-                                : ChallengeMarkView(
-                                    mark: look.mark,
-                                    colour: ink,
-                                    size: art * 0.6,
-                                  ),
+                        // At a large text size the name needs the whole
+                        // width, so the emblem steps aside.
+                        if (MediaQuery.textScalerOf(context).scale(1) <= 1.3)
+                          const SizedBox(width: 8),
+                        if (MediaQuery.textScalerOf(context).scale(1) <= 1.3)
+                          SizedBox.square(
+                            dimension: art,
+                            child: Center(
+                              child: hasEmblem(look.mark)
+                                  ? GameEmblem(
+                                      mark: look.mark,
+                                      vivid: look.tone.vivid,
+                                      size: art,
+                                    )
+                                  : ChallengeMarkView(
+                                      mark: look.mark,
+                                      colour: ink,
+                                      size: art * 0.6,
+                                    ),
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),
