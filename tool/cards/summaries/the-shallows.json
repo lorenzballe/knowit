@@ -1,0 +1,73 @@
+{
+ "book": "the-shallows",
+ "title": "The Shallows",
+ "author": "Nicholas Carr",
+ "year": 2010,
+ "language": "en",
+ "parts": [
+  {
+   "title": "A mind that stopped reading",
+   "text": [
+    "Nicholas Carr begins The Shallows with a confession. He had always been a reader of long books, and he noticed that he could no longer sit through one. His attention drifted, he skimmed pages, and he reached for the browser whenever a passage grew difficult. The change coincided with his heavy use of the internet for research and writing. In 2008 he published an essay titled \"Is Google Making Us Stupid?\", and this book grew out of the worries it raised.",
+    "Carr is not a critic of technology in general. He values the speed and reach of the web, the ability to find an obscure fact in seconds, and the new forms of collaboration it allows. His concern is narrower. The medium's constant demands for attention may be changing the way the mind works, and the changes may be hard to notice from the inside, because the mind that judges them is the one that is changing.",
+    "The book sets out to examine that possibility with evidence. Carr draws on neuroscience, the history of writing and printing, the psychology of attention and the design of software and workplaces. He takes care to separate what has been shown from what is only suspected, and he admits that research on the internet is still young. The question he asks is not whether the web is bad. It is what the web does to the habits of thought it encourages.",
+    "Carr's own story gives the book its tone. It is written by a writer who wants to keep reading long texts and who feels his capacity slipping. The argument therefore has a personal stake, and it asks readers to notice their own experience of distraction. It invites them to consider whether the constant pull of links and alerts has made sustained attention feel like a chore.",
+    "Carr's argument has a long pedigree. Writers and critics have worried about the effects of every new medium on the mind, from the printing press to the radio and the television. Carr does not claim that the internet is the first technology to provoke such concerns. He argues that its speed, reach and constant demands for attention make the question more pressing than before, and that the older worries deserve a hearing now."
+   ]
+  },
+  {
+   "title": "The brain reshapes itself",
+   "text": [
+    "The idea at the centre of Carr's argument is neuroplasticity, the discovery that the adult brain is not fixed. Neurons form new connections and strengthen or weaken existing ones in response to experience. Carr draws on neuroscientists who showed that the brain's maps of the body and of sound change with practice. When a person repeatedly uses one skill, the circuits supporting it are reinforced. When a skill is neglected, those circuits weaken.",
+    "The consequence is that habits of mind are literal physical patterns. Reading a long book, following a sustained argument or solving a difficult problem requires training the brain to hold attention, to ignore distraction and to link ideas over time. Carr argues that these abilities are cultivated rather than innate, and that the environment shapes which abilities grow. A mind that practises skimming becomes good at skimming.",
+    "Carr also draws attention to a practical consequence. Because the brain is shaped by what it repeatedly does, the most important choice a reader makes is often how to read rather than what to read. Someone who reads a page in short bursts while answering messages is building different habits from someone who settles into a chapter without interruption. Both are reading, but they are training different minds.",
+    "He notes that the internet presents the mind with a steady stream of short, interrupting and rewarding stimuli. Each click brings a small reward, and the expectation of the next one makes it hard to stay with a single task. Over time the habits of scanning and switching may become the default. The brain, in this account, learns the environment it lives in, and the environment of the web favours quick and shallow processing.",
+    "Carr is careful not to exaggerate. Plasticity is not the same as damage, and a brain that adapts to new tools is doing what brains have always done. The question is which adaptations are valuable and which cost us a capacity we would prefer to keep. A reader who learns to scan the web efficiently has gained something. If the same habits crowd out patient reading, though, the trade may be less favourable than it first appears."
+   ]
+  },
+  {
+   "title": "Tools that think for us",
+   "text": [
+    "Carr places the present moment in a long history of tools that shape thinking as well as what is thought. Plato's dialogue Phaedrus tells of the Egyptian god Theuth, who offers writing to the king Thamus as an aid to memory. Thamus replies that writing will produce forgetfulness, because people will rely on external marks instead of their own minds. Carr notes that the criticism was partly right, since writing did change memory. But writing also made possible law, history and philosophy on a scale no oral culture could sustain.",
+    "The mechanical clock offers a second case. Carr describes how the spread of clocks changed the rhythm of daily life, dividing the day into regular units and turning punctuality into a habit. Maps are a third. People who rely on digital navigation may lose the mental map that comes from wandering and orienting oneself, a skill tied to memory and to a sense of place. Each tool brought benefits and quiet losses, and few of the losses were visible at the time.",
+    "The pattern is that tools are never neutral. They invite certain ways of working and discourage others. Carr's point is that the internet is among the most powerful intellectual technologies yet built, and that its effects will be shaped by its design. Speed, linking and constant updating reward a particular kind of attention, and the people who design the tools know this well. Their choices are, in effect, choices about how minds will be trained.",
+    "Recognising this pattern does not mean rejecting new tools. It means asking what a tool asks of us in return. A map that shows every street obliges us to look at nothing in particular. A notebook that demands sentences forces us to finish a thought. Carr asks readers to notice the demands their own tools make, because those demands gradually become the habits of the mind that uses them.",
+    "Technologies can make some tasks easier while quietly changing the habits that supported the tasks they replace. A careful user notices both effects, the gain and the loss, and asks which one matters more for the kind of thinking they want to keep."
+   ]
+  },
+  {
+   "title": "Deep reading and the printed page",
+   "text": [
+    "The printing press was another turning point, and Carr shows that it fostered a particular kind of attention. Printed books were stable, portable and detailed, and they encouraged readers to move slowly, to return to passages and to compare ideas across distant texts. This deep reading, as Carr calls it, sustained a culture of contemplation and of argument carried on over time.",
+    "Carr recalls the monastic reader, who read sacred texts slowly and repeatedly, often aloud, a practice that built memory and an inner life. The later reader of novels and essays learned to lose herself in a long text and to think alongside an author over many pages. Carr suggests that such reading is a form of mental discipline, and that it is difficult to acquire without regular practice.",
+    "Carr also notes that Friedrich Nietzsche, whose eyesight was failing, took up a typewriter and remarked that the machine had begun to shape the style of his writing. Nietzsche's remark suggests that writers feel their tools working on their thoughts. Carr uses the example to argue that reading and writing are never separate from the instruments that carry them, and that a change in the instrument can change the mind that uses it.",
+    "In Carr's account, the printed page made it possible for readers to think at length without interruption. That capacity is not automatic. It depends on habits that the web may weaken, and Carr fears that a generation raised on hyperlinks may find long books harder to read. The reason would not be a lack of intelligence. It would be that they had been trained for another kind of attention.",
+    "Carr also shows that the habits of reading changed gradually over the centuries. Silent reading, now so ordinary that it seems natural, was uncommon in the ancient world, where texts were usually read aloud. As private reading spread, readers gained a new inward attention, able to pause, reflect and argue with a text in solitude. Such habits were learned, not inherited, and Carr's point is that they can be lost as easily as they were gained."
+   ]
+  },
+  {
+   "title": "Efficiency and the factory mind",
+   "text": [
+    "Carr turns to the early twentieth century to show how a tool of efficiency can reshape the mind. Frederick Winslow Taylor timed factory workers with a stopwatch, broke their tasks into measured motions and taught managers to design work for speed. Taylor's methods were hugely influential. Carr argues that their logic has spread beyond the factory into offices, classrooms and the ways people think about themselves.",
+    "The internet, Carr suggests, extends Taylor's principle into the mind. Its interfaces are built to move information quickly, to reward the quick glance and the instant reply, and to treat attention as a resource to be harvested. Advertising, which pays for much of the web, depends on keeping people's eyes moving from one screen to the next.",
+    "Carr reviews research on multitasking and interruption, which suggests that switching between tasks carries a cost. People who juggle several streams of information tend to perform worse on tasks that require sustained thought, and they often feel busier without accomplishing more. The problem is familiar to anyone who has sat down to write while a mailbox refreshed in the corner of the screen.",
+    "The factory mind, in Carr's account, is not one that works hard but one that works in fragments. It measures progress in items processed rather than ideas developed. He suggests that the speed of modern information puts a kind of pressure on people, and that those most affected are often the ones with the least control over their working hours. Efficiency is valuable, but efficiency is not the same as understanding.",
+    "The same logic applies to the modern office. Carr describes workplaces in which employees are interrupted by messages, meetings and notifications, and in which the feeling of being busy is taken as a sign of value. A worker who switches constantly between tasks may complete many small jobs while finding it hard to make progress on the one that matters most. The price of this arrangement is paid in quieter forms of thought that nobody measures."
+   ]
+  },
+  {
+   "title": "Choosing what to keep",
+   "text": [
+    "Carr's conclusion is not a call to abandon the web. He acknowledges its gifts and says he would not give them up. His aim is to encourage deliberate choices about the habits we form, since the default settings of technology are rarely made with our long-term intellectual life in mind.",
+    "The remedy begins with awareness. People who notice how they read, how often they check their devices and how they feel when a long text becomes difficult can begin to make different decisions. Small practices, such as reading printed books, setting aside time without screens and writing by hand, can preserve the capacities that deep attention requires.",
+    "Carr also points to the responsibility of designers, educators and employers. Software that rewards constant interruption serves commercial goals more than human ones, and schools that teach students only to skim may be preparing them for a world that values speed over depth. He hopes that the people who build and manage these systems will ask what kind of minds they are cultivating.",
+    "Carr also reminds readers that the web is not a single thing. It offers reference works, archives, conversations and entertainment, and much of this is valuable. The problem lies in the pattern of use. A reader can search for a fact and then close the browser, or can open the browser and spend an hour moving from link to link. The first use leaves the mind intact, while the second slowly trains it to expect a new distraction every few seconds.",
+    "The title suggests the shallows, where a mind can drift without ever going under. Carr's final message is that depth is a choice. The mind can learn to stay with difficult ideas if it is given time and encouragement, and a reader who follows a long argument to its end is doing something the medium does not make easy. That effort, he believes, is worth protecting."
+   ]
+  }
+ ],
+ "sources": [
+  "Nicholas Carr, The Shallows: What the Internet Is Doing to Our Brains (2010), ISBN 9780393339758, https://openlibrary.org/isbn/9780393339758"
+ ],
+ "written": "2026-12-12"
+}
