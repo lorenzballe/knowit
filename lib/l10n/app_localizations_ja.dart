@@ -7736,6 +7736,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get personalWhyTitle => '学ぶ理由は？';
 
   @override
+  String get personalWhyLine => 'ひとつ選んでください。カードをあなた向けに整えます。';
+
+  @override
   String get personalWhyWork => '仕事のため';
 
   @override
@@ -7755,6 +7758,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get personalTimeTitle => '1日にどれくらい？';
+
+  @override
+  String get personalTimeLine => '少しずつ毎日が、たまに長くより続きます。';
 
   @override
   String personalMinutes(int minutes) {
