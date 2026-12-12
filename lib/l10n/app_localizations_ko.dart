@@ -7976,6 +7976,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileTipLater => '나중에';
 
   @override
+  String get profileTipShort => '모두 프로필에서 언제든 바꿀 수 있어요.';
+
+  @override
+  String get profileTipSubjects => '주제';
+
+  @override
+  String get profileTipSkills => '스킬';
+
+  @override
+  String get profileTipReminder => '알림';
+
+  @override
   String get learnTitle => '배우기';
 
   @override
@@ -8026,4 +8038,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get learnCourseKicker => '이 주제의 코스';
+
+  @override
+  String coverMiniLabel(int n) {
+    return '미니 코스 · 카드 $n장';
+  }
+
+  @override
+  String get coverCourseLabel => '코스';
 }

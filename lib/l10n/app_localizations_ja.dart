@@ -7939,6 +7939,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileTipLater => 'あとで';
 
   @override
+  String get profileTipShort => 'これらはいつでもプロフィールで変えられます。';
+
+  @override
+  String get profileTipSubjects => 'テーマ';
+
+  @override
+  String get profileTipSkills => 'スキル';
+
+  @override
+  String get profileTipReminder => 'リマインダー';
+
+  @override
   String get learnTitle => '学ぶ';
 
   @override
@@ -7989,4 +8001,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'このテーマのコース';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'ミニコース · $n枚';
+  }
+
+  @override
+  String get coverCourseLabel => 'コース';
 }

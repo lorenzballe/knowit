@@ -1897,6 +1897,10 @@
   "profileTipLine": "Im Profil kannst du deine Themen ändern, die Fähigkeiten wählen, die du aufbauen willst, und deine Erinnerung verschieben.",
   "profileTipOpen": "Profil öffnen",
   "profileTipLater": "Später",
+  "profileTipShort": "All das änderst du jederzeit im Profil.",
+  "profileTipSubjects": "Fächer",
+  "profileTipSkills": "Fähigkeiten",
+  "profileTipReminder": "Erinnerung",
   "learnTitle": "Lernen",
   "learnLine": "Drei Wege, je nachdem, wie viel Zeit du hast.",
   "learnMiniTitle": "Minikurse",
@@ -1912,5 +1916,7 @@
   "learnContinueCourse": "Weiter mit dem Kurs",
   "learnSeeAll": "Alle ansehen",
   "learnMiniKicker": "Minikurs",
-  "learnCourseKicker": "Ein Kurs zu diesem Thema"
+  "learnCourseKicker": "Ein Kurs zu diesem Thema",
+  "coverMiniLabel": "Minikurs · {n} Karten",
+  "coverCourseLabel": "Kurs"
 }

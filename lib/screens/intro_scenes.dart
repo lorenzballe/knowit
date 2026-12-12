@@ -7,7 +7,8 @@ import '../l10n/l10n.dart';
 import '../state/debug_looks.dart' show IntroLook;
 import '../theme.dart';
 import '../widgets/ambient.dart';
-import '../widgets/launch_intro.dart' show LaunchIntro, LaunchLanding;
+import '../widgets/launch_intro.dart'
+    show LaunchIntro, LaunchLanding, kWheelGap, kWheelRadius, paintWheelArc;
 import '../widgets/subject_icon.dart';
 import 'intro_more_scenes.dart';
 import 'mix_screen.dart' show MixSubject, kMixSubjects;
@@ -180,23 +181,36 @@ class IntroOrbits extends StatelessWidget {
             // the other way from the five.
             // The wheel's square, keyed where it does not turn: a circle
             // turning stays in it.
-            SizedBox.square(
-              key: const ValueKey('intro-wheel'),
-              dimension: 212,
-              child: Opacity(
-                opacity: rings,
-                child: AmbientLoop(
-                  period: const Duration(seconds: 90),
-                  reverse: false,
-                  builder: (context, s) => Transform.rotate(
-                    angle: -s * 2 * math.pi,
-                    child: CustomPaint(
-                      size: const Size.square(212),
-                      painter: _WheelPainter(
-                        colors: twenty,
-                        drawn: _part(t, .12, .8),
-                      ),
-                    ),
+            // Under the opening (LaunchIntro), its ring stands in for the
+            // wheel and lands on it exactly; the wheel comes up under it as
+            // it hands over, drawn whole, so only one ring is ever seen.
+            LaunchLanding(
+              wheel: true,
+              child: SizedBox.square(
+                key: const ValueKey('intro-wheel'),
+                dimension: 2 * (kWheelRadius + 4),
+                child: ValueListenableBuilder<double>(
+                  valueListenable: LaunchIntro.wheelShown,
+                  builder: (context, shown, child) => Opacity(
+                    opacity: LaunchIntro.played ? shown : rings,
+                    child: child,
+                  ),
+                  child: AmbientLoop(
+                    period: const Duration(seconds: 90),
+                    reverse: false,
+                    builder: (context, s) {
+                      LaunchLanding.wheelTurn = -s * 2 * math.pi;
+                      return Transform.rotate(
+                        angle: -s * 2 * math.pi,
+                        child: CustomPaint(
+                          size: const Size.square(2 * (kWheelRadius + 4)),
+                          painter: _WheelPainter(
+                            colors: twenty,
+                            drawn: LaunchIntro.played ? 1 : _part(t, .12, .8),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
@@ -342,39 +356,20 @@ class _WheelPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Rect circle = Rect.fromCircle(
       center: size.center(Offset.zero),
-      radius: size.shortestSide / 2 - 4,
+      radius: kWheelRadius,
     );
     final double each = 2 * math.pi / colors.length;
-    const double gap = .075;
     for (int i = 0; i < colors.length; i++) {
       // Each arc comes in over its own share of [drawn], round from the top.
       final double shown = (drawn * colors.length - i).clamp(0.0, 1.0);
       if (shown <= 0) continue;
-      final double start = -math.pi / 2 + i * each + gap / 2;
-      final double sweep = (each - gap) * Curves.easeOut.transform(shown);
-      final Color c = colors[i];
-      canvas.drawArc(
+      paintWheelArc(
+        canvas,
         circle,
-        start,
-        sweep,
-        false,
-        Paint()
-          ..color = c.withValues(alpha: .55 * shown)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 5
-          ..strokeCap = StrokeCap.round
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-      );
-      canvas.drawArc(
-        circle,
-        start,
-        sweep,
-        false,
-        Paint()
-          ..color = c.withValues(alpha: shown)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 3
-          ..strokeCap = StrokeCap.round,
+        -math.pi / 2 + i * each + kWheelGap / 2,
+        (each - kWheelGap) * Curves.easeOut.transform(shown),
+        colors[i],
+        shown,
       );
     }
   }

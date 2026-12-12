@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 
 import '../analytics.dart';
 import '../courses/courses.dart';
+import '../courses/cover.dart' show ShelfCover;
 import '../courses/theme_course.dart';
 import '../data/topics.dart';
 import '../explore/blocks/core/paths_block.dart';
@@ -306,54 +307,72 @@ class _Head extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SubjectIcon(subject: style.name, size: 15, ink: ink),
-              const SizedBox(width: 7),
               Expanded(
-                child: Text(
-                  l
-                      .pathMeta(
-                        l.subjectOf(style.name),
-                        path.cards.length,
-                        minutes,
-                      )
-                      .toUpperCase(),
-                  style: AppText.label(
-                    size: 11,
-                    weight: FontWeight.w700,
-                    spacing: 1.1,
-                    color: ink.withValues(alpha: 0.8),
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        SubjectIcon(subject: style.name, size: 15, ink: ink),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Text(
+                            l
+                                .pathMeta(
+                                  l.subjectOf(style.name),
+                                  path.cards.length,
+                                  minutes,
+                                )
+                                .toUpperCase(),
+                            style: AppText.label(
+                              size: 11,
+                              weight: FontWeight.w700,
+                              spacing: 1.1,
+                              color: ink.withValues(alpha: 0.8),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        context.l10n.themeOf(path.genre),
+                        style: AppText.display(
+                          size: 30,
+                          weight: FontWeight.w600,
+                          height: 1.05,
+                          spacing: -0.8,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                    if (path.parts > 1) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        l.pathPartOf(path.part, path.parts),
+                        key: const ValueKey('path-part'),
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w700,
+                          color: ink.withValues(alpha: 0.78),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
+              ),
+              const SizedBox(width: 14),
+              ShelfCover(
+                key: const ValueKey('path-cover'),
+                spec: miniCourseCover(context, path),
+                width: 84,
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          Semantics(
-            header: true,
-            child: Text(
-              context.l10n.themeOf(path.genre),
-              style: AppText.display(
-                size: 30,
-                weight: FontWeight.w600,
-                height: 1.05,
-                spacing: -0.8,
-                color: ink,
-              ),
-            ),
-          ),
-          if (path.parts > 1) ...[
-            const SizedBox(height: 4),
-            Text(
-              l.pathPartOf(path.part, path.parts),
-              key: const ValueKey('path-part'),
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w700,
-                color: ink.withValues(alpha: 0.78),
-              ),
-            ),
-          ],
           if (moves.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(

@@ -7932,6 +7932,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileTipLater => '稍后';
 
   @override
+  String get profileTipShort => '这些都可以随时在个人资料里更改。';
+
+  @override
+  String get profileTipSubjects => '主题';
+
+  @override
+  String get profileTipSkills => '技能';
+
+  @override
+  String get profileTipReminder => '提醒';
+
+  @override
   String get learnTitle => '学习';
 
   @override
@@ -7982,4 +7994,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get learnCourseKicker => '这个主题的课程';
+
+  @override
+  String coverMiniLabel(int n) {
+    return '微课程 · $n 张卡片';
+  }
+
+  @override
+  String get coverCourseLabel => '课程';
 }

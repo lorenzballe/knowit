@@ -8400,6 +8400,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileTipLater => 'Plus tard';
 
   @override
+  String get profileTipShort =>
+      'Tout ceci se change à tout moment dans le profil.';
+
+  @override
+  String get profileTipSubjects => 'Sujets';
+
+  @override
+  String get profileTipSkills => 'Compétences';
+
+  @override
+  String get profileTipReminder => 'Rappel';
+
+  @override
   String get learnTitle => 'Apprendre';
 
   @override
@@ -8452,4 +8465,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Un cours sur ce thème';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Mini-cours · $n cartes';
+  }
+
+  @override
+  String get coverCourseLabel => 'Cours';
 }

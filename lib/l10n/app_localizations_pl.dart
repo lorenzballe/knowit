@@ -8966,6 +8966,19 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profileTipLater => 'Później';
 
   @override
+  String get profileTipShort =>
+      'Wszystko to zmienisz w każdej chwili w Profilu.';
+
+  @override
+  String get profileTipSubjects => 'Tematy';
+
+  @override
+  String get profileTipSkills => 'Umiejętności';
+
+  @override
+  String get profileTipReminder => 'Przypomnienie';
+
+  @override
   String get learnTitle => 'Ucz się';
 
   @override
@@ -9018,4 +9031,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get learnCourseKicker => 'Kurs na ten temat';
+
+  @override
+  String coverMiniLabel(int n) {
+    return 'Minikurs · $n kart';
+  }
+
+  @override
+  String get coverCourseLabel => 'Kurs';
 }

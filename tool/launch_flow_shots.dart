@@ -32,61 +32,84 @@ Future<void> _loadFonts() async {
   }
 }
 
+// Phones, each with its safe area. On a real iPhone the safe area can come
+// a frame or two after the first one; the shots give it late too, so the
+// opening has to find the welcome where it ends up, not where it started.
+const List<(String, Size, EdgeInsets)> _phones = [
+  ('402x874', Size(402, 874), EdgeInsets.only(top: 62, bottom: 34)),
+  ('390x844', Size(390, 844), EdgeInsets.only(top: 59, bottom: 34)),
+  ('430x932', Size(430, 932), EdgeInsets.only(top: 59, bottom: 34)),
+  ('375x667', Size(375, 667), EdgeInsets.only(top: 20)),
+];
+
 void main() {
-  const Size phone = Size(402, 874);
-  testWidgets('launch into the welcome', (tester) async {
-    await tester.runAsync(_loadFonts);
-    await tester.binding.setSurfaceSize(phone);
-    final key = GlobalKey();
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: buildAstutoTheme(Brightness.dark),
-        debugShowCheckedModeBanner: false,
-        home: MediaQuery(
-          data: const MediaQueryData(
-            size: phone,
-            padding: EdgeInsets.only(top: 62, bottom: 34),
-          ),
-          child: RepaintBoundary(
-            key: key,
-            child: LaunchIntro(
-              child: IntroScreen(
-                onContinue: () {},
-                onSignIn: (_) async => false,
+  for (final (String name, Size phone, EdgeInsets safe) in _phones) {
+    testWidgets('launch into the welcome, $name', (tester) async {
+      LaunchIntro.played = false;
+      await tester.runAsync(_loadFonts);
+      await tester.binding.setSurfaceSize(phone);
+      final key = GlobalKey();
+      final ValueNotifier<EdgeInsets> padding = ValueNotifier(EdgeInsets.zero);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAstutoTheme(Brightness.dark),
+          debugShowCheckedModeBanner: false,
+          home: ValueListenableBuilder<EdgeInsets>(
+            valueListenable: padding,
+            builder: (context, p, child) => MediaQuery(
+              data: MediaQueryData(size: phone, padding: p, viewPadding: p),
+              child: child!,
+            ),
+            child: RepaintBoundary(
+              key: key,
+              child: LaunchIntro(
+                child: IntroScreen(
+                  onContinue: () {},
+                  onSignIn: (_) async => false,
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    // The pictures, read for real, as the app reads them before its first
-    // frame.
-    for (final String a in [
-      'assets/brand/launch-a.png',
-      'assets/brand/launch-hull.png',
-    ]) {
-      final ImageStream stream = AssetImage(a)
-          .resolve(ImageConfiguration.empty);
-      await tester.runAsync(() async {
-        final c = Completer<void>();
-        final l = ImageStreamListener((_, _) => c.complete());
-        stream.addListener(l);
-        await c.future.timeout(const Duration(seconds: 5), onTimeout: () {});
-      });
-    }
-    // Thirty frames over the glide and the hand-over, 60 ms apart.
-    await tester.pump(const Duration(milliseconds: 650));
-    int n = 0;
-    for (int i = 0; i < 30; i++) {
-      await expectLater(
+      );
+      // The pictures, read for real, as the app reads them before its
+      // first frame.
+      for (final String a in [
+        'assets/brand/launch-a.png',
+        'assets/brand/launch-hull.png',
+        'assets/brand/mark-light.png',
+      ]) {
+        final ImageStream stream = AssetImage(a)
+            .resolve(ImageConfiguration.empty);
+        await tester.runAsync(() async {
+          final c = Completer<void>();
+          final l = ImageStreamListener((_, _) => c.complete());
+          stream.addListener(l);
+          await c.future.timeout(const Duration(seconds: 5), onTimeout: () {});
+        });
+      }
+      int n = 0;
+      Future<void> shot() => expectLater(
         find.byKey(key),
         matchesGoldenFile(
-          'launch_flow/f${(n++).toString().padLeft(3, '0')}.png',
+          'launch_flow/$name/f${(n++).toString().padLeft(3, '0')}.png',
         ),
       );
-      await tester.pump(const Duration(milliseconds: 60));
-    }
-  });
+      await tester.pump(const Duration(milliseconds: 300));
+      await shot();
+      // The fan, and the safe area arriving late, after the welcome is laid.
+      await tester.pump(const Duration(milliseconds: 500));
+      padding.value = safe;
+      await tester.pump(const Duration(milliseconds: 50));
+      // The glide and the hand-over, 80 ms apart, past the end.
+      for (int i = 0; i < 22; i++) {
+        await shot();
+        await tester.pump(const Duration(milliseconds: 80));
+      }
+      await tester.pump(const Duration(milliseconds: 400));
+      await shot();
+    });
+  }
 }

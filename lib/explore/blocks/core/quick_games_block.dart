@@ -136,8 +136,11 @@ class QuickGame {
     if (time == null) return null;
     final TimeDeal deal = ExploreShelves.of(host).time;
     void none(List<Pill> _, Pill _) {}
-    final TimeChallenge played =
-        InOrderChallenge(deal: deal, onOpen: none, title: '');
+    final TimeChallenge played = InOrderChallenge(
+      deal: deal,
+      onOpen: none,
+      title: '',
+    );
     final String? today = played.playable && played.over ? played.tally : null;
     played.dispose();
     return today == null ? null : (label: l.challengeToday, value: today);
@@ -241,8 +244,6 @@ ChallengeGame? _sixty(ExploreHost host, ExploreSection inner, String title) {
   );
 }
 
-
-
 /// A game of bets: the cards its block deals today for its section, once
 /// the day's bets are read.
 ChallengeGame? _bets(
@@ -269,8 +270,6 @@ ChallengeGame? _bigger(ExploreHost host, ExploreSection inner, String title) =>
       least: 2,
     );
 
-
-
 ChallengeGame? _range(ExploreHost host, ExploreSection inner, String title) =>
     _bets(
       host,
@@ -279,8 +278,6 @@ ChallengeGame? _range(ExploreHost host, ExploreSection inner, String title) =>
       (shelf, cards) =>
           RangeChallenge(host: host, shelf: shelf, cards: cards, title: title),
     );
-
-
 
 /// A game of time, on the day's moments.
 ChallengeGame? _time(
@@ -307,8 +304,6 @@ ChallengeGame? _inOrder(ExploreHost host, ExploreSection inner, String title) =>
         onShown: (pill) => host.seen(inner, pill),
       ),
     );
-
-
 
 /// The games [section] names in `games`, in its order, or all of them.
 List<QuickGame> gamesOf(ExploreSection section) {

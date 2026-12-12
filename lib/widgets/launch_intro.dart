@@ -21,6 +21,49 @@ import '../screens/mix_screen.dart' show kMixSubjects;
 /// The square the A is laid in, in points: the launch screen's own.
 const double kLaunchSquare = 180;
 
+/// The welcome's wheel of the twenty, in the points of the band it is drawn
+/// on (lib/screens/intro_scenes.dart): the radius its arcs run on, the gap
+/// between them, in radians, and their stroke. The opening's ring lands on
+/// exactly this, at the scale the welcome's stage is fitted to.
+const double kWheelRadius = 102;
+const double kWheelGap = .075;
+
+/// One of the wheel's arcs, [shown] of the way in: a soft glow under a
+/// line. The welcome's wheel and the opening's ring both draw with this, so
+/// the hand-over from one to the other is the same pixels.
+void paintWheelArc(
+  Canvas canvas,
+  Rect circle,
+  double start,
+  double sweep,
+  Color c,
+  double shown,
+) {
+  canvas.drawArc(
+    circle,
+    start,
+    sweep,
+    false,
+    Paint()
+      ..color = c.withValues(alpha: .55 * shown)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
+  );
+  canvas.drawArc(
+    circle,
+    start,
+    sweep,
+    false,
+    Paint()
+      ..color = c.withValues(alpha: shown)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round,
+  );
+}
+
 /// The A on black, exactly as the phone's launch screen draws it.
 class LaunchMark extends StatelessWidget {
   const LaunchMark({super.key});
@@ -54,12 +97,20 @@ class _Letter extends StatelessWidget {
 /// A on its square. The opening flies its A there and hands over to it, so
 /// the launch and the welcome are one motion.
 class LaunchLanding extends StatefulWidget {
-  const LaunchLanding({super.key, required this.child});
+  const LaunchLanding({super.key, required this.child, this.wheel = false});
 
   final Widget child;
 
-  /// The landing on screen now, if any.
+  /// Whether this marks the wheel's square (not turning) rather than the A.
+  final bool wheel;
+
+  /// The landings on screen now, if any.
   static BuildContext? _current;
+  static BuildContext? _wheel;
+
+  /// How far the welcome's wheel has turned, in radians: the opening's ring
+  /// turns with it as it lands, so every card lands on its own arc.
+  static double wheelTurn = 0;
 
   @override
   State<LaunchLanding> createState() => _LaunchLandingState();
@@ -69,12 +120,17 @@ class _LaunchLandingState extends State<LaunchLanding> {
   @override
   void initState() {
     super.initState();
-    LaunchLanding._current = context;
+    if (widget.wheel) {
+      LaunchLanding._wheel = context;
+    } else {
+      LaunchLanding._current = context;
+    }
   }
 
   @override
   void dispose() {
     if (LaunchLanding._current == context) LaunchLanding._current = null;
+    if (LaunchLanding._wheel == context) LaunchLanding._wheel = null;
     super.dispose();
   }
 
@@ -96,6 +152,11 @@ class LaunchIntro extends StatefulWidget {
   /// Whether it has played in this run: going back to the welcome later
   /// (after signing out) does not play it again.
   static bool played = false;
+
+  /// How much of the welcome's own wheel shows, 0 to 1: none while the
+  /// opening's ring stands in for it, coming up under that ring as it hands
+  /// over, so there is only ever one ring on the screen.
+  static final ValueNotifier<double> wheelShown = ValueNotifier(1);
 
   @override
   State<LaunchIntro> createState() => _LaunchIntroState();
@@ -130,6 +191,7 @@ class _LaunchIntroState extends State<LaunchIntro>
     _plays = !LaunchIntro.played && !MediaQuery.disableAnimationsOf(context);
     LaunchIntro.played = true;
     if (_plays!) {
+      LaunchIntro.wheelShown.value = 0;
       _c.addListener(_tick);
       _c.forward();
     } else {
@@ -137,42 +199,81 @@ class _LaunchIntroState extends State<LaunchIntro>
     }
   }
 
-  /// Where the welcome's mark stands, from the middle of the opening, and
-  /// how large its A is against the opening's: found once the welcome is
-  /// laid under the opening.
+  /// Where the welcome's mark stands, from the middle of the opening, how
+  /// large its A is against the opening's, and how large the welcome's
+  /// wheel is drawn against the band it is drawn on: measured on every frame
+  /// once the welcome is laid under the opening, in the opening's own
+  /// points, after every transform (the stage fits its band to the width of
+  /// the screen; the safe area can arrive a frame or two late on a phone).
   Offset _shift = Offset.zero;
   double _land = 1;
+  double _wheelScale = 1;
+  bool _found = false;
 
-  void _findLanding() {
-    final BuildContext? landing = LaunchLanding._current;
-    final RenderObject? self = context.findRenderObject();
-    final RenderObject? mark = landing?.findRenderObject();
-    if (self is! RenderBox || mark is! RenderBox || !mark.attached) return;
-    final Offset at = mark.localToGlobal(
-      mark.size.center(Offset.zero),
+  static (Offset, double)? _measure(BuildContext? c, RenderBox self) {
+    final RenderObject? box = c?.findRenderObject();
+    if (box is! RenderBox || !box.attached || !box.hasSize) return null;
+    final Offset a = box.localToGlobal(Offset.zero, ancestor: self);
+    final Offset b = box.localToGlobal(
+      Offset(box.size.width, 0),
       ancestor: self,
     );
+    final Offset mid = box.localToGlobal(
+      box.size.center(Offset.zero),
+      ancestor: self,
+    );
+    return (mid, (b - a).distance);
+  }
+
+  void _findLanding() {
+    final RenderObject? self = context.findRenderObject();
+    if (self is! RenderBox || !self.hasSize) return;
+    final mark = _measure(LaunchLanding._current, self);
+    if (mark == null) return;
+    final wheel = _measure(LaunchLanding._wheel, self);
+    final Offset shift = (wheel?.$1 ?? mark.$1) - self.size.center(Offset.zero);
     // The two pictures draw their A at the same share of their square
     // (assets/brand/launch-a.png, mark-light.png), so the A lands at the
-    // mark's width over the opening's.
+    // mark's drawn width over the opening's.
+    final double land = mark.$2 / kLaunchSquare;
+    final double wheelScale = wheel == null
+        ? land * kLaunchSquare / 82
+        : wheel.$2 / (2 * (kWheelRadius + 4));
+    if (_found &&
+        (shift - _shift).distance < 0.01 &&
+        (land - _land).abs() < 1e-4 &&
+        (wheelScale - _wheelScale).abs() < 1e-4) {
+      return;
+    }
     setState(() {
-      _shift = at - self.size.center(Offset.zero);
-      _land = mark.size.width / kLaunchSquare;
+      _found = true;
+      _shift = shift;
+      _land = land;
+      _wheelScale = wheelScale;
     });
   }
 
   void _tick() {
     if (!_welcome && _c.value >= _welcomeFrom) {
       setState(() => _welcome = true);
+    }
+    if (_welcome) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _findLanding();
+        if (mounted && _plays == true) _findLanding();
       });
     }
-    if (_c.isCompleted) setState(() => _plays = false);
+    LaunchIntro.wheelShown.value = _found
+        ? LaunchFrame.handOver(_c.value)
+        : (_c.isCompleted ? 1 : 0);
+    if (_c.isCompleted) {
+      LaunchIntro.wheelShown.value = 1;
+      setState(() => _plays = false);
+    }
   }
 
   @override
   void dispose() {
+    LaunchIntro.wheelShown.value = 1;
     _c.dispose();
     super.dispose();
   }
@@ -200,8 +301,14 @@ class _LaunchIntroState extends State<LaunchIntro>
         IgnorePointer(
           child: AnimatedBuilder(
             animation: _c,
-            builder: (context, _) =>
-                LaunchFrame(t: _c.value, shift: _shift, land: _land),
+            builder: (context, _) => LaunchFrame(
+              t: _c.value,
+              lands: _found,
+              shift: _shift,
+              land: _land,
+              wheelScale: _wheelScale,
+              wheelTurn: LaunchLanding.wheelTurn,
+            ),
           ),
         ),
       ],
@@ -216,16 +323,25 @@ class LaunchFrame extends StatelessWidget {
     super.key,
     required this.t,
     this.ground = false,
+    this.lands = false,
     this.shift = Offset.zero,
     this.land = 1,
+    this.wheelScale = 1,
+    this.wheelTurn = 0,
   });
 
   final double t;
 
   /// Where the A comes to rest, from the middle, and at what size: the
   /// welcome's mark. Without one it goes up and away into the light.
+  final bool lands;
   final Offset shift;
   final double land;
+
+  /// The welcome's wheel: its scale against the band it is drawn on, and
+  /// how far it has turned. The ring lands on it exactly.
+  final double wheelScale;
+  final double wheelTurn;
 
   /// Whether to lay black under it: the camera wants the frame whole.
   final bool ground;
@@ -237,8 +353,13 @@ class LaunchFrame extends StatelessWidget {
   static const double _ms = 2400;
   static const double _fanFrom = 100, _fanTo = 700;
   static const double _moveFrom = 800, _moveTo = 1760;
+  static const double _arcFrom = 1640, _arcTo = 2000;
   static const double _goneFrom = 1720, _goneTo = 2300;
-  static const double _handFrom = 2200, _handTo = 2400;
+  static const double _handFrom = 2000, _handTo = 2300;
+
+  /// How far the welcome's own wheel has come up under the ring, [t] of
+  /// the way through the opening.
+  static double handOver(double t) => _span(t, _handFrom, _handTo);
 
   /// The glide: quick to leave, long to settle, never past the mark.
   static const Curve glide = Cubic(0.2, 0, 0, 1);
@@ -252,52 +373,36 @@ class LaunchFrame extends StatelessWidget {
     final double breath = Curves.easeInOut.transform(
       _span(t, _fanTo - 100, _moveFrom),
     );
-    final bool lands = shift != Offset.zero;
     final double away = lands
         ? 0
         : Curves.easeIn.transform(_span(t, _moveFrom + 200, _moveTo));
     final double move = lands ? ring : 0;
-    final double handOver = lands ? _span(t, _handFrom, _handTo) : 0;
+    final double handOver = lands ? _span(t, 2200, 2400) : 0;
     final double grown = 1 + 0.03 * breath * (1 - move) + 0.35 * away;
     final double scale = grown + (land - 1) * move;
     final double letter = (1 - away) * (1 - handOver);
-    final double cardsGone = Curves.easeInOut.transform(
-      _span(t, _goneFrom, _goneTo),
-    );
+    // Landed, the ring is the welcome's wheel and stays till the end, the
+    // wheel itself come up under it; without a wheel to land on, it fades.
+    final double cardsGone = lands
+        ? 0
+        : Curves.easeInOut.transform(_span(t, _goneFrom, _goneTo));
     return Stack(
       fit: StackFit.expand,
       children: [
         if (ground) const ColoredBox(color: Colors.black),
-        // A glow under the fan, in the colours of its middle, as it opens.
-        Center(
-          child: Opacity(
-            opacity:
-                0.55 *
-                Curves.easeOut.transform(_span(t, _fanFrom, _fanTo)) *
-                (1 - ring),
-            child: Container(
-              width: 340,
-              height: 340,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    Color(0x553D7BFF),
-                    Color(0x22B455FF),
-                    Color(0x00000000),
-                  ],
-                  stops: [0, 0.5, 1],
-                ),
-              ),
-            ),
-          ),
-        ),
         Transform.translate(
           offset: shift * move,
           child: Opacity(
             opacity: 1 - cardsGone,
             child: CustomPaint(
-              painter: _FanPainter(t: t * _ms),
+              painter: _FanPainter(
+                t: t * _ms,
+                scale: lands ? wheelScale : 1,
+                turn: lands ? wheelTurn : 0,
+                arc: lands
+                    ? Curves.easeInOut.transform(_span(t, _arcFrom, _arcTo))
+                    : 0,
+              ),
               size: Size.infinite,
             ),
           ),
@@ -340,10 +445,14 @@ class LaunchFrame extends StatelessWidget {
 /// The twenty cards: tucked behind the A, fanned out one after another in
 /// the colour wheel's order, then swung out into a ring.
 class _FanPainter extends CustomPainter {
-  _FanPainter({required this.t});
+  _FanPainter({required this.t, this.scale = 1, this.turn = 0, this.arc = 0});
 
   /// Milliseconds into the opening.
   final double t;
+
+  /// The welcome's wheel the ring lands on: its scale and its turn; and how
+  /// far the landed cards have become its arcs, 0 to 1.
+  final double scale, turn, arc;
 
   static const int n = 20;
 
@@ -383,8 +492,8 @@ class _FanPainter extends CustomPainter {
           pivot + Offset(math.sin(angle), -math.cos(angle)) * reach;
 
       // The ring: on the welcome's wheel, each card on its own segment.
-      final double a = -math.pi / 2 + (i + 0.5) / n * 2 * math.pi;
-      const double radius = 102;
+      final double a = -math.pi / 2 + (i + 0.5) / n * 2 * math.pi + turn;
+      final double radius = kWheelRadius * scale;
       final Offset ringAt = mid + Offset(math.cos(a), math.sin(a)) * radius;
       // Round the middle, never across it: the radius and the bearing
       // move, every bearing turning the same way.
@@ -401,21 +510,40 @@ class _FanPainter extends CustomPainter {
       final double r = r0 + (r1 - r0) * ring;
       final double b = b0 + (b1 - b0) * ring;
       final Offset at = mid + Offset(math.cos(b), math.sin(b)) * r;
-      final double turn = angle + (b1 + math.pi / 2 - angle) * ring;
+      final double cardTurn = angle + (b1 + math.pi / 2 - angle) * ring;
       // From a card to the wheel's segment: long along the ring, thin.
-      final double w = cw + (28 - cw) * ring;
-      final double h = ch + (7 - ch) * ring;
+      final double w = cw + (28 * scale - cw) * ring;
+      final double h = ch + (7 * scale - ch) * ring;
 
       final Color colour = kMixSubjects[i].color;
+      // Landed, the card becomes the wheel's arc: the same paint the
+      // welcome's wheel is drawn with, at its size and turn.
+      if (arc > 0) {
+        canvas.save();
+        canvas.translate(mid.dx, mid.dy);
+        canvas.scale(scale);
+        const double each = 2 * math.pi / n;
+        paintWheelArc(
+          canvas,
+          Rect.fromCircle(center: Offset.zero, radius: kWheelRadius),
+          -math.pi / 2 + i * each + kWheelGap / 2 + turn,
+          each - kWheelGap,
+          colour,
+          arc,
+        );
+        canvas.restore();
+        if (arc >= 1) continue;
+      }
+      final double fade = 1 - arc;
       canvas.save();
       canvas.translate(at.dx, at.dy);
-      canvas.rotate(turn);
+      canvas.rotate(cardTurn);
       final RRect card = RRect.fromRectAndRadius(
         Rect.fromCenter(center: Offset.zero, width: w, height: h),
         Radius.circular(math.min(w, h) * 0.5 * ring + cw * 0.2 * (1 - ring)),
       );
       // Fading in as it leaves the A, so none pops out of nothing.
-      final double alpha = (open * 2.2).clamp(0.0, 1.0);
+      final double alpha = (open * 2.2).clamp(0.0, 1.0) * fade;
       canvas.drawShadow(
         Path()..addRRect(card),
         Colors.black.withValues(alpha: 0.6 * alpha),
@@ -442,7 +570,8 @@ class _FanPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FanPainter old) => old.t != t;
+  bool shouldRepaint(_FanPainter old) =>
+      old.t != t || old.scale != scale || old.turn != turn || old.arc != arc;
 }
 
 /// The welcome coming up under the opening, [t] of the way through it: once

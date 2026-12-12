@@ -1897,6 +1897,10 @@
   "profileTipLine": "在个人资料中，你可以更换主题、选择想培养的能力，并调整提醒时间。",
   "profileTipOpen": "打开个人资料",
   "profileTipLater": "稍后",
+  "profileTipShort": "这些都可以随时在个人资料里更改。",
+  "profileTipSubjects": "主题",
+  "profileTipSkills": "技能",
+  "profileTipReminder": "提醒",
   "learnTitle": "学习",
   "learnLine": "按你有的时间，三种学法。",
   "learnMiniTitle": "微课程",
@@ -1912,5 +1916,7 @@
   "learnContinueCourse": "继续学习完整课程",
   "learnSeeAll": "查看全部",
   "learnMiniKicker": "微课程",
-  "learnCourseKicker": "这个主题的课程"
+  "learnCourseKicker": "这个主题的课程",
+  "coverMiniLabel": "微课程 · {n} 张卡片",
+  "coverCourseLabel": "课程"
 }

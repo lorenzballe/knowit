@@ -499,6 +499,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// (lib/widgets/profile_tip.dart): waiting its beat, or up.
   Timer? _tipTimer;
   bool _showingTip = false;
+
   /// Whether this sitting saw the day still open: the tip follows the five
   /// read here, never a launch onto a day already finished.
   bool _sawDayOpen = false;
@@ -960,6 +961,9 @@ class _AstutoRootState extends State<AstutoRoot> {
     // Once ever, after a day's five read in this sitting: the first day for
     // a new reader, the next finished day for one who came before the tip.
     if (_app.profileTipShown || !_sawDayOpen) return false;
+    // The second finished day is where the city's question asks: the tip
+    // never takes its place.
+    if (_app.completedDates.length == 2) return false;
     if (!_app.dayClosed || _deckOnTable || _shellTab != 0) return false;
     if (_askingForPush || _askingForPlace || _askingForAccount) return false;
     if (_askingForWeek || _askingForWidget || _askingForUpdate) return false;
@@ -992,7 +996,12 @@ class _AstutoRootState extends State<AstutoRoot> {
         'days_in': _app.completedDates.length,
       });
       if (!mounted) return;
-      final bool open = await showProfileTip(context);
+      final bool open = await showProfileTip(
+        context,
+        subjects: _app.pickedTopics.toList(),
+        skills: _app.skills,
+        time: _app.notifyTime,
+      );
       _showingTip = false;
       Analytics.capture('profile tip answered', {
         'choice': open ? 'open' : 'later',
