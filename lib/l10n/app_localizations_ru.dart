@@ -8713,6 +8713,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get personalWhyTitle => 'Зачем вы хотите учиться?';
 
   @override
+  String get personalWhyLine => 'Выберите одно. Мы подберём карточки под вас.';
+
+  @override
   String get personalWhyWork => 'Для работы';
 
   @override
@@ -8732,6 +8735,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get personalTimeTitle => 'Сколько времени в день?';
+
+  @override
+  String get personalTimeLine =>
+      'Понемногу каждый день лучше, чем много, но редко.';
 
   @override
   String personalMinutes(int minutes) {
