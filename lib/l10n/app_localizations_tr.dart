@@ -7976,6 +7976,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get personalWhyTitle => 'Neden öğrenmek istiyorsun?';
 
   @override
+  String get personalWhyLine =>
+      'Birini seç. Kartlarını buna göre hazırlayacağız.';
+
+  @override
   String get personalWhyWork => 'İş için';
 
   @override
@@ -7997,6 +8001,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get personalTimeTitle => 'Günde ne kadar zaman?';
+
+  @override
+  String get personalTimeLine => 'Az ama düzenli, çok ama seyrekten iyidir.';
 
   @override
   String personalMinutes(int minutes) {
