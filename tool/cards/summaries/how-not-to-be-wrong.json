@@ -1,0 +1,74 @@
+{
+  "book": "how-not-to-be-wrong",
+  "title": "How Not to Be Wrong",
+  "author": "Jordan Ellenberg",
+  "year": 2014,
+  "language": "en",
+  "parts": [
+    {
+      "title": "Mathematics as a habit of mind",
+      "text": [
+        "Jordan Ellenberg's book starts from a complaint. Many people think of mathematics as a subject for the few, a set of rules to memorise and then forget. Ellenberg argues that mathematics is in fact a way of reasoning, and that its most useful parts are the ones that help you avoid being fooled. The title is a promise: the book is about the errors that clear thinking can prevent.",
+        "He describes this reasoning as common sense made more precise. The mathematician asks what follows from an assumption, what would have to be true for a claim to hold, and whether the evidence could have turned out differently. These questions are not restricted to equations. They apply to a news story about crime, a claim about a diet, or a political poll read on a phone.",
+        "Ellenberg writes with a conversational warmth and a good supply of jokes, and his examples come from history, sport and everyday life as well as from research. The aim is not to turn readers into statisticians. It is to give them a few concepts and a habit of checking, so they can see when a conclusion has outrun its support and ask what the claim would look like if it were false.",
+        "Ellenberg is also clear that the habit he describes is teachable. It does not require genius or a head for formulas. It requires the willingness to ask a second question after the first answer seems satisfying, and to notice when an argument depends on an assumption nobody has stated. Those are skills a reader can practise on any headline. The mathematical vocabulary is useful mainly as a set of names for these moves.",
+        "Throughout, the book returns to one idea: the most dangerous errors in reasoning are the ones that feel like insight. A neat pattern, a striking number or a confident expert can make a weak argument seem strong. Mathematics, used well, is a way of slowing down at exactly those points, and of asking whether the feeling of certainty has been earned."
+      ]
+    },
+    {
+      "title": "Survivors and the missing planes",
+      "text": [
+        "During the Second World War the statistician Abraham Wald was asked to help the military decide where to add armour to bombers. Planes that returned from missions showed bullet holes in certain places, such as the wings and the fuselage, and the obvious suggestion was to reinforce those spots. Wald saw the flaw in that reasoning. The planes he had data on were the ones that survived, and the ones hit in other places had not come back to be counted.",
+        "His advice was to armour the areas that showed few holes, since a plane hit there was the one most likely to be lost. The damage on returning planes was evidence of where a plane could be hit and still get home. The missing planes carried the information that mattered most, and nobody had been looking at them.",
+        "Ellenberg uses this story to introduce survivorship bias, the error of studying only the successes that remain visible and drawing conclusions about the whole. The error is easy to make because the failures are quiet. They leave no photographs, no interviews and no records to count, so the sample looks complete when it is not.",
+        "Wald's insight has a counterintuitive edge. The most important information in the problem was the absence of data, and the armour decision depended on reasoning about what that absence meant. Wald's method was to reason about the hidden planes from the visible ones. Ellenberg's point is that careful thinking often means asking what you cannot see, and estimating its shape from the logic of how the sample was selected. Few people do that unless they have been trained to.",
+        "The same mistake turns up in business advice, in books about successful companies and in arguments about which habits lead to a long life. Anyone who asks what the survivors have in common should also ask what happened to those who did not survive, and whether anyone recorded them at all."
+      ]
+    },
+    {
+      "title": "Chance finds patterns",
+      "text": [
+        "Suppose you test one thing, and it turns out to be significant at a conventional level. Most people would take that as a real finding. Now suppose you test a thousand things, and one of them lights up. The chance of at least one false alarm has grown sharply, and a careful reasoner knows that a fair share of striking results are noise.",
+        "Ellenberg explains the problem with a memorable example from neuroscience. In 2009 a group of researchers placed a dead salmon in a brain scanner, showed it photographs of people in different situations, and then analysed the scan. Certain small regions of the fish's brain appeared to show activity. The study was meant as a warning, and it made a serious point: a scan contains thousands of tiny spots, and when many are tested, some will look active by chance.",
+        "The correction is known as adjusting for multiple comparisons. Researchers can demand stricter thresholds when they test many hypotheses, or they can plan their analysis in advance so the search for significance is limited. Without such care, a study can find almost anything, and the published result is the one that happened to survive the search.",
+        "The same logic applies to the everyday world of advice and news. A writer who lists twenty traits of successful people has usually tested twenty hypotheses, even if only one is reported. Asking how many things were examined, and how many were reported, is a simple way to judge whether a finding is likely to hold. Few summaries of research say either number, and Ellenberg would ask for both. That single habit would save readers a great deal of misplaced confidence.",
+        "Ellenberg's broader lesson is that a pattern is not evidence until you know how many patterns you were looking for. This is a habit worth applying to headlines, to lists of health findings and to any study that reports one surprising result from a long list of possible ones. The question to ask is how many chances the result had to appear."
+      ]
+    },
+    {
+      "title": "Jinxes and regression to the mean",
+      "text": [
+        "Sports writers have long noticed that an athlete pictured on the cover of a magazine often has a bad season afterwards. Many fans believe in a jinx, a curse caused by the cover itself. Ellenberg argues that the better explanation is regression to the mean, a feature of noisy measurements that statisticians have understood for well over a century.",
+        "Here is the logic. An athlete becomes a cover story because of an exceptional run of performances. Some of that performance reflects skill, and some reflects good luck. Luck does not last, so the next season tends to be closer to the athlete's usual level. The cover did not cause the slump. The selection of the moment did, because editors chose to feature someone at a peak.",
+        "The same effect appears everywhere. A child who scores very high on one test will often score a little lower on the next, and a company with an extraordinary year often has a less extraordinary one after. People who pick out extreme cases and then watch them change may conclude that their intervention caused the change, when the drift would have happened anyway.",
+        "Regression to the mean also explains a common disappointment in business and sport. A manager who replaces a team after a bad season often sees improvement, and credits the new arrival. A coach who praises a player after a brilliant game may be surprised when the next game is ordinary. In each case the extreme result was partly luck, and the reversion is not a verdict on anyone's choices. Recognising that is harder than telling a neat story about cause.",
+        "Ellenberg's point is that intuition struggles with this pattern, because a story about a cause feels more satisfying than a story about noise. A good reasoner asks whether a change would have happened without any action at all, and whether the people being studied were picked precisely because they were extreme. Those two questions settle a surprising number of supposed miracles."
+      ]
+    },
+    {
+      "title": "Changing your mind with evidence",
+      "text": [
+        "Many arguments turn on what a test or a sign actually proves. Ellenberg explains the logic through examples about screening, and the lesson is that the chance a positive result is correct depends on how common the condition is to begin with. This is the core of Bayesian reasoning, the method of updating a belief as evidence arrives.",
+        "Take a rare condition that affects one person in a thousand, and a test that is right nine times in ten. A positive result sounds alarming, but most of the people who receive it will be healthy. The test flags many more healthy people than sick ones, simply because there are so many more healthy people to flag. The base rate matters as much as the test.",
+        "The Bayesian habit is to start from a prior estimate, weigh each new piece of evidence by how likely it would be under each possibility, and revise accordingly. A reader does not need the formula to adopt the habit. Ask how common something is before being impressed by a match, and ask how the evidence would look if the claim were false.",
+        "The same reasoning helps with everyday risks. A test for a rare problem, a fraud alert or a warning about a product should be read with the base rate in mind. Ask how many people are in the group being flagged, how many would be flagged by chance, and how many are truly at risk. The answers often change the emotional force of the result considerably. Numbers can calm a fear as easily as they can raise one, and that symmetry is part of their value.",
+        "This way of thinking changes how one reacts to dramatic news. A surprising result should move your belief some distance, not all the way. The question is always how much the evidence shifts the odds, and what the odds were to begin with. A reasoner who keeps that question in view is harder to rattle and harder to fool."
+      ]
+    },
+    {
+      "title": "Polls, averages and the shape of claims",
+      "text": [
+        "The last part of the book applies the same discipline to the numbers that fill public life. Polls, averages and rankings all seem precise, yet each depends on choices about who was asked, what was measured and how the figures were combined. Ellenberg shows that a sample can be large and still be wrong if it is drawn from the wrong place.",
+        "A famous case is the 1936 poll by the Literary Digest, which predicted a landslide for the Republican Alf Landon over Franklin Roosevelt. The magazine had collected an enormous number of responses, but they came from lists of car owners and telephone subscribers, groups that leaned toward one side in that election. The size of the sample was impressive, and the design was the problem.",
+        "Averages can mislead too. A single number can hide a wide spread, and a comparison of averages can conceal the fact that most of the change came from a few extreme cases. Ellenberg encourages readers to ask what a figure is an average of, and whether the spread matters more than the centre.",
+        "Ellenberg's cautions about polls also apply to rankings and league tables. A ranking can be sensitive to which measures are chosen, how they are weighted and how missing data are handled. Two rankings of the same things can disagree sharply without either being dishonest, simply because their designers made different decisions. The number at the top is a choice as much as a fact. Anyone who publishes one owes readers that method.",
+        "The same caution applies to averages of averages, and to comparisons made across groups of different sizes. A figure that looks steady can hide a change in who is counted, and a rise in a headline number can come from the way a category was redefined. Ellenberg's advice is to slow down at the moment a single number is offered as the answer, and to look at what the number is made from before deciding what it shows.",
+        "Finally, the book warns against sliding from correlation to cause. When two things move together, a third factor may be responsible, or the link may run in the other direction. The discipline of not being wrong is, in the end, an attitude: ask how the claim was produced, what it would look like if it were false, and what you would need to see before changing your mind."
+      ]
+    }
+  ],
+  "sources": [
+    "Jordan Ellenberg, How Not to Be Wrong (Penguin Press, first published 2014), ISBN 9780143127536, https://openlibrary.org/isbn/9780143127536"
+  ],
+  "written": "2026-12-12"
+}
