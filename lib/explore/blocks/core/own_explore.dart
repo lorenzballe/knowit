@@ -206,6 +206,55 @@ const List<Map<String, Object?>> kOwnExploreJson = [
       'zh': '按你有的时间，三种学法。',
     },
   },
+  // Before Learn, kept for builds that do not know it (`replacedBy`).
+  // Courses: long paths to read, hear and watch (lib/courses/).
+  {
+    'id': 'courses',
+    'block': 'courses',
+    'replacedBy': 'learn',
+    'title': {'en': 'Courses', 'it': 'Percorsi'},
+    'subtitle': {
+      'en': 'Long paths to read, listen to and watch.',
+      'it': 'Percorsi lunghi da leggere, ascoltare e guardare.',
+    },
+  },
+  // Paths of ten cards on a theme, easy to hard: Astute+, a lock on each
+  // for the free plan.
+  {
+    'id': 'paths',
+    'block': 'paths',
+    'replacedBy': 'learn',
+    'title': {
+      'en': 'Ten-card paths',
+      'it': 'Percorsi da 10 carte',
+      'de': 'Pfade aus zehn Karten',
+      'es': 'Recorridos de 10 cartas',
+      'fr': 'Parcours de 10 cartes',
+      'ja': '10枚のコース',
+      'ko': '10장 코스',
+      'nl': 'Paden van tien kaarten',
+      'pl': 'Ścieżki z 10 kart',
+      'pt': 'Percursos de 10 cartas',
+      'ru': 'Маршруты из 10 карточек',
+      'tr': '10 kartlık yollar',
+      'zh': '十张卡片之路',
+    },
+    'subtitle': {
+      'en': 'One theme, from the easiest card to the hardest.',
+      'it': 'Un tema, dalla carta più facile alla più difficile.',
+      'de': 'Ein Thema, von der leichtesten Karte bis zur schwersten.',
+      'es': 'Un tema, de la carta más fácil a la más difícil.',
+      'fr': 'Un thème, de la carte la plus facile à la plus difficile.',
+      'ja': 'ひとつのテーマを、やさしいカードから難しいカードへ。',
+      'ko': '하나의 주제를 가장 쉬운 카드부터 가장 어려운 카드까지.',
+      'nl': 'Eén thema, van de makkelijkste kaart tot de moeilijkste.',
+      'pl': 'Jeden temat, od najłatwiejszej karty do najtrudniejszej.',
+      'pt': 'Um tema, da carta mais fácil à mais difícil.',
+      'ru': 'Одна тема — от самой лёгкой карточки до самой трудной.',
+      'tr': 'Tek bir konu, en kolay karttan en zoruna.',
+      'zh': '一个主题，从最简单的卡片到最难的。',
+    },
+  },
   // Books in pills: the book of the week set apart, its cover large, the
   // others in a row under it; two ideas of each free, the week's whole.
   {
