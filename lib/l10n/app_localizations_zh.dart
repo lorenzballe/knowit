@@ -7271,6 +7271,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstDayOpensTomorrow => '明天的第一张';
 
   @override
+  String get firstDaySeeYou => '明天见';
+
+  @override
   String get earlyReadingTag => '初步结果';
 
   @override

@@ -7277,6 +7277,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstDayOpensTomorrow => '明日の最初の一枚';
 
   @override
+  String get firstDaySeeYou => 'また明日';
+
+  @override
   String get earlyReadingTag => '暫定';
 
   @override

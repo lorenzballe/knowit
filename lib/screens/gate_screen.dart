@@ -16,6 +16,7 @@ import '../widgets/balanced_text.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/chunky.dart' show chunkyEdge;
 import '../widgets/ui.dart';
+import '../widgets/sheet_actions.dart';
 
 /// Keeps the app behind the update gate (lib/remote/gate.dart): the screen
 /// that asks for an update, or the one that says the app is paused, in
@@ -582,17 +583,13 @@ class UpdateSheet extends StatelessWidget {
               style: AppText.body(size: 13.5, height: 1.45, color: p.inkMuted),
             ),
             const SizedBox(height: 20),
-            PrimaryButton(
-              key: const ValueKey('update-yes'),
-              label: l.gateUpdateButton,
-              height: 52,
-              onPressed: () => Navigator.of(context).pop(true),
-            ),
-            const SizedBox(height: 4),
-            QuietButton(
-              key: const ValueKey('update-later'),
-              label: l.gateSoftLater,
-              onPressed: () => Navigator.of(context).pop(false),
+            SheetActions(
+              primaryKey: const ValueKey('update-yes'),
+              primary: l.gateUpdateButton,
+              onPrimary: () => Navigator.of(context).pop(true),
+              secondaryKey: const ValueKey('update-later'),
+              secondary: l.gateSoftLater,
+              onSecondary: () => Navigator.of(context).pop(false),
             ),
           ],
         ),

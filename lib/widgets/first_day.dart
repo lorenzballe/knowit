@@ -459,6 +459,11 @@ class _FirstDayScreenState extends State<FirstDayScreen>
     if (_started) return;
     _started = true;
     _still = MediaQuery.disableAnimationsOf(context);
+    // Nothing the last card said ("Less like this · Undo") is carried over
+    // onto the day's end.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
+    });
     if (_still) {
       // Everything where it ends; the tap all the same, and the confetti
       // lying still round the ring once the page has its places.
@@ -508,6 +513,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
               radius: radius,
               colours: colours,
               seed: seed,
+              count: 18,
             )
           : ConfettiBurst.fromRing(
               centre: centre,
@@ -519,8 +525,12 @@ class _FirstDayScreenState extends State<FirstDayScreen>
               // what comes down over the ring fades away above it, clear
               // of the points written in it.
               spare: math.pi * 0.8,
-              lift: 170,
+              lift: 110,
               clear: radius + 8,
+              // A light handful rather than a cloud: fewer pieces, thrown
+              // softly, that settle and fade over the ring.
+              count: 40,
+              soft: true,
             );
     });
   }
@@ -689,7 +699,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
   }
 
   /// The ring, the date, the headline, the line, and the streak beside
-  /// tomorrow.
+  /// tomorrow, on one spacing scale ([_Space]).
   Widget _body(BuildContext context, FirstDayNumbers n, bool short) {
     final Palette p = context.p;
     final l = context.l10n;
@@ -715,7 +725,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
               ),
             ),
           ),
-          SizedBox(height: short ? 12 : 26),
+          SizedBox(height: short ? _Space.m : _Space.xl),
           RiseIn(
             delay: const Duration(milliseconds: 480),
             child: FittedBox(
@@ -735,7 +745,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
               ),
             ),
           ),
-          SizedBox(height: short ? 6 : 10),
+          SizedBox(height: short ? _Space.xs : _Space.s),
           RiseIn(
             delay: const Duration(milliseconds: 560),
             child: Semantics(
@@ -759,7 +769,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
             ),
           ),
           if (line != null) ...[
-            SizedBox(height: short ? 8 : 16),
+            SizedBox(height: short ? _Space.s : _Space.m),
             RiseIn(
               delay: const Duration(milliseconds: 700),
               // Broken evenly: "…3 of 4 right: a / close match." left a
@@ -776,7 +786,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
               ),
             ),
           ],
-          SizedBox(height: short ? 12 : 28),
+          SizedBox(height: short ? _Space.m : _Space.xl),
           RiseIn(
             delay: const Duration(milliseconds: 840),
             child: _Figures(numbers: n, short: short),
@@ -847,9 +857,33 @@ class _FirstDayScreenState extends State<FirstDayScreen>
           first: lone,
           onPressed: _challenge,
         ),
+        // With no reminder to ask, a quiet way out under the challenge, so
+        // the day ends on a word rather than an empty foot.
+        if (!remind && at == null)
+          Padding(
+            padding: EdgeInsets.only(top: short ? 2 : 6),
+            child: TextButton(
+              key: const ValueKey('first-day-done'),
+              onPressed: _close,
+              style: TextButton.styleFrom(
+                foregroundColor: p.inkMuted,
+                minimumSize: const Size(0, 44),
+                textStyle: AppText.body(size: 15, weight: FontWeight.w600),
+              ),
+              child: Text(l.firstDaySeeYou),
+            ),
+          ),
       ],
     );
   }
+}
+
+/// The one spacing scale the page's parts are set apart on.
+abstract final class _Space {
+  static const double xs = 6;
+  static const double s = 10;
+  static const double m = 16;
+  static const double xl = 32;
 }
 
 /// The foot of the words fades into the buttons where they scroll, so what
@@ -910,13 +944,19 @@ class _DayRing extends StatelessWidget {
     final FirstDayNumbers n = numbers;
     final List<Color> strokes = [for (final Color c in n.colours) onPage(c, p)];
     final double inner = size - 2 * stroke;
-    final TextStyle figure = AppText.display(
-      size: size * 0.3,
-      weight: FontWeight.w500,
-      height: 1,
-      spacing: -size * 0.008,
-      color: Colors.white,
-    ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    final TextStyle figure =
+        AppText.display(
+          size: size * 0.3,
+          weight: FontWeight.w500,
+          height: 1,
+          spacing: -size * 0.008,
+          color: Colors.white,
+        ).copyWith(
+          fontFeatures: const [FontFeature.tabularFigures()],
+          // Set on the figures' own height, not the face's ascent and descent,
+          // so the numeral sits in the optical middle of the ring.
+          leadingDistribution: TextLeadingDistribution.even,
+        );
     final TextStyle label = AppText.label(
       size: size < 150 ? 8 : 9.5,
       weight: FontWeight.w700,
@@ -937,6 +977,7 @@ class _DayRing extends StatelessWidget {
           stroke: stroke,
           track: p.ink.withValues(alpha: p.isDark ? 0.09 : 0.07),
           light: p.ink,
+          darkPage: p.isDark,
         ),
         // Inside the ring, shrunk rather than cut where the reader's text
         // size makes it taller than the ring.
@@ -1024,8 +1065,10 @@ class _RingPainter extends CustomPainter {
     required this.stroke,
     required this.track,
     required this.light,
+    required this.darkPage,
   });
 
+  final bool darkPage;
   final List<Color> colours;
   final double drawn;
   final double pulse;
@@ -1039,6 +1082,39 @@ class _RingPainter extends CustomPainter {
     final Offset c = size.center(Offset.zero);
     final double radius = (size.shortestSide - stroke) / 2;
     final Rect circle = Rect.fromCircle(center: c, radius: radius);
+    // A subtle glow inside the ring, of its own colours, once it closes:
+    // light gathered in the middle rather than a flat page.
+    final double inside = radius - stroke / 2;
+    if (glow > 0 || drawn >= 1) {
+      final double lit = math.max(glow, drawn >= 1 ? 1.0 : 0.0);
+      final Color mid = Color.lerp(
+        colours.first,
+        colours[colours.length ~/ 2],
+        0.5,
+      )!;
+      canvas.drawCircle(
+        c,
+        inside,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              mid.withValues(alpha: 0.0),
+              mid.withValues(alpha: (darkPage ? 0.10 : 0.03) * lit),
+            ],
+            stops: const [0.55, 1],
+          ).createShader(Rect.fromCircle(center: c, radius: inside)),
+      );
+    }
+    // A hairline round the outside, concentric with the strokes and an even
+    // step clear of them.
+    canvas.drawCircle(
+      c,
+      radius + stroke / 2 + stroke * 0.55,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.75
+        ..color = track,
+    );
     canvas.drawCircle(
       c,
       radius,
@@ -1049,8 +1125,10 @@ class _RingPainter extends CustomPainter {
     );
     final int n = colours.length;
     final double each = 2 * math.pi / n;
-    // The gap between two strokes, measured between their round ends.
-    final double gap = (stroke + 4) / radius;
+    // The gap between two strokes, measured between their round ends: the
+    // caps reach stroke / 2 past each end, so this leaves an even clear gap
+    // of half a stroke between every two.
+    final double gap = (stroke + stroke * 0.5) / radius;
     final double span = each - gap;
     final double reached = drawn * 2 * math.pi;
     void strokes(Paint Function(Color) paintOf) {
@@ -1107,6 +1185,7 @@ class _RingPainter extends CustomPainter {
       old.stroke != stroke ||
       old.track != track ||
       old.light != light ||
+      old.darkPage != darkPage ||
       !_same(old.colours, colours);
 
   static bool _same(List<Color> a, List<Color> b) {
@@ -1135,63 +1214,83 @@ class _Figures extends StatelessWidget {
     final Palette p = context.p;
     final l = context.l10n;
     final FirstDayNumbers n = numbers;
-    final BorderSide rule = BorderSide(color: p.line);
-    final double size = short ? 28 : 38;
-    final TextStyle figure = AppText.display(
-      size: size,
-      weight: FontWeight.w500,
-      height: 1.05,
-      spacing: -1,
-      color: p.ink,
-    ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    final BorderSide rule = BorderSide(color: p.line, width: 0.5);
+    // One size and one line for both values, so the streak's number and
+    // tomorrow's word stand on the same baseline; the marks beside them
+    // sized to the face's capitals (about 0.7 of its size).
+    final double size = short ? 26 : 32;
+    final TextStyle figure =
+        AppText.display(
+          size: size,
+          weight: FontWeight.w500,
+          height: 1.1,
+          spacing: -0.6,
+          color: p.ink,
+        ).copyWith(
+          fontFeatures: const [FontFeature.tabularFigures()],
+          leadingDistribution: TextLeadingDistribution.even,
+        );
+    final double cap = MediaQuery.textScalerOf(context).scale(size * 0.74);
     final String? tomorrow = n.tomorrow;
     return Container(
       key: const ValueKey('first-day-figures'),
-      padding: EdgeInsets.symmetric(vertical: short ? 10 : 18),
+      padding: EdgeInsets.symmetric(vertical: short ? 12 : 20),
       decoration: BoxDecoration(
         border: Border(top: rule, bottom: rule),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          Expanded(
-            child: _Figure(
-              key: const ValueKey('first-day-streak'),
-              label: l.profileInARowLabel(n.streak),
-              semantics:
-                  '${scoreNumber(context, n.streak)} '
-                  '${l.profileInARowLabel(n.streak)}',
-              // The flame grows with the reader's text size, as the
-              // number beside it does.
-              child: _Lit(
-                number: scoreNumber(context, n.streak),
-                style: figure,
-                flame: MediaQuery.textScalerOf(context).scale(size * 0.74),
-              ),
+          if (tomorrow != null)
+            // A hairline between the two, in the middle, inset as the
+            // rules are.
+            Positioned.fill(
+              top: 4,
+              bottom: 4,
+              child: Center(child: Container(width: 0.5, color: p.line)),
             ),
-          ),
-          if (tomorrow != null) ...[
-            const SizedBox(width: 16),
-            Expanded(
-              child: _Figure(
-                key: const ValueKey('first-day-tomorrow'),
-                label: l.firstDayOpensTomorrow,
-                semantics:
-                    '${l.firstDayOpensTomorrow}: ${l.subjectOf(tomorrow)}',
-                child: _Subject(
-                  name: tomorrow,
-                  colour: onPage(
-                    n.tomorrowColour ??
-                        kTopics[topicKeyForName(tomorrow)]?.color ??
-                        p.ink,
-                    p,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _Figure(
+                  key: const ValueKey('first-day-streak'),
+                  label: l.profileInARowLabel(n.streak),
+                  semantics:
+                      '${scoreNumber(context, n.streak)} '
+                      '${l.profileInARowLabel(n.streak)}',
+                  // The flame grows with the reader's text size, as the
+                  // number beside it does.
+                  child: _Lit(
+                    number: scoreNumber(context, n.streak),
+                    style: figure,
+                    flame: cap,
                   ),
-                  style: figure,
-                  mark: MediaQuery.textScalerOf(context).scale(size * 0.62),
                 ),
               ),
-            ),
-          ],
+              if (tomorrow != null) ...[
+                const SizedBox(width: 24.5),
+                Expanded(
+                  child: _Figure(
+                    key: const ValueKey('first-day-tomorrow'),
+                    label: l.firstDayOpensTomorrow,
+                    semantics:
+                        '${l.firstDayOpensTomorrow}: ${l.subjectOf(tomorrow)}',
+                    child: _Subject(
+                      name: tomorrow,
+                      colour: onPage(
+                        n.tomorrowColour ??
+                            kTopics[topicKeyForName(tomorrow)]?.color ??
+                            p.ink,
+                        p,
+                      ),
+                      style: figure,
+                      mark: cap * 0.9,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );
@@ -1217,9 +1316,10 @@ class _Figure extends StatelessWidget {
     label: semantics,
     excludeSemantics: true,
     child: Column(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         FittedBox(fit: BoxFit.scaleDown, child: child),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
         BalancedText(
           _caps(context, label),
           textAlign: TextAlign.center,
@@ -1260,18 +1360,14 @@ class _Lit extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // On the digits' middle rather than the line's.
-        Padding(
-          padding: const EdgeInsets.only(top: 2),
-          child: Icon(
-            Icons.local_fire_department_rounded,
-            key: const ValueKey('first-day-flame'),
-            size: flame,
-            color: fire,
-            shadows: warmth,
-          ),
+        Icon(
+          Icons.local_fire_department_rounded,
+          key: const ValueKey('first-day-flame'),
+          size: flame,
+          color: fire,
+          shadows: warmth,
         ),
-        const SizedBox(width: 2),
+        const SizedBox(width: 3),
         Text(
           number,
           maxLines: 1,
@@ -1302,17 +1398,12 @@ class _Subject extends StatelessWidget {
     children: [
       SubjectIcon(subject: name, size: mark, ink: colour),
       SizedBox(width: mark * 0.3),
-      // A size under the streak's number: a word set as large as a figure
-      // outweighs it.
+      // The streak's own size and line, so the two share a baseline.
       Text(
         context.l10n.subjectOf(name),
         key: const ValueKey('first-day-tomorrow-name'),
         maxLines: 1,
-        style: style.copyWith(
-          color: colour,
-          fontSize: (style.fontSize ?? 38) * 0.84,
-          letterSpacing: -0.6,
-        ),
+        style: style.copyWith(color: colour),
       ),
     ],
   );

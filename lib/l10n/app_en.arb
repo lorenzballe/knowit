@@ -8666,6 +8666,8 @@
   }
  },
  "firstDayOpensTomorrow": "opens tomorrow",
+ "firstDaySeeYou": "See you tomorrow",
+ "@firstDaySeeYou": {"description": "The first day's end: a quiet way out under the buttons when no reminder is offered; closes the screen. Short."},
  "@firstDayOpensTomorrow": {
   "description": "That screen, between hairlines beside the streak: in small capitals under the name of a subject (Space, Psychology…) set large in its own colour with its mark, the subject tomorrow's first card is of. Read with the name over it as one thing (\"Space — opens tomorrow\"), so it must not need to agree with the subject's gender or number: \"tomorrow's first\" where a verb would have to. A few words, on one line where it can be."
  },

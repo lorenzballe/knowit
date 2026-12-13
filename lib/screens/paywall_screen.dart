@@ -47,6 +47,7 @@ import '../widgets/explore/card_tiles.dart'
 import '../widgets/fit_text.dart';
 import '../widgets/ambient.dart';
 import '../widgets/motion.dart';
+import '../widgets/sheet_actions.dart';
 import '../widgets/ui.dart' show ScreenView;
 import 'purchase_success_screen.dart';
 import '../widgets/glass_round.dart';

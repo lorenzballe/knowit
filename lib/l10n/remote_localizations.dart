@@ -636,19 +636,6 @@ class RemoteLocalizations extends AppLocalizations {
   String get howFoot => _words.text('howFoot') ?? _base.howFoot;
 
   @override
-  String signingInWithMethod(String method) =>
-      _words.format('signingInWithMethod', localeName, {'method': method}) ??
-      _base.signingInWithMethod(method);
-
-  @override
-  String get signInVeilDone =>
-      _words.text('signInVeilDone') ?? _base.signInVeilDone;
-
-  @override
-  String get signInVeilLine =>
-      _words.text('signInVeilLine') ?? _base.signInVeilLine;
-
-  @override
   String get signingIn => _words.text('signingIn') ?? _base.signingIn;
 
   @override
@@ -7213,6 +7200,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('firstDayOpensTomorrow') ?? _base.firstDayOpensTomorrow;
 
   @override
+  String get firstDaySeeYou =>
+      _words.text('firstDaySeeYou') ?? _base.firstDaySeeYou;
+
+  @override
   String get earlyReadingTag =>
       _words.text('earlyReadingTag') ?? _base.earlyReadingTag;
 
@@ -8043,4 +8034,17 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get coverCourseLabel =>
       _words.text('coverCourseLabel') ?? _base.coverCourseLabel;
+
+  @override
+  String signingInWithMethod(String method) =>
+      _words.format('signingInWithMethod', localeName, {'method': method}) ??
+      _base.signingInWithMethod(method);
+
+  @override
+  String get signInVeilDone =>
+      _words.text('signInVeilDone') ?? _base.signInVeilDone;
+
+  @override
+  String get signInVeilLine =>
+      _words.text('signInVeilLine') ?? _base.signInVeilLine;
 }

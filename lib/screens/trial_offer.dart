@@ -321,20 +321,11 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
         onPressed: _buying ? null : _start,
       ),
       SizedBox(height: short ? 8 : 10),
-      // The way out, a button like the other, in full ink: the free plan
-      // is a real choice here, not a word at the foot of the page.
-      ChunkyButton(
+      // The way out, quiet words under the button, as on every sheet.
+      SheetSecondary(
         key: const ValueKey('trial-offer-free'),
         label: l.trialOfferFree,
-        height: short ? 52 : 56,
-        depth: 5,
-        radius: 22,
-        labelSize: 16,
-        labelSpacing: 0.3,
-        fill: p.surfaceRaised,
-        ink: p.ink,
-        edge: p.lineStrong,
-        onPressed: _buying ? null : _leave,
+        onTap: _buying ? null : _leave,
       ),
       // What Apple asks for beside a subscription: a way back to what was
       // already paid for, the terms and the privacy policy.

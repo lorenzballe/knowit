@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "Estavas {sure}% seguro e acertaste {right} em {total}: sabes mais do que pensas.",
   "firstDaySureOver": "Estavas {sure}% seguro e acertaste {right} em {total}. Daqui a uns dias vês quanto vale o teu «tenho a certeza».",
   "firstDayOpensTomorrow": "a primeira de amanhã",
+  "firstDaySeeYou": "Até amanhã",
   "earlyReadingTag": "Primeira leitura",
   "earlyReadingAll": "Até agora: disseste {level}% {n, plural, =1{uma vez, e acertaste} =2{duas vezes, e acertaste as duas} other{{n} vezes, e acertaste todas}}.",
   "earlyReadingNone": "Até agora: disseste {level}% {n, plural, =1{uma vez, e falhaste} =2{duas vezes, e falhaste as duas} other{{n} vezes, e falhaste todas}}.",

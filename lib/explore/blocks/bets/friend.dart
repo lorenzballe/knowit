@@ -25,6 +25,7 @@ import 'bets_day.dart';
 import 'block.dart';
 import 'deal.dart';
 import 'parts.dart';
+import '../../../widgets/sheet_actions.dart';
 
 /// The block: one card in a bubble, to send to a friend.
 class FriendBlock extends BetBlock {
@@ -262,92 +263,16 @@ class FriendPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: _Action(
-                  key: const ValueKey('bets-friend-send'),
-                  label: l.betsFriendSend,
-                  icon: Icons.ios_share_rounded,
-                  background: context.p.inverse,
-                  foreground: context.p.onInverse,
-                  onTap: send,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: _Action(
-                  key: const ValueKey('bets-friend-copy'),
-                  label: l.betsFriendCopy,
-                  background: context.p.ink.withValues(alpha: 0.08),
-                  foreground: context.p.ink,
-                  onTap: copy,
-                ),
-              ),
-            ],
+          SheetActions(
+            primaryKey: const ValueKey('bets-friend-send'),
+            primary: l.betsFriendSend,
+            leading: const Icon(Icons.ios_share_rounded),
+            onPrimary: send,
+            secondaryKey: const ValueKey('bets-friend-copy'),
+            secondary: l.betsFriendCopy,
+            onSecondary: copy,
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// A button under the panel, the height of a thumb.
-class _Action extends StatelessWidget {
-  const _Action({
-    super.key,
-    required this.label,
-    required this.background,
-    required this.foreground,
-    required this.onTap,
-    this.icon,
-  });
-
-  final String label;
-  final IconData? icon;
-  final Color background;
-  final Color foreground;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: background,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[
-                ExcludeSemantics(
-                  child: Icon(icon, size: 16, color: foreground),
-                ),
-                const SizedBox(width: 8),
-              ],
-              Flexible(
-                child: Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 13,
-                    weight: FontWeight.w700,
-                    height: 1.15,
-                    color: foreground,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

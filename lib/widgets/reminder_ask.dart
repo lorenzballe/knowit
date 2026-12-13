@@ -23,7 +23,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import 'brand_mark.dart';
 import 'fit_text.dart';
-import 'ui.dart';
+import 'sheet_actions.dart';
 
 /// The times the sheet offers, in the order a day runs: before the first
 /// coffee, at lunch, and the evening, when most days are read.
@@ -392,17 +392,13 @@ class _ReminderAskState extends State<ReminderAsk> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                PrimaryButton(
-                  key: const ValueKey('reminder-yes'),
-                  label: l.reminderAskYes,
-                  height: 52,
-                  onPressed: () => Navigator.of(context).pop(_at),
-                ),
-                const SizedBox(height: 4),
-                QuietButton(
-                  key: const ValueKey('reminder-not-now'),
-                  label: l.reminderAskNotNow,
-                  onPressed: () => Navigator.of(context).pop(),
+                SheetActions(
+                  primaryKey: const ValueKey('reminder-yes'),
+                  primary: l.reminderAskYes,
+                  onPrimary: () => Navigator.of(context).pop(_at),
+                  secondaryKey: const ValueKey('reminder-not-now'),
+                  secondary: l.reminderAskNotNow,
+                  onSecondary: () => Navigator.of(context).pop(),
                 ),
               ],
             ),

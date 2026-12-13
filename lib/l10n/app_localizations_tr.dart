@@ -7502,6 +7502,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get firstDayOpensTomorrow => 'yarının ilk kartı';
 
   @override
+  String get firstDaySeeYou => 'Yarın görüşürüz';
+
+  @override
   String get earlyReadingTag => 'İlk sonuç';
 
   @override

@@ -7650,6 +7650,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get firstDayOpensTomorrow => 'la primera de mañana';
 
   @override
+  String get firstDaySeeYou => 'Hasta mañana';
+
+  @override
   String get earlyReadingTag => 'Primera lectura';
 
   @override

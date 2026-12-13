@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "Tu étais sûr à {sure} %, et tu as vu juste {right} fois sur {total} : tu en sais plus que tu ne crois.",
   "firstDaySureOver": "Tu étais sûr à {sure} %, et tu as vu juste {right} fois sur {total}. Dans quelques jours, tu verras ce que vaut ton « c’est sûr ».",
   "firstDayOpensTomorrow": "la première de demain",
+  "firstDaySeeYou": "À demain",
   "earlyReadingTag": "Première lecture",
   "earlyReadingAll": "Pour l’instant : tu as dit {level} % {n, plural, =1{une fois, et tu avais raison} =2{deux fois, et tu avais raison les deux fois} other{{n} fois, et tu avais raison chaque fois}}.",
   "earlyReadingNone": "Pour l’instant : tu as dit {level} % {n, plural, =1{une fois, et tu avais tort} =2{deux fois, et tu avais tort les deux fois} other{{n} fois, et tu avais tort chaque fois}}.",

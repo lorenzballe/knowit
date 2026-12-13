@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "Eri sicuro al {sure}%, hai indovinato {right} su {total}: ne sai più di quanto pensi.",
   "firstDaySureOver": "Eri sicuro al {sure}%, hai indovinato {right} su {total}. Tra qualche giorno scopri quanto vale il tuo «sono sicuro».",
   "firstDayOpensTomorrow": "la prima di domani",
+  "firstDaySeeYou": "A domani",
   "earlyReadingTag": "Prima lettura",
   "earlyReadingAll": "Finora: hai detto {level}% {n, plural, =1{una volta, e avevi ragione} =2{due volte, e avevi ragione due volte} other{{n} volte, e avevi ragione ogni volta}}.",
   "earlyReadingNone": "Finora: hai detto {level}% {n, plural, =1{una volta, e avevi torto} =2{due volte, e avevi torto tutte e due} other{{n} volte, e avevi sempre torto}}.",

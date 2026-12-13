@@ -40,6 +40,7 @@ import 'fit_text.dart';
 import 'motion.dart';
 import 'share_day.dart';
 import 'ui.dart';
+import 'sheet_actions.dart';
 
 /// What the phone keeps of the moment: the day it last rose, and how many
 /// times running it was passed with "Later" rather than sent.
@@ -286,16 +287,13 @@ class _DayMomentState extends State<DayMoment> {
                 ),
               ),
               const SizedBox(height: 24),
-              PrimaryButton(
-                key: const ValueKey('day-moment-send'),
-                label: _busy ? l.rendering : l.shareDayTitle,
-                onPressed: _busy ? null : _send,
-              ),
-              const SizedBox(height: 4),
-              QuietButton(
-                key: const ValueKey('day-moment-later'),
-                label: l.dayMomentLater,
-                onPressed: _later,
+              SheetActions(
+                primaryKey: const ValueKey('day-moment-send'),
+                primary: _busy ? l.rendering : l.shareDayTitle,
+                onPrimary: _busy ? null : _send,
+                secondaryKey: const ValueKey('day-moment-later'),
+                secondary: l.dayMomentLater,
+                onSecondary: _later,
               ),
             ],
           ),
