@@ -9385,6 +9385,10 @@
   "profileTipOpen": "Open Profile",
   "@profileTipOpen": {"description": "Profile tip: button that opens Profile, where subjects, skills and the reminder are lit in turn."},
   "profileTipLater": "Later",
+  "profileTipEyebrow": "In Profile",
+  "@profileTipEyebrow": {"description": "Profile tip: small eyebrow over the title."},
+  "notifPreNow": "now",
+  "@notifPreNow": {"description": "Time stamp on the mock lock-screen notification, as iOS shows for one that just arrived."},
   "@profileTipLater": {"description": "Profile tip: button that closes the tip."},
   "profileTipShort": "All of this, yours to change in Profile.",
   "@profileTipShort": {"description": "Profile tip: one short line under the title saying the three things shown can be changed in Profile."},
@@ -9435,5 +9439,9 @@
  "coverMiniLabel": "Mini-course · {n} cards",
  "@coverMiniLabel": {"description": "Drawn cover corner label: coverMiniLabel", "placeholders": {"n": {"type": "int"}}},
  "coverCourseLabel": "Course",
- "@coverCourseLabel": {"description": "Drawn cover corner label: coverCourseLabel"}
+ "@coverCourseLabel": {"description": "Drawn cover corner label: coverCourseLabel"},
+ "signingInWithMethod": "Signing you in with {method}…",
+ "@signingInWithMethod": {"description": "Shown on the glass card while Apple or Google sign-in runs", "placeholders": {"method": {"type": "String"}}},
+ "signInVeilDone": "You’re in",
+ "signInVeilLine": "Keeping your days safe"
 }

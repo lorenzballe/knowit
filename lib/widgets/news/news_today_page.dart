@@ -32,6 +32,7 @@ void Function(List<Pill> stories) newsListenAll = (List<Pill> stories) {
     title: stories.first.scene is NewsScene
         ? (stories.first.scene! as NewsScene).headline
         : null,
+    story: stories.first,
   );
 };
 

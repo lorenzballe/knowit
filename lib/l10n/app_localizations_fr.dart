@@ -8438,6 +8438,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileTipLater => 'Plus tard';
 
   @override
+  String get profileTipEyebrow => 'Dans le profil';
+
+  @override
+  String get notifPreNow => 'maintenant';
+
+  @override
   String get profileTipShort =>
       'Tout ceci se change à tout moment dans le profil.';
 
@@ -8522,4 +8528,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coverCourseLabel => 'Cours';
+
+  @override
+  String signingInWithMethod(String method) {
+    return 'Connexion avec $method…';
+  }
+
+  @override
+  String get signInVeilDone => 'C’est fait';
+
+  @override
+  String get signInVeilLine => 'Vos jours sont en lieu sûr';
 }

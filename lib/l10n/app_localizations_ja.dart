@@ -7973,6 +7973,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileTipLater => 'あとで';
 
   @override
+  String get profileTipEyebrow => 'プロフィールで';
+
+  @override
+  String get notifPreNow => '今';
+
+  @override
   String get profileTipShort => 'これらはいつでもプロフィールで変えられます。';
 
   @override
@@ -8052,4 +8058,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get coverCourseLabel => 'コース';
+
+  @override
+  String signingInWithMethod(String method) {
+    return '$methodでサインイン中…';
+  }
+
+  @override
+  String get signInVeilDone => 'サインインしました';
+
+  @override
+  String get signInVeilLine => 'あなたの記録を守っています';
 }

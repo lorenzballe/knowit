@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/books/player_room.dart';
@@ -168,6 +169,8 @@ void main() {
 
   group('mini-player', () {
     Widget app() => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: buildAstutoTheme(Brightness.dark),
       navigatorKey: BookPlayerRoom.navigator,
       navigatorObservers: [BookPlayerRoom.routes],

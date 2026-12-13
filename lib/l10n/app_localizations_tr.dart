@@ -8226,6 +8226,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profileTipLater => 'Sonra';
 
   @override
+  String get profileTipEyebrow => 'Profilde';
+
+  @override
+  String get notifPreNow => 'şimdi';
+
+  @override
   String get profileTipShort =>
       'Bunların hepsini istediğin zaman Profil\'de değiştirebilirsin.';
 
@@ -8308,4 +8314,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coverCourseLabel => 'Kurs';
+
+  @override
+  String signingInWithMethod(String method) {
+    return '$method ile giriş yapılıyor…';
+  }
+
+  @override
+  String get signInVeilDone => 'Giriş yaptın';
+
+  @override
+  String get signInVeilLine => 'Günlerin güvende';
 }

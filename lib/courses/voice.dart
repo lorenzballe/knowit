@@ -23,6 +23,7 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/pill.dart';
 import 'cover.dart';
 import 'listen_controls.dart';
 import 'courses.dart';
@@ -296,6 +297,11 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   /// What is playing, in words, for the mini player.
   String? title;
 
+  /// The news story playing, when it is one: the mini player draws its
+  /// desk's art and names its desk.
+  Pill? story;
+  Pill? _nextStory;
+
   /// The course and lesson playing, when it is a lesson.
   Course? course;
   Lesson? lesson;
@@ -556,13 +562,19 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
 
   /// Reads [text] aloud as [id], or goes on with it if it is the one
   /// loaded.
-  Future<void> play(String id, String text, {String? title}) async {
+  Future<void> play(
+    String id,
+    String text, {
+    String? title,
+    Pill? story,
+  }) async {
     if (current == id) return resume();
     final (Course, Lesson)? found = findLesson(id);
     if (found != null) return playLesson(found.$1, found.$2);
     final VoiceItem? was = currentItem;
     if (was != null) history.add(was);
     _clearQueue();
+    _nextStory = story;
     return _playText(id, text, title);
   }
 
@@ -583,6 +595,8 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   }) async {
     current = id;
     this.title = title;
+    story = _nextStory;
+    _nextStory = null;
     position = Duration.zero;
     duration = Duration.zero;
     loading = true;
@@ -752,6 +766,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     await _save(force: true);
     current = null;
     title = null;
+    story = null;
     course = null;
     lesson = null;
     playing = false;
@@ -784,11 +799,33 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     notifyListeners();
   }
 
+  /// Shows [pill] as playing, without loading anything. For the tests.
+  @visibleForTesting
+  void debugShowStory(
+    Pill pill,
+    String title, {
+    Duration at = Duration.zero,
+    Duration length = const Duration(minutes: 3),
+    bool playing = true,
+  }) {
+    course = null;
+    lesson = null;
+    current = pill.id;
+    this.title = title;
+    story = pill;
+    position = at;
+    duration = length;
+    this.playing = playing;
+    loading = false;
+    notifyListeners();
+  }
+
   /// As at a launch. For the tests.
   @visibleForTesting
   void debugReset() {
     current = null;
     title = null;
+    story = null;
     course = null;
     lesson = null;
     playing = false;

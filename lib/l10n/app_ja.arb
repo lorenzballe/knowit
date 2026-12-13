@@ -1906,6 +1906,8 @@
   "profileTipLine": "プロフィールでは、テーマの変更、身につけたいスキルの選択、リマインダーの時間の変更ができます。",
   "profileTipOpen": "プロフィールを開く",
   "profileTipLater": "あとで",
+  "profileTipEyebrow": "プロフィールで",
+  "notifPreNow": "今",
   "profileTipShort": "これらはいつでもプロフィールで変えられます。",
   "profileTipSubjects": "テーマ",
   "profileTipSkills": "スキル",
@@ -1930,5 +1932,8 @@
   "learnMiniKicker": "ミニコース",
   "learnCourseKicker": "このテーマのコース",
   "coverMiniLabel": "ミニコース · {n}枚",
-  "coverCourseLabel": "コース"
+  "coverCourseLabel": "コース",
+ "signingInWithMethod": "{method}でサインイン中…",
+ "signInVeilDone": "サインインしました",
+ "signInVeilLine": "あなたの記録を守っています"
 }

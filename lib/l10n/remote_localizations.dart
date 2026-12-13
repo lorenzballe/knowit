@@ -636,6 +636,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get howFoot => _words.text('howFoot') ?? _base.howFoot;
 
   @override
+  String signingInWithMethod(String method) =>
+      _words.format('signingInWithMethod', localeName, {'method': method}) ??
+      _base.signingInWithMethod(method);
+
+  @override
+  String get signInVeilDone =>
+      _words.text('signInVeilDone') ?? _base.signInVeilDone;
+
+  @override
+  String get signInVeilLine =>
+      _words.text('signInVeilLine') ?? _base.signInVeilLine;
+
+  @override
   String get signingIn => _words.text('signingIn') ?? _base.signingIn;
 
   @override
@@ -7921,6 +7934,13 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get profileTipLater =>
       _words.text('profileTipLater') ?? _base.profileTipLater;
+
+  @override
+  String get profileTipEyebrow =>
+      _words.text('profileTipEyebrow') ?? _base.profileTipEyebrow;
+
+  @override
+  String get notifPreNow => _words.text('notifPreNow') ?? _base.notifPreNow;
 
   @override
   String get profileTipShort =>

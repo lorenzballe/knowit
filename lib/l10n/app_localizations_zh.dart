@@ -7966,6 +7966,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileTipLater => '稍后';
 
   @override
+  String get profileTipEyebrow => '在个人资料中';
+
+  @override
+  String get notifPreNow => '现在';
+
+  @override
   String get profileTipShort => '这些都可以随时在个人资料里更改。';
 
   @override
@@ -8045,4 +8051,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get coverCourseLabel => '课程';
+
+  @override
+  String signingInWithMethod(String method) {
+    return '正在通过 $method 登录…';
+  }
+
+  @override
+  String get signInVeilDone => '已登录';
+
+  @override
+  String get signInVeilLine => '正在保存你的记录';
 }

@@ -1906,6 +1906,8 @@
   "profileTipLine": "En el Perfil puedes cambiar tus temas, elegir las habilidades que quieres desarrollar y mover tu recordatorio.",
   "profileTipOpen": "Abrir Perfil",
   "profileTipLater": "Más tarde",
+  "profileTipEyebrow": "En tu perfil",
+  "notifPreNow": "ahora",
   "profileTipShort": "Todo esto lo cambias cuando quieras en Perfil.",
   "profileTipSubjects": "Temas",
   "profileTipSkills": "Habilidades",
@@ -1930,5 +1932,8 @@
   "learnMiniKicker": "Minicurso",
   "learnCourseKicker": "Un curso sobre este tema",
   "coverMiniLabel": "Minicurso · {n} tarjetas",
-  "coverCourseLabel": "Curso"
+  "coverCourseLabel": "Curso",
+ "signingInWithMethod": "Iniciando sesión con {method}…",
+ "signInVeilDone": "Ya estás dentro",
+ "signInVeilLine": "Guardando tus días"
 }

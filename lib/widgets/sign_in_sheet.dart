@@ -8,6 +8,7 @@ import '../sync/account.dart';
 import '../sync/subscription.dart';
 import '../theme.dart';
 import 'profile_menu.dart' show GoogleMark;
+import 'sign_in_veil.dart';
 import 'ui.dart';
 
 /// Where an account is offered from. Each door says it in its own words,
@@ -194,17 +195,34 @@ class _SignInSheetState extends State<SignInSheet> {
       _note = null;
       _detail = null;
     });
+    // While Apple's or Google's sheet is up, and while the account comes
+    // back, the screen stays where it is under a soft veil with the mark
+    // breathing on glass — never a bare black page. A build that cannot sign
+    // in says so at once instead.
+    final SignInVeil? veil = widget.account.canSignIn
+        ? SignInVeil.show(
+            context,
+            method: method,
+            brightness: widget.door == SignInDoor.intro
+                ? Brightness.dark
+                : null,
+          )
+        : null;
     final result = await runSignIn(
       account: widget.account,
       app: widget.app,
       method: method,
       from: widget.door.from,
     );
-    if (!mounted) return;
     if (result.outcome == SignInOutcome.signedIn) {
+      await veil?.succeed();
+      if (!mounted) return;
       Navigator.of(context).pop(true);
       return;
     }
+    // Cancelled or failed: the veil lifts, back to the buttons.
+    await veil?.dismiss();
+    if (!mounted) return;
     final String? note = _noteFor(
       method,
       result.outcome,
