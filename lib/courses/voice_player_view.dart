@@ -37,8 +37,16 @@ import 'voice.dart';
 import '../data/subject_icons.dart' show kSubjectIcons;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
-import '../widgets/news/news_parts.dart' show NewsDesk;
+import '../widgets/news/news_parts.dart' show NewsDesk, newsAgo;
 import '../widgets/subject_icon.dart' show SubjectIcon;
+import '../widgets/hand_glass.dart' show appleGlass;
+
+import 'package:native_liquid_glass/native_liquid_glass.dart'
+    show
+        LiquidGlassConfig,
+        LiquidGlassContainer,
+        LiquidGlassEffect,
+        LiquidGlassEffectShape;
 
 export 'cover.dart' show CourseCover, CoverSpec;
 
@@ -91,8 +99,8 @@ class Skip15Icon extends StatelessWidget {
 
 /// A control that gives under the finger: it shrinks a little while held,
 /// springs back, and ticks.
-class _Press extends StatefulWidget {
-  const _Press({
+class PlayerPress extends StatefulWidget {
+  const PlayerPress({
     super.key,
     required this.label,
     required this.onTap,
@@ -105,10 +113,10 @@ class _Press extends StatefulWidget {
   final double scale;
 
   @override
-  State<_Press> createState() => _PressState();
+  State<PlayerPress> createState() => _PlayerPressState();
 }
 
-class _PressState extends State<_Press> {
+class _PlayerPressState extends State<PlayerPress> {
   bool _down = false;
 
   void _set(bool v) {
@@ -131,7 +139,10 @@ class _PressState extends State<_Press> {
               widget.onTap!();
             },
       child: AnimatedScale(
-        scale: _down ? widget.scale : 1,
+        // With less motion asked for, the press is only the dimming.
+        scale: _down && !MediaQuery.disableAnimationsOf(context)
+            ? widget.scale
+            : 1,
         duration: Duration(milliseconds: _down ? 90 : 260),
         curve: _down ? Curves.easeOut : Curves.easeOutBack,
         child: AnimatedOpacity(
@@ -347,22 +358,57 @@ class VoicePlayerHost extends StatelessWidget {
   }
 }
 
-/// Liquid glass: what is under it blurred and a little richer, a dark tint,
-/// a highlight along its top edge.
-class _Glass extends StatelessWidget {
-  const _Glass({required this.radius, required this.child, this.tint});
+/// Liquid Glass for the player's controls, after 4books and Apple Music:
+/// on iOS 26 the system's own glass ([LiquidGlassContainer]); everywhere
+/// else drawn by hand: what is under it blurred and a little richer, a
+/// smoke washed with the cover's colour, a sheen along the top where the
+/// lens bends most, and a rim that catches the light top left and bottom
+/// right. With high contrast asked for, a solid ground with a plain edge.
+class PlayerGlass extends StatelessWidget {
+  const PlayerGlass({
+    super.key,
+    required this.radius,
+    required this.child,
+    this.tint,
+    this.circle = false,
+  });
   final double radius;
   final Widget child;
   final Color? tint;
+  final bool circle;
 
   @override
   Widget build(BuildContext context) {
     final BorderRadius br = BorderRadius.circular(radius);
+    if (appleGlass) {
+      return LiquidGlassContainer(
+        config: LiquidGlassConfig(
+          effect: LiquidGlassEffect.regular,
+          shape: circle
+              ? LiquidGlassEffectShape.circle
+              : LiquidGlassEffectShape.rect,
+          cornerRadius: radius,
+          tint: tint?.withValues(alpha: 0.18),
+          interactive: true,
+        ),
+        child: child,
+      );
+    }
+    if (MediaQuery.highContrastOf(context)) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: const Color(0xFF202024),
+          borderRadius: br,
+          border: Border.all(color: Colors.white.withValues(alpha: 0.5)),
+        ),
+        child: child,
+      );
+    }
     return ClipRRect(
       borderRadius: br,
       child: BackdropFilter(
         filter: ui.ImageFilter.compose(
-          outer: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+          outer: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
           inner: const ColorFilter.matrix(<double>[
             1.25, -0.18, -0.07, 0, 0, //
             -0.08, 1.15, -0.07, 0, 0, //
@@ -378,35 +424,20 @@ class _Glass extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors: [
                 Color.lerp(
-                  const Color(0xFF2A2A30),
+                  const Color(0xFF3A3A40),
                   tint,
-                  0.10,
-                )!.withValues(alpha: 0.62),
+                  0.14,
+                )!.withValues(alpha: 0.42),
                 Color.lerp(
-                  const Color(0xFF16161A),
+                  const Color(0xFF1A1A1E),
                   tint,
-                  0.06,
-                )!.withValues(alpha: 0.72),
+                  0.08,
+                )!.withValues(alpha: 0.52),
               ],
             ),
           ),
-          child: DecoratedBox(
-            position: DecorationPosition.foreground,
-            decoration: BoxDecoration(
-              borderRadius: br,
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.11),
-                width: 0.6,
-              ),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.center,
-                colors: [
-                  Colors.white.withValues(alpha: 0.07),
-                  Colors.white.withValues(alpha: 0),
-                ],
-              ),
-            ),
+          child: CustomPaint(
+            foregroundPainter: GlassRim(radius: radius),
             child: child,
           ),
         ),
@@ -514,38 +545,90 @@ class _MiniArt extends StatelessWidget {
         ),
       );
     } else {
-      final bool drawn = kSubjectIcons.containsKey(s.topic);
-      art = SizedBox.square(
-        dimension: size,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.lerp(color, Colors.black, 0.08)!,
-                Color.lerp(color, Colors.black, 0.45)!,
-              ],
-            ),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.14),
-              width: 0.6,
-            ),
-          ),
-          child: Center(
-            child: !drawn
-                ? const Icon(
-                    CupertinoIcons.news_solid,
-                    size: 20,
-                    color: Colors.white,
-                  )
-                : SubjectIcon(subject: s.topic, size: 22, ink: Colors.white),
-          ),
-        ),
-      );
+      art = StoryArt(story: s, color: color, size: size, radius: 8);
     }
     return ExcludeSemantics(child: art);
+  }
+}
+
+/// A story's art: its desk's colour, deepening to the corner, with its
+/// subject's mark in white; the mini player's tile and the full cover.
+class StoryArt extends StatelessWidget {
+  const StoryArt({
+    super.key,
+    required this.story,
+    required this.color,
+    required this.size,
+    required this.radius,
+  });
+  final Pill story;
+  final Color color;
+  final double size;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool drawn = kSubjectIcons.containsKey(story.topic);
+    final double mark = size * (size > 100 ? 0.4 : 0.55);
+    return SizedBox.square(
+      dimension: size,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(radius),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(storyTone(color), Colors.black, 0.08)!,
+              Color.lerp(storyTone(color), Colors.black, 0.45)!,
+            ],
+          ),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.14),
+            width: 0.6,
+          ),
+        ),
+        child: Center(
+          child: !drawn
+              ? Icon(
+                  CupertinoIcons.news_solid,
+                  size: mark * 0.9,
+                  color: Colors.white,
+                )
+              : SubjectIcon(
+                  subject: story.topic,
+                  size: mark,
+                  ink: Colors.white,
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The wash behind "Now playing" for a story: its desk's colour, deep at
+/// the foot where the controls are read.
+class StoryWash extends StatelessWidget {
+  const StoryWash({super.key, required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0xFF0B0B0D),
+        gradient: RadialGradient(
+          center: const Alignment(0, -0.45),
+          radius: 1.25,
+          colors: [
+            Color.lerp(color, Colors.black, 0.4)!,
+            Color.lerp(color, Colors.black, 0.7)!,
+            Color.lerp(color, Colors.black, 0.9)!,
+          ],
+          stops: const [0, 0.55, 1],
+        ),
+      ),
+    );
   }
 }
 
@@ -569,15 +652,16 @@ Future<void> listenTo(BuildContext context, Course course, Lesson lesson) {
 
 /// The wash behind "Now playing": the cover itself, enlarged and blurred
 /// to a field of its own colours, turning and swelling slowly.
-class _Wash extends StatefulWidget {
-  const _Wash({required this.cover});
+class CoverWash extends StatefulWidget {
+  const CoverWash({super.key, required this.cover});
   final CoverSpec cover;
 
   @override
-  State<_Wash> createState() => _WashState();
+  State<CoverWash> createState() => _CoverWashState();
 }
 
-class _WashState extends State<_Wash> with SingleTickerProviderStateMixin {
+class _CoverWashState extends State<CoverWash>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(seconds: 18),
@@ -707,6 +791,11 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
         final CoverSpec cover = v.cover;
         final Course? course = v.course;
         final Duration? left = v.sleepLeft;
+        final Pill? story = v.story;
+        final Color? deskColor = story == null
+            ? null
+            : storyTone(NewsDesk.of(context, story).color);
+        final bool showQueue = _queue || v.hasNext || v.queueSet;
         return Container(
           key: const ValueKey('now-playing'),
           height: mq.size.height - mq.padding.top - 6,
@@ -716,7 +805,11 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
           clipBehavior: Clip.antiAlias,
           child: Stack(
             children: [
-              Positioned.fill(child: _Wash(cover: cover)),
+              Positioned.fill(
+                child: deskColor != null
+                    ? StoryWash(color: deskColor)
+                    : CoverWash(cover: cover),
+              ),
               Column(
                 children: [
                   const SizedBox(height: 7),
@@ -733,11 +826,11 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: Row(
                       children: [
-                        _Press(
+                        PlayerPress(
                           key: const ValueKey('now-playing-close'),
                           label: 'Close',
                           onTap: () => Navigator.of(context).maybePop(),
-                          child: const _GlassDot(
+                          child: const PlayerGlassDot(
                             icon: CupertinoIcons.chevron_down,
                           ),
                         ),
@@ -759,7 +852,10 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                               ),
                               const SizedBox(height: 3),
                               Text(
-                                course?.title ?? 'Astute',
+                                story != null
+                                    ? context.l10n.newsTodaysNews
+                                    : course?.title ??
+                                          context.l10n.listenEntryShort,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppText.body(
@@ -771,7 +867,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                             ],
                           ),
                         ),
-                        _Press(
+                        PlayerPress(
                           label: 'More',
                           onTap: () {
                             final VoiceItem? it = v.currentItem;
@@ -779,7 +875,9 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                               _itemMenu(context, it, index: null);
                             }
                           },
-                          child: const _GlassDot(icon: CupertinoIcons.ellipsis),
+                          child: const PlayerGlassDot(
+                            icon: CupertinoIcons.ellipsis,
+                          ),
                         ),
                       ],
                     ),
@@ -813,11 +911,11 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _Press(
+                        PlayerPress(
                           key: const ValueKey('now-playing-prev'),
                           label: 'Previous',
                           onTap: v.skipToPrevious,
-                          child: const _GlassButton(
+                          child: const PlayerGlassButton(
                             size: 58,
                             child: Icon(
                               CupertinoIcons.backward_fill,
@@ -826,27 +924,26 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                             ),
                           ),
                         ),
-                        _Press(
+                        PlayerPress(
                           key: const ValueKey('now-playing-back'),
                           label: 'Back 15 seconds',
                           onTap: () => v.skip(-VoicePlayer.skipBy),
-                          child: const _GlassButton(
+                          child: const PlayerGlassButton(
                             size: 58,
                             child: Skip15Icon(
                               forward: false,
-                              size: 27,
+                              size: 32,
                               color: ink,
                             ),
                           ),
                         ),
-                        _Press(
+                        PlayerPress(
                           key: const ValueKey('now-playing-play'),
                           label: v.playing ? 'Pause' : 'Play',
                           scale: 0.84,
                           onTap: v.playing ? v.pause : v.resume,
-                          child: _GlassButton(
-                            size: 82,
-                            tint: cover.color,
+                          child: _PlayDisc(
+                            size: 78,
                             child: v.loading
                                 ? const SizedBox.square(
                                     dimension: 30,
@@ -862,37 +959,45 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                                     child: Padding(
                                       key: ValueKey(v.playing),
                                       padding: EdgeInsets.only(
-                                        left: v.playing ? 0 : 4,
+                                        left: v.playing ? 0 : 5,
                                       ),
                                       child: Icon(
                                         v.playing
                                             ? CupertinoIcons.pause_fill
                                             : CupertinoIcons.play_fill,
-                                        size: 36,
+                                        size: 52,
                                         color: ink,
+                                        shadows: [
+                                          Shadow(
+                                            color: Colors.black.withValues(
+                                              alpha: 0.25,
+                                            ),
+                                            blurRadius: 14,
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
                           ),
                         ),
-                        _Press(
+                        PlayerPress(
                           key: const ValueKey('now-playing-forward'),
                           label: 'Forward 15 seconds',
                           onTap: () => v.skip(VoicePlayer.skipBy),
-                          child: const _GlassButton(
+                          child: const PlayerGlassButton(
                             size: 58,
                             child: Skip15Icon(
                               forward: true,
-                              size: 27,
+                              size: 32,
                               color: ink,
                             ),
                           ),
                         ),
-                        _Press(
+                        PlayerPress(
                           key: const ValueKey('now-playing-next'),
                           label: 'Next',
                           onTap: v.hasNext ? v.skipToNext : null,
-                          child: _GlassButton(
+                          child: PlayerGlassButton(
                             size: 58,
                             child: Icon(
                               CupertinoIcons.forward_fill,
@@ -907,46 +1012,44 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  _Glass(
-                    radius: 30,
-                    tint: cover.color,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _Labelled(
-                            key: const ValueKey('now-playing-speed'),
-                            label: 'Speed',
-                            onTap: () => v.setSpeed(v.nextSpeed),
-                            top: Text(
-                              speedLabel(v.speed),
-                              style: _tabular(
-                                AppText.body(
-                                  size: 17,
-                                  weight: FontWeight.w700,
-                                  color: v.speed == 1 ? soft : ink,
-                                ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _Labelled(
+                          key: const ValueKey('now-playing-speed'),
+                          label: 'Speed',
+                          onTap: () => v.setSpeed(v.nextSpeed),
+                          top: Text(
+                            speedLabel(v.speed),
+                            style: _tabular(
+                              AppText.body(
+                                size: 17,
+                                weight: FontWeight.w700,
+                                color: v.speed == 1 ? soft : ink,
                               ),
                             ),
                           ),
-                          _Labelled(
-                            key: const ValueKey('now-playing-sleep'),
-                            label: v.sleepAtEnd
-                                ? 'At end'
-                                : left != null
-                                ? '${(left.inSeconds / 60).ceil()} min'
-                                : 'Sleep',
-                            lit: v.sleepAtEnd || left != null,
-                            onTap: () => showSleepTimer(context),
-                            top: Icon(
-                              v.sleepAtEnd || left != null
-                                  ? CupertinoIcons.moon_zzz_fill
-                                  : CupertinoIcons.moon_zzz,
-                              size: 21,
-                              color: v.sleepAtEnd || left != null ? ink : soft,
-                            ),
+                        ),
+                        _Labelled(
+                          key: const ValueKey('now-playing-sleep'),
+                          label: v.sleepAtEnd
+                              ? 'At end'
+                              : left != null
+                              ? '${(left.inSeconds / 60).ceil()} min'
+                              : 'Sleep',
+                          lit: v.sleepAtEnd || left != null,
+                          onTap: () => showSleepTimer(context),
+                          top: Icon(
+                            v.sleepAtEnd || left != null
+                                ? CupertinoIcons.moon_zzz_fill
+                                : CupertinoIcons.moon_zzz,
+                            size: 21,
+                            color: v.sleepAtEnd || left != null ? ink : soft,
                           ),
+                        ),
+                        if (showQueue)
                           _Labelled(
                             key: const ValueKey('now-playing-queue'),
                             label: 'Queue',
@@ -971,8 +1074,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                               ),
                             ),
                           ),
-                        ],
-                      ),
+                      ],
                     ),
                   ),
                   SizedBox(height: mq.padding.bottom + 14),
@@ -995,6 +1097,21 @@ class _ArtView extends StatelessWidget {
   Widget build(BuildContext context) {
     final Course? course = v.course;
     final Lesson? lesson = v.lesson;
+    final Pill? story = v.story;
+    String? storyLine;
+    if (story != null) {
+      final Scene? scene = story.scene;
+      final List<String> parts = [NewsDesk.of(context, story).name];
+      if (scene is NewsScene) {
+        final String? ago = newsAgo(context, scene);
+        if (scene.outlets.length > 1) {
+          parts.add(context.l10n.newsOutlets(scene.outlets.length));
+        } else if (ago != null) {
+          parts.add(ago);
+        }
+      }
+      storyLine = parts.join(' · ');
+    }
     final int index = course == null || lesson == null
         ? 0
         : course.lessons.indexWhere((l) => l.id == lesson.id) + 1;
@@ -1027,7 +1144,14 @@ class _ArtView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: CourseCover(spec: v.cover, size: art, radius: 14),
+                    child: story != null
+                        ? StoryArt(
+                            story: story,
+                            color: NewsDesk.of(context, story).color,
+                            size: art,
+                            radius: 14,
+                          )
+                        : CourseCover(spec: v.cover, size: art, radius: 14),
                   ),
                 ),
               ),
@@ -1046,10 +1170,11 @@ class _ArtView extends StatelessWidget {
               Text(
                 v.loading
                     ? 'Preparing the voice…'
-                    : course == null
-                    ? 'Astute'
-                    : 'Lesson $index of ${course.lessons.length}'
-                          ' · ${course.subject.name}',
+                    : storyLine ??
+                          (course == null
+                              ? context.l10n.listenEntryShort
+                              : 'Lesson $index of ${course.lessons.length}'
+                                    ' · ${course.subject.name}'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(
@@ -1332,7 +1457,7 @@ class _QueueRow extends StatelessWidget {
                 ],
               ),
             ),
-            _Press(
+            PlayerPress(
               key: ValueKey('queue-more-${item.id}'),
               label: 'More',
               onTap: () => _itemMenu(context, item, index: index),
@@ -1384,7 +1509,7 @@ Future<void> _itemMenu(
         String label,
         VoidCallback go, {
         bool danger = false,
-      }) => _Press(
+      }) => PlayerPress(
         key: ValueKey('queue-action-$key'),
         label: label,
         onTap: () {
@@ -1416,7 +1541,7 @@ Future<void> _itemMenu(
       return SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-          child: _Glass(
+          child: PlayerGlass(
             radius: 26,
             tint: item.cover.color,
             child: Column(
@@ -1479,9 +1604,28 @@ Future<void> _itemMenu(
   );
 }
 
-/// A round button of liquid glass, for the transport.
-class _GlassButton extends StatelessWidget {
-  const _GlassButton({required this.size, required this.child, this.tint});
+/// Play and pause: the largest glyph, bare, with a soft shadow for contrast.
+class _PlayDisc extends StatelessWidget {
+  const _PlayDisc({required this.size, required this.child});
+  final double size;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: Center(child: child),
+  );
+}
+
+/// A bare glyph with room around it for the finger, for the transport:
+/// no ground under it, as Apple Music and 4books have it.
+class PlayerGlassButton extends StatelessWidget {
+  const PlayerGlassButton({
+    super.key,
+    required this.size,
+    required this.child,
+    this.tint,
+  });
   final double size;
   final Widget child;
   final Color? tint;
@@ -1489,32 +1633,19 @@ class _GlassButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
-    child: _Glass(
-      radius: size / 2,
-      tint: tint,
-      child: Center(child: child),
-    ),
+    child: Center(child: child),
   );
 }
 
-/// A round glass button, for the sheet's corners.
-class _GlassDot extends StatelessWidget {
-  const _GlassDot({required this.icon});
+/// A plain glyph, for the sheet's corners.
+class PlayerGlassDot extends StatelessWidget {
+  const PlayerGlassDot({super.key, required this.icon});
   final IconData icon;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 38,
-    height: 38,
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.12),
-      shape: BoxShape.circle,
-      border: Border.all(
-        color: Colors.white.withValues(alpha: 0.1),
-        width: 0.6,
-      ),
-    ),
-    child: Icon(icon, size: 18, color: Colors.white),
+  Widget build(BuildContext context) => PlayerGlassButton(
+    size: 38,
+    child: Icon(icon, size: 22, color: Colors.white.withValues(alpha: 0.92)),
   );
 }
 
@@ -1533,7 +1664,7 @@ class _Labelled extends StatelessWidget {
   final bool lit;
 
   @override
-  Widget build(BuildContext context) => _Press(
+  Widget build(BuildContext context) => PlayerPress(
     label: label,
     onTap: onTap,
     child: SizedBox(
@@ -1736,7 +1867,7 @@ class SleepTimerSheet extends StatelessWidget {
 
         Widget tile(int m) {
           final bool on = left != null && v.sleepFor == Duration(minutes: m);
-          return _Press(
+          return PlayerPress(
             key: ValueKey('sleep-$m'),
             label: m == 60 ? '1 hour' : '$m minutes',
             scale: 0.94,
@@ -1788,7 +1919,7 @@ class SleepTimerSheet extends StatelessWidget {
             8,
             MediaQuery.paddingOf(context).bottom + 4,
           ),
-          child: _Glass(
+          child: PlayerGlass(
             radius: 34,
             tint: c,
             child: Padding(
@@ -1868,7 +1999,7 @@ class SleepTimerSheet extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                   ],
-                  _Press(
+                  PlayerPress(
                     key: const ValueKey('sleep-end'),
                     label: v.endLabel,
                     scale: 0.97,
@@ -1910,7 +2041,7 @@ class SleepTimerSheet extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _Press(
+                  PlayerPress(
                     key: const ValueKey('sleep-off'),
                     label: 'Off',
                     onTap: () => pick(),
@@ -2082,7 +2213,7 @@ class ContinueListeningCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      _Press(
+                      PlayerPress(
                         key: const ValueKey('continue-listening-play'),
                         label: on && v.playing ? 'Pause' : 'Play',
                         onTap: () {
@@ -2200,7 +2331,7 @@ class PlayAllButton extends StatelessWidget {
       builder: (context, _) {
         final bool mine = items.any((i) => v.isOn(i.id));
         final bool on = mine && v.playing;
-        return _Press(
+        return PlayerPress(
           key: const ValueKey('play-all'),
           label: on ? 'Pause' : label,
           onTap: items.isEmpty
@@ -2279,3 +2410,8 @@ class _Wavelet extends StatelessWidget {
     ),
   );
 }
+
+/// A desk whose colour is the page's ink (the World desk, near-white at
+/// night) would draw a pale cover; it takes a deep slate instead.
+Color storyTone(Color c) =>
+    c.computeLuminance() > 0.85 ? const Color(0xFF39404F) : c;

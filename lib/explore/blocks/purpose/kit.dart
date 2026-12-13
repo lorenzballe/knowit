@@ -184,20 +184,22 @@ class PurposeShelf extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget name = Text(
       title,
+      // Set as every shelf's name on Explore (ShelfFrame), so a shelf of
+      // these reads as one of the page's, not a smaller kind.
       style: AppText.body(
-        size: 16,
-        weight: FontWeight.w600,
-        height: 1,
-        spacing: -0.2,
+        size: 19,
+        weight: FontWeight.w700,
+        height: 1.15,
+        spacing: -0.45,
         color: context.p.ink,
       ),
     );
     final Widget why = BalancedText(
       line,
       style: AppText.body(
-        size: 12,
+        size: 13,
         height: 1.3,
-        color: context.p.ink.withValues(alpha: 0.42),
+        color: context.p.ink.withValues(alpha: 0.5),
       ),
     );
     final Widget head;

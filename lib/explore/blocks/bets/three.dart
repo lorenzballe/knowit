@@ -18,6 +18,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,6 +36,7 @@ import '../../../sync/daily_crowd.dart';
 import '../../../sync/served.dart';
 import '../../../theme.dart';
 import '../../../utils/share_link.dart';
+import '../../../widgets/sheet_actions.dart';
 import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
 import 'answers.dart';
@@ -46,6 +48,8 @@ import 'deal.dart';
 import 'five_challenge.dart';
 import 'parts.dart';
 import '../../../l10n/dates.dart';
+
+part 'challenge_play.dart';
 
 /// What a guess is worth: a hundred for the answer itself, three fewer for
 /// every point off, nothing past thirty-three; in tens, so a day's score
@@ -376,6 +380,13 @@ class DailyCard extends StatelessWidget {
     ];
     final bool done = at >= n && bets.every((b) => b != null);
     final int step = at.clamp(0, n - 1);
+    // Today's challenge is played on a page of its own, one tap from here:
+    // here, until it is done, the invitation (challenge_play.dart).
+    // Today's challenge is played in its own card, at the top of Explore,
+    // from the invitation to the result (challenge_play.dart).
+    if (game.kind == DailyGameKind.five) {
+      return FiveInline(host: host, shelf: shelf, game: game, cards: cards);
+    }
     return AnimatedSwitcher(
       duration: betMotion(context, 260),
       switchInCurve: Curves.easeOutCubic,
@@ -425,6 +436,7 @@ class _DailyStep extends StatelessWidget {
     required this.bet,
     required this.ink,
     required this.onNext,
+    this.bare = false,
   });
 
   final ExploreHost host;
@@ -435,6 +447,11 @@ class _DailyStep extends StatelessWidget {
   final Bet? bet;
   final BetInk ink;
   final VoidCallback onNext;
+
+  /// On the challenge's own page (challenge_play.dart): no card round it,
+  /// no head (the page's bar says where the reader is), and the question
+  /// and the answers larger.
+  final bool bare;
 
   bool get _last => at == cards.length - 1;
 
@@ -486,9 +503,16 @@ class _DailyStep extends StatelessWidget {
         pill: fresh ? pill : null,
         response: fresh ? response : null,
       );
+      if (bare && points >= 80) BetFeel.won();
       if (_last) finishDaily(game, cards);
     }
 
+    // On the challenge's own page every tile is one height, whatever its
+    // words: the page never moves from one question to the next.
+    final double scale = MediaQuery.textScalerOf(context)
+        .scale(1)
+        .clamp(1.0, 1.3);
+    final double? tile = bare ? 46 * scale : null;
     final Widget game0 = share != null
         ? _ShareGame(
             pill: pill,
@@ -504,6 +528,8 @@ class _DailyStep extends StatelessWidget {
             chosen: chosen,
             laid: laid,
             ink: ink,
+            big: bare,
+            tile: tile,
             onPick: (i) {
               BetFeel.tick();
               day.keepDraft(key, {'o': i});
@@ -538,16 +564,50 @@ class _DailyStep extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          l.threePoints(dailyPoints(pill, bet!.said)),
-          key: ValueKey('three-points-${pill.id}'),
-          style: AppText.body(
-            size: 14,
-            weight: FontWeight.w800,
-            color: ink.ink,
+        SizedBox(height: bare ? 10 : 6),
+        if (bare)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: 1),
+              duration: betMotion(context, 420),
+              curve: Curves.easeOutBack,
+              builder: (context, v, child) => Transform.scale(
+                scale: 0.7 + 0.3 * v,
+                alignment: Alignment.centerLeft,
+                child: child,
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: ink.ink,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  l.threePoints(dailyPoints(pill, bet!.said)),
+                  key: ValueKey('three-points-${pill.id}'),
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w800,
+                    color: ink.onInk,
+                  ),
+                ),
+              ),
+            ),
+          )
+        else
+          Text(
+            l.threePoints(dailyPoints(pill, bet!.said)),
+            key: ValueKey('three-points-${pill.id}'),
+            style: AppText.body(
+              size: 14,
+              weight: FontWeight.w800,
+              color: ink.ink,
+            ),
           ),
-        ),
         BetWhy(pill, ink: ink),
         const SizedBox(height: 14),
         BetButton(
@@ -573,42 +633,61 @@ class _DailyStep extends StatelessWidget {
             onTap: ready ? lockIn : null,
           ),
         ),
-        const SizedBox(height: 8),
-        Center(
-          child: Text(
-            game.kind == DailyGameKind.five ? l.fiveSame : l.threeSame,
-            textAlign: TextAlign.center,
-            style: AppText.body(size: 12, color: ink.sub),
+        if (!bare) const SizedBox(height: 8),
+        if (!bare)
+          Center(
+            child: Text(
+              game.kind == DailyGameKind.five ? l.fiveSame : l.threeSame,
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 12, color: ink.sub),
+            ),
           ),
-        ),
       ];
+    }
+
+    if (bare) {
+      return _bareStep(
+        context,
+        pill: pill,
+        game: game0,
+        scale: scale,
+        laid: laid,
+        lockIn: lockIn,
+        ready: share != null || chosen != null,
+      );
     }
 
     return Container(
       key: ValueKey('three-card-${pill.id}'),
-      decoration: BoxDecoration(
-        color: ink.ground,
-        borderRadius: BorderRadius.circular(26),
-        border: ink.edge,
-      ),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      decoration: bare
+          ? null
+          : BoxDecoration(
+              color: ink.ground,
+              borderRadius: BorderRadius.circular(26),
+              border: ink.edge,
+            ),
+      padding: bare
+          ? EdgeInsets.zero
+          : const EdgeInsets.fromLTRB(20, 18, 20, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _DailyHead(game: game, at: at, of: cards.length, ink: ink),
-          const SizedBox(height: 12),
+          if (!bare) ...[
+            _DailyHead(game: game, at: at, of: cards.length, ink: ink),
+            const SizedBox(height: 12),
+          ],
           // The card's subject, as its own head says it.
           Row(
             children: [
-              CardMark(pill: pill, size: 14, ink: ink.mark),
-              const SizedBox(width: 7),
+              CardMark(pill: pill, size: bare ? 18 : 14, ink: ink.mark),
+              SizedBox(width: bare ? 9 : 7),
               Flexible(
                 child: Text(
                   l.subjectOf(pill.topic).toUpperCase(),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.label(
-                    size: 10.5,
+                    size: bare ? 12 : 10.5,
                     spacing: 1.3,
                     color: ink.ink.withValues(alpha: 0.72),
                   ),
@@ -616,7 +695,7 @@ class _DailyStep extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: bare ? 14 : 8),
           LayoutBuilder(
             builder: (context, box) => Text(
               pill.question,
@@ -625,19 +704,262 @@ class _DailyStep extends StatelessWidget {
                   context,
                   pill.question,
                   box.maxWidth,
-                  max: 22,
-                  min: 17,
-                  lines: 4,
+                  max: bare ? 30 : 22,
+                  min: bare ? 20 : 17,
+                  lines: bare ? 6 : 4,
                 ),
                 ink.ink,
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: bare ? 26 : 14),
           game0,
-          const SizedBox(height: 14),
+          SizedBox(height: bare ? 22 : 14),
           ...foot,
         ],
+      ),
+    );
+  }
+
+  /// The step on the challenge's own page, laid out the same for every
+  /// question: the subject, the question in a box of one height (set
+  /// smaller when long), the answers in tiles of one height, what it came
+  /// to in the room under them, and the one button pinned at the foot.
+  int _runningScore() => cards.fold(
+    0,
+    (t, c) =>
+        t +
+        ((BetsDay.instance.betOn(kDailyBet, c.id)?.facts['pts'] as num?)
+                ?.toInt() ??
+            0),
+  );
+
+  Widget _bareStep(
+    BuildContext context, {
+    required Pill pill,
+    required Widget game,
+    required double scale,
+    required bool laid,
+    required Future<void> Function() lockIn,
+    required bool ready,
+  }) {
+    final l = context.l10n;
+    final BetNumbers n = BetNumbers(
+      Localizations.localeOf(context).languageCode,
+    );
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final double question = (box.maxHeight * 0.21).clamp(
+            96.0,
+            180.0 * scale,
+          );
+          // The least the page needs: below it, the page scrolls rather
+          // than squeeze.
+          final double least = question + 170 * scale + 150;
+          final double height = math.max(box.maxHeight, least);
+          Widget? came;
+          if (laid) {
+            final String said = switch (pill.challenge) {
+              PickOne(:final correctOption) =>
+                bet!.right
+                    ? l.dailyPickRight(l.quoted(correctOption))
+                    : l.dailyPickWrong(l.quoted(correctOption)),
+              _ =>
+                '${l.betsItIs(n.percent(answerOf(pill)?.value ?? 0))} '
+                    '${l.threeYouSaid(n.percent(double.tryParse(bet!.said) ?? 0))}',
+            };
+            came = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          said,
+                          key: ValueKey('three-said-${pill.id}'),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.display(
+                            size: 15.5,
+                            weight: FontWeight.w600,
+                            height: 1.25,
+                            spacing: -0.3,
+                            color: ink.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: 1),
+                      duration: betMotion(context, 420),
+                      curve: Curves.easeOutBack,
+                      builder: (context, v, child) =>
+                          Transform.scale(scale: 0.7 + 0.3 * v, child: child),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: ink.ink,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          l.threePoints(dailyPoints(pill, bet!.said)),
+                          key: ValueKey('three-points-${pill.id}'),
+                          style: AppText.body(
+                            size: 14,
+                            weight: FontWeight.w800,
+                            color: ink.onInk,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: FitText(
+                    firstLines(pill.answer, max: null),
+                    max: 13,
+                    min: 11,
+                    lines: 2,
+                    style: (size) => AppText.body(
+                      size: size,
+                      weight: FontWeight.w500,
+                      height: 1.38,
+                      color: ink.ink.withValues(alpha: 0.78),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          }
+          final Widget page = SizedBox(
+            height: height,
+            child: Column(
+              key: ValueKey('three-card-${pill.id}'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // The card's subject, as its own head says it.
+                SizedBox(
+                  height: 22 * scale,
+                  child: Row(
+                    children: [
+                      CardMark(pill: pill, size: 18, ink: ink.mark),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Text(
+                          l.subjectOf(pill.topic).toUpperCase(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.label(
+                            size: 12,
+                            spacing: 1.3,
+                            color: ink.ink.withValues(alpha: 0.72),
+                          ),
+                        ),
+                      ),
+                      // Where the reader is, and the score so far: the
+                      // card's own head, no bar over it.
+                      Text(
+                        l.threeStep(at + 1, cards.length),
+                        key: const ValueKey('five-step-of'),
+                        style: AppText.label(
+                          size: 12,
+                          spacing: 1.1,
+                          color: ink.ink,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: ink.ink.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          '${_runningScore()}',
+                          key: const ValueKey('five-running'),
+                          style: AppText.body(
+                            size: 13,
+                            weight: FontWeight.w800,
+                            color: ink.ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: question,
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: FitText(
+                      pill.question,
+                      textKey: ValueKey('three-question-${pill.id}'),
+                      max: 26,
+                      min: 16,
+                      lines: 7,
+                      style: (size) => questionStyle(size, ink.ink),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                game,
+                const SizedBox(height: 12),
+                Expanded(
+                  child: came == null
+                      ? const SizedBox.shrink()
+                      // Never more than the room: what does not fit is
+                      // clipped, the card never grows.
+                      : LayoutBuilder(
+                          builder: (context, room) => SingleChildScrollView(
+                            physics: const NeverScrollableScrollPhysics(),
+                            child: SizedBox(
+                              height: math.max(room.maxHeight, 64),
+                              child: came,
+                            ),
+                          ),
+                        ),
+                ),
+                const SizedBox(height: 10),
+                if (laid)
+                  BetButton(
+                    key: const ValueKey('three-next'),
+                    label: _last ? l.threeSeeScore : l.threeNext,
+                    ink: ink,
+                    height: 50,
+                    expand: true,
+                    onTap: onNext,
+                  )
+                else
+                  Opacity(
+                    opacity: ready ? 1 : 0.45,
+                    child: BetButton(
+                      key: ValueKey('three-lock-${pill.id}'),
+                      label: ready ? l.betsLockIn : l.betsPickFirst,
+                      ink: ink,
+                      height: 50,
+                      expand: true,
+                      onTap: ready ? lockIn : null,
+                    ),
+                  ),
+              ],
+            ),
+          );
+          return height > box.maxHeight
+              ? SingleChildScrollView(child: page)
+              : page;
+        },
       ),
     );
   }
@@ -705,6 +1027,8 @@ class _PickGame extends StatelessWidget {
     required this.laid,
     required this.ink,
     required this.onPick,
+    this.big = false,
+    this.tile,
   });
 
   final Pill pill;
@@ -712,6 +1036,13 @@ class _PickGame extends StatelessWidget {
   final bool laid;
   final BetInk ink;
   final ValueChanged<int> onPick;
+
+  /// Every option this tall, its words fitted inside: on the challenge's
+  /// own page, so no question moves the page.
+  final double? tile;
+
+  /// On the challenge's own page: taller targets, each with its letter.
+  final bool big;
 
   @override
   Widget build(BuildContext context) {
@@ -721,6 +1052,8 @@ class _PickGame extends StatelessWidget {
       key: ValueKey('three-option-${pill.id}-$i'),
       label: pick.options[i],
       ink: ink,
+      letter: big ? String.fromCharCode(65 + i) : null,
+      height: tile,
       state: !laid
           ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
           : i == pick.correct
@@ -742,6 +1075,19 @@ class _PickGame extends StatelessWidget {
     if (pick.options.length == 2 &&
         pick.options.every((o) => o.characters.length <= 12) &&
         MediaQuery.textScalerOf(context).scale(1) <= 1.3) {
+      if (tile != null) {
+        return SizedBox(
+          height: tile,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: option(0)),
+              const SizedBox(width: 10),
+              Expanded(child: option(1)),
+            ],
+          ),
+        );
+      }
       return IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -757,11 +1103,13 @@ class _PickGame extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (int i = 0; i < pick.options.length; i++) ...[
-          if (i > 0) const SizedBox(height: 8),
+          if (i > 0) SizedBox(height: big ? 10 : 8),
           _Option(
             key: ValueKey('three-option-${pill.id}-$i'),
             label: pick.options[i],
             ink: ink,
+            letter: big ? String.fromCharCode(65 + i) : null,
+            height: tile,
             state: !laid
                 ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
                 : i == pick.correct
@@ -797,11 +1145,20 @@ class _Option extends StatelessWidget {
     required this.state,
     this.said,
     this.onTap,
+    this.letter,
+    this.height,
   });
 
   final String label;
   final BetInk ink;
   final _OptionState state;
+
+  /// A fixed height, the words fitted inside it; null grows with them.
+  final double? height;
+
+  /// The option's letter in a round mark at its left, on the challenge's
+  /// own page; null on a shelf.
+  final String? letter;
 
   /// What a screen reader adds once the pick is locked in: the right
   /// answer, the reader's pick.
@@ -833,15 +1190,22 @@ class _Option extends StatelessWidget {
           child: AnimatedContainer(
             duration: motion,
             curve: Curves.easeOutCubic,
-            constraints: const BoxConstraints(minHeight: 48),
-            padding: const EdgeInsets.fromLTRB(16, 12, 14, 12),
+            height: height,
+            constraints: height != null
+                ? null
+                : BoxConstraints(minHeight: letter == null ? 48 : 60),
+            padding: height != null
+                ? const EdgeInsets.fromLTRB(12, 3, 14, 3)
+                : letter == null
+                ? const EdgeInsets.fromLTRB(16, 12, 14, 12)
+                : const EdgeInsets.fromLTRB(12, 12, 16, 12),
             decoration: BoxDecoration(
               color: lit
                   ? ink.ink
                   : state == _OptionState.wrong
                   ? ink.ink.withValues(alpha: 0)
                   : ink.fill,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(letter == null ? 14 : 18),
               border: Border.all(
                 color: state == _OptionState.wrong
                     ? ink.ink
@@ -851,16 +1215,52 @@ class _Option extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Expanded(
-                  child: Text(
-                    label,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w600,
-                      height: 1.3,
-                      color: fg,
+                if (letter case final String mark) ...[
+                  AnimatedContainer(
+                    duration: motion,
+                    width: 34,
+                    height: 34,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: lit
+                          ? ink.onInk.withValues(alpha: 0.16)
+                          : ink.ink.withValues(alpha: 0.1),
+                    ),
+                    child: Text(
+                      mark,
+                      style: AppText.body(
+                        size: 14,
+                        weight: FontWeight.w800,
+                        color: fg,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: height != null
+                      ? FitText(
+                          label,
+                          max: 17,
+                          min: 12,
+                          lines: 2,
+                          style: (size) => AppText.body(
+                            size: size,
+                            weight: FontWeight.w600,
+                            height: 1.2,
+                            color: fg,
+                          ),
+                        )
+                      : Text(
+                          label,
+                          style: AppText.body(
+                            size: letter == null ? 15 : 17,
+                            weight: FontWeight.w600,
+                            height: 1.3,
+                            color: fg,
+                          ),
+                        ),
                 ),
                 if (icon != null) ...[
                   const SizedBox(width: 10),
@@ -1001,6 +1401,7 @@ class DailyResult extends StatefulWidget {
     required this.game,
     required this.cards,
     required this.bets,
+    this.compact = false,
   });
 
   final ExploreHost host;
@@ -1008,6 +1409,11 @@ class DailyResult extends StatefulWidget {
   final DailyGame game;
   final List<Pill> cards;
   final List<Bet> bets;
+
+  /// Today's challenge's result: one card of the invitation's height, the
+  /// verdict, the score with the five, where it stands in a line, and the
+  /// two answers; question by question a tap away ([FiveFrame]).
+  final bool compact;
 
   @override
   State<DailyResult> createState() => _DailyResultState();
@@ -1094,6 +1500,10 @@ class _DailyResultState extends State<DailyResult> {
           ? DailyGame.five(yesterday)
           : DailyGame.three(yesterday, game.subject!),
     );
+
+    if (widget.compact) {
+      return _compact(context, total: total, right: right, counts: counts);
+    }
 
     Widget square(int points) => Container(
       width: 20,
@@ -1274,6 +1684,327 @@ class _DailyResultState extends State<DailyResult> {
     );
   }
 
+  /// Today's challenge's result in one card the invitation's height: the
+  /// verdict, the score with the five, where it stands in one line (none
+  /// while it cannot be said), sending it on and the why; question by
+  /// question, the spread and yesterday behind "Review".
+  Widget _compact(
+    BuildContext context, {
+    required int total,
+    required int right,
+    required DailyCounts? counts,
+  }) {
+    final l = context.l10n;
+    final BetInk ink = threeInk(context);
+    final DailyGame game = widget.game;
+    final BetNumbers n = BetNumbers(
+      Localizations.localeOf(context).languageCode,
+    );
+    final String? standing = _Standing(
+      counts: counts,
+      pending: DailyCrowd.isSending(_key),
+      game: game,
+      cards: widget.cards,
+      score: total,
+      right: right,
+      ink: ink,
+      numbers: n,
+    ).line(l, full: false);
+    return FiveFrame(
+      ink: ink,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: BetKicker(l.fiveDone, color: ink.ink)),
+              Semantics(
+                button: true,
+                label: l.dailyEach,
+                excludeSemantics: true,
+                child: InkWell(
+                  key: const ValueKey('three-each'),
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => _review(context, counts),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 4, 0, 4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l.fiveReview,
+                          style: AppText.body(
+                            size: 13,
+                            weight: FontWeight.w700,
+                            color: ink.ink,
+                          ),
+                        ),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 18,
+                          color: ink.ink,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: MediaQuery.textScalerOf(context).scale(28) * 2.2,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: FitText(
+                l.fiveVerdict('$right'),
+                textKey: const ValueKey('five-verdict'),
+                max: 28,
+                min: 18,
+                lines: 2,
+                style: (size) => AppText.display(
+                  size: size,
+                  weight: FontWeight.w600,
+                  height: 1.08,
+                  spacing: -0.027 * size,
+                  color: ink.ink,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Semantics(
+            label:
+                '${l.betsScoreSentence(right, game.size)} '
+                '$total ${l.dailyOf(game.max)}',
+            excludeSemantics: true,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          '$total',
+                          key: const ValueKey('three-score'),
+                          style: AppText.display(
+                            size: 46,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -1.4,
+                            color: ink.ink,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          l.dailyOf(game.max),
+                          style: AppText.body(
+                            size: 15,
+                            weight: FontWeight.w600,
+                            color: ink.sub,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          // Where it stands, in one line; the line kept empty while it
+          // cannot be said, so nothing under it moves.
+          SizedBox(
+            height: MediaQuery.textScalerOf(context).scale(14) * 1.35,
+            child: standing == null
+                ? null
+                : Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      standing,
+                      key: const ValueKey('three-crowd'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(
+                        size: 14,
+                        weight: FontWeight.w700,
+                        height: 1.3,
+                        color: ink.sub,
+                      ),
+                    ),
+                  ),
+          ),
+          // The five, each in its subject's colour, ticked or crossed, with
+          // its points: the room the card has, given to the game itself.
+          Expanded(
+            child: Center(
+              child: ExcludeSemantics(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    children: [
+                      for (final (int i, Pill p) in widget.cards.indexed) ...[
+                        if (i > 0) const SizedBox(width: 12),
+                        Column(
+                          children: [
+                            _Verdict(
+                              pill: p,
+                              bet: widget.bets[i],
+                              delay: i,
+                              size: 50,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '${_points(widget.bets[i])}',
+                              style: AppText.body(
+                                size: 13,
+                                weight: FontWeight.w800,
+                                color: ink.sub,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (_challenges)
+            SheetPrimary(
+              key: const ValueKey('three-challenge'),
+              label: l.challengeFriend,
+              onTap: () => _challenge(context, right),
+            )
+          else
+            SheetPrimary(
+              key: const ValueKey('three-send'),
+              label: l.threeSend,
+              onTap: () => _send(context, total),
+            ),
+          SheetSecondary(
+            key: const ValueKey('three-why'),
+            label: l.threeWhy,
+            onTap: _openWhy,
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openWhy() =>
+      widget.host.open(widget.shelf.section, widget.cards, widget.cards.first);
+
+  /// Question by question, on a sheet: where the score stands in full,
+  /// with the spread of today's players, yesterday's, and the five.
+  Future<void> _review(BuildContext context, DailyCounts? counts) {
+    BetFeel.tick();
+    final DailyGame game = widget.game;
+    final ThreeDays days = ThreeDays.instance;
+    final DateTime now = BetsDay.instance.now;
+    final int? before = days.scoreOf(
+      DailyGame.five(dateKey(DateTime(now.year, now.month, now.day - 1))),
+    );
+    return showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.p.surfaceRaised,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (sheet) {
+        final l = sheet.l10n;
+        final Palette p = sheet.p;
+        final BetInk ink = BetInk(
+          ground: p.surfaceRaised,
+          ink: p.ink,
+          fill: p.ink.withValues(alpha: 0.06),
+          hair: p.line,
+          sub: p.inkMuted,
+          onInk: p.surfaceRaised,
+          mark: p.ink,
+        );
+        final BetNumbers n = BetNumbers(
+          Localizations.localeOf(sheet).languageCode,
+        );
+        final List<Bet> bets = widget.bets;
+        final int total = bets.fold(0, (s, b) => s + _points(b));
+        final int right = bets.where((b) => b.right).length;
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.8,
+          maxChildSize: 0.95,
+          builder: (sheet, scroll) => ListView(
+            controller: scroll,
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: p.lineStrong,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              BetKicker(l.dailyEach, color: ink.ink),
+              const SizedBox(height: 12),
+              _Standing(
+                counts: counts,
+                pending: DailyCrowd.isSending(_key),
+                game: game,
+                cards: widget.cards,
+                score: total,
+                right: right,
+                ink: ink,
+                numbers: n,
+                textKey: const ValueKey('three-crowd-all'),
+                full: false,
+              ),
+              if (before != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  l.fiveYesterday(before),
+                  key: const ValueKey('three-yesterday'),
+                  style: AppText.body(
+                    size: 13,
+                    weight: FontWeight.w600,
+                    color: ink.sub,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 16),
+              for (final (int i, Pill c) in widget.cards.indexed)
+                _DailyRow(
+                  pill: c,
+                  bet: bets[i],
+                  points: _points(bets[i]),
+                  at: i,
+                  of: widget.cards.length,
+                  counts: counts,
+                  ink: ink,
+                  numbers: n,
+                  onTap: () {
+                    Navigator.of(sheet).pop();
+                    widget.host.open(widget.shelf.section, widget.cards, c);
+                  },
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   /// The cards again, from the first, where each answer is explained.
   Widget _why(AppLocalizations l, BetInk ink) => _OutlineButton(
     key: const ValueKey('three-why'),
@@ -1385,8 +2116,14 @@ class _Standing extends StatelessWidget {
     required this.right,
     required this.ink,
     required this.numbers,
+    this.textKey = const ValueKey('three-crowd'),
+    this.full = true,
   });
 
+  /// False: nothing said while today's players cannot be counted.
+  final bool full;
+
+  final Key textKey;
   final DailyCounts? counts;
   final bool pending;
   final DailyGame game;
@@ -1411,33 +2148,40 @@ class _Standing extends StatelessWidget {
     return sum;
   }
 
+  /// The standing in words; with [full] false, only what is said of
+  /// today's players (or that the play is being counted), null otherwise.
+  String? line(AppLocalizations l, {bool full = true}) {
+    final ({int players, int beaten})? at = counts?.place(score);
+    final int players = at?.players ?? 0;
+    if (at != null && players >= kThreeCrowdFloor) {
+      return at.beaten >= 50
+          ? l.elided(l.dailyBetter(at.beaten, players))
+          : l.dailyPlayers(players);
+    }
+    if (players > 0) return l.dailyFirst(players);
+    if (pending) return l.dailyCounting;
+    if (!full) return null;
+    final double? average = _average();
+    return average == null
+        ? l.dailyUncounted
+        : l.dailyAverage(
+            right,
+            cards.length,
+            NumberFormat.decimalPatternDigits(
+              locale: numbers.locale,
+              decimalDigits: 1,
+            ).format(average),
+          );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final DailyCounts? c = counts;
-    final ({int players, int beaten})? at = c?.place(score);
-    final int players = at?.players ?? 0;
-    final String said;
-    if (at != null && players >= kThreeCrowdFloor) {
-      said = at.beaten >= 50
-          ? l.elided(l.dailyBetter(at.beaten, players))
-          : l.dailyPlayers(players);
-    } else if (players > 0) {
-      said = l.dailyFirst(players);
-    } else if (pending) {
-      said = l.dailyCounting;
-    } else {
-      final double? average = _average();
-      said = average == null
-          ? l.dailyUncounted
-          : l.dailyAverage(
-              right,
-              cards.length,
-              NumberFormat.decimalPatternDigits(
-                locale: numbers.locale,
-                decimalDigits: 1,
-              ).format(average),
-            );
+    final int players = c?.place(score).players ?? 0;
+    final String? said = line(l, full: true);
+    if (said == null || (!full && said == l.dailyUncounted)) {
+      return const SizedBox.shrink();
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1446,7 +2190,7 @@ class _Standing extends StatelessWidget {
           liveRegion: true,
           child: Text(
             said,
-            key: const ValueKey('three-crowd'),
+            key: textKey,
             style: AppText.body(
               size: 15,
               weight: FontWeight.w700,

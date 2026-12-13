@@ -198,9 +198,8 @@ class _ShareSheetState extends State<_ShareSheet> {
                         // the question off a picture somebody else will see
                         // at theirs.
                         child: MediaQuery(
-                          data: MediaQuery.of(
-                            context,
-                          ).copyWith(textScaler: TextScaler.noScaling),
+                          data: MediaQuery.of(context)
+                              .copyWith(textScaler: TextScaler.noScaling),
                           child: _ShareCard(pill: pill),
                         ),
                       ),

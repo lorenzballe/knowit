@@ -312,7 +312,6 @@ class NewsTodayPage extends StatelessWidget {
               name: 'news-desk-$desk',
               stories: row,
               isRead: isRead,
-              dots: false,
               height: _grown(context, 200),
               onOpen: (pill) => _openStory(context, pill, onRead),
             ),

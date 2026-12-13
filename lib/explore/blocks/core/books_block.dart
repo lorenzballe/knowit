@@ -53,6 +53,7 @@ import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/card_thumb.dart';
 import '../../explore_block.dart';
 import 'founders_block.dart' show FounderFace, FounderPhotoCredit, FounderWords;
+import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
 
 /// The block: see the library's own words.
@@ -91,18 +92,10 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       line: section.subtitle(host.language),
       // Every book at once, on a page of its own: the library.
       trailing: books.length > 3
-          ? TextButton(
+          ? ShelfLink(
               key: const ValueKey('books-see-all'),
-              onPressed: () => openLibrary(context, app, weekly: weekly),
-              style: TextButton.styleFrom(
-                foregroundColor: context.p.ink,
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                visualDensity: VisualDensity.compact,
-              ),
-              child: Text(
-                context.l10n.booksSeeAll,
-                style: AppText.body(size: 13.5, weight: FontWeight.w700),
-              ),
+              label: context.l10n.booksSeeAll,
+              onTap: () => openLibrary(context, app, weekly: weekly),
             )
           : null,
       child: Column(

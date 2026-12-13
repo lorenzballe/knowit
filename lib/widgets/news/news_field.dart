@@ -18,7 +18,6 @@ import '../../data/topics.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
-import '../explore/challenges.dart' show ChallengeDots;
 import '../hand_glass.dart' show LiquidGlass;
 import 'news_parts.dart';
 
@@ -539,8 +538,7 @@ class NewsRowCard extends StatelessWidget {
   }
 }
 
-/// Stories in a row that swipes, the next one peeking at the edge, and dots
-/// under them when [dots].
+/// Stories in a row that swipes, the next one peeking at the edge.
 class NewsCarousel extends StatefulWidget {
   const NewsCarousel({
     super.key,
@@ -549,7 +547,6 @@ class NewsCarousel extends StatefulWidget {
     required this.onOpen,
     this.onShown,
     this.height = 214,
-    this.dots = true,
     this.name = 'news-row',
   });
 
@@ -558,7 +555,6 @@ class NewsCarousel extends StatefulWidget {
   final void Function(Pill) onOpen;
   final void Function(Pill)? onShown;
   final double height;
-  final bool dots;
 
   /// What its keys are named after.
   final String name;
@@ -614,14 +610,6 @@ class _NewsCarouselState extends State<NewsCarousel> {
     return _pages!;
   }
 
-  void _go(int page) => _pages?.animateToPage(
-    page,
-    duration: MediaQuery.disableAnimationsOf(context)
-        ? const Duration(milliseconds: 1)
-        : const Duration(milliseconds: 320),
-    curve: Curves.easeOutCubic,
-  );
-
   @override
   Widget build(BuildContext context) {
     final int count = widget.stories.length;
@@ -654,15 +642,6 @@ class _NewsCarouselState extends State<NewsCarousel> {
                 ),
               ),
             ),
-            if (widget.dots && count > 1) ...[
-              const SizedBox(height: 4),
-              ChallengeDots(
-                controller: pages,
-                count: count,
-                onPick: _go,
-                name: widget.name,
-              ),
-            ],
           ],
         );
       },

@@ -8072,4 +8072,77 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get signInVeilLine => 'あなたの記録を守っています';
+
+  @override
+  String get tfWhy => '理由';
+
+  @override
+  String get tfRightShort => '正解。';
+
+  @override
+  String tfWrongShort(String side) {
+    return '答えは$side。';
+  }
+
+  @override
+  String get fiveIntroHead => '5つの問い。5つの分野。スコアはひとつ。';
+
+  @override
+  String get fiveIntroLine => '今日は全員が同じ5問。答えて確定し、みんなの中での位置を確かめよう。';
+
+  @override
+  String get fiveIntroMinutes => '約2分';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$maxポイント';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'これまでに$n人がプレイ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n日連続',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => 'プレイ';
+
+  @override
+  String fiveResume(int n, int total) {
+    return '続ける · $n/$total';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': '今日の5問は手強かった。',
+      '1': '1問正解。明日また5問。',
+      '2': '2問正解。悪くない。',
+      '3': '3問正解。堅実。',
+      '4': '4問正解。鋭い。',
+      '5': '5問全問正解。完璧。',
+      'other': '$right問正解。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => '振り返る';
+
+  @override
+  String get fiveScore => 'スコア';
 }

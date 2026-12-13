@@ -8502,4 +8502,80 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get signInVeilLine => 'Je dagen blijven bewaard';
+
+  @override
+  String get tfWhy => 'Waarom';
+
+  @override
+  String get tfRightShort => 'Goed.';
+
+  @override
+  String tfWrongShort(String side) {
+    return 'Het is $side.';
+  }
+
+  @override
+  String get fiveIntroHead => 'Vijf vragen. Vijf vakken. Eén score.';
+
+  @override
+  String get fiveIntroLine =>
+      'Vandaag voor iedereen dezelfde vijf. Antwoord, leg vast en zie waar je staat.';
+
+  @override
+  String get fiveIntroMinutes => 'Ongeveer 2 min';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$max punten';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tot nu toe $n spelers',
+      one: 'Tot nu toe 1 speler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dagen op rij',
+      one: '1 dag op rij',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => 'Spelen';
+
+  @override
+  String fiveResume(int n, int total) {
+    return 'Verder · $n van $total';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': 'Vijf pittige vandaag.',
+      '1': 'Eén goed. Morgen weer vijf.',
+      '2': 'Twee goed. Niet slecht.',
+      '3': 'Drie goed. Degelijk.',
+      '4': 'Vier goed. Scherp.',
+      '5': 'Alle vijf. Foutloos.',
+      'other': '$right goed.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => 'Terugkijken';
+
+  @override
+  String get fiveScore => 'Score';
 }

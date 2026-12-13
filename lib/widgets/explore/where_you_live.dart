@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../../theme.dart';
-import 'parts.dart';
+import '../astute_sheet.dart';
+import '../sheet_actions.dart';
 
 /// "Where you live", for a reader who has not said: one tile in place of
 /// the shelf's cards, with what switching it on gives and the promise about
@@ -19,56 +20,46 @@ class WhereYouLiveAsk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final Palette p = context.p;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Container(
+      child: AstuteSurface(
         key: const ValueKey('where-you-live-ask'),
-        padding: const EdgeInsets.fromLTRB(16, 15, 16, 16),
-        decoration: BoxDecoration(
-          color: context.p.ink.withValues(alpha: 0.035),
-          borderRadius: BorderRadius.circular(19),
-          border: Border.all(color: context.p.ink.withValues(alpha: 0.10)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(top: 1),
-                  child: ExcludeSemantics(
-                    child: Icon(
-                      Icons.place_rounded,
-                      size: 17,
-                      color: context.p.inkMuted,
+        radius: 26,
+        glowHeight: 220,
+        glow: const [Color(0xFF00D451), Color(0xFF00A6FF), Color(0xFFFF2D5F)],
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const PlaceGlyph(size: 62),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      l.whereYouLiveAsk,
+                      style: AppText.body(
+                        size: 13.5,
+                        weight: FontWeight.w500,
+                        height: 1.4,
+                        color: p.inkMuted,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: Text(
-                    l.whereYouLiveAsk,
-                    style: AppText.body(
-                      size: 13,
-                      weight: FontWeight.w500,
-                      height: 1.4,
-                      color: context.p.inkMuted,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 13),
-            FlatButton(
-              key: const ValueKey('where-you-live-switch-on'),
-              label: l.whereYouLiveSwitchOn,
-              background: context.p.inverse,
-              foreground: context.p.onInverse,
-              height: 40,
-              onTap: onSwitchOn,
-            ),
-          ],
+                ],
+              ),
+              const SizedBox(height: 14),
+              SheetPrimary(
+                key: const ValueKey('where-you-live-switch-on'),
+                label: l.whereYouLiveSwitchOn,
+                leading: const Icon(Icons.near_me_rounded),
+                onTap: onSwitchOn,
+              ),
+            ],
+          ),
         ),
       ),
     );

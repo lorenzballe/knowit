@@ -13,6 +13,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -113,6 +115,15 @@ void main() {
 
   setUpAll(() async {
     await loadFonts();
+    final String home = Platform.environment['HOME'] ?? '/root';
+    final File cup = File(
+      '$home/.pub-cache/hosted/pub.dev/cupertino_icons-1.0.9/assets/CupertinoIcons.ttf',
+    );
+    if (cup.existsSync()) {
+      final FontLoader l = FontLoader('packages/cupertino_icons/CupertinoIcons')
+        ..addFont(Future.value(ByteData.sublistView(cup.readAsBytesSync())));
+      await l.load();
+    }
     CardThumb.image = _picture;
   });
 
@@ -204,6 +215,9 @@ void main() {
 
   testWidgets('the player while it reads', (tester) async {
     _phone(tester);
+    // Real soft shadows in the photograph, as the phone draws them.
+    debugDisableShadows = false;
+    addTearDown(() => debugDisableShadows = true);
     final AppState app = await readyApp();
     final CardBook book = bookOf(app, weekly);
     await tester.pumpWidget(

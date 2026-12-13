@@ -16,12 +16,11 @@ String spotKey(SpotTheFalse spot) =>
     'spot:${[for (final p in spot.cards) p.id].join(',')}';
 
 /// The claim picked as the false one today, by id, or null.
-String? spotPicked(SpotTheFalse spot) => switch (ExplorePlay.instance[spotKey(
-  spot,
-)]) {
-  final String id when spot.cards.any((p) => p.id == id) => id,
-  _ => null,
-};
+String? spotPicked(SpotTheFalse spot) =>
+    switch (ExplorePlay.instance[spotKey(spot)]) {
+      final String id when spot.cards.any((p) => p.id == id) => id,
+      _ => null,
+    };
 
 /// [pill] picked as the false one: kept for the day, noted, and recorded as
 /// the card's own answer ("False") through [onCommit]. What the shelf and

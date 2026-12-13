@@ -12,7 +12,8 @@ import '../state/app_state.dart';
 import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../widgets/ambient.dart';
-import '../widgets/reminder_ask.dart' show ReminderMoment, ReminderPreview;
+import '../widgets/brand_mark.dart';
+import '../widgets/reminder_ask.dart' show ReminderMoment;
 import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart' show SkipCorner, clockTime;
 
@@ -273,23 +274,25 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
     switch (_page) {
       case 0:
         final List<(LearnWhy, String, String, double)> whys = [
-          (LearnWhy.work, l.personalWhyWork, l.personalWhyWorkLine, -1.4),
+          (LearnWhy.work, l.personalWhyWork, l.personalWhyWorkLine, -0.7),
           (
             LearnWhy.curiosity,
             l.personalWhyCuriosity,
             l.personalWhyCuriosityLine,
-            1.1,
+            0.6,
           ),
           (
             LearnWhy.impress,
             l.personalWhyImpress,
             l.personalWhyImpressLine,
-            -0.8,
+            -0.4,
           ),
         ];
         return _Question(
           title: l.personalWhyTitle,
           line: l.personalWhyLine,
+          optionMin: 112,
+          optionMax: 176,
           options: [
             for (final (LearnWhy w, String t, String s, double tilt) in whys)
               _WhyCard(
@@ -308,6 +311,8 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         return _Question(
           title: l.personalTimeTitle,
           line: l.personalTimeLine,
+          optionMin: 96,
+          optionMax: 150,
           options: [
             for (final (int m, int cards, String s) in [
               (2, 1, l.personalTime2Line),
@@ -327,52 +332,62 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         );
       case 2:
         final ReadWhen shown = _when ?? ReadWhen.evening;
+        final Widget scene = _NudgeScene(
+          moment: _moment(shown),
+          time: clockTime(context, PersonalAnswers.timeOf(shown)),
+          title: l.nudgeTitle,
+          question: _nudgeQuestion(shown),
+          settled: _when != null,
+        );
+        final Widget choices = IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (int i, (ReadWhen w, _Mark mark, String t)) in [
+                (ReadWhen.morning, _Mark.sunrise, l.personalWhenMorning),
+                (ReadWhen.lunch, _Mark.coffee, l.personalWhenLunch),
+                (ReadWhen.evening, _Mark.moon, l.personalWhenEvening),
+              ].indexed) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(
+                  child: _WhenChoice(
+                    key: ValueKey('personal-when-${w.name}'),
+                    mark: mark,
+                    colour: _moment(w).ground,
+                    title: t,
+                    time: clockTime(context, PersonalAnswers.timeOf(w)),
+                    picked: _when == w,
+                    onTap: () => _picked(() => _when = w, hold: 820),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
         return _Question(
           title: l.personalWhenTitle,
           line: l.personalWhenLine,
           staggered: false,
+          bodyMin: 330,
+          body: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _In(
+                  delay: const Duration(milliseconds: 80),
+                  child: Center(child: scene),
+                ),
+              ),
+              const SizedBox(height: 14),
+              _In(delay: const Duration(milliseconds: 170), child: choices),
+            ],
+          ),
           options: [
             _In(
               delay: const Duration(milliseconds: 80),
-              child: AnimatedOpacity(
-                opacity: _when == null ? 0.82 : 1,
-                duration: _ms(context, 260),
-                child: ReminderPreview(
-                  moment: _moment(shown),
-                  time: clockTime(context, PersonalAnswers.timeOf(shown)),
-                  title: l.nudgeTitle,
-                  question: _nudgeQuestion(shown),
-                ),
-              ),
+              child: SizedBox(height: 250, child: scene),
             ),
-            _In(
-              delay: const Duration(milliseconds: 170),
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Row(
-                  children: [
-                    for (final (int i, (ReadWhen w, _Mark mark, String t)) in [
-                      (ReadWhen.morning, _Mark.sunrise, l.personalWhenMorning),
-                      (ReadWhen.lunch, _Mark.coffee, l.personalWhenLunch),
-                      (ReadWhen.evening, _Mark.moon, l.personalWhenEvening),
-                    ].indexed) ...[
-                      if (i > 0) const SizedBox(width: 10),
-                      Expanded(
-                        child: _WhenChoice(
-                          key: ValueKey('personal-when-${w.name}'),
-                          mark: mark,
-                          colour: _moment(w).ground,
-                          title: t,
-                          time: clockTime(context, PersonalAnswers.timeOf(w)),
-                          picked: _when == w,
-                          onTap: () => _picked(() => _when = w, hold: 820),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
+            _In(delay: const Duration(milliseconds: 170), child: choices),
           ],
         );
       default:
@@ -625,65 +640,152 @@ class _Balanced extends StatelessWidget {
 
 /// A question: its title in the display face, a line under it, and its
 /// options, coming in one after another.
+///
+/// The words stay at the top; the choices take the rest of the screen.
+/// With [fill], each option is given an equal share of what is left (no
+/// less than [optionMin], no more than [optionMax]) so the page reads as a
+/// whole rather than a cluster floating in the middle; [body], when given,
+/// is laid in that space instead. Only when large text leaves no room does
+/// it fall back to the options at their own height, scrolling.
 class _Question extends StatelessWidget {
   const _Question({
     required this.title,
     required this.options,
     this.line,
     this.staggered = true,
+    this.optionMin = 96,
+    this.optionMax = 168,
+    this.body,
+    this.bodyMin = 360,
   });
 
   final String title;
   final String? line;
   final List<Widget> options;
   final bool staggered;
+  final double optionMin;
+  final double optionMax;
+  final Widget? body;
+  final double bodyMin;
+
+  Widget _head(bool small) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _Title(title),
+      if (line != null) ...[const SizedBox(height: 10), _Subline(line!)],
+    ],
+  );
+
+  Widget _option(int i) => staggered
+      ? _In(
+          delay: Duration(milliseconds: 90 + 70 * i),
+          child: options[i],
+        )
+      : options[i];
 
   @override
   Widget build(BuildContext context) {
     final bool small = MediaQuery.sizeOf(context).height < 700;
-    // The words at the top, the choices where the thumb is: in the middle
-    // of what is left, so nothing floats in an empty half of the screen; and
-    // scrolling, only when large text leaves no room at all.
+    final bool bigText = MediaQuery.textScalerOf(context).scale(1) > 1.15;
+    final double gap = small ? 10 : 14;
+    final double foot = small ? 6 : 12;
     return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
-        physics: const ClampingScrollPhysics(),
-        clipBehavior: Clip.none,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _Title(title),
-                  if (line != null) ...[
-                    const SizedBox(height: 10),
-                    _Subline(line!),
+      builder: (context, box) {
+        Widget scrolling() => SingleChildScrollView(
+          physics: const ClampingScrollPhysics(),
+          clipBehavior: Clip.none,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _head(small),
+                SizedBox(height: small ? 18 : 28),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (int i = 0; i < options.length; i++) ...[
+                      if (i > 0) SizedBox(height: gap),
+                      _option(i),
+                    ],
                   ],
-                  SizedBox(height: small ? 18 : 28),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (int i = 0; i < options.length; i++) ...[
-                    if (i > 0) SizedBox(height: small ? 10 : 14),
-                    staggered
-                        ? _In(
-                            delay: Duration(milliseconds: 90 + 70 * i),
-                            child: options[i],
-                          )
-                        : options[i],
-                  ],
-                ],
-              ),
-              SizedBox(height: small ? 8 : 14),
-            ],
+                ),
+                SizedBox(height: foot),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+        if (bigText) return scrolling();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _head(small),
+            SizedBox(height: small ? 20 : 30),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, area) {
+                  final double room = area.maxHeight - foot;
+                  // Too little room: the options at their own height,
+                  // scrolling under the words.
+                  Widget tight() => SingleChildScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    clipBehavior: Clip.none,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: foot),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (int i = 0; i < options.length; i++) ...[
+                            if (i > 0) SizedBox(height: gap),
+                            _option(i),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                  if (body != null) {
+                    if (room < bodyMin) return tight();
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: foot),
+                      child: body,
+                    );
+                  }
+                  final int n = options.length;
+                  final double per = (room - gap * (n - 1)) / n;
+                  if (per < optionMin) return tight();
+                  final double h = math.min(per, optionMax);
+                  return Align(
+                    // What height is left over sits above, not under: the
+                    // choices stay where the thumb is.
+                    alignment: const Alignment(0, 0.4),
+                    child: SingleChildScrollView(
+                      physics: const ClampingScrollPhysics(),
+                      clipBehavior: Clip.none,
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: foot),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (int i = 0; i < n; i++) ...[
+                              if (i > 0) SizedBox(height: gap),
+                              ConstrainedBox(
+                                constraints: BoxConstraints(minHeight: h),
+                                child: _option(i),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -761,7 +863,7 @@ class _LiftState extends State<_Lift> {
         : widget.picked
         ? 1.015
         : widget.dimmed
-        ? 0.965
+        ? 0.985
         : 1;
     return Semantics(
       button: true,
@@ -832,7 +934,7 @@ class _WhyCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 360),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(20, 20, 18, 24),
+        padding: const EdgeInsets.fromLTRB(20, 18, 18, 20),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           gradient: LinearGradient(
@@ -858,6 +960,9 @@ class _WhyCard extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          // Given a share of the screen, the subject at the top and the
+          // reason at the foot, as on a real card.
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               children: [
@@ -880,24 +985,33 @@ class _WhyCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Text(
-              title,
-              style: AppText.display(
-                size: 25,
-                weight: FontWeight.w600,
-                height: 1.1,
-                spacing: -0.5,
-                color: ink,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              line,
-              style: AppText.body(
-                size: 14.5,
-                height: 1.35,
-                color: ink.withValues(alpha: 0.74),
-              ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  maxLines: 2,
+                  style: AppText.display(
+                    size: 27,
+                    weight: FontWeight.w600,
+                    height: 1.08,
+                    spacing: -0.6,
+                    color: ink,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  line,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 15,
+                    height: 1.35,
+                    color: ink.withValues(alpha: 0.74),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -1072,46 +1186,62 @@ class _TimeOption extends StatelessWidget {
       dimmed: dimmed,
       child: _Glass(
         picked: picked,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 20, 18, 20),
-          child: Row(
-            children: [
-              SizedBox(width: 100, height: 78, child: _Deck(cards: cards)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppText.display(
-                        size: 26,
-                        weight: FontWeight.w600,
-                        height: 1.05,
-                        spacing: -0.6,
-                        color: context.ink(),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // Given a share of the screen, the deck grows into it.
+            final double k = ((box.minHeight - 40) / 78).clamp(1.0, 1.35);
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(16, 18, 20, 18),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 100 * k,
+                    height: 78 * k,
+                    child: FittedBox(
+                      child: SizedBox(
+                        width: 100,
+                        height: 78,
+                        child: _Deck(cards: cards),
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    _Balanced(
-                      line,
-                      style: AppText.body(
-                        size: 14.5,
-                        height: 1.3,
-                        color: context.ink(0.62),
-                      ),
+                  ),
+                  SizedBox(width: 12 + 6 * (k - 1)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: AppText.display(
+                            size: 28,
+                            weight: FontWeight.w600,
+                            height: 1.05,
+                            spacing: -0.6,
+                            color: context.ink(),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        _Balanced(
+                          line,
+                          style: AppText.body(
+                            size: 14.5,
+                            height: 1.3,
+                            color: context.ink(0.62),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 10),
+                  _Tick(
+                    picked: picked,
+                    ink: context.ink(),
+                    ground: context.p.surface,
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              _Tick(
-                picked: picked,
-                ink: context.ink(),
-                ground: context.p.surface,
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );
@@ -1191,6 +1321,266 @@ class _MiniCard extends StatelessWidget {
   }
 }
 
+/// The nudge as it will arrive, at the hour picked: a lock screen in the
+/// hour's own colour, the time large in the display face, and the
+/// notification on frosted glass at its foot. The same at night and on
+/// paper, as a card's colour is; the glass is the colour seen through,
+/// never a white slab.
+class _NudgeScene extends StatelessWidget {
+  const _NudgeScene({
+    required this.moment,
+    required this.time,
+    required this.title,
+    required this.question,
+    required this.settled,
+  });
+
+  final ReminderMoment moment;
+  final String time;
+  final String title;
+  final String question;
+  final bool settled;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Color hue = moment.ground;
+    final Color on = inkOn(hue);
+    final Duration turn = _ms(context, 320);
+    // The hour and its suffix apart, so the hour can be set large.
+    final RegExpMatch? m = RegExp(r'^(\S+)\s*(.*)$').firstMatch(time);
+    final String hour = m?.group(1) ?? time;
+    final String suffix = m?.group(2) ?? '';
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.2,
+      child: MergeSemantics(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 400),
+          child: AnimatedContainer(
+            key: const ValueKey('personal-when-scene'),
+            duration: turn,
+            curve: Curves.easeOutCubic,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(30),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: moment.shades,
+                stops: const [0, 0.55, 1],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: hue.withValues(alpha: context.dark ? 0.32 : 0.26),
+                  blurRadius: 48,
+                  spreadRadius: -18,
+                  offset: const Offset(0, 22),
+                ),
+              ],
+            ),
+            child: Stack(
+              children: [
+                // A low sun or moon of light behind the hour.
+                Positioned(
+                  right: -60,
+                  top: -70,
+                  child: Container(
+                    width: 220,
+                    height: 220,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          Colors.white.withValues(alpha: 0.32),
+                          Colors.white.withValues(alpha: 0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(moment.glyph, size: 15, color: on),
+                          const SizedBox(width: 7),
+                          Flexible(
+                            child: Text(
+                              l.everyDayAt(time).toUpperCase(),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.label(
+                                size: 11,
+                                weight: FontWeight.w700,
+                                spacing: 1.3,
+                                color: on.withValues(alpha: 0.8),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      Expanded(
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: AnimatedSwitcher(
+                              duration: turn,
+                              child: Row(
+                                key: ValueKey(time),
+                                crossAxisAlignment: CrossAxisAlignment.baseline,
+                                textBaseline: TextBaseline.alphabetic,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    hour,
+                                    style:
+                                        AppText.display(
+                                          size: 76,
+                                          weight: FontWeight.w600,
+                                          height: 1,
+                                          spacing: -2.5,
+                                          color: on,
+                                        ).copyWith(
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                                  ),
+                                  if (suffix.isNotEmpty) ...[
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      suffix,
+                                      style: AppText.display(
+                                        size: 24,
+                                        weight: FontWeight.w600,
+                                        color: on.withValues(alpha: 0.8),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      AnimatedOpacity(
+                        opacity: settled ? 1 : 0.9,
+                        duration: turn,
+                        child: _GlassNote(
+                          on: on,
+                          time: time,
+                          title: title,
+                          question: question,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The notification on the scene: frosted in the scene's own colour, the
+/// app's mark, its name and the time, the nudge and its question.
+class _GlassNote extends StatelessWidget {
+  const _GlassNote({
+    required this.on,
+    required this.time,
+    required this.title,
+    required this.question,
+  });
+
+  final Color on;
+  final String time;
+  final String title;
+  final String question;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool lightInk = on.computeLuminance() > 0.5;
+    final Color glass = lightInk ? Colors.black : Colors.white;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(11, 11, 14, 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: glass.withValues(alpha: lightInk ? 0.2 : 0.3),
+        border: Border.all(color: on.withValues(alpha: 0.18), width: 0.8),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: const BrandMark(size: 36),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        context.l10n.appName,
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w600,
+                          color: on.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ),
+                    Text(
+                      time,
+                      style: AppText.body(
+                        size: 12.5,
+                        color: on.withValues(alpha: 0.62),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 15,
+                    weight: FontWeight.w700,
+                    height: 1.25,
+                    color: on,
+                  ),
+                ),
+                Text(
+                  question,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 14,
+                    height: 1.3,
+                    color: on.withValues(alpha: 0.86),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// A time of day under the nudge's picture: its mark, the hour, its name.
 /// Picked, it takes the hour's colour whole.
 class _WhenChoice extends StatelessWidget {
@@ -1241,6 +1631,7 @@ class _WhenChoice extends StatelessWidget {
           ],
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
               width: 28,

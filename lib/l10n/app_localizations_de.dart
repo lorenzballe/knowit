@@ -8517,4 +8517,80 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get signInVeilLine => 'Deine Tage bleiben sicher';
+
+  @override
+  String get tfWhy => 'Warum';
+
+  @override
+  String get tfRightShort => 'Richtig.';
+
+  @override
+  String tfWrongShort(String side) {
+    return 'Es ist $side.';
+  }
+
+  @override
+  String get fiveIntroHead => 'Fünf Fragen. Fünf Fächer. Ein Ergebnis.';
+
+  @override
+  String get fiveIntroLine =>
+      'Heute für alle dieselben fünf. Antworten, festlegen und sehen, wo du stehst.';
+
+  @override
+  String get fiveIntroMinutes => 'Etwa 2 Min.';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$max Punkte';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bisher $n Spieler',
+      one: 'Bisher 1 Spieler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Tage in Folge',
+      one: '1 Tag in Folge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => 'Spielen';
+
+  @override
+  String fiveResume(int n, int total) {
+    return 'Weiter · $n von $total';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': 'Harte fünf heute.',
+      '1': 'Eine richtig. Morgen gibt es fünf neue.',
+      '2': 'Zwei richtig. Gar nicht schlecht.',
+      '3': 'Drei richtig. Solide.',
+      '4': 'Vier richtig. Scharf.',
+      '5': 'Alle fünf. Makellos.',
+      'other': '$right richtig.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => 'Ansehen';
+
+  @override
+  String get fiveScore => 'Punkte';
 }

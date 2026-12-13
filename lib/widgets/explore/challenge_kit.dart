@@ -189,10 +189,7 @@ class SubjectCard extends StatelessWidget {
     final Widget? words = child;
     Widget card = Container(
       decoration: cardFace(context, pill.color, radius: r).copyWith(
-        boxShadow: gameLift(
-          gameLedge(pill.color, 0.38),
-          dy: small ? 4 : 6,
-        ),
+        boxShadow: gameLift(gameLedge(pill.color, 0.38), dy: small ? 4 : 6),
       ),
       padding: words == null
           ? EdgeInsets.zero
@@ -708,10 +705,10 @@ Color _plainLedge(Palette p) =>
 /// The measures the kit raises its parts by.
 abstract final class GameKitLook {
   /// How far a raised control stands off its ledge.
-  static const double ledge = 4;
+  static const double ledge = 0;
 
   /// A button's corners.
-  static const double buttonRadius = 18;
+  static const double buttonRadius = 16;
 }
 
 /// [c] taken down, for the solid ledge under something raised in it.
@@ -720,9 +717,8 @@ Color gameLedge(Color c, [double by = 0.3]) =>
 
 /// A solid ledge [dy] under a raised part, in [c]: no blur, the way a
 /// game's pieces stand off the page.
-List<BoxShadow> gameLift(Color c, {double dy = GameKitLook.ledge}) => [
-  BoxShadow(color: c, offset: Offset(0, dy)),
-];
+// Flat now: nothing stands on a ledge, the calm of a printed page.
+List<BoxShadow> gameLift(Color c, {double dy = GameKitLook.ledge}) => const [];
 
 /// One of the app's pill buttons: [primary], the inverse one — Begin, Next,
 /// Bet, Lock in — or plain, the page's own with a hairline — an answer,
@@ -819,32 +815,35 @@ class _GameButtonState extends State<GameButton> {
     final Palette p = context.p;
     final bool calm = MediaQuery.disableAnimationsOf(context);
     final bool on = widget.onTap != null;
-    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
     final Color? tint = widget.colour;
     // Not yet: the page's own face, its words muted, flat on the page.
     final bool waiting = widget.primary && !on;
     final Color face = waiting
         ? _plainFace(p)
         : widget.primary
-        ? (tone?.vivid ?? p.inverse)
+        ? p.inverse
         : tint != null
-        ? Color.alphaBlend(tint.withValues(alpha: p.isDark ? 0.16 : 0.1), _plainFace(p))
+        ? Color.alphaBlend(
+            tint.withValues(alpha: p.isDark ? 0.16 : 0.1),
+            _plainFace(p),
+          )
         : _plainFace(p);
     final Color ink = waiting
         ? p.inkMuted
         : widget.primary
-        ? (tone != null ? inkOn(face) : p.onInverse)
+        ? p.onInverse
         : tint ?? p.ink;
     final Color ledge = widget.primary
         ? gameLedge(face)
         : tint != null
         ? tint.withValues(alpha: 0.55)
         : _plainLedge(p);
-    final Duration quick =
-        calm ? Duration.zero : const Duration(milliseconds: 90);
+    final Duration quick = calm
+        ? Duration.zero
+        : const Duration(milliseconds: 90);
     // Raised on a solid ledge of its own colour, and pressed down onto it
     // under the finger.
-    final double rise = !on ? 2 : (_down ? 1 : GameKitLook.ledge);
+    final double rise = 0;
     return Semantics(
       button: true,
       enabled: on,
@@ -897,9 +896,9 @@ class _GameButtonState extends State<GameButton> {
                     maxLines: 1,
                     style: AppText.body(
                       size: widget.size + 0.5,
-                      weight: FontWeight.w800,
+                      weight: FontWeight.w600,
                       height: 1,
-                      spacing: 0.2,
+                      spacing: 0,
                       color: ink,
                     ),
                   ),
@@ -980,10 +979,9 @@ class _GameOptionState extends State<GameOption> {
         : widget.selected
         ? pick
         : _plainFace(p);
-    final Color ink = told ??
-        (widget.selected
-            ? (tone != null ? inkOn(pick) : p.onInverse)
-            : p.ink);
+    final Color ink =
+        told ??
+        (widget.selected ? (tone != null ? inkOn(pick) : p.onInverse) : p.ink);
     final Color ledge = told != null
         ? told.withValues(alpha: 0.5)
         : widget.selected
@@ -1163,8 +1161,9 @@ class GameStatus extends StatelessWidget {
             : Container(
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
                 decoration: BoxDecoration(
-                  color: (v ? challengeRight(p) : challengeWrong(p))
-                      .withValues(alpha: p.isDark ? 0.14 : 0.1),
+                  color: (v ? challengeRight(p) : challengeWrong(p)).withValues(
+                    alpha: p.isDark ? 0.14 : 0.1,
+                  ),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: (v ? challengeRight(p) : challengeWrong(p))
@@ -1557,9 +1556,11 @@ class GameSegments extends StatelessWidget {
                     false => challengeWrong(p),
                     // Done with, told nothing: placed, or answered before.
                     null when i < at => p.inkMuted,
-                    null => i == at
-                        ? (ChallengeToneScope.maybeOf(context)?.vivid ?? p.ink)
-                        : p.lineStrong,
+                    null =>
+                      i == at
+                          ? (ChallengeToneScope.maybeOf(context)?.vivid ??
+                                p.ink)
+                          : p.lineStrong,
                   },
                   borderRadius: BorderRadius.circular(4),
                 ),

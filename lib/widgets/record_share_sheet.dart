@@ -195,9 +195,8 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
                         // reader's text size, so a large setting cannot push
                         // it off its card.
                         child: MediaQuery(
-                          data: MediaQuery.of(
-                            context,
-                          ).copyWith(textScaler: TextScaler.noScaling),
+                          data: MediaQuery.of(context)
+                              .copyWith(textScaler: TextScaler.noScaling),
                           child: RecordCard(summary: _summary),
                         ),
                       ),

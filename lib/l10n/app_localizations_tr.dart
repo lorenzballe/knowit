@@ -8328,4 +8328,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signInVeilLine => 'Günlerin güvende';
+
+  @override
+  String get tfWhy => 'Neden';
+
+  @override
+  String get tfRightShort => 'Doğru.';
+
+  @override
+  String tfWrongShort(String side) {
+    return 'Cevap: $side.';
+  }
+
+  @override
+  String get fiveIntroHead => 'Beş soru. Beş konu. Tek skor.';
+
+  @override
+  String get fiveIntroLine =>
+      'Bugün herkese aynı beş soru. Cevapla, onayla ve nerede durduğunu gör.';
+
+  @override
+  String get fiveIntroMinutes => 'Yaklaşık 2 dk';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$max puan';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Şimdiye kadar $n oyuncu',
+      one: 'Şimdiye kadar 1 oyuncu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Üst üste $n gün',
+      one: 'Üst üste 1 gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => 'Oyna';
+
+  @override
+  String fiveResume(int n, int total) {
+    return 'Devam · $n/$total';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': 'Bugün zorlu bir beşli.',
+      '1': 'Bir doğru. Yarın beş yeni soru.',
+      '2': 'İki doğru. Hiç fena değil.',
+      '3': 'Üç doğru. Sağlam.',
+      '4': 'Dört doğru. Keskin.',
+      '5': 'Beşi de doğru. Kusursuz.',
+      'other': '$right doğru.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => 'Gözden geçir';
+
+  @override
+  String get fiveScore => 'Skor';
 }

@@ -8109,4 +8109,77 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get signInVeilLine => '기록을 안전하게 지키는 중';
+
+  @override
+  String get tfWhy => '이유';
+
+  @override
+  String get tfRightShort => '정답.';
+
+  @override
+  String tfWrongShort(String side) {
+    return '답은 $side.';
+  }
+
+  @override
+  String get fiveIntroHead => '다섯 문제. 다섯 과목. 점수 하나.';
+
+  @override
+  String get fiveIntroLine => '오늘은 모두에게 같은 다섯 문제. 답하고 확정한 뒤 내 위치를 확인하세요.';
+
+  @override
+  String get fiveIntroMinutes => '약 2분';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$max점';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '지금까지 $n명 참여',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n일 연속',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => '플레이';
+
+  @override
+  String fiveResume(int n, int total) {
+    return '계속 · $n/$total';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': '오늘은 어려운 다섯 문제였어요.',
+      '1': '1개 정답. 내일 또 다섯 문제.',
+      '2': '2개 정답. 나쁘지 않아요.',
+      '3': '3개 정답. 탄탄해요.',
+      '4': '4개 정답. 예리해요.',
+      '5': '다섯 개 모두 정답. 완벽해요.',
+      'other': '$right개 정답.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => '다시 보기';
+
+  @override
+  String get fiveScore => '점수';
 }

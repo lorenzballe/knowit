@@ -23,7 +23,6 @@ import '../../data/topics.dart' show inkOn;
 import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import 'challenge_marks.dart';
-import 'game_art.dart';
 import 'parts.dart' show upper;
 
 /// A challenge's colour, from the subjects' wheel as the app's cards
@@ -595,7 +594,7 @@ class ChallengeTile extends StatefulWidget {
   );
   static TextStyle titleStyle(Color ink, [double size = 23]) => AppText.display(
     size: size,
-    weight: FontWeight.w700,
+    weight: FontWeight.w600,
     height: 1.05,
     spacing: -0.5,
     color: ink,
@@ -768,7 +767,13 @@ class _ChallengeTileState extends State<ChallengeTile> {
     final ChallengeLook look = spec.look;
     final TextScaler scaler = ChallengeTile.scalerOf(context);
     final ChallengeFigure? figure = look.figure;
-    final Color ink = look.tone.ink;
+    final Palette p = context.p;
+    // A pane of dark glass on the page, the tone kept to the hairline mark
+    // and the small capitals: calm, the way a magazine sets its sections.
+    final Color ink = p.ink;
+    final Color accent = look.tone.on(p);
+    final Color glass = p.isDark ? const Color(0xFF141417) : Colors.white;
+    final Color hairline = p.ink.withValues(alpha: p.isDark ? 0.10 : 0.09);
     final Widget words = LayoutBuilder(
       builder: (context, box) {
         final double inner = box.maxWidth - ChallengeTile.pad.horizontal;
@@ -778,40 +783,6 @@ class _ChallengeTileState extends State<ChallengeTile> {
         return Stack(
           clipBehavior: Clip.hardEdge,
           children: [
-            // A soft light behind the emblem, and a large ring off the
-            // corner, so the colour has depth.
-            Positioned(
-              right: -box.maxWidth * 0.35,
-              top: -box.maxWidth * 0.35,
-              child: Container(
-                width: box.maxWidth * 0.9,
-                height: box.maxWidth * 0.9,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.16),
-                    width: 14,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 0,
-              bottom: 0,
-              width: art + ChallengeTile.pad.horizontal + 12,
-              height: art + ChallengeTile.pad.vertical + 12,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    radius: 0.6,
-                    colors: [
-                      Colors.white.withValues(alpha: 0.38),
-                      Colors.white.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
             Padding(
               padding: ChallengeTile.pad,
               child: Column(
@@ -827,10 +798,7 @@ class _ChallengeTileState extends State<ChallengeTile> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textScaler: scaler,
-                    style: ChallengeTile.skillStyle(
-                      ink.withValues(alpha: 0.72),
-                      skill,
-                    ),
+                    style: ChallengeTile.skillStyle(accent, skill),
                   ),
                   const SizedBox(height: 8),
                   Expanded(
@@ -857,7 +825,7 @@ class _ChallengeTileState extends State<ChallengeTile> {
                                       TextSpan(
                                         text: '${figure.label}  ',
                                         style: ChallengeTile.figureLabelStyle(
-                                          ink.withValues(alpha: 0.74),
+                                          ink.withValues(alpha: 0.55),
                                         ),
                                       ),
                                       TextSpan(
@@ -881,17 +849,11 @@ class _ChallengeTileState extends State<ChallengeTile> {
                           SizedBox.square(
                             dimension: art,
                             child: Center(
-                              child: hasEmblem(look.mark)
-                                  ? GameEmblem(
-                                      mark: look.mark,
-                                      vivid: look.tone.vivid,
-                                      size: art,
-                                    )
-                                  : ChallengeMarkView(
-                                      mark: look.mark,
-                                      colour: ink,
-                                      size: art * 0.6,
-                                    ),
+                              child: ChallengeMarkView(
+                                mark: look.mark,
+                                colour: ink.withValues(alpha: 0.85),
+                                size: art * 0.62,
+                              ),
                             ),
                           ),
                       ],
@@ -905,8 +867,8 @@ class _ChallengeTileState extends State<ChallengeTile> {
       },
     );
     final Widget ground = ChallengeGround(
-      colour: look.tone.vivid,
-      shade: true,
+      colour: glass,
+      border: hairline,
       radius: kChallengeCorner,
       foreground: words,
     );
@@ -932,18 +894,10 @@ class _ChallengeTileState extends State<ChallengeTile> {
         child: AnimatedContainer(
           duration: calm ? Duration.zero : const Duration(milliseconds: 90),
           curve: Curves.easeOut,
-          transform: Matrix4.translationValues(0, _down ? 4 : 0, 0),
+          transform: Matrix4.diagonal3Values(_down ? 0.98 : 1, _down ? 0.98 : 1, 1),
+          transformAlignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(kChallengeCorner),
-            boxShadow: [
-              BoxShadow(
-                color: Color.alphaBlend(
-                  Colors.black.withValues(alpha: 0.32),
-                  look.tone.vivid,
-                ),
-                offset: Offset(0, _down ? 1 : 5),
-              ),
-            ],
           ),
           child: spec.heroTag == null
               ? ground

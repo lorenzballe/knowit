@@ -81,11 +81,7 @@ Future<void> layMagnitude(
       said: response,
       right: answer.accepts(response),
       confidence: sure,
-      facts: {
-        'at': at,
-        'value': notches.values[at],
-        'off': notches.offBy(at),
-      },
+      facts: {'at': at, 'value': notches.values[at], 'off': notches.offBy(at)},
       at: DateTime.now().millisecondsSinceEpoch,
     ),
     pill: answer.pill,
@@ -210,9 +206,7 @@ class MagnitudeTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BetVerdict(
-            s == null
-                ? verdict
-                : '$verdict ${l.elided(l.betsYouWereSure(s))}',
+            s == null ? verdict : '$verdict ${l.elided(l.betsYouWereSure(s))}',
             key: ValueKey('bets-magnitude-said-${pill.id}'),
             ink: ink,
           ),

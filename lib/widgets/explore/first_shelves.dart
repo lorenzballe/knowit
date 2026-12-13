@@ -642,3 +642,47 @@ class TopPlaced extends StatelessWidget {
     );
   }
 }
+
+/// A shelf's way to all of it, level with its name: a quiet word and a
+/// chevron, as every shelf's "See all" is set — never a button of its own.
+/// Kept to the height of the name's line, so it never pushes the line
+/// under the name down; the finger's target runs past it on every side.
+class ShelfLink extends StatelessWidget {
+  const ShelfLink({super.key, required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ink = context.p.inkMuted;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                label,
+                maxLines: 1,
+                style: AppText.body(
+                  size: 13.5,
+                  weight: FontWeight.w600,
+                  height: 1.15,
+                  color: ink,
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, size: 18, color: ink),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

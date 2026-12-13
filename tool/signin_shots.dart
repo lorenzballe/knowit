@@ -1,6 +1,8 @@
-// Photographs a sign-in under way: the veil over the account's sheet while
-// Apple's sheet is up (signin-waiting-*) and the moment it is done
-// (signin-done-*), at night and on paper, on a 390 × 844 phone.
+// Photographs the account sheets on their shared surface, at night and on
+// paper, on a 390 × 844 phone: the sign-in sheet at rest (acc-idle-*),
+// waiting on Apple (acc-waiting-*), its "You're in" (acc-done-*), the offer
+// after a first day (acc-prompt-*), the place ask (acc-place-*) and the
+// Where you live tile in Explore (acc-where-*).
 //
 //   SHOTS=/some/folder flutter test tool/signin_shots.dart
 //
@@ -24,8 +26,10 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/account.dart';
 import 'package:astuto/sync/identity.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/astute_sheet.dart';
 import 'package:astuto/widgets/sign_in_sheet.dart';
-import 'package:astuto/widgets/sign_in_veil.dart';
+import 'package:astuto/widgets/explore/where_you_live.dart';
+import 'package:astuto/widgets/place_ask.dart';
 
 Future<void> _loadFonts() async {
   final fonts = {
@@ -109,7 +113,7 @@ void main() {
 
   for (final Brightness b in Brightness.values) {
     final String name = b == Brightness.dark ? 'dark' : 'light';
-    testWidgets('sign-in veil, $name', (tester) async {
+    testWidgets('account sheets, $name', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       tester.view.physicalSize = const Size(390 * 3, 844 * 3);
       tester.view.devicePixelRatio = 3;
@@ -119,7 +123,7 @@ void main() {
       final Account account = Account(authOverride: _NoOne(), identity: sheets);
       final AppState app = AppState();
       final GlobalKey shot = GlobalKey();
-      final ValueNotifier<bool> done = ValueNotifier(false);
+      final ValueNotifier<Widget?> page = ValueNotifier(null);
 
       await tester.pumpWidget(
         RepaintBoundary(
@@ -129,30 +133,9 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             theme: buildAstutoTheme(b),
-            builder: (context, child) => Stack(
-              children: [
-                child!,
-                ValueListenableBuilder<bool>(
-                  valueListenable: done,
-                  builder: (context, d, _) => d
-                      ? const SignInVeilView(
-                          method: 'Apple',
-                          phase: SignInVeilPhase.done,
-                        )
-                      : const SizedBox.shrink(),
-                ),
-              ],
-            ),
-            home: Builder(
-              builder: (context) => GestureDetector(
-                onTap: () => showSignInSheet(
-                  context,
-                  account: account,
-                  app: app,
-                  door: SignInDoor.profile,
-                ),
-                child: const _Behind(),
-              ),
+            home: ValueListenableBuilder<Widget?>(
+              valueListenable: page,
+              builder: (context, w, _) => w ?? const _Behind(),
             ),
           ),
         ),
@@ -166,30 +149,114 @@ void main() {
           await precacheImage(AssetImage(a), ctx);
         }
       });
-      await tester.tap(find.byType(_Behind));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('sign-in-apple')));
-      for (int i = 0; i < 30; i++) {
-        await tester.pump(const Duration(milliseconds: 40));
+      Future<void> settle() async {
+        for (int i = 0; i < 30; i++) {
+          await tester.pump(const Duration(milliseconds: 40));
+        }
       }
-      expect(find.byKey(const ValueKey('sign-in-veil')), findsOneWidget);
-      await _save(tester, shot, '$out/signin-waiting-$name.png');
 
-      // The done moment, laid over the sheet where the real one would be.
+      BuildContext ctx() => tester.element(find.byType(_Behind));
+
+      // At rest, from Profile.
+      showSignInSheet(
+        ctx(),
+        account: account,
+        app: app,
+        door: SignInDoor.profile,
+      );
+      await settle();
+      await _save(tester, shot, '$out/acc-idle-$name.png');
+
+      // Waiting on Apple's sheet.
+      await tester.tap(find.byKey(const ValueKey('sign-in-apple')));
+      await settle();
+      await _save(tester, shot, '$out/acc-waiting-$name.png');
       sheets.waiting.complete(const IdentityResult(IdentityOutcome.cancelled));
-      for (int i = 0; i < 20; i++) {
-        await tester.pump(const Duration(milliseconds: 40));
-      }
-      expect(find.byKey(const ValueKey('sign-in-veil')), findsNothing);
-      done.value = true;
-      for (int i = 0; i < 20; i++) {
-        await tester.pump(const Duration(milliseconds: 40));
-      }
-      await _save(tester, shot, '$out/signin-done-$name.png');
-      done.value = false;
+      await settle();
+      Navigator.of(ctx()).pop();
+      await settle();
+
+      // You're in.
+      showModalBottomSheet<void>(
+        context: ctx(),
+        isScrollControlled: true,
+        useSafeArea: true,
+        backgroundColor: Colors.transparent,
+        barrierColor: sheetScrim(ctx().p),
+        builder: (_) => SignInSheet(
+          account: account,
+          app: app,
+          door: SignInDoor.profile,
+          shownDone: true,
+        ),
+      );
+      await settle();
+      await _save(tester, shot, '$out/acc-done-$name.png');
+      Navigator.of(ctx()).pop();
+      await settle();
+
+      // The offer after a first day.
+      showSignInSheet(
+        ctx(),
+        account: account,
+        app: app,
+        door: SignInDoor.firstDay,
+      );
+      await settle();
+      await _save(tester, shot, '$out/acc-prompt-$name.png');
+      Navigator.of(ctx()).pop();
+      await settle();
+
+      // The place ask.
+      showPlaceAsk(ctx());
+      await settle();
+      await _save(tester, shot, '$out/acc-place-$name.png');
+      Navigator.of(ctx()).pop();
+      await settle();
+
+      // The Where you live tile, as Explore shows it.
+      page.value = const _Shelf();
+      await settle();
+      await _save(tester, shot, '$out/acc-where-$name.png');
+      page.value = null;
       await tester.pump(const Duration(seconds: 1));
       debugDefaultTargetPlatformOverride = null;
     });
+  }
+}
+
+/// Explore's shelf title over the tile, as the page lays it out.
+class _Shelf extends StatelessWidget {
+  const _Shelf();
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Scaffold(
+      backgroundColor: p.surface,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 30, 20, 4),
+              child: Text(
+                'Where you live',
+                style: AppText.display(size: 22, color: p.ink),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+              child: Text(
+                'Nearest first',
+                style: AppText.body(size: 13, color: p.inkMuted),
+              ),
+            ),
+            WhereYouLiveAsk(onSwitchOn: () {}),
+          ],
+        ),
+      ),
+    );
   }
 }
 

@@ -19,12 +19,21 @@ library;
 
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../courses/listen_controls.dart';
 import '../courses/mini_dock.dart';
-import '../courses/voice_player_view.dart' show showSleepTimer, speedLabel;
+import '../courses/voice_player_view.dart'
+    show
+        CoverWash,
+        PlayerGlassDot,
+        PlayerPress,
+        Skip15Icon,
+        showSleepTimer,
+        speedLabel,
+        voiceTime;
 import '../data/books.dart';
 import '../data/pills_repository.dart' show dateKey;
 import '../explore/blocks/core/books_block.dart' show BookCover;
@@ -83,7 +92,7 @@ Future<void> showBookPlayer(
   context: context,
   isScrollControlled: true,
   backgroundColor: Colors.transparent,
-  barrierColor: const Color(0x8C141416),
+  barrierColor: Colors.black.withValues(alpha: 0.55),
   builder: (_) => BookPlayerSheet(app: app, player: player),
 );
 
@@ -260,7 +269,13 @@ class MiniBookPlayer extends StatelessWidget {
 
 // ── The whole player ─────────────────────────────────────────────────────
 
-/// The player, as a sheet. Public so a test, and the camera, can lay it out.
+/// The player, as a sheet, after 4books and Apple Music: the book's cover
+/// large over a wash of its own colours, the parts as a row of strokes at
+/// the top, the title, a bar to seek along with the times, back fifteen,
+/// play and the next part in a capsule of glass, speed and the sleep timer
+/// as glass chips, and under it all the parts. Night glass in both themes,
+/// as the players it follows are. Public so a test, and the camera, can
+/// lay it out.
 class BookPlayerSheet extends StatelessWidget {
   const BookPlayerSheet({super.key, required this.app, required this.player});
 
@@ -269,152 +284,217 @@ class BookPlayerSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final l = context.l10n;
-    return Container(
-      key: const ValueKey('book-player'),
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.92,
-      ),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 12,
-      ),
-      child: ListenableBuilder(
-        listenable: player,
-        builder: (context, _) {
-          if (player.closed) return const SizedBox.shrink();
-          final int n = player.summary.parts.length;
-          final int at = player.at < 0 ? 0 : player.at;
-          return SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Container(
-                    width: 38,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: p.lineStrong,
-                      borderRadius: BorderRadius.circular(9),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ExcludeSemantics(
-                      child: BookCover(book: player.book, width: 52),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l.listenEntryShort.toUpperCase(),
-                            style: AppText.label(
-                              size: 10.5,
-                              weight: FontWeight.w700,
-                              spacing: 1.6,
-                              color: p.ink.withValues(alpha: 0.45),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Semantics(
-                            header: true,
-                            child: Text(
-                              player.summary.title,
-                              style: AppText.display(
-                                size: 22,
-                                weight: FontWeight.w600,
-                                height: 1.12,
-                                spacing: -0.4,
-                                color: p.ink,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            player.summary.author,
-                            style: AppText.body(size: 13.5, color: p.inkMuted),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    _Round(
-                      key: const ValueKey('book-player-close'),
-                      icon: Icons.keyboard_arrow_down_rounded,
-                      label: l.closeLabel,
-                      size: 34,
-                      onTap: () => Navigator.of(context).maybePop(),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 18),
-                _Line(player: player),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(l.summaryPartOf(at + 1, n), style: _meta(p)),
-                    ),
-                    const SizedBox(width: 10),
-                    if (player.minutesLeft > 0)
-                      Text(
-                        l.summaryMinutesLeft(player.minutesLeft),
-                        style: _meta(p),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                for (int k = 0; k < n; k++)
-                  _PartRow(app: app, player: player, k: k),
-                const SizedBox(height: 12),
-                _Foot(app: app, player: player),
-                const SizedBox(height: 6),
-                Center(
-                  child: TextButton(
-                    key: const ValueKey('book-player-stop'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: p.ink.withValues(alpha: 0.6),
-                    ),
-                    onPressed: () {
-                      player.stop();
-                      Navigator.of(context).maybePop();
-                    },
-                    child: Text(
-                      l.bookAudioStop,
-                      style: AppText.body(size: 13.5, weight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-              ],
+    final MediaQueryData mq = MediaQuery.of(context);
+    return Theme(
+      data: buildAstutoTheme(Brightness.dark),
+      child: Container(
+        key: const ValueKey('book-player'),
+        constraints: BoxConstraints(maxHeight: mq.size.height * 0.94),
+        decoration: const BoxDecoration(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(34)),
+          color: Color(0xFF0B0B0D),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: CoverWash(cover: BookCover.specOf(player.book)),
             ),
-          );
-        },
+            ListenableBuilder(
+              listenable: player,
+              builder: (context, _) {
+                if (player.closed) return const SizedBox.shrink();
+                return _Body(app: app, player: player);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
-
-  static TextStyle _meta(Palette p) => AppText.body(
-    size: 12.5,
-    weight: FontWeight.w600,
-    color: p.ink.withValues(alpha: 0.55),
-  );
 }
 
-/// The line across the top: one stroke a part, as Today's bars are, each
-/// filling as its part is heard.
+class _Body extends StatelessWidget {
+  const _Body({required this.app, required this.player});
+
+  final AppState app;
+  final BookPlayer player;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final l = context.l10n;
+    final MediaQueryData mq = MediaQuery.of(context);
+    final int n = player.summary.parts.length;
+    final int at = player.at < 0 ? 0 : player.at;
+    final double cover = (mq.size.width * 0.5).clamp(120.0, 220.0);
+    final bool short = mq.size.height < 700;
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(24, 7, 24, mq.padding.bottom + 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              width: 36,
+              height: 5,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.32),
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              PlayerPress(
+                key: const ValueKey('book-player-close'),
+                label: l.closeLabel,
+                onTap: () => Navigator.of(context).maybePop(),
+                child: const PlayerGlassDot(icon: CupertinoIcons.chevron_down),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      l.listenEntryShort.toUpperCase(),
+                      maxLines: 1,
+                      style: AppText.label(
+                        size: 9.5,
+                        weight: FontWeight.w700,
+                        spacing: 1.6,
+                        color: Colors.white.withValues(alpha: 0.55),
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l.summaryPartOf(at + 1, n),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(
+                        size: 13.5,
+                        weight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              // The close's twin, so the words sit in the middle.
+              const SizedBox(width: 38),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _Line(player: player),
+          SizedBox(height: short ? 18 : 30),
+          Center(
+            child: ExcludeSemantics(
+              child: AnimatedScale(
+                scale: player.playing || MediaQuery.disableAnimationsOf(context)
+                    ? 1
+                    : 0.9,
+                duration: const Duration(milliseconds: 480),
+                curve: player.playing
+                    ? Curves.easeOutBack
+                    : Curves.easeOutCubic,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.45),
+                        blurRadius: 44,
+                        offset: const Offset(0, 22),
+                      ),
+                      BoxShadow(
+                        color: player.book.first.color.withValues(alpha: 0.35),
+                        blurRadius: 60,
+                        spreadRadius: -6,
+                      ),
+                    ],
+                  ),
+                  child: BookCover(book: player.book, width: cover),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: short ? 18 : 28),
+          Semantics(
+            header: true,
+            child: Text(
+              player.summary.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.display(
+                size: 25,
+                weight: FontWeight.w700,
+                height: 1.12,
+                spacing: -0.5,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  player.summary.author,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 15,
+                    weight: FontWeight.w500,
+                    color: Colors.white.withValues(alpha: 0.62),
+                  ),
+                ),
+              ),
+              if (player.minutesLeft > 0)
+                Text(
+                  l.summaryMinutesLeft(player.minutesLeft),
+                  style: AppText.body(
+                    size: 13,
+                    weight: FontWeight.w600,
+                    color: Colors.white.withValues(alpha: 0.5),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _Scrubber(player: player),
+          const SizedBox(height: 10),
+          _Foot(app: app, player: player),
+          const SizedBox(height: 26),
+          for (int k = 0; k < n; k++) _PartRow(app: app, player: player, k: k),
+          const SizedBox(height: 10),
+          Center(
+            child: TextButton(
+              key: const ValueKey('book-player-stop'),
+              style: TextButton.styleFrom(
+                foregroundColor: p.ink.withValues(alpha: 0.6),
+              ),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                player.stop();
+                Navigator.of(context).maybePop();
+              },
+              child: Text(
+                l.bookAudioStop,
+                style: AppText.body(size: 13.5, weight: FontWeight.w600),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The parts as a row of strokes, as Today's bars are, each filling as
+/// its part is heard.
 class _Line extends StatelessWidget {
   const _Line({required this.player});
 
@@ -422,35 +502,154 @@ class _Line extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final int n = player.summary.parts.length;
-    return Row(
-      key: const ValueKey('book-player-line'),
-      children: [
-        for (int k = 0; k < n; k++)
-          Expanded(
-            child: Container(
-              height: 3,
-              margin: EdgeInsets.only(right: k == n - 1 ? 0 : 4),
-              decoration: BoxDecoration(
-                color: p.line,
-                borderRadius: BorderRadius.circular(9),
-              ),
-              alignment: Alignment.centerLeft,
-              child: FractionallySizedBox(
-                widthFactor: player.progressOf(k),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: p.ink,
-                    borderRadius: BorderRadius.circular(9),
+    return ExcludeSemantics(
+      child: Row(
+        key: const ValueKey('book-player-line'),
+        children: [
+          for (int k = 0; k < n; k++)
+            Expanded(
+              child: Container(
+                height: 3,
+                margin: EdgeInsets.only(right: k == n - 1 ? 0 : 4),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
+                  widthFactor: player.progressOf(k),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.9),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
+}
+
+/// The bar to seek along the part being read: thin while heard, thicker
+/// under the finger, the time gone and the time left under it.
+class _Scrubber extends StatefulWidget {
+  const _Scrubber({required this.player});
+  final BookPlayer player;
+
+  @override
+  State<_Scrubber> createState() => _ScrubberState();
+}
+
+class _ScrubberState extends State<_Scrubber> {
+  double? _drag;
+
+  void _to(double x, double w) =>
+      setState(() => _drag = (x / w).clamp(0.0, 1.0));
+
+  void _end() {
+    final double? d = _drag;
+    if (d != null) widget.player.seekTo(d);
+    setState(() => _drag = null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final BookPlayer player = widget.player;
+    final Duration whole = player.duration ?? Duration.zero;
+    final bool can = whole > Duration.zero && player.playing;
+    final bool on = _drag != null;
+    final double share =
+        _drag ??
+        (whole > Duration.zero
+            ? (player.position.inMilliseconds / whole.inMilliseconds).clamp(
+                0.0,
+                1.0,
+              )
+            : 0.0);
+    final Duration at = on ? whole * share : player.position;
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    final TextStyle time = AppText.body(
+      size: 12,
+      weight: FontWeight.w600,
+      color: Colors.white.withValues(alpha: on ? 0.85 : 0.5),
+    ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double w = box.maxWidth;
+        final double h = on ? 10 : 5;
+        return Semantics(
+          slider: true,
+          label: l10nOf(context),
+          value: whole > Duration.zero
+              ? '${_clock(at)} / ${_clock(whole)}'
+              : '',
+          child: Column(
+            children: [
+              GestureDetector(
+                key: const ValueKey('book-player-seek'),
+                behavior: HitTestBehavior.opaque,
+                onHorizontalDragStart: can
+                    ? (d) {
+                        HapticFeedback.selectionClick();
+                        _to(d.localPosition.dx, w);
+                      }
+                    : null,
+                onHorizontalDragUpdate: can
+                    ? (d) => _to(d.localPosition.dx, w)
+                    : null,
+                onHorizontalDragEnd: can ? (_) => _end() : null,
+                onTapDown: can ? (d) => _to(d.localPosition.dx, w) : null,
+                onTapUp: can ? (_) => _end() : null,
+                child: SizedBox(
+                  height: 28,
+                  child: Stack(
+                    alignment: Alignment.centerLeft,
+                    children: [
+                      AnimatedContainer(
+                        duration: Duration(milliseconds: still ? 0 : 180),
+                        height: h,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                      AnimatedContainer(
+                        duration: Duration(milliseconds: still ? 0 : 180),
+                        height: h,
+                        width: (w * share).clamp(h, w),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: on ? 1 : 0.88),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              ExcludeSemantics(
+                child: Row(
+                  children: [
+                    Text(voiceTime(at), style: time),
+                    const Spacer(),
+                    Text(
+                      whole > Duration.zero ? voiceTime(at - whole) : '--:--',
+                      style: time,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  static String l10nOf(BuildContext context) => context.l10n.summaryNowPlaying;
 }
 
 /// [d] as a clock reads it: 3:07.
@@ -492,9 +691,9 @@ class _PartRow extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 6),
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 13),
           decoration: BoxDecoration(
-            color: p.surfaceRaised,
+            color: Colors.white.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: p.line),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -669,46 +868,80 @@ class _Foot extends StatelessWidget {
               : null,
         ),
         const SizedBox(height: 6),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _Round(
-              key: const ValueKey('book-player-back'),
-              label: l.bookAudioBack,
-              size: 48,
-              onTap: waiting ? null : player.back,
-              child: _Back15(color: p.ink),
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _Control(
+                  key: const ValueKey('book-player-back'),
+                  label: l.bookAudioBack,
+                  onTap: waiting ? null : player.back,
+                  child: const Skip15Icon(
+                    forward: false,
+                    size: 32,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(width: 28),
+                _Control(
+                  key: const ValueKey('book-player-play'),
+                  label: player.playing ? l.videoPause : l.videoPlay,
+                  size: 72,
+                  filled: true,
+                  onTap: waiting ? null : player.toggle,
+                  child: AnimatedSwitcher(
+                    duration: Duration(
+                      milliseconds: MediaQuery.disableAnimationsOf(context)
+                          ? 0
+                          : 180,
+                    ),
+                    transitionBuilder: (c, a) =>
+                        ScaleTransition(scale: a, child: c),
+                    child: Padding(
+                      key: ValueKey(player.playing),
+                      padding: EdgeInsets.only(left: player.playing ? 0 : 4),
+                      child: Icon(
+                        player.playing
+                            ? CupertinoIcons.pause_fill
+                            : CupertinoIcons.play_fill,
+                        size: 52,
+                        color: Colors.white,
+                        shadows: [
+                          Shadow(
+                            color: Colors.black.withValues(alpha: 0.25),
+                            blurRadius: 14,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 28),
+                _Control(
+                  key: const ValueKey('book-player-next'),
+                  label: l.summaryNextPart,
+                  onTap: waiting
+                      ? null
+                      : () {
+                          if (player.nextIsLocked) {
+                            _openPlus(context, app, player);
+                          } else {
+                            player.next();
+                          }
+                        },
+                  child: const Icon(
+                    CupertinoIcons.forward_end_fill,
+                    size: 28,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 22),
-            _Round(
-              key: const ValueKey('book-player-play'),
-              icon: player.playing
-                  ? Icons.pause_rounded
-                  : Icons.play_arrow_rounded,
-              label: player.playing ? l.videoPause : l.videoPlay,
-              size: 66,
-              filled: true,
-              onTap: waiting ? null : player.toggle,
-            ),
-            const SizedBox(width: 22),
-            _Round(
-              key: const ValueKey('book-player-next'),
-              icon: Icons.skip_next_rounded,
-              label: l.summaryNextPart,
-              size: 48,
-              onTap: waiting
-                  ? null
-                  : () {
-                      if (player.nextIsLocked) {
-                        _openPlus(context, app, player);
-                      } else {
-                        player.next();
-                      }
-                    },
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         _Tools(player: player),
         if (!player.whole) ...[
           const SizedBox(height: 14),
@@ -740,7 +973,6 @@ class _Tools extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final Duration? left = player.sleepLeft;
     final bool sleeping = player.sleepAtEnd || left != null;
     Widget chip({
@@ -749,40 +981,29 @@ class _Tools extends StatelessWidget {
       required Widget lead,
       required bool lit,
       required VoidCallback onTap,
-    }) => Semantics(
-      button: true,
+    }) => PlayerPress(
+      key: key,
       label: label,
-      child: InkWell(
-        key: key,
-        borderRadius: BorderRadius.circular(999),
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onTap();
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: lit ? p.ink.withValues(alpha: 0.1) : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: p.ink.withValues(alpha: 0.12)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              lead,
-              const SizedBox(width: 6),
-              ExcludeSemantics(
-                child: Text(
-                  label,
-                  style: AppText.body(
-                    size: 13,
-                    weight: FontWeight.w600,
-                    color: p.ink.withValues(alpha: lit ? 0.9 : 0.6),
-                  ),
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 40),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            lead,
+            const SizedBox(width: 7),
+            ExcludeSemantics(
+              child: Text(
+                label,
+                style: AppText.body(
+                  size: 13,
+                  weight: FontWeight.w600,
+                  color: Colors.white.withValues(alpha: lit ? 0.95 : 0.65),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -797,10 +1018,10 @@ class _Tools extends StatelessWidget {
           lead: Text(
             speedLabel(player.speed),
             style: AppText.body(
-              size: 13,
+              size: 14,
               weight: FontWeight.w800,
-              color: p.ink,
-            ),
+              color: Colors.white,
+            ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ),
         const SizedBox(width: 10),
@@ -818,9 +1039,9 @@ class _Tools extends StatelessWidget {
             tint: player.book.first.color,
           ),
           lead: Icon(
-            sleeping ? Icons.bedtime_rounded : Icons.bedtime_outlined,
-            size: 16,
-            color: p.ink.withValues(alpha: 0.8),
+            sleeping ? CupertinoIcons.moon_zzz_fill : CupertinoIcons.moon_zzz,
+            size: 17,
+            color: Colors.white.withValues(alpha: 0.85),
           ),
         ),
       ],
@@ -957,83 +1178,41 @@ class _Said extends StatelessWidget {
   }
 }
 
-/// The mark on "back 15 seconds": an arrow turning back round a 15.
-class _Back15 extends StatelessWidget {
-  const _Back15({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Icon(Icons.replay_rounded, size: 30, color: color),
-        Padding(
-          padding: const EdgeInsets.only(top: 3),
-          child: Text(
-            '15',
-            textScaler: TextScaler.noScaling,
-            style: AppText.body(
-              size: 8.5,
-              weight: FontWeight.w800,
-              color: color,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// A round button: play and pause filled, the rest on the faint ground.
-class _Round extends StatelessWidget {
-  const _Round({
+/// A transport control: a bare glyph, play and pause the largest. Gives under the finger and ticks
+/// ([PlayerPress]); quiet while there is nothing to act on.
+class _Control extends StatelessWidget {
+  const _Control({
     super.key,
-    this.icon,
-    this.child,
     required this.label,
-    required this.size,
     required this.onTap,
+    required this.child,
+    this.size = 56,
     this.filled = false,
   });
 
-  final IconData? icon;
-  final Widget? child;
   final String label;
-  final double size;
   final VoidCallback? onTap;
+  final Widget child;
+  final double size;
   final bool filled;
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final bool off = onTap == null;
-    final Color ground = filled ? p.inverse : p.ink.withValues(alpha: 0.08);
-    final Color ink = filled ? p.onInverse : p.ink;
     return Semantics(
-      container: true,
-      button: true,
       enabled: !off,
-      label: label,
-      excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: off
-            ? null
-            : () {
-                HapticFeedback.selectionClick();
-                onTap!();
-              },
+      child: PlayerPress(
+        label: label,
+        scale: filled ? 0.9 : 0.84,
+        onTap: onTap,
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 160),
           opacity: off ? 0.35 : 1,
           child: Container(
             width: size,
             height: size,
-            decoration: BoxDecoration(color: ground, shape: BoxShape.circle),
             alignment: Alignment.center,
-            child: child ?? Icon(icon, size: size * 0.46, color: ink),
+            child: ExcludeSemantics(child: child),
           ),
         ),
       ),

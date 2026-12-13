@@ -221,7 +221,15 @@ void main() {
           Brightness.dark,
           {0, 1, 2, 3},
         ),
-        ('-light', p390, i390, const Locale('en'), Brightness.light, {3}),
+        ('-light', p390, i390, const Locale('en'), Brightness.light, {0, 1, 2, 3}),
+        (
+          '-375',
+          const Size(375, 667),
+          const EdgeInsets.only(top: 20),
+          const Locale('en'),
+          Brightness.dark,
+          {0, 1, 2, 3},
+        ),
         (
           '-max',
           const Size(430, 932),
@@ -265,6 +273,12 @@ void main() {
           find.byKey(const ValueKey('phone-frame')),
           matchesGoldenFile('shots/personalize/onboarding-v4-$name$device.png'),
         );
+        final File out = File(
+          'tool/shots/personalize/onboarding-v4-$name$device.png',
+        );
+        if (out.existsSync()) {
+          out.copySync('/tmp/claude-0/s/601910392173/onb-$name$device.png');
+        }
         await tester.pumpWidget(const SizedBox());
         await _settle(tester);
         debugDefaultTargetPlatformOverride = null;

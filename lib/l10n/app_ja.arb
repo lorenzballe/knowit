@@ -1936,5 +1936,19 @@
   "coverCourseLabel": "コース",
  "signingInWithMethod": "{method}でサインイン中…",
  "signInVeilDone": "サインインしました",
- "signInVeilLine": "あなたの記録を守っています"
+ "signInVeilLine": "あなたの記録を守っています",
+  "tfWhy": "理由",
+  "tfRightShort": "正解。",
+  "tfWrongShort": "答えは{side}。",
+  "fiveIntroHead": "5つの問い。5つの分野。スコアはひとつ。",
+  "fiveIntroLine": "今日は全員が同じ5問。答えて確定し、みんなの中での位置を確かめよう。",
+  "fiveIntroMinutes": "約2分",
+  "fiveIntroPoints": "{max}ポイント",
+  "fiveIntroPlayers": "{n, plural, other{これまでに{n}人がプレイ}}",
+  "fiveIntroStreak": "{n, plural, other{{n}日連続}}",
+  "fiveStart": "プレイ",
+  "fiveResume": "続ける · {n}/{total}",
+  "fiveVerdict": "{right, select, 0{今日の5問は手強かった。} 1{1問正解。明日また5問。} 2{2問正解。悪くない。} 3{3問正解。堅実。} 4{4問正解。鋭い。} 5{5問全問正解。完璧。} other{{right}問正解。}}",
+  "fiveReview": "振り返る",
+  "fiveScore": "スコア"
 }

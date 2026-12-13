@@ -8,10 +8,10 @@
 ///   outlets that report it — and two more follow as compact rows, a
 ///   headline and a line of where they are filed.
 /// - `pager`: one story to a card, each across the page, the next a swipe
-///   away and dots under them that say how many there are: its headline,
+///   away, the next one peeking at the edge: its headline,
 ///   its two lines, why it matters and its outlets.
 /// - `row`: compact cards on their desk's colour field in a row that
-///   swipes, the next one peeking and dots under them, and "All of today"
+///   swipes, the next one peeking, and "All of today"
 ///   in glass beside the section's name (news_field.dart, [NewsCarousel]).
 ///
 /// Black and quiet, as the front page is: the only colour is each story's
@@ -25,7 +25,6 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
-import '../explore/challenges.dart' show ChallengeDots;
 import 'news_parts.dart';
 
 /// How the latest news is laid out (see the library's own words).
@@ -332,7 +331,8 @@ class NewsPager extends StatefulWidget {
 }
 
 class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
-  final PageController _pages = PageController();
+  // The next card peeks at the edge, so the row says it swipes.
+  final PageController _pages = PageController(viewportFraction: 0.9);
 
   @override
   void Function(Pill)? get onShown => widget.onShown;
@@ -349,16 +349,8 @@ class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
     super.dispose();
   }
 
-  void _go(int page) => _pages.animateToPage(
-    page,
-    duration: MediaQuery.disableAnimationsOf(context)
-        ? const Duration(milliseconds: 1)
-        : const Duration(milliseconds: 320),
-    curve: Curves.easeOutCubic,
-  );
-
   Widget _card(int i, {required bool fill}) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16),
+    padding: const EdgeInsetsDirectional.only(start: 16),
     child: _StoryCard(
       pill: widget.stories[i],
       read: widget.isRead(widget.stories[i]),
@@ -373,7 +365,10 @@ class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
       return _Tap(
         pill: widget.stories.single,
         onTap: () => widget.onOpen(widget.stories.single),
-        child: _card(0, fill: false),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(end: 16),
+          child: _card(0, fill: false),
+        ),
       );
     }
     return Column(
@@ -390,12 +385,17 @@ class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
                 maintainSize: true,
                 maintainAnimation: true,
                 maintainState: true,
-                child: _card(i, fill: false),
+                child: FractionallySizedBox(
+                  widthFactor: 0.9,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: _card(i, fill: false),
+                ),
               ),
             Positioned.fill(
               child: PageView.builder(
                 key: const PageStorageKey<String>('news-pager'),
                 controller: _pages,
+                padEnds: false,
                 itemCount: count,
                 onPageChanged: (i) => sayShown([widget.stories[i]]),
                 itemBuilder: (context, i) => _Tap(
@@ -406,13 +406,6 @@ class _NewsPagerState extends State<NewsPager> with _SaysShown<NewsPager> {
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 2),
-        ChallengeDots(
-          controller: _pages,
-          count: count,
-          onPick: _go,
-          name: 'news',
         ),
       ],
     );

@@ -1936,5 +1936,19 @@
   "coverCourseLabel": "Kurs",
  "signingInWithMethod": "{method} ile giriş yapılıyor…",
  "signInVeilDone": "Giriş yaptın",
- "signInVeilLine": "Günlerin güvende"
+ "signInVeilLine": "Günlerin güvende",
+  "tfWhy": "Neden",
+  "tfRightShort": "Doğru.",
+  "tfWrongShort": "Cevap: {side}.",
+  "fiveIntroHead": "Beş soru. Beş konu. Tek skor.",
+  "fiveIntroLine": "Bugün herkese aynı beş soru. Cevapla, onayla ve nerede durduğunu gör.",
+  "fiveIntroMinutes": "Yaklaşık 2 dk",
+  "fiveIntroPoints": "{max} puan",
+  "fiveIntroPlayers": "{n, plural, =1{Şimdiye kadar 1 oyuncu} other{Şimdiye kadar {n} oyuncu}}",
+  "fiveIntroStreak": "{n, plural, =1{Üst üste 1 gün} other{Üst üste {n} gün}}",
+  "fiveStart": "Oyna",
+  "fiveResume": "Devam · {n}/{total}",
+  "fiveVerdict": "{right, select, 0{Bugün zorlu bir beşli.} 1{Bir doğru. Yarın beş yeni soru.} 2{İki doğru. Hiç fena değil.} 3{Üç doğru. Sağlam.} 4{Dört doğru. Keskin.} 5{Beşi de doğru. Kusursuz.} other{{right} doğru.}}",
+  "fiveReview": "Gözden geçir",
+  "fiveScore": "Skor"
 }

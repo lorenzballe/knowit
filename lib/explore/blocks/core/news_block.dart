@@ -11,6 +11,7 @@ import '../../../widgets/news/news_looks.dart';
 import '../../../widgets/news/news_story_page.dart';
 import '../../../widgets/news/news_today_page.dart';
 import '../../explore_block.dart';
+import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
 
 /// The latest news, reasoned (lib/data/news_paper.dart), in the look the
@@ -21,7 +22,7 @@ import 'layout.dart';
 /// outlets that report it; `lead`, one story large with why it matters, and
 /// two more as compact rows; `pager`, a story to a card across the page, the
 /// next a swipe away; `row`, compact cards on their desk's colour that
-/// swipe, the next peeking, with "All of today" in glass by the name, which
+/// swipe, the next peeking, with "All of today ›" by the name, as every shelf's "See all", which
 /// opens the day's whole paper (lib/widgets/news/news_today_page.dart). A
 /// tap opens the story's page
 /// (lib/widgets/news/news_story_page.dart), which counts it as read.
@@ -67,10 +68,9 @@ class NewsBlock extends ExploreBlock with SectionLayout {
       // The day of the paper, as a paper dates its front; on the row, the
       // way to all of the day's news.
       trailing: all
-          ? NewsGlassPill(
+          ? ShelfLink(
               key: const ValueKey('news-all-of-today'),
               label: context.l10n.newsAllOfToday,
-              chevron: true,
               onTap: () {
                 Analytics.capture('news all of today', {
                   'paper': NewsPaper.date,

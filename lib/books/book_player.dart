@@ -270,6 +270,13 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
     await _audio.seek(to);
   }
 
+  /// To [share] (0 to 1) of the part being read, as the scrubber asks.
+  Future<void> seekTo(double share) async {
+    final Duration? d = _duration;
+    if (_closed || !_started || d == null || d <= Duration.zero) return;
+    await _audio.seek(d * share.clamp(0.0, 1.0));
+  }
+
   /// On to the next part; past the free ones, the offer; past the last, the
   /// end.
   Future<void> next() async {
