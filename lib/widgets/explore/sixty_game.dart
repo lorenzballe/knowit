@@ -760,7 +760,7 @@ class _SayTileState extends State<_SayTile> {
                     Icon(
                       widget.icon,
                       size: 17,
-                      color: _down ? widget.colour : p.inkMuted,
+                      color: widget.colour,
                     ),
                     const SizedBox(width: 10),
                     Text(
