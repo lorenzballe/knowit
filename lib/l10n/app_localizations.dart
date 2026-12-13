@@ -11553,6 +11553,18 @@ abstract class AppLocalizations {
   /// **'Later'**
   String get profileTipLater;
 
+  /// Profile tip: small eyebrow over the title.
+  ///
+  /// In en, this message translates to:
+  /// **'In Profile'**
+  String get profileTipEyebrow;
+
+  /// Time stamp on the mock lock-screen notification, as iOS shows for one that just arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get notifPreNow;
+
   /// Profile tip: one short line under the title saying the three things shown can be changed in Profile.
   ///
   /// In en, this message translates to:
@@ -11702,6 +11714,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Course'**
   String get coverCourseLabel;
+
+  /// Shown on the glass card while Apple or Google sign-in runs
+  ///
+  /// In en, this message translates to:
+  /// **'Signing you in with {method}…'**
+  String signingInWithMethod(String method);
+
+  /// No description provided for @signInVeilDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re in'**
+  String get signInVeilDone;
+
+  /// No description provided for @signInVeilLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping your days safe'**
+  String get signInVeilLine;
 }
 
 class _AppLocalizationsDelegate

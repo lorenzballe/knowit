@@ -9006,6 +9006,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profileTipLater => 'Później';
 
   @override
+  String get profileTipEyebrow => 'W profilu';
+
+  @override
+  String get notifPreNow => 'teraz';
+
+  @override
   String get profileTipShort =>
       'Wszystko to zmienisz w każdej chwili w Profilu.';
 
@@ -9090,4 +9096,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get coverCourseLabel => 'Kurs';
+
+  @override
+  String signingInWithMethod(String method) {
+    return 'Logowanie przez $method…';
+  }
+
+  @override
+  String get signInVeilDone => 'Gotowe, jesteś zalogowany';
+
+  @override
+  String get signInVeilLine => 'Twoje dni są bezpieczne';
 }

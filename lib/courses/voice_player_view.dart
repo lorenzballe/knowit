@@ -33,6 +33,11 @@ import 'cover.dart';
 import 'listen_controls.dart';
 import 'courses.dart';
 import 'voice.dart';
+import '../data/subject_icons.dart' show kSubjectIcons;
+import '../l10n/l10n.dart';
+import '../models/pill.dart';
+import '../widgets/news/news_parts.dart' show NewsDesk;
+import '../widgets/subject_icon.dart' show SubjectIcon;
 
 export 'cover.dart' show CourseCover, CoverSpec;
 
@@ -300,25 +305,26 @@ class VoicePlayerHost extends StatelessWidget {
               final double book = BookPlayer.current.value == null
                   ? 0
                   : MiniBookPlayer.height + 8;
+              final bool moves = VoiceMotion.of(context);
               return Positioned(
-                left: 10,
-                right: 10,
+                left: 16,
+                right: 16,
                 // Above the floating tab bar on the tabs (its 58 points and
                 // the gap under it), at the foot of any other page.
-                bottom: foot + (onTabs ? 76 : 10) + book,
+                bottom: foot + (onTabs ? 80 : 10) + book,
                 child: Material(
                   type: MaterialType.transparency,
                   child: IgnorePointer(
                     ignoring: hidden,
                     child: AnimatedOpacity(
                       opacity: hidden ? 0 : 1,
-                      duration: const Duration(milliseconds: 240),
+                      duration: Duration(milliseconds: moves ? 220 : 160),
                       child: AnimatedSlide(
-                        offset: hidden ? const Offset(0, 1.3) : Offset.zero,
-                        duration: const Duration(milliseconds: 420),
-                        curve: hidden
-                            ? Curves.easeInCubic
-                            : Curves.easeOutQuint,
+                        offset: hidden && moves
+                            ? const Offset(0, 0.6)
+                            : Offset.zero,
+                        duration: Duration(milliseconds: moves ? 520 : 0),
+                        curve: hidden ? Curves.easeInCubic : Curves.easeOutBack,
                         child: shown
                             ? MiniVoicePlayer(
                                 onOpen: () {
@@ -409,15 +415,16 @@ class _Glass extends StatelessWidget {
   }
 }
 
-/// The small player: the cover, the lesson (running along if it is long)
-/// and its course, play and pause, a cross; a hairline along its foot in
-/// the subject's colour that fills. Swiped down it stops; a tap anywhere
-/// else opens "Now playing".
+/// The small player, docked above the tab bar: the story's or the
+/// course's art, what is playing and where it comes from, play and pause, a
+/// cross, and a hairline along its rounded foot that fills. Swiped down it
+/// stops; a tap anywhere else opens "Now playing".
 class MiniVoicePlayer extends StatelessWidget {
   const MiniVoicePlayer({super.key, this.onOpen});
   final VoidCallback? onOpen;
 
   static const double height = 64;
+  static const double _radius = 18;
 
   @override
   Widget build(BuildContext context) {
@@ -425,9 +432,26 @@ class MiniVoicePlayer extends StatelessWidget {
     return ListenableBuilder(
       listenable: v,
       builder: (context, _) {
-        final CoverSpec cover = v.cover;
-        final Color c = cover.color;
-        final String course = v.course?.title ?? 'Astute';
+        final Palette p = context.p;
+        final Pill? story = v.story;
+        final NewsDesk? desk = story == null
+            ? null
+            : NewsDesk.of(context, story);
+        final Color accent = desk?.color ?? v.cover.color;
+        final String title = v.title ?? context.l10n.summaryNowPlaying;
+        final Duration rest = v.duration - v.position;
+        final String? left = v.duration > Duration.zero && rest.inSeconds > 0
+            ? context.l10n.summaryMinutesLeft(
+                math.max(1, (rest.inSeconds / 60).ceil()),
+              )
+            : null;
+        // A story: its desk, then the time left or else "Today's news". A
+        // lesson: its course, the time left after it.
+        final String from = desk != null
+            ? '${desk.name} · ${left ?? context.l10n.newsTodaysNews}'
+            : (v.course?.title ?? 'Astute');
+        final String? tail = desk == null ? left : null;
+        final Color ink = p.ink;
         return Dismissible(
           key: ValueKey('mini-voice-${v.current}'),
           direction: DismissDirection.down,
@@ -437,127 +461,139 @@ class MiniVoicePlayer extends StatelessWidget {
           },
           child: Semantics(
             container: true,
-            label: '${v.title ?? 'Playing'}, $course',
+            label: '$title, $from',
             child: Container(
               key: const ValueKey('mini-voice-player'),
               height: height,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(_radius),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.45),
-                    blurRadius: 30,
-                    offset: const Offset(0, 12),
+                    color: Colors.black.withValues(
+                      alpha: p.isDark ? 0.32 : 0.10,
+                    ),
+                    blurRadius: 20,
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
-              child: _Glass(
-                radius: 22,
-                tint: c,
+              child: _MiniGlass(
+                radius: _radius,
                 child: Stack(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 8, 4, 8),
+                      padding: const EdgeInsets.fromLTRB(10, 10, 6, 10),
                       child: Row(
                         children: [
                           Expanded(
-                            child: GestureDetector(
-                              key: const ValueKey('mini-voice-open'),
-                              behavior: HitTestBehavior.opaque,
-                              onTap: onOpen,
-                              child: Row(
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withValues(
-                                            alpha: 0.35,
-                                          ),
-                                          blurRadius: 8,
-                                          offset: const Offset(0, 3),
-                                        ),
-                                      ],
+                            child: Semantics(
+                              button: onOpen != null,
+                              hint: onOpen == null
+                                  ? null
+                                  : context.l10n.summaryNowPlaying,
+                              child: GestureDetector(
+                                key: const ValueKey('mini-voice-open'),
+                                behavior: HitTestBehavior.opaque,
+                                onTap: onOpen,
+                                child: Row(
+                                  children: [
+                                    _MiniArt(
+                                      story: story,
+                                      cover: v.cover,
+                                      color: accent,
                                     ),
-                                    child: CourseCover(
-                                      spec: cover,
-                                      size: 48,
-                                      radius: 10,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        _Marquee(
-                                          text: v.title ?? 'Playing',
-                                          style: AppText.body(
-                                            size: 14.5,
-                                            weight: FontWeight.w700,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          course,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: AppText.body(
-                                            size: 12.5,
-                                            weight: FontWeight.w500,
-                                            color: Colors.white.withValues(
-                                              alpha: 0.58,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            title,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: AppText.body(
+                                              size: 14.5,
+                                              weight: FontWeight.w600,
+                                              color: ink,
                                             ),
                                           ),
-                                        ),
-                                      ],
+                                          const SizedBox(height: 2),
+                                          Row(
+                                            children: [
+                                              Flexible(
+                                                child: Text(
+                                                  from,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: AppText.body(
+                                                    size: 12.5,
+                                                    weight: FontWeight.w500,
+                                                    color: p.inkMuted,
+                                                  ),
+                                                ),
+                                              ),
+                                              if (tail != null)
+                                                Text(
+                                                  ' · $tail',
+                                                  maxLines: 1,
+                                                  style: AppText.body(
+                                                    size: 12.5,
+                                                    weight: FontWeight.w500,
+                                                    color: p.inkFaint,
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                           const SizedBox(width: 4),
                           _Press(
                             key: const ValueKey('mini-voice-play'),
-                            label: v.playing ? 'Pause' : 'Play',
+                            label: v.playing
+                                ? context.l10n.summaryPause
+                                : context.l10n.videoPlay,
                             onTap: v.playing ? v.pause : v.resume,
                             child: SizedBox.square(
-                              dimension: 44,
+                              dimension: 40,
                               child: Center(
                                 child: v.loading
-                                    ? const SizedBox.square(
+                                    ? SizedBox.square(
                                         dimension: 18,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
-                                          color: Colors.white,
+                                          color: ink,
                                         ),
                                       )
                                     : Icon(
                                         v.playing
                                             ? CupertinoIcons.pause_fill
                                             : CupertinoIcons.play_fill,
-                                        size: 24,
-                                        color: Colors.white,
+                                        size: 22,
+                                        color: ink,
                                       ),
                               ),
                             ),
                           ),
                           _Press(
                             key: const ValueKey('mini-voice-stop'),
-                            label: 'Stop',
+                            label: context.l10n.closeLabel,
                             onTap: v.stop,
                             child: SizedBox.square(
                               dimension: 40,
                               child: Icon(
                                 CupertinoIcons.xmark,
-                                size: 17,
-                                color: Colors.white.withValues(alpha: 0.5),
+                                size: 16,
+                                color: p.inkMuted,
                               ),
                             ),
                           ),
@@ -568,7 +604,13 @@ class MiniVoicePlayer extends StatelessWidget {
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      child: _Hairline(share: v.progress, color: c),
+                      child: _Hairline(
+                        share: v.progress,
+                        color: p.isDark
+                            ? accent
+                            : Color.lerp(accent, Colors.black, 0.18)!,
+                        track: p.line,
+                      ),
                     ),
                   ],
                 ),
@@ -581,29 +623,120 @@ class MiniVoicePlayer extends StatelessWidget {
   }
 }
 
+/// The mini player's art: a story's desk field with its subject's mark,
+/// or the course's cover.
+class _MiniArt extends StatelessWidget {
+  const _MiniArt({
+    required this.story,
+    required this.cover,
+    required this.color,
+  });
+  final Pill? story;
+  final CoverSpec cover;
+  final Color color;
+
+  static const double size = 44;
+
+  @override
+  Widget build(BuildContext context) {
+    final Pill? s = story;
+    final Widget art;
+    if (s == null) {
+      art = CourseCover(spec: cover, size: size, radius: 10);
+    } else {
+      final bool drawn = kSubjectIcons.containsKey(s.topic);
+      art = SizedBox.square(
+        dimension: size,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(color, Colors.black, 0.08)!,
+                Color.lerp(color, Colors.black, 0.45)!,
+              ],
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.14),
+              width: 0.6,
+            ),
+          ),
+          child: Center(
+            child: !drawn
+                ? const Icon(
+                    CupertinoIcons.news_solid,
+                    size: 20,
+                    color: Colors.white,
+                  )
+                : SubjectIcon(subject: s.topic, size: 22, ink: Colors.white),
+          ),
+        ),
+      );
+    }
+    return ExcludeSemantics(child: art);
+  }
+}
+
+/// The mini player's glass: what is under it blurred, a neutral veil of
+/// the page's own surface, a hairline round it.
+class _MiniGlass extends StatelessWidget {
+  const _MiniGlass({required this.radius, required this.child});
+  final double radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final BorderRadius br = BorderRadius.circular(radius);
+    return ClipRRect(
+      borderRadius: br,
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: br,
+            color: p.isDark
+                ? const Color(0xFF1C1C1F).withValues(alpha: 0.78)
+                : Colors.white.withValues(alpha: 0.80),
+          ),
+          child: DecoratedBox(
+            position: DecorationPosition.foreground,
+            decoration: BoxDecoration(
+              borderRadius: br,
+              border: Border.all(
+                color: p.isDark
+                    ? Colors.white.withValues(alpha: 0.12)
+                    : Colors.black.withValues(alpha: 0.08),
+                width: 0.6,
+              ),
+            ),
+            child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Hairline extends StatelessWidget {
-  const _Hairline({required this.share, required this.color});
+  const _Hairline({required this.share, required this.color, this.track});
   final double share;
   final Color color;
+  final Color? track;
 
   @override
   Widget build(BuildContext context) => SizedBox(
-    height: 2,
+    height: 2.5,
     child: Stack(
       fit: StackFit.expand,
       children: [
-        ColoredBox(color: Colors.white.withValues(alpha: 0.07)),
+        ColoredBox(color: track ?? Colors.white.withValues(alpha: 0.07)),
         FractionallySizedBox(
           alignment: Alignment.centerLeft,
           widthFactor: share.clamp(0.0, 1.0),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: color,
-              boxShadow: [
-                BoxShadow(color: color.withValues(alpha: 0.7), blurRadius: 4),
-              ],
-            ),
-          ),
+          child: ColoredBox(color: color),
         ),
       ],
     ),

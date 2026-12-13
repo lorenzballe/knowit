@@ -1619,6 +1619,16 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// The app once its stored state has loaded: the first run's steps, or
   /// the tabs.
   Widget _stages(BuildContext context) {
+    // The page's own ground under the cross-fade: a step that hands over to
+    // the next — the welcome after a sign-in, say — fades through paper or
+    // night, never through the bare black of an empty window.
+    return ColoredBox(
+      color: context.p.surface,
+      child: _stageSwitcher(),
+    );
+  }
+
+  Widget _stageSwitcher() {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 320),
       switchInCurve: Curves.easeOutCubic,

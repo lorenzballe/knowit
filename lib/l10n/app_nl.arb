@@ -1906,6 +1906,8 @@
   "profileTipLine": "In je Profiel kun je je onderwerpen wijzigen, de vaardigheden kiezen die je wilt opbouwen en je herinnering verplaatsen.",
   "profileTipOpen": "Profiel openen",
   "profileTipLater": "Later",
+  "profileTipEyebrow": "In je profiel",
+  "notifPreNow": "nu",
   "profileTipShort": "Dit pas je altijd aan in je profiel.",
   "profileTipSubjects": "Onderwerpen",
   "profileTipSkills": "Vaardigheden",
@@ -1930,5 +1932,8 @@
   "learnMiniKicker": "Minicursus",
   "learnCourseKicker": "Een cursus over dit thema",
   "coverMiniLabel": "Minicursus · {n} kaarten",
-  "coverCourseLabel": "Cursus"
+  "coverCourseLabel": "Cursus",
+ "signingInWithMethod": "Inloggen met {method}…",
+ "signInVeilDone": "Je bent binnen",
+ "signInVeilLine": "Je dagen blijven bewaard"
 }

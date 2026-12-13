@@ -8967,6 +8967,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTipLater => 'Позже';
 
   @override
+  String get profileTipEyebrow => 'В профиле';
+
+  @override
+  String get notifPreNow => 'сейчас';
+
+  @override
   String get profileTipShort =>
       'Всё это можно изменить в профиле в любой момент.';
 
@@ -9050,4 +9056,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get coverCourseLabel => 'Курс';
+
+  @override
+  String signingInWithMethod(String method) {
+    return 'Входим через $method…';
+  }
+
+  @override
+  String get signInVeilDone => 'Готово, вы вошли';
+
+  @override
+  String get signInVeilLine => 'Ваши дни в сохранности';
 }

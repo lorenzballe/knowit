@@ -66,6 +66,7 @@ void Function(Pill pill) newsListen = (Pill pill) {
     pill.id,
     newsSpoken(pill),
     title: (pill.scene! as NewsScene).headline,
+    story: pill,
   );
 };
 

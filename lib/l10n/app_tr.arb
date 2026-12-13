@@ -1906,6 +1906,8 @@
   "profileTipLine": "Profilde konularını değiştirebilir, geliştirmek istediğin becerileri seçebilir ve hatırlatıcını kaydırabilirsin.",
   "profileTipOpen": "Profili aç",
   "profileTipLater": "Sonra",
+  "profileTipEyebrow": "Profilde",
+  "notifPreNow": "şimdi",
   "profileTipShort": "Bunların hepsini istediğin zaman Profil'de değiştirebilirsin.",
   "profileTipSubjects": "Konular",
   "profileTipSkills": "Beceriler",
@@ -1930,5 +1932,8 @@
   "learnMiniKicker": "Mini kurs",
   "learnCourseKicker": "Bu konuda bir kurs",
   "coverMiniLabel": "Mini kurs · {n} kart",
-  "coverCourseLabel": "Kurs"
+  "coverCourseLabel": "Kurs",
+ "signingInWithMethod": "{method} ile giriş yapılıyor…",
+ "signInVeilDone": "Giriş yaptın",
+ "signInVeilLine": "Günlerin güvende"
 }

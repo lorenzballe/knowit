@@ -1906,6 +1906,8 @@
   "profileTipLine": "Dans le Profil, tu peux changer tes sujets, choisir les compétences à développer et déplacer ton rappel.",
   "profileTipOpen": "Ouvrir le profil",
   "profileTipLater": "Plus tard",
+  "profileTipEyebrow": "Dans le profil",
+  "notifPreNow": "maintenant",
   "profileTipShort": "Tout ceci se change à tout moment dans le profil.",
   "profileTipSubjects": "Sujets",
   "profileTipSkills": "Compétences",
@@ -1930,5 +1932,8 @@
   "learnMiniKicker": "Mini-cours",
   "learnCourseKicker": "Un cours sur ce thème",
   "coverMiniLabel": "Mini-cours · {n} cartes",
-  "coverCourseLabel": "Cours"
+  "coverCourseLabel": "Cours",
+ "signingInWithMethod": "Connexion avec {method}…",
+ "signInVeilDone": "C’est fait",
+ "signInVeilLine": "Vos jours sont en lieu sûr"
 }

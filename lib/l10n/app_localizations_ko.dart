@@ -8010,6 +8010,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileTipLater => '나중에';
 
   @override
+  String get profileTipEyebrow => '프로필에서';
+
+  @override
+  String get notifPreNow => '지금';
+
+  @override
   String get profileTipShort => '모두 프로필에서 언제든 바꿀 수 있어요.';
 
   @override
@@ -8089,4 +8095,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get coverCourseLabel => '코스';
+
+  @override
+  String signingInWithMethod(String method) {
+    return '$method(으)로 로그인 중…';
+  }
+
+  @override
+  String get signInVeilDone => '로그인되었어요';
+
+  @override
+  String get signInVeilLine => '기록을 안전하게 지키는 중';
 }
