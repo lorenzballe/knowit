@@ -23,6 +23,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../courses/listen_controls.dart';
+import '../courses/mini_dock.dart';
 import '../courses/voice_player_view.dart' show showSleepTimer, speedLabel;
 import '../data/books.dart';
 import '../data/pills_repository.dart' show dateKey;
@@ -96,7 +97,8 @@ Future<void> _openPlus(BuildContext context, AppState app, BookPlayer player) =>
 /// that asks under the host is built again as a book starts and stops.
 double bookPlayerRoom(BuildContext context) {
   context.dependOnInheritedWidgetOfExactType<_Playing>();
-  return BookPlayer.current.value == null ? 0 : MiniBookPlayer.height + 18;
+  return (BookPlayer.current.value == null ? 0 : MiniBookPlayer.height + 18) +
+      voiceDockRoom(context);
 }
 
 /// The book playing, for every page under the host: what [bookPlayerRoom]
@@ -149,13 +151,12 @@ class BookPlayerHost extends StatelessWidget {
                     routes.popupOnTop ||
                     BookPlayerRoom.cards.value > 0 ||
                     (onTabs && BookPlayerRoom.todayDeck.value);
-                final double foot = MediaQuery.paddingOf(context).bottom;
                 return Positioned(
-                  left: 12,
-                  right: 12,
-                  // Above the floating tab bar on the tabs (its 58 points
-                  // and the gap under it), at the foot of any other page.
-                  bottom: foot + (onTabs ? 76 : 10),
+                  left: MiniDock.side(),
+                  right: MiniDock.side(),
+                  // Just over the tab bar and as wide, on the tabs; at the
+                  // foot of any other page.
+                  bottom: MiniDock.bottom(context, onTabs: onTabs),
                   // Above the navigator there is no Material: the small
                   // player brings its own, for its words and its ink.
                   child: Material(
@@ -203,132 +204,53 @@ class MiniBookPlayer extends StatelessWidget {
   final VoidCallback onOpen;
 
   /// Its height, before the reader's text size grows it.
-  static const double height = 62;
+  static const double height = MiniDock.height;
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final l = context.l10n;
     return ListenableBuilder(
       listenable: player,
       builder: (context, _) {
         final int at = player.at < 0 ? 0 : player.at;
-        final String where = [
-          l.summaryPartOf(at + 1, player.summary.parts.length),
-          player.summary.parts[at].title,
-        ].join(' · ');
-        return Semantics(
-          container: true,
-          label: '${player.summary.title}, $where',
-          child: Container(
-            key: const ValueKey('book-mini-player'),
-            constraints: const BoxConstraints(minHeight: height),
-            decoration: BoxDecoration(
-              color: p.surfaceRaised,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: p.line),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: p.isDark ? 0.55 : 0.12),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ],
+        final String part = player.summary.parts.isEmpty
+            ? ''
+            : player
+                  .summary
+                  .parts[at.clamp(0, player.summary.parts.length - 1)]
+                  .title;
+        final String bookTitle = player.summary.title.trim().isNotEmpty
+            ? player.summary.title
+            : player.book.book.title;
+        final String author = player.book.book.author;
+        // The part in the title, the book under it: what is heard now
+        // first, as Apple Books has it; a part with no name gives way to
+        // the book.
+        final bool named = part.trim().isNotEmpty;
+        return KeyedSubtree(
+          key: const ValueKey('book-mini-player'),
+          child: MiniDockCapsule(
+            dismissKey: ValueKey('book-mini-${player.book.id}'),
+            art: FittedBox(
+              fit: BoxFit.cover,
+              clipBehavior: Clip.hardEdge,
+              child: BookCover(book: player.book, width: 40),
             ),
-            clipBehavior: Clip.antiAlias,
-            child: Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(9, 8, 8, 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Semantics(
-                          button: true,
-                          label: l.bookAudioOpen,
-                          child: GestureDetector(
-                            key: const ValueKey('book-mini-open'),
-                            behavior: HitTestBehavior.opaque,
-                            onTap: onOpen,
-                            child: Row(
-                              children: [
-                                ExcludeSemantics(
-                                  child: BookCover(
-                                    book: player.book,
-                                    width: 30,
-                                  ),
-                                ),
-                                const SizedBox(width: 11),
-                                Expanded(
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        player.summary.title,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: AppText.body(
-                                          size: 13.5,
-                                          weight: FontWeight.w700,
-                                          color: p.ink,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 1),
-                                      Text(
-                                        where,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: AppText.body(
-                                          size: 12,
-                                          weight: FontWeight.w500,
-                                          color: p.ink.withValues(alpha: 0.58),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      _Round(
-                        key: const ValueKey('book-mini-play'),
-                        icon: player.playing
-                            ? Icons.pause_rounded
-                            : Icons.play_arrow_rounded,
-                        label: player.playing ? l.videoPause : l.videoPlay,
-                        size: 40,
-                        filled: true,
-                        onTap: player.toggle,
-                      ),
-                      const SizedBox(width: 6),
-                      _Round(
-                        key: const ValueKey('book-mini-stop'),
-                        icon: Icons.close_rounded,
-                        label: l.bookAudioStop,
-                        size: 34,
-                        onTap: player.stop,
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: LinearProgressIndicator(
-                    value: player.overall,
-                    minHeight: 2,
-                    color: p.ink,
-                    backgroundColor: p.line,
-                  ),
-                ),
-              ],
-            ),
+            title: named ? part : bookTitle,
+            subtitle: named
+                ? bookTitle
+                : (author.isNotEmpty ? author : l.listenEntryShort),
+            playing: player.playing,
+            progress: player.overall,
+            accent: player.book.first.color,
+            onToggle: player.toggle,
+            onForward: player.forward,
+            onClose: player.stop,
+            onOpen: onOpen,
+            openKey: const ValueKey('book-mini-open'),
+            playKey: const ValueKey('book-mini-play'),
+            forwardKey: const ValueKey('book-mini-forward'),
+            openHint: l.bookAudioOpen,
           ),
         );
       },

@@ -190,6 +190,14 @@ void main() {
         )
         .opacity;
 
+    testWidgets('never shows without a name', (t) async {
+      await t.pumpWidget(app());
+      await VoicePlayer.instance.play('blank', 'words', title: '  ');
+      await t.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('mini-voice-player')), findsNothing);
+      await VoicePlayer.instance.stop();
+    });
+
     testWidgets('hidden while nothing plays', (t) async {
       await t.pumpWidget(app());
       await t.pump();
@@ -203,7 +211,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const ValueKey('mini-voice-player')), findsOneWidget);
       expect(find.text(lessons[1].title), findsOneWidget);
-      expect(find.text(course.title), findsOneWidget);
+      expect(find.textContaining(course.title), findsOneWidget);
       expect(opacity(t), 1);
     });
 
@@ -223,13 +231,17 @@ void main() {
       expect(opacity(t), 1);
     });
 
-    testWidgets('the cross stops it and it goes', (t) async {
+    testWidgets('a swipe down stops it and it goes', (t) async {
       await t.pumpWidget(app());
       VoicePlayer.instance.debugShow(course, lessons[1]);
       await t.pump();
       await t.pump(const Duration(milliseconds: 400));
-      await t.tap(find.byKey(const ValueKey('mini-voice-stop')));
-      await t.pump();
+      await t.fling(
+        find.byKey(const ValueKey('mini-voice-player')),
+        const Offset(0, 300),
+        1500,
+      );
+      await t.pumpAndSettle();
       expect(VoicePlayer.instance.current, isNull);
       expect(find.byKey(const ValueKey('mini-voice-player')), findsNothing);
     });

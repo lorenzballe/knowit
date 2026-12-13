@@ -261,6 +261,15 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
     await _audio.seek(_position - const Duration(seconds: 15));
   }
 
+  /// On fifteen seconds in the part being read.
+  Future<void> forward() async {
+    if (_closed || !_started) return;
+    final Duration? d = _duration;
+    Duration to = _position + const Duration(seconds: 15);
+    if (d != null && to > d) to = d;
+    await _audio.seek(to);
+  }
+
   /// On to the next part; past the free ones, the offer; past the last, the
   /// end.
   Future<void> next() async {

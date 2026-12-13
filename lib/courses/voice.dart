@@ -24,6 +24,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/pill.dart';
+import '../models/scenes/news.dart' show NewsScene;
 import 'cover.dart';
 import 'listen_controls.dart';
 import 'courses.dart';
@@ -235,6 +236,7 @@ class VoiceItem {
     this.course,
     this.lesson,
     this.minutes,
+    this.story,
   });
 
   /// [lesson] of [course].
@@ -242,13 +244,18 @@ class VoiceItem {
     : id = lesson.id,
       title = lesson.title,
       text = lesson.script,
-      minutes = lesson.minutes;
+      minutes = lesson.minutes,
+      story = null;
 
   final String id;
   final String title;
   final String text;
   final Course? course;
   final Lesson? lesson;
+
+  /// The news story it reads, when it is one: kept with the item so the
+  /// queue and "previous" bring back its art and its desk.
+  final Pill? story;
 
   /// How long it runs, roughly, when known.
   final int? minutes;
@@ -334,7 +341,12 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     final Course? c = course;
     final Lesson? l = lesson;
     if (c != null && l != null) return VoiceItem.of(c, l);
-    return VoiceItem(id: id, title: title ?? 'Astute', text: _text);
+    return VoiceItem(
+      id: id,
+      title: displayTitle ?? '',
+      text: _text,
+      story: story,
+    );
   }
 
   bool get hasNext => upcoming.isNotEmpty;
@@ -417,6 +429,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     final Course? c = it.course;
     final Lesson? l = it.lesson;
     if (c != null && l != null) return _playLesson(c, l);
+    _nextStory = it.story;
     return _playText(it.id, it.text, it.title);
   }
 
@@ -464,6 +477,33 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   Lesson? get next {
     final List<VoiceItem> u = upcoming;
     return u.isEmpty ? null : u.first.lesson;
+  }
+
+  /// What is playing, named for the mini player and the lock screen: its
+  /// own title, else the story's headline, the lesson's, the course's.
+  /// Null when there is nothing worth naming: then no mini player shows.
+  String? get displayTitle {
+    if (current == null) return null;
+    for (final String? t in [
+      title,
+      _headline(story),
+      lesson?.title,
+      course?.title,
+    ]) {
+      final String? v = t?.trim();
+      if (v != null && v.isNotEmpty) return v;
+    }
+    return null;
+  }
+
+  /// Whether the mini player has something to show: loaded, and named.
+  bool get miniShown => displayTitle != null;
+
+  static String? _headline(Pill? p) {
+    if (p == null) return null;
+    final Object? s = p.scene;
+    if (s is NewsScene && s.headline.trim().isNotEmpty) return s.headline;
+    return p.question;
   }
 
   /// The cover of what is playing.
