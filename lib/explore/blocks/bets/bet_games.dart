@@ -392,8 +392,10 @@ class BiggerChallenge extends BetChallenge {
   @override
   Widget? status(BuildContext context, GameKit kit, int i) {
     final bool? right = rightAt(i);
+    // Two cards and a title that asks: nothing to say until the pick.
+    if (right == null) return null;
     return GameStatus(
-      right == null ? context.l10n.biggerAsk : _said(context, i, right),
+      _said(context, i, right),
       key: const ValueKey('bigger-status'),
       verdict: right,
     );
@@ -412,7 +414,8 @@ class BiggerChallenge extends BetChallenge {
       if (_bet(i) != null) return;
       BetFeel.lay();
       await pickBigger(host, shelf, a, b, j);
-      if (context.mounted) _told(kit, j == bigger, _said(context, i, j == bigger));
+      if (context.mounted)
+        _told(kit, j == bigger, _said(context, i, j == bigger));
     }
 
     Widget half(int j, BetAnswer c) => _Half(
@@ -534,9 +537,9 @@ class _Half extends StatelessWidget {
                 child: SubjectWords(
                   text: pill.question,
                   ink: pill.ink,
-                  min: 13,
-                  max: 26,
-                  alignment: Alignment.topLeft,
+                  min: 14,
+                  max: done ? 24 : 34,
+                  alignment: Alignment.centerLeft,
                 ),
               ),
               if (done) ...[
@@ -544,16 +547,18 @@ class _Half extends StatelessWidget {
                 Text(
                   figure,
                   maxLines: 1,
-                  textScaler: MediaQuery.textScalerOf(
-                    context,
-                  ).clamp(maxScaleFactor: 1.2),
-                  style: AppText.display(
-                    size: 40,
-                    weight: FontWeight.w600,
-                    height: 1,
-                    spacing: -1.2,
-                    color: pill.ink,
-                  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.2),
+                  style:
+                      AppText.display(
+                        size: 40,
+                        weight: FontWeight.w600,
+                        height: 1,
+                        spacing: -1.2,
+                        color: pill.ink,
+                      ).copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                 ),
               ],
             ],
@@ -614,8 +619,11 @@ class CloserChallenge extends BetChallenge {
     for (int i = 0; i < count; i++)
       if (_bet(i) case final Bet bet)
         for (int k = 1; k <= bet.said.length; k++)
-          if (CloserGame.of(bet.said.substring(0, k), cards[i].value, steps)
-                  .last
+          if (CloserGame.of(
+                bet.said.substring(0, k),
+                cards[i].value,
+                steps,
+              ).last
               case (final bool said, final bool truth, _))
             said == truth,
   ];
@@ -1357,32 +1365,55 @@ class _TrackPainter extends CustomPainter {
     final double w = size.width - pad * 2;
     double x(double v) => pad + w * v / 100;
     final double mid = size.height / 2;
-    canvas.drawRRect(
-      RRect.fromLTRBR(pad - 6, mid - 4, pad + w + 6, mid + 4, const Radius.circular(4)),
-      Paint()..color = rail.track,
+    // A hairline rail with a tick at every tenth, the band a firmer line
+    // over it, a plain round thumb: a measuring instrument, not a toy.
+    final Paint tick = Paint()
+      ..color = rail.track
+      ..strokeWidth = 1;
+    for (int k = 0; k <= 10; k++) {
+      final double tx = x(k * 10.0);
+      final double hgt = k % 5 == 0 ? 7 : 4;
+      canvas.drawLine(Offset(tx, mid - hgt), Offset(tx, mid + hgt), tick);
+    }
+    canvas.drawLine(
+      Offset(pad, mid),
+      Offset(pad + w, mid),
+      Paint()
+        ..color = rail.track
+        ..strokeWidth = 1.5,
     );
     if (band > 0) {
       canvas.drawRRect(
         RRect.fromLTRBR(
           x(math.max(0, value - band)),
-          mid - 4,
+          mid - 2,
           x(math.min(100, value + band)),
-          mid + 4,
-          const Radius.circular(4),
+          mid + 2,
+          const Radius.circular(2),
         ),
         Paint()..color = rail.band,
       );
     }
     final double? a = answer;
     if (a != null) {
-      canvas.drawRRect(
-        RRect.fromLTRBR(x(a) - 3, mid - 16, x(a) + 3, mid + 16, const Radius.circular(3)),
-        Paint()..color = rail.right,
+      canvas.drawLine(
+        Offset(x(a), mid - 14),
+        Offset(x(a), mid + 14),
+        Paint()
+          ..color = rail.right
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round,
       );
     }
     final Offset thumb = Offset(x(value), mid);
-    canvas.drawCircle(thumb, 12, Paint()..color = rail.ink);
-    canvas.drawCircle(thumb, 5, Paint()..color = rail.knob);
+    canvas.drawCircle(
+      thumb + const Offset(0, 1),
+      11,
+      Paint()
+        ..color = const Color(0x40000000)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+    );
+    canvas.drawCircle(thumb, 11, Paint()..color = rail.ink);
   }
 
   @override
@@ -1419,9 +1450,9 @@ class StakeChallenge extends BetChallenge {
   @override
   bool? rightAt(int i) => _bet(i)?.right;
 
-  int get net => [
-    for (int i = 0; i < count; i++) _bet(i)?.points ?? 0,
-  ].fold(0, (a, b) => a + b);
+  int get net =>
+      [for (int i = 0; i < count; i++) _bet(i)?.points ?? 0]
+          .fold(0, (a, b) => a + b);
 
   @override
   String rules(AppLocalizations l) => l.stakeRules(BetsDay.dailyPoints);
@@ -1459,7 +1490,12 @@ class StakeChallenge extends BetChallenge {
     return [
       (
         label: l.challengeThisRound,
-        value: '${net > 0 ? '+' : net < 0 ? '−' : ''}${l.gamePoints(net.abs())}',
+        value:
+            '${net > 0
+                ? '+'
+                : net < 0
+                ? '−'
+                : ''}${l.gamePoints(net.abs())}',
       ),
       (
         label: l.challengeLeftToday,
@@ -1774,18 +1810,18 @@ class NumberChallenge extends BetChallenge {
                       n.plain(v, decimals: scale.decimals),
                       key: ValueKey('number-value-${answer.pill.id}'),
                       maxLines: 1,
-                      textScaler: MediaQuery.textScalerOf(
-                        context,
-                      ).clamp(maxScaleFactor: 1.2),
-                      style: AppText.display(
-                        size: 52,
-                        weight: FontWeight.w600,
-                        height: 1,
-                        spacing: -1.6,
-                        color: kit.ink,
-                      ).copyWith(
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+                      textScaler: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: 1.2),
+                      style:
+                          AppText.display(
+                            size: 52,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -1.6,
+                            color: kit.ink,
+                          ).copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
                     ),
                   ),
                 ),
@@ -1878,8 +1914,8 @@ class _Rail {
   factory _Rail.of(BuildContext context) {
     final Palette p = context.p;
     return _Rail(
-      track: p.ink.withValues(alpha: 0.12),
-      band: p.ink.withValues(alpha: 0.42),
+      track: p.ink.withValues(alpha: 0.18),
+      band: p.ink.withValues(alpha: 0.7),
       ink: p.ink,
       knob: p.surface,
       right: challengeRight(p),

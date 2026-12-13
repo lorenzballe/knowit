@@ -84,14 +84,15 @@ class SixtyChallenge extends ChallengeGame {
   bool get replays => true;
 
   @override
+  bool get compactIntro => true;
+
+  @override
   String rules(AppLocalizations l) => l.sixtyRules;
 
   @override
   List<ChallengeFigure> figures(AppLocalizations l) {
     final int b = best();
-    return [
-      if (b > 0) (label: l.challengeBest, value: '$b/${pills.length}'),
-    ];
+    return [if (b > 0) (label: l.challengeBest, value: '$b/${pills.length}')];
   }
 
   @override
@@ -416,33 +417,25 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _verdictLine(context, kit),
-          const SizedBox(height: 10),
-          GameSegments(
-            id: 'sixty',
-            marks: [for (int i = 0; i < n; i++) round.rightAt(i)],
-            at: at,
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
-                child: GameButton.plain(
+                child: _SayTile(
                   key: const ValueKey('sixty-false'),
                   label: l.sayFalse,
                   colour: challengeWrong(kit.palette),
-                  height: 64,
-                  size: 17,
+                  icon: Icons.close_rounded,
                   onTap: () => _say(false),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: GameButton.plain(
+                child: _SayTile(
                   key: const ValueKey('sixty-true'),
                   label: l.sayTrue,
                   colour: challengeRight(kit.palette),
-                  height: 64,
-                  size: 17,
+                  icon: Icons.check_rounded,
                   onTap: () => _say(true),
                 ),
               ),
@@ -473,9 +466,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                     : t > 0.7
                     ? (1 - t) / 0.3
                     : 1;
-                final Color colour = v
-                    ? challengeRight(p)
-                    : challengeWrong(p);
+                final Color colour = v ? challengeRight(p) : challengeWrong(p);
                 return Opacity(
                   opacity: shown.clamp(0.0, 1.0),
                   child: Row(
@@ -563,8 +554,9 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
   }
 }
 
-/// The minute, as a fine rule in the page's ink running down from the
-/// right, and the seconds left beside it in tabular figures.
+/// The minute running down: a hairline the width of the page emptying
+/// towards the left, and the time left at its end, in tabular figures.
+/// No title, no "60": only what is left.
 class _SixtyClock extends StatelessWidget {
   const _SixtyClock({required this.game});
 
@@ -580,61 +572,39 @@ class _SixtyClock extends StatelessWidget {
       builder: (context, _) {
         final int secs = game.secondsLeft;
         final double left = game.left / SixtyRound.seconds;
-        final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
-        // The last ten seconds in the alert, the ring pulsing a little
-        // with each one.
+        // The last ten seconds in the alert.
         final bool late = secs <= 10 && secs > 0;
-        final Color colour = late
-            ? challengeWrong(p)
-            : (tone?.vivid ?? p.ink);
-        final double frac = game.left - game.left.floorToDouble();
-        final bool calm = MediaQuery.disableAnimationsOf(context);
-        final double pulse = late && !calm ? 1 + 0.06 * frac * frac : 1;
+        final Color colour = late ? challengeWrong(p) : p.ink;
+        final String shown =
+            '${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}';
         return Semantics(
           label: l.sixtySecondsLeftLabel(secs),
           excludeSemantics: true,
           child: Row(
             children: [
-              Transform.scale(
-                scale: pulse,
-                child: SizedBox.square(
-                  dimension: 52,
+              Expanded(
+                child: SizedBox(
+                  height: 3,
                   child: CustomPaint(
-                    painter: _ClockRing(
+                    painter: _ClockRule(
                       left: left,
-                      track: p.ink.withValues(alpha: 0.12),
-                      colour: colour,
-                    ),
-                    child: Center(
-                      child: Text(
-                        '$secs',
-                        key: const ValueKey('sixty-clock'),
-                        textScaler: scaler.clamp(maxScaleFactor: 1.1),
-                        style: AppText.display(
-                          size: 20,
-                          weight: FontWeight.w700,
-                          height: 1,
-                          color: late ? colour : p.ink,
-                        ).copyWith(
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
+                      track: p.ink.withValues(alpha: 0.10),
+                      colour: colour.withValues(alpha: late ? 1 : 0.85),
                     ),
                   ),
                 ),
               ),
               const SizedBox(width: 14),
-              Expanded(
-                child: SizedBox(
-                  height: 10,
-                  child: CustomPaint(
-                    painter: _ClockRule(
-                      left: left,
-                      track: p.ink.withValues(alpha: 0.12),
-                      colour: colour,
-                    ),
-                  ),
-                ),
+              Text(
+                shown,
+                key: const ValueKey('sixty-clock'),
+                textScaler: scaler.clamp(maxScaleFactor: 1.1),
+                style: AppText.body(
+                  size: 15,
+                  weight: FontWeight.w700,
+                  height: 1,
+                  color: late ? colour : p.ink.withValues(alpha: 0.72),
+                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ],
           ),
@@ -642,52 +612,6 @@ class _SixtyClock extends StatelessWidget {
       },
     );
   }
-}
-
-/// The minute as a ring running down round the seconds left.
-class _ClockRing extends CustomPainter {
-  const _ClockRing({
-    required this.left,
-    required this.track,
-    required this.colour,
-  });
-
-  final double left;
-  final Color track;
-  final Color colour;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const double w = 5;
-    final Rect r = (Offset.zero & size).deflate(w / 2);
-    canvas.drawArc(
-      r,
-      0,
-      math.pi * 2,
-      false,
-      Paint()
-        ..color = track
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w,
-    );
-    final double sweep = math.pi * 2 * left.clamp(0.0, 1.0);
-    if (sweep <= 0) return;
-    canvas.drawArc(
-      r,
-      -math.pi / 2,
-      sweep,
-      false,
-      Paint()
-        ..color = colour
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = w,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ClockRing old) =>
-      old.left != left || old.track != track || old.colour != colour;
 }
 
 /// The rule the minute runs down: a hairline the whole way, and over it,
@@ -751,6 +675,111 @@ class _SixtyClaim extends StatelessWidget {
       child: Semantics(
         liveRegion: true,
         child: SubjectWords(text: claimOf(pill), ink: pill.ink),
+      ),
+    );
+  }
+}
+
+/// An answer: a flat tile on the page's own face, the word alone in its
+/// colour. Under the finger it sinks a little and takes on its colour.
+class _SayTile extends StatefulWidget {
+  const _SayTile({
+    super.key,
+    required this.label,
+    required this.colour,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String label;
+  final Color colour;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  State<_SayTile> createState() => _SayTileState();
+}
+
+class _SayTileState extends State<_SayTile> {
+  bool _down = false;
+
+  void _press(bool down) {
+    if (_down != down) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final bool calm = MediaQuery.disableAnimationsOf(context);
+    final Duration quick = calm
+        ? Duration.zero
+        : const Duration(milliseconds: 110);
+    // A pane of glass with a hairline, the word in the page's ink: the
+    // answer's colour comes only under the finger.
+    final Color base = p.ink.withValues(alpha: p.isDark ? 0.06 : 0.035);
+    final Color face = _down
+        ? widget.colour.withValues(alpha: p.isDark ? 0.16 : 0.10)
+        : base;
+    return Semantics(
+      button: true,
+      label: widget.label,
+      excludeSemantics: true,
+      onTap: widget.onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _press(true),
+        onTapUp: (_) => _press(false),
+        onTapCancel: () => _press(false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _down && !calm ? 0.98 : 1,
+          duration: quick,
+          curve: Curves.easeOut,
+          child: AnimatedContainer(
+            duration: quick,
+            curve: Curves.easeOut,
+            height: 64,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: face,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                width: 0.8,
+                color: _down
+                    ? widget.colour.withValues(alpha: 0.6)
+                    : p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
+              ),
+            ),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      widget.icon,
+                      size: 17,
+                      color: _down ? widget.colour : p.inkMuted,
+                    ),
+                    const SizedBox(width: 10),
+                    Text(
+                      widget.label,
+                      maxLines: 1,
+                      style: AppText.body(
+                        size: 17,
+                        weight: FontWeight.w600,
+                        height: 1,
+                        spacing: 0.1,
+                        color: p.ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

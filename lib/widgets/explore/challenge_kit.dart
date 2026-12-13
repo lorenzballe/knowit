@@ -22,7 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
 import '../../analytics.dart';
-import '../../data/topics.dart' show inkOn;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill, kConfidenceLevels;
 import '../../theme.dart';
@@ -972,8 +971,7 @@ class _GameOptionState extends State<GameOption> {
       false => challengeWrong(p),
       null => null,
     };
-    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
-    final Color pick = tone?.vivid ?? p.inverse;
+    final Color pick = p.inverse;
     final Color face = told != null
         ? Color.alphaBlend(told.withValues(alpha: 0.16), p.surface)
         : widget.selected
@@ -981,13 +979,13 @@ class _GameOptionState extends State<GameOption> {
         : _plainFace(p);
     final Color ink =
         told ??
-        (widget.selected ? (tone != null ? inkOn(pick) : p.onInverse) : p.ink);
+        (widget.selected ? p.onInverse : p.ink);
     final Color ledge = told != null
         ? told.withValues(alpha: 0.5)
         : widget.selected
         ? gameLedge(pick)
         : _plainLedge(p);
-    final double rise = _down ? 1 : 3;
+    const double rise = 0;
     final bool quiet = !on && !widget.selected && v == null && widget.fade;
     return Semantics(
       button: true,
@@ -1014,7 +1012,6 @@ class _GameOptionState extends State<GameOption> {
                   ? Duration.zero
                   : const Duration(milliseconds: 160),
               height: widget.height,
-              transform: Matrix4.translationValues(0, 3 - rise, 0),
               decoration: BoxDecoration(
                 color: face,
                 borderRadius: BorderRadius.circular(14),
@@ -1024,7 +1021,7 @@ class _GameOptionState extends State<GameOption> {
                       : widget.selected
                       ? pick
                       : _plainLine(p),
-                  width: told != null ? 1.6 : 1.2,
+                  width: told != null ? 1.2 : 0.8,
                 ),
                 boxShadow: gameLift(ledge, dy: rise),
               ),

@@ -31,7 +31,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../data/topics.dart' show inkOn;
 
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
@@ -168,6 +167,11 @@ abstract class ChallengeGame extends ChangeNotifier {
   /// The first moment's button: Begin, or Continue on a round begun.
   String playLabel(AppLocalizations l) => l.gamePlay;
 
+  /// Whether the first moment is a compact card on the page, its start
+  /// where the round's answers will stand, rather than a takeover on the
+  /// game's colour with a 3-2-1.
+  bool get compactIntro => false;
+
   /// Given once the screen is up, for a challenge that keeps time.
   void attach(TickerProvider vsync) {}
 
@@ -246,11 +250,22 @@ class _ChallengeScreenState extends State<ChallengeScreen>
   bool _up = false;
   bool _going = false;
 
+  /// Whether the round's clock is still to be started, once the screen is up.
+  bool _startPending = false;
+
   @override
   void initState() {
     super.initState();
     _game.attach(this);
-    _moment = _game.over ? GameMoment.result : GameMoment.intro;
+    // No intro: the round is under way the moment the screen opens; its
+    // clock waits until the screen is up.
+    if (_game.over) {
+      _moment = GameMoment.result;
+    } else {
+      _game.start();
+      _moment = GameMoment.play;
+      _startPending = true;
+    }
     _game.addListener(_changed);
   }
 
@@ -283,6 +298,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     if (_up) return;
     if (ModalRoute.of(context)?.offstage ?? false) return;
     setState(() => _up = true);
+    if (_startPending) {
+      _startPending = false;
+      _game.started(calm: _calm);
+    }
   }
 
   @override
@@ -299,11 +318,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
 
   /// Begin: the 3-2-1, then the round; at once with motion reduced.
   void _begin() {
-    if (_calm) {
-      _play();
-    } else {
-      setState(() => _counting = true);
-    }
+    _play();
   }
 
   void _play() {
@@ -379,7 +394,11 @@ class _ChallengeScreenState extends State<ChallengeScreen>
             Positioned.fill(
               child: IgnorePointer(
                 child: AnimatedOpacity(
-                  opacity: _moment == GameMoment.intro && _up && !_going
+                  opacity:
+                      _moment == GameMoment.intro &&
+                          _up &&
+                          !_going &&
+                          !_game.compactIntro
                       ? 1
                       : 0,
                   duration: _motion(260),
@@ -483,7 +502,143 @@ class _ChallengeScreenState extends State<ChallengeScreen>
 
   // ── What it is ────────────────────────────────────────────────────────
 
+  /// The first moment as a card on the page: the mark, the name and its
+  /// promise, the best beside, and the start where the answers will be.
+  Widget _compactIntro(BuildContext context, ChallengeRoom room, Palette p) {
+    final l = context.l10n;
+    final ChallengeLook look = widget.look;
+    final ChallengeTone tone = look.tone;
+    final List<ChallengeFigure> figures = _game.figures(l);
+    final ChallengeFigure? best = figures.isNotEmpty
+        ? figures.first
+        : look.figure;
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.3);
+    return Padding(
+      padding: EdgeInsets.only(bottom: room.foot),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ChallengeRunningHead(id: _id, room: room, skill: look.skill),
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Container(
+                  key: ValueKey('$_id-intro-card'),
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                  decoration: BoxDecoration(
+                    color: p.isDark
+                        ? Color.alphaBlend(
+                            tone.vivid.withValues(alpha: 0.10),
+                            p.surface,
+                          )
+                        : Color.alphaBlend(
+                            tone.vivid.withValues(alpha: 0.12),
+                            p.surface,
+                          ),
+                    borderRadius: BorderRadius.circular(28),
+                    border: Border.all(
+                      color: tone.vivid.withValues(alpha: 0.28),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      LiveGameEmblem(
+                        key: ValueKey('$_id-emblem'),
+                        mark: look.mark,
+                        vivid: tone.vivid,
+                        size: 112,
+                      ),
+                      const SizedBox(height: 18),
+                      Text(
+                        look.title,
+                        key: ValueKey('$_id-title'),
+                        textAlign: TextAlign.center,
+                        textScaler: scaler,
+                        style: AppText.display(
+                          size: 32,
+                          weight: FontWeight.w700,
+                          height: 1.05,
+                          spacing: -0.6,
+                          color: p.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        look.line,
+                        textAlign: TextAlign.center,
+                        textScaler: scaler,
+                        style: AppText.body(
+                          size: 16,
+                          weight: FontWeight.w500,
+                          height: 1.35,
+                          color: p.ink.withValues(alpha: 0.66),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Container(
+                        key: ValueKey('$_id-best-row'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: p.ink.withValues(alpha: 0.06),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text.rich(
+                          TextSpan(
+                            children: best == null
+                                ? [TextSpan(text: l.gameNoBest)]
+                                : [
+                                    TextSpan(text: '${best.label}  '),
+                                    TextSpan(
+                                      text: best.value,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        color: p.ink,
+                                      ),
+                                    ),
+                                  ],
+                          ),
+                          textScaler: scaler,
+                          style:
+                              AppText.body(
+                                size: 13,
+                                weight: FontWeight.w600,
+                                height: 1.2,
+                                color: p.ink.withValues(alpha: 0.7),
+                              ).copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: GameButton.primary(
+              key: ValueKey('$_id-play'),
+              label: _game.playLabel(l),
+              height: 64,
+              onTap: _begin,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _intro(BuildContext context, ChallengeRoom room, Palette p) {
+    if (_game.compactIntro) return _compactIntro(context, room, p);
     final l = context.l10n;
     final ChallengeLook look = widget.look;
     final ChallengeTone tone = look.tone;
@@ -714,8 +869,11 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // counts over it, how it went beside it where the round set a best,
     // and the reading, the figures and the round at a glance under it.
     final ChallengeTone tone = widget.look.tone;
-    final Color face = tone.vivid;
-    final Color ink = tone.ink;
+    // A quiet glass panel on the page, not a slab of colour: the page's
+    // ink, the challenge's tone kept to its mark.
+    final Palette pal = kit.palette;
+    final Color face = pal.ink.withValues(alpha: pal.isDark ? 0.055 : 0.035);
+    final Color ink = pal.ink;
     final int? stars = gameStars(out.score, of);
     // The score, large, on a card of the challenge's own colour standing
     // on its ledge: the stars the round earned over it, the skill it
@@ -726,20 +884,27 @@ class _ChallengeScreenState extends State<ChallengeScreen>
       padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
       decoration: BoxDecoration(
         color: face,
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: gameLift(gameLedge(face, 0.35), dy: 6),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: pal.ink.withValues(alpha: pal.isDark ? 0.10 : 0.08),
+          width: 0.8,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              ChallengeMarkView(mark: widget.look.mark, colour: ink, size: 15),
+              ChallengeMarkView(
+                mark: widget.look.mark,
+                colour: tone.on(pal),
+                size: 15,
+              ),
               const SizedBox(width: 7),
               Expanded(
                 child: GameLabel(
                   widget.look.skill,
-                  colour: ink.withValues(alpha: 0.78),
+                  colour: ink.withValues(alpha: 0.6),
                 ),
               ),
               if (stars != null)
@@ -764,8 +929,8 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           text: shown,
                           style:
                               AppText.display(
-                                size: out.score.length > 3 ? 72 : 96,
-                                weight: FontWeight.w700,
+                                size: out.score.length > 3 ? 64 : 80,
+                                weight: FontWeight.w500,
                                 height: 1,
                                 spacing: -2.5,
                                 color: ink,
@@ -779,11 +944,11 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           TextSpan(
                             text: ' / $of',
                             style: AppText.display(
-                              size: 34,
-                              weight: FontWeight.w600,
+                              size: 30,
+                              weight: FontWeight.w400,
                               height: 1,
                               spacing: -0.5,
-                              color: ink.withValues(alpha: 0.6),
+                              color: ink.withValues(alpha: 0.4),
                             ),
                           ),
                       ],
@@ -804,7 +969,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                         key: ValueKey('$_id-best'),
                         text: best,
                         calm: kit.calm,
-                        ink: ink,
                       ),
                     ),
                   ),
@@ -816,12 +980,11 @@ class _ChallengeScreenState extends State<ChallengeScreen>
             out.line,
             key: ValueKey('$_id-line'),
             textScaler: scaler.clamp(maxScaleFactor: 1.4),
-            style: AppText.display(
-              size: 19,
-              weight: FontWeight.w600,
-              height: 1.25,
-              spacing: -0.2,
-              color: ink,
+            style: AppText.body(
+              size: 16,
+              weight: FontWeight.w500,
+              height: 1.4,
+              color: ink.withValues(alpha: 0.72),
             ),
           ),
         ],
@@ -847,20 +1010,16 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           calm: kit.calm,
           child: Row(
             children: [
-              if (hasEmblem(widget.look.mark)) ...[
-                GameEmblem(mark: widget.look.mark, vivid: tone.vivid, size: 64),
-                const SizedBox(width: 12),
-              ],
               Expanded(
                 child: Text(
                   verdict,
                   key: ValueKey('$_id-verdict'),
                   textScaler: scaler.clamp(maxScaleFactor: 1.3),
                   style: AppText.display(
-                    size: 34,
-                    weight: FontWeight.w700,
-                    height: 1.05,
-                    spacing: -0.8,
+                    size: 30,
+                    weight: FontWeight.w600,
+                    height: 1.1,
+                    spacing: -0.6,
                     color: kit.ink,
                   ),
                 ),
@@ -880,7 +1039,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         ],
       ],
     );
-    final bool party = stars == null || stars >= 2 || best != null;
     return Stack(
       children: [
         Column(
@@ -940,19 +1098,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
             ),
           ],
         ),
-        if (party && !kit.calm)
-          Positioned.fill(
-            child: ConfettiBurst(
-              colours: [
-                tone.vivid,
-                kit.ink,
-                const Color(0xFFFFD43B),
-                const Color(0xFFFF4D8D),
-                const Color(0xFF4C6FFF),
-                const Color(0xFF00E5A0),
-              ],
-            ),
-          ),
       ],
     );
   }
@@ -1020,23 +1165,18 @@ class _PersonalBest extends StatelessWidget {
     super.key,
     required this.text,
     required this.calm,
-    this.ink,
   });
 
   final String text;
   final bool calm;
 
-  /// The card's ink it is set in, reversed; else the app's green.
-  final Color? ink;
-
   @override
   Widget build(BuildContext context) {
-    final Color? on = ink;
-    final Color green = on == null ? winColor(context) : inkOn(on);
+    final Color green = winColor(context);
     final Widget pill = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: on ?? green.withValues(alpha: 0.14),
+        color: green.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(99),
       ),
       child: Text(
@@ -1299,7 +1439,8 @@ class GamePlayFrame extends StatelessWidget {
             count: count,
             streak: streak ?? (marks == null ? 0 : streakOf(marks)),
           ),
-          if (marks != null) ...[
+          // A count already says how far along: no rule of segments too.
+          if (marks != null && count == null) ...[
             const SizedBox(height: 4),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),

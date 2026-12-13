@@ -88,9 +88,8 @@ abstract class TimeChallenge extends ChallengeGame {
       final List<DatedLine> dealt = deal.round(game, r);
       final List<Object?> ids = kept['ids'] as List;
       if (dealt.length == ids.length &&
-          [
-            for (int i = 0; i < ids.length; i++) dealt[i].pill.id == ids[i],
-          ].every((same) => same)) {
+          [for (int i = 0; i < ids.length; i++) dealt[i].pill.id == ids[i]]
+              .every((same) => same)) {
         _round = r;
         lines = dealt;
         answers = [...(kept['a'] as List? ?? const [])];
@@ -212,9 +211,8 @@ class InOrderChallenge extends TimeChallenge {
   int get needed => 1;
 
   /// The reader's order, by id, once checked.
-  List<String> get said => over
-      ? [for (final Object? id in answers.first as List) '$id']
-      : const [];
+  List<String> get said =>
+      over ? [for (final Object? id in answers.first as List) '$id'] : const [];
 
   /// The four in the order they happened.
   List<DatedLine> get truth =>
@@ -227,9 +225,10 @@ class InOrderChallenge extends TimeChallenge {
     return s.length == lines.length && s[i] == truth[i].pill.id;
   }
 
-  int get right => [
-    for (int i = 0; i < lines.length; i++) rightAt(i),
-  ].where((r) => r).length;
+  int get right =>
+      [for (int i = 0; i < lines.length; i++) rightAt(i)]
+          .where((r) => r)
+          .length;
 
   /// What a random order puts in its place, on average: one, whatever the
   /// number of moments.
@@ -473,9 +472,8 @@ class _Place extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final Color ink = pill.ink;
-    final TextScaler scaler = MediaQuery.textScalerOf(
-      context,
-    ).clamp(maxScaleFactor: 1.2);
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.2);
     final int? y = year;
     if (y != null) {
       final bool ok = right == true;
@@ -563,7 +561,8 @@ class WhatYearChallenge extends TimeChallenge {
   int get needed => lines.length;
 
   /// The year dialled for the moment at [i], once locked.
-  int? guessAt(int i) => i < answers.length ? (answers[i] as num).toInt() : null;
+  int? guessAt(int i) =>
+      i < answers.length ? (answers[i] as num).toInt() : null;
 
   int pointsAt(int i) {
     final int? g = guessAt(i);
@@ -578,15 +577,16 @@ class WhatYearChallenge extends TimeChallenge {
     for (int i = 0; i < lines.length; i++) rightAt(i),
   ];
 
-  int get points => [
-    for (int i = 0; i < lines.length; i++) pointsAt(i),
-  ].fold(0, (a, b) => a + b);
+  int get points =>
+      [for (int i = 0; i < lines.length; i++) pointsAt(i)]
+          .fold(0, (a, b) => a + b);
 
   @override
   String get tally => '$points/${lines.length * 10}';
 
   int get yearsOff => [
-    for (int i = 0; i < answers.length; i++) (guessAt(i)! - lines[i].year).abs(),
+    for (int i = 0; i < answers.length; i++)
+      (guessAt(i)! - lines[i].year).abs(),
   ].fold(0, (a, b) => a + b);
 
   @override
@@ -1012,7 +1012,11 @@ class _RulerPainter extends CustomPainter {
           ? 11
           : 6;
       tick.strokeWidth = y % 10 == 0 ? 1.6 : 1;
-      canvas.drawLine(Offset(x, size.height - 6), Offset(x, size.height - 6 - h), tick);
+      canvas.drawLine(
+        Offset(x, size.height - 6),
+        Offset(x, size.height - 6 - h),
+        tick,
+      );
       if (y % 10 == 0) {
         final TextPainter t = TextPainter(
           text: TextSpan(text: '$y', style: digits),
@@ -1087,9 +1091,10 @@ class BeforeAfterChallenge extends TimeChallenge {
     return s == (lines[i].year > lines[i - 1].year);
   }
 
-  int get right => [
-    for (int i = 1; i < lines.length; i++) rightAt(i),
-  ].where((r) => r == true).length;
+  int get right =>
+      [for (int i = 1; i < lines.length; i++) rightAt(i)]
+          .where((r) => r == true)
+          .length;
 
   List<bool?> get marks => [for (int i = 1; i < lines.length; i++) rightAt(i)];
 

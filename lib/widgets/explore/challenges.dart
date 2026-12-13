@@ -852,7 +852,7 @@ class _ChallengeTileState extends State<ChallengeTile> {
                               child: ChallengeMarkView(
                                 mark: look.mark,
                                 colour: ink.withValues(alpha: 0.85),
-                                size: art * 0.62,
+                                size: art * 0.8,
                               ),
                             ),
                           ),
