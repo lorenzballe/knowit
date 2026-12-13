@@ -291,6 +291,8 @@ class NewsScene extends Scene {
         need(t, 'line', 'then.'),
       );
     }
+    // Three panels and a then: the writer's extra step goes, not the story.
+    if (panels.length == 3) then = null;
     if (panels.length + (then == null ? 0 : 1) != 3) {
       throw FormatException('scene: three steps, panels and then', id);
     }
