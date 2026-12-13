@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "自信は{sure}%、{total}問中{right}問正解。思っているより、あなたは知っています。",
   "firstDaySureOver": "自信は{sure}%、{total}問中{right}問正解。数日で、あなたの「間違いない」の価値が見えてきます。",
   "firstDayOpensTomorrow": "明日の最初の一枚",
+  "firstDaySeeYou": "また明日",
   "earlyReadingTag": "暫定",
   "earlyReadingAll": "ここまで：{n, plural, =1{{level}%と答えたのは1回、正解でした} =2{{level}%と答えたのは2回、2回とも正解でした} other{{level}%と答えたのは{n}回、すべて正解でした}}。",
   "earlyReadingNone": "ここまで：{n, plural, =1{{level}%と答えたのは1回、不正解でした} =2{{level}%と答えたのは2回、2回とも不正解でした} other{{level}%と答えたのは{n}回、すべて不正解でした}}。",

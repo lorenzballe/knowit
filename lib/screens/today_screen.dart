@@ -1,4 +1,5 @@
 import 'dart:async' show unawaited;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
@@ -248,6 +249,8 @@ class _TodayScreenState extends State<TodayScreen> {
     // evening the reminder is the celebration's to ask, and the shell's
     // own sheet does not rise for it.
     unawaited(widget.app.notedFirstDayCelebrated());
+    // What the last card said ("Less like this · Undo") stays with it.
+    ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
     await Navigator.of(
       context,
       rootNavigator: true,
@@ -369,13 +372,21 @@ class _TodayScreenState extends State<TodayScreen> {
         // A snack bar with an action stays until it is dismissed, unless
         // it is told otherwise: this one goes by itself, as it always did.
         persist: false,
-        content: Text(context.l10n.lessLikeThis),
+        // Floating glass rather than a flat slab: the bar itself clear,
+        // the glass drawn by its content.
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        padding: EdgeInsets.zero,
+        content: _GlassNote(
+          text: context.l10n.lessLikeThis,
+          action: context.l10n.undo,
+          onAction: () {
+            messenger.hideCurrentSnackBar();
+            app.undislike(pill.id);
+          },
+        ),
         // Short: the owner found four seconds too long on screen.
         duration: const Duration(milliseconds: 1800),
-        action: SnackBarAction(
-          label: context.l10n.undo,
-          onPressed: () => app.undislike(pill.id),
-        ),
       ),
     );
   }
@@ -1061,6 +1072,86 @@ class _ProgressBars extends StatelessWidget {
             ),
           );
         }),
+      ),
+    );
+  }
+}
+
+/// A short note floating on frosted glass, with its one action: the bar the
+/// cards' "Less like this" is said in.
+class _GlassNote extends StatelessWidget {
+  const _GlassNote({
+    required this.text,
+    required this.action,
+    required this.onAction,
+  });
+
+  final String text;
+  final String action;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final bool dark = p.isDark;
+    final BorderRadius round = BorderRadius.circular(18);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: round,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: dark ? 0.35 : 0.10),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: round,
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+          child: Container(
+            padding: const EdgeInsetsDirectional.fromSTEB(18, 4, 6, 4),
+            decoration: BoxDecoration(
+              borderRadius: round,
+              color: dark
+                  ? const Color(0xFF2A2A2C).withValues(alpha: 0.72)
+                  : Colors.white.withValues(alpha: 0.72),
+              border: Border.all(
+                color: dark
+                    ? Colors.white.withValues(alpha: 0.10)
+                    : Colors.black.withValues(alpha: 0.06),
+                width: 0.5,
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    text,
+                    style: AppText.body(
+                      size: 14.5,
+                      weight: FontWeight.w600,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: onAction,
+                  style: TextButton.styleFrom(
+                    foregroundColor: p.ink,
+                    minimumSize: const Size(0, 44),
+                    textStyle: AppText.body(
+                      size: 14.5,
+                      weight: FontWeight.w700,
+                    ),
+                  ),
+                  child: Text(action),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

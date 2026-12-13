@@ -65,7 +65,9 @@ void Function(Pill pill) newsListen = (Pill pill) {
   VoicePlayer.instance.play(
     pill.id,
     newsSpoken(pill),
-    title: (pill.scene! as NewsScene).headline,
+    title: pill.scene is NewsScene
+        ? (pill.scene! as NewsScene).headline
+        : pill.question,
     story: pill,
   );
 };

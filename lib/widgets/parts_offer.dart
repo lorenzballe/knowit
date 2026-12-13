@@ -7,6 +7,7 @@ import '../screens/genres_screen.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import 'consent_card.dart';
+import 'sheet_actions.dart';
 
 /// Which parts, offered once on the finished day's shelf: "Which parts? A
 /// few days in, you know the cards. Inside each subject, keep the parts you
@@ -127,82 +128,15 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
               style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
             ),
             const SizedBox(height: 12),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _Button(
-                      key: const ValueKey('parts-offer-not-now'),
-                      label: l.partsOfferNotNow,
-                      strong: false,
-                      onTap: _notNow,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: _Button(
-                      key: const ValueKey('parts-offer-choose'),
-                      label: l.partsOfferChoose,
-                      strong: true,
-                      onTap: _choose,
-                    ),
-                  ),
-                ],
-              ),
+            SheetActions(
+              primaryKey: const ValueKey('parts-offer-choose'),
+              primary: l.partsOfferChoose,
+              onPrimary: _choose,
+              secondaryKey: const ValueKey('parts-offer-not-now'),
+              secondary: l.partsOfferNotNow,
+              onSecondary: _notNow,
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One of the offer's two answers: the way in filled with the page's ink,
-/// "Not now" in a hairline beside it, the same size.
-class _Button extends StatelessWidget {
-  const _Button({
-    super.key,
-    required this.label,
-    required this.strong,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool strong;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 44),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: strong ? p.inverse : p.ink.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: strong ? p.inverse : p.ink.withValues(alpha: 0.16),
-            ),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppText.body(
-              size: 15,
-              weight: FontWeight.w600,
-              height: 1.2,
-              color: strong ? p.onInverse : p.ink,
-            ),
-          ),
         ),
       ),
     );

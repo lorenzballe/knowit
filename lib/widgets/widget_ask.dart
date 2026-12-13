@@ -11,7 +11,7 @@ import '../theme.dart';
 import '../utils/home_widget.dart';
 import 'scaled_text.dart';
 import 'subject_icon.dart';
-import 'ui.dart';
+import 'sheet_actions.dart';
 
 /// Shows how to put Astute on the home screen, once, at the app's own
 /// moment: a day just finished, the second or later
@@ -169,18 +169,14 @@ class WidgetAsk extends StatelessWidget {
               ],
               const SizedBox(height: 18),
             ],
-            PrimaryButton(
-              key: const ValueKey('widget-yes'),
-              label: canPin ? l.widgetAskPin : l.widgetAskGotIt,
-              height: 52,
-              onPressed: () =>
+            SheetActions(
+              primaryKey: const ValueKey('widget-yes'),
+              primary: canPin ? l.widgetAskPin : l.widgetAskGotIt,
+              onPrimary: () =>
                   Navigator.of(context).pop(canPin ? 'pin' : 'got it'),
-            ),
-            const SizedBox(height: 4),
-            QuietButton(
-              key: const ValueKey('widget-not-now'),
-              label: l.widgetAskNotNow,
-              onPressed: () => Navigator.of(context).pop('not now'),
+              secondaryKey: const ValueKey('widget-not-now'),
+              secondary: l.widgetAskNotNow,
+              onSecondary: () => Navigator.of(context).pop('not now'),
             ),
           ],
         ),

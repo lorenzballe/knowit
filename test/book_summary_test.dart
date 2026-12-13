@@ -725,8 +725,12 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('book-mini-play')));
     await settle(tester, 2);
     expect(audio.playing, isFalse);
-    await tester.tap(find.byKey(const ValueKey('book-mini-stop')));
-    await settle(tester, 4);
+    await tester.fling(
+      find.byKey(const ValueKey('book-mini-player')),
+      const Offset(0, 300),
+      1500,
+    );
+    await settle(tester, 8);
     expect(find.byKey(const ValueKey('book-mini-player')), findsNothing);
     expect(BookPlayer.current.value, isNull);
     expect(player.closed, isTrue);

@@ -459,6 +459,17 @@ let newsHeld: { at: number; value: { date: string | null; cards: unknown[] } } |
 /** How long the latest news is kept in memory before Firestore is read again. */
 const NEWS_FRESH_MS = 60_000;
 
+/** A story's scene has three steps: panels plus "then". The writer
+ * sometimes gives three panels and a "then"; the app refuses that card,
+ * so the extra step goes (the "then") rather than the whole story. */
+function fitSteps(card: unknown): unknown {
+  const scene = (card as { scene?: { panels?: unknown[]; then?: unknown } })?.scene;
+  if (!scene || !Array.isArray(scene.panels)) return card;
+  if (scene.panels.length > 3) scene.panels = scene.panels.slice(0, 3);
+  if (scene.panels.length === 3 && scene.then != null) delete scene.then;
+  return card;
+}
+
 export const newsToday = onCall({ enforceAppCheck: false, maxInstances: 10, memory: '256MiB' }, async () => {
   const nowMs = Date.now();
   if (newsHeld && nowMs - newsHeld.at < NEWS_FRESH_MS) return newsHeld.value;
@@ -476,7 +487,7 @@ export const newsToday = onCall({ enforceAppCheck: false, maxInstances: 10, memo
         if (seen.has(id)) continue;
         seen.add(id);
       }
-      cards.push(card);
+      cards.push(fitSteps(card));
     }
   }
   newsHeld = { at: nowMs, value: { date, cards } };

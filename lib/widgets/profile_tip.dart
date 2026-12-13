@@ -19,7 +19,7 @@ import '../data/topics.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'hand_glass.dart' show appleGlass;
-import 'notif_preprompt.dart' show GlassAnswer;
+import 'sheet_actions.dart';
 import 'subject_icon.dart';
 import 'ui.dart' show clockTime;
 
@@ -174,7 +174,6 @@ class ProfileTip extends StatelessWidget {
     final Color sheet = p.isDark ? const Color(0xFF1A1A1E) : p.surfaceRaised;
 
     void answer(bool open) {
-      HapticFeedback.selectionClick();
       Navigator.of(context).pop(open);
     }
 
@@ -373,35 +372,13 @@ class ProfileTip extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 26),
-                            GlassAnswer(
-                              key: const ValueKey('profile-tip-open'),
-                              label: l.profileTipOpen,
-                              tint: p.ink,
-                              onTap: () => answer(true),
-                            ),
-                            const SizedBox(height: 4),
-                            Semantics(
-                              button: true,
-                              child: GestureDetector(
-                                key: const ValueKey('profile-tip-later'),
-                                behavior: HitTestBehavior.opaque,
-                                onTap: () => answer(false),
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minHeight: 48,
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      l.profileTipLater,
-                                      style: AppText.body(
-                                        size: 16,
-                                        weight: FontWeight.w600,
-                                        color: p.inkMuted,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
+                            SheetActions(
+                              primaryKey: const ValueKey('profile-tip-open'),
+                              primary: l.profileTipOpen,
+                              onPrimary: () => answer(true),
+                              secondaryKey: const ValueKey('profile-tip-later'),
+                              secondary: l.profileTipLater,
+                              onSecondary: () => answer(false),
                             ),
                           ],
                         ),

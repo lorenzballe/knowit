@@ -2458,6 +2458,12 @@ class _KeepAliveState extends State<_KeepAlive>
   }
 }
 
+/// The app's own tab bar, for the camera that photographs what floats over
+/// it (tool/miniplayer_shots.dart).
+@visibleForTesting
+Widget debugTabBar(ValueListenable<List<double>> lit) =>
+    _AstutoTabBar(lit: lit, onChanged: (_) {});
+
 /// The tab bar, floating.
 ///
 /// It used to be a full-width slab pinned to the bottom edge with a hairline

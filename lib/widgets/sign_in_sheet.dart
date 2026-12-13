@@ -9,7 +9,7 @@ import '../sync/subscription.dart';
 import '../theme.dart';
 import 'profile_menu.dart' show GoogleMark;
 import 'sign_in_veil.dart';
-import 'ui.dart';
+import 'sheet_actions.dart';
 
 /// Where an account is offered from. Each door says it in its own words,
 /// and the funnel counts them apart.
@@ -376,10 +376,10 @@ class _SignInSheetState extends State<SignInSheet> {
                 ),
               ),
             const SizedBox(height: 6),
-            QuietButton(
+            SheetSecondary(
               key: const ValueKey('sign-in-not-now'),
               label: l.signInNotNow,
-              onPressed: () => Navigator.of(context).pop(false),
+              onTap: () => Navigator.of(context).pop(false),
             ),
           ],
         ),

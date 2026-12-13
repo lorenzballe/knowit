@@ -10563,6 +10563,12 @@ abstract class AppLocalizations {
   /// **'opens tomorrow'**
   String get firstDayOpensTomorrow;
 
+  /// The first day's end: a quiet way out under the buttons when no reminder is offered; closes the screen. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'See you tomorrow'**
+  String get firstDaySeeYou;
+
   /// A small tag in capitals over a provisional reading of how sure against how right, on the profile (How well you know yourself), in Your journey and its free preview: it is a first reading from the first few answers, firming up with more.
   ///
   /// In en, this message translates to:

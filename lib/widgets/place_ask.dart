@@ -9,6 +9,7 @@ import '../state/app_state.dart';
 import '../sync/place_finder.dart';
 import '../theme.dart';
 import 'ui.dart';
+import 'sheet_actions.dart';
 
 /// The place as a reader would name it: the city, or, where the phone gave
 /// none, the region, and failing that the country.
@@ -151,42 +152,14 @@ Future<void> _readAgain(BuildContext context, AppState app) async {
 /// (AppState.refreshPlaceIfDue).
 Future<void> _offerSettings(BuildContext context, AppState app) async {
   final l = context.l10n;
-  final Palette p = context.p;
-  final bool? open = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      key: const ValueKey('place-settings'),
-      backgroundColor: p.surface,
-      title: Text(
-        l.placeSettingsTitle,
-        style: AppText.display(size: 19, color: p.ink),
-      ),
-      content: Text(
-        l.placeSettingsBody,
-        style: AppText.body(size: 14, height: 1.45, color: p.inkMuted),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(
-            l.placeAskNotNow,
-            style: AppText.body(size: 14, color: p.ink),
-          ),
-        ),
-        TextButton(
-          key: const ValueKey('place-open-settings'),
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(
-            l.placeSettingsOpen,
-            style: AppText.body(
-              size: 14,
-              weight: FontWeight.w600,
-              color: p.link,
-            ),
-          ),
-        ),
-      ],
-    ),
+  final bool? open = await showConfirmDialog(
+    context,
+    dialogKey: const ValueKey('place-settings'),
+    title: l.placeSettingsTitle,
+    body: l.placeSettingsBody,
+    confirm: l.placeSettingsOpen,
+    confirmKey: const ValueKey('place-open-settings'),
+    cancel: l.placeAskNotNow,
   );
   if (open != true) return;
   await app.notedLocationPermission(AppState.kLocationDenied);
@@ -279,17 +252,13 @@ class PlaceAsk extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 18),
-            PrimaryButton(
-              key: const ValueKey('place-yes'),
-              label: l.placeAskYes,
-              height: 52,
-              onPressed: () => Navigator.of(context).pop(true),
-            ),
-            const SizedBox(height: 4),
-            QuietButton(
-              key: const ValueKey('place-not-now'),
-              label: l.placeAskNotNow,
-              onPressed: () => Navigator.of(context).pop(),
+            SheetActions(
+              primaryKey: const ValueKey('place-yes'),
+              primary: l.placeAskYes,
+              onPrimary: () => Navigator.of(context).pop(true),
+              secondaryKey: const ValueKey('place-not-now'),
+              secondary: l.placeAskNotNow,
+              onSecondary: () => Navigator.of(context).pop(),
             ),
           ],
         ),

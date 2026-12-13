@@ -602,19 +602,11 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
         onPressed: _keep,
       ),
       SizedBox(height: short ? 8 : 10),
-      // The free plan, a button like the other, in full ink.
-      ChunkyButton(
+      // The free plan, quiet words under the button, as on every sheet.
+      SheetSecondary(
         key: const ValueKey('gift-end-free'),
         label: l.trialOfferFree,
-        height: short ? 50 : 56,
-        depth: 5,
-        radius: 22,
-        labelSize: 16,
-        labelSpacing: 0.3,
-        fill: p.surfaceRaised,
-        ink: p.ink,
-        edge: p.lineStrong,
-        onPressed: () => _leave('free'),
+        onTap: () => _leave('free'),
       ),
       SizedBox(height: short ? 10 : 14),
     ];

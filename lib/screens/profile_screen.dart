@@ -53,6 +53,7 @@ import 'tune_screen.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
 import '../widgets/profile_guide.dart';
+import '../widgets/sheet_actions.dart';
 
 class ProfileScreen extends StatelessWidget {
   final AppState app;
@@ -141,43 +142,13 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Future<void> _confirmSignOut(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: context.p.surface,
-        title: Text(
-          context.l10n.signOutQuestion,
-          style: AppText.display(size: 19, color: context.p.ink),
-        ),
-        content: Text(
-          context.l10n.signOutBody,
-          style: AppText.body(
-            size: 14,
-            height: 1.45,
-            color: context.p.inkMuted,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              'Cancel',
-              style: AppText.body(size: 14, color: context.p.ink),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              context.l10n.signOut,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                color: context.p.alert,
-              ),
-            ),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: context.l10n.signOutQuestion,
+      body: context.l10n.signOutBody,
+      confirm: context.l10n.signOut,
+      cancel: context.l10n.cancel,
+      destructive: true,
     );
     if (confirmed == true) {
       await account.signOut();
@@ -196,49 +167,19 @@ class ProfileScreen extends StatelessWidget {
       'signed_in': account.signedInForReal,
       'is_plus': app.isPlus,
     });
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: context.p.surface,
-        title: Text(
-          l.deleteAccountQuestion,
-          style: AppText.display(size: 19, color: context.p.ink),
-        ),
-        content: Text(
-          // Where the subscription deleting does not cancel is managed: the
-          // reader's own store, named.
-          l.deleteAccountBody(switch (Theme.of(context).platform) {
-            TargetPlatform.iOS || TargetPlatform.macOS => 'apple',
-            TargetPlatform.android => 'google',
-            _ => 'other',
-          }),
-          style: AppText.body(
-            size: 14,
-            height: 1.45,
-            color: context.p.inkMuted,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              l.cancel,
-              style: AppText.body(size: 14, color: context.p.ink),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              l.deleteAccountConfirm,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                color: context.p.alert,
-              ),
-            ),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: l.deleteAccountQuestion,
+      // Where the subscription deleting does not cancel is managed: the
+      // reader's own store, named.
+      body: l.deleteAccountBody(switch (Theme.of(context).platform) {
+        TargetPlatform.iOS || TargetPlatform.macOS => 'apple',
+        TargetPlatform.android => 'google',
+        _ => 'other',
+      }),
+      confirm: l.deleteAccountConfirm,
+      cancel: l.cancel,
+      destructive: true,
     );
     if (confirmed != true) {
       Analytics.capture('account deletion cancelled');
@@ -277,43 +218,13 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Future<void> _confirmReset(BuildContext context) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: context.p.surface,
-        title: Text(
-          context.l10n.startOverQuestion,
-          style: AppText.display(size: 19, color: context.p.ink),
-        ),
-        content: Text(
-          context.l10n.startOverBody,
-          style: AppText.body(
-            size: 14,
-            height: 1.45,
-            color: context.p.inkMuted,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              'Cancel',
-              style: AppText.body(size: 14, color: context.p.ink),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              context.l10n.wipeIt,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                color: context.p.alert,
-              ),
-            ),
-          ),
-        ],
-      ),
+    final confirmed = await showConfirmDialog(
+      context,
+      title: context.l10n.startOverQuestion,
+      body: context.l10n.startOverBody,
+      confirm: context.l10n.wipeIt,
+      cancel: context.l10n.cancel,
+      destructive: true,
     );
     if (confirmed == true) {
       // signOut() is already the full wipe: it clears every stored key and

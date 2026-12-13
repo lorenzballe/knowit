@@ -7647,6 +7647,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get firstDayOpensTomorrow => 'la prima di domani';
 
   @override
+  String get firstDaySeeYou => 'A domani';
+
+  @override
   String get earlyReadingTag => 'Prima lettura';
 
   @override

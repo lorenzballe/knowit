@@ -7306,6 +7306,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstDayOpensTomorrow => '내일의 첫 장';
 
   @override
+  String get firstDaySeeYou => '내일 만나요';
+
+  @override
   String get earlyReadingTag => '잠정 결과';
 
   @override

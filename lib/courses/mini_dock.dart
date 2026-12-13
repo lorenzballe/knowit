@@ -1,0 +1,353 @@
+// The docked small player, as Apple Music has it: a slim capsule of glass
+// floating just over the tab bar and exactly as wide, the art, what is
+// playing and where from, play and pause, fifteen seconds on, and a
+// hairline along its foot that fills. Swiped down it stops; a tap opens
+// the whole player. Shared by the voice (lessons, stories) and the books.
+import 'dart:ui' as ui;
+
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show CustomSemanticsAction;
+import 'package:flutter/services.dart';
+
+import '../l10n/l10n.dart';
+import '../theme.dart';
+import '../widgets/hand_glass.dart' show appleGlass;
+import 'voice.dart';
+
+/// Where the docked players sit and how much room they take.
+abstract final class MiniDock {
+  /// The capsule's height, before the reader's text size grows it.
+  static const double height = 56;
+
+  /// The gap between the capsule and the tab bar, and between two capsules.
+  static const double gap = 10;
+
+  /// The capsule's sides: the tab bar's own, so the two line up.
+  static double side() => appleGlass ? 22 : 18;
+
+  /// The capsule's foot, from the screen's bottom edge: [gap] over the tab
+  /// bar on the tabs (Apple's bar, set low; or the solid one), at the foot
+  /// of any other page.
+  static double bottom(BuildContext context, {required bool onTabs}) {
+    final double foot = MediaQuery.paddingOf(context).bottom;
+    if (!onTabs) return foot + gap;
+    final double bar = appleGlass
+        ? (foot > 20 ? foot - 12 : 12) + 64
+        : foot + 8 + 62;
+    return bar + gap;
+  }
+
+  /// Whether the voice's capsule is up, for the room pages keep under it.
+  static final ValueNotifier<bool> voiceShown = () {
+    final VoicePlayer v = VoicePlayer.instance;
+    final ValueNotifier<bool> n = ValueNotifier<bool>(v.miniShown);
+    v.addListener(() => n.value = v.miniShown);
+    return n;
+  }();
+}
+
+/// The room the voice's capsule takes at the foot of a page: none while it
+/// is down. Pages that ask are built again as it comes and goes.
+double voiceDockRoom(BuildContext context) {
+  context.dependOnInheritedWidgetOfExactType<VoiceDockScope>();
+  return MiniDock.voiceShown.value ? MiniDock.height + MiniDock.gap : 0;
+}
+
+/// What [voiceDockRoom] listens to; put over the navigator by the host.
+class VoiceDockScope extends InheritedNotifier<ValueNotifier<bool>> {
+  VoiceDockScope({super.key, required super.child})
+    : super(notifier: MiniDock.voiceShown);
+}
+
+/// The capsule itself. Knows nothing of what plays: it is handed the art,
+/// the words, the state and what each control does.
+class MiniDockCapsule extends StatelessWidget {
+  const MiniDockCapsule({
+    super.key,
+    required this.dismissKey,
+    required this.art,
+    required this.title,
+    required this.subtitle,
+    required this.playing,
+    required this.progress,
+    required this.accent,
+    required this.onToggle,
+    required this.onClose,
+    this.loading = false,
+    this.onForward,
+    this.onOpen,
+    this.openKey,
+    this.playKey,
+    this.forwardKey,
+    this.openHint,
+  });
+
+  final Key dismissKey;
+  final Widget art;
+  final String title;
+  final String subtitle;
+  final bool playing;
+  final bool loading;
+  final double progress;
+  final Color accent;
+  final VoidCallback onToggle;
+  final VoidCallback onClose;
+  final VoidCallback? onForward;
+  final VoidCallback? onOpen;
+  final Key? openKey, playKey, forwardKey;
+  final String? openHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final bool dark = p.isDark;
+    final l = context.l10n;
+    final double scale = MediaQuery.textScalerOf(context)
+        .scale(1)
+        .clamp(1, 1.4);
+    final double h = MiniDock.height * scale;
+    final Color ink = p.ink;
+    final Color secondary = dark
+        ? Colors.white.withValues(alpha: 0.55)
+        : Colors.black.withValues(alpha: 0.50);
+    // The tab bar's own corners, so the two read as one family.
+    final BorderRadius br = BorderRadius.circular(appleGlass ? h / 2 : 26);
+
+    final Widget row = Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            button: onOpen != null,
+            hint: openHint,
+            child: GestureDetector(
+              key: openKey,
+              behavior: HitTestBehavior.opaque,
+              onTap: onOpen,
+              child: Row(
+                children: [
+                  ExcludeSemantics(
+                    child: SizedBox.square(
+                      dimension: 40,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: art,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.body(
+                            size: 15,
+                            weight: FontWeight.w600,
+                            height: 1.15,
+                            color: ink,
+                          ).copyWith(letterSpacing: -0.2),
+                        ),
+                        if (subtitle.isNotEmpty)
+                          Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.body(
+                              size: 13,
+                              weight: FontWeight.w400,
+                              height: 1.2,
+                              color: secondary,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        _Tap(
+          key: playKey,
+          label: playing ? l.summaryPause : l.videoPlay,
+          onTap: onToggle,
+          child: loading
+              ? SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2, color: ink),
+                )
+              : Icon(
+                  playing
+                      ? CupertinoIcons.pause_fill
+                      : CupertinoIcons.play_fill,
+                  size: 24,
+                  color: ink,
+                ),
+        ),
+        if (onForward != null)
+          _Tap(
+            key: forwardKey,
+            label: '+15s',
+            onTap: onForward!,
+            child: Icon(CupertinoIcons.goforward_15, size: 23, color: ink),
+          ),
+      ],
+    );
+
+    return Dismissible(
+      key: dismissKey,
+      direction: DismissDirection.down,
+      onDismissed: (_) {
+        HapticFeedback.lightImpact();
+        onClose();
+      },
+      child: Semantics(
+        container: true,
+        label: '$title, $subtitle',
+        customSemanticsActions: {
+          CustomSemanticsAction(label: l.closeLabel): onClose,
+        },
+        child: Container(
+          height: h,
+          decoration: BoxDecoration(
+            borderRadius: br,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: dark ? 0.35 : 0.10),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: br,
+            child: BackdropFilter(
+              filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: br,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: dark
+                        ? [
+                            const Color(0xFF2C2C2E).withValues(alpha: 0.82),
+                            const Color(0xFF1C1C1E).withValues(alpha: 0.86),
+                          ]
+                        : [
+                            Colors.white.withValues(alpha: 0.86),
+                            const Color(0xFFF6F6F8).withValues(alpha: 0.82),
+                          ],
+                  ),
+                ),
+                child: DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: BoxDecoration(
+                    borderRadius: br,
+                    border: Border.all(
+                      color: dark
+                          ? Colors.white.withValues(alpha: 0.10)
+                          : Colors.black.withValues(alpha: 0.06),
+                      width: 0.5,
+                    ),
+                  ),
+                  child: Stack(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.fromLTRB((h - 40) / 2, 0, 6, 0),
+                        child: row,
+                      ),
+                      // The hairline: inside the capsule, clear of its
+                      // rounded ends.
+                      Positioned(
+                        left: h / 2,
+                        right: h / 2,
+                        bottom: 3,
+                        height: 1.5,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(1),
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              ColoredBox(
+                                color: dark
+                                    ? Colors.white.withValues(alpha: 0.10)
+                                    : Colors.black.withValues(alpha: 0.07),
+                              ),
+                              FractionallySizedBox(
+                                alignment: Alignment.centerLeft,
+                                widthFactor: progress.clamp(0.0, 1.0),
+                                child: ColoredBox(
+                                  color: dark
+                                      ? Colors.white.withValues(alpha: 0.85)
+                                      : Colors.black.withValues(alpha: 0.72),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A round control that gives under the finger, unless motion is reduced.
+class _Tap extends StatefulWidget {
+  const _Tap({
+    super.key,
+    required this.label,
+    required this.onTap,
+    required this.child,
+  });
+  final String label;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  State<_Tap> createState() => _TapState();
+}
+
+class _TapState extends State<_Tap> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      button: true,
+      label: widget.label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => setState(() => _down = true),
+        onTapCancel: () => setState(() => _down = false),
+        onTapUp: (_) => setState(() => _down = false),
+        onTap: () {
+          HapticFeedback.selectionClick();
+          widget.onTap();
+        },
+        child: AnimatedScale(
+          scale: _down && !still ? 0.84 : 1,
+          duration: const Duration(milliseconds: 140),
+          curve: Curves.easeOut,
+          child: SizedBox.square(
+            dimension: 44,
+            child: Center(child: ExcludeSemantics(child: widget.child)),
+          ),
+        ),
+      ),
+    );
+  }
+}

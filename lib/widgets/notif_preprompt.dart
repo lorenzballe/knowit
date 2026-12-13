@@ -19,9 +19,9 @@ import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import 'brand_mark.dart';
-import 'hand_glass.dart' show LiquidGlass;
 import 'reminder_ask.dart'
     show ReminderMoment, habitReminderTime, reminderTimes;
+import 'sheet_actions.dart';
 import 'ui.dart' show clockTime;
 
 /// Puts the question. Returns the time the reminder will come at ("HH:mm")
@@ -76,7 +76,6 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
   late String _question = _questionAt(_at);
 
   void _answer(String? at) {
-    HapticFeedback.selectionClick();
     Navigator.of(context).pop(at);
   }
 
@@ -269,35 +268,13 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          GlassAnswer(
-                            key: const ValueKey('reminder-yes'),
-                            label: l.notifPreYes,
-                            tint: _moment.ground,
-                            onTap: () => _answer(_at),
-                          ),
-                          const SizedBox(height: 4),
-                          Semantics(
-                            button: true,
-                            child: GestureDetector(
-                              key: const ValueKey('reminder-not-now'),
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => _answer(null),
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  minHeight: 48,
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    l.notifPreNotNow,
-                                    style: AppText.body(
-                                      size: 16,
-                                      weight: FontWeight.w600,
-                                      color: p.inkMuted,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
+                          SheetActions(
+                            primaryKey: const ValueKey('reminder-yes'),
+                            primary: l.notifPreYes,
+                            onPrimary: () => _answer(_at),
+                            secondaryKey: const ValueKey('reminder-not-now'),
+                            secondary: l.notifPreNotNow,
+                            onSecondary: () => _answer(null),
                           ),
                         ],
                       ),
@@ -507,81 +484,6 @@ class _TimeChip extends StatelessWidget {
               const SizedBox(width: 4),
               Icon(Icons.unfold_more_rounded, size: 16, color: p.inkMuted),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A button in Liquid Glass, as iOS 26 draws a sheet's answers: plain glass,
-/// or glass tinted in a colour for the one that goes ahead. Where there is
-/// no glass (Android, the web) the tinted one is the page's solid primary
-/// and the plain one a raised outline.
-class GlassAnswer extends StatelessWidget {
-  const GlassAnswer({
-    super.key,
-    required this.label,
-    required this.onTap,
-    this.tint,
-  });
-
-  final String label;
-  final VoidCallback onTap;
-  final Color? tint;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final bool primary = tint != null;
-    // On glass the words are the page's ink; on the solid primary, the
-    // ink of the reversed pair.
-    final Color ink = primary ? p.onInverse : p.ink;
-    final Widget words = Center(
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: AppText.body(size: 16, weight: FontWeight.w600, color: ink),
-      ),
-    );
-    // The answer that goes ahead is solid, the page's ink reversed, as
-    // Apple's own sheets set their one prominent button. Glass tinted in
-    // the moment's colour read as a muddy olive over the dark sheet.
-    if (primary) {
-      return Semantics(
-        button: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: Container(
-            height: 52,
-            decoration: BoxDecoration(
-              color: p.inverse,
-              borderRadius: BorderRadius.circular(26),
-            ),
-            child: words,
-          ),
-        ),
-      );
-    }
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: SizedBox(
-          height: 52,
-          child: LiquidGlass(
-            radius: 26,
-            tint: tint,
-            strength: primary ? 2 : 1.2,
-            solid: BoxDecoration(
-              color: primary ? p.inverse : p.surfaceRaised,
-              borderRadius: BorderRadius.circular(26),
-              border: primary ? null : Border.all(color: p.lineStrong),
-            ),
-            child: words,
           ),
         ),
       ),

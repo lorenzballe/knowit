@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "Byłeś pewien na {sure}% i trafiłeś {right} z {total}: wiesz więcej, niż myślisz.",
   "firstDaySureOver": "Byłeś pewien na {sure}% i trafiłeś {right} z {total}. Za kilka dni zobaczysz, ile warte jest twoje „na pewno”.",
   "firstDayOpensTomorrow": "jutro na początek",
+  "firstDaySeeYou": "Do jutra",
   "earlyReadingTag": "Pierwszy odczyt",
   "earlyReadingAll": "Na razie: {n, plural, =1{raz powiedziałeś {level}% i miałeś rację} =2{dwa razy powiedziałeś {level}% i za każdym razem miałeś rację} few{{n} razy powiedziałeś {level}% i za każdym razem miałeś rację} many{{n} razy powiedziałeś {level}% i za każdym razem miałeś rację} other{{n} razy powiedziałeś {level}% i za każdym razem miałeś rację}}.",
   "earlyReadingNone": "Na razie: {n, plural, =1{raz powiedziałeś {level}% i się pomyliłeś} =2{dwa razy powiedziałeś {level}% i za każdym razem się pomyliłeś} few{{n} razy powiedziałeś {level}% i za każdym razem się pomyliłeś} many{{n} razy powiedziałeś {level}% i za każdym razem się pomyliłeś} other{{n} razy powiedziałeś {level}% i za każdym razem się pomyliłeś}}.",

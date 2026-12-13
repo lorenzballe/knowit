@@ -138,7 +138,7 @@ abstract final class VoiceBackground {
 
   static MediaItem _item(VoicePlayer player, Uri? art) => MediaItem(
     id: player.current ?? '',
-    title: player.title ?? 'Astute',
+    title: player.displayTitle ?? 'Astute',
     artist: player.subtitle,
     album: player.course?.title,
     duration: player.duration > Duration.zero ? player.duration : null,

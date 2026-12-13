@@ -8179,6 +8179,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstDayOpensTomorrow => 'первая завтра';
 
   @override
+  String get firstDaySeeYou => 'До завтра';
+
+  @override
   String get earlyReadingTag => 'Первая оценка';
 
   @override

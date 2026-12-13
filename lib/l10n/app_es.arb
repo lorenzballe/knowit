@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "Estabas seguro al {sure}%, y acertaste {right} de {total}: sabes más de lo que crees.",
   "firstDaySureOver": "Estabas seguro al {sure}%, y acertaste {right} de {total}. En unos días verás cuánto vale tu «seguro».",
   "firstDayOpensTomorrow": "la primera de mañana",
+  "firstDaySeeYou": "Hasta mañana",
   "earlyReadingTag": "Primera lectura",
   "earlyReadingAll": "Hasta ahora: has dicho {level}% {n, plural, =1{una vez, y acertaste} =2{dos veces, y acertaste las dos} other{{n} veces, y acertaste todas}}.",
   "earlyReadingNone": "Hasta ahora: has dicho {level}% {n, plural, =1{una vez, y fallaste} =2{dos veces, y fallaste las dos} other{{n} veces, y fallaste todas}}.",

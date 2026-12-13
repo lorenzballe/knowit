@@ -7651,6 +7651,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get firstDayOpensTomorrow => 'morgen als eerste';
 
   @override
+  String get firstDaySeeYou => 'Tot morgen';
+
+  @override
   String get earlyReadingTag => 'Eerste indruk';
 
   @override

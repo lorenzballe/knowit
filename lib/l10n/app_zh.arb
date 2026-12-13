@@ -1741,6 +1741,7 @@
   "firstDaySureUnder": "你有 {sure}% 的把握，{total} 题答对 {right} 题：你知道的比你以为的多。",
   "firstDaySureOver": "你有 {sure}% 的把握，{total} 题答对 {right} 题。再过几天，你就会知道自己的“确定”值多少。",
   "firstDayOpensTomorrow": "明天的第一张",
+  "firstDaySeeYou": "明天见",
   "earlyReadingTag": "初步结果",
   "earlyReadingAll": "目前：你说过 {n} 次 {level}%，{n, plural, =1{答对了} =2{两次都答对了} other{每次都答对了}}。",
   "earlyReadingNone": "目前：你说过 {n} 次 {level}%，{n, plural, =1{答错了} =2{两次都答错了} other{每次都答错了}}。",

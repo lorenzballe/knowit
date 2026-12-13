@@ -219,6 +219,7 @@ abstract final class ConfettiBurst {
     double spare = 0,
     double lift = 120,
     double? clear,
+    bool soft = false,
   }) {
     final math.Random r = math.Random(seed);
     // Round from one side of the spared wedge, over the top, to the other.
@@ -232,7 +233,12 @@ abstract final class ConfettiBurst {
           // than a hoop.
           final double around =
               from + sweep * (i + 0.5) / count + (r.nextDouble() - 0.5) * 0.3;
-          final double v = 190 + 560 * math.pow(r.nextDouble(), 0.8).toDouble();
+          // Soft: thrown gently and evenly, slowed sooner, falling slower
+          // and a little smaller, so it settles as a few drifting pieces
+          // and fades rather than opening as a cloud.
+          final double v = soft
+              ? 150 + 260 * r.nextDouble()
+              : 190 + 560 * math.pow(r.nextDouble(), 0.8).toDouble();
           final Offset out = Offset(math.cos(around), math.sin(around));
           final ConfettiPiece piece = _piece(
             r,
@@ -240,8 +246,14 @@ abstract final class ConfettiBurst {
             start: centre + out * radius,
             velocity: out * v + Offset(0, -lift),
             colours: colours,
-            life: 1.7 + r.nextDouble() * 0.7,
-            delay: r.nextDouble() * 0.06,
+            life: soft
+                ? 1.9 + r.nextDouble() * 0.6
+                : 1.7 + r.nextDouble() * 0.7,
+            delay: r.nextDouble() * (soft ? 0.12 : 0.06),
+            drag: soft ? 3.4 + r.nextDouble() * 0.8 : null,
+            gravity: soft ? 380 : 620,
+            scale: soft ? 0.85 : 1,
+            sways: soft ? 0.7 : 1,
           );
           return clear == null ? piece : piece.keptOff(centre, clear);
         }(),

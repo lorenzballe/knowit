@@ -262,9 +262,13 @@ void main() {
       bad({..._eggs(), 'headline': ' '});
       bad({..._eggs()}..remove('outlet'));
       bad({..._eggs(), 'panels': panels.take(1).toList()});
-      // Three taps: two panels need a past case, three cannot have one.
+      // Three taps: two panels need a past case; with three panels a past
+      // case is dropped, not the story.
       bad({..._eggs(), 'panels': panels.take(2).toList()});
-      bad({..._eggs(), 'then': _rice()['then']});
+      expect(
+        _parse({..._eggs(), 'then': _rice()['then']}).then,
+        isNull,
+      );
       bad({
         ..._eggs(),
         'panels': [

@@ -8209,6 +8209,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get firstDayOpensTomorrow => 'jutro na początek';
 
   @override
+  String get firstDaySeeYou => 'Do jutra';
+
+  @override
   String get earlyReadingTag => 'Pierwszy odczyt';
 
   @override
