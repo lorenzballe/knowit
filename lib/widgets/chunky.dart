@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme.dart';
+import 'press_scale.dart';
 
 /// Buttons with a thickness to them.
 ///
@@ -67,18 +68,17 @@ class ChunkyButton extends StatefulWidget {
 }
 
 class _ChunkyButtonState extends State<ChunkyButton> {
-  bool _down = false;
-
   bool get _enabled => widget.onPressed != null;
 
   @override
   Widget build(BuildContext context) {
+    // Flat now, as the sheets' answers are ([SheetPrimary]): a solid, fully
+    // round pill that gives a little under the finger. The raised face on a
+    // darker edge read as heavy beside the glass, so [depth] and [edge] are
+    // kept for the callers but no longer drawn.
     final fill = _enabled ? widget.fill : context.p.line;
     final ink = _enabled ? widget.ink : context.p.inkFaint;
-    final edge = _enabled
-        ? (widget.edge ?? chunkyEdge(widget.fill))
-        : chunkyEdge(context.p.line, 0.06);
-    final pressed = _down && _enabled;
+    final double radius = widget.height / 2;
 
     return Semantics(
       button: true,
@@ -86,38 +86,25 @@ class _ChunkyButtonState extends State<ChunkyButton> {
       label: widget.label,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: _enabled ? (_) => setState(() => _down = true) : null,
-        onTapUp: _enabled ? (_) => setState(() => _down = false) : null,
-        onTapCancel: _enabled ? () => setState(() => _down = false) : null,
         onTap: _enabled
             ? () {
                 HapticFeedback.lightImpact();
                 widget.onPressed!();
               }
             : null,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 70),
-          height: widget.height,
-          decoration: BoxDecoration(
-            color: edge,
-            borderRadius: BorderRadius.circular(widget.radius),
-            boxShadow: _enabled ? widget.shadow : null,
-          ),
-          // Total height never changes; the face slides down into the edge,
-          // so the button compresses instead of moving.
-          padding: EdgeInsets.only(
-            top: pressed ? widget.depth : 0,
-            bottom: pressed ? 0 : widget.depth,
-          ),
+        child: PressScale(
+          live: _enabled,
           child: Container(
+            height: widget.height,
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(widget.radius),
+              borderRadius: BorderRadius.circular(radius),
+              boxShadow: _enabled ? widget.shadow : null,
             ),
             alignment: Alignment.center,
             // Room at the ends, so a label shrunk to fit still stops short
-            // of the corners instead of running into them.
-            padding: const EdgeInsets.symmetric(horizontal: 18),
+            // of the round ends instead of running into them.
+            padding: const EdgeInsets.symmetric(horizontal: 22),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -135,9 +122,9 @@ class _ChunkyButtonState extends State<ChunkyButton> {
                       widget.label,
                       maxLines: 1,
                       style: AppText.body(
-                        size: widget.labelSize,
-                        weight: FontWeight.w700,
-                        spacing: widget.labelSpacing,
+                        size: widget.labelSize + 1,
+                        weight: FontWeight.w600,
+                        spacing: 0,
                         color: ink,
                       ),
                     ),

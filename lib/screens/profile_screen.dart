@@ -39,6 +39,7 @@ import '../widgets/profile_loves.dart';
 import '../widgets/profile_menu.dart';
 import '../widgets/profile_top.dart';
 import '../widgets/record_share_sheet.dart';
+import '../widgets/segmented.dart';
 import '../widgets/sign_in_sheet.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/top_edge.dart' show UnderStatusBar;
@@ -54,6 +55,7 @@ import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
 import '../widgets/profile_guide.dart';
 import '../widgets/sheet_actions.dart';
+import '../widgets/time_sheet.dart';
 
 class ProfileScreen extends StatelessWidget {
   final AppState app;
@@ -99,7 +101,7 @@ class ProfileScreen extends StatelessWidget {
   /// the sheet that asked, it was then shown here and could not be moved.
   Future<void> _pickNudgeTime(BuildContext context) async {
     final List<String> parts = app.notifyTime.split(':');
-    final TimeOfDay? picked = await showTimePicker(
+    final TimeOfDay? picked = await showAstuteTimePicker(
       context: context,
       initialTime: TimeOfDay(
         hour: int.tryParse(parts.first) ?? 8,
@@ -1444,50 +1446,20 @@ class _ThemePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A segmented control in glass, as iOS 26 draws one: the track is
-    // glass, the chosen segment solid.
-    final Widget row = Row(
-      children: _options.map((option) {
-        final selected = app.themeMode == option.mode;
-        return Expanded(
-          child: Semantics(
-            button: true,
-            selected: selected,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                if (selected) return;
-                HapticFeedback.selectionClick();
-                app.setThemeMode(option.mode);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                constraints: const BoxConstraints(minHeight: 44),
-                padding: const EdgeInsets.symmetric(vertical: 11),
-                decoration: BoxDecoration(
-                  color: selected ? context.p.inverse : Colors.transparent,
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  switch (option.mode) {
-                    ThemeMode.light => context.l10n.themeLight,
-                    ThemeMode.dark => context.l10n.themeDark,
-                    _ => context.l10n.themeSystem,
-                  },
-                  style: AppText.body(
-                    size: 13.5,
-                    weight: FontWeight.w600,
-                    color: selected ? context.p.onInverse : context.p.inkMuted,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
+    final int at = _options.indexWhere((o) => o.mode == app.themeMode);
+    return AppSegmented(
+      height: 44,
+      labels: [
+        context.l10n.themeLight,
+        context.l10n.themeDark,
+        context.l10n.themeSystem,
+      ],
+      selected: at < 0 ? 2 : at,
+      onPick: (i) {
+        if (i == at) return;
+        app.setThemeMode(_options[i].mode);
+      },
     );
-    return PaperCard(padding: const EdgeInsets.all(6), radius: 18, child: row);
   }
 }
 

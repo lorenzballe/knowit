@@ -296,17 +296,19 @@ class _MovePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    final Color ink = p.onInverse;
+    final Color ink = p.ink;
     final int met = mastery.met;
     final String record = met == 0
         ? l.newMove
         : '${l.whyMet(met)} ${l.whyRight(mastery.right)}';
     return Container(
       key: const ValueKey('why-move'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+      // A soft wash of the page's ink, not a black slab: the sheet's
+      // answers below are what should stand out.
       decoration: BoxDecoration(
-        color: p.inverse,
-        borderRadius: BorderRadius.circular(22),
+        color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -390,9 +392,8 @@ class _PlusPanel extends StatelessWidget {
       key: const ValueKey('why-plus'),
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
       decoration: BoxDecoration(
-        color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: p.line),
+        color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -521,9 +522,12 @@ class _Answers extends StatelessWidget {
           child: ChunkyButton(
             key: const ValueKey('why-less'),
             label: l.whyLess,
-            fill: p.surfaceRaised,
+            // The soft one beside the solid: a tonal wash, no edge.
+            fill: Color.alphaBlend(
+              p.ink.withValues(alpha: p.isDark ? 0.12 : 0.07),
+              p.surface,
+            ),
             ink: p.ink,
-            edge: p.lineStrong,
             height: 52,
             onPressed: () {
               Analytics.capture('why less', app.cardFacts(pill.id));

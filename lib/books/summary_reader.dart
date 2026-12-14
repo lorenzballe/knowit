@@ -31,6 +31,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
+import '../widgets/sheet_actions.dart';
 import '../widgets/ui.dart' show BackCircle;
 import 'book_player.dart';
 import 'book_player_view.dart' show bookPlayerRoom;
@@ -886,42 +887,17 @@ class _End extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 26),
-        SizedBox(
-          height: 54,
-          child: FilledButton(
-            key: const ValueKey('summary-to-cards'),
-            style: FilledButton.styleFrom(
-              backgroundColor: p.inverse,
-              foregroundColor: p.onInverse,
-              shape: const StadiumBorder(),
-            ),
-            onPressed: () {
-              final NavigatorState nav = Navigator.of(context);
-              nav.pop();
-              openBook(nav.context, app, book, weekly: weekly);
-            },
-            child: Text(
-              l.summaryToCards,
-              style: AppText.body(size: 16, weight: FontWeight.w700),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        SizedBox(
-          height: 54,
-          child: OutlinedButton(
-            key: const ValueKey('summary-back'),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: p.ink,
-              side: BorderSide(color: p.lineStrong, width: 1.2),
-              shape: const StadiumBorder(),
-            ),
-            onPressed: () => Navigator.of(context).maybePop(),
-            child: Text(
-              l.summaryBackToBook,
-              style: AppText.body(size: 16, weight: FontWeight.w700),
-            ),
-          ),
+        SheetActions(
+          primaryKey: const ValueKey('summary-to-cards'),
+          primary: l.summaryToCards,
+          onPrimary: () {
+            final NavigatorState nav = Navigator.of(context);
+            nav.pop();
+            openBook(nav.context, app, book, weekly: weekly);
+          },
+          secondaryKey: const ValueKey('summary-back'),
+          secondary: l.summaryBackToBook,
+          onSecondary: () => Navigator.of(context).maybePop(),
         ),
         if (edition.isNotEmpty) ...[
           const SizedBox(height: 26),

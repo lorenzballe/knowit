@@ -29,6 +29,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/news_paper.dart';
@@ -36,8 +37,9 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import '../../utils/share_text.dart';
-import '../hand_glass.dart' show LiquidGlass;
+import '../press_scale.dart';
 import '../quick_return.dart';
+import '../segmented.dart';
 import '../ui.dart' show BackCircle;
 import 'news_field.dart';
 import 'news_parts.dart';
@@ -176,25 +178,39 @@ class _Bar extends StatelessWidget {
     final Palette p = context.p;
     final NewsScene s = pill.scene! as NewsScene;
     final Uri? link = s.sources.isEmpty ? null : s.sources.first.link;
-    return LiquidGlass(
-      radius: 28,
-      child: Padding(
-        padding: const EdgeInsets.all(6),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Semantics(
-              button: true,
-              child: GestureDetector(
-                key: const ValueKey('news-listen'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () => newsListen(pill),
+    final bool dark = p.isDark;
+    // Floating over the story, so each pill casts a soft shadow; no glass
+    // capsule and no line round either: the solid one leads, Share sits
+    // beside it as a lifted wash of the page.
+    List<BoxShadow> lift(double a) => [
+      BoxShadow(
+        color: Colors.black.withValues(alpha: dark ? a * 2.4 : a),
+        blurRadius: 18,
+        offset: const Offset(0, 6),
+      ),
+    ];
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: Semantics(
+            button: true,
+            child: GestureDetector(
+              key: const ValueKey('news-listen'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                HapticFeedback.selectionClick();
+                newsListen(pill);
+              },
+              child: PressScale(
+                live: true,
                 child: Container(
-                  height: 44,
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  height: 50,
+                  padding: const EdgeInsets.fromLTRB(18, 0, 22, 0),
                   decoration: BoxDecoration(
-                    color: p.ink,
-                    borderRadius: BorderRadius.circular(22),
+                    color: p.inverse,
+                    borderRadius: BorderRadius.circular(25),
+                    boxShadow: lift(0.14),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -202,16 +218,20 @@ class _Bar extends StatelessWidget {
                       Icon(
                         Icons.play_arrow_rounded,
                         size: 22,
-                        color: p.surface,
+                        color: p.onInverse,
                       ),
-                      const SizedBox(width: 4),
-                      Text(
-                        '${l.newsListen}  ·  ${l.newsMinutes(newsMinutes([pill]))}',
-                        style: AppText.body(
-                          size: 15,
-                          weight: FontWeight.w600,
-                          height: 1.1,
-                          color: p.surface,
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          '${l.newsListen}  ·  ${l.newsMinutes(newsMinutes([pill]))}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.body(
+                            size: 15.5,
+                            weight: FontWeight.w600,
+                            height: 1.1,
+                            color: p.onInverse,
+                          ),
                         ),
                       ),
                     ],
@@ -219,29 +239,44 @@ class _Bar extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 4),
-            Semantics(
-              button: true,
-              label: l.share,
-              child: GestureDetector(
-                key: const ValueKey('news-share'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () => shareText(
-                  [
-                    s.headline,
-                    if (s.summary.isNotEmpty) s.summary,
-                    ?link?.toString(),
-                  ].join('\n\n'),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Semantics(
+          button: true,
+          label: l.share,
+          child: GestureDetector(
+            key: const ValueKey('news-share'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              HapticFeedback.selectionClick();
+              shareText(
+                [
+                  s.headline,
+                  if (s.summary.isNotEmpty) s.summary,
+                  ?link?.toString(),
+                ].join('\n\n'),
+              );
+            },
+            child: PressScale(
+              live: true,
+              child: Container(
+                height: 50,
+                width: 56,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: dark
+                      ? Color.lerp(p.surface, p.ink, 0.16)
+                      : Color.lerp(p.surface, Colors.white, 0.85),
+                  borderRadius: BorderRadius.circular(25),
+                  boxShadow: lift(0.1),
                 ),
-                child: SizedBox.square(
-                  dimension: 44,
-                  child: Icon(Icons.ios_share_rounded, size: 21, color: p.ink),
-                ),
+                child: Icon(Icons.ios_share_rounded, size: 20, color: p.ink),
               ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -382,7 +417,7 @@ class _StoryState extends State<_Story> {
   }
 }
 
-/// Overview, Explain simply, Two sides: a segmented control in glass.
+/// Overview, Explain simply, Two sides: the app's one segmented control.
 class _Segments extends StatelessWidget {
   const _Segments({required this.tabs, required this.at, required this.onPick});
 
@@ -393,63 +428,16 @@ class _Segments extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     String name(NewsTab t) => switch (t) {
       NewsTab.overview => l.newsOverview,
       NewsTab.simply => l.newsExplainSimply,
       NewsTab.sides => l.newsTwoSides,
     };
-    return LiquidGlass(
-      radius: 24,
-      shadow: false,
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Row(
-          children: [
-            for (final NewsTab t in tabs)
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: t == at,
-                  child: GestureDetector(
-                    key: ValueKey('news-tab-button-${t.name}'),
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => onPick(t),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      height: 38,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: t == at
-                            ? p.ink.withValues(alpha: 0.14)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: Text(
-                            name(t),
-                            maxLines: 1,
-                            style: AppText.body(
-                              size: 14,
-                              weight: t == at
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              height: 1.1,
-                              color: t == at ? p.ink : p.inkMuted,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
+    return AppSegmented(
+      labels: [for (final NewsTab t in tabs) name(t)],
+      selected: tabs.indexOf(at),
+      keyOf: (i) => ValueKey('news-tab-button-${tabs[i].name}'),
+      onPick: (i) => onPick(tabs[i]),
     );
   }
 }
