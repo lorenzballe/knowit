@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'analytics.dart';
 import 'books/book_player_view.dart' show BookPlayerHost, BookPlayerRoom;
+import 'courses/mini_dock.dart' show MiniDock;
 import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
 import 'data/levels.dart' show LevelMemory;
@@ -2572,7 +2573,7 @@ class _AstutoTabBar extends StatelessWidget {
         return LiquidGlassTabBar(
           currentIndex: at,
           onTabSelected: onChanged,
-          height: 64,
+          height: MiniDock.appleBarHeight,
           showLabels: true,
           selectedItemColor: context.p.ink,
           // SF Symbols, drawn by the system at the bar's own size: thin when
@@ -2612,7 +2613,7 @@ class _AstutoTabBar extends StatelessWidget {
     final double foot = MediaQuery.paddingOf(context).bottom;
     final Widget bar = _appleBar(context);
     return Padding(
-      padding: EdgeInsets.fromLTRB(22, 4, 22, foot > 20 ? foot - 12 : 12),
+      padding: EdgeInsets.fromLTRB(22, 4, 22, MiniDock.appleBarFoot(foot)),
       child: small == null
           ? bar
           : ValueListenableBuilder<bool>(
@@ -2639,10 +2640,10 @@ class _AstutoTabBar extends StatelessWidget {
         18,
         4,
         18,
-        MediaQuery.of(context).padding.bottom + 8,
+        MiniDock.solidBarFoot(MediaQuery.of(context).padding.bottom),
       ),
       child: Container(
-        height: 62,
+        height: MiniDock.solidBarHeight,
         decoration: BoxDecoration(
           color: context.p.surfaceRaised,
           // A little less round than a pill: 26 on the bar and 16 on the lit

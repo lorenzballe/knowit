@@ -26,7 +26,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../books/book_player.dart' show BookPlayer;
-import '../books/book_player_view.dart' show MiniBookPlayer;
 import '../books/player_room.dart';
 import '../theme.dart';
 import 'cover.dart';
@@ -315,7 +314,7 @@ class VoicePlayerHost extends StatelessWidget {
               // would sit; this one goes just above it.
               final double book = BookPlayer.current.value == null
                   ? 0
-                  : MiniBookPlayer.height + MiniDock.gap;
+                  : MiniDock.heightOf(context) + MiniDock.gap;
               final bool moves = VoiceMotion.of(context);
               return Positioned(
                 left: MiniDock.side(),
