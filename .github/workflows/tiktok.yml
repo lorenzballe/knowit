@@ -1,0 +1,66 @@
+# Posts a video to @astutetheapp on TikTok (tool/marketing/tiktok.py).
+# First run action=connect with the ?code the callback page shows after
+# authorizing (python3 tool/marketing/tiktok.py authorize-url), then post.
+name: TikTok
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [post, connect]
+        default: post
+      code:
+        description: Authorization code (connect only)
+        required: false
+      video:
+        description: Repo path or https URL to an mp4 (post only)
+        required: false
+      caption:
+        required: false
+      mode:
+        type: choice
+        options: [draft, direct]
+        default: draft
+      privacy:
+        description: Privacy level for direct posts (unaudited apps must use SELF_ONLY)
+        default: SELF_ONLY
+
+permissions:
+  contents: read
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      TIKTOK_CLIENT_KEY: sbawoopwy4eexd1nc7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install firebase-admin==6.6.0
+      - env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          ACTION: ${{ inputs.action }}
+          CODE: ${{ inputs.code }}
+          VIDEO: ${{ inputs.video }}
+          CAPTION: ${{ inputs.caption }}
+          MODE: ${{ inputs.mode }}
+          PRIVACY: ${{ inputs.privacy }}
+        run: |
+          test -n "$KEY" || { echo "FIREBASE_SERVICE_ACCOUNT is not set"; exit 1; }
+          test -n "$TIKTOK_CLIENT_SECRET" || { echo "TIKTOK_CLIENT_SECRET is not set"; exit 1; }
+          echo "::add-mask::$TIKTOK_CLIENT_SECRET"
+          [ -z "$CODE" ] || echo "::add-mask::$CODE"
+          printf '%s' "$KEY" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          if [ "$ACTION" = connect ]; then
+            test -n "$CODE" || { echo "code is required"; exit 1; }
+            python3 tool/marketing/tiktok.py connect "$CODE"
+          else
+            test -n "$VIDEO" || { echo "video is required"; exit 1; }
+            python3 tool/marketing/tiktok.py post "$VIDEO" --caption "$CAPTION" --mode "$MODE" --privacy "$PRIVACY"
+          fi

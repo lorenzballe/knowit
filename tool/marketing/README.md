@@ -64,3 +64,23 @@ Posting at the same time every morning matters more than the time chosen.
   frames where nothing moves. So the card is filmed a frame at a time on the
   page's own clock instead, sharp and complete however busy the computer is.
 - No sound: the card kit has none of its own to add.
+
+## Posting to TikTok (`tiktok.py`, workflow `TikTok`)
+
+Posts to @astutetheapp through the Content Posting API v2 (sandbox app,
+client key `sbawoopwy4eexd1nc7`). Tokens live in the admin-only Firestore
+doc `ops/tiktok`; nothing prints them.
+
+1. Connect once (and again if the refresh token lapses after 180 days):
+   `python3 tool/marketing/tiktok.py authorize-url` prints the link. Open it,
+   sign in as @astutetheapp, allow; the callback page shows a code. Run the
+   **TikTok** workflow with `action=connect`, `code=<that code>` within a few
+   minutes.
+2. Post: run the workflow with `action=post`, `video` (a repo path or an https
+   URL to an mp4), `caption`, and `mode`:
+   - `draft` sends it to the TikTok inbox to finish in the app (the API takes
+     no caption for drafts);
+   - `direct` publishes it with `privacy` (default `SELF_ONLY`, the only
+     level a sandbox/unaudited app may use).
+
+Tests: `python3 -m unittest tool/marketing/test_tiktok.py`.
