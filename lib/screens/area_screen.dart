@@ -91,6 +91,9 @@ class AreaScreen extends StatelessWidget {
     final double top = MediaQuery.paddingOf(context).top;
     return QuickReturn(
       clip: false,
+      // The wash runs up under the status bar, unveiled until the page
+      // scrolls.
+      edgeAtRest: false,
       header: Padding(
         padding: EdgeInsets.fromLTRB(20, top + 8, 20, 4),
         child: SizedBox(
