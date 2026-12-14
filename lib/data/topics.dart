@@ -49,6 +49,23 @@ const List<Color> kSpectrum = [
 Color inkOn(Color colour) =>
     colour.computeLuminance() > 0.34 ? const Color(0xFF10100C) : Colors.white;
 
+/// A subject colour fit to be read as text, an icon or a dot on [ground].
+///
+/// On a dark ground the colour is returned as it is. On a light one the pale
+/// hues (yellow, lime, the near-white of Thinking) are walked towards black
+/// until they stand off the ground by at least 3:1, so a mark in that colour
+/// never fades into the cream.
+Color legibleOn(Color colour, Color ground) {
+  if (ground.computeLuminance() < 0.5) return colour;
+  final double g = ground.computeLuminance();
+  double contrast(Color c) => (g + 0.05) / (c.computeLuminance() + 0.05);
+  Color c = colour;
+  for (double t = 0.08; contrast(c) < 3.0 && t <= 0.8; t += 0.08) {
+    c = Color.lerp(colour, Colors.black, t)!;
+  }
+  return c;
+}
+
 /// The colour laid on the black ground, faint enough to read on.
 Color tintOf(Color colour) =>
     Color.alphaBlend(colour.withValues(alpha: 0.14), const Color(0xFF07070A));

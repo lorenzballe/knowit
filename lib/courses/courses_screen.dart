@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
+import '../data/topics.dart' show legibleOn;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
@@ -769,7 +770,7 @@ class _PartBanner extends StatelessWidget {
             children: [
               Text(
                 'PART $number',
-                style: AppText.label(size: 10.5, color: course.color),
+                style: AppText.label(size: 10.5, color: legibleOn(course.color, p.surface)),
               ),
               Text(part.title, style: AppText.display(size: 18, color: p.ink)),
             ],
@@ -1073,7 +1074,7 @@ class LessonScreen extends StatelessWidget {
                 Text(
                   'LESSON $n OF ${all.length} · '
                   '${kindName(lesson.kind).toUpperCase()}',
-                  style: AppText.label(size: 11, color: course.color),
+                  style: AppText.label(size: 11, color: legibleOn(course.color, p.surface)),
                 ),
                 const SizedBox(height: 6),
                 Text(

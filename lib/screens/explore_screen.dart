@@ -10,7 +10,7 @@ import '../data/goals.dart' show Goal;
 import '../data/card_pages.dart';
 import '../data/local_cards.dart';
 import '../data/pills_repository.dart';
-import '../data/topics.dart' show inkOn, kThinkingWhite;
+import '../data/topics.dart' show inkOn, kThinkingWhite, legibleOn;
 import '../data/video_cards.dart';
 import '../explore/blocks/bets/bet_host.dart';
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
@@ -1157,7 +1157,9 @@ class _SubjectRow extends StatelessWidget {
                           size: 14,
                           ink: on
                               ? ink
-                              : (white ? context.p.ink : subject.color),
+                              : (white
+                                    ? context.p.ink
+                                    : legibleOn(subject.color, context.p.surface)),
                         ),
                         const SizedBox(width: 8),
                       ],

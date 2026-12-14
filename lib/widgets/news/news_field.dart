@@ -290,7 +290,10 @@ class NewsDeskTag extends StatelessWidget {
       Container(
         width: 6,
         height: 6,
-        decoration: BoxDecoration(color: desk.color, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: desk.mark(context),
+          shape: BoxShape.circle,
+        ),
       ),
       const SizedBox(width: 6),
       Flexible(
@@ -822,7 +825,7 @@ class _NewsDeskChipsState extends State<NewsDeskChips> {
                       width: 7,
                       height: 7,
                       decoration: BoxDecoration(
-                        color: on ? ink : desk.color,
+                        color: on ? ink : desk.mark(context),
                         shape: BoxShape.circle,
                       ),
                     ),
