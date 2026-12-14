@@ -539,8 +539,8 @@ class _Half extends StatelessWidget {
                   text: pill.question,
                   ink: pill.ink,
                   min: 14,
-                  max: done ? 24 : 34,
-                  alignment: Alignment.centerLeft,
+                  max: done ? 28 : 44,
+                  alignment: const Alignment(-1, -0.15),
                 ),
               ),
               if (done) ...[
@@ -1216,14 +1216,15 @@ class RangeChallenge extends BetChallenge {
                     n.range(lo, hi),
                     textAlign: TextAlign.right,
                     textScaler: scaler.clamp(maxScaleFactor: 1.5),
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w600,
-                      height: 1.1,
-                      color: kit.palette.ink.withValues(alpha: 0.78),
-                    ).copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+                    style:
+                        AppText.body(
+                          size: 15,
+                          weight: FontWeight.w600,
+                          height: 1.1,
+                          color: kit.palette.ink.withValues(alpha: 0.78),
+                        ).copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                   ),
                 ],
               ),
@@ -1305,8 +1306,8 @@ class _WidthSegments extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final bool calm = MediaQuery.disableAnimationsOf(context);
-    final TextScaler scaler =
-        MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.3);
     final bool open = onPick != null;
     return Container(
       padding: const EdgeInsets.all(4),
@@ -1353,10 +1354,9 @@ class _WidthSegments extends StatelessWidget {
                           boxShadow: on
                               ? [
                                   BoxShadow(
-                                    color: const Color(0xFF000000)
-                                        .withValues(
-                                          alpha: p.isDark ? 0.3 : 0.08,
-                                        ),
+                                    color: const Color(
+                                      0xFF000000,
+                                    ).withValues(alpha: p.isDark ? 0.3 : 0.08),
                                     blurRadius: 8,
                                     offset: const Offset(0, 2),
                                   ),
@@ -1373,16 +1373,19 @@ class _WidthSegments extends StatelessWidget {
                                 head,
                                 maxLines: 1,
                                 textScaler: scaler,
-                                style: AppText.body(
-                                  size: 15,
-                                  weight: FontWeight.w700,
-                                  height: 1.1,
-                                  color: p.ink.withValues(
-                                    alpha: on ? 1 : 0.72,
-                                  ),
-                                ).copyWith(fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ]),
+                                style:
+                                    AppText.body(
+                                      size: 15,
+                                      weight: FontWeight.w700,
+                                      height: 1.1,
+                                      color: p.ink.withValues(
+                                        alpha: on ? 1 : 0.72,
+                                      ),
+                                    ).copyWith(
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
                               ),
                               if (foot != null) ...[
                                 const SizedBox(height: 2),

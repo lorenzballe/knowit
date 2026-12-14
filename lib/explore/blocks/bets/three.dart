@@ -827,9 +827,10 @@ class _DailyStep extends StatelessWidget {
                 Expanded(
                   child: FitText(
                     firstLines(pill.answer, max: null),
-                    max: 13,
+                    // As large as the room under the verdict holds.
+                    max: 19,
                     min: 11,
-                    lines: 2,
+                    lines: 14,
                     style: (size) => AppText.body(
                       size: size,
                       weight: FontWeight.w500,
@@ -841,6 +842,18 @@ class _DailyStep extends StatelessWidget {
               ],
             );
           }
+          Widget words(double max) => Align(
+            alignment: laid ? Alignment.topLeft : const Alignment(-1, -0.2),
+            heightFactor: laid ? 1 : null,
+            child: FitText(
+              pill.question,
+              textKey: ValueKey('three-question-${pill.id}'),
+              max: max,
+              min: 16,
+              lines: 9,
+              style: (size) => questionStyle(size, ink.ink),
+            ),
+          );
           final Widget page = SizedBox(
             height: height,
             child: Column(
@@ -899,39 +912,37 @@ class _DailyStep extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                SizedBox(
-                  height: question,
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: FitText(
-                      pill.question,
-                      textKey: ValueKey('three-question-${pill.id}'),
-                      max: 26,
-                      min: 16,
-                      lines: 7,
-                      style: (size) => questionStyle(size, ink.ink),
-                    ),
-                  ),
-                ),
+                // Before it is answered, the question takes all the room
+                // the answers leave it, set as large as that room holds;
+                // once answered, a box of one height, the rest for what
+                // it came to.
+                if (laid)
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: question),
+                    child: words(26),
+                  )
+                else
+                  Expanded(child: words(40)),
                 const SizedBox(height: 12),
                 game,
                 const SizedBox(height: 12),
-                Expanded(
-                  child: came == null
-                      ? const SizedBox.shrink()
-                      // Never more than the room: what does not fit is
-                      // clipped, the card never grows.
-                      : LayoutBuilder(
-                          builder: (context, room) => SingleChildScrollView(
-                            physics: const NeverScrollableScrollPhysics(),
-                            child: SizedBox(
-                              height: math.max(room.maxHeight, 64),
-                              child: came,
+                if (laid)
+                  Expanded(
+                    child: came == null
+                        ? const SizedBox.shrink()
+                        // Never more than the room: what does not fit is
+                        // clipped, the card never grows.
+                        : LayoutBuilder(
+                            builder: (context, room) => SingleChildScrollView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: SizedBox(
+                                height: math.max(room.maxHeight, 64),
+                                child: came,
+                              ),
                             ),
                           ),
-                        ),
-                ),
-                const SizedBox(height: 10),
+                  ),
+                SizedBox(height: laid ? 10 : 4),
                 if (laid)
                   BetButton(
                     key: const ValueKey('three-next'),

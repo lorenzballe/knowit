@@ -239,10 +239,7 @@ class SubjectCard extends StatelessWidget {
                 SubjectHead(pill: pill, trailing: trailing, small: small),
                 if (!small) ...[
                   const SizedBox(height: 16),
-                  Container(
-                    height: 1,
-                    color: pill.ink.withValues(alpha: 0.14),
-                  ),
+                  Container(height: 1, color: pill.ink.withValues(alpha: 0.14)),
                   const SizedBox(height: 16),
                 ] else
                   const SizedBox(height: 8),
@@ -357,10 +354,10 @@ class SubjectWords extends StatelessWidget {
     super.key,
     required this.text,
     required this.ink,
-    this.min = 18,
+    this.min = 22,
     this.max,
     this.struck = false,
-    this.alignment = const Alignment(-1, 0.9),
+    this.alignment = const Alignment(-1, -0.15),
   });
 
   final String text;
@@ -376,7 +373,7 @@ class SubjectWords extends StatelessWidget {
   final Alignment alignment;
 
   /// The largest a question is set on a card [width] wide: the app's own.
-  static double maxFor(double width) => (width * 0.104).clamp(28.0, 36.0);
+  static double maxFor(double width) => (width * 0.15).clamp(30.0, 46.0);
 
   static TextStyle style(double size, Color ink) => AppText.display(
     size: size,
@@ -1021,9 +1018,7 @@ class _GameOptionState extends State<GameOption> {
         : widget.selected
         ? pick
         : _plainFace(p);
-    final Color ink =
-        told ??
-        (widget.selected ? p.onInverse : p.ink);
+    final Color ink = told ?? (widget.selected ? p.onInverse : p.ink);
     final Color ledge = told != null
         ? told.withValues(alpha: 0.5)
         : widget.selected

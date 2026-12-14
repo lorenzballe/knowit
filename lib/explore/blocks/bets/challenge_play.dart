@@ -313,10 +313,22 @@ class FitText extends StatelessWidget {
         while (size > min * 0.67 && !fits(size)) {
           size -= 0.5;
         }
+        // Even the least too tall: as many whole lines as the box holds,
+        // the last one ended, never one cut through the middle.
+        int shown = lines;
+        if (box.hasBoundedHeight && !fits(size)) {
+          final TextPainter one = TextPainter(
+            text: TextSpan(text: 'Hg', style: style(size)),
+            textDirection: direction,
+            textScaler: scaler,
+          )..layout();
+          shown = (box.maxHeight / one.height).floor().clamp(1, lines);
+          one.dispose();
+        }
         return Text(
           text,
           key: textKey,
-          maxLines: lines,
+          maxLines: shown,
           overflow: TextOverflow.ellipsis,
           textAlign: align,
           style: style(size),
