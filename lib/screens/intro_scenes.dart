@@ -1295,12 +1295,12 @@ class IntroSource extends StatelessWidget {
                           child: Text(
                             l.sourceLabel(kIntroSource),
                             key: const ValueKey('intro-source'),
-                            maxLines: 3,
+                            maxLines: 4,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.body(
-                              size: 10.5,
+                              size: 10,
                               weight: FontWeight.w600,
-                              height: 1.35,
+                              height: 1.2,
                               color: ink.withValues(alpha: .86),
                             ),
                           ),
