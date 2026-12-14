@@ -581,32 +581,33 @@ class ChallengeTile extends StatefulWidget {
   final ChallengeTileSpec spec;
 
   /// The words' room from the tile's edges.
-  static const EdgeInsets pad = EdgeInsets.fromLTRB(14, 12, 14, 14);
+  static const EdgeInsets pad = EdgeInsets.fromLTRB(14, 14, 13, 14);
 
   /// How tall the art is on a tile [width] wide.
   static double artFor(double width) =>
-      (width * 0.5).clamp(64.0, 104.0).roundToDouble();
+      (width * 0.3).clamp(44.0, 56.0).roundToDouble();
 
   /// The room the skill has across the tile, [inner] wide.
   static double skillRoom(double inner) => inner;
 
-  /// The room the name and the figure have.
-  static double nameRoom(double inner) => inner;
+  /// The room the name and the figure have beside the art.
+  static double nameRoom(double inner) =>
+      inner - artFor(inner + pad.horizontal) * 1.25 + 5;
 
-  static const double _afterArt = 10, _afterSkill = 4, _afterTitle = 9;
+  static const double _afterTitle = 5;
 
   static TextStyle skillStyle(Color ink, [double size = 9.5]) => AppText.label(
     size: size,
-    weight: FontWeight.w800,
-    spacing: 1.3,
+    weight: FontWeight.w700,
+    spacing: 1.2,
     height: 1.2,
     color: ink,
   );
-  static TextStyle titleStyle(Color ink, [double size = 21]) => AppText.display(
+  static TextStyle titleStyle(Color ink, [double size = 23]) => AppText.display(
     size: size,
     weight: FontWeight.w600,
     height: 1.05,
-    spacing: -0.4,
+    spacing: -0.5,
     color: ink,
   );
   static TextStyle lineStyle(Color ink, [double size = 12.5]) => AppText.body(
@@ -616,16 +617,13 @@ class ChallengeTile extends StatefulWidget {
     color: ink,
   );
   static TextStyle figureLabelStyle(Color ink, [double size = 11.5]) =>
-      AppText.body(size: size, weight: FontWeight.w600, height: 1.2, color: ink);
+      AppText.body(size: size, weight: FontWeight.w700, height: 1.2, color: ink);
   static TextStyle figureStyle(Color ink) => AppText.body(
-    size: 11.5,
+    size: 12.5,
     weight: FontWeight.w800,
     height: 1.2,
     color: ink,
   ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
-
-  /// The pill's height for a line of [text] high.
-  static double _pillFor(double text) => text + 10;
 
   /// The reader's text size, as far as a tile of a grid of four follows it.
   static TextScaler scalerOf(BuildContext context) =>
@@ -697,7 +695,7 @@ class ChallengeTile extends StatefulWidget {
       look.title,
       titleStyle,
       nameRoom(inner),
-      size: 20,
+      size: 19,
       least: 12,
     ),
     fitSize(context, look.line, lineStyle, inner, size: 12.5, least: 9),
@@ -725,7 +723,7 @@ class ChallengeTile extends StatefulWidget {
       return h;
     }
 
-    double head = 0, title = 0;
+    double head = 0, title = 0, foot = 0;
     for (final ChallengeLook look in looks) {
       final (double s, double t, _) = sizesFor(context, look, inner);
       head = math.max(
@@ -740,17 +738,25 @@ class ChallengeTile extends StatefulWidget {
         title,
         measure(look.title, titleStyle(Colors.black, t), nameRoom(inner)),
       );
+      if (look.figure case final ChallengeFigure f) {
+        foot = math.max(
+          foot,
+          math.max(
+            measure(f.label, figureLabelStyle(Colors.black), nameRoom(inner)),
+            measure(f.value, figureStyle(Colors.black), nameRoom(inner)),
+          ),
+        );
+      }
     }
-    final double pill = _pillFor(
-      measure('Best 8/8', figureStyle(Colors.black), inner),
-    );
+    // The tile's footprint is the calm index card's, to the pixel: the art
+    // and the figure fit inside it.
     return (pad.top +
-            (showsArt(context) ? artFor(width) + _afterArt : 0) +
             head +
-            _afterSkill +
-            title +
-            _afterTitle +
-            pill +
+            8 +
+            math.max(
+              artFor(width),
+              title + (foot > 0 ? _afterTitle + foot : 0),
+            ) +
             pad.bottom)
         .ceilToDouble();
   }
@@ -825,87 +831,90 @@ class _ChallengeTileState extends State<ChallengeTile> {
           look,
           inner,
         );
-        final bool done = figure != null;
-        final Widget pill = Container(
-          key: done ? const ValueKey('challenge-figure') : null,
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-          decoration: BoxDecoration(
-            color: done
-                ? ink.withValues(alpha: p.isDark ? 0.12 : 0.07)
-                : vivid,
-            borderRadius: BorderRadius.circular(99),
-          ),
-          child: Text.rich(
-            TextSpan(
-              children: done
-                  ? [
-                      TextSpan(
-                        text: '${figure.label}  ',
-                        style: ChallengeTile.figureLabelStyle(
-                          ink.withValues(alpha: 0.6),
-                        ),
-                      ),
-                      TextSpan(
-                        text: figure.value,
-                        style: ChallengeTile.figureStyle(ink),
-                      ),
-                    ]
-                  : [
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 5),
-                          child: CustomPaint(
-                            size: const Size(8, 9),
-                            painter: _PlayGlyph(inkOn(vivid)),
+        final double side = ChallengeTile.artFor(box.maxWidth);
+        return Stack(
+          clipBehavior: Clip.hardEdge,
+          children: [
+            // The art, larger than its slot, bleeding a little off the
+            // tile's far corner, as a poster's picture does.
+            if (art)
+              PositionedDirectional(
+                end: 8,
+                bottom: 8,
+                width: side * 1.25,
+                height: side * 1.25,
+                child: LiveChallengePoster(
+                  mark: look.mark,
+                  colours: colours,
+                  replay: _replay,
+                ),
+              ),
+            Padding(
+              padding: ChallengeTile.pad,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    upper(context, look.skill),
+                    key: const ValueKey('challenge-skill'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textScaler: scaler,
+                    style: ChallengeTile.skillStyle(kicker, skill),
+                  ),
+                  const SizedBox(height: 8),
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                look.title,
+                                textScaler: scaler,
+                                style: ChallengeTile.titleStyle(ink, title),
+                              ),
+                              if (figure != null) ...[
+                                const SizedBox(
+                                  height: ChallengeTile._afterTitle,
+                                ),
+                                Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: '${figure.label}  ',
+                                        style: ChallengeTile.figureLabelStyle(
+                                          ink.withValues(alpha: 0.6),
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: figure.value,
+                                        style: ChallengeTile.figureStyle(
+                                          kicker,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  key: const ValueKey('challenge-figure'),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textScaler: scaler,
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                      ),
-                      TextSpan(
-                        text: context.l10n.fiveStart,
-                        style: ChallengeTile.figureStyle(inkOn(vivid)),
-                      ),
-                    ],
-            ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textScaler: scaler,
-          ),
-        );
-        return Padding(
-          padding: ChallengeTile.pad,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (art) ...[
-                SizedBox(
-                  height: ChallengeTile.artFor(box.maxWidth),
-                  child: LiveChallengePoster(
-                    mark: look.mark,
-                    colours: colours,
-                    replay: _replay,
+                        if (art) SizedBox(width: side * 1.25 - 5),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: ChallengeTile._afterArt),
-              ],
-              Text(
-                upper(context, look.skill),
-                key: const ValueKey('challenge-skill'),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textScaler: scaler,
-                style: ChallengeTile.skillStyle(kicker, skill),
+                ],
               ),
-              const SizedBox(height: ChallengeTile._afterSkill),
-              Text(
-                look.title,
-                textScaler: scaler,
-                style: ChallengeTile.titleStyle(ink, title),
-              ),
-              const Spacer(),
-              Align(alignment: AlignmentDirectional.centerStart, child: pill),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );
@@ -943,16 +952,6 @@ class _ChallengeTileState extends State<ChallengeTile> {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(kChallengeCorner),
-              boxShadow: [
-                BoxShadow(
-                  color: (p.isDark ? Colors.black : bottom).withValues(
-                    alpha: p.isDark ? 0.0 : 0.35,
-                  ),
-                  blurRadius: 26,
-                  spreadRadius: -6,
-                  offset: const Offset(0, 10),
-                ),
-              ],
             ),
             child: spec.heroTag == null
                 ? ground
@@ -969,25 +968,3 @@ class _ChallengeTileState extends State<ChallengeTile> {
   }
 }
 
-/// A small rounded play triangle.
-class _PlayGlyph extends CustomPainter {
-  const _PlayGlyph(this.colour);
-  final Color colour;
-
-  @override
-  void paint(Canvas canvas, Size size) => canvas.drawPath(
-    Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, size.height / 2)
-      ..lineTo(0, size.height)
-      ..close(),
-    Paint()
-      ..color = colour
-      ..style = PaintingStyle.fill
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 1.5,
-  );
-
-  @override
-  bool shouldRepaint(_PlayGlyph old) => old.colour != colour;
-}
