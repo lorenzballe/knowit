@@ -189,7 +189,7 @@
   Kit.play.card = async () => {
     slide.value = 6; slide.dispatchEvent(new Event('input'));
     await new Promise(r => setTimeout(r, 400));
-    Kit.$('sure').querySelector('[data-v="70"]').click();
+    Kit.$('sure').querySelector('[data-v="70"]')?.click();
     await new Promise(r => setTimeout(r, Kit.calm ? 100 : 2400));
   };
 })();

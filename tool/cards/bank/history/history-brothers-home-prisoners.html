@@ -107,7 +107,7 @@ Kit.play.card = async () => {
   await new Promise(r => setTimeout(r, 100));
   Kit.$('lock').click();
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 1600));
 };
 Kit.single();

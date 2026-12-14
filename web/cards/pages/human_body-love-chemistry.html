@@ -209,7 +209,7 @@ Kit.play.card = async () => {
     fire(window, 'pointerup', to.x, to.y); await wait(120);
   }
   await wait(200);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(1400);
 };
 Kit.single();

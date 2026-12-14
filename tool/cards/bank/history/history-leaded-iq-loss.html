@@ -345,7 +345,7 @@ ${compact ? '' : `<text class="lb" x="${fs * .9}" y="${H - fs * .7}" fill="${INK
     const w = ms => new Promise(r => setTimeout(r, ms));
     killHint(); setGuess(7.2); arm();
     await w(100);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await w(Kit.calm ? 200 : 4400);
   };
 })();

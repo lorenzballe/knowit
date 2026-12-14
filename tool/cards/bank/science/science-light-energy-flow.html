@@ -181,7 +181,7 @@ Kit.play.card = async () => {
   svg.dispatchEvent(new PointerEvent('pointermove', {clientX: x, clientY: y + 2, pointerId: 1, bubbles: true}));
   svg.dispatchEvent(new PointerEvent('pointerup', {clientX: x, clientY: y + 2, pointerId: 1, bubbles: true}));
   await new Promise(r => setTimeout(r, 400));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 900));
 };
 Kit.single();

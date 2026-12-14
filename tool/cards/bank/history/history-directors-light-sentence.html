@@ -370,7 +370,7 @@
     const ev = (type, v) => svg.dispatchEvent(new PointerEvent(type, {clientX: at(v), clientY: cy, pointerId: 1, bubbles: true}));
     ev('pointerdown', 12); ev('pointermove', 10); ev('pointermove', 8); ev('pointerup', 8);
     await new Promise(r => setTimeout(r, 150));
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await new Promise(r => setTimeout(r, 1800));
   };
   // Drawn again, at the size it now has, whenever its room changes: the answer coming in takes some of it.

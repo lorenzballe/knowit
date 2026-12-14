@@ -218,7 +218,7 @@ Kit.$('opts').addEventListener('click', e => {
 });
 Kit.onShow.card = () => draw(false);
 Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('.opt', {opacity: 0, y: 10, stagger: .07, duration: .4, ease: 'power3.out'}); };
-Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 2200)); };
+Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 2200)); };
 // Drawn again, at the size it now has, whenever its box changes: another phone, the answers giving way, or the answer
 // taking room from it.
 { let seen = ''; new ResizeObserver(() => { const b = svg.getBoundingClientRect(), key = `${Math.round(b.width)}x${Math.round(b.height)}`; if (key === seen) return; const first = !seen; seen = key; if (!first) draw(false); }).observe(svg); }

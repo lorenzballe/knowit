@@ -145,7 +145,7 @@ Kit.play.card = async () => {
   for (let k = 9; k >= 2; k--){ ev('pointermove', b.left + b.width * k / 10); await new Promise(r => setTimeout(r, 30)); }
   ev('pointerup', b.left + b.width * .2);
   await new Promise(r => setTimeout(r, 150));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 2600));
 };
 Kit.single();

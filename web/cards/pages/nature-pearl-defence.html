@@ -141,7 +141,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   Kit.$('opts').children[1].click();
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 300));
   if (tl) { tl.progress(1); tl = null; }
   if (G.rings) setEnd();

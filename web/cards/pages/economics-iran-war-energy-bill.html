@@ -136,7 +136,7 @@ Kit.play.card = async () => {
   fire('pointerdown', 1); await wait(40);
   for (const p of [5, 10, 15, 20]) { fire('pointermove', p); await wait(30); }
   fire('pointerup', 20); await wait(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(1700);
 };
 Kit.single();

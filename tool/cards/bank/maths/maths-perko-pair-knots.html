@@ -126,7 +126,7 @@ Kit.$('opts').addEventListener('click', e => {
 });
 Kit.onShow.card = () => { const r = Kit.fitCanvas(Kit.$('cv')); ctx = r.x; CW = r.W; CH = r.H; render(); };
 Kit.onEnter.card = () => { if (!Kit.calm) { gsap.from('.opt', {opacity: 0, y: 10, stagger: .07, duration: .4, ease: 'power3.out'}); gsap.from('#pic', {opacity: 0, duration: .5}); } };
-Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 2400)); };
+Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 2400)); };
 Kit.single();
 </script>
 </html>

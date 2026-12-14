@@ -188,7 +188,7 @@ Kit.play.card = async () => {
   for (let i = 2; i <= N; i++) ev('pointermove', i, .85 * Math.pow(.85, i - 1));
   ev('pointerup', N, .3);
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 1900));
 };
 // Drawn again at the size it now has whenever its room changes: when the answer takes room from it, never shrunk whole.

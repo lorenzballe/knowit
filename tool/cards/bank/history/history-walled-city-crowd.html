@@ -266,7 +266,7 @@
     build = 1; touched = true; guess = 20000; disp = guess; setN(guess / PER, xOf(guess), sy);
     if (!asked) { asked = true; sure.on(); }
     await w(150);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await w(Kit.calm ? 150 : 2700);
   };
 })();

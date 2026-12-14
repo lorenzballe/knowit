@@ -162,7 +162,7 @@ Kit.play.card = async () => {
   breathe(0); breathe(1);
   await w(5400);
   Kit.$('opts').children[1].click(); await w(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await w(600);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await w(600);
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
 // Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole.

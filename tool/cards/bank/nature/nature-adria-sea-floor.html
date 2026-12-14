@@ -400,7 +400,7 @@
     const w = ms => new Promise(r => setTimeout(r, ms));
     for (let s = 0; s < 4; s++) { stepsBox.querySelector(`.chip[data-s="${s}"]`).click(); await w(60); }
     await w(120);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await w(1200);
     if (tl) tl.progress(1);
     await w(700);

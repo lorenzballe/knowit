@@ -207,7 +207,7 @@ const Turn = {
     if (!touched) { touched = true; if (F) F.nudge.setAttribute('opacity', 0); sure.on(); }
     t = .55; placeFront();
     await wait(100);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await wait(Kit.calm ? 900 : 3800);
   };
 })();

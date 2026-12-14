@@ -157,7 +157,7 @@ Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('#opts > *', {opacity: 0, y:
 Kit.play.card = async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   Kit.$('opts').querySelectorAll('.opt')[1].click(); await w(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await w(400);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await w(400);
   speed = 10; press(); await w(700);
   if (!done) { st.p = 1; draw(); finish(); }
   await w(900);

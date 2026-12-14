@@ -190,7 +190,7 @@
   Kit.play.card = async () => {
     Kit.$('opts').children[0].click();
     await new Promise(r => setTimeout(r, 120));
-    Kit.$('sure').querySelector('[data-v="70"]').click();
+    Kit.$('sure').querySelector('[data-v="70"]')?.click();
     await new Promise(r => setTimeout(r, Kit.calm ? 100 : 4200));
   };
 })();

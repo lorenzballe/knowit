@@ -358,7 +358,7 @@
     for (let k = 0; k < 44; k++) tiers[0].marks.push({u: clampu(.05 + .9 * Kit.rnd()), s: Kit.rnd() < .5 ? -1 : 1, id: k});
     checkReady(); await wait(150);
     Kit.$('opts').children[1].click(); await wait(120);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await wait(Kit.calm ? 200 : 4200);
   };
 })();

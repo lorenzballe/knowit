@@ -235,7 +235,7 @@ const Turn = {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     setP(.82); arm();
     await wait(100);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await wait(Kit.calm ? 900 : 1700);
     if (backTl) backTl.progress(1);
     await wait(100);

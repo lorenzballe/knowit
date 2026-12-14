@@ -130,7 +130,7 @@ Kit.onEnter.card = () => { if (!Kit.calm) { draw(true); gsap.from('.opt', {opaci
 Kit.play.card = async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   Kit.$('opts').children[1].click(); await w(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await w(300);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await w(300);
   for (let i = 0; i < 3; i++) { Kit.$('next').click(); await w(250); }
   await w(1800);
 };

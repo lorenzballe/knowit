@@ -123,7 +123,7 @@ Kit.play.card = async () => {
   pic.dispatchEvent(new PointerEvent('pointermove', o));
   pic.dispatchEvent(new PointerEvent('pointerup', o));
   await wait(150);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(2200);
 };
 Kit.single();

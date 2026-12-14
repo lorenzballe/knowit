@@ -233,7 +233,7 @@
   const wait = ms => new Promise(r => setTimeout(r, Kit.calm ? 30 : ms));
   // Waits for the cars to finish before the next tap, however long the frames take.
   const until = async (f, ms = 12000) => { const t0 = Date.now(); while (!f() && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 50)); };
-  Kit.play.card = async () => { go.click(); await until(() => step === 1 && !go.disabled); await wait(300); go.click(); await until(() => step === 2); await wait(400); $('opts').querySelector('.opt').click(); await wait(150); $('sure').querySelector('[data-v="70"]').click(); await wait(700); };
+  Kit.play.card = async () => { go.click(); await until(() => step === 1 && !go.disabled); await wait(300); go.click(); await until(() => step === 2); await wait(400); $('opts').querySelector('.opt').click(); await wait(150); $('sure').querySelector('[data-v="70"]')?.click(); await wait(700); };
 })();
 Kit.single();
 </script>

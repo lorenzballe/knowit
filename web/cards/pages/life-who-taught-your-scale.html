@@ -168,7 +168,7 @@
   Kit.play.card = async () => {
     const wait = ms => new Promise(r => setTimeout(r, Kit.calm ? 30 : ms));
     Kit.$('opts').children[1].click(); await wait(120);
-    Kit.$('sure').querySelector('[data-v="70"]').click(); await wait(500);
+    Kit.$('sure').querySelector('[data-v="70"]')?.click(); await wait(500);
     for (let i = 0; i < 4; i++) { next(); await wait(650); }
   };
 })();

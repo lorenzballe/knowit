@@ -280,7 +280,7 @@ Kit.play.card = async () => {
   const fire = (type, v) => svgEl.dispatchEvent(new PointerEvent(type, {clientX: r.left + r.width * .5, clientY: r.top + geo.gy - v * geo.ppe, bubbles: true, pointerId: 1}));
   fire('pointerdown', 20); fire('pointermove', 70); fire('pointermove', 120); fire('pointerup', 120);
   await new Promise(res => setTimeout(res, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(res => setTimeout(res, 2200));
 };
 // Drawn again, at the size it now has, whenever its box changes: another phone, or the answer taking room from it.

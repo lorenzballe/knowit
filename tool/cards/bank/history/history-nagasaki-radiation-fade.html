@@ -236,7 +236,7 @@ Kit.play.card = async () => {
   const ev = (type, v) => svg.dispatchEvent(new PointerEvent(type, {clientX: xAt(v), clientY: y, pointerId: 1, bubbles: true}));
   ev('pointerdown', 20); ev('pointermove', 30); ev('pointermove', 40); ev('pointerup', 40);
   await wait(150);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(1900);
 };
 // Drawn again at the size it now has whenever its room changes: when the answer comes in, never shrunk whole.

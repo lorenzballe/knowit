@@ -145,7 +145,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   const g = Kit.$('guess'); g.value = 640; g.dispatchEvent(new Event('input', {bubbles: true}));
   await new Promise(r => setTimeout(r, 120));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 100));
   if (tl) tl.progress(1);
   await new Promise(r => setTimeout(r, 500));

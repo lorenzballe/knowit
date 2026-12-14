@@ -266,7 +266,7 @@
   Kit.play.card = async () => {
     Kit.$('opts').children[RIGHT].click();
     await new Promise(r => setTimeout(r, 120));
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await ended;
     await new Promise(r => setTimeout(r, 300));
   };

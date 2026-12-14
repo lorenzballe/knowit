@@ -302,7 +302,7 @@
     setSpeed(35); await wait(Kit.calm ? 30 : 300);
     go.click(); await wait(Kit.calm ? 30 : 400);
     $('glass').querySelector('[data-a="no"]').click(); await wait(100);
-    $('sure').querySelector('[data-v="80"]').click(); await wait(Kit.calm ? 30 : 700);
+    $('sure').querySelector('[data-v="80"]')?.click(); await wait(Kit.calm ? 30 : 700);
   };
 })();
 Kit.single();

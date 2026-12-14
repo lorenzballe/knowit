@@ -214,7 +214,7 @@ Kit.play.card = async () => {
   fire('pointerdown', r.left + r.width * .5); await wait(80);
   fire('pointermove', r.left + r.width * .66); await wait(80);
   fire('pointerup', r.left + r.width * .66); await wait(300);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await wait(300);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await wait(300);
   if (zoomTl) zoomTl.progress(1);
   st.k = 0; st.n = NF; render(); await wait(500);
 };

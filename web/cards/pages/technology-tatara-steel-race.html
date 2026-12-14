@@ -318,7 +318,7 @@ Kit.play.card = async () => {
   Kit.$('go').click(); await raceDone;
   await new Promise(r => setTimeout(r, 500));
   Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 600));
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 600));
 };
 // Drawn again at the size it now has whenever its room changes: the lanes when there is height, the two steels side
 // by side when the answer leaves it short and wide.

@@ -376,7 +376,7 @@ Kit.play.card = async () => {
   for (let i = 1; i <= 8; i++) { await wait(30); ev('pointermove', at(p0 + (.7 - p0) * i / 8)); }
   ev('pointerup', at(.7));
   await wait(250);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await Promise.race([revealDone, wait(8000)]);
   await wait(250);
 };

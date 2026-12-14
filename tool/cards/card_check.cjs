@@ -34,6 +34,8 @@
 // on the day paper. A hard card's page is right in all three: as it is, HARD=1 and HARD=day.
 //
 //   HARD=1 node tool/cards/card_check.cjs tool/cards/bank/<topic>/<id>.html [out-dir]
+//
+// An ungraded card (web.graded false) is checked as the app shows it, never asked how sure (SURE=1 asks it anyway).
 const path = require('path'), fs = require('fs');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 const hardEnv = require('./hard_env.cjs');
@@ -197,10 +199,10 @@ async function single() {
       subject: subjectName ? {key: topic, name: subjectName} : {key: topic},
       note: foot === 'stack' && day ? words.whyTitle : null,
       foot, deeper: words.deeperTitle, why: day ? words.whyTitle : null,
-      // SURE=app: asked how sure as the app asks (lib/models/pill.dart, SureAsk.of): an ungraded card never is, so its
-      // Kit.sure row hands the page no number at once (onPick(null) from on()). SURE=0: never asked, as a graded card
-      // with odds is on some days. Unset: always asked.
-      sure: process.env.SURE === '0' || (process.env.SURE === 'app' && web.graded === false) ? false : true,
+      // Asked how sure as the app asks (lib/models/pill.dart, SureAsk.of): an ungraded card never is, so its Kit.sure
+      // row hands the page no number at once (onPick(null) from on()). SURE=0: never asked, as a graded card with odds
+      // is on some days. SURE=1: always asked, whatever the card.
+      sure: process.env.SURE === '1' ? true : process.env.SURE === '0' || web.graded === false ? false : true,
       // PREVIEW=1: the card as its picture is taken (tool/cards/thumbs.cjs): no Go deeper, Tap to flip at the foot.
       ...(process.env.PREVIEW ? {preview: true, flip: 'TAP TO FLIP'} : {}),
       ...(hard ? {hard} : {})};

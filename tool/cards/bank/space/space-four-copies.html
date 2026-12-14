@@ -318,7 +318,7 @@
   Kit.onShow.card = () => { fit(); frame(true); render(); };
   Kit.play.card = async () => {
     Kit.$('opts').children[0].click(); await new Promise(r => setTimeout(r, 60));
-    Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 80));
+    Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 80));
     if (!done) finish(); await new Promise(r => setTimeout(r, 150));
   };
 })();

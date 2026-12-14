@@ -286,7 +286,7 @@ const Turn = {
     const w = ms => new Promise(r => setTimeout(r, ms));
     choose(.3);
     await w(120);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await w(Kit.calm ? 900 : 3800);
   };
 })();

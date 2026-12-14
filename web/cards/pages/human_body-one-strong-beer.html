@@ -144,7 +144,7 @@ Kit.onShow.card = render;
 Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('#pic', {opacity: 0, y: 12, duration: .5, ease: 'power3.out'}); };
 Kit.play.card = async () => {
   for (let i = 0; i < 8; i++) { Kit.$('plus').click(); await new Promise(r => setTimeout(r, 40)); }
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 2400));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.

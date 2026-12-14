@@ -1333,6 +1333,103 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
+  'summaries/rich-dad-poor-dad.json?v=f5f814e0920e': r'''
+{
+ "format": 1,
+ "book": "rich-dad-poor-dad",
+ "title": "Rich Dad Poor Dad",
+ "author": "Robert T. Kiyosaki",
+ "year": 1997,
+ "language": "en",
+ "words": 2038,
+ "minutes": 14,
+ "parts": [
+  {
+   "title": "Two fathers, two ways of thinking",
+   "text": [
+    "Robert Kiyosaki frames his book around two men who advised him as a boy in Hawaii. One was his own father: highly educated, a senior official in the state's schools, hard working and always short of money. The other was the father of his best friend Mike: a man who left school early, built a string of businesses and became very wealthy. Kiyosaki calls them his poor dad and his rich dad.",
+    "The contrast is the engine of the book. Both men were intelligent and both worked hard, yet they held opposite beliefs about money. The poor dad said a person should study, get a safe job with good benefits and avoid risk. The rich dad said a person should learn how money works and make it work for them. Where one said \"I can't afford it\", the other asked how he could afford it, a question that forces the mind to look for an answer instead of closing the subject.",
+    "Kiyosaki's claim is that these habits of thought, more than income, explain why some families stay stuck and others build wealth. Salary alone, in his view, rarely makes anyone rich, because spending tends to rise with pay.",
+    "A careful reader should know that the rich dad has never been identified, and critics have doubted that he existed as described. Kiyosaki presents the story as a teaching device as much as a memoir. The useful parts of the book are its ideas about assets, cash flow and financial education, which can be judged on their own merits whatever the truth of the frame.",
+    "The two fathers also disagreed about schooling and safety. The poor dad valued degrees and a secure pension; the rich dad valued financial education and independence. Kiyosaki says he chose to listen to both, then decided which advice to follow."
+   ]
+  },
+  {
+   "title": "The rich don't work for money",
+   "text": [
+    "The first lesson comes from a childhood job. At nine, Robert and Mike asked the rich dad to teach them how to make money. He put them to work in one of his shops for a tiny hourly wage, and after a few weeks cut the pay to nothing. Robert was furious and went to complain, which was the point of the exercise.",
+    "The rich dad explained that most adults live their whole lives inside the same trap the boys had just felt. Fear of not paying the bills pushes them into work they dislike; the pay arrives and desire spends it; the fear returns and they work again. He called this cycle the rat race. Raises rarely end it, because people simply buy more.",
+    "The boys then noticed something the shop was throwing away: comic books whose covers were torn off by the distributor so they could be returned for credit. With permission, they collected them and opened a small reading library, charging other children to read. The library earned money even when the boys were not there, which was the lesson made concrete.",
+    "Kiyosaki's point is not that work is bad. It is that emotions, mainly fear and greed, quietly run most financial lives, and a person who notices those emotions can start looking for opportunities instead of only looking for a bigger pay packet. The question shifts from how much am I paid to what could I build or own that pays me.",
+    "Kiyosaki admits the lesson stung. What stayed with him was that the boys had stopped thinking about wages and started looking for something that could earn while they did other things."
+   ]
+  },
+  {
+   "title": "Assets put money in your pocket",
+   "text": [
+    "The centre of the book is a very simple definition. An asset is something that puts money in your pocket. A liability is something that takes money out of it. Kiyosaki says the rich buy assets, the poor have only expenses, and the middle class buy liabilities they believe are assets.",
+    "He draws it as two small statements: an income statement showing money coming in and going out each month, and a balance sheet showing what a person owns and owes. For most employees, money flows in from a job and straight out to taxes, rent, loans and spending. For the wealthy, money flows in from what they own: rental property, businesses, shares, bonds and royalties.",
+    "His most provocative example is the family home. Accountants list it as an asset because it has a value. Kiyosaki argues that for most owners it behaves like a liability, because each month it takes money out through mortgage payments, taxes, insurance and repairs, and it may tie up savings that could have been invested elsewhere. A home can still be a sensible thing to own; he is warning against mistaking it for an investment that pays its way.",
+    "The practical test is cash flow. Before buying something large, ask which way the money will run each month once it is yours. That question, applied honestly to cars, houses, gadgets and side projects, changes many decisions.",
+    "He also suggests tracking these flows on paper for a few months. Many readers find that most of their spending supports liabilities they had counted as wealth."
+   ]
+  },
+  {
+   "title": "Financial literacy before a bigger salary",
+   "text": [
+    "Kiyosaki argues that schools teach people to earn a living but not to manage what they earn. Many professionals, he says, earn high incomes and still struggle, because they never learned to read the numbers of their own lives. Financial literacy, in his use, means being able to read an income statement and a balance sheet and to understand how money moves between them.",
+    "He tells of people who became suddenly rich, through a windfall or a high salary, and soon returned to where they started. Their spending grew as fast as their income. Without the habit of building assets, more money only made the same pattern larger.",
+    "The fix he proposes is a habit of mind. Look at every source of income and ask whether it depends on your time. Look at every expense and ask whether it buys something that will pay you back. Over years, the aim is to make the income from assets large enough to cover expenses, at which point work becomes a choice.",
+    "Kiyosaki is vague about many details, and his figures are illustrations rather than data. The lasting value of this chapter is the vocabulary: once someone can sort their own money into income, expenses, assets and liabilities, they can see their situation clearly, often for the first time.",
+    "In practice, the first step is small: write down what comes in, what goes out and what you own, and look for any item that pays you anything at all."
+   ]
+  },
+  {
+   "title": "Mind your own business",
+   "text": [
+    "The rich dad's next advice is to mind your own business, which he means literally. Your profession is what you do for an employer; your business is your asset column. Most people, he says, spend their working lives minding someone else's business: making their employer rich, paying the government through taxes and paying the bank through loans.",
+    "The suggestion is not to quit a job. Kiyosaki tells readers to keep their day job while they start building assets on the side. He lists the kinds he has in mind: businesses that do not require the owner's presence, shares, bonds, income-producing property, notes, and royalties from intellectual property such as books or music.",
+    "One habit he stresses is keeping the asset column intact. When money comes in from investments, the instinct is to spend it on something enjoyable. The rich dad's rule was to let assets buy luxuries: first build something that pays, then let its income pay for the car or the holiday. The luxury then costs nothing from the asset base itself.",
+    "The broader idea, which many later writers share, is ownership. Wages stop when work stops. Ownership of things that produce income can keep paying, and its value can grow. Choosing early to set aside part of each pay packet to buy ownership is the step most people postpone indefinitely.",
+    "Kiyosaki admits that the asset column grows slowly at first. The habit of buying ownership, repeated for years, is what eventually makes the column large enough to matter."
+   ]
+  },
+  {
+   "title": "Taxes, companies and the rules",
+   "text": [
+    "Kiyosaki spends a chapter on taxes, and it is the part that needs the most care. His argument is that tax systems tend to fall hardest on employees, whose income is taxed before they see it, while owners of businesses can often deduct legitimate costs before paying tax on what remains. He tells a short history in which taxes meant for the rich came to land on the middle class.",
+    "His advice is to learn the rules. He names accounting, investing, understanding markets and the law as the skills that give business owners an advantage, and he urges readers to understand corporations as legal structures. Most of his specific points refer to American law of the 1990s and do not transfer directly to other countries or to today.",
+    "The useful core is general. Rules about money are written by people, and those who learn them can make better choices within them. Someone who knows how pensions, tax allowances and business expenses work where they live can often keep more of what they earn, legally.",
+    "A sharp reader should separate that sound advice from the book's more aggressive suggestions, which critics have called risky or out of date. The right move is to treat this chapter as a prompt to learn your own country's rules, ideally with a qualified adviser, and not as a guide to follow as written.",
+    "In short, he treats tax knowledge as part of financial literacy, and argues that ignorance of the rules is itself an expense."
+   ]
+  },
+  {
+   "title": "Work to learn, not to earn",
+   "text": [
+    "The next lessons turn from money to skills. The rich dad believed that a sharp financial mind creates opportunities others miss. Kiyosaki describes buying property cheaply during a downturn in Arizona, when others were too frightened to buy, as an example of what knowledge and nerve can find.",
+    "He then gives advice about careers that runs against the usual path. Choose jobs for what they teach as well as for what they pay. He says he took a sales job at a large company largely to overcome his fear of rejection, because selling, communicating and leading are skills every business owner needs. Specialists, he warns, can become very good at one narrow thing and helpless at the rest.",
+    "The point he makes most memorably is that many talented people stay poor because they never learn to sell what they know. A brilliant writer or cook can be outearned by a mediocre one who understands marketing and systems.",
+    "This advice survives the book's weaker parts. Whatever one thinks of property speculation, learning a broad set of skills, especially selling, managing money and understanding systems, makes a person harder to replace and better placed to build something of their own.",
+    "He adds that the same skills help inside a company too, since people who can explain, persuade and lead tend to be promoted further."
+   ]
+  },
+  {
+   "title": "Fear, cynicism and getting started",
+   "text": [
+    "Kiyosaki lists five obstacles that stop people who already know the theory: fear of losing money, cynicism, laziness, bad habits and arrogance. Fear, he says, is natural; what matters is how a person handles it. Losing money is part of learning, and those who never risk anything never learn.",
+    "Cynicism shows up as the voice of friends and the news warning that every opportunity is a trap. Laziness often hides as being busy. Bad habits show in what gets paid first. His best known rule here is to pay yourself first: set aside money for savings and investment as soon as income arrives, before bills, and let the pressure of the bills push you to find more income instead of raiding the savings.",
+    "Arrogance is the last obstacle: the belief that what one does not know cannot hurt. He urges readers to find what they are ignorant about and seek someone who knows.",
+    "The book ends with practical steps: find a reason stronger than reality, choose daily what to learn, choose friends carefully, master one approach at a time, pay good advisers well, and look for things that have been overlooked. Taken together with the book's limits, the lasting message is modest and useful: build assets, understand your own numbers, and keep learning.",
+    "He also warns against borrowing to pay himself first: the habit only works if the savings stay untouched."
+   ]
+  }
+ ],
+ "sources": [
+  "Robert T. Kiyosaki with Sharon L. Lechter, Rich Dad Poor Dad: What the Rich Teach Their Kids About Money That the Poor and Middle Class Do Not (Plata Publishing, 2017; first published 1997), ISBN 9781612680194, https://openlibrary.org/isbn/9781612680194"
+ ]
+}
+''',
   'summaries/sapiens.json?v=72ca179a1108': r'''
 {
  "format": 1,
@@ -2110,6 +2207,107 @@ const Map<String, String> kEmbeddedSummaries = {
  ],
  "sources": [
   "Steven Pinker, The Language Instinct: How the Mind Creates Language (Harper Perennial, first published 1994), ISBN 9780060958336, https://openlibrary.org/isbn/9780060958336"
+ ]
+}
+''',
+  'summaries/the-little-book-of-common-sense-investing.json?v=853b3110d14f': r'''
+{
+ "format": 1,
+ "book": "the-little-book-of-common-sense-investing",
+ "title": "The Little Book of Common Sense Investing",
+ "author": "John C. Bogle",
+ "year": 2007,
+ "language": "en",
+ "words": 2015,
+ "minutes": 13,
+ "parts": [
+  {
+   "title": "A parable about a family",
+   "text": [
+    "John Bogle founded Vanguard in 1974 and the following year launched the first index mutual fund for ordinary investors. His little book makes one argument from many sides: most people would do better owning the whole market at the lowest possible cost than trying to beat it.",
+    "He opens with a parable. A wealthy family owns every company in the market and, as a group, receives all of the profits those companies earn, paid out as dividends and kept as growth. Then some cousins decide they can do better than their relatives by trading shares among themselves. They hire brokers, then managers to pick the brokers, then advisers to pick the managers. Each helper takes a fee.",
+    "Nothing about the companies has changed. The family as a whole still owns the same businesses and earns the same profits, but now a growing slice is paid out to helpers. The more cleverly the cousins trade, the less the family keeps.",
+    "Bogle calls these helpers the gamekeepers who have joined the hunt for the family's money. His advice to the family, and to the reader, is to send the helpers away and go back to simply owning everything. The rest of the book is the evidence for that one decision.",
+    "The book is short on purpose. Bogle wanted a guide that an ordinary saver could finish in an evening and follow for a lifetime, and he backs each claim with long records of market and fund returns.",
+    "He wrote it in 2007 and revised it ten years later, adding fresh data that, he argued, only strengthened the case he had been making since the 1970s."
+   ]
+  },
+  {
+   "title": "The arithmetic no one escapes",
+   "text": [
+    "The argument rests on a piece of arithmetic that does not depend on any forecast. Before costs, all investors together earn exactly the return of the market, because together they are the market. For every investor who does better than average, another must do worse by the same amount.",
+    "After costs, the picture changes. Investors as a group pay fees, trading costs, advice charges and taxes, so as a group they must earn less than the market. Bogle calls this the relentless rules of humble arithmetic. Beating the market is a game whose total, after the house takes its cut, is below zero.",
+    "An index fund avoids most of that cut. It owns every share in a broad market in proportion to its size, trades rarely and charges very little. It does not try to win the game; it settles for the market's return minus a small cost, and because the average competitor pays much more, the index fund ends up ahead of most of them.",
+    "This is a statement about the average. Some active managers will do better than an index fund in any given period. Bogle's question is whether an investor can know in advance which ones, and the next chapters argue that very few can.",
+    "The same logic holds for professionals. Large funds now make up most of the trading, so to beat the market a manager mostly has to beat other professionals, who are well informed and also charge fees.",
+    "Bogle also points out that the arithmetic works the same in every market, for shares and bonds, at home and abroad, because it depends only on costs and averages."
+   ]
+  },
+  {
+   "title": "How costs compound against you",
+   "text": [
+    "Investors watch returns closely and barely notice costs, because a fee of one or two percent a year sounds small. Bogle's point is that costs compound just as returns do. Over decades, a small annual difference grows into a large share of the final sum.",
+    "A simple illustration, ours and not the book's, shows the shape. Suppose a market returns seven percent a year. An investor paying very little keeps nearly all of that. Another paying two percent a year in all costs keeps five. Over forty years, money growing at seven percent multiplies roughly fifteen times, while at five percent it multiplies about seven times. The second investor ends with less than half as much, from the same market.",
+    "Bogle counts every cost: the fund's published expense ratio, the hidden costs of trading inside the fund, sales charges, the fees of advisers and the taxes that frequent trading creates. Added together, he argues, the typical actively managed fund takes a large share of what the market provides.",
+    "His conclusion is a rule anyone can apply. Because future returns are unknown but costs are known in advance, cost is the single most reliable predictor of how a fund will do relative to others. When choosing between similar options, choose the cheapest.",
+    "Costs also hide in places investors rarely look, such as the difference between the price a fund pays for a share and the price it could sell it for.",
+    "In the decades the book covers, he argues, the gap between what the market earned and what the average fund investor kept was large, and costs explained most of it."
+   ]
+  },
+  {
+   "title": "Where returns really come from",
+   "text": [
+    "Bogle splits the long term return of shares into two parts. The investment return comes from the businesses themselves: the dividends they pay plus the growth in their earnings. The speculative return comes from changes in how much investors are willing to pay for each unit of earnings, which rises in optimistic years and falls in fearful ones.",
+    "Over long periods, he shows, the investment return does most of the work. The speculative part swings wildly from decade to decade, adding to returns when prices start low and subtracting when they start high, but it tends to cancel out over very long spans.",
+    "This split explains why patience works. An investor who owns businesses and holds them collects the investment return, which grows with the economy. An investor who trades on mood is betting on the speculative part, which nobody can forecast reliably.",
+    "It also explains why Bogle distrusts stories about a new era. When prices rise far faster than earnings, the speculative part is borrowing from the future. He lived through the bubble of the late 1990s and reminds readers that its paper gains disappeared when the speculative part reversed.",
+    "For anyone saving for decades, this is reassuring. The part of the return that can be reasonably expected depends on businesses doing their ordinary work, and that is what an index fund owns. The part that depends on mood is a gamble whichever way it goes."
+   ]
+  },
+  {
+   "title": "Yesterday's winners, tomorrow's losers",
+   "text": [
+    "If some managers beat the market, why not simply buy the funds that did best recently? Bogle's answer is reversion to the mean. Funds at the top of the rankings in one period tend to drift back toward average, or below it, in the next.",
+    "Part of the reason is luck. In a large field, some managers will have excellent records by chance, just as some coin flippers will get many heads in a row. Part is size: a successful fund attracts money, grows large and loses the nimbleness that helped it. And part is style: an approach that suited one kind of market may suit the next one poorly.",
+    "Investors make this worse by arriving late. Money pours into funds after their best years and leaves after their worst, so the average investor in a fund often earns less than the fund itself. Bogle stresses this gap between what funds earn and what their investors earn as one of the costs of emotion.",
+    "The lesson is to be wary of past performance as a guide, especially short records. A long record of low costs tells you more about the future than a short record of high returns.",
+    "Bogle also notes that many funds that do badly are quietly closed or merged into others, so published averages of surviving funds look better than the experience of the investors who owned them. The full record, including the funds that vanished, is weaker still."
+   ]
+  },
+  {
+   "title": "Buy the haystack",
+   "text": [
+    "Bogle's most quoted advice compresses the argument: stop hunting for the needle and \"buy the haystack\". Searching for the rare manager or share that will outperform is costly and uncertain. Owning the whole market guarantees a fair share of what all businesses earn.",
+    "He favours the broadest possible index, one covering the whole stock market, held for decades. He treats narrower or cleverer variations with suspicion: funds built around a sector, a theme or a formula meant to beat the plain index. Many of them, he argues, add costs and new bets while promising the safety of indexing.",
+    "He applies the same caution to exchange traded funds. He respects them when used as low cost index funds and held, but he warns that the ability to trade them all day invites exactly the behaviour that hurts returns. The vehicle matters less than whether the investor holds still.",
+    "Indexing is not a way to get rich quickly. It is a way to make sure that the returns of the businesses you own reach you, and not the people standing between you and them.",
+    "The haystack also spares the investor the work of choosing, which removes a tempting source of mistakes. A broad index fund does not need to be watched every day, and a portfolio that needs no attention is one an investor is less likely to spoil.",
+    "He adds that indexing is open to almost anyone, since broad index funds can be bought in small amounts and need no special knowledge to hold."
+   ]
+  },
+  {
+   "title": "Bonds, balance and your age",
+   "text": [
+    "Owning shares alone exposes an investor to deep falls, and Bogle does not pretend otherwise. His answer is a balance between shares and bonds, chosen to fit the person. Bonds usually return less over the long run, but they fall much less in bad years and give the investor something steady to hold.",
+    "He offers a rough starting rule: hold a share of bonds close to your age, so a thirty year old might hold around thirty percent in bonds and a sixty year old around sixty. He presents this as a guide to adjust, not a law. Someone with a secure pension, for example, may hold more in shares.",
+    "The same arithmetic applies to bonds as to shares. Bond funds differ little in what they own, so their costs make most of the difference between them. Low cost bond index funds, he argues, are as sensible as low cost share index funds.",
+    "The deeper point is that the best allocation is the one an investor can keep through a crash. A mix that looks optimal on paper is worthless if its owner sells in panic halfway through a bad year.",
+    "Rebalancing keeps the mix on course. When shares have risen sharply the investor sells a little of them and buys bonds, and the reverse after a fall. This is a calm rule for doing, almost mechanically, what fear and greed would resist."
+   ]
+  },
+  {
+   "title": "Simple is not the same as easy",
+   "text": [
+    "Bogle closes by admitting that his strategy is simple but not easy. It asks investors to accept the market's return, to ignore the news, to resist the excitement of trading and to keep doing nothing for decades. Most of the industry earns its money by persuading people to do otherwise.",
+    "He gathers his advice into a few habits. Own a broad, low cost index fund. Keep costs, including taxes and trading, as close to zero as possible. Choose a sensible balance of shares and bonds for your age and circumstances, and adjust it slowly. Invest steadily, through good markets and bad. Do not try to time the market.",
+    "Bogle was candid that index funds will never top the rankings in any single year, and that the excitement of finding a winner is part of what keeps people trying. His case is that, over a lifetime, the quiet choice wins for most people, because it removes the two things that hurt investors most: costs and their own behaviour.",
+    "The idea has spread far since the book first appeared. Index funds now hold a large share of the market, which gives his common sense the strongest test of all: the decades of results that followed.",
+    "His closing message is about temperament as much as finance. Stay the course, he urged, and let time and low costs do the work that clever trading promises but rarely delivers."
+   ]
+  }
+ ],
+ "sources": [
+  "John C. Bogle, The Little Book of Common Sense Investing: The Only Way to Guarantee Your Fair Share of Stock Market Returns, 10th anniversary edition (Wiley, 2017; first published 2007), ISBN 9781119404507, https://openlibrary.org/isbn/9781119404507"
  ]
 }
 ''',

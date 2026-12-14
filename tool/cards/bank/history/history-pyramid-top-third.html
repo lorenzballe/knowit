@@ -152,7 +152,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   Kit.$('opts').children[2].click(); await w(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await w(400);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await w(400);
   const b = svgEl.getBoundingClientRect();
   if (!G || !(b.height > 0)) { await w(600); return; }
   const k = b.height / G.H;

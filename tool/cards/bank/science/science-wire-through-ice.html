@@ -130,7 +130,7 @@ Kit.onEnter.card = () => { if (!Kit.calm) { gsap.from('#pic', {opacity: 0, y: 12
 Kit.play.card = async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   Kit.$('opts').children[1].click(); await w(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await w(300);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await w(300);
   for (let i = 0; i < STEPS; i++) { tap(); await w(500); }
   await w(1600);
 };
