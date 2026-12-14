@@ -6245,7 +6245,7 @@ void main() {
         await _swipeCardAway(tester);
       }
       final Size card = tester.getSize(
-        find.byKey(const ValueKey('magic-card')),
+        find.byKey(const ValueKey('magic-card'), skipOffstage: false),
       );
 
       for (final Locale locale in AppLocalizations.supportedLocales) {
