@@ -227,7 +227,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                     onBack: _page > 0 ? _back : null,
                     onSkip: () => _finish(skipped: true),
                   ),
-                  SizedBox(height: screen.height < 700 ? 18 : 26),
+                  SizedBox(height: screen.height < 700 ? 6 : 12),
                   Expanded(
                     child: AnimatedSwitcher(
                       duration: _ms(context, 480),

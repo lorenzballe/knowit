@@ -309,8 +309,8 @@ class FirstDayScreen extends StatefulWidget {
   /// the confetti gone.
   static const Duration take = Duration(milliseconds: 3900);
 
-  /// The screen as it rises: a fade over the card the fifth left on the
-  /// table, a beat after the throw; for a reader who asked for less motion,
+  /// The screen as it rises: a quick fade in the moment the fifth card is
+  /// thrown, over a table the offer is kept off until it has gone; for a reader who asked for less motion,
   /// there at once.
   static Route<void> route(
     AppState app, {
@@ -319,7 +319,7 @@ class FirstDayScreen extends StatefulWidget {
     bool preview = false,
   }) => PageRouteBuilder<void>(
     fullscreenDialog: true,
-    transitionDuration: const Duration(milliseconds: 700),
+    transitionDuration: const Duration(milliseconds: 360),
     reverseTransitionDuration: const Duration(milliseconds: 280),
     pageBuilder: (_, _, _) => FirstDayScreen(
       app: app,
@@ -333,7 +333,7 @@ class FirstDayScreen extends StatefulWidget {
         : FadeTransition(
             opacity: CurvedAnimation(
               parent: animation,
-              curve: const Interval(0.2, 1, curve: Curves.easeOut),
+              curve: Curves.easeOut,
               reverseCurve: Curves.easeIn,
             ),
             child: child,
