@@ -208,7 +208,8 @@ void main() {
       expect(at[2].dx, at[0].dx);
       expect(at[3].dy, at[2].dy);
       expect(find.byType(ChallengeTile), findsNWidgets(4));
-      expect(find.byKey(const ValueKey('challenge-dots')), findsNothing);
+      // The day's crossword on the next page: two pages, and their dots.
+      expect(find.byKey(const ValueKey('challenge-dots')), findsOneWidget);
       // Each tile: the skill it trains, its emblem, the name; no figure
       // before there is one.
       expect(find.text('Sixty seconds'), findsOneWidget);
@@ -286,9 +287,11 @@ void main() {
         );
       }
       // In order is dealt from the bank's moments, not from the host's
-      // cards: it stays.
+      // cards: it stays; so does the day's crossword, which always has a
+      // grid.
       expect(find.byKey(const ValueKey('challenge-in-order')), findsOneWidget);
-      expect(find.byType(ChallengeTile), findsNWidgets(2));
+      expect(find.byKey(const ValueKey('challenge-crossword')), findsOneWidget);
+      expect(find.byType(ChallengeTile), findsNWidgets(3));
       await pumpSections(tester, host, [
         _section('quick-games', {
           'title': 'Challenges',

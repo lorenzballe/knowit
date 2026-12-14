@@ -8145,4 +8145,109 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get fiveScore => 'スコア';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return '最初の$n枚';
+  }
+
+  @override
+  String get xwTitle => '今日のクロスワード';
+
+  @override
+  String get xwSkill => '記憶';
+
+  @override
+  String get xwAsks => '今日のニュースを、小さな盤面で。';
+
+  @override
+  String get xwRules =>
+      '毎朝その日のニュースから作る小さなクロスワード。答えはどれも記事の中の言葉で、ヒントは記事そのものの一文です。読んだことがどれだけ残っているかを測ります。';
+
+  @override
+  String get xwHow => '答えは4〜8文字のアルファベットで、スペースやアクセントはありません。';
+
+  @override
+  String get xwMadeFrom => '元にした記事';
+
+  @override
+  String get xwEvergreen => '今日はニュースが少ないため、変わらない事実で盤面を作りました。';
+
+  @override
+  String xwWordCount(int count) {
+    return '$count語';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    return '$count本の記事';
+  }
+
+  @override
+  String get xwAcross => 'ヨコ';
+
+  @override
+  String get xwDown => 'タテ';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$direction$number';
+  }
+
+  @override
+  String get xwClues => 'ヒント';
+
+  @override
+  String get xwReveal => '表示';
+
+  @override
+  String get xwRevealHint => '1文字表示';
+
+  @override
+  String get xwDelete => '消去';
+
+  @override
+  String get xwPrev => '前のヒント';
+
+  @override
+  String get xwNext => '次のヒント';
+
+  @override
+  String get xwNotYet => 'もう少し：1〜2文字が違います。';
+
+  @override
+  String xwSolved(String time) {
+    return '$timeで完成';
+  }
+
+  @override
+  String get xwClean => 'すべて自力で。';
+
+  @override
+  String get xwFromNews => 'どの言葉も今日のニュースにありました。';
+
+  @override
+  String xwHelped(int count) {
+    return '$count文字の表示で完成。';
+  }
+
+  @override
+  String get xwTime => '時間';
+
+  @override
+  String get xwShown => '表示した文字';
+
+  @override
+  String get xwWords => '言葉';
+
+  @override
+  String get xwStories => '元にした記事';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return '$row行$column列、$letter';
+  }
+
+  @override
+  String get xwEmpty => '空白';
 }

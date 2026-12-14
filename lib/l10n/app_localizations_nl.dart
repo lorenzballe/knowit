@@ -8578,4 +8578,129 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get fiveScore => 'Score';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return 'Eerste $n';
+  }
+
+  @override
+  String get xwTitle => 'De kruiswoordpuzzel van de dag';
+
+  @override
+  String get xwSkill => 'Onthouden';
+
+  @override
+  String get xwAsks => 'Het nieuws van vandaag, in een klein rooster.';
+
+  @override
+  String get xwRules =>
+      'Een kleine kruiswoordpuzzel, elke ochtend gemaakt uit het nieuws van de dag: elk antwoord is een woord uit een van de verhalen, elke omschrijving een zin uit het verhaal zelf. Hij meet hoeveel van wat je leest blijft hangen.';
+
+  @override
+  String get xwHow =>
+      'Antwoorden hebben vier tot acht letters, zonder spaties of accenten.';
+
+  @override
+  String get xwMadeFrom => 'Gemaakt uit';
+
+  @override
+  String get xwEvergreen =>
+      'Er is vandaag weinig nieuws, dus het rooster bestaat uit dingen die waar blijven.';
+
+  @override
+  String xwWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count woorden',
+      one: '1 woord',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count verhalen',
+      one: '1 verhaal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwAcross => 'Horizontaal';
+
+  @override
+  String get xwDown => 'Verticaal';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$number $direction';
+  }
+
+  @override
+  String get xwClues => 'Omschrijvingen';
+
+  @override
+  String get xwReveal => 'Onthullen';
+
+  @override
+  String get xwRevealHint => 'Een letter onthullen';
+
+  @override
+  String get xwDelete => 'Wissen';
+
+  @override
+  String get xwPrev => 'Vorige omschrijving';
+
+  @override
+  String get xwNext => 'Volgende omschrijving';
+
+  @override
+  String get xwNotYet => 'Nog niet: een letter of twee klopt niet.';
+
+  @override
+  String xwSolved(String time) {
+    return 'Opgelost in $time';
+  }
+
+  @override
+  String get xwClean => 'Elk vakje zelf ingevuld.';
+
+  @override
+  String get xwFromNews => 'Elk woord stond in het nieuws van vandaag.';
+
+  @override
+  String xwHelped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Opgelost, met $count onthulde letters.',
+      one: 'Opgelost, met 1 onthulde letter.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwTime => 'Tijd';
+
+  @override
+  String get xwShown => 'Onthulde letters';
+
+  @override
+  String get xwWords => 'Woorden';
+
+  @override
+  String get xwStories => 'De verhalen erin';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return 'Rij $row, kolom $column, $letter';
+  }
+
+  @override
+  String get xwEmpty => 'leeg';
 }

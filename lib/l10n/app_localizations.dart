@@ -11822,6 +11822,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Score'**
   String get fiveScore;
+
+  /// Paywall comparison, Free column: on the free plan only the first n cards of each mini-course and book open. Very short (fits ~60pt).
+  ///
+  /// In en, this message translates to:
+  /// **'First {n}'**
+  String paywallFreeFirst(int n);
+
+  /// The name of the daily crossword made from the day's news, on its tile among Explore's challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'The day\'s crossword'**
+  String get xwTitle;
+
+  /// The skill the daily crossword trains, in small capitals on its tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall'**
+  String get xwSkill;
+
+  /// A quiet line on the crossword's tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s news, in a small grid.'**
+  String get xwAsks;
+
+  /// The daily crossword: Rules.
+  ///
+  /// In en, this message translates to:
+  /// **'A small crossword made each morning from the day\'s news: every answer is a word from one of the stories, and every clue is the story\'s own sentence. It measures how much of what you read stays with you.'**
+  String get xwRules;
+
+  /// The daily crossword: How.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers are four to eight letters, without spaces or accents.'**
+  String get xwHow;
+
+  /// The daily crossword: MadeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Made from'**
+  String get xwMadeFrom;
+
+  /// The daily crossword: Evergreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s news is thin, so today\'s grid is made of things that stay true.'**
+  String get xwEvergreen;
+
+  /// The daily crossword: WordCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 word} other{{count} words}}'**
+  String xwWordCount(int count);
+
+  /// The daily crossword: StoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 story} other{{count} stories}}'**
+  String xwStoryCount(int count);
+
+  /// The daily crossword: Across.
+  ///
+  /// In en, this message translates to:
+  /// **'Across'**
+  String get xwAcross;
+
+  /// The daily crossword: Down.
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get xwDown;
+
+  /// A clue's label in the crossword: its number and direction, e.g. '3 Across'.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} {direction}'**
+  String xwClueHead(int number, String direction);
+
+  /// The daily crossword: Clues.
+  ///
+  /// In en, this message translates to:
+  /// **'Clues'**
+  String get xwClues;
+
+  /// The daily crossword: Reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal'**
+  String get xwReveal;
+
+  /// The daily crossword: RevealHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reveal a letter'**
+  String get xwRevealHint;
+
+  /// The daily crossword: Delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get xwDelete;
+
+  /// The daily crossword: Prev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous clue'**
+  String get xwPrev;
+
+  /// The daily crossword: Next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next clue'**
+  String get xwNext;
+
+  /// The daily crossword: NotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite: a letter or two is wrong.'**
+  String get xwNotYet;
+
+  /// The crossword's result: how long it took, e.g. 'Solved in 3:42'.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved in {time}'**
+  String xwSolved(String time);
+
+  /// The daily crossword: Clean.
+  ///
+  /// In en, this message translates to:
+  /// **'Every square your own.'**
+  String get xwClean;
+
+  /// The daily crossword: FromNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Every word was in today\'s news.'**
+  String get xwFromNews;
+
+  /// The daily crossword: Helped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Solved, with 1 letter shown.} other{Solved, with {count} letters shown.}}'**
+  String xwHelped(int count);
+
+  /// The daily crossword: Time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get xwTime;
+
+  /// The daily crossword: Shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters shown'**
+  String get xwShown;
+
+  /// The daily crossword: Words.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get xwWords;
+
+  /// The daily crossword: Stories.
+  ///
+  /// In en, this message translates to:
+  /// **'The stories in it'**
+  String get xwStories;
+
+  /// What a screen reader says for one square of the crossword.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {column}, {letter}'**
+  String xwSquare(int row, int column, String letter);
+
+  /// The daily crossword: Empty.
+  ///
+  /// In en, this message translates to:
+  /// **'empty'**
+  String get xwEmpty;
 }
 
 class _AppLocalizationsDelegate

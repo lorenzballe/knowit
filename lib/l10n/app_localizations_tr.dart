@@ -8404,4 +8404,129 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fiveScore => 'Skor';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return 'İlk $n';
+  }
+
+  @override
+  String get xwTitle => 'Günün bulmacası';
+
+  @override
+  String get xwSkill => 'Hatırlama';
+
+  @override
+  String get xwAsks => 'Bugünün haberleri, küçük bir ızgarada.';
+
+  @override
+  String get xwRules =>
+      'Her sabah günün haberlerinden hazırlanan küçük bir bulmaca: her cevap haberlerden birinin bir kelimesi, her ipucu haberin kendi cümlesi. Okuduklarının ne kadarının aklında kaldığını ölçer.';
+
+  @override
+  String get xwHow =>
+      'Cevaplar dört ile sekiz harf arasıdır; boşluk ve aksan yoktur.';
+
+  @override
+  String get xwMadeFrom => 'Kaynak haberler';
+
+  @override
+  String get xwEvergreen =>
+      'Bugün haber az; ızgara doğruluğunu koruyan şeylerden yapıldı.';
+
+  @override
+  String xwWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kelime',
+      one: '1 kelime',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count haber',
+      one: '1 haber',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwAcross => 'Soldan sağa';
+
+  @override
+  String get xwDown => 'Yukarıdan aşağı';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$number $direction';
+  }
+
+  @override
+  String get xwClues => 'İpuçları';
+
+  @override
+  String get xwReveal => 'Göster';
+
+  @override
+  String get xwRevealHint => 'Bir harf göster';
+
+  @override
+  String get xwDelete => 'Sil';
+
+  @override
+  String get xwPrev => 'Önceki ipucu';
+
+  @override
+  String get xwNext => 'Sonraki ipucu';
+
+  @override
+  String get xwNotYet => 'Henüz değil: bir iki harf yanlış.';
+
+  @override
+  String xwSolved(String time) {
+    return '$time sürede çözüldü';
+  }
+
+  @override
+  String get xwClean => 'Her kare senin.';
+
+  @override
+  String get xwFromNews => 'Her kelime bugünün haberlerindeydi.';
+
+  @override
+  String xwHelped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Çözüldü, $count harf gösterildi.',
+      one: 'Çözüldü, 1 harf gösterildi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwTime => 'Süre';
+
+  @override
+  String get xwShown => 'Gösterilen harf';
+
+  @override
+  String get xwWords => 'Kelime';
+
+  @override
+  String get xwStories => 'İçindeki haberler';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return 'Satır $row, sütun $column, $letter';
+  }
+
+  @override
+  String get xwEmpty => 'boş';
 }

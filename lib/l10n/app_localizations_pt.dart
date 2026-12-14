@@ -8633,4 +8633,129 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get fiveScore => 'Pontuação';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return 'Primeiras $n';
+  }
+
+  @override
+  String get xwTitle => 'As palavras cruzadas do dia';
+
+  @override
+  String get xwSkill => 'Memória';
+
+  @override
+  String get xwAsks => 'As notícias de hoje, numa grelha pequena.';
+
+  @override
+  String get xwRules =>
+      'Umas pequenas palavras cruzadas feitas todas as manhãs com as notícias do dia: cada resposta é uma palavra de uma das histórias e cada pista, uma frase da própria história. Medem quanto do que lê lhe fica.';
+
+  @override
+  String get xwHow =>
+      'As respostas têm de quatro a oito letras, sem espaços nem acentos.';
+
+  @override
+  String get xwMadeFrom => 'Feitas com';
+
+  @override
+  String get xwEvergreen =>
+      'Hoje há poucas notícias, por isso a grelha é feita de coisas que continuam verdadeiras.';
+
+  @override
+  String xwWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count palavras',
+      one: '1 palavra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count histórias',
+      one: '1 história',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwAcross => 'Horizontais';
+
+  @override
+  String get xwDown => 'Verticais';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$number $direction';
+  }
+
+  @override
+  String get xwClues => 'Pistas';
+
+  @override
+  String get xwReveal => 'Revelar';
+
+  @override
+  String get xwRevealHint => 'Revelar uma letra';
+
+  @override
+  String get xwDelete => 'Apagar';
+
+  @override
+  String get xwPrev => 'Pista anterior';
+
+  @override
+  String get xwNext => 'Pista seguinte';
+
+  @override
+  String get xwNotYet => 'Ainda não: uma ou duas letras estão erradas.';
+
+  @override
+  String xwSolved(String time) {
+    return 'Resolvidas em $time';
+  }
+
+  @override
+  String get xwClean => 'Cada casa, sua.';
+
+  @override
+  String get xwFromNews => 'Cada palavra estava nas notícias de hoje.';
+
+  @override
+  String xwHelped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Resolvidas, com $count letras reveladas.',
+      one: 'Resolvidas, com 1 letra revelada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwTime => 'Tempo';
+
+  @override
+  String get xwShown => 'Letras reveladas';
+
+  @override
+  String get xwWords => 'Palavras';
+
+  @override
+  String get xwStories => 'As histórias que contém';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return 'Linha $row, coluna $column, $letter';
+  }
+
+  @override
+  String get xwEmpty => 'vazia';
 }

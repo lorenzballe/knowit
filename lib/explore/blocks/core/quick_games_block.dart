@@ -39,13 +39,16 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../data/daily_crossword.dart';
 import '../../../data/dated_lines.dart';
+import '../../../data/news_paper.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../widgets/explore/challenge_kit.dart';
 import '../../../widgets/explore/challenge_marks.dart';
 import '../../../widgets/explore/challenge_screen.dart';
 import '../../../widgets/explore/challenges.dart';
+import '../../../widgets/explore/crossword_game.dart';
 import '../../../widgets/explore/sixty_game.dart';
 import '../../../widgets/explore/time_games.dart';
 import '../../explore_block.dart';
@@ -106,6 +109,7 @@ class QuickGame {
     'sixty' => l.sixtyTitle,
     'bets-range' => l.betsRangeTitle,
     'in-order' => l.inOrderTitle,
+    'crossword' => l.xwTitle,
     _ => l.betsBiggerTitle,
   };
 
@@ -114,6 +118,7 @@ class QuickGame {
     'sixty' => l.sixtySkill,
     'bets-range' => l.rangeSkill,
     'in-order' => l.inOrderSkill,
+    'crossword' => l.xwSkill,
     _ => l.biggerSkill,
   };
 
@@ -122,6 +127,7 @@ class QuickGame {
     'sixty' => l.sixtyAsks,
     'bets-range' => l.rangeAsks,
     'in-order' => l.inOrderAsks,
+    'crossword' => l.xwAsks,
     _ => l.biggerAsks,
   };
 
@@ -131,6 +137,10 @@ class QuickGame {
     if (key == 'sixty') {
       final int best = host.app.sixtyBest;
       return best > 0 ? (label: l.challengeBest, value: '$best/8') : null;
+    }
+    if (key == 'crossword') {
+      final String? time = CrosswordChallenge.todayTime();
+      return time == null ? null : (label: l.challengeToday, value: time);
     }
     final TimeGame? time = _timeOf(key);
     if (time == null) return null;
@@ -158,6 +168,9 @@ class QuickGame {
   /// the engine asks it of every section — only what it would draw, thrown
   /// away — or, for a game of time, of the day's moments.
   bool playable(BuildContext context, ExploreHost host, ExploreSection inner) {
+    // The day's crossword always has a grid: the news's, or the
+    // evergreen one.
+    if (key == 'crossword') return true;
     final ExploreBlock? b = block;
     if (b != null) return b.build(context, host, inner) != null;
     final TimeGame? time = _timeOf(key);
@@ -171,8 +184,8 @@ TimeGame? _timeOf(String key) => switch (key) {
   _ => null,
 };
 
-/// The four games, each its own skill: speed (Sixty seconds), comparison
-/// (Which is bigger?), calibration (Bet a range) and chronology (In order).
+/// The games, each its own skill: speed (Sixty seconds), comparison
+/// (Which is bigger?), calibration (Bet a range) and chronology (In order), and recall (the day's crossword, made from the news).
 /// The rest were cut in December 2026: too many, and some the same game
 /// twice. A game of bets on its page has its tiles one under another
 /// (`size` `l`), the width of the page.
@@ -221,7 +234,34 @@ const List<QuickGame> kQuickGames = [
     mark: ChallengeMark.order,
     play: _inOrder,
   ),
+  QuickGame(
+    key: 'crossword',
+    tone: ChallengeTone(
+      Color(0xFF4E2E8A),
+      Color(0xFFC3A8F2),
+      Color(0xFF9B5CFF),
+    ),
+    mark: ChallengeMark.crossword,
+    play: _crossword,
+  ),
 ];
+
+/// The day's crossword: the newest paper's stories, or the evergreen grid.
+ChallengeGame? _crossword(
+  ExploreHost host,
+  ExploreSection inner,
+  String title,
+) {
+  final DateTime now = NewsPaper.clock();
+  final List<Pill> stories = NewsPaper.today();
+  return CrosswordChallenge(
+    daily: DailyCrossword.of(
+      DateTime(now.year, now.month, now.day),
+      stories.isEmpty ? NewsPaper.on(now) : stories,
+    ),
+    title: title,
+  );
+}
 
 // ── What plays each game ─────────────────────────────────────────────────
 
