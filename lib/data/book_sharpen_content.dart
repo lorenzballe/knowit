@@ -19,7 +19,7 @@ final Map<String, BookSharpen> kBookSharpen = {
 BookSharpen? sharpenOf(String book) => kBookSharpen[book];
 
 const List<BookSharpen> _all = [
-  // Morgan Housel, The Psychology of Money (2020). Six parts.
+  // Morgan Housel, The Psychology of Money (2020). Eight parts.
   BookSharpen(
     book: 'the-psychology-of-money',
     checks: [
@@ -89,6 +89,24 @@ const List<BookSharpen> _all = [
           'Chasing last year\'s winner swaps a long game for a short one.',
         ),
       ]),
+      _Q(
+        'Most of the funds in your index tracker did poorly this year, but the total still rose. What does the chapter on tails say?',
+        [
+          _O(
+            'Something is wrong; drop the losers.',
+            'Many losers are normal. A few big winners carry the whole result.',
+          ),
+          _O(
+            'That is how it works: a small share of companies drives most of the gains.',
+            'Yes. Owning broadly means owning the rare outliers that pay for everything else.',
+            right: true,
+          ),
+          _O(
+            'Pick only the future winners next time.',
+            'Nobody reliably knows them in advance, which is why breadth matters.',
+          ),
+        ],
+      ),
       _Q('A neighbour drives a new luxury car. What can you conclude?', [
         _O(
           'They are wealthy.',
@@ -104,6 +122,24 @@ const List<BookSharpen> _all = [
           'You don\'t know that either. The chapter asks you to stop reading wealth off visible spending.',
         ),
       ]),
+      _Q(
+        'You could take a higher-paid job with longer hours and less say over your time. What would Housel weigh most?',
+        [
+          _O(
+            'The salary, since more money means more security.',
+            'Money helps, but he ranks control over your time as its highest dividend.',
+          ),
+          _O(
+            'How much control over your own time each choice leaves you.',
+            'Yes. Control over your time predicts contentment better than income alone.',
+            right: true,
+          ),
+          _O(
+            'What friends will think of the new title.',
+            'He notes that people admire the trappings, not the person. Status buys less than you expect.',
+          ),
+        ],
+      ),
       _Q('Building your plan, how do you apply "room for error"?', [
         _O(
           'Assume the best case so the plan looks achievable.',
@@ -164,7 +200,7 @@ const List<BookSharpen> _all = [
     ],
   ),
 
-  // Benjamin Graham, The Intelligent Investor (1949). Six parts.
+  // Benjamin Graham, The Intelligent Investor (1949). Eight parts.
   BookSharpen(
     book: 'the-intelligent-investor',
     checks: [
@@ -220,6 +256,24 @@ const List<BookSharpen> _all = [
         ),
       ]),
       _Q(
+        'Prices are rising fast and your savings sit entirely in bonds. Graham\'s view?',
+        [
+          _O(
+            'Bonds are safe, so stay put.',
+            'Fixed payments lose buying power when prices rise. All bonds carries a quiet risk.',
+          ),
+          _O(
+            'Hold a mix of bonds and stocks, without overpaying for shares.',
+            'Yes. Stocks are a partial hedge, so he wants balance and attention to price.',
+            right: true,
+          ),
+          _O(
+            'Sell all bonds and buy stocks at any price.',
+            'Fear of inflation can push you into an expensive market, trading one risk for another.',
+          ),
+        ],
+      ),
+      _Q(
         'Two companies: one exciting with a high price to earnings, one dull, steady and cheap. Graham\'s lens?',
         [
           _O(
@@ -252,6 +306,24 @@ const List<BookSharpen> _all = [
           _O(
             'Willingness to trade often.',
             'Frequent trading adds costs and mistakes, not skill.',
+          ),
+        ],
+      ),
+      _Q(
+        'A company you own keeps hoarding cash with no clear plan for it. What would Graham have you do?',
+        [
+          _O(
+            'Nothing; managers know best.',
+            'He thought shareholders were too passive. Owners have the right to ask.',
+          ),
+          _O(
+            'Ask management to justify the retained cash or pay it out, and vote on that basis.',
+            'Yes. Act like a careful owner: retained profits must earn their keep.',
+            right: true,
+          ),
+          _O(
+            'Sell at once without looking further.',
+            'That skips the owner\'s job of judging the managers by their results.',
           ),
         ],
       ),
@@ -318,7 +390,7 @@ const List<BookSharpen> _all = [
     ],
   ),
 
-  // Daniel Kahneman, Thinking, Fast and Slow (2011). Seven parts.
+  // Daniel Kahneman, Thinking, Fast and Slow (2011). Eight parts.
   BookSharpen(
     book: 'thinking-fast-and-slow',
     checks: [
@@ -406,6 +478,24 @@ const List<BookSharpen> _all = [
           _O(
             'None: experts are always wrong.',
             'Some intuitions, like a nurse\'s or a firefighter\'s, are reliable. It depends on the field.',
+          ),
+        ],
+      ),
+      _Q(
+        'Your team says the new app will take three months. How do you use the outside view?',
+        [
+          _O(
+            'Trust the team; they know the details best.',
+            'Detailed inside views are exactly where the planning fallacy lives.',
+          ),
+          _O(
+            'Check how long similar projects took, start from that, then adjust.',
+            'Yes. Start from the base rate of comparable cases, then adjust for real differences.',
+            right: true,
+          ),
+          _O(
+            'Add a week to be safe.',
+            'A small pad still starts from the hopeful plan, not from what usually happens.',
           ),
         ],
       ),
