@@ -6,8 +6,8 @@
 ///
 /// [NewsWeekPage]: the recap. At the top the headline summary ("Your week
 /// in 4 minutes"), the briefing to listen to and the week's biggest
-/// stories; then the week's themes, each a short paragraph made of its
-/// stories' own lines and the stories themselves to open. All of it can be
+/// stories; then the week's themes, each its stories with their own
+/// one-line takeaways, the rest behind "Show more". All of it can be
 /// heard as one continuous briefing through the app's player, so the mini
 /// player carries it like any story ([newsListenWeek]).
 ///
@@ -17,6 +17,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import '../../courses/mini_dock.dart' show voiceDockRoom;
 import '../../courses/voice.dart' show VoicePlayer;
 import '../../data/news_paper.dart';
 import '../../data/news_week.dart';
@@ -81,7 +82,7 @@ class NewsWeekSection extends StatelessWidget {
     final int minutes = w.minutes(newsWeekWords(context));
     void open() => NewsWeekPage.open(context, isRead: isRead, onRead: onRead);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 36, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
       child: Semantics(
         button: true,
         hint: l.newsWeekOpen,
@@ -268,14 +269,15 @@ class NewsWeekPage extends StatelessWidget {
       body: Stack(
         children: [
           SoftTop(
-            depth: barTop + 44 + 56,
+            rest: safe.top,
+            depth: barTop + 44 + 8,
             child: ListView(
               key: const ValueKey('news-week'),
               padding: EdgeInsets.fromLTRB(
                 0,
                 barTop + 44 + 18,
                 0,
-                safe.bottom + 48,
+                safe.bottom + voiceDockRoom(context) + 48,
               ),
               children: w.isEmpty
                   ? [_Empty(title: l.newsWeekTitle)]
@@ -455,8 +457,9 @@ class _ListenPanel extends StatelessWidget {
   }
 }
 
-/// One theme: its number and desk, a paragraph, and its stories to open.
-class _Theme extends StatelessWidget {
+/// One theme: its number and desk, then its stories, each with its own
+/// one-line takeaway; the first few, the rest behind "Show more".
+class _Theme extends StatefulWidget {
   const _Theme({
     required this.index,
     required this.theme,
@@ -470,15 +473,32 @@ class _Theme extends StatelessWidget {
   final void Function(Pill) onOpen;
 
   @override
+  State<_Theme> createState() => _ThemeState();
+}
+
+class _ThemeState extends State<_Theme> {
+  bool _all = false;
+
+  @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
+    final NewsTheme theme = widget.theme;
     final NewsDesk desk = newsDeskOf(context, theme.desk);
+    final Color mark = desk.mark(context);
     final String locale = Localizations.localeOf(context).toLanguageTag();
     final DateFormat day = DateFormat.E(locale);
+    final List<Pill> stories = _all ? theme.stories : theme.shown;
+    final TextStyle head = AppText.display(
+      size: 26,
+      weight: FontWeight.w600,
+      height: 1.1,
+      spacing: -0.5,
+      color: p.ink,
+    );
     return Padding(
       key: ValueKey('news-week-theme-${theme.desk}'),
-      padding: const EdgeInsets.fromLTRB(_gutter, 40, _gutter, 0),
+      padding: const EdgeInsets.fromLTRB(_gutter, 44, _gutter, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -487,101 +507,140 @@ class _Theme extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             children: [
               Text(
-                (index + 1).toString().padLeft(2, '0'),
-                style: AppText.display(
-                  size: 15,
-                  weight: FontWeight.w500,
-                  color: desk.mark(context),
-                ),
+                (widget.index + 1).toString().padLeft(2, '0'),
+                style: head.copyWith(fontWeight: FontWeight.w400, color: mark),
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  desk.name,
-                  style: AppText.display(
-                    size: 26,
-                    weight: FontWeight.w600,
-                    height: 1.1,
-                    spacing: -0.5,
-                    color: p.ink,
-                  ),
-                ),
-              ),
+              const SizedBox(width: 12),
+              Expanded(child: Text(desk.name, style: head)),
               Text(
                 l.newsStories(theme.total),
                 style: AppText.body(size: 13, color: p.inkMuted),
               ),
             ],
           ),
-          if (theme.summary.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text(
-              theme.summary,
-              style: AppText.body(
-                size: 16,
-                height: 1.5,
-                color: p.ink.withValues(alpha: 0.78),
-              ),
+          const SizedBox(height: 8),
+          for (final Pill s in stories)
+            _ThemeStory(
+              pill: s,
+              mark: mark,
+              day: day.format((s.scene! as NewsScene).date),
+              read: widget.isRead(s),
+              onTap: () => widget.onOpen(s),
             ),
-          ],
-          const SizedBox(height: 10),
-          for (final Pill s in theme.stories)
+          if (theme.more > 0 && !_all)
             Semantics(
               button: true,
               child: GestureDetector(
-                key: ValueKey('news-week-story-${s.id}'),
+                key: ValueKey('news-week-more-${theme.desk}'),
                 behavior: HitTestBehavior.opaque,
-                onTap: () => onOpen(s),
+                onTap: () => setState(() => _all = true),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  padding: const EdgeInsets.fromLTRB(15, 10, 0, 4),
                   child: Row(
                     children: [
-                      Container(
-                        width: 3,
-                        height: 34,
-                        decoration: BoxDecoration(
-                          color: desk.mark(context).withValues(alpha: 0.55),
-                          borderRadius: BorderRadius.circular(2),
+                      Text(
+                        '+ ${l.newsStories(theme.more)}',
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w600,
+                          color: mark,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              (s.scene! as NewsScene).headline,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.body(
-                                size: 15,
-                                weight: FontWeight.w600,
-                                height: 1.3,
-                                color: isRead(s) ? p.inkMuted : p.ink,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              day.format((s.scene! as NewsScene).date),
-                              style: AppText.body(
-                                size: 12.5,
-                                color: p.inkMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        size: 20,
-                        color: p.inkMuted,
-                      ),
+                      Icon(Icons.expand_more_rounded, size: 20, color: mark),
                     ],
                   ),
                 ),
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// A theme's story: headline, its own first sentence, the day.
+class _ThemeStory extends StatelessWidget {
+  const _ThemeStory({
+    required this.pill,
+    required this.mark,
+    required this.day,
+    required this.read,
+    required this.onTap,
+  });
+
+  final Pill pill;
+  final Color mark;
+  final String day;
+  final bool read;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final String line = NewsWeek.takeaway(pill);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey('news-week-story-${pill.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 11),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Container(
+                  width: 5,
+                  height: 5,
+                  decoration: BoxDecoration(
+                    color: mark,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      (pill.scene! as NewsScene).headline,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.display(
+                        size: 17,
+                        weight: FontWeight.w600,
+                        height: 1.25,
+                        spacing: -0.2,
+                        color: read ? p.inkMuted : p.ink,
+                      ),
+                    ),
+                    if (line.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        line,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 14.5,
+                          height: 1.4,
+                          color: p.ink.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 4),
+                    Text(
+                      day,
+                      style: AppText.body(size: 12.5, color: p.inkMuted),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

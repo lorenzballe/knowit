@@ -296,7 +296,16 @@ class _Deeper extends StatelessWidget {
 /// It grows in as the list leaves its top; at the top there is nothing to
 /// dissolve, and nothing is drawn.
 class SoftTop extends StatefulWidget {
-  const SoftTop({super.key, required this.child, this.depth = 64});
+  const SoftTop({
+    super.key,
+    required this.child,
+    this.depth = 64,
+    this.rest = 0,
+  });
+
+  /// How deep the edge is at the list's top: the status bar's room where
+  /// the page runs under it, as Explore's does; none by default.
+  final double rest;
 
   /// The list, filling the room.
   final Widget child;
@@ -347,7 +356,7 @@ class _SoftTopState extends State<SoftTop> {
             builder: (context, scrolled, _) => TopEdge(
               key: const ValueKey('soft-top'),
               ground: context.p.surface,
-              rest: 0,
+              rest: widget.rest,
               strength: (scrolled / widget.depth).clamp(0.0, 1.0),
             ),
           ),

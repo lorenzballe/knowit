@@ -214,8 +214,13 @@ void main() {
     final NewsTheme world = w.themes.first;
     expect(world.total, 3);
     expect(world.stories.first.id, anyOf('w1', 'w2'));
-    expect(world.summary, contains('Envoys from both sides met'));
-    expect(world.summary, isNot(contains('A deal on prisoners')));
+    expect(world.stories, hasLength(3));
+    final String w1 = NewsWeek.takeaway(
+      world.stories.firstWhere((p) => p.id == 'w1'),
+    );
+    expect(w1, contains('Envoys from both sides met'));
+    expect(w1, isNot(contains('A deal on prisoners')));
+    expect(w.top.first.id, 'w1');
     expect(w.top, hasLength(3));
     expect(w.days, hasLength(6));
     expect(w.isPartial, isFalse);
