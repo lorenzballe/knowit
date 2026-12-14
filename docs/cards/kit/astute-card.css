@@ -198,3 +198,18 @@ html.kit-app body .card .foot.kit-foot.kit-bare>.src.kit-door>.kit-go{margin-rig
 .turn:not(.over)>.back,.turn.over>.front{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .turn.over>.back,.turn:not(.over)>.front{visibility:visible!important;opacity:1!important}
 .kit-calm .turn>.face{transition:none!important}
+
+/* Before the answer the foot holds nothing the reader can see (the source and Why this card wait for the answer, above):
+   it was kept at its full height all the same, two rows of hidden words, an empty band between the card's content and the
+   save and share while the drawing above it was squeezed. Until the answer it is only the corner's row, and the column
+   above has the rest; the page draws again at its new size when the answer brings the foot back (every page does,
+   Kit.fitSvg / fitCanvas and onShow). From December 2026. */
+html.kit-app body .card .keep.gone~.foot.kit-foot,html.kit-app body .card .turn:not(.over) .face.front .foot.kit-foot{flex-direction:row;min-height:var(--kit-corner-h,0px);padding-right:var(--kit-corner-w,0px)}
+html.kit-app body .card .keep.gone~.foot.kit-foot>*,html.kit-app body .card .turn:not(.over) .face.front .foot.kit-foot>*{display:none!important}
+
+/* A picture of the card (env.preview, Kit's deeperFoot): no Go deeper and no source at its foot, only Tap to flip,
+   set as a native card's picture sets it on the shelf (lib/screens/today_done_view.dart: 10 points at the shelf's
+   324 across, semibold, tracked 1.1, the card's quiet ink), beside the save and share. */
+html.kit-preview body .card .foot>:not(.kit-flip){display:none!important}
+html.kit-preview body .card .foot{display:flex;align-items:center;min-height:var(--kit-corner-h,37px);padding-right:var(--kit-corner-w,88px);visibility:visible}
+html.kit-preview body .card .kit-flip{font:600 11.3px/1 var(--body);letter-spacing:1.1px;text-transform:uppercase;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

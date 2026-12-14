@@ -1980,5 +1980,17 @@
   "xwWords": "词",
   "xwStories": "其中的报道",
   "xwSquare": "第 {row} 行第 {column} 列，{letter}",
-  "xwEmpty": "空"
+  "xwEmpty": "空",
+  "newsWeek": "本周",
+  "newsWeekTitle": "本周新闻",
+  "newsWeekInMinutes": "{n, plural, other{{n}分钟读懂本周}}",
+  "newsWeekCount": "{themes, plural, other{{themes}个主题}}，{stories, plural, other{{stories}篇报道}}",
+  "newsWeekSoFar": "{n, plural, other{目前已有{n}天的新闻}}",
+  "newsWeekListen": "收听简报",
+  "newsWeekIntro": "这是你本周的新闻。",
+  "newsWeekOutro": "以上就是你的一周。想了解更多，随时可以在应用里阅读每篇报道。",
+  "newsWeekEmptyTitle": "本周回顾还在撰写中",
+  "newsWeekEmptyBody": "每天早上的新闻都会补充进来。过一两天再来，几分钟看完整整一周。",
+  "newsWeekTop": "本周要闻",
+  "newsWeekOpen": "阅读回顾"
 }

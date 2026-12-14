@@ -759,7 +759,13 @@ class _FrontFace extends StatelessWidget {
     // Set to the space rather than to a fixed size, so a short question is
     // not a line floating in a field of colour — but inside an editorial
     // band, not a poster one. At sixty-four points a five-word question
-    // shouted; the card is something you read, not a billboard.
+    // shouted; the card is something you read, not a billboard. Capped at
+    // thirty-four it left a long question in three quarters of the width
+    // with a field of empty colour above it (the owner, December 2026): a
+    // question of a sentence or more now takes the card's measure, up to
+    // forty-two, a short one stops at thirty-eight. It sits above the middle, where
+    // the eye lands on a page, not floating at its centre.
+    final double most = pill.question.length < 50 ? 38 : 42;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -767,8 +773,8 @@ class _FrontFace extends StatelessWidget {
           child: ScaledText(
             text: pill.question,
             min: 21,
-            max: 34,
-            alignment: Alignment.centerLeft,
+            max: most,
+            alignment: const Alignment(-1, -0.35),
             styleFor: (size) => AppText.display(
               size: size,
               weight: FontWeight.w600,

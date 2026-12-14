@@ -30,7 +30,6 @@ import '../../models/pill.dart';
 import '../../state/explore_play.dart';
 import '../../theme.dart';
 import '../../utils/share_link.dart';
-import '../hand_glass.dart' show LiquidGlass;
 import '../news/news_story_page.dart';
 import 'challenge_kit.dart';
 import 'challenge_screen.dart';
@@ -849,9 +848,10 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
           ),
         ),
         const SizedBox(height: 8),
-        Padding(
-          padding: EdgeInsets.fromLTRB(6, 0, 6, bottom > 0 ? bottom : 8),
-          child: CrosswordKeyboard(onLetter: _type, onDelete: _delete),
+        CrosswordKeyboard(
+          onLetter: _type,
+          onDelete: _delete,
+          bottom: bottom,
         ),
       ],
     );
@@ -1221,35 +1221,46 @@ class _Chevron extends StatelessWidget {
   );
 }
 
-/// The keyboard of the grid, the phone's own never: three rows of
-/// letters on a pane of glass, Delete at the end of the last.
+/// The keyboard of the grid, the phone's own never, but sized like it:
+/// the screen's full width, keys of an iPhone's proportions in three rows,
+/// Delete at the end of the last, the home indicator's room below.
 class CrosswordKeyboard extends StatelessWidget {
   const CrosswordKeyboard({
     super.key,
     required this.onLetter,
     required this.onDelete,
+    this.bottom = 0,
   });
 
   final ValueChanged<String> onLetter;
   final VoidCallback onDelete;
 
+  /// The safe area under the keys.
+  final double bottom;
+
   static const List<String> _rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+
+  /// The pitch of a row: a key of about 43pt and its gap, as on an
+  /// iPhone; a little less on the shortest screens.
+  static double rowHeight(double screenHeight) =>
+      screenHeight < 600 ? 46 : (screenHeight < 700 ? 52 : 54);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
     final Color key = p.isDark
-        ? p.ink.withValues(alpha: 0.13)
+        ? p.ink.withValues(alpha: 0.16)
         : p.surfaceRaised;
-    return LiquidGlass(
-      radius: 24,
+    final double h = rowHeight(MediaQuery.sizeOf(context).height);
+    return ColoredBox(
+      key: const ValueKey('crossword-keyboard'),
+      color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.06),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+        padding: EdgeInsets.fromLTRB(3, 6, 3, bottom > 0 ? bottom : 6),
         child: LayoutBuilder(
           builder: (context, box) {
             final double w = box.maxWidth / 10;
-            final double h = (w * 1.3).clamp(38.0, 46.0);
             Widget letter(String ch) => _Key(
               key: ValueKey('crossword-key-$ch'),
               width: w,
@@ -1261,12 +1272,13 @@ class CrosswordKeyboard extends StatelessWidget {
                 ch,
                 textScaler: TextScaler.noScaling,
                 style: AppText.body(
-                  size: 19,
-                  weight: FontWeight.w500,
+                  size: 22,
+                  weight: FontWeight.w400,
                   color: p.ink,
                 ),
               ),
             );
+            final double side = w * 1.5;
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1274,20 +1286,21 @@ class CrosswordKeyboard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      if (i == 2) SizedBox(width: side),
                       for (final String ch in row.split('')) letter(ch),
                       if (i == 2)
                         _Key(
                           key: const ValueKey('crossword-key-delete'),
-                          width: w * 1.6,
+                          width: side,
                           height: h,
                           colour: p.ink.withValues(
-                            alpha: p.isDark ? 0.22 : 0.1,
+                            alpha: p.isDark ? 0.08 : 0.12,
                           ),
                           label: l.xwDelete,
                           onTap: onDelete,
                           child: Icon(
                             Icons.backspace_outlined,
-                            size: 20,
+                            size: 22,
                             color: p.ink,
                           ),
                         ),
@@ -1332,11 +1345,14 @@ class _Key extends StatelessWidget {
         width: width,
         height: height,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 2.5, vertical: 3),
+          padding: EdgeInsets.symmetric(
+            horizontal: 3,
+            vertical: (height - 43).clamp(3.0, 5.5),
+          ),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: colour,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(6),
               boxShadow: context.p.isDark
                   ? null
                   : const [

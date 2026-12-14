@@ -9279,4 +9279,76 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get xwEmpty => 'пусто';
+
+  @override
+  String get newsWeek => 'Эта неделя';
+
+  @override
+  String get newsWeekTitle => 'Неделя в новостях';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ваша неделя за $n минут',
+      few: 'Ваша неделя за $n минуты',
+      one: 'Ваша неделя за минуту',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '$stories новостей',
+      few: '$stories новости',
+      one: '1 новость',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themes тем',
+      few: '$themes темы',
+      one: '1 тема',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Пока $n дней новостей',
+      few: 'Пока $n дня новостей',
+      one: 'Пока 1 день новостей',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => 'Слушать обзор';
+
+  @override
+  String get newsWeekIntro => 'Ваша неделя в новостях.';
+
+  @override
+  String get newsWeekOutro =>
+      'Это была ваша неделя. Все новости ждут в приложении, когда захочется подробностей.';
+
+  @override
+  String get newsWeekEmptyTitle => 'Ваша неделя ещё пишется';
+
+  @override
+  String get newsWeekEmptyBody =>
+      'Каждый утренний выпуск дополняет её. Загляните через день-два, чтобы увидеть всю неделю за несколько минут.';
+
+  @override
+  String get newsWeekTop => 'Главные новости';
+
+  @override
+  String get newsWeekOpen => 'Читать обзор';
 }

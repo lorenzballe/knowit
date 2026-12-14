@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612141521,
- "built": "2026-12-14T15:21:30Z",
+ "version": 202612141751,
+ "built": "2026-12-14T17:51:53Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -101718,18 +101718,18 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A coin rolls around an identical fixed coin. A scale with a draggable pin asks the reader to guess how many turns the rolling coin makes, then how sure they are. The reader can also drag the coin to roll it around.",
     "graded": false,
-    "page": "pages/maths-coin-rotation-paradox.html?v=72e4f08e903a",
-    "bytes": 18569,
+    "page": "pages/maths-coin-rotation-paradox.html?v=9414f96e39c3",
+    "bytes": 19143,
     "thumbs": {
-     "front": "thumbs/maths-coin-rotation-paradox-front.webp?v=15b767c5613e",
-     "back": "thumbs/maths-coin-rotation-paradox-back.webp?v=15b767c5613e",
+     "front": "thumbs/maths-coin-rotation-paradox-front.webp?v=75b790756c66",
+     "back": "thumbs/maths-coin-rotation-paradox-back.webp?v=75b790756c66",
      "ringed": {
-      "front": "thumbs/maths-coin-rotation-paradox-ringed-front.webp?v=8a6d88791426",
-      "back": "thumbs/maths-coin-rotation-paradox-ringed-back.webp?v=8a6d88791426"
+      "front": "thumbs/maths-coin-rotation-paradox-ringed-front.webp?v=746d0e8c4973",
+      "back": "thumbs/maths-coin-rotation-paradox-ringed-back.webp?v=746d0e8c4973"
      },
      "ringed_day": {
-      "front": "thumbs/maths-coin-rotation-paradox-ringed-day-front.webp?v=8a6d88791426",
-      "back": "thumbs/maths-coin-rotation-paradox-ringed-day-back.webp?v=8a6d88791426"
+      "front": "thumbs/maths-coin-rotation-paradox-ringed-day-front.webp?v=746d0e8c4973",
+      "back": "thumbs/maths-coin-rotation-paradox-ringed-day-back.webp?v=746d0e8c4973"
      }
     }
    },

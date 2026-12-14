@@ -441,6 +441,16 @@ class _TodayScreenState extends State<TodayScreen> {
 
   /// The day, being read. Unchanged from the screen this app has always
   /// opened on: the word Today, the streak beside it, the bars, the deck.
+  /// Whether the card after the fifth is kept out of sight: on the first
+  /// day, under the fifth card as it is read and thrown, and while the
+  /// celebration is up. It is not seen until the celebration has gone.
+  bool _offerHeld(AppState app) =>
+      _celebrating ||
+      (!app.todayCompleted &&
+          DebugLooks.firstDayEndPicked == FirstDayEndLook.celebration &&
+          app.firstDayCelebratedOn == null &&
+          isFirstDayDone(app));
+
   Widget _reading(BuildContext context, {required Key key}) {
     final app = widget.app;
     final Map<String, CardWhy> whys = _whys(app);
@@ -496,10 +506,20 @@ class _TodayScreenState extends State<TodayScreen> {
               // and it says where the reader's week has got to.
               trailing: app.isPlus
                   ? null
-                  : SixthCard(
-                      key: const ValueKey('magic-card'),
-                      app: app,
-                      onAction: () => _offer(context),
+                  // Kept out of sight while the first day's celebration is
+                  // up: the reward first, whole, and never over the offer;
+                  // the offer is what is left once it has gone.
+                  : AnimatedOpacity(
+                      opacity: _offerHeld(app) ? 0 : 1,
+                      duration: Duration(
+                        milliseconds: _offerHeld(app) ? 0 : 360,
+                      ),
+                      curve: Curves.easeOut,
+                      child: SixthCard(
+                        key: const ValueKey('magic-card'),
+                        app: app,
+                        onAction: () => _offer(context),
+                      ),
                     ),
               // How each card was read: a card thrown on is said with the
               // day moving on past it ('card advanced'); one left standing

@@ -252,6 +252,18 @@ const Kit = (() => {
   const FOOT = 'line', DEEPER = 'Go deeper';
   function deeperFoot() {
     if (!bridge() || !bridge().deeper) return;
+    // A picture of the card (env.preview: the finished day's shelf, the saved and liked shelves, Explore's feed,
+    // tool/cards/thumbs.cjs) is not the card played: Go deeper and the source wait for the card itself, and the foot
+    // says what a native card's picture says there, Tap to flip, in the same small capitals (today_done_view.dart).
+    if (env().preview) {
+      document.documentElement.classList.add('kit-preview');
+      document.querySelectorAll('.foot').forEach(foot => {
+        let flip = foot.querySelector(':scope > .kit-flip');
+        if (!flip) { flip = document.createElement('span'); flip.className = 'kit-flip'; foot.prepend(flip); }
+        flip.textContent = env().flip || 'TAP TO FLIP';
+      });
+      return;
+    }
     const e = env(), style = e.foot || FOOT, lead = e.deeper || DEEPER;
     const why = style === 'stack' || !bridge().why ? null : e.why || null;
     if (!['line', 'stack', 'pill', 'links'].includes(style)) return;

@@ -197,6 +197,12 @@ async function single() {
       subject: subjectName ? {key: topic, name: subjectName} : {key: topic},
       note: foot === 'stack' && day ? words.whyTitle : null,
       foot, deeper: words.deeperTitle, why: day ? words.whyTitle : null,
+      // SURE=app: asked how sure as the app asks (lib/models/pill.dart, SureAsk.of): an ungraded card never is, so its
+      // Kit.sure row hands the page no number at once (onPick(null) from on()). SURE=0: never asked, as a graded card
+      // with odds is on some days. Unset: always asked.
+      sure: process.env.SURE === '0' || (process.env.SURE === 'app' && web.graded === false) ? false : true,
+      // PREVIEW=1: the card as its picture is taken (tool/cards/thumbs.cjs): no Go deeper, Tap to flip at the foot.
+      ...(process.env.PREVIEW ? {preview: true, flip: 'TAP TO FLIP'} : {}),
       ...(hard ? {hard} : {})};
     await page.addInitScript(([e, b]) => { window.ASTUTE_ENV = e; window.ASTUTE_SEND = t => window.__astuteHeard(t); (0, eval)(b); }, [env, bridge]);
     page.on('pageerror', e => errors.push(e.message));
@@ -245,6 +251,7 @@ async function single() {
           await p.waitForTimeout(calm ? 800 : 3200);
         }
         const r = await p.evaluate(inspect);
+        if (process.env.DUMP) console.log(tag, stage, JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.card .in > *')].map(e => { const b = e.getBoundingClientRect(); return `${e.id || e.className}:${Math.round(b.top)}-${Math.round(b.bottom)}`; }))));
         // The drawing must come back as it was when the answer shows: not squeezed to make room, with the foot left bare.
         if (stage === 'start') { drawStart = r.drawH; fitStart = r.fit; }
         else if (drawStart && r.drawH < drawStart * .8 && r.foot > r.cardH * .07) r.issues.push(`the drawing shrinks at the end (${Math.round(drawStart)} to ${Math.round(r.drawH)}px) and leaves ${Math.round(r.foot)}px empty below`);

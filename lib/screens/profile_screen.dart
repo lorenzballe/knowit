@@ -383,10 +383,9 @@ class ProfileScreen extends StatelessWidget {
           // wall of coloured pills, but the skills picked with their levels;
           // or what What to learn's look the developer tools try puts here
           // (lib/widgets/learn_looks.dart), with the gap above it.
-          GuideSpot(
-            guide: guide,
-            order: 1,
-            child: LearnProfileBox(app: app),
+          LearnProfileBox(
+            app: app,
+            wrap: (box) => GuideSpot(guide: guide, order: 1, child: box),
           ),
           // Nothing to cover until something has been read: a list of
           // twenty subjects all reading zero is the same wall of nothing

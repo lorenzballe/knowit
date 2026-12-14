@@ -2,12 +2,11 @@
 /// side by side — a swipe brings the next four, and the dots under them
 /// say how many pages there are and which one is showing.
 ///
-/// A tile is set like an entry in a serious index, not drawn like a toy:
-/// on the app's own raised surface, a hairline round it, the skill the
-/// challenge trains in small capitals, its mark in the challenge's tone
-/// (challenge_marks.dart), the name in the app's serif, a quiet line on
-/// what it asks, and the reader's own figure where there is one, in
-/// tabular figures. Every tile is the same size on every page.
+/// A tile is a small poster in its challenge's own colour, no line round
+/// it: the game's illustrated art, the skill it trains in small capitals,
+/// the name in the app's serif, and a pill with the reader's own figure or
+/// an invitation to play (see [ChallengeTile]). Every tile is the same size
+/// on every page.
 ///
 /// A tile opens its challenge on a screen of its own
 /// (challenge_screen.dart): its panel grows into the page, its words fading
@@ -18,11 +17,13 @@ import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
-import '../../data/topics.dart' show inkOn;
+import '../../data/topics.dart' show inkOn, legibleOn;
 import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import 'challenge_marks.dart';
+import 'game_art.dart' show LiveChallengePoster, PosterColours;
 import 'parts.dart' show upper;
 
 /// A challenge's colour, from the subjects' wheel as the app's cards
@@ -189,9 +190,14 @@ class ChallengeGround extends StatelessWidget {
     this.foreground,
     this.foregroundSize,
     this.foregroundOpacity = 1,
+    this.deepen,
   });
 
   final Color colour;
+
+  /// The colour it deepens to at its far corner, a tile's wash; none for
+  /// a flat ground.
+  final Color? deepen;
 
   /// Whether it deepens a little to its corner, as the app's tiles do.
   final bool shade;
@@ -216,8 +222,14 @@ class ChallengeGround extends StatelessWidget {
     final Size? at = foregroundSize;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: shade || bath != null ? null : colour,
-        gradient: bath != null
+        color: shade || bath != null || deepen != null ? null : colour,
+        gradient: deepen != null
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [colour, deepen!],
+              )
+            : bath != null
             ? LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -297,6 +309,9 @@ Widget challengeFlight(
       final double t = animation.value;
       return ChallengeGround(
         colour: Color.lerp(tile.colour, screen.colour, t)!,
+        deepen: tile.deepen == null
+            ? null
+            : Color.lerp(tile.deepen, screen.colour, t),
         shade: tile.shade && t < 0.5,
         radius: lerpDouble(tile.radius, screen.radius, t)!,
         border: line.withValues(alpha: line.a * (1 - t).clamp(0.0, 1.0)),
@@ -553,50 +568,45 @@ class ChallengeDots extends StatelessWidget {
   }
 }
 
-/// One challenge's tile, in the app's own manner — the colour of its
-/// challenge, as a subject's card is its subject's, deepening a little to
-/// its corner; its mark large and faint off that corner; across its top
-/// its mark and the skill it trains in small capitals, as a card's head
-/// carries its subject; the name in the app's serif; what it asks; and at
-/// its foot the reader's own figure.
+/// One challenge's tile: a small poster in the challenge's own colour —
+/// its ground a deep wash of that colour at night and a pale one on paper,
+/// no line round it; across its top the game's own illustrated art
+/// (game_art.dart), playing a short entrance and breathing a few beats
+/// before it rests; under it the skill in small capitals, the name in the
+/// app's serif, and a small pill: the reader's own figure where there is
+/// one, else an invitation to play.
 class ChallengeTile extends StatefulWidget {
   const ChallengeTile({super.key, required this.spec});
 
   final ChallengeTileSpec spec;
 
   /// The words' room from the tile's edges.
-  static const EdgeInsets pad = EdgeInsets.fromLTRB(14, 14, 13, 14);
+  static const EdgeInsets pad = EdgeInsets.fromLTRB(14, 12, 14, 14);
 
-  /// The head's mark.
-  static const double markSide = 16;
-
-  /// How wide and tall the emblem is on a tile [width] wide: a compact
-  /// mark in the tile's lower corner, beside the name, so a tile is a
-  /// short card rather than a square poster.
+  /// How tall the art is on a tile [width] wide.
   static double artFor(double width) =>
-      (width * 0.3).clamp(44.0, 56.0).roundToDouble();
+      (width * 0.5).clamp(64.0, 104.0).roundToDouble();
 
-  /// The room the skill has across the top, [inner] wide.
+  /// The room the skill has across the tile, [inner] wide.
   static double skillRoom(double inner) => inner;
 
-  /// The room the name and the figure have beside the emblem.
-  static double nameRoom(double inner) =>
-      inner - artFor(inner + pad.horizontal) - 8;
+  /// The room the name and the figure have.
+  static double nameRoom(double inner) => inner;
 
-  static const double _afterTitle = 5;
+  static const double _afterArt = 10, _afterSkill = 4, _afterTitle = 9;
 
   static TextStyle skillStyle(Color ink, [double size = 9.5]) => AppText.label(
     size: size,
-    weight: FontWeight.w700,
-    spacing: 1.2,
+    weight: FontWeight.w800,
+    spacing: 1.3,
     height: 1.2,
     color: ink,
   );
-  static TextStyle titleStyle(Color ink, [double size = 23]) => AppText.display(
+  static TextStyle titleStyle(Color ink, [double size = 21]) => AppText.display(
     size: size,
     weight: FontWeight.w600,
     height: 1.05,
-    spacing: -0.5,
+    spacing: -0.4,
     color: ink,
   );
   static TextStyle lineStyle(Color ink, [double size = 12.5]) => AppText.body(
@@ -606,27 +616,28 @@ class ChallengeTile extends StatefulWidget {
     color: ink,
   );
   static TextStyle figureLabelStyle(Color ink, [double size = 11.5]) =>
-      AppText.body(
-        size: size,
-        weight: FontWeight.w700,
-        height: 1.2,
-        color: ink,
-      );
+      AppText.body(size: size, weight: FontWeight.w600, height: 1.2, color: ink);
   static TextStyle figureStyle(Color ink) => AppText.body(
-    size: 12.5,
+    size: 11.5,
     weight: FontWeight.w800,
     height: 1.2,
     color: ink,
   ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
+  /// The pill's height for a line of [text] high.
+  static double _pillFor(double text) => text + 10;
+
   /// The reader's text size, as far as a tile of a grid of four follows it.
   static TextScaler scalerOf(BuildContext context) =>
       MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.45);
 
-  /// Whether the tile has room for what the challenge asks: not at the
-  /// largest text sizes, where the name and the figure take the tile.
-  static bool showsLine(BuildContext context) =>
+  /// Whether the tile has room for its art: not at the largest text
+  /// sizes, where the name and the figure take the tile.
+  static bool showsArt(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+
+  /// Kept for callers: what the challenge asks is not on the tile.
+  static bool showsLine(BuildContext context) => false;
 
   /// The size [text] is set at in [style], [inner] wide: [size], or less
   /// where its longest word would not fit the line — a word is never
@@ -686,7 +697,7 @@ class ChallengeTile extends StatefulWidget {
       look.title,
       titleStyle,
       nameRoom(inner),
-      size: 19,
+      size: 20,
       least: 12,
     ),
     fitSize(context, look.line, lineStyle, inner, size: 12.5, least: 9),
@@ -714,7 +725,7 @@ class ChallengeTile extends StatefulWidget {
       return h;
     }
 
-    double head = 0, title = 0, foot = 0;
+    double head = 0, title = 0;
     for (final ChallengeLook look in looks) {
       final (double s, double t, _) = sizesFor(context, look, inner);
       head = math.max(
@@ -729,25 +740,38 @@ class ChallengeTile extends StatefulWidget {
         title,
         measure(look.title, titleStyle(Colors.black, t), nameRoom(inner)),
       );
-      if (look.figure case final ChallengeFigure f) {
-        foot = math.max(
-          foot,
-          math.max(
-            measure(f.label, figureLabelStyle(Colors.black), nameRoom(inner)),
-            measure(f.value, figureStyle(Colors.black), nameRoom(inner)),
-          ),
-        );
-      }
     }
+    final double pill = _pillFor(
+      measure('Best 8/8', figureStyle(Colors.black), inner),
+    );
     return (pad.top +
+            (showsArt(context) ? artFor(width) + _afterArt : 0) +
             head +
-            8 +
-            math.max(
-              artFor(width),
-              title + (foot > 0 ? _afterTitle + foot : 0),
-            ) +
+            _afterSkill +
+            title +
+            _afterTitle +
+            pill +
             pad.bottom)
         .ceilToDouble();
+  }
+
+  /// The tile's ground on [p], in [tone]: its two ends, top-left to
+  /// bottom-right.
+  static (Color, Color) groundOf(ChallengeTone tone, Palette p) {
+    final HSLColor c = HSLColor.fromColor(tone.vivid);
+    final double hue = c.hue > 40 && c.hue < 75 ? c.hue - 12 : c.hue;
+    final HSLColor base = c
+        .withHue(hue)
+        .withSaturation(c.saturation.clamp(0.0, p.isDark ? 0.55 : 0.75));
+    return p.isDark
+        ? (
+            base.withLightness(0.22).toColor(),
+            base.withLightness(0.11).toColor(),
+          )
+        : (
+            base.withLightness(0.91).toColor(),
+            base.withLightness(0.84).toColor(),
+          );
   }
 
   @override
@@ -756,9 +780,16 @@ class ChallengeTile extends StatefulWidget {
 
 class _ChallengeTileState extends State<ChallengeTile> {
   bool _down = false;
+  int _replay = 0;
 
   void _press(bool down) {
     if (_down != down) setState(() => _down = down);
+  }
+
+  void _tap() {
+    HapticFeedback.selectionClick();
+    setState(() => _replay++);
+    widget.spec.onTap();
   }
 
   @override
@@ -768,107 +799,119 @@ class _ChallengeTileState extends State<ChallengeTile> {
     final TextScaler scaler = ChallengeTile.scalerOf(context);
     final ChallengeFigure? figure = look.figure;
     final Palette p = context.p;
-    // A pane of dark glass on the page, the tone kept to the hairline mark
-    // and the small capitals: calm, the way a magazine sets its sections.
-    final Color ink = p.ink;
-    final Color accent = look.tone.on(p);
-    final Color glass = p.isDark ? const Color(0xFF141417) : Colors.white;
-    final Color hairline = p.ink.withValues(alpha: p.isDark ? 0.10 : 0.09);
+    final (Color top, Color bottom) = ChallengeTile.groundOf(look.tone, p);
+    final Color mid = Color.lerp(top, bottom, 0.5)!;
+    final Color ink = p.isDark ? Colors.white : const Color(0xFF15130F);
+    final Color vivid = p.isDark
+        ? look.tone.vivid
+        : legibleOn(look.tone.vivid, mid);
+    final Color kicker = p.isDark
+        ? Color.lerp(look.tone.vivid, Colors.white, 0.35)!
+        : legibleOn(look.tone.deep, mid);
+    final PosterColours colours = PosterColours(
+      vivid: vivid,
+      pale: p.isDark
+          ? Color.lerp(look.tone.vivid, Colors.white, 0.6)!
+          : Color.lerp(look.tone.vivid, Colors.white, 0.55)!,
+      ground: p.isDark ? bottom : const Color(0xFF15130F),
+      ink: ink,
+    );
+    final bool art = ChallengeTile.showsArt(context);
     final Widget words = LayoutBuilder(
       builder: (context, box) {
         final double inner = box.maxWidth - ChallengeTile.pad.horizontal;
-        final (double skill, double title, double line) =
-            ChallengeTile.sizesFor(context, look, inner);
-        final double art = ChallengeTile.artFor(box.maxWidth);
-        return Stack(
-          clipBehavior: Clip.hardEdge,
-          children: [
-            Padding(
-              padding: ChallengeTile.pad,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // The skill across the top in small capitals; below it
-                  // the name, with the emblem beside it in the corner. A
-                  // short card, so four sit in about the height of one
-                  // shelf of cards.
-                  Text(
-                    upper(context, look.skill),
-                    key: const ValueKey('challenge-skill'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textScaler: scaler,
-                    style: ChallengeTile.skillStyle(accent, skill),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                look.title,
-                                textScaler: scaler,
-                                style: ChallengeTile.titleStyle(ink, title),
-                              ),
-                              if (figure != null) ...[
-                                const SizedBox(
-                                  height: ChallengeTile._afterTitle,
-                                ),
-                                Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(
-                                        text: '${figure.label}  ',
-                                        style: ChallengeTile.figureLabelStyle(
-                                          ink.withValues(alpha: 0.55),
-                                        ),
-                                      ),
-                                      TextSpan(
-                                        text: figure.value,
-                                        style: ChallengeTile.figureStyle(ink),
-                                      ),
-                                    ],
-                                  ),
-                                  key: const ValueKey('challenge-figure'),
-                                  textScaler: scaler,
-                                ),
-                              ],
-                            ],
+        final (double skill, double title, _) = ChallengeTile.sizesFor(
+          context,
+          look,
+          inner,
+        );
+        final bool done = figure != null;
+        final Widget pill = Container(
+          key: done ? const ValueKey('challenge-figure') : null,
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+          decoration: BoxDecoration(
+            color: done
+                ? ink.withValues(alpha: p.isDark ? 0.12 : 0.07)
+                : vivid,
+            borderRadius: BorderRadius.circular(99),
+          ),
+          child: Text.rich(
+            TextSpan(
+              children: done
+                  ? [
+                      TextSpan(
+                        text: '${figure.label}  ',
+                        style: ChallengeTile.figureLabelStyle(
+                          ink.withValues(alpha: 0.6),
+                        ),
+                      ),
+                      TextSpan(
+                        text: figure.value,
+                        style: ChallengeTile.figureStyle(ink),
+                      ),
+                    ]
+                  : [
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 5),
+                          child: CustomPaint(
+                            size: const Size(8, 9),
+                            painter: _PlayGlyph(inkOn(vivid)),
                           ),
                         ),
-                        // At a large text size the name needs the whole
-                        // width, so the emblem steps aside.
-                        if (MediaQuery.textScalerOf(context).scale(1) <= 1.3)
-                          const SizedBox(width: 8),
-                        if (MediaQuery.textScalerOf(context).scale(1) <= 1.3)
-                          SizedBox.square(
-                            dimension: art,
-                            child: Center(
-                              child: ChallengeMarkView(
-                                mark: look.mark,
-                                colour: ink.withValues(alpha: 0.85),
-                                size: art * 0.8,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                      ),
+                      TextSpan(
+                        text: context.l10n.fiveStart,
+                        style: ChallengeTile.figureStyle(inkOn(vivid)),
+                      ),
+                    ],
             ),
-          ],
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textScaler: scaler,
+          ),
+        );
+        return Padding(
+          padding: ChallengeTile.pad,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (art) ...[
+                SizedBox(
+                  height: ChallengeTile.artFor(box.maxWidth),
+                  child: LiveChallengePoster(
+                    mark: look.mark,
+                    colours: colours,
+                    replay: _replay,
+                  ),
+                ),
+                const SizedBox(height: ChallengeTile._afterArt),
+              ],
+              Text(
+                upper(context, look.skill),
+                key: const ValueKey('challenge-skill'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textScaler: scaler,
+                style: ChallengeTile.skillStyle(kicker, skill),
+              ),
+              const SizedBox(height: ChallengeTile._afterSkill),
+              Text(
+                look.title,
+                textScaler: scaler,
+                style: ChallengeTile.titleStyle(ink, title),
+              ),
+              const Spacer(),
+              Align(alignment: AlignmentDirectional.centerStart, child: pill),
+            ],
+          ),
         );
       },
     );
     final Widget ground = ChallengeGround(
-      colour: glass,
-      border: hairline,
+      colour: top,
+      deepen: bottom,
       radius: kChallengeCorner,
       foreground: words,
     );
@@ -888,27 +931,63 @@ class _ChallengeTileState extends State<ChallengeTile> {
         onTapDown: (_) => _press(true),
         onTapUp: (_) => _press(false),
         onTapCancel: () => _press(false),
-        onTap: spec.onTap,
-        // Raised on a solid ledge of its own colour, pressed onto it under
-        // the finger.
-        child: AnimatedContainer(
-          duration: calm ? Duration.zero : const Duration(milliseconds: 90),
-          curve: Curves.easeOut,
-          transform: Matrix4.diagonal3Values(_down ? 0.98 : 1, _down ? 0.98 : 1, 1),
-          transformAlignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(kChallengeCorner),
-          ),
-          child: spec.heroTag == null
-              ? ground
-              : Hero(
-                  tag: spec.heroTag!,
-                  createRectTween: challengeRectTween,
-                  flightShuttleBuilder: challengeFlight,
-                  child: ground,
+        onTap: _tap,
+        // Pressed in under the finger, springing back as it lifts; a soft
+        // pool of its colour under it, no line round it.
+        child: AnimatedScale(
+          scale: _down ? 0.955 : 1,
+          duration: calm
+              ? Duration.zero
+              : Duration(milliseconds: _down ? 90 : 320),
+          curve: _down ? Curves.easeOut : Curves.easeOutBack,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(kChallengeCorner),
+              boxShadow: [
+                BoxShadow(
+                  color: (p.isDark ? Colors.black : bottom).withValues(
+                    alpha: p.isDark ? 0.0 : 0.35,
+                  ),
+                  blurRadius: 26,
+                  spreadRadius: -6,
+                  offset: const Offset(0, 10),
                 ),
+              ],
+            ),
+            child: spec.heroTag == null
+                ? ground
+                : Hero(
+                    tag: spec.heroTag!,
+                    createRectTween: challengeRectTween,
+                    flightShuttleBuilder: challengeFlight,
+                    child: ground,
+                  ),
+          ),
         ),
       ),
     );
   }
+}
+
+/// A small rounded play triangle.
+class _PlayGlyph extends CustomPainter {
+  const _PlayGlyph(this.colour);
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+    Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, size.height / 2)
+      ..lineTo(0, size.height)
+      ..close(),
+    Paint()
+      ..color = colour
+      ..style = PaintingStyle.fill
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = 1.5,
+  );
+
+  @override
+  bool shouldRepaint(_PlayGlyph old) => old.colour != colour;
 }

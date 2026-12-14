@@ -8250,4 +8250,66 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get xwEmpty => '空白';
+
+  @override
+  String get newsWeek => '今週';
+
+  @override
+  String get newsWeekTitle => '今週のニュース';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n分でわかる今週',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themesつのテーマ',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '$stories本の記事',
+    );
+    return '$_temp0・$_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'これまで$n日分のニュース',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => 'まとめを聴く';
+
+  @override
+  String get newsWeekIntro => '今週のニュースです。';
+
+  @override
+  String get newsWeekOutro => '今週は以上です。もっと知りたいときは、アプリでいつでも記事を読めます。';
+
+  @override
+  String get newsWeekEmptyTitle => '今週のまとめはまだ作成中です';
+
+  @override
+  String get newsWeekEmptyBody => '毎朝のニュースが加わっていきます。1〜2日後にまた来れば、1週間を数分で振り返れます。';
+
+  @override
+  String get newsWeekTop => '主なニュース';
+
+  @override
+  String get newsWeekOpen => 'まとめを読む';
 }

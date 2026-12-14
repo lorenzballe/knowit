@@ -1980,5 +1980,17 @@
   "xwWords": "Woorden",
   "xwStories": "De verhalen erin",
   "xwSquare": "Rij {row}, kolom {column}, {letter}",
-  "xwEmpty": "leeg"
+  "xwEmpty": "leeg",
+  "newsWeek": "Deze week",
+  "newsWeekTitle": "De week in nieuws",
+  "newsWeekInMinutes": "{n, plural, =1{Je week in één minuut} other{Je week in {n} minuten}}",
+  "newsWeekCount": "{stories, plural, =1{1 verhaal} other{{stories} verhalen}} in {themes, plural, =1{1 thema} other{{themes} thema's}}",
+  "newsWeekSoFar": "{n, plural, =1{Tot nu toe 1 dag nieuws} other{Tot nu toe {n} dagen nieuws}}",
+  "newsWeekListen": "Luister naar de briefing",
+  "newsWeekIntro": "Je week in het nieuws.",
+  "newsWeekOutro": "Dat was je week. Elk verhaal staat in de app als je meer wilt weten.",
+  "newsWeekEmptyTitle": "Je week wordt nog geschreven",
+  "newsWeekEmptyBody": "Elke ochtendkrant vult hem aan. Kom over een dag of twee terug voor de hele week in een paar minuten.",
+  "newsWeekTop": "De grootste verhalen",
+  "newsWeekOpen": "Lees de terugblik"
 }

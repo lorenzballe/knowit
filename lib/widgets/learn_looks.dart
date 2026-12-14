@@ -279,9 +279,13 @@ class _PlusLine extends StatelessWidget {
 /// the box of What to learn's look, or nothing in A and B. Changed in the
 /// developer tools, it shows at once.
 class LearnProfileBox extends StatelessWidget {
-  const LearnProfileBox({super.key, required this.app});
+  const LearnProfileBox({super.key, required this.app, this.wrap});
 
   final AppState app;
+
+  /// Wraps the box itself, inside the gap above it: the profile's guide
+  /// lights the box, not the space over it.
+  final Widget Function(Widget box)? wrap;
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<LearnLook>(
@@ -296,7 +300,10 @@ class LearnProfileBox extends StatelessWidget {
         LearnLook.weekly => FocusBox(app: app),
       };
       if (box == null) return const SizedBox.shrink();
-      return Padding(padding: const EdgeInsets.only(top: 22), child: box);
+      return Padding(
+        padding: const EdgeInsets.only(top: 22),
+        child: wrap?.call(box) ?? box,
+      );
     },
   );
 }

@@ -30,6 +30,10 @@ class GuideCue extends ValueNotifier<int?> {
 
   /// Counts the arrivals, so the line over the page knows a new one.
   int arrivals = 0;
+
+  /// Where the line over the page ends, from the top of the screen, once it
+  /// has been laid out: the first section is brought to just under it.
+  double? bannerBottom;
   final List<Timer> _steps = [];
 
   /// Starts the guide: the tab arrives, then each section's turn.
@@ -61,6 +65,11 @@ const Duration kGuideArrive = Duration(milliseconds: 460);
 
 /// How far apart the three glows start.
 const Duration kGuideStep = Duration(milliseconds: 900);
+
+/// How far the glow reaches past the section it lights, the same on every
+/// side. Less than half the 22 between the profile's sections, so a lit
+/// section never reaches into its neighbour.
+const double kGuideHalo = 10;
 
 /// One of the sections the guide lights, [order] 0 first. The first one
 /// brings the page to it; the others make sure they are on screen when
@@ -134,11 +143,19 @@ class _GuideSpotState extends State<GuideSpot>
       // The first: its top just under the guide's line, the rest of the
       // page following below it. The others: only as far as it takes to
       // have them whole on screen, clear of the tab bar.
+      // Where the first must stand: its glow clear under the line over the
+      // page, with room to breathe. The line's own height, measured, since
+      // it wraps to two lines in some languages and at large text.
+      final double under =
+          (widget.guide?.bannerBottom ?? safe.top + 8 + 64) + 14 + kGuideHalo;
       final double to = widget.order == 0
-          ? viewport.getOffsetToReveal(box, 0).offset - (safe.top + 108)
+          ? viewport.getOffsetToReveal(box, 0).offset - under
           : math.max(
               at.pixels,
-              viewport.getOffsetToReveal(box, 1).offset + safe.bottom + 24,
+              viewport.getOffsetToReveal(box, 1).offset +
+                  safe.bottom +
+                  24 +
+                  kGuideHalo,
             );
       final double clamped = to.clamp(at.minScrollExtent, at.maxScrollExtent);
       if ((clamped - at.pixels).abs() > 1) {
@@ -178,24 +195,27 @@ class _GuideSpotState extends State<GuideSpot>
           clipBehavior: Clip.none,
           children: [
             if (a > 0)
-              Positioned(
-                left: -12,
-                right: -12,
-                top: -10,
-                bottom: -10,
+              Positioned.fill(
+                left: -kGuideHalo,
+                right: -kGuideHalo,
+                top: -kGuideHalo,
+                bottom: -kGuideHalo,
                 child: IgnorePointer(
+                  // A wash of the link colour, a hairline barely there and
+                  // a wide soft bloom: lit, not boxed in.
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: tint.withValues(alpha: 0.08 * a),
-                      borderRadius: BorderRadius.circular(22),
+                      color: tint.withValues(alpha: 0.06 * a),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: tint.withValues(alpha: 0.55 * a),
-                        width: 1.5,
+                        color: tint.withValues(alpha: 0.2 * a),
+                        width: 1,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: tint.withValues(alpha: 0.22 * a),
-                          blurRadius: 24,
+                          color: tint.withValues(alpha: 0.12 * a),
+                          blurRadius: 30,
+                          blurStyle: BlurStyle.outer,
                         ),
                       ],
                     ),
@@ -231,6 +251,19 @@ class _GuideBannerState extends State<GuideBanner>
   );
   Timer? _out;
   int _seen = 0;
+  final GlobalKey _body = GlobalKey();
+
+  /// Tells the cue where the line ends on screen, after this frame.
+  void _measure() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final RenderObject? r = _body.currentContext?.findRenderObject();
+      if (!mounted || r is! RenderBox || !r.hasSize) return;
+      final RenderObject? self = context.findRenderObject();
+      if (self is! RenderBox || !self.attached) return;
+      widget.guide?.bannerBottom =
+          self.localToGlobal(Offset.zero).dy + r.size.height;
+    });
+  }
 
   /// How long it stays: read, then out of the way before the page moves on
   /// to the reminder.
@@ -283,7 +316,10 @@ class _GuideBannerState extends State<GuideBanner>
         final double t = still
             ? (_show.value > 0 ? 1 : 0)
             : Curves.easeOutCubic.transform(_show.value);
-        if (t == 0) return const SizedBox.shrink();
+        _measure();
+        if (t == 0) {
+          return Offstage(child: IgnorePointer(child: child));
+        }
         return Opacity(
           opacity: t,
           child: Transform.translate(
@@ -293,6 +329,7 @@ class _GuideBannerState extends State<GuideBanner>
         );
       },
       child: Semantics(
+        key: _body,
         liveRegion: true,
         container: true,
         child: Material(

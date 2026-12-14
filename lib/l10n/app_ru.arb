@@ -1980,5 +1980,17 @@
   "xwWords": "Слова",
   "xwStories": "Истории в нём",
   "xwSquare": "Строка {row}, столбец {column}, {letter}",
-  "xwEmpty": "пусто"
+  "xwEmpty": "пусто",
+  "newsWeek": "Эта неделя",
+  "newsWeekTitle": "Неделя в новостях",
+  "newsWeekInMinutes": "{n, plural, =1{Ваша неделя за минуту} few{Ваша неделя за {n} минуты} other{Ваша неделя за {n} минут}}",
+  "newsWeekCount": "{stories, plural, =1{1 новость} few{{stories} новости} other{{stories} новостей}}, {themes, plural, =1{1 тема} few{{themes} темы} other{{themes} тем}}",
+  "newsWeekSoFar": "{n, plural, =1{Пока 1 день новостей} few{Пока {n} дня новостей} other{Пока {n} дней новостей}}",
+  "newsWeekListen": "Слушать обзор",
+  "newsWeekIntro": "Ваша неделя в новостях.",
+  "newsWeekOutro": "Это была ваша неделя. Все новости ждут в приложении, когда захочется подробностей.",
+  "newsWeekEmptyTitle": "Ваша неделя ещё пишется",
+  "newsWeekEmptyBody": "Каждый утренний выпуск дополняет её. Загляните через день-два, чтобы увидеть всю неделю за несколько минут.",
+  "newsWeekTop": "Главные новости",
+  "newsWeekOpen": "Читать обзор"
 }

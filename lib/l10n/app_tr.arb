@@ -1980,5 +1980,17 @@
   "xwWords": "Kelime",
   "xwStories": "İçindeki haberler",
   "xwSquare": "Satır {row}, sütun {column}, {letter}",
-  "xwEmpty": "boş"
+  "xwEmpty": "boş",
+  "newsWeek": "Bu hafta",
+  "newsWeekTitle": "Haberlerle hafta",
+  "newsWeekInMinutes": "{n, plural, =1{Bir dakikada haftan} other{{n} dakikada haftan}}",
+  "newsWeekCount": "{themes, plural, other{{themes} konuda}} {stories, plural, other{{stories} haber}}",
+  "newsWeekSoFar": "{n, plural, other{Şimdiye kadar {n} günlük haber}}",
+  "newsWeekListen": "Özeti dinle",
+  "newsWeekIntro": "Haberlerde haftan.",
+  "newsWeekOutro": "Haftan buydu. Daha fazlasını istediğinde tüm haberler uygulamada.",
+  "newsWeekEmptyTitle": "Haftan hâlâ yazılıyor",
+  "newsWeekEmptyBody": "Her sabahın gazetesi ona eklenir. Bir iki gün sonra gel, tüm haftayı birkaç dakikada dinle.",
+  "newsWeekTop": "Öne çıkan haberler",
+  "newsWeekOpen": "Özeti oku"
 }
