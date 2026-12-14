@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "SIRANDAN ÇALIYOR",
   "playerPlayingFromCourse": "KURSTAN ÇALIYOR",
   "playerSpeed": "Hız",
-  "playerSleep": "Uyku"
+  "playerSleep": "Uyku",
+ "sharpenCheckEyebrow": "Uygula",
+ "sharpenCheckRight": "Doğru",
+ "sharpenCheckNotQuite": "Tam değil",
+ "sharpenExerciseEyebrow": "Bu hafta",
+ "sharpenExerciseTake": "Yapacağım",
+ "sharpenExerciseTaken": "Bu haftaki listende",
+ "sharpenExerciseDone": "Yapıldı olarak işaretle",
+ "sharpenExerciseDoneSaid": "Tamam. İyi iş.",
+ "sharpenTakeawayTitle": "Yanına aldığın",
+ "sharpenTakeawayLine": "Bir cümle seç ya da kendininkini yaz. Profilinde kalır.",
+ "sharpenTakeawayHint": "Kendi sözlerinle",
+ "sharpenTakeawayKeep": "Sakla",
+ "sharpenTakeawayKept": "Profilinde saklandı",
+ "sharpenReviewEyebrow": "{title} kitabına dönüş",
+ "sharpenTakeawaysProfile": "Yanına aldıkların"
 }

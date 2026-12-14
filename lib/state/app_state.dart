@@ -19,6 +19,7 @@ import '../data/first_days.dart';
 import '../data/genres.dart';
 import '../data/local_cards.dart';
 import '../data/book_summaries.dart';
+import '../data/sharpen_shelf.dart';
 import '../data/books.dart';
 import '../data/goals.dart';
 import '../data/learn_reading.dart' show withFocusLean;
@@ -255,6 +256,11 @@ class AppState extends ChangeNotifier {
   /// the part, how far into it, the parts read or heard. A book's page and
   /// its reader listen to it.
   final SummaryShelf summaries = SummaryShelf();
+
+  /// What each book left the reader with: checks answered, the week's
+  /// exercise, the reviews that come back and the line taken away
+  /// (lib/data/sharpen_shelf.dart).
+  final SharpenShelf sharpen = SharpenShelf();
 
   /// Which of today's cards are the reader's own — chosen for them rather
   /// than dealt at random. Two of five on the free plan, and every one of
@@ -660,6 +666,7 @@ class AppState extends ChangeNotifier {
     // before anything reads a part of it.
     Remote.restore(_prefs);
     summaries.restore(_prefs);
+    sharpen.restore(_prefs);
     today = _clock();
 
     // Stored state is read defensively. A value written by an older build,
@@ -4697,6 +4704,7 @@ class AppState extends ChangeNotifier {
     MusicSound.load(_prefs);
     seenIds = {};
     summaries.forget();
+    sharpen.forget();
     pushAsked = false;
     pushDeferrals = 0;
     pushDeferredOn = null;

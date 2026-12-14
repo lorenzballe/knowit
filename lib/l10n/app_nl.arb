@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "UIT JE WACHTRIJ",
   "playerPlayingFromCourse": "UIT DE CURSUS",
   "playerSpeed": "Snelheid",
-  "playerSleep": "Slaap"
+  "playerSleep": "Slaap",
+ "sharpenCheckEyebrow": "Pas het toe",
+ "sharpenCheckRight": "Goed",
+ "sharpenCheckNotQuite": "Niet helemaal",
+ "sharpenExerciseEyebrow": "Deze week",
+ "sharpenExerciseTake": "Ik doe het",
+ "sharpenExerciseTaken": "Op je lijst voor deze week",
+ "sharpenExerciseDone": "Markeer als gedaan",
+ "sharpenExerciseDoneSaid": "Gedaan. Goed volgehouden.",
+ "sharpenTakeawayTitle": "Wat je meeneemt",
+ "sharpenTakeawayLine": "Kies een zin of schrijf je eigen. Hij blijft in je profiel.",
+ "sharpenTakeawayHint": "In je eigen woorden",
+ "sharpenTakeawayKeep": "Bewaren",
+ "sharpenTakeawayKept": "Bewaard in je profiel",
+ "sharpenReviewEyebrow": "Terug uit {title}",
+ "sharpenTakeawaysProfile": "Wat je meenam"
 }

@@ -1,0 +1,41 @@
+{
+  "id": "economics-book-rich-dad-poor-dad-5",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.mental_accounting",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Why did Kiyosaki take a sales job he didn't need?",
+  "answer": "To lose his fear of rejection. He argues people should take jobs for what they teach, not only for what they pay, and that many talented people stay poor because they never learn to sell, communicate and run a system.",
+  "move": "Pick work for what it teaches, not only for what it pays.",
+  "simply": "A great cook who can't sell a meal loses to a fair cook who can.",
+  "why": "Broad skills, selling above all, make you harder to replace and readier to build something of your own.",
+  "book": {
+    "id": "rich-dad-poor-dad",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "year": 1997,
+    "part": 5,
+    "isbn": "9781612680194",
+    "badge": "One of the best-selling personal finance books ever"
+  },
+  "keywords": [
+    "skills",
+    "sales",
+    "career"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Robert T. Kiyosaki, Rich Dad Poor Dad, 1997",
+  "source_kind": "book",
+  "reference": "Robert T. Kiyosaki with Sharon L. Lechter, Rich Dad Poor Dad (Plata Publishing, 2017; first published 1997), chapter 6",
+  "written": "2026-12-14"
+}

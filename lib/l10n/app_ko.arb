@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "대기열에서 재생 중",
   "playerPlayingFromCourse": "코스에서 재생 중",
   "playerSpeed": "속도",
-  "playerSleep": "수면"
+  "playerSleep": "수면",
+ "sharpenCheckEyebrow": "적용하기",
+ "sharpenCheckRight": "정답",
+ "sharpenCheckNotQuite": "아쉬워요",
+ "sharpenExerciseEyebrow": "이번 주",
+ "sharpenExerciseTake": "해볼게요",
+ "sharpenExerciseTaken": "이번 주 목록에 있어요",
+ "sharpenExerciseDone": "완료로 표시",
+ "sharpenExerciseDoneSaid": "완료. 잘 지켰어요.",
+ "sharpenTakeawayTitle": "가져갈 한 줄",
+ "sharpenTakeawayLine": "한 줄을 고르거나 직접 써 보세요. 프로필에 남아요.",
+ "sharpenTakeawayHint": "내 말로",
+ "sharpenTakeawayKeep": "저장",
+ "sharpenTakeawayKept": "프로필에 저장됨",
+ "sharpenReviewEyebrow": "『{title}』 다시 보기",
+ "sharpenTakeawaysProfile": "가져간 한 줄"
 }

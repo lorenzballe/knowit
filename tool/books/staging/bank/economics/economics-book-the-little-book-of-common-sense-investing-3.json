@@ -1,0 +1,49 @@
+{
+  "id": "economics-book-the-little-book-of-common-sense-investing-3",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.risk_and_reward",
+  "kind": "pickOne",
+  "difficulty": "medium",
+  "principle": "exponential",
+  "question": "Over forty years, how much does a 2% yearly cost take from a 7% market?",
+  "options": [
+    "About 2%",
+    "About a fifth",
+    "More than half"
+  ],
+  "correct": 2,
+  "answer": "More than half. At 7% a year money grows about fifteenfold in forty years; at 5% about sevenfold. (Our arithmetic, Bogle's point.) Costs compound just as returns do, and unlike returns they're known in advance.",
+  "move": "Small yearly costs compound into a large share of your money.",
+  "trap": "'About 2%': the fee looks like 2% because we don't picture it compounding.",
+  "simply": "A tiny leak in a bucket you carry for forty years empties half of it.",
+  "why": "Future returns are unknown, but costs are not: cutting them is the surest gain you can make.",
+  "sure": 0.3,
+  "book": {
+    "id": "the-little-book-of-common-sense-investing",
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "year": 2007,
+    "part": 3,
+    "isbn": "9781119404507",
+    "badge": "By the founder of the first index fund for ordinary investors"
+  },
+  "keywords": [
+    "costs",
+    "compounding",
+    "fees"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "misconception",
+  "mood": "sober",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+  "source_kind": "book",
+  "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 6",
+  "written": "2026-12-14"
+}

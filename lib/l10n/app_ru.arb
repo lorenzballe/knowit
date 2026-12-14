@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "ИЗ ВАШЕЙ ОЧЕРЕДИ",
   "playerPlayingFromCourse": "ИЗ КУРСА",
   "playerSpeed": "Скорость",
-  "playerSleep": "Сон"
+  "playerSleep": "Сон",
+ "sharpenCheckEyebrow": "Примени",
+ "sharpenCheckRight": "Верно",
+ "sharpenCheckNotQuite": "Не совсем",
+ "sharpenExerciseEyebrow": "На этой неделе",
+ "sharpenExerciseTake": "Сделаю",
+ "sharpenExerciseTaken": "В твоём списке на неделю",
+ "sharpenExerciseDone": "Отметить как сделанное",
+ "sharpenExerciseDoneSaid": "Готово. Так держать.",
+ "sharpenTakeawayTitle": "Что ты забираешь",
+ "sharpenTakeawayLine": "Выбери фразу или напиши свою. Она останется в профиле.",
+ "sharpenTakeawayHint": "Своими словами",
+ "sharpenTakeawayKeep": "Сохранить",
+ "sharpenTakeawayKept": "Сохранено в профиле",
+ "sharpenReviewEyebrow": "Снова о книге «{title}»",
+ "sharpenTakeawaysProfile": "Что ты забрал"
 }

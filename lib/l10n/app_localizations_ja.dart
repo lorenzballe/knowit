@@ -8338,4 +8338,51 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get playerSleep => 'スリープ';
+
+  @override
+  String get sharpenCheckEyebrow => '使ってみる';
+
+  @override
+  String get sharpenCheckRight => '正解';
+
+  @override
+  String get sharpenCheckNotQuite => '惜しい';
+
+  @override
+  String get sharpenExerciseEyebrow => '今週';
+
+  @override
+  String get sharpenExerciseTake => 'やってみる';
+
+  @override
+  String get sharpenExerciseTaken => '今週のリストに追加済み';
+
+  @override
+  String get sharpenExerciseDone => '完了にする';
+
+  @override
+  String get sharpenExerciseDoneSaid => '完了。よく続けました。';
+
+  @override
+  String get sharpenTakeawayTitle => '持ち帰る一言';
+
+  @override
+  String get sharpenTakeawayLine => '一文を選ぶか、自分で書いてください。プロフィールに残ります。';
+
+  @override
+  String get sharpenTakeawayHint => '自分の言葉で';
+
+  @override
+  String get sharpenTakeawayKeep => '残す';
+
+  @override
+  String get sharpenTakeawayKept => 'プロフィールに保存しました';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return '『$title』からもう一度';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => '持ち帰った言葉';
 }

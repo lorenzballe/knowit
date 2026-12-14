@@ -1,0 +1,49 @@
+{
+  "id": "economics-book-rich-dad-poor-dad-4",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.present_bias",
+  "kind": "pickOne",
+  "difficulty": "medium",
+  "principle": "reflection",
+  "question": "Kiyosaki's rule \"pay yourself first\" means what, in practice?",
+  "options": [
+    "Buy yourself a treat before paying bills",
+    "Set money aside for investing before anything else",
+    "Pay off every debt before saving"
+  ],
+  "correct": 1,
+  "answer": "Move money into savings and investments the day income arrives, before the bills. Then let the pressure of the bills push you to earn more, instead of raiding what you set aside.",
+  "move": "Save at the start of the month, not with what's left at the end.",
+  "trap": "'Pay off every debt before saving': it sounds prudent, but it's not his rule.",
+  "simply": "Take your slice of cake before passing the plate round.",
+  "why": "What's left at the end of a month is usually nothing. Saving first turns a wish into a habit.",
+  "sure": 0.45,
+  "book": {
+    "id": "rich-dad-poor-dad",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "year": 1997,
+    "part": 4,
+    "isbn": "9781612680194",
+    "badge": "One of the best-selling personal finance books ever"
+  },
+  "keywords": [
+    "pay yourself first",
+    "present_bias",
+    "habits"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "misconception",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Robert T. Kiyosaki, Rich Dad Poor Dad, 1997",
+  "source_kind": "book",
+  "reference": "Robert T. Kiyosaki with Sharon L. Lechter, Rich Dad Poor Dad (Plata Publishing, 2017; first published 1997), chapter 8",
+  "written": "2026-12-14"
+}

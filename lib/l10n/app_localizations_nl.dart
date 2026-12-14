@@ -8797,4 +8797,52 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get playerSleep => 'Slaap';
+
+  @override
+  String get sharpenCheckEyebrow => 'Pas het toe';
+
+  @override
+  String get sharpenCheckRight => 'Goed';
+
+  @override
+  String get sharpenCheckNotQuite => 'Niet helemaal';
+
+  @override
+  String get sharpenExerciseEyebrow => 'Deze week';
+
+  @override
+  String get sharpenExerciseTake => 'Ik doe het';
+
+  @override
+  String get sharpenExerciseTaken => 'Op je lijst voor deze week';
+
+  @override
+  String get sharpenExerciseDone => 'Markeer als gedaan';
+
+  @override
+  String get sharpenExerciseDoneSaid => 'Gedaan. Goed volgehouden.';
+
+  @override
+  String get sharpenTakeawayTitle => 'Wat je meeneemt';
+
+  @override
+  String get sharpenTakeawayLine =>
+      'Kies een zin of schrijf je eigen. Hij blijft in je profiel.';
+
+  @override
+  String get sharpenTakeawayHint => 'In je eigen woorden';
+
+  @override
+  String get sharpenTakeawayKeep => 'Bewaren';
+
+  @override
+  String get sharpenTakeawayKept => 'Bewaard in je profiel';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return 'Terug uit $title';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => 'Wat je meenam';
 }

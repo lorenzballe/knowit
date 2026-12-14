@@ -1,0 +1,42 @@
+{
+  "id": "economics-book-rich-dad-poor-dad-1",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.mental_accounting",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Why did a rich man cut two nine-year-olds' pay to nothing?",
+  "answer": "To make them feel the trap most adults live in: fear of the bills sends them to work, desire spends the pay, and the fear returns. Kiyosaki calls it the rat race and says a raise rarely ends it, because spending rises with pay.",
+  "move": "A raise won't free you if your spending rises to meet it.",
+  "simply": "Like running faster on a treadmill: more effort, same spot.",
+  "why": "It moves the question from 'how do I earn more?' to 'what could I own that pays me?'",
+  "book": {
+    "id": "rich-dad-poor-dad",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "year": 1997,
+    "part": 1,
+    "isbn": "9781612680194",
+    "badge": "One of the best-selling personal finance books ever"
+  },
+  "keywords": [
+    "rat race",
+    "salary",
+    "fear",
+    "desire"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Robert T. Kiyosaki, Rich Dad Poor Dad, 1997",
+  "source_kind": "book",
+  "reference": "Robert T. Kiyosaki with Sharon L. Lechter, Rich Dad Poor Dad (Plata Publishing, 2017; first published 1997), chapter 1",
+  "written": "2026-12-14"
+}

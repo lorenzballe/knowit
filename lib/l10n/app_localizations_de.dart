@@ -8812,4 +8812,52 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get playerSleep => 'Schlaf';
+
+  @override
+  String get sharpenCheckEyebrow => 'Anwenden';
+
+  @override
+  String get sharpenCheckRight => 'Richtig';
+
+  @override
+  String get sharpenCheckNotQuite => 'Nicht ganz';
+
+  @override
+  String get sharpenExerciseEyebrow => 'Diese Woche';
+
+  @override
+  String get sharpenExerciseTake => 'Mach ich';
+
+  @override
+  String get sharpenExerciseTaken => 'Auf deiner Liste für diese Woche';
+
+  @override
+  String get sharpenExerciseDone => 'Als erledigt markieren';
+
+  @override
+  String get sharpenExerciseDoneSaid => 'Erledigt. Gut gemacht.';
+
+  @override
+  String get sharpenTakeawayTitle => 'Was du mitnimmst';
+
+  @override
+  String get sharpenTakeawayLine =>
+      'Wähle einen Satz oder schreib deinen eigenen. Er bleibt in deinem Profil.';
+
+  @override
+  String get sharpenTakeawayHint => 'In deinen eigenen Worten';
+
+  @override
+  String get sharpenTakeawayKeep => 'Behalten';
+
+  @override
+  String get sharpenTakeawayKept => 'In deinem Profil gespeichert';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return 'Zurück aus $title';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => 'Was du mitgenommen hast';
 }

@@ -8331,4 +8331,51 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get playerSleep => '定时';
+
+  @override
+  String get sharpenCheckEyebrow => '用起来';
+
+  @override
+  String get sharpenCheckRight => '正确';
+
+  @override
+  String get sharpenCheckNotQuite => '不完全对';
+
+  @override
+  String get sharpenExerciseEyebrow => '本周';
+
+  @override
+  String get sharpenExerciseTake => '我来做';
+
+  @override
+  String get sharpenExerciseTaken => '已在本周清单中';
+
+  @override
+  String get sharpenExerciseDone => '标记为完成';
+
+  @override
+  String get sharpenExerciseDoneSaid => '完成。坚持得好。';
+
+  @override
+  String get sharpenTakeawayTitle => '你带走的一句话';
+
+  @override
+  String get sharpenTakeawayLine => '选一句或写下你自己的。它会保留在你的个人资料中。';
+
+  @override
+  String get sharpenTakeawayHint => '用你自己的话';
+
+  @override
+  String get sharpenTakeawayKeep => '保存';
+
+  @override
+  String get sharpenTakeawayKept => '已保存到个人资料';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return '再看《$title》';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => '你带走的话';
 }

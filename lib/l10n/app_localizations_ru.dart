@@ -9377,4 +9377,52 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get playerSleep => 'Сон';
+
+  @override
+  String get sharpenCheckEyebrow => 'Примени';
+
+  @override
+  String get sharpenCheckRight => 'Верно';
+
+  @override
+  String get sharpenCheckNotQuite => 'Не совсем';
+
+  @override
+  String get sharpenExerciseEyebrow => 'На этой неделе';
+
+  @override
+  String get sharpenExerciseTake => 'Сделаю';
+
+  @override
+  String get sharpenExerciseTaken => 'В твоём списке на неделю';
+
+  @override
+  String get sharpenExerciseDone => 'Отметить как сделанное';
+
+  @override
+  String get sharpenExerciseDoneSaid => 'Готово. Так держать.';
+
+  @override
+  String get sharpenTakeawayTitle => 'Что ты забираешь';
+
+  @override
+  String get sharpenTakeawayLine =>
+      'Выбери фразу или напиши свою. Она останется в профиле.';
+
+  @override
+  String get sharpenTakeawayHint => 'Своими словами';
+
+  @override
+  String get sharpenTakeawayKeep => 'Сохранить';
+
+  @override
+  String get sharpenTakeawayKept => 'Сохранено в профиле';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return 'Снова о книге «$title»';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => 'Что ты забрал';
 }

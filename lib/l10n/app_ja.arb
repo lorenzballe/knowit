@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "キューから再生中",
   "playerPlayingFromCourse": "コースから再生中",
   "playerSpeed": "速度",
-  "playerSleep": "スリープ"
+  "playerSleep": "スリープ",
+ "sharpenCheckEyebrow": "使ってみる",
+ "sharpenCheckRight": "正解",
+ "sharpenCheckNotQuite": "惜しい",
+ "sharpenExerciseEyebrow": "今週",
+ "sharpenExerciseTake": "やってみる",
+ "sharpenExerciseTaken": "今週のリストに追加済み",
+ "sharpenExerciseDone": "完了にする",
+ "sharpenExerciseDoneSaid": "完了。よく続けました。",
+ "sharpenTakeawayTitle": "持ち帰る一言",
+ "sharpenTakeawayLine": "一文を選ぶか、自分で書いてください。プロフィールに残ります。",
+ "sharpenTakeawayHint": "自分の言葉で",
+ "sharpenTakeawayKeep": "残す",
+ "sharpenTakeawayKept": "プロフィールに保存しました",
+ "sharpenReviewEyebrow": "『{title}』からもう一度",
+ "sharpenTakeawaysProfile": "持ち帰った言葉"
 }
