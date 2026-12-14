@@ -109,7 +109,7 @@ class QuickGame {
     'sixty' => l.sixtyTitle,
     'bets-range' => l.betsRangeTitle,
     'in-order' => l.inOrderTitle,
-    'crossword' => l.xwTitle,
+    'crossword' => l.xwTile,
     _ => l.betsBiggerTitle,
   };
 

@@ -568,13 +568,12 @@ class ChallengeDots extends StatelessWidget {
   }
 }
 
-/// One challenge's tile: a small poster in the challenge's own colour —
-/// its ground a deep wash of that colour at night and a pale one on paper,
-/// no line round it; across its top the game's own illustrated art
-/// (game_art.dart), playing a short entrance and breathing a few beats
-/// before it rests; under it the skill in small capitals, the name in the
-/// app's serif, and a small pill: the reader's own figure where there is
-/// one, else an invitation to play.
+/// One challenge's tile, the calm index card's size: a wash of the
+/// challenge's own colour, deep at night and pale on paper, no line round
+/// it; the skill in small capitals across its top; the name in the app's
+/// serif; the reader's own figure under it where there is one; and in the
+/// lower corner the game's art, drawn as an editorial figure
+/// (game_art.dart), playing one short entrance and then still.
 class ChallengeTile extends StatefulWidget {
   const ChallengeTile({super.key, required this.spec});
 
@@ -676,6 +675,36 @@ class ChallengeTile extends StatefulWidget {
     return at;
   }
 
+  /// [size], or less until the name [text] takes at most two lines
+  /// [inner] wide — a long name in another language never runs to three.
+  static double twoLines(
+    BuildContext context,
+    String text,
+    double inner,
+    double size, {
+    required double least,
+  }) {
+    final TextScaler scaler = scalerOf(context);
+    final TextDirection direction = Directionality.of(context);
+    final TextStyle inherited = DefaultTextStyle.of(context).style;
+    double at = size;
+    while (at > least) {
+      final TextPainter p = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: inherited.merge(titleStyle(Colors.black, at)),
+        ),
+        textDirection: direction,
+        textScaler: scaler,
+      )..layout(maxWidth: inner);
+      final int lines = p.computeLineMetrics().length;
+      p.dispose();
+      if (lines <= 2) break;
+      at -= 0.5;
+    }
+    return at;
+  }
+
   /// The sizes [look]'s skill, name and line are set at, [inner] wide.
   static (double, double, double) sizesFor(
     BuildContext context,
@@ -690,12 +719,18 @@ class ChallengeTile extends StatefulWidget {
       size: 9.5,
       least: 7,
     ),
-    fitSize(
+    twoLines(
       context,
       look.title,
-      titleStyle,
       nameRoom(inner),
-      size: 19,
+      fitSize(
+        context,
+        look.title,
+        titleStyle,
+        nameRoom(inner),
+        size: 19,
+        least: 12,
+      ),
       least: 12,
     ),
     fitSize(context, look.line, lineStyle, inner, size: 12.5, least: 9),
