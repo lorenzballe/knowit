@@ -636,9 +636,9 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  group('with the sound off, as it starts', () {
+  group('with the sound turned off', () {
     setUp(() async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'knowit.musicSound': false});
       MusicSound.load(await SharedPreferences.getInstance());
     });
 
