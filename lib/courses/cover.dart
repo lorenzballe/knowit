@@ -69,6 +69,8 @@ class CoverSpec {
 final Map<String, Path> _marks = {};
 
 /// The subject's mark as a path on its 24-unit grid.
+Path? subjectMarkPath(String? subject) => _markOf(subject);
+
 Path? _markOf(String? subject) {
   if (subject == null) return null;
   final String? d = kSubjectIcons[subject];
