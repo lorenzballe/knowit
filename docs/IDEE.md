@@ -1,0 +1,14 @@
+# Owner ideas (parked until the current issues are fixed)
+
+## Daily quiz on what is happening now (from a competitor quiz app, Dec 2026)
+- Take: a short quiz on the day's events (e.g. Geminids on Dec 14, the F1 finale); a calm intro page (title, subject, number of questions, one line, Start); a subject card to collect at the end, shown in the profile.
+- Leave: cartoon look, emoji, black outlines, yellow everywhere; obvious questions. Ours must make people say "I didn't know that".
+
+## Already in progress
+- Daily crossword built from the news (in Challenges).
+- Paywall: honest Free vs Premium comparison, annual plan preselected, prices from the store.
+
+## Other parked follow-ups
+- Week's news page (See all, like 4books).
+- Book audio once the ElevenLabs key is in.
+- Your Journey and subject pages; Books merged with Books in pills.
