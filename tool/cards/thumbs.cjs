@@ -118,6 +118,8 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null} = {}) 
   const name = look ? `${card.id}-${look.name}` : card.id;
   const env = {mode: 'app', theme: look ? look.theme : 'dark', lang: 'en', calm: false, sound: false, touch: web.touch || 'taps', platform: 'ios', shown: true,
     size: {w: size.width, h: size.height}, safe: {top: 0, right: 0, bottom: 0, left: 0}, corner: {w: 88, h: 37}, subject: {key: card.meta.topic},
+    // A picture, not the card played: no Go deeper and no source at its foot, Tap to flip as a native card's picture has.
+    preview: true, flip: 'TAP TO FLIP',
     ...(look ? {hard: hardEnv(card.meta.topic, {day: look.day})} : {})};
   const bridge = fs.readFileSync(path.join(KIT, 'astute-bridge.js'), 'utf8');
   await page.addInitScript(([e, b]) => { window.ASTUTE_ENV = e; window.ASTUTE_SEND = t => window.__astuteHeard(t); (0, eval)(b); }, [env, bridge]);
