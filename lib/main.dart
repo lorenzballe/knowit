@@ -1,4 +1,5 @@
 import 'dart:async' show Completer, Timer, unawaited;
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart'
     show ValueListenable, kIsWeb, visibleForTesting;
@@ -1622,10 +1623,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The page's own ground under the cross-fade: a step that hands over to
     // the next — the welcome after a sign-in, say — fades through paper or
     // night, never through the bare black of an empty window.
-    return ColoredBox(
-      color: context.p.surface,
-      child: _stageSwitcher(),
-    );
+    return ColoredBox(color: context.p.surface, child: _stageSwitcher());
   }
 
   Widget _stageSwitcher() {
@@ -2395,8 +2393,29 @@ class _AstutoShellState extends State<AstutoShell>
                                     ? MediaQuery.paddingOf(context).bottom
                                     : 0,
                               ),
+                              // Explore and the profile run on under the
+                              // status bar and soften it themselves (the
+                              // profile through UnderStatusBar): a SafeArea
+                              // here would take the inset away, leaving
+                              // them nothing to soften and a hard line
+                              // under the time. The profile still gets the
+                              // browser's 12 as its top.
                               child: i == 1
                                   ? tabs[i]
+                                  : i == 2
+                                  ? MediaQuery(
+                                      data: MediaQuery.of(context).copyWith(
+                                        padding: MediaQuery.paddingOf(context)
+                                            .copyWith(
+                                              top: math.max(
+                                                MediaQuery.paddingOf(context)
+                                                    .top,
+                                                12,
+                                              ),
+                                            ),
+                                      ),
+                                      child: tabs[i],
+                                    )
                                   : SafeArea(
                                       bottom: false,
                                       // A browser has no status bar to sit
