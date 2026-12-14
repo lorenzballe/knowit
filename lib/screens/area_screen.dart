@@ -23,6 +23,7 @@ import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/area_marks.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/move_words.dart';
 import '../widgets/quick_return.dart';
 import '../widgets/subject_icon.dart';
@@ -80,11 +81,12 @@ class AreaScreen extends StatelessWidget {
     final List<CardPath> paths = pathsForArea(area, read: app.seenIds);
     final List<(Principle, Pill)> moves = movesOf(area, app.seenIds);
     final List<Pill> cards = area.cardsFor(app.today, app.seenIds, count: 12);
-    // The way back and the line beside it are part of the page, as
-    // Instagram's are: they go up and away with it, and come straight back
-    // the moment the reader goes back up ([QuickReturn]). Apple's glass is a
-    // layer over the page, never laid inside the list, where a native button
-    // is drawn away from its place.
+    final Color hue = goalHue(area);
+    final Color tone = goalTone(area, p);
+    // The way back is part of the page, as Instagram's is: it goes up and
+    // away with it, and comes straight back the moment the reader goes back
+    // up ([QuickReturn]). Apple's glass is a layer over the page, never laid
+    // inside the list, where a native button is drawn away from its place.
     // The status bar's room, which the page runs on under.
     final double top = MediaQuery.paddingOf(context).top;
     return QuickReturn(
@@ -96,22 +98,6 @@ class AreaScreen extends StatelessWidget {
           child: Row(
             children: [
               BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              const SizedBox(width: 12),
-              Icon(goalIcon(area), size: 16, color: goalHue(area)),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  l.areaUsefulFor.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: 12,
-                    weight: FontWeight.w700,
-                    spacing: 1.4,
-                    color: p.inkMuted,
-                  ),
-                ),
-              ),
             ],
           ),
         ),
@@ -120,80 +106,107 @@ class AreaScreen extends StatelessWidget {
         context: context,
         removeTop: true,
         child: ListView(
-          // Under the way back and its line, as tall as they stand.
-          padding: EdgeInsets.fromLTRB(0, top + 8 + 44 + 4 + 12, 0, 32),
+          padding: const EdgeInsets.only(bottom: 40),
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      goalName(l, area),
-                      style: AppText.display(
-                        size: 34,
-                        weight: FontWeight.w600,
-                        height: 1.05,
-                        spacing: -1,
-                        color: p.ink,
+            // The area's hero: its colour as a soft light from the top, its
+            // mark, what it is and what it is for.
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    hue.withValues(alpha: p.isDark ? 0.30 : 0.34),
+                    hue.withValues(alpha: p.isDark ? 0.08 : 0.10),
+                    p.surface.withValues(alpha: 0),
+                  ],
+                  stops: const [0, 0.55, 1],
+                ),
+              ),
+              child: Padding(
+                // Under the way back, as tall as it stands.
+                padding: EdgeInsets.fromLTRB(20, top + 8 + 44 + 22, 20, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      key: const ValueKey('area-mark'),
+                      width: 64,
+                      height: 64,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: hue,
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: Icon(
+                        goalIcon(area),
+                        size: 30,
+                        color: inkOn(hue),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    goalLine(l, area),
-                    style: AppText.body(
-                      size: 15,
-                      height: 1.4,
-                      color: p.inkMuted,
-                    ),
-                  ),
-                  if (paths.isNotEmpty) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
                     Text(
-                      l.areaPaths(paths.length).toUpperCase(),
+                      l.areaUsefulFor.toUpperCase(),
                       style: AppText.label(
-                        size: 11.5,
+                        size: 12,
                         weight: FontWeight.w700,
-                        spacing: 1.3,
-                        color: p.inkMuted,
+                        spacing: 1.4,
+                        color: tone,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        goalName(l, area),
+                        style: AppText.display(
+                          size: 36,
+                          weight: FontWeight.w600,
+                          height: 1.05,
+                          spacing: -1,
+                          color: p.ink,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 10),
-                    for (final CardPath path in paths)
-                      _PathRow(
-                        key: ValueKey('area-path-${path.genre.id}'),
-                        app: app,
-                        path: path,
+                    Text(
+                      goalLine(l, area),
+                      style: AppText.body(
+                        size: 16,
+                        height: 1.45,
+                        color: p.inkMuted,
                       ),
+                    ),
                   ],
-                ],
-              ),
-            ),
-            if (moves.isNotEmpty) ...[
-              const SizedBox(height: 26),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  l.areaMoves,
-                  style: AppText.display(
-                    size: 22,
-                    weight: FontWeight.w600,
-                    spacing: -0.5,
-                    color: p.ink,
-                  ),
                 ),
               ),
-              const SizedBox(height: 12),
+            ),
+            if (paths.isNotEmpty) ...[
+              const SizedBox(height: 22),
+              _SectionLabel(l.areaPaths(paths.length).toUpperCase()),
+              const SizedBox(height: 10),
+              _Group(
+                children: [
+                  for (final CardPath path in paths)
+                    _PathRow(
+                      key: ValueKey('area-path-${path.genre.id}'),
+                      app: app,
+                      path: path,
+                    ),
+                ],
+              ),
+            ],
+            if (moves.isNotEmpty) ...[
+              const SizedBox(height: 34),
+              _SectionTitle(l.areaMoves),
+              const SizedBox(height: 14),
               SizedBox(
-                height: 150,
+                height: _MoveTile.height(context),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   itemCount: moves.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 10),
+                  separatorBuilder: (_, _) => const SizedBox(width: 12),
                   itemBuilder: (context, i) => _MoveTile(
                     key: ValueKey('area-move-${moves[i].$1.name}'),
                     move: moves[i].$1,
@@ -210,37 +223,17 @@ class AreaScreen extends StatelessWidget {
               ),
             ],
             if (cards.isNotEmpty) ...[
-              const SizedBox(height: 26),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  l.areaMoreCards,
-                  style: AppText.display(
-                    size: 22,
-                    weight: FontWeight.w600,
-                    spacing: -0.5,
-                    color: p.ink,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  children: [
-                    for (final (int i, Pill c) in cards.indexed)
-                      _CardLine(
-                        key: ValueKey('area-card-${c.id}'),
-                        pill: c,
-                        onTap: () => _openCards(
-                          context,
-                          cards,
-                          i,
-                          goalName(l, area),
-                          'area card',
-                        ),
-                      ),
-                  ],
+              const SizedBox(height: 34),
+              _SectionTitle(l.areaMoreCards),
+              const SizedBox(height: 12),
+              _MoreCards(
+                cards: cards,
+                onOpen: (i) => _openCards(
+                  context,
+                  cards,
+                  i,
+                  goalName(l, area),
+                  'area card',
                 ),
               ),
             ],
@@ -313,6 +306,87 @@ List<(Principle, Pill)> movesOf(Goal area, Set<String> read) {
   return out;
 }
 
+/// A small heading in capitals over a group.
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: Text(
+      text,
+      style: AppText.label(
+        size: 11.5,
+        weight: FontWeight.w700,
+        spacing: 1.3,
+        color: context.p.inkMuted,
+      ),
+    ),
+  );
+}
+
+/// A section's title, in the serif.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: AppText.display(
+          size: 23,
+          weight: FontWeight.w600,
+          height: 1.15,
+          spacing: -0.5,
+          color: context.p.ink,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Rows set on one raised panel, as Apple's grouped lists are, a hairline
+/// between each, inset to where the words start.
+class _Group extends StatelessWidget {
+  const _Group({required this.children, this.inset = 76});
+
+  final List<Widget> children;
+  final double inset;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: Material(
+          color: p.surfaceRaised,
+          child: Column(
+            children: [
+              for (final (int i, Widget row) in children.indexed) ...[
+                if (i > 0)
+                  Padding(
+                    padding: EdgeInsetsDirectional.only(start: inset),
+                    child: Divider(height: 0.5, thickness: 0.5, color: p.line),
+                  ),
+                row,
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// One path of the area: its subject's colour, how far along, its name and
 /// subject, and what a tap does.
 class _PathRow extends StatelessWidget {
@@ -326,108 +400,130 @@ class _PathRow extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     final TopicStyle style = kTopics[path.topicKey]!;
+    final int total = path.cards.length;
     final int done = path.cards.where((c) => app.seenIds.contains(c.id)).length;
-    final String? aside = done > 0 && done < path.cards.length
+    final String? aside = done > 0 && done < total
         ? l.pathContinue
         : !app.isPlus && done == 0
         ? l.pathFree(kPathFree)
         : null;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
-        color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(18),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: () => CardPathScreen.open(context, app, path, from: 'area'),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final double width = box.maxWidth;
-                return Row(
-                  children: [
-                    Container(
-                      width: 52,
-                      height: 52,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: style.color,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: done > 0
-                          ? FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                '$done/${path.cards.length}',
-                                style: AppText.display(
-                                  size: 17,
-                                  weight: FontWeight.w600,
-                                  color: style.ink,
-                                ),
-                              ),
-                            )
-                          : SubjectIcon(
-                              subject: style.name,
-                              size: 22,
-                              ink: style.ink,
-                            ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            context.l10n.themeOf(path.genre),
-                            style: AppText.body(
-                              size: 15,
-                              weight: FontWeight.w700,
-                              height: 1.25,
-                              color: p.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            path.parts > 1
-                                ? '${l.subjectOf(style.name)} · ${l.pathPartOf(path.part, path.parts)}'
-                                : l.subjectOf(style.name),
-                            style: AppText.body(size: 12.5, color: p.inkMuted),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (aside != null) ...[
-                      const SizedBox(width: 8),
-                      // Never more than a third of the row: the name has the rest.
-                      ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: width / 3),
-                        child: Text(
-                          aside,
-                          textAlign: TextAlign.end,
-                          maxLines: 2,
-                          style: AppText.body(
-                            size: 12.5,
-                            weight: FontWeight.w700,
-                            color: done > 0
-                                ? (p.isDark ? style.color : p.ink)
-                                : p.inkMuted,
-                          ),
+    final Color mark = legibleOn(style.color, p.surfaceRaised);
+    return InkWell(
+      onTap: () => CardPathScreen.open(context, app, path, from: 'area'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final double width = box.maxWidth;
+            // With large text or a narrow phone the aside goes under the
+            // name, which keeps the row's whole width.
+            final bool stack =
+                MediaQuery.textScalerOf(context).scale(100) > 135 ||
+                width < 300;
+            final TextStyle asideStyle = AppText.body(
+              size: 12.5,
+              weight: FontWeight.w700,
+              color: done > 0 ? mark : p.inkMuted,
+            );
+            return Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: style.color,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: SubjectIcon(
+                    subject: style.name,
+                    size: 22,
+                    ink: style.ink,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.themeOf(path.genre),
+                        style: AppText.body(
+                          size: 16,
+                          weight: FontWeight.w700,
+                          height: 1.25,
+                          color: p.ink,
                         ),
                       ),
+                      const SizedBox(height: 3),
+                      Text(
+                        path.parts > 1
+                            ? '${l.subjectOf(style.name)} · ${l.pathPartOf(path.part, path.parts)}'
+                            : l.subjectOf(style.name),
+                        style: AppText.body(size: 13, color: p.inkMuted),
+                      ),
+                      if (stack && aside != null) ...[
+                        const SizedBox(height: 3),
+                        Text(aside, style: asideStyle),
+                      ],
+                      if (done > 0) ...[
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(2),
+                                child: LinearProgressIndicator(
+                                  value: done / total,
+                                  minHeight: 4,
+                                  color: mark,
+                                  backgroundColor: p.line,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              '$done/$total',
+                              style: AppText.label(
+                                size: 11.5,
+                                weight: FontWeight.w700,
+                                color: p.inkMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
-                  ],
-                );
-              },
-            ),
-          ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                if (aside != null && !stack)
+                  // Never more than a third of the row: the name has the rest.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: width / 3),
+                    child: Text(
+                      aside,
+                      textAlign: TextAlign.end,
+                      maxLines: 2,
+                      style: asideStyle,
+                    ),
+                  ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 22,
+                  color: p.inkFaint,
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 }
 
-/// A move the area trains: its name, and the question of a card of it.
+/// A move the area trains: its name, and the question of a card of it, set
+/// as large as the card allows.
 class _MoveTile extends StatelessWidget {
   const _MoveTile({
     super.key,
@@ -440,47 +536,90 @@ class _MoveTile extends StatelessWidget {
   final Pill pill;
   final VoidCallback onTap;
 
+  /// As tall as the reader's text needs, within reason.
+  static double height(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(206).clamp(206, 420);
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
+    final Color mark = legibleOn(pill.color, p.surfaceRaised);
     return SizedBox(
-      width: 210,
+      width: 236,
       child: Material(
-        color: p.inverse,
-        borderRadius: BorderRadius.circular(20),
+        color: p.surfaceRaised,
+        borderRadius: BorderRadius.circular(22),
+        clipBehavior: Clip.antiAlias,
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  moveName(l, move).toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: 10.5,
-                    weight: FontWeight.w700,
-                    spacing: 1.1,
-                    color: p.onInverse.withValues(alpha: 0.62),
-                  ),
+                Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: mark,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        moveName(l, move).toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.label(
+                          size: 10.5,
+                          weight: FontWeight.w700,
+                          spacing: 1.2,
+                          color: mark,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 Expanded(
-                  child: Text(
+                  child: FitText(
                     pill.question,
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: 5,
+                    minSize: 13,
+                    ellipsis: true,
+                    wholeWords: true,
                     style: AppText.display(
-                      size: 17,
+                      size: 19,
                       weight: FontWeight.w600,
-                      height: 1.15,
-                      color: p.onInverse,
+                      height: 1.18,
+                      spacing: -0.2,
+                      color: p.ink,
                     ),
                   ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    SubjectIcon(subject: pill.topic, size: 13, ink: p.inkMuted),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        l.subjectOf(pill.topic),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(size: 12, color: p.inkMuted),
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 16,
+                      color: p.inkFaint,
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -491,7 +630,67 @@ class _MoveTile extends StatelessWidget {
   }
 }
 
-/// A card of the area, as a line: its subject's mark and its question.
+/// More of the area's cards: the first few, the rest a tap away.
+class _MoreCards extends StatefulWidget {
+  const _MoreCards({required this.cards, required this.onOpen});
+
+  final List<Pill> cards;
+  final void Function(int at) onOpen;
+
+  /// How many show before the reader asks for the rest.
+  static const int first = 6;
+
+  @override
+  State<_MoreCards> createState() => _MoreCardsState();
+}
+
+class _MoreCardsState extends State<_MoreCards> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Palette p = context.p;
+    final List<Pill> cards = widget.cards;
+    final bool folds = cards.length > _MoreCards.first + 1;
+    final int shown = !folds || _all ? cards.length : _MoreCards.first;
+    return Column(
+      children: [
+        _Group(
+          inset: 62,
+          children: [
+            for (int i = 0; i < shown; i++)
+              _CardLine(
+                key: ValueKey('area-card-${cards[i].id}'),
+                pill: cards[i],
+                onTap: () => widget.onOpen(i),
+              ),
+          ],
+        ),
+        if (folds)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: TextButton(
+              key: const ValueKey('area-cards-all'),
+              onPressed: () => setState(() => _all = !_all),
+              style: TextButton.styleFrom(foregroundColor: p.ink),
+              child: Text(
+                _all ? l.showFewer : l.showAllN(cards.length),
+                style: AppText.body(
+                  size: 14.5,
+                  weight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A card of the area, as a line: its subject's mark and name, and its
+/// question in full.
 class _CardLine extends StatelessWidget {
   const _CardLine({super.key, required this.pill, required this.onTap});
 
@@ -500,37 +699,54 @@ class _CardLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final Palette p = context.p;
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 30,
-              height: 30,
+              width: 34,
+              height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: pill.color,
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: BorderRadius.circular(10),
               ),
-              child: SubjectIcon(subject: pill.topic, size: 15, ink: pill.ink),
+              child: SubjectIcon(subject: pill.topic, size: 16, ink: pill.ink),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 14),
             Expanded(
-              child: Text(
-                pill.question,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.body(
-                  size: 14.5,
-                  weight: FontWeight.w600,
-                  height: 1.3,
-                  color: p.ink,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l.subjectOf(pill.topic).toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.label(
+                      size: 10.5,
+                      weight: FontWeight.w700,
+                      spacing: 1.1,
+                      color: legibleOn(pill.color, p.surfaceRaised),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    pill.question,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 15,
+                      weight: FontWeight.w600,
+                      height: 1.35,
+                      color: p.ink,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
