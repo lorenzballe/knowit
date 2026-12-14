@@ -45,6 +45,7 @@ class QuickReturn extends StatefulWidget {
     required this.header,
     required this.child,
     this.clip = true,
+    this.edgeAtRest = true,
   });
 
   /// The way back, and whatever stands beside it, as it stands at the top
@@ -61,6 +62,11 @@ class QuickReturn extends StatefulWidget {
   /// of the screen itself, and whose top edge, at rest, is the status bar's
   /// room.
   final bool clip;
+
+  /// Whether the status bar's room is veiled in the page's colour even at
+  /// the top: not for a page whose own colour runs up under the status bar
+  /// (an area's wash), where the veil only fades in once the page scrolls.
+  final bool edgeAtRest;
 
   /// How far the reader goes back up before the header comes back: a
   /// little, not a twitch of the finger or the page settling at its foot.
@@ -286,6 +292,16 @@ class _QuickReturnState extends State<QuickReturn>
                   0.0,
                   1.0,
                 );
+                if (!widget.edgeAtRest) {
+                  final double scrolled = (_scrolled.value / 24).clamp(
+                    0.0,
+                    1.0,
+                  );
+                  return Opacity(
+                    opacity: scrolled,
+                    child: _edge(ground, top, deep, under),
+                  );
+                }
                 if (!_still) return _edge(ground, top, deep, under);
                 final bool away = gone > 0 && up >= gone / 2;
                 return TweenAnimationBuilder<double>(

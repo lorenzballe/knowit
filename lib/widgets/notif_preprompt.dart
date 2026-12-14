@@ -23,6 +23,7 @@ import 'reminder_ask.dart'
     show ReminderMoment, habitReminderTime, reminderTimes;
 import 'sheet_actions.dart';
 import 'ui.dart' show clockTime;
+import 'time_sheet.dart';
 
 /// Puts the question. Returns the time the reminder will come at ("HH:mm")
 /// for "Turn on", or null for "Not now" (a sheet swiped away is one too).
@@ -82,7 +83,7 @@ class _NotifPrePromptState extends State<NotifPrePrompt> {
   Future<void> _pickTime() async {
     HapticFeedback.selectionClick();
     final List<String> hm = _at.split(':');
-    final TimeOfDay? picked = await showTimePicker(
+    final TimeOfDay? picked = await showAstuteTimePicker(
       context: context,
       initialTime: TimeOfDay(
         hour: int.tryParse(hm.first) ?? 20,

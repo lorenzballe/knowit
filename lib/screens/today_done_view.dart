@@ -204,8 +204,17 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// straight back off with a negative margin.
   static const double _bleed = 90;
 
-  /// The least room left above and below the card, whatever the screen.
+  /// The least room left below the card, whatever the screen.
   static const double _air = 14;
+
+  /// The least room left above it: less than below, so the card starts
+  /// just under the status bar and takes what was left there as height
+  /// (the owner asked for the card a little higher, December 2026).
+  static const double _airTop = 4;
+
+  /// How far the card's middle sits from the stage's: up, by half the
+  /// difference between the room above it and below.
+  static const double _lift = (_airTop - _air) / 2;
 
   /// What the card leaves at each side. The canvas gives it 39, which on a
   /// screen taller than the canvas leaves the card floating in the middle
@@ -385,7 +394,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
   void _onTapUp(TapUpDetails d, Size stage) {
     final deck = widget.app.todaysDeck;
     final int at = widget.at;
-    final Offset centre = stage.center(Offset.zero);
+    final Offset centre = stage.center(Offset.zero).translate(0, _lift);
     for (final off in const [0, -1, 1]) {
       final int k = at + off;
       if (k < 0 || k >= _count(deck)) continue;
@@ -710,7 +719,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // (Taking the drawn cards' pictures' taller proportion instead made
         // every card narrower and its words smaller on a phone short of
         // room, and the owner liked the shelf less: the shape stays.)
-        final double room = math.max(0, box.maxHeight - _air * 2);
+        final double room = math.max(0, box.maxHeight - _airTop - _air);
         final double width = math.min(
           box.maxWidth - _side * 2,
           room * _artWidth / _artHeight,
@@ -738,7 +747,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
           layers.add(
             Transform.translate(
               key: ValueKey('shelf-layer-$k'),
-              offset: Offset(x, 0),
+              offset: Offset(x, _lift),
               child: Transform.scale(
                 scale: 1 - dist * 0.07,
                 // Quieter to the side, as the deck's next card is: drawn

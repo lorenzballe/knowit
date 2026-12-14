@@ -106,7 +106,9 @@ Future<void> _openPlus(BuildContext context, AppState app, BookPlayer player) =>
 /// that asks under the host is built again as a book starts and stops.
 double bookPlayerRoom(BuildContext context) {
   context.dependOnInheritedWidgetOfExactType<_Playing>();
-  return (BookPlayer.current.value == null ? 0 : MiniBookPlayer.height + 18) +
+  return (BookPlayer.current.value == null
+          ? 0
+          : MiniDock.heightOf(context) + MiniDock.gap + 10) +
       voiceDockRoom(context);
 }
 

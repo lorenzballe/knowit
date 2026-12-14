@@ -82,8 +82,7 @@ const String kIntroSourceQuestion =
 const String kIntroSourceMove =
     'Mosquitoes bite to make eggs, not to feed themselves.';
 const String kIntroSource =
-    'Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una '
-    'maledetta proboscide a sei aghi” (YouTube, 2022)';
+    'CDC, “DPDx – Malaria: Anopheles biology” (2024)';
 
 /// The question on the last scene's card, tomorrow's: an economics card,
 /// as the card's colour says, and a hard one.

@@ -9150,4 +9150,133 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fiveScore => 'Счёт';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return 'Первые $n';
+  }
+
+  @override
+  String get xwTitle => 'Кроссворд дня';
+
+  @override
+  String get xwSkill => 'Память';
+
+  @override
+  String get xwAsks => 'Сегодняшние новости в маленькой сетке.';
+
+  @override
+  String get xwRules =>
+      'Маленький кроссворд, который каждое утро составляется из новостей дня: каждый ответ — слово из одной из историй, каждая подсказка — фраза из самой истории. Он показывает, сколько из прочитанного остаётся с вами.';
+
+  @override
+  String get xwHow =>
+      'Ответы — от четырёх до восьми латинских букв, без пробелов.';
+
+  @override
+  String get xwMadeFrom => 'Составлен из';
+
+  @override
+  String get xwEvergreen =>
+      'Сегодня новостей мало, поэтому сетка составлена из того, что остаётся верным.';
+
+  @override
+  String xwWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count слова',
+      many: '$count слов',
+      few: '$count слова',
+      one: '1 слово',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count истории',
+      many: '$count историй',
+      few: '$count истории',
+      one: '1 история',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwAcross => 'По горизонтали';
+
+  @override
+  String get xwDown => 'По вертикали';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$number $direction';
+  }
+
+  @override
+  String get xwClues => 'Подсказки';
+
+  @override
+  String get xwReveal => 'Открыть';
+
+  @override
+  String get xwRevealHint => 'Открыть букву';
+
+  @override
+  String get xwDelete => 'Стереть';
+
+  @override
+  String get xwPrev => 'Предыдущая подсказка';
+
+  @override
+  String get xwNext => 'Следующая подсказка';
+
+  @override
+  String get xwNotYet => 'Пока нет: одна-две буквы неверны.';
+
+  @override
+  String xwSolved(String time) {
+    return 'Решён за $time';
+  }
+
+  @override
+  String get xwClean => 'Каждая клетка — ваша.';
+
+  @override
+  String get xwFromNews => 'Каждое слово было в сегодняшних новостях.';
+
+  @override
+  String xwHelped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Решён, открыто букв: $count.',
+      one: 'Решён, открыта 1 буква.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwTime => 'Время';
+
+  @override
+  String get xwShown => 'Открыто букв';
+
+  @override
+  String get xwWords => 'Слова';
+
+  @override
+  String get xwStories => 'Истории в нём';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return 'Строка $row, столбец $column, $letter';
+  }
+
+  @override
+  String get xwEmpty => 'пусто';
 }

@@ -654,8 +654,8 @@ void main() {
       ]);
     });
 
-    testWidgets('the music cards\' sound starts off, and the whole row turns '
-        'it on and off, kept', (tester) async {
+    testWidgets('the music cards\' sound starts on, and the whole row turns '
+        'it off and on, kept', (tester) async {
       final _Said said = _Said();
       Analytics.useForTest(said);
       final AppState app = await _app(tester);
@@ -665,25 +665,25 @@ void main() {
       final Finder row = await _row(tester, 'profile-sound');
       NudgeSwitch toggle() =>
           tester.widget<NudgeSwitch>(_in(row, find.byType(NudgeSwitch)));
-      expect(MusicSound.on.value, isFalse);
-      expect(toggle().value, isFalse);
-
-      // The label turns it on …
-      await tester.tap(_in(row, find.text('Sound in music cards')));
-      await _settle(tester);
       expect(MusicSound.on.value, isTrue);
       expect(toggle().value, isTrue);
-      final SharedPreferences prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool('knowit.musicSound'), isTrue);
 
-      // … and the switch itself off again.
-      await tester.tap(_in(row, find.byType(NudgeSwitch)));
+      // The label turns it off …
+      await tester.tap(_in(row, find.text('Sound in music cards')));
       await _settle(tester);
       expect(MusicSound.on.value, isFalse);
+      expect(toggle().value, isFalse);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('knowit.musicSound'), isFalse);
+
+      // … and the switch itself on again.
+      await tester.tap(_in(row, find.byType(NudgeSwitch)));
+      await _settle(tester);
+      expect(MusicSound.on.value, isTrue);
+      expect(prefs.getBool('knowit.musicSound'), isTrue);
       expect(said.of('music sound switched'), [
-        {'on': true, 'from': 'profile'},
         {'on': false, 'from': 'profile'},
+        {'on': true, 'from': 'profile'},
       ]);
     });
   });

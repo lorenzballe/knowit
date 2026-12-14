@@ -8182,4 +8182,109 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fiveScore => '점수';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return '처음 $n장';
+  }
+
+  @override
+  String get xwTitle => '오늘의 십자말풀이';
+
+  @override
+  String get xwSkill => '기억';
+
+  @override
+  String get xwAsks => '오늘의 뉴스를 작은 판 위에.';
+
+  @override
+  String get xwRules =>
+      '매일 아침 그날의 뉴스로 만드는 작은 십자말풀이. 모든 답은 기사 속 단어이고, 모든 힌트는 기사 속 문장입니다. 읽은 것이 얼마나 남는지 재어 봅니다.';
+
+  @override
+  String get xwHow => '답은 공백이나 악센트 없는 4~8자의 알파벳입니다.';
+
+  @override
+  String get xwMadeFrom => '출처 기사';
+
+  @override
+  String get xwEvergreen => '오늘은 뉴스가 적어, 변하지 않는 사실로 판을 만들었습니다.';
+
+  @override
+  String xwWordCount(int count) {
+    return '$count개 단어';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    return '$count개 기사';
+  }
+
+  @override
+  String get xwAcross => '가로';
+
+  @override
+  String get xwDown => '세로';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$direction $number';
+  }
+
+  @override
+  String get xwClues => '힌트';
+
+  @override
+  String get xwReveal => '보기';
+
+  @override
+  String get xwRevealHint => '한 글자 보기';
+
+  @override
+  String get xwDelete => '지우기';
+
+  @override
+  String get xwPrev => '이전 힌트';
+
+  @override
+  String get xwNext => '다음 힌트';
+
+  @override
+  String get xwNotYet => '아직이에요: 한두 글자가 틀렸어요.';
+
+  @override
+  String xwSolved(String time) {
+    return '$time 만에 완성';
+  }
+
+  @override
+  String get xwClean => '모든 칸을 스스로.';
+
+  @override
+  String get xwFromNews => '모든 단어가 오늘의 뉴스에 있었어요.';
+
+  @override
+  String xwHelped(int count) {
+    return '$count글자를 보고 완성.';
+  }
+
+  @override
+  String get xwTime => '시간';
+
+  @override
+  String get xwShown => '본 글자';
+
+  @override
+  String get xwWords => '단어';
+
+  @override
+  String get xwStories => '이 판의 기사';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return '$row행 $column열, $letter';
+  }
+
+  @override
+  String get xwEmpty => '빈칸';
 }

@@ -1,4 +1,5 @@
 import 'dart:async' show Completer, Timer, unawaited;
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart'
     show ValueListenable, kIsWeb, visibleForTesting;
@@ -14,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'analytics.dart';
 import 'books/book_player_view.dart' show BookPlayerHost, BookPlayerRoom;
+import 'courses/mini_dock.dart' show MiniDock;
 import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
 import 'data/levels.dart' show LevelMemory;
@@ -1622,10 +1624,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The page's own ground under the cross-fade: a step that hands over to
     // the next — the welcome after a sign-in, say — fades through paper or
     // night, never through the bare black of an empty window.
-    return ColoredBox(
-      color: context.p.surface,
-      child: _stageSwitcher(),
-    );
+    return ColoredBox(color: context.p.surface, child: _stageSwitcher());
   }
 
   Widget _stageSwitcher() {
@@ -2395,8 +2394,29 @@ class _AstutoShellState extends State<AstutoShell>
                                     ? MediaQuery.paddingOf(context).bottom
                                     : 0,
                               ),
+                              // Explore and the profile run on under the
+                              // status bar and soften it themselves (the
+                              // profile through UnderStatusBar): a SafeArea
+                              // here would take the inset away, leaving
+                              // them nothing to soften and a hard line
+                              // under the time. The profile still gets the
+                              // browser's 12 as its top.
                               child: i == 1
                                   ? tabs[i]
+                                  : i == 2
+                                  ? MediaQuery(
+                                      data: MediaQuery.of(context).copyWith(
+                                        padding: MediaQuery.paddingOf(context)
+                                            .copyWith(
+                                              top: math.max(
+                                                MediaQuery.paddingOf(context)
+                                                    .top,
+                                                12,
+                                              ),
+                                            ),
+                                      ),
+                                      child: tabs[i],
+                                    )
                                   : SafeArea(
                                       bottom: false,
                                       // A browser has no status bar to sit
@@ -2553,7 +2573,7 @@ class _AstutoTabBar extends StatelessWidget {
         return LiquidGlassTabBar(
           currentIndex: at,
           onTabSelected: onChanged,
-          height: 64,
+          height: MiniDock.appleBarHeight,
           showLabels: true,
           selectedItemColor: context.p.ink,
           // SF Symbols, drawn by the system at the bar's own size: thin when
@@ -2593,7 +2613,7 @@ class _AstutoTabBar extends StatelessWidget {
     final double foot = MediaQuery.paddingOf(context).bottom;
     final Widget bar = _appleBar(context);
     return Padding(
-      padding: EdgeInsets.fromLTRB(22, 4, 22, foot > 20 ? foot - 12 : 12),
+      padding: EdgeInsets.fromLTRB(22, 4, 22, MiniDock.appleBarFoot(foot)),
       child: small == null
           ? bar
           : ValueListenableBuilder<bool>(
@@ -2620,10 +2640,10 @@ class _AstutoTabBar extends StatelessWidget {
         18,
         4,
         18,
-        MediaQuery.of(context).padding.bottom + 8,
+        MiniDock.solidBarFoot(MediaQuery.of(context).padding.bottom),
       ),
       child: Container(
-        height: 62,
+        height: MiniDock.solidBarHeight,
         decoration: BoxDecoration(
           color: context.p.surfaceRaised,
           // A little less round than a pill: 26 on the bar and 16 on the lit

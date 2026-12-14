@@ -1,3 +1,5 @@
+import 'package:astuto/widgets/time_sheet.dart';
+import 'package:flutter/cupertino.dart';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -676,13 +678,8 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('nudge-time')));
       await _settle(tester);
-      expect(find.byType(TimePickerDialog), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.keyboard_outlined));
-      await _settle(tester);
-      await tester.enterText(find.byType(TextField).at(0), '9');
-      await tester.enterText(find.byType(TextField).at(1), '15');
-      await tester.tap(find.text('OK'));
-      await _settle(tester);
+      expect(find.byType(TimeSheet), findsOneWidget);
+      await _pickOnSheet(tester, 9, 15);
 
       expect(t.app.notifyTime, '09:15');
       expect(t.app.notifyTimeChosen, isTrue);
@@ -698,7 +695,7 @@ void main() {
       await open(tester, t.app);
       await tester.tap(find.byKey(const ValueKey('nudge-time')));
       await _settle(tester);
-      expect(find.byType(TimePickerDialog), findsNothing);
+      expect(find.byType(TimeSheet), findsNothing);
     });
   });
 
@@ -1403,12 +1400,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('reminder-at-own')));
       await _settle(tester);
-      await tester.tap(find.byIcon(Icons.keyboard_outlined));
-      await _settle(tester);
-      await tester.enterText(find.byType(TextField).at(0), '9');
-      await tester.enterText(find.byType(TextField).at(1), '15');
-      await tester.tap(find.text('OK'));
-      await _settle(tester);
+      await _pickOnSheet(tester, 21, 15);
       expect(_previewTime(tester), '9:15 PM');
       expect(every(), 'EVERY DAY AT 9:15 PM');
       expect(preview().moment, ReminderMoment.other);
@@ -1590,7 +1582,7 @@ void main() {
       );
       await tester.tap(own);
       await _settle(tester);
-      expect(find.byType(TimePickerDialog), findsOneWidget);
+      expect(find.byType(TimeSheet), findsOneWidget);
     });
 
     testWidgets('two to a row where the words fit, one to a row where they '
@@ -1835,4 +1827,16 @@ List<String> _cut(WidgetTester tester) {
     if (how != null) out.add('"$plain" ($how)');
   }
   return out;
+}
+
+
+/// Turns the time sheet's wheel to [hour]:[minute] and taps its Done.
+Future<void> _pickOnSheet(WidgetTester tester, int hour, int minute) async {
+  final CupertinoDatePicker wheel = tester.widget<CupertinoDatePicker>(
+    find.byType(CupertinoDatePicker),
+  );
+  wheel.onDateTimeChanged(DateTime(2026, 1, 1, hour, minute));
+  await tester.pump();
+  await tester.tap(find.byKey(const ValueKey('time-sheet-set')));
+  await _settle(tester);
 }

@@ -4,6 +4,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import '../scaled_text.dart';
+import '../segmented.dart';
 import '../subject_icon.dart';
 
 /// The pieces every shelf under the ones that were always there is built
@@ -293,7 +294,7 @@ class _FlatButtonState extends State<FlatButton> {
   }
 }
 
-/// Two to four words, one lit: the subject row's chip made into a set.
+/// Two to four words, one lit: the app's one segmented control.
 class Segments extends StatelessWidget {
   const Segments({
     super.key,
@@ -312,55 +313,15 @@ class Segments extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: context.p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          for (int i = 0; i < labels.length; i++)
-            Expanded(
-              child: Semantics(
-                key: keyPrefix == null
-                    ? null
-                    : ValueKey('$keyPrefix-$i-${i == selected ? 'on' : 'off'}'),
-                button: true,
-                selected: i == selected,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onPick(i),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: i == selected
-                          ? context.p.inverse
-                          : context.p.inverse.withValues(alpha: 0),
-                      borderRadius: BorderRadius.circular(9),
-                    ),
-                    child: Text(
-                      labels[i],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 12.5,
-                        weight: FontWeight.w600,
-                        height: 1,
-                        color: i == selected
-                            ? context.p.onInverse
-                            : context.p.ink.withValues(alpha: 0.62),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
+    return AppSegmented(
+      labels: labels,
+      selected: selected,
+      onPick: onPick,
+      height: 38,
+      labelSize: 13,
+      semanticsKeyOf: keyPrefix == null
+          ? null
+          : (i, on) => ValueKey('$keyPrefix-$i-${on ? 'on' : 'off'}'),
     );
   }
 }

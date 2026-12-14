@@ -49,6 +49,9 @@ enum ChallengeMark {
 
   /// Before or after?: two moments, one above the other.
   chain,
+
+  /// The day's crossword: five squares in a cross, one filled.
+  crossword,
 }
 
 /// Draws [mark] in [colour]. [time] is how much of Sixty seconds' minute is
@@ -98,6 +101,8 @@ class ChallengeMarkPainter extends CustomPainter {
         _year(pen);
       case ChallengeMark.chain:
         _chain(pen);
+      case ChallengeMark.crossword:
+        _crossword(pen);
     }
     canvas.restore();
   }
@@ -360,4 +365,24 @@ void _chain(_Pen p) {
   p.ring(const Offset(12, 6), 2.9);
   p.segment(const Offset(12, 9.4), const Offset(12, 14.6));
   p.dot(const Offset(12, 18), 2.9);
+}
+
+/// Five squares in a cross, the way two words cross, the one where they
+/// meet filled faintly and a letter's stroke in one of the others.
+void _crossword(_Pen p) {
+  const double s = 6;
+  const List<(double, double)> at = [
+    (9, 3),
+    (3, 9),
+    (9, 9),
+    (15, 9),
+    (9, 15),
+  ];
+  p.c.drawRect(const Rect.fromLTWH(9, 9, s, s), p.fill(alpha: 0.28));
+  for (final (double x, double y) in at) {
+    p.box(Rect.fromLTWH(x, y, s, s));
+  }
+  p.dot(const Offset(10.3, 4.3), 0.55);
+  p.segment(const Offset(16.6, 13.4), const Offset(18, 10.6));
+  p.segment(const Offset(18, 10.6), const Offset(19.4, 13.4));
 }

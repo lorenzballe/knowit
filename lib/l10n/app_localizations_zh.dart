@@ -8138,4 +8138,109 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get fiveScore => '得分';
+
+  @override
+  String paywallFreeFirst(int n) {
+    return '前$n张';
+  }
+
+  @override
+  String get xwTitle => '今日填字';
+
+  @override
+  String get xwSkill => '记忆';
+
+  @override
+  String get xwAsks => '今天的新闻，装进一个小格子。';
+
+  @override
+  String get xwRules =>
+      '每天早上用当天的新闻做成的小填字游戏：每个答案都是某篇报道里的词，每条提示都是报道本身的一句话。它衡量你读过的内容留下了多少。';
+
+  @override
+  String get xwHow => '答案为四到八个英文字母，没有空格或重音。';
+
+  @override
+  String get xwMadeFrom => '取材于';
+
+  @override
+  String get xwEvergreen => '今天新闻不多，所以格子由始终成立的事实组成。';
+
+  @override
+  String xwWordCount(int count) {
+    return '$count 个词';
+  }
+
+  @override
+  String xwStoryCount(int count) {
+    return '$count 篇报道';
+  }
+
+  @override
+  String get xwAcross => '横向';
+
+  @override
+  String get xwDown => '纵向';
+
+  @override
+  String xwClueHead(int number, String direction) {
+    return '$direction $number';
+  }
+
+  @override
+  String get xwClues => '提示';
+
+  @override
+  String get xwReveal => '揭示';
+
+  @override
+  String get xwRevealHint => '揭示一个字母';
+
+  @override
+  String get xwDelete => '删除';
+
+  @override
+  String get xwPrev => '上一条提示';
+
+  @override
+  String get xwNext => '下一条提示';
+
+  @override
+  String get xwNotYet => '还差一点：有一两个字母不对。';
+
+  @override
+  String xwSolved(String time) {
+    return '用时 $time 完成';
+  }
+
+  @override
+  String get xwClean => '每一格都靠自己。';
+
+  @override
+  String get xwFromNews => '每个词都出自今天的新闻。';
+
+  @override
+  String xwHelped(int count) {
+    return '完成，揭示了 $count 个字母。';
+  }
+
+  @override
+  String get xwTime => '用时';
+
+  @override
+  String get xwShown => '揭示的字母';
+
+  @override
+  String get xwWords => '词';
+
+  @override
+  String get xwStories => '其中的报道';
+
+  @override
+  String xwSquare(int row, int column, String letter) {
+    return '第 $row 行第 $column 列，$letter';
+  }
+
+  @override
+  String get xwEmpty => '空';
 }

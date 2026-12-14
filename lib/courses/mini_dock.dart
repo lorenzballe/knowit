@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 
+import '../books/player_room.dart' show BookPlayerRoom;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/hand_glass.dart' show appleGlass;
@@ -22,7 +23,7 @@ abstract final class MiniDock {
   static const double height = 56;
 
   /// The gap between the capsule and the tab bar, and between two capsules.
-  static const double gap = 10;
+  static const double gap = 8;
 
   /// The capsule's sides: the tab bar's own, so the two line up.
   static double side() => appleGlass ? 22 : 18;
@@ -33,11 +34,36 @@ abstract final class MiniDock {
   static double bottom(BuildContext context, {required bool onTabs}) {
     final double foot = MediaQuery.paddingOf(context).bottom;
     if (!onTabs) return foot + gap;
-    final double bar = appleGlass
-        ? (foot > 20 ? foot - 12 : 12) + 64
-        : foot + 8 + 62;
-    return bar + gap;
+    return barTop(foot) + gap;
   }
+
+  /// The capsule's height as laid out, grown with the reader's text size.
+  static double heightOf(BuildContext context) =>
+      height * MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.4);
+
+  /// Apple's bar: the glass's height, and the room the plugin's platform
+  /// view keeps above it for the glass's glow (native_liquid_glass's
+  /// _kGlassEffectOverflow). The system may draw its pill and lens into
+  /// that room, so a capsule stays clear of the whole frame, as Apple
+  /// Music's sits clear of its bar.
+  static const double appleBarHeight = 64;
+  static const double appleBarOverflow = 20;
+
+  /// The solid bar's height, where there is no system glass.
+  static const double solidBarHeight = 62;
+
+  /// The space under Apple's bar, from the screen's bottom edge.
+  static double appleBarFoot(double foot) => foot > 20 ? foot - 12 : 12;
+
+  /// The solid bar's space under it.
+  static double solidBarFoot(double foot) => foot + 8;
+
+  /// The top of the tab bar, from the screen's bottom edge: where a capsule
+  /// on the tabs starts [gap] above. main.dart lays the bar out with the
+  /// same numbers.
+  static double barTop(double foot) => appleGlass
+      ? appleBarFoot(foot) + appleBarHeight + appleBarOverflow - 12
+      : solidBarFoot(foot) + solidBarHeight;
 
   /// Whether the voice's capsule is up, for the room pages keep under it.
   static final ValueNotifier<bool> voiceShown = () {
@@ -52,7 +78,9 @@ abstract final class MiniDock {
 /// is down. Pages that ask are built again as it comes and goes.
 double voiceDockRoom(BuildContext context) {
   context.dependOnInheritedWidgetOfExactType<VoiceDockScope>();
-  return MiniDock.voiceShown.value ? MiniDock.height + MiniDock.gap : 0;
+  return MiniDock.voiceShown.value
+      ? MiniDock.heightOf(context) + MiniDock.gap
+      : 0;
 }
 
 /// What [voiceDockRoom] listens to; put over the navigator by the host.
@@ -200,96 +228,110 @@ class MiniDockCapsule extends StatelessWidget {
       ],
     );
 
+    void dismissed(DismissDirection _) {
+      HapticFeedback.lightImpact();
+      onClose();
+    }
+
+    // Swiped down, or away to either side, it stops and goes, as Apple
+    // Music's and Podcasts' do; held, a menu with Close.
     return Dismissible(
-      key: dismissKey,
-      direction: DismissDirection.down,
-      onDismissed: (_) {
-        HapticFeedback.lightImpact();
-        onClose();
-      },
-      child: Semantics(
-        container: true,
-        label: '$title, $subtitle',
-        customSemanticsActions: {
-          CustomSemanticsAction(label: l.closeLabel): onClose,
-        },
-        child: Container(
-          height: h,
-          decoration: BoxDecoration(
-            borderRadius: br,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: dark ? 0.35 : 0.10),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
+      key: ValueKey(('side', dismissKey)),
+      direction: DismissDirection.horizontal,
+      onDismissed: dismissed,
+      child: Dismissible(
+        key: dismissKey,
+        direction: DismissDirection.down,
+        onDismissed: dismissed,
+        child: GestureDetector(
+          onLongPressStart: (d) => _menu(context, d.globalPosition),
+          child: Semantics(
+            container: true,
+            label: '$title, $subtitle',
+            customSemanticsActions: {
+              CustomSemanticsAction(label: l.closeLabel): onClose,
+            },
+            child: Container(
+              height: h,
+              decoration: BoxDecoration(
+                borderRadius: br,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: dark ? 0.35 : 0.10),
+                    blurRadius: 18,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: br,
-            child: BackdropFilter(
-              filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: br,
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: dark
-                        ? [
-                            const Color(0xFF2C2C2E).withValues(alpha: 0.82),
-                            const Color(0xFF1C1C1E).withValues(alpha: 0.86),
-                          ]
-                        : [
-                            Colors.white.withValues(alpha: 0.86),
-                            const Color(0xFFF6F6F8).withValues(alpha: 0.82),
-                          ],
-                  ),
-                ),
-                child: CustomPaint(
-                  // The edge catches the light, as the tab bar's does.
-                  foregroundPainter: GlassRim(
-                    radius: br.topLeft.x,
-                    light: dark ? 0.55 : 1,
-                    paper: !dark,
-                  ),
-                  child: Stack(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.fromLTRB((h - 40) / 2, 0, 6, 0),
-                        child: row,
+              child: ClipRRect(
+                borderRadius: br,
+                child: BackdropFilter(
+                  filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: br,
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: dark
+                            ? [
+                                const Color(0xFF2C2C2E).withValues(alpha: 0.82),
+                                const Color(0xFF1C1C1E).withValues(alpha: 0.86),
+                              ]
+                            : [
+                                Colors.white.withValues(alpha: 0.86),
+                                const Color(0xFFF6F6F8).withValues(alpha: 0.82),
+                              ],
                       ),
-                      // The hairline: inside the capsule, clear of its
-                      // rounded ends.
-                      Positioned(
-                        left: h / 2,
-                        right: h / 2,
-                        bottom: 3,
-                        height: 1.5,
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(1),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              ColoredBox(
-                                color: dark
-                                    ? Colors.white.withValues(alpha: 0.10)
-                                    : Colors.black.withValues(alpha: 0.07),
-                              ),
-                              FractionallySizedBox(
-                                alignment: Alignment.centerLeft,
-                                widthFactor: progress.clamp(0.0, 1.0),
-                                child: ColoredBox(
-                                  color: dark
-                                      ? Colors.white.withValues(alpha: 0.85)
-                                      : Colors.black.withValues(alpha: 0.72),
-                                ),
-                              ),
-                            ],
+                    ),
+                    child: CustomPaint(
+                      // The edge catches the light, as the tab bar's does.
+                      foregroundPainter: GlassRim(
+                        radius: br.topLeft.x,
+                        light: dark ? 0.55 : 1,
+                        paper: !dark,
+                      ),
+                      child: Stack(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.fromLTRB((h - 40) / 2, 0, 6, 0),
+                            child: row,
                           ),
-                        ),
+                          // The hairline: inside the capsule, clear of its
+                          // rounded ends.
+                          Positioned(
+                            left: h / 2,
+                            right: h / 2,
+                            bottom: 3,
+                            height: 1.5,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(1),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  ColoredBox(
+                                    color: dark
+                                        ? Colors.white.withValues(alpha: 0.10)
+                                        : Colors.black.withValues(alpha: 0.07),
+                                  ),
+                                  FractionallySizedBox(
+                                    alignment: Alignment.centerLeft,
+                                    widthFactor: progress.clamp(0.0, 1.0),
+                                    child: ColoredBox(
+                                      color: dark
+                                          ? Colors.white.withValues(alpha: 0.85)
+                                          : Colors.black.withValues(
+                                              alpha: 0.72,
+                                            ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -298,6 +340,43 @@ class MiniDockCapsule extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Held: a small menu by the finger with Close, as a long press on
+  /// Apple Music's player offers. Opened on the app's navigator, since the
+  /// capsule sits above it.
+  Future<void> _menu(BuildContext context, Offset at) async {
+    final BuildContext? under = BookPlayerRoom.navigator.currentContext;
+    if (under == null) return;
+    HapticFeedback.mediumImpact();
+    final l = context.l10n;
+    final Size screen = MediaQuery.sizeOf(context);
+    final bool? close = await showMenu<bool>(
+      context: under,
+      position: RelativeRect.fromLTRB(
+        at.dx,
+        at.dy - 56,
+        screen.width - at.dx,
+        screen.height - at.dy,
+      ),
+      items: [
+        PopupMenuItem<bool>(
+          key: const ValueKey('mini-dock-close'),
+          value: true,
+          child: Row(
+            children: [
+              const Icon(CupertinoIcons.xmark, size: 18),
+              const SizedBox(width: 10),
+              Text(l.closeLabel),
+            ],
+          ),
+        ),
+      ],
+    );
+    if (close == true) {
+      HapticFeedback.lightImpact();
+      onClose();
+    }
   }
 }
 

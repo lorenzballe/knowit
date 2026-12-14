@@ -8104,4 +8104,115 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get fiveScore => _words.text('fiveScore') ?? _base.fiveScore;
+
+  @override
+  String paywallFreeFirst(int n) =>
+      _words.format('paywallFreeFirst', localeName, {'n': n}) ??
+      _base.paywallFreeFirst(n);
+
+  @override
+  String get xwTitle => _words.text('xwTitle') ?? _base.xwTitle;
+
+  @override
+  String get xwSkill => _words.text('xwSkill') ?? _base.xwSkill;
+
+  @override
+  String get xwAsks => _words.text('xwAsks') ?? _base.xwAsks;
+
+  @override
+  String get xwRules => _words.text('xwRules') ?? _base.xwRules;
+
+  @override
+  String get xwHow => _words.text('xwHow') ?? _base.xwHow;
+
+  @override
+  String get xwMadeFrom => _words.text('xwMadeFrom') ?? _base.xwMadeFrom;
+
+  @override
+  String get xwEvergreen => _words.text('xwEvergreen') ?? _base.xwEvergreen;
+
+  @override
+  String xwWordCount(int count) =>
+      _words.format('xwWordCount', localeName, {'count': count}) ??
+      _base.xwWordCount(count);
+
+  @override
+  String xwStoryCount(int count) =>
+      _words.format('xwStoryCount', localeName, {'count': count}) ??
+      _base.xwStoryCount(count);
+
+  @override
+  String get xwAcross => _words.text('xwAcross') ?? _base.xwAcross;
+
+  @override
+  String get xwDown => _words.text('xwDown') ?? _base.xwDown;
+
+  @override
+  String xwClueHead(int number, String direction) =>
+      _words.format('xwClueHead', localeName, {
+        'number': number,
+        'direction': direction,
+      }) ??
+      _base.xwClueHead(number, direction);
+
+  @override
+  String get xwClues => _words.text('xwClues') ?? _base.xwClues;
+
+  @override
+  String get xwReveal => _words.text('xwReveal') ?? _base.xwReveal;
+
+  @override
+  String get xwRevealHint => _words.text('xwRevealHint') ?? _base.xwRevealHint;
+
+  @override
+  String get xwDelete => _words.text('xwDelete') ?? _base.xwDelete;
+
+  @override
+  String get xwPrev => _words.text('xwPrev') ?? _base.xwPrev;
+
+  @override
+  String get xwNext => _words.text('xwNext') ?? _base.xwNext;
+
+  @override
+  String get xwNotYet => _words.text('xwNotYet') ?? _base.xwNotYet;
+
+  @override
+  String xwSolved(String time) =>
+      _words.format('xwSolved', localeName, {'time': time}) ??
+      _base.xwSolved(time);
+
+  @override
+  String get xwClean => _words.text('xwClean') ?? _base.xwClean;
+
+  @override
+  String get xwFromNews => _words.text('xwFromNews') ?? _base.xwFromNews;
+
+  @override
+  String xwHelped(int count) =>
+      _words.format('xwHelped', localeName, {'count': count}) ??
+      _base.xwHelped(count);
+
+  @override
+  String get xwTime => _words.text('xwTime') ?? _base.xwTime;
+
+  @override
+  String get xwShown => _words.text('xwShown') ?? _base.xwShown;
+
+  @override
+  String get xwWords => _words.text('xwWords') ?? _base.xwWords;
+
+  @override
+  String get xwStories => _words.text('xwStories') ?? _base.xwStories;
+
+  @override
+  String xwSquare(int row, int column, String letter) =>
+      _words.format('xwSquare', localeName, {
+        'row': row,
+        'column': column,
+        'letter': letter,
+      }) ??
+      _base.xwSquare(row, column, letter);
+
+  @override
+  String get xwEmpty => _words.text('xwEmpty') ?? _base.xwEmpty;
 }

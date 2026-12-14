@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612121111,
- "built": "2026-12-12T11:11:39Z",
+ "version": 202612141521,
+ "built": "2026-12-14T15:21:30Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -144735,7 +144735,7 @@ const String kEmbeddedBank = r'''
    "difficulty": "easy",
    "principle": "none",
    "question": "What does a female mosquito actually live on?",
-   "answer": "A female mosquito gets her energy from plant nectar, the way many insects do. She takes blood only for its proteins, which complete her eggs: 100 to 500 from one meal. That is why only females bite.",
+   "answer": "A female mosquito gets her energy from plant nectar, the way many insects do. She takes blood only for its proteins, which complete her eggs: 50 to 200 from one meal. That is why only females bite.",
    "move": "Mosquitoes bite to make eggs, not to feed themselves.",
    "keywords": [
     "mosquito",
@@ -144758,15 +144758,11 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Three labeled parts around a female mosquito: the blood, the flower and her belly. The question asks what a female mosquito actually lives on. Tap each part to reveal the answer.",
-    "page": "pages/nature-mosquito-blood-eggs.html?v=3d4320c451ea",
-    "bytes": 10594,
-    "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=d5fa2bc3f401",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=d5fa2bc3f401"
-    }
+    "page": "pages/nature-mosquito-blood-eggs.html?v=7d0aee679145",
+    "bytes": 10527
    },
-   "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=pZcUFk1fcsg&t=206s",
+   "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
+   "reference": "https://www.cdc.gov/dpdx/malaria/index.html",
    "written": "2026-11-03"
   },
   {
@@ -275685,7 +275681,9 @@ const String kEmbeddedBank = r'''
   "500": "thinking-a2",
   "501": "thinking-a1",
   "502": "thinking-z39",
-  "503": "thinking-z35"
+  "503": "thinking-z35",
+  "504": "thinking-book-factfulness-4",
+  "505": "thinking-z26"
  },
  "commons": {
   "1": [
@@ -280717,6 +280715,26 @@ const String kEmbeddedBank = r'''
    "medicine-pandemics-2",
    "history-book-guns-germs-and-steel-5",
    "music-hooks-4"
+  ],
+  "504": [
+   "medicine-health-and-wealth-1",
+   "cinema-book-in-the-blink-of-an-eye-5",
+   "technology-book-zero-to-one-1",
+   "life-values-1",
+   "space-fuel-chemistry-6",
+   "science-lowside-vs-highside",
+   "psychology-midas-touch",
+   "music-book-this-is-your-brain-on-music-2"
+  ],
+  "505": [
+   "medicine-risk-explained-1",
+   "technology-old-solar-train",
+   "science-bubbles-feed-bacteria",
+   "maths-penrose-golden-ratio",
+   "thinking-book-thinking-in-bets-1",
+   "sport-hot-hand-2",
+   "nature-hidden-shark-toll",
+   "psychology-reciprocity-2"
   ]
  },
  "summaries": {

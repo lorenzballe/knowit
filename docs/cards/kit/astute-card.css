@@ -185,3 +185,16 @@ html.kit-app body .card .foot.kit-foot.kit-bare>.src.kit-door>.kit-go{margin-rig
 .kit-app[data-platform=web],.kit-app[data-platform=web] body{touch-action:none}
 .kit-calm *{transition:none!important;animation:none!important}
 .kit-held *{animation-play-state:paused!important}
+
+/* A card that turns over (.turn → .turn.over) no longer turns in 3D inside its page. The page is only the
+   card's content: rotating it left the frame straight and the text and drawing turning alone, and in an
+   iOS WebView a preserve-3d turn can stop partway, leaving the content tilted for good. So the faces stay
+   flat and the back takes the front's place with a short fade. The kit wins over each page's own rules
+   (!important) because pages carry them inline; nothing needs regenerating. From December 2026. */
+.turn,.turn.over,.turn>.face,.turn>.back,.turn>.front{transform:none!important;transform-style:flat!important;perspective:none!important}
+.card .in:has(>.turn),.in:has(.turn){perspective:none!important}
+.turn{transition:none!important}
+.turn>.face{transition:opacity .22s ease,visibility 0s linear 0s!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+.turn:not(.over)>.back,.turn.over>.front{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.turn.over>.back,.turn:not(.over)>.front{visibility:visible!important;opacity:1!important}
+.kit-calm .turn>.face{transition:none!important}
