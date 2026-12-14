@@ -367,13 +367,16 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
           ),
         ),
       ),
-      // The week's recap, seen at once: right under the lead, and only
-      // here, inside the News page.
-      NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
+      if (_weekAfter(stories, desks, lead) < 0)
+        NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
     ],
-    for (final String desk in desks)
+    for (final (int i, String desk) in desks.indexed)
       if (_ofDesk(stories, desk, skip: lead) case final List<Pill> row
           when row.isNotEmpty) ...[
+        // The week's recap, seen early: after the lead and the first desk
+        // (the owner's "1, 2, then the week"), and only inside News.
+        if (i == _weekAfter(stories, desks, lead))
+          NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
         const SizedBox(height: 30),
         _DeskHead(
           desk: desk,
@@ -390,6 +393,17 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
         ),
       ],
   ];
+
+  /// The index of the desk the week's recap stands before: the second
+  /// desk with stories, or the first when there is only one.
+  int _weekAfter(List<Pill> stories, List<String> desks, Pill? lead) {
+    final List<int> shown = [
+      for (final (int i, String d) in desks.indexed)
+        if (_ofDesk(stories, d, skip: lead).isNotEmpty) i,
+    ];
+    if (shown.isEmpty) return -1;
+    return shown.length > 1 ? shown[1] : shown.first;
+  }
 
   /// One desk's day: its name and count, then every story of it.
   List<Widget> _ofOne(BuildContext context, String desk, List<Pill> stories) {
