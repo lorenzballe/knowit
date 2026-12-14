@@ -301,7 +301,7 @@
     const wait = ms => new Promise(r => setTimeout(r, ms));
     enter(); E.v = 1; touched = true; setGuess(60); afterGuess();
     await wait(120);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await Promise.race([donePromise, wait(9000)]);
     await wait(300);
   };

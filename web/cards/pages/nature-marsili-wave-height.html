@@ -178,7 +178,7 @@ Kit.play.card = async () => {
   ev('pointerdown', y); ev('pointermove', y); ev('pointerup', y);
   await new Promise(r => setTimeout(r, 100));
   window.__fast = true;
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 2600));
 };
 Kit.single();

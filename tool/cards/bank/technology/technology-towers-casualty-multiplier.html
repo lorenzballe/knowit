@@ -206,7 +206,7 @@ Kit.play.card = async () => {
   svg.dispatchEvent(new PointerEvent('pointermove', {clientX: x, clientY: at(9), bubbles: true, pointerId: 1}));
   svg.dispatchEvent(new PointerEvent('pointerup', {clientX: x, clientY: at(9), bubbles: true, pointerId: 1}));
   await new Promise(r => setTimeout(r, 120));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 1600));
 };
 // Drawn again at the size it now has, whenever its box changes: another phone, or the answer taking room from it.

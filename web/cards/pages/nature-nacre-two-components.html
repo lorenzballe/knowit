@@ -322,7 +322,7 @@ Kit.play.card = async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   Kit.$('opts').querySelector('[data-k="ara"]').click(); await w(150);
   Kit.$('opts').querySelector('[data-k="con"]').click(); await w(150);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await w(900);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await w(900);
 };
 // Drawn again, at the size it now has, whenever its box changes: another phone, the answers giving way, or the answer
 // taking room from it.

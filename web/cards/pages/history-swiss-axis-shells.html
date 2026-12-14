@@ -197,7 +197,7 @@ Kit.onEnter.card = () => { if (!Kit.calm && G) gsap.from(G.boxes.map(b => b.g), 
 Kit.play.card = async () => {
   Kit.$('pic').querySelector('.dest[data-i="0"]').dispatchEvent(new MouseEvent('click', {bubbles:true}));
   await new Promise(r => setTimeout(r, 150));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 3600));
 };
 Kit.single();

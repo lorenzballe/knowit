@@ -151,7 +151,7 @@ Kit.$('opts').addEventListener('click', e => {
 Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('.opt', {opacity: 0, y: 10, stagger: .07, duration: .4, ease: 'power3.out'}); };
 Kit.play.card = async () => {
   Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 2200));
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 2200));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
 // Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole.

@@ -228,7 +228,7 @@
     stopHint();
     guess = 50; moved = true; sure.on(); place();
     await new Promise(r => setTimeout(r, 60));
-    Kit.$('sure').querySelector('[data-v="70"]').click();
+    Kit.$('sure').querySelector('[data-v="70"]')?.click();
     if (Kit.calm || typeof gsap === 'undefined') { a = 1; place(); finish(); return; }
     await new Promise(res => gsap.to({v: 0}, {v: 1, duration: 1.2, ease: 'power1.inOut', onUpdate() { a = this.targets()[0].v; place(); }, onComplete: res}));
     a = 1; place(); if (!done) finish();

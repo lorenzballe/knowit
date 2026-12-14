@@ -301,7 +301,7 @@ const Turn = {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     touched = true; v = .3; if (F.chev) F.chev.setAttribute('opacity', 0); place(); committed();
     await wait(100);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await wait(Kit.calm ? 1000 : 5200);
   };
 })();

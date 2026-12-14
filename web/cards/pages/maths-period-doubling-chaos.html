@@ -269,7 +269,7 @@ Kit.play.card = async () => {
     b.click(); if (!it.cyc) b.click(); await w(60);
   }
   await w(150);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await w(3000);
 };
 // Drawn again whenever a drawing's room changes: a meadow as the rates come into it, the map as the answer settles.

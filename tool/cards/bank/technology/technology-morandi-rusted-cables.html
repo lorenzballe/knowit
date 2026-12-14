@@ -104,7 +104,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   const g = Kit.$('g'); g.value = 60; g.dispatchEvent(new Event('input', {bubbles: true}));
   await new Promise(r => setTimeout(r, 150));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 2600));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.

@@ -217,7 +217,7 @@
     svg.dispatchEvent(new PointerEvent('pointerdown', {clientX: r.left + r.width / 2, clientY: y, pointerId: 1, bubbles: true}));
     svg.dispatchEvent(new PointerEvent('pointerup', {clientX: r.left + r.width / 2, clientY: y, pointerId: 1, bubbles: true}));
     await new Promise(res => setTimeout(res, 120));
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await new Promise(res => setTimeout(res, Kit.calm ? 60 : 3600));
   };
   // Drawn again at the size it now has whenever its room changes.

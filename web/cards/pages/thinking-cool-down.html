@@ -163,7 +163,7 @@
   if (typeof ResizeObserver !== 'undefined') { const seen = new Map(); const ro = new ResizeObserver(es => { let again = false; for (const e of es) { const k = e.target, {width, height} = e.contentRect, o = seen.get(k) || [0, 0]; if (Math.abs(width - o[0]) > .5 || Math.abs(height - o[1]) > .5) { seen.set(k, [width, height]); again = true; } } if (again && Kit.ready) draw(); }); tiles.forEach(t => ro.observe(t.querySelector('svg'))); }
   Kit.onEnter.card = () => { if (!Kit.calm) gsap.from([...tiles, same], {opacity: 0, y: 10, stagger: .08, duration: .4, ease: 'power3.out', clearProps: 'transform,opacity'}); };
   // Plays the card through for the checker: the popular pick, fairly sure.
-  Kit.play.card = async () => { tiles[0].click(); await wait(120); Kit.$('sure').querySelector('[data-v="80"]').click(); await wait(Kit.calm ? 100 : 2200); };
+  Kit.play.card = async () => { tiles[0].click(); await wait(120); Kit.$('sure').querySelector('[data-v="80"]')?.click(); await wait(Kit.calm ? 100 : 2200); };
 })();
 Kit.single();
 </script>

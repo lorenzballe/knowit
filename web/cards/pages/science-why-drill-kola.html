@@ -161,7 +161,7 @@ Kit.play.card = async () => {
   ev('pointerdown', b.top + b.height * .5); await wait(50);
   ev('pointermove', b.top + b.height * .7); await wait(50);
   ev('pointerup', b.top + b.height * .7); await wait(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await wait(2200);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await wait(2200);
 };
 Kit.single();
 </script>

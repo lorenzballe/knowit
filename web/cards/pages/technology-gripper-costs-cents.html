@@ -170,7 +170,7 @@ Kit.play.card = async () => {
   const fire = (t, x) => svg.dispatchEvent(new PointerEvent(t, {clientX: r.left + x, clientY: y, bubbles: true, pointerId: 1}));
   fire('pointerdown', xOf(10)); fire('pointermove', xOf(1)); fire('pointermove', xOf(0.05)); fire('pointerup', xOf(0.05));
   await wait(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(1600);
 };
 Kit.single();

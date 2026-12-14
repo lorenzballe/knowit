@@ -116,7 +116,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   Kit.$('pic').querySelector('.hit circle').dispatchEvent(new MouseEvent('click', {bubbles: true}));
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 2600));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.

@@ -197,7 +197,7 @@ Kit.play.card = async () => {
   const ev = (t, yy) => pic.dispatchEvent(new PointerEvent(t, {clientX: cxp, clientY: yy, pointerId: 1, bubbles: true}));
   ev('pointerdown', sy - 40); ev('pointermove', sy - 20); ev('pointermove', sy); ev('pointerup', sy);
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 1900));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.

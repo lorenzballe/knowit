@@ -256,7 +256,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   sl.value = 700; sl.dispatchEvent(new Event('input', {bubbles: true}));
   Kit.$('lock').click(); await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 3600));
 };
 Kit.single();

@@ -204,7 +204,7 @@ Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('#svg', {opacity: 0, y: 10, 
 Kit.play.card = async () => {
   svg.querySelector('[data-spot="1"]').dispatchEvent(new MouseEvent('click', {bubbles: true}));
   await new Promise(r => setTimeout(r, 150));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 3000));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.

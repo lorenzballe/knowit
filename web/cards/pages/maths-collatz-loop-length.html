@@ -204,7 +204,7 @@ Kit.play.card = async () => {
   for (let i = 1; i <= 10; i++) { ev('pointermove', .3 + i * .05); await w(25); }
   ev('pointerup', .8); await w(200);
   $('lock').click(); await w(200);
-  $('sure').querySelector('[data-v="80"]').click(); await w(2400);
+  $('sure').querySelector('[data-v="80"]')?.click(); await w(2400);
 };
 Kit.single();
 </script>

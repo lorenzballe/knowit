@@ -203,7 +203,7 @@ Kit.play.card = async () => {
   const ev = (t, yy) => svg.dispatchEvent(new PointerEvent(t, {bubbles: true, clientX: rect.left + rect.width * 0.3, clientY: yy, pointerId: 1}));
   ev('pointerdown', rect.top + geo.top + 20); ev('pointermove', y); ev('pointerup', y);
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 1300));
 };
 Kit.single();

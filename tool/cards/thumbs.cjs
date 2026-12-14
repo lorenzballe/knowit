@@ -48,7 +48,7 @@ const SHELF = {width: 366, height: 511};
 const ORIGIN = 'https://card.astute/';
 // The pictures' edition, as tool/cards/bundle.py keeps it (PICTURES): bumped when the kit changes how
 // every page is drawn, so every picture is taken again under a new name.
-const PICTURES = '\n<!-- pictures 2 -->';
+const PICTURES = '\n<!-- pictures 3 -->';
 const hashOf = html => crypto.createHash('sha256').update(html + PICTURES, 'utf8').digest('hex').slice(0, 12);
 // The ring's edition, as tool/cards/bundle.py keeps it (RINGED): bumped when a hard card's look ringed changes (its
 // colours in lib/widgets/hard_ring.dart and tool/cards/hard_env.cjs, the kit's ring()), so every hard card's ringed

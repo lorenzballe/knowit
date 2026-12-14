@@ -280,7 +280,7 @@
     const r = svg.getBoundingClientRect(), py = r.top + (GY - .55 * (GY - TOP)) * (r.height / H), px = r.left + r.width * .4;
     const ev = t => svg.dispatchEvent(new PointerEvent(t, {clientX: px, clientY: py, pointerId: 1, bubbles: true}));
     ev('pointerdown'); await wait(250); ev('pointerup'); await wait(100);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await wait(400); if (tl) tl.progress(1); await wait(200);
   };
 })();

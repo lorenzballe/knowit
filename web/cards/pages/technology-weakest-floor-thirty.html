@@ -146,7 +146,7 @@ Kit.play.card = async () => {
   const ev = t => tw.dispatchEvent(new PointerEvent(t, {bubbles: true, clientX: x, clientY: y, pointerId: 1}));
   ev('pointerdown'); ev('pointermove'); ev('pointerup');
   await new Promise(r => setTimeout(r, 150));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 2400));
 };
 Kit.single();

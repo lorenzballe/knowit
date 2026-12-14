@@ -165,7 +165,7 @@ Kit.onEnter.card = () => {
   prog.t = 0;
   tween = gsap.to(prog, {t: PATH.length - 1 + .22, duration: PATH.length*.5, ease: 'none', repeat: -1, repeatDelay: .8, onUpdate: place, onRepeat: () => { lit = -2; }});
 };
-Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 1400)); };
+Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 1400)); };
 Kit.single();
 </script>
 </html>

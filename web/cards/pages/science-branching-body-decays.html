@@ -277,7 +277,7 @@ Kit.play.card = async () => {
   const ev = (t, x) => cv.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, pointerId: 1, bubbles: true}));
   ev('pointerdown', r.left + r.width * .45); ev('pointermove', r.left + r.width * .6); ev('pointerup', r.left + r.width * .6);
   await new Promise(r => setTimeout(r, 150));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 3600));
 };
 Kit.single();

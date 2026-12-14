@@ -148,7 +148,7 @@ Kit.play.card = async () => {
   const rect = svg.getBoundingClientRect(), x = rect.left + rect.width * .6;
   const pe = (type, y) => svg.dispatchEvent(new PointerEvent(type, {bubbles: true, clientX: x, clientY: y, pointerId: 1}));
   pe('pointerdown', rect.top + rect.height * .75); await wait(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click(); await wait(200);
+  Kit.$('sure').querySelector('[data-v="80"]')?.click(); await wait(200);
   gsap.killTweensOf(S);
   pe('pointerdown', rect.top + rect.height * .1);
   for (let i = 1; i <= 10; i++) { pe('pointermove', rect.top + rect.height * (.1 + .08 * i)); await wait(20); }

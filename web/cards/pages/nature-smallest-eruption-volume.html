@@ -156,7 +156,7 @@ Kit.play.card = async () => {
   await wait(100);
   Kit.$('lock').click();
   await wait(100);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(800);
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.

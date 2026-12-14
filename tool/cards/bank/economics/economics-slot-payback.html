@@ -334,7 +334,7 @@
     betV = BET; E.setBet(BET); placeBetLab(BET);
     setGuess(30);
     await wait(150);
-    Kit.$('sure').querySelector('[data-v="80"]').click();
+    Kit.$('sure').querySelector('[data-v="80"]')?.click();
     await wait(Kit.calm ? 300 : 4700);
   };
 })();

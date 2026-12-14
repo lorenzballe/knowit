@@ -200,7 +200,7 @@ Kit.play.card = async () => {
   window.dispatchEvent(new PointerEvent('pointermove', opt));
   window.dispatchEvent(new PointerEvent('pointerup', opt));
   await wait(150);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(3200);
 };
 Kit.single();

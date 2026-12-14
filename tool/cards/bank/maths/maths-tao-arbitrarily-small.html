@@ -220,7 +220,7 @@ Kit.play.card = async () => {
   fire('pointermove', .45); await wait(60);
   fire('pointermove', .72); await wait(60);
   fire('pointerup', .72); await wait(250);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(3300);
 };
 Kit.single();

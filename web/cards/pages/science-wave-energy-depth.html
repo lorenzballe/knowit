@@ -215,7 +215,7 @@ Kit.play.card = async () => {
   for (let i = 1; i <= 30; i++) fire('pointermove', x - geo.r0 * .2 * i / 30, geo.sY + (geo.bY - geo.sY) * i / 30);
   fire('pointerup', x - geo.r0 * .2, geo.bY);
   await wait(150);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(1400);
 };
 Kit.single();

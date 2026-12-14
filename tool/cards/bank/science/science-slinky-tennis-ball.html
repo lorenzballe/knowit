@@ -127,7 +127,7 @@ Kit.onEnter.card = () => { if (!Kit.calm){ gsap.from('#pic', {opacity: 0, y: 8, 
 Kit.play.card = async () => {
   Kit.$('opts').children[0].click();
   await new Promise(r => setTimeout(r, 100));
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await new Promise(r => setTimeout(r, 600));
   if (tw) tw.progress(1); clock.t = G.tEnd; render(G.tEnd, true);
 };

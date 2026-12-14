@@ -296,7 +296,7 @@ Kit.play.card = async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms));
   for (const side of ['world', 'world', 'him']) { svg.querySelector(`[data-side="${side}"]`).dispatchEvent(new MouseEvent('click', {bubbles: true})); await wait(Kit.calm ? 60 : 650); }
   await wait(Kit.calm ? 60 : 300);
-  Kit.$('sure').querySelector('[data-v="80"]').click();
+  Kit.$('sure').querySelector('[data-v="80"]')?.click();
   await wait(Kit.calm ? 200 : 2600);
 };
 // Drawn again at the size it now has whenever its room changes: when the answer comes in, never shrunk whole.
