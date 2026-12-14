@@ -23,7 +23,7 @@ enum ChallengeMark {
   /// True or false: a circle, half of it filled.
   trueFalse,
 
-  /// Which is bigger: two columns on a line, the taller one filled.
+  /// Which is bigger: two discs on a line, the bigger one filled.
   bigger,
 
   /// Closer, closer: two chevrons closing on a point.
@@ -32,7 +32,7 @@ enum ChallengeMark {
   /// Orders of magnitude: three squares, each many times the last.
   magnitude,
 
-  /// Bet a range: an interval in brackets, the answer inside it.
+  /// Bet a range: a band on a scale, the answer's needle inside it.
   range,
 
   /// Place your bet: a beam on its fulcrum, weighed down on one side.
@@ -54,7 +54,11 @@ enum ChallengeMark {
 /// Draws [mark] in [colour]. [time] is how much of Sixty seconds' minute is
 /// gone, 0 to 1: the wedge of its clock and its hand.
 class ChallengeMarkPainter extends CustomPainter {
-  const ChallengeMarkPainter(this.mark, {required this.colour, this.time = 0.25});
+  const ChallengeMarkPainter(
+    this.mark, {
+    required this.colour,
+    this.time = 0.25,
+  });
 
   final ChallengeMark mark;
   final Color colour;
@@ -159,16 +163,16 @@ class _Pen {
   void segment(Offset a, Offset b, {bool faint = false}) =>
       c.drawLine(a, b, stroke(faint: faint));
 
-  void path(Path p, {bool faint = false}) => c.drawPath(p, stroke(faint: faint));
+  void path(Path p, {bool faint = false}) =>
+      c.drawPath(p, stroke(faint: faint));
 
   void ring(Offset at, double r, {bool faint = false}) =>
       c.drawCircle(at, r, stroke(faint: faint));
 
   void dot(Offset at, double r) => c.drawCircle(at, r, fill());
 
-  void box(Rect r, {bool filled = false, bool faint = false}) => filled
-      ? c.drawRect(r, fill())
-      : c.drawRect(r, stroke(faint: faint));
+  void box(Rect r, {bool filled = false, bool faint = false}) =>
+      filled ? c.drawRect(r, fill()) : c.drawRect(r, stroke(faint: faint));
 }
 
 double _rad(double degrees) => degrees * math.pi / 180;
@@ -217,18 +221,29 @@ void _trueFalse(_Pen p) {
   p.c.drawPath(
     Path()
       ..moveTo(c.dx, c.dy - r)
-      ..arcTo(Rect.fromCircle(center: c, radius: r), _rad(-90), _rad(-180), false)
+      ..arcTo(
+        Rect.fromCircle(center: c, radius: r),
+        _rad(-90),
+        _rad(-180),
+        false,
+      )
       ..close(),
     p.fill(),
   );
   p.ring(c, r);
 }
 
-/// Two columns on a line, the taller one filled.
+/// Two discs on a line, the bigger one filled, the sign between them.
 void _bigger(_Pen p) {
-  p.segment(const Offset(3, 20.5), const Offset(21, 20.5));
-  p.box(const Rect.fromLTRB(5.5, 12.5, 10.5, 20.5));
-  p.box(const Rect.fromLTRB(13.5, 4.5, 18.5, 20.5), filled: true);
+  p.segment(const Offset(3, 20.5), const Offset(21, 20.5), faint: true);
+  p.ring(const Offset(6.5, 15), 3.2);
+  p.c.drawCircle(const Offset(16.5, 12.5), 5.8, p.fill());
+  p.path(
+    Path()
+      ..moveTo(12, 12.6)
+      ..lineTo(10.4, 14.2)
+      ..lineTo(12, 15.8),
+  );
 }
 
 /// Two chevrons closing on a point.
@@ -255,25 +270,19 @@ void _magnitude(_Pen p) {
   p.box(const Rect.fromLTRB(3, 17.4, 6.6, 21), filled: true);
 }
 
-/// An interval in brackets on a line, the answer inside it.
+/// A scale, a band laid over a stretch of it, and the answer's needle
+/// landing inside the band.
 void _range(_Pen p) {
-  p.segment(const Offset(2, 12.5), const Offset(22, 12.5), faint: true);
-  p.segment(const Offset(6.5, 12.5), const Offset(17.5, 12.5));
-  p.path(
-    Path()
-      ..moveTo(8.4, 7.5)
-      ..lineTo(6.5, 7.5)
-      ..lineTo(6.5, 17.5)
-      ..lineTo(8.4, 17.5),
+  p.segment(const Offset(2, 16), const Offset(22, 16), faint: true);
+  p.c.drawRRect(
+    RRect.fromRectAndRadius(
+      const Rect.fromLTRB(6.5, 12.5, 17.5, 19.5),
+      const Radius.circular(2.2),
+    ),
+    p.stroke(),
   );
-  p.path(
-    Path()
-      ..moveTo(15.6, 7.5)
-      ..lineTo(17.5, 7.5)
-      ..lineTo(17.5, 17.5)
-      ..lineTo(15.6, 17.5),
-  );
-  p.dot(const Offset(13.6, 12.5), 1.5);
+  p.segment(const Offset(13.5, 6.5), const Offset(13.5, 16));
+  p.dot(const Offset(13.5, 5.2), 1.8);
 }
 
 /// A beam on its fulcrum, weighed down on one side.
@@ -304,7 +313,10 @@ void _number(_Pen p) {
   p.c.drawRRect(frame, p.stroke());
   const double third = 19 / 3;
   p.segment(const Offset(2.5 + third, 7), const Offset(2.5 + third, 17));
-  p.segment(const Offset(2.5 + third * 2, 7), const Offset(2.5 + third * 2, 17));
+  p.segment(
+    const Offset(2.5 + third * 2, 7),
+    const Offset(2.5 + third * 2, 17),
+  );
   p.c.drawRect(
     Rect.fromLTRB(2.5 + third + 1.6, 8.6, 2.5 + third * 2 - 1.6, 15.4),
     p.fill(),

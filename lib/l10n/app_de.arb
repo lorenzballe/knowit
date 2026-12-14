@@ -1936,5 +1936,19 @@
   "coverCourseLabel": "Kurs",
  "signingInWithMethod": "Anmeldung mit {method} …",
  "signInVeilDone": "Du bist drin",
- "signInVeilLine": "Deine Tage bleiben sicher"
+ "signInVeilLine": "Deine Tage bleiben sicher",
+  "tfWhy": "Warum",
+  "tfRightShort": "Richtig.",
+  "tfWrongShort": "Es ist {side}.",
+  "fiveIntroHead": "Fünf Fragen. Fünf Fächer. Ein Ergebnis.",
+  "fiveIntroLine": "Heute für alle dieselben fünf. Antworten, festlegen und sehen, wo du stehst.",
+  "fiveIntroMinutes": "Etwa 2 Min.",
+  "fiveIntroPoints": "{max} Punkte",
+  "fiveIntroPlayers": "{n, plural, =1{Bisher 1 Spieler} other{Bisher {n} Spieler}}",
+  "fiveIntroStreak": "{n, plural, =1{1 Tag in Folge} other{{n} Tage in Folge}}",
+  "fiveStart": "Spielen",
+  "fiveResume": "Weiter · {n} von {total}",
+  "fiveVerdict": "{right, select, 0{Harte fünf heute.} 1{Eine richtig. Morgen gibt es fünf neue.} 2{Zwei richtig. Gar nicht schlecht.} 3{Drei richtig. Solide.} 4{Vier richtig. Scharf.} 5{Alle fünf. Makellos.} other{{right} richtig.}}",
+  "fiveReview": "Ansehen",
+  "fiveScore": "Punkte"
 }

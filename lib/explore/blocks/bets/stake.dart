@@ -187,8 +187,14 @@ class StakeTile extends StatelessWidget {
       {'o': option ?? picked, 'k': stakeAt ?? k, if (pend) 'p': true},
     );
 
-    Future<void> lay(int? sure) =>
-        layStake(host, shelf, answer, option: picked!, stake: stake, sure: sure);
+    Future<void> lay(int? sure) => layStake(
+      host,
+      shelf,
+      answer,
+      option: picked!,
+      stake: stake,
+      sure: sure,
+    );
 
     void bet0() {
       BetFeel.lay();
@@ -307,9 +313,7 @@ class StakeTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BetVerdict(
-            s == null
-                ? verdict
-                : '$verdict ${l.elided(l.betsYouWereSure(s))}',
+            s == null ? verdict : '$verdict ${l.elided(l.betsYouWereSure(s))}',
             key: ValueKey('bets-stake-said-${pill.id}'),
             ink: ink,
           ),

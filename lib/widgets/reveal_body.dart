@@ -403,7 +403,10 @@ class _Foot extends StatelessWidget {
       // this card the row beside the save and share.
       SourceFoot.line =>
         !why &&
-            m.spanLines(lineSpan(m.l10n, ink, size, origin, tight: tight), room) >
+            m.spanLines(
+                  lineSpan(m.l10n, ink, size, origin, tight: tight),
+                  room,
+                ) >
                 sourceLines,
       _ => m.lines(origin, from(ink, size), room) > sourceLines,
     };
@@ -705,7 +708,13 @@ class _Foot extends StatelessWidget {
             // two lines their row holds: past that it is not a form this
             // back can take, and the two doors stand alone instead.
             _ => () {
-              final InlineSpan line = oneLine(l, ink, size, origin, tight: tight);
+              final InlineSpan line = oneLine(
+                l,
+                ink,
+                size,
+                origin,
+                tight: tight,
+              );
               return m.spanLines(line, room) > sourceLines
                   ? double.infinity
                   : m.spanHeight(line, room);

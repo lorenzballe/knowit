@@ -3,6 +3,7 @@
 // playing and where from, play and pause, fifteen seconds on, and a
 // hairline along its foot that fills. Swiped down it stops; a tap opens
 // the whole player. Shared by the voice (lessons, stories) and the books.
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
@@ -245,16 +246,12 @@ class MiniDockCapsule extends StatelessWidget {
                           ],
                   ),
                 ),
-                child: DecoratedBox(
-                  position: DecorationPosition.foreground,
-                  decoration: BoxDecoration(
-                    borderRadius: br,
-                    border: Border.all(
-                      color: dark
-                          ? Colors.white.withValues(alpha: 0.10)
-                          : Colors.black.withValues(alpha: 0.06),
-                      width: 0.5,
-                    ),
+                child: CustomPaint(
+                  // The edge catches the light, as the tab bar's does.
+                  foregroundPainter: GlassRim(
+                    radius: br.topLeft.x,
+                    light: dark ? 0.55 : 1,
+                    paper: !dark,
                   ),
                   child: Stack(
                     children: [
@@ -350,4 +347,73 @@ class _TapState extends State<_Tap> {
       ),
     );
   }
+}
+
+/// The edge of hand-drawn glass: a sheen inside along the top, and a rim
+/// bright where the light falls (top left, a little bottom right) and all
+/// but gone between.
+class GlassRim extends CustomPainter {
+  const GlassRim({required this.radius, this.light = 1, this.paper = false});
+  final double radius;
+
+  /// How bright the rim and sheen are: 1 for glass over a dark wash.
+  final double light;
+
+  /// Glass over paper: the rim is drawn as a faint dark line under the
+  /// light one, so it holds against a light page.
+  final bool paper;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect r = Offset.zero & size;
+    final RRect rr = RRect.fromRectAndRadius(
+      r.deflate(0.5),
+      Radius.circular(math.min(radius, size.shortestSide / 2)),
+    );
+    canvas.save();
+    canvas.clipRRect(rr);
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, size.width, size.height * 0.5),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Colors.white.withValues(alpha: 0.10 * light),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height * 0.5)),
+    );
+    canvas.restore();
+    if (paper) {
+      canvas.drawRRect(
+        rr,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.5
+          ..color = Colors.black.withValues(alpha: 0.08),
+      );
+    }
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.white.withValues(alpha: 0.42 * light),
+            Colors.white.withValues(alpha: 0.08 * light),
+            Colors.white.withValues(alpha: 0.05 * light),
+            Colors.white.withValues(alpha: 0.22 * light),
+          ],
+          stops: const [0, 0.35, 0.65, 1],
+        ).createShader(r),
+    );
+  }
+
+  @override
+  bool shouldRepaint(GlassRim old) =>
+      old.radius != radius || old.light != light || old.paper != paper;
 }

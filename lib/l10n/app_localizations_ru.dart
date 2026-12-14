@@ -9070,4 +9070,84 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get signInVeilLine => 'Ваши дни в сохранности';
+
+  @override
+  String get tfWhy => 'Почему';
+
+  @override
+  String get tfRightShort => 'Верно.';
+
+  @override
+  String tfWrongShort(String side) {
+    return 'Это $side.';
+  }
+
+  @override
+  String get fiveIntroHead => 'Пять вопросов. Пять предметов. Один счёт.';
+
+  @override
+  String get fiveIntroLine =>
+      'Сегодня у всех одни и те же пять. Отвечайте, фиксируйте и смотрите, где вы среди других.';
+
+  @override
+  String get fiveIntroMinutes => 'Около 2 мин';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$max очков';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Пока $n игрока',
+      many: 'Пока $n игроков',
+      few: 'Пока $n игрока',
+      one: 'Пока 1 игрок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дня подряд',
+      many: '$n дней подряд',
+      few: '$n дня подряд',
+      one: '1 день подряд',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => 'Играть';
+
+  @override
+  String fiveResume(int n, int total) {
+    return 'Дальше · $n из $total';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': 'Сегодня трудная пятёрка.',
+      '1': 'Один верный. Завтра ещё пять.',
+      '2': 'Два верных. Неплохо.',
+      '3': 'Три верных. Достойно.',
+      '4': 'Четыре верных. Остро.',
+      '5': 'Все пять. Безупречно.',
+      'other': 'Верных: $right.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => 'Разбор';
+
+  @override
+  String get fiveScore => 'Счёт';
 }

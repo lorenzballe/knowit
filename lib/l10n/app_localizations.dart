@@ -11738,6 +11738,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keeping your days safe'**
   String get signInVeilLine;
+
+  /// Small link on a true-or-false answered on Explore: opens the card for the explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get tfWhy;
+
+  /// Verdict when the reader's true-or-false call was right.
+  ///
+  /// In en, this message translates to:
+  /// **'Right.'**
+  String get tfRightShort;
+
+  /// Verdict when it was wrong. {side} is the right side, True or False.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s {side}.'**
+  String tfWrongShort(String side);
+
+  /// Today's challenge, before it is played: the head on its card at the top of Explore. Short; says the game in one breath.
+  ///
+  /// In en, this message translates to:
+  /// **'Five questions. Five subjects. One score.'**
+  String get fiveIntroHead;
+
+  /// Today's challenge, before it is played: the line under the head, what to do and what comes at the end (the score set among today's players).
+  ///
+  /// In en, this message translates to:
+  /// **'The same five for everyone today. Answer, lock it in, and see where you stand.'**
+  String get fiveIntroLine;
+
+  /// Today's challenge: how long a play takes, beside a clock.
+  ///
+  /// In en, this message translates to:
+  /// **'About 2 min'**
+  String get fiveIntroMinutes;
+
+  /// Today's challenge: the most points the five are worth, beside a trophy.
+  ///
+  /// In en, this message translates to:
+  /// **'{max} points'**
+  String fiveIntroPoints(int max);
+
+  /// Today's challenge: how many people have played it so far today.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 player so far} other{{n} players so far}}'**
+  String fiveIntroPlayers(int n);
+
+  /// Today's challenge: how many days in a row the reader has played the day's games.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day in a row} other{{n} days in a row}}'**
+  String fiveIntroStreak(int n);
+
+  /// Today's challenge: the button that starts it. One short verb.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get fiveStart;
+
+  /// Today's challenge, half played: the button that goes back to it, and the question the reader is on.
+  ///
+  /// In en, this message translates to:
+  /// **'Carry on · {n} of {total}'**
+  String fiveResume(int n, int total);
+
+  /// Today's challenge, finished: one line over the result, by how many of the five were right (0 to 5, as digits). Warm, never mocking.
+  ///
+  /// In en, this message translates to:
+  /// **'{right, select, 0{A tough five today.} 1{One right. Tomorrow brings five more.} 2{Two right. Not bad at all.} 3{Three right. Solid.} 4{Four right. Sharp.} 5{All five. Flawless.} other{{right} right.}}'**
+  String fiveVerdict(String right);
+
+  /// Today's challenge, finished: the small link on the result card that opens the five again question by question, with the spread of today's scores. One short verb.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get fiveReview;
+
+  /// Today's challenge being played: what the running score beside the progress is, for a screen reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get fiveScore;
 }
 
 class _AppLocalizationsDelegate

@@ -42,7 +42,9 @@ class GameEmblem extends StatelessWidget {
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SizedBox.square(
       dimension: size,
-      child: CustomPaint(painter: _EmblemPainter(mark, vivid, t)),
+      child: CustomPaint(
+        painter: ChallengeMarkPainter(mark, colour: vivid, time: t),
+      ),
     ),
   );
 }
@@ -115,288 +117,6 @@ class _LiveGameEmblemState extends State<LiveGameEmblem>
   );
 }
 
-class _EmblemPainter extends CustomPainter {
-  _EmblemPainter(this.mark, this.vivid, this.t);
-
-  final ChallengeMark mark;
-  final Color vivid;
-  final double t;
-
-  Color get _deep => Color.alphaBlend(const Color(0xA6000000), vivid);
-  Color get _shade => Color.alphaBlend(const Color(0x40000000), vivid);
-  Color get _soft => Color.alphaBlend(const Color(0x66FFFFFF), vivid);
-  static const Color _face = Color(0xFFFFFFFF);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double s = size.shortestSide / 100;
-    canvas.save();
-    canvas.scale(s);
-    switch (mark) {
-      case ChallengeMark.sixty:
-        _stopwatch(canvas);
-      case ChallengeMark.bigger:
-        _bars(canvas);
-      case ChallengeMark.range:
-        _target(canvas);
-      case ChallengeMark.order:
-        _steps(canvas);
-      default:
-        _target(canvas);
-    }
-    canvas.restore();
-  }
-
-  Paint _fill(Color c) => Paint()..color = c;
-  Paint _stroke(Color c, double w) => Paint()
-    ..color = c
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = w
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round;
-
-  /// A shape on its ledge: its own darker colour a little below it.
-  void _raised(Canvas c, RRect r, Color face, {double drop = 4}) {
-    c.drawRRect(r.shift(Offset(0, drop)), _fill(_deep.withValues(alpha: 0.9)));
-    c.drawRRect(r, _fill(face));
-  }
-
-  void _stopwatch(Canvas c) {
-    const Offset o = Offset(50, 56);
-    // The crown and the side button.
-    _raised(
-      c,
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(41, 6, 18, 10),
-        const Radius.circular(3),
-      ),
-      _face,
-      drop: 3,
-    );
-    c.drawRect(const Rect.fromLTWH(46, 14, 8, 6), _fill(_deep));
-    c.save();
-    c.translate(o.dx, o.dy);
-    c.rotate(math.pi / 4);
-    _raised(
-      c,
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(-5, -45, 10, 9),
-        const Radius.circular(2.5),
-      ),
-      _face,
-      drop: 2,
-    );
-    c.restore();
-    // The body.
-    c.drawCircle(o + const Offset(0, 4), 38, _fill(_deep));
-    c.drawCircle(o, 38, _fill(_face));
-    c.drawCircle(o, 31, _fill(_soft.withValues(alpha: 0.35)));
-    // Time gone, as a wedge in the game's colour.
-    final double swept = 2 * math.pi * (0.15 + 0.7 * t);
-    c.drawArc(
-      Rect.fromCircle(center: o, radius: 27),
-      -math.pi / 2,
-      swept,
-      true,
-      _fill(vivid),
-    );
-    // Ticks.
-    for (int i = 0; i < 12; i++) {
-      final double a = i * math.pi / 6;
-      final double r0 = i % 3 == 0 ? 25 : 28;
-      c.drawLine(
-        o + Offset(math.sin(a) * r0, -math.cos(a) * r0),
-        o + Offset(math.sin(a) * 32, -math.cos(a) * 32),
-        _stroke(_deep, i % 3 == 0 ? 3 : 1.6),
-      );
-    }
-    // The hand.
-    final double a = swept;
-    c.drawLine(
-      o,
-      o + Offset(math.sin(a) * 26, -math.cos(a) * 26),
-      _stroke(_deep, 4),
-    );
-    c.drawCircle(o, 5, _fill(_deep));
-    c.drawCircle(o, 2, _fill(_face));
-    // A rim.
-    c.drawCircle(o, 38, _stroke(_deep, 3));
-  }
-
-  void _bars(Canvas c) {
-    final double wave = math.sin(t * 2 * math.pi);
-    final double low = 34 + 4 * wave;
-    final double high = 66 - 3 * wave;
-    const double base = 88;
-    // The ground.
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        const Rect.fromLTWH(8, base, 84, 6),
-        const Radius.circular(3),
-      ),
-      _fill(_deep),
-    );
-    // The smaller.
-    _raised(
-      c,
-      RRect.fromRectAndCorners(
-        Rect.fromLTWH(16, base - low, 28, low - 2),
-        topLeft: const Radius.circular(7),
-        topRight: const Radius.circular(7),
-      ),
-      _soft,
-      drop: 0,
-    );
-    c.drawRRect(
-      RRect.fromRectAndCorners(
-        Rect.fromLTWH(16, base - low, 28, low - 2),
-        topLeft: const Radius.circular(7),
-        topRight: const Radius.circular(7),
-      ),
-      _stroke(_deep, 3),
-    );
-    // The bigger, in white, crowned.
-    final Rect big = Rect.fromLTWH(54, base - high, 30, high - 2);
-    c.drawRRect(
-      RRect.fromRectAndCorners(
-        big.shift(const Offset(3, 0)),
-        topLeft: const Radius.circular(7),
-        topRight: const Radius.circular(7),
-      ),
-      _fill(_deep),
-    );
-    c.drawRRect(
-      RRect.fromRectAndCorners(
-        big,
-        topLeft: const Radius.circular(7),
-        topRight: const Radius.circular(7),
-      ),
-      _fill(_face),
-    );
-    c.drawRRect(
-      RRect.fromRectAndCorners(
-        big,
-        topLeft: const Radius.circular(7),
-        topRight: const Radius.circular(7),
-      ),
-      _stroke(_deep, 3),
-    );
-    // Lines across the bars, a little texture.
-    for (double y = base - 12; y > base - high + 8; y -= 12) {
-      c.drawLine(
-        Offset(60, y),
-        Offset(78, y),
-        _stroke(_shade.withValues(alpha: 0.5), 2),
-      );
-    }
-    // The arrow up over the bigger.
-    final double top = base - high - 6;
-    final Path arrow = Path()
-      ..moveTo(69, top - 14)
-      ..lineTo(78, top - 3)
-      ..lineTo(60, top - 3)
-      ..close();
-    c.drawPath(arrow, _fill(_deep));
-  }
-
-  void _target(Canvas c) {
-    const Offset o = Offset(50, 52);
-    c.drawCircle(o + const Offset(0, 4), 30, _fill(_deep));
-    c.drawCircle(o, 30, _fill(_face));
-    c.drawCircle(o, 22, _fill(vivid));
-    c.drawCircle(o, 14, _fill(_face));
-    c.drawCircle(o, 7, _fill(_deep));
-    c.drawCircle(o, 30, _stroke(_deep, 3));
-    // The brackets, closing in and opening again.
-    final double gap = 40 + 6 * math.cos(t * 2 * math.pi);
-    for (final int side in [-1, 1]) {
-      final double x = o.dx + side * gap;
-      final Path b = Path()
-        ..moveTo(x - side * 9, o.dy - 34)
-        ..lineTo(x, o.dy - 34)
-        ..lineTo(x, o.dy + 34)
-        ..lineTo(x - side * 9, o.dy + 34);
-      c.drawPath(b.shift(const Offset(0, 3)), _stroke(_deep, 7));
-      c.drawPath(b, _stroke(_face, 7));
-    }
-    // A dart in the bull.
-    c.save();
-    c.translate(o.dx, o.dy);
-    c.rotate(-math.pi / 4);
-    c.drawLine(Offset.zero, const Offset(0, -30), _stroke(_deep, 3.4));
-    final Path fl = Path()
-      ..moveTo(0, -26)
-      ..lineTo(-6, -36)
-      ..lineTo(0, -33)
-      ..lineTo(6, -36)
-      ..close();
-    c.drawPath(fl, _fill(_deep));
-    c.restore();
-  }
-
-  void _steps(Canvas c) {
-    const List<double> tops = [64, 46, 28];
-    const double w = 26;
-    // Which step is lit.
-    final int lit = (t * 3).floor().clamp(0, 2);
-    final List<Offset> dots = [];
-    for (int i = 0; i < 3; i++) {
-      final double x = 10 + i * (w + 3);
-      final Rect r = Rect.fromLTWH(x, tops[i], w, 88 - tops[i]);
-      _raised(
-        c,
-        RRect.fromRectAndRadius(r, const Radius.circular(6)),
-        i == lit ? _face : _soft,
-      );
-      c.drawRRect(
-        RRect.fromRectAndRadius(r, const Radius.circular(6)),
-        _stroke(_deep, 2.6),
-      );
-      final TextPainter n = TextPainter(
-        text: TextSpan(
-          text: '${i + 1}',
-          style: AppText.display(
-            size: 17,
-            weight: FontWeight.w800,
-            height: 1,
-            color: _deep,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      n.paint(c, Offset(x + (w - n.width) / 2, tops[i] + 8));
-      n.dispose();
-      dots.add(Offset(x + w / 2, tops[i] - 10));
-    }
-    // The timeline over the steps.
-    final Path line = Path()..moveTo(dots[0].dx, dots[0].dy);
-    for (final Offset d in dots.skip(1)) {
-      line.lineTo(d.dx, d.dy);
-    }
-    c.drawPath(line, _stroke(_deep, 3.4));
-    for (int i = 0; i < 3; i++) {
-      c.drawCircle(
-        dots[i],
-        i == lit ? 6.5 : 5,
-        _fill(i <= lit ? _face : _soft),
-      );
-      c.drawCircle(dots[i], i == lit ? 6.5 : 5, _stroke(_deep, 2.6));
-    }
-    // Its arrow on.
-    final Offset end = dots.last + const Offset(13, -9);
-    c.drawLine(dots.last, end, _stroke(_deep, 3.4));
-    final Path head = Path()
-      ..moveTo(end.dx + 4, end.dy - 3)
-      ..lineTo(end.dx - 6, end.dy - 2)
-      ..lineTo(end.dx + 1, end.dy + 7)
-      ..close();
-    c.drawPath(head, _fill(_deep));
-  }
-
-  @override
-  bool shouldRepaint(_EmblemPainter old) =>
-      old.mark != mark || old.vivid != vivid || old.t != t;
-}
 
 // ── 3-2-1 ────────────────────────────────────────────────────────────────
 
@@ -571,12 +291,9 @@ class _GameAnswerFeedbackState extends State<GameAnswerFeedback>
       final double v = _c.value;
       final bool on = _c.isAnimating || (v > 0 && v < 1);
       final double fade = on ? (1 - v) : 0;
-      final double dx = !on || _right
-          ? 0
-          : math.sin(v * math.pi * 6) * 9 * (1 - v);
-      final double scale = !on || !_right
-          ? 1
-          : 1 + 0.018 * math.sin(math.min(1, v * 1.6) * math.pi);
+      // No shake, no bounce: only a faint wash at the screen's edges.
+      const double dx = 0;
+      const double scale = 1;
       final Color tint = _right ? widget.right : widget.wrong;
       return Stack(
         fit: StackFit.expand,
@@ -593,9 +310,9 @@ class _GameAnswerFeedbackState extends State<GameAnswerFeedback>
                   gradient: RadialGradient(
                     radius: 1.1,
                     colors: [
-                      tint.withValues(alpha: 0.04 * fade),
-                      tint.withValues(alpha: 0.22 * fade),
-                      tint.withValues(alpha: 0.6 * fade),
+                      tint.withValues(alpha: 0),
+                      tint.withValues(alpha: 0.05 * fade),
+                      tint.withValues(alpha: 0.16 * fade),
                     ],
                     stops: const [0.3, 0.75, 1],
                   ),

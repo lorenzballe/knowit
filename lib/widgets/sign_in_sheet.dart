@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 
 import '../analytics.dart';
 import '../debug_flags.dart';
@@ -8,7 +10,7 @@ import '../sync/account.dart';
 import '../sync/subscription.dart';
 import '../theme.dart';
 import 'profile_menu.dart' show GoogleMark;
-import 'sign_in_veil.dart';
+import 'astute_sheet.dart';
 import 'sheet_actions.dart';
 
 /// Where an account is offered from. Each door says it in its own words,
@@ -135,11 +137,8 @@ Future<bool> showSignInSheet(
   required SignInDoor door,
 }) async {
   Analytics.capture('sign in sheet shown', {'from': door.from});
-  final bool? signedIn = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x8C141416),
+  final bool? signedIn = await showAstuteSheet<bool>(
+    context,
     builder: (_) {
       final Widget sheet = SignInSheet(account: account, app: app, door: door);
       // The intro is black whatever the theme, and a paper sheet rising
@@ -166,20 +165,30 @@ class SignInSheet extends StatefulWidget {
     required this.account,
     required this.app,
     required this.door,
+    this.shownDone = false,
   });
 
   final Account account;
   final AppState app;
   final SignInDoor door;
 
+  /// Laid out at its "You're in", for the review shots.
+  @visibleForTesting
+  final bool shownDone;
+
   @override
   State<SignInSheet> createState() => _SignInSheetState();
 }
 
-class _SignInSheetState extends State<SignInSheet> {
-  /// The provider being signed in with, while it runs: its button says so,
-  /// and neither takes a second tap.
+class _SignInSheetState extends State<SignInSheet>
+    with SingleTickerProviderStateMixin {
+  /// The provider being signed in with, while it runs: its button turns
+  /// into the waiting, and neither takes a second tap.
   String? _running;
+
+  /// Signed in: the mark has turned into a check and the sheet is about to
+  /// close.
+  late bool _done = widget.shownDone;
 
   /// What went wrong last, said under the buttons until the next try; and,
   /// while the debug tools are on, what actually went wrong, under that. A
@@ -188,41 +197,57 @@ class _SignInSheetState extends State<SignInSheet> {
   String? _note;
   String? _detail;
 
+  /// A beat to see the check before the sheet goes: a controller, never a
+  /// timer, so a test's pumpAndSettle sees it end.
+  late final AnimationController _hold = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+
+  @override
+  void dispose() {
+    _hold.dispose();
+    super.dispose();
+  }
+
   Future<void> _go(String method) async {
     if (_running != null || widget.account.busy) return;
+    HapticFeedback.selectionClick();
+    // While Apple's or Google's sheet is up, and while the account comes
+    // back, this sheet stays where it is and says so: the button that was
+    // tapped turns into the waiting, the mark's ring turns.
     setState(() {
       _running = method;
       _note = null;
       _detail = null;
     });
-    // While Apple's or Google's sheet is up, and while the account comes
-    // back, the screen stays where it is under a soft veil with the mark
-    // breathing on glass — never a bare black page. A build that cannot sign
-    // in says so at once instead.
-    final SignInVeil? veil = widget.account.canSignIn
-        ? SignInVeil.show(
-            context,
-            method: method,
-            brightness: widget.door == SignInDoor.intro
-                ? Brightness.dark
-                : null,
-          )
-        : null;
     final result = await runSignIn(
       account: widget.account,
       app: widget.app,
       method: method,
       from: widget.door.from,
     );
+    if (!mounted) return;
     if (result.outcome == SignInOutcome.signedIn) {
-      await veil?.succeed();
+      setState(() => _done = true);
+      HapticFeedback.lightImpact();
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        context.l10n.signInVeilDone,
+        Directionality.of(context),
+      );
+      _hold.duration = Duration(
+        milliseconds: MediaQuery.disableAnimationsOf(context) ? 450 : 1100,
+      );
+      try {
+        await _hold.forward().orCancel;
+      } on TickerCanceled {
+        // Gone already.
+      }
       if (!mounted) return;
       Navigator.of(context).pop(true);
       return;
     }
-    // Cancelled or failed: the veil lifts, back to the buttons.
-    await veil?.dismiss();
-    if (!mounted) return;
     final String? note = _noteFor(
       method,
       result.outcome,
@@ -263,14 +288,21 @@ class _SignInSheetState extends State<SignInSheet> {
     // A sign-in started from somewhere else, still waiting on its sheet,
     // holds these buttons too, and says so on its own.
     listenable: widget.account,
-    builder: (context, _) => _sheet(context),
+    builder: (context, _) => PopScope(
+      // A sign-in under way is not dropped by a tap on the dim.
+      canPop: _running == null,
+      child: AstuteSheet(
+        key: const ValueKey('sign-in-sheet'),
+        child: _body(context),
+      ),
+    ),
   );
 
-  Widget _sheet(BuildContext context) {
+  Widget _body(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
     final bool back = widget.door == SignInDoor.intro;
-    final (String title, String line) = switch (widget.door) {
+    final (String ask, String askLine) = switch (widget.door) {
       SignInDoor.intro => (l.signInWelcomeTitle, l.signInWelcomeLine),
       SignInDoor.profile => (l.keepStreakOnNewPhone, l.keepStreakLine),
       SignInDoor.firstDay => (l.keepStreakTitle, l.keepStreakLine),
@@ -279,138 +311,175 @@ class _SignInSheetState extends State<SignInSheet> {
     final String? note = _note;
     final String? detail = _detail;
     final String? waiting = _running ?? widget.account.busyWith;
-    final bool free = _running == null && !widget.account.busy;
-    return Container(
-      key: const ValueKey('sign-in-sheet'),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 18,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
+    final bool free = waiting == null && !widget.account.busy && !_done;
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    final String title = _done
+        ? l.signInVeilDone
+        : _running != null
+        ? l.signingInWithMethod(_running!)
+        : ask;
+    final String line = _done || _running != null ? l.signInVeilLine : askLine;
+    final Duration swap = Duration(milliseconds: still ? 0 : 260);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: AstuteEmblem(
+              key: const ValueKey('sign-in-emblem'),
+              state: _done
+                  ? EmblemState.done
+                  : waiting != null
+                  ? EmblemState.waiting
+                  : EmblemState.idle,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Semantics(
+            header: true,
+            liveRegion: true,
+            child: AnimatedSwitcher(
+              duration: swap,
+              child: Text(
+                title,
+                key: ValueKey(title),
+                textAlign: TextAlign.center,
+                style: AppText.display(
+                  size: 26,
+                  weight: FontWeight.w600,
+                  height: 1.12,
+                  spacing: -0.5,
+                  color: p.ink,
                 ),
               ),
             ),
-            const SizedBox(height: 20),
-            Text(
-              title,
-              style: AppText.display(
-                size: 20,
-                weight: FontWeight.w600,
-                spacing: -0.6,
-                color: p.ink,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
+          ),
+          const SizedBox(height: 8),
+          AnimatedSwitcher(
+            duration: swap,
+            child: Text(
               line,
-              style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
+              key: ValueKey(line),
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 20),
-            _ProviderButton(
-              key: const ValueKey('sign-in-apple'),
-              label: waiting == 'Apple'
-                  ? l.signingIn
-                  : back
-                  ? l.continueWithApple
-                  : l.signInWithApple,
-              leading: (ink) => Icon(Icons.apple, size: 21, color: ink),
-              enabled: free,
-              onTap: () => _go('Apple'),
-            ),
-            const SizedBox(height: 10),
-            _ProviderButton(
-              key: const ValueKey('sign-in-google'),
-              label: waiting == 'Google'
-                  ? l.signingIn
-                  : back
-                  ? l.continueWithGoogle
-                  : l.signInWithGoogle,
-              leading: (_) => const GoogleMark(size: 19),
-              enabled: free,
-              onTap: () => _go('Google'),
-            ),
-            // Said where the reader is looking, and read out as it changes.
-            if (note != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 14),
-                child: Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    note,
-                    key: const ValueKey('sign-in-note'),
-                    textAlign: TextAlign.center,
-                    style: AppText.body(
-                      size: 13.5,
-                      weight: FontWeight.w500,
-                      height: 1.4,
-                      color: p.alert,
-                    ),
+          ),
+          const SizedBox(height: 24),
+          AnimatedSize(
+            duration: swap,
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: _done
+                ? const SizedBox(width: double.infinity, height: 18)
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _ProviderButton(
+                        key: const ValueKey('sign-in-apple'),
+                        label: waiting == 'Apple'
+                            ? l.signingIn
+                            : back
+                            ? l.continueWithApple
+                            : l.signInWithApple,
+                        leading: (ink) =>
+                            Icon(Icons.apple, size: 22, color: ink),
+                        solid: true,
+                        busy: waiting == 'Apple',
+                        enabled: free,
+                        onTap: () => _go('Apple'),
+                      ),
+                      const SizedBox(height: 10),
+                      _ProviderButton(
+                        key: const ValueKey('sign-in-google'),
+                        label: waiting == 'Google'
+                            ? l.signingIn
+                            : back
+                            ? l.continueWithGoogle
+                            : l.signInWithGoogle,
+                        leading: (_) => const GoogleMark(size: 19),
+                        solid: false,
+                        busy: waiting == 'Google',
+                        enabled: free,
+                        onTap: () => _go('Google'),
+                      ),
+                      // Said where the reader is looking, and read out as it
+                      // changes.
+                      if (note != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 14),
+                          child: Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              note,
+                              key: const ValueKey('sign-in-note'),
+                              textAlign: TextAlign.center,
+                              style: AppText.body(
+                                size: 13.5,
+                                weight: FontWeight.w500,
+                                height: 1.4,
+                                color: p.alert,
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (detail != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: SelectableText(
+                            detail,
+                            key: const ValueKey('sign-in-detail'),
+                            textAlign: TextAlign.center,
+                            style: AppText.body(size: 11.5, color: p.inkFaint),
+                          ),
+                        ),
+                      const SizedBox(height: 4),
+                      SheetSecondary(
+                        key: const ValueKey('sign-in-not-now'),
+                        label: l.signInNotNow,
+                        onTap: waiting == null
+                            ? () => Navigator.of(context).pop(false)
+                            : null,
+                      ),
+                    ],
                   ),
-                ),
-              ),
-            if (detail != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: SelectableText(
-                  detail,
-                  key: const ValueKey('sign-in-detail'),
-                  textAlign: TextAlign.center,
-                  style: AppText.body(size: 11.5, color: p.inkFaint),
-                ),
-              ),
-            const SizedBox(height: 6),
-            SheetSecondary(
-              key: const ValueKey('sign-in-not-now'),
-              label: l.signInNotNow,
-              onTap: () => Navigator.of(context).pop(false),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Apple's or Google's way in: the mark and the words, on the page's own
-/// reversed pair — white on the intro's black and in the dark theme, black
-/// on paper. A finger high at least, and as tall again as a longer
-/// language or a larger text size needs: the words wrap rather than end in
-/// dots.
+/// Apple's or Google's way in, as round as every sheet's answer: Apple on
+/// the page's reversed pair, Google on a quiet tonal pill under it. A
+/// finger high at least, and as tall again as a longer language or a
+/// larger text size needs: the words wrap rather than end in dots. While
+/// its sign-in runs it carries a small turning ring in place of its mark.
 class _ProviderButton extends StatelessWidget {
   const _ProviderButton({
     super.key,
     required this.label,
     required this.leading,
+    required this.solid,
+    required this.busy,
     required this.enabled,
     required this.onTap,
   });
 
   final String label;
   final Widget Function(Color ink) leading;
+  final bool solid;
+  final bool busy;
   final bool enabled;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    final Color ink = p.onInverse;
+    final Color ink = solid ? p.onInverse : p.ink;
+    final bool still = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       button: true,
       enabled: enabled,
@@ -420,20 +489,46 @@ class _ProviderButton extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: enabled ? onTap : null,
         child: AnimatedOpacity(
-          duration: const Duration(milliseconds: 150),
-          opacity: enabled ? 1 : 0.55,
+          duration: const Duration(milliseconds: 180),
+          opacity: enabled || busy ? 1 : 0.4,
           child: Container(
             constraints: const BoxConstraints(minHeight: 54),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
             decoration: BoxDecoration(
-              color: p.inverse,
-              borderRadius: BorderRadius.circular(15),
+              color: solid
+                  ? p.inverse
+                  : p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+              borderRadius: BorderRadius.circular(27),
+              border: solid
+                  ? null
+                  : Border.all(
+                      color: p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
+                      width: 0.8,
+                    ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                leading(ink),
-                const SizedBox(width: 9),
+                SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: Center(
+                    child: busy
+                        ? SizedBox(
+                            width: 17,
+                            height: 17,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              strokeCap: StrokeCap.round,
+                              value: still ? 0.7 : null,
+                              color: ink,
+                              backgroundColor: ink.withValues(alpha: 0.18),
+                            ),
+                          )
+                        : leading(ink),
+                  ),
+                ),
+                const SizedBox(width: 10),
                 Flexible(
                   child: Text(
                     label,

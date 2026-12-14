@@ -131,10 +131,9 @@ void main() {
   }
 
   Future<void> play(WidgetTester tester) async {
-    await tester.tap(find.byKey(const ValueKey('sixty-play')));
-    // The 3-2-1, then the round.
-    for (int i = 0; i < 26; i++) {
-      await tester.pump(const Duration(milliseconds: 100));
+    // No intro: the round is under way as the screen opens.
+    for (int i = 0; i < 3; i++) {
+      await tester.pump(const Duration(milliseconds: 60));
     }
   }
 
@@ -168,17 +167,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('Sixty seconds'), findsWidgets);
-    expect(find.text('INTUITION'), findsOneWidget);
-    // Its promise, what you will do in three rows, and no best yet.
-    expect(find.text('Eight claims against the clock.'), findsOneWidget);
-    expect(find.text('Eight claims, one minute'), findsOneWidget);
-    expect(find.text('Tap True or False, fast'), findsOneWidget);
-    expect(find.text('Keep a streak going'), findsOneWidget);
-    expect(find.text('Your first round'), findsOneWidget);
-    expect(find.byKey(const ValueKey('sixty-emblem')), findsOneWidget);
-    expect(find.bySemanticsLabel('Begin'), findsOneWidget);
-    // The page is the app's own, and so is the card the challenge is set
-    // on: under its words, the day's eight claims, a row each.
+    // No intro and no Begin: straight into the round.
+    expect(find.byKey(const ValueKey('sixty-play')), findsNothing);
+    expect(find.byKey(const ValueKey('sixty-true')), findsOneWidget);
+    // The page is the app's own.
     final ChallengeGround ground = tester.widget(
       find.byKey(const ValueKey('sixty-ground')),
     );
@@ -198,7 +190,7 @@ void main() {
     await pumpChallenges(tester, host);
     await open(tester);
     await play(tester);
-    expect(find.byKey(const ValueKey('sixty-seg-0-now')), findsOneWidget);
+    expect(find.text('1 of 8'), findsOneWidget);
     expect(find.bySemanticsLabel('60 seconds left'), findsOneWidget);
     for (int i = 0; i < 8; i++) {
       await say(tester, right: true);
@@ -251,7 +243,6 @@ void main() {
     await host.app.noteSixtyRound(3);
     await pumpChallenges(tester, host);
     await open(tester);
-    expect(find.text('Best  3/8'), findsOneWidget);
     await play(tester);
     await say(tester, right: false);
     await tester.pump(const Duration(seconds: 5));
@@ -289,13 +280,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     // To the right is true.
     expect(
-      find.byKey(ValueKey('sixty-seg-0-${first ? 'right' : 'wrong'}')),
+      find.byKey(ValueKey('sixty-told-${first ? 'right' : 'wrong'}')),
       findsOneWidget,
     );
     await tester.tap(find.byKey(const ValueKey('sixty-false')));
     await tester.tap(find.byKey(const ValueKey('sixty-false')));
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.byKey(const ValueKey('sixty-seg-2-now')), findsOneWidget);
+    expect(find.text('3 of 8'), findsOneWidget);
   });
 
   testWidgets('the score is sent on as squares, never the answers; the next '
@@ -339,8 +330,8 @@ void main() {
     }
     expect(host.screens.last.id, 'quick-games-bets-bigger');
     expect(host.screens.last.block, 'bets-bigger');
-    expect(find.byKey(const ValueKey('bigger-play')), findsOneWidget);
-    expect(find.byKey(const ValueKey('sixty-play')), findsNothing);
+    expect(find.byKey(const ValueKey('bigger-moment-play')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sixty-true')), findsNothing);
     expect(host.pages, isEmpty);
   });
 
@@ -355,16 +346,15 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('challenge-sixty')));
     await tester.pump();
     await tester.pump();
-    expect(find.byKey(const ValueKey('sixty-play')).hitTestable(), findsOne);
-    await tester.tap(find.byKey(const ValueKey('sixty-play')));
+    expect(find.byKey(const ValueKey('sixty-true')).hitTestable(), findsOne);
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     // Still a minute: reduced motion does not hurry the clock.
     expect(find.bySemanticsLabel('58 seconds left'), findsOneWidget);
     // An answer is told at once, with nothing flying.
     await say(tester, right: true);
-    expect(find.byKey(const ValueKey('sixty-seg-0-right')), findsOneWidget);
-    expect(find.byKey(const ValueKey('sixty-seg-1-now')), findsOneWidget);
+    expect(find.byKey(const ValueKey('sixty-told-right')), findsOneWidget);
+    expect(find.text('2 of 8'), findsOneWidget);
   });
 
   testWidgets('the shelf\'s round, too, lasts a minute with motion reduced', (
@@ -435,7 +425,6 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
       expect(tester.takeException(), isNull);
-      expect(find.byKey(const ValueKey('sixty-play')), findsOneWidget);
       await play(tester);
       expect(tester.takeException(), isNull);
       for (int i = 0; i < 8; i++) {

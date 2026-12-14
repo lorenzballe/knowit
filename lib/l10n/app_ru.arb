@@ -1936,5 +1936,19 @@
   "coverCourseLabel": "Курс",
  "signingInWithMethod": "Входим через {method}…",
  "signInVeilDone": "Готово, вы вошли",
- "signInVeilLine": "Ваши дни в сохранности"
+ "signInVeilLine": "Ваши дни в сохранности",
+  "tfWhy": "Почему",
+  "tfRightShort": "Верно.",
+  "tfWrongShort": "Это {side}.",
+  "fiveIntroHead": "Пять вопросов. Пять предметов. Один счёт.",
+  "fiveIntroLine": "Сегодня у всех одни и те же пять. Отвечайте, фиксируйте и смотрите, где вы среди других.",
+  "fiveIntroMinutes": "Около 2 мин",
+  "fiveIntroPoints": "{max} очков",
+  "fiveIntroPlayers": "{n, plural, =1{Пока 1 игрок} few{Пока {n} игрока} many{Пока {n} игроков} other{Пока {n} игрока}}",
+  "fiveIntroStreak": "{n, plural, =1{1 день подряд} few{{n} дня подряд} many{{n} дней подряд} other{{n} дня подряд}}",
+  "fiveStart": "Играть",
+  "fiveResume": "Дальше · {n} из {total}",
+  "fiveVerdict": "{right, select, 0{Сегодня трудная пятёрка.} 1{Один верный. Завтра ещё пять.} 2{Два верных. Неплохо.} 3{Три верных. Достойно.} 4{Четыре верных. Остро.} 5{Все пять. Безупречно.} other{Верных: {right}.}}",
+  "fiveReview": "Разбор",
+  "fiveScore": "Счёт"
 }

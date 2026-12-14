@@ -1,0 +1,541 @@
+part of 'three.dart';
+
+// Today's challenge as a game of its own: an invitation at the top of
+// Explore that says the whole game in one look (five questions, five
+// subjects, one score set among today's players) and starts it in one tap;
+// the five played on a page of their own, each in its subject's colour, the
+// score running in the corner; and the result on the same page, with where
+// it stands among everyone who played the same five today. What is sent to
+// be counted, and how, is the day's games' own (finishDaily, sendDaily):
+// the server contract is unchanged.
+
+/// The invitation to Today's challenge, until it is done: what it is, what
+/// it is worth, who has played, and the one button that starts it (or goes
+/// back to it, half played).
+class FiveIntro extends StatelessWidget {
+  const FiveIntro({
+    super.key,
+    required this.host,
+    required this.shelf,
+    required this.game,
+    required this.cards,
+    required this.at,
+    required this.onStart,
+  });
+
+  final ExploreHost host;
+  final BetSection shelf;
+  final DailyGame game;
+  final List<Pill> cards;
+
+  /// Turns the card into the first question.
+  final VoidCallback onStart;
+
+  /// How many of the cards are already answered.
+  final int at;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final BetInk ink = threeInk(context);
+    final DateTime now = BetsDay.instance.now;
+    final String locale = Localizations.localeOf(context).toString();
+    String date;
+    try {
+      date = formatDay(DateFormat.MMMMd(locale), now);
+    } catch (_) {
+      date = DateFormat.MMMMd('en').format(now);
+    }
+    final int? players = DailyCrowd.countedWith(
+      game.keyFor([for (final Pill c in cards) c.id]),
+    )?.players;
+    final int streak = ThreeDays.instance.streak(now);
+    final bool begun = at > 0;
+
+    Widget fact(IconData icon, String text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: ink.sub),
+        const SizedBox(width: 5),
+        Text(
+          text,
+          maxLines: 1,
+          style: AppText.body(
+            size: 13,
+            weight: FontWeight.w700,
+            color: ink.sub,
+          ),
+        ),
+      ],
+    );
+
+    // Three facts at most, on one line: what it is worth, who has played,
+    // the days in a row; the minutes where there is room.
+    final List<Widget> facts = [
+      fact(Icons.emoji_events_outlined, l.fiveIntroPoints(game.max)),
+      if (players != null && players > 0)
+        fact(Icons.people_alt_outlined, l.fiveIntroPlayers(players)),
+      if (streak > 0)
+        fact(Icons.local_fire_department_outlined, l.fiveIntroStreak(streak)),
+    ];
+    if (facts.length < 3) {
+      facts.insert(0, fact(Icons.timer_outlined, l.fiveIntroMinutes));
+    }
+
+    return FiveFrame(
+      key: const ValueKey('five-intro'),
+      ink: ink,
+      wash: cards,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: BetKicker(l.fiveTitle, color: ink.ink)),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  date,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    color: ink.sub,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          // The head and the line take what the card leaves them, set
+          // smaller rather than make the card taller.
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Flexible(
+                  flex: 5,
+                  child: FitText(
+                    l.fiveIntroHead,
+                    textKey: const ValueKey('five-intro-head'),
+                    max: 34,
+                    min: 22,
+                    lines: 3,
+                    style: (size) => AppText.display(
+                      size: size,
+                      weight: FontWeight.w600,
+                      height: 1.08,
+                      spacing: -0.027 * size,
+                      color: ink.ink,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Flexible(
+                  flex: 3,
+                  child: FitText(
+                    l.fiveIntroLine,
+                    max: 15,
+                    min: 12,
+                    lines: 2,
+                    style: (size) =>
+                        AppText.body(size: size, height: 1.35, color: ink.sub),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
+          // The five, one disc a subject, those answered filled.
+          Semantics(
+            label: l.threeStep(at, cards.length),
+            excludeSemantics: true,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                children: [
+                  for (final (int i, Pill p) in cards.indexed) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    _Disc(pill: p, done: i < at, ink: ink),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            height: 20,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Row(
+                children: [
+                  for (final (int i, Widget f) in facts.indexed) ...[
+                    if (i > 0) const SizedBox(width: 16),
+                    f,
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          SheetPrimary(
+            key: const ValueKey('five-start'),
+            label: begun ? l.fiveResume(at + 1, cards.length) : l.fiveStart,
+            onTap: () {
+              BetFeel.lay();
+              Analytics.capture('five opened', {'at': at});
+              onStart();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// How tall the challenge's card on Explore is, whatever it holds: the
+/// invitation, the five half played, the result. The same every day, a
+/// little taller at a large text size (clamped at 1.3 inside the card).
+double fiveCardHeight(BuildContext context) {
+  final double s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3);
+  return 490 + (s - 1) * 200;
+}
+
+/// The challenge's card on Explore, of one height in every state: its
+/// ground in the reversed ink, the subjects' colours washed in a corner.
+class FiveFrame extends StatelessWidget {
+  const FiveFrame({
+    super.key,
+    required this.ink,
+    required this.child,
+    this.wash,
+  });
+
+  final BetInk ink;
+  final Widget child;
+  final List<Pill>? wash;
+
+  @override
+  Widget build(BuildContext context) {
+    final double height = fiveCardHeight(context);
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: Container(
+        height: height,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: ink.ground,
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: Stack(
+          children: [
+            if (wash case final List<Pill> cards)
+              // The five subjects' colours, a soft wash in the corner: the
+              // game's variety, before a word is read.
+              Positioned(
+                right: -60,
+                top: -70,
+                child: ExcludeSemantics(child: _Wash(cards: cards)),
+              ),
+            // Inside, the page's colours the other way round, so the
+            // shared answers (sheet_actions.dart) read on the reversed
+            // ground as they do on a page.
+            Positioned.fill(
+              child: Theme(
+                data: Theme.of(context).copyWith(
+                  extensions: [context.p.isDark ? Palette.light : Palette.dark],
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
+                  child: child,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Words set as large as their box allows, from [max] down to [min], in
+/// [lines] lines at most: a long question set smaller rather than its box
+/// made taller. Below [min] only if even that does not fit, then cut.
+class FitText extends StatelessWidget {
+  const FitText(
+    this.text, {
+    super.key,
+    required this.style,
+    required this.max,
+    required this.min,
+    this.lines = 3,
+    this.textKey,
+    this.align = TextAlign.start,
+  });
+
+  final String text;
+  final TextStyle Function(double size) style;
+  final double max;
+  final double min;
+  final int lines;
+  final Key? textKey;
+  final TextAlign align;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final TextDirection direction = Directionality.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        bool fits(double size) {
+          final TextPainter tp = TextPainter(
+            text: TextSpan(text: text, style: style(size)),
+            textDirection: direction,
+            textScaler: scaler,
+            maxLines: lines,
+          )..layout(maxWidth: box.maxWidth);
+          final bool ok =
+              !tp.didExceedMaxLines &&
+              (!box.hasBoundedHeight || tp.height <= box.maxHeight + 0.5);
+          tp.dispose();
+          return ok;
+        }
+
+        double size = max;
+        while (size > min && !fits(size)) {
+          size -= 0.5;
+        }
+        // Still too much for the box: a little smaller, down to two thirds
+        // of the least, before it is cut.
+        while (size > min * 0.67 && !fits(size)) {
+          size -= 0.5;
+        }
+        return Text(
+          text,
+          key: textKey,
+          maxLines: lines,
+          overflow: TextOverflow.ellipsis,
+          textAlign: align,
+          style: style(size),
+        );
+      },
+    );
+  }
+}
+
+/// A subject's disc on the invitation: its colour and mark, ticked once
+/// answered.
+class _Disc extends StatelessWidget {
+  const _Disc({required this.pill, required this.done, required this.ink});
+
+  final Pill pill;
+  final bool done;
+  final BetInk ink;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 40,
+      height: 40,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: pill.color,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: _faint(pill.color, ink.ground)
+              ? ink.ink.withValues(alpha: 0.28)
+              : ink.ground,
+          width: _faint(pill.color, ink.ground) ? 1 : 2,
+        ),
+      ),
+      child: done
+          ? Icon(Icons.check_rounded, size: 20, color: pill.ink)
+          : SubjectIcon(subject: pill.topic, size: 18, ink: pill.ink),
+    );
+  }
+}
+
+/// The subjects' colours, blurred into one another.
+class _Wash extends StatelessWidget {
+  const _Wash({required this.cards});
+
+  final List<Pill> cards;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Color> colours = [for (final Pill p in cards) p.color];
+    return IgnorePointer(
+      child: ImageFiltered(
+        imageFilter: ui.ImageFilter.blur(sigmaX: 36, sigmaY: 36),
+        child: Container(
+          width: 220,
+          height: 220,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: SweepGradient(
+              colors: [
+                for (final Color c in [...colours, colours.first])
+                  c.withValues(alpha: 0.42),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Today's challenge, played where it is, at the top of Explore: one card
+/// of one height that turns from the invitation into each question in its
+/// subject's colour, then into the result. Never a page of its own.
+class FiveInline extends StatelessWidget {
+  const FiveInline({
+    super.key,
+    required this.host,
+    required this.shelf,
+    required this.game,
+    required this.cards,
+  });
+
+  final ExploreHost host;
+  final BetSection shelf;
+  final DailyGame game;
+  final List<Pill> cards;
+
+  String get _atKey => 'daily:${game.id}:at';
+  String get _openKey => 'daily:${game.id}:open';
+
+  @override
+  Widget build(BuildContext context) {
+    final BetsDay day = BetsDay.instance;
+    final int n = cards.length;
+    final int at = (day.draft(_atKey) as num?)?.toInt().clamp(0, n) ?? 0;
+    final List<Bet?> bets = [
+      for (final Pill c in cards) day.betOn(kDailyBet, c.id),
+    ];
+    final int answered = bets.where((b) => b != null).length;
+    final bool done = at >= n && bets.every((b) => b != null);
+    final bool open = day.draft(_openKey) == true || answered > 0;
+    final int step = at.clamp(0, n - 1);
+    final Widget child;
+    if (done) {
+      child = DailyResult(
+        key: const ValueKey('three-result'),
+        host: host,
+        shelf: shelf,
+        game: game,
+        cards: cards,
+        bets: [for (final Bet? b in bets) b!],
+        compact: true,
+      );
+    } else if (!open) {
+      child = FiveIntro(
+        host: host,
+        shelf: shelf,
+        game: game,
+        cards: cards,
+        at: answered,
+        onStart: () => day.keepDraft(_openKey, true),
+      );
+    } else {
+      final BetInk ink = BetInk.of(context, cards[step], BetTone.subject);
+      child = FiveFrame(
+        key: ValueKey('five-frame-$step'),
+        ink: ink,
+        child: _DailyStep(
+          key: ValueKey('three-step-$step'),
+          host: host,
+          shelf: shelf,
+          game: game,
+          cards: cards,
+          at: step,
+          bet: bets[step],
+          ink: ink,
+          bare: true,
+          onNext: () => day.keepDraft(_atKey, step + 1),
+        ),
+      );
+    }
+    return AnimatedSwitcher(
+      duration: betMotion(context, 340),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      layoutBuilder: (current, previous) => Stack(
+        alignment: Alignment.topCenter,
+        children: [...previous, ?current],
+      ),
+      transitionBuilder: (child, a) => FadeTransition(
+        opacity: a,
+        child: ScaleTransition(
+          scale: Tween(begin: 0.97, end: 1.0).animate(a),
+          child: child,
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// One of the five on the result: its colour, ticked when it scored, the
+/// mark coming in one after another.
+class _Verdict extends StatelessWidget {
+  const _Verdict({
+    required this.pill,
+    required this.bet,
+    required this.delay,
+    this.size = 44,
+  });
+
+  final Pill pill;
+  final Bet bet;
+  final int delay;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final int points = (bet.facts['pts'] as num?)?.toInt() ?? 0;
+    final bool good = points >= 80;
+    // The card is the inverse of the theme; a subject colour too close to
+    // it would vanish, so it takes the card's ink instead.
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Color card = dark ? const Color(0xFFF3F1EC) : const Color(0xFF151518);
+    final Color tone = _faint(pill.color, card)
+        ? (dark ? const Color(0xFF39404F) : const Color(0xFFE9E7E2))
+        : pill.color;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: betMotion(context, 380 + 90 * delay),
+      curve: Curves.easeOutBack,
+      builder: (context, v, child) => Transform.scale(
+        scale: (0.6 + 0.4 * v).clamp(0, 1.2),
+        child: Opacity(opacity: v.clamp(0, 1), child: child),
+      ),
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: good ? tone : Colors.transparent,
+          border: Border.all(color: tone, width: size / 16),
+        ),
+        child: Icon(
+          good
+              ? Icons.check_rounded
+              : points > 0
+              ? Icons.remove_rounded
+              : Icons.close_rounded,
+          size: size / 2,
+          color: good ? (tone == pill.color ? pill.ink : card) : tone,
+        ),
+      ),
+    );
+  }
+}
+
+/// Whether [c] sits too close to [ground] to be seen.
+bool _faint(Color c, Color ground) =>
+    (c.computeLuminance() - ground.computeLuminance()).abs() < 0.12;

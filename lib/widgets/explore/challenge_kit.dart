@@ -22,7 +22,6 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
 import '../../analytics.dart';
-import '../../data/topics.dart' show inkOn;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill, kConfidenceLevels;
 import '../../theme.dart';
@@ -189,23 +188,64 @@ class SubjectCard extends StatelessWidget {
     final Widget? words = child;
     Widget card = Container(
       decoration: cardFace(context, pill.color, radius: r).copyWith(
-        boxShadow: gameLift(
-          gameLedge(pill.color, 0.38),
-          dy: small ? 4 : 6,
+        // A face lit from above: the subject's colour a touch brighter at
+        // its head and deeper at its foot, so it reads as a thing in the
+        // hand, not a slab of paint.
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(pill.color, const Color(0xFFFFFFFF), 0.07)!,
+            pill.color,
+            Color.lerp(pill.color, const Color(0xFF000000), 0.12)!,
+          ],
+          stops: const [0, 0.45, 1],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF000000)
+                .withValues(alpha: p.isDark ? 0.42 : 0.14),
+            blurRadius: small ? 14 : 28,
+            offset: Offset(0, small ? 6 : 14),
+          ),
+          BoxShadow(
+            color: gameLedge(pill.color, 0.5).withValues(alpha: 0.35),
+            blurRadius: small ? 2 : 3,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(r),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.center,
+          colors: [
+            const Color(0xFFFFFFFF).withValues(alpha: 0.10),
+            const Color(0x00FFFFFF),
+          ],
         ),
       ),
       padding: words == null
           ? EdgeInsets.zero
           : small
-          ? const EdgeInsets.fromLTRB(16, 13, 16, 14)
-          : const EdgeInsets.fromLTRB(22, 20, 22, 22),
+          ? const EdgeInsets.fromLTRB(16, 16, 16, 16)
+          : const EdgeInsets.fromLTRB(24, 24, 24, 24),
       child: words == null
           ? null
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SubjectHead(pill: pill, trailing: trailing, small: small),
-                SizedBox(height: small ? 8 : 14),
+                if (!small) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    height: 1,
+                    color: pill.ink.withValues(alpha: 0.14),
+                  ),
+                  const SizedBox(height: 16),
+                ] else
+                  const SizedBox(height: 8),
                 Expanded(child: words),
               ],
             ),
@@ -320,7 +360,7 @@ class SubjectWords extends StatelessWidget {
     this.min = 18,
     this.max,
     this.struck = false,
-    this.alignment = const Alignment(-1, -0.3),
+    this.alignment = const Alignment(-1, 0.9),
   });
 
   final String text;
@@ -336,7 +376,7 @@ class SubjectWords extends StatelessWidget {
   final Alignment alignment;
 
   /// The largest a question is set on a card [width] wide: the app's own.
-  static double maxFor(double width) => (width * 0.115).clamp(30.0, 40.0);
+  static double maxFor(double width) => (width * 0.104).clamp(28.0, 36.0);
 
   static TextStyle style(double size, Color ink) => AppText.display(
     size: size,
@@ -708,10 +748,10 @@ Color _plainLedge(Palette p) =>
 /// The measures the kit raises its parts by.
 abstract final class GameKitLook {
   /// How far a raised control stands off its ledge.
-  static const double ledge = 4;
+  static const double ledge = 0;
 
   /// A button's corners.
-  static const double buttonRadius = 18;
+  static const double buttonRadius = 16;
 }
 
 /// [c] taken down, for the solid ledge under something raised in it.
@@ -720,9 +760,8 @@ Color gameLedge(Color c, [double by = 0.3]) =>
 
 /// A solid ledge [dy] under a raised part, in [c]: no blur, the way a
 /// game's pieces stand off the page.
-List<BoxShadow> gameLift(Color c, {double dy = GameKitLook.ledge}) => [
-  BoxShadow(color: c, offset: Offset(0, dy)),
-];
+// Flat now: nothing stands on a ledge, the calm of a printed page.
+List<BoxShadow> gameLift(Color c, {double dy = GameKitLook.ledge}) => const [];
 
 /// One of the app's pill buttons: [primary], the inverse one — Begin, Next,
 /// Bet, Lock in — or plain, the page's own with a hairline — an answer,
@@ -819,32 +858,35 @@ class _GameButtonState extends State<GameButton> {
     final Palette p = context.p;
     final bool calm = MediaQuery.disableAnimationsOf(context);
     final bool on = widget.onTap != null;
-    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
     final Color? tint = widget.colour;
     // Not yet: the page's own face, its words muted, flat on the page.
     final bool waiting = widget.primary && !on;
     final Color face = waiting
         ? _plainFace(p)
         : widget.primary
-        ? (tone?.vivid ?? p.inverse)
+        ? p.inverse
         : tint != null
-        ? Color.alphaBlend(tint.withValues(alpha: p.isDark ? 0.16 : 0.1), _plainFace(p))
+        ? Color.alphaBlend(
+            tint.withValues(alpha: p.isDark ? 0.16 : 0.1),
+            _plainFace(p),
+          )
         : _plainFace(p);
     final Color ink = waiting
         ? p.inkMuted
         : widget.primary
-        ? (tone != null ? inkOn(face) : p.onInverse)
+        ? p.onInverse
         : tint ?? p.ink;
     final Color ledge = widget.primary
         ? gameLedge(face)
         : tint != null
         ? tint.withValues(alpha: 0.55)
         : _plainLedge(p);
-    final Duration quick =
-        calm ? Duration.zero : const Duration(milliseconds: 90);
+    final Duration quick = calm
+        ? Duration.zero
+        : const Duration(milliseconds: 90);
     // Raised on a solid ledge of its own colour, and pressed down onto it
     // under the finger.
-    final double rise = !on ? 2 : (_down ? 1 : GameKitLook.ledge);
+    final double rise = 0;
     return Semantics(
       button: true,
       enabled: on,
@@ -897,9 +939,9 @@ class _GameButtonState extends State<GameButton> {
                     maxLines: 1,
                     style: AppText.body(
                       size: widget.size + 0.5,
-                      weight: FontWeight.w800,
+                      weight: FontWeight.w600,
                       height: 1,
-                      spacing: 0.2,
+                      spacing: 0,
                       color: ink,
                     ),
                   ),
@@ -973,23 +1015,21 @@ class _GameOptionState extends State<GameOption> {
       false => challengeWrong(p),
       null => null,
     };
-    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
-    final Color pick = tone?.vivid ?? p.inverse;
+    final Color pick = p.inverse;
     final Color face = told != null
         ? Color.alphaBlend(told.withValues(alpha: 0.16), p.surface)
         : widget.selected
         ? pick
         : _plainFace(p);
-    final Color ink = told ??
-        (widget.selected
-            ? (tone != null ? inkOn(pick) : p.onInverse)
-            : p.ink);
+    final Color ink =
+        told ??
+        (widget.selected ? p.onInverse : p.ink);
     final Color ledge = told != null
         ? told.withValues(alpha: 0.5)
         : widget.selected
         ? gameLedge(pick)
         : _plainLedge(p);
-    final double rise = _down ? 1 : 3;
+    const double rise = 0;
     final bool quiet = !on && !widget.selected && v == null && widget.fade;
     return Semantics(
       button: true,
@@ -1016,7 +1056,6 @@ class _GameOptionState extends State<GameOption> {
                   ? Duration.zero
                   : const Duration(milliseconds: 160),
               height: widget.height,
-              transform: Matrix4.translationValues(0, 3 - rise, 0),
               decoration: BoxDecoration(
                 color: face,
                 borderRadius: BorderRadius.circular(14),
@@ -1026,7 +1065,7 @@ class _GameOptionState extends State<GameOption> {
                       : widget.selected
                       ? pick
                       : _plainLine(p),
-                  width: told != null ? 1.6 : 1.2,
+                  width: told != null ? 1.2 : 0.8,
                 ),
                 boxShadow: gameLift(ledge, dy: rise),
               ),
@@ -1163,8 +1202,9 @@ class GameStatus extends StatelessWidget {
             : Container(
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
                 decoration: BoxDecoration(
-                  color: (v ? challengeRight(p) : challengeWrong(p))
-                      .withValues(alpha: p.isDark ? 0.14 : 0.1),
+                  color: (v ? challengeRight(p) : challengeWrong(p)).withValues(
+                    alpha: p.isDark ? 0.14 : 0.1,
+                  ),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
                     color: (v ? challengeRight(p) : challengeWrong(p))
@@ -1557,9 +1597,11 @@ class GameSegments extends StatelessWidget {
                     false => challengeWrong(p),
                     // Done with, told nothing: placed, or answered before.
                     null when i < at => p.inkMuted,
-                    null => i == at
-                        ? (ChallengeToneScope.maybeOf(context)?.vivid ?? p.ink)
-                        : p.lineStrong,
+                    null =>
+                      i == at
+                          ? (ChallengeToneScope.maybeOf(context)?.vivid ??
+                                p.ink)
+                          : p.lineStrong,
                   },
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -1622,8 +1664,8 @@ class _GameSquaresState extends State<GameSquares>
       child: AnimatedBuilder(
         animation: _in,
         builder: (context, _) => Wrap(
-          spacing: 5,
-          runSpacing: 5,
+          spacing: 6,
+          runSpacing: 6,
           children: [
             for (int i = 0; i < marks.length; i++)
               Opacity(
@@ -1633,19 +1675,18 @@ class _GameSquaresState extends State<GameSquares>
                     1.0,
                   ),
                 ),
+                // A short calm bar each: the verdict's colour drawn back,
+                // so the row reads as a record, not a scoreboard.
                 child: Container(
-                  width: 16,
-                  height: 16,
+                  width: 20,
+                  height: 6,
                   decoration: BoxDecoration(
                     color: switch (marks[i]) {
-                      true => challengeRight(p),
-                      false => challengeWrong(p),
-                      null => Colors.transparent,
+                      true => challengeRight(p).withValues(alpha: 0.78),
+                      false => challengeWrong(p).withValues(alpha: 0.7),
+                      null => p.ink.withValues(alpha: 0.12),
                     },
                     borderRadius: BorderRadius.circular(3),
-                    border: marks[i] == null
-                        ? Border.all(color: p.lineStrong)
-                        : null,
                   ),
                 ),
               ),
@@ -1903,22 +1944,17 @@ class GameReview extends StatelessWidget {
   static const int _tagBeside = 9;
 
   Widget _tag(BuildContext context, Palette p, String tag, bool strong) =>
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-        decoration: BoxDecoration(
-          color: strong ? p.inverse : p.ink.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Text(
-          upper(context, tag),
-          style: AppText.label(
-            size: 10,
-            weight: FontWeight.w800,
-            spacing: 0.8,
-            height: 1.1,
-            color: strong ? p.onInverse : p.ink,
-          ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-        ),
+      // What the card is, as plain tabular figures at the row's end: a
+      // column of answers to read down, not a row of chips.
+      Text(
+        tag,
+        textAlign: TextAlign.right,
+        style: AppText.body(
+          size: 14,
+          weight: strong ? FontWeight.w700 : FontWeight.w600,
+          height: 1.32,
+          color: p.ink.withValues(alpha: strong ? 0.9 : 0.7),
+        ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
       );
 
   Widget _row(BuildContext context, Palette p, GameReviewItem item) {
@@ -1936,12 +1972,12 @@ class GameReview extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: item.onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 13),
+          padding: const EdgeInsets.symmetric(vertical: 16),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: 3),
                 child: GameVerdictGlyph(
                   right: right,
                   colour: switch (right) {
@@ -1949,10 +1985,10 @@ class GameReview extends StatelessWidget {
                     false => challengeWrong(p),
                     null => p.inkFaint,
                   },
-                  size: 15,
+                  size: 13,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1963,9 +1999,9 @@ class GameReview extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(
                         size: 14,
-                        weight: FontWeight.w600,
-                        height: 1.32,
-                        color: p.ink,
+                        weight: FontWeight.w500,
+                        height: 1.4,
+                        color: p.ink.withValues(alpha: 0.92),
                       ),
                     ),
                     if (under) ...[
@@ -1973,7 +2009,7 @@ class GameReview extends StatelessWidget {
                       _tag(context, p, said, item.tagDark),
                     ],
                     if (item.detail case final String detail) ...[
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       Text(
                         detail,
                         style: AppText.body(
@@ -1988,7 +2024,7 @@ class GameReview extends StatelessWidget {
                 ),
               ),
               if (tag != null) ...[
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 _tag(context, p, tag, item.tagDark),
               ],
             ],

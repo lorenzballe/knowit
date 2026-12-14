@@ -49,7 +49,7 @@ const double kIntroNameHeight = 34;
 const List<String> kIntroCards = [
   'psychology-stroop-other-way',
   'space-bones-in-orbit',
-  'nature-half-mountain-tsunami',
+  'nature-mosquito-blood-eggs',
   'history-baia-sunken-city',
   'medicine-mri-field-strength',
 ];
@@ -75,14 +75,15 @@ const int kIntroRightOfTen = 7;
 
 /// The card the third scene turns over, its subject, its question, what to
 /// keep and its source, as the bank has them: the opener of a first day.
-const String kIntroSourceCard = 'nature-half-mountain-tsunami';
+const String kIntroSourceCard = 'nature-mosquito-blood-eggs';
 const String kIntroSourceSubject = 'nature';
 const String kIntroSourceQuestion =
-    'What happens if half a mountain falls into the sea?';
+    'What does a female mosquito actually live on?';
 const String kIntroSourceMove =
-    'Water pushed aside by a falling mass doesn\'t vanish: it travels as a '
-    'tsunami.';
-const String kIntroSource = 'Urlaub et al., Science Advances, 2018';
+    'Mosquitoes bite to make eggs, not to feed themselves.';
+const String kIntroSource =
+    'Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una '
+    'maledetta proboscide a sei aghi” (YouTube, 2022)';
 
 /// The question on the last scene's card, tomorrow's: an economics card,
 /// as the card's colour says, and a hard one.
@@ -1294,12 +1295,12 @@ class IntroSource extends StatelessWidget {
                           child: Text(
                             l.sourceLabel(kIntroSource),
                             key: const ValueKey('intro-source'),
-                            maxLines: 3,
+                            maxLines: 4,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.body(
-                              size: 10.5,
+                              size: 10,
                               weight: FontWeight.w600,
-                              height: 1.35,
+                              height: 1.2,
                               color: ink.withValues(alpha: .86),
                             ),
                           ),

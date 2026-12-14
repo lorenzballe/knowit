@@ -669,7 +669,7 @@ class AppState extends ChangeNotifier {
     } catch (error, stack) {
       debugPrint('Astute: could not restore stored state, starting fresh');
       debugPrintStack(stackTrace: stack, label: '$error');
-      await _startNewDay();
+      await _resumeOrDeal();
     }
     try {
       await _noteInstalled();
@@ -785,6 +785,31 @@ class AppState extends ChangeNotifier {
   }
 
   bool _turningDay = false;
+
+  /// After a restore that failed part-way: the cards already read and the
+  /// day already begun are kept whatever else could not be read. Dealing
+  /// afresh with nothing remembered re-dealt the same five on every open
+  /// whose stored state tripped the restore.
+  Future<void> _resumeOrDeal() async {
+    try {
+      seenIds = (_prefs.getStringList(_kSeenIds) ?? []).toSet();
+    } catch (_) {}
+    try {
+      final List<String> ids = _prefs.getStringList(_kDeckIds) ?? [];
+      if (_prefs.getString(_kTodayDate) == dateKey(today) && ids.isNotEmpty) {
+        final List<Pill> cards = _storedCards(ids);
+        if (cards.isNotEmpty) {
+          todaysDeck = cards;
+          todayIndex = (_prefs.getInt(_kTodayIndex) ?? 0).clamp(
+            0,
+            cards.length,
+          );
+          return;
+        }
+      }
+    } catch (_) {}
+    await _startNewDay();
+  }
 
   Future<void> _restore() async {
     streak = _prefs.getInt(_kStreak) ?? 0;
@@ -1361,8 +1386,16 @@ class AppState extends ChangeNotifier {
     // Astute+ day, all five the reader's own, for a reader on the free plan:
     // the server dealt it the night before, from a plan that was still the
     // gift's.
+    // Nor a served day that hands back a card the reader has already read
+    // (a review that came due aside): the server deals from what it has
+    // been told, and a phone whose reads had not reached it was served the
+    // same five again, open after open — the owner's "same five cards
+    // every time I open the app". The phone knows what was read; it deals.
     if (served != null &&
         served.cards.length >= kPillsPerDay &&
+        served.cards.every(
+          (p) => !seenIds.contains(p.id) || served.reviews.contains(p.id),
+        ) &&
         served.cards.every((p) => reachesReader(p, place)) &&
         (isPlus || served.own.length < kPillsPerDay)) {
       todaysDeck = served.cards;

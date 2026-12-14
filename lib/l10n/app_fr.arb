@@ -1936,5 +1936,19 @@
   "coverCourseLabel": "Cours",
  "signingInWithMethod": "Connexion avec {method}…",
  "signInVeilDone": "C’est fait",
- "signInVeilLine": "Vos jours sont en lieu sûr"
+ "signInVeilLine": "Vos jours sont en lieu sûr",
+  "tfWhy": "Pourquoi",
+  "tfRightShort": "Exact.",
+  "tfWrongShort": "C'est {side}.",
+  "fiveIntroHead": "Cinq questions. Cinq matières. Un score.",
+  "fiveIntroLine": "Les mêmes cinq pour tout le monde aujourd’hui. Répondez, validez, et voyez où vous vous situez.",
+  "fiveIntroMinutes": "Environ 2 min",
+  "fiveIntroPoints": "{max} points",
+  "fiveIntroPlayers": "{n, plural, =1{1 joueur pour l’instant} other{{n} joueurs pour l’instant}}",
+  "fiveIntroStreak": "{n, plural, =1{1 jour d’affilée} other{{n} jours d’affilée}}",
+  "fiveStart": "Jouer",
+  "fiveResume": "Continuer · {n} sur {total}",
+  "fiveVerdict": "{right, select, 0{Cinq coriaces aujourd’hui.} 1{Une juste. Cinq autres demain.} 2{Deux justes. Pas mal du tout.} 3{Trois justes. Solide.} 4{Quatre justes. Affûté.} 5{Les cinq. Sans faute.} other{{right} justes.}}",
+  "fiveReview": "Revoir",
+  "fiveScore": "Score"
 }

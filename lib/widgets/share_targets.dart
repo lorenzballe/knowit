@@ -312,10 +312,7 @@ class _ShareTargetsState extends State<ShareTargets>
       _Target(
         key: widget.copyKey ?? const ValueKey('share-target-copy'),
         label: _copied ? l.shareCopied : l.shareCopyLink,
-        fill: _Fill(
-          _copied ? p.ink : plain,
-          outline: _copied ? null : p.line,
-        ),
+        fill: _Fill(_copied ? p.ink : plain, outline: _copied ? null : p.line),
         icon: _copied ? Icons.check_rounded : Icons.link_rounded,
         iconColor: _copied ? ShareSheetFrame.colorOf(context) : p.ink,
         onTap: _copy,
@@ -397,8 +394,11 @@ class _Arrive extends StatelessWidget {
     final double start = (index * 0.07).clamp(0.0, 0.6);
     final Animation<double> a = CurvedAnimation(
       parent: controller,
-      curve: Interval(start, (start + 0.55).clamp(0.0, 1.0),
-          curve: Curves.easeOutBack),
+      curve: Interval(
+        start,
+        (start + 0.55).clamp(0.0, 1.0),
+        curve: Curves.easeOutBack,
+      ),
     );
     return AnimatedBuilder(
       animation: a,

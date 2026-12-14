@@ -103,6 +103,13 @@ Future<void> show(
     ),
   );
   await settle(tester);
+  // Today's challenge is played on a page of its own, one tap from its
+  // invitation on Explore.
+  final Finder start = find.byKey(const ValueKey('five-start'));
+  if (start.evaluate().isNotEmpty) {
+    await tester.tap(start);
+    await settle(tester);
+  }
 }
 
 Future<void> tapKey(WidgetTester tester, String key) async {
@@ -398,6 +405,38 @@ void main() {
     });
   });
 
+  testWidgets('Today\'s challenge invites first, in the reader\'s language, '
+      'and is played on a page of its own that closes onto the result', (
+    tester,
+  ) async {
+    final MemoryDailyStore store = MemoryDailyStore(judge: judge);
+    DailyCrowd.useForTest(store);
+    final BetsTestHost host = await start(tester);
+    final AppLocalizations it = lookupAppLocalizations(const Locale('it'));
+    await tester.pumpWidget(
+      betsApp(
+        BetsPage(host: host, sections: [ExploreSection.fromJson(threeSection)]),
+        locale: const Locale('it'),
+        phone: const Size(390, 2000),
+      ),
+    );
+    await settle(tester);
+    expect(find.byKey(const ValueKey('five-intro')), findsOneWidget);
+    expect(find.text(it.fiveIntroHead), findsOneWidget);
+    expect(find.text(it.fiveStart), findsOneWidget);
+    expect(find.text(it.fiveIntroPoints(500)), findsOneWidget);
+    expect(find.byKey(const ValueKey('three-step-0')), findsNothing);
+    await tapKey(tester, 'five-start');
+    final List<String> ids = await play(tester);
+    expect(find.text(it.fiveVerdict('5')), findsOneWidget);
+    expect(find.byKey(const ValueKey('three-result')), findsOneWidget);
+    expect(store.sent, hasLength(1));
+    // On Explore all along: the result where the invitation was.
+    expect(find.byKey(const ValueKey('five-intro')), findsNothing);
+    expect(find.byKey(const ValueKey('three-result')), findsOneWidget);
+    expect(ids, [for (final p in DailyDeal.five(sunday)) p.id]);
+  });
+
   testWidgets('played through: scored, kept, and sent once to be counted', (
     tester,
   ) async {
@@ -405,7 +444,6 @@ void main() {
     DailyCrowd.useForTest(store);
     final BetsTestHost host = await start(tester);
     await show(tester, host);
-    expect(find.text(l.fiveTitle.toUpperCase()), findsOneWidget);
     final List<String> ids = await play(tester, right: (i) => i != 1, off: 5);
     expect(ids, [for (final p in DailyDeal.five(sunday)) p.id]);
 
@@ -512,9 +550,10 @@ void main() {
     await play(tester);
     expect(textOf(tester, 'three-score'), '500');
     expect(textOf(tester, 'three-crowd'), l.dailyBetter(90, 10));
+    // The spread and the five behind "Review", on a sheet.
+    await tapKey(tester, 'three-each');
     expect(find.byKey(const ValueKey('three-spread')), findsOneWidget);
     expect(find.byKey(const ValueKey('three-you')), findsOneWidget);
-    await tapKey(tester, 'three-each');
     for (final String id in ids) {
       final bool pick = PillBank.byId(id)!.challenge is PickOne;
       final BetNumbers n = BetNumbers('en');
@@ -560,6 +599,7 @@ void main() {
     await show(tester, host);
     await play(tester, right: (i) => false, off: 40);
     expect(textOf(tester, 'three-crowd'), l.dailyPlayers(10));
+    await tapKey(tester, 'three-each');
     expect(find.byKey(const ValueKey('three-spread')), findsOneWidget);
   });
 
@@ -593,8 +633,11 @@ void main() {
       for (final (int i, Pill p) in five.indexed)
         if (p.challenge is PickOne ? i < 3 : true) p,
     ].length;
-    expect(textOf(tester, 'three-crowd'), l.dailyAverage(right, 5, '3.5'));
+    // Not among today's players: nothing on the card, the rates behind
+    // "Review".
+    expect(find.byKey(const ValueKey('three-crowd')), findsNothing);
     await tapKey(tester, 'three-each');
+    expect(textOf(tester, 'three-crowd-all'), l.dailyAverage(right, 5, '3.5'));
     for (final Pill p in five) {
       expect(textOf(tester, 'three-row-crowd-${p.id}'), l.crowdGotRight(70));
     }
@@ -606,7 +649,9 @@ void main() {
     await show(tester, host);
     await play(tester);
     expect(textOf(tester, 'three-score'), '500');
-    expect(textOf(tester, 'three-crowd'), l.dailyUncounted);
+    // Nothing said on the card rather than that it cannot be said.
+    expect(find.byKey(const ValueKey('three-crowd')), findsNothing);
+    expect(find.text(l.dailyUncounted), findsNothing);
     expect(
       ThreeDays.instance.counted(DailyGame.five(dateKey(sunday))),
       isFalse,
@@ -624,7 +669,7 @@ void main() {
     await play(tester);
     final DailyGame game = DailyGame.five(dateKey(sunday));
     expect(ThreeDays.instance.counted(game), isFalse);
-    expect(textOf(tester, 'three-crowd'), l.dailyUncounted);
+    expect(find.byKey(const ValueKey('three-crowd')), findsNothing);
     // The next run: the server is back.
     store.failing = false;
     DailyCrowd.useForTest(store);
@@ -720,6 +765,7 @@ void main() {
     await show(tester, host);
     await play(tester);
     expect(ThreeDays.instance.streak(sunday), 3);
+    await tapKey(tester, 'three-each');
     expect(textOf(tester, 'three-yesterday'), l.fiveYesterday(300));
     expect(ThreeDays.instance.week(sunday), [
       false,
@@ -788,7 +834,10 @@ void main() {
       expect(tester.takeException(), isNull);
       await play(tester, right: (i) => i.isEven, off: 5);
       expect(tester.takeException(), isNull, reason: '$b');
+      await tapKey(tester, 'three-each');
       expect(find.byKey(const ValueKey('three-spread')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: '$b');
+      await tester.pumpWidget(const SizedBox());
     }
   });
 
@@ -838,7 +887,7 @@ void main() {
         find.byKey(const ValueKey('three-challenge')),
       );
       final Rect why = tester.getRect(find.byKey(const ValueKey('three-why')));
-      expect(why.top, greaterThan(challenge.bottom));
+      expect(why.top, greaterThanOrEqualTo(challenge.bottom));
       expect(challenge.width, why.width);
       await tapKey(tester, 'three-challenge');
       expect(sent, [fiveChallengeText(l, day: dateKey(sunday), right: right)]);

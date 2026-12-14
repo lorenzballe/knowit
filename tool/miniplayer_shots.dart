@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -324,6 +325,24 @@ void main() {
         );
       }
     }
+    // "Now playing", full, on the story.
+    debugDisableShadows = false;
+    VoiceMotion.enabled = false;
+    states['story']!();
+    await settle(tester);
+    showNowPlaying(BookPlayerRoom.navigator.currentContext!);
+    await settle(tester);
+    for (final Brightness b in Brightness.values) {
+      look.value = b;
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('$out/now-playing-${b.name}.png'),
+      );
+    }
+    BookPlayerRoom.navigator.currentState!.pop();
+    await settle(tester);
+    debugDisableShadows = true;
     v.debugReset();
     showBook.value = null;
     await tester.pump(const Duration(seconds: 1));

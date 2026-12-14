@@ -1936,5 +1936,19 @@
   "coverCourseLabel": "코스",
  "signingInWithMethod": "{method}(으)로 로그인 중…",
  "signInVeilDone": "로그인되었어요",
- "signInVeilLine": "기록을 안전하게 지키는 중"
+ "signInVeilLine": "기록을 안전하게 지키는 중",
+  "tfWhy": "이유",
+  "tfRightShort": "정답.",
+  "tfWrongShort": "답은 {side}.",
+  "fiveIntroHead": "다섯 문제. 다섯 과목. 점수 하나.",
+  "fiveIntroLine": "오늘은 모두에게 같은 다섯 문제. 답하고 확정한 뒤 내 위치를 확인하세요.",
+  "fiveIntroMinutes": "약 2분",
+  "fiveIntroPoints": "{max}점",
+  "fiveIntroPlayers": "{n, plural, other{지금까지 {n}명 참여}}",
+  "fiveIntroStreak": "{n, plural, other{{n}일 연속}}",
+  "fiveStart": "플레이",
+  "fiveResume": "계속 · {n}/{total}",
+  "fiveVerdict": "{right, select, 0{오늘은 어려운 다섯 문제였어요.} 1{1개 정답. 내일 또 다섯 문제.} 2{2개 정답. 나쁘지 않아요.} 3{3개 정답. 탄탄해요.} 4{4개 정답. 예리해요.} 5{다섯 개 모두 정답. 완벽해요.} other{{right}개 정답.}}",
+  "fiveReview": "다시 보기",
+  "fiveScore": "점수"
 }

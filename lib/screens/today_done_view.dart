@@ -1216,15 +1216,20 @@ class _CardFace extends StatelessWidget {
               child: Row(
                 children: [
                   Flexible(
-                    child: Text(
-                      context.l10n.subjectOf(pill.topic).toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.label(
-                        size: 9.5 * s,
-                        weight: FontWeight.w700,
-                        spacing: 1.4,
-                        color: ring ?? sub,
+                    // A long subject (German's WISSENSCHAFT) shrinks to
+                    // fit rather than losing its end.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        context.l10n.subjectOf(pill.topic).toUpperCase(),
+                        maxLines: 1,
+                        style: AppText.label(
+                          size: 9.5 * s,
+                          weight: FontWeight.w700,
+                          spacing: 1.4,
+                          color: ring ?? sub,
+                        ),
                       ),
                     ),
                   ),

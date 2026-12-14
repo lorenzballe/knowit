@@ -8065,4 +8065,77 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get signInVeilLine => '正在保存你的记录';
+
+  @override
+  String get tfWhy => '原因';
+
+  @override
+  String get tfRightShort => '答对了。';
+
+  @override
+  String tfWrongShort(String side) {
+    return '答案是$side。';
+  }
+
+  @override
+  String get fiveIntroHead => '五道题。五个学科。一个分数。';
+
+  @override
+  String get fiveIntroLine => '今天所有人都是同样的五道题。作答、确认，看看你排在哪里。';
+
+  @override
+  String get fiveIntroMinutes => '约 2 分钟';
+
+  @override
+  String fiveIntroPoints(int max) {
+    return '$max 分';
+  }
+
+  @override
+  String fiveIntroPlayers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '目前已有 $n 位玩家',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fiveIntroStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '连续 $n 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveStart => '开始';
+
+  @override
+  String fiveResume(int n, int total) {
+    return '继续 · 第 $n/$total 题';
+  }
+
+  @override
+  String fiveVerdict(String right) {
+    String _temp0 = intl.Intl.selectLogic(right, {
+      '0': '今天这五题不简单。',
+      '1': '答对一题。明天还有五题。',
+      '2': '答对两题。还不错。',
+      '3': '答对三题。稳。',
+      '4': '答对四题。很敏锐。',
+      '5': '全部答对。完美。',
+      'other': '答对 $right 题。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get fiveReview => '回顾';
+
+  @override
+  String get fiveScore => '得分';
 }

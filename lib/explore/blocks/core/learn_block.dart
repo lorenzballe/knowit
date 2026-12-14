@@ -33,6 +33,7 @@ import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../explore_block.dart';
 import 'books_block.dart' show BookCover, openBookPage, openLibrary;
+import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
 import 'paths_block.dart';
 
@@ -169,20 +170,13 @@ class LearnBlock extends ExploreBlock with SectionLayout {
       // The way to every course, as the books' row has to the library.
       trailing: shelf.isEmpty
           ? null
-          : IconButton(
+          : ShelfLink(
               key: const ValueKey('learn-all'),
-              tooltip: l.learnSeeAll,
-              onPressed: () {
+              label: l.learnSeeAll,
+              onTap: () {
                 host.note(section, 'courses opened', const {});
                 openCourses(context, subject: key);
               },
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints.tightFor(width: 40, height: 28),
-              icon: Icon(
-                Icons.arrow_forward_rounded,
-                size: 20,
-                color: context.p.inkMuted,
-              ),
             ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -279,71 +273,46 @@ class _FormatHead extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
+    // Set as every shelf's head (ShelfFrame): the name, the way to all of
+    // them level with it, the line under both. How long a book takes is
+    // in its line and on each cover, so the head carries no chip of its own.
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 12, 12),
-      child: Row(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            margin: const EdgeInsets.only(top: 1),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: p.ink.withValues(alpha: 0.07),
-              border: Border.all(color: p.ink.withValues(alpha: 0.12)),
-            ),
-            child: Icon(icon, size: 18, color: p.ink),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        title,
-                        style: AppText.display(
-                          size: 20,
-                          weight: FontWeight.w600,
-                          spacing: -0.4,
-                          color: p.ink,
-                        ),
-                      ),
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    title,
+                    style: AppText.body(
+                      size: 19,
+                      weight: FontWeight.w700,
+                      height: 1.15,
+                      spacing: -0.45,
+                      color: context.p.ink,
                     ),
-                    GlassChip(
-                      label: duration,
-                      ink: p.ink,
-                      icon: Icons.schedule_rounded,
-                    ),
-                  ],
+                  ),
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  line,
-                  style: AppText.body(size: 13, height: 1.3, color: p.inkMuted),
-                ),
-              ],
-            ),
-          ),
-          if (onAll != null)
-            IconButton(
-              tooltip: context.l10n.learnSeeAll,
-              onPressed: onAll,
-              visualDensity: VisualDensity.compact,
-              icon: Icon(
-                Icons.arrow_forward_rounded,
-                size: 20,
-                color: p.inkMuted,
               ),
+              if (onAll != null) ...[
+                const SizedBox(width: 12),
+                ShelfLink(label: context.l10n.learnSeeAll, onTap: onAll!),
+              ],
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            line,
+            style: AppText.body(
+              size: 13,
+              height: 1.3,
+              color: context.p.ink.withValues(alpha: 0.5),
             ),
+          ),
         ],
       ),
     );
@@ -651,11 +620,12 @@ class _BookCard extends StatelessWidget {
                 children: [
                   BookCover(book: book, width: width),
                   if (summary)
+                    // In the cover's top corner, clear of its title.
                     Positioned(
-                      left: 6,
-                      bottom: 6,
+                      left: 8,
+                      top: 8,
                       child: GlassChip(
-                        label: '15′',
+                        label: context.l10n.bookMinutes(15),
                         ink: Colors.white,
                         icon: Icons.headphones_rounded,
                         strong: true,

@@ -8047,4 +8047,61 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get signInVeilLine =>
       _words.text('signInVeilLine') ?? _base.signInVeilLine;
+
+  @override
+  String get tfWhy => _words.text('tfWhy') ?? _base.tfWhy;
+
+  @override
+  String get tfRightShort => _words.text('tfRightShort') ?? _base.tfRightShort;
+
+  @override
+  String tfWrongShort(String side) =>
+      _words.format('tfWrongShort', localeName, {'side': side}) ??
+      _base.tfWrongShort(side);
+
+  @override
+  String get fiveIntroHead =>
+      _words.text('fiveIntroHead') ?? _base.fiveIntroHead;
+
+  @override
+  String get fiveIntroLine =>
+      _words.text('fiveIntroLine') ?? _base.fiveIntroLine;
+
+  @override
+  String get fiveIntroMinutes =>
+      _words.text('fiveIntroMinutes') ?? _base.fiveIntroMinutes;
+
+  @override
+  String fiveIntroPoints(int max) =>
+      _words.format('fiveIntroPoints', localeName, {'max': max}) ??
+      _base.fiveIntroPoints(max);
+
+  @override
+  String fiveIntroPlayers(int n) =>
+      _words.format('fiveIntroPlayers', localeName, {'n': n}) ??
+      _base.fiveIntroPlayers(n);
+
+  @override
+  String fiveIntroStreak(int n) =>
+      _words.format('fiveIntroStreak', localeName, {'n': n}) ??
+      _base.fiveIntroStreak(n);
+
+  @override
+  String get fiveStart => _words.text('fiveStart') ?? _base.fiveStart;
+
+  @override
+  String fiveResume(int n, int total) =>
+      _words.format('fiveResume', localeName, {'n': n, 'total': total}) ??
+      _base.fiveResume(n, total);
+
+  @override
+  String fiveVerdict(String right) =>
+      _words.format('fiveVerdict', localeName, {'right': right}) ??
+      _base.fiveVerdict(right);
+
+  @override
+  String get fiveReview => _words.text('fiveReview') ?? _base.fiveReview;
+
+  @override
+  String get fiveScore => _words.text('fiveScore') ?? _base.fiveScore;
 }

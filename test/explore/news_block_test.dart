@@ -612,7 +612,7 @@ void main() {
   });
 
   testWidgets('as a pager: a story to a card across the page, every card as '
-      'tall as the tallest, the next a swipe away, dots under them', (
+      'tall as the tallest, the next peeking, no dots', (
     tester,
   ) async {
     final app = await _app({});
@@ -632,10 +632,8 @@ void main() {
     expect(first.hitTestable(), findsOneWidget);
     expect(find.textContaining('A dozen cost a record'), findsWidgets);
     expect(find.text('WHY IT MATTERS'), findsWidgets);
-    expect(find.byKey(const ValueKey('news-dots')), findsOneWidget);
-    for (int i = 0; i < 4; i++) {
-      expect(find.byKey(ValueKey('news-dot-$i')), findsOneWidget);
-    }
+    expect(find.byKey(const ValueKey('news-dots')), findsNothing);
+    expect(tester.getRect(second).left, lessThan(390));
     final double height = tester.getSize(first).height;
 
     await tester.drag(first, const Offset(-300, 0));
@@ -643,8 +641,13 @@ void main() {
     expect(second.hitTestable(), findsOneWidget);
     expect(tester.getSize(second).height, height);
 
-    await tester.tap(find.byKey(const ValueKey('news-dot-3')));
-    await tester.pumpAndSettle();
+    for (int i = 0; i < 2; i++) {
+      await tester.drag(
+        find.byKey(const PageStorageKey<String>('news-pager')),
+        const Offset(-300, 0),
+      );
+      await tester.pumpAndSettle();
+    }
     final Finder last = find.byKey(
       const ValueKey('explore-news-2026-11-16-vote'),
     );
@@ -714,7 +717,7 @@ void main() {
     expect(NewsPaper.today(), isEmpty);
   });
 
-  testWidgets('as a row: compact cards to swipe, dots, and All of today, '
+  testWidgets('as a row: compact cards to swipe, no dots, and All of today, '
       'which opens the day by desk, and a desk its own page', (tester) async {
     final app = await _app({});
     NewsPaper.adopt('2026-11-16', desks());
@@ -734,7 +737,7 @@ void main() {
     );
     expect(second, findsOneWidget);
     expect(tester.getRect(second).left, lessThan(390));
-    expect(find.byKey(const ValueKey('news-row-dots')), findsOneWidget);
+    expect(find.byKey(const ValueKey('news-row-dots')), findsNothing);
     expect(
       find.byKey(const ValueKey('news-play-news-2026-11-16-eggs')),
       findsOneWidget,

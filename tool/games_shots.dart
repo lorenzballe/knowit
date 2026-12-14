@@ -146,10 +146,6 @@ void main() {
       await t.tap(find.byKey(ValueKey('challenge-${g.key}')));
       await frames(t, 10);
       await snap(t, '${g.key}-1-intro');
-      await t.tap(find.byKey(ValueKey('$id-play')));
-      await t.pump(const Duration(milliseconds: 100));
-      await t.pump(const Duration(milliseconds: 250));
-      await snap(t, '${g.key}-1b-countdown');
       await frames(t, 24);
       await snap(t, '${g.key}-2-play');
       feedbackOf = g.key;
@@ -162,7 +158,6 @@ void main() {
     await t.tap(find.byKey(const ValueKey('challenge-bets-range')));
     await frames(t, 10);
     await snap(t, 'light-1-intro');
-    await t.tap(find.byKey(const ValueKey('range-play')));
     await frames(t, 26);
     await snap(t, 'light-2-play');
     feedbackOf = null;

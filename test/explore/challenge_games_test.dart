@@ -141,9 +141,8 @@ void main() {
   }
 
   Future<void> play(WidgetTester tester, String id) async {
-    await tester.tap(find.byKey(ValueKey('$id-play')));
-    // The 3-2-1, then the round.
-    await frames(tester, 26);
+    // No intro: the round is already under way.
+    await frames(tester, 16);
   }
 
   /// The way on, once a round is told, until the score.
@@ -310,9 +309,6 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('challenge-in-order')));
       await tester.pump();
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('in-order-play')));
-      await tester.pump();
-      await tester.pump();
       for (final DatedLine d in round) {
         await tester.tap(find.byKey(ValueKey('in-order-card-${d.pill.id}')));
         await tester.pump();
@@ -340,10 +336,7 @@ void main() {
         await open(tester, game);
         expect(tester.takeException(), isNull, reason: '$game, what it is');
         expect(find.byType(ChallengeScreen), findsOneWidget);
-        await tester.ensureVisible(find.byKey(ValueKey('$id-play')));
-        await tester.pump();
-        await tester.tap(find.byKey(ValueKey('$id-play')));
-        await frames(tester, 26);
+        await frames(tester, 16);
         expect(tester.takeException(), isNull, reason: '$game, the round');
       });
     }

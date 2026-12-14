@@ -181,9 +181,9 @@ const List<QuickGame> kQuickGames = [
     key: 'sixty',
     block: SixtyBlock(),
     tone: ChallengeTone(
-      Color(0xFF7A5D12),
-      Color(0xFFD2B064),
-      Color(0xFFFFE600),
+      Color(0xFF7A3E0A),
+      Color(0xFFF2B27A),
+      Color(0xFFFF8A1F),
     ),
     mark: ChallengeMark.sixty,
     play: _sixty,

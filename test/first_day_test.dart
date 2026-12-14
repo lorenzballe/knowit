@@ -741,7 +741,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.byKey(const ValueKey('three-step-0')).hitTestable(),
+        find.byKey(const ValueKey('five-intro')).hitTestable(),
         findsOneWidget,
       );
       expect(_offer, findsNothing, reason: 'Today is not in front');

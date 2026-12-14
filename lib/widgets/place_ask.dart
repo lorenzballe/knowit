@@ -8,6 +8,7 @@ import '../models/place.dart';
 import '../state/app_state.dart';
 import '../sync/place_finder.dart';
 import '../theme.dart';
+import 'astute_sheet.dart';
 import 'ui.dart';
 import 'sheet_actions.dart';
 
@@ -186,14 +187,15 @@ class _Say {
 /// Puts the sheet. True for "Use my location"; null for "Not now", or for a
 /// sheet swiped away, which is a "Not now" too.
 Future<bool?> showPlaceAsk(BuildContext context) {
-  return showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x8C141416),
-    builder: (_) => const PlaceAsk(),
-  );
+  return showAstuteSheet<bool>(context, builder: (_) => const PlaceAsk());
 }
+
+/// The place sheets' light: a park, a river, the pin.
+const List<Color> _placeGlow = [
+  Color(0xFF00D451),
+  Color(0xFF00A6FF),
+  Color(0xFFFF2D5F),
+];
 
 /// The sheet: what a card about home looks like, what it costs — only the
 /// city, never the position — and the two answers. Public so a test can lay
@@ -205,38 +207,33 @@ class PlaceAsk extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Container(
+    return AstuteSheet(
       key: const ValueKey('place-ask'),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 18,
-      ),
+      glow: _placeGlow,
       child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _Handle(),
-            const SizedBox(height: 20),
+            const Center(child: PlaceGlyph(size: 72)),
+            const SizedBox(height: 16),
             Text(
               l.placeAskTitle,
+              textAlign: TextAlign.center,
               style: AppText.display(
-                size: 20,
+                size: 26,
                 weight: FontWeight.w600,
-                spacing: -0.6,
+                height: 1.12,
+                spacing: -0.5,
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               l.placeAskLine,
-              style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
             const SizedBox(height: 16),
             const _PlacePreview(),
@@ -244,6 +241,7 @@ class PlaceAsk extends StatelessWidget {
             Text(
               l.placeOnlyCity,
               key: const ValueKey('place-ask-promise'),
+              textAlign: TextAlign.center,
               style: AppText.body(
                 size: 13.5,
                 weight: FontWeight.w500,
@@ -326,34 +324,13 @@ class _PlacePreview extends StatelessWidget {
   }
 }
 
-class _Handle extends StatelessWidget {
-  const _Handle();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 38,
-        height: 4,
-        decoration: BoxDecoration(
-          color: context.p.lineStrong,
-          borderRadius: BorderRadius.circular(9),
-        ),
-      ),
-    );
-  }
-}
-
 /// Profile's "Where you live", for a reader who keeps a place: read it
 /// again now, or remove it. Removing asks nothing more — switching it back
 /// on is one tap away, on the same row.
 Future<void> showPlaceOptions(BuildContext context, AppState app) async {
   final _Say say = _Say.of(context);
-  final String? choice = await showModalBottomSheet<String>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x8C141416),
+  final String? choice = await showAstuteSheet<String>(
+    context,
     builder: (_) => PlaceOptions(app: app),
   );
   if (!context.mounted) return;
@@ -386,47 +363,41 @@ class PlaceOptions extends StatelessWidget {
             placeName(place),
             if (region != null && region != placeName(place)) region,
           ].join(' · ');
-    return Container(
+    return AstuteSheet(
       key: const ValueKey('place-options'),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 18,
-      ),
+      glow: _placeGlow,
       child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 18, 22, 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const _Handle(),
-            const SizedBox(height: 20),
-            Eyebrow(l.placeRowTitle),
+            const Center(child: PlaceGlyph(size: 72)),
+            const SizedBox(height: 16),
+            Center(child: Eyebrow(l.placeRowTitle)),
             const SizedBox(height: 8),
             Text(
               where,
+              textAlign: TextAlign.center,
               style: AppText.display(
-                size: 20,
+                size: 26,
                 weight: FontWeight.w600,
-                spacing: -0.6,
+                height: 1.12,
+                spacing: -0.5,
                 color: p.ink,
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(
               l.placeOnlyCity,
-              style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
-            const SizedBox(height: 18),
-            PrimaryButton(
+            const SizedBox(height: 22),
+            SheetPrimary(
               key: const ValueKey('place-use-now'),
               label: l.placeUseNow,
-              height: 52,
-              onPressed: () => Navigator.of(context).pop('now'),
+              onTap: () => Navigator.of(context).pop('now'),
             ),
             const SizedBox(height: 4),
             Semantics(
