@@ -52,8 +52,7 @@ const Map<String, StoryFrames> kStoryFrames = {
         _I(_P.pin, 0.2, 0.44, 0.28, text: 'KUWAIT', hot: true, depth: 0.6),
         _I(_P.pin, 0.48, 0.38, 0.26, text: 'EGYPT', hot: true, depth: 0.5),
         _I(_P.pin, 0.78, 0.46, 0.28, text: 'CHAD', hot: true, depth: 0.7),
-        _I(_P.ticket, 0.17, 0.98, 0.34, n: 8, text: '\$55', tilt: -6, depth: 1),
-        _I(_P.counter, 0.62, 0.96, 0.3, n: 100, pre: '+', text: 'tickets each', hot: true, depth: 1),
+        _I(_P.counter, 0.5, 0.96, 0.26, n: 100, pre: '+', text: 'tickets each', hot: true, depth: 1),
       ]),
       _A(_B.city, [
         _I(_P.calendar, 0.16, 0.5, 0.36, text: 'NOV 2002', depth: 0.3),
@@ -292,9 +291,9 @@ const Map<String, StoryFrames> kStoryFrames = {
         _I(_P.counter, 0.78, 0.5, 0.24, n: 1795, from: 1750, depth: 0.8),
       ]),
       _A(_B.map, [
-        _I(_P.lemon, 0.28, 0.66, 0.28, depth: 0.6),
-        _I(_P.arrowDown, 0.52, 0.68, 0.18, depth: 0.8),
-        _I(_P.lemon, 0.76, 0.66, 0.26, hot: true, depth: 1),
+        _I(_P.lemon, 0.24, 0.66, 0.22, depth: 0.6),
+        _I(_P.arrowDown, 0.56, 0.6, 0.12, tilt: -90, depth: 0.8),
+        _I(_P.lemon, 0.78, 0.66, 0.22, hot: true, depth: 1),
         _I(_P.label, 0.28, 0.92, 0.14, text: 'Mediterranean', depth: 0.6),
         _I(_P.label, 0.76, 0.92, 0.14, text: 'West Indies', depth: 0.6),
       ]),

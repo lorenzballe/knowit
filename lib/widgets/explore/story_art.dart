@@ -235,12 +235,12 @@ class ArtInk {
     final Color solid = light
         ? ink
         : Color.lerp(ground, const Color(0xFF10100C), 0.62)!;
-    Color accent = legibleOn(const Color(0xFFE2412F), ground);
-    // A red on a red, orange or pink ground is no accent: a yellow is.
-    if (_near(accent, ground)) accent = const Color(0xFFFFD43B);
-    if (_near(accent, ground)) accent = solid;
-    Color cool = legibleOn(const Color(0xFF2456E8), ground);
-    if (_near(cool, ground)) cool = Color.lerp(ground, solid, 0.55)!;
+    // One accent, from the card itself: the ink on a pale ground, the
+    // paper on a deep one. No foreign reds or blues.
+    final Color accent = light
+        ? solid
+        : Color.lerp(ground, Colors.white, 0.9)!;
+    final Color cool = Color.lerp(ground, solid, 0.55)!;
     final Color paper = light
         ? Color.lerp(ground, Colors.white, 0.8)!
         : Color.lerp(ground, Colors.white, 0.9)!;
@@ -253,14 +253,8 @@ class ArtInk {
       paper,
       accent,
       cool,
-      accent.computeLuminance() > 0.45 ? solid : paper,
+      light ? Color.lerp(ground, Colors.white, 0.8)! : solid,
     );
-  }
-
-  static bool _near(Color a, Color b) {
-    final HSVColor x = HSVColor.fromColor(a), y = HSVColor.fromColor(b);
-    final double dh = (x.hue - y.hue).abs();
-    return math.min(dh, 360 - dh) < 28 && y.saturation > 0.35;
   }
 
   final Color ground, ink, soft, mid, deep, paper, accent, cool;
@@ -292,14 +286,20 @@ class StoryArtPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.clipRect(Offset.zero & size);
-    final double bt = _ease(t / 0.6);
-    if (art.dots) _halftone(canvas, size, bt);
-    _backdrop(canvas, size, bt);
+    final double bt = _ease(t / 0.45);
+    if (bt > 0) {
+      canvas.saveLayer(
+        Offset.zero & size,
+        Paint()..color = Color.fromRGBO(0, 0, 0, bt * 0.75),
+      );
+      _backdrop(canvas, size, 1);
+      canvas.restore();
+    }
     final int n = art.items.length;
     for (int i = 0; i < n; i++) {
       final ArtItem it = art.items[i];
-      final double start = 0.12 + (n <= 1 ? 0 : 0.42 * i / (n - 1));
-      final double p = _ease((t - start) / 0.42);
+      final double start = 0.1 + (n <= 1 ? 0 : 0.3 * i / (n - 1));
+      final double p = _ease((t - start) / 0.5);
       if (p <= 0) continue;
       _item(canvas, size, it, p, i);
     }
@@ -307,22 +307,6 @@ class StoryArtPainter extends CustomPainter {
   }
 
   // ── The backdrop ────────────────────────────────────────────────────────
-
-  void _halftone(Canvas canvas, Size size, double p) {
-    final Offset c = Offset(size.width * 0.7, size.height * 0.36);
-    final double r = size.shortestSide * 0.5 * p;
-    if (r <= 0) return;
-    final double step = math.max(6, size.width / 46);
-    final Paint dot = Paint()..color = tones.mid.withValues(alpha: 0.55);
-    for (double y = c.dy - r; y <= c.dy + r; y += step) {
-      for (double x = c.dx - r; x <= c.dx + r; x += step) {
-        final double d = (Offset(x, y) - c).distance / r;
-        if (d > 1) continue;
-        final double rad = step * 0.36 * (1 - d * 0.75);
-        canvas.drawCircle(Offset(x, y), rad, dot);
-      }
-    }
-  }
 
   void _backdrop(Canvas canvas, Size size, double p) {
     final double w = size.width, h = size.height;
@@ -333,47 +317,16 @@ class StoryArtPainter extends CustomPainter {
       case Backdrop.none:
         return;
       case Backdrop.city:
-        // Skyline, drawn in from the left.
-        canvas.save();
-        canvas.clipRect(Rect.fromLTWH(0, 0, w * p, h));
+        // A low, quiet skyline and the pavement it stands on.
         final rnd = math.Random(7);
-        double x = -w * 0.02 + shift;
+        double x = -w * 0.02;
         while (x < w * 1.02) {
-          final double bw = w * (0.07 + rnd.nextDouble() * 0.08);
-          final double bh = h * (0.3 + rnd.nextDouble() * 0.38);
-          final Rect b = Rect.fromLTWH(x, h * 0.86 - bh, bw, bh);
-          canvas.drawRect(b, soft);
-          if (rnd.nextBool()) {
-            canvas.drawRect(
-              Rect.fromLTWH(b.left + bw * 0.35, b.top - h * 0.05, bw * 0.3,
-                  h * 0.05),
-              soft,
-            );
-          }
-          final Paint win = Paint()..color = tones.mid.withValues(alpha: 0.5);
-          for (double wy = b.top + h * 0.03; wy < b.bottom - h * 0.04;
-              wy += h * 0.045) {
-            for (double wx = b.left + bw * 0.18; wx < b.right - bw * 0.2;
-                wx += bw * 0.26) {
-              if (rnd.nextDouble() < 0.6) {
-                canvas.drawRect(
-                  Rect.fromLTWH(wx, wy, bw * 0.12, h * 0.018),
-                  win,
-                );
-              }
-            }
-          }
-          x += bw + w * 0.006;
+          final double bw = w * (0.1 + rnd.nextDouble() * 0.08);
+          final double bh = h * (0.18 + rnd.nextDouble() * 0.22);
+          canvas.drawRect(Rect.fromLTWH(x, h * 0.86 - bh, bw, bh), soft);
+          x += bw + w * 0.012;
         }
-        canvas.restore();
         canvas.drawRect(Rect.fromLTWH(0, h * 0.86, w, h * 0.14), mid);
-        final Paint dash = Paint()..color = tones.paper.withValues(alpha: 0.7);
-        for (double dx = -shift * 3 % (w * 0.12) - w * 0.12;
-            dx < w * p;
-            dx += w * 0.12) {
-          canvas.drawRect(Rect.fromLTWH(dx, h * 0.935, w * 0.06, h * 0.012),
-              dash);
-        }
       case Backdrop.sea:
         canvas.drawRect(Rect.fromLTWH(0, h * 0.62, w, h * 0.38), soft);
         final Paint wave = Paint()
@@ -381,8 +334,8 @@ class StoryArtPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round
           ..strokeWidth = math.max(2, h * 0.012);
-        for (int row = 0; row < 4; row++) {
-          final double y = h * (0.7 + row * 0.08);
+        for (int row = 0; row < 2; row++) {
+          final double y = h * (0.74 + row * 0.12);
           final Path path = Path();
           final double amp = h * 0.012;
           for (double x = 0; x <= w * p; x += 4) {
@@ -424,26 +377,11 @@ class StoryArtPainter extends CustomPainter {
               w * 0.012),
           mid,
         );
-        // A frame on the wall.
-        canvas.drawRect(
-          Rect.fromLTWH(w * 0.78, h * 0.16, w * 0.13, h * 0.18),
-          soft,
-        );
       case Backdrop.map:
-        final Paint grid = Paint()
-          ..color = tones.mid.withValues(alpha: 0.6)
-          ..strokeWidth = 1;
-        for (double x = w * 0.08; x < w; x += w * 0.12) {
-          canvas.drawLine(Offset(x, 0), Offset(x, h * p), grid);
-        }
-        for (double y = h * 0.1; y < h; y += h * 0.16) {
-          canvas.drawLine(Offset(0, y), Offset(w * p, y), grid);
-        }
+        // Two soft land masses, no grid.
         final Paint land = Paint()..color = tones.soft;
-        _blob(canvas, Offset(w * 0.22, h * 0.42), w * 0.17, 3, land, p);
-        _blob(canvas, Offset(w * 0.55, h * 0.36), w * 0.14, 5, land, p);
-        _blob(canvas, Offset(w * 0.58, h * 0.72), w * 0.12, 9, land, p);
-        _blob(canvas, Offset(w * 0.84, h * 0.5), w * 0.13, 11, land, p);
+        _blob(canvas, Offset(w * 0.26, h * 0.5), w * 0.2, 3, land, p);
+        _blob(canvas, Offset(w * 0.74, h * 0.46), w * 0.18, 11, land, p);
       case Backdrop.sky:
         final Paint c = Paint()..color = tones.soft;
         for (final (double x, double y, double r) in [
@@ -515,30 +453,18 @@ class StoryArtPainter extends CustomPainter {
         }
         canvas.drawRect(Rect.fromLTWH(0, h * 0.84, w, h * 0.16), mid);
       case Backdrop.lab:
-        final Paint tile = Paint()..color = tones.soft;
-        for (double y = h * 0.04; y < h * 0.62; y += h * 0.1) {
-          for (double x = w * 0.02; x < w * p; x += w * 0.1) {
-            canvas.drawRRect(
-              RRect.fromRectAndRadius(
-                Rect.fromLTWH(x, y, w * 0.088, h * 0.085),
-                const Radius.circular(3),
-              ),
-              tile,
-            );
-          }
-        }
-        canvas.drawRect(Rect.fromLTWH(0, h * 0.78, w, h * 0.06), mid);
         canvas.drawRect(Rect.fromLTWH(0, h * 0.84, w, h * 0.16), soft);
+        canvas.drawRect(Rect.fromLTWH(0, h * 0.82, w, h * 0.02), mid);
     }
   }
 
   void _blob(Canvas c, Offset o, double r, int seed, Paint paint, double p) {
     final rnd = math.Random(seed);
     final Path path = Path();
-    const int k = 9;
+    const int k = 24;
     for (int i = 0; i <= k; i++) {
       final double a = i / k * math.pi * 2;
-      final double rr = r * p * (0.7 + rnd.nextDouble() * 0.45);
+      final double rr = r * p * (0.86 + rnd.nextDouble() * 0.18);
       final Offset q = o + Offset(math.cos(a) * rr * 1.3, math.sin(a) * rr);
       i == 0 ? path.moveTo(q.dx, q.dy) : path.lineTo(q.dx, q.dy);
     }
@@ -553,10 +479,8 @@ class StoryArtPainter extends CustomPainter {
     final double bw = it.prop.aspect * 100;
     // Near props drift against the far while the frame is up, and every
     // prop rises a little into place.
-    final double sway =
-        math.sin((drift + i * 0.21) * math.pi * 2) * it.depth * size.width *
-        0.006;
-    final double rise = (1 - p) * size.height * 0.06;
+    const double sway = 0;
+    final double rise = (1 - p) * size.height * 0.025;
     // Kept inside the frame: a wide prop near an edge is moved in rather
     // than cut off.
     final double half = bw * k / 2;
@@ -569,8 +493,7 @@ class StoryArtPainter extends CustomPainter {
     canvas.save();
     canvas.translate(cx, foot);
     if (it.tilt != 0) canvas.rotate(it.tilt * math.pi / 180);
-    final double grow = 0.92 + 0.08 * p;
-    canvas.scale(k * grow, k * grow);
+    canvas.scale(k, k);
     canvas.translate(-bw / 2, -100);
     if (it.flip) {
       canvas.translate(bw, 0);
@@ -578,13 +501,16 @@ class StoryArtPainter extends CustomPainter {
     }
     final bool fade = p < 1 || it.depth < 0.2;
     if (fade) {
-      final double a = p * (it.depth < 0.2 ? 0.35 : 1);
+      final double a = p * (it.depth < 0.2 ? 0.3 : 1);
       canvas.saveLayer(
         Rect.fromLTWH(-bw, -60, bw * 3, 220),
         Paint()..color = Color.fromRGBO(0, 0, 0, a),
       );
     }
-    _Draw(canvas, tones, it, bw, p, drift, it.flip).run();
+    // Only a counter moves inside itself, and only where it counts.
+    _Draw(canvas, tones, it, bw, it.prop == Prop.counter ? p : 1, 0.5,
+            it.flip)
+        .run();
     if (fade) canvas.restore();
     canvas.restore();
   }
@@ -1697,12 +1623,14 @@ class _Draw {
         final double v = it.from + (it.n - it.from) * p;
         final bool whole = it.n == it.n.roundToDouble() && it.from == it.from.roundToDouble();
         final String num = whole ? _grouped(v.round()) : v.toStringAsFixed(1);
-        c.drawRRect(rr(0, 0, w, 100, 18), fill(it.hot ? k.accent : k.ink));
-        say('${it.pre}$num${it.post}', Offset(w / 2, it.text.isEmpty ? 50 : 42),
-            48, onHot, serif: true, max: w - 20);
+        c.drawRRect(rr(0, 0, w, 100, 14), fill(k.paper));
+        say('${it.pre}$num${it.post}', Offset(w / 2, it.text.isEmpty ? 50 : 44),
+            46, k.ink, serif: true, max: w - 24);
         if (it.text.isNotEmpty) {
-          say(it.text.toUpperCase(), Offset(w / 2, 80), 9,
-              onHot.withValues(alpha: 0.8), spacing: 1.4, max: w - 18);
+          c.drawRect(Rect.fromLTWH(w / 2 - 10, 70, 20, 1.5),
+              fill(k.ink.withValues(alpha: 0.35)));
+          say(it.text.toUpperCase(), Offset(w / 2, 84), 8.5,
+              k.ink.withValues(alpha: 0.65), spacing: 1.6, max: w - 22);
         }
       case Prop.label:
         c.drawRRect(rr(0, 30, w, 50, 25), fill(it.hot ? k.accent : k.paper));
@@ -1750,7 +1678,7 @@ class _StoryArtViewState extends State<StoryArtView>
     with TickerProviderStateMixin {
   late final AnimationController _in = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1300),
+    duration: const Duration(milliseconds: 1100),
   );
   late final AnimationController _drift = AnimationController(
     vsync: this,
@@ -1778,7 +1706,7 @@ class _StoryArtViewState extends State<StoryArtView>
       return;
     }
     if (again || _in.value == 0) _in.forward(from: 0);
-    if (!_drift.isAnimating) _drift.repeat();
+    // No ambient loop: one gentle entrance, then the frame holds still.
   }
 
   @override
@@ -1801,7 +1729,7 @@ class _StoryArtViewState extends State<StoryArtView>
               art: widget.art,
               tones: tones,
               t: _in.value,
-              drift: _drift.value,
+              drift: 0.5,
             ),
           ),
         ),
