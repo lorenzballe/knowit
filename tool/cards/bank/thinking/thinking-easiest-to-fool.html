@@ -26,12 +26,12 @@
       <svg id="pic"></svg>
       <div id="why" class="gone">
         <p class="big">The easiest of all.</p>
-        <p class="body" id="whytext">Feynman: “The first principle is that you must not fool yourself, and you are the easiest person to fool.” No one wants your ideas to be right more than you do.</p>
+        <p class="body" id="whytext">Feynman: “The first principle is that you must not fool yourself, and you are the easiest person to fool.” No one wants your ideas right more than you.</p>
       </div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Drag YOU along the scale: how easy are you to fool?</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Check your own ideas hardest: you are the easiest person to fool.</div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Check your own ideas hardest: you're the easiest to fool.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Why Do You Make People Look Stupid?” (YouTube, 2012)</span></div>
   </div>
 </article>
@@ -46,7 +46,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   const ok = S.pos >= .8, p = Math.round(S.pos * 100);
   Kit.answer({choice: `${p}% easy to fool`, correct: ok, sure: pct});
   Kit.hide('say'); Kit.show('why'); Kit.show('keep');
-  Kit.$('whytext').textContent = `You put yourself at ${p}%. Feynman puts you at the very end: “The first principle is that you must not fool yourself, and you are the easiest person to fool.”`;
+  Kit.$('whytext').textContent = `You put yourself at ${p}%. Feynman: “You must not fool yourself, and you are the easiest person to fool.”`;
   sure.grade(ok, pct, `${p}% easy to fool, ${ok ? 'right' : 'wrong'}`);
   Kit.haptic(ok ? 'success' : 'light');
   draw();

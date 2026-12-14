@@ -131,14 +131,15 @@ function setV(clientX){
   const x = clientX - rect.left;
   const t = Math.min(Math.max((x - G.x0)/(G.x1 - G.x0), 0), 1);
   const nv = Math.round(MIN + t*(MAX - MIN));
-  v = nv; 
-  if (!moved){ moved = true; sure.on(); }
+  v = nv;
+  const first = !moved; moved = true;
   const hx = G.X(v), col = coilColor(v);
   G.handle.setAttribute('cx', hx);
   G.column.setAttribute('width', Math.max(hx - G.x0, G.th)); G.column.setAttribute('fill', col);
   G.ro.setAttribute('x', G.clampX(hx)); G.ro.textContent = `${fmt(v)} °C`;
   G.ml.textContent = `Magnets · ${fmt(v)} °C ?`; G.ml.setAttribute('fill', INK);
   G.coils.forEach(c => c.setAttribute('stroke', col));
+  if (first) sure.on();   // last: on a card that asks no sureness this reveals, and redraws, at once
 }
 let dragging = false, lastTick = null;
 const pic = Kit.$('pic');

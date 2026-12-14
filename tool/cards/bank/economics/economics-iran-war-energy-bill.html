@@ -79,7 +79,7 @@ function draw() {
   const small = done ? '≈ €10 bn more' : 'on the 2025 bill';
   const bf = Math.min(fs * 2.2, rb * .55);
   const t1 = Kit.mk('text', {x: cx, y: cy + bf * .2, 'text-anchor': 'middle', style: `font:800 ${bf}px var(--display);fill:var(--k)`}, svg); t1.textContent = big;
-  const t2 = Kit.mk('text', {x: cx, y: cy + bf * .2 + Math.max(fs * 1.4, bf * .75), 'text-anchor': 'middle', style: `font:600 ${fs}px var(--body);fill:var(--k)`}, svg); t2.textContent = small;
+  const t2 = Kit.mk('text', {x: cx, y: cy + bf * .2 + Math.max(fs * 1.4, bf * .3 + fs * 1.15), 'text-anchor': 'middle', style: `font:600 ${fs}px var(--body);fill:var(--k)`}, svg); t2.textContent = small;
   // legend
   const rows = done
     ? [['var(--k)', 'Electricity  +€7.2 bn', ''], [ink(45), 'Gas  +€2.6 bn', 'var(--k)']]
