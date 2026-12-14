@@ -1,0 +1,420 @@
+diff --git a/lib/screens/gift_pages.dart b/lib/screens/gift_pages.dart
+index 8d406c73a..9940857f0 100644
+--- a/lib/screens/gift_pages.dart
++++ b/lib/screens/gift_pages.dart
+@@ -78,6 +78,7 @@ class _GiftScreenState extends State<GiftScreen> {
+         title: l.perkOwnFiveTitle,
+         sub: l.perkOwnFiveLine,
+         fresh: false,
++        free: null,
+       ),
+       if (ai)
+         (
+@@ -85,12 +86,14 @@ class _GiftScreenState extends State<GiftScreen> {
+           title: l.perkAskTitle,
+           sub: l.perkAskLine,
+           fresh: false,
++          free: null,
+         ),
+       (
+         glyph: _Glyph.books,
+         title: l.perkShelvesTitle,
+         sub: l.perkShelvesLine,
+         fresh: false,
++        free: null,
+       ),
+     ];
+ 
+diff --git a/lib/screens/paywall_looks.dart b/lib/screens/paywall_looks.dart
+index a87e55f7b..82d42e13d 100644
+--- a/lib/screens/paywall_looks.dart
++++ b/lib/screens/paywall_looks.dart
+@@ -388,37 +388,188 @@ class _PlainFeatures extends StatelessWidget {
+       f.glyph == _Glyph.five || f.glyph == _Glyph.read ? 3 : 1,
+   ].fold(0, (a, b) => a + b);
+ 
++  /// The width of each of the two columns the comparison adds at the end
++  /// of every row: what the free plan has, and what Astute+ has.
++  static const double _col = 50;
++
+   @override
+   Widget build(BuildContext context) {
++    final l = context.l10n;
++    final p = context.p;
+     final bool marked = cards.length >= cardsFor(features);
+     int next = 0;
+-    return Column(
+-      crossAxisAlignment: CrossAxisAlignment.stretch,
++    final TextStyle head = AppText.label(
++      size: 9.5,
++      weight: FontWeight.w800,
++      spacing: 0.8,
++      height: 1.1,
++      color: p.ink.withValues(alpha: 0.5),
++    );
++    // Free against Astute+, one column each at the end of every row, the
++    // Astute+ one set on a pane of its own the height of the whole table:
++    // what the reader has now beside what they would have, said only of
++    // what the app really keeps for Astute+.
++    return Stack(
++      key: const ValueKey('paywall-compare'),
+       children: [
+-        for (final (int i, _Feature f) in features.indexed)
+-          Padding(
+-            padding: EdgeInsets.only(top: i == 0 ? 0 : gap),
+-            child: RiseIn.staggered(
+-              i,
+-              step: const Duration(milliseconds: 45),
+-              child: _row(
+-                context,
+-                f,
+-                marked
+-                    ? cards.sublist(
+-                        next,
+-                        next += f.glyph == _Glyph.five || f.glyph == _Glyph.read
+-                            ? 3
+-                            : 1,
+-                      )
+-                    : null,
++        PositionedDirectional(
++          end: 0,
++          top: 0,
++          bottom: 0,
++          width: _col,
++          child: DecoratedBox(
++            decoration: BoxDecoration(
++              borderRadius: BorderRadius.circular(16),
++              color: p.isDark
++                  ? Colors.white.withValues(alpha: 0.06)
++                  : Colors.white.withValues(alpha: 0.72),
++              border: Border.all(
++                color: p.isDark
++                    ? Colors.white.withValues(alpha: 0.12)
++                    : p.ink.withValues(alpha: 0.08),
+               ),
++              boxShadow: p.isDark
++                  ? null
++                  : [
++                      BoxShadow(
++                        color: Colors.black.withValues(alpha: 0.05),
++                        blurRadius: 18,
++                        offset: const Offset(0, 6),
++                      ),
++                    ],
+             ),
+           ),
++        ),
++        Column(
++          crossAxisAlignment: CrossAxisAlignment.stretch,
++          children: [
++            Padding(
++              padding: const EdgeInsets.only(top: 10, bottom: 10),
++              child: Row(
++                children: [
++                  const Spacer(),
++                  SizedBox(
++                    width: _col,
++                    child: FittedBox(
++                      fit: BoxFit.scaleDown,
++                      child: Text(
++                        l.pathFreeTag.toUpperCase(),
++                        key: const ValueKey('paywall-compare-free'),
++                        style: head,
++                      ),
++                    ),
++                  ),
++                  SizedBox(
++                    width: _col,
++                    child: FittedBox(
++                      fit: BoxFit.scaleDown,
++                      child: Text(
++                        'Astute+',
++                        key: const ValueKey('paywall-compare-plus'),
++                        style: AppText.display(
++                          size: 12.5,
++                          weight: FontWeight.w700,
++                          height: 1.1,
++                          color: p.ink,
++                        ),
++                      ),
++                    ),
++                  ),
++                ],
++              ),
++            ),
++            for (final (int i, _Feature f) in features.indexed)
++              Padding(
++                padding: EdgeInsets.only(
++                  top: i == 0 ? 0 : gap,
++                  bottom: i == features.length - 1 ? 12 : 0,
++                ),
++                child: RiseIn.staggered(
++                  i,
++                  step: const Duration(milliseconds: 45),
++                  child: Row(
++                    crossAxisAlignment: CrossAxisAlignment.center,
++                    children: [
++                      Expanded(
++                        child: _row(
++                          context,
++                          f,
++                          marked
++                              ? cards.sublist(
++                                  next,
++                                  next +=
++                                      f.glyph == _Glyph.five ||
++                                          f.glyph == _Glyph.read
++                                      ? 3
++                                      : 1,
++                                )
++                              : null,
++                        ),
++                      ),
++                      SizedBox(width: _col, child: _freeCell(context, f)),
++                      SizedBox(width: _col, child: _plusCell(context)),
++                    ],
++                  ),
++                ),
++              ),
++          ],
++        ),
+       ],
+     );
+   }
+ 
++  /// What the free plan has of [f]: a few words where it has some of it, a
++  /// dash where it has none.
++  Widget _freeCell(BuildContext context, _Feature f) {
++    final p = context.p;
++    final String? free = f.free;
++    if (free == null) {
++      return ExcludeSemantics(
++        child: Center(
++          child: Container(
++            width: 12,
++            height: 2,
++            decoration: BoxDecoration(
++              color: p.ink.withValues(alpha: 0.28),
++              borderRadius: BorderRadius.circular(1),
++            ),
++          ),
++        ),
++      );
++    }
++    return Padding(
++      padding: const EdgeInsets.symmetric(horizontal: 4),
++      child: FittedBox(
++        fit: BoxFit.scaleDown,
++        child: Text(
++          free,
++          textAlign: TextAlign.center,
++          style: AppText.body(
++            size: 12,
++            weight: FontWeight.w600,
++            height: 1.2,
++            color: p.ink.withValues(alpha: 0.55),
++          ),
++        ),
++      ),
++    );
++  }
++
++  /// That Astute+ has all of it: a tick on a disc in the ink of the button.
++  Widget _plusCell(BuildContext context) {
++    final p = context.p;
++    return Center(
++      child: ExcludeSemantics(
++        child: Container(
++          width: 22,
++          height: 22,
++          decoration: BoxDecoration(shape: BoxShape.circle, color: p.inverse),
++          child: CustomPaint(painter: _Tick(p.onInverse)),
++        ),
++      ),
++    );
++  }
++
+   Widget _row(BuildContext context, _Feature f, List<Pill>? mine) {
+     final l = context.l10n;
+     final p = context.p;
+@@ -470,7 +621,7 @@ class _PlainFeatures extends StatelessWidget {
+         Text(
+           f.sub,
+           style: AppText.body(
+-            size: 13.5,
++            size: 12.5,
+             height: 1.3,
+             color: p.ink.withValues(alpha: 0.6),
+           ),
+diff --git a/lib/screens/paywall_screen.dart b/lib/screens/paywall_screen.dart
+index 3144dcbf8..864cca5d6 100644
+--- a/lib/screens/paywall_screen.dart
++++ b/lib/screens/paywall_screen.dart
+@@ -15,6 +15,8 @@ import '../legal.dart';
+ import 'package:purchases_flutter/purchases_flutter.dart';
+ 
+ import '../data/goals.dart' show Goal;
++import '../explore/blocks/core/paths_block.dart' show kPathFree;
++import 'archive_screen.dart' show kFreeArchiveDays;
+ import '../data/levels.dart' show LevelMemory;
+ import '../data/pill_bank.dart' show PillBank;
+ import '../data/pills_repository.dart' show dateKey, dealableOn;
+@@ -104,36 +106,42 @@ List<_Feature> _features(
+     title: l.perkAskTitle,
+     sub: l.perkAskLine,
+     fresh: true,
++    free: null,
+   );
+   final _Feature coach = (
+     glyph: _Glyph.coach,
+     title: l.perkCoachTitle,
+     sub: l.perkCoachLine,
+     fresh: true,
++    free: null,
+   );
+   final _Feature five = (
+     glyph: _Glyph.five,
+     title: l.perkOwnFiveTitle,
+     sub: l.perkFiveShort,
+     fresh: false,
++    free: null,
+   );
+   final _Feature shelves = (
+     glyph: _Glyph.books,
+     title: l.perkShelvesTitle,
+     sub: l.perkShelvesLine,
+     fresh: false,
++    free: l.paywallFreeFirst(kPathFree),
+   );
+   final _Feature gap = (
+     glyph: _Glyph.gap,
+     title: l.perkGapTitle,
+     sub: l.perkGapShort,
+     fresh: false,
++    free: null,
+   );
+   final _Feature read = (
+     glyph: _Glyph.read,
+     title: l.perkReadTitle,
+     sub: l.perkReadShort,
+     fresh: false,
++    free: l.streakDays(kFreeArchiveDays),
+   );
+   final List<_Feature> all = [
+     if (ai) ...[ask, coach],
+@@ -152,9 +160,18 @@ List<_Feature> _features(
+   return first == null ? all : [first, ...all.where((f) => f != first)];
+ }
+ 
+-/// One thing Astute+ gives: its mark, its name, its line, and whether it
+-/// is new.
+-typedef _Feature = ({_Glyph glyph, String title, String sub, bool fresh});
++/// One thing Astute+ gives: its mark, its name, its line, whether it is
++/// new, and what the free plan has of it — null when nothing, so the
++/// comparison shows a dash. Only what the code really gates: the first
++/// [kPathFree] cards of each mini-course and book open free, the archive
++/// keeps [kFreeArchiveDays] days free.
++typedef _Feature = ({
++  _Glyph glyph,
++  String title,
++  String sub,
++  bool fresh,
++  String? free,
++});
+ 
+ /// The three perks' hues, the headline's three in its order — yellow, teal,
+ /// violet — bright at night, and deepened on paper enough to draw a line
+diff --git a/lib/screens/trial_offer.dart b/lib/screens/trial_offer.dart
+index fa638757c..e1cf1a0e2 100644
+--- a/lib/screens/trial_offer.dart
++++ b/lib/screens/trial_offer.dart
+@@ -245,18 +245,21 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
+         title: l.perkOwnFiveTitle,
+         sub: l.perkOwnFiveLine,
+         fresh: false,
++        free: null,
+       ),
+       (
+         glyph: _Glyph.ask,
+         title: l.perkAskTitle,
+         sub: l.perkAskLine,
+         fresh: false,
++        free: null,
+       ),
+       (
+         glyph: _Glyph.books,
+         title: l.perkShelvesTitle,
+         sub: l.perkShelvesLine,
+         fresh: false,
++        free: null,
+       ),
+     ];
+ 
+diff --git a/test/paywall_lines_test.dart b/test/paywall_lines_test.dart
+index 6a45f05d8..1d12ec34d 100644
+--- a/test/paywall_lines_test.dart
++++ b/test/paywall_lines_test.dart
+@@ -114,6 +114,7 @@ void main() {
+     bool asked = true,
+     Size phone = const Size(390, 844),
+     Locale locale = const Locale('en'),
++    double textScale = 1,
+   }) async {
+     tester.view.physicalSize = phone;
+     tester.view.devicePixelRatio = 1;
+@@ -140,6 +141,12 @@ void main() {
+         localizationsDelegates: AppLocalizations.localizationsDelegates,
+         supportedLocales: AppLocalizations.supportedLocales,
+         theme: buildAstutoTheme(Brightness.dark),
++        builder: (context, child) => MediaQuery(
++          data: MediaQuery.of(
++            context,
++          ).copyWith(textScaler: TextScaler.linear(textScale)),
++          child: child!,
++        ),
+         home: PaywallScreen(app: app, source: 'see the plans'),
+       ),
+     );
+@@ -192,6 +199,42 @@ void main() {
+     });
+   });
+ 
++  group('Free against Astute+', () {
++    testWidgets('says only what the free plan really has', (tester) async {
++      await open(tester);
++      expect(find.byKey(const ValueKey('paywall-compare')), findsOneWidget);
++      expect(find.text(_en.paywallFreeFirst(2)), findsOneWidget);
++      expect(find.text(_en.streakDays(7)), findsOneWidget);
++      // Nothing the app does not keep for Astute+, and no book audio.
++      expect(find.textContaining('audio'), findsNothing);
++    });
++
++    testWidgets('fits a small phone at twice the text, in German', (
++      tester,
++    ) async {
++      await open(
++        tester,
++        phone: const Size(320, 568),
++        locale: const Locale('de'),
++        textScale: 2,
++      );
++      expect(tester.takeException(), isNull);
++      final AppLocalizations de = lookupAppLocalizations(const Locale('de'));
++      expect(find.byKey(const ValueKey('paywall-compare')), findsOneWidget);
++      expect(find.text(de.paywallFreeFirst(2)), findsOneWidget);
++      // Everything to buy, cancel and leave is reachable by scrolling.
++      for (final String key in ['paywall-buy', 'paywall-cancel']) {
++        await tester.scrollUntilVisible(
++          find.byKey(ValueKey(key)),
++          200,
++          scrollable: find.byType(Scrollable).first,
++        );
++        expect(find.byKey(ValueKey(key)), findsOneWidget);
++      }
++      expect(tester.takeException(), isNull);
++    });
++  });
++
+   group('the warning before the charge', () {
+     test('two days, the day the app\'s own warning comes', () {
+       // The line says "two" in words; the warning is armed for this day.

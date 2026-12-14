@@ -15,3 +15,7 @@
 
 ## Card layout (owner, Dec 14) — fix later
 - Mosquito card (nature-mosquito-blood-eggs): labels overlap the drawing ("BLOOD" over "100–500 EGGS", "HER BELLY" across the legs); the drawing is small and the card doesn't use its space well. Check every drawn card for overlapping labels and empty bands, then fix them all.
+
+## Paywall (owner, Dec 14) — later
+- Rethink it later, as a whole: what Astute+ really offers, not a copy of a competitor. Must NOT scroll: everything on one screen.
+- A first try (Free vs Astute+ table) is parked in docs/parked/paywall-comparison.patch; it scrolled, so it was rejected as is.
