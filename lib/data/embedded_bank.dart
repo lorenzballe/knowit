@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612142143,
- "built": "2026-12-14T21:43:40Z",
+ "version": 202612142158,
+ "built": "2026-12-14T21:58:49Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -25393,7 +25393,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+   "source": "John C. Bogle, Little Book of Common Sense Investing, 2007",
    "source_kind": "book",
    "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 1",
    "written": "2026-12-14"
@@ -25442,7 +25442,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+   "source": "John C. Bogle, Little Book of Common Sense Investing, 2007",
    "source_kind": "book",
    "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 4",
    "written": "2026-12-14"
@@ -25491,7 +25491,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+   "source": "John C. Bogle, Little Book of Common Sense Investing, 2007",
    "source_kind": "book",
    "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 6",
    "written": "2026-12-14"
@@ -25532,7 +25532,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+   "source": "John C. Bogle, Little Book of Common Sense Investing, 2007",
    "source_kind": "book",
    "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 8",
    "written": "2026-12-14"
@@ -25573,7 +25573,7 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+   "source": "John C. Bogle, Little Book of Common Sense Investing, 2007",
    "source_kind": "book",
    "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 15",
    "written": "2026-12-14"

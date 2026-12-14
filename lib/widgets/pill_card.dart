@@ -1530,14 +1530,16 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
   /// at its smallest size, because a question set smaller is still read,
   /// and an answer under a button is not. A face shorter than 520 points
   /// starts from 40%.
-  double _questionRoom(
+  ({double height, double min}) _questionRoom(
     BuildContext context,
     BoxConstraints box,
     double promptHeight,
   ) {
     final double height = box.maxHeight;
     final double width = box.maxWidth;
-    if (!height.isFinite || !width.isFinite) return 0;
+    if (!height.isFinite || !width.isFinite) {
+      return (height: 0, min: _questionMin);
+    }
     final pill = widget.pill;
     final TextScaler scaler = MediaQuery.textScalerOf(context);
     final double share = height * (height < 520 ? 0.40 : 0.48);
@@ -1547,18 +1549,34 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
         _footGapFor(promptHeight) +
         promptHeight;
     if (pill.hasHint) below += _hintGap + _hintRow;
-    // At its smallest, as drawn: ScaledText never sets it smaller.
-    final double needed =
+    // At its smallest, as drawn: ScaledText never sets it smaller. Where
+    // even that leaves the answers under the save and share (a card read
+    // again on a small phone, its head over the question and the reader's
+    // own answer taller with its tag), the question steps down a point or
+    // two more rather than make the face scroll.
+    double needed(double size) =>
         _measure(
           context,
           pill.question,
-          _questionStyle(pill, 18),
+          _questionStyle(pill, size),
           width,
           TextScaler.noScaling,
         ) +
         2;
-    return math.max(height - below, math.min(needed, share));
+    final double left = height - below;
+    double floor = _questionMin;
+    while (floor > _questionLeast && needed(floor) > left) {
+      floor -= 1;
+    }
+    return (
+      height: math.max(left, math.min(needed(floor), share)),
+      min: floor,
+    );
   }
+
+  /// The question's smallest size, and the least it steps down to on a
+  /// face too short for the answers otherwise.
+  static const double _questionMin = 18, _questionLeast = 15;
 
   /// The word on the reader's own option, read again.
   String _tag(BuildContext context) => widget.pill.isGraded
@@ -1680,6 +1698,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                 onPick: _level == null ? _finish : null,
               )
             : _ReasonStep(pill: pill, onSubmit: _finishReason);
+        final room = _questionRoom(context, constraints, promptRoom);
         return SingleChildScrollView(
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
@@ -1692,10 +1711,10 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                 // poster's line ([_questionMax]); the answers come at the
                 // foot.
                 SizedBox(
-                  height: _questionRoom(context, constraints, promptRoom),
+                  height: room.height,
                   child: ScaledText(
                     text: pill.question,
-                    min: 18,
+                    min: room.min,
                     max: _questionMax(constraints.maxWidth),
                     // Where a short one leaves room even so, it stands a
                     // little above the middle of it, not hung from the top.
