@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "DA TUA FILA",
   "playerPlayingFromCourse": "DO CURSO",
   "playerSpeed": "Velocidade",
-  "playerSleep": "Dormir"
+  "playerSleep": "Dormir",
+ "sharpenCheckEyebrow": "Aplique",
+ "sharpenCheckRight": "Certo",
+ "sharpenCheckNotQuite": "Não exatamente",
+ "sharpenExerciseEyebrow": "Esta semana",
+ "sharpenExerciseTake": "Vou fazer",
+ "sharpenExerciseTaken": "Na sua lista desta semana",
+ "sharpenExerciseDone": "Marcar como feito",
+ "sharpenExerciseDoneSaid": "Feito. Bem cumprido.",
+ "sharpenTakeawayTitle": "O que você leva",
+ "sharpenTakeawayLine": "Escolha uma frase ou escreva a sua. Ela fica no seu perfil.",
+ "sharpenTakeawayHint": "Com suas palavras",
+ "sharpenTakeawayKeep": "Guardar",
+ "sharpenTakeawayKept": "Guardado no seu perfil",
+ "sharpenReviewEyebrow": "De volta a {title}",
+ "sharpenTakeawaysProfile": "O que você levou"
 }

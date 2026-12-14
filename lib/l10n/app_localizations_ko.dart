@@ -8376,4 +8376,51 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get playerSleep => '수면';
+
+  @override
+  String get sharpenCheckEyebrow => '적용하기';
+
+  @override
+  String get sharpenCheckRight => '정답';
+
+  @override
+  String get sharpenCheckNotQuite => '아쉬워요';
+
+  @override
+  String get sharpenExerciseEyebrow => '이번 주';
+
+  @override
+  String get sharpenExerciseTake => '해볼게요';
+
+  @override
+  String get sharpenExerciseTaken => '이번 주 목록에 있어요';
+
+  @override
+  String get sharpenExerciseDone => '완료로 표시';
+
+  @override
+  String get sharpenExerciseDoneSaid => '완료. 잘 지켰어요.';
+
+  @override
+  String get sharpenTakeawayTitle => '가져갈 한 줄';
+
+  @override
+  String get sharpenTakeawayLine => '한 줄을 고르거나 직접 써 보세요. 프로필에 남아요.';
+
+  @override
+  String get sharpenTakeawayHint => '내 말로';
+
+  @override
+  String get sharpenTakeawayKeep => '저장';
+
+  @override
+  String get sharpenTakeawayKept => '프로필에 저장됨';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return '『$title』 다시 보기';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => '가져간 한 줄';
 }

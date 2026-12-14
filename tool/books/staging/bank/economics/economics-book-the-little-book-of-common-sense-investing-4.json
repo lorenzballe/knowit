@@ -1,0 +1,41 @@
+{
+  "id": "economics-book-the-little-book-of-common-sense-investing-4",
+  "topic": "economics",
+  "genre": "economics.markets_and_hype",
+  "strand": "economics.markets_and_hype.bubbles",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Why does buying last year's best fund usually disappoint?",
+  "answer": "Reversion to the mean: top funds drift back toward average. Some were lucky, some grew too big to stay nimble, and their style may not suit the next market. Investors pile in after the best years, so they often earn less than the fund itself.",
+  "move": "A short record of high returns says less than a long record of low costs.",
+  "simply": "The kid who won the coin-flipping contest isn't a better flipper.",
+  "why": "Chasing winners adds costs and arrives late; low cost is a record that does persist.",
+  "book": {
+    "id": "the-little-book-of-common-sense-investing",
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "year": 2007,
+    "part": 4,
+    "isbn": "9781119404507",
+    "badge": "By the founder of the first index fund for ordinary investors"
+  },
+  "keywords": [
+    "past performance",
+    "reversion",
+    "fund ratings"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+  "source_kind": "book",
+  "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 8",
+  "written": "2026-12-14"
+}

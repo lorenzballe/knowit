@@ -1,0 +1,41 @@
+{
+  "id": "economics-book-the-little-book-of-common-sense-investing-5",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.risk_and_reward",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "How much of your savings should be in bonds, by Bogle's rough rule?",
+  "answer": "About your age, as a percentage: thirty or so at thirty, sixty or so at sixty. He offers it as a starting point to adjust, for example holding more shares if you have a secure pension. The best mix is the one you can hold through a crash.",
+  "move": "Choose a mix of shares and bonds you won't sell in a panic.",
+  "simply": "A seatbelt that's too tight gets taken off; one that fits stays on.",
+  "why": "A plan that's optimal on paper is worthless if you abandon it halfway through a bad year.",
+  "book": {
+    "id": "the-little-book-of-common-sense-investing",
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "year": 2007,
+    "part": 5,
+    "isbn": "9781119404507",
+    "badge": "By the founder of the first index fund for ordinary investors"
+  },
+  "keywords": [
+    "bonds",
+    "asset allocation",
+    "age"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+  "source_kind": "book",
+  "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 15",
+  "written": "2026-12-14"
+}

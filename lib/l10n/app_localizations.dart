@@ -12122,6 +12122,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sleep'**
   String get playerSleep;
+
+  /// Label above the question after a chapter of a book summary that asks how the reader would apply the idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get sharpenCheckEyebrow;
+
+  /// Said after the right answer to an apply-it question.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get sharpenCheckRight;
+
+  /// Said after a wrong answer to an apply-it question; the reason follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite'**
+  String get sharpenCheckNotQuite;
+
+  /// Label above the one practical exercise of a book.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get sharpenExerciseEyebrow;
+
+  /// Button: accept the book's exercise for this week.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do it'**
+  String get sharpenExerciseTake;
+
+  /// Shown once the exercise is accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'On your list this week'**
+  String get sharpenExerciseTaken;
+
+  /// Button: the reader did the exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get sharpenExerciseDone;
+
+  /// Shown once the exercise is marked done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. Well kept.'**
+  String get sharpenExerciseDoneSaid;
+
+  /// Title of the box at the end of a book where the reader keeps one line.
+  ///
+  /// In en, this message translates to:
+  /// **'What you take away'**
+  String get sharpenTakeawayTitle;
+
+  /// Under the takeaway title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a line or write your own. It stays in your profile.'**
+  String get sharpenTakeawayLine;
+
+  /// Hint in the field to write one's own takeaway.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get sharpenTakeawayHint;
+
+  /// Button: save the takeaway.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get sharpenTakeawayKeep;
+
+  /// Shown once the takeaway is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept in your profile'**
+  String get sharpenTakeawayKept;
+
+  /// Label on a review question that comes back days after a book is finished. title is the book.
+  ///
+  /// In en, this message translates to:
+  /// **'Back from {title}'**
+  String sharpenReviewEyebrow(String title);
+
+  /// Profile heading over the lines kept from books.
+  ///
+  /// In en, this message translates to:
+  /// **'What you took away'**
+  String get sharpenTakeawaysProfile;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,49 @@
+{
+  "id": "economics-book-the-little-book-of-common-sense-investing-2",
+  "topic": "economics",
+  "genre": "economics.markets_and_hype",
+  "strand": "economics.markets_and_hype.experts_forecasts",
+  "kind": "pickOne",
+  "difficulty": "medium",
+  "principle": "reflection",
+  "question": "Before costs, all investors together earn the market's return. After costs?",
+  "options": [
+    "Exactly the market's return",
+    "Less than the market, by what they pay",
+    "More, thanks to skilled managers"
+  ],
+  "correct": 1,
+  "answer": "Less than the market, by exactly what they pay. Every investor who beats the average is matched by one who trails it. Bogle calls it the relentless rules of humble arithmetic: a low-cost index fund beats most competitors simply by costing less.",
+  "move": "Together, investors can't beat the market; costs make sure they trail it.",
+  "trap": "'More, thanks to skilled managers': some win, but only at others' expense.",
+  "simply": "A poker table where the house takes a cut: the players together always go home with less.",
+  "why": "It needs no forecast to be true, which makes it the firmest ground in investing.",
+  "sure": 0.4,
+  "book": {
+    "id": "the-little-book-of-common-sense-investing",
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "year": 2007,
+    "part": 2,
+    "isbn": "9781119404507",
+    "badge": "By the founder of the first index fund for ordinary investors"
+  },
+  "keywords": [
+    "arithmetic",
+    "costs",
+    "index"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "misconception",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+  "source_kind": "book",
+  "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 4",
+  "written": "2026-12-14"
+}

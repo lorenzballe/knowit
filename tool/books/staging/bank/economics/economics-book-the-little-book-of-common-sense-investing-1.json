@@ -1,0 +1,41 @@
+{
+  "id": "economics-book-the-little-book-of-common-sense-investing-1",
+  "topic": "economics",
+  "genre": "economics.markets_and_hype",
+  "strand": "economics.markets_and_hype.experts_forecasts",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "A family owns every company. Why do they get poorer by trading among themselves?",
+  "answer": "Nothing about the companies changes: the family still earns all their profits. But every broker, manager and adviser hired to help them trade takes a fee, so the more cleverly they trade, the less they keep. That's Bogle's parable for the whole market.",
+  "move": "Trading doesn't change what the businesses earn, only who keeps it.",
+  "simply": "Passing a cake round a table doesn't make it bigger, but every hand takes crumbs.",
+  "why": "It shows why paying helpers to beat the market can't help investors as a whole.",
+  "book": {
+    "id": "the-little-book-of-common-sense-investing",
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "year": 2007,
+    "part": 1,
+    "isbn": "9781119404507",
+    "badge": "By the founder of the first index fund for ordinary investors"
+  },
+  "keywords": [
+    "index funds",
+    "fees",
+    "parable"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Bogle, The Little Book of Common Sense Investing, 2007",
+  "source_kind": "book",
+  "reference": "John C. Bogle, The Little Book of Common Sense Investing, 10th anniversary ed. (Wiley, 2017), chapter 1",
+  "written": "2026-12-14"
+}

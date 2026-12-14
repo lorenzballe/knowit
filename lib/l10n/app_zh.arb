@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "正在播放队列",
   "playerPlayingFromCourse": "正在播放课程",
   "playerSpeed": "速度",
-  "playerSleep": "定时"
+  "playerSleep": "定时",
+ "sharpenCheckEyebrow": "用起来",
+ "sharpenCheckRight": "正确",
+ "sharpenCheckNotQuite": "不完全对",
+ "sharpenExerciseEyebrow": "本周",
+ "sharpenExerciseTake": "我来做",
+ "sharpenExerciseTaken": "已在本周清单中",
+ "sharpenExerciseDone": "标记为完成",
+ "sharpenExerciseDoneSaid": "完成。坚持得好。",
+ "sharpenTakeawayTitle": "你带走的一句话",
+ "sharpenTakeawayLine": "选一句或写下你自己的。它会保留在你的个人资料中。",
+ "sharpenTakeawayHint": "用你自己的话",
+ "sharpenTakeawayKeep": "保存",
+ "sharpenTakeawayKept": "已保存到个人资料",
+ "sharpenReviewEyebrow": "再看《{title}》",
+ "sharpenTakeawaysProfile": "你带走的话"
 }

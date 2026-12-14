@@ -35,6 +35,7 @@ import '../widgets/sheet_actions.dart';
 import '../widgets/ui.dart' show BackCircle;
 import 'book_player.dart';
 import 'book_player_view.dart' show bookPlayerRoom;
+import 'sharpen_view.dart';
 
 /// Opens [book]'s summary where the reader left it, or at part [at], from
 /// [from] (for what is measured).
@@ -241,6 +242,7 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
     });
     if (i >= s.parts.length) {
       unawaited(_app.summaries.finish(_book));
+      unawaited(_app.sharpen.finish(_book, _app.today));
       if (!_finishedSaid) {
         _finishedSaid = true;
         Analytics.capture('summary finished', {
@@ -314,6 +316,7 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
                               scroll: _scrollOf(i),
                             )
                           : _PartPage(
+                              app: _app,
                               book: _book,
                               summary: s,
                               part: i,
@@ -551,6 +554,7 @@ EdgeInsets _pagePadding(BuildContext context) => EdgeInsets.fromLTRB(
 /// One part: where it falls, its title, its paragraphs, and the way on.
 class _PartPage extends StatelessWidget {
   const _PartPage({
+    required this.app,
     required this.book,
     required this.summary,
     required this.part,
@@ -558,6 +562,7 @@ class _PartPage extends StatelessWidget {
     required this.onNext,
   });
 
+  final AppState app;
   final String book;
   final BookSummary summary;
   final int part;
@@ -613,6 +618,8 @@ class _PartPage extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 14),
+          // How the reader would use the part: a question, then why.
+          ChapterCheck(app: app, book: book, part: part),
           _Next(summary: summary, part: part, onTap: onNext),
         ],
       ),
@@ -886,6 +893,12 @@ class _End extends StatelessWidget {
             color: p.ink.withValues(alpha: 0.7),
           ),
         ),
+        const SizedBox(height: 26),
+        // What makes the book sharpen: one thing to do this week, and the
+        // line to keep (lib/books/sharpen_view.dart).
+        ExerciseCard(app: app, book: summary.book),
+        const SizedBox(height: 14),
+        TakeawayCard(app: app, book: summary.book),
         const SizedBox(height: 26),
         SheetActions(
           primaryKey: const ValueKey('summary-to-cards'),

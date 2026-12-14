@@ -2000,5 +2000,20 @@
   "playerPlayingFromQueue": "DALLA TUA CODA",
   "playerPlayingFromCourse": "DAL CORSO",
   "playerSpeed": "Velocità",
-  "playerSleep": "Timer"
+  "playerSleep": "Timer",
+ "sharpenCheckEyebrow": "Mettilo in pratica",
+ "sharpenCheckRight": "Giusto",
+ "sharpenCheckNotQuite": "Non proprio",
+ "sharpenExerciseEyebrow": "Questa settimana",
+ "sharpenExerciseTake": "Lo faccio",
+ "sharpenExerciseTaken": "Nella tua lista di questa settimana",
+ "sharpenExerciseDone": "Segna come fatto",
+ "sharpenExerciseDoneSaid": "Fatto. Ben mantenuto.",
+ "sharpenTakeawayTitle": "Cosa porti con te",
+ "sharpenTakeawayLine": "Scegli una frase o scrivi la tua. Resta nel tuo profilo.",
+ "sharpenTakeawayHint": "Con parole tue",
+ "sharpenTakeawayKeep": "Tienila",
+ "sharpenTakeawayKept": "Salvata nel tuo profilo",
+ "sharpenReviewEyebrow": "Di ritorno da {title}",
+ "sharpenTakeawaysProfile": "Cosa hai portato con te"
 }

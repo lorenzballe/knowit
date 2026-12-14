@@ -8620,4 +8620,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get playerSleep => 'Uyku';
+
+  @override
+  String get sharpenCheckEyebrow => 'Uygula';
+
+  @override
+  String get sharpenCheckRight => 'Doğru';
+
+  @override
+  String get sharpenCheckNotQuite => 'Tam değil';
+
+  @override
+  String get sharpenExerciseEyebrow => 'Bu hafta';
+
+  @override
+  String get sharpenExerciseTake => 'Yapacağım';
+
+  @override
+  String get sharpenExerciseTaken => 'Bu haftaki listende';
+
+  @override
+  String get sharpenExerciseDone => 'Yapıldı olarak işaretle';
+
+  @override
+  String get sharpenExerciseDoneSaid => 'Tamam. İyi iş.';
+
+  @override
+  String get sharpenTakeawayTitle => 'Yanına aldığın';
+
+  @override
+  String get sharpenTakeawayLine =>
+      'Bir cümle seç ya da kendininkini yaz. Profilinde kalır.';
+
+  @override
+  String get sharpenTakeawayHint => 'Kendi sözlerinle';
+
+  @override
+  String get sharpenTakeawayKeep => 'Sakla';
+
+  @override
+  String get sharpenTakeawayKept => 'Profilinde saklandı';
+
+  @override
+  String sharpenReviewEyebrow(String title) {
+    return '$title kitabına dönüş';
+  }
+
+  @override
+  String get sharpenTakeawaysProfile => 'Yanına aldıkların';
 }

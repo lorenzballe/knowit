@@ -36,6 +36,7 @@ import '../../../books/book_player_view.dart'
     show bookAudioOffered, bookPlayerRoom;
 import '../../../courses/cover.dart' show CoverSpec, paintCover;
 import '../../../books/book_player.dart';
+import '../../../books/sharpen_view.dart';
 import '../../../books/summary_entry.dart';
 import '../../../data/founders.dart';
 import '../../../data/books.dart';
@@ -58,6 +59,14 @@ import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
 
 /// The block: see the library's own words.
+/// A book's title by its id, from the bank; the id when it is not there.
+String bookTitleOf(String id) {
+  for (final Pill p in PillBank.live) {
+    if (p.book?.id == id) return p.book!.title;
+  }
+  return id;
+}
+
 class BooksBlock extends ExploreBlock with SectionLayout {
   const BooksBlock();
 
@@ -102,6 +111,13 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // A book finished three days or two weeks ago comes back with a
+          // question (lib/books/sharpen_view.dart); nothing when none is due.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+            child: BookReviewCard(app: app, titleOf: bookTitleOf),
+          ),
+          if (app.sharpen.due(app.today).isNotEmpty) const SizedBox(height: 16),
           if (week != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),

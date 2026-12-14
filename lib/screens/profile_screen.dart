@@ -12,6 +12,8 @@ import 'notes_screen.dart';
 import 'mix_screen.dart';
 import '../analytics.dart';
 import '../books/book_player_view.dart' show bookPlayerRoom;
+import '../books/sharpen_view.dart' show TakeawaysBox;
+import '../explore/blocks/core/books_block.dart' show bookTitleOf;
 import '../cloud.dart';
 import '../debug_flags.dart';
 import '../explore/blocks/bets/bets_day.dart' show BetsDay;
@@ -376,6 +378,8 @@ class ProfileScreen extends StatelessWidget {
           // (lib/widgets/profile_loves.dart).
           const SizedBox(height: 22),
           ProfileLoves(app: app),
+          // The lines kept at the end of books (lib/books/sharpen_view.dart).
+          TakeawaysBox(app: app, titleOf: bookTitleOf),
           // Where the reader wants to be sharper is picked inside What to
           // learn now (lib/widgets/skills_sheet.dart): one place for the
           // training, opened from the box under this.

@@ -8296,4 +8296,65 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get playerSleep => _words.text('playerSleep') ?? _base.playerSleep;
+
+  @override
+  String get sharpenCheckEyebrow =>
+      _words.text('sharpenCheckEyebrow') ?? _base.sharpenCheckEyebrow;
+
+  @override
+  String get sharpenCheckRight =>
+      _words.text('sharpenCheckRight') ?? _base.sharpenCheckRight;
+
+  @override
+  String get sharpenCheckNotQuite =>
+      _words.text('sharpenCheckNotQuite') ?? _base.sharpenCheckNotQuite;
+
+  @override
+  String get sharpenExerciseEyebrow =>
+      _words.text('sharpenExerciseEyebrow') ?? _base.sharpenExerciseEyebrow;
+
+  @override
+  String get sharpenExerciseTake =>
+      _words.text('sharpenExerciseTake') ?? _base.sharpenExerciseTake;
+
+  @override
+  String get sharpenExerciseTaken =>
+      _words.text('sharpenExerciseTaken') ?? _base.sharpenExerciseTaken;
+
+  @override
+  String get sharpenExerciseDone =>
+      _words.text('sharpenExerciseDone') ?? _base.sharpenExerciseDone;
+
+  @override
+  String get sharpenExerciseDoneSaid =>
+      _words.text('sharpenExerciseDoneSaid') ?? _base.sharpenExerciseDoneSaid;
+
+  @override
+  String get sharpenTakeawayTitle =>
+      _words.text('sharpenTakeawayTitle') ?? _base.sharpenTakeawayTitle;
+
+  @override
+  String get sharpenTakeawayLine =>
+      _words.text('sharpenTakeawayLine') ?? _base.sharpenTakeawayLine;
+
+  @override
+  String get sharpenTakeawayHint =>
+      _words.text('sharpenTakeawayHint') ?? _base.sharpenTakeawayHint;
+
+  @override
+  String get sharpenTakeawayKeep =>
+      _words.text('sharpenTakeawayKeep') ?? _base.sharpenTakeawayKeep;
+
+  @override
+  String get sharpenTakeawayKept =>
+      _words.text('sharpenTakeawayKept') ?? _base.sharpenTakeawayKept;
+
+  @override
+  String sharpenReviewEyebrow(String title) =>
+      _words.format('sharpenReviewEyebrow', localeName, {'title': title}) ??
+      _base.sharpenReviewEyebrow(title);
+
+  @override
+  String get sharpenTakeawaysProfile =>
+      _words.text('sharpenTakeawaysProfile') ?? _base.sharpenTakeawaysProfile;
 }

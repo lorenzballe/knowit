@@ -1,0 +1,41 @@
+{
+  "id": "economics-book-rich-dad-poor-dad-3",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.present_bias",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "What does Kiyosaki mean by \"mind your own business\"?",
+  "answer": "Your profession is what you do for an employer; your business is your asset column. Keep the job, he says, but put part of every pay packet into things that pay you, and let their income, not your savings, buy the luxuries.",
+  "move": "Let what you own pay for what you want.",
+  "simply": "Plant the tree first; then eat the fruit, not the tree.",
+  "why": "Wages stop when work stops. Ownership keeps paying, and it is the step most people put off for ever.",
+  "book": {
+    "id": "rich-dad-poor-dad",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "year": 1997,
+    "part": 3,
+    "isbn": "9781612680194",
+    "badge": "One of the best-selling personal finance books ever"
+  },
+  "keywords": [
+    "assets",
+    "ownership",
+    "luxuries"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Robert T. Kiyosaki, Rich Dad Poor Dad, 1997",
+  "source_kind": "book",
+  "reference": "Robert T. Kiyosaki with Sharon L. Lechter, Rich Dad Poor Dad (Plata Publishing, 2017; first published 1997), chapter 3",
+  "written": "2026-12-14"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "economics-book-rich-dad-poor-dad-2",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.mental_accounting",
+  "kind": "pickOne",
+  "difficulty": "medium",
+  "principle": "reflection",
+  "question": "By Kiyosaki's definition, what decides whether something is an asset?",
+  "options": [
+    "Its price when you sell it",
+    "The money it brings in or takes out each month",
+    "Whether a bank will lend against it"
+  ],
+  "correct": 1,
+  "answer": "Which way money flows each month. An asset puts money in your pocket; a liability takes it out. On that test a car you commute in, and for many owners even the family home, is a liability: it costs money every month.",
+  "move": "Ask which way the money runs each month once it's yours.",
+  "trap": "'Its price when you sell it': it's how accountants count, which is why the house feels like an asset.",
+  "simply": "A cow that gives milk is an asset; a cow you only feed is a pet.",
+  "why": "Accounting calls things assets by their price. Kiyosaki's cash-flow test is stricter, and it changes what you buy.",
+  "sure": 0.4,
+  "book": {
+    "id": "rich-dad-poor-dad",
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "year": 1997,
+    "part": 2,
+    "isbn": "9781612680194",
+    "badge": "One of the best-selling personal finance books ever"
+  },
+  "keywords": [
+    "assets",
+    "liabilities",
+    "cash flow",
+    "house"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "misconception",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "source": "Robert T. Kiyosaki, Rich Dad Poor Dad, 1997",
+  "source_kind": "book",
+  "reference": "Robert T. Kiyosaki with Sharon L. Lechter, Rich Dad Poor Dad (Plata Publishing, 2017; first published 1997), chapter 2",
+  "written": "2026-12-14"
+}
