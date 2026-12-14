@@ -1995,5 +1995,10 @@
   "newsWeekTop": "Le notizie principali",
   "newsWeekOpen": "Leggi il riepilogo",
   "storyCardKind": "Storia · {n} scene",
-  "storyCardPlay": "Tocca per guardarla"
+  "storyCardPlay": "Tocca per guardarla",
+  "playerPlaying": "IN RIPRODUZIONE",
+  "playerPlayingFromQueue": "DALLA TUA CODA",
+  "playerPlayingFromCourse": "DAL CORSO",
+  "playerSpeed": "Velocità",
+  "playerSleep": "Timer"
 }

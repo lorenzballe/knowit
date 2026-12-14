@@ -8361,4 +8361,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storyCardPlay => '눌러서 재생';
+
+  @override
+  String get playerPlaying => '재생 중';
+
+  @override
+  String get playerPlayingFromQueue => '대기열에서 재생 중';
+
+  @override
+  String get playerPlayingFromCourse => '코스에서 재생 중';
+
+  @override
+  String get playerSpeed => '속도';
+
+  @override
+  String get playerSleep => '수면';
 }

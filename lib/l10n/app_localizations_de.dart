@@ -8797,4 +8797,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Zum Abspielen tippen';
+
+  @override
+  String get playerPlaying => 'WIRD ABGESPIELT';
+
+  @override
+  String get playerPlayingFromQueue => 'AUS DEINER WARTESCHLANGE';
+
+  @override
+  String get playerPlayingFromCourse => 'AUS DEM KURS';
+
+  @override
+  String get playerSpeed => 'Tempo';
+
+  @override
+  String get playerSleep => 'Schlaf';
 }

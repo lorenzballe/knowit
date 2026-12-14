@@ -12092,6 +12092,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to play'**
   String get storyCardPlay;
+
+  /// Audio player: eyebrow over the title while something plays.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAYING'**
+  String get playerPlaying;
+
+  /// Audio player: eyebrow when playing from the reader's queue.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAYING FROM YOUR QUEUE'**
+  String get playerPlayingFromQueue;
+
+  /// Audio player: eyebrow when playing a course's lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'PLAYING FROM COURSE'**
+  String get playerPlayingFromCourse;
+
+  /// Audio player: label under the playback speed control.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get playerSpeed;
+
+  /// Audio player: label under the sleep timer control when no timer is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get playerSleep;
 }
 
 class _AppLocalizationsDelegate

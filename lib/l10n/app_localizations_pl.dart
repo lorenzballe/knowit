@@ -9398,4 +9398,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Dotknij, by obejrzeć';
+
+  @override
+  String get playerPlaying => 'ODTWARZANIE';
+
+  @override
+  String get playerPlayingFromQueue => 'Z TWOJEJ KOLEJKI';
+
+  @override
+  String get playerPlayingFromCourse => 'Z KURSU';
+
+  @override
+  String get playerSpeed => 'Tempo';
+
+  @override
+  String get playerSleep => 'Uśpienie';
 }

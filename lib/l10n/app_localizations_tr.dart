@@ -8605,4 +8605,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Oynatmak için dokunun';
+
+  @override
+  String get playerPlaying => 'ÇALIYOR';
+
+  @override
+  String get playerPlayingFromQueue => 'SIRANDAN ÇALIYOR';
+
+  @override
+  String get playerPlayingFromCourse => 'KURSTAN ÇALIYOR';
+
+  @override
+  String get playerSpeed => 'Hız';
+
+  @override
+  String get playerSleep => 'Uyku';
 }

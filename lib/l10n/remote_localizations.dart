@@ -8278,4 +8278,22 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get storyCardPlay =>
       _words.text('storyCardPlay') ?? _base.storyCardPlay;
+
+  @override
+  String get playerPlaying =>
+      _words.text('playerPlaying') ?? _base.playerPlaying;
+
+  @override
+  String get playerPlayingFromQueue =>
+      _words.text('playerPlayingFromQueue') ?? _base.playerPlayingFromQueue;
+
+  @override
+  String get playerPlayingFromCourse =>
+      _words.text('playerPlayingFromCourse') ?? _base.playerPlayingFromCourse;
+
+  @override
+  String get playerSpeed => _words.text('playerSpeed') ?? _base.playerSpeed;
+
+  @override
+  String get playerSleep => _words.text('playerSleep') ?? _base.playerSleep;
 }

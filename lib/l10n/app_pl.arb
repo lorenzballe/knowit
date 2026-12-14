@@ -1995,5 +1995,10 @@
   "newsWeekTop": "Najważniejsze wiadomości",
   "newsWeekOpen": "Czytaj podsumowanie",
   "storyCardKind": "Historia · {n} kadrów",
-  "storyCardPlay": "Dotknij, by obejrzeć"
+  "storyCardPlay": "Dotknij, by obejrzeć",
+  "playerPlaying": "ODTWARZANIE",
+  "playerPlayingFromQueue": "Z TWOJEJ KOLEJKI",
+  "playerPlayingFromCourse": "Z KURSU",
+  "playerSpeed": "Tempo",
+  "playerSleep": "Uśpienie"
 }

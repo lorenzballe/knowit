@@ -8725,4 +8725,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Tap to play';
+
+  @override
+  String get playerPlaying => 'PLAYING';
+
+  @override
+  String get playerPlayingFromQueue => 'PLAYING FROM YOUR QUEUE';
+
+  @override
+  String get playerPlayingFromCourse => 'PLAYING FROM COURSE';
+
+  @override
+  String get playerSpeed => 'Speed';
+
+  @override
+  String get playerSleep => 'Sleep';
 }

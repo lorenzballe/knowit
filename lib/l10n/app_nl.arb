@@ -1995,5 +1995,10 @@
   "newsWeekTop": "De grootste verhalen",
   "newsWeekOpen": "Lees de terugblik",
   "storyCardKind": "Verhaal · {n} beelden",
-  "storyCardPlay": "Tik om af te spelen"
+  "storyCardPlay": "Tik om af te spelen",
+  "playerPlaying": "SPEELT AF",
+  "playerPlayingFromQueue": "UIT JE WACHTRIJ",
+  "playerPlayingFromCourse": "UIT DE CURSUS",
+  "playerSpeed": "Snelheid",
+  "playerSleep": "Slaap"
 }

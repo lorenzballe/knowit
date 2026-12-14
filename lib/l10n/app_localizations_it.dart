@@ -8779,4 +8779,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Tocca per guardarla';
+
+  @override
+  String get playerPlaying => 'IN RIPRODUZIONE';
+
+  @override
+  String get playerPlayingFromQueue => 'DALLA TUA CODA';
+
+  @override
+  String get playerPlayingFromCourse => 'DAL CORSO';
+
+  @override
+  String get playerSpeed => 'Velocità';
+
+  @override
+  String get playerSleep => 'Timer';
 }

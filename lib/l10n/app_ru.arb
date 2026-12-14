@@ -1995,5 +1995,10 @@
   "newsWeekTop": "Главные новости",
   "newsWeekOpen": "Читать обзор",
   "storyCardKind": "История · {n} кадров",
-  "storyCardPlay": "Нажмите, чтобы смотреть"
+  "storyCardPlay": "Нажмите, чтобы смотреть",
+  "playerPlaying": "ИГРАЕТ",
+  "playerPlayingFromQueue": "ИЗ ВАШЕЙ ОЧЕРЕДИ",
+  "playerPlayingFromCourse": "ИЗ КУРСА",
+  "playerSpeed": "Скорость",
+  "playerSleep": "Сон"
 }

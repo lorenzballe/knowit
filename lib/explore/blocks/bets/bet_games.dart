@@ -27,6 +27,7 @@ import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../theme.dart';
 import '../../../utils/share_link.dart';
+import '../../../widgets/segmented.dart';
 import '../../../widgets/explore/challenge_kit.dart';
 import '../../../widgets/explore/challenge_screen.dart';
 import '../../../widgets/explore/challenges.dart';
@@ -1242,12 +1243,16 @@ class RangeChallenge extends BetChallenge {
           onChanged: open ? (v) => _keep(i, g: v) : null,
         ),
         const SizedBox(height: 16),
-        _WidthSegments(
+        // The widths as the app's one segmented control: the width and what
+        // it pays on each segment, the chosen one lifted off a quiet track.
+        AppSegmented(
           keyOf: (j) => ValueKey('range-${cards[i].pill.id}-w$j'),
           labels: [
             for (final RangeWidth w in widths) l.rangeOption(w.half, w.pays),
           ],
-          at: at,
+          selected: at,
+          height: 46,
+          labelSize: 13.5,
           onPick: open
               ? (j) {
                   if (j == at) return;
@@ -1282,139 +1287,6 @@ class RangeChallenge extends BetChallenge {
           _told(kit, rightAt(i) == true, verdictAt(context, i) ?? '');
         }
       },
-    );
-  }
-}
-
-/// The widths of a range as one segmented control: a quiet track, and on
-/// it the width chosen as a raised segment. Each reads as two lines — the
-/// width, then what it pays — so the choice is a measure, not a label.
-class _WidthSegments extends StatelessWidget {
-  const _WidthSegments({
-    required this.keyOf,
-    required this.labels,
-    required this.at,
-    this.onPick,
-  });
-
-  final Key Function(int) keyOf;
-  final List<String> labels;
-  final int at;
-  final ValueChanged<int>? onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final bool calm = MediaQuery.disableAnimationsOf(context);
-    final TextScaler scaler = MediaQuery.textScalerOf(context)
-        .clamp(maxScaleFactor: 1.3);
-    final bool open = onPick != null;
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: p.ink.withValues(alpha: 0.08), width: 0.5),
-      ),
-      child: Row(
-        children: [
-          for (int j = 0; j < labels.length; j++)
-            Expanded(
-              child: Builder(
-                builder: (context) {
-                  final bool on = j == at;
-                  final List<String> parts = labels[j].split(' · ');
-                  final String head = parts.first;
-                  final String? foot = parts.length > 1
-                      ? parts.sublist(1).join(' · ')
-                      : null;
-                  return Semantics(
-                    button: true,
-                    selected: on,
-                    enabled: open,
-                    label: labels[j],
-                    excludeSemantics: true,
-                    child: GestureDetector(
-                      key: keyOf(j),
-                      behavior: HitTestBehavior.opaque,
-                      onTap: open ? () => onPick!(j) : null,
-                      child: AnimatedContainer(
-                        duration: calm
-                            ? Duration.zero
-                            : const Duration(milliseconds: 180),
-                        curve: Curves.easeOutCubic,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: on
-                              ? (p.isDark
-                                    ? p.ink.withValues(alpha: 0.16)
-                                    : p.surface)
-                              : const Color(0x00000000),
-                          borderRadius: BorderRadius.circular(12),
-                          boxShadow: on
-                              ? [
-                                  BoxShadow(
-                                    color: const Color(
-                                      0xFF000000,
-                                    ).withValues(alpha: p.isDark ? 0.3 : 0.08),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ]
-                              : null,
-                        ),
-                        alignment: Alignment.center,
-                        child: Opacity(
-                          opacity: open || on ? 1 : 0.5,
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                head,
-                                maxLines: 1,
-                                textScaler: scaler,
-                                style:
-                                    AppText.body(
-                                      size: 15,
-                                      weight: FontWeight.w700,
-                                      height: 1.1,
-                                      color: p.ink.withValues(
-                                        alpha: on ? 1 : 0.72,
-                                      ),
-                                    ).copyWith(
-                                      fontFeatures: const [
-                                        FontFeature.tabularFigures(),
-                                      ],
-                                    ),
-                              ),
-                              if (foot != null) ...[
-                                const SizedBox(height: 2),
-                                Text(
-                                  foot,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  textScaler: scaler,
-                                  style: AppText.body(
-                                    size: 11,
-                                    weight: FontWeight.w500,
-                                    height: 1.1,
-                                    color: p.ink.withValues(
-                                      alpha: on ? 0.64 : 0.44,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-        ],
-      ),
     );
   }
 }

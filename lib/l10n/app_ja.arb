@@ -1995,5 +1995,10 @@
   "newsWeekTop": "主なニュース",
   "newsWeekOpen": "まとめを読む",
   "storyCardKind": "ストーリー · {n}場面",
-  "storyCardPlay": "タップして再生"
+  "storyCardPlay": "タップして再生",
+  "playerPlaying": "再生中",
+  "playerPlayingFromQueue": "キューから再生中",
+  "playerPlayingFromCourse": "コースから再生中",
+  "playerSpeed": "速度",
+  "playerSleep": "スリープ"
 }

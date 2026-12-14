@@ -9362,4 +9362,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Нажмите, чтобы смотреть';
+
+  @override
+  String get playerPlaying => 'ИГРАЕТ';
+
+  @override
+  String get playerPlayingFromQueue => 'ИЗ ВАШЕЙ ОЧЕРЕДИ';
+
+  @override
+  String get playerPlayingFromCourse => 'ИЗ КУРСА';
+
+  @override
+  String get playerSpeed => 'Скорость';
+
+  @override
+  String get playerSleep => 'Сон';
 }

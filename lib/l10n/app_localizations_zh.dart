@@ -8316,4 +8316,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get storyCardPlay => '点按播放';
+
+  @override
+  String get playerPlaying => '正在播放';
+
+  @override
+  String get playerPlayingFromQueue => '正在播放队列';
+
+  @override
+  String get playerPlayingFromCourse => '正在播放课程';
+
+  @override
+  String get playerSpeed => '速度';
+
+  @override
+  String get playerSleep => '定时';
 }
