@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612142006,
- "built": "2026-12-14T20:06:27Z",
+ "version": 202612142100,
+ "built": "2026-12-14T21:00:10Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -145196,12 +145196,8 @@
     "kit": 1,
     "touch": "taps",
     "label": "Three labeled parts around a female mosquito: the blood, the flower and her belly. The question asks what a female mosquito actually lives on. Tap each part to reveal the answer.",
-    "page": "pages/nature-mosquito-blood-eggs.html?v=7d0aee679145",
-    "bytes": 10527,
-    "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=ab1670687a80",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=ab1670687a80"
-    }
+    "page": "pages/nature-mosquito-blood-eggs.html?v=e4f7e57186ce",
+    "bytes": 10543
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
    "reference": "https://www.cdc.gov/dpdx/malaria/index.html",
@@ -281337,10 +281333,10 @@
    "words": 2056
   },
   "the-intelligent-investor": {
-   "file": "summaries/the-intelligent-investor.json?v=ed730a4e04eb",
-   "minutes": 13,
-   "parts": 6,
-   "words": 2016
+   "file": "summaries/the-intelligent-investor.json?v=03bf1fa0f6d8",
+   "minutes": 15,
+   "parts": 8,
+   "words": 2271
   },
   "the-language-instinct": {
    "file": "summaries/the-language-instinct.json?v=8562362bd596",
@@ -281355,10 +281351,10 @@
    "words": 2015
   },
   "the-psychology-of-money": {
-   "file": "summaries/the-psychology-of-money.json?v=b8d54114658f",
-   "minutes": 14,
-   "parts": 6,
-   "words": 2128
+   "file": "summaries/the-psychology-of-money.json?v=ad48ad3e3b13",
+   "minutes": 15,
+   "parts": 8,
+   "words": 2321
   },
   "the-selfish-gene": {
    "file": "summaries/the-selfish-gene.json?v=f96cf6acda19",
@@ -281385,10 +281381,10 @@
    "words": 2180
   },
   "thinking-fast-and-slow": {
-   "file": "summaries/thinking-fast-and-slow.json?v=47910ab604d7",
-   "minutes": 15,
-   "parts": 7,
-   "words": 2251
+   "file": "summaries/thinking-fast-and-slow.json?v=9a97eb9cbd76",
+   "minutes": 16,
+   "parts": 8,
+   "words": 2374
   },
   "thinking-in-bets": {
    "file": "summaries/thinking-in-bets.json?v=db805f5a3995",

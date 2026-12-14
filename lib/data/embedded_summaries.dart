@@ -2057,7 +2057,7 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
-  'summaries/the-intelligent-investor.json?v=ed730a4e04eb': r'''
+  'summaries/the-intelligent-investor.json?v=03bf1fa0f6d8': r'''
 {
  "format": 1,
  "book": "the-intelligent-investor",
@@ -2065,8 +2065,8 @@ const Map<String, String> kEmbeddedSummaries = {
  "author": "Benjamin Graham",
  "year": 1949,
  "language": "en",
- "words": 2016,
- "minutes": 13,
+ "words": 2271,
+ "minutes": 15,
  "parts": [
   {
    "title": "A partner named Mr Market",
@@ -2074,8 +2074,7 @@ const Map<String, String> kEmbeddedSummaries = {
     "Benjamin Graham wrote The Intelligent Investor in 1949 for ordinary people who wanted their savings to grow without being wrecked by the stock market. He had worked for years as an analyst and teacher on Wall Street, and he had lost a large part of his own fortune in the crash of 1929 and the slump that followed. The book that came out of that experience is less a list of tips than a set of principles about temperament, price and discipline.",
     "His most famous image is Mr Market, a business partner who turns up every day offering to buy your share of a company or to sell you his. Some days Mr Market names a cheerful price and some days a gloomy one, and his moods have little to do with what the business is actually worth. Graham's lesson is that you are free to ignore him. You may trade with him when his prices suit you, but nothing obliges you to take his offer.",
     "The trouble starts when an investor treats the daily quotation as a verdict on the company. Graham saw that people tend to buy after prices have risen, when the news is cheerful and everyone seems to be getting rich, and to sell after prices have fallen, when fear is at its height. The price of a share can change from one hour to the next. The earning power of a business changes far more slowly, and that slower measure is the one an investor should watch.",
-    "Graham wrote for a patient reader with a steady income, a clear view of his own needs, and the willingness to read the company reports that stand behind every share. He did not expect that reader to forecast the economy or to follow the day's news closely, and he thought such habits did more harm than good.",
-    "Graham does not ask readers to predict the market. He asks them to use it. A sensible investor can take advantage of Mr Market's gloomy lows and reckless highs, buying when the gap between price and value opens up and selling when it closes, while paying the daily noise very little attention. The rest of the book builds on that stance. The market serves the investor, and it becomes a master only when the investor lets it set the terms of his thinking."
+    "Graham wrote for a patient reader with a steady income, a clear view of his own needs, and the willingness to read the company reports that stand behind every share. He did not expect that reader to forecast the economy or to follow the day's news closely, and he thought such habits did more harm than good."
    ]
   },
   {
@@ -2084,8 +2083,7 @@ const Map<String, String> kEmbeddedSummaries = {
     "Graham begins his argument with a definition. An investment operation, he writes, is one that, on thorough analysis, promises safety of principal and an adequate return. Operations that do not meet those standards are speculative. The distinction turns on how a purchase is made and why, not on the kind of security bought, so a share can be an investment in one person's hands and a speculation in another's.",
     "Speculation is not wicked in Graham's view, but it should be understood for what it is. A speculator buys a rising stock in the hope of selling it to someone else at a still higher price, and so he is betting on the mood of the crowd rather than on the business. Graham's concern is that most amateurs who speculate do not know that they are doing so. They mistake a hot tip or a fashionable sector for a plan, and they discover their error only when the price falls.",
     "He was especially wary of new issues, the shares sold to the public in the flush of a boom. Those who sell a new issue know a great deal about the business and have every reason to sell at the most favourable price, while the buyer usually has less information. Graham regarded the enthusiasm around such offerings as a warning sign rather than an invitation to join in.",
-    "The practical consequence is simple. Before buying, decide which kind of operation you are undertaking, how much you could lose without lasting harm, and what result would justify the purchase. An investor who can answer those three questions has begun to separate the careful buyer from the gambler, even when both end up holding the same shares.",
-    "Graham also showed that a label can change with the price. A bond bought at a high price, or a respectable stock bought with borrowed money, may carry speculative risk even though the security itself is sound. The label depends on the price paid and the margin left for error, not on the name of the company or the reputation of the market in which it trades."
+    "The practical consequence is simple. Before buying, decide which kind of operation you are undertaking, how much you could lose without lasting harm, and what result would justify the purchase. An investor who can answer those three questions has begun to separate the careful buyer from the gambler, even when both end up holding the same shares."
    ]
   },
   {
@@ -2094,8 +2092,16 @@ const Map<String, String> kEmbeddedSummaries = {
     "Graham divides investors into two groups. The defensive investor wants a sound result with little effort, freedom from annoyance, and protection against serious mistakes. The enterprising investor is willing to devote time and skill to the work, and to accept more trouble in exchange for the chance of better returns. Most people, Graham believed, belong in the first group, and the book gives the defensive investor the greater share of its advice.",
     "The central decision for the defensive investor is how to divide money between shares and bonds. Graham suggested that the mix should stay within a range of roughly a quarter to three quarters in shares, with an even split as the sensible starting point. Within that band the investor adjusts. When shares have risen until they dominate the portfolio, some should be sold and the proceeds moved into bonds, and when they have fallen, the reverse makes sense. The adjustment forces a sale of what has risen and a purchase of what has fallen, which runs against the instincts of most people.",
     "Graham also describes a method he called dollar-cost averaging. The investor puts a fixed sum into shares at regular intervals, whatever the price. Over time the same money buys more shares when prices are low and fewer when they are high, so the average cost per share can end up below the average price. The method does not require forecasting, and it turns the market's swings into something the investor can use.",
-    "For the shares themselves, Graham favoured a broad, diversified list rather than a few favourites. The defensive investor is not trying to find the one great company. He is trying to avoid being ruined by the failure of a single one. Diversification is the defence against the mistakes that every investor makes, including the ones that cannot be foreseen.",
-    "Graham also warned against switching plans as fashions change. Abandoning a policy every time the market moves produces the same errors as having no policy at all, only at a higher cost in fees and taxes. A plan is worth having precisely because it was written before the excitement or the fear arrived."
+    "For the shares themselves, Graham favoured a broad, diversified list rather than a few favourites. The defensive investor is not trying to find the one great company. He is trying to avoid being ruined by the failure of a single one. Diversification is the defence against the mistakes that every investor makes, including the ones that cannot be foreseen."
+   ]
+  },
+  {
+   "title": "Inflation and the case for stocks",
+   "text": [
+    "Graham wrote with memories of both deflation in the 1930s and rising prices after the Second World War, and he asks how an investor should guard against inflation. Bonds pay a fixed sum, so their real value shrinks when prices rise. A portfolio held entirely in bonds therefore carries a quiet risk that the investor may not notice until years of buying power have gone.",
+    "Stocks offer some protection, because companies can raise prices and their earnings and dividends tend to grow over time. Graham's examination of the historical record showed that stocks had, on average, kept ahead of inflation over long periods. He is careful, though, to call this a partial and unreliable hedge. There were long stretches when share prices fell while the cost of living rose.",
+    "His conclusion supports the balanced portfolio described earlier. Neither bonds nor stocks can be trusted alone, so the defensive investor should hold both and accept that each will sometimes disappoint. The mix provides insurance against different kinds of trouble, and the investor does not have to guess which trouble will come.",
+    "Graham also warns against treating inflation as a reason to pay any price for shares. Fear of rising prices can push people into stocks at moments when the market is already expensive, which simply exchanges one risk for another. Valuation still matters, even when the case for owning stocks is strong."
    ]
   },
   {
@@ -2114,6 +2120,15 @@ const Map<String, String> kEmbeddedSummaries = {
     "These are real opportunities, but they demand work. The investor must read company accounts closely, distinguish a bargain from a trap, and judge whether an apparent discount reflects real problems. Graham warned that many cheap-looking shares are cheap for good reason, and that the enterprising investor needs both skill and temperament to tell them apart.",
     "He was also clear that most people who try to be enterprising do poorly. The reasons are familiar. They chase recent performance, buy after a rise, trade too often, and pay fees that eat the gains. Graham offered a test of honesty: is the investor doing the work, or merely hoping? If the honest answer is hope, the defensive approach is the safer one.",
     "The enterprising path, then, is not a shortcut to higher returns. It is a demanding discipline in which the investor should expect modest rewards for a great deal of effort, and should be prepared to stop when the opportunities thin out. Many readers who begin in this spirit end up as defensive investors after all, and the book treats that outcome as a success rather than a retreat."
+   ]
+  },
+  {
+   "title": "Shareholders, dividends and advisers",
+   "text": [
+    "Graham reminds readers that a share is a part ownership of a real business, and that owners have rights. He thought shareholders were too passive. They rarely questioned managers whose results were poor, and they often accepted decisions that served management more than the owners. He urged investors to judge managers by results and to vote accordingly.",
+    "Dividends were one test he took seriously. A company that holds back its profits should be able to show that it reinvests them well. If it cannot, the owners would be better served by receiving the money. Graham was sceptical of firms that kept cash simply because managers preferred a larger empire, and he wanted a clear explanation of any retained earnings.",
+    "He also discusses the advice investors receive. Brokers, advisers and financial publications can be useful, but their interests do not always match the client's, and many of them pass along the same market forecasts. Graham recommended that the investor understand enough to judge the advice given, and that the adviser's role should be modest and conservative rather than a promise of large gains.",
+    "Running through these chapters is a single attitude. The intelligent investor behaves like a careful owner and a demanding customer. He reads the reports, asks why the money is being kept and spent as it is, and treats confident predictions with suspicion, whoever offers them."
    ]
   },
   {
@@ -2311,7 +2326,7 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
-  'summaries/the-psychology-of-money.json?v=b8d54114658f': r'''
+  'summaries/the-psychology-of-money.json?v=ad48ad3e3b13': r'''
 {
  "format": 1,
  "book": "the-psychology-of-money",
@@ -2319,8 +2334,8 @@ const Map<String, String> kEmbeddedSummaries = {
  "author": "Morgan Housel",
  "year": 2020,
  "language": "en",
- "words": 2128,
- "minutes": 14,
+ "words": 2321,
+ "minutes": 15,
  "parts": [
   {
    "title": "Behaviour matters more than facts",
@@ -2328,8 +2343,7 @@ const Map<String, String> kEmbeddedSummaries = {
     "Morgan Housel begins from an uncomfortable premise: financial success depends less on what people know than on how they behave. Plenty of clever people go broke, and some people with modest education build lasting wealth. The gap, he argues, is psychology. Money decisions are made by human beings with fears, habits and memories, and those shape outcomes more than spreadsheets and formulas do. The book is a set of short stories that try to show this from many angles.",
     "Housel's first idea is that nobody is crazy, at least from the inside. Each person's view of money is built from a particular history: the hardships of a childhood, the crash they lived through at twenty-five, the friend who got rich by taking a risk and was praised for it. Two people can see the same economy and draw opposite lessons, and both can be reasonable given what they have experienced. Judging someone's money choices without knowing that history is usually a mistake.",
     "This matters because financial advice tends to assume that everyone should behave like a calculator. Housel doubts that this is realistic. A plan that ignores emotion will be abandoned at the first panic, and the person who abandons it will feel they have failed. A better plan is one a person can actually keep, including during bad years, even when a purely mathematical analysis would recommend something slightly different.",
-    "The chapters that follow return to this theme in different settings: luck, risk, greed, patience, saving and humility. Each is a reminder that the hard part of money is not the arithmetic. It is the behaviour a person repeats for decades, through good markets and bad ones, while the world keeps changing around them.",
-    "Housel is not arguing that facts are irrelevant. Someone who wants to retire comfortably still needs to understand how savings grow and how inflation erodes spending power. His point is that knowledge is rarely the binding constraint. Most people already know they should spend less than they earn, and the difficulty lies in acting on that knowledge when friends, news and their own moods pull the other way."
+    "The chapters that follow return to this theme in different settings: luck, risk, greed, patience, saving and humility. Each is a reminder that the hard part of money is not the arithmetic. It is the behaviour a person repeats for decades, through good markets and bad ones, while the world keeps changing around them."
    ]
   },
   {
@@ -2338,8 +2352,7 @@ const Map<String, String> kEmbeddedSummaries = {
     "Housel tells the story of Ronald Read, a janitor and gas station attendant from Brattleboro, Vermont. When he died in 2014, at the age of ninety-two, he left an estate of about eight million dollars. Read had not earned a high salary or run a company. He had bought shares steadily, held them through decades of market swings and let the gains accumulate. His neighbours were surprised, because nothing about his job suggested such a result.",
     "Housel does not claim that Read was a financial genius. He suggests that the story is instructive mainly because it is unusual, and that it shows how much outcomes depend on time and restraint rather than brilliance. Read's savings were unremarkable from one year to the next. Their power came from being left alone for a very long time. Most people who try a similar approach give up long before compounding has time to do its work.",
     "Luck and risk run through every financial outcome, and Housel asks readers to take both seriously. Two people can make identical decisions and end up in very different places because of events outside their control. Success is therefore a weak guide to skill, and a bad result is not proof of foolishness. Housel's advice is to judge decisions by the process that produced them as well as by how they turned out.",
-    "Risk is the other half of the equation. Housel points out that the price of higher returns is volatility, the lurches that make holding an investment uncomfortable. Investors who cannot bear those lurches tend to sell at the bottom and miss the recovery, so their returns fall well short of what the investment itself delivered. The sensible question is not whether a risk exists, but whether one can endure it without being forced to sell.",
-    "Read's example also shows the value of ordinary habits. He did not chase fashionable stocks or rely on tips, and the lack of drama in his approach was part of its strength. Quiet, repeated behaviour, carried out for decades, often beats a brilliant decision made once."
+    "Risk is the other half of the equation. Housel points out that the price of higher returns is volatility, the lurches that make holding an investment uncomfortable. Investors who cannot bear those lurches tend to sell at the bottom and miss the recovery, so their returns fall well short of what the investment itself delivered. The sensible question is not whether a risk exists, but whether one can endure it without being forced to sell."
    ]
   },
   {
@@ -2348,8 +2361,7 @@ const Map<String, String> kEmbeddedSummaries = {
     "Housel describes greed as one of the most dangerous forces in personal finance, and he frames it through a famous anecdote. John D. Rockefeller was once asked how much money would be enough. He replied that people always want \"just a little bit more.\" The reply is short, but it names a trap. Once a person's standard of comparison is other people's wealth, no level of income ever feels sufficient.",
     "Housel argues that wanting more is natural and sometimes useful, since it drives effort and innovation. The danger lies in the gap between what a person has and what they believe they need, and in how quickly that gap reopens. A raise becomes the new normal within months. A neighbour's new car restarts the comparison. Many people who earn a great deal spend all of it, because their spending rises to meet their income, and they never reach the point of feeling safe.",
     "The remedy is to define enough in advance. Housel suggests that wealth is a means to ends a person cares about, such as freedom, time with family or the ability to absorb a setback. Those ends can be named and measured in a way that a vague feeling of wanting more cannot. Someone who knows what enough means can stop pursuing more without guilt, and can spend on what they value rather than on what impresses others.",
-    "He also notes that the habit of comparison is hard to escape in a world of constant display, where other people's lives arrive through screens. The most practical defence is to make the comparison smaller. Measure progress against your own past and your own goals, and treat other people's apparent success as information about their circumstances, not as a benchmark for your own life.",
-    "Housel also notes that the appetite for more often grows after a success rather than before it. A person who has just doubled their income tends to raise their expectations to match, so the original gain never feels as large as it was. Recognising this pattern in oneself is a first step, because it allows a person to decide in advance how much is enough rather than discovering it too late."
+    "He also notes that the habit of comparison is hard to escape in a world of constant display, where other people's lives arrive through screens. The most practical defence is to make the comparison smaller. Measure progress against your own past and your own goals, and treat other people's apparent success as information about their circumstances, not as a benchmark for your own life."
    ]
   },
   {
@@ -2363,13 +2375,30 @@ const Map<String, String> kEmbeddedSummaries = {
    ]
   },
   {
+   "title": "A few outliers drive the results",
+   "text": [
+    "Housel argues that a small number of events account for most outcomes in business and investing. He calls these the tails of a distribution. Most attempts fail or do little, and a handful succeed so strongly that they pay for everything else. Venture capital funds work this way: a few companies return the whole fund while the rest lose money or break even.",
+    "His examples include Walt Disney, whose early studio produced many films that struggled before a few hits made the company. He also describes an art collector who bought widely and held on, so that a small share of the collection came to supply nearly all of its value. The collector's skill lay partly in buying broadly enough to own the rare winners.",
+    "For an ordinary investor the lesson cuts two ways. A diversified holding of many shares will include plenty of disappointments, and that is normal. Over long periods a small fraction of companies produce most of the market's gains, so an index investor can be wrong about most holdings and still do well. Judging a strategy by its many small failures misses how it actually earns.",
+    "The same pattern applies to behaviour. Housel suggests that what a person does in a few rare moments, such as staying calm during a crash, can matter more than everything they do on ordinary days. Most of the time nothing important happens. The decisions made during the unusual stretches carry most of the weight, which is why preparing for them in advance is worth the effort."
+   ]
+  },
+  {
    "title": "Wealth is what you don't see",
    "text": [
     "Housel makes a distinction that is easy to miss. Getting wealthy and staying wealthy are different skills. Earning a high income can produce a visible lifestyle, but a visible lifestyle is not the same as wealth. Wealth, in his telling, is the money a person has not yet spent. It is the car that was never bought, the house that was never upgraded and the investment account that kept growing because nobody touched it.",
     "He sums up the point in a line that gets to the heart of the matter: wealth is what you don't see. Many people who look rich are spending nearly all their income, and so have little left when a job disappears or a market falls. Others who look ordinary have quietly accumulated savings, and that hidden reserve gives them time, choices and calm when others are forced into bad decisions.",
     "Housel argues that the ability to stop spending is worth more than the ability to earn. Income has a ceiling set by circumstances, while the gap between income and spending can be widened at any income level. Saving therefore depends on restraint, and restraint is hard, because the rewards of spending are immediate and visible while the rewards of saving are deferred and invisible. Few people are rewarded for a car they chose not to buy.",
-    "A healthy financial life, on this view, has less to do with impressive purchases than with a steady habit of keeping some distance between what comes in and what goes out. Housel's advice is modest and practical. Decide on a savings rate you can live with, automate it where possible, and let the unseen part of your wealth do its work, quietly, for years.",
-    "Housel notes that people tend to remember the wealthy in a way that highlights their results and forgets their risks. The visible success of a few people who took large gambles and won is common knowledge, while the far larger number who took similar gambles and lost are rarely discussed. Quiet saving never makes headlines, which is part of why it is so rarely praised."
+    "A healthy financial life, on this view, has less to do with impressive purchases than with a steady habit of keeping some distance between what comes in and what goes out. Housel's advice is modest and practical. Decide on a savings rate you can live with, automate it where possible, and let the unseen part of your wealth do its work, quietly, for years."
+   ]
+  },
+  {
+   "title": "Money buys control over time",
+   "text": [
+    "Housel calls the ability to do what you want, when you want, with whom you want, the highest dividend money pays. Freedom over one's own time is, in his view, a stronger source of contentment than the things money can buy. He draws on research by the psychologist Angus Campbell, who found that a sense of control over one's life predicted wellbeing better than income alone.",
+    "Savings make that control possible. A cushion of money lets a person leave a bad job, wait for a better offer, take time with a sick parent or turn down work that does not fit. Each of these choices is a kind of independence, and each depends on money that was kept rather than spent. Even a few months of expenses in reserve changes how a person feels about a hard week at work.",
+    "Housel contrasts this with the way many modern jobs are organised. Earlier generations often earned less but had work with clear edges, so that the job ended when they left the farm or the factory. Knowledge work follows people home. Higher pay has come with less control over attention, and Housel thinks this helps explain why rising incomes have not produced matching gains in satisfaction.",
+    "He adds a related observation about how others see us. People who buy expensive things often hope to earn admiration, yet observers tend to admire the object and imagine themselves owning it. The buyer gets less respect than expected. Kindness and humility, he suggests, earn more regard than a car, and they cost nothing to keep."
    ]
   },
   {
@@ -2378,8 +2407,7 @@ const Map<String, String> kEmbeddedSummaries = {
     "Housel's concept of room for error is perhaps the most useful idea in the book. The future is unpredictable, so a plan should leave space for things to go wrong. A person who needs a specific return by a specific date has no margin when markets fall, and the plan breaks. A person with savings, flexible goals and a manageable debt load can absorb a bad year and keep going. Margin of safety is the goal, not optimal efficiency.",
     "Housel also argues that surprises are normal. Over a long life, a person will almost certainly face events they did not plan for, such as illness, job loss, a change in family circumstances or a sudden shift in their own tastes. Plans that assume the future will look like the recent past are fragile. Good planning accepts that preferences change, and that a goal chosen at thirty may look different at fifty.",
     "Risk taking, in this framework, is about survival first. Housel's examples show people who were right about an investment and still ruined themselves, because they borrowed too much or had no cash reserve when the market fell. Being right on paper is not enough if you cannot hold the position through the downturn. The aim is to stay in the game long enough for the favourable outcomes to arrive.",
-    "Housel closes his argument where it began, with humility about what we know and about what we can control. We cannot choose the markets we are given or the luck we receive. We can choose how much margin we leave, how steady our savings are, and how calmly we respond when events go badly. Those choices, repeated for decades, make the difference between a financial life that breaks under surprise and one that absorbs it.",
-    "None of this means that risk should be avoided altogether. Housel is clear that some risk is the price of growth. The lesson is to choose risks that a person can survive, to keep enough cash for the bad years and to accept that a plan which works in most scenarios may still fail in a few. A plan that survives its failures is worth more than one that is optimal only on paper."
+    "Housel closes his argument where it began, with humility about what we know and about what we can control. We cannot choose the markets we are given or the luck we receive. We can choose how much margin we leave, how steady our savings are, and how calmly we respond when events go badly. Those choices, repeated for decades, make the difference between a financial life that breaks under surprise and one that absorbs it."
    ]
   }
  ],
@@ -2699,7 +2727,7 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
-  'summaries/thinking-fast-and-slow.json?v=47910ab604d7': r'''
+  'summaries/thinking-fast-and-slow.json?v=9a97eb9cbd76': r'''
 {
  "format": 1,
  "book": "thinking-fast-and-slow",
@@ -2707,16 +2735,15 @@ const Map<String, String> kEmbeddedSummaries = {
  "author": "Daniel Kahneman",
  "year": 2011,
  "language": "en",
- "words": 2251,
- "minutes": 15,
+ "words": 2374,
+ "minutes": 16,
  "parts": [
   {
    "title": "Two characters in one head",
    "text": [
     "Daniel Kahneman, a psychologist who won the Nobel Prize in economics in 2002, describes the mind as the work of two characters. He calls them System 1 and System 2. System 1 works automatically and fast, with little effort and no sense of control: it reads anger in a face, finishes the phrase bread and butter, and drives a car on an empty road. System 2 is slow and deliberate: it multiplies 17 by 24, checks whether an argument holds and fills in a tax form. We identify with System 2, the conscious self that reasons and chooses, yet most of what we think and do starts in System 1.",
     "System 2 has one weakness that matters more than any other: it is lazy. Effort is costly, and the mind follows what Kahneman calls \"the law of least effort\". So System 2 often accepts what System 1 offers without checking. The classic test is a puzzle. A bat and a ball cost $1.10 together, and the bat costs $1 more than the ball. How much is the ball? A number comes to mind at once, 10 cents, and it is wrong. If the ball cost 10 cents, the bat would cost $1.10 and the two together $1.20. The right answer is 5 cents.",
-    "More than half of the students tested at Harvard, MIT and Princeton gave the intuitive answer, and at less selective universities more than 80 per cent did. They could have solved it; they simply did not check. Attention is limited too. In a film made by Christopher Chabris and Daniel Simons, viewers asked to count the passes of a basketball team often fail to see a woman in a gorilla suit who walks across the court and thumps her chest. About half of them never notice her, and they are sure they would have.",
-    "None of this makes System 1 the enemy. It is the source of most of what we do well, from understanding speech to the quick judgments of an experienced nurse. The trouble is that it cannot be switched off, and it does not know what it does not know. The rest of the book maps the places where its answers go wrong, and the moments when it pays to call on the slower system."
+    "More than half of the students tested at Harvard, MIT and Princeton gave the intuitive answer, and at less selective universities more than 80 per cent did. They could have solved it; they simply did not check. Attention is limited too. In a film made by Christopher Chabris and Daniel Simons, viewers asked to count the passes of a basketball team often fail to see a woman in a gorilla suit who walks across the court and thumps her chest. About half of them never notice her, and they are sure they would have."
    ]
   },
   {
@@ -2752,8 +2779,16 @@ const Map<String, String> kEmbeddedSummaries = {
     "As a young officer in the Israeli army, Kahneman helped assess candidates for officer training. In one test, eight soldiers with no assigned leader had to get a long log over a wall without letting it touch the wall. The assessors watched, felt sure who would make good leaders and wrote confident predictions. Months later, reports from the officer school showed their forecasts were only slightly better than blind guesses. The next group of candidates arrived, and the assessors felt just as sure as before.",
     "He calls this the illusion of validity: confidence comes from how coherent a story is, and says little about whether it is true. Finance offers a large test. The economist Terrance Odean studied the trades of 10,000 brokerage accounts and found that, on average, the shares investors sold went on to do better than the shares they bought, by 3.2 percentage points a year. At one investment firm, Kahneman found that the rankings of its advisers from one year to the next had a correlation of about zero. The firm's bonuses were rewarding luck.",
     "Experts lose to simple formulas more often than they believe. Building on the work of Paul Meehl, Kahneman reports that in study after study a few facts, weighed by a rule, predicted outcomes as well as trained judgment or better. With the psychologist Gary Klein he concludes that intuition can be trusted only in a world regular enough to be predictable, and only after long practice with quick feedback. A firefighter or a chess master qualifies. A stock picker or a political pundit does not.",
-    "The same overconfidence wrecks plans. Kahneman once led a team writing a school textbook on judgment. After a year, everyone guessed the job would take about two years more. He asked the most experienced member how long similar teams had taken. About 40 per cent never finished, and none had finished in less than seven years. The team carried on anyway. The book took eight more years, and was never used.",
-    "His remedies are practical. Take the outside view: before trusting your own forecast, find out how similar projects went. And run a premortem, an idea of Klein's: before a decision is final, ask the team to imagine that a year has passed and the plan has failed, then write the story of how it happened."
+    "The same overconfidence wrecks plans. Kahneman once led a team writing a school textbook on judgment. After a year, everyone guessed the job would take about two years more. He asked the most experienced member how long similar teams had taken. About 40 per cent never finished, and none had finished in less than seven years. The team carried on anyway. The book took eight more years, and was never used."
+   ]
+  },
+  {
+   "title": "Plans that ignore the record",
+   "text": [
+    "Kahneman describes a time he helped write a school textbook with a team of colleagues. Asked to guess how long the project would take, the members gave estimates of around two years. One of them, an expert on curriculum projects, then recalled how similar teams had fared. Many never finished, and those that did took seven to ten years. The team carried on anyway and needed about eight years.",
+    "He calls this the planning fallacy: forecasts that picture the best case for one's own project and ignore how comparable projects have gone. Builders, governments and households all show it. Kitchen renovations, railway lines and new software routinely cost more and take longer than planned, and the people involved are usually surprised each time.",
+    "The remedy is to take what Kahneman calls the outside view. Before trusting the details of a plan, find a reference class of similar efforts and look at their real outcomes. Start from that base rate and adjust it only as far as specific evidence justifies. The inside view feels richer because it is full of detail, yet the plain statistics of past cases are usually the better guide.",
+    "Kahneman links the error to optimism, which he treats as both a blessing and a hazard. Optimists are persistent and resilient, and many entrepreneurs owe their success to it. The same confidence leads people to underestimate risks and to neglect competitors. A useful check is the premortem: imagine the project has failed a year from now and write down why."
    ]
   },
   {
