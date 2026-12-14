@@ -506,7 +506,10 @@ class NewsRowCard extends StatelessWidget {
                     weight: FontWeight.w600,
                     height: 1.14,
                     spacing: -0.3,
-                    color: read ? p.inkMuted : p.ink,
+                    // Full contrast, read or not: a headline on a card is
+                    // never greyed (a read one used to fall to inkMuted,
+                    // which read as a dimmed, disabled card).
+                    color: p.ink,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -548,7 +551,11 @@ class NewsCarousel extends StatefulWidget {
     this.onShown,
     this.height = 214,
     this.name = 'news-row',
+    this.dots = false,
   });
+
+  /// A quiet page indicator under the cards ([NewsPageDots]).
+  final bool dots;
 
   final List<Pill> stories;
   final bool Function(Pill) isRead;
@@ -642,7 +649,75 @@ class _NewsCarouselState extends State<NewsCarousel> {
                 ),
               ),
             ),
+            if (widget.dots && count > 1) ...[
+              const SizedBox(height: 14),
+              NewsPageDots(
+                key: ValueKey('${widget.name}-dots'),
+                controller: pages,
+                count: count,
+              ),
+            ],
           ],
+        );
+      },
+    );
+  }
+}
+
+/// A page indicator in the quiet manner of a system pager: tiny dots, the
+/// current one drawn out into a short pill, all in the ink at low alpha so
+/// it sits under the cards without competing with them. It follows the
+/// swipe continuously, the pill sliding from one dot to the next.
+class NewsPageDots extends StatelessWidget {
+  const NewsPageDots({
+    super.key,
+    required this.controller,
+    required this.count,
+  });
+
+  final PageController controller;
+  final int count;
+
+  static const double _dot = 5, _pill = 16, _space = 6;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ink = context.p.ink;
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final double at =
+            controller.hasClients && controller.position.haveDimensions
+            ? (controller.page ?? 0)
+            : controller.initialPage.toDouble();
+        final int shown = at.round().clamp(0, count - 1);
+        return Semantics(
+          container: true,
+          value: context.l10n.challengesPage(shown + 1, count),
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (int i = 0; i < count; i++)
+                  Builder(
+                    builder: (context) {
+                      final double near = (1 - (at - i).abs()).clamp(0.0, 1.0);
+                      return Container(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: _space / 2,
+                        ),
+                        width: _dot + (_pill - _dot) * near,
+                        height: _dot,
+                        decoration: BoxDecoration(
+                          color: ink.withValues(alpha: 0.16 + 0.54 * near),
+                          borderRadius: BorderRadius.circular(_dot / 2),
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+          ),
         );
       },
     );

@@ -717,7 +717,23 @@ void main() {
     expect(NewsPaper.today(), isEmpty);
   });
 
-  testWidgets('as a row: compact cards to swipe, no dots, and All of today, '
+  test('mixed: every story of the day, the desks dealt so neighbours '
+      'differ', () {
+    NewsPaper.adopt('2026-11-16', desks());
+    final List<Pill> mixed = NewsPaper.mixed();
+    expect(mixed.length, NewsPaper.today().length);
+    expect(mixed.first.id, 'news-2026-11-16-eggs');
+    expect({for (final p in mixed) p.id}, {
+      for (final p in NewsPaper.today()) p.id,
+    });
+    // Six of economics and one of the world: the world's comes second,
+    // dealt in the first round, not last as in the paper's order.
+    expect(mixed[1].id, 'news-2026-11-16-war');
+    expect(NewsPaper.today().last.id, 'news-2026-11-16-war');
+  });
+
+  testWidgets('as a row: every story of the day to swipe, a quiet page '
+      'indicator, and See all, '
       'which opens the day by desk, and a desk its own page', (tester) async {
     final app = await _app({});
     NewsPaper.adopt('2026-11-16', desks());
@@ -732,12 +748,15 @@ void main() {
     );
     expect(first.hitTestable(), findsOneWidget);
     // The next card peeks at the edge.
+    // ...and it is of another desk: the world's, dealt between economics.
     final Finder second = find.byKey(
-      const ValueKey('explore-news-2026-11-16-rates'),
+      const ValueKey('explore-news-2026-11-16-war'),
     );
     expect(second, findsOneWidget);
     expect(tester.getRect(second).left, lessThan(390));
-    expect(find.byKey(const ValueKey('news-row-dots')), findsNothing);
+    expect(find.byKey(const ValueKey('news-row-dots')), findsOneWidget);
+    expect(find.text('See all'), findsOneWidget);
+    expect(find.text('NOV 16'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('news-play-news-2026-11-16-eggs')),
       findsOneWidget,

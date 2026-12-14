@@ -224,11 +224,24 @@ class _Masthead extends StatelessWidget {
   }
 }
 
+/// The day's whole paper, as Explore's "See all" opens it: the masthead,
+/// the desks, the lead and a row per desk. Its sections come one after
+/// another ([_today], then [after]), so the week's news can follow as a
+/// section of its own ("This week") without the page changing shape.
 class NewsTodayPage extends StatelessWidget {
-  const NewsTodayPage({super.key, required this.isRead, this.onRead});
+  const NewsTodayPage({
+    super.key,
+    required this.isRead,
+    this.onRead,
+    this.after = const [],
+  });
 
   final bool Function(Pill) isRead;
   final NewsReadAt? onRead;
+
+  /// Sections laid after today's, each with its own head: where "This
+  /// week" goes.
+  final List<Widget> after;
 
   static Future<void> open(
     BuildContext context, {
@@ -277,48 +290,59 @@ class NewsTodayPage extends StatelessWidget {
             }
           },
         ),
-        if (lead != null) ...[
-          const SizedBox(height: 18),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SizedBox(
-              height: _grown(context, 300),
-              child: NewsRowCard(
-                pill: lead,
-                read: isRead(lead),
-                lead: true,
-                title: 26,
-                onTap: () => _openStory(context, lead, onRead),
-              ),
-            ),
-          ),
-        ],
-        for (final String desk in desks)
-          if (_ofDesk(stories, desk, skip: lead) case final List<Pill> row
-              when row.isNotEmpty) ...[
-            const SizedBox(height: 30),
-            _DeskHead(
-              desk: desk,
-              count: row.length,
-              onSeeAll: () => NewsDeskPage.open(
-                context,
-                desk: desk,
-                isRead: isRead,
-                onRead: onRead,
-              ),
-            ),
-            const SizedBox(height: 12),
-            NewsCarousel(
-              name: 'news-desk-$desk',
-              stories: row,
-              isRead: isRead,
-              height: _grown(context, 200),
-              onOpen: (pill) => _openStory(context, pill, onRead),
-            ),
-          ],
+        ..._today(context, stories, desks, lead),
+        ...after,
       ],
     );
   }
+
+  /// Today's section: the lead large, then a row per desk.
+  List<Widget> _today(
+    BuildContext context,
+    List<Pill> stories,
+    List<String> desks,
+    Pill? lead,
+  ) => [
+    if (lead != null) ...[
+      const SizedBox(height: 18),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: SizedBox(
+          height: _grown(context, 300),
+          child: NewsRowCard(
+            pill: lead,
+            read: isRead(lead),
+            lead: true,
+            title: 26,
+            onTap: () => _openStory(context, lead, onRead),
+          ),
+        ),
+      ),
+    ],
+    for (final String desk in desks)
+      if (_ofDesk(stories, desk, skip: lead) case final List<Pill> row
+          when row.isNotEmpty) ...[
+        const SizedBox(height: 30),
+        _DeskHead(
+          desk: desk,
+          count: row.length,
+          onSeeAll: () => NewsDeskPage.open(
+            context,
+            desk: desk,
+            isRead: isRead,
+            onRead: onRead,
+          ),
+        ),
+        const SizedBox(height: 12),
+        NewsCarousel(
+          name: 'news-desk-$desk',
+          stories: row,
+          isRead: isRead,
+          height: _grown(context, 200),
+          onOpen: (pill) => _openStory(context, pill, onRead),
+        ),
+      ],
+  ];
 
   static List<Pill> _ofDesk(List<Pill> stories, String desk, {Pill? skip}) => [
     for (final Pill p in stories)
