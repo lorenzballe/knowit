@@ -45,12 +45,12 @@
       <div id="pic"><svg id="svg"></svg></div>
       <div id="why" class="gone">
         <p class="big">Around the vent grille</p>
-        <p class="body">A hole in the bare wall would be hard to hide. So the four chipped away around the grille of the ventilation duct. It opened onto an unguarded service corridor, and from there they could reach the roof.</p>
+        <p class="body">A hole in bare wall would show, so they chipped around the vent grille, into an unguarded corridor and up to the roof.</p>
       </div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Tap the spot where you would dig.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>They didn't break the wall: they widened the duct already through it.</div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>They didn't break the wall: they widened the duct through it.</div>
     <div class="foot"><span class="src">Source · Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022).</span></div>
   </div>
 </article>
@@ -177,7 +177,7 @@ function draw(animate){
   text(labs, wx0 - W * .07, c0, ['Chipped', 'around the', 'vent grille'], 'end', '', fs);
   // the corridor's notes beside the route, clear of the pipes
   const lx = px + Math.max(fs * .5, cw * .05);
-  const side = [text(labs, lx, H * .42, ['Service', 'corridor,', 'unguarded'], 'start', '', fs), text(labs, lx, ry + fs * 1.6, ['to the roof'], 'start', 'm', fs)];
+  const side = [text(labs, lx, Math.min(Math.max(H * .42, ry + fs * 3), floor - fs * 3), ['Service', 'corridor,', 'unguarded'], 'start', '', fs), text(labs, lx, ry + fs * 1.6, ['to the roof'], 'start', 'm', fs)];
   const reach = Math.max(...side.map(t => { try { return t.getBBox().x + t.getBBox().width; } catch (_) { return 0; } }));
   svg.querySelectorAll('.pipe').forEach(p => { if (+p.getAttribute('x1') - pw / 2 < reach + 4) p.remove(); });
 

@@ -87,7 +87,7 @@ function draw() {
   const thorax = Kit.mk('ellipse', {cx: 176, cy: 196, rx: 27, ry: 21, fill: ink}, g);
   Kit.mk('circle', {cx: 130, cy: 198, r: 14, fill: ink}, g);
   Kit.mk('circle', {cx: 125, cy: 194, r: 6, fill: bg, opacity: .85}, g);
-  lbl(262, 268, 'HER BELLY');
+  lbl(262, 270, 'HER BELLY', 'start');   // right of the hind leg, clear of it
 
   // blood drop
   Kit.mk('path', {d: 'M96 342 Q90 352 90 358 A7 7 0 0 0 104 358 Q104 352 96 342 Z', fill: '#c81d2a', stroke: ink, 'stroke-width': 1.4}, g);
