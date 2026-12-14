@@ -27,7 +27,7 @@ OUT = ROOT / "assets" / "welcome"
 CARDS = [
     "psychology-stroop-other-way",
     "space-bones-in-orbit",
-    "nature-half-mountain-tsunami",
+    "nature-mosquito-blood-eggs",
     "history-baia-sunken-city",
     "medicine-mri-field-strength",
 ]

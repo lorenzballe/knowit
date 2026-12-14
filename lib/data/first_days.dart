@@ -106,11 +106,11 @@ class FirstCard {
 const List<FirstCard> kFirstDays = [
   // Day 1.
   FirstCard(
-    'nature-half-mountain-tsunami',
+    'nature-mosquito-blood-eggs',
     day: 1,
     why:
-        'The opener: a question nobody scrolls past, drawn to the owner\'s '
-        'own bar (ESEMPI, lesson 6); one tap and the far coast is hit.',
+        'The opener: a question almost everyone answers wrong. Blood, says '
+        'nearly everyone; she lives on nectar and bites only to make eggs.',
   ),
   FirstCard(
     'food-estimated-weight-mark',
