@@ -17,13 +17,13 @@ import 'package:flutter/services.dart';
 import '../analytics.dart';
 import '../data/learn_reading.dart' show SkillTally;
 import '../data/skills.dart';
-import '../data/topics.dart' show inkOn;
+import '../data/topics.dart' show inkOn, legibleOn;
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
-import 'chunky.dart' show ChunkyButton;
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
+import 'sheet_actions.dart' show SheetPrimary;
 import 'training.dart' show SkillBadge;
 import 'ui.dart' show BackCircle;
 
@@ -72,12 +72,12 @@ class SkillsSheet extends StatelessWidget {
     return Scaffold(
       key: const ValueKey('profile-skills-sheet'),
       backgroundColor: p.surface,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: Stack(
         children: [
           // The page runs up under the way back to the top of the screen,
-          // going soft there, as Tune your mix does (BackHeaderPage).
-          Expanded(
+          // going soft there, as Tune your mix does (BackHeaderPage), and
+          // down under Done, which floats on a soft fade of the page.
+          Positioned.fill(
             child: BackHeaderPage(
               header: Row(
                 children: [
@@ -86,14 +86,19 @@ class SkillsSheet extends StatelessWidget {
               ),
               builder: (context, top) => ListView(
                 key: const ValueKey('profile-skills-list'),
-                padding: EdgeInsets.fromLTRB(20, top + 18, 20, 12),
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  top + 18,
+                  20,
+                  (foot > 0 ? foot : 16) + SheetPrimary.height + 36,
+                ),
                 children: [
                   Semantics(
                     header: true,
                     child: Text(
                       l.skillsRowTitle,
                       style: AppText.display(
-                        size: 31,
+                        size: 30,
                         weight: FontWeight.w600,
                         height: 1.12,
                         spacing: -0.5,
@@ -105,34 +110,91 @@ class SkillsSheet extends StatelessWidget {
                   Text(
                     l.trainingEmpty,
                     style: AppText.body(
-                      size: 15,
+                      size: 14.5,
                       height: 1.4,
-                      color: p.ink.withValues(alpha: 0.62),
+                      color: p.ink.withValues(alpha: 0.55),
                     ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 24),
                   ListenableBuilder(
                     listenable: app,
                     builder: (context, _) =>
                         SkillRows(picked: app.skills, onTap: _toggle),
                   ),
-                  const SizedBox(height: 10),
                 ],
               ),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.fromLTRB(20, 8, 20, foot > 0 ? foot : 16),
-            child: ChunkyButton(
-              key: const ValueKey('profile-skills-done'),
-              label: l.skillsDone,
-              fill: p.inverse,
-              ink: p.onInverse,
-              height: 58,
-              onPressed: () => Navigator.of(context).maybePop(),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: IgnorePointer(
+              child: Container(
+                height: (foot > 0 ? foot : 16) + SheetPrimary.height + 44,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: const [0, 0.45, 1],
+                    colors: [
+                      p.surface.withValues(alpha: 0),
+                      p.surface.withValues(alpha: 0.92),
+                      p.surface,
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 20,
+            right: 20,
+            bottom: foot > 0 ? foot : 16,
+            child: ListenableBuilder(
+              listenable: app,
+              builder: (context, _) {
+                final int n = app.skills.length;
+                return SheetPrimary(
+                  key: const ValueKey('profile-skills-done'),
+                  label: l.skillsDone,
+                  // How many are picked, quietly, beside the word.
+                  leading: n == 0 ? null : _Count(n),
+                  onTap: () => Navigator.of(context).maybePop(),
+                );
+              },
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The number picked, in a small disc of the button's own ink.
+class _Count extends StatelessWidget {
+  const _Count(this.n);
+
+  final int n;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Container(
+      constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: p.onInverse.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      child: Text(
+        '$n',
+        style: AppText.body(
+          size: 13,
+          weight: FontWeight.w700,
+          color: p.onInverse,
+        ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
       ),
     );
   }
@@ -342,9 +404,10 @@ class SkillRows extends StatelessWidget {
   );
 }
 
-/// One skill: its badge, its name in the display face, its line, and a ring
-/// that fills with its colour when it is picked. Edged in its colour;
-/// picked, edged in it whole, lit by it from under, and ticked.
+/// One skill: its mark in its colour on a soft disc of it, its name in the
+/// display face, its line, and a check that fills with its colour when it
+/// is picked. No edge: a calm raised row, washed faintly in its colour
+/// when picked.
 class SkillRow extends StatelessWidget {
   const SkillRow({
     super.key,
@@ -368,14 +431,13 @@ class SkillRow extends StatelessWidget {
   static const double largestName = 17;
   static const double largestLine = 13;
 
-  /// The edge and the room inside it, the same picked or not: picked, the
-  /// words do not move.
-  static const double inset = 13.5;
-  static const double _badge = 38;
+  /// The room inside the row, the same picked or not.
+  static const double inset = 14;
+  static const double _badge = 40;
   static const double _ring = 24;
 
   /// The room a row keeps around its words, across.
-  static const double around = 2 * inset + _badge + 12 + 10 + _ring;
+  static const double around = 2 * inset + _badge + 14 + 12 + _ring;
 
   static TextStyle nameStyle(double size) =>
       AppText.display(size: size, weight: FontWeight.w600, height: 1.15);
@@ -383,28 +445,41 @@ class SkillRow extends StatelessWidget {
   static TextStyle lineStyle(double size) =>
       AppText.body(size: size, height: 1.33);
 
-  static const Duration _turn = Duration(milliseconds: 180);
+  static const Duration _turn = Duration(milliseconds: 200);
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final p = context.p;
-    final Color tone = skill.mark(p.isDark);
-    final double edge = on ? 1.6 : 1;
+    final bool dark = p.isDark;
+    final Color tone = legibleOn(skill.mark(dark), p.surfaceRaised);
     final String name = l.skillName(skill.name);
     final String line = l.skillLine(skill.name);
     final Widget ring = AnimatedContainer(
       duration: _turn,
+      curve: Curves.easeOutCubic,
       width: _ring,
       height: _ring,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: on ? tone : Colors.transparent,
-        border: Border.all(color: on ? tone : p.lineStrong, width: 1.5),
+        border: on
+            ? null
+            : Border.all(color: p.ink.withValues(alpha: 0.2), width: 1.5),
       ),
-      child: on
-          ? Icon(Icons.check_rounded, size: 16, color: inkOn(tone))
-          : null,
+      child: AnimatedSwitcher(
+        duration: _turn,
+        transitionBuilder: (child, a) =>
+            ScaleTransition(scale: a, child: child),
+        child: on
+            ? Icon(
+                Icons.check_rounded,
+                key: const ValueKey('on'),
+                size: 16,
+                color: inkOn(tone),
+              )
+            : const SizedBox.shrink(key: ValueKey('off')),
+      ),
     );
     final Widget words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -414,11 +489,36 @@ class SkillRow extends StatelessWidget {
         Text(
           line,
           style: lineStyle(lineSize)
-              .copyWith(color: p.ink.withValues(alpha: 0.6)),
+              .copyWith(color: p.ink.withValues(alpha: 0.58)),
         ),
       ],
     );
-    final Widget badge = SkillBadge(skill: skill, size: _badge);
+    final Widget badge = Container(
+      width: _badge,
+      height: _badge,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            for (final Color h in skill.hues)
+              h.withValues(alpha: dark ? 0.22 : 0.16),
+          ],
+        ),
+      ),
+      child: CustomPaint(
+        size: const Size.square(_badge * 0.55),
+        painter: SkillGlyph(skill, tone),
+      ),
+    );
+    final Color ground = on
+        ? Color.alphaBlend(
+            tone.withValues(alpha: dark ? 0.09 : 0.08),
+            p.surfaceRaised,
+          )
+        : p.surfaceRaised;
     return Semantics(
       button: true,
       selected: on,
@@ -429,27 +529,20 @@ class SkillRow extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: EdgeInsets.all(inset - edge),
+          curve: Curves.easeOutCubic,
+          padding: const EdgeInsets.all(inset),
           decoration: BoxDecoration(
-            color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: on ? tone : tone.withValues(alpha: p.isDark ? 0.34 : 0.4),
-              width: edge,
-            ),
-            // Lit from under in its colour rather than washed in it: a
-            // yellow laid faint on the night is olive, a glow of it is
-            // still yellow.
-            boxShadow: [
-              BoxShadow(
-                color: tone.withValues(
-                  alpha: on ? (p.isDark ? 0.34 : 0.26) : 0,
-                ),
-                blurRadius: 20,
-                spreadRadius: -3,
-                offset: const Offset(0, 6),
-              ),
-            ],
+            color: ground,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: dark
+                ? null
+                : [
+                    BoxShadow(
+                      color: const Color(0xFF000000).withValues(alpha: 0.05),
+                      blurRadius: 14,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
           child: stacked
               ? Column(
@@ -463,9 +556,9 @@ class SkillRow extends StatelessWidget {
               : Row(
                   children: [
                     badge,
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 14),
                     Expanded(child: words),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     ring,
                   ],
                 ),
