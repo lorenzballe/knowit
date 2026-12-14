@@ -63,7 +63,11 @@ void main() {
   ) async {
     final List<Pill> picks = PillBank.live
         .where(
-          (p) => p.challenge is PickOne && p.scene == null && p.diagram == null,
+          (p) =>
+              p.challenge is PickOne &&
+              p.web == null &&
+              p.scene == null &&
+              p.diagram == null,
         )
         .toList();
     // economics-rent-9 is the card the audit caught; the rest a spread.
