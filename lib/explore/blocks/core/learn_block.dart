@@ -26,6 +26,7 @@ import '../../../courses/theme_course.dart';
 import '../../../data/books.dart';
 import '../../../data/genre_names.dart';
 import '../../../data/pill_bank.dart';
+import '../../../models/book_summary.dart' show SummaryRef;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../screens/card_path_screen.dart';
@@ -155,6 +156,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
             gap: 14,
             builder: (context, i) => _BookCard(
               book: books[i],
+              heard: BookCover.canListen(app, books[i]),
               onTap: () {
                 host.note(section, 'book opened', {'book': books[i].id});
                 openBookPage(context, app, books[i], weekly: weekly);
@@ -591,10 +593,18 @@ class _CourseCard extends StatelessWidget {
 
 /// One book: its cover, its title, and its fifteen minutes.
 class _BookCard extends StatelessWidget {
-  const _BookCard({required this.book, required this.onTap});
+  const _BookCard({
+    required this.book,
+    required this.onTap,
+    this.heard = false,
+  });
 
   final CardBook book;
   final VoidCallback onTap;
+
+  /// Whether it can be heard ([BookCover.canListen]): headphones on its
+  /// chip only then, so the chip and the book's Listen agree.
+  final bool heard;
 
   static const double width = 108;
   static const double height = width * 1.5 + 66;
@@ -603,7 +613,8 @@ class _BookCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
-    final bool summary = PillBank.summaryOf(book.id) != null;
+    final SummaryRef? ref = PillBank.summaryOf(book.id);
+    final bool summary = ref != null;
     return Semantics(
       button: true,
       label: '${book.book.title}, ${l.learnBookDuration}',
@@ -625,9 +636,11 @@ class _BookCard extends StatelessWidget {
                       left: 8,
                       top: 8,
                       child: GlassChip(
-                        label: context.l10n.bookMinutes(15),
+                        label: context.l10n.bookMinutes(ref.minutes),
                         ink: Colors.white,
-                        icon: Icons.headphones_rounded,
+                        icon: heard
+                            ? Icons.headphones_rounded
+                            : Icons.menu_book_rounded,
                         strong: true,
                       ),
                     ),

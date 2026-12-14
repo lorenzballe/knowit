@@ -290,7 +290,10 @@ class NewsDeskTag extends StatelessWidget {
       Container(
         width: 6,
         height: 6,
-        decoration: BoxDecoration(color: desk.color, shape: BoxShape.circle),
+        decoration: BoxDecoration(
+          color: desk.mark(context),
+          shape: BoxShape.circle,
+        ),
       ),
       const SizedBox(width: 6),
       Flexible(
@@ -506,7 +509,10 @@ class NewsRowCard extends StatelessWidget {
                     weight: FontWeight.w600,
                     height: 1.14,
                     spacing: -0.3,
-                    color: read ? p.inkMuted : p.ink,
+                    // Full contrast, read or not: a headline on a card is
+                    // never greyed (a read one used to fall to inkMuted,
+                    // which read as a dimmed, disabled card).
+                    color: p.ink,
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -548,7 +554,11 @@ class NewsCarousel extends StatefulWidget {
     this.onShown,
     this.height = 214,
     this.name = 'news-row',
+    this.dots = false,
   });
+
+  /// A quiet page indicator under the cards ([NewsPageDots]).
+  final bool dots;
 
   final List<Pill> stories;
   final bool Function(Pill) isRead;
@@ -642,7 +652,75 @@ class _NewsCarouselState extends State<NewsCarousel> {
                 ),
               ),
             ),
+            if (widget.dots && count > 1) ...[
+              const SizedBox(height: 14),
+              NewsPageDots(
+                key: ValueKey('${widget.name}-dots'),
+                controller: pages,
+                count: count,
+              ),
+            ],
           ],
+        );
+      },
+    );
+  }
+}
+
+/// A page indicator in the quiet manner of a system pager: tiny dots, the
+/// current one drawn out into a short pill, all in the ink at low alpha so
+/// it sits under the cards without competing with them. It follows the
+/// swipe continuously, the pill sliding from one dot to the next.
+class NewsPageDots extends StatelessWidget {
+  const NewsPageDots({
+    super.key,
+    required this.controller,
+    required this.count,
+  });
+
+  final PageController controller;
+  final int count;
+
+  static const double _dot = 5, _pill = 16, _space = 6;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ink = context.p.ink;
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (context, _) {
+        final double at =
+            controller.hasClients && controller.position.haveDimensions
+            ? (controller.page ?? 0)
+            : controller.initialPage.toDouble();
+        final int shown = at.round().clamp(0, count - 1);
+        return Semantics(
+          container: true,
+          value: context.l10n.challengesPage(shown + 1, count),
+          child: ExcludeSemantics(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (int i = 0; i < count; i++)
+                  Builder(
+                    builder: (context) {
+                      final double near = (1 - (at - i).abs()).clamp(0.0, 1.0);
+                      return Container(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: _space / 2,
+                        ),
+                        width: _dot + (_pill - _dot) * near,
+                        height: _dot,
+                        decoration: BoxDecoration(
+                          color: ink.withValues(alpha: 0.16 + 0.54 * near),
+                          borderRadius: BorderRadius.circular(_dot / 2),
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+          ),
         );
       },
     );
@@ -651,7 +729,7 @@ class _NewsCarouselState extends State<NewsCarousel> {
 
 /// The desks as chips: All, then each desk after a dot in its colour; the
 /// one [at] filled. A tap on one picks it (null for All).
-class NewsDeskChips extends StatelessWidget {
+class NewsDeskChips extends StatefulWidget {
   const NewsDeskChips({
     super.key,
     required this.desks,
@@ -664,50 +742,102 @@ class NewsDeskChips extends StatelessWidget {
   final ValueChanged<String?> onPick;
 
   @override
+  State<NewsDeskChips> createState() => _NewsDeskChipsState();
+}
+
+/// Drawn as Explore's subject row draws its chips: a soft ground, corners
+/// of 12, the desk's dot in its colour; lit in the desk's colour when
+/// chosen, "All" in the page's inverse. A chip chosen from elsewhere (a
+/// desk's See all) is brought into view.
+class _NewsDeskChipsState extends State<NewsDeskChips> {
+  final Map<String, GlobalKey> _keys = {};
+
+  GlobalKey _keyOf(String? desk) =>
+      _keys.putIfAbsent(desk ?? '', () => GlobalKey());
+
+  @override
+  void initState() {
+    super.initState();
+    // Built again with a desk chosen (the page scrolled back up to it).
+    if (widget.at != null) _reveal();
+  }
+
+  @override
+  void didUpdateWidget(NewsDeskChips old) {
+    super.didUpdateWidget(old);
+    if (old.at != widget.at) _reveal();
+  }
+
+  void _reveal() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? chip = _keys[widget.at ?? '']?.currentContext;
+      if (!mounted || chip == null) return;
+      // The row's own scroll only: the page around it may be moving to
+      // its top at the same time.
+      final RenderObject? box = chip.findRenderObject();
+      if (box == null) return;
+      Scrollable.of(chip).position.ensureVisible(
+        box,
+        alignment: 0.5,
+        duration: const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    final String? at = widget.at;
     Widget chip(String? key) {
       final bool on = key == at;
       final NewsDesk? desk = key == null ? null : newsDeskOf(context, key);
+      final Color lit = desk?.color ?? p.inverse;
+      final Color ink = desk == null
+          ? (on ? p.onInverse : p.ink)
+          : (on ? inkOn(lit) : p.ink);
       return Padding(
-        padding: const EdgeInsets.only(right: 8),
+        key: _keyOf(key),
+        padding: const EdgeInsets.only(right: 7),
         child: Semantics(
           button: true,
           selected: on,
           child: GestureDetector(
             key: ValueKey('news-chip-${key ?? 'all'}'),
             behavior: HitTestBehavior.opaque,
-            onTap: () => onPick(key),
+            onTap: () => widget.onPick(key),
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              constraints: const BoxConstraints(minHeight: 36),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+              constraints: const BoxConstraints(minHeight: 36, minWidth: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 13),
               decoration: BoxDecoration(
-                color: on ? p.ink : p.surfaceRaised,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: on ? p.ink : p.line),
+                color: on ? lit : p.ink.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (desk != null) ...[
-                    Container(
-                      width: 6,
-                      height: 6,
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      width: 7,
+                      height: 7,
                       decoration: BoxDecoration(
-                        color: desk.color,
+                        color: on ? ink : desk.mark(context),
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 7),
+                    const SizedBox(width: 8),
                   ],
                   Text(
                     desk?.name ?? context.l10n.all,
                     style: AppText.body(
-                      size: 14,
+                      size: 13,
                       weight: FontWeight.w600,
                       height: 1.1,
-                      color: on ? p.surface : p.ink,
+                      color: on ? ink : p.ink.withValues(alpha: 0.62),
                     ),
                   ),
                 ],
@@ -723,11 +853,18 @@ class NewsDeskChips extends StatelessWidget {
     return SizedBox(
       height: MediaQuery.textScalerOf(context).scale(36).clamp(36, 54),
       child: NewsSideFade(
-        child: ListView(
+        // Every chip built, so the chosen one can be brought into view.
+        child: SingleChildScrollView(
           key: const ValueKey('news-chips'),
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(20, 0, 28, 0),
-          children: [chip(null), for (final String d in desks) chip(d)],
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              chip(null),
+              for (final String d in widget.desks) chip(d),
+            ],
+          ),
         ),
       ),
     );

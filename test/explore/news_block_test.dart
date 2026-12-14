@@ -19,6 +19,7 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/utils/share_link.dart';
 import 'package:astuto/widgets/news/news_story_page.dart';
+import 'package:astuto/widgets/news/news_today_page.dart';
 
 import 'core_harness.dart';
 
@@ -612,9 +613,7 @@ void main() {
   });
 
   testWidgets('as a pager: a story to a card across the page, every card as '
-      'tall as the tallest, the next peeking, no dots', (
-    tester,
-  ) async {
+      'tall as the tallest, the next peeking, no dots', (tester) async {
     final app = await _app({});
     NewsPaper.adopt('2026-11-16', four());
     await pumpSections(
@@ -717,7 +716,24 @@ void main() {
     expect(NewsPaper.today(), isEmpty);
   });
 
-  testWidgets('as a row: compact cards to swipe, no dots, and All of today, '
+  test('mixed: every story of the day, the desks dealt so neighbours '
+      'differ', () {
+    NewsPaper.adopt('2026-11-16', desks());
+    final List<Pill> mixed = NewsPaper.mixed();
+    expect(mixed.length, NewsPaper.today().length);
+    expect(mixed.first.id, 'news-2026-11-16-eggs');
+    expect(
+      {for (final p in mixed) p.id},
+      {for (final p in NewsPaper.today()) p.id},
+    );
+    // Six of economics and one of the world: the world's comes second,
+    // dealt in the first round, not last as in the paper's order.
+    expect(mixed[1].id, 'news-2026-11-16-war');
+    expect(NewsPaper.today().last.id, 'news-2026-11-16-war');
+  });
+
+  testWidgets('as a row: every story of the day to swipe, a quiet page '
+      'indicator, and See all, '
       'which opens the day by desk, and a desk its own page', (tester) async {
     final app = await _app({});
     NewsPaper.adopt('2026-11-16', desks());
@@ -732,12 +748,15 @@ void main() {
     );
     expect(first.hitTestable(), findsOneWidget);
     // The next card peeks at the edge.
+    // ...and it is of another desk: the world's, dealt between economics.
     final Finder second = find.byKey(
-      const ValueKey('explore-news-2026-11-16-rates'),
+      const ValueKey('explore-news-2026-11-16-war'),
     );
     expect(second, findsOneWidget);
     expect(tester.getRect(second).left, lessThan(390));
-    expect(find.byKey(const ValueKey('news-row-dots')), findsNothing);
+    expect(find.byKey(const ValueKey('news-row-dots')), findsOneWidget);
+    expect(find.text('See all'), findsOneWidget);
+    expect(find.text('NOV 16'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('news-play-news-2026-11-16-eggs')),
       findsOneWidget,
@@ -766,5 +785,58 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(NewsStoryPage), findsOneWidget);
     expect(app.seenIds, contains('news-2026-11-16-war'));
+  });
+
+  testWidgets("Today's news: a chip narrows the page in place, no new "
+      'page; a desk\'s See all does the same; All brings back the day', (
+    tester,
+  ) async {
+    final app = await _app({});
+    NewsPaper.adopt('2026-11-16', desks());
+    await pumpSections(
+      tester,
+      CoreHost(app),
+      looking('row'),
+      size: const Size(390, 1400),
+    );
+    await tester.tap(find.byKey(const ValueKey('news-all-of-today')));
+    await tester.pumpAndSettle();
+    final Finder page = find.byType(NewsTodayPage);
+    expect(page, findsOneWidget);
+    bool current() => ModalRoute.of(tester.element(page))!.isCurrent;
+    expect(current(), isTrue);
+
+    await tester.tap(
+      find.byKey(const ValueKey('news-chip-${NewsPaper.worldDesk}')),
+    );
+    await tester.pumpAndSettle();
+    expect(page, findsOneWidget);
+    expect(current(), isTrue);
+    expect(find.byType(NewsDeskPage), findsNothing);
+    expect(find.text('Talks resume between the two capitals'), findsOneWidget);
+    expect(find.text('The central bank holds its rate at 2%'), findsNothing);
+    expect(find.text('LEAD'), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('news-chip-all')));
+    await tester.pumpAndSettle();
+    expect(find.text('LEAD'), findsOneWidget);
+    expect(current(), isTrue);
+
+    final String econ = kTopics['economics']!.name;
+    await tester.ensureVisible(find.byKey(ValueKey('news-see-all-$econ')));
+    await tester.tap(find.byKey(ValueKey('news-see-all-$econ')));
+    await tester.pumpAndSettle();
+    expect(current(), isTrue);
+    expect(find.byType(NewsDeskPage), findsNothing);
+    expect(find.text('Talks resume between the two capitals'), findsNothing);
+    final ScrollableState list = tester.state(
+      find
+          .descendant(
+            of: find.byKey(const ValueKey('news-today')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(list.position.pixels, 0);
   });
 }

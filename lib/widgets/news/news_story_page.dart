@@ -330,7 +330,7 @@ class _StoryState extends State<_Story> {
           const _Gap(),
           _Label(l.newsHowWeGotHere),
           const SizedBox(height: 14),
-          _Timeline(steps: s.context, color: desk.color),
+          _Timeline(steps: s.context, color: desk.mark(context)),
         ],
         const _Gap(),
         _Keep(move: pill.barMove, ask: pill.ask),
@@ -481,14 +481,14 @@ class _Overview extends StatelessWidget {
       children: [
         if (figure) ...[
           const SizedBox(height: 18),
-          _Figure(panel: lead, color: desk.color),
+          _Figure(panel: lead, color: desk.mark(context)),
         ],
         if (s.points.isNotEmpty) ...[
           const _Gap(),
           _Label(l.newsKeyPoints),
           const SizedBox(height: 12),
           for (final String point in s.points)
-            _Point(text: point, color: desk.color, style: body),
+            _Point(text: point, color: desk.mark(context), style: body),
         ],
         const _Gap(),
         _Label(l.newsBehind),
@@ -511,7 +511,7 @@ class _Overview extends StatelessWidget {
           const _Gap(),
           _Label(l.newsHappenedBefore),
           const SizedBox(height: 12),
-          _Then(then: then, color: desk.color),
+          _Then(then: then, color: desk.mark(context)),
         ] else if (meaning != null) ...[
           const _Gap(),
           _Label(

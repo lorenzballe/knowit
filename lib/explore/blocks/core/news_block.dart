@@ -44,9 +44,16 @@ class NewsBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final String? subject = host.subject;
-    final List<Pill> stories = subject == null
-        ? NewsPaper.front()
-        : NewsPaper.ofSubject(subject);
+    final NewsLook look = NewsLook.of(section.get<String>('look'));
+    // On Explore the row swipes through every story of the day, the
+    // subjects dealt so neighbours differ ([NewsPaper.mixed]); the other
+    // looks set the front page ([NewsPaper.front], the world's stories
+    // only, which could be a single card on a day with one).
+    final List<Pill> stories = subject != null
+        ? NewsPaper.ofSubject(subject)
+        : look == NewsLook.row
+        ? NewsPaper.mixed()
+        : NewsPaper.front();
     if (stories.isEmpty) return null;
     final DateTime paper = (stories.first.scene as NewsScene).date;
     void open(Pill pill) {
@@ -60,38 +67,43 @@ class NewsBlock extends ExploreBlock with SectionLayout {
     }
 
     void shown(Pill pill) => host.seen(section, pill);
-    final NewsLook look = NewsLook.of(section.get<String>('look'));
-    final bool all = look == NewsLook.row && NewsPaper.today().length > 1;
+    final bool all = look == NewsLook.row && NewsPaper.today().isNotEmpty;
+    final Widget date = Text(
+      MaterialLocalizations.of(context)
+          .formatShortMonthDay(paper)
+          .toUpperCase(),
+      style: AppText.label(size: 11, spacing: 1.1, color: context.p.inkFaint),
+    );
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
       // The day of the paper, as a paper dates its front; on the row, the
       // way to all of the day's news.
+      // The day of the paper, as a paper dates its front; on the row, by
+      // it, See all: the day's whole paper.
       trailing: all
-          ? ShelfLink(
-              key: const ValueKey('news-all-of-today'),
-              label: context.l10n.newsAllOfToday,
-              onTap: () {
-                Analytics.capture('news all of today', {
-                  'paper': NewsPaper.date,
-                });
-                NewsTodayPage.open(
-                  context,
-                  isRead: host.isRead,
-                  onRead: host.app.markReadElsewhere,
-                );
-              },
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                date,
+                const SizedBox(width: 6),
+                ShelfLink(
+                  key: const ValueKey('news-all-of-today'),
+                  label: context.l10n.newsSeeAll,
+                  onTap: () {
+                    Analytics.capture('news all of today', {
+                      'paper': NewsPaper.date,
+                    });
+                    NewsTodayPage.open(
+                      context,
+                      isRead: host.isRead,
+                      onRead: host.app.markReadElsewhere,
+                    );
+                  },
+                ),
+              ],
             )
-          : Text(
-              MaterialLocalizations.of(context)
-                  .formatShortMonthDay(paper)
-                  .toUpperCase(),
-              style: AppText.label(
-                size: 11,
-                spacing: 1.1,
-                color: context.p.inkFaint,
-              ),
-            ),
+          : date,
       child: switch (look) {
         NewsLook.front => NewsFront(
           stories: stories,
@@ -113,6 +125,7 @@ class NewsBlock extends ExploreBlock with SectionLayout {
         ),
         NewsLook.row => NewsCarousel(
           stories: stories,
+          dots: true,
           isRead: host.isRead,
           onShown: shown,
           onOpen: open,

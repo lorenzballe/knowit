@@ -445,7 +445,7 @@ class _Moment extends StatelessWidget {
             year: told ? line.year : null,
             right: right,
           ),
-          child: MomentWords(line: line, min: 13, max: 21),
+          child: MomentWords(line: line, min: 13, max: 32),
         ),
       ),
     );
@@ -1326,6 +1326,8 @@ class MomentWords extends StatelessWidget {
     ink: line.pill.ink,
     min: min,
     max: max,
-    alignment: max == null ? const Alignment(-1, -0.3) : Alignment.centerLeft,
+    alignment: max == null
+        ? const Alignment(-1, -0.3)
+        : const Alignment(-1, -0.15),
   );
 }

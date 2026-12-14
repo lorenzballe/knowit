@@ -23,6 +23,7 @@ import '../state/app_state.dart';
 import '../sync/book_audio_client.dart';
 import '../theme.dart';
 import '../widgets/premium.dart';
+import '../widgets/sheet_actions.dart';
 import 'book_player.dart';
 import 'book_player_view.dart';
 import 'summary_reader.dart';
@@ -89,19 +90,11 @@ class SummaryBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 54),
-          child: FilledButton(
-            key: const ValueKey('summary-read'),
-            style: FilledButton.styleFrom(
-              backgroundColor: p.inverse,
-              foregroundColor: p.onInverse,
-              shape: const StadiumBorder(),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-            ),
-            onPressed: () => openSummary(context, app, book, weekly: weekly),
-            child: _Label(icon: Icons.menu_book_rounded, text: read),
-          ),
+        SheetPrimary(
+          key: const ValueKey('summary-read'),
+          label: read,
+          leading: const Icon(Icons.menu_book_rounded),
+          onTap: () => openSummary(context, app, book, weekly: weekly),
         ),
         if (underway && summary != null) ...[
           const SizedBox(height: 10),
@@ -136,33 +129,21 @@ class SummaryBlock extends StatelessWidget {
         ],
         if (listen) ...[
           const SizedBox(height: 10),
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 54),
-            child: OutlinedButton(
-              key: const ValueKey('summary-listen'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: p.ink,
-                side: BorderSide(color: p.lineStrong, width: 1.2),
-                shape: const StadiumBorder(),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 12,
-                ),
-              ),
-              onPressed: () => _listen(context, summary, mine, place, whole),
-              child: _Label(
-                icon: !_going(mine)
-                    ? Icons.headphones_rounded
-                    : mine!.playing
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
-                text: !_going(mine)
-                    ? l.summaryListenFor(summaryRef.minutes)
-                    : mine!.playing
-                    ? l.summaryPause
-                    : l.summaryResume,
-              ),
+          SheetTonal(
+            key: const ValueKey('summary-listen'),
+            label: !_going(mine)
+                ? l.summaryListenFor(summaryRef.minutes)
+                : mine!.playing
+                ? l.summaryPause
+                : l.summaryResume,
+            leading: Icon(
+              !_going(mine)
+                  ? Icons.headphones_rounded
+                  : mine!.playing
+                  ? Icons.pause_rounded
+                  : Icons.play_arrow_rounded,
             ),
+            onTap: () => _listen(context, summary, mine, place, whole),
           ),
         ],
         if (!whole) ...[
@@ -278,31 +259,6 @@ class SummaryBlock extends StatelessWidget {
 
 /// An icon and its words, the words fading at the edge rather than
 /// spilling where a small phone and a large text leave no room.
-class _Label extends StatelessWidget {
-  const _Label({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 19),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: AppText.body(size: 16, weight: FontWeight.w700, height: 1.2),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// One part of a summary on its book's page: its number and title, and
 /// whether it is read, still to read, or for Astute+; the one being read
 /// aloud lit.

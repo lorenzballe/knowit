@@ -32,8 +32,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
-import '../../../sync/book_audio_client.dart' show BookAudioClient;
-import '../../../books/book_player_view.dart' show bookPlayerRoom;
+import '../../../books/book_player_view.dart'
+    show bookAudioOffered, bookPlayerRoom;
 import '../../../courses/cover.dart' show CoverSpec, paintCover;
 import '../../../books/book_player.dart';
 import '../../../books/summary_entry.dart';
@@ -48,6 +48,7 @@ import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../../widgets/premium.dart';
+import '../../../widgets/sheet_actions.dart' show SheetPrimary, SheetTonal;
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/card_thumb.dart';
@@ -107,6 +108,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
               child: WeekBook(
                 book: week,
                 read: readOf(week),
+                heard: BookCover.canListen(app, week),
                 free: !app.isPlus,
                 onTap: () => openBookPage(context, app, week, weekly: weekly),
               ),
@@ -122,6 +124,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
                 separatorBuilder: (_, _) => const SizedBox(width: 12),
                 itemBuilder: (context, i) => _BookTile(
                   book: rest[i],
+                  heard: BookCover.canListen(app, rest[i]),
                   width: width,
                   boxes: _BookTile.boxesOf(context, rest, width),
                   read: readOf(rest[i]),
@@ -149,10 +152,14 @@ class WeekBook extends StatelessWidget {
     required this.read,
     required this.free,
     required this.onTap,
+    this.heard = false,
   });
 
   final CardBook book;
   final int read;
+
+  /// Whether it can be heard ([BookCover.canListen]).
+  final bool heard;
 
   /// Whether to say it is free this week: on the free plan.
   final bool free;
@@ -204,7 +211,7 @@ class WeekBook extends StatelessWidget {
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      BookCover(book: book, width: cover, listenMark: true),
+                      BookCover(book: book, width: cover, listenMark: heard),
                       if (read >= book.cards.length)
                         const Positioned(
                           right: 6,
@@ -372,16 +379,16 @@ class BookCover extends StatelessWidget {
   final CardBook book;
   final double width;
 
-  /// Whether a shelf's cover says, with headphones on its foot, that the
-  /// book can be heard as well as read (it has a summary, and the voice is
-  /// there to read it).
+  /// Whether the cover says, with headphones on its foot, that the book can
+  /// be heard as well as read: pass [canListen].
   final bool listenMark;
 
-  /// Whether [book] can be heard: a summary, and a voice to read it.
-  static bool canListen(CardBook book) =>
-      PillBank.summaryOf(book.id) != null &&
-      BookAudioClient.reachable() &&
-      !BookAudioClient.unconfigured.value;
+  /// Whether [book] can be heard: a summary, and the voice offered to read
+  /// it ([bookAudioOffered]: the server's switch and a reachable, configured
+  /// voice). The one test behind the headphones on a cover, the minutes
+  /// chip on Learn and Listen on the book's page, so they always agree.
+  static bool canListen(AppState app, CardBook book) =>
+      PillBank.summaryOf(book.id) != null && bookAudioOffered(app);
 
   /// What the cover shows.
   static CoverSpec specOf(CardBook book) => CoverSpec(
@@ -439,7 +446,7 @@ class BookCover extends StatelessWidget {
         ),
       ),
     );
-    if (!listenMark || !canListen(book)) return cover;
+    if (!listenMark) return cover;
     return Stack(
       children: [
         cover,
@@ -530,7 +537,11 @@ class _BookTile extends StatelessWidget {
     this.width = rowWidth,
     this.line = false,
     this.boxes,
+    this.heard = false,
   });
+
+  /// Whether it can be heard ([BookCover.canListen]).
+  final bool heard;
 
   /// The tile's width in the row.
   static const double rowWidth = 116;
@@ -646,7 +657,7 @@ class _BookTile extends StatelessWidget {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  BookCover(book: book, width: width, listenMark: true),
+                  BookCover(book: book, width: width, listenMark: heard),
                   // A book read whole says so, where a locked one shows
                   // its lock.
                   if (read >= book.cards.length)
@@ -814,7 +825,13 @@ class BookScreen extends StatelessWidget {
                     bookPlayerRoom(context),
               ),
               children: [
-                Center(child: BookCover(book: book, width: 168)),
+                Center(
+                  child: BookCover(
+                    book: book,
+                    width: 168,
+                    listenMark: BookCover.canListen(app, book),
+                  ),
+                ),
                 const SizedBox(height: 22),
                 Text(
                   book.book.title,
@@ -894,21 +911,10 @@ class BookScreen extends StatelessWidget {
                     weekly: weekly,
                   )
                 else
-                  SizedBox(
-                    height: 54,
-                    child: FilledButton(
-                      key: const ValueKey('book-go'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: p.inverse,
-                        foregroundColor: p.onInverse,
-                        shape: const StadiumBorder(),
-                      ),
-                      onPressed: () => _openAt(context, next == -1 ? 0 : next),
-                      child: Text(
-                        go,
-                        style: AppText.body(size: 16, weight: FontWeight.w700),
-                      ),
-                    ),
+                  SheetPrimary(
+                    key: const ValueKey('book-go'),
+                    label: go,
+                    onTap: () => _openAt(context, next == -1 ? 0 : next),
                   ),
                 if (picksOf(book.id) case final List<(Founder, BookPick)> picks
                     when picks.isNotEmpty) ...[
@@ -954,24 +960,10 @@ class BookScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  SizedBox(
-                    height: 50,
-                    child: OutlinedButton(
-                      key: const ValueKey('book-go'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: p.ink,
-                        side: BorderSide(color: p.lineStrong, width: 1.2),
-                        shape: const StadiumBorder(),
-                      ),
-                      onPressed: () => _openAt(context, next == -1 ? 0 : next),
-                      child: Text(
-                        go,
-                        style: AppText.body(
-                          size: 15.5,
-                          weight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
+                  SheetTonal(
+                    key: const ValueKey('book-go'),
+                    label: go,
+                    onTap: () => _openAt(context, next == -1 ? 0 : next),
                   ),
                   const SizedBox(height: 6),
                 ],
@@ -1543,6 +1535,10 @@ class LibraryScreen extends StatelessWidget {
                           if (r * across + c < books.length)
                             _BookTile(
                               book: books[r * across + c],
+                              heard: BookCover.canListen(
+                                app,
+                                books[r * across + c],
+                              ),
                               width: width,
                               line: true,
                               boxes: _BookTile.boxesOf(

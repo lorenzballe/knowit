@@ -22,6 +22,10 @@ class NewsDesk {
   final String name;
   final Color color;
 
+  /// The colour as a dot, rule or word on the page: on paper the pale
+  /// desks (Economics' yellow, Sport's lime) are deepened so they show.
+  Color mark(BuildContext context) => legibleOn(color, context.p.surface);
+
   static NewsDesk of(BuildContext context, Pill pill) {
     if (NewsPaper.isWorld(pill)) {
       return NewsDesk(context.l10n.newsWorld, context.p.ink);
@@ -91,7 +95,10 @@ class NewsEyebrow extends StatelessWidget {
         Container(
           width: size * 0.62,
           height: size * 0.62,
-          decoration: BoxDecoration(color: desk.color, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: desk.mark(context),
+            shape: BoxShape.circle,
+          ),
         ),
         SizedBox(width: size * 0.62),
         Flexible(

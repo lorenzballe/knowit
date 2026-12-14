@@ -9,11 +9,13 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
+import '../data/topics.dart' show legibleOn;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
 import 'course_progress.dart';
+import 'cover.dart' show subjectMarkPath;
 import 'courses.dart';
 import 'voice.dart';
 import 'voice_player_view.dart';
@@ -47,8 +49,12 @@ String kindName(LessonKind k) => switch (k) {
 /// mix does (BackHeaderPage). [builder] is given the room to leave at the
 /// page's top.
 class _Page extends StatelessWidget {
-  const _Page({required this.title, required this.builder});
+  const _Page({required this.title, required this.builder, this.large = false});
   final String title;
+
+  /// Whether the page sets its own large title at its top ([_LargeHead]),
+  /// leaving the row at the top to the way back alone.
+  final bool large;
   final Widget Function(BuildContext context, double top) builder;
 
   @override
@@ -70,7 +76,7 @@ class _Page extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      title,
+                      large ? '' : title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
@@ -98,8 +104,8 @@ class _Page extends StatelessWidget {
 
 // ── All subjects ────────────────────────────────────────────────────────
 
-/// Every subject as a big coloured tile, how far the reader is in its
-/// courses under its name; on a subject's page, its courses straight away.
+/// Every subject as a glass tile under a large title: its mark, its name,
+/// and how many courses and lessons it holds, or, once begun, how far.
 class CoursesScreen extends StatefulWidget {
   const CoursesScreen({super.key, this.subject});
   final String? subject;
@@ -125,25 +131,203 @@ class _CoursesScreenState extends State<CoursesScreen> {
       );
       return SubjectCoursesScreen(subject: s);
     }
+    final List<MixSubject> shown = [
+      for (final s in kMixSubjects)
+        if (coursesOf(s.key).isNotEmpty) s,
+    ];
+    final int courses = shown.fold(0, (n, s) => n + coursesOf(s.key).length);
     return _Page(
       title: 'Courses',
+      large: true,
       builder: (context, top) => ListenableBuilder(
         listenable: CourseProgress.instance,
-        builder: (context, _) => GridView.builder(
+        builder: (context, _) => CustomScrollView(
           key: const ValueKey('courses-list'),
-          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 32),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 14,
-            crossAxisSpacing: 14,
-            childAspectRatio: 1.45,
-          ),
-          itemCount: kMixSubjects.length,
-          itemBuilder: (context, i) => _SubjectTile(subject: kMixSubjects[i]),
+          slivers: [
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(20, top + 4, 20, 22),
+              sliver: SliverToBoxAdapter(
+                child: _LargeHead(
+                  title: 'Courses',
+                  line: '${shown.length} subjects · $courses courses',
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+              sliver: SliverGrid.builder(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.12,
+                ),
+                itemCount: shown.length,
+                itemBuilder: (context, i) => _SubjectTile(subject: shown[i]),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+}
+
+/// A page's large title, as Apple Books and the area pages set theirs: the
+/// serif at 34, tight, and a quiet line under it; a subject's mark before
+/// it where there is one.
+class _LargeHead extends StatelessWidget {
+  const _LargeHead({required this.title, required this.line, this.subject});
+  final String title;
+  final String line;
+  final MixSubject? subject;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final MixSubject? s = subject;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (s != null) ...[
+          _MarkDisc(subject: s, size: 44),
+          const SizedBox(height: 14),
+        ],
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: AppText.display(
+              size: 34,
+              weight: FontWeight.w600,
+              height: 1.05,
+              spacing: -1,
+              color: p.ink,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          line,
+          style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
+        ),
+      ],
+    );
+  }
+}
+
+/// A subject's mark in a small disc of its own colour, softly lit.
+class _MarkDisc extends StatelessWidget {
+  const _MarkDisc({required this.subject, required this.size});
+  final MixSubject subject;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Color c = subject.color;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: c.withValues(alpha: dark ? 0.2 : 0.22),
+        border: Border.all(
+          color: c.withValues(alpha: dark ? 0.38 : 0.5),
+          width: 0.8,
+        ),
+      ),
+      child: _Mark(
+        subject: subject.name,
+        size: size * 0.5,
+        ink: dark ? Color.lerp(c, Colors.white, 0.25)! : _deep(c),
+      ),
+    );
+  }
+}
+
+/// A subject's mark, drawn as the covers draw it (no picture to decode).
+class _Mark extends StatelessWidget {
+  const _Mark({
+    required this.subject,
+    required this.size,
+    required this.ink,
+    this.stroke = 1.9,
+  });
+  final String subject;
+  final double size;
+  final Color ink;
+  final double stroke;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: _MarkPainter(subjectMarkPath(subject), ink, stroke),
+  );
+}
+
+class _MarkPainter extends CustomPainter {
+  _MarkPainter(this.mark, this.ink, this.stroke);
+  final Path? mark;
+  final Color ink;
+  final double stroke;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Path? m = mark;
+    if (m == null) return;
+    canvas.scale(size.width / 24);
+    canvas.drawPath(
+      m,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = stroke
+        ..color = ink,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MarkPainter old) =>
+      old.mark != mark || old.ink != ink || old.stroke != stroke;
+}
+
+/// [c] darkened until it reads on a light page.
+Color _deep(Color c) {
+  final HSLColor h = HSLColor.fromColor(c);
+  return h.withLightness(math.min(h.lightness, 0.34)).toColor();
+}
+
+/// The glass every tile and row on these pages stands on: the raised
+/// surface with a hairline, and, for a tile, its colour as a wash from the
+/// top corner.
+BoxDecoration _glass(BuildContext context, {Color? wash, double radius = 22}) {
+  final p = context.p;
+  final bool dark = Theme.of(context).brightness == Brightness.dark;
+  return BoxDecoration(
+    color: p.surfaceRaised,
+    borderRadius: BorderRadius.circular(radius),
+    gradient: wash == null
+        ? null
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.alphaBlend(
+                wash.withValues(alpha: dark ? 0.2 : 0.16),
+                p.surfaceRaised,
+              ),
+              p.surfaceRaised,
+            ],
+            stops: const [0, 0.75],
+          ),
+    border: Border.all(
+      color: p.ink.withValues(alpha: dark ? 0.09 : 0.07),
+      width: 0.8,
+    ),
+  );
 }
 
 class _SubjectTile extends StatelessWidget {
@@ -152,106 +336,94 @@ class _SubjectTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Lesson> all = [
-      for (final c in coursesOf(subject.key)) ...c.lessons,
-    ];
+    final p = context.p;
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final List<Course> courses = coursesOf(subject.key);
+    final List<Lesson> all = [for (final c in courses) ...c.lessons];
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
-    return GestureDetector(
-      key: ValueKey('paths-${subject.key}'),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => SubjectCoursesScreen(subject: subject),
+    final String name = context.l10n.subjectName(subject.key);
+    final String count = courses.length == 1
+        ? '1 course'
+        : '${courses.length} courses';
+    return Semantics(
+      button: true,
+      label: '$name, $count',
+      child: GestureDetector(
+        key: ValueKey('paths-${subject.key}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SubjectCoursesScreen(subject: subject),
+          ),
         ),
-      ),
-      child: Container(
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: subject.color,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: const [
-            BoxShadow(color: Colors.black, offset: Offset(0, 4)),
-          ],
-        ),
-        child: Stack(
-          children: [
-            Positioned(
-              right: -14,
-              top: -6,
-              child: Opacity(
-                opacity: 0.32,
-                child: SubjectIcon(
-                  subject: subject.key,
-                  size: 92,
-                  ink: Colors.black,
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: _glass(context, wash: subject.color),
+          child: Stack(
+            children: [
+              // The mark again, large and faint, off the tile's top corner,
+              // clear of the words.
+              Positioned(
+                right: -18,
+                top: -14,
+                child: _Mark(
+                  subject: subject.name,
+                  size: 96,
+                  stroke: 1,
+                  ink: subject.color.withValues(alpha: dark ? 0.12 : 0.1),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.subjectName(subject.key),
-                    maxLines: 2,
-                    style: AppText.display(
-                      size: 19,
-                      height: 1.05,
-                      color: Colors.black,
-                    ),
-                  ),
-                  const Spacer(),
-                  Row(
-                    children: [
-                      Text(
-                        '$done/${all.length}',
-                        style: AppText.body(
-                          size: 14,
-                          weight: FontWeight.w700,
-                          color: Colors.black,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _MarkDisc(subject: subject, size: 38),
+                    const Spacer(),
+                    ExcludeSemantics(
+                      child: Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.display(
+                          size: 20,
+                          weight: FontWeight.w600,
+                          height: 1.08,
+                          spacing: -0.4,
+                          color: p.ink,
                         ),
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _Bar(
-                          share: all.isEmpty ? 0 : done / all.length,
-                          color: Colors.black,
-                          track: Colors.black.withValues(alpha: 0.18),
-                          height: 6,
+                    ),
+                    const SizedBox(height: 5),
+                    ExcludeSemantics(
+                      child: Text(
+                        done == 0
+                            ? '$count · ${all.length} lessons'
+                            : '$done of ${all.length} lessons',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 12.5,
+                          weight: FontWeight.w500,
+                          color: p.inkMuted,
                         ),
+                      ),
+                    ),
+                    if (done > 0) ...[
+                      const SizedBox(height: 8),
+                      _Bar(
+                        share: done / all.length,
+                        color: dark
+                            ? Color.lerp(subject.color, Colors.white, 0.2)!
+                            : _deep(subject.color),
+                        track: p.ink.withValues(alpha: 0.08),
+                        height: 3,
                       ),
                     ],
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One subject's courses, one under the other.
-class SubjectCoursesScreen extends StatelessWidget {
-  const SubjectCoursesScreen({super.key, required this.subject});
-  final MixSubject subject;
-
-  @override
-  Widget build(BuildContext context) {
-    final List<Course> shown = coursesOf(subject.key);
-    return _Page(
-      title: context.l10n.subjectName(subject.key),
-      builder: (context, top) => ListenableBuilder(
-        listenable: CourseProgress.instance,
-        builder: (context, _) => ListView.separated(
-          key: const ValueKey('subject-courses'),
-          padding: EdgeInsets.fromLTRB(16, top + 8, 16, 32),
-          itemCount: shown.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
-          itemBuilder: (context, i) => CourseTile(
-            course: shown[i],
-            onTap: () => openCourse(context, shown[i]),
+            ],
           ),
         ),
       ),
@@ -259,7 +431,50 @@ class SubjectCoursesScreen extends StatelessWidget {
   }
 }
 
-/// A course as a tile: its colour, its name, how long, how far.
+/// One subject's courses, one under the other, under its large title.
+class SubjectCoursesScreen extends StatelessWidget {
+  const SubjectCoursesScreen({super.key, required this.subject});
+  final MixSubject subject;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Course> shown = coursesOf(subject.key);
+    final int lessons = shown.fold(0, (n, c) => n + c.lessons.length);
+    final String name = context.l10n.subjectName(subject.key);
+    return _Page(
+      title: name,
+      large: true,
+      builder: (context, top) => ListenableBuilder(
+        listenable: CourseProgress.instance,
+        builder: (context, _) => ListView.separated(
+          key: const ValueKey('subject-courses'),
+          padding: EdgeInsets.fromLTRB(16, top + 4, 16, 32),
+          itemCount: shown.length + 1,
+          separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 22 : 10),
+          itemBuilder: (context, i) => i == 0
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: _LargeHead(
+                    title: name,
+                    subject: subject,
+                    line:
+                        '${shown.length == 1 ? '1 course' : '${shown.length} courses'}'
+                        ' · $lessons lessons',
+                  ),
+                )
+              : CourseTile(
+                  course: shown[i - 1],
+                  onTap: () => openCourse(context, shown[i - 1]),
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A course as a calm glass row, as the book and path rows are: its art
+/// (its colour and its subject's mark, no words: the row says them), its
+/// name, its line, how long, and how far once begun.
 class CourseTile extends StatelessWidget {
   const CourseTile({super.key, required this.course, required this.onTap});
   final Course course;
@@ -268,36 +483,37 @@ class CourseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.p;
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
     final List<Lesson> all = course.lessons;
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
     return GestureDetector(
       key: ValueKey('course-${course.id}'),
+      behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: p.surfaceRaised,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: course.color.withValues(alpha: 0.35)),
-        ),
+        padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+        decoration: _glass(context, radius: 20),
         child: Row(
           children: [
-            // The course's cover, as an audiobook's (lib/courses/cover.dart).
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    blurRadius: 14,
-                    offset: const Offset(0, 6),
+                    color: Colors.black.withValues(alpha: dark ? 0.35 : 0.14),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
                   ),
                 ],
               ),
               child: CourseCover(
-                spec: CoverSpec.of(course),
-                size: 104,
-                radius: 12,
+                spec: CoverSpec(
+                  color: course.color,
+                  seed: course.id,
+                  subject: course.subject.name,
+                ),
+                size: 84,
+                radius: 14,
               ),
             ),
             const SizedBox(width: 14),
@@ -306,50 +522,55 @@ class CourseTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.l10n.subjectName(course.subject.key).toUpperCase(),
-                    style: AppText.label(size: 10.5, color: course.color),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
                     course.title,
-                    style: AppText.display(size: 18, color: p.ink),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.display(
+                      size: 18,
+                      weight: FontWeight.w600,
+                      height: 1.12,
+                      spacing: -0.3,
+                      color: p.ink,
+                    ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 4),
                   Text(
                     course.line,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppText.body(size: 13, color: p.inkMuted),
+                    style: AppText.body(
+                      size: 13,
+                      height: 1.35,
+                      color: p.inkMuted,
+                    ),
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          '${all.length} lessons · ${course.minutes} min',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.body(size: 12, color: p.inkFaint),
-                        ),
-                      ),
-                      if (done > 0)
-                        Text(
-                          '$done/${all.length}',
-                          style: AppText.body(
-                            size: 12,
-                            weight: FontWeight.w600,
-                            color: course.color,
-                          ),
-                        ),
-                    ],
+                  Text(
+                    done == 0
+                        ? '${all.length} lessons · ${course.minutes} min'
+                        : '$done of ${all.length} lessons',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 12,
+                      weight: FontWeight.w600,
+                      color: p.inkFaint,
+                    ),
                   ),
                   if (done > 0) ...[
                     const SizedBox(height: 6),
-                    _Bar(share: done / all.length, color: course.color),
+                    _Bar(
+                      share: done / all.length,
+                      color: p.ink.withValues(alpha: 0.75),
+                      track: p.ink.withValues(alpha: 0.08),
+                      height: 3,
+                    ),
                   ],
                 ],
               ),
             ),
+            const SizedBox(width: 6),
+            Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
           ],
         ),
       ),
@@ -549,7 +770,7 @@ class _PartBanner extends StatelessWidget {
             children: [
               Text(
                 'PART $number',
-                style: AppText.label(size: 10.5, color: course.color),
+                style: AppText.label(size: 10.5, color: legibleOn(course.color, p.surface)),
               ),
               Text(part.title, style: AppText.display(size: 18, color: p.ink)),
             ],
@@ -853,7 +1074,7 @@ class LessonScreen extends StatelessWidget {
                 Text(
                   'LESSON $n OF ${all.length} · '
                   '${kindName(lesson.kind).toUpperCase()}',
-                  style: AppText.label(size: 11, color: course.color),
+                  style: AppText.label(size: 11, color: legibleOn(course.color, p.surface)),
                 ),
                 const SizedBox(height: 6),
                 Text(

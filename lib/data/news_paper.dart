@@ -121,6 +121,37 @@ abstract final class NewsPaper {
     ];
   }
 
+  /// Explore's carousel: every story of [today], dealt desk by desk so two
+  /// cards side by side are of different subjects where the day allows:
+  /// the lead first, then a story from each desk in the order the desks
+  /// come, round after round, each desk's in the paper's order.
+  static List<Pill> mixed() {
+    final List<Pill> day = today();
+    final Map<String, List<Pill>> byDesk = {};
+    for (final Pill p in day) {
+      (byDesk[deskOf(p)] ??= []).add(p);
+    }
+    final List<Pill> out = [];
+    String? last;
+    while (out.length < day.length) {
+      bool dealt = false;
+      for (final MapEntry<String, List<Pill>> e in byDesk.entries) {
+        if (e.value.isEmpty || (e.key == last && byDesk.length > 1)) continue;
+        out.add(e.value.removeAt(0));
+        last = e.key;
+        dealt = true;
+      }
+      if (!dealt) {
+        // Only the last desk has stories left: they come one after another.
+        for (final List<Pill> rest in byDesk.values) {
+          out.addAll(rest);
+          rest.clear();
+        }
+      }
+    }
+    return out;
+  }
+
   /// The desk [p] is filed at: [worldDesk] or its subject.
   static String deskOf(Pill p) => isWorld(p) ? worldDesk : p.topic;
 
