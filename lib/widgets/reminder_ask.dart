@@ -24,6 +24,7 @@ import '../theme.dart';
 import 'brand_mark.dart';
 import 'fit_text.dart';
 import 'sheet_actions.dart';
+import 'time_sheet.dart';
 
 /// The times the sheet offers, in the order a day runs: before the first
 /// coffee, at lunch, and the evening, when most days are read.
@@ -231,7 +232,7 @@ class _ReminderAskState extends State<ReminderAsk> {
   /// The phone's own clock, for a time none of the three is. A time it
   /// lands on that is one of the three is that tile, not a fourth.
   Future<void> _pickOwn() async {
-    final TimeOfDay? picked = await showTimePicker(
+    final TimeOfDay? picked = await showAstuteTimePicker(
       context: context,
       initialTime: _timeOf(_own ?? _at),
     );
