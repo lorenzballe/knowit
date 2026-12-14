@@ -623,6 +623,22 @@ class _NewsCarouselState extends State<NewsCarousel> {
   @override
   Widget build(BuildContext context) {
     final int count = widget.stories.length;
+    if (count == 1) {
+      // One story: the card full width between the gutters, as the other
+      // blocks' cards stand, nothing to swipe to and no dots.
+      final Pill only = widget.stories.first;
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: _gutter),
+        child: SizedBox(
+          height: widget.height,
+          child: NewsRowCard(
+            pill: only,
+            read: widget.isRead(only),
+            onTap: () => widget.onOpen(only),
+          ),
+        ),
+      );
+    }
     return LayoutBuilder(
       builder: (context, box) {
         final PageController pages = _controller(box.maxWidth);

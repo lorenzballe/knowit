@@ -125,8 +125,21 @@ abstract final class NewsPaper {
   /// cards side by side are of different subjects where the day allows:
   /// the lead first, then a story from each desk in the order the desks
   /// come, round after round, each desk's in the paper's order.
-  static List<Pill> mixed() {
-    final List<Pill> day = today();
+  static List<Pill> mixed({int least = 4, int most = 10}) {
+    // A thin morning (one story, or a few) is topped up with the week's
+    // other stories, the newest paper first, so the row still swipes.
+    final List<Pill> day = [...today()];
+    if (day.isNotEmpty && day.length < least) {
+      final Set<String> have = {for (final Pill p in day) p.id};
+      final List<Pill> recent = [
+        for (final Pill p in _cards)
+          if (!have.contains(p.id) &&
+              _paperOf(p) != null &&
+              _daysBefore(_paperOf(p)!) < latestDays)
+            p,
+      ]..sort((a, b) => _paperOf(b)!.compareTo(_paperOf(a)!));
+      day.addAll(recent.take(most - day.length));
+    }
     final Map<String, List<Pill>> byDesk = {};
     for (final Pill p in day) {
       (byDesk[deskOf(p)] ??= []).add(p);

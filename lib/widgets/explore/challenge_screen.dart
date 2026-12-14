@@ -32,6 +32,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 
+import '../../books/player_room.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
 import '../../theme.dart';
@@ -256,6 +257,9 @@ class _ChallengeScreenState extends State<ChallengeScreen>
   @override
   void initState() {
     super.initState();
+    // The small player steps aside while a game is on screen: its bar
+    // would cover the game's button at the foot ([BookPlayerRoom]).
+    BookPlayerRoom.cardsOpened();
     _game.attach(this);
     // No intro: the round is under way the moment the screen opens; its
     // clock waits until the screen is up.
@@ -309,6 +313,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     _route?.removeStatusListener(_routed);
     _game.removeListener(_changed);
     _game.dispose();
+    BookPlayerRoom.cardsClosed();
     super.dispose();
   }
 
