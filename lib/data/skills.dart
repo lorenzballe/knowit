@@ -141,15 +141,8 @@ class SkillGlyph extends CustomPainter {
 
     switch (skill) {
       case Skill.critical:
-        // A reading glass: the lens, a glint on its glass, the handle.
+        // A reading glass: the lens and the handle, nothing more.
         canvas.drawCircle(const Offset(9.5, 9.5), 6.2, line);
-        canvas.drawArc(
-          Rect.fromCircle(center: const Offset(9.5, 9.5), radius: 3.6),
-          math.pi * 1.05,
-          math.pi * 0.5,
-          false,
-          line,
-        );
         canvas.drawLine(const Offset(14, 14), const Offset(19.2, 19.2), line);
       case Skill.decisions:
         // A road that forks, as a signpost draws it: each way ends in its
