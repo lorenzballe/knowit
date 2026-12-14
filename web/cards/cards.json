@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202612121111,
- "built": "2026-12-12T11:11:39Z",
+ "version": 202612141521,
+ "built": "2026-12-14T15:21:30Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -235218,7 +235218,9 @@
   "500": "thinking-a2",
   "501": "thinking-a1",
   "502": "thinking-z39",
-  "503": "thinking-z35"
+  "503": "thinking-z35",
+  "504": "thinking-book-factfulness-4",
+  "505": "thinking-z26"
  },
  "commons": {
   "1": [
@@ -240059,6 +240061,20 @@
    "medicine-pandemics-2",
    "history-book-guns-germs-and-steel-5",
    "music-hooks-4"
+  ],
+  "504": [
+   "medicine-health-and-wealth-1",
+   "cinema-book-in-the-blink-of-an-eye-5",
+   "technology-book-zero-to-one-1",
+   "life-values-1",
+   "space-fuel-chemistry-6",
+   "music-book-this-is-your-brain-on-music-2"
+  ],
+  "505": [
+   "medicine-risk-explained-1",
+   "thinking-book-thinking-in-bets-1",
+   "sport-hot-hand-2",
+   "psychology-reciprocity-2"
   ]
  }
 }
