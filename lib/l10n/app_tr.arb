@@ -1995,5 +1995,10 @@
   "newsWeekTop": "Öne çıkan haberler",
   "newsWeekOpen": "Özeti oku",
   "storyCardKind": "Hikâye · {n} kare",
-  "storyCardPlay": "Oynatmak için dokunun"
+  "storyCardPlay": "Oynatmak için dokunun",
+  "playerPlaying": "ÇALIYOR",
+  "playerPlayingFromQueue": "SIRANDAN ÇALIYOR",
+  "playerPlayingFromCourse": "KURSTAN ÇALIYOR",
+  "playerSpeed": "Hız",
+  "playerSleep": "Uyku"
 }

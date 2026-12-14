@@ -1014,7 +1014,7 @@ class _Tools extends StatelessWidget {
       children: [
         chip(
           key: const ValueKey('book-player-speed'),
-          label: 'Speed',
+          label: context.l10n.playerSpeed,
           lit: player.speed != 1,
           onTap: () => player.setSpeed(ListenControls.after(player.speed)),
           lead: Text(
@@ -1033,7 +1033,7 @@ class _Tools extends StatelessWidget {
               ? 'End of part'
               : left != null
               ? '${(left.inSeconds / 60).ceil()} min'
-              : 'Sleep',
+              : context.l10n.playerSleep,
           lit: sleeping,
           onTap: () => showSleepTimer(
             context,

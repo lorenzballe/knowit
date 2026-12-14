@@ -267,23 +267,54 @@ class _ShareCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final onCard = pill.ink;
     return AspectRatio(
+      key: const ValueKey('share-picture'),
       aspectRatio: 4 / 5,
       child: Container(
-        padding: const EdgeInsets.fromLTRB(26, 24, 26, 22),
+        padding: const EdgeInsets.fromLTRB(28, 26, 28, 22),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: pill.color,
           borderRadius: BorderRadius.circular(26),
+          // A soft light from the top corner and a little dusk at the foot:
+          // the subject's colour with some depth to it, so the picture reads
+          // as a printed card rather than a flat swatch.
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(pill.color, Colors.white, 0.12)!,
+              pill.color,
+              Color.lerp(pill.color, Colors.black, 0.14)!,
+            ],
+            stops: const [0, 0.55, 1],
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              context.l10n.subjectOf(pill.topic).toUpperCase(),
-              style: AppText.label(
-                size: 10.5,
-                spacing: 1.5,
-                color: onCard.withValues(alpha: 0.62),
-              ),
+            Row(
+              children: [
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: onCard.withValues(alpha: 0.7),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    context.l10n.subjectOf(pill.topic).toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.label(
+                      size: 10.5,
+                      spacing: 1.6,
+                      color: onCard.withValues(alpha: 0.66),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 18),
             // Set as large as the space above the bar move will take: the
@@ -321,6 +352,8 @@ class _ShareCard extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 16),
+            Container(height: 1, color: onCard.withValues(alpha: 0.16)),
+            const SizedBox(height: 12),
             // The name, and where to find it: a picture in a chat or a
             // story loses the link that went with it, so the address is
             // on the picture itself.
@@ -329,9 +362,10 @@ class _ShareCard extends StatelessWidget {
                 Text(
                   'Astute',
                   style: AppText.display(
-                    size: 14,
+                    size: 15,
                     weight: FontWeight.w600,
-                    color: onCard.withValues(alpha: 0.7),
+                    spacing: -0.3,
+                    color: onCard.withValues(alpha: 0.82),
                   ),
                 ),
                 const Spacer(),

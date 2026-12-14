@@ -838,10 +838,10 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                             children: [
                               Text(
                                 v.queueSet
-                                    ? 'PLAYING FROM YOUR QUEUE'
+                                    ? context.l10n.playerPlayingFromQueue
                                     : course != null
-                                    ? 'PLAYING FROM COURSE'
-                                    : 'PLAYING',
+                                    ? context.l10n.playerPlayingFromCourse
+                                    : context.l10n.playerPlaying,
                                 style: AppText.label(
                                   size: 9.5,
                                   spacing: 1.6,
@@ -1018,7 +1018,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                       children: [
                         _Labelled(
                           key: const ValueKey('now-playing-speed'),
-                          label: 'Speed',
+                          label: context.l10n.playerSpeed,
                           onTap: () => v.setSpeed(v.nextSpeed),
                           top: Text(
                             speedLabel(v.speed),
@@ -1037,7 +1037,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                               ? 'At end'
                               : left != null
                               ? '${(left.inSeconds / 60).ceil()} min'
-                              : 'Sleep',
+                              : context.l10n.playerSleep,
                           lit: v.sleepAtEnd || left != null,
                           onTap: () => showSleepTimer(context),
                           top: Icon(

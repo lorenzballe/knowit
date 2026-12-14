@@ -8782,4 +8782,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Tik om af te spelen';
+
+  @override
+  String get playerPlaying => 'SPEELT AF';
+
+  @override
+  String get playerPlayingFromQueue => 'UIT JE WACHTRIJ';
+
+  @override
+  String get playerPlayingFromCourse => 'UIT DE CURSUS';
+
+  @override
+  String get playerSpeed => 'Snelheid';
+
+  @override
+  String get playerSleep => 'Slaap';
 }

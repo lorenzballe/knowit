@@ -8822,4 +8822,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Touchez pour la voir';
+
+  @override
+  String get playerPlaying => 'EN LECTURE';
+
+  @override
+  String get playerPlayingFromQueue => 'DEPUIS TA FILE';
+
+  @override
+  String get playerPlayingFromCourse => 'DEPUIS LE COURS';
+
+  @override
+  String get playerSpeed => 'Vitesse';
+
+  @override
+  String get playerSleep => 'Veille';
 }

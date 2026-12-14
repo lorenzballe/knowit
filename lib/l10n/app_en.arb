@@ -9570,5 +9570,15 @@
   "storyCardKind": "Story · {n} frames",
   "@storyCardKind": {"description": "Today: the kind line on the cover of a card that is a true story, played full screen in frames.", "placeholders": {"n": {"type": "int"}}},
   "storyCardPlay": "Tap to play",
-  "@storyCardPlay": {"description": "Today: how a story card is opened, at the foot of its cover."}
+  "@storyCardPlay": {"description": "Today: how a story card is opened, at the foot of its cover."},
+  "playerPlaying": "PLAYING",
+  "@playerPlaying": {"description": "Audio player: eyebrow over the title while something plays."},
+  "playerPlayingFromQueue": "PLAYING FROM YOUR QUEUE",
+  "@playerPlayingFromQueue": {"description": "Audio player: eyebrow when playing from the reader's queue."},
+  "playerPlayingFromCourse": "PLAYING FROM COURSE",
+  "@playerPlayingFromCourse": {"description": "Audio player: eyebrow when playing a course's lessons."},
+  "playerSpeed": "Speed",
+  "@playerSpeed": {"description": "Audio player: label under the playback speed control."},
+  "playerSleep": "Sleep",
+  "@playerSleep": {"description": "Audio player: label under the sleep timer control when no timer is set."}
 }

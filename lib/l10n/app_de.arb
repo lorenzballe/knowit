@@ -1995,5 +1995,10 @@
   "newsWeekTop": "Die wichtigsten Meldungen",
   "newsWeekOpen": "Rückblick lesen",
   "storyCardKind": "Geschichte · {n} Bilder",
-  "storyCardPlay": "Zum Abspielen tippen"
+  "storyCardPlay": "Zum Abspielen tippen",
+  "playerPlaying": "WIRD ABGESPIELT",
+  "playerPlayingFromQueue": "AUS DEINER WARTESCHLANGE",
+  "playerPlayingFromCourse": "AUS DEM KURS",
+  "playerSpeed": "Tempo",
+  "playerSleep": "Schlaf"
 }

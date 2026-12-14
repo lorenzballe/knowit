@@ -18,6 +18,7 @@ import '../theme.dart';
 import '../data/skill_levels.dart';
 import '../data/why.dart';
 import '../data/story_day.dart';
+import '../widgets/press_scale.dart';
 import '../widgets/explore/story_player.dart';
 import '../listen/listen_sheet.dart';
 import '../sync/listen_client.dart';
@@ -1164,12 +1165,6 @@ class _GlassNote extends StatelessWidget {
               color: dark
                   ? const Color(0xFF2A2A2C).withValues(alpha: 0.72)
                   : Colors.white.withValues(alpha: 0.72),
-              border: Border.all(
-                color: dark
-                    ? Colors.white.withValues(alpha: 0.10)
-                    : Colors.black.withValues(alpha: 0.06),
-                width: 0.5,
-              ),
             ),
             child: Row(
               children: [
@@ -1183,17 +1178,38 @@ class _GlassNote extends StatelessWidget {
                     ),
                   ),
                 ),
-                TextButton(
-                  onPressed: onAction,
-                  style: TextButton.styleFrom(
-                    foregroundColor: p.ink,
-                    minimumSize: const Size(0, 44),
-                    textStyle: AppText.body(
-                      size: 14.5,
-                      weight: FontWeight.w700,
+                // Flat, as the app's other quiet actions: the word on a
+                // faint ink ground, no Material ripple or outline.
+                Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      onAction();
+                    },
+                    child: PressScale(
+                      live: true,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        decoration: BoxDecoration(
+                          color: p.ink.withValues(alpha: 0.08),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          action,
+                          style: AppText.body(
+                            size: 14.5,
+                            weight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                  child: Text(action),
                 ),
               ],
             ),

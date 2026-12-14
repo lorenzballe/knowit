@@ -1995,5 +1995,10 @@
   "newsWeekTop": "주요 뉴스",
   "newsWeekOpen": "요약 읽기",
   "storyCardKind": "스토리 · {n}장면",
-  "storyCardPlay": "눌러서 재생"
+  "storyCardPlay": "눌러서 재생",
+  "playerPlaying": "재생 중",
+  "playerPlayingFromQueue": "대기열에서 재생 중",
+  "playerPlayingFromCourse": "코스에서 재생 중",
+  "playerSpeed": "속도",
+  "playerSleep": "수면"
 }

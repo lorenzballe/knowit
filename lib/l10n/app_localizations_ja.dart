@@ -8323,4 +8323,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'タップして再生';
+
+  @override
+  String get playerPlaying => '再生中';
+
+  @override
+  String get playerPlayingFromQueue => 'キューから再生中';
+
+  @override
+  String get playerPlayingFromCourse => 'コースから再生中';
+
+  @override
+  String get playerSpeed => '速度';
+
+  @override
+  String get playerSleep => 'スリープ';
 }

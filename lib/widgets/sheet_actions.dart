@@ -286,10 +286,6 @@ class SheetTonal extends StatelessWidget {
               decoration: BoxDecoration(
                 color: p.ink.withValues(alpha: 0.09),
                 borderRadius: BorderRadius.circular(SheetPrimary.height / 2),
-                border: Border.all(
-                  color: p.ink.withValues(alpha: 0.14),
-                  width: 0.8,
-                ),
               ),
               child: leading == null
                   ? words

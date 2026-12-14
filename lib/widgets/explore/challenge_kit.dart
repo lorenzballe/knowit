@@ -735,8 +735,13 @@ class GameClose extends StatelessWidget {
 /// white on the day's paper, with a hairline round it.
 Color _plainFace(Palette p) =>
     p.isDark ? const Color(0xFF1A1A1E) : Colors.white;
-Color _plainLine(Palette p) =>
-    p.isDark ? const Color(0x1FFFFFFF) : const Color(0x1A000000);
+
+/// A plain control's face: a faint ink wash rather than a white face held
+/// in by a hairline, so it stands on the page without an outline.
+Color _tonalFace(Palette p) => Color.alphaBlend(
+  p.ink.withValues(alpha: p.isDark ? 0.09 : 0.06),
+  p.surface,
+);
 
 /// The solid ledge a plain control stands on.
 Color _plainLedge(Palette p) =>
@@ -859,15 +864,15 @@ class _GameButtonState extends State<GameButton> {
     // Not yet: the page's own face, its words muted, flat on the page.
     final bool waiting = widget.primary && !on;
     final Color face = waiting
-        ? _plainFace(p)
+        ? _tonalFace(p)
         : widget.primary
         ? p.inverse
         : tint != null
         ? Color.alphaBlend(
-            tint.withValues(alpha: p.isDark ? 0.16 : 0.1),
+            tint.withValues(alpha: p.isDark ? 0.18 : 0.13),
             _plainFace(p),
           )
-        : _plainFace(p);
+        : _tonalFace(p);
     final Color ink = waiting
         ? p.inkMuted
         : widget.primary
@@ -912,12 +917,6 @@ class _GameButtonState extends State<GameButton> {
             decoration: BoxDecoration(
               color: face,
               borderRadius: BorderRadius.circular(GameKitLook.buttonRadius),
-              border: widget.primary && !waiting
-                  ? null
-                  : Border.all(
-                      color: tint?.withValues(alpha: 0.5) ?? _plainLine(p),
-                      width: 1.2,
-                    ),
               boxShadow: gameLift(ledge, dy: rise),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1017,7 +1016,7 @@ class _GameOptionState extends State<GameOption> {
         ? Color.alphaBlend(told.withValues(alpha: 0.16), p.surface)
         : widget.selected
         ? pick
-        : _plainFace(p);
+        : _tonalFace(p);
     final Color ink = told ?? (widget.selected ? p.onInverse : p.ink);
     final Color ledge = told != null
         ? told.withValues(alpha: 0.5)
@@ -1054,14 +1053,6 @@ class _GameOptionState extends State<GameOption> {
               decoration: BoxDecoration(
                 color: face,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                  color: told != null
-                      ? told.withValues(alpha: 0.7)
-                      : widget.selected
-                      ? pick
-                      : _plainLine(p),
-                  width: told != null ? 1.2 : 0.8,
-                ),
                 boxShadow: gameLift(ledge, dy: rise),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -1201,11 +1192,6 @@ class GameStatus extends StatelessWidget {
                     alpha: p.isDark ? 0.14 : 0.1,
                   ),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: (v ? challengeRight(p) : challengeWrong(p))
-                        .withValues(alpha: 0.45),
-                    width: 1.2,
-                  ),
                 ),
                 child: line,
               ),

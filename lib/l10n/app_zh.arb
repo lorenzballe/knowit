@@ -1995,5 +1995,10 @@
   "newsWeekTop": "本周要闻",
   "newsWeekOpen": "阅读回顾",
   "storyCardKind": "故事 · {n} 幕",
-  "storyCardPlay": "点按播放"
+  "storyCardPlay": "点按播放",
+  "playerPlaying": "正在播放",
+  "playerPlayingFromQueue": "正在播放队列",
+  "playerPlayingFromCourse": "正在播放课程",
+  "playerSpeed": "速度",
+  "playerSleep": "定时"
 }

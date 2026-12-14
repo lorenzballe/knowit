@@ -672,6 +672,42 @@ void main() {
       expect(find.text(pill.answer), findsNothing);
     });
 
+    testWidgets('the picture: the question in its subject colour, the mark '
+        'and the address, never the answer', (tester) async {
+      final Pill pill = PillBank.cards.firstWhere((p) => p.hasPage);
+      await tester.pumpWidget(
+        _host(
+          Scaffold(
+            body: Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  onPressed: () => showShareSheet(context, pill),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await _settle(tester);
+      final Finder picture = find.byKey(const ValueKey('share-picture'));
+      expect(picture, findsOneWidget);
+      Finder inPicture(Finder f) => find.descendant(of: picture, matching: f);
+      expect(inPicture(find.text('Astute')), findsOneWidget);
+      expect(inPicture(find.text(kSiteHost)), findsOneWidget);
+      expect(
+        inPicture(find.textContaining(pill.question, findRichText: true)),
+        findsWidgets,
+      );
+      final Container card = tester.widget<Container>(
+        inPicture(find.byType(Container)).first,
+      );
+      final BoxDecoration look = card.decoration! as BoxDecoration;
+      expect((look.gradient! as LinearGradient).colors, contains(pill.color));
+      expect(look.border, isNull);
+    });
+
     testWidgets('the record', (tester) async {
       SharedPreferences.setMockInitialValues(_free());
       final app = AppState();
