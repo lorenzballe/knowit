@@ -698,10 +698,9 @@ class _Question extends StatelessWidget {
             constraints: BoxConstraints(minHeight: box.maxHeight),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 _head(small),
-                SizedBox(height: small ? 18 : 28),
+                SizedBox(height: small ? 18 : 24),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -721,7 +720,7 @@ class _Question extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _head(small),
-            SizedBox(height: small ? 20 : 30),
+            SizedBox(height: small ? 18 : 24),
             Expanded(
               child: LayoutBuilder(
                 builder: (context, area) {
@@ -756,9 +755,10 @@ class _Question extends StatelessWidget {
                   if (per < optionMin) return tight();
                   final double h = math.min(per, optionMax);
                   return Align(
-                    // What height is left over sits above, not under: the
-                    // choices stay where the thumb is.
-                    alignment: const Alignment(0, 0.4),
+                    // The choices follow the words straight on, so the page
+                    // reads as one column; what height is left over falls
+                    // under them, not in a gap between.
+                    alignment: Alignment.topCenter,
                     child: SingleChildScrollView(
                       physics: const ClampingScrollPhysics(),
                       clipBehavior: Clip.none,

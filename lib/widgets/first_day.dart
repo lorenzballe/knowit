@@ -803,37 +803,36 @@ class _FirstDayScreenState extends State<FirstDayScreen>
     final Palette p = context.p;
     final l = context.l10n;
     final bool dark = p.isDark;
-    final double height = short ? 52 : 58;
+    final double height = short ? 52 : 56;
     final bool remind = _offersReminder && !_asked;
     final String? at = _remindAt;
     final bool lone = !remind;
+    // A flat pill, as the app's other first buttons are: one colour, no
+    // edge under it and no shadow round it.
     ChunkyButton button({
       required Key key,
       required String label,
       required bool first,
       required VoidCallback onPressed,
-    }) => ChunkyButton(
-      key: key,
-      label: label,
-      height: height,
-      depth: 5,
-      radius: 22,
-      labelSize: 16.5,
-      labelSpacing: 0.3,
-      fill: first ? p.inverse : p.surfaceRaised,
-      ink: first ? p.onInverse : p.ink,
-      edge: first ? (dark ? const Color(0xFFA8A59D) : null) : p.lineStrong,
-      shadow: first
-          ? [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: dark ? 0.45 : 0.15),
-                blurRadius: 34,
-                offset: const Offset(0, 16),
-              ),
-            ]
-          : null,
-      onPressed: onPressed,
-    );
+    }) {
+      final Color fill = first
+          ? p.inverse
+          : (dark ? p.surfaceRaised : p.ink.withValues(alpha: 0.06));
+      return ChunkyButton(
+        key: key,
+        label: label,
+        height: height,
+        depth: 0,
+        radius: height / 2,
+        labelSize: 16.5,
+        labelSpacing: 0.2,
+        fill: fill,
+        ink: first ? p.onInverse : p.ink,
+        edge: fill,
+        onPressed: onPressed,
+      );
+    }
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -861,7 +860,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
         // the day ends on a word rather than an empty foot.
         if (!remind && at == null)
           Padding(
-            padding: EdgeInsets.only(top: short ? 2 : 6),
+            padding: EdgeInsets.only(top: short ? 2 : 4),
             child: TextButton(
               key: const ValueKey('first-day-done'),
               onPressed: _close,
@@ -882,8 +881,8 @@ class _FirstDayScreenState extends State<FirstDayScreen>
 abstract final class _Space {
   static const double xs = 6;
   static const double s = 10;
-  static const double m = 16;
-  static const double xl = 32;
+  static const double m = 14;
+  static const double xl = 28;
 }
 
 /// The foot of the words fades into the buttons where they scroll, so what
@@ -1234,7 +1233,7 @@ class _Figures extends StatelessWidget {
     final String? tomorrow = n.tomorrow;
     return Container(
       key: const ValueKey('first-day-figures'),
-      padding: EdgeInsets.symmetric(vertical: short ? 12 : 20),
+      padding: EdgeInsets.symmetric(vertical: short ? 12 : 18),
       decoration: BoxDecoration(
         border: Border(top: rule, bottom: rule),
       ),
@@ -1319,7 +1318,7 @@ class _Figure extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         FittedBox(fit: BoxFit.scaleDown, child: child),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         BalancedText(
           _caps(context, label),
           textAlign: TextAlign.center,

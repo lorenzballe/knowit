@@ -7,8 +7,8 @@ import '../../../models/pill.dart';
 import '../../../state/app_state.dart';
 import '../../../state/debug_looks.dart';
 import '../../../widgets/area_marks.dart';
-import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/first_shelves.dart';
+import '../../../widgets/explore/form_shelves.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
 import '../../../screens/area_screen.dart';
@@ -57,8 +57,7 @@ class GoalBlock extends ExploreBlock with SectionLayout {
           style: AppText.body(size: 13.5, weight: FontWeight.w700),
         ),
       ),
-      child: TileRow(
-        size: TileSize.m,
+      child: EditorialRow(
         pills: cards,
         isRead: host.isRead,
         onShown: (pill) => host.seen(section, pill),

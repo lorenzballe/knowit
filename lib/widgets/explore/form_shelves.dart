@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../data/explore_mix.dart';
+import '../../data/topics.dart' show legibleOn;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
@@ -255,10 +256,134 @@ class _SplitPainter extends CustomPainter {
 
 // ── True stories (133e) ──────────────────────────────────────────────────
 
+/// A card raised off the page in the page's own raised tone, washed at
+/// the top with the subject's colour and fading to the plain ground: the
+/// colour says what it is about without the card shouting it. No outline.
+BoxDecoration editorialFace(BuildContext context, Color colour,
+    {double radius = 24, double wash = 1}) {
+  final Palette p = context.p;
+  return BoxDecoration(
+    color: p.surfaceRaised,
+    borderRadius: BorderRadius.circular(radius),
+    gradient: LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      stops: const [0, 0.62],
+      colors: [
+        Color.alphaBlend(
+          colour.withValues(alpha: (p.isDark ? 0.26 : 0.2) * wash),
+          p.surfaceRaised,
+        ),
+        p.surfaceRaised,
+      ],
+    ),
+    boxShadow: cardLift(p),
+  );
+}
+
+/// The subject's colour where it is read as text or a mark on a raised
+/// card: as it is on the night paper, taken down on the day one.
+Color subjectInk(BuildContext context, Pill p) =>
+    legibleOn(p.color, context.p.surfaceRaised);
+
+/// The subject's mark and its name, in its colour.
+class _SubjectLine extends StatelessWidget {
+  const _SubjectLine({required this.pill, this.trailing});
+
+  final Pill pill;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        CardMark(pill: pill, size: 15, ink: subjectInk(context, pill)),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            upper(context, context.l10n.subjectOf(pill.topic)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.label(
+              size: 9.5,
+              weight: FontWeight.w700,
+              spacing: 1.3,
+              color: subjectInk(context, pill),
+            ),
+          ),
+        ),
+        ?trailing,
+      ],
+    );
+  }
+}
+
+/// A shelf of cards set as an editorial row: each on the raised ground,
+/// washed with its subject's colour, the question in the serif. Used where
+/// a shelf says what the cards are for rather than what form they take
+/// (Useful for: …).
+class EditorialRow extends StatelessWidget {
+  const EditorialRow({
+    super.key,
+    required this.pills,
+    required this.isRead,
+    required this.onOpen,
+    this.onShown,
+  });
+
+  final List<Pill> pills;
+  final bool Function(Pill) isRead;
+  final OpenCard onOpen;
+  final ValueChanged<Pill>? onShown;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette pal = context.p;
+    return SideRow(
+      height: 212,
+      gap: 12,
+      count: pills.length,
+      itemBuilder: (context, i) {
+        final Pill p = pills[i];
+        onShown?.call(p);
+        return CardTap(
+          pill: p,
+          onTap: () => onOpen(pills, p),
+          child: Container(
+            width: 232,
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+            decoration: editorialFace(context, p.color),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _SubjectLine(
+                  pill: p,
+                  trailing: isRead(p)
+                      ? ReadMark(pill: p, color: subjectInk(context, p))
+                      : null,
+                ),
+                const SizedBox(height: 14),
+                Expanded(
+                  child: CardQuestion(
+                    text: p.question,
+                    color: pal.ink,
+                    min: 12,
+                    max: 18.5,
+                    height: 1.18,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 /// A story's beats across the top, the way a story is played on a phone,
-/// and how long it takes at the foot — and a tap plays it, full screen, a
-/// beat at a time (see story_player.dart). It used to look like a story and
-/// open like any other card.
+/// and a play button with how long it takes at the foot — and a tap plays
+/// it, full screen, a beat at a time (see story_player.dart).
 class StoryRow extends StatelessWidget {
   const StoryRow({
     super.key,
@@ -275,13 +400,16 @@ class StoryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Palette pal = context.p;
     return SideRow(
-      height: 254,
+      height: 268,
+      gap: 12,
       count: pills.length,
       itemBuilder: (context, i) {
         final Pill p = pills[i];
         onShown?.call(p);
         final int n = storyBeatCount(p);
+        final Color tone = subjectInk(context, p);
         // Where the tile is when it is tapped, for the story to grow out of.
         Rect? at(BuildContext tile) {
           final RenderObject? box = tile.findRenderObject();
@@ -294,9 +422,9 @@ class StoryRow extends StatelessWidget {
             pill: p,
             onTap: () => onPlay(pills, p, at(tile)),
             child: Container(
-              width: 210,
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-              decoration: cardFace(context, p.color, radius: 22),
+              width: 252,
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+              decoration: editorialFace(context, p.color, radius: 26),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -309,7 +437,9 @@ class StoryRow extends StatelessWidget {
                           child: Container(
                             height: 3,
                             decoration: BoxDecoration(
-                              color: p.ink.withValues(alpha: k == 0 ? 1 : 0.22),
+                              color: k == 0
+                                  ? tone
+                                  : pal.ink.withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(2),
                             ),
                           ),
@@ -317,36 +447,46 @@ class StoryRow extends StatelessWidget {
                       ],
                     ],
                   ),
-                  const SizedBox(height: 13),
-                  CardHead(
+                  const SizedBox(height: 16),
+                  _SubjectLine(
                     pill: p,
-                    trailing: isRead(p) ? ReadMark(pill: p) : null,
+                    trailing: isRead(p) ? ReadMark(pill: p, color: tone) : null,
                   ),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(top: 10, bottom: 8),
+                      padding: const EdgeInsets.only(top: 12, bottom: 14),
                       child: CardQuestion(
                         text: p.question,
-                        color: p.ink,
-                        min: 11,
-                        max: 17.5,
+                        color: pal.ink,
+                        min: 12,
+                        max: 25,
+                        height: 1.14,
                       ),
                     ),
                   ),
-                  Row(
-                    children: [
-                      Icon(Icons.play_arrow_rounded, size: 15, color: p.ink),
-                      const SizedBox(width: 5),
-                      Text(
-                        context.l10n.minutesShort(storyMinutes(p)),
-                        style: AppText.label(
-                          size: 9,
-                          weight: FontWeight.w700,
-                          spacing: 1.2,
-                          color: p.ink,
+                  Container(
+                    height: 34,
+                    padding: const EdgeInsets.fromLTRB(10, 0, 14, 0),
+                    decoration: BoxDecoration(
+                      color: p.color,
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.play_arrow_rounded, size: 18, color: p.ink),
+                        const SizedBox(width: 4),
+                        Text(
+                          context.l10n.minutesShort(storyMinutes(p)),
+                          style: AppText.label(
+                            size: 10,
+                            weight: FontWeight.w700,
+                            spacing: 1.1,
+                            color: p.ink,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
