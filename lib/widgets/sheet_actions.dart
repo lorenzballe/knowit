@@ -94,9 +94,7 @@ class SheetPrimary extends StatelessWidget {
         : p.onInverse;
     final Widget words = Text(
       label,
-      maxLines: 2,
       textAlign: TextAlign.center,
-      overflow: TextOverflow.ellipsis,
       style: AppText.body(size: 16, weight: FontWeight.w600, color: ink),
     );
     return Semantics(
@@ -262,9 +260,7 @@ class SheetTonal extends StatelessWidget {
     final bool live = onTap != null;
     final Widget words = Text(
       label,
-      maxLines: 2,
       textAlign: TextAlign.center,
-      overflow: TextOverflow.ellipsis,
       style: AppText.body(size: 16, weight: FontWeight.w600, color: p.ink),
     );
     return Semantics(
