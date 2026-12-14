@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612142136,
- "built": "2026-12-14T21:36:12Z",
+ "version": 202612142143,
+ "built": "2026-12-14T21:43:40Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -33880,7 +33880,19 @@ const String kEmbeddedBank = r'''
     "label": "A round knob on a ring that you drag to show how much bigger Italian firms' 2026 energy bill is. It asks what extra cost the Iran war could impose on Italian companies in 2026.",
     "graded": false,
     "page": "pages/economics-iran-war-energy-bill.html?v=3c334143dcf6",
-    "bytes": 7954
+    "bytes": 7954,
+    "thumbs": {
+     "front": "thumbs/economics-iran-war-energy-bill-front.webp?v=25e45d4383f9",
+     "back": "thumbs/economics-iran-war-energy-bill-back.webp?v=25e45d4383f9",
+     "ringed": {
+      "front": "thumbs/economics-iran-war-energy-bill-ringed-front.webp?v=50ceb6c0a9b7",
+      "back": "thumbs/economics-iran-war-energy-bill-ringed-back.webp?v=50ceb6c0a9b7"
+     },
+     "ringed_day": {
+      "front": "thumbs/economics-iran-war-energy-bill-ringed-day-front.webp?v=50ceb6c0a9b7",
+      "back": "thumbs/economics-iran-war-energy-bill-ringed-day-back.webp?v=50ceb6c0a9b7"
+     }
+    }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=1468s",
@@ -36803,7 +36815,11 @@ const String kEmbeddedBank = r'''
     "label": "A timeline of a Qatar LNG plant shut down by drones: two to three weeks to restart liquefaction, then two more weeks to reach full capacity. The reader taps where the plant is back at full output.",
     "graded": false,
     "page": "pages/economics-restart-clock.html?v=0fbbff0ebe4d",
-    "bytes": 27815
+    "bytes": 27815,
+    "thumbs": {
+     "front": "thumbs/economics-restart-clock-front.webp?v=0e57d3b23a09",
+     "back": "thumbs/economics-restart-clock-back.webp?v=0e57d3b23a09"
+    }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=922s",
@@ -37421,7 +37437,11 @@ const String kEmbeddedBank = r'''
     "label": "A strait with a row of large ships. You drag across the ships to leave as many as you think entered from March 1. The reveal compares that guess with 561 ships in early February and 5 on March 1.",
     "graded": false,
     "page": "pages/economics-strait-traffic-collapse.html?v=649ee22b0086",
-    "bytes": 7002
+    "bytes": 7002,
+    "thumbs": {
+     "front": "thumbs/economics-strait-traffic-collapse-front.webp?v=f41469c5ffdb",
+     "back": "thumbs/economics-strait-traffic-collapse-back.webp?v=f41469c5ffdb"
+    }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=240s",
@@ -52470,7 +52490,11 @@ const String kEmbeddedBank = r'''
     "label": "Cross-section of an Alcatraz prison cell showing a ventilation duct grille in the wall. The question asks where the prisoners dug their escape hole. The reader taps the spot on the cell where they would dig.",
     "graded": false,
     "page": "pages/history-alcatraz-vent-duct.html?v=76feb0660810",
-    "bytes": 12313
+    "bytes": 12313,
+    "thumbs": {
+     "front": "thumbs/history-alcatraz-vent-duct-front.webp?v=fa651610548e",
+     "back": "thumbs/history-alcatraz-vent-duct-back.webp?v=fa651610548e"
+    }
    },
    "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Q8GEU8YQSiE&t=309s",
@@ -56894,7 +56918,19 @@ const String kEmbeddedBank = r'''
     "label": "Quiz card titled 'Franklin's cannons at dawn' asking what bizarre measures Benjamin Franklin proposed in 1784 to save candle oil. Four choices: move every clock an hour forward; make candles cheaper; fire cannons at dawn and tax window shutters; cannons at dawn with a shutter tax. The reader picks one and rates their confidence.",
     "graded": false,
     "page": "pages/history-franklin-cannon-shutters.html?v=e16c8febe815",
-    "bytes": 10101
+    "bytes": 10101,
+    "thumbs": {
+     "front": "thumbs/history-franklin-cannon-shutters-front.webp?v=d43db09c60a1",
+     "back": "thumbs/history-franklin-cannon-shutters-back.webp?v=d43db09c60a1",
+     "ringed": {
+      "front": "thumbs/history-franklin-cannon-shutters-ringed-front.webp?v=a60cd5fa2a80",
+      "back": "thumbs/history-franklin-cannon-shutters-ringed-back.webp?v=a60cd5fa2a80"
+     },
+     "ringed_day": {
+      "front": "thumbs/history-franklin-cannon-shutters-ringed-day-front.webp?v=a60cd5fa2a80",
+      "back": "thumbs/history-franklin-cannon-shutters-ringed-day-back.webp?v=a60cd5fa2a80"
+     }
+    }
    },
    "source": "Geopop, “Dall'ora legale all'ora solare: i pro e contro del cambio orario e perché si parla di abolizione” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Fu6AT5WLgJg&t=37s",
@@ -62287,7 +62323,11 @@ const String kEmbeddedBank = r'''
     "label": "A 3D model of a pyramid with its top third of height highlighted in red. It asks what share of all the pyramid's stone is in that top third, with options about 33%, about 15%, about 4%, and only about 4%.",
     "graded": false,
     "page": "pages/history-pyramid-top-third.html?v=588d48b016fe",
-    "bytes": 8988
+    "bytes": 8988,
+    "thumbs": {
+     "front": "thumbs/history-pyramid-top-third-front.webp?v=5631c29b9302",
+     "back": "thumbs/history-pyramid-top-third-back.webp?v=5631c29b9302"
+    }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=268s",
@@ -64609,7 +64649,11 @@ const String kEmbeddedBank = r'''
     "label": "A slider for guessing how far the top of the Twin Towers swayed sideways when the planes hit, from 10 cm to 30 m. The reveal says the answer is about 30 cm, and that the impact itself did not bring the towers down.",
     "graded": false,
     "page": "pages/history-towers-sway-30cm.html?v=5c3c09818fb5",
-    "bytes": 8223
+    "bytes": 8223,
+    "thumbs": {
+     "front": "thumbs/history-towers-sway-30cm-front.webp?v=a687d48c1dbb",
+     "back": "thumbs/history-towers-sway-30cm-back.webp?v=a687d48c1dbb"
+    }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=PvhMUg70Jtc&t=462s",
@@ -79564,7 +79608,11 @@ const String kEmbeddedBank = r'''
     "label": "Page titled 'Why do tattoos last forever?' with four step cards to tap in the order they happen: a macrophage swallows the ink; the macrophage dies and releases the ink; a new macrophage swallows the same ink; the ink is kept because it cannot be broken down.",
     "graded": false,
     "page": "pages/human_body-tattoo-ink-relay.html?v=db5f3c359f5a",
-    "bytes": 9389
+    "bytes": 9389,
+    "thumbs": {
+     "front": "thumbs/human_body-tattoo-ink-relay-front.webp?v=9b2d6e5bfb38",
+     "back": "thumbs/human_body-tattoo-ink-relay-back.webp?v=9b2d6e5bfb38"
+    }
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=S0ZTLBLhG6Y&t=332s",
@@ -92063,7 +92111,11 @@ const String kEmbeddedBank = r'''
     "label": "Interactive square grid of 1 m² tiles. Drag the corner to show the floor space you think one Hong Kong cage home gets, then see the actual 1.5 m² size.",
     "graded": false,
     "page": "pages/life-cage-home-size.html?v=7be9b5139bd8",
-    "bytes": 7499
+    "bytes": 7499,
+    "thumbs": {
+     "front": "thumbs/life-cage-home-size-front.webp?v=b4feda62f07e",
+     "back": "thumbs/life-cage-home-size-back.webp?v=b4feda62f07e"
+    }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=6fBSVSmYSaE",
@@ -107270,7 +107322,19 @@ const String kEmbeddedBank = r'''
     "label": "Question card asking what Terry Tao showed about small numbers in Collatz sequences. A draggable line asks the reader to set how low he proved sequences fall. Notes say any bar that grows to infinity works, and the result covers almost every sequence, not all, since Collatz is unsolved.",
     "graded": false,
     "page": "pages/maths-tao-arbitrarily-small.html?v=525f3e181b6a",
-    "bytes": 14251
+    "bytes": 14251,
+    "thumbs": {
+     "front": "thumbs/maths-tao-arbitrarily-small-front.webp?v=1af542034518",
+     "back": "thumbs/maths-tao-arbitrarily-small-back.webp?v=1af542034518",
+     "ringed": {
+      "front": "thumbs/maths-tao-arbitrarily-small-ringed-front.webp?v=471367acbff9",
+      "back": "thumbs/maths-tao-arbitrarily-small-ringed-back.webp?v=471367acbff9"
+     },
+     "ringed_day": {
+      "front": "thumbs/maths-tao-arbitrarily-small-ringed-day-front.webp?v=471367acbff9",
+      "back": "thumbs/maths-tao-arbitrarily-small-ringed-day-back.webp?v=471367acbff9"
+     }
+    }
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=094y1Z2wpJg",
@@ -141730,7 +141794,11 @@ const String kEmbeddedBank = r'''
     "label": "A drawing of Mount Everest flipped upside down and sunk into the Mariana Trench, with the empty water left above its peak. A draggable line asks the reader where Everest's peak will stop, then how sure they are.",
     "graded": false,
     "page": "pages/nature-everest-trench-flip.html?v=e62751d8caf7",
-    "bytes": 8629
+    "bytes": 8629,
+    "thumbs": {
+     "front": "thumbs/nature-everest-trench-flip-front.webp?v=636012b74598",
+     "back": "thumbs/nature-everest-trench-flip-back.webp?v=636012b74598"
+    }
    },
    "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=6rdDnFsCYSo",
@@ -145135,7 +145203,11 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Three labeled parts around a female mosquito: the blood, the flower and her belly. The question asks what a female mosquito actually lives on. Tap each part to reveal the answer.",
     "page": "pages/nature-mosquito-blood-eggs.html?v=04a79b167f45",
-    "bytes": 10592
+    "bytes": 10592,
+    "thumbs": {
+     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=81b7a075e606",
+     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=81b7a075e606"
+    }
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
    "reference": "https://www.cdc.gov/dpdx/malaria/index.html",
@@ -187972,7 +188044,11 @@ const String kEmbeddedBank = r'''
     "label": "A spinning tube marked X on one side and O on the other, with a finger pressing the O side. The page asks what you see: only O's, only X's, or X and O flickering in turn. It then asks you to make a bet and say how sure you are.",
     "graded": false,
     "page": "pages/psychology-spinning-tube-trick-3.html?v=c7e12dc8dcac",
-    "bytes": 12291
+    "bytes": 12291,
+    "thumbs": {
+     "front": "thumbs/psychology-spinning-tube-trick-3-front.webp?v=fd5f7f85057a",
+     "back": "thumbs/psychology-spinning-tube-trick-3-back.webp?v=fd5f7f85057a"
+    }
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
@@ -188056,7 +188132,11 @@ const String kEmbeddedBank = r'''
     "label": "Asks whether fame or wealth alone gives someone power over you. The reader drags a marker to where they stand between two views: one says status gives no hold, the other says leverage is what counts. A question asks what someone important could actually give or take away.",
     "graded": false,
     "page": "pages/psychology-status-leverage.html?v=5c8e4492ac28",
-    "bytes": 21799
+    "bytes": 21799,
+    "thumbs": {
+     "front": "thumbs/psychology-status-leverage-front.webp?v=06641c4ca410",
+     "back": "thumbs/psychology-status-leverage-back.webp?v=06641c4ca410"
+    }
    },
    "source": "Diventare Strong, “Come Fregarsene Di Tutto E Di Tutti (giudizio degli altri, resistere, durare)” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=r9nhyukd_Sw&t=159s",
@@ -198190,7 +198270,11 @@ const String kEmbeddedBank = r'''
     "label": "A card asks what is the best chance of surviving a lift cable snapping and falling: stand still, jump at the last second, or lie flat on the floor. Pick a pose to watch it change in the lift.",
     "graded": false,
     "page": "pages/science-falling-elevator-flat.html?v=162683759590",
-    "bytes": 9535
+    "bytes": 9535,
+    "thumbs": {
+     "front": "thumbs/science-falling-elevator-flat-front.webp?v=19e2f9a3ea24",
+     "back": "thumbs/science-falling-elevator-flat-back.webp?v=19e2f9a3ea24"
+    }
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=xM7FfVQMjPU&t=218s",
@@ -203776,7 +203860,19 @@ const String kEmbeddedBank = r'''
     "label": "Asks how cold ITER's superconducting magnets must be while its plasma reaches 150 million degrees. The reader drags a marker to guess the magnets' temperature, and the reveal shows -269 °C.",
     "graded": false,
     "page": "pages/science-iter-cold-magnets.html?v=77f50865a2e6",
-    "bytes": 9468
+    "bytes": 9468,
+    "thumbs": {
+     "front": "thumbs/science-iter-cold-magnets-front.webp?v=cd4d81a2d622",
+     "back": "thumbs/science-iter-cold-magnets-back.webp?v=cd4d81a2d622",
+     "ringed": {
+      "front": "thumbs/science-iter-cold-magnets-ringed-front.webp?v=9fefbb69e173",
+      "back": "thumbs/science-iter-cold-magnets-ringed-back.webp?v=9fefbb69e173"
+     },
+     "ringed_day": {
+      "front": "thumbs/science-iter-cold-magnets-ringed-day-front.webp?v=9fefbb69e173",
+      "back": "thumbs/science-iter-cold-magnets-ringed-day-back.webp?v=9fefbb69e173"
+     }
+    }
    },
    "source": "Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=W3C02y8A8LY&t=57s",
@@ -203815,7 +203911,11 @@ const String kEmbeddedBank = r'''
     "label": "Shows a ring-shaped reactor beside a thermometer running from deep blue (cold) to bright white (hot). Asks the reader to drag a marker to set how cold the superconducting magnets must be; the answer is −269 °C.",
     "graded": false,
     "page": "pages/science-iter-hot-cold.html?v=00b9e3fdb93c",
-    "bytes": 10469
+    "bytes": 10469,
+    "thumbs": {
+     "front": "thumbs/science-iter-hot-cold-front.webp?v=25f734a1295f",
+     "back": "thumbs/science-iter-hot-cold-back.webp?v=25f734a1295f"
+    }
    },
    "source": "Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=W3C02y8A8LY&t=57s",
@@ -214792,7 +214892,11 @@ const String kEmbeddedBank = r'''
     "label": "Card asking how much less heat a 1 cm gap of air carries once 99% of the air is pumped out. Two bars start at 100%: air left and how well it conducts. A slider takes the reader's guess at how well the remaining air conducts.",
     "graded": false,
     "page": "pages/science-thin-air-same-heat.html?v=b27f5a4cf388",
-    "bytes": 15671
+    "bytes": 15671,
+    "thumbs": {
+     "front": "thumbs/science-thin-air-same-heat-front.webp?v=fea3ac83a084",
+     "back": "thumbs/science-thin-air-same-heat-back.webp?v=fea3ac83a084"
+    }
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",
@@ -216559,7 +216663,11 @@ const String kEmbeddedBank = r'''
     "label": "A depth view of the crust under the Kola Peninsula, with a draggable line. The reader drags it to show where ancient rock begins beneath the thin layer of younger rock.",
     "graded": false,
     "page": "pages/science-why-drill-kola.html?v=df25d06ad5ec",
-    "bytes": 8903
+    "bytes": 8903,
+    "thumbs": {
+     "front": "thumbs/science-why-drill-kola-front.webp?v=157333a3a45e",
+     "back": "thumbs/science-why-drill-kola-back.webp?v=157333a3a45e"
+    }
    },
    "source": "Geopop, “Il buco più profondo della Terra, il racconto scientifico del pozzo Kola in Russia con animazioni 3D” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=88ZLlziYdZg&t=83s",
@@ -245470,7 +245578,11 @@ const String kEmbeddedBank = r'''
     "label": "Quiz card asking how much steel is in one main cable of the Messina bridge. Choices: 1,300 t, 13,000 t, 130,000 t. The reader picks a weight and rates how sure they are.",
     "graded": false,
     "page": "pages/technology-cable-steel-weight.html?v=8a8cda01562f",
-    "bytes": 8295
+    "bytes": 8295,
+    "thumbs": {
+     "front": "thumbs/technology-cable-steel-weight-front.webp?v=cd3dd87f9313",
+     "back": "thumbs/technology-cable-steel-weight-back.webp?v=cd3dd87f9313"
+    }
    },
    "source": "Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=hdLF8GyPO_o&t=147s",
@@ -259413,7 +259525,11 @@ const String kEmbeddedBank = r'''
     "label": "A tall skyscraper drawn as a vertical tower of floors. The reader slides a finger up the tower and stops on the floor they think held the building's weakest structural joints. The question asks which floor that was. The text reveals the answer is the 30th floor.",
     "graded": false,
     "page": "pages/technology-weakest-floor-thirty.html?v=76e277c05115",
-    "bytes": 7660
+    "bytes": 7660,
+    "thumbs": {
+     "front": "thumbs/technology-weakest-floor-thirty-front.webp?v=fe7aecb4f6e4",
+     "back": "thumbs/technology-weakest-floor-thirty-back.webp?v=fe7aecb4f6e4"
+    }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=1107s",
@@ -262644,7 +262760,11 @@ const String kEmbeddedBank = r'''
     "label": "Card titled Self-deception with a draggable marker labeled YOU on a scale of how easy you are to fool. The reader drags the marker to place themselves, after reading Feynman's quote that you are the easiest person to fool.",
     "graded": false,
     "page": "pages/thinking-easiest-to-fool.html?v=5ce02c5a0a0b",
-    "bytes": 9251
+    "bytes": 9251,
+    "thumbs": {
+     "front": "thumbs/thinking-easiest-to-fool-front.webp?v=4e5b19001f53",
+     "back": "thumbs/thinking-easiest-to-fool-back.webp?v=4e5b19001f53"
+    }
    },
    "source": "Veritasium, “Why Do You Make People Look Stupid?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=cY_o4A1wzsg&t=179s",
@@ -265159,7 +265279,11 @@ const String kEmbeddedBank = r'''
     "label": "A point-of-view slider asks whether blaming others for your problems hands away your power. Drag a dot to where you stand, then rate how sure you are. The page ends with the question: whoever is at fault, what is the next move only I can make?",
     "graded": false,
     "page": "pages/thinking-the-blame-trap.html?v=18533e7e3dd0",
-    "bytes": 14151
+    "bytes": 14151,
+    "thumbs": {
+     "front": "thumbs/thinking-the-blame-trap-front.webp?v=dc72a5dd6086",
+     "back": "thumbs/thinking-the-blame-trap-back.webp?v=dc72a5dd6086"
+    }
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=XuSUFo5JdZo&t=844s",
