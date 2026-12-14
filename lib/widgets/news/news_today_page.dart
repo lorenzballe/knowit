@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../courses/voice.dart' show VoicePlayer;
 import '../../data/news_paper.dart';
@@ -60,12 +61,14 @@ double _grown(BuildContext context, double height, {double most = 1.5}) =>
 class _NewsScaffold extends StatelessWidget {
   const _NewsScaffold({
     required this.listKey,
+    this.controller,
     required this.stories,
     required this.listenLabel,
     required this.children,
   });
 
   final Key listKey;
+  final ScrollController? controller;
   final List<Pill> stories;
   final String listenLabel;
   final List<Widget> children;
@@ -83,6 +86,7 @@ class _NewsScaffold extends StatelessWidget {
             depth: barTop + _barHeight + 56,
             child: ListView(
               key: listKey,
+              controller: controller,
               padding: EdgeInsets.fromLTRB(
                 0,
                 barTop + _barHeight + 18,
@@ -188,9 +192,9 @@ class _ListenButton extends StatelessWidget {
 
 /// The eyebrow and the big title at the head of a page of the news.
 class _Masthead extends StatelessWidget {
-  const _Masthead({required this.eyebrow, required this.title, this.under});
+  const _Masthead({this.eyebrow, required this.title, this.under});
 
-  final Widget eyebrow;
+  final Widget? eyebrow;
   final String title;
   final String? under;
 
@@ -202,8 +206,7 @@ class _Masthead extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          eyebrow,
-          const SizedBox(height: 8),
+          if (eyebrow != null) ...[eyebrow!, const SizedBox(height: 8)],
           Text(
             title,
             style: AppText.display(
@@ -216,7 +219,12 @@ class _Masthead extends StatelessWidget {
           ),
           if (under != null) ...[
             const SizedBox(height: 6),
-            Text(under!, style: AppText.body(size: 14, color: p.inkMuted)),
+            Text(
+              under!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.body(size: 15, color: p.inkMuted),
+            ),
           ],
         ],
       ),
@@ -224,11 +232,14 @@ class _Masthead extends StatelessWidget {
   }
 }
 
-/// The day's whole paper, as Explore's "See all" opens it: the masthead,
-/// the desks, the lead and a row per desk. Its sections come one after
-/// another ([_today], then [after]), so the week's news can follow as a
-/// section of its own ("This week") without the page changing shape.
-class NewsTodayPage extends StatelessWidget {
+/// The day's whole paper, as Explore's "See all" opens it: the title and
+/// the day under it, the desks as chips, then the day itself. A chip (or a
+/// desk's See all) narrows the page in place, as Explore's subject row
+/// does: no new page, the content below changes over, "All" brings back
+/// everything. Its sections come one after another ([_today], then
+/// [after]), so the week's news can follow as a section of its own ("This
+/// week") without the page changing shape.
+class NewsTodayPage extends StatefulWidget {
   const NewsTodayPage({
     super.key,
     required this.isRead,
@@ -240,7 +251,7 @@ class NewsTodayPage extends StatelessWidget {
   final NewsReadAt? onRead;
 
   /// Sections laid after today's, each with its own head: where "This
-  /// week" goes.
+  /// week" goes. Shown under "All"; a desk narrows the page to its day.
   final List<Widget> after;
 
   static Future<void> open(
@@ -254,44 +265,79 @@ class NewsTodayPage extends StatelessWidget {
   );
 
   @override
+  State<NewsTodayPage> createState() => _NewsTodayPageState();
+}
+
+class _NewsTodayPageState extends State<NewsTodayPage> {
+  /// The desk the page is narrowed to; null is every desk.
+  String? _desk;
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pick(String? desk, {bool toTop = false}) {
+    if (desk == _desk) return;
+    setState(() => _desk = desk);
+    if (toTop && _scroll.hasClients && _scroll.offset > 0) {
+      _scroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 380),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     final List<Pill> stories = NewsPaper.today();
     final List<String> desks = NewsPaper.desksOf(stories);
+    final String? desk = desks.contains(_desk) ? _desk : null;
+    final List<Pill> shown = desk == null ? stories : _ofDesk(stories, desk);
     final Pill? lead = stories.isEmpty ? null : stories.first;
     final DateTime? day = lead == null ? null : (lead.scene! as NewsScene).date;
-    final MaterialLocalizations ml = MaterialLocalizations.of(context);
+    final String locale = Localizations.localeOf(context).toLanguageTag();
+    final String date = day == null
+        ? ''
+        : DateFormat.MMMMEEEEd(locale).format(day);
     return _NewsScaffold(
       listKey: const ValueKey('news-today'),
-      stories: stories,
-      listenLabel: l.newsListenAll,
+      controller: _scroll,
+      stories: shown,
+      listenLabel: desk == null ? l.newsListenAll : l.newsListen,
       children: [
-        _Masthead(
-          eyebrow: Text(
-            day == null ? '' : ml.formatFullDate(day).toUpperCase(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppText.label(size: 11.5, spacing: 1.3, color: p.inkMuted),
+        _Masthead(title: l.newsTodaysNews, under: date.isEmpty ? null : date),
+        NewsDeskChips(desks: desks, at: desk, onPick: _pick),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 320),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [...previous, ?current],
           ),
-          title: l.newsTodaysNews,
+          transitionBuilder: (child, anim) => FadeTransition(
+            opacity: anim,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.015),
+                end: Offset.zero,
+              ).animate(anim),
+              child: child,
+            ),
+          ),
+          child: Column(
+            key: ValueKey('news-today-${desk ?? 'all'}'),
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: desk == null
+                ? [..._today(context, stories, desks, lead), ...widget.after]
+                : _ofOne(context, desk, shown),
+          ),
         ),
-        NewsDeskChips(
-          desks: desks,
-          at: null,
-          onPick: (desk) {
-            if (desk != null) {
-              NewsDeskPage.open(
-                context,
-                desk: desk,
-                isRead: isRead,
-                onRead: onRead,
-              );
-            }
-          },
-        ),
-        ..._today(context, stories, desks, lead),
-        ...after,
       ],
     );
   }
@@ -311,10 +357,10 @@ class NewsTodayPage extends StatelessWidget {
           height: _grown(context, 300),
           child: NewsRowCard(
             pill: lead,
-            read: isRead(lead),
+            read: widget.isRead(lead),
             lead: true,
             title: 26,
-            onTap: () => _openStory(context, lead, onRead),
+            onTap: () => _openStory(context, lead, widget.onRead),
           ),
         ),
       ),
@@ -326,29 +372,71 @@ class NewsTodayPage extends StatelessWidget {
         _DeskHead(
           desk: desk,
           count: row.length,
-          onSeeAll: () => NewsDeskPage.open(
-            context,
-            desk: desk,
-            isRead: isRead,
-            onRead: onRead,
-          ),
+          onSeeAll: () => _pick(desk, toTop: true),
         ),
         const SizedBox(height: 12),
         NewsCarousel(
           name: 'news-desk-$desk',
           stories: row,
-          isRead: isRead,
+          isRead: widget.isRead,
           height: _grown(context, 200),
-          onOpen: (pill) => _openStory(context, pill, onRead),
+          onOpen: (pill) => _openStory(context, pill, widget.onRead),
         ),
       ],
   ];
 
-  static List<Pill> _ofDesk(List<Pill> stories, String desk, {Pill? skip}) => [
-    for (final Pill p in stories)
-      if (p != skip && NewsPaper.deskOf(p) == desk) p,
-  ];
+  /// One desk's day: its name and count, then every story of it.
+  List<Widget> _ofOne(BuildContext context, String desk, List<Pill> stories) {
+    final l = context.l10n;
+    final Palette p = context.p;
+    final NewsDesk d = newsDeskOf(context, desk);
+    return [
+      const SizedBox(height: 22),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: _gutter),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                l.newsDeskToday(d.name),
+                style: AppText.display(
+                  size: 24,
+                  weight: FontWeight.w600,
+                  height: 1.1,
+                  spacing: -0.4,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            Text(
+              l.newsStories(stories.length),
+              style: AppText.body(size: 13, color: p.inkMuted),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 14),
+      for (final Pill s in stories)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: SizedBox(
+            height: _grown(context, 210),
+            child: NewsRowCard(
+              pill: s,
+              read: widget.isRead(s),
+              onTap: () => _openStory(context, s, widget.onRead),
+            ),
+          ),
+        ),
+    ];
+  }
 }
+
+/// [stories] of [desk], in the paper's order, less [skip].
+List<Pill> _ofDesk(List<Pill> stories, String desk, {Pill? skip}) => [
+  for (final Pill p in stories)
+    if (p != skip && NewsPaper.deskOf(p) == desk) p,
+];
 
 /// A desk's name over its row, how many stories, and See all.
 class _DeskHead extends StatelessWidget {
