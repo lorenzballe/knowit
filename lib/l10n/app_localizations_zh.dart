@@ -8243,4 +8243,66 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get xwEmpty => '空';
+
+  @override
+  String get newsWeek => '本周';
+
+  @override
+  String get newsWeekTitle => '本周新闻';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n分钟读懂本周',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themes个主题',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '$stories篇报道',
+    );
+    return '$_temp0，$_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '目前已有$n天的新闻',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => '收听简报';
+
+  @override
+  String get newsWeekIntro => '这是你本周的新闻。';
+
+  @override
+  String get newsWeekOutro => '以上就是你的一周。想了解更多，随时可以在应用里阅读每篇报道。';
+
+  @override
+  String get newsWeekEmptyTitle => '本周回顾还在撰写中';
+
+  @override
+  String get newsWeekEmptyBody => '每天早上的新闻都会补充进来。过一两天再来，几分钟看完整整一周。';
+
+  @override
+  String get newsWeekTop => '本周要闻';
+
+  @override
+  String get newsWeekOpen => '阅读回顾';
 }

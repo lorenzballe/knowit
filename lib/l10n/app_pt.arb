@@ -1980,5 +1980,17 @@
   "xwWords": "Palavras",
   "xwStories": "As histórias que contém",
   "xwSquare": "Linha {row}, coluna {column}, {letter}",
-  "xwEmpty": "vazia"
+  "xwEmpty": "vazia",
+  "newsWeek": "Esta semana",
+  "newsWeekTitle": "A semana em notícias",
+  "newsWeekInMinutes": "{n, plural, =1{Sua semana em um minuto} other{Sua semana em {n} minutos}}",
+  "newsWeekCount": "{stories, plural, =1{1 notícia} other{{stories} notícias}} em {themes, plural, =1{1 tema} other{{themes} temas}}",
+  "newsWeekSoFar": "{n, plural, =1{1 dia de notícias até agora} other{{n} dias de notícias até agora}}",
+  "newsWeekListen": "Ouvir o resumo",
+  "newsWeekIntro": "Sua semana nas notícias.",
+  "newsWeekOutro": "Essa foi a sua semana. Todas as notícias estão no app quando quiser saber mais.",
+  "newsWeekEmptyTitle": "Sua semana ainda está sendo escrita",
+  "newsWeekEmptyBody": "Cada edição da manhã a completa. Volte em um ou dois dias para ver a semana inteira em poucos minutos.",
+  "newsWeekTop": "As principais notícias",
+  "newsWeekOpen": "Ler o resumo"
 }

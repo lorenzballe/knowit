@@ -8743,4 +8743,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get xwEmpty => 'vide';
+
+  @override
+  String get newsWeek => 'Cette semaine';
+
+  @override
+  String get newsWeekTitle => 'La semaine en actualités';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Votre semaine en $n minutes',
+      one: 'Votre semaine en une minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '$stories articles',
+      one: '1 article',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themes thèmes',
+      one: '1 thème',
+    );
+    return '$_temp0 en $_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n jours d\'actualité pour l\'instant',
+      one: '1 jour d\'actualité pour l\'instant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => 'Écouter le résumé';
+
+  @override
+  String get newsWeekIntro => 'Votre semaine dans l\'actualité.';
+
+  @override
+  String get newsWeekOutro =>
+      'C\'était votre semaine. Chaque article est dans l\'app quand vous voulez en savoir plus.';
+
+  @override
+  String get newsWeekEmptyTitle => 'Votre semaine s\'écrit encore';
+
+  @override
+  String get newsWeekEmptyBody =>
+      'Chaque édition du matin l\'enrichit. Revenez dans un jour ou deux pour toute la semaine, racontée en quelques minutes.';
+
+  @override
+  String get newsWeekTop => 'Les faits marquants';
+
+  @override
+  String get newsWeekOpen => 'Lire le résumé';
 }

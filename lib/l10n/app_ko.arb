@@ -1980,5 +1980,17 @@
   "xwWords": "단어",
   "xwStories": "이 판의 기사",
   "xwSquare": "{row}행 {column}열, {letter}",
-  "xwEmpty": "빈칸"
+  "xwEmpty": "빈칸",
+  "newsWeek": "이번 주",
+  "newsWeekTitle": "이번 주 뉴스",
+  "newsWeekInMinutes": "{n, plural, other{{n}분 만에 보는 이번 주}}",
+  "newsWeekCount": "{themes, plural, other{{themes}개 주제}} · {stories, plural, other{기사 {stories}개}}",
+  "newsWeekSoFar": "{n, plural, other{지금까지 {n}일 치 뉴스}}",
+  "newsWeekListen": "브리핑 듣기",
+  "newsWeekIntro": "이번 주 뉴스입니다.",
+  "newsWeekOutro": "이번 주는 여기까지입니다. 더 알고 싶을 때 앱에서 모든 기사를 볼 수 있어요.",
+  "newsWeekEmptyTitle": "이번 주 요약은 아직 작성 중이에요",
+  "newsWeekEmptyBody": "매일 아침 뉴스가 더해집니다. 하루이틀 뒤에 오면 한 주를 몇 분 만에 돌아볼 수 있어요.",
+  "newsWeekTop": "주요 뉴스",
+  "newsWeekOpen": "요약 읽기"
 }

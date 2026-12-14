@@ -8703,4 +8703,72 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get xwEmpty => 'leeg';
+
+  @override
+  String get newsWeek => 'Deze week';
+
+  @override
+  String get newsWeekTitle => 'De week in nieuws';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Je week in $n minuten',
+      one: 'Je week in één minuut',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '$stories verhalen',
+      one: '1 verhaal',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themes thema\'s',
+      one: '1 thema',
+    );
+    return '$_temp0 in $_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tot nu toe $n dagen nieuws',
+      one: 'Tot nu toe 1 dag nieuws',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => 'Luister naar de briefing';
+
+  @override
+  String get newsWeekIntro => 'Je week in het nieuws.';
+
+  @override
+  String get newsWeekOutro =>
+      'Dat was je week. Elk verhaal staat in de app als je meer wilt weten.';
+
+  @override
+  String get newsWeekEmptyTitle => 'Je week wordt nog geschreven';
+
+  @override
+  String get newsWeekEmptyBody =>
+      'Elke ochtendkrant vult hem aan. Kom over een dag of twee terug voor de hele week in een paar minuten.';
+
+  @override
+  String get newsWeekTop => 'De grootste verhalen';
+
+  @override
+  String get newsWeekOpen => 'Lees de terugblik';
 }

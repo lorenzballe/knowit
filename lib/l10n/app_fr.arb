@@ -1980,5 +1980,17 @@
   "xwWords": "Mots",
   "xwStories": "Les histoires de la grille",
   "xwSquare": "Ligne {row}, colonne {column}, {letter}",
-  "xwEmpty": "vide"
+  "xwEmpty": "vide",
+  "newsWeek": "Cette semaine",
+  "newsWeekTitle": "La semaine en actualités",
+  "newsWeekInMinutes": "{n, plural, =1{Votre semaine en une minute} other{Votre semaine en {n} minutes}}",
+  "newsWeekCount": "{stories, plural, =1{1 article} other{{stories} articles}} en {themes, plural, =1{1 thème} other{{themes} thèmes}}",
+  "newsWeekSoFar": "{n, plural, =1{1 jour d'actualité pour l'instant} other{{n} jours d'actualité pour l'instant}}",
+  "newsWeekListen": "Écouter le résumé",
+  "newsWeekIntro": "Votre semaine dans l'actualité.",
+  "newsWeekOutro": "C'était votre semaine. Chaque article est dans l'app quand vous voulez en savoir plus.",
+  "newsWeekEmptyTitle": "Votre semaine s'écrit encore",
+  "newsWeekEmptyBody": "Chaque édition du matin l'enrichit. Revenez dans un jour ou deux pour toute la semaine, racontée en quelques minutes.",
+  "newsWeekTop": "Les faits marquants",
+  "newsWeekOpen": "Lire le résumé"
 }

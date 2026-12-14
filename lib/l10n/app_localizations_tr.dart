@@ -8529,4 +8529,69 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get xwEmpty => 'boş';
+
+  @override
+  String get newsWeek => 'Bu hafta';
+
+  @override
+  String get newsWeekTitle => 'Haberlerle hafta';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dakikada haftan',
+      one: 'Bir dakikada haftan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themes konuda',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '$stories haber',
+    );
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Şimdiye kadar $n günlük haber',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => 'Özeti dinle';
+
+  @override
+  String get newsWeekIntro => 'Haberlerde haftan.';
+
+  @override
+  String get newsWeekOutro =>
+      'Haftan buydu. Daha fazlasını istediğinde tüm haberler uygulamada.';
+
+  @override
+  String get newsWeekEmptyTitle => 'Haftan hâlâ yazılıyor';
+
+  @override
+  String get newsWeekEmptyBody =>
+      'Her sabahın gazetesi ona eklenir. Bir iki gün sonra gel, tüm haftayı birkaç dakikada dinle.';
+
+  @override
+  String get newsWeekTop => 'Öne çıkan haberler';
+
+  @override
+  String get newsWeekOpen => 'Özeti oku';
 }

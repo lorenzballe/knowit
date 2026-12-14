@@ -1980,5 +1980,17 @@
   "xwWords": "Parole",
   "xwStories": "Le storie da cui viene",
   "xwSquare": "Riga {row}, colonna {column}, {letter}",
-  "xwEmpty": "vuota"
+  "xwEmpty": "vuota",
+  "newsWeek": "Questa settimana",
+  "newsWeekTitle": "La settimana in notizie",
+  "newsWeekInMinutes": "{n, plural, =1{La tua settimana in un minuto} other{La tua settimana in {n} minuti}}",
+  "newsWeekCount": "{stories, plural, =1{1 notizia} other{{stories} notizie}} in {themes, plural, =1{1 tema} other{{themes} temi}}",
+  "newsWeekSoFar": "{n, plural, =1{1 giorno di notizie finora} other{{n} giorni di notizie finora}}",
+  "newsWeekListen": "Ascolta il riepilogo",
+  "newsWeekIntro": "La tua settimana nelle notizie.",
+  "newsWeekOutro": "Questa è stata la tua settimana. Ogni notizia è nell'app, quando vuoi saperne di più.",
+  "newsWeekEmptyTitle": "La tua settimana si sta ancora scrivendo",
+  "newsWeekEmptyBody": "Ogni edizione del mattino la arricchisce. Torna tra un giorno o due per l'intera settimana, raccontata in pochi minuti.",
+  "newsWeekTop": "Le notizie principali",
+  "newsWeekOpen": "Leggi il riepilogo"
 }

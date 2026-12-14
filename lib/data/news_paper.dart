@@ -165,6 +165,23 @@ abstract final class NewsPaper {
     return out;
   }
 
+  /// The week's news: every story of the papers of the last [latestDays]
+  /// days, today's included, the newest paper first and each paper's in
+  /// its rank. What the weekly recap (news_week.dart) is made from.
+  static List<Pill> week() {
+    final List<Pill> out = [
+      for (final Pill p in _cards)
+        if (_paperOf(p) case final DateTime d
+            when _daysBefore(d) < latestDays && _daysBefore(d) >= 0)
+          p,
+    ];
+    out.sort((a, b) {
+      final int byDay = _paperOf(b)!.compareTo(_paperOf(a)!);
+      return byDay != 0 ? byDay : _rankOf(a).compareTo(_rankOf(b));
+    });
+    return out;
+  }
+
   /// The desk [p] is filed at: [worldDesk] or its subject.
   static String deskOf(Pill p) => isWorld(p) ? worldDesk : p.topic;
 

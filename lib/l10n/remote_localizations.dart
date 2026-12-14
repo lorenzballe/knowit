@@ -8215,4 +8215,55 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get xwEmpty => _words.text('xwEmpty') ?? _base.xwEmpty;
+
+  @override
+  String get newsWeek => _words.text('newsWeek') ?? _base.newsWeek;
+
+  @override
+  String get newsWeekTitle =>
+      _words.text('newsWeekTitle') ?? _base.newsWeekTitle;
+
+  @override
+  String newsWeekInMinutes(int n) =>
+      _words.format('newsWeekInMinutes', localeName, {'n': n}) ??
+      _base.newsWeekInMinutes(n);
+
+  @override
+  String newsWeekCount(int stories, int themes) =>
+      _words.format('newsWeekCount', localeName, {
+        'stories': stories,
+        'themes': themes,
+      }) ??
+      _base.newsWeekCount(stories, themes);
+
+  @override
+  String newsWeekSoFar(int n) =>
+      _words.format('newsWeekSoFar', localeName, {'n': n}) ??
+      _base.newsWeekSoFar(n);
+
+  @override
+  String get newsWeekListen =>
+      _words.text('newsWeekListen') ?? _base.newsWeekListen;
+
+  @override
+  String get newsWeekIntro =>
+      _words.text('newsWeekIntro') ?? _base.newsWeekIntro;
+
+  @override
+  String get newsWeekOutro =>
+      _words.text('newsWeekOutro') ?? _base.newsWeekOutro;
+
+  @override
+  String get newsWeekEmptyTitle =>
+      _words.text('newsWeekEmptyTitle') ?? _base.newsWeekEmptyTitle;
+
+  @override
+  String get newsWeekEmptyBody =>
+      _words.text('newsWeekEmptyBody') ?? _base.newsWeekEmptyBody;
+
+  @override
+  String get newsWeekTop => _words.text('newsWeekTop') ?? _base.newsWeekTop;
+
+  @override
+  String get newsWeekOpen => _words.text('newsWeekOpen') ?? _base.newsWeekOpen;
 }

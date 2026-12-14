@@ -8287,4 +8287,67 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get xwEmpty => '빈칸';
+
+  @override
+  String get newsWeek => '이번 주';
+
+  @override
+  String get newsWeekTitle => '이번 주 뉴스';
+
+  @override
+  String newsWeekInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n분 만에 보는 이번 주',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String newsWeekCount(int stories, int themes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      themes,
+      locale: localeName,
+      other: '$themes개 주제',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      stories,
+      locale: localeName,
+      other: '기사 $stories개',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String newsWeekSoFar(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '지금까지 $n일 치 뉴스',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get newsWeekListen => '브리핑 듣기';
+
+  @override
+  String get newsWeekIntro => '이번 주 뉴스입니다.';
+
+  @override
+  String get newsWeekOutro => '이번 주는 여기까지입니다. 더 알고 싶을 때 앱에서 모든 기사를 볼 수 있어요.';
+
+  @override
+  String get newsWeekEmptyTitle => '이번 주 요약은 아직 작성 중이에요';
+
+  @override
+  String get newsWeekEmptyBody =>
+      '매일 아침 뉴스가 더해집니다. 하루이틀 뒤에 오면 한 주를 몇 분 만에 돌아볼 수 있어요.';
+
+  @override
+  String get newsWeekTop => '주요 뉴스';
+
+  @override
+  String get newsWeekOpen => '요약 읽기';
 }

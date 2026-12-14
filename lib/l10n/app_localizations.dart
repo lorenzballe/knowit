@@ -12002,6 +12002,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'empty'**
   String get xwEmpty;
+
+  /// News page: Title of the compact section with the week's highlights, under today's news.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get newsWeek;
+
+  /// News page: Title of the weekly recap page.
+  ///
+  /// In en, this message translates to:
+  /// **'The week in news'**
+  String get newsWeekTitle;
+
+  /// Weekly recap: Headline summary at the top; {n} is how long the spoken briefing takes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Your week in a minute} other{Your week in {n} minutes}}'**
+  String newsWeekInMinutes(int n);
+
+  /// Weekly recap: How many stories the week had and in how many themes they are grouped.
+  ///
+  /// In en, this message translates to:
+  /// **'{stories, plural, =1{1 story} other{{stories} stories}} in {themes, plural, =1{1 theme} other{{themes} themes}}'**
+  String newsWeekCount(int stories, int themes);
+
+  /// Weekly recap: Shown when the week is not yet complete; {n} is how many days of news it holds.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day of news so far} other{{n} days of news so far}}'**
+  String newsWeekSoFar(int n);
+
+  /// Weekly recap: Button that reads the whole recap aloud as one briefing.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the briefing'**
+  String get newsWeekListen;
+
+  /// Weekly recap: Spoken first line of the audio briefing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week in the news.'**
+  String get newsWeekIntro;
+
+  /// Weekly recap: Spoken last line of the audio briefing.
+  ///
+  /// In en, this message translates to:
+  /// **'That was your week. Every story is in the app whenever you want more.'**
+  String get newsWeekOutro;
+
+  /// Weekly recap: Title when the week has no news yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week is still being written'**
+  String get newsWeekEmptyTitle;
+
+  /// Weekly recap: Text when the week has no news yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Each morning\'s paper adds to it. Come back in a day or two for the whole week, told in a few minutes.'**
+  String get newsWeekEmptyBody;
+
+  /// Weekly recap: Small heading over the week's top headlines.
+  ///
+  /// In en, this message translates to:
+  /// **'The biggest stories'**
+  String get newsWeekTop;
+
+  /// News page: Link from the week's section to the full recap.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the recap'**
+  String get newsWeekOpen;
 }
 
 class _AppLocalizationsDelegate

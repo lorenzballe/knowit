@@ -23,6 +23,7 @@ import '../ui.dart' show BackCircle;
 import 'news_field.dart';
 import 'news_parts.dart' show NewsDesk;
 import 'news_story_page.dart';
+import 'news_week_page.dart' show NewsWeekSection;
 
 /// Reads [stories] aloud, one after another. Tests replace it.
 void Function(List<Pill> stories) newsListenAll = (List<Pill> stories) {
@@ -383,6 +384,8 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
           onOpen: (pill) => _openStory(context, pill, widget.onRead),
         ),
       ],
+    // The week's recap lives here, inside the News page, and only here.
+    NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
   ];
 
   /// One desk's day: its name and count, then every story of it.

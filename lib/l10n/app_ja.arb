@@ -1980,5 +1980,17 @@
   "xwWords": "言葉",
   "xwStories": "元にした記事",
   "xwSquare": "{row}行{column}列、{letter}",
-  "xwEmpty": "空白"
+  "xwEmpty": "空白",
+  "newsWeek": "今週",
+  "newsWeekTitle": "今週のニュース",
+  "newsWeekInMinutes": "{n, plural, other{{n}分でわかる今週}}",
+  "newsWeekCount": "{themes, plural, other{{themes}つのテーマ}}・{stories, plural, other{{stories}本の記事}}",
+  "newsWeekSoFar": "{n, plural, other{これまで{n}日分のニュース}}",
+  "newsWeekListen": "まとめを聴く",
+  "newsWeekIntro": "今週のニュースです。",
+  "newsWeekOutro": "今週は以上です。もっと知りたいときは、アプリでいつでも記事を読めます。",
+  "newsWeekEmptyTitle": "今週のまとめはまだ作成中です",
+  "newsWeekEmptyBody": "毎朝のニュースが加わっていきます。1〜2日後にまた来れば、1週間を数分で振り返れます。",
+  "newsWeekTop": "主なニュース",
+  "newsWeekOpen": "まとめを読む"
 }
