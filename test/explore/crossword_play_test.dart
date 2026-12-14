@@ -4,7 +4,11 @@
 // moment whole on a small phone at twice the text size.
 //
 //   flutter test test/explore/crossword_play_test.dart
+import 'dart:io';
+import 'dart:ui' show ImageByteFormat;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/daily_crossword.dart';
@@ -163,6 +167,42 @@ void main() {
       expect(grid.width, lessThanOrEqualTo(320));
       expect(tester.getBottomLeft(find.byKey(const ValueKey('crossword-key-Z'))).dy,
           lessThanOrEqualTo(568));
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  for (final Size size in const [Size(390, 844), Size(375, 667)]) {
+    testWidgets('the keyboard spans the phone and the grid fits above it '
+        '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
+      await _pump(tester, size: size);
+      await tester.tap(find.byKey(const ValueKey('crossword-begin')));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      final Rect board = tester.getRect(
+        find.byKey(const ValueKey('crossword-keyboard')),
+      );
+      expect(board.width, size.width);
+      expect(board.bottom, lessThanOrEqualTo(size.height));
+      final Size q = tester.getSize(find.byKey(const ValueKey('crossword-key-Q')));
+      expect(q.height, greaterThanOrEqualTo(50));
+      expect(q.width, closeTo((size.width - 6) / 10, 0.5));
+      expect(
+        tester.getRect(find.byKey(const ValueKey('crossword-grid'))).bottom,
+        lessThanOrEqualTo(board.top),
+      );
+      final String? dir = Platform.environment['XW_SHOTS'];
+      if (dir != null) {
+        await tester.runAsync(() async {
+          final RenderRepaintBoundary b = tester.renderObject(
+            find.byType(RepaintBoundary).first,
+          );
+          final image = await b.toImage(pixelRatio: 3);
+          final png = await image.toByteData(format: ImageByteFormat.png);
+          Directory(dir).createSync(recursive: true);
+          File('$dir/xw-kb-${size.width.toInt()}x${size.height.toInt()}.png')
+              .writeAsBytesSync(png!.buffer.asUint8List());
+        });
+      }
       await tester.pumpWidget(const SizedBox());
     });
   }
