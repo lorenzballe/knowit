@@ -152,6 +152,17 @@ List<_Feature> _features(
   return first == null ? all : [first, ...all.where((f) => f != first)];
 }
 
+/// The three perks the paywall names, of [all] in the door's order: the
+/// door's own first, and the five of the day always among them, since the
+/// day dealt at the reader's level is what Astute+ is.
+List<_Feature> _threePerks(List<_Feature> all) {
+  final List<_Feature> three = all.take(3).toList();
+  if (!three.any((f) => f.glyph == _Glyph.five)) {
+    three[2] = all.firstWhere((f) => f.glyph == _Glyph.five);
+  }
+  return three;
+}
+
 /// One thing Astute+ gives: its mark, its name, its line, and whether it
 /// is new.
 typedef _Feature = ({_Glyph glyph, String title, String sub, bool fresh});
@@ -856,11 +867,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
               color: p.inverse,
               borderRadius: BorderRadius.circular(99),
               boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: dark ? 0.4 : 0.12),
-                  blurRadius: 18,
-                  offset: const Offset(0, 6),
-                ),
+                if (dark)
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.4),
+                    blurRadius: 18,
+                    offset: const Offset(0, 6),
+                  ),
               ],
             ),
             child: Text(
@@ -963,7 +975,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
     // text size. Past that the words need more than one screen has, and
     // the page scrolls, everything at its full size, rather than cut the
     // price, the terms or the way out.
-    final bool oneScreen = scale <= 1.2;
+    final bool oneScreen = scale <= 1.5;
     // A short phone — an SE, or a test's 800 by 600 — sets the headline and
     // the air around it a size smaller, so the perks keep room for all three
     // under the line the door adds and the trial's days over the links.
@@ -982,7 +994,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
         key: const ValueKey('paywall-headline'),
         text: opening.title,
         mark: opening.mark,
-        size: short ? 32 : 37,
+        // A tall phone's spare room goes to the headline: set larger, and
+        // drawn smaller with the rest where it would not fit.
+        size: short
+            ? 32
+            : MediaQuery.sizeOf(context).height >= 860
+            ? 54
+            : 44,
       ),
       // What the door was reached for, in a line: the record, the whole
       // day, the days, or what the habit adds up to.
@@ -1044,44 +1062,40 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         top,
-                        // Still where it all fits, made a little smaller
-                        // together where it nearly does, and scrolling
-                        // only where it is plainly more than the screen:
-                        // never a page that gives under the finger by a
-                        // few points on one door and not on another.
+                        // Never a page that scrolls: the opening and three
+                        // perks set at their size where they fit, and drawn
+                        // smaller together where they do not, a short phone
+                        // and large words dropping the perks' second lines
+                        // first.
                         Expanded(
                           child: LayoutBuilder(
-                            builder: (context, room) => _FadeFoot(
-                              child: SingleChildScrollView(
-                                key: const ValueKey('paywall-features-scroll'),
-                                child: _FitDown(
-                                  height: room.maxHeight,
-                                  child: Padding(
-                                    // Room under the last feature for the
-                                    // fade at the foot to fall in, at any
-                                    // size the words are set.
-                                    padding: const EdgeInsets.only(bottom: 24),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        ...opener,
-                                        SizedBox(height: short ? 12 : 16),
-                                        _FeatureList(
-                                          features: _features(
-                                            l,
-                                            _variant,
-                                            ai: _ai,
-                                          ),
-                                        ),
-                                      ],
+                            builder: (context, room) => FittedBox(
+                              key: const ValueKey('paywall-fit'),
+                              fit: BoxFit.scaleDown,
+                              // A tall phone's spare room above and below
+                              // the opening, not in one hole over the plans.
+                              alignment: const Alignment(0, -0.4),
+                              child: SizedBox(
+                                width: room.maxWidth,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    ...opener,
+                                    SizedBox(height: short ? 14 : 22),
+                                    _FeatureList(
+                                      features: _threePerks(
+                                        _features(l, _variant, ai: _ai),
+                                      ),
+                                      brief: short && scale > 1.1,
                                     ),
-                                  ),
+                                  ],
                                 ),
                               ),
                             ),
                           ),
                         ),
+                        const SizedBox(height: 4),
                         ...foot,
                       ],
                     ),
@@ -1257,14 +1271,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final bool still = widget.app.paidPlus || _buying;
     return _Sheen(
       on: !still,
-      face: (short ? 60 : 65) - 5,
+      face: short ? 60 : 65,
       radius: 22,
       colours: dark ? _perkHues : _perkHuesOnPaper,
       child: ChunkyButton(
         key: key,
         label: label ?? _cta,
         height: short ? 60 : 65,
-        depth: 5,
+        // Flat: no edge under the face, only a soft light shadow.
+        depth: 0,
         radius: 22,
         labelSize: 16.5,
         labelSpacing: 0.3,
@@ -1272,11 +1287,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ink: p.onInverse,
         edge: dark ? const Color(0xFFA8A59D) : null,
         shadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: dark ? 0.45 : 0.15),
-            blurRadius: 34,
-            offset: const Offset(0, 16),
-          ),
+          if (dark)
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.35),
+              blurRadius: 30,
+              offset: const Offset(0, 10),
+            ),
         ],
         onPressed: still ? null : (onPressed ?? _start),
       ),
@@ -1326,7 +1342,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final p = context.p;
     final double homeBar = MediaQuery.viewPaddingOf(context).bottom;
     final double scale = MediaQuery.textScalerOf(context).scale(100) / 100;
-    final bool oneScreen = scale <= 1.2;
+    final bool oneScreen = scale <= 1.5;
     final bool short =
         MediaQuery.sizeOf(context).height -
             MediaQuery.paddingOf(context).vertical <
@@ -1806,7 +1822,6 @@ class _StorePanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: p.ink.withValues(alpha: 0.09), width: 1.5),
       ),
       child: Semantics(liveRegion: true, child: body),
     );
@@ -2340,9 +2355,12 @@ class _RenderFitDown extends RenderProxyBox {
 /// Every feature, one under the other: its mark in a colour of the
 /// headline's, its name, and its line, always whole.
 class _FeatureList extends StatelessWidget {
-  const _FeatureList({required this.features});
+  const _FeatureList({required this.features, this.brief = false});
 
   final List<_Feature> features;
+
+  /// Names alone, without their lines: a short phone at large words.
+  final bool brief;
 
   /// The marks' colours, by night and on paper: the headline's three, then
   /// three more of the cards' own, so no two features in a row share one.
@@ -2371,7 +2389,7 @@ class _FeatureList extends StatelessWidget {
     children: [
       for (final (int i, _Feature f) in features.indexed)
         Padding(
-          padding: EdgeInsets.only(top: i == 0 ? 0 : 10),
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 14),
           child: RiseIn.staggered(
             i,
             step: const Duration(milliseconds: 45),
@@ -2438,7 +2456,7 @@ class _FeatureList extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: hue.withValues(alpha: 0.7)),
+                          color: hue.withValues(alpha: p.isDark ? 0.2 : 0.14),
                         ),
                         child: Text(
                           l.perkNew,
@@ -2454,15 +2472,16 @@ class _FeatureList extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                f.sub,
-                style: AppText.body(
-                  size: 13.5,
-                  height: 1.3,
-                  color: p.ink.withValues(alpha: 0.6),
+              if (!brief) const SizedBox(height: 2),
+              if (!brief)
+                Text(
+                  f.sub,
+                  style: AppText.body(
+                    size: 13.5,
+                    height: 1.3,
+                    color: p.ink.withValues(alpha: 0.6),
+                  ),
                 ),
-              ),
             ],
           ),
         ),
@@ -2647,10 +2666,7 @@ class _PlanTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.p;
     final bool dark = p.isDark;
-    final Color off = dark ? const Color(0xFF0F0F11) : p.surfaceRaised;
-    final List<Color> on = dark
-        ? const [Color(0xFF242427), Color(0xFF161618)]
-        : [p.surfaceRaised, p.surface];
+    final Color ink = selected ? p.onInverse : p.ink;
 
     return Semantics(
       button: true,
@@ -2662,134 +2678,97 @@ class _PlanTile extends StatelessWidget {
         child: Stack(
           clipBehavior: Clip.none,
           children: [
-            // The chosen plan's ring in the headline's three colours, the
-            // ones its word and the perks are in: one thread through the
-            // screen, from the word it leans on to the plan it ends on.
-            TweenAnimationBuilder<double>(
-              tween: Tween(end: selected ? 1 : 0),
+            // Two filled tiles and no lines round either: the chosen one
+            // turns to the ink of the page, the other stays a soft tint of
+            // it, as glass does over paper.
+            AnimatedContainer(
               duration: const Duration(milliseconds: 220),
               curve: Curves.ease,
-              builder: (context, ring, child) => CustomPaint(
-                foregroundPainter: ring == 0
-                    ? null
-                    : _Ring(
-                        colours: dark ? _perkHues : _perkHuesOnPaper,
-                        width: 2,
-                        radius: 24,
-                        opacity: ring,
-                      ),
-                child: child,
+              padding: const EdgeInsets.fromLTRB(16, 15, 14, 14),
+              decoration: BoxDecoration(
+                color: selected
+                    ? p.inverse
+                    : p.ink.withValues(alpha: dark ? 0.08 : 0.05),
+                borderRadius: BorderRadius.circular(22),
+                boxShadow: selected && dark
+                    ? [
+                        BoxShadow(
+                          color: Colors.black.withValues(
+                            alpha: dark ? 0.4 : 0.07,
+                          ),
+                          blurRadius: 30,
+                          offset: const Offset(0, 10),
+                        ),
+                      ]
+                    : const [],
               ),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.ease,
-                // The ring is half a point thicker on the chosen one and the
-                // padding half a point thinner, so nothing inside moves.
-                padding: selected
-                    ? const EdgeInsets.fromLTRB(16, 16, 16, 15)
-                    : const EdgeInsets.fromLTRB(16.5, 16.5, 16.5, 15.5),
-                decoration: BoxDecoration(
-                  // 160°, top to bottom and a little across.
-                  gradient: LinearGradient(
-                    begin: const Alignment(-0.33, -1.36),
-                    end: const Alignment(0.33, 1.36),
-                    colors: selected ? on : [off, off],
-                  ),
-                  borderRadius: BorderRadius.circular(24),
-                  border: Border.all(
-                    // Under the ring, on the chosen one.
-                    color: selected
-                        ? const Color(0x00000000)
-                        : p.ink.withValues(alpha: 0.09),
-                    width: selected ? 2 : 1.5,
-                  ),
-                  boxShadow: selected
-                      ? [
-                          // A faint glow of the ring's middle colour.
-                          BoxShadow(
-                            color: (dark ? _perkHues : _perkHuesOnPaper)[1]
-                                .withValues(alpha: dark ? 0.16 : 0.12),
-                            blurRadius: 22,
-                            spreadRadius: 1,
-                          ),
-                          BoxShadow(
-                            color: Colors.black.withValues(
-                              alpha: dark ? 0.5 : 0.12,
-                            ),
-                            blurRadius: 34,
-                            offset: const Offset(0, 14),
-                          ),
-                        ]
-                      : const [],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        _Radio(on: selected),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: FitText(
-                            label,
-                            maxLines: 1,
-                            minSize: 12,
-                            style: AppText.body(
-                              size: 16,
-                              weight: FontWeight.w600,
-                              height: 1,
-                              color: p.ink,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 9),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Flexible(
-                          child: FitText(
-                            price,
-                            maxLines: 1,
-                            minSize: 16,
-                            style: AppText.display(
-                              size: 27,
-                              weight: FontWeight.w600,
-                              height: 1,
-                              spacing: -0.8,
-                              color: p.ink,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          per,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      _Radio(on: selected),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: FitText(
+                          label,
+                          maxLines: 1,
+                          minSize: 12,
                           style: AppText.body(
-                            size: 13,
-                            weight: FontWeight.w500,
+                            size: 16,
+                            weight: FontWeight.w600,
                             height: 1,
-                            color: p.ink.withValues(alpha: 0.42),
+                            color: ink,
                           ),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 9),
-                    FitText(
-                      note,
-                      maxLines: 1,
-                      minSize: 10,
-                      style: AppText.body(
-                        size: 12.5,
-                        weight: FontWeight.w500,
-                        height: 1.2,
-                        color: p.ink.withValues(alpha: 0.52),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 9),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Flexible(
+                        child: FitText(
+                          price,
+                          maxLines: 1,
+                          minSize: 16,
+                          style: AppText.display(
+                            size: 27,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -0.8,
+                            color: ink,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        per,
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w500,
+                          height: 1,
+                          color: ink.withValues(alpha: 0.55),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 9),
+                  FitText(
+                    note,
+                    maxLines: 1,
+                    minSize: 10,
+                    style: AppText.body(
+                      size: 12.5,
+                      weight: FontWeight.w500,
+                      height: 1.2,
+                      color: ink.withValues(alpha: 0.62),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
             // The saving rides the tile's top edge rather than taking a
@@ -2804,7 +2783,7 @@ class _PlanTile extends StatelessWidget {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: p.inverse,
+                    color: (dark ? _perkHues : _perkHuesOnPaper)[1],
                     borderRadius: BorderRadius.circular(99),
                     boxShadow: [
                       BoxShadow(
@@ -2823,7 +2802,7 @@ class _PlanTile extends StatelessWidget {
                       weight: FontWeight.w700,
                       spacing: 1.4,
                       height: 1,
-                      color: p.onInverse,
+                      color: dark ? const Color(0xFF0B0B0C) : Colors.white,
                     ),
                   ),
                 ),
@@ -2927,49 +2906,6 @@ class _SheenPainter extends CustomPainter {
   bool shouldRepaint(_SheenPainter old) => old.t != t || old.colours != colours;
 }
 
-/// A ring drawn on a tile's edge in a run of colours, corner to corner.
-class _Ring extends CustomPainter {
-  _Ring({
-    required this.colours,
-    required this.width,
-    required this.radius,
-    required this.opacity,
-  });
-
-  final List<Color> colours;
-  final double width;
-  final double radius;
-  final double opacity;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Rect r = Offset.zero & size;
-    final RRect ring = RRect.fromRectAndRadius(
-      r.deflate(width / 2),
-      Radius.circular(radius - width / 2),
-    );
-    canvas.drawRRect(
-      ring,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = width
-        ..shader = ui.Gradient.linear(
-          r.topLeft,
-          r.bottomRight,
-          [for (final Color c in colours) c.withValues(alpha: opacity)],
-          const [0, 0.55, 1],
-        ),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Ring old) =>
-      old.opacity != opacity ||
-      old.colours != colours ||
-      old.width != width ||
-      old.radius != radius;
-}
-
 class _Radio extends StatelessWidget {
   final bool on;
   const _Radio({required this.on});
@@ -2984,15 +2920,9 @@ class _Radio extends StatelessWidget {
       height: 24,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: on ? p.inverse : p.inverse.withValues(alpha: 0),
-        border: Border.all(
-          color: on
-              ? p.inverse.withValues(alpha: 0)
-              : p.ink.withValues(alpha: 0.2),
-          width: 2,
-        ),
+        color: on ? p.onInverse : p.ink.withValues(alpha: 0.12),
       ),
-      child: on ? CustomPaint(painter: _Tick(p.onInverse)) : null,
+      child: on ? CustomPaint(painter: _Tick(p.inverse)) : null,
     );
   }
 }
