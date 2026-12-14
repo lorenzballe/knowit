@@ -12,3 +12,6 @@
 - Week's news page (See all, like 4books).
 - Book audio once the ElevenLabs key is in.
 - Your Journey and subject pages; Books merged with Books in pills.
+
+## Card layout (owner, Dec 14) — fix later
+- Mosquito card (nature-mosquito-blood-eggs): labels overlap the drawing ("BLOOD" over "100–500 EGGS", "HER BELLY" across the legs); the drawing is small and the card doesn't use its space well. Check every drawn card for overlapping labels and empty bands, then fix them all.
