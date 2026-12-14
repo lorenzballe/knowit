@@ -8628,6 +8628,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get xwTitle => 'Les mots croisés du jour';
 
   @override
+  String get xwTile => 'Mots croisés';
+
+  @override
   String get xwSkill => 'Mémoire';
 
   @override
@@ -8811,4 +8814,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Lire le résumé';
+
+  @override
+  String storyCardKind(int n) {
+    return 'Histoire · $n scènes';
+  }
+
+  @override
+  String get storyCardPlay => 'Touchez pour la voir';
 }

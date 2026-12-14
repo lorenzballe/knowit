@@ -1953,6 +1953,7 @@
   "fiveScore": "Score",
  "paywallFreeFirst": "{n} premières",
   "xwTitle": "Les mots croisés du jour",
+  "xwTile": "Mots croisés",
   "xwSkill": "Mémoire",
   "xwAsks": "L’actualité du jour, dans une petite grille.",
   "xwRules": "De petits mots croisés faits chaque matin avec l’actualité du jour : chaque réponse est un mot d’une des histoires, chaque définition une phrase de l’histoire elle-même. Ils mesurent ce qui vous reste de vos lectures.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Votre semaine s'écrit encore",
   "newsWeekEmptyBody": "Chaque édition du matin l'enrichit. Revenez dans un jour ou deux pour toute la semaine, racontée en quelques minutes.",
   "newsWeekTop": "Les faits marquants",
-  "newsWeekOpen": "Lire le résumé"
+  "newsWeekOpen": "Lire le résumé",
+  "storyCardKind": "Histoire · {n} scènes",
+  "storyCardPlay": "Touchez pour la voir"
 }

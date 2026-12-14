@@ -1953,6 +1953,7 @@
   "fiveScore": "점수",
  "paywallFreeFirst": "처음 {n}장",
   "xwTitle": "오늘의 십자말풀이",
+  "xwTile": "십자말풀이",
   "xwSkill": "기억",
   "xwAsks": "오늘의 뉴스를 작은 판 위에.",
   "xwRules": "매일 아침 그날의 뉴스로 만드는 작은 십자말풀이. 모든 답은 기사 속 단어이고, 모든 힌트는 기사 속 문장입니다. 읽은 것이 얼마나 남는지 재어 봅니다.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "이번 주 요약은 아직 작성 중이에요",
   "newsWeekEmptyBody": "매일 아침 뉴스가 더해집니다. 하루이틀 뒤에 오면 한 주를 몇 분 만에 돌아볼 수 있어요.",
   "newsWeekTop": "주요 뉴스",
-  "newsWeekOpen": "요약 읽기"
+  "newsWeekOpen": "요약 읽기",
+  "storyCardKind": "스토리 · {n}장면",
+  "storyCardPlay": "눌러서 재생"
 }

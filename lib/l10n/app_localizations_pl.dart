@@ -9198,6 +9198,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get xwTitle => 'Krzyżówka dnia';
 
   @override
+  String get xwTile => 'Krzyżówka';
+
+  @override
   String get xwSkill => 'Pamięć';
 
   @override
@@ -9387,4 +9390,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Czytaj podsumowanie';
+
+  @override
+  String storyCardKind(int n) {
+    return 'Historia · $n kadrów';
+  }
+
+  @override
+  String get storyCardPlay => 'Dotknij, by obejrzeć';
 }

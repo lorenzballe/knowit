@@ -8588,6 +8588,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get xwTitle => 'De kruiswoordpuzzel van de dag';
 
   @override
+  String get xwTile => 'Kruiswoord';
+
+  @override
   String get xwSkill => 'Onthouden';
 
   @override
@@ -8771,4 +8774,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Lees de terugblik';
+
+  @override
+  String storyCardKind(int n) {
+    return 'Verhaal · $n beelden';
+  }
+
+  @override
+  String get storyCardPlay => 'Tik om af te spelen';
 }

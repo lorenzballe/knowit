@@ -1953,6 +1953,7 @@
   "fiveScore": "Puntuación",
  "paywallFreeFirst": "Primeras {n}",
   "xwTitle": "El crucigrama del día",
+  "xwTile": "Crucigrama",
   "xwSkill": "Memoria",
   "xwAsks": "Las noticias de hoy, en una cuadrícula pequeña.",
   "xwRules": "Un pequeño crucigrama hecho cada mañana con las noticias del día: cada respuesta es una palabra de una de las historias y cada pista, una frase de la propia historia. Mide cuánto de lo que lees se te queda.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Tu semana aún se está escribiendo",
   "newsWeekEmptyBody": "Cada edición de la mañana la completa. Vuelve en uno o dos días para ver la semana entera en pocos minutos.",
   "newsWeekTop": "Las noticias principales",
-  "newsWeekOpen": "Leer el resumen"
+  "newsWeekOpen": "Leer el resumen",
+  "storyCardKind": "Historia · {n} escenas",
+  "storyCardPlay": "Toca para verla"
 }

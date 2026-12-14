@@ -9485,6 +9485,8 @@
  },
  "xwTitle": "The day's crossword",
  "@xwTitle": {"description": "The name of the daily crossword made from the day's news, on its tile among Explore's challenges."},
+ "xwTile": "Crossword",
+ "@xwTile": {"description": "The daily crossword's short name on its small tile among Explore's challenges: one or two words."},
  "xwSkill": "Recall",
  "@xwSkill": {"description": "The skill the daily crossword trains, in small capitals on its tile."},
  "xwAsks": "Today's news, in a small grid.",
@@ -9564,5 +9566,9 @@
   "newsWeekTop": "The biggest stories",
   "@newsWeekTop": {"description": "Weekly recap: Small heading over the week's top headlines."},
   "newsWeekOpen": "Read the recap",
-  "@newsWeekOpen": {"description": "News page: Link from the week's section to the full recap."}
+  "@newsWeekOpen": {"description": "News page: Link from the week's section to the full recap."},
+  "storyCardKind": "Story · {n} frames",
+  "@storyCardKind": {"description": "Today: the kind line on the cover of a card that is a true story, played full screen in frames.", "placeholders": {"n": {"type": "int"}}},
+  "storyCardPlay": "Tap to play",
+  "@storyCardPlay": {"description": "Today: how a story card is opened, at the foot of its cover."}
 }

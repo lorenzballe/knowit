@@ -8643,6 +8643,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get xwTitle => 'As palavras cruzadas do dia';
 
   @override
+  String get xwTile => 'Palavras cruzadas';
+
+  @override
   String get xwSkill => 'Memória';
 
   @override
@@ -8826,4 +8829,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Ler o resumo';
+
+  @override
+  String storyCardKind(int n) {
+    return 'História · $n cenas';
+  }
+
+  @override
+  String get storyCardPlay => 'Toque para ver';
 }

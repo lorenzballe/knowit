@@ -8148,6 +8148,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get xwTitle => '今日填字';
 
   @override
+  String get xwTile => '填字游戏';
+
+  @override
   String get xwSkill => '记忆';
 
   @override
@@ -8305,4 +8308,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get newsWeekOpen => '阅读回顾';
+
+  @override
+  String storyCardKind(int n) {
+    return '故事 · $n 幕';
+  }
+
+  @override
+  String get storyCardPlay => '点按播放';
 }

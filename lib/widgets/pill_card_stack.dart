@@ -25,6 +25,7 @@ import 'card_edge.dart';
 import 'flip_card.dart';
 import 'hard_ring.dart';
 import 'pill_card.dart';
+import 'explore/story_cover.dart';
 import 'place_line.dart';
 import 'source_foot.dart';
 import 'web/page_messages.dart';
@@ -192,7 +193,17 @@ class PillCardStack extends StatefulWidget {
     this.swipeHint = false,
     this.onSwipeHint,
     this.onReact,
+    this.storyId,
+    this.onPlayStory,
   });
+
+  /// The card in the deck told as a story (lib/data/story_day.dart): its
+  /// front is a cover, and a tap plays it rather than turning it over.
+  final String? storyId;
+
+  /// Plays the story on card [Pill], full screen, and says whether it was
+  /// played to its end: then the card is read, and the deck moves on.
+  final Future<bool> Function(Pill pill)? onPlayStory;
 
   /// The reader said what a card did for them, on a card that asks
   /// ([Pill.reacts]).
@@ -574,6 +585,16 @@ class _PillCardStackState extends State<PillCardStack>
       );
   }
 
+  /// The story on top, played full screen; played to its end, it is read
+  /// and goes on as a finished page does.
+  Future<void> _playStory(Pill pill) async {
+    HapticFeedback.selectionClick();
+    _read?.opened('story');
+    final bool done = await widget.onPlayStory!(pill);
+    if (!done || !mounted || _top?.id != pill.id) return;
+    await _sendOn();
+  }
+
   /// A free card's page is finished with it: it goes on as a throw sends
   /// it, off to the side the deck is read towards.
   Future<void> _sendOn() async {
@@ -883,6 +904,10 @@ class _PillCardStackState extends State<PillCardStack>
     // card that has come back has an answer already, so it must be asked
     // again rather than opened for free.
     final top = widget.deck[widget.index];
+    if (top.id == widget.storyId && widget.onPlayStory != null) {
+      _playStory(top);
+      return;
+    }
     final mustAnswer =
         widget.answerFor(top.id) == null || widget.reviewIds.contains(top.id);
     // A free card that has lost its page cannot be answered on it, and is
@@ -1053,6 +1078,8 @@ class _PillCardStackState extends State<PillCardStack>
             };
       Widget card = pill == null
           ? widget.trailing!
+          : pill.id == widget.storyId && widget.onPlayStory != null
+          ? StoryCover(pill: pill)
           : FlipCard(
               showBack: isTop && _flipped,
               onTurned: isTop ? () => _turning = false : null,

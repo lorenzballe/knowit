@@ -13,6 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../analytics.dart';
 import '../data/card_pages.dart';
 import '../data/card_json.dart';
+import '../data/story_day.dart';
 import '../data/daily.dart';
 import '../data/first_days.dart';
 import '../data/genres.dart';
@@ -1314,20 +1315,27 @@ class AppState extends ChangeNotifier {
       );
       if (week != null) return week;
     }
-    return dealDay(
-      date: date,
-      topics: pickedTopics,
-      weights: weights,
-      mix: topicWeights,
-      levels: levels,
-      taste: lean,
-      genresOff: genresOff,
-      strandsOff: strandsOff,
+    // Some days one card of the five is a true story, played full screen
+    // (lib/data/story_day.dart).
+    return withDayStory(
+      dealDay(
+        date: date,
+        topics: pickedTopics,
+        weights: weights,
+        mix: topicWeights,
+        levels: levels,
+        taste: lean,
+        genresOff: genresOff,
+        strandsOff: strandsOff,
+        exclude: exclude,
+        reviews: due,
+        own: own,
+        home: place,
+        day: day,
+      ),
+      date,
       exclude: exclude,
-      reviews: due,
-      own: own,
-      home: place,
-      day: day,
+      topics: pickedTopics,
     );
   }
 

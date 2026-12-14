@@ -8531,6 +8531,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get xwTitle => 'The day\'s crossword';
 
   @override
+  String get xwTile => 'Crossword';
+
+  @override
   String get xwSkill => 'Recall';
 
   @override
@@ -8714,4 +8717,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Read the recap';
+
+  @override
+  String storyCardKind(int n) {
+    return 'Story · $n frames';
+  }
+
+  @override
+  String get storyCardPlay => 'Tap to play';
 }

@@ -1953,6 +1953,7 @@
   "fiveScore": "Punkte",
  "paywallFreeFirst": "Erste {n}",
   "xwTitle": "Das Kreuzworträtsel des Tages",
+  "xwTile": "Kreuzworträtsel",
   "xwSkill": "Erinnern",
   "xwAsks": "Die Nachrichten von heute, in einem kleinen Gitter.",
   "xwRules": "Ein kleines Kreuzworträtsel, jeden Morgen aus den Nachrichten des Tages gemacht: Jede Lösung ist ein Wort aus einer der Geschichten, jeder Hinweis ein Satz der Geschichte selbst. Es misst, wie viel von dem, was du liest, hängen bleibt.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Deine Woche wird noch geschrieben",
   "newsWeekEmptyBody": "Jede Morgenausgabe ergänzt sie. Schau in ein, zwei Tagen wieder vorbei – dann gibt es die ganze Woche in wenigen Minuten.",
   "newsWeekTop": "Die wichtigsten Meldungen",
-  "newsWeekOpen": "Rückblick lesen"
+  "newsWeekOpen": "Rückblick lesen",
+  "storyCardKind": "Geschichte · {n} Bilder",
+  "storyCardPlay": "Zum Abspielen tippen"
 }

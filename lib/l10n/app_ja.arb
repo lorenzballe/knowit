@@ -1953,6 +1953,7 @@
   "fiveScore": "スコア",
  "paywallFreeFirst": "最初の{n}枚",
   "xwTitle": "今日のクロスワード",
+  "xwTile": "クロスワード",
   "xwSkill": "記憶",
   "xwAsks": "今日のニュースを、小さな盤面で。",
   "xwRules": "毎朝その日のニュースから作る小さなクロスワード。答えはどれも記事の中の言葉で、ヒントは記事そのものの一文です。読んだことがどれだけ残っているかを測ります。",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "今週のまとめはまだ作成中です",
   "newsWeekEmptyBody": "毎朝のニュースが加わっていきます。1〜2日後にまた来れば、1週間を数分で振り返れます。",
   "newsWeekTop": "主なニュース",
-  "newsWeekOpen": "まとめを読む"
+  "newsWeekOpen": "まとめを読む",
+  "storyCardKind": "ストーリー · {n}場面",
+  "storyCardPlay": "タップして再生"
 }

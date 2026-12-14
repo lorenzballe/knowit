@@ -1953,6 +1953,7 @@
   "fiveScore": "Score",
  "paywallFreeFirst": "Eerste {n}",
   "xwTitle": "De kruiswoordpuzzel van de dag",
+  "xwTile": "Kruiswoord",
   "xwSkill": "Onthouden",
   "xwAsks": "Het nieuws van vandaag, in een klein rooster.",
   "xwRules": "Een kleine kruiswoordpuzzel, elke ochtend gemaakt uit het nieuws van de dag: elk antwoord is een woord uit een van de verhalen, elke omschrijving een zin uit het verhaal zelf. Hij meet hoeveel van wat je leest blijft hangen.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Je week wordt nog geschreven",
   "newsWeekEmptyBody": "Elke ochtendkrant vult hem aan. Kom over een dag of twee terug voor de hele week in een paar minuten.",
   "newsWeekTop": "De grootste verhalen",
-  "newsWeekOpen": "Lees de terugblik"
+  "newsWeekOpen": "Lees de terugblik",
+  "storyCardKind": "Verhaal · {n} beelden",
+  "storyCardPlay": "Tik om af te spelen"
 }

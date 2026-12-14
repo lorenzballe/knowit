@@ -8114,6 +8114,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwTitle => _words.text('xwTitle') ?? _base.xwTitle;
 
   @override
+  String get xwTile => _words.text('xwTile') ?? _base.xwTile;
+
+  @override
   String get xwSkill => _words.text('xwSkill') ?? _base.xwSkill;
 
   @override
@@ -8266,4 +8269,13 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get newsWeekOpen => _words.text('newsWeekOpen') ?? _base.newsWeekOpen;
+
+  @override
+  String storyCardKind(int n) =>
+      _words.format('storyCardKind', localeName, {'n': n}) ??
+      _base.storyCardKind(n);
+
+  @override
+  String get storyCardPlay =>
+      _words.text('storyCardPlay') ?? _base.storyCardPlay;
 }

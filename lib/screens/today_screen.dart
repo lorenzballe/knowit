@@ -17,6 +17,8 @@ import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../data/skill_levels.dart';
 import '../data/why.dart';
+import '../data/story_day.dart';
+import '../widgets/explore/story_player.dart';
 import '../listen/listen_sheet.dart';
 import '../sync/listen_client.dart';
 import '../widgets/sixth_card.dart';
@@ -362,6 +364,27 @@ class _TodayScreenState extends State<TodayScreen> {
       requirePlus(context, widget.app, () {}, source: 'sixth card');
 
   /// Less like this — said once, quietly, with the way back.
+  /// The day's story, played full screen over Today; true when it was
+  /// played to its end.
+  Future<bool> _playStory(BuildContext context, Pill pill) async {
+    final app = widget.app;
+    bool done = false;
+    await Navigator.of(context).push(
+      StoryRoute(
+        builder: (route) => StoryPlayer(
+          pill: pill,
+          saved: app.isSaved(pill.id),
+          onSave: () => app.toggleSaved(pill.id),
+          onShare: () => showShareSheet(route, pill),
+          // From the last screen, back to the day: the card goes on.
+          onOpenCard: () => Navigator.of(route).pop(),
+          onFinished: () => done = true,
+        ),
+      ),
+    );
+    return done;
+  }
+
   void _dislike(BuildContext context, Pill pill) {
     final app = widget.app;
     app.dislike(pill.id);
@@ -628,6 +651,10 @@ class _TodayScreenState extends State<TodayScreen> {
                 reason: reason,
               ),
               onReact: app.react,
+              // Some days one of the five is a true story: a cover that
+              // plays full screen, read once it is played to its end.
+              storyId: dayStoryId(app.todaysDeck),
+              onPlayStory: (pill) => _playStory(context, pill),
             ),
           ),
         ],

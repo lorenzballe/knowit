@@ -8586,6 +8586,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get xwTitle => 'El crucigrama del día';
 
   @override
+  String get xwTile => 'Crucigrama';
+
+  @override
   String get xwSkill => 'Memoria';
 
   @override
@@ -8769,4 +8772,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Leer el resumen';
+
+  @override
+  String storyCardKind(int n) {
+    return 'Historia · $n escenas';
+  }
+
+  @override
+  String get storyCardPlay => 'Toca para verla';
 }

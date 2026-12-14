@@ -12,7 +12,8 @@ import '../../l10n/l10n.dart';
 import '../../measure/screens.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
-import '../scenes/story_view.dart';
+import '../../data/story_art.dart';
+import 'story_art.dart';
 import '../subject_icon.dart';
 import 'parts.dart';
 import '../glass_round.dart';
@@ -49,6 +50,7 @@ class StoryPlayer extends StatefulWidget {
     this.onOpenCard,
     this.facts = const {},
     this.rank,
+    this.onFinished,
   });
 
   final Pill pill;
@@ -69,6 +71,10 @@ class StoryPlayer extends StatefulWidget {
 
   /// Where the story stood on its shelf, from 1.
   final int? rank;
+
+  /// Told once, when the story reaches its last screen: a story dealt as
+  /// one of Today's cards counts the card read then.
+  final VoidCallback? onFinished;
 
   @override
   State<StoryPlayer> createState() => _StoryPlayerState();
@@ -151,10 +157,8 @@ class _StoryPlayerState extends State<StoryPlayer>
       ? [for (final String line in toldBeats(_pill)) _Told(line)]
       : [for (int i = 0; i < _scene.stops; i++) _Staged(i)];
 
-  /// Plays the written story: the scene moves, and says when it has.
-  late final StorySceneController? _staged = _scene == null
-      ? null
-      : (StorySceneController()..addListener(_stagedMoved));
+  /// The outcome the reader picked at the question of a written story.
+  int? _pick;
 
   /// The beat on show; one past the last is the last screen.
   int _at = 0;
@@ -230,9 +234,6 @@ class _StoryPlayerState extends State<StoryPlayer>
       _route = route;
       route?.addStatusListener(_arrived);
     }
-    _staged
-      ?..onTap = _next
-      ..hint = context.l10n.storyTapOn;
     final bool auto = _auto;
     if (!_begun) {
       // The first beat's clock waits for the story to be all the way open.
@@ -267,7 +268,6 @@ class _StoryPlayerState extends State<StoryPlayer>
     });
     _clock.dispose();
     _letGo.dispose();
-    _staged?.dispose();
     super.dispose();
   }
 
@@ -285,7 +285,8 @@ class _StoryPlayerState extends State<StoryPlayer>
           return beatMs('${s.scenes[stop].fact} ${s.scenes[stop].line}');
         }
         if (stop == s.askAt) return null;
-        return beatMs('${s.outcome.fact} ${s.outcome.line} ${s.why}');
+        // What happened is read once it has finished arriving.
+        return beatMs('${s.outcome.fact} ${s.outcome.line} ${s.why}') + 1400;
     }
   }
 
@@ -302,11 +303,6 @@ class _StoryPlayerState extends State<StoryPlayer>
     final int? ms = _msOf(beat);
     if (!_auto || ms == null) {
       _clock.value = 1;
-      return;
-    }
-    // What happened is read once it has finished arriving.
-    if (beat is _Staged && beat.stop == _scene!.outcomeAt && !_staged!.landed) {
-      _clock.value = 0;
       return;
     }
     _clock.duration = Duration(milliseconds: ms);
@@ -333,12 +329,8 @@ class _StoryPlayerState extends State<StoryPlayer>
     if (_atEnd) return;
     final _Beat beat = _beats[_at];
     if (beat is _Staged && beat.stop <= _scene!.askAt) {
-      // The question waits for a pick; a scene moves the written story on,
-      // which says so (see _stagedMoved).
+      // The question waits for a pick.
       if (beat.stop == _scene.askAt) return;
-      if (!auto) HapticFeedback.selectionClick();
-      _staged!.next();
-      return;
     }
     if (!auto) HapticFeedback.selectionClick();
     _show(_at + 1);
@@ -357,7 +349,7 @@ class _StoryPlayerState extends State<StoryPlayer>
       if (beat.stop == 0 || beat.stop > _scene!.askAt) {
         _start();
       } else {
-        _staged!.back();
+        _show(_at - 1);
       }
       return;
     }
@@ -375,7 +367,8 @@ class _StoryPlayerState extends State<StoryPlayer>
     if (_atEnd && !_finished) {
       _finished = true;
       HapticFeedback.lightImpact();
-      final int? pick = _staged?.pick;
+      final int? pick = _pick;
+      widget.onFinished?.call();
       Analytics.capture('explore story finished', {
         'pill_id': _pill.id,
         'beats': _beats.length,
@@ -387,16 +380,18 @@ class _StoryPlayerState extends State<StoryPlayer>
     _start();
   }
 
-  /// The written story moved: on or back a scene, or to what happened once
-  /// the reader picked; or what happened finished arriving.
-  void _stagedMoved() {
-    if (!mounted || _atEnd) return;
-    final int at = _staged!.at;
-    if (at != _at) {
-      _show(at);
-    } else if (at == _scene!.outcomeAt && !_timing && _clock.value == 0) {
-      _start();
-    }
+  /// The reader commits to an outcome: it fills, and what happened comes.
+  void _choose(int i) {
+    if (_pick != null || _atEnd) return;
+    HapticFeedback.mediumImpact();
+    setState(() => _pick = i);
+    final int ask = _scene!.askAt;
+    Future<void>.delayed(
+      Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 650),
+      () {
+        if (mounted && _at == ask) _show(ask + 1);
+      },
+    );
   }
 
   // ── Fingers ─────────────────────────────────────────────────────────────
@@ -766,7 +761,7 @@ class _StoryPlayerState extends State<StoryPlayer>
     final int shown = math.min(_at, _beats.length - 1);
     final _Beat beat = _beats[shown];
     final bool asks =
-        beat is _Staged && beat.stop == _scene!.askAt && _staged!.pick == null;
+        beat is _Staged && beat.stop == _scene!.askAt && _pick == null;
     // How to go on, said once, on the first beat, while the story plays
     // itself; on every beat when it does not; and at the question, how to
     // answer it.
@@ -779,14 +774,17 @@ class _StoryPlayerState extends State<StoryPlayer>
         : null;
 
     final Widget body = switch (_scene) {
-      final StoryScene s => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-        child: StorySceneView(
-          scene: s,
-          ink: p.ink,
-          ground: p.color,
-          controller: _staged,
-        ),
+      final StoryScene s => _StagedBeat(
+        id: p.id,
+        scene: s,
+        stop: (beat as _Staged).stop,
+        pick: _pick,
+        ink: p.ink,
+        ground: p.color,
+        calm: calm,
+        onPick: _choose,
+        onNext: _next,
+        onBack: shown == 0 ? null : _back,
       ),
       null => AnimatedSwitcher(
         duration: Duration(milliseconds: calm ? 0 : 460),
@@ -1327,6 +1325,350 @@ class _Arriving extends StatelessWidget {
         ),
       ),
       child: child,
+    );
+  }
+}
+
+/// A stop of a story written to be played, as a full-screen frame: the
+/// drawing across the top, as large as the words below it leave room for,
+/// then the fact as a kicker and the line set large; at the question, the
+/// question and its outcomes as filled pills; at what happened, the line,
+/// what the reader picked and why.
+class _StagedBeat extends StatelessWidget {
+  const _StagedBeat({
+    required this.id,
+    required this.scene,
+    required this.stop,
+    required this.pick,
+    required this.ink,
+    required this.ground,
+    required this.calm,
+    required this.onPick,
+    required this.onNext,
+    this.onBack,
+  });
+
+  final String id;
+  final StoryScene scene;
+  final int stop;
+  final int? pick;
+  final Color ink;
+  final Color ground;
+  final bool calm;
+  final ValueChanged<int> onPick;
+  final VoidCallback onNext;
+  final VoidCallback? onBack;
+
+  static const double _side = 24;
+  static const double _optionPad = 13;
+
+  bool get _asks => stop == scene.askAt;
+  bool get _landed => stop == scene.outcomeAt;
+
+  TextStyle _kicker() => AppText.label(
+    size: 11,
+    weight: FontWeight.w700,
+    spacing: 1.6,
+    color: ink.withValues(alpha: 0.7),
+  );
+  TextStyle _option() =>
+      AppText.body(size: 16, weight: FontWeight.w600, height: 1.25, color: ink);
+  TextStyle _why() => AppText.body(
+    size: 15,
+    weight: FontWeight.w500,
+    height: 1.35,
+    color: ink.withValues(alpha: 0.82),
+  );
+  TextStyle _you() => AppText.label(
+    size: 10,
+    weight: FontWeight.w800,
+    spacing: 1.4,
+    color: ground,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final StoryBeat? told = _asks
+        ? null
+        : _landed
+        ? scene.outcome
+        : scene.scenes[stop];
+    final String kicker = told == null
+        ? upper(context, l.sceneNOfM(stop + 1, scene.stops))
+        : upper(context, told.fact);
+    final String head = told?.line ?? scene.ask;
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double width = box.maxWidth - _side * 2;
+        double tall(String text, TextStyle style, double w) {
+          final TextPainter tp = TextPainter(
+            text: TextSpan(text: text, style: style),
+            textDirection: TextDirection.ltr,
+            textScaler: scaler,
+          )..layout(maxWidth: w);
+          final double h = tp.height;
+          tp.dispose();
+          return h;
+        }
+
+        double wide(String text, TextStyle style) {
+          final TextPainter tp = TextPainter(
+            text: TextSpan(text: text, style: style),
+            textDirection: TextDirection.ltr,
+            textScaler: scaler,
+          )..layout();
+          final double w = tp.width;
+          tp.dispose();
+          return w;
+        }
+
+        // Everything under the headline, at its own size.
+        double under = 0;
+        if (_asks) {
+          for (final String o in scene.options) {
+            under += 8 + tall(o, _option(), width - 40) + _optionPad * 2;
+          }
+          under += 10;
+        }
+        if (_landed) {
+          under += 14 + math.max(
+            tall(scene.options[pick ?? scene.answer], _why(), width - 90),
+            tall(l.sceneYou, _you(), 80) + 8,
+          );
+          under += 10 + tall(scene.why, _why(), width);
+        }
+        final double kick = kicker.isEmpty ? 0 : tall(kicker, _kicker(), width - 26) + 12;
+        double block(double size) =>
+            kick + tall(head, _display(size, ink), width) + under + 18;
+        final List<String> words = head.split(RegExp(r'\s+'));
+        bool whole(double size) =>
+            words.every((w) => wide(w, _display(size, ink)) <= width);
+
+        // The drawing takes the top, as much as it is meant to have; the
+        // words below take the largest size that leaves it that.
+        final double share = _asks ? 0.4 : _landed ? 0.38 : 0.56;
+        final double h = box.maxHeight;
+        final double max = _asks ? 30 : 36;
+        const double min = 20;
+        double size = min;
+        for (double s = max; s >= min; s -= 1) {
+          if (whole(s) && block(s) <= h * (1 - share)) {
+            size = s;
+            break;
+          }
+        }
+        while (size > 12 && !whole(size)) {
+          size -= 1;
+        }
+        double art = h - block(size);
+        // Short of room, the type gives a little more before the drawing
+        // goes; a drawing too small to read is left out.
+        if (art < h * 0.22) {
+          for (double s = size; s >= 15; s -= 1) {
+            if (h - block(s) >= h * 0.22 || s <= 15) {
+              size = s;
+              break;
+            }
+          }
+          art = h - block(size);
+        }
+        if (art < 90) art = 0;
+
+        final Widget words_ = Padding(
+          padding: const EdgeInsets.fromLTRB(_side, 0, _side, 0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (kicker.isNotEmpty) ...[
+                Row(
+                  children: [
+                    Container(
+                      width: 18,
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: ink,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(kicker, style: _kicker())),
+                  ],
+                ),
+                const SizedBox(height: 10),
+              ],
+              Text(head, style: _display(size, ink)),
+              if (_asks) ...[
+                const SizedBox(height: 10),
+                for (int i = 0; i < scene.options.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: _Pick(
+                      key: ValueKey('story-option-$i'),
+                      label: scene.options[i],
+                      style: _option(),
+                      ink: ink,
+                      ground: ground,
+                      chosen: pick == i,
+                      faded: pick != null && pick != i,
+                      onTap: () => onPick(i),
+                    ),
+                  ),
+              ],
+              if (_landed) ...[
+                const SizedBox(height: 14),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: ink,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(l.sceneYou, style: _you()),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        scene.options[pick ?? scene.answer],
+                        style: _why().copyWith(
+                          fontWeight: FontWeight.w700,
+                          decoration: (pick ?? scene.answer) == scene.answer
+                              ? null
+                              : TextDecoration.lineThrough,
+                          decorationColor: ink,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(scene.why, style: _why()),
+              ],
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+
+        final String n = l.sceneNOfM(stop + 1, scene.stops);
+        final String said = _asks
+            ? '$n. ${scene.ask}'
+            : [
+                n,
+                if (told!.fact.isNotEmpty) told.fact,
+                told.line,
+                if (_landed) ...[
+                  '${l.sceneYou}: ${scene.options[pick ?? scene.answer]}',
+                  scene.why,
+                ],
+              ].join('. ');
+
+        final Widget frame = Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // The drawing takes what the words leave; too little to read,
+            // it is left out.
+            Expanded(
+              child: art == 0
+                  ? const SizedBox.shrink()
+                  : LayoutBuilder(
+                      builder: (context, room) => room.maxHeight < 90
+                          ? const SizedBox.shrink()
+                          : StoryArtView(
+                              key: ValueKey('story-art-$stop'),
+                              art: storyArtFor(id, scene, stop),
+                              ground: ground,
+                              ink: ink,
+                              still: calm,
+                            ),
+                    ),
+            ),
+            words_,
+          ],
+        );
+
+        return Semantics(
+          container: true,
+          liveRegion: true,
+          button: !_asks,
+          label: _asks ? null : said,
+          hint: _asks ? null : l.storyTapOn,
+          onTap: _asks ? null : onNext,
+          customSemanticsActions: {
+            CustomSemanticsAction(label: l.storyPrevious): ?onBack,
+          },
+          child: _asks
+              ? frame
+              : ExcludeSemantics(child: frame),
+        );
+      },
+    );
+  }
+}
+
+/// One outcome at the question: a filled, borderless pill, tinted with
+/// the ink; filled with it once picked.
+class _Pick extends StatelessWidget {
+  const _Pick({
+    super.key,
+    required this.label,
+    required this.style,
+    required this.ink,
+    required this.ground,
+    required this.chosen,
+    required this.faded,
+    required this.onTap,
+  });
+
+  final String label;
+  final TextStyle style;
+  final Color ink;
+  final Color ground;
+  final bool chosen;
+  final bool faded;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: chosen,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: onTap,
+        child: AnimatedOpacity(
+          opacity: faded ? 0.45 : 1,
+          duration: const Duration(milliseconds: 220),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: _StagedBeat._optionPad,
+            ),
+            decoration: BoxDecoration(
+              color: chosen ? ink : ink.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Text(
+              label,
+              style: style.copyWith(color: chosen ? ground : ink),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
