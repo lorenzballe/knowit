@@ -9160,6 +9160,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get xwTitle => 'Кроссворд дня';
 
   @override
+  String get xwTile => 'Кроссворд';
+
+  @override
   String get xwSkill => 'Память';
 
   @override
@@ -9351,4 +9354,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Читать обзор';
+
+  @override
+  String storyCardKind(int n) {
+    return 'История · $n кадров';
+  }
+
+  @override
+  String get storyCardPlay => 'Нажмите, чтобы смотреть';
 }

@@ -8192,6 +8192,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get xwTitle => '오늘의 십자말풀이';
 
   @override
+  String get xwTile => '십자말풀이';
+
+  @override
   String get xwSkill => '기억';
 
   @override
@@ -8350,4 +8353,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get newsWeekOpen => '요약 읽기';
+
+  @override
+  String storyCardKind(int n) {
+    return '스토리 · $n장면';
+  }
+
+  @override
+  String get storyCardPlay => '눌러서 재생';
 }

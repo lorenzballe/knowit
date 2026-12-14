@@ -1953,6 +1953,7 @@
   "fiveScore": "Pontuação",
  "paywallFreeFirst": "Primeiras {n}",
   "xwTitle": "As palavras cruzadas do dia",
+  "xwTile": "Palavras cruzadas",
   "xwSkill": "Memória",
   "xwAsks": "As notícias de hoje, numa grelha pequena.",
   "xwRules": "Umas pequenas palavras cruzadas feitas todas as manhãs com as notícias do dia: cada resposta é uma palavra de uma das histórias e cada pista, uma frase da própria história. Medem quanto do que lê lhe fica.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Sua semana ainda está sendo escrita",
   "newsWeekEmptyBody": "Cada edição da manhã a completa. Volte em um ou dois dias para ver a semana inteira em poucos minutos.",
   "newsWeekTop": "As principais notícias",
-  "newsWeekOpen": "Ler o resumo"
+  "newsWeekOpen": "Ler o resumo",
+  "storyCardKind": "História · {n} cenas",
+  "storyCardPlay": "Toque para ver"
 }

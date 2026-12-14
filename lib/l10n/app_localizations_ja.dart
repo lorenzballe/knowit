@@ -8155,6 +8155,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get xwTitle => '今日のクロスワード';
 
   @override
+  String get xwTile => 'クロスワード';
+
+  @override
   String get xwSkill => '記憶';
 
   @override
@@ -8312,4 +8315,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'まとめを読む';
+
+  @override
+  String storyCardKind(int n) {
+    return 'ストーリー · $n場面';
+  }
+
+  @override
+  String get storyCardPlay => 'タップして再生';
 }

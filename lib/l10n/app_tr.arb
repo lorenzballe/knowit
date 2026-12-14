@@ -1953,6 +1953,7 @@
   "fiveScore": "Skor",
  "paywallFreeFirst": "İlk {n}",
   "xwTitle": "Günün bulmacası",
+  "xwTile": "Bulmaca",
   "xwSkill": "Hatırlama",
   "xwAsks": "Bugünün haberleri, küçük bir ızgarada.",
   "xwRules": "Her sabah günün haberlerinden hazırlanan küçük bir bulmaca: her cevap haberlerden birinin bir kelimesi, her ipucu haberin kendi cümlesi. Okuduklarının ne kadarının aklında kaldığını ölçer.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Haftan hâlâ yazılıyor",
   "newsWeekEmptyBody": "Her sabahın gazetesi ona eklenir. Bir iki gün sonra gel, tüm haftayı birkaç dakikada dinle.",
   "newsWeekTop": "Öne çıkan haberler",
-  "newsWeekOpen": "Özeti oku"
+  "newsWeekOpen": "Özeti oku",
+  "storyCardKind": "Hikâye · {n} kare",
+  "storyCardPlay": "Oynatmak için dokunun"
 }

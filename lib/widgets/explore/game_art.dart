@@ -585,376 +585,246 @@ class PosterColours {
 bool hasPoster(ChallengeMark mark) =>
     hasEmblem(mark) || mark == ChallengeMark.crossword;
 
-/// A game's tile art: a small filled illustration rather than a line icon —
-/// a stopwatch whose sweep fills its face, two discs of different sizes, a
-/// bracket closing on a scale, cards climbing a timeline, a crossword whose
-/// word fills in. [t], 0 to 1, is how far its little entrance has played; at
-/// 1 it rests whole. [breath], 0 to 1, is a slow idle phase on top of it.
+/// A game's tile art, drawn like an editorial infographic rather than a
+/// toy: flat fills, thin precise strokes, one colour and its quiet tints —
+/// a stopwatch whose elapsed sector is shaded, a small and a large disc on
+/// a baseline, an interval bracketed on a scale, four bars in ascending
+/// order on a timeline, a crossword with one answer filled. [t], 0 to 1, is
+/// how far its single short entrance has played; at 1 it rests whole.
 class ChallengePosterPainter extends CustomPainter {
-  ChallengePosterPainter(
-    this.mark, {
-    required this.colours,
-    this.t = 1,
-    this.breath = 0,
-  });
+  ChallengePosterPainter(this.mark, {required this.colours, this.t = 1});
 
   final ChallengeMark mark;
   final PosterColours colours;
   final double t;
-  final double breath;
 
-  static double _ease(double x) => Curves.easeOutCubic.transform(x.clamp(0, 1));
+  static double _ease(double x) =>
+      Curves.easeOutCubic.transform(x.clamp(0.0, 1.0));
 
-  /// [t] mapped onto the part of the entrance from [a] to [b].
   double _part(double a, double b) => _ease((t - a) / (b - a));
+
+  /// The colour, quietened a little.
+  Color get _v {
+    final HSLColor c = HSLColor.fromColor(colours.vivid);
+    return c.withSaturation(c.saturation * 0.82).toColor();
+  }
+
+  Color _tint(double a) => _v.withValues(alpha: a);
+  Color _inkA(double a) => colours.ink.withValues(alpha: a);
+
+  Paint _fill(Color c) => Paint()..color = c;
+  Paint _line(Color c, double w) => Paint()
+    ..color = c
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final double s = math.min(size.width, size.height);
+    final double w = math.max(1.0, s * 0.022);
     switch (mark) {
       case ChallengeMark.sixty:
-        _sixty(canvas, size);
+        _sixty(canvas, size, w);
       case ChallengeMark.bigger:
-        _bigger(canvas, size);
+        _bigger(canvas, size, w);
       case ChallengeMark.range:
-        _range(canvas, size);
+        _range(canvas, size, w);
       case ChallengeMark.order:
-        _order(canvas, size);
+        _order(canvas, size, w);
       case ChallengeMark.crossword:
-        _crossword(canvas, size);
+        _crossword(canvas, size, w);
       default:
-        final double s = math.min(size.width, size.height);
         canvas.save();
         canvas.translate((size.width - s) / 2, (size.height - s) / 2);
-        ChallengeMarkPainter(
-          mark,
-          colour: colours.vivid,
-          time: t,
-        ).paint(canvas, Size.square(s));
+        ChallengeMarkPainter(mark, colour: _v, time: t)
+            .paint(canvas, Size.square(s));
         canvas.restore();
     }
   }
 
-  Paint _fill(Color c) => Paint()
-    ..color = c
-    ..isAntiAlias = true;
-
-  /// A soft pool of light under the art.
-  void _glow(Canvas canvas, Offset c, double r) {
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            colours.vivid.withValues(alpha: 0.38),
-            colours.vivid.withValues(alpha: 0),
-          ],
-        ).createShader(Rect.fromCircle(center: c, radius: r)),
+  void _sixty(Canvas canvas, Size size, double w) {
+    final double r = math.min(size.width, size.height) * 0.38;
+    final Offset c = Offset(size.width / 2, size.height / 2 + r * 0.12);
+    // Crown.
+    canvas.drawLine(
+      c.translate(0, -r),
+      c.translate(0, -r * 1.16),
+      _line(_v, w * 1.4),
     );
-  }
-
-  void _sixty(Canvas canvas, Size size) {
-    final double r = math.min(size.width, size.height) * 0.40;
-    final Offset c = Offset(size.width / 2, size.height / 2 + r * 0.1);
-    _glow(canvas, c, r * 1.7);
-    // The crown and the two buttons.
-    final Paint body = _fill(colours.vivid);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromCenter(
-          center: c.translate(0, -r * 1.12),
-          width: r * 0.34,
-          height: r * 0.24,
-        ),
-        Radius.circular(r * 0.06),
-      ),
-      body,
+    canvas.drawLine(
+      c.translate(-r * 0.16, -r * 1.2),
+      c.translate(r * 0.16, -r * 1.2),
+      _line(_v, w * 1.6),
     );
-    for (final double side in [-1, 1]) {
-      canvas.save();
-      canvas.translate(c.dx, c.dy);
-      canvas.rotate(side * math.pi / 4);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromCenter(
-            center: Offset(0, -r * 1.02),
-            width: r * 0.2,
-            height: r * 0.2,
-          ),
-          Radius.circular(r * 0.05),
-        ),
-        body,
-      );
-      canvas.restore();
-    }
-    // The case and its face.
-    canvas.drawCircle(c, r, body);
-    canvas.drawCircle(c, r * 0.82, _fill(colours.pale));
-    // The sweep of the seconds gone.
-    final double sweep = (0.08 + 0.74 * _part(0, 1)) * 2 * math.pi +
-        math.sin(breath * 2 * math.pi) * 0.05 * math.pi;
+    canvas.drawCircle(c, r, _fill(_tint(0.10)));
+    final double sweep = (0.05 + 0.7 * _part(0, 1)) * 2 * math.pi;
     canvas.drawArc(
-      Rect.fromCircle(center: c, radius: r * 0.82),
+      Rect.fromCircle(center: c, radius: r),
       -math.pi / 2,
       sweep,
       true,
-      _fill(colours.vivid.withValues(alpha: 0.55)),
+      _fill(_tint(0.32)),
     );
-    // The ticks.
-    final Paint tick = Paint()
-      ..color = colours.ground.withValues(alpha: 0.55)
-      ..strokeWidth = math.max(1, r * 0.05)
-      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(c, r, _line(_v, w * 1.3));
     for (int i = 0; i < 12; i++) {
       final double a = i / 12 * 2 * math.pi;
-      final double inner = i % 3 == 0 ? 0.6 : 0.68;
+      final Offset d = Offset(math.sin(a), -math.cos(a));
       canvas.drawLine(
-        c + Offset(math.sin(a), -math.cos(a)) * r * inner,
-        c + Offset(math.sin(a), -math.cos(a)) * r * 0.75,
-        tick,
+        c + d * r * (i % 3 == 0 ? 0.74 : 0.82),
+        c + d * r * 0.9,
+        _line(_inkA(i % 3 == 0 ? 0.55 : 0.28), w * 0.8),
       );
     }
-    // The hand, at the sweep's edge.
-    final double a = sweep;
-    canvas.drawLine(
-      c,
-      c + Offset(math.sin(a), -math.cos(a)) * r * 0.7,
-      Paint()
-        ..color = colours.ground
-        ..strokeWidth = math.max(1.5, r * 0.08)
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawCircle(c, r * 0.1, _fill(colours.ground));
+    final Offset tip = c + Offset(math.sin(sweep), -math.cos(sweep)) * r * 0.86;
+    canvas.drawLine(c, tip, _line(colours.ink.withValues(alpha: 0.85), w));
+    canvas.drawCircle(c, w * 1.4, _fill(_inkA(0.85)));
   }
 
-  void _bigger(Canvas canvas, Size size) {
+  void _bigger(Canvas canvas, Size size, double w) {
     final double h = size.height;
-    final double base = h * 0.88;
-    final double grow = _part(0, 0.8);
-    final double big = h * 0.40 * (0.55 + 0.45 * grow) *
-        (1 + 0.025 * math.sin(breath * 2 * math.pi));
-    final double small = h * 0.21 * (0.7 + 0.3 * _part(0.2, 1));
-    final Offset bc = Offset(size.width * 0.62, base - big);
-    final Offset sc = Offset(size.width * 0.2, base - small);
-    _glow(canvas, bc, big * 1.6);
-    // Their shadows on the ground line.
-    final Paint shade = _fill(colours.ground.withValues(alpha: 0.18));
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(bc.dx, base),
-        width: big * 1.7,
-        height: big * 0.18,
-      ),
-      shade,
+    final double base = h * 0.84;
+    final double grow = _part(0, 1);
+    final double big = h * 0.34 * (0.85 + 0.15 * grow);
+    final double small = h * 0.17;
+    final Offset sc = Offset(size.width * 0.24, base - small);
+    final Offset bc = Offset(size.width * 0.64, base - big);
+    canvas.drawLine(
+      Offset(size.width * 0.06, base),
+      Offset(size.width * 0.94, base),
+      _line(_inkA(0.3), w * 0.8),
     );
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(sc.dx, base),
-        width: small * 1.7,
-        height: small * 0.18,
-      ),
-      shade,
+    canvas.drawCircle(sc, small, _fill(_tint(0.12)));
+    canvas.drawCircle(sc, small, _line(_v, w * 1.1));
+    canvas.drawCircle(bc, big, _fill(_tint(0.85)));
+    // The measure of each: a hairline diameter.
+    canvas.drawLine(
+      sc.translate(-small, 0),
+      sc.translate(small, 0),
+      _line(_inkA(0.35), w * 0.7),
     );
-    canvas.drawCircle(sc, small, _fill(colours.pale));
-    canvas.drawCircle(
-      bc,
-      big,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-0.4, -0.5),
-          colors: [
-            Color.lerp(colours.vivid, Colors.white, 0.35)!,
-            colours.vivid,
-          ],
-        ).createShader(Rect.fromCircle(center: bc, radius: big)),
-    );
-    // The question between them: a chevron opening to the bigger.
-    final double m = (sc.dx + small + bc.dx - big) / 2;
-    final double cy = base - small;
-    final double k = h * 0.06;
-    canvas.drawPath(
-      Path()
-        ..moveTo(m - k * 0.6, cy - k)
-        ..lineTo(m + k * 0.6, cy)
-        ..lineTo(m - k * 0.6, cy + k),
-      Paint()
-        ..color = colours.ink.withValues(alpha: 0.7 * _part(0.4, 1))
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.5, h * 0.035)
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
+    canvas.drawLine(
+      bc.translate(-big, 0),
+      bc.translate(big, 0),
+      _line(colours.ground.withValues(alpha: 0.45), w * 0.7),
     );
   }
 
-  void _range(Canvas canvas, Size size) {
-    final double w = size.width, h = size.height;
-    final double y = h * 0.66;
-    final double left = w * 0.06, right = w * 0.94;
-    // The scale.
-    final Paint rule = Paint()
-      ..color = colours.ink.withValues(alpha: 0.28)
-      ..strokeWidth = math.max(1, h * 0.022)
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(left, y), Offset(right, y), rule);
+  void _range(Canvas canvas, Size size, double w) {
+    final double sw = size.width, h = size.height;
+    final double y = h * 0.64;
+    final double left = sw * 0.06, right = sw * 0.94;
+    canvas.drawLine(Offset(left, y), Offset(right, y), _line(_inkA(0.4), w * 0.8));
     for (int i = 0; i <= 10; i++) {
       final double x = left + (right - left) * i / 10;
       canvas.drawLine(
         Offset(x, y),
-        Offset(x, y + (i % 5 == 0 ? h * 0.12 : h * 0.06)),
-        rule,
+        Offset(x, y + (i % 5 == 0 ? h * 0.1 : h * 0.05)),
+        _line(_inkA(i % 5 == 0 ? 0.45 : 0.25), w * 0.7),
       );
     }
-    // The bet: a band between two brackets, opening from the middle.
-    final double open = _part(0, 0.7);
-    final double mid = w * 0.55 + math.sin(breath * 2 * math.pi) * w * 0.015;
-    final double half = w * (0.06 + 0.16 * open);
-    final Rect band = Rect.fromLTRB(mid - half, y - h * 0.3, mid + half, y);
-    _glow(canvas, band.center, w * 0.32);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(band, Radius.circular(h * 0.05)),
-      _fill(colours.vivid.withValues(alpha: 0.42)),
-    );
-    final Paint bracket = Paint()
-      ..color = colours.vivid
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = math.max(2, h * 0.055)
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final double lip = w * 0.04;
-    for (final double side in [-1, 1]) {
+    final double open = _part(0, 1);
+    final double mid = sw * 0.56;
+    final double half = sw * (0.1 + 0.12 * open);
+    final Rect band = Rect.fromLTRB(mid - half, y - h * 0.26, mid + half, y);
+    canvas.drawRect(band, _fill(_tint(0.2)));
+    final double lip = sw * 0.035;
+    for (final double side in [-1.0, 1.0]) {
       final double x = mid + side * half;
       canvas.drawPath(
         Path()
           ..moveTo(x - side * lip, band.top)
           ..lineTo(x, band.top)
-          ..lineTo(x, y + h * 0.04)
-          ..lineTo(x - side * lip, y + h * 0.04),
-        bracket,
+          ..lineTo(x, y + h * 0.06)
+          ..lineTo(x - side * lip, y + h * 0.06),
+        _line(_v, w * 1.3),
       );
     }
-    // The answer, dropping into the bet.
-    final double drop = _part(0.45, 1);
-    final Offset pin = Offset(
-      mid + half * 0.3,
-      y - h * 0.15 - (1 - drop) * h * 0.4,
+    // The true value: a fine marker inside the interval.
+    final double vx = mid + half * 0.35;
+    canvas.drawLine(
+      Offset(vx, band.top - h * 0.06),
+      Offset(vx, y),
+      _line(_inkA(0.8 * open), w * 0.9),
     );
     canvas.drawCircle(
-      pin,
-      h * 0.075,
-      _fill(colours.pale.withValues(alpha: drop.clamp(0, 1))),
+      Offset(vx, band.top - h * 0.06),
+      w * 1.6,
+      _fill(_inkA(0.8 * open)),
     );
   }
 
-  void _order(Canvas canvas, Size size) {
-    final double w = size.width, h = size.height;
-    final double y = h * 0.9;
-    final Paint rule = Paint()
-      ..color = colours.ink.withValues(alpha: 0.28)
-      ..strokeWidth = math.max(1, h * 0.022)
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(w * 0.04, y), Offset(w * 0.96, y), rule);
+  void _order(Canvas canvas, Size size, double w) {
+    final double sw = size.width, h = size.height;
+    final double y = h * 0.86;
+    canvas.drawLine(
+      Offset(sw * 0.06, y),
+      Offset(sw * 0.94, y),
+      _line(_inkA(0.35), w * 0.8),
+    );
     const int n = 4;
-    final double cw = w * 0.17, gap = (w * 0.92 - n * cw) / (n - 1);
-    _glow(canvas, Offset(w * 0.7, h * 0.45), w * 0.4);
+    final double bw = sw * 0.12;
+    final double step = (sw * 0.88 - bw) / (n - 1);
     for (int i = 0; i < n; i++) {
-      final double rise = _part(i * 0.15, 0.4 + i * 0.15);
-      final double x = w * 0.04 + i * (cw + gap);
-      final double ch = h * (0.3 + 0.15 * i) * (0.4 + 0.6 * rise);
-      final double bob = math.sin((breath + i * 0.25) * 2 * math.pi) * h * 0.012;
-      final Rect card = Rect.fromLTWH(x, y - h * 0.06 - ch + bob, cw, ch);
-      final Color c = Color.lerp(colours.pale, colours.vivid, i / (n - 1))!;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(card, Radius.circular(cw * 0.2)),
-        _fill(c),
-      );
-      // A line of type on each card.
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(x + cw * 0.2, card.top + cw * 0.25, cw * 0.6, cw * 0.12),
-          Radius.circular(cw * 0.06),
-        ),
-        _fill(colours.ground.withValues(alpha: 0.35)),
+      final double rise = _part(i * 0.12, 0.55 + i * 0.12);
+      final double x = sw * 0.06 + i * step;
+      final double bh = h * (0.18 + 0.14 * i) * rise;
+      canvas.drawRect(
+        Rect.fromLTWH(x, y - w * 2 - bh, bw, bh),
+        _fill(_tint(0.3 + 0.55 * i / (n - 1))),
       );
       canvas.drawCircle(
-        Offset(x + cw / 2, y),
-        h * 0.035,
-        _fill(i == n - 1 ? colours.vivid : colours.ink.withValues(alpha: 0.4)),
+        Offset(x + bw / 2, y),
+        w * 1.3,
+        _fill(i == n - 1 ? _v : _inkA(0.45)),
       );
     }
   }
 
-  void _crossword(Canvas canvas, Size size) {
+  void _crossword(Canvas canvas, Size size, double w) {
     const int n = 5;
-    final double s = math.min(size.width, size.height) * 0.94;
+    final double s = math.min(size.width, size.height) * 0.86;
     final double cell = s / n;
     final Offset o = Offset((size.width - s) / 2, (size.height - s) / 2);
-    _glow(canvas, size.center(Offset.zero), s * 0.7);
     const Set<int> black = {3, 6, 13, 18, 21};
-    // The word that fills in: across the third row, then down the fifth
-    // column.
     const List<int> word = [10, 11, 12, 14, 4, 9];
-    final double gapPx = math.max(1.5, cell * 0.1);
+    canvas.drawRect(o & Size.square(s), _fill(_tint(0.08)));
     for (int i = 0; i < n * n; i++) {
       final Rect r = Rect.fromLTWH(
-        o.dx + (i % n) * cell + gapPx / 2,
-        o.dy + (i ~/ n) * cell + gapPx / 2,
-        cell - gapPx,
-        cell - gapPx,
+        o.dx + (i % n) * cell,
+        o.dy + (i ~/ n) * cell,
+        cell,
+        cell,
       );
-      final RRect rr = RRect.fromRectAndRadius(r, Radius.circular(cell * 0.2));
       if (black.contains(i)) {
-        canvas.drawRRect(rr, _fill(colours.ink.withValues(alpha: 0.10)));
+        canvas.drawRect(r, _fill(_inkA(0.78)));
         continue;
       }
       final int at = word.indexOf(i);
-      final double lit = at < 0 ? 0 : _part(at * 0.1, 0.35 + at * 0.1);
-      canvas.drawRRect(
-        rr,
-        _fill(Color.lerp(colours.pale, colours.vivid, lit)!),
-      );
-      if (lit > 0.5) {
-        // A letter, as a small bar.
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromCenter(
-              center: r.center,
-              width: cell * 0.32,
-              height: cell * 0.12,
-            ),
-            Radius.circular(cell * 0.06),
-          ),
-          _fill(colours.ground.withValues(alpha: (lit - 0.5) * 1.2)),
-        );
+      if (at >= 0) {
+        final double lit = _part(at * 0.08, 0.4 + at * 0.08);
+        canvas.drawRect(r, _fill(_tint(0.75 * lit)));
       }
     }
-    // The cursor's breath on the next free cell.
-    final Rect next = Rect.fromLTWH(
-      o.dx + 0 * cell + gapPx / 2,
-      o.dy + 2 * cell + gapPx / 2,
-      cell - gapPx,
-      cell - gapPx,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(next, Radius.circular(cell * 0.2)),
-      _fill(Colors.white.withValues(
-        alpha: 0.12 + 0.12 * math.sin(breath * 2 * math.pi).abs(),
-      )),
-    );
+    final Paint grid = _line(_inkA(0.35), w * 0.6)..strokeCap = StrokeCap.butt;
+    for (int k = 0; k <= n; k++) {
+      canvas.drawLine(o.translate(k * cell, 0), o.translate(k * cell, s), grid);
+      canvas.drawLine(o.translate(0, k * cell), o.translate(s, k * cell), grid);
+    }
   }
 
   @override
   bool shouldRepaint(ChallengePosterPainter old) =>
       old.t != t ||
-      old.breath != breath ||
       old.mark != mark ||
       old.colours.vivid != colours.vivid ||
-      old.colours.ground != colours.ground;
+      old.colours.ink != colours.ink;
 }
 
-/// A game's poster, playing its entrance once when it first shows (and
-/// again whenever [replay] changes), then breathing for a few slow beats
-/// and coming to rest — so a page of tiles settles. Still for a reader who
-/// asked for less motion.
+/// A game's poster, playing its single short entrance when it first shows
+/// (and again whenever [replay] changes), then resting. Still for a reader
+/// who asked for less motion.
 class LiveChallengePoster extends StatefulWidget {
   const LiveChallengePoster({
     super.key,
@@ -973,13 +843,9 @@ class LiveChallengePoster extends StatefulWidget {
 
 class _LiveChallengePosterState extends State<LiveChallengePoster>
     with SingleTickerProviderStateMixin {
-  static const double _entrance = 1.4, _breaths = 3, _beat = 2.6;
-
   late final AnimationController _clock = AnimationController(
     vsync: this,
-    duration: Duration(
-      milliseconds: ((_entrance + _breaths * _beat) * 1000).round(),
-    ),
+    duration: const Duration(milliseconds: 900),
   );
 
   bool _started = false;
@@ -1015,23 +881,14 @@ class _LiveChallengePosterState extends State<LiveChallengePoster>
     child: RepaintBoundary(
       child: AnimatedBuilder(
         animation: _clock,
-        builder: (context, _) {
-          final double secs =
-              _clock.value * (_entrance + _breaths * _beat);
-          final double t = (secs / _entrance).clamp(0.0, 1.0);
-          final double idle = math.max(0, secs - _entrance) / _beat;
-          // Fades out over the last beat, so the rest is the pose at 0.
-          final double breath = _clock.value >= 1 ? 0 : idle % 1;
-          return CustomPaint(
-            painter: ChallengePosterPainter(
-              widget.mark,
-              colours: widget.colours,
-              t: t,
-              breath: breath,
-            ),
-            size: Size.infinite,
-          );
-        },
+        builder: (context, _) => CustomPaint(
+          painter: ChallengePosterPainter(
+            widget.mark,
+            colours: widget.colours,
+            t: _clock.value,
+          ),
+          size: Size.infinite,
+        ),
       ),
     ),
   );

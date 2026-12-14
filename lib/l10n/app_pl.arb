@@ -1953,6 +1953,7 @@
   "fiveScore": "Wynik",
  "paywallFreeFirst": "Pierwsze {n}",
   "xwTitle": "Krzyżówka dnia",
+  "xwTile": "Krzyżówka",
   "xwSkill": "Pamięć",
   "xwAsks": "Dzisiejsze wiadomości w małej kratce.",
   "xwRules": "Mała krzyżówka układana każdego ranka z wiadomości dnia: każda odpowiedź to słowo z jednej z historii, każda podpowiedź to zdanie z samej historii. Mierzy, ile z tego, co czytasz, zostaje w pamięci.",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "Twój tydzień wciąż się pisze",
   "newsWeekEmptyBody": "Każde poranne wydanie go uzupełnia. Wróć za dzień lub dwa po cały tydzień w kilka minut.",
   "newsWeekTop": "Najważniejsze wiadomości",
-  "newsWeekOpen": "Czytaj podsumowanie"
+  "newsWeekOpen": "Czytaj podsumowanie",
+  "storyCardKind": "Historia · {n} kadrów",
+  "storyCardPlay": "Dotknij, by obejrzeć"
 }

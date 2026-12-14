@@ -1953,6 +1953,7 @@
   "fiveScore": "得分",
  "paywallFreeFirst": "前{n}张",
   "xwTitle": "今日填字",
+  "xwTile": "填字游戏",
   "xwSkill": "记忆",
   "xwAsks": "今天的新闻，装进一个小格子。",
   "xwRules": "每天早上用当天的新闻做成的小填字游戏：每个答案都是某篇报道里的词，每条提示都是报道本身的一句话。它衡量你读过的内容留下了多少。",
@@ -1992,5 +1993,7 @@
   "newsWeekEmptyTitle": "本周回顾还在撰写中",
   "newsWeekEmptyBody": "每天早上的新闻都会补充进来。过一两天再来，几分钟看完整整一周。",
   "newsWeekTop": "本周要闻",
-  "newsWeekOpen": "阅读回顾"
+  "newsWeekOpen": "阅读回顾",
+  "storyCardKind": "故事 · {n} 幕",
+  "storyCardPlay": "点按播放"
 }

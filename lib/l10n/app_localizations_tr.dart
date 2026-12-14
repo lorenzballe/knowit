@@ -8414,6 +8414,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get xwTitle => 'Günün bulmacası';
 
   @override
+  String get xwTile => 'Bulmaca';
+
+  @override
   String get xwSkill => 'Hatırlama';
 
   @override
@@ -8594,4 +8597,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newsWeekOpen => 'Özeti oku';
+
+  @override
+  String storyCardKind(int n) {
+    return 'Hikâye · $n kare';
+  }
+
+  @override
+  String get storyCardPlay => 'Oynatmak için dokunun';
 }

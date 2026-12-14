@@ -11835,6 +11835,12 @@ abstract class AppLocalizations {
   /// **'The day\'s crossword'**
   String get xwTitle;
 
+  /// The daily crossword's short name on its small tile among Explore's challenges: one or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossword'**
+  String get xwTile;
+
   /// The skill the daily crossword trains, in small capitals on its tile.
   ///
   /// In en, this message translates to:
@@ -12074,6 +12080,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read the recap'**
   String get newsWeekOpen;
+
+  /// Today: the kind line on the cover of a card that is a true story, played full screen in frames.
+  ///
+  /// In en, this message translates to:
+  /// **'Story · {n} frames'**
+  String storyCardKind(int n);
+
+  /// Today: how a story card is opened, at the foot of its cover.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to play'**
+  String get storyCardPlay;
 }
 
 class _AppLocalizationsDelegate
