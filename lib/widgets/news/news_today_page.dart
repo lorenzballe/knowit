@@ -24,6 +24,7 @@ import 'news_field.dart';
 import 'news_parts.dart' show NewsDesk;
 import 'news_story_page.dart';
 import 'news_week_page.dart' show NewsWeekSection;
+import '../../courses/mini_dock.dart' show voiceDockRoom;
 
 /// Reads [stories] aloud, one after another. Tests replace it.
 void Function(List<Pill> stories) newsListenAll = (List<Pill> stories) {
@@ -84,7 +85,8 @@ class _NewsScaffold extends StatelessWidget {
       body: Stack(
         children: [
           SoftTop(
-            depth: barTop + _barHeight + 56,
+            rest: safe.top,
+            depth: barTop + _barHeight + 8,
             child: ListView(
               key: listKey,
               controller: controller,
@@ -92,7 +94,7 @@ class _NewsScaffold extends StatelessWidget {
                 0,
                 barTop + _barHeight + 18,
                 0,
-                safe.bottom + 48,
+                safe.bottom + voiceDockRoom(context) + 48,
               ),
               children: children,
             ),
@@ -365,6 +367,9 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
           ),
         ),
       ),
+      // The week's recap, seen at once: right under the lead, and only
+      // here, inside the News page.
+      NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
     ],
     for (final String desk in desks)
       if (_ofDesk(stories, desk, skip: lead) case final List<Pill> row
@@ -384,8 +389,6 @@ class _NewsTodayPageState extends State<NewsTodayPage> {
           onOpen: (pill) => _openStory(context, pill, widget.onRead),
         ),
       ],
-    // The week's recap lives here, inside the News page, and only here.
-    NewsWeekSection(isRead: widget.isRead, onRead: widget.onRead),
   ];
 
   /// One desk's day: its name and count, then every story of it.

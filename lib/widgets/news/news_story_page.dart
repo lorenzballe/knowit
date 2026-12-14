@@ -36,6 +36,7 @@ import '../../data/news_paper.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
+import '../../courses/mini_dock.dart' show voiceDockRoom;
 import '../../utils/share_text.dart';
 import '../press_scale.dart';
 import '../quick_return.dart';
@@ -100,6 +101,8 @@ class NewsStoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final EdgeInsets safe = MediaQuery.paddingOf(context);
+    // The small player, while up, sits at the foot: the bar stands on it.
+    final double dock = voiceDockRoom(context);
     return Scaffold(
       backgroundColor: p.surface,
       // The story runs on under the status bar, and goes soft and dark there
@@ -129,7 +132,8 @@ class NewsStoryPage extends StatelessWidget {
                     0,
                     safe.top + 6 + 44 + 18,
                     0,
-                    safe.bottom + 110,
+                    // Clear of the floating bar: its foot, its height, a gap.
+                    safe.bottom + dock + 14 + 50 + 28,
                   ),
                   child: Center(
                     child: ConstrainedBox(
@@ -152,12 +156,12 @@ class NewsStoryPage extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            child: NewsSoftBottom(height: safe.bottom + 96),
+            child: NewsSoftBottom(height: safe.bottom + dock + 96),
           ),
           Positioned(
             left: 0,
             right: 0,
-            bottom: safe.bottom + 14,
+            bottom: safe.bottom + dock + 14,
             child: Center(child: _Bar(pill: pill)),
           ),
         ],
@@ -189,9 +193,12 @@ class _Bar extends StatelessWidget {
         offset: const Offset(0, 6),
       ),
     ];
+    // Listen sits at the centre of the screen; Share beside it is balanced
+    // by as much empty room on the other side.
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        const SizedBox(width: 66),
         Flexible(
           child: Semantics(
             button: true,
