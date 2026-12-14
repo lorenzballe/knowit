@@ -31,6 +31,7 @@ import '../../../widgets/explore/challenge_kit.dart';
 import '../../../widgets/explore/challenge_screen.dart';
 import '../../../widgets/explore/challenges.dart';
 import '../../../widgets/explore/game_feel.dart';
+import '../../../widgets/explore/parts.dart' show upper;
 import '../../explore_block.dart';
 import 'answers.dart';
 import 'bets_day.dart';
@@ -1177,7 +1178,7 @@ class RangeChallenge extends BetChallenge {
                 : null,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 24),
         Row(
           crossAxisAlignment: CrossAxisAlignment.baseline,
           textBaseline: TextBaseline.alphabetic,
@@ -1187,30 +1188,49 @@ class RangeChallenge extends BetChallenge {
               key: ValueKey('range-guess-${cards[i].pill.id}'),
               textScaler: scaler.clamp(maxScaleFactor: 1.2),
               style: AppText.display(
-                size: 40,
-                weight: FontWeight.w600,
+                size: 44,
+                weight: FontWeight.w500,
                 height: 1,
-                spacing: -1.2,
+                spacing: -1.6,
                 color: kit.ink,
               ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 16),
             Expanded(
-              child: Text(
-                n.range(lo, hi),
-                textAlign: TextAlign.right,
-                textScaler: scaler.clamp(maxScaleFactor: 1.5),
-                style: AppText.body(
-                  size: 15,
-                  weight: FontWeight.w700,
-                  height: 1.1,
-                  color: kit.palette.inkMuted,
-                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    upper(context, l.betsYourGuess),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textScaler: scaler.clamp(maxScaleFactor: 1.3),
+                    style: AppText.label(
+                      size: 10,
+                      spacing: 1.3,
+                      color: kit.palette.ink.withValues(alpha: 0.48),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    n.range(lo, hi),
+                    textAlign: TextAlign.right,
+                    textScaler: scaler.clamp(maxScaleFactor: 1.5),
+                    style: AppText.body(
+                      size: 15,
+                      weight: FontWeight.w600,
+                      height: 1.1,
+                      color: kit.palette.ink.withValues(alpha: 0.78),
+                    ).copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         ShareTrack(
           key: ValueKey('range-track-${cards[i].pill.id}'),
           value: guess,
@@ -1220,28 +1240,20 @@ class RangeChallenge extends BetChallenge {
           answer: laid ? cards[i].value : null,
           onChanged: open ? (v) => _keep(i, g: v) : null,
         ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            for (int j = 0; j < widths.length; j++) ...[
-              if (j > 0) const SizedBox(width: 8),
-              Expanded(
-                child: GameOption(
-                  key: ValueKey('range-${cards[i].pill.id}-w$j'),
-                  label: l.rangeOption(widths[j].half, widths[j].pays),
-                  selected: j == at,
-                  height: 48,
-                  size: 14,
-                  onTap: open && j != at
-                      ? () {
-                          BetFeel.tick();
-                          _keep(i, w: j);
-                        }
-                      : null,
-                ),
-              ),
-            ],
+        const SizedBox(height: 16),
+        _WidthSegments(
+          keyOf: (j) => ValueKey('range-${cards[i].pill.id}-w$j'),
+          labels: [
+            for (final RangeWidth w in widths) l.rangeOption(w.half, w.pays),
           ],
+          at: at,
+          onPick: open
+              ? (j) {
+                  if (j == at) return;
+                  BetFeel.tick();
+                  _keep(i, w: j);
+                }
+              : null,
         ),
       ],
     );
@@ -1269,6 +1281,137 @@ class RangeChallenge extends BetChallenge {
           _told(kit, rightAt(i) == true, verdictAt(context, i) ?? '');
         }
       },
+    );
+  }
+}
+
+/// The widths of a range as one segmented control: a quiet track, and on
+/// it the width chosen as a raised segment. Each reads as two lines — the
+/// width, then what it pays — so the choice is a measure, not a label.
+class _WidthSegments extends StatelessWidget {
+  const _WidthSegments({
+    required this.keyOf,
+    required this.labels,
+    required this.at,
+    this.onPick,
+  });
+
+  final Key Function(int) keyOf;
+  final List<String> labels;
+  final int at;
+  final ValueChanged<int>? onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final bool calm = MediaQuery.disableAnimationsOf(context);
+    final TextScaler scaler =
+        MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    final bool open = onPick != null;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: p.ink.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: p.ink.withValues(alpha: 0.08), width: 0.5),
+      ),
+      child: Row(
+        children: [
+          for (int j = 0; j < labels.length; j++)
+            Expanded(
+              child: Builder(
+                builder: (context) {
+                  final bool on = j == at;
+                  final List<String> parts = labels[j].split(' · ');
+                  final String head = parts.first;
+                  final String? foot = parts.length > 1
+                      ? parts.sublist(1).join(' · ')
+                      : null;
+                  return Semantics(
+                    button: true,
+                    selected: on,
+                    enabled: open,
+                    label: labels[j],
+                    excludeSemantics: true,
+                    child: GestureDetector(
+                      key: keyOf(j),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: open ? () => onPick!(j) : null,
+                      child: AnimatedContainer(
+                        duration: calm
+                            ? Duration.zero
+                            : const Duration(milliseconds: 180),
+                        curve: Curves.easeOutCubic,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: on
+                              ? (p.isDark
+                                    ? p.ink.withValues(alpha: 0.16)
+                                    : p.surface)
+                              : const Color(0x00000000),
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: on
+                              ? [
+                                  BoxShadow(
+                                    color: const Color(0xFF000000)
+                                        .withValues(
+                                          alpha: p.isDark ? 0.3 : 0.08,
+                                        ),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ]
+                              : null,
+                        ),
+                        alignment: Alignment.center,
+                        child: Opacity(
+                          opacity: open || on ? 1 : 0.5,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                head,
+                                maxLines: 1,
+                                textScaler: scaler,
+                                style: AppText.body(
+                                  size: 15,
+                                  weight: FontWeight.w700,
+                                  height: 1.1,
+                                  color: p.ink.withValues(
+                                    alpha: on ? 1 : 0.72,
+                                  ),
+                                ).copyWith(fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ]),
+                              ),
+                              if (foot != null) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  foot,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textScaler: scaler,
+                                  style: AppText.body(
+                                    size: 11,
+                                    weight: FontWeight.w500,
+                                    height: 1.1,
+                                    color: p.ink.withValues(
+                                      alpha: on ? 0.64 : 0.44,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -1372,7 +1515,7 @@ class _TrackPainter extends CustomPainter {
       ..strokeWidth = 1;
     for (int k = 0; k <= 10; k++) {
       final double tx = x(k * 10.0);
-      final double hgt = k % 5 == 0 ? 7 : 4;
+      final double hgt = k % 5 == 0 ? 6 : 3;
       canvas.drawLine(Offset(tx, mid - hgt), Offset(tx, mid + hgt), tick);
     }
     canvas.drawLine(
@@ -1380,16 +1523,16 @@ class _TrackPainter extends CustomPainter {
       Offset(pad + w, mid),
       Paint()
         ..color = rail.track
-        ..strokeWidth = 1.5,
+        ..strokeWidth = 1,
     );
     if (band > 0) {
       canvas.drawRRect(
         RRect.fromLTRBR(
           x(math.max(0, value - band)),
-          mid - 2,
+          mid - 1.5,
           x(math.min(100, value + band)),
-          mid + 2,
-          const Radius.circular(2),
+          mid + 1.5,
+          const Radius.circular(1.5),
         ),
         Paint()..color = rail.band,
       );
@@ -1407,13 +1550,15 @@ class _TrackPainter extends CustomPainter {
     }
     final Offset thumb = Offset(x(value), mid);
     canvas.drawCircle(
-      thumb + const Offset(0, 1),
-      11,
+      thumb + const Offset(0, 2),
+      12,
       Paint()
-        ..color = const Color(0x40000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+        ..color = const Color(0x38000000)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
     );
-    canvas.drawCircle(thumb, 11, Paint()..color = rail.ink);
+    canvas.drawCircle(thumb, 12, Paint()..color = rail.ink);
+    // A pin at its heart in the page's colour: where the guess sits.
+    canvas.drawCircle(thumb, 2.5, Paint()..color = rail.knob);
   }
 
   @override
@@ -1914,8 +2059,8 @@ class _Rail {
   factory _Rail.of(BuildContext context) {
     final Palette p = context.p;
     return _Rail(
-      track: p.ink.withValues(alpha: 0.18),
-      band: p.ink.withValues(alpha: 0.7),
+      track: p.ink.withValues(alpha: 0.16),
+      band: p.ink.withValues(alpha: 0.8),
       ink: p.ink,
       knob: p.surface,
       right: challengeRight(p),

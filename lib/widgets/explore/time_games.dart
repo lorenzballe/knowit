@@ -513,7 +513,7 @@ class _Place extends StatelessWidget {
         shape: BoxShape.circle,
         color: r == null ? null : ink,
         border: r == null
-            ? Border.all(color: ink.withValues(alpha: 0.45), width: 1.5)
+            ? Border.all(color: ink.withValues(alpha: 0.32), width: 1.25)
             : null,
       ),
       alignment: Alignment.center,

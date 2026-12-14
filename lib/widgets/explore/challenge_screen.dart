@@ -881,7 +881,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // reading; the figures and the round at a glance under it, on the page.
     final Widget card = Container(
       key: ValueKey('$_id-scorecard'),
-      padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
       decoration: BoxDecoration(
         color: face,
         borderRadius: BorderRadius.circular(24),
@@ -911,7 +911,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 GameStars(id: _id, stars: stars, ink: ink, calm: kit.calm),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -929,10 +929,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           text: shown,
                           style:
                               AppText.display(
-                                size: out.score.length > 3 ? 64 : 80,
+                                size: out.score.length > 3 ? 60 : 72,
                                 weight: FontWeight.w500,
                                 height: 1,
-                                spacing: -2.5,
+                                spacing: -2.4,
                                 color: ink,
                               ).copyWith(
                                 fontFeatures: const [
@@ -942,13 +942,13 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                         ),
                         if (of != null)
                           TextSpan(
-                            text: ' / $of',
+                            text: '  / $of',
                             style: AppText.display(
-                              size: 30,
+                              size: 26,
                               weight: FontWeight.w400,
                               height: 1,
-                              spacing: -0.5,
-                              color: ink.withValues(alpha: 0.4),
+                              spacing: -0.4,
+                              color: ink.withValues(alpha: 0.34),
                             ),
                           ),
                       ],
@@ -975,18 +975,75 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Text(
             out.line,
             key: ValueKey('$_id-line'),
             textScaler: scaler.clamp(maxScaleFactor: 1.4),
             style: AppText.body(
-              size: 16,
+              size: 15,
               weight: FontWeight.w500,
-              height: 1.4,
-              color: ink.withValues(alpha: 0.72),
+              height: 1.45,
+              color: ink.withValues(alpha: 0.68),
             ),
           ),
+          // The figures as a row of stats inside the panel, as a summary
+          // of a workout sets them: each its name in small capitals, its
+          // figure under it; and the round at a glance at their foot.
+          if (out.figures.isNotEmpty || out.board != null) ...[
+            const SizedBox(height: 24),
+            Container(height: 1, color: ink.withValues(alpha: 0.08)),
+            const SizedBox(height: 16),
+          ],
+          if (out.figures.isNotEmpty)
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (int i = 0; i < out.figures.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 24),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          out.figures[i].label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textScaler: scaler.clamp(maxScaleFactor: 1.3),
+                          style: AppText.body(
+                            size: 12,
+                            weight: FontWeight.w600,
+                            height: 1.2,
+                            color: ink.withValues(alpha: 0.52),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          out.figures[i].value,
+                          maxLines: 1,
+                          textScaler: scaler.clamp(maxScaleFactor: 1.3),
+                          style: AppText.display(
+                            size: 22,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -0.4,
+                            color: ink,
+                          ).copyWith(
+                            fontFeatures: const [
+                              FontFeature.tabularFigures(),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          if (out.board case final Widget board) ...[
+            SizedBox(height: out.figures.isEmpty ? 0 : 16),
+            board,
+          ],
         ],
       ),
     );
@@ -1029,14 +1086,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         ),
         const SizedBox(height: 16),
         _Arrive(calm: kit.calm, child: card),
-        if (out.figures.isNotEmpty) ...[
-          const SizedBox(height: 10),
-          ChallengeFigures(rows: out.figures, bare: true),
-        ],
-        if (out.board case final Widget board) ...[
-          SizedBox(height: out.figures.isEmpty ? 20 : 6),
-          board,
-        ],
       ],
     );
     return Stack(
@@ -1055,7 +1104,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                 scrollKey: ValueKey('$_id-end'),
                 children: [
                   score,
-                  const ChallengeSpring(min: 28),
+                  const ChallengeSpring(min: 32),
                   if (out.review.isNotEmpty)
                     GameReview(
                       items: out.review,
@@ -1063,16 +1112,16 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                       bare: true,
                     ),
                   if (next != null && widget.onNext != null) ...[
-                    const SizedBox(height: 26),
+                    const SizedBox(height: 32),
                     GameLabel(l.gameNext),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     GameNextCard(id: _id, look: next, onTap: widget.onNext!),
                   ],
                 ],
               ),
             ),
             Container(
-              padding: EdgeInsets.fromLTRB(20, 12, 20, room.foot),
+              padding: EdgeInsets.fromLTRB(20, 16, 20, room.foot),
               child: Row(
                 children: [
                   Expanded(
@@ -1084,7 +1133,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           )
                         : _Tomorrow(key: ValueKey('$_id-tomorrow')),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: GameButton.plain(
                       key: ValueKey('$_id-share'),
@@ -1365,17 +1414,35 @@ class ChallengeRunningHead extends StatelessWidget {
               GameStreak(id: id, streak: streak),
             ],
             if (count != null) ...[
-              const SizedBox(width: 10),
-              Text(
-                count,
-                key: ValueKey('$id-count'),
-                textScaler: scaler,
-                style: AppText.body(
-                  size: 13,
-                  weight: FontWeight.w700,
-                  height: 1,
-                  color: p.inkMuted,
-                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              const SizedBox(width: 12),
+              // The count in its own quiet capsule, under the name's
+              // weight and clear of the close beside it.
+              Container(
+                height: 28,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: p.ink.withValues(alpha: 0.06),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: p.ink.withValues(alpha: 0.08),
+                    width: 0.5,
+                  ),
+                ),
+                child: Text(
+                  count,
+                  key: ValueKey('$id-count'),
+                  textScaler: scaler,
+                  style: AppText.body(
+                    size: 12,
+                    weight: FontWeight.w600,
+                    height: 1,
+                    spacing: 0.2,
+                    color: p.ink.withValues(alpha: 0.64),
+                  ).copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
               ),
             ],
           ],
@@ -1448,18 +1515,18 @@ class GamePlayFrame extends StatelessWidget {
             ),
           ],
           if (status case final Widget s) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: s,
             ),
           ],
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
           Expanded(
             child: Padding(padding: side, child: body),
           ),
           if (actions case final Widget a) ...[
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Padding(padding: side, child: a),
           ],
         ],

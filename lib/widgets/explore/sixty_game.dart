@@ -584,23 +584,23 @@ class _SixtyClock extends StatelessWidget {
             children: [
               Expanded(
                 child: SizedBox(
-                  height: 3,
+                  height: 2,
                   child: CustomPaint(
                     painter: _ClockRule(
                       left: left,
-                      track: p.ink.withValues(alpha: 0.10),
-                      colour: colour.withValues(alpha: late ? 1 : 0.85),
+                      track: p.ink.withValues(alpha: 0.08),
+                      colour: colour.withValues(alpha: late ? 1 : 0.9),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 16),
               Text(
                 shown,
                 key: const ValueKey('sixty-clock'),
                 textScaler: scaler.clamp(maxScaleFactor: 1.1),
                 style: AppText.body(
-                  size: 15,
+                  size: 13,
                   weight: FontWeight.w700,
                   height: 1,
                   color: late ? colour : p.ink.withValues(alpha: 0.72),

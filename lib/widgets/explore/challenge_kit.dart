@@ -188,20 +188,64 @@ class SubjectCard extends StatelessWidget {
     final Widget? words = child;
     Widget card = Container(
       decoration: cardFace(context, pill.color, radius: r).copyWith(
-        boxShadow: gameLift(gameLedge(pill.color, 0.38), dy: small ? 4 : 6),
+        // A face lit from above: the subject's colour a touch brighter at
+        // its head and deeper at its foot, so it reads as a thing in the
+        // hand, not a slab of paint.
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(pill.color, const Color(0xFFFFFFFF), 0.07)!,
+            pill.color,
+            Color.lerp(pill.color, const Color(0xFF000000), 0.12)!,
+          ],
+          stops: const [0, 0.45, 1],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF000000)
+                .withValues(alpha: p.isDark ? 0.42 : 0.14),
+            blurRadius: small ? 14 : 28,
+            offset: Offset(0, small ? 6 : 14),
+          ),
+          BoxShadow(
+            color: gameLedge(pill.color, 0.5).withValues(alpha: 0.35),
+            blurRadius: small ? 2 : 3,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(r),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.center,
+          colors: [
+            const Color(0xFFFFFFFF).withValues(alpha: 0.10),
+            const Color(0x00FFFFFF),
+          ],
+        ),
       ),
       padding: words == null
           ? EdgeInsets.zero
           : small
-          ? const EdgeInsets.fromLTRB(16, 13, 16, 14)
-          : const EdgeInsets.fromLTRB(22, 20, 22, 22),
+          ? const EdgeInsets.fromLTRB(16, 16, 16, 16)
+          : const EdgeInsets.fromLTRB(24, 24, 24, 24),
       child: words == null
           ? null
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SubjectHead(pill: pill, trailing: trailing, small: small),
-                SizedBox(height: small ? 8 : 14),
+                if (!small) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    height: 1,
+                    color: pill.ink.withValues(alpha: 0.14),
+                  ),
+                  const SizedBox(height: 16),
+                ] else
+                  const SizedBox(height: 8),
                 Expanded(child: words),
               ],
             ),
@@ -316,7 +360,7 @@ class SubjectWords extends StatelessWidget {
     this.min = 18,
     this.max,
     this.struck = false,
-    this.alignment = const Alignment(-1, -0.3),
+    this.alignment = const Alignment(-1, 0.9),
   });
 
   final String text;
@@ -332,7 +376,7 @@ class SubjectWords extends StatelessWidget {
   final Alignment alignment;
 
   /// The largest a question is set on a card [width] wide: the app's own.
-  static double maxFor(double width) => (width * 0.115).clamp(30.0, 40.0);
+  static double maxFor(double width) => (width * 0.104).clamp(28.0, 36.0);
 
   static TextStyle style(double size, Color ink) => AppText.display(
     size: size,
@@ -1620,8 +1664,8 @@ class _GameSquaresState extends State<GameSquares>
       child: AnimatedBuilder(
         animation: _in,
         builder: (context, _) => Wrap(
-          spacing: 5,
-          runSpacing: 5,
+          spacing: 6,
+          runSpacing: 6,
           children: [
             for (int i = 0; i < marks.length; i++)
               Opacity(
@@ -1631,19 +1675,18 @@ class _GameSquaresState extends State<GameSquares>
                     1.0,
                   ),
                 ),
+                // A short calm bar each: the verdict's colour drawn back,
+                // so the row reads as a record, not a scoreboard.
                 child: Container(
-                  width: 16,
-                  height: 16,
+                  width: 20,
+                  height: 6,
                   decoration: BoxDecoration(
                     color: switch (marks[i]) {
-                      true => challengeRight(p),
-                      false => challengeWrong(p),
-                      null => Colors.transparent,
+                      true => challengeRight(p).withValues(alpha: 0.78),
+                      false => challengeWrong(p).withValues(alpha: 0.7),
+                      null => p.ink.withValues(alpha: 0.12),
                     },
                     borderRadius: BorderRadius.circular(3),
-                    border: marks[i] == null
-                        ? Border.all(color: p.lineStrong)
-                        : null,
                   ),
                 ),
               ),
@@ -1901,22 +1944,17 @@ class GameReview extends StatelessWidget {
   static const int _tagBeside = 9;
 
   Widget _tag(BuildContext context, Palette p, String tag, bool strong) =>
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-        decoration: BoxDecoration(
-          color: strong ? p.inverse : p.ink.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Text(
-          upper(context, tag),
-          style: AppText.label(
-            size: 10,
-            weight: FontWeight.w800,
-            spacing: 0.8,
-            height: 1.1,
-            color: strong ? p.onInverse : p.ink,
-          ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-        ),
+      // What the card is, as plain tabular figures at the row's end: a
+      // column of answers to read down, not a row of chips.
+      Text(
+        tag,
+        textAlign: TextAlign.right,
+        style: AppText.body(
+          size: 14,
+          weight: strong ? FontWeight.w700 : FontWeight.w600,
+          height: 1.32,
+          color: p.ink.withValues(alpha: strong ? 0.9 : 0.7),
+        ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
       );
 
   Widget _row(BuildContext context, Palette p, GameReviewItem item) {
@@ -1934,12 +1972,12 @@ class GameReview extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: item.onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 13),
+          padding: const EdgeInsets.symmetric(vertical: 16),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.only(top: 2),
+                padding: const EdgeInsets.only(top: 3),
                 child: GameVerdictGlyph(
                   right: right,
                   colour: switch (right) {
@@ -1947,10 +1985,10 @@ class GameReview extends StatelessWidget {
                     false => challengeWrong(p),
                     null => p.inkFaint,
                   },
-                  size: 15,
+                  size: 13,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1961,9 +1999,9 @@ class GameReview extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(
                         size: 14,
-                        weight: FontWeight.w600,
-                        height: 1.32,
-                        color: p.ink,
+                        weight: FontWeight.w500,
+                        height: 1.4,
+                        color: p.ink.withValues(alpha: 0.92),
                       ),
                     ),
                     if (under) ...[
@@ -1971,7 +2009,7 @@ class GameReview extends StatelessWidget {
                       _tag(context, p, said, item.tagDark),
                     ],
                     if (item.detail case final String detail) ...[
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       Text(
                         detail,
                         style: AppText.body(
@@ -1986,7 +2024,7 @@ class GameReview extends StatelessWidget {
                 ),
               ),
               if (tag != null) ...[
-                const SizedBox(width: 12),
+                const SizedBox(width: 16),
                 _tag(context, p, tag, item.tagDark),
               ],
             ],
