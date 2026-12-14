@@ -31,8 +31,23 @@ const Kit = (() => {
   };
   const hide = id => $(id).classList.add('gone');
   // A canvas or an SVG sized to its real box, so drawings and text never stretch.
-  const fitCanvas = cv => { const r = cv.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height); cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; const x = cv.getContext('2d'); x.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); return {x, W, H}; };
-  const fitSvg = svg => { const r = svg.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); return {W, H, f: Math.max(10, Math.min(H / 18, W / 22))}; };
+  const fitCanvas = cv => { const r = cv.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height); cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; const x = cv.getContext('2d'); x.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); watchFit(cv, W, H); return {x, W, H}; };
+  // A drawing fitted once and then given another room (the answer coming in, not the window) is drawn again
+  // by the card's own onShow, as a resize draws it: else it is shown shrunk whole, labels and all.
+  // A page that watches its own room (its own ResizeObserver) draws itself again; the kit leaves it to it.
+  let refitQueued = false, pageWatches = false; const fitted = new WeakMap();
+  const RO = typeof ResizeObserver === 'undefined' ? null : ResizeObserver;
+  if (RO) window.ResizeObserver = class extends RO { constructor(...a) { super(...a); pageWatches = true; refit && refit.disconnect(); } };
+  const refit = !RO ? null : new RO(es => {
+    if (pageWatches) return;
+    const moved = es.filter(e => { const was = fitted.get(e.target), r = e.contentRect; return was && r.width > 1 && r.height > 1 && (Math.abs(r.width - was[0]) > 2 || Math.abs(r.height - was[1]) > 2); });
+    if (!moved.length || refitQueued) return;
+    // A drawing whose box follows what is drawn in it would chase itself: after a few it is left as it is.
+    for (const e of moved) { const was = fitted.get(e.target); if (++was[2] > 3) { refit.unobserve(e.target); return; } }
+    refitQueued = true; setTimeout(() => { refitQueued = false; const c = document.querySelector('.card'); c && onShow[c.id]?.(); }, 30);
+  });
+  const watchFit = (e, W, H) => { const was = fitted.get(e); fitted.set(e, [W, H, was ? was[2] : 0]); if (refit && !pageWatches && !e.dataset.kitRefit) { e.dataset.kitRefit = 1; refit.observe(e); } };
+  const fitSvg = svg => { const r = svg.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); watchFit(svg, W, H); return {W, H, f: Math.max(10, Math.min(H / 18, W / 22))}; };
   const mk = (tag, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
   // Seeded randomness, so a card looks the same on every phone.
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -329,7 +344,19 @@ const Kit = (() => {
     return src.classList.contains('kit-line') || src.classList.contains('kit-flat') ? src : src.querySelector(':scope > .kit-from');
   };
   let watching = null, footQueued = false;
+  // An answer that leaves the drawing a strip (under a quarter of the card) sets its rows closer (kit-tight), once
+  // for as long as the line to keep shows: the drawing gets back the room the gaps and the keep's label took.
+  function fitTight() {
+    const inn = card && card.querySelector('.in'); if (!inn) return;
+    const keep = inn.querySelector(':scope > .keep'), on = !!keep && !keep.classList.contains('gone');
+    if (!on) { inn.classList.remove('kit-tight'); return; }
+    if (inn.classList.contains('kit-tight')) return;
+    const pics = [...inn.querySelectorAll('svg, canvas')].filter(e => !e.closest('.gone, .foot, .label') && !e.parentElement.closest('svg'));
+    const h = Math.max(0, ...pics.map(e => e.getBoundingClientRect().height));
+    if (h && h < inn.clientHeight * .25) inn.classList.add('kit-tight');
+  }
   function fitFoot() {
+    fitTight();
     const inn = card && card.querySelector('.in'), doors = [...document.querySelectorAll('.foot.kit-foot')];
     if (!inn || !doors.length) return;
     const feet = doors.filter(f => f.classList.contains('kit-two')), lone = doors.filter(f => !f.classList.contains('kit-two'));
