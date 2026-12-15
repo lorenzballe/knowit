@@ -183,7 +183,7 @@ header{width:100%;max-width:440px;display:flex;align-items:center;justify-conten
   .from{font-size:14px}
   .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;min-height:0;height:100%}
   .card.words{height:100%;min-height:0;padding:36px 36px 32px;overflow:auto}
-  .q{font-size:clamp(30px,3.1vw,42px);margin:18px 0 26px}
+  .q{font-size:clamp(24px,min(3.1vw,5.4vh),42px);margin:18px 0 26px}
   .beside{min-height:0;height:100%}
   .wait{display:flex;flex-direction:column;justify-content:center;height:100%;border-radius:30px;padding:40px;
     border:1.5px dashed color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 4%,transparent)}
@@ -269,7 +269,7 @@ SCRIPT = """(function () {
     ? { both: 'Le due parti, allora.', right: 'Giusta.', wrong: 'Non proprio.', spot: 'Esatto.', close: 'Ci sei quasi: hai sbagliato di ', off: 'Hai sbagliato di ', end: '.', guess: 'La tua stima' }
     : { both: 'Both sides, then.', right: 'Right.', wrong: 'Not quite.', spot: 'Spot on.', close: 'Close enough: ', off: 'You were ', end: ' off.', guess: 'Your guess' };
   var answer = document.querySelector('.answer'), verdict = document.querySelector('.verdict');
-  function open() { var w = document.querySelector('.wait'); if (w) w.remove(); answer.hidden = false; answer.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }
+  function open() { var w = document.querySelector('.wait'); if (w) w.remove(); answer.hidden = false; answer.scrollIntoView({behavior: 'smooth', block: 'nearest'}); fitAll(); }
   document.querySelectorAll('.choices button').forEach(function (b) {
     b.addEventListener('click', function () {
       var side = b.dataset.right === 'side', right = b.dataset.right === '1';
@@ -300,6 +300,22 @@ SCRIPT = """(function () {
   });
   var reveal = document.querySelector('.reveal');
   if (reveal) reveal.addEventListener('click', function () { reveal.remove(); var h = document.querySelector('.hint'); if (h) h.remove(); open(); });
+  // On a wide screen the card and its answer each hold their height: what
+  // they say is set no larger than they hold, so neither ever scrolls inside.
+  function fit(box, text, least) {
+    if (!box || !text) return;
+    text.style.fontSize = '';
+    var size = parseFloat(getComputedStyle(text).fontSize);
+    while (box.scrollHeight > box.clientHeight + 1 && size > least) { size -= 1; text.style.fontSize = size + 'px'; }
+  }
+  var card = document.querySelector('.card.words');
+  function fitAll() {
+    fit(card, card && card.querySelector('.q'), 18);
+    if (answer && !answer.hidden) fit(answer, answer.querySelector('.a'), 13);
+  }
+  fitAll();
+  if (document.fonts) document.fonts.ready.then(fitAll);
+  window.addEventListener('resize', fitAll);
 })();
 """
 

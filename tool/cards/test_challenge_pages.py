@@ -131,6 +131,19 @@ class CardPages(unittest.TestCase):
         page = cp.render(card("art-guess"))
         self.assertIn('data-factor="3"', page)
 
+    def test_a_card_and_its_answer_are_set_to_fit_never_to_scroll_inside(self):
+        # On a wide screen the card and the answer beside it hold the
+        # window's height: the question is sized by the height too, and what
+        # either says is set no larger than it holds, on load, on a resize
+        # and when the answer opens (tool/site/fit_check.js checks every
+        # card of Today's five in a browser).
+        self.assertIn("min(3.1vw,5.4vh)", cp.CSS)
+        self.assertIn("function fit(box, text, least)", cp.SCRIPT)
+        self.assertIn("fit(card, card && card.querySelector('.q'), 18)", cp.SCRIPT)
+        self.assertIn("fit(answer, answer.querySelector('.a'), 13)", cp.SCRIPT)
+        self.assertIn("block: 'nearest'}); fitAll(); }", cp.SCRIPT)
+        self.assertIn("window.addEventListener('resize', fitAll)", cp.SCRIPT)
+
 
 if __name__ == "__main__":
     unittest.main()
