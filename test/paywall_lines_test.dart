@@ -199,15 +199,24 @@ void main() {
       expect(_en.paywallWarnBefore, 'We warn you two days before the charge');
     });
 
-    testWidgets('under the button, beside the way out, on a plan that '
-        'starts with free days', (tester) async {
+    testWidgets('in the timeline under the fold, on a plan that starts '
+        'with free days, and the way out under the button', (tester) async {
       await open(tester);
+      final Finder timeline = find.byKey(const ValueKey('paywall-timeline'));
       expect(
-        find.descendant(of: under, matching: find.text(_en.paywallWarnBefore)),
+        find.descendant(
+          of: timeline,
+          matching: find.text(_en.paywallTlRemindLine),
+        ),
         findsOneWidget,
       );
+      expect(find.text(_en.paywallTlDay(12)), findsOneWidget);
+      expect(find.text(_en.paywallTlDay(14)), findsOneWidget);
       expect(
-        find.descendant(of: under, matching: find.text(_en.cancelAnyTime)),
+        find.descendant(
+          of: under,
+          matching: find.textContaining('Cancel before'),
+        ),
         findsOneWidget,
       );
     });
@@ -218,32 +227,29 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text(_en.paywallWarnBefore), findsNothing);
+      expect(find.text(_en.paywallTlRemindLine), findsNothing);
       expect(
-        find.descendant(
-          of: under,
-          matching: find.text(_en.paywallChargedToday),
-        ),
+        find.descendant(of: under, matching: find.text(_en.cancelAnyTime)),
         findsOneWidget,
       );
     });
 
     testWidgets('not to a reader the app cannot notify', (tester) async {
       await open(tester, notifies: false, asked: true);
-      expect(find.text(_en.paywallWarnBefore), findsNothing);
-      expect(find.text(_en.cancelAnyTime), findsOneWidget);
+      expect(find.text(_en.paywallTlRemindLine), findsNothing);
+      expect(find.byKey(const ValueKey('paywall-cancel')), findsOneWidget);
     });
 
     testWidgets('promised to one not asked yet: the sheet asks once the '
         'trial has started', (tester) async {
       await open(tester, notifies: false, asked: false);
-      expect(find.text(_en.paywallWarnBefore), findsOneWidget);
+      expect(find.text(_en.paywallTlRemindLine), findsOneWidget);
     });
 
     testWidgets('not where the store gives no free days', (tester) async {
       store.answerForTest(offering: _onSale(trial: false));
       await open(tester);
-      expect(find.text(_en.paywallWarnBefore), findsNothing);
+      expect(find.text(_en.paywallTlRemindLine), findsNothing);
     });
   });
 

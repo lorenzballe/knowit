@@ -290,6 +290,14 @@ void main() {
   });
 
   group('the suggestion', () {
+    test('never on the first day', () {
+      _take({
+        'suggestBuild': {'ios': 8},
+      });
+      expect(UpdateGate.suggestion(_at(days: 0)), isNull);
+      expect(UpdateGate.suggestion(_at(days: 1)), 8);
+    });
+
     test('a newer build, once for each build suggested', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
@@ -539,7 +547,10 @@ void main() {
     testWidgets('a newer build is suggested once, at a quiet moment, and '
         'nothing else is asked in its sitting', (tester) async {
       noWidgets(tester);
-      SharedPreferences.setMockInitialValues({'knowit.onboarded': true});
+      SharedPreferences.setMockInitialValues({
+        'knowit.onboarded': true,
+        'knowit.installedOn': '2020-01-01',
+      });
       final prefs = await SharedPreferences.getInstance();
       UpdateGate.restore(prefs);
       Remote.build = 7;
@@ -571,7 +582,10 @@ void main() {
 
     testWidgets('Update opens the store', (tester) async {
       noWidgets(tester);
-      SharedPreferences.setMockInitialValues({'knowit.onboarded': true});
+      SharedPreferences.setMockInitialValues({
+        'knowit.onboarded': true,
+        'knowit.installedOn': '2020-01-01',
+      });
       UpdateGate.restore(await SharedPreferences.getInstance());
       Remote.build = 7;
       _take({

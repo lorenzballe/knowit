@@ -8885,4 +8885,331 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Ce que tu as retenu';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Annule avant le $date et tu ne paies rien';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'On te prévient 2 jours avant la fin de ton essai';
+
+  @override
+  String get paywallGetTitle => 'Ce que tu obtiens';
+
+  @override
+  String get paywallCostTitle => 'Ce que ça coûte';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price par jour';
+  }
+
+  @override
+  String get paywallCostPlusNote =>
+      'Cinq nouvelles cartes chaque jour, toute l\'année';
+
+  @override
+  String get paywallCostCoffee => 'Un café';
+
+  @override
+  String get paywallCostCoffeeNote => 'Bu en dix minutes';
+
+  @override
+  String get paywallCostBook => 'Un livre';
+
+  @override
+  String get paywallCostBookNote => 'Un sujet, lu une fois';
+
+  @override
+  String get paywallFaqTitle => 'Questions';
+
+  @override
+  String get paywallFaqIncludeQ => 'Que comprend Astute+ ?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque mini-cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.';
+
+  @override
+  String get paywallFaqRefundQ => 'Puis-je être remboursé ?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Les paiements passent par l\'App Store ou Google Play, les remboursements aussi : demande-les à Apple ou à Google, qui décident selon leurs propres règles. Nous ne pouvons pas rembourser un achat nous-mêmes.';
+
+  @override
+  String get paywallFaqForgetQ => 'Et si j\'oublie d\'annuler ?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Si ton téléphone autorise les notifications d\'Astute, on te prévient deux jours avant la fin d\'un essai gratuit. Si tu es quand même débité, tu peux demander un remboursement à Apple ou à Google.';
+
+  @override
+  String get paywallFaqCancelQ => 'Comment annuler ?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Quand tu veux, dans les abonnements de ton store : sur iPhone dans Réglages, sous ton nom, puis Abonnements ; sur Android dans le Play Store, sous Paiements et abonnements. Ou depuis Gérer l\'abonnement dans ton Profil.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Est-ce pour les débutants ?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Oui. Les cartes partent de ton niveau et suivent tes réponses, et chaque carte s\'explique d\'elle-même. Aucune base n\'est nécessaire.';
+
+  @override
+  String get paywallFaqMissQ => 'Et si je rate un jour ?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Rien n\'est perdu. Les jours lus restent là pour être rouverts et les cartes de demain t\'attendent. Il n\'y a rien à rattraper.';
+
+  @override
+  String get paywallReviewsTitle => 'Ce qu\'en disent les lecteurs';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Traduit de : $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'italien';
+
+  @override
+  String get paywallTlToday => 'Aujourd\'hui';
+
+  @override
+  String get paywallTlTodayLine =>
+      'Accès complet : chaque carte, cours et livre';
+
+  @override
+  String paywallTlDay(int day) {
+    return 'Jour $day';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'On te prévient';
+
+  @override
+  String get paywallTlAlmostLine => 'Ton essai touche à sa fin';
+
+  @override
+  String get paywallTlStartLine =>
+      'Ton abonnement commence. Annule avant, tu ne paies rien';
+
+  @override
+  String paywallHeroTitle(String month) {
+    return 'Plus vif d’ici $month';
+  }
+
+  @override
+  String paywallHeroPlan(String subjects) {
+    return 'Ton programme : $subjects · 5 cartes par jour';
+  }
+
+  @override
+  String get paywallHeroPlanPlain =>
+      'Ton programme : 5 cartes par jour, à ton niveau';
+
+  @override
+  String paywallFinishBy(String date) {
+    return 'Termine ton parcours d’ici le $date';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days jours d’essai gratuit';
+  }
+
+  @override
+  String get paywallBilledYearly => 'facturé une fois par an';
+
+  @override
+  String get paywallBilledMonthly => 'facturé chaque mois';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return 'Annule avant le $date et tu ne paies rien';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return 'Essayer pour $price';
+  }
+
+  @override
+  String get paywallContinue => 'Continuer';
+
+  @override
+  String get paywallTrialHowTitle => 'Comment marche ton essai gratuit';
+
+  @override
+  String get paywallCompareTitle => 'Gratuit ou Astute+';
+
+  @override
+  String get paywallCompareFree => 'Gratuit';
+
+  @override
+  String get paywallCompareDaily => 'Cinq cartes par jour';
+
+  @override
+  String get paywallCompareWeekly => 'Le livre de la semaine';
+
+  @override
+  String get libraryTitle => 'Bibliothèque';
+
+  @override
+  String get libraryBooks => 'Livres';
+
+  @override
+  String get libraryMyList => 'Ma liste';
+
+  @override
+  String get libraryStarted => 'Commencés';
+
+  @override
+  String get libraryFinished => 'Terminés';
+
+  @override
+  String get libraryEmptyMyList =>
+      'Enregistre un livre depuis sa page pour le lire plus tard.';
+
+  @override
+  String get libraryEmptyStarted =>
+      'Les livres que tu commences apparaissent ici.';
+
+  @override
+  String get libraryEmptyFinished =>
+      'Les livres lus jusqu\'au bout apparaissent ici.';
+
+  @override
+  String get libraryBrowseBooks => 'Parcourir les livres';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n livres dans ta liste',
+      one: '1 livre dans ta liste',
+      zero: 'Tes livres et tes cartes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => 'Ajouter à ma liste';
+
+  @override
+  String get bookRemoveFromList => 'Retirer de ma liste';
+
+  @override
+  String get bookAddedToList => 'Ajouté à ta liste';
+
+  @override
+  String get bookRemovedFromList => 'Retiré de ta liste';
+
+  @override
+  String sjKicker(String subject) {
+    return 'Ton parcours en $subject';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'idées apprises en $subject',
+      one: 'idée apprise en $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => 'Justes';
+
+  @override
+  String get sjThisWeek => 'Cette semaine';
+
+  @override
+  String get sjToReview => 'À revoir';
+
+  @override
+  String get sjWeeks => 'Tes huit dernières semaines';
+
+  @override
+  String get sjWeeksLine => 'Idées apprises chaque semaine';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return 'Lis quelques cartes de $subject et tes semaines se rempliront ici.';
+  }
+
+  @override
+  String get sjCourses => 'Cours';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$done leçons sur $total';
+  }
+
+  @override
+  String get sjContinue => 'Continuer';
+
+  @override
+  String get sjStart => 'Commencer';
+
+  @override
+  String get sjBooks => 'Livres';
+
+  @override
+  String get sjFinished => 'Terminé';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n idées à revoir',
+      one: 'Une idée à revoir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => 'Réponds-y encore avant qu\'elles s\'effacent.';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return 'Vois tout ton parcours en $subject';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return 'Ta précision, tes semaines, tes cours et livres, et ce qu\'il faut revoir avant d\'oublier. Tout en $subject.';
+  }
+
+  @override
+  String get sjUnlock => 'Débloquer avec Astute+';
+
+  @override
+  String sjEntryStart(String subject) {
+    return 'Commence ton parcours en $subject';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '$pct % justes';
+  }
 }

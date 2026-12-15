@@ -40,6 +40,11 @@ import 'web/web_surface.dart';
 /// the same card at two sizes, which reads as two designs.
 const double kDeckMargin = 18;
 
+/// The row over the deck on Today, and over the day's five read again: one
+/// height and one gap under it on both, so the card is one size on both.
+const double kTodayHeadHeight = 44;
+const double kTodayHeadGap = 12;
+
 /// Drag sideways to advance, tap to flip — a stack of up to three cards
 /// peeking below the top one.
 class PillCardStack extends StatefulWidget {

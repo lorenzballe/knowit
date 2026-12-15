@@ -26,9 +26,11 @@ const int kStoryDayEvery = 3;
 /// Whether [date] is a day with a story among its cards: the same for
 /// every reader, decided by the date alone.
 bool storyDayOn(DateTime date) {
-  final int n = DateTime.utc(date.year, date.month, date.day)
-      .difference(DateTime.utc(2026))
-      .inDays;
+  final int n = DateTime.utc(
+    date.year,
+    date.month,
+    date.day,
+  ).difference(DateTime.utc(2026)).inDays;
   return n % kStoryDayEvery == 0;
 }
 
@@ -99,7 +101,10 @@ Deal withDayStory(
   return Deal(
     cards: [...deal.cards]..[slot] = story,
     own: mine
-        ? {...deal.own.difference({deal.cards[slot].id}), story.id}
+        ? {
+            ...deal.own.difference({deal.cards[slot].id}),
+            story.id,
+          }
         : deal.own,
     local: deal.local,
   );

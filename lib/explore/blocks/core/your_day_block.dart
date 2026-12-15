@@ -18,6 +18,7 @@ import '../../../data/pills_repository.dart'
 import '../../../l10n/l10n.dart';
 import '../../../analytics.dart';
 import '../../../screens/deck_viewer_screen.dart';
+import 'your_five_block.dart' show openTodaysFive;
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../explore_block.dart';
@@ -80,18 +81,11 @@ class YourDayBlock extends ExploreBlock with SectionLayout {
           seeAgain: read >= kPillsPerDay,
           onTap: read >= kPillsPerDay
               ? () {
-                  Analytics.capture('today seen again', {'from': 'explore'});
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => DeckViewerScreen(
-                        app: app,
-                        deck: app.todaysDeck.take(kPillsPerDay).toList(),
-                        title: context.l10n.tabToday,
-                        // From the first, always, as Your five opens them.
-                        initialIndex: 0,
-                        source: 'explore day',
-                      ),
-                    ),
+                  openTodaysFive(
+                    context,
+                    app,
+                    from: 'explore',
+                    toToday: host.openToday,
                   );
                 }
               : host.openToday,

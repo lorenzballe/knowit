@@ -511,10 +511,7 @@ class _Place extends StatelessWidget {
       height: 26,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: r == null ? null : ink,
-        border: r == null
-            ? Border.all(color: ink.withValues(alpha: 0.32), width: 1.25)
-            : null,
+        color: r == null ? ink.withValues(alpha: 0.16) : ink,
       ),
       alignment: Alignment.center,
       child: r == null
@@ -938,14 +935,8 @@ class _YearDialState extends State<YearDial>
         child: Container(
           height: 68,
           decoration: BoxDecoration(
-            color: p.isDark ? const Color(0xFF1A1A1E) : Colors.white,
+            color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: p.isDark
-                  ? const Color(0x1AFFFFFF)
-                  : const Color(0x14000000),
-              width: 0.8,
-            ),
           ),
           clipBehavior: Clip.antiAlias,
           child: CustomPaint(

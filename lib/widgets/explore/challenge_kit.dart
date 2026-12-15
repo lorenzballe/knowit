@@ -237,11 +237,9 @@ class SubjectCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SubjectHead(pill: pill, trailing: trailing, small: small),
-                if (!small) ...[
-                  const SizedBox(height: 16),
-                  Container(height: 1, color: pill.ink.withValues(alpha: 0.14)),
-                  const SizedBox(height: 16),
-                ] else
+                if (!small)
+                  const SizedBox(height: 20)
+                else
                   const SizedBox(height: 8),
                 Expanded(child: words),
               ],
@@ -373,7 +371,7 @@ class SubjectWords extends StatelessWidget {
   final Alignment alignment;
 
   /// The largest a question is set on a card [width] wide: the app's own.
-  static double maxFor(double width) => (width * 0.15).clamp(30.0, 46.0);
+  static double maxFor(double width) => (width * 0.092).clamp(24.0, 32.0);
 
   static TextStyle style(double size, Color ink) => AppText.display(
     size: size,
@@ -706,15 +704,18 @@ class GameClose extends StatelessWidget {
             dimension: box,
             child: Center(
               child: Container(
-                width: 38,
-                height: 38,
+                width: 34,
+                height: 34,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: p.surfaceRaised,
-                  border: p.isDark ? null : Border.all(color: p.line),
+                  color: p.ink.withValues(alpha: p.isDark ? 0.10 : 0.06),
                 ),
                 alignment: Alignment.center,
-                child: Icon(Icons.close_rounded, size: 18, color: p.ink),
+                child: Icon(
+                  Icons.close_rounded,
+                  size: 17,
+                  color: p.ink.withValues(alpha: 0.8),
+                ),
               ),
             ),
           ),
@@ -1313,9 +1314,10 @@ class ChallengePanel extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: p.surfaceRaised,
+        color: p.isDark
+            ? p.surfaceRaised
+            : p.ink.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(20),
-        border: p.isDark ? null : Border.all(color: p.line),
       ),
       child: name == null
           ? child
@@ -1892,10 +1894,17 @@ class GameReview extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (name != null) ...[GameLabel(name), const SizedBox(height: 8)],
-          for (final GameReviewItem item in items) ...[
-            Container(height: 1, color: p.line),
-            _row(context, p, item),
-          ],
+          // Each card of the round on its own soft tile: no rules between.
+          for (final GameReviewItem item in items)
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              decoration: BoxDecoration(
+                color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.035),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: _row(context, p, item),
+            ),
         ],
       );
     }

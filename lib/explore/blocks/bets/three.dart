@@ -455,6 +455,17 @@ class _DailyStep extends StatelessWidget {
 
   bool get _last => at == cards.length - 1;
 
+  /// A bet as it might come in, unseen: the room what it comes to takes.
+  Bet _ghostBet(Pill pill) => Bet(
+    kind: kDailyBet,
+    section: shelf.id,
+    pill: pill.id,
+    said: pill.challenge is PickOne ? '0' : '50',
+    right: false,
+    facts: const {},
+    at: 0,
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -536,20 +547,19 @@ class _DailyStep extends StatelessWidget {
             },
           );
 
-    final List<Widget> foot;
-    if (laid) {
+    List<Widget> laidFoot(Bet bet) {
       // The card's words quoted inside the app's own, never run on into
       // them.
       final String said = switch (pill.challenge) {
         PickOne(:final correctOption) =>
-          bet!.right
+          bet.right
               ? l.dailyPickRight(l.quoted(correctOption))
               : l.dailyPickWrong(l.quoted(correctOption)),
         _ =>
           '${l.betsItIs(n.percent(share?.value ?? 0))} '
               '${l.threeYouSaid(n.percent(guess))}',
       };
-      foot = [
+      return [
         Semantics(
           liveRegion: true,
           child: Text(
@@ -587,7 +597,7 @@ class _DailyStep extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  l.threePoints(dailyPoints(pill, bet!.said)),
+                  l.threePoints(dailyPoints(pill, bet.said)),
                   key: ValueKey('three-points-${pill.id}'),
                   style: AppText.body(
                     size: 14,
@@ -600,7 +610,7 @@ class _DailyStep extends StatelessWidget {
           )
         else
           Text(
-            l.threePoints(dailyPoints(pill, bet!.said)),
+            l.threePoints(dailyPoints(pill, bet.said)),
             key: ValueKey('three-points-${pill.id}'),
             style: AppText.body(
               size: 14,
@@ -619,9 +629,11 @@ class _DailyStep extends StatelessWidget {
           onTap: onNext,
         ),
       ];
-    } else {
+    }
+
+    List<Widget> openFoot() {
       final bool ready = share != null || chosen != null;
-      foot = [
+      return [
         Opacity(
           opacity: ready ? 1 : 0.45,
           child: BetButton(
@@ -644,6 +656,8 @@ class _DailyStep extends StatelessWidget {
           ),
       ];
     }
+
+    final List<Widget> foot = laid ? laidFoot(bet!) : openFoot();
 
     if (bare) {
       return _bareStep(
@@ -715,7 +729,21 @@ class _DailyStep extends StatelessWidget {
           SizedBox(height: bare ? 26 : 14),
           game0,
           SizedBox(height: bare ? 22 : 14),
-          ...foot,
+          // The button to lock in, and what the pick came to, in a foot of
+          // one height: locking in changes nothing of the card's size.
+          BetFoot(
+            state: laid ? 'laid' : 'open',
+            shown: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: foot,
+            ),
+            room: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: laid ? openFoot() : laidFoot(_ghostBet(pill)),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -1273,10 +1301,13 @@ class _Option extends StatelessWidget {
                           ),
                         ),
                 ),
-                if (icon != null) ...[
-                  const SizedBox(width: 10),
-                  Icon(icon, size: 20, color: fg),
-                ],
+                // The tick's room kept from the start, so the words never
+                // rewrap, nor the option grow, once the pick is locked in.
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: 20,
+                  child: icon == null ? null : Icon(icon, size: 20, color: fg),
+                ),
               ],
             ),
           ),

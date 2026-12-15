@@ -8668,4 +8668,326 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Yanına aldıkların';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '$date tarihinden önce iptal et, hiçbir şey ödeme';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'Denemen bitmeden 2 gün önce sana hatırlatacağız';
+
+  @override
+  String get paywallGetTitle => 'Neler alırsın';
+
+  @override
+  String get paywallCostTitle => 'Ne kadar tutar';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return 'Günde $price';
+  }
+
+  @override
+  String get paywallCostPlusNote => 'Her gün beş yeni kart, bütün yıl';
+
+  @override
+  String get paywallCostCoffee => 'Bir kahve';
+
+  @override
+  String get paywallCostCoffeeNote => 'On dakikada biter';
+
+  @override
+  String get paywallCostBook => 'Bir kitap';
+
+  @override
+  String get paywallCostBookNote => 'Tek konu, bir kez okunur';
+
+  @override
+  String get paywallFaqTitle => 'Sorular';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+ neleri içerir?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Yukarıdaki her şey: her gün sana ait beş kart, her mini kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.';
+
+  @override
+  String get paywallFaqRefundQ => 'İade alabilir miyim?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Ödemeler App Store veya Google Play üzerinden yapılır, iadeler de öyle: kendi kurallarına göre karar veren Apple\'a veya Google\'a başvur. Bir satın alımı biz doğrudan iade edemeyiz.';
+
+  @override
+  String get paywallFaqForgetQ => 'İptal etmeyi unutursam?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Telefonun Astute\'un bildirim göndermesine izin veriyorsa, ücretsiz deneme bitmeden iki gün önce sana hatırlatırız. Yine de ücret alınırsa Apple\'dan veya Google\'dan iade isteyebilirsin.';
+
+  @override
+  String get paywallFaqCancelQ => 'Nasıl iptal ederim?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'İstediğin zaman, mağazanın abonelikler bölümünden: iPhone\'da Ayarlar\'da adının altında, sonra Abonelikler; Android\'de Play Store\'da Ödemeler ve abonelikler altında. Ya da Profil\'indeki Aboneliği yönet ile.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Yeni başlayanlar için mi?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Evet. Kartlar senin seviyende başlar ve cevaplarını takip eder, her kart kendini açıklar. Ön bilgi gerekmez.';
+
+  @override
+  String get paywallFaqMissQ => 'Bir günü kaçırırsam?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Hiçbir şey kaybolmaz. Okuduğun günler yeniden açmak için orada kalır ve yarının kartları seni bekler. Telafi edecek bir şey yok.';
+
+  @override
+  String get paywallReviewsTitle => 'Okurlar ne diyor';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Çeviri, orijinal dil: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'İtalyanca';
+
+  @override
+  String get paywallTlToday => 'Bugün';
+
+  @override
+  String get paywallTlTodayLine => 'Tam erişim: her kart, kurs ve kitap açık';
+
+  @override
+  String paywallTlDay(int day) {
+    return '$day. gün';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'Sana hatırlatırız';
+
+  @override
+  String get paywallTlAlmostLine => 'Denemen bitmek üzere';
+
+  @override
+  String get paywallTlStartLine =>
+      'Planın başlar. Önce iptal et, hiçbir şey ödeme';
+
+  @override
+  String paywallHeroTitle(String month) {
+    return '$month ayına kadar daha keskin';
+  }
+
+  @override
+  String paywallHeroPlan(String subjects) {
+    return 'Planın: $subjects · Günde 5 kart';
+  }
+
+  @override
+  String get paywallHeroPlanPlain => 'Planın: Seviyene göre günde 5 kart';
+
+  @override
+  String paywallFinishBy(String date) {
+    return 'Yolunu $date tarihine kadar tamamla';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days gün ücretsiz deneme';
+  }
+
+  @override
+  String get paywallBilledYearly => 'yılda bir kez faturalanır';
+
+  @override
+  String get paywallBilledMonthly => 'her ay faturalanır';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return '$date tarihinden önce iptal et, hiçbir şey ödeme';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return '$price karşılığında dene';
+  }
+
+  @override
+  String get paywallContinue => 'Devam et';
+
+  @override
+  String get paywallTrialHowTitle => 'Ücretsiz deneme nasıl işler';
+
+  @override
+  String get paywallCompareTitle => 'Ücretsiz ve Astute+';
+
+  @override
+  String get paywallCompareFree => 'Ücretsiz';
+
+  @override
+  String get paywallCompareDaily => 'Günde beş kart';
+
+  @override
+  String get paywallCompareWeekly => 'Haftanın kitabı';
+
+  @override
+  String get libraryTitle => 'Kitaplık';
+
+  @override
+  String get libraryBooks => 'Kitaplar';
+
+  @override
+  String get libraryMyList => 'Listem';
+
+  @override
+  String get libraryStarted => 'Başlanan';
+
+  @override
+  String get libraryFinished => 'Bitirilen';
+
+  @override
+  String get libraryEmptyMyList =>
+      'Sonra okumak için bir kitabı sayfasından kaydet.';
+
+  @override
+  String get libraryEmptyStarted => 'Başladığın kitaplar burada görünür.';
+
+  @override
+  String get libraryEmptyFinished =>
+      'Sonuna kadar okuduğun kitaplar burada görünür.';
+
+  @override
+  String get libraryBrowseBooks => 'Kitaplara göz at';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Listende $n kitap',
+      zero: 'Kitapların ve kartların',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => 'Listeme kaydet';
+
+  @override
+  String get bookRemoveFromList => 'Listemden çıkar';
+
+  @override
+  String get bookAddedToList => 'Listene kaydedildi';
+
+  @override
+  String get bookRemovedFromList => 'Listenden çıkarıldı';
+
+  @override
+  String sjKicker(String subject) {
+    return '$subject yolculuğun';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$subject alanında öğrenilen fikir',
+      one: '$subject alanında öğrenilen fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => 'Doğru';
+
+  @override
+  String get sjThisWeek => 'Bu hafta';
+
+  @override
+  String get sjToReview => 'Tekrar';
+
+  @override
+  String get sjWeeks => 'Son sekiz haftan';
+
+  @override
+  String get sjWeeksLine => 'Her hafta öğrenilen fikirler';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return 'Birkaç $subject kartı oku, haftaların burada dolsun.';
+  }
+
+  @override
+  String get sjCourses => 'Kurslar';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$done/$total ders';
+  }
+
+  @override
+  String get sjContinue => 'Devam et';
+
+  @override
+  String get sjStart => 'Başla';
+
+  @override
+  String get sjBooks => 'Kitaplar';
+
+  @override
+  String get sjFinished => 'Bitti';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tekrar edilecek $n fikir',
+      one: 'Tekrar edilecek bir fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => 'Unutmadan önce yeniden yanıtla.';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return 'Tüm $subject yolculuğunu gör';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return 'Doğruluğun, haftaların, kursların ve kitapların, ve unutmadan tekrar edeceklerin. Hepsi $subject alanında.';
+  }
+
+  @override
+  String get sjUnlock => 'Astute+ ile aç';
+
+  @override
+  String sjEntryStart(String subject) {
+    return '$subject yolculuğuna başla';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '%$pct doğru';
+  }
 }

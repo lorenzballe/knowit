@@ -540,13 +540,10 @@ void main() {
       );
       await _settle(tester);
       expect(find.text(_en.plusIsActive), findsNothing);
-      expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('paywall-buy')),
-          matching: find.textContaining('€29.99'),
-        ),
-        findsOneWidget,
-      );
+      // The redesigned paywall prices each plan in its row, not on the
+      // button: the button is there to press, and the year's price shows.
+      expect(find.byKey(const ValueKey('paywall-buy')), findsOneWidget);
+      expect(find.textContaining('€29.99'), findsWidgets);
     });
   });
 

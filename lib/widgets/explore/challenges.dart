@@ -616,7 +616,12 @@ class ChallengeTile extends StatefulWidget {
     color: ink,
   );
   static TextStyle figureLabelStyle(Color ink, [double size = 11.5]) =>
-      AppText.body(size: size, weight: FontWeight.w700, height: 1.2, color: ink);
+      AppText.body(
+        size: size,
+        weight: FontWeight.w700,
+        height: 1.2,
+        color: ink,
+      );
   static TextStyle figureStyle(Color ink) => AppText.body(
     size: 12.5,
     weight: FontWeight.w800,
@@ -799,21 +804,34 @@ class ChallengeTile extends StatefulWidget {
   /// The tile's ground on [p], in [tone]: its two ends, top-left to
   /// bottom-right.
   static (Color, Color) groundOf(ChallengeTone tone, Palette p) {
-    final HSLColor c = HSLColor.fromColor(tone.vivid);
-    final double hue = c.hue > 40 && c.hue < 75 ? c.hue - 12 : c.hue;
-    final HSLColor base = c
-        .withHue(hue)
-        .withSaturation(c.saturation.clamp(0.0, p.isDark ? 0.55 : 0.75));
+    // One family: every tile the same depth and the same quiet
+    // saturation, only the hue its own — a set of inks, not of sweets.
+    final HSLColor base = _hueOf(tone).withSaturation(p.isDark ? 0.34 : 0.42);
     return p.isDark
         ? (
-            base.withLightness(0.22).toColor(),
-            base.withLightness(0.11).toColor(),
+            base.withLightness(0.175).toColor(),
+            base.withLightness(0.105).toColor(),
           )
         : (
-            base.withLightness(0.91).toColor(),
-            base.withLightness(0.84).toColor(),
+            base.withLightness(0.925).toColor(),
+            base.withLightness(0.875).toColor(),
           );
   }
+
+  /// The tone's hue, a yellow turned to amber, never olive.
+  static HSLColor _hueOf(ChallengeTone tone) {
+    final HSLColor c = HSLColor.fromColor(tone.vivid);
+    return c.withHue(c.hue > 40 && c.hue < 75 ? c.hue - 12 : c.hue);
+  }
+
+  /// The tone's accent on the tile — the art, the skill, the figure — at
+  /// one saturation and lightness for every challenge, so the set reads as
+  /// one family: soft at night, deep on paper.
+  static Color accentOf(ChallengeTone tone, Palette p) =>
+      _hueOf(tone)
+          .withSaturation(p.isDark ? 0.62 : 0.55)
+          .withLightness(p.isDark ? 0.7 : 0.4)
+          .toColor();
 
   @override
   State<ChallengeTile> createState() => _ChallengeTileState();
@@ -843,17 +861,14 @@ class _ChallengeTileState extends State<ChallengeTile> {
     final (Color top, Color bottom) = ChallengeTile.groundOf(look.tone, p);
     final Color mid = Color.lerp(top, bottom, 0.5)!;
     final Color ink = p.isDark ? Colors.white : const Color(0xFF15130F);
-    final Color vivid = p.isDark
-        ? look.tone.vivid
-        : legibleOn(look.tone.vivid, mid);
+    final Color accent = ChallengeTile.accentOf(look.tone, p);
+    final Color vivid = p.isDark ? accent : legibleOn(accent, mid);
     final Color kicker = p.isDark
-        ? Color.lerp(look.tone.vivid, Colors.white, 0.35)!
-        : legibleOn(look.tone.deep, mid);
+        ? Color.lerp(accent, Colors.white, 0.2)!
+        : legibleOn(accent, mid);
     final PosterColours colours = PosterColours(
       vivid: vivid,
-      pale: p.isDark
-          ? Color.lerp(look.tone.vivid, Colors.white, 0.6)!
-          : Color.lerp(look.tone.vivid, Colors.white, 0.55)!,
+      pale: Color.lerp(accent, Colors.white, p.isDark ? 0.55 : 0.6)!,
       ground: p.isDark ? bottom : const Color(0xFF15130F),
       ink: ink,
     );
@@ -1002,4 +1017,3 @@ class _ChallengeTileState extends State<ChallengeTile> {
     );
   }
 }
-

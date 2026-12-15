@@ -371,13 +371,7 @@ void _chain(_Pen p) {
 /// meet filled faintly and a letter's stroke in one of the others.
 void _crossword(_Pen p) {
   const double s = 6;
-  const List<(double, double)> at = [
-    (9, 3),
-    (3, 9),
-    (9, 9),
-    (15, 9),
-    (9, 15),
-  ];
+  const List<(double, double)> at = [(9, 3), (3, 9), (9, 9), (15, 9), (9, 15)];
   p.c.drawRect(const Rect.fromLTWH(9, 9, s, s), p.fill(alpha: 0.28));
   for (final (double x, double y) in at) {
     p.box(Rect.fromLTWH(x, y, s, s));

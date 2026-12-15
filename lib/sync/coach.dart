@@ -11,12 +11,11 @@ import 'served.dart' show kFunctionsRegion;
 import 'trace.dart';
 
 /// How a note is asked for. Replaceable, so tests never reach the server.
-typedef CoachCall =
-    Future<AskResult> Function(
-      String week,
-      String language,
-      Map<String, Object?> stats,
-    );
+typedef CoachCall = Future<AskResult> Function(
+  String week,
+  String language,
+  Map<String, Object?> stats,
+);
 
 abstract final class Coach {
   /// How the app asks: the callable function. Tests replace it.
@@ -47,11 +46,7 @@ abstract final class Coach {
                   timeout: const Duration(seconds: 60),
                 ),
               )
-              .call<Object?>({
-                'week': week,
-                'lang': language,
-                'stats': stats,
-              });
+              .call<Object?>({'week': week, 'lang': language, 'stats': stats});
       return CardAsk.read(result.data);
     } on FirebaseFunctionsException catch (e) {
       // As with a card's answers: told Astute+ only while on it, the phone

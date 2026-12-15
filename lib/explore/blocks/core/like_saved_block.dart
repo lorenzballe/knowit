@@ -19,6 +19,7 @@ import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
+import 'held.dart';
 
 /// How alike [card] is to [saved], in points: the same strand 4, either
 /// one also about the other's strand 3, the same genre 2, and 1 for each
@@ -122,12 +123,17 @@ class LikeSavedBlock extends ExploreBlock with SectionLayout {
     final Size box = Size(size.width, size.height);
     // The whole bank in the day's order, narrowed to the subject in view:
     // what a section that names no source draws from.
-    final like = likeSaved(
-      savedIds: savedIds,
-      pool: host.cardsFor(section),
-      isRead: host.isRead,
-      most: section.limit ?? 8,
-      keep: (p) => questionFits(context, p, box, look, read: false),
+    // Held for the day and the latest save: a card read here stays put.
+    final like = heldOrNull(
+      host.app,
+      'like-saved:${section.id}:${savedIds.first}',
+      () => likeSaved(
+        savedIds: savedIds,
+        pool: host.cardsFor(section),
+        isRead: host.isRead,
+        most: section.limit ?? 8,
+        keep: (p) => questionFits(context, p, box, look, read: false),
+      ),
     );
     if (like == null) return null;
     final l = context.l10n;

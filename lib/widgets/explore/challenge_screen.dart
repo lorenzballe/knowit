@@ -31,7 +31,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-
 import '../../books/player_room.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
@@ -877,7 +876,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // A quiet glass panel on the page, not a slab of colour: the page's
     // ink, the challenge's tone kept to its mark.
     final Palette pal = kit.palette;
-    final Color face = pal.ink.withValues(alpha: pal.isDark ? 0.055 : 0.035);
+    final Color face = pal.ink.withValues(alpha: pal.isDark ? 0.07 : 0.045);
     final Color ink = pal.ink;
     final int? stars = gameStars(out.score, of);
     // The score, large, on a card of the challenge's own colour standing
@@ -889,11 +888,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
       decoration: BoxDecoration(
         color: face,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: pal.ink.withValues(alpha: pal.isDark ? 0.10 : 0.08),
-          width: 0.8,
-        ),
+        borderRadius: BorderRadius.circular(28),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -996,9 +991,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
           // of a workout sets them: each its name in small capitals, its
           // figure under it; and the round at a glance at their foot.
           if (out.figures.isNotEmpty || out.board != null) ...[
-            const SizedBox(height: 24),
-            Container(height: 1, color: ink.withValues(alpha: 0.08)),
-            const SizedBox(height: 16),
+            const SizedBox(height: 28),
           ],
           if (out.figures.isNotEmpty)
             Row(
@@ -1027,17 +1020,18 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           out.figures[i].value,
                           maxLines: 1,
                           textScaler: scaler.clamp(maxScaleFactor: 1.3),
-                          style: AppText.display(
-                            size: 22,
-                            weight: FontWeight.w600,
-                            height: 1,
-                            spacing: -0.4,
-                            color: ink,
-                          ).copyWith(
-                            fontFeatures: const [
-                              FontFeature.tabularFigures(),
-                            ],
-                          ),
+                          style:
+                              AppText.display(
+                                size: 22,
+                                weight: FontWeight.w600,
+                                height: 1,
+                                spacing: -0.4,
+                                color: ink,
+                              ).copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                         ),
                       ],
                     ),
@@ -1215,11 +1209,7 @@ class _ScoreCount extends StatelessWidget {
 /// A round that beat the reader's best: said as the app says a gain, a
 /// small green pill, coming in once.
 class _PersonalBest extends StatelessWidget {
-  const _PersonalBest({
-    super.key,
-    required this.text,
-    required this.calm,
-  });
+  const _PersonalBest({super.key, required this.text, required this.calm});
 
   final String text;
   final bool calm;
@@ -1386,14 +1376,14 @@ class ChallengeRunningHead extends StatelessWidget {
                     size: size,
                     weight: FontWeight.w600,
                     height: 1.1,
-                    spacing: -0.4 * size / 22,
+                    spacing: -0.3 * size / 22,
                     color: p.ink,
                   );
                   final TextPainter t = TextPainter(
                     text: TextSpan(
                       text: name,
                       style: DefaultTextStyle.of(context).style
-                          .merge(style(22)),
+                          .merge(style(19)),
                     ),
                     textDirection: Directionality.of(context),
                     textScaler: scaler,
@@ -1402,8 +1392,8 @@ class ChallengeRunningHead extends StatelessWidget {
                   final double wide = t.width;
                   t.dispose();
                   final double size = wide <= box.maxWidth || wide == 0
-                      ? 22
-                      : (22 * box.maxWidth / wide * 0.98).clamp(16.0, 22.0);
+                      ? 19
+                      : (19 * box.maxWidth / wide * 0.98).clamp(15.0, 19.0);
                   return Text(
                     name,
                     maxLines: 1,
@@ -1414,40 +1404,28 @@ class ChallengeRunningHead extends StatelessWidget {
                 },
               ),
             ),
+            // One quiet cluster at the line's end: the run of right
+            // answers, then how far along, in figures — no capsules.
             if (streak >= 2) ...[
-              const SizedBox(width: 8),
+              const SizedBox(width: 10),
               GameStreak(id: id, streak: streak),
             ],
             if (count != null) ...[
-              const SizedBox(width: 12),
-              // The count in its own quiet capsule, under the name's
-              // weight and clear of the close beside it.
-              Container(
-                height: 28,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: p.ink.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: p.ink.withValues(alpha: 0.08),
-                    width: 0.5,
-                  ),
-                ),
-                child: Text(
-                  count,
-                  key: ValueKey('$id-count'),
-                  textScaler: scaler,
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    height: 1,
-                    spacing: 0.2,
-                    color: p.ink.withValues(alpha: 0.64),
-                  ).copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
+              const SizedBox(width: 10),
+              Text(
+                count,
+                key: ValueKey('$id-count'),
+                textScaler: scaler,
+                style:
+                    AppText.body(
+                      size: 13,
+                      weight: FontWeight.w600,
+                      height: 1,
+                      spacing: 0.1,
+                      color: p.ink.withValues(alpha: 0.56),
+                    ).copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
               ),
             ],
           ],
@@ -1623,30 +1601,33 @@ class GameStreak extends StatelessWidget {
   Widget build(BuildContext context) {
     final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
     final Color colour = tone?.vivid ?? const Color(0xFFFF8A1F);
-    final Color ink = tone?.ink ?? Colors.black;
     final bool calm = MediaQuery.disableAnimationsOf(context);
+    // Quiet: the flame in the challenge's colour and the run in the
+    // page's ink, beside the count rather than shouting over it.
+    final Palette p = context.p;
+    final Color flame = tone == null ? colour : tone.on(p);
     final Widget chip = Container(
       key: ValueKey('$id-streak'),
-      padding: const EdgeInsets.fromLTRB(6, 4, 9, 4),
+      height: 26,
+      padding: const EdgeInsets.fromLTRB(6, 0, 9, 0),
       decoration: BoxDecoration(
-        color: colour,
+        color: flame.withValues(alpha: p.isDark ? 0.16 : 0.12),
         borderRadius: BorderRadius.circular(99),
-        boxShadow: gameLift(gameLedge(colour), dy: 2),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.local_fire_department_rounded, size: 15, color: ink),
-          const SizedBox(width: 2),
+          Icon(Icons.local_fire_department_rounded, size: 15, color: flame),
+          const SizedBox(width: 3),
           Text(
-            '\u00d7$streak',
+            '$streak',
             textScaler: MediaQuery.textScalerOf(context)
                 .clamp(maxScaleFactor: 1.2),
             style: AppText.body(
               size: 13,
-              weight: FontWeight.w800,
+              weight: FontWeight.w700,
               height: 1,
-              color: ink,
+              color: p.ink,
             ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ],

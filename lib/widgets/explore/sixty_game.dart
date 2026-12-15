@@ -412,12 +412,26 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
         for (int i = 0; i < at; i++) round.rightAt(i),
       ]),
       status: _SixtyClock(game: _game),
-      body: LayoutBuilder(builder: (context, box) => _claims(box.biggest)),
+      body: LayoutBuilder(
+        builder: (context, box) => Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(child: _claims(box.biggest)),
+            // The verdict, told on the card's foot, gone in a second.
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 20,
+              child: IgnorePointer(
+                child: Center(child: _verdictLine(context, kit)),
+              ),
+            ),
+          ],
+        ),
+      ),
       actions: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _verdictLine(context, kit),
-          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -451,43 +465,64 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
     final l = context.l10n;
     final bool? v = _verdict;
     final Palette p = kit.palette;
-    return SizedBox(
-      height: 20,
-      child: v == null
-          ? null
-          : AnimatedBuilder(
-              animation: _told,
-              builder: (context, _) {
-                final double t = _told.value;
-                final double shown = _calm
-                    ? 1
-                    : t < 0.12
-                    ? t / 0.12
-                    : t > 0.7
-                    ? (1 - t) / 0.3
-                    : 1;
-                final Color colour = v ? challengeRight(p) : challengeWrong(p);
-                return Opacity(
-                  opacity: shown.clamp(0.0, 1.0),
-                  child: Row(
-                    key: ValueKey('sixty-told-${v ? 'right' : 'wrong'}'),
-                    children: [
-                      GameVerdictGlyph(right: v, colour: colour, size: 13),
-                      const SizedBox(width: 8),
-                      Text(
-                        v ? l.gameRight : l.gameWrong,
-                        style: AppText.body(
-                          size: 14,
-                          weight: FontWeight.w700,
-                          height: 1.2,
-                          color: colour,
-                        ),
-                      ),
-                    ],
+    if (v == null) return const SizedBox.shrink();
+    return AnimatedBuilder(
+      animation: _told,
+      builder: (context, _) {
+        final double t = _told.value;
+        final double shown = _calm
+            ? 1
+            : t < 0.12
+            ? t / 0.12
+            : t > 0.7
+            ? (1 - t) / 0.3
+            : 1;
+        final double pop = _calm
+            ? 1
+            : Curves.easeOutBack.transform((t / 0.2).clamp(0.0, 1.0));
+        final Color colour = v ? challengeRight(p) : challengeWrong(p);
+        final Color on =
+            ThemeData.estimateBrightnessForColor(colour) == Brightness.dark
+            ? Colors.white
+            : const Color(0xFF111111);
+        return Opacity(
+          opacity: shown.clamp(0.0, 1.0),
+          child: Transform.scale(
+            scale: 0.85 + 0.15 * pop,
+            child: Container(
+              key: ValueKey('sixty-told-${v ? 'right' : 'wrong'}'),
+              padding: const EdgeInsets.fromLTRB(12, 8, 16, 8),
+              decoration: BoxDecoration(
+                color: colour,
+                borderRadius: BorderRadius.circular(99),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.22),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
                   ),
-                );
-              },
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GameVerdictGlyph(right: v, colour: on, size: 13),
+                  const SizedBox(width: 8),
+                  Text(
+                    v ? l.gameRight : l.gameWrong,
+                    style: AppText.body(
+                      size: 14,
+                      weight: FontWeight.w700,
+                      height: 1.2,
+                      color: on,
+                    ),
+                  ),
+                ],
+              ),
             ),
+          ),
+        );
+      },
     );
   }
 
@@ -584,26 +619,28 @@ class _SixtyClock extends StatelessWidget {
             children: [
               Expanded(
                 child: SizedBox(
-                  height: 2,
+                  height: 6,
                   child: CustomPaint(
                     painter: _ClockRule(
                       left: left,
-                      track: p.ink.withValues(alpha: 0.08),
-                      colour: colour.withValues(alpha: late ? 1 : 0.9),
+                      track: p.ink.withValues(alpha: p.isDark ? 0.10 : 0.07),
+                      colour: late
+                          ? colour
+                          : ChallengeToneScope.maybeOf(context)?.on(p) ?? p.ink,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 14),
               Text(
                 shown,
                 key: const ValueKey('sixty-clock'),
                 textScaler: scaler.clamp(maxScaleFactor: 1.1),
                 style: AppText.body(
-                  size: 13,
+                  size: 15,
                   weight: FontWeight.w700,
                   height: 1,
-                  color: late ? colour : p.ink.withValues(alpha: 0.72),
+                  color: late ? colour : p.ink.withValues(alpha: 0.86),
                 ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ],
@@ -674,7 +711,11 @@ class _SixtyClaim extends StatelessWidget {
           : null,
       child: Semantics(
         liveRegion: true,
-        child: SubjectWords(text: claimOf(pill), ink: pill.ink),
+        child: SubjectWords(
+          text: claimOf(pill),
+          ink: pill.ink,
+          alignment: const Alignment(-1, -0.1),
+        ),
       ),
     );
   }
@@ -714,12 +755,14 @@ class _SayTileState extends State<_SayTile> {
     final Duration quick = calm
         ? Duration.zero
         : const Duration(milliseconds: 110);
-    // A pane of glass with a hairline, the word in the page's ink: the
-    // answer's colour comes only under the finger.
-    final Color base = p.ink.withValues(alpha: p.isDark ? 0.06 : 0.035);
-    final Color face = _down
-        ? widget.colour.withValues(alpha: p.isDark ? 0.16 : 0.10)
-        : base;
+    // Filled and tonal: the answer's own colour as a wash, its word and
+    // mark in that colour; under the finger the wash deepens.
+    final Color face = Color.alphaBlend(
+      widget.colour.withValues(
+        alpha: _down ? (p.isDark ? 0.30 : 0.22) : (p.isDark ? 0.16 : 0.11),
+      ),
+      p.surface,
+    );
     return Semantics(
       button: true,
       label: widget.label,
@@ -732,23 +775,17 @@ class _SayTileState extends State<_SayTile> {
         onTapCancel: () => _press(false),
         onTap: widget.onTap,
         child: AnimatedScale(
-          scale: _down && !calm ? 0.98 : 1,
+          scale: _down && !calm ? 0.97 : 1,
           duration: quick,
           curve: Curves.easeOut,
           child: AnimatedContainer(
             duration: quick,
             curve: Curves.easeOut,
-            height: 64,
+            height: 68,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: face,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                width: 0.8,
-                color: _down
-                    ? widget.colour.withValues(alpha: 0.6)
-                    : p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
-              ),
+              borderRadius: BorderRadius.circular(22),
             ),
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -757,21 +794,17 @@ class _SayTileState extends State<_SayTile> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      widget.icon,
-                      size: 17,
-                      color: widget.colour,
-                    ),
-                    const SizedBox(width: 10),
+                    Icon(widget.icon, size: 20, color: widget.colour),
+                    const SizedBox(width: 8),
                     Text(
                       widget.label,
                       maxLines: 1,
                       style: AppText.body(
                         size: 17,
-                        weight: FontWeight.w600,
+                        weight: FontWeight.w700,
                         height: 1,
                         spacing: 0.1,
-                        color: p.ink,
+                        color: widget.colour,
                       ),
                     ),
                   ],

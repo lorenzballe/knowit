@@ -81,8 +81,7 @@ const String kIntroSourceQuestion =
     'What does a female mosquito actually live on?';
 const String kIntroSourceMove =
     'Mosquitoes bite to make eggs, not to feed themselves.';
-const String kIntroSource =
-    'CDC, “DPDx – Malaria: Anopheles biology” (2024)';
+const String kIntroSource = 'CDC, “DPDx – Malaria: Anopheles biology” (2024)';
 
 /// The question on the last scene's card, tomorrow's: an economics card,
 /// as the card's colour says, and a hard one.

@@ -195,13 +195,15 @@ class MagnitudeTile extends StatelessWidget {
       ),
     );
 
-    Widget settled() {
+    Widget settled({bool ghost = false}) {
       final int o = (bet?.facts['off'] as num?)?.toInt() ?? 0;
       final bool right = bet?.right ?? false;
-      final String verdict = right || o == 0
+      final String verdict = ghost
+          ? l.betsMagnitudeOff(9)
+          : right || o == 0
           ? l.betsMagnitudeRight
           : l.betsMagnitudeOff(o);
-      final int? s = bet?.confidence;
+      final int? s = ghost ? 90 : bet?.confidence;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -257,7 +259,13 @@ class MagnitudeTile extends StatelessWidget {
           ? () =>
                 host.open(shelf.section, [for (final c in cards) c.pill], pill)
           : null,
-      game: game(foot),
+      game: game(
+        BetFoot(
+          state: laid ? 'laid' : (pending ? 'sure' : 'open'),
+          shown: foot,
+          room: [settled(ghost: true), sureStep()],
+        ),
+      ),
     );
   }
 }

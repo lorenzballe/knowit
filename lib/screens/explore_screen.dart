@@ -35,6 +35,7 @@ import '../widgets/explore/story_player.dart';
 import '../widgets/premium.dart';
 import '../widgets/share_sheet.dart';
 import '../widgets/subject_icon.dart';
+import 'subject_home_screen.dart' show SubjectJourneyEntry;
 import 'area_screen.dart';
 import 'deck_viewer_screen.dart';
 import 'mix_screen.dart';
@@ -640,6 +641,16 @@ class ExploreScreenState extends State<ExploreScreen>
                     ),
                   ),
                 ),
+                // A subject in view: the way into its own journey, first.
+                if (_subject != null)
+                  if (SubjectJourneyEntry.keyOf(_subject!)
+                      case final String key)
+                    SliverToBoxAdapter(
+                      child: SubjectJourneyEntry(
+                        app: widget.app,
+                        topicKey: key,
+                      ),
+                    ),
                 SliverPadding(
                   // The foot also clears the small player while a book plays.
                   padding: EdgeInsets.only(
@@ -1159,7 +1170,10 @@ class _SubjectRow extends StatelessWidget {
                               ? ink
                               : (white
                                     ? context.p.ink
-                                    : legibleOn(subject.color, context.p.surface)),
+                                    : legibleOn(
+                                        subject.color,
+                                        context.p.surface,
+                                      )),
                         ),
                         const SizedBox(width: 8),
                       ],

@@ -13,6 +13,7 @@ import '../../explore_block.dart';
 import 'layout.dart';
 import '../../../screens/area_screen.dart';
 import '../../../theme.dart';
+import 'held.dart';
 
 /// Where a card pays off in a life (lib/data/goals.dart), on Explore for
 /// every subject, under the same words its cards carry on their backs:
@@ -38,7 +39,12 @@ class GoalBlock extends ExploreBlock with SectionLayout {
     final AppState app = host.app;
     final l = context.l10n;
     final Goal area = Goal.of(app.goal) ?? Goal.ofDay(app.today);
-    final List<Pill> cards = area.cardsFor(app.today, app.seenIds);
+    // Held for the day: a card read and come back from stays in its place.
+    final List<Pill> cards = held(
+      app,
+      'goal:${area.key}',
+      () => area.cardsFor(app.today, app.seenIds),
+    );
     if (cards.isEmpty) return null;
     return ShelfFrame(
       title: l.goalShelf(goalName(l, area)),

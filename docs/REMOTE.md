@@ -118,7 +118,7 @@ which no `minBuild` lets in and no gate sends to the store.
 - **Suggest** — `suggestBuild` per store: a sheet, "A new version of Astute
   is ready", Update or Later, once for each build suggested (the phone keeps
   the highest it was shown, `knowit.updateSuggested`), at a moment that costs
-  the reader nothing: the tabs on top, nothing else asked in the sitting,
+  the reader nothing: never on the day of the install, the tabs on top, nothing else asked in the sitting,
   before the first card is thrown or once the day is done. Nothing else is
   asked in the sitting it rises in.
 - **Pause** — `{"on": true, "audience": {…}}`: a full screen, "Astute is

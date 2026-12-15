@@ -127,8 +127,7 @@ class _Read {
 
 /// [pill] as a moment, or null when its question names no year as a date
 /// — read once per card.
-DatedLine? datedLineOf(Pill pill) =>
-    (_reads[pill] ??= _Read(_read(pill))).line;
+DatedLine? datedLineOf(Pill pill) => (_reads[pill] ??= _Read(_read(pill))).line;
 
 DatedLine? _read(Pill p) {
   if (p.mature || p.place != null) return null;
@@ -186,15 +185,9 @@ String? statementOf(String before, String after) {
   const String day = r'(?:\d{1,2},? )?';
   String s = said
       // "In 1990, …" at the head of the sentence.
-      .replaceFirst(
-        RegExp('^[Ii]n $season$month$day$_mark,? '),
-        '',
-      )
+      .replaceFirst(RegExp('^[Ii]n $season$month$day$_mark,? '), '')
       // "… in December 1996", "… of 1981", "… on 3 March 1979".
-      .replaceFirst(
-        RegExp(',? (?:in|of|on) $season$month$day$_mark'),
-        '',
-      )
+      .replaceFirst(RegExp(',? (?:in|of|on) $season$month$day$_mark'), '')
       // "… March 3, 1979" with nothing before it.
       .replaceFirst(RegExp(' (?:$_months) (?:\\d{1,2},? )?$_mark'), '')
       // "a 1965 study", "Chadwick's 1842 report".
@@ -215,8 +208,10 @@ String? statementOf(String before, String after) {
     s = s[0].toUpperCase() + s.substring(1);
   }
   // A statement left starting on a word that leans on what was taken out.
-  if (RegExp(r'^(?:,|and |but |or |when |that )', caseSensitive: false)
-          .hasMatch(s) ||
+  if (RegExp(
+        r'^(?:,|and |but |or |when |that )',
+        caseSensitive: false,
+      ).hasMatch(s) ||
       // A place left alone at the head, its "In" gone with the year.
       RegExp(r'^[A-Z][a-z]+, ').hasMatch(s)) {
     return null;

@@ -8378,4 +8378,318 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => '你带走的话';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '在$date前取消，无需付费';
+  }
+
+  @override
+  String get paywallRemindNote => '我们会在试用结束前2天提醒你';
+
+  @override
+  String get paywallGetTitle => '你将获得';
+
+  @override
+  String get paywallCostTitle => '费用';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '每天$price';
+  }
+
+  @override
+  String get paywallCostPlusNote => '全年每天5张新卡片';
+
+  @override
+  String get paywallCostCoffee => '一杯咖啡';
+
+  @override
+  String get paywallCostCoffeeNote => '十分钟就喝完';
+
+  @override
+  String get paywallCostBook => '一本书';
+
+  @override
+  String get paywallCostBookNote => '一个主题，读一遍';
+
+  @override
+  String get paywallFaqTitle => '常见问题';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+包含什么？';
+
+  @override
+  String get paywallFaqIncludeA =>
+      '上面列出的全部：每天5张属于你的卡片、完整的每门迷你课程和每本书、可以重新打开的最近几天，以及每周的进步。';
+
+  @override
+  String get paywallFaqRefundQ => '可以退款吗？';
+
+  @override
+  String get paywallFaqRefundA =>
+      '付款通过App Store或Google Play进行，退款也一样：请向Apple或Google申请，由他们按各自的政策决定。我们无法直接退款。';
+
+  @override
+  String get paywallFaqForgetQ => '忘记取消怎么办？';
+
+  @override
+  String get paywallFaqForgetA =>
+      '如果手机允许Astute发送通知，我们会在免费试用结束前两天提醒你。如果仍被扣款，你可以向Apple或Google申请退款。';
+
+  @override
+  String get paywallFaqCancelQ => '如何取消？';
+
+  @override
+  String get paywallFaqCancelA =>
+      '随时可在应用商店的订阅中取消：iPhone在设置中点你的名字，再点订阅；Android在Play商店的付款和订阅中。也可以在个人资料的管理订阅中取消。';
+
+  @override
+  String get paywallFaqBeginnerQ => '适合初学者吗？';
+
+  @override
+  String get paywallFaqBeginnerA => '适合。卡片从你的水平开始，并随你的回答调整，每张卡片都会自带解释。不需要任何基础。';
+
+  @override
+  String get paywallFaqMissQ => '错过一天怎么办？';
+
+  @override
+  String get paywallFaqMissA => '不会有任何损失。读过的日子可以随时重新打开，明天的卡片也在等你。没有什么需要补的。';
+
+  @override
+  String get paywallReviewsTitle => '读者怎么说';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return '译自$language';
+  }
+
+  @override
+  String get paywallLangItalian => '意大利语';
+
+  @override
+  String get paywallTlToday => '今天';
+
+  @override
+  String get paywallTlTodayLine => '完整权限：所有卡片、课程和书籍';
+
+  @override
+  String paywallTlDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get paywallTlRemindLine => '我们会提醒你';
+
+  @override
+  String get paywallTlAlmostLine => '试用即将结束';
+
+  @override
+  String get paywallTlStartLine => '订阅开始。在此之前取消即可免费';
+
+  @override
+  String paywallHeroTitle(String month) {
+    return '到$month，更敏锐';
+  }
+
+  @override
+  String paywallHeroPlan(String subjects) {
+    return '你的计划：$subjects · 每天 5 张卡片';
+  }
+
+  @override
+  String get paywallHeroPlanPlain => '你的计划：每天 5 张卡片，贴合你的水平';
+
+  @override
+  String paywallFinishBy(String date) {
+    return '在$date前完成你的路径';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days 天免费试用';
+  }
+
+  @override
+  String get paywallBilledYearly => '每年扣费一次';
+
+  @override
+  String get paywallBilledMonthly => '每月扣费';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return '在$date前取消，不收取任何费用';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return '以 $price 试用';
+  }
+
+  @override
+  String get paywallContinue => '继续';
+
+  @override
+  String get paywallTrialHowTitle => '免费试用如何运作';
+
+  @override
+  String get paywallCompareTitle => '免费版与 Astute+';
+
+  @override
+  String get paywallCompareFree => '免费';
+
+  @override
+  String get paywallCompareDaily => '每天五张卡片';
+
+  @override
+  String get paywallCompareWeekly => '本周之书';
+
+  @override
+  String get libraryTitle => '书库';
+
+  @override
+  String get libraryBooks => '书籍';
+
+  @override
+  String get libraryMyList => '我的书单';
+
+  @override
+  String get libraryStarted => '已开始';
+
+  @override
+  String get libraryFinished => '已读完';
+
+  @override
+  String get libraryEmptyMyList => '在书的页面保存，稍后再读。';
+
+  @override
+  String get libraryEmptyStarted => '你开始读的书会出现在这里。';
+
+  @override
+  String get libraryEmptyFinished => '你读完的书会出现在这里。';
+
+  @override
+  String get libraryBrowseBooks => '浏览书籍';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '书单里有 $n 本书',
+      zero: '你的书和卡片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => '加入我的书单';
+
+  @override
+  String get bookRemoveFromList => '移出我的书单';
+
+  @override
+  String get bookAddedToList => '已加入书单';
+
+  @override
+  String get bookRemovedFromList => '已移出书单';
+
+  @override
+  String sjKicker(String subject) {
+    return '你的$subject之旅';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '在$subject中学到的观点',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => '答对';
+
+  @override
+  String get sjThisWeek => '本周';
+
+  @override
+  String get sjToReview => '待复习';
+
+  @override
+  String get sjWeeks => '最近八周';
+
+  @override
+  String get sjWeeksLine => '每周学到的观点';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return '读几张$subject卡片，这里就会记录你的每一周。';
+  }
+
+  @override
+  String get sjCourses => '课程';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$done/$total 节课';
+  }
+
+  @override
+  String get sjContinue => '继续';
+
+  @override
+  String get sjStart => '开始';
+
+  @override
+  String get sjBooks => '书籍';
+
+  @override
+  String get sjFinished => '已读完';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 个观点待复习',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => '趁还没忘，再答一次。';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return '查看你完整的$subject之旅';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return '你的正确率、每周记录、课程与书籍，以及该复习的内容。全部关于$subject。';
+  }
+
+  @override
+  String get sjUnlock => '用 Astute+ 解锁';
+
+  @override
+  String sjEntryStart(String subject) {
+    return '开始你的$subject之旅';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return '等级 $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '答对 $pct%';
+  }
 }

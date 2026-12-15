@@ -8423,4 +8423,320 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => '가져간 한 줄';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '$date 전에 해지하면 요금이 청구되지 않아요';
+  }
+
+  @override
+  String get paywallRemindNote => '무료 체험이 끝나기 2일 전에 알려 드려요';
+
+  @override
+  String get paywallGetTitle => '받게 되는 것';
+
+  @override
+  String get paywallCostTitle => '비용';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '하루 $price';
+  }
+
+  @override
+  String get paywallCostPlusNote => '1년 내내 매일 새 카드 5장';
+
+  @override
+  String get paywallCostCoffee => '커피 한 잔';
+
+  @override
+  String get paywallCostCoffeeNote => '10분이면 끝';
+
+  @override
+  String get paywallCostBook => '책 한 권';
+
+  @override
+  String get paywallCostBookNote => '한 가지 주제, 한 번 읽기';
+
+  @override
+  String get paywallFaqTitle => '자주 묻는 질문';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+에는 무엇이 포함되나요?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      '위의 모든 것: 매일 나만의 카드 5장, 모든 미니 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.';
+
+  @override
+  String get paywallFaqRefundQ => '환불받을 수 있나요?';
+
+  @override
+  String get paywallFaqRefundA =>
+      '결제는 App Store 또는 Google Play를 통해 이루어지므로 환불도 마찬가지예요. 각자의 정책에 따라 결정하는 Apple이나 Google에 요청해 주세요. 저희가 직접 환불할 수는 없어요.';
+
+  @override
+  String get paywallFaqForgetQ => '해지를 잊으면요?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Astute 알림이 허용되어 있으면 무료 체험이 끝나기 2일 전에 알려 드려요. 그래도 결제되었다면 Apple이나 Google에 환불을 요청할 수 있어요.';
+
+  @override
+  String get paywallFaqCancelQ => '어떻게 해지하나요?';
+
+  @override
+  String get paywallFaqCancelA =>
+      '언제든 스토어의 구독에서: iPhone은 설정에서 이름, 구독 순으로, Android는 Play 스토어의 결제 및 정기 결제에서. 프로필의 구독 관리에서도 가능해요.';
+
+  @override
+  String get paywallFaqBeginnerQ => '초보자도 괜찮나요?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      '네. 카드는 내 수준에서 시작해 답에 따라 맞춰지고, 모든 카드에 설명이 있어요. 사전 지식은 필요 없어요.';
+
+  @override
+  String get paywallFaqMissQ => '하루를 놓치면요?';
+
+  @override
+  String get paywallFaqMissA =>
+      '잃는 건 없어요. 읽은 날은 다시 열어 볼 수 있고 내일의 카드가 기다리고 있어요. 따라잡을 것도 없어요.';
+
+  @override
+  String get paywallReviewsTitle => '독자들의 이야기';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return '$language에서 번역됨';
+  }
+
+  @override
+  String get paywallLangItalian => '이탈리아어';
+
+  @override
+  String get paywallTlToday => '오늘';
+
+  @override
+  String get paywallTlTodayLine => '전체 이용: 모든 카드, 코스, 책';
+
+  @override
+  String paywallTlDay(int day) {
+    return '$day일째';
+  }
+
+  @override
+  String get paywallTlRemindLine => '알려 드려요';
+
+  @override
+  String get paywallTlAlmostLine => '체험이 곧 끝나요';
+
+  @override
+  String get paywallTlStartLine => '플랜 시작. 그 전에 해지하면 무료';
+
+  @override
+  String paywallHeroTitle(String month) {
+    return '$month까지 더 예리하게';
+  }
+
+  @override
+  String paywallHeroPlan(String subjects) {
+    return '나의 플랜: $subjects · 하루 5장';
+  }
+
+  @override
+  String get paywallHeroPlanPlain => '나의 플랜: 내 수준에 맞춘 하루 5장';
+
+  @override
+  String paywallFinishBy(String date) {
+    return '$date까지 나의 여정 완주';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days일 무료 체험';
+  }
+
+  @override
+  String get paywallBilledYearly => '1년에 한 번 결제';
+
+  @override
+  String get paywallBilledMonthly => '매월 결제';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return '$date 전에 해지하면 결제되지 않아요';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return '$price로 체험하기';
+  }
+
+  @override
+  String get paywallContinue => '계속';
+
+  @override
+  String get paywallTrialHowTitle => '무료 체험은 이렇게 진행돼요';
+
+  @override
+  String get paywallCompareTitle => '무료 vs Astute+';
+
+  @override
+  String get paywallCompareFree => '무료';
+
+  @override
+  String get paywallCompareDaily => '하루 5장의 카드';
+
+  @override
+  String get paywallCompareWeekly => '이번 주의 책';
+
+  @override
+  String get libraryTitle => '라이브러리';
+
+  @override
+  String get libraryBooks => '책';
+
+  @override
+  String get libraryMyList => '내 목록';
+
+  @override
+  String get libraryStarted => '읽는 중';
+
+  @override
+  String get libraryFinished => '다 읽음';
+
+  @override
+  String get libraryEmptyMyList => '책 페이지에서 저장해 두고 나중에 읽어 보세요.';
+
+  @override
+  String get libraryEmptyStarted => '읽기 시작한 책이 여기에 표시됩니다.';
+
+  @override
+  String get libraryEmptyFinished => '끝까지 읽은 책이 여기에 표시됩니다.';
+
+  @override
+  String get libraryBrowseBooks => '책 둘러보기';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '목록에 책 $n권',
+      zero: '내 책과 카드',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => '내 목록에 저장';
+
+  @override
+  String get bookRemoveFromList => '내 목록에서 빼기';
+
+  @override
+  String get bookAddedToList => '목록에 저장됨';
+
+  @override
+  String get bookRemovedFromList => '목록에서 뺌';
+
+  @override
+  String sjKicker(String subject) {
+    return '나의 $subject 여정';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$subject에서 배운 아이디어',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => '정답';
+
+  @override
+  String get sjThisWeek => '이번 주';
+
+  @override
+  String get sjToReview => '복습';
+
+  @override
+  String get sjWeeks => '최근 8주';
+
+  @override
+  String get sjWeeksLine => '주별로 배운 아이디어';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return '$subject 카드를 몇 장 읽으면 여기에 주별 기록이 채워져요.';
+  }
+
+  @override
+  String get sjCourses => '코스';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$total개 중 $done개 레슨';
+  }
+
+  @override
+  String get sjContinue => '계속하기';
+
+  @override
+  String get sjStart => '시작하기';
+
+  @override
+  String get sjBooks => '책';
+
+  @override
+  String get sjFinished => '완독';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '복습할 아이디어 $n개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => '잊기 전에 다시 답해 보세요.';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return '나의 $subject 여정 전체 보기';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return '정답률, 주별 기록, 코스와 책, 잊기 전에 복습할 것까지. 모두 $subject에서.';
+  }
+
+  @override
+  String get sjUnlock => 'Astute+로 잠금 해제';
+
+  @override
+  String sjEntryStart(String subject) {
+    return '$subject 여정을 시작하세요';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '정답률 $pct%';
+  }
 }

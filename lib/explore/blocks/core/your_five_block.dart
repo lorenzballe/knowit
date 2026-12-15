@@ -24,6 +24,7 @@ import '../../../data/pills_repository.dart' show kPillsPerDay;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../screens/deck_viewer_screen.dart';
+import '../../../screens/today_screen.dart' show TodayScreen;
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../explore_block.dart';
@@ -64,7 +65,12 @@ class YourFiveBlock extends ExploreBlock with SectionLayout {
         five: five,
         title: section.title(host.language) ?? context.l10n.yourFiveFromToday,
         line: section.subtitle(host.language),
-        onTap: () => openTodaysFive(context, app, from: 'explore'),
+        onTap: () => openTodaysFive(
+          context,
+          app,
+          from: 'explore',
+          toToday: host.openToday,
+        ),
       ),
     );
   }
@@ -80,6 +86,7 @@ void openTodaysFive(
   BuildContext context,
   AppState app, {
   required String from,
+  VoidCallback? toToday,
 }) {
   // A second set dealt after the five does not make the day longer.
   final List<Pill> five = app.todaysDeck.take(kPillsPerDay).toList();
@@ -87,6 +94,13 @@ void openTodaysFive(
   final String title = context.l10n.tabToday;
   HapticFeedback.selectionClick();
   Analytics.capture('today seen again', {'from': from});
+  // In the Today tab where there is one, so the tab bar stays visible and
+  // the cards are the size they were dealt at.
+  if (toToday != null && app.todayCompleted && TodayScreen.readsAgainInTab) {
+    toToday();
+    TodayScreen.readAgainAsked.value++;
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => DeckViewerScreen(

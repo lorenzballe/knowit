@@ -57,6 +57,8 @@ import '../../explore_block.dart';
 import 'founders_block.dart' show FounderFace, FounderPhotoCredit, FounderWords;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
+import '../../../screens/reader_library_screen.dart'
+    show BookListButton, openReaderLibrary;
 
 /// The block: see the library's own words.
 /// A book's title by its id, from the bank; the id when it is not there.
@@ -101,13 +103,25 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       title: section.title(host.language),
       line: section.subtitle(host.language),
       // Every book at once, on a page of its own: the library.
-      trailing: books.length > 3
-          ? ShelfLink(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // The reader's own shelves: their list, begun, finished.
+          ShelfLink(
+            key: const ValueKey('books-my-library'),
+            label: context.l10n.libraryTitle,
+            onTap: () => openReaderLibrary(context, app, from: 'explore'),
+          ),
+          if (books.length > 3) ...[
+            const SizedBox(width: 14),
+            ShelfLink(
               key: const ValueKey('books-see-all'),
               label: context.l10n.booksSeeAll,
               onTap: () => openLibrary(context, app, weekly: weekly),
-            )
-          : null,
+            ),
+          ],
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -694,7 +708,13 @@ class _BookTile extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: _underCover),
-              BookProgress(of: book.cards.length, read: read),
+              // In the library, a book not begun shows no dashes: only the
+              // books under way carry them (the room is kept, so the row's
+              // titles still start on one line).
+              Opacity(
+                opacity: line && read == 0 ? 0 : 1,
+                child: BookProgress(of: book.cards.length, read: read),
+              ),
               const SizedBox(height: _underDashes),
               if (marked)
                 Padding(
@@ -829,6 +849,8 @@ class BookScreen extends StatelessWidget {
             header: Row(
               children: [
                 BackCircle(onPressed: () => Navigator.of(context).pop()),
+                const Spacer(),
+                BookListButton(app: app, book: book),
               ],
             ),
             builder: (context, top) => ListView(
@@ -1490,21 +1512,41 @@ Future<void> openLibrary(BuildContext context, AppState app, {String? weekly}) {
 /// Every book in pills at once: the week's first, then the rest in their
 /// weekly turn, each with its cover, how far the reader has read, a tick
 /// when read whole and a lock where Astute+ opens it.
-class LibraryScreen extends StatelessWidget {
+class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, required this.app, this.weekly});
 
   final AppState app;
   final String? weekly;
 
   @override
+  State<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends State<LibraryScreen> {
+  /// The subject the shelf is narrowed to, or none for every book.
+  String? _subject;
+
+  @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    final AppState app = widget.app;
+    final String? weekly = widget.weekly;
     return Scaffold(
       backgroundColor: p.surface,
       body: ListenableBuilder(
         listenable: app,
         builder: (context, _) {
-          final List<CardBook> books = booksOf(PillBank.live, today: app.today);
+          final List<CardBook> every = booksOf(PillBank.live, today: app.today);
+          // The subjects that have books, in the order their first book
+          // stands on the shelf.
+          final List<String> subjects = <String>{
+            for (final CardBook b in every) b.first.topic,
+          }.toList();
+          final String? only = subjects.contains(_subject) ? _subject : null;
+          final List<CardBook> books = [
+            for (final CardBook b in every)
+              if (only == null || b.first.topic == only) b,
+          ];
           return LayoutBuilder(
             builder: (context, box) {
               const double side = 20, gap = 12;
@@ -1540,54 +1582,138 @@ class LibraryScreen extends StatelessWidget {
                     side,
                     MediaQuery.paddingOf(context).bottom + 24,
                   ),
-                  itemCount: rows,
-                  itemBuilder: (context, r) => Padding(
-                    padding: const EdgeInsets.only(bottom: 14),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (int c = 0; c < across; c++) ...[
-                          if (c > 0) const SizedBox(width: gap),
-                          if (r * across + c < books.length)
-                            _BookTile(
-                              book: books[r * across + c],
-                              heard: BookCover.canListen(
-                                app,
-                                books[r * across + c],
+                  itemCount: rows + 1,
+                  itemBuilder: (context, at) => at == 0
+                      ? _SubjectChips(
+                          subjects: subjects,
+                          picked: only,
+                          onPick: (s) => setState(() => _subject = s),
+                        )
+                      : Builder(
+                          builder: (context) {
+                            final int r = at - 1;
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 14),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  for (int c = 0; c < across; c++) ...[
+                                    if (c > 0) const SizedBox(width: gap),
+                                    if (r * across + c < books.length)
+                                      _BookTile(
+                                        book: books[r * across + c],
+                                        heard: BookCover.canListen(
+                                          app,
+                                          books[r * across + c],
+                                        ),
+                                        width: width,
+                                        line: true,
+                                        boxes: _BookTile.boxesOf(
+                                          context,
+                                          books.skip(r * across).take(across),
+                                          width,
+                                          marked: weekly,
+                                        ),
+                                        read: books[r * across + c].cards
+                                            .where(
+                                              (p) => app.seenIds.contains(p.id),
+                                            )
+                                            .length,
+                                        weekly:
+                                            books[r * across + c].id == weekly,
+                                        locked:
+                                            !app.isPlus &&
+                                            books[r * across + c].id != weekly,
+                                        onTap: () => openBookPage(
+                                          context,
+                                          app,
+                                          books[r * across + c],
+                                          weekly: weekly,
+                                        ),
+                                      )
+                                    else
+                                      SizedBox(width: width),
+                                  ],
+                                ],
                               ),
-                              width: width,
-                              line: true,
-                              boxes: _BookTile.boxesOf(
-                                context,
-                                books.skip(r * across).take(across),
-                                width,
-                                marked: weekly,
-                              ),
-                              read: books[r * across + c].cards
-                                  .where((p) => app.seenIds.contains(p.id))
-                                  .length,
-                              weekly: books[r * across + c].id == weekly,
-                              locked:
-                                  !app.isPlus &&
-                                  books[r * across + c].id != weekly,
-                              onTap: () => openBookPage(
-                                context,
-                                app,
-                                books[r * across + c],
-                                weekly: weekly,
-                              ),
-                            )
-                          else
-                            SizedBox(width: width),
-                        ],
-                      ],
-                    ),
-                  ),
+                            );
+                          },
+                        ),
                 ),
               );
             },
           );
         },
+      ),
+    );
+  }
+}
+
+/// The library's subjects, side by side over the shelf: every book, or one
+/// subject's. No line round any of them: the one picked filled in ink, the
+/// rest a quiet tone.
+class _SubjectChips extends StatelessWidget {
+  const _SubjectChips({
+    required this.subjects,
+    required this.picked,
+    required this.onPick,
+  });
+
+  final List<String> subjects;
+  final String? picked;
+  final ValueChanged<String?> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Palette p = context.p;
+    Widget chip(String key, String label, bool on, VoidCallback tap) => Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: Semantics(
+        button: true,
+        selected: on,
+        child: GestureDetector(
+          key: ValueKey('library-subject-$key'),
+          onTap: tap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: on ? p.ink : p.ink.withValues(alpha: 0.07),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Text(
+              label,
+              style: AppText.body(
+                size: 14,
+                weight: FontWeight.w600,
+                color: on ? p.surface : p.ink,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: SizedBox(
+        height: 36,
+        // Runs to the screen's edges, past the shelf's margins.
+        child: OverflowBox(
+          maxWidth: MediaQuery.sizeOf(context).width,
+          child: ListView(
+            key: const ValueKey('library-subjects'),
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            children: [
+              chip('all', l.all, picked == null, () => onPick(null)),
+              for (final String s in subjects)
+                chip(s, l.subjectOf(s), picked == s, () => onPick(s)),
+            ],
+          ),
+        ),
       ),
     );
   }
