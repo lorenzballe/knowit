@@ -1225,6 +1225,20 @@ a.src:hover { color: var(--night); border-color: rgba(20, 20, 22, .4); }
 .tchart.small .tsplit { height: 14px; border-radius: 5px; }
 .tchart.small .tparts small { font-size: 9px; }
 .tchart.small .tunit { font-size: 8px; }
+/* A drawn card (hero_pool.py, PAGES): the bank's own page, as the app shows
+   it on Today. First its picture, the card at 366 by 606 on its subject's
+   colour; then, in front, the page itself over it, at the card's own size,
+   faded in once drawn. It takes the pointer only in front: at once where a
+   pointer hovers, after a first tap on a touch screen (.awake). */
+.shelf-card.drawn { cursor: pointer; }
+.dposter { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; border-radius: inherit; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.dlive { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; color-scheme: normal; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.shelf-card.drawn.live .dlive { opacity: 1; }
+.shelf-card.drawn.front.awake .dlive { pointer-events: auto; }
+.shelf-card.drawn.front.awake, .shelf-card.drawn.live:not(.front) { cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .shelf-card.drawn.front .dlive { pointer-events: auto; }
+}
 .shelf-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
 /* Under the phone: back, pause and on. */
 .phone-controls { position: relative; z-index: 3; display: flex; justify-content: center; gap: 6px; margin: 18px auto 0; width: max-content; padding: 4px; border-radius: 999px; border: 1px solid rgba(242, 241, 236, .14); background: rgba(20, 20, 22, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -1239,6 +1253,7 @@ html:not(.js) .phone-controls { display: none; }
 .phone-note { margin: 10px 0 0; text-align: center; font: 500 12.5px/1.45 var(--font-text); color: var(--cream-50); }
 @media (prefers-reduced-motion: reduce) {
   .shelf-card { transition: none; }
+  .dlive { transition: none; }
   .pc-play { display: none; }
 }
 

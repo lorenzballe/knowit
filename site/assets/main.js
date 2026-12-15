@@ -530,11 +530,49 @@
       });
       void shelf.offsetWidth;
       shelfCards.forEach(card => card.classList.remove('jump'));
+      shelfCards.forEach((card, i) => { if (i !== at) card.classList.remove('awake'); });
+      liven();
       if (stage) stage.style.setProperty('--glow', glow(shelfCards[at].dataset.colour));
       // The next card's edge shows under this one, as the deck shows it.
       shelf.style.setProperty('--next', shelfCards[(at + 1) % n].dataset.colour);
       if (count) count.textContent = (at + 1) + '/' + n;
     };
+
+    // A drawn card (hero_pool.py, PAGES) is its picture until it is in
+    // front, the phone in sight and the page loaded; then its page itself
+    // comes up over the picture, live, as the app plays it: the bank's page
+    // at its size on Today, 366 by 630 points, never scrolled inside. It
+    // stays once made. With a pointer that hovers it takes the pointer at
+    // once; on a touch screen a first tap wakes it, so that a thumb
+    // scrolling the page past the phone is never caught by a drawing. A
+    // reader saving data gets the page only when they tap it.
+    let inSight = !('IntersectionObserver' in window), loaded = document.readyState === 'complete';
+    const thrifty = !!(navigator.connection && navigator.connection.saveData);
+    const liven = woken => {
+      const card = shelfCards[at];
+      if (!card.classList.contains('drawn') || card.querySelector('.dlive')) return;
+      if (!woken && (!inSight || !loaded || thrifty)) return;
+      const f = document.createElement('iframe');
+      f.className = 'dlive';
+      f.title = card.dataset.title || '';
+      f.lang = 'en';
+      f.setAttribute('scrolling', 'no');
+      f.setAttribute('allow', 'autoplay');
+      // The page has said it is drawn a little after it loads: the picture
+      // stays under it till then, so nothing flashes.
+      f.addEventListener('load', () => setTimeout(() => card.classList.add('live'), still ? 0 : 450));
+      f.src = card.dataset.page;
+      card.appendChild(f);
+    };
+    if (!loaded) window.addEventListener('load', () => { loaded = true; liven(); });
+    // A reader playing the card in front is not to have it taken away: a
+    // click into its page moves the focus there, and the shelf waits.
+    window.addEventListener('blur', () => setTimeout(() => {
+      const f = document.activeElement;
+      if (f && f.classList && f.classList.contains('dlive')) played();
+    }, 0));
+    // A drawn card is given a little longer in front than one in words.
+    const dwell = () => (shelfCards[at].classList.contains('drawn') ? DWELL * 1.6 : DWELL);
 
     const running = () => !stopped && holds.size === 0;
     const tick = now => {
@@ -542,7 +580,7 @@
       if (!running()) { last = 0; return; }
       if (last) elapsed += Math.min(now - last, 100);
       last = now;
-      if (elapsed >= DWELL) go(at + 1);
+      if (elapsed >= dwell()) go(at + 1);
       raf = requestAnimationFrame(tick);
     };
     const kick = () => { if (running() && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
@@ -588,7 +626,11 @@
       down = null;
       if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) { go(at + (dx < 0 ? 1 : -1)); return; }
       if (Math.abs(dx) > 8 || Math.abs(dy) > 8) return;
-      if (e.target.closest && e.target.closest('.shelf-card.front')) played();
+      const front = e.target.closest && e.target.closest('.shelf-card.front');
+      if (front) {
+        played();
+        if (front.classList.contains('drawn')) { front.classList.add('awake'); liven(true); }
+      }
     });
     // Answered with the keyboard, the same.
     shelf.addEventListener('click', e => { if (e.detail === 0 && e.target.closest('.topt')) played(); });
@@ -598,7 +640,10 @@
     demo.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') release('hover'); });
     document.addEventListener('visibilitychange', () => (document.hidden ? hold('hidden') : release('hidden')));
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => entries.forEach(en => (en.isIntersecting ? release('away') : hold('away'))), { threshold: 0.25 }).observe(demo);
+      new IntersectionObserver(entries => entries.forEach(en => {
+        inSight = en.isIntersecting;
+        if (inSight) { release('away'); liven(); } else hold('away');
+      }), { threshold: 0.25 }).observe(demo);
     }
 
     place(true);

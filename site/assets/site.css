@@ -433,6 +433,12 @@ span.store-soon { cursor: default; }
 .foot-wrap { max-width: var(--wrap); margin: 0 auto; padding: clamp(56px, 7vw, 88px) var(--gutter) 0; }
 .foot-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 2fr); gap: 48px 64px; align-items: start; }
 .foot-brand p { margin: 18px 0 22px; max-width: 320px; font: 400 15px/1.55 var(--font-text); color: var(--cream-60); }
+/* Astute's accounts: the brands' glyphs, in the footer's own ink. */
+.foot-social { display: flex; gap: 6px; margin: 18px 0 0 -10px; }
+.foot-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--cream-60); transition: color .2s ease, background-color .2s ease; }
+.foot-social a:hover { color: var(--cream); background: rgba(242, 241, 236, .06); }
+.foot-social a:focus-visible { color: var(--cream); }
+.foot-social svg { width: 20px; height: 20px; fill: currentColor; }
 .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .foot-cols h3 { margin: 0 0 16px; font: 700 11px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; color: var(--cream-50); }
 .foot-cols div { display: flex; flex-direction: column; gap: 12px; }

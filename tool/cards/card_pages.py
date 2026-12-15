@@ -363,6 +363,7 @@ def footer() -> str:
     return ('<footer class="site-foot q-foot">\n  <div class="foot-wrap">\n'
             f'    <p class="q-foot-line">{both("foot")}</p>\n'
             f'    <nav class="q-foot-links" aria-label="Footer">{links}</nav>\n'
+            f'    {chrome.social("both")}\n'
             f'    <div class="foot-bottom"><span>© 2026 TheBaleCompany</span><span class="tm">{chrome.say("tm", "both")}</span></div>\n'
             "  </div>\n</footer>")
 
