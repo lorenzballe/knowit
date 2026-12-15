@@ -106,7 +106,15 @@ class DeckViewerScreen extends StatefulWidget {
     this.of,
     this.end,
     this.more,
+    this.onClose,
   });
+
+  /// Set when the viewer is drawn inside a tab rather than pushed over the
+  /// app — the day's five read again on Today — so the tab bar stays under
+  /// it. The way out calls this instead of leaving a route, the row over
+  /// the card takes Today's height and gap, and there is no line under the
+  /// card: the card is the size it was the first time.
+  final VoidCallback? onClose;
 
   @override
   State<DeckViewerScreen> createState() => _DeckViewerScreenState();
@@ -114,6 +122,20 @@ class DeckViewerScreen extends StatefulWidget {
 
 class _DeckViewerScreenState extends State<DeckViewerScreen> {
   late int _index = widget.initialIndex;
+
+  bool get _embedded => widget.onClose != null;
+
+  /// Leaves the viewer: its route, or, inside a tab, back to what was there.
+  void _close({bool maybe = false}) {
+    final VoidCallback? close = widget.onClose;
+    if (close != null) {
+      close();
+    } else if (maybe) {
+      Navigator.of(context).maybePop();
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
 
   /// The cards on the table: [DeckViewerScreen.deck], and in a deck that
   /// does not end, the ones dealt after it.
@@ -217,7 +239,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
       // Past everything the deck holds, so the table stays empty while the
       // screen goes, rather than the thrown card coming back to wave.
       setState(() => _index = _deck.length + 1);
-      Navigator.of(context).maybePop();
+      _close(maybe: true);
       return;
     }
     setState(() {
@@ -316,52 +338,68 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenView(
-      name: 'deck viewer',
-      child: Scaffold(
-        backgroundColor: context.p.surface,
-        body: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(15, 3, 15, 0),
-                child: Row(
-                  children: [
-                    // A ring of 38, in a target a finger finds: 44.
-                    SizedBox(
-                      width: _side(context),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: GlassRound(
-                          symbol: GlassRound.close,
-                          label: MaterialLocalizations.of(context)
-                              .closeButtonTooltip,
-                          onPressed: () => Navigator.of(context).pop(),
-                          size: 44,
-                          iconSize: 17,
-                          fallback: Semantics(
-                            button: true,
+    return PopScope(
+      // Inside a tab, the system's back closes the viewer, not the app.
+      canPop: !_embedded,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped && _embedded) _close();
+      },
+      child: ScreenView(
+        name: 'deck viewer',
+        child: Scaffold(
+          backgroundColor: context.p.surface,
+          body: SafeArea(
+            // Inside a tab, the tab has seen to the edges already.
+            top: !_embedded,
+            bottom: !_embedded,
+            child: Column(
+              children: [
+                Container(
+                  // Inside Today, its header's place and height exactly.
+                  padding: _embedded
+                      ? const EdgeInsets.fromLTRB(15, 10, 15, 0)
+                      : const EdgeInsets.fromLTRB(15, 3, 15, 0),
+                  height: _embedded ? 10 + kTodayHeadHeight : null,
+                  child: Row(
+                    children: [
+                      // A ring of 38, in a target a finger finds: 44.
+                      SizedBox(
+                        width: _side(context),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: GlassRound(
+                            symbol: GlassRound.close,
                             label: MaterialLocalizations.of(context)
                                 .closeButtonTooltip,
-                            child: GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () => Navigator.of(context).pop(),
-                              child: SizedBox(
-                                width: 44,
-                                height: 44,
-                                child: Center(
-                                  child: Container(
-                                    width: 38,
-                                    height: 38,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(color: context.p.line),
-                                    ),
-                                    alignment: Alignment.center,
-                                    child: Icon(
-                                      Icons.close_rounded,
-                                      size: 18,
-                                      color: context.p.ink,
+                            onPressed: _close,
+                            size: 44,
+                            iconSize: 17,
+                            fallback: Semantics(
+                              button: true,
+                              label: MaterialLocalizations.of(context)
+                                  .closeButtonTooltip,
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: _close,
+                                child: SizedBox(
+                                  width: 44,
+                                  height: 44,
+                                  child: Center(
+                                    child: Container(
+                                      width: 38,
+                                      height: 38,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: context.p.line,
+                                        ),
+                                      ),
+                                      alignment: Alignment.center,
+                                      child: Icon(
+                                        Icons.close_rounded,
+                                        size: 18,
+                                        color: context.p.ink,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -370,184 +408,191 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                           ),
                         ),
                       ),
-                    ),
-                    // The screen's name — Today, Explore, the subject —
-                    // as a title, at the size Today's own is set, not a
-                    // caption: at sixteen it read as small print over a
-                    // card twenty times its size. A long subject in a long
-                    // language gives way by a point or two, never cut.
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: FitText(
-                          widget.title,
-                          key: const ValueKey('viewer-title'),
-                          maxLines: 1,
-                          minSize: 16,
-                          textAlign: TextAlign.center,
-                          style: AppText.display(
-                            size: 25,
-                            weight: FontWeight.w600,
-                            spacing: -0.6,
-                            height: 1.1,
-                            color: context.p.ink,
+                      // The screen's name — Today, Explore, the subject —
+                      // as a title, at the size Today's own is set, not a
+                      // caption: at sixteen it read as small print over a
+                      // card twenty times its size. A long subject in a long
+                      // language gives way by a point or two, never cut.
+                      Expanded(
+                        child: Semantics(
+                          header: true,
+                          child: FitText(
+                            widget.title,
+                            key: const ValueKey('viewer-title'),
+                            maxLines: 1,
+                            minSize: 16,
+                            textAlign: TextAlign.center,
+                            style: AppText.display(
+                              size: 25,
+                              weight: FontWeight.w600,
+                              spacing: -0.6,
+                              height: 1.1,
+                              color: context.p.ink,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    // Where the reader is, on one line however many cards
-                    // the deck holds ("163/165"): as wide as it needs, the
-                    // way out on the left taking as much, so the title
-                    // stays in the middle.
-                    SizedBox(
-                      width: _side(context),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          // A card read or answered before: the same quiet
-                          // tick its tile wears on Explore.
-                          if (!_atEnd &&
-                              _doneBefore.contains(_deck[_index].id) &&
-                              _marks(_deck[_index])) ...[
-                            DoneBadge(
-                              key: DeckViewerScreen.doneKey,
-                              color: context.p.inkMuted,
+                      // Where the reader is, on one line however many cards
+                      // the deck holds ("163/165"): as wide as it needs, the
+                      // way out on the left taking as much, so the title
+                      // stays in the middle.
+                      SizedBox(
+                        width: _side(context),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            // A card read or answered before: the same quiet
+                            // tick its tile wears on Explore.
+                            if (!_atEnd &&
+                                _doneBefore.contains(_deck[_index].id) &&
+                                _marks(_deck[_index])) ...[
+                              DoneBadge(
+                                key: DeckViewerScreen.doneKey,
+                                color: context.p.inkMuted,
+                              ),
+                              const SizedBox(width: 5),
+                            ],
+                            Flexible(
+                              child: Text(
+                                _atEnd || _doorCounts ? '' : _count,
+                                textAlign: TextAlign.right,
+                                maxLines: 1,
+                                softWrap: false,
+                                style: _countStyle(context),
+                              ),
                             ),
-                            const SizedBox(width: 5),
                           ],
-                          Flexible(
-                            child: Text(
-                              _atEnd || _doorCounts ? '' : _count,
-                              textAlign: TextAlign.right,
-                              maxLines: 1,
-                              softWrap: false,
-                              style: _countStyle(context),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
+                SizedBox(height: _embedded ? kTodayHeadGap : 12),
 
-              // The same deck Today uses, not a second way of drawing a
-              // card. A re-read that looks unlike the day it is re-reading is
-              // two designs for one thing.
-              Expanded(
-                // The same margin Today gives it. Without this the viewer
-                // handed the deck the whole window, so a re-read card came out
-                // wider than the one dealt — and, being held to a proportion,
-                // taller with it.
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kDeckMargin),
-                  child: PillCardStack(
-                    deck: _deck,
-                    index: _index,
-                    // Every card read here is said once per stint, however
-                    // it left: thrown on, or still open when the viewer
-                    // closed.
-                    onRead: (stint) =>
-                        widget.app.cardClosed(stint, where: widget.source),
-                    readBefore: (id) => widget.app.seenIds.contains(id),
-                    home: widget.app.place,
-                    onAdvance: _advance,
-                    trailing: widget.end != null
-                        ? widget.end!
-                        : !_endless && _deck.length > 1
-                        ? DeckEnd(
-                            key: const ValueKey('deck-end'),
-                            deck: _deck,
-                            onClose: () => Navigator.of(context).maybePop(),
-                            // Round again from the first: asked afresh.
-                            onAgain: () => setState(() {
-                              _index = 0;
-                              _here.clear();
-                            }),
-                          )
-                        : null,
-                    reviewIds: _again,
-                    answering: widget.answering,
-                    answerFor: _answerFor,
-                    onReact: widget.app.react,
-                    onAnswer: _answer,
-                    isSaved: widget.app.isSaved,
-                    onSave: (pill) {
-                      widget.app.toggleSaved(pill.id);
-                      setState(() {});
-                    },
-                    isLiked: widget.app.isLiked,
-                    onLike: (pill) {
-                      widget.app.toggleLiked(pill.id);
-                      setState(() {});
-                    },
-                    onShare: (pill) => showShareSheet(context, pill),
-                    skillOf: (pill) =>
-                        skillMarkOf(pill, markedSkills(widget.app)),
-                    // The score the answer moved, beside its verdict: none,
-                    // for an answer the record never hears of.
-                    moveOf: widget.records
-                        ? (pill) => todayMoveOf(
-                            widget.app,
-                            pill,
-                            skillMarkOf(pill, scoredSkills(widget.app)),
-                          )
-                        : null,
-                    onSkill: (pill, skill) => showSkillMarkSheet(
-                      context,
-                      widget.app,
-                      skill,
-                      cardId: pill.id,
+                // The same deck Today uses, not a second way of drawing a
+                // card. A re-read that looks unlike the day it is re-reading is
+                // two designs for one thing.
+                Expanded(
+                  // The same margin Today gives it. Without this the viewer
+                  // handed the deck the whole window, so a re-read card came out
+                  // wider than the one dealt — and, being held to a proportion,
+                  // taller with it.
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: kDeckMargin,
+                    ),
+                    child: PillCardStack(
+                      deck: _deck,
+                      index: _index,
+                      // Every card read here is said once per stint, however
+                      // it left: thrown on, or still open when the viewer
+                      // closed.
+                      onRead: (stint) =>
+                          widget.app.cardClosed(stint, where: widget.source),
+                      readBefore: (id) => widget.app.seenIds.contains(id),
+                      home: widget.app.place,
+                      onAdvance: _advance,
+                      trailing: widget.end != null
+                          ? widget.end!
+                          : !_endless && _deck.length > 1
+                          ? DeckEnd(
+                              key: const ValueKey('deck-end'),
+                              deck: _deck,
+                              onClose: () => _close(maybe: true),
+                              // Round again from the first: asked afresh.
+                              onAgain: () => setState(() {
+                                _index = 0;
+                                _here.clear();
+                              }),
+                            )
+                          : null,
+                      reviewIds: _again,
+                      answering: widget.answering,
+                      answerFor: _answerFor,
+                      onReact: widget.app.react,
+                      onAnswer: _answer,
+                      isSaved: widget.app.isSaved,
+                      onSave: (pill) {
+                        widget.app.toggleSaved(pill.id);
+                        setState(() {});
+                      },
+                      isLiked: widget.app.isLiked,
+                      onLike: (pill) {
+                        widget.app.toggleLiked(pill.id);
+                        setState(() {});
+                      },
+                      onShare: (pill) => showShareSheet(context, pill),
+                      skillOf: (pill) =>
+                          skillMarkOf(pill, markedSkills(widget.app)),
+                      // The score the answer moved, beside its verdict: none,
+                      // for an answer the record never hears of.
+                      moveOf: widget.records
+                          ? (pill) => todayMoveOf(
+                              widget.app,
+                              pill,
+                              skillMarkOf(pill, scoredSkills(widget.app)),
+                            )
+                          : null,
+                      onSkill: (pill, skill) => showSkillMarkSheet(
+                        context,
+                        widget.app,
+                        skill,
+                        cardId: pill.id,
+                      ),
                     ),
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 8),
-              // A card read from Explore that belongs to a path has, in place
-              // of the line about the gesture, the door to the path (A5).
-              // Either sits in one slot of one height, on one line: the card
-              // above is the same size whatever is under it.
-              SizedBox(
-                key: const ValueKey('viewer-foot'),
-                height: DeckViewerScreen.footHeight,
-                width: double.infinity,
-                child: Center(
-                  child: _door != null
-                      ? Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 15),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: PathDoor(
-                              key: ValueKey('path-door-${_door!.id}'),
-                              app: widget.app,
-                              pill: _door!,
-                              place: _doorCounts,
-                            ),
-                          ),
-                        )
-                      : AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 260),
-                          child: Padding(
-                            key: ValueKey(_hint),
-                            padding: const EdgeInsets.symmetric(horizontal: 24),
-                            child: Text(
-                              _hint,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textAlign: TextAlign.center,
-                              style: AppText.body(
-                                size: 12.5,
-                                weight: FontWeight.w500,
-                                color: context.p.inkFaint,
+                const SizedBox(height: 8),
+                // A card read from Explore that belongs to a path has, in place
+                // of the line about the gesture, the door to the path (A5).
+                // Either sits in one slot of one height, on one line: the card
+                // above is the same size whatever is under it.
+                if (!_embedded)
+                  SizedBox(
+                    key: const ValueKey('viewer-foot'),
+                    height: DeckViewerScreen.footHeight,
+                    width: double.infinity,
+                    child: Center(
+                      child: _door != null
+                          ? Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: PathDoor(
+                                  key: ValueKey('path-door-${_door!.id}'),
+                                  app: widget.app,
+                                  pill: _door!,
+                                  place: _doorCounts,
+                                ),
+                              ),
+                            )
+                          : AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 260),
+                              child: Padding(
+                                key: ValueKey(_hint),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 24,
+                                ),
+                                child: Text(
+                                  _hint,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: AppText.body(
+                                    size: 12.5,
+                                    weight: FontWeight.w500,
+                                    color: context.p.inkFaint,
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                ),
-              ),
-            ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

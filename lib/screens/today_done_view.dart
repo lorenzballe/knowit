@@ -16,6 +16,7 @@ import '../data/skills.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../sync/subscription.dart';
+import '../analytics.dart';
 import '../theme.dart';
 import '../widgets/card_edge.dart';
 import '../widgets/fit_text.dart';
@@ -184,7 +185,12 @@ class TodayDoneView extends StatefulWidget {
     required this.onPick,
     this.heading,
     this.asideQuiet = false,
+    this.onSeeAgain,
   });
+
+  /// Opens the five again inside Today, under which the tab bar stays; null
+  /// opens them in the viewer over the app ([openTodaysFive]).
+  final VoidCallback? onSeeAgain;
 
   /// Whether the aside is drawn faded out, its room kept.
   final bool asideQuiet;
@@ -557,7 +563,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
                         const SizedBox(width: 12),
                         // "See again" as it ships (A); where it is tried
                         // away, the five again are Explore's alone.
-                        if (again) _SeeAgainButton(app: app, compact: compact),
+                        if (again)
+                          _SeeAgainButton(
+                            app: app,
+                            compact: compact,
+                            onOpen: widget.onSeeAgain,
+                          ),
                         if (marked) share,
                       ],
                     );
@@ -681,7 +692,11 @@ class _TodayDoneViewState extends State<TodayDoneView>
                         padding: const EdgeInsetsDirectional.only(start: inset),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: _SeeAgainButton(app: app, compact: compact),
+                          child: _SeeAgainButton(
+                            app: app,
+                            compact: compact,
+                            onOpen: widget.onSeeAgain,
+                          ),
                         ),
                       )
                     : null,
@@ -2200,9 +2215,11 @@ class _ShareDayButton extends StatelessWidget {
 /// mark beside it and as high, 30 to the eye and 36 to the finger. Where the
 /// row is short it keeps the mark alone ([compact]).
 class _SeeAgainButton extends StatelessWidget {
-  const _SeeAgainButton({required this.app, this.compact = false});
+  const _SeeAgainButton({required this.app, this.compact = false, this.onOpen});
 
   final AppState app;
+
+  final VoidCallback? onOpen;
 
   /// The ▶ alone, in a round mark the size of the share's.
   final bool compact;
@@ -2236,7 +2253,16 @@ class _SeeAgainButton extends StatelessWidget {
       child: GestureDetector(
         key: const ValueKey('shelf-see-again'),
         behavior: HitTestBehavior.opaque,
-        onTap: () => openTodaysFive(context, app, from: 'today'),
+        onTap: () {
+          final VoidCallback? open = onOpen;
+          if (open == null) {
+            openTodaysFive(context, app, from: 'today');
+            return;
+          }
+          HapticFeedback.selectionClick();
+          Analytics.capture('today seen again', {'from': 'today'});
+          open();
+        },
         child: SizedBox(
           height: _ShareDayButton.height,
           child: Center(

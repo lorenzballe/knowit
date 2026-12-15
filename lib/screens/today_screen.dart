@@ -1,4 +1,5 @@
 import 'dart:async' show unawaited;
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -44,6 +45,7 @@ import '../widgets/learn_looks.dart'
 import 'paywall_screen.dart'
     show giftEndMayBeDue, showFirstOfferIfDue, showGiftEndWhenDue;
 import 'today_done_view.dart';
+import 'deck_viewer_screen.dart';
 
 /// The card is the screen: dark chrome, and the deck filling everything
 /// between the progress bars and the tab bar.
@@ -86,6 +88,15 @@ class TodayScreen extends StatefulWidget {
     this.onDeckOnTable,
     this.firstDay = FirstDayHost.none,
   });
+
+  /// Asks the Today in the tabs to open the day's five again inside its
+  /// tab, so the tab bar stays under them and each card is the size it was
+  /// the first time (the owner, 15 December 2026).
+  static final ValueNotifier<int> readAgainAsked = ValueNotifier(0);
+  static int _inShell = 0;
+
+  /// Whether a Today in the tabs is there to be asked.
+  static bool get readsAgainInTab => _inShell > 0;
 
   @override
   State<TodayScreen> createState() => _TodayScreenState();
@@ -157,6 +168,14 @@ class _TodayScreenState extends State<TodayScreen> {
     DebugLooks.shareDay.addListener(_looksChanged);
     DebugLooks.learn.addListener(_looksChanged);
     DebugLooks.cardFoot.addListener(_looksChanged);
+    if (widget.onBack == null) {
+      TodayScreen._inShell++;
+      TodayScreen.readAgainAsked.addListener(_againAsked);
+    }
+  }
+
+  void _againAsked() {
+    if (mounted && widget.app.todayCompleted) setState(() => _again = true);
   }
 
   void _looksChanged() {
@@ -168,6 +187,10 @@ class _TodayScreenState extends State<TodayScreen> {
     DebugLooks.shareDay.removeListener(_looksChanged);
     DebugLooks.learn.removeListener(_looksChanged);
     DebugLooks.cardFoot.removeListener(_looksChanged);
+    if (widget.onBack == null) {
+      TodayScreen._inShell--;
+      TodayScreen.readAgainAsked.removeListener(_againAsked);
+    }
     super.dispose();
   }
 
@@ -194,6 +217,11 @@ class _TodayScreenState extends State<TodayScreen> {
   /// here rather than in the shelf because the header's dot and the glow
   /// behind the whole tab take that card's colour.
   int _shelfAt = 0;
+
+  /// The day's five read again, here in the tab ("See again" on the
+  /// shelf), so the tab bar stays under them and the card is the size it
+  /// was the first time.
+  bool _again = false;
   List<Pill>? _shelfDeck;
 
   /// Finishing the day is the one moment worth marking. Fired after the frame
@@ -439,7 +467,8 @@ class _TodayScreenState extends State<TodayScreen> {
     // The sixth card keeps the deck on the table after the fifth is gone:
     // the shelf comes up when it, too, has been thrown.
     final bool onTable = !done || _magic;
-    _tellShell(onTable);
+    if (onTable) _again = false;
+    _tellShell(onTable || _again);
     // Not while the first day's celebration is up: what rises over the
     // shelf rises once it has gone.
     if (!onTable && _levelDue && !_celebrating) _riseLevel();
@@ -449,7 +478,24 @@ class _TodayScreenState extends State<TodayScreen> {
       switchInCurve: Curves.easeOutCubic,
       child: onTable
           ? _reading(context, key: const ValueKey('deck'))
+          : _again
+          ? _readAgain(context, app)
           : _shelf(context, key: const ValueKey('shelf')),
+    );
+  }
+
+  /// The five again, from the first, in the viewer drawn inside the tab.
+  Widget _readAgain(BuildContext context, AppState app) {
+    return DeckViewerScreen(
+      key: const ValueKey('today-again'),
+      app: app,
+      deck: app.todaysDeck.take(kPillsPerDay).toList(),
+      title: context.l10n.tabToday,
+      initialIndex: 0,
+      source: 'today again',
+      onClose: () {
+        if (mounted) setState(() => _again = false);
+      },
     );
   }
 
@@ -494,6 +540,8 @@ class _TodayScreenState extends State<TodayScreen> {
               streak: app.liveStreak,
               frozen: app.streakWasFrozen,
               onBack: widget.onBack,
+              total: app.todaysDeck.length,
+              index: app.todayIndex,
               // Said beside the day's name — the one place on the screen
               // with room to spare on a first morning, which has no streak
               // to show there — so the deck below never moves to make room
@@ -515,9 +563,10 @@ class _TodayScreenState extends State<TodayScreen> {
           // and after a freeze took the cards' height, and the owner wants
           // the cards big (30 November 2026). The freeze is in the badge's
           // colour.
-          const SizedBox(height: 16),
-          _ProgressBars(total: app.todaysDeck.length, index: app.todayIndex),
-          const SizedBox(height: 16),
+          // Where in the day the reader is now sits at the header's far end
+          // ("2/5"), and the five bars that said it under the header gave
+          // their room to the card (the owner, 15 December 2026).
+          const SizedBox(height: kTodayHeadGap),
           // The deck takes every pixel that is left.
           Expanded(
             child: PillCardStack(
@@ -702,6 +751,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 app: app,
                 at: at,
                 onPick: (k) => setState(() => _shelfAt = k),
+                onSeeAgain: () => setState(() => _again = true),
                 // Which day this is, on the shelf's own first row: that
                 // the five were read is what the shelf under it shows.
                 heading: (
@@ -749,12 +799,9 @@ class TodaySkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _ReadingHeader(streak: 0),
-          SizedBox(height: 16),
-          // None lit yet: nothing of the day has been read, and the first
-          // lights as its card lands.
-          _ProgressBars(total: kPillsPerDay, index: -1),
-          SizedBox(height: 16),
+          // Nothing read yet: the count waits for the first card.
+          _ReadingHeader(streak: 0, total: kPillsPerDay, index: -1),
+          SizedBox(height: kTodayHeadGap),
           Expanded(child: DeckSkeleton()),
         ],
       ),
@@ -773,8 +820,14 @@ class _ReadingHeader extends StatelessWidget {
   /// Opens Listen, from its entry at the far end of the row; null where
   /// Listen is not offered.
   final VoidCallback? onListen;
+
+  /// The day's cards, and which is on the table (from 0; -1 before any).
+  final int total;
+  final int index;
   const _ReadingHeader({
     required this.streak,
+    required this.total,
+    required this.index,
     this.frozen = false,
     this.onBack,
     this.hint,
@@ -783,6 +836,55 @@ class _ReadingHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // One height whatever the row holds, the same as the re-read's header
+    // (DeckViewerScreen), so a card is the same size read and read again.
+    final int at = index < 0 ? 0 : math.min(index + 1, total);
+    return SizedBox(
+      height: kTodayHeadHeight,
+      // The row where it always stood, at the top of its room: the shelf's
+      // "Day N" takes the same place.
+      // Laid out unbounded in height, as the row was in the column, so the
+      // hint's own alignment does not stretch it to the room.
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Row(
+              children: [
+                Expanded(child: _row(context)),
+                if (total > 0 && index >= 0)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 12,
+                      end: 6,
+                    ),
+                    // The key names what it says, as the bars' did.
+                    child: Text(
+                      '$at/$total',
+                      key: ValueKey('progress-$at-of-$total'),
+                      maxLines: 1,
+                      style:
+                          AppText.body(
+                            size: 13.5,
+                            weight: FontWeight.w600,
+                            color: context.p.inkMuted,
+                          ).copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context) {
     // A long date and a streak badge do not both fit on a narrow handset.
     // The date gives way by a point or two rather than being clipped, or
     // overflowing, which is what it did.
@@ -1090,40 +1192,6 @@ bool _holdHintQuiet(AppState app) =>
     app.giftDaysLeft == null &&
     app.completedDates.length <= 3 &&
     app.likedIds.isNotEmpty;
-
-class _ProgressBars extends StatelessWidget {
-  final int total;
-  final int index;
-  const _ProgressBars({required this.total, required this.index});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      // The bars are the only thing that says where in the day you are, now
-      // that the card has stopped repeating it. The key names what they
-      // draw, so it can be read without a caption existing for its own sake.
-      key: ValueKey('progress-${index + 1}-of-$total'),
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Row(
-        children: List.generate(total, (i) {
-          final filled = i <= index;
-          return Expanded(
-            child: AnimatedContainer(
-              duration: Duration(milliseconds: 260 + i * 40),
-              curve: Curves.easeOut,
-              margin: EdgeInsets.only(right: i == total - 1 ? 0 : 5),
-              height: 3,
-              decoration: BoxDecoration(
-                color: filled ? context.p.ink : context.p.line,
-                borderRadius: BorderRadius.circular(9),
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
-}
 
 /// A short note floating on frosted glass, with its one action: the bar the
 /// cards' "Less like this" is said in.
