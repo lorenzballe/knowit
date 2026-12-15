@@ -75,19 +75,37 @@ class _Page extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      large ? '' : title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: AppText.body(
-                        size: 16,
-                        weight: FontWeight.w600,
-                        color: p.ink,
-                      ),
-                    ),
+                    child: large
+                        // The page's large title, beside the way back, as
+                        // Apple's large titles sit: no empty row over it.
+                        ? Semantics(
+                            header: true,
+                            child: Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.display(
+                                size: 30,
+                                weight: FontWeight.w600,
+                                height: 1.05,
+                                spacing: -0.8,
+                                color: p.ink,
+                              ),
+                            ),
+                          )
+                        : Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: AppText.body(
+                              size: 16,
+                              weight: FontWeight.w600,
+                              color: p.ink,
+                            ),
+                          ),
                   ),
-                  const SizedBox(width: 44 + 12),
+                  if (!large) const SizedBox(width: 44 + 12),
                 ],
               ),
               builder: builder,
@@ -145,11 +163,19 @@ class _CoursesScreenState extends State<CoursesScreen> {
           key: const ValueKey('courses-list'),
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(20, top + 4, 20, 22),
+              padding: EdgeInsets.fromLTRB(20, top + 2, 20, 18),
               sliver: SliverToBoxAdapter(
-                child: _LargeHead(
-                  title: 'Courses',
-                  line: '${shown.length} subjects · $courses courses',
+                child: Padding(
+                  // Under the title, where its words start.
+                  padding: const EdgeInsets.only(left: 56),
+                  child: Text(
+                    '${shown.length} subjects · $courses courses',
+                    style: AppText.body(
+                      size: 14,
+                      height: 1.4,
+                      color: context.p.inkMuted,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -173,43 +199,6 @@ class _CoursesScreenState extends State<CoursesScreen> {
   }
 }
 
-/// A page's large title, as Apple Books and the area pages set theirs: the
-/// serif at 34, tight, and a quiet line under it; a subject's mark before
-/// it where there is one.
-class _LargeHead extends StatelessWidget {
-  const _LargeHead({required this.title, required this.line});
-  final String title;
-  final String line;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(
-            title,
-            style: AppText.display(
-              size: 34,
-              weight: FontWeight.w600,
-              height: 1.05,
-              spacing: -1,
-              color: p.ink,
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          line,
-          style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
-        ),
-      ],
-    );
-  }
-}
-
 /// A subject's mark in a small disc of its own colour, softly lit.
 class _MarkDisc extends StatelessWidget {
   const _MarkDisc({required this.subject, required this.size});
@@ -225,12 +214,8 @@ class _MarkDisc extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: c.withValues(alpha: dark ? 0.2 : 0.22),
-        border: Border.all(
-          color: c.withValues(alpha: dark ? 0.38 : 0.5),
-          width: 0.8,
-        ),
+        borderRadius: BorderRadius.circular(size * 0.3),
+        color: c.withValues(alpha: dark ? 0.22 : 0.18),
       ),
       child: _Mark(
         subject: subject.name,
@@ -318,10 +303,6 @@ BoxDecoration _glass(BuildContext context, {Color? wash, double radius = 22}) {
             ],
             stops: const [0, 0.75],
           ),
-    border: Border.all(
-      color: p.ink.withValues(alpha: dark ? 0.09 : 0.07),
-      width: 0.8,
-    ),
   );
 }
 
@@ -966,25 +947,111 @@ class CourseScreen extends StatelessWidget {
           );
           return ListView(
             key: const ValueKey('course-lessons'),
-            padding: EdgeInsets.fromLTRB(16, top + 8, 16, 48),
+            padding: EdgeInsets.fromLTRB(0, top + 8, 0, 48),
             children: [
-              _CourseHead(course: course, done: done, total: all.length),
-              for (final (int pi, CoursePart part) in course.parts.indexed) ...[
-                const SizedBox(height: 22),
-                _PartBanner(course: course, number: pi + 1, part: part),
-                _Trail(
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _CourseHead(
                   course: course,
-                  lessons: part.lessons,
-                  first: all.indexOf(part.lessons.first),
-                  nextAt: nextAt,
+                  done: done,
+                  total: all.length,
                 ),
-              ],
+              ),
+              for (final (int pi, CoursePart part) in course.parts.indexed)
+                _Atmosphere(
+                  color: course.color,
+                  left: pi.isEven,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 22),
+                        _PartBanner(course: course, number: pi + 1, part: part),
+                        _Trail(
+                          course: course,
+                          lessons: part.lessons,
+                          first: all.indexOf(part.lessons.first),
+                          nextAt: nextAt,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
             ],
           );
         },
       ),
     );
   }
+}
+
+/// The air a part of the trail stands in: its course's colour as a soft
+/// light from one side, the next part's from the other, so the page is
+/// never a dead black and never shows an edge — each glow is gone well
+/// before its part's box ends, and runs the screen's full width.
+class _Atmosphere extends StatelessWidget {
+  const _Atmosphere({
+    required this.color,
+    required this.left,
+    required this.child,
+  });
+
+  final Color color;
+  final bool left;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final double a = dark ? 0.22 : 0.13;
+    Gradient glow(Alignment at, double r, double k) => RadialGradient(
+      center: at,
+      radius: r,
+      colors: [
+        color.withValues(alpha: a * k),
+        color.withValues(alpha: a * k * 0.45),
+        color.withValues(alpha: 0),
+      ],
+      stops: const [0, 0.45, 1],
+    );
+    return CustomPaint(
+      painter: _GlowPainter([
+        glow(Alignment(left ? -0.9 : 0.9, -0.45), 0.95, 1),
+        glow(Alignment(left ? 0.85 : -0.85, 0.5), 0.8, 0.6),
+      ]),
+      child: child,
+    );
+  }
+}
+
+/// Radial glows over a box, each sized to the box's width so it fades out
+/// inside it.
+class _GlowPainter extends CustomPainter {
+  _GlowPainter(this.glows);
+  final List<Gradient> glows;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final Gradient g in glows) {
+      final RadialGradient r = g as RadialGradient;
+      final Alignment c = r.center as Alignment;
+      final Offset at = c.withinRect(Offset.zero & size);
+      final double radius = size.width * r.radius;
+      final Rect box = Rect.fromCircle(center: at, radius: radius);
+      canvas.drawRect(
+        box,
+        Paint()
+          ..shader = RadialGradient(
+            colors: r.colors,
+            stops: r.stops,
+          ).createShader(box),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GlowPainter old) => true;
 }
 
 class _CourseHead extends StatelessWidget {
@@ -1003,7 +1070,21 @@ class _CourseHead extends StatelessWidget {
     decoration: BoxDecoration(
       color: course.color,
       borderRadius: BorderRadius.circular(22),
-      boxShadow: const [BoxShadow(color: Colors.black, offset: Offset(0, 4))],
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color.lerp(course.color, Colors.white, 0.1)!,
+          Color.lerp(course.color, Colors.black, 0.08)!,
+        ],
+      ),
+      boxShadow: [
+        BoxShadow(
+          color: course.color.withValues(alpha: 0.28),
+          blurRadius: 36,
+          offset: const Offset(0, 14),
+        ),
+      ],
     ),
     child: Row(
       children: [
@@ -1231,8 +1312,16 @@ class _Stop extends StatelessWidget {
         size: 34,
         color: Colors.black,
       ),
-      _StopState.locked => Icon(Icons.lock_rounded, size: 26, color: c),
-      _ => Icon(kindIcon(lesson.kind), size: next ? 36 : 28, color: c),
+      _StopState.locked => Icon(
+        Icons.lock_rounded,
+        size: 22,
+        color: c.withValues(alpha: 0.55),
+      ),
+      _ => Icon(
+        kindIcon(lesson.kind),
+        size: next ? 36 : 28,
+        color: next ? inkOn(c) : legibleOn(c, p.surfaceRaised),
+      ),
     };
     return Positioned(
       left: center.dx - 80,
@@ -1248,7 +1337,13 @@ class _Stop extends StatelessWidget {
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: p.lineStrong),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.18),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
+                  ),
+                ],
               ),
               child: Text(
                 number == 1 ? 'Start here' : 'Continue',
@@ -1275,23 +1370,44 @@ class _Stop extends StatelessWidget {
               child: Container(
                 width: size,
                 height: size,
+                // Filled, never ringed: done and next in the course's
+                // colour (next lit from within), the rest a tonal disc.
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: state == _StopState.done ? c : const Color(0xFF1E1E1E),
-                  border: Border.all(
-                    color: state == _StopState.locked
-                        ? c.withValues(alpha: 0.45)
-                        : c,
-                    width: next ? 5 : 3.5,
-                  ),
+                  color: switch (state) {
+                    _StopState.done || _StopState.next => null,
+                    _StopState.open => Color.alphaBlend(
+                      c.withValues(alpha: p.isDark ? 0.2 : 0.16),
+                      p.surfaceRaised,
+                    ),
+                    _StopState.locked => Color.alphaBlend(
+                      c.withValues(alpha: p.isDark ? 0.08 : 0.07),
+                      p.surfaceRaised,
+                    ),
+                  },
+                  gradient: state == _StopState.done || state == _StopState.next
+                      ? LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color.lerp(c, Colors.white, 0.14)!,
+                            Color.lerp(c, Colors.black, 0.1)!,
+                          ],
+                        )
+                      : null,
                   boxShadow: [
                     if (next)
                       BoxShadow(
-                        color: c.withValues(alpha: 0.45),
-                        blurRadius: 22,
-                        spreadRadius: 4,
+                        color: c.withValues(alpha: p.isDark ? 0.5 : 0.4),
+                        blurRadius: 30,
+                        spreadRadius: 2,
+                      )
+                    else if (state == _StopState.done)
+                      BoxShadow(
+                        color: c.withValues(alpha: 0.25),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
                       ),
-                    const BoxShadow(color: Colors.black, offset: Offset(0, 4)),
                   ],
                 ),
                 alignment: Alignment.center,
@@ -1338,12 +1454,12 @@ class _Dashes extends CustomPainter {
         ..cubicTo(a.dx, a.dy + 60, b.dx, b.dy - 60, b.dx, b.dy);
       final Paint paint = Paint()
         ..color = i < reached ? on : off
-        ..strokeWidth = 7
+        ..strokeWidth = 5
         ..strokeCap = StrokeCap.round
         ..style = PaintingStyle.stroke;
       for (final m in path.computeMetrics()) {
-        for (double d = 0; d < m.length; d += 26) {
-          canvas.drawPath(m.extractPath(d, math.min(d + 13, m.length)), paint);
+        for (double d = 0; d < m.length; d += 18) {
+          canvas.drawPath(m.extractPath(d, math.min(d + 7, m.length)), paint);
         }
       }
     }

@@ -108,25 +108,14 @@ class AreaScreen extends StatelessWidget {
       child: MediaQuery.removePadding(
         context: context,
         removeTop: true,
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: 40),
-          children: [
-            // The area's hero: its colour as a soft light from the top, its
-            // mark, what it is and what it is for.
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    hue.withValues(alpha: p.isDark ? 0.30 : 0.34),
-                    hue.withValues(alpha: p.isDark ? 0.08 : 0.10),
-                    p.surface.withValues(alpha: 0),
-                  ],
-                  stops: const [0, 0.55, 1],
-                ),
-              ),
-              child: Padding(
+        child: _Washed(
+          hue: hue,
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 40),
+            children: [
+              // The area's hero: its colour as a soft light from the top, its
+              // mark, what it is and what it is for.
+              Padding(
                 // Under the way back, as tall as it stands.
                 padding: EdgeInsets.fromLTRB(20, top + 8 + 44 + 22, 20, 8),
                 child: Column(
@@ -138,16 +127,26 @@ class AreaScreen extends StatelessWidget {
                       height: 64,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: hue,
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color.lerp(hue, Colors.white, 0.12)!,
+                            Color.lerp(hue, Colors.black, 0.12)!,
+                          ],
+                        ),
                         borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: hue.withValues(alpha: p.isDark ? 0.4 : 0.3),
+                            blurRadius: 28,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
                       ),
-                      child: Icon(
-                        goalIcon(area),
-                        size: 30,
-                        color: inkOn(hue),
-                      ),
+                      child: Icon(goalIcon(area), size: 30, color: inkOn(hue)),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
                     Text(
                       l.areaUsefulFor.toUpperCase(),
                       style: AppText.label(
@@ -183,64 +182,64 @@ class AreaScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-            if (paths.isNotEmpty) ...[
-              const SizedBox(height: 22),
-              _SectionLabel(l.areaPaths(paths.length).toUpperCase()),
-              const SizedBox(height: 10),
-              _Group(
-                children: [
-                  for (final CardPath path in paths)
-                    _PathRow(
-                      key: ValueKey('area-path-${path.genre.id}'),
-                      app: app,
-                      path: path,
-                    ),
-                ],
-              ),
-            ],
-            if (moves.isNotEmpty) ...[
-              const SizedBox(height: 34),
-              _SectionTitle(l.areaMoves),
-              const SizedBox(height: 14),
-              SizedBox(
-                height: _MoveTile.height(context),
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: moves.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 12),
-                  itemBuilder: (context, i) => _MoveTile(
-                    key: ValueKey('area-move-${moves[i].$1.name}'),
-                    move: moves[i].$1,
-                    pill: moves[i].$2,
-                    onTap: () => _openCards(
-                      context,
-                      [for (final m in moves) m.$2],
-                      i,
-                      moveName(l, moves[i].$1),
-                      'area move',
+              if (paths.isNotEmpty) ...[
+                const SizedBox(height: 22),
+                _SectionLabel(l.areaPaths(paths.length).toUpperCase()),
+                const SizedBox(height: 10),
+                _Group(
+                  children: [
+                    for (final CardPath path in paths)
+                      _PathRow(
+                        key: ValueKey('area-path-${path.genre.id}'),
+                        app: app,
+                        path: path,
+                      ),
+                  ],
+                ),
+              ],
+              if (moves.isNotEmpty) ...[
+                const SizedBox(height: 34),
+                _SectionTitle(l.areaMoves),
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: _MoveTile.height(context),
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    itemCount: moves.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 12),
+                    itemBuilder: (context, i) => _MoveTile(
+                      key: ValueKey('area-move-${moves[i].$1.name}'),
+                      move: moves[i].$1,
+                      pill: moves[i].$2,
+                      onTap: () => _openCards(
+                        context,
+                        [for (final m in moves) m.$2],
+                        i,
+                        moveName(l, moves[i].$1),
+                        'area move',
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-            if (cards.isNotEmpty) ...[
-              const SizedBox(height: 34),
-              _SectionTitle(l.areaMoreCards),
-              const SizedBox(height: 12),
-              _MoreCards(
-                cards: cards,
-                onOpen: (i) => _openCards(
-                  context,
-                  cards,
-                  i,
-                  goalName(l, area),
-                  'area card',
+              ],
+              if (cards.isNotEmpty) ...[
+                const SizedBox(height: 34),
+                _SectionTitle(l.areaMoreCards),
+                const SizedBox(height: 12),
+                _MoreCards(
+                  cards: cards,
+                  onOpen: (i) => _openCards(
+                    context,
+                    cards,
+                    i,
+                    goalName(l, area),
+                    'area card',
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -511,11 +510,7 @@ class _PathRow extends StatelessWidget {
                       style: asideStyle,
                     ),
                   ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: 22,
-                  color: p.inkFaint,
-                ),
+                Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
               ],
             );
           },
@@ -755,6 +750,104 @@ class _CardLine extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The area's colour as a light from the top of the screen: drawn behind
+/// the page, going up with it as it scrolls, and staying put when the page
+/// is pulled down past its top, so no edge of it ever shows. It fades over
+/// a long, eased ramp into the page's own ground.
+class _Washed extends StatefulWidget {
+  const _Washed({required this.hue, required this.child});
+
+  final Color hue;
+  final Widget child;
+
+  @override
+  State<_Washed> createState() => _WashedState();
+}
+
+class _WashedState extends State<_Washed> {
+  final ValueNotifier<double> _at = ValueNotifier(0);
+
+  @override
+  void dispose() {
+    _at.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final double a = p.isDark ? 0.34 : 0.30;
+    final Color h = widget.hue;
+    const double tall = 640;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ValueListenableBuilder<double>(
+              valueListenable: _at,
+              builder: (context, at, child) => Stack(
+                children: [
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: -at.clamp(0.0, tall),
+                    height: tall,
+                    child: child!,
+                  ),
+                ],
+              ),
+              child: DecoratedBox(
+                key: const ValueKey('area-wash'),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      for (final double t in const [
+                        1.0,
+                        0.82,
+                        0.58,
+                        0.36,
+                        0.19,
+                        0.08,
+                        0.02,
+                        0.0,
+                      ])
+                        h.withValues(alpha: a * t),
+                    ],
+                    stops: const [0, 0.14, 0.3, 0.46, 0.62, 0.78, 0.9, 1],
+                  ),
+                ),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const Alignment(-0.7, -0.55),
+                      radius: 0.9,
+                      colors: [
+                        h.withValues(alpha: a * 0.45),
+                        h.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        NotificationListener<ScrollNotification>(
+          onNotification: (n) {
+            if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
+              _at.value = n.metrics.pixels;
+            }
+            return false;
+          },
+          child: widget.child,
+        ),
+      ],
     );
   }
 }
