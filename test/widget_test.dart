@@ -17,6 +17,7 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/data/reader_profile.dart';
+import 'package:astuto/data/story_day.dart';
 import 'package:astuto/debug_flags.dart';
 import 'package:astuto/l10n/l10n.dart';
 import 'package:astuto/legal.dart';
@@ -109,16 +110,22 @@ List<Pill> get _todaysFive {
   final ReaderProfile untold = ReaderProfile.read(weights: const {});
   // Three at random from the mix as it was set, which here is nothing at
   // all.
-  return dealDay(
-    date: DateTime.now(),
+  // On a story day one card of the five is a true story, as the app deals
+  // it (lib/data/story_day.dart).
+  return withDayStory(
+    dealDay(
+      date: DateTime.now(),
+      topics: kTopicOrder.toSet(),
+      weights: untold.weightsOn(0, const {}),
+      mix: const {},
+      levels: untold.levelsUnder(const {}),
+      own: _ownToday,
+      // The reader's first day, as the app counts it: the drawn cards lean
+      // hardest now.
+      day: 0,
+    ),
+    DateTime.now(),
     topics: kTopicOrder.toSet(),
-    weights: untold.weightsOn(0, const {}),
-    mix: const {},
-    levels: untold.levelsUnder(const {}),
-    own: _ownToday,
-    // The reader's first day, as the app counts it: the drawn cards lean
-    // hardest now.
-    day: 0,
   ).cards;
 }
 
@@ -2675,6 +2682,14 @@ void main() {
     for (var i = 0; i < kPillsPerDay; i++) {
       final Pill top = app.todaysDeck[i];
       final bool own = app.ownIdsToday.contains(top.id);
+      // A day's story plays full screen, not on a card's face, and is
+      // never one of the reader's own.
+      if (isStoryCard(top)) {
+        expect(own, isFalse, reason: top.id);
+        await _swipeCardAway(tester);
+        await _settle(tester);
+        continue;
+      }
       final PillCard face = tester
           .widgetList<PillCard>(
             find.byWidgetPredicate(

@@ -516,6 +516,10 @@ void main() {
       await tester.tap(inViewer(find.bySemanticsLabel('Close')).first);
       await _settle(tester);
       expect(find.byType(DeckViewerScreen), findsNothing);
+      // The five are read again inside Today, with the tab bar under them:
+      // closed, the reader is on Today, and goes back to Explore.
+      await tester.tap(find.byKey(const ValueKey('tab-Explore')));
+      await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('your-five')));
       await _settle(tester);
       expectFromTheFirst();

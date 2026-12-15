@@ -3807,7 +3807,7 @@ class _Compare extends StatelessWidget {
   /// Each thing's mark, its name, and whether the free plan has it.
   final List<(IconData, String, bool)> rows;
 
-  static const double _free = 56;
+  static const double _free = 64;
   static const double _plus = 76;
 
   @override
@@ -3901,11 +3901,15 @@ class _Compare extends StatelessWidget {
                       const Spacer(),
                       SizedBox(
                         width: _free,
-                        child: Text(
-                          l.paywallCompareFree.toUpperCase(),
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          style: head,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          child: FitText(
+                            l.paywallCompareFree.toUpperCase(),
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            minSize: 8,
+                            style: head,
+                          ),
                         ),
                       ),
                       SizedBox(
