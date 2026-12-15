@@ -2225,8 +2225,7 @@ const Map<String, String> kEmbeddedSummaries = {
  ]
 }
 ''',
-  'summaries/the-little-book-of-common-sense-investing.json?v=853b3110d14f':
-      r'''
+  'summaries/the-little-book-of-common-sense-investing.json?v=853b3110d14f': r'''
 {
  "format": 1,
  "book": "the-little-book-of-common-sense-investing",

@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612142158,
- "built": "2026-12-14T21:58:49Z",
+ "version": 202612152014,
+ "built": "2026-12-15T20:14:26Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -276131,7 +276131,8 @@ const String kEmbeddedBank = r'''
   "502": "thinking-z39",
   "503": "thinking-z35",
   "504": "thinking-book-factfulness-4",
-  "505": "thinking-z26"
+  "505": "thinking-z26",
+  "506": "thinking-h12"
  },
  "commons": {
   "1": [
@@ -281183,6 +281184,16 @@ const String kEmbeddedBank = r'''
    "sport-hot-hand-2",
    "nature-hidden-shark-toll",
    "psychology-reciprocity-2"
+  ],
+  "506": [
+   "life-choosing-work-5",
+   "technology-scams-1",
+   "pop_culture-manufactured-fame-1",
+   "weird_facts-covered-ferris-wheel",
+   "science-template-horizon",
+   "economics-hormuz-pipeline-shortfall",
+   "food-book-salt-fat-acid-heat-1",
+   "history-wet-sand-sled"
   ]
  },
  "summaries": {
