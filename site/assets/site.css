@@ -677,3 +677,15 @@ span.store-soon { cursor: default; }
   html { scroll-behavior: auto; }
   .foot-mark { animation: none; transform: none; }
 }
+
+/* No outlines: a plan to pick is a pane of glass, and the one picked is the lit one. */
+.pick { border: 0; background: rgba(242, 241, 236, .06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); transition: background .2s ease, box-shadow .2s ease; }
+.pick:hover { background: rgba(242, 241, 236, .1); }
+.pick[aria-pressed="true"] { background: rgba(242, 241, 236, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 30px -12px rgba(0, 0, 0, .6); }
+/* The same on every page: panes and fields of glass, no line round them. */
+.btn-ghost { border-color: transparent; background: rgba(242, 241, 236, .09); }
+.menu-toggle, .lang-toggle { border-color: transparent !important; background: rgba(242, 241, 236, .09); }
+.notify { border: 0; background: linear-gradient(180deg, rgba(242, 241, 236, .07), rgba(242, 241, 236, .03)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.notify-input { border-color: transparent; background: rgba(242, 241, 236, .08); }
+.notify-input:focus { border-color: transparent; background: rgba(242, 241, 236, .12); box-shadow: 0 0 0 3px rgba(242, 241, 236, .18); }
+.lang-to { border-color: transparent !important; background: rgba(242, 241, 236, .09); }
