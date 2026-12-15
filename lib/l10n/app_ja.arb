@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "読者の声",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "{language}からの翻訳",
- "paywallLangItalian": "イタリア語"
+ "paywallLangItalian": "イタリア語",
+ "paywallFoldLine": "あなたのレベルで1日5枚、身につくまで。",
+ "paywallTlToday": "今日",
+ "paywallTlTodayLine": "フルアクセス：すべてのカード、コース、本",
+ "paywallTlDay": "{day}日目",
+ "paywallTlRemindLine": "お知らせします",
+ "paywallTlAlmostLine": "無料体験がまもなく終了",
+ "paywallTlStartLine": "プラン開始。それまでに解約すれば無料",
+ "paywallMonthYear": "年{price}",
+ "paywallBestValue": "いちばんお得"
 }

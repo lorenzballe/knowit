@@ -8516,4 +8516,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallLangItalian => '이탈리아어';
+
+  @override
+  String get paywallFoldLine => '내 수준에 맞는 하루 5장, 기억에 남을 때까지.';
+
+  @override
+  String get paywallTlToday => '오늘';
+
+  @override
+  String get paywallTlTodayLine => '전체 이용: 모든 카드, 코스, 책';
+
+  @override
+  String paywallTlDay(int day) {
+    return '$day일째';
+  }
+
+  @override
+  String get paywallTlRemindLine => '알려 드려요';
+
+  @override
+  String get paywallTlAlmostLine => '체험이 곧 끝나요';
+
+  @override
+  String get paywallTlStartLine => '플랜 시작. 그 전에 해지하면 무료';
+
+  @override
+  String paywallMonthYear(String price) {
+    return '연 $price';
+  }
+
+  @override
+  String get paywallBestValue => '가장 저렴';
 }

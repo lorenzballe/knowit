@@ -9661,5 +9661,16 @@
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "Translated from {language}",
  "@paywallReviewTranslated": {"description": "Under a quoted review shown translated. language is the original language name, in the app language.", "placeholders": {"language": {"type": "String"}}},
- "paywallLangItalian": "Italian"
+ "paywallLangItalian": "Italian",
+ "paywallFoldLine": "Five cards a day at your level, until they stick.",
+ "paywallTlToday": "Today",
+ "paywallTlTodayLine": "Full access: every card, course and book unlocked",
+ "paywallTlDay": "Day {day}",
+ "paywallTlRemindLine": "We remind you",
+ "paywallTlAlmostLine": "Your trial is almost over",
+ "paywallTlStartLine": "Your plan starts. Cancel before and pay nothing",
+ "paywallMonthYear": "{price} a year",
+ "paywallBestValue": "Best value",
+ "@paywallTlDay": {"placeholders": {"day": {"type": "int"}}},
+ "@paywallMonthYear": {"placeholders": {"price": {"type": "String"}}}
 }

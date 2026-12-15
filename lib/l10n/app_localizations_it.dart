@@ -8937,4 +8937,38 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paywallLangItalian => 'italiano';
+
+  @override
+  String get paywallFoldLine =>
+      'Cinque carte al giorno al tuo livello, finché restano.';
+
+  @override
+  String get paywallTlToday => 'Oggi';
+
+  @override
+  String get paywallTlTodayLine =>
+      'Accesso completo: ogni carta, corso e libro sbloccato';
+
+  @override
+  String paywallTlDay(int day) {
+    return 'Giorno $day';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'Ti avvisiamo';
+
+  @override
+  String get paywallTlAlmostLine => 'La prova sta per finire';
+
+  @override
+  String get paywallTlStartLine =>
+      'Parte il piano. Annulla prima e non paghi nulla';
+
+  @override
+  String paywallMonthYear(String price) {
+    return '$price all\'anno';
+  }
+
+  @override
+  String get paywallBestValue => 'Più conveniente';
 }

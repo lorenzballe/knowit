@@ -413,7 +413,7 @@ void main() {
       await open(tester, PaywallLook.c);
       expect(headline(tester), 'Be the one nobody fools.');
       expect(
-        find.textContaining('Five cards a day at your level.'),
+        find.textContaining('Five cards a day at your level'),
         findsOneWidget,
       );
     });

@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "Wat lezers zeggen",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "Vertaald uit: {language}",
- "paywallLangItalian": "Italiaans"
+ "paywallLangItalian": "Italiaans",
+ "paywallFoldLine": "Vijf kaarten per dag op jouw niveau, tot ze blijven hangen.",
+ "paywallTlToday": "Vandaag",
+ "paywallTlTodayLine": "Volledige toegang: elke kaart, cursus en elk boek",
+ "paywallTlDay": "Dag {day}",
+ "paywallTlRemindLine": "We herinneren je",
+ "paywallTlAlmostLine": "Je proefperiode is bijna voorbij",
+ "paywallTlStartLine": "Je abonnement begint. Zeg eerder op en betaal niets",
+ "paywallMonthYear": "{price} per jaar",
+ "paywallBestValue": "Beste deal"
 }

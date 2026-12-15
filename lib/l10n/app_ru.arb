@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "Что говорят читатели",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "Перевод, язык оригинала: {language}",
- "paywallLangItalian": "итальянский"
+ "paywallLangItalian": "итальянский",
+ "paywallFoldLine": "Пять карточек в день на вашем уровне, пока не запомнятся.",
+ "paywallTlToday": "Сегодня",
+ "paywallTlTodayLine": "Полный доступ: все карточки, курсы и книги",
+ "paywallTlDay": "День {day}",
+ "paywallTlRemindLine": "Мы напомним",
+ "paywallTlAlmostLine": "Пробный период почти закончился",
+ "paywallTlStartLine": "Начинается подписка. Отмените раньше — ничего не платите",
+ "paywallMonthYear": "{price} в год",
+ "paywallBestValue": "Выгоднее всего"
 }

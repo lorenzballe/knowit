@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "Co mówią czytelnicy",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "Przetłumaczono z: {language}",
- "paywallLangItalian": "włoskiego"
+ "paywallLangItalian": "włoskiego",
+ "paywallFoldLine": "Pięć kart dziennie na twoim poziomie, aż zostaną w głowie.",
+ "paywallTlToday": "Dziś",
+ "paywallTlTodayLine": "Pełny dostęp: każda karta, kurs i książka",
+ "paywallTlDay": "Dzień {day}",
+ "paywallTlRemindLine": "Przypominamy ci",
+ "paywallTlAlmostLine": "Okres próbny zaraz się kończy",
+ "paywallTlStartLine": "Startuje plan. Anuluj wcześniej i nic nie płać",
+ "paywallMonthYear": "{price} rocznie",
+ "paywallBestValue": "Najlepsza oferta"
 }

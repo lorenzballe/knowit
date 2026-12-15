@@ -8478,4 +8478,35 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallLangItalian => 'イタリア語';
+
+  @override
+  String get paywallFoldLine => 'あなたのレベルで1日5枚、身につくまで。';
+
+  @override
+  String get paywallTlToday => '今日';
+
+  @override
+  String get paywallTlTodayLine => 'フルアクセス：すべてのカード、コース、本';
+
+  @override
+  String paywallTlDay(int day) {
+    return '$day日目';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'お知らせします';
+
+  @override
+  String get paywallTlAlmostLine => '無料体験がまもなく終了';
+
+  @override
+  String get paywallTlStartLine => 'プラン開始。それまでに解約すれば無料';
+
+  @override
+  String paywallMonthYear(String price) {
+    return '年$price';
+  }
+
+  @override
+  String get paywallBestValue => 'いちばんお得';
 }

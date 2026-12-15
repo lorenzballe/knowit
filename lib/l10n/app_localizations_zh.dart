@@ -8469,4 +8469,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallLangItalian => '意大利语';
+
+  @override
+  String get paywallFoldLine => '每天5张适合你水平的卡片，直到记住为止。';
+
+  @override
+  String get paywallTlToday => '今天';
+
+  @override
+  String get paywallTlTodayLine => '完整权限：所有卡片、课程和书籍';
+
+  @override
+  String paywallTlDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get paywallTlRemindLine => '我们会提醒你';
+
+  @override
+  String get paywallTlAlmostLine => '试用即将结束';
+
+  @override
+  String get paywallTlStartLine => '订阅开始。在此之前取消即可免费';
+
+  @override
+  String paywallMonthYear(String price) {
+    return '每年$price';
+  }
+
+  @override
+  String get paywallBestValue => '最划算';
 }

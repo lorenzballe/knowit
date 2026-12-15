@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "독자들의 이야기",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "{language}에서 번역됨",
- "paywallLangItalian": "이탈리아어"
+ "paywallLangItalian": "이탈리아어",
+ "paywallFoldLine": "내 수준에 맞는 하루 5장, 기억에 남을 때까지.",
+ "paywallTlToday": "오늘",
+ "paywallTlTodayLine": "전체 이용: 모든 카드, 코스, 책",
+ "paywallTlDay": "{day}일째",
+ "paywallTlRemindLine": "알려 드려요",
+ "paywallTlAlmostLine": "체험이 곧 끝나요",
+ "paywallTlStartLine": "플랜 시작. 그 전에 해지하면 무료",
+ "paywallMonthYear": "연 {price}",
+ "paywallBestValue": "가장 저렴"
 }

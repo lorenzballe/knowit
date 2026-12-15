@@ -364,6 +364,21 @@ String planPerDay(Plan plan, {String? locale}) {
   }
 }
 
+/// Twelve months of the month, in the store's currency: the honest year
+/// beside the yearly plan's.
+String monthTimesTwelve({String? locale}) {
+  final StoreProduct? m = Subscription.instance.monthly?.storeProduct;
+  if (m == null) return _euros(kMonthlyCents * 12);
+  try {
+    return NumberFormat.simpleCurrency(
+      locale: locale,
+      name: m.currencyCode,
+    ).format(m.price * 12);
+  } catch (_) {
+    return _euros((m.price * 1200).round());
+  }
+}
+
 /// How many days free [plan] starts with for this reader, or null when it
 /// is charged today. The store's word when it has answered — its
 /// introductory offer at no charge, for a reader it will still give it to
@@ -873,7 +888,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
   Widget _topRow(BuildContext context) {
     final l = context.l10n;
     final p = context.p;
-    final bool dark = p.isDark;
     return Row(
       children: [
         GestureDetector(
@@ -887,14 +901,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
             decoration: BoxDecoration(
               color: p.inverse,
               borderRadius: BorderRadius.circular(99),
-              boxShadow: [
-                if (dark)
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.4),
-                    blurRadius: 18,
-                    offset: const Offset(0, 6),
-                  ),
-              ],
             ),
             child: Text(
               l.plusNameCaps,
@@ -1014,6 +1020,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     final Widget top = _topRow(context);
 
+    // One short line under the headline, unless the door has something
+    // of the reader's own to say there: their numbers, their subjects.
+    final String foldLine = opening.line == l.paywallOutcomeLine
+        ? l.paywallFoldLine
+        : opening.line;
     final List<Widget> opener = [
       SizedBox(height: short ? 2 : 6),
       // What the reader becomes, not what the app has: the door's own
@@ -1031,9 +1042,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
       Padding(
         padding: EdgeInsets.only(top: short ? 6 : 10),
         child: FitText(
-          opening.line,
+          foldLine,
           key: const ValueKey('paywall-line'),
-          maxLines: 3,
+          maxLines: 2,
           minSize: 12.5,
           style: AppText.body(
             size: short ? 13.5 : 14.5,
@@ -1046,6 +1057,27 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     final _Offer offer = _offer;
     final bool canBuy = offer == _Offer.plans || offer == _Offer.preview;
+    // What happens next, in the room over the plans: the free days laid
+    // out where the plan starts with them, or what the reader gets where
+    // it does not.
+    final int? trialDays = canBuy && !widget.app.paidPlus
+        ? _freeDays(_shown)
+        : null;
+    opener.add(
+      Padding(
+        padding: EdgeInsets.only(top: short ? 18 : 28),
+        child: trialDays != null
+            ? _FoldTimeline(
+                key: const ValueKey('paywall-timeline'),
+                days: trialDays,
+                remind: _canRemind,
+              )
+            : _FoldOutcomes(
+                key: const ValueKey('paywall-outcomes'),
+                lines: [l.perkOwnFiveTitle, l.perkShelvesTitle, l.perkGapTitle],
+              ),
+      ),
+    );
     final Widget plans = canBuy
         ? _plansRow(context, stacked: scale >= 1.6)
         : _StorePanel(
@@ -1216,37 +1248,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
   List<Widget> _trustLines(BuildContext context, {required bool short}) {
     final l = context.l10n;
     if (widget.app.paidPlus) return const [];
-    final int? days = _freeDays(_shown);
-    if (days == null) {
-      return [
-        _CheckLine(
-          l.paywallChargedToday,
-          key: const ValueKey('paywall-cancel'),
-        ),
-      ];
-    }
-    final String locale = Localizations.localeOf(context).toString();
-    final String date = formatDay(
-      DateFormat.MMMd(locale),
-      DateTime.now().add(Duration(days: days)),
-    );
+    // With free days, the timeline over the plans says when to cancel and
+    // that the app reminds; here only the plain line.
     return [
-      Column(
+      _CheckLine(
+        _freeDays(_shown) != null ? l.cancelAnyTime : l.paywallChargedToday,
         key: const ValueKey('paywall-cancel'),
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _CheckLine(l.paywallTrustLine(date)),
-          if (_canRemind)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                l.paywallRemindNote,
-                key: const ValueKey('paywall-remind'),
-                textAlign: TextAlign.center,
-                style: _smallPrintStyle(context).copyWith(fontSize: 11.5),
-              ),
-            ),
-        ],
       ),
     ];
   }
@@ -1307,7 +1314,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 label: l.planMonthly,
                 price: _priceFor(Plan.month),
                 per: l.perMonthShort,
-                note: l.billedMonthly,
+                note: l.paywallMonthYear(
+                  monthTimesTwelve(
+                    locale: Localizations.localeOf(context).toString(),
+                  ),
+                ),
                 selected: shown == Plan.month,
                 onTap: () => _pick(Plan.month),
               ),
@@ -2831,34 +2842,33 @@ class _PlanTile extends StatelessWidget {
             // row inside it, so the two tiles stay the same height.
             if (badge != null)
               Positioned(
-                top: -12,
+                top: -11,
                 right: 16,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: (dark ? _perkHues : _perkHuesOnPaper)[1],
-                    borderRadius: BorderRadius.circular(99),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: dark ? 0.4 : 0.15,
-                        ),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
+                child: Semantics(
+                  label: '${context.l10n.paywallBestValue}, $badge',
+                  child: ExcludeSemantics(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 6,
                       ),
-                    ],
-                  ),
-                  child: Text(
-                    badge!,
-                    style: AppText.label(
-                      size: 10,
-                      weight: FontWeight.w700,
-                      spacing: 1.4,
-                      height: 1,
-                      color: dark ? const Color(0xFF0B0B0C) : Colors.white,
+                      decoration: BoxDecoration(
+                        color: Color.alphaBlend(
+                          p.ink.withValues(alpha: dark ? 0.16 : 0.09),
+                          p.surface,
+                        ),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(
+                        badge!,
+                        style: AppText.label(
+                          size: 10,
+                          weight: FontWeight.w700,
+                          spacing: 1.4,
+                          height: 1,
+                          color: p.ink,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -3325,6 +3335,145 @@ class _Reviews extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The free days, laid out: today, the reminder (or that the trial is
+/// nearly over, where the app cannot send one), and the day the plan
+/// starts. Filled dots joined by a soft line; no outlines.
+class _FoldTimeline extends StatelessWidget {
+  const _FoldTimeline({super.key, required this.days, required this.remind});
+
+  final int days;
+  final bool remind;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final p = context.p;
+    final List<Color> hues = p.isDark ? _perkHues : _perkHuesOnPaper;
+    final int warn = math.max(1, days - AppState.kTrialWarningDays);
+    final steps = [
+      (l.paywallTlToday, l.paywallTlTodayLine),
+      (
+        l.paywallTlDay(warn),
+        remind ? l.paywallTlRemindLine : l.paywallTlAlmostLine,
+      ),
+      (l.paywallTlDay(days), l.paywallTlStartLine),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (int i, (String at, String what)) in steps.indexed)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: 22,
+                  child: Column(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: 3),
+                        width: 14,
+                        height: 14,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: hues[i % hues.length],
+                        ),
+                      ),
+                      if (i < steps.length - 1)
+                        Expanded(
+                          child: Container(
+                            width: 3,
+                            margin: const EdgeInsets.symmetric(vertical: 3),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(2),
+                              color: p.ink.withValues(alpha: 0.1),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      bottom: i < steps.length - 1 ? 16 : 0,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          at,
+                          style: AppText.body(
+                            size: 15,
+                            weight: FontWeight.w700,
+                            height: 1.25,
+                            color: p.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          what,
+                          style: AppText.body(
+                            size: 13.5,
+                            height: 1.3,
+                            color: p.ink.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Without free days: what the reader gets, in three short rows.
+class _FoldOutcomes extends StatelessWidget {
+  const _FoldOutcomes({super.key, required this.lines});
+
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final List<Color> hues = p.isDark ? _perkHues : _perkHuesOnPaper;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (int i, String line) in lines.indexed)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.check_circle_rounded,
+                  size: 20,
+                  color: hues[i % hues.length],
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    line,
+                    style: AppText.body(
+                      size: 15,
+                      weight: FontWeight.w600,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

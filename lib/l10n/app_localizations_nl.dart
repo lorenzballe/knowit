@@ -8940,4 +8940,38 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paywallLangItalian => 'Italiaans';
+
+  @override
+  String get paywallFoldLine =>
+      'Vijf kaarten per dag op jouw niveau, tot ze blijven hangen.';
+
+  @override
+  String get paywallTlToday => 'Vandaag';
+
+  @override
+  String get paywallTlTodayLine =>
+      'Volledige toegang: elke kaart, cursus en elk boek';
+
+  @override
+  String paywallTlDay(int day) {
+    return 'Dag $day';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'We herinneren je';
+
+  @override
+  String get paywallTlAlmostLine => 'Je proefperiode is bijna voorbij';
+
+  @override
+  String get paywallTlStartLine =>
+      'Je abonnement begint. Zeg eerder op en betaal niets';
+
+  @override
+  String paywallMonthYear(String price) {
+    return '$price per jaar';
+  }
+
+  @override
+  String get paywallBestValue => 'Beste deal';
 }

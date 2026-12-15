@@ -12374,6 +12374,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Italian'**
   String get paywallLangItalian;
+
+  /// No description provided for @paywallFoldLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards a day at your level, until they stick.'**
+  String get paywallFoldLine;
+
+  /// No description provided for @paywallTlToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get paywallTlToday;
+
+  /// No description provided for @paywallTlTodayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Full access: every card, course and book unlocked'**
+  String get paywallTlTodayLine;
+
+  /// No description provided for @paywallTlDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String paywallTlDay(int day);
+
+  /// No description provided for @paywallTlRemindLine.
+  ///
+  /// In en, this message translates to:
+  /// **'We remind you'**
+  String get paywallTlRemindLine;
+
+  /// No description provided for @paywallTlAlmostLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial is almost over'**
+  String get paywallTlAlmostLine;
+
+  /// No description provided for @paywallTlStartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan starts. Cancel before and pay nothing'**
+  String get paywallTlStartLine;
+
+  /// No description provided for @paywallMonthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a year'**
+  String paywallMonthYear(String price);
+
+  /// No description provided for @paywallBestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Best value'**
+  String get paywallBestValue;
 }
 
 class _AppLocalizationsDelegate

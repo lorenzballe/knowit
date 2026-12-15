@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "Okurlar ne diyor",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "Çeviri, orijinal dil: {language}",
- "paywallLangItalian": "İtalyanca"
+ "paywallLangItalian": "İtalyanca",
+ "paywallFoldLine": "Seviyende günde beş kart, akılda kalana kadar.",
+ "paywallTlToday": "Bugün",
+ "paywallTlTodayLine": "Tam erişim: her kart, kurs ve kitap açık",
+ "paywallTlDay": "{day}. gün",
+ "paywallTlRemindLine": "Sana hatırlatırız",
+ "paywallTlAlmostLine": "Denemen bitmek üzere",
+ "paywallTlStartLine": "Planın başlar. Önce iptal et, hiçbir şey ödeme",
+ "paywallMonthYear": "Yılda {price}",
+ "paywallBestValue": "En avantajlı"
 }

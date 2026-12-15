@@ -9519,4 +9519,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallLangItalian => 'итальянский';
+
+  @override
+  String get paywallFoldLine =>
+      'Пять карточек в день на вашем уровне, пока не запомнятся.';
+
+  @override
+  String get paywallTlToday => 'Сегодня';
+
+  @override
+  String get paywallTlTodayLine => 'Полный доступ: все карточки, курсы и книги';
+
+  @override
+  String paywallTlDay(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'Мы напомним';
+
+  @override
+  String get paywallTlAlmostLine => 'Пробный период почти закончился';
+
+  @override
+  String get paywallTlStartLine =>
+      'Начинается подписка. Отмените раньше — ничего не платите';
+
+  @override
+  String paywallMonthYear(String price) {
+    return '$price в год';
+  }
+
+  @override
+  String get paywallBestValue => 'Выгоднее всего';
 }

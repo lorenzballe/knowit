@@ -8762,4 +8762,37 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallLangItalian => 'İtalyanca';
+
+  @override
+  String get paywallFoldLine =>
+      'Seviyende günde beş kart, akılda kalana kadar.';
+
+  @override
+  String get paywallTlToday => 'Bugün';
+
+  @override
+  String get paywallTlTodayLine => 'Tam erişim: her kart, kurs ve kitap açık';
+
+  @override
+  String paywallTlDay(int day) {
+    return '$day. gün';
+  }
+
+  @override
+  String get paywallTlRemindLine => 'Sana hatırlatırız';
+
+  @override
+  String get paywallTlAlmostLine => 'Denemen bitmek üzere';
+
+  @override
+  String get paywallTlStartLine =>
+      'Planın başlar. Önce iptal et, hiçbir şey ödeme';
+
+  @override
+  String paywallMonthYear(String price) {
+    return 'Yılda $price';
+  }
+
+  @override
+  String get paywallBestValue => 'En avantajlı';
 }

@@ -8470,4 +8470,42 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get paywallLangItalian =>
       _words.text('paywallLangItalian') ?? _base.paywallLangItalian;
+
+  @override
+  String get paywallFoldLine =>
+      _words.text('paywallFoldLine') ?? _base.paywallFoldLine;
+
+  @override
+  String get paywallTlToday =>
+      _words.text('paywallTlToday') ?? _base.paywallTlToday;
+
+  @override
+  String get paywallTlTodayLine =>
+      _words.text('paywallTlTodayLine') ?? _base.paywallTlTodayLine;
+
+  @override
+  String paywallTlDay(int day) =>
+      _words.format('paywallTlDay', localeName, {'day': day}) ??
+      _base.paywallTlDay(day);
+
+  @override
+  String get paywallTlRemindLine =>
+      _words.text('paywallTlRemindLine') ?? _base.paywallTlRemindLine;
+
+  @override
+  String get paywallTlAlmostLine =>
+      _words.text('paywallTlAlmostLine') ?? _base.paywallTlAlmostLine;
+
+  @override
+  String get paywallTlStartLine =>
+      _words.text('paywallTlStartLine') ?? _base.paywallTlStartLine;
+
+  @override
+  String paywallMonthYear(String price) =>
+      _words.format('paywallMonthYear', localeName, {'price': price}) ??
+      _base.paywallMonthYear(price);
+
+  @override
+  String get paywallBestValue =>
+      _words.text('paywallBestValue') ?? _base.paywallBestValue;
 }

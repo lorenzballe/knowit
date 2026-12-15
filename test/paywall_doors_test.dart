@@ -280,8 +280,8 @@ void main() {
       await open(tester, 'see the plans');
       expect(
         line(tester),
-        'Five cards a day at your level. The ones you miss come back until '
-        'they stick. And you see yourself change, week by week.',
+        // The everyday door's line, short: one line over the timeline.
+        'Five cards a day at your level, until they stick.',
       );
       // The free day as dealDay deals it: two of the reader's own, three the
       // morning after a week in a row.

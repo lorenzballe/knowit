@@ -2042,5 +2042,14 @@
  "paywallReviewsTitle": "读者怎么说",
  "paywallReviewSource": "Google Play",
  "paywallReviewTranslated": "译自{language}",
- "paywallLangItalian": "意大利语"
+ "paywallLangItalian": "意大利语",
+ "paywallFoldLine": "每天5张适合你水平的卡片，直到记住为止。",
+ "paywallTlToday": "今天",
+ "paywallTlTodayLine": "完整权限：所有卡片、课程和书籍",
+ "paywallTlDay": "第{day}天",
+ "paywallTlRemindLine": "我们会提醒你",
+ "paywallTlAlmostLine": "试用即将结束",
+ "paywallTlStartLine": "订阅开始。在此之前取消即可免费",
+ "paywallMonthYear": "每年{price}",
+ "paywallBestValue": "最划算"
 }
