@@ -327,7 +327,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'answering': 'Risposta',
       'saying_how_sure': 'Dire quanto sei sicuro',
       'calibrated': 'Calibrato',
-      'holding': 'Tenuta',
+      'holding': 'Memoria salda',
       'sharp': 'Lucido',
       'other': '$id',
     });

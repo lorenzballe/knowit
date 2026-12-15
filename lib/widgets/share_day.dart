@@ -208,11 +208,22 @@ class ShareDay extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => send(context, app, from: from),
         child: Container(
-          height: 34,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          height: 36,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          // Filled, frosted, without an edge: a hairline round a word read
+          // as a form's field, not as a thing to press.
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(17),
-            border: Border.all(color: context.p.line),
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                context.p.ink.withValues(alpha: context.p.isDark ? 0.13 : 0.08),
+                context.p.ink.withValues(
+                  alpha: context.p.isDark ? 0.07 : 0.045,
+                ),
+              ],
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

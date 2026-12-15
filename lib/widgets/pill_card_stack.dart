@@ -43,7 +43,12 @@ const double kDeckMargin = 18;
 /// The row over the deck on Today, and over the day's five read again: one
 /// height and one gap under it on both, so the card is one size on both.
 const double kTodayHeadHeight = 44;
-const double kTodayHeadGap = 12;
+
+/// The gap under that row. Twelve, with the deck's own ten of air above
+/// the card, left the card some forty points under the word Today on a
+/// phone: it read as set apart from its own page (the owner, 15 December
+/// 2026). Now the card stands right under the row and is the taller for it.
+const double kTodayHeadGap = 0;
 
 /// Drag sideways to advance, tap to flip — a stack of up to three cards
 /// peeking below the top one.
@@ -975,14 +980,25 @@ class _PillCardStackState extends State<PillCardStack>
   /// being a card and becomes a column.
   static const double _cardAspect = 1.82;
 
-  /// The least black kept above and below the deck.
+  /// The least black kept below the deck: room for the next card's edge.
   static const double _air = 10;
+
+  /// The least kept above it, under the row over the deck: little, so the
+  /// card stands with its page's head rather than apart from it.
+  static const double _airTop = 2;
+
+  /// The card's height in [box]: the room less the air above and below,
+  /// up to a card's tallest proportion.
+  static double heightIn(BoxConstraints box) => math.min(
+    math.max(0, box.maxHeight - _airTop - _air),
+    box.maxWidth * _cardAspect,
+  );
 
   /// How much of the card behind shows under the one being read, on every
   /// phone. It used to be sixteen points down less what the smaller card
   /// lost: eight on a small phone, five on a large one, where the sliver
   /// thinned to a line and its rounded ends to nothing.
-  static const double _peek = 10;
+  static const double _peek = 6;
 
   /// How much smaller each card further back is drawn.
   static const double _shrink = 0.035;
@@ -1011,38 +1027,45 @@ class _PillCardStackState extends State<PillCardStack>
       onNotification: (_) => true,
       child: NotificationListener<ScrollNotification>(
         onNotification: (_) => true,
-        child: Center(
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final double height = math.min(
-                math.max(0, box.maxHeight - _air * 2),
-                box.maxWidth * _cardAspect,
-              );
-              // The size a free card's page is drawn at, which it is told.
-              final Size card = Size(box.maxWidth, height);
-              if (card != _cardSize) {
-                _cardSize = card;
-                _queuePages();
-              }
-              final Pill? top = _top;
-              return SizedBox(
-                width: box.maxWidth,
-                height: height,
-                // A free card in front comes in whole: the deck is out of
-                // sight until its page has drawn, then the card and its
-                // drawing come in together, and the cards behind it with
-                // them, never first in its place (PageHold). A card that
-                // rises to the front from under a thrown one drew its page
-                // there, and is whole already.
-                child: PageHold(
-                  page: top == null ? null : _pages[top.id],
-                  // The frame before its page is made, held already, so it
-                  // does not show for a frame and then go.
-                  waiting: top != null && top.hasPage && WebSurfaces.available,
-                  child: Stack(children: _layers(context, visible, height)),
-                ),
-              );
-            },
+        // At the top of its room, under the row over it, rather than in
+        // its middle: where a tall phone leaves more than a card's tallest
+        // proportion, the black left over goes under the deck.
+        child: Padding(
+          padding: const EdgeInsets.only(top: _airTop),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final double height = heightIn(
+                  box.copyWith(maxHeight: box.maxHeight + _airTop),
+                );
+                // The size a free card's page is drawn at, which it is told.
+                final Size card = Size(box.maxWidth, height);
+                if (card != _cardSize) {
+                  _cardSize = card;
+                  _queuePages();
+                }
+                final Pill? top = _top;
+                return SizedBox(
+                  width: box.maxWidth,
+                  height: height,
+                  // A free card in front comes in whole: the deck is out of
+                  // sight until its page has drawn, then the card and its
+                  // drawing come in together, and the cards behind it with
+                  // them, never first in its place (PageHold). A card that
+                  // rises to the front from under a thrown one drew its page
+                  // there, and is whole already.
+                  child: PageHold(
+                    page: top == null ? null : _pages[top.id],
+                    // The frame before its page is made, held already, so it
+                    // does not show for a frame and then go.
+                    waiting:
+                        top != null && top.hasPage && WebSurfaces.available,
+                    child: Stack(children: _layers(context, visible, height)),
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -1355,131 +1378,136 @@ class _DeckSkeletonState extends State<DeckSkeleton>
       decoration: BoxDecoration(color: shape, shape: BoxShape.circle),
     );
 
-    return Center(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          // The deck's own measure (_PillCardStackState.build).
-          final double height = math.min(
-            math.max(0, box.maxHeight - _PillCardStackState._air * 2),
-            box.maxWidth * _PillCardStackState._cardAspect,
-          );
-          const double shrink = _PillCardStackState._shrink;
-          final double down = _PillCardStackState._peek + height * shrink / 2;
-          // The question's lines at the size a card sets its question.
-          final double q = math.max(height * 0.034, 18) * 0.92;
-          final double inner = box.maxWidth - 52;
-          final Widget shapes = Padding(
-            padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // The head: the subject's mark and name, the chip.
-                Row(
-                  children: [
-                    round(14),
-                    const SizedBox(width: 9),
-                    bar(inner * 0.22, 10),
-                    const Spacer(),
-                    bar(inner * 0.3, 22),
-                  ],
-                ),
-                SizedBox(height: height * 0.045),
-                // The question.
-                bar(inner * 0.94, q, radius: 7),
-                SizedBox(height: q * 0.45),
-                bar(inner * 0.86, q, radius: 7),
-                SizedBox(height: q * 0.45),
-                bar(inner * 0.58, q, radius: 7),
-                SizedBox(height: height * 0.05),
-                // The drawing.
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: shape.withValues(alpha: shape.a * 0.7),
-                      borderRadius: BorderRadius.circular(22),
-                    ),
+    return Padding(
+      padding: const EdgeInsets.only(top: _PillCardStackState._airTop),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // The deck's own measure (_PillCardStackState.build).
+            final double height = _PillCardStackState.heightIn(
+              box.copyWith(
+                maxHeight: box.maxHeight + _PillCardStackState._airTop,
+              ),
+            );
+            const double shrink = _PillCardStackState._shrink;
+            final double down = _PillCardStackState._peek + height * shrink / 2;
+            // The question's lines at the size a card sets its question.
+            final double q = math.max(height * 0.034, 18) * 0.92;
+            final double inner = box.maxWidth - 52;
+            final Widget shapes = Padding(
+              padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // The head: the subject's mark and name, the chip.
+                  Row(
+                    children: [
+                      round(14),
+                      const SizedBox(width: 9),
+                      bar(inner * 0.22, 10),
+                      const Spacer(),
+                      bar(inner * 0.3, 22),
+                    ],
                   ),
-                ),
-                SizedBox(height: height * 0.045),
-                // The foot: the line to bring it up with, save and share.
-                Row(
-                  children: [
-                    bar(inner * 0.36, 10),
-                    const Spacer(),
-                    round(34),
-                    const SizedBox(width: 10),
-                    round(34),
-                  ],
-                ),
-              ],
-            ),
-          );
-          return SizedBox(
-            key: const ValueKey('deck-skeleton-card'),
-            width: box.maxWidth,
-            height: height,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                // The edge of the card behind, as the deck shows it.
-                Positioned.fill(
-                  child: Transform(
-                    alignment: Alignment.center,
-                    transform: Matrix4.identity()
-                      ..translateByDouble(0.0, down, 0.0, 1.0)
-                      ..scaleByDouble(1 - shrink, 1 - shrink, 1.0, 1.0),
-                    child: DecoratedBox(
+                  SizedBox(height: height * 0.045),
+                  // The question.
+                  bar(inner * 0.94, q, radius: 7),
+                  SizedBox(height: q * 0.45),
+                  bar(inner * 0.86, q, radius: 7),
+                  SizedBox(height: q * 0.45),
+                  bar(inner * 0.58, q, radius: 7),
+                  SizedBox(height: height * 0.05),
+                  // The drawing.
+                  Expanded(
+                    child: Container(
                       decoration: BoxDecoration(
-                        color: behind,
-                        borderRadius: BorderRadius.circular(34),
+                        color: shape.withValues(alpha: shape.a * 0.7),
+                        borderRadius: BorderRadius.circular(22),
                       ),
                     ),
                   ),
-                ),
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: card,
-                      borderRadius: BorderRadius.circular(34),
-                    ),
-                    // The light lights the shapes alone, never the card's
-                    // ground between them.
-                    child: AnimatedBuilder(
-                      animation: _light,
-                      builder: (context, child) {
-                        final double v = _light.value;
-                        if (v >= _crossing) return child!;
-                        final double t = Curves.easeInOut.transform(
-                          v / _crossing,
-                        );
-                        return ShaderMask(
-                          blendMode: BlendMode.srcATop,
-                          shaderCallback: (rect) {
-                            // A band a third of the card wide, leaning a
-                            // little, from off the left edge to off the right.
-                            final double x = -0.45 + t * 1.9;
-                            return LinearGradient(
-                              begin: Alignment(x * 2 - 1 - 0.7, -0.25),
-                              end: Alignment(x * 2 - 1 + 0.7, 0.25),
-                              colors: [
-                                glow.withValues(alpha: 0),
-                                glow,
-                                glow.withValues(alpha: 0),
-                              ],
-                              stops: const [0, 0.5, 1],
-                            ).createShader(rect);
-                          },
-                          child: child,
-                        );
-                      },
-                      child: shapes,
+                  SizedBox(height: height * 0.045),
+                  // The foot: the line to bring it up with, save and share.
+                  Row(
+                    children: [
+                      bar(inner * 0.36, 10),
+                      const Spacer(),
+                      round(34),
+                      const SizedBox(width: 10),
+                      round(34),
+                    ],
+                  ),
+                ],
+              ),
+            );
+            return SizedBox(
+              key: const ValueKey('deck-skeleton-card'),
+              width: box.maxWidth,
+              height: height,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  // The edge of the card behind, as the deck shows it.
+                  Positioned.fill(
+                    child: Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.identity()
+                        ..translateByDouble(0.0, down, 0.0, 1.0)
+                        ..scaleByDouble(1 - shrink, 1 - shrink, 1.0, 1.0),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: behind,
+                          borderRadius: BorderRadius.circular(34),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                  Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: card,
+                        borderRadius: BorderRadius.circular(34),
+                      ),
+                      // The light lights the shapes alone, never the card's
+                      // ground between them.
+                      child: AnimatedBuilder(
+                        animation: _light,
+                        builder: (context, child) {
+                          final double v = _light.value;
+                          if (v >= _crossing) return child!;
+                          final double t = Curves.easeInOut.transform(
+                            v / _crossing,
+                          );
+                          return ShaderMask(
+                            blendMode: BlendMode.srcATop,
+                            shaderCallback: (rect) {
+                              // A band a third of the card wide, leaning a
+                              // little, from off the left edge to off the right.
+                              final double x = -0.45 + t * 1.9;
+                              return LinearGradient(
+                                begin: Alignment(x * 2 - 1 - 0.7, -0.25),
+                                end: Alignment(x * 2 - 1 + 0.7, 0.25),
+                                colors: [
+                                  glow.withValues(alpha: 0),
+                                  glow,
+                                  glow.withValues(alpha: 0),
+                                ],
+                                stops: const [0, 0.5, 1],
+                              ).createShader(rect);
+                            },
+                            child: child,
+                          );
+                        },
+                        child: shapes,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

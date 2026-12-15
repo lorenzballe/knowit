@@ -315,7 +315,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String youSaidPercentSure(int n) {
-    return 'Du warst dir zu $n % sicher';
+    return 'Du warst dir zu $n % sicher';
   }
 
   @override
@@ -2501,7 +2501,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String verdictSure(int pct) {
-    return 'Du warst dir zu $pct % sicher.';
+    return 'Du warst dir zu $pct % sicher.';
   }
 
   @override
@@ -5102,7 +5102,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String betsYouWereSure(int pct) {
-    return 'Du warst dir zu $pct % sicher.';
+    return 'Du warst dir zu $pct % sicher.';
   }
 
   @override
