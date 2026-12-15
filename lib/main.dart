@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'analytics.dart';
 import 'books/book_player_view.dart' show BookPlayerHost, BookPlayerRoom;
+import 'courses/course_catalog.dart';
 import 'courses/mini_dock.dart' show MiniDock;
 import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
@@ -294,6 +295,9 @@ class _AstutoAppState extends State<AstutoApp> {
     // A newer remote document redraws the whole app, as a change of state
     // does: its words, its Explore and its looks are everywhere.
     Remote.revision.addListener(_onChanged);
+    // And newer courses, published with the site (CourseCatalog): wherever
+    // a course is listed, it is there at once.
+    CourseCatalog.revision.addListener(_onChanged);
     _app.init();
   }
 
@@ -305,6 +309,7 @@ class _AstutoAppState extends State<AstutoApp> {
   void dispose() {
     _app.removeListener(_onChanged);
     Remote.revision.removeListener(_onChanged);
+    CourseCatalog.revision.removeListener(_onChanged);
     super.dispose();
   }
 

@@ -28,6 +28,10 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
+  // Courses are published with the site; these shots use the tests' fixture.
+  CourseCatalog.adopt(
+    CoursesDoc.parse(File('test/data/courses_fixture.json').readAsStringSync()),
+  );
   setUpAll(_loadFonts);
   const Size phone = Size(402, 874);
   Future<void> shot(WidgetTester tester, Widget w, String name) async {
@@ -52,7 +56,7 @@ void main() {
     await expectLater(find.byWidget(w), matchesGoldenFile('shots/$name.png'));
   }
 
-  final Course c = kCourses[21];
+  final Course c = kCourses[2];
   testWidgets('list', (t) => shot(t, const CoursesScreen(), 'courses-list'));
   testWidgets('course', (t) => shot(t, CourseScreen(course: c), 'course'));
   testWidgets('course progressed', (t) async {

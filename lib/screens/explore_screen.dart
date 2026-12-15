@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../courses/course_catalog.dart';
 import '../l10n/l10n.dart';
 
 import '../data/goals.dart' show Goal;
@@ -555,6 +556,8 @@ class ExploreScreenState extends State<ExploreScreen>
         // of the week's skill comes and goes with it.
         DebugLooks.learn,
         Remote.revision,
+        // Courses published since the build: Learn's shelf has them at once.
+        CourseCatalog.revision,
       ]),
       builder: (context, _) => _sections(
         context,

@@ -1,5 +1,5 @@
 /// Which long course goes on from a mini-course (a ten-card theme,
-/// lib/explore/blocks/core/paths_block.dart): the course on the same
+/// lib/explore/blocks/core/paths_block.dart): the course that names the
 /// theme, where there is one. A mini-course read through says "Continue
 /// with the course"; a theme without a real course says nothing.
 library;
@@ -15,62 +15,12 @@ import 'cover.dart';
 import 'courses.dart';
 import 'courses_screen.dart';
 
-/// A theme (a genre id) to the course (a course id) that goes on from it.
-const Map<String, String> kThemeCourse = {
-  'economics.money_and_banks': 'economics-0',
-  'economics.pricing_tricks': 'economics-1',
-  'economics.markets_and_hype': 'economics-1',
-  'economics.crises': 'economics-2',
-  'sport.training': 'sport-0',
-  'sport.olympics': 'sport-2',
-  'nature.trees_and_forests': 'nature-0',
-  'nature.animal_senses': 'nature-1',
-  'nature.oceans': 'nature-2',
-  'science.how_science_knows': 'science-0',
-  'science.spot_bad_science': 'science-2',
-  'maths.everyday_maths': 'maths-0',
-  'maths.shapes': 'maths-1',
-  'maths.puzzles': 'maths-2',
-  'language.word_origins': 'language-0',
-  'language.say_it_clearly': 'language-2',
-  'technology.the_internet': 'technology-0',
-  'technology.old_machines': 'technology-1',
-  'technology.ai': 'technology-2',
-  'technology.using_ai_well': 'technology-2',
-  'space.black_holes': 'space-1',
-  'space.stars_and_light': 'space-1',
-  'space.rockets': 'space-2',
-  'philosophy.big_questions': 'philosophy-0',
-  'philosophy.ethics': 'philosophy-1',
-  'philosophy.ancient_thinkers': 'philosophy-2',
-  'cinema.how_films_are_made': 'cinema-0',
-  'cinema.films_and_history': 'cinema-2',
-  'psychology.bias': 'psychology-0',
-  'psychology.memory': 'psychology-1',
-  'psychology.habits': 'psychology-2',
-  'music.why_songs_work': 'music-0',
-  'music.composers': 'music-2',
-  'art.look_closer': 'art-0',
-  'art.modern_art': 'art-1',
-  'medicine.medical_history': 'medicine-0',
-  'medicine.vaccines': 'medicine-1',
-  'medicine.antibiotics': 'medicine-1',
-  'medicine.judge_a_treatment': 'medicine-2',
-  'food.cooking_science': 'food-0',
-  'food.food_history': 'food-1',
-  'food.eat_smarter': 'food-2',
-  'history.ancient_rome': 'history-0',
-  'life.money_and_time': 'life-0',
-  'life.decisions': 'life-1',
-  'life.relationships': 'life-2',
-};
-
-/// The course that goes on from theme [genreId], or null.
+/// The course that goes on from theme [genreId] (a genre id), or null: the
+/// first course that names it among its `themes` (tool/courses/src/), so a
+/// course published later links its mini-course with no build.
 Course? courseForTheme(String genreId) {
-  final String? id = kThemeCourse[genreId];
-  if (id == null) return null;
   for (final Course c in kCourses) {
-    if (c.id == id) return c;
+    if (c.themes.contains(genreId)) return c;
   }
   return null;
 }

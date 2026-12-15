@@ -4,10 +4,12 @@
 //
 // What is read is the server's own: a story by its id in the papers of the
 // last week (news/{date}, as newsToday hands them to the phones), a lesson by
-// its id in the courses the functions are deployed with (data/courses.json,
-// written from the app's own lib/courses/courses.dart by
-// test/courses_server_copy_test.dart, which fails while the two differ).
-// What the phone sends is ids, never words.
+// its id in the courses as the site publishes them (courses/courses.json,
+// written by tool/courses/bundle.py, the very document the phones read): the
+// copy the functions were deployed with (data/courses.json, the same bytes),
+// and the site's whenever its note names a newer one, so a course published
+// after the deploy is read aloud with no deploy (currentLessons). What the
+// phone sends is ids, never words.
 //
 // Each text is read once for every reader alike, and kept in Storage under
 // the hash of its words and how they were read (voiceClipKey): a story or a
@@ -165,27 +167,47 @@ export function newsSpoken(stories: NewsStory[], brief: boolean): string {
 /** Where the functions find the courses they were deployed with. */
 const COURSES = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'courses.json');
 
+/** Where the site publishes the courses, and the note that names them: the
+ * phones' own (lib/courses/course_catalog.dart). */
+export const COURSES_URL = 'https://astutetheapp.com/courses/courses.json';
+export const COURSES_VERSION_URL = 'https://astutetheapp.com/courses/version.json';
+
+/** How long the courses in hand are trusted before the note is asked again. */
+export const COURSES_FRESH_MS = 10 * 60 * 1000;
+
 /** A lesson as the app has it: its title and its paragraphs. */
 export interface LessonText {
   title: string;
   paragraphs: string[];
 }
 
-/** The courses' lessons by id. */
-export type Lessons = ReadonlyMap<string, LessonText>;
+/** The courses' lessons by id, and the hash of the document they came in. */
+export type Lessons = ReadonlyMap<string, LessonText> & { hash?: string };
 
-/** [text] read as the courses' copy, or an empty map for anything else. */
+function lessonsOf(list: unknown, out: Map<string, LessonText>): void {
+  if (!Array.isArray(list)) return;
+  for (const l of list as { id?: unknown; title?: unknown; paragraphs?: unknown }[]) {
+    if (typeof l?.id !== 'string' || typeof l.title !== 'string' || !Array.isArray(l.paragraphs)) continue;
+    const paragraphs = l.paragraphs.filter((p): p is string => typeof p === 'string' && p.trim().length > 0);
+    if (paragraphs.length === 0) continue;
+    out.set(l.id, { title: l.title, paragraphs });
+  }
+}
+
+/** [text] read as a document of courses (tool/courses/bundle.py: courses,
+ * each in parts, each part its lessons), or an empty map for anything else. */
 export function parseCourses(text: string): Lessons {
-  const out = new Map<string, LessonText>();
+  const out = new Map<string, LessonText>() as Map<string, LessonText> & { hash?: string };
   try {
-    const doc = JSON.parse(text) as { courses?: unknown };
+    const doc = JSON.parse(text) as { hash?: unknown; courses?: unknown };
     if (!Array.isArray(doc.courses)) return out;
-    for (const c of doc.courses as { lessons?: unknown }[]) {
-      if (!Array.isArray(c?.lessons)) continue;
-      for (const l of c.lessons as { id?: unknown; title?: unknown; paragraphs?: unknown }[]) {
-        if (typeof l?.id !== 'string' || typeof l.title !== 'string' || !Array.isArray(l.paragraphs)) continue;
-        out.set(l.id, { title: l.title, paragraphs: l.paragraphs.filter((p): p is string => typeof p === 'string') });
+    if (typeof doc.hash === 'string') out.hash = doc.hash;
+    for (const c of doc.courses as { parts?: unknown; lessons?: unknown }[]) {
+      if (Array.isArray(c?.parts)) {
+        for (const p of c.parts as { lessons?: unknown }[]) lessonsOf(p?.lessons, out);
       }
+      // A course written as one list of lessons, with no parts.
+      lessonsOf(c?.lessons, out);
     }
   } catch {
     // Not the courses: nothing to read.
@@ -193,18 +215,53 @@ export function parseCourses(text: string): Lessons {
   return out;
 }
 
-let held: Lessons | null = null;
-
-/** The courses the deploy carries, read once. */
-export function deployedLessons(): Lessons {
-  if (held) return held;
+/** The courses the deploy carries. */
+export function bundledLessons(path: string = COURSES): Lessons {
   try {
-    held = parseCourses(readFileSync(COURSES, 'utf8'));
+    return parseCourses(readFileSync(path, 'utf8'));
   } catch {
-    held = new Map();
+    return new Map();
   }
-  return held;
 }
+
+/**
+ * The courses, kept current as the knobs are (knobs.ts, knobsReader): the
+ * deploy's copy to begin with; then, at most every [COURSES_FRESH_MS], the
+ * site's note asked, and the document fetched only when the note names
+ * another. A document whose hash is not the note's (a cache on the way) is
+ * taken next time; a site that does not answer leaves the courses in hand.
+ */
+export function lessonsReader(
+  fetcher: typeof fetch = fetch,
+  start: () => Lessons = bundledLessons,
+  now: () => number = Date.now,
+): () => Promise<Lessons> {
+  let current: Lessons | null = null;
+  let checkedAt = Number.NEGATIVE_INFINITY;
+  return async () => {
+    current ??= start();
+    const at = now();
+    if (at - checkedAt < COURSES_FRESH_MS) return current;
+    checkedAt = at;
+    try {
+      const note = await fetcher(COURSES_VERSION_URL);
+      if (!note.ok) return current;
+      const { hash } = (await note.json()) as { hash?: unknown };
+      if (typeof hash !== 'string' || hash === current.hash) return current;
+      const body = await fetcher(COURSES_URL);
+      if (!body.ok) return current;
+      const got = parseCourses(await body.text());
+      if (got.hash !== hash) return current;
+      current = got;
+    } catch {
+      // The courses in hand stand.
+    }
+    return current;
+  };
+}
+
+/** The courses the functions read aloud from: the deploy's, then the site's. */
+export const currentLessons = lessonsReader();
 
 /** What a lesson says aloud, as the phone's Lesson.script has it: its title,
  * then its paragraphs. */
@@ -237,13 +294,14 @@ export function readVoiceAsk(data: unknown): VoiceAsk | null {
 export interface VoiceSource {
   /** The stories of the last week's papers by id. */
   stories(): Promise<ReadonlyMap<string, NewsStory>>;
-  lessons(): Lessons;
+  /** The courses' lessons by id. */
+  lessons(): Lessons | Promise<Lessons>;
 }
 
 /** The words [ask] names, or null when any of them is not the server's. */
 export async function textOf(ask: VoiceAsk, source: VoiceSource): Promise<{ text: string; label: string } | null> {
   if (ask.kind === 'lesson') {
-    const l = source.lessons().get(ask.lesson);
+    const l = (await source.lessons()).get(ask.lesson);
     if (!l) return null;
     const text = lessonSpoken(l);
     return text ? { text, label: `lesson:${ask.lesson}` } : null;

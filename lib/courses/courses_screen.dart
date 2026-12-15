@@ -37,10 +37,10 @@ IconData kindIcon(LessonKind k) => switch (k) {
   LessonKind.watch => Icons.play_circle_fill_rounded,
 };
 
-String kindName(LessonKind k) => switch (k) {
-  LessonKind.read => 'Read',
-  LessonKind.listen => 'Listen',
-  LessonKind.watch => 'Watch',
+String kindName(BuildContext context, LessonKind k) => switch (k) {
+  LessonKind.read => context.l10n.lessonKindRead,
+  LessonKind.listen => context.l10n.lessonKindListen,
+  LessonKind.watch => context.l10n.lessonKindWatch,
 };
 
 /// A plain page frame: the way back and a title over the page, which runs
@@ -119,6 +119,55 @@ class _Page extends StatelessWidget {
   }
 }
 
+// ── No course yet ───────────────────────────────────────────────────────
+
+/// What a page of courses says while none is published: a quiet mark, that
+/// they are on their way, and what is ready meanwhile.
+class NoCourses extends StatelessWidget {
+  const NoCourses({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Center(
+      key: const ValueKey('no-courses'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(36, 24, 36, 80),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.surfaceRaised,
+              ),
+              child: Icon(
+                Icons.auto_stories_rounded,
+                size: 28,
+                color: p.inkMuted,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              context.l10n.coursesEmptyTitle,
+              textAlign: TextAlign.center,
+              style: AppText.display(size: 24, height: 1.15, color: p.ink),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              context.l10n.coursesEmptyLine,
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 15, height: 1.45, color: p.inkMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ── All subjects ────────────────────────────────────────────────────────
 
 /// Every subject as a glass tile under a large title: its mark, its name,
@@ -153,6 +202,18 @@ class _CoursesScreenState extends State<CoursesScreen> {
         if (coursesOf(s.key).isNotEmpty) s,
     ];
     final int courses = shown.fold(0, (n, s) => n + coursesOf(s.key).length);
+    if (shown.isEmpty) {
+      // No course published yet: nothing leads here then, but a page
+      // already open when the courses went says so calmly.
+      return _Page(
+        title: context.l10n.learnCoursesTitle,
+        large: true,
+        builder: (context, top) => Padding(
+          padding: EdgeInsets.only(top: top),
+          child: const NoCourses(),
+        ),
+      );
+    }
     return _Page(
       title: context.l10n.learnCoursesTitle,
       large: true,
@@ -179,7 +240,13 @@ class _CoursesScreenState extends State<CoursesScreen> {
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 32),
+              // The last row clear of the home bar.
+              padding: EdgeInsets.fromLTRB(
+                12,
+                0,
+                12,
+                32 + MediaQuery.paddingOf(context).bottom,
+              ),
               sliver: SliverList.builder(
                 itemCount: shown.length,
                 itemBuilder: (context, i) => _SubjectTile(
@@ -393,6 +460,12 @@ class SubjectCoursesScreen extends StatelessWidget {
   Widget _list(BuildContext context, double top) {
     final p = context.p;
     final List<Course> shown = coursesOf(subject.key);
+    if (shown.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.only(top: top + 56),
+        child: const NoCourses(),
+      );
+    }
     final List<Lesson> all = [for (final c in shown) ...c.lessons];
     final int minutes = shown.fold(0, (n, c) => n + c.minutes);
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
@@ -404,12 +477,13 @@ class SubjectCoursesScreen extends StatelessWidget {
       final int d = CourseProgress.instance.doneIn(c.lessons.map((l) => l.id));
       return d > 0 && d < c.lessons.length;
     });
-    final String count = shown.length == 1
-        ? '1 course'
-        : '${shown.length} courses';
+    final l = context.l10n;
+    final String count = l.coursesCount(shown.length);
     return ListView(
       key: const ValueKey('subject-courses'),
-      padding: const EdgeInsets.only(bottom: 40),
+      padding: EdgeInsets.only(
+        bottom: 40 + MediaQuery.paddingOf(context).bottom,
+      ),
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
@@ -430,7 +504,7 @@ class SubjectCoursesScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'COURSES',
+                      l.learnCoursesTitle.toUpperCase(),
                       style: AppText.label(
                         size: 12,
                         weight: FontWeight.w700,
@@ -455,9 +529,9 @@ class SubjectCoursesScreen extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(
                       done == 0
-                          ? '$count · ${all.length} lessons · '
-                                '${_hours(minutes)}'
-                          : '$count · $done of ${all.length} lessons done',
+                          ? '$count · ${l.lessonsCount(all.length)} · '
+                                '${_hours(context, minutes)}'
+                          : '$count · ${l.lessonsDoneOf(done, all.length)}',
                       style: AppText.body(
                         size: 15,
                         height: 1.4,
@@ -487,10 +561,11 @@ class SubjectCoursesScreen extends StatelessWidget {
 }
 
 /// Minutes said as a reader would: "64 min", "3 h 12 min".
-String _hours(int minutes) {
-  if (minutes < 60) return '$minutes min';
+String _hours(BuildContext context, int minutes) {
+  final l = context.l10n;
+  if (minutes < 60) return l.minutesLabel(minutes);
   final int h = minutes ~/ 60, m = minutes % 60;
-  return m == 0 ? '$h h' : '$h h $m min';
+  return m == 0 ? l.hoursLabel(h) : l.hoursMinutesLabel(h, m);
 }
 
 /// A subject's colour as ink that reads on the page.
@@ -539,10 +614,10 @@ class _CourseCard extends StatelessWidget {
       p.surfaceRaised,
     );
     final String meta = finished
-        ? 'Finished · ${all.length} lessons'
+        ? '${context.l10n.sjFinished} · ${context.l10n.lessonsCount(all.length)}'
         : done == 0
-        ? '${all.length} lessons · ${course.minutes} min'
-        : '$done of ${all.length} lessons';
+        ? context.l10n.learnCourseDuration(all.length, course.minutes)
+        : context.l10n.sjLessons(done, all.length);
     return Semantics(
       button: true,
       child: GestureDetector(
@@ -646,7 +721,7 @@ class _CourseCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'Continue',
+                            context.l10n.sjContinue,
                             style: AppText.body(
                               size: 14,
                               weight: FontWeight.w700,
@@ -762,8 +837,11 @@ class CourseTile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     done == 0
-                        ? '${all.length} lessons · ${course.minutes} min'
-                        : '$done of ${all.length} lessons',
+                        ? context.l10n.learnCourseDuration(
+                            all.length,
+                            course.minutes,
+                          )
+                        : context.l10n.sjLessons(done, all.length),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.body(
@@ -849,7 +927,9 @@ class CourseScreen extends StatelessWidget {
           );
           return ListView(
             key: const ValueKey('course-lessons'),
-            padding: const EdgeInsets.only(bottom: 48),
+            padding: EdgeInsets.only(
+              bottom: 48 + MediaQuery.paddingOf(context).bottom,
+            ),
             children: [
               _CourseHead(course: course, top: top, nextAt: nextAt),
               for (final (int pi, CoursePart part) in course.parts.indexed)
@@ -889,10 +969,10 @@ class _CourseHead extends StatelessWidget {
     final int parts = course.parts.length;
     final Lesson open = all[nextAt < 0 ? 0 : nextAt];
     final String go = nextAt < 0
-        ? 'Start again'
+        ? context.l10n.courseStartAgain
         : done == 0
-        ? 'Start the course'
-        : 'Continue · Lesson ${nextAt + 1}';
+        ? context.l10n.courseStart
+        : context.l10n.courseContinueLesson(nextAt + 1);
     return DecoratedBox(
       // The course's colour as the faintest light from the top of the
       // screen, gone before the lessons begin.
@@ -941,8 +1021,9 @@ class _CourseHead extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             Text(
-              '$total lessons · ${_hours(course.minutes)} · '
-              '$parts ${parts == 1 ? 'part' : 'parts'}',
+              '${context.l10n.lessonsCount(total)} · '
+              '${_hours(context, course.minutes)} · '
+              '${context.l10n.partsCount(parts)}',
               style: AppText.body(
                 size: 13.5,
                 weight: FontWeight.w600,
@@ -963,7 +1044,9 @@ class _CourseHead extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    done == total ? 'Finished' : '$done of $total done',
+                    done == total
+                        ? context.l10n.sjFinished
+                        : context.l10n.doneOf(done, total),
                     style: AppText.body(
                       size: 12.5,
                       weight: FontWeight.w600,
@@ -1008,8 +1091,8 @@ class _CourseHead extends StatelessWidget {
             Center(
               child: PlayAllButton(
                 label: done > 0 && done < total
-                    ? 'Listen to the rest'
-                    : 'Listen to the course',
+                    ? context.l10n.courseListenRest
+                    : context.l10n.courseListenAll,
                 color: p.ink,
                 fill: p.surfaceRaised,
                 items: [
@@ -1062,7 +1145,7 @@ class _PartSection extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'PART $number',
+                        context.l10n.coursePart(number).toUpperCase(),
                         style: AppText.label(
                           size: 11,
                           weight: FontWeight.w700,
@@ -1088,7 +1171,7 @@ class _PartSection extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${ls.length} lessons · $minutes min',
+                  context.l10n.learnCourseDuration(ls.length, minutes),
                   style: AppText.body(size: 12.5, color: p.inkFaint),
                 ),
               ],
@@ -1163,21 +1246,19 @@ class _LessonRow extends StatelessWidget {
     };
     return Semantics(
       button: true,
-      label:
-          '${lesson.title}, lesson $number'
-          '${state == _LessonState.done
-              ? ', done'
-              : locked
-              ? ', locked'
-              : ''}',
+      label: [
+        context.l10n.lessonNumberA11y(lesson.title, number),
+        if (state == _LessonState.done)
+          context.l10n.lessonDoneA11y
+        else if (locked)
+          context.l10n.lessonLockedA11y,
+      ].join(', '),
       child: GestureDetector(
         key: ValueKey('lesson-${lesson.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: locked
             ? () => ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                const SnackBar(
-                  content: Text('Finish the lesson before this one first.'),
-                ),
+                SnackBar(content: Text(context.l10n.lessonLockedFirst)),
               )
             : () => openLesson(context, course, lesson),
         child: ExcludeSemantics(
@@ -1246,7 +1327,8 @@ class _LessonRow extends StatelessWidget {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '${kindName(lesson.kind)} · ${lesson.minutes} min',
+                          '${kindName(context, lesson.kind)} · '
+                          '${context.l10n.minutesLabel(lesson.minutes)}',
                           style: AppText.body(
                             size: 13,
                             color: locked
@@ -1323,8 +1405,9 @@ class LessonScreen extends StatelessWidget {
                 _Bar(share: n / all.length, color: course.color),
                 const SizedBox(height: 20),
                 Text(
-                  'LESSON $n OF ${all.length} · '
-                  '${kindName(lesson.kind).toUpperCase()}',
+                  '${context.l10n.lessonOfTotal(n, all.length)} · '
+                          '${kindName(context, lesson.kind)}'
+                      .toUpperCase(),
                   style: AppText.label(
                     size: 11,
                     color: legibleOn(course.color, p.surface),
@@ -1366,11 +1449,39 @@ class LessonScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                 ],
+                if (lesson.sources.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    context.l10n.lessonSources.toUpperCase(),
+                    key: const ValueKey('lesson-sources'),
+                    style: AppText.label(size: 11, color: p.inkMuted),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final LessonSource src in lesson.sources)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        src.url == null
+                            ? src.title
+                            : '${src.title} · ${Uri.tryParse(src.url!)?.host ?? src.url}',
+                        style: AppText.body(
+                          size: 13,
+                          height: 1.4,
+                          color: p.inkMuted,
+                        ),
+                      ),
+                    ),
+                ],
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              8,
+              20,
+              16 + MediaQuery.paddingOf(context).bottom,
+            ),
             child: SizedBox(
               width: double.infinity,
               child: FilledButton(
@@ -1382,7 +1493,11 @@ class LessonScreen extends StatelessWidget {
                   textStyle: AppText.body(size: 16, weight: FontWeight.w700),
                 ),
                 onPressed: () => _finish(context),
-                child: Text(_next == null ? 'Finish the course' : 'Done, next'),
+                child: Text(
+                  _next == null
+                      ? context.l10n.lessonFinishCourse
+                      : context.l10n.lessonDoneNext,
+                ),
               ),
             ),
           ),
@@ -1434,7 +1549,7 @@ class ListenButton extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    on ? 'Pause' : 'Listen to this lesson',
+                    on ? context.l10n.summaryPause : context.l10n.lessonListen,
                     style: AppText.body(
                       size: 14,
                       weight: FontWeight.w600,
@@ -1530,7 +1645,7 @@ class LessonAudio extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Back 15 seconds',
+                    tooltip: context.l10n.bookAudioBack,
                     icon: Skip15Icon(
                       forward: false,
                       size: 30,
@@ -1558,7 +1673,7 @@ class LessonAudio extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                   IconButton(
-                    tooltip: 'Forward 15 seconds',
+                    tooltip: context.l10n.audioForward15,
                     icon: Skip15Icon(
                       forward: true,
                       size: 30,

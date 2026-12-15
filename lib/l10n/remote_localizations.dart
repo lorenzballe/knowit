@@ -8768,4 +8768,125 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get voiceUnavailableBody =>
       _words.text('voiceUnavailableBody') ?? _base.voiceUnavailableBody;
+
+  @override
+  String get coursesEmptyTitle =>
+      _words.text('coursesEmptyTitle') ?? _base.coursesEmptyTitle;
+
+  @override
+  String get coursesEmptyLine =>
+      _words.text('coursesEmptyLine') ?? _base.coursesEmptyLine;
+
+  @override
+  String get lessonSources =>
+      _words.text('lessonSources') ?? _base.lessonSources;
+
+  @override
+  String get lessonKindRead =>
+      _words.text('lessonKindRead') ?? _base.lessonKindRead;
+
+  @override
+  String get lessonKindListen =>
+      _words.text('lessonKindListen') ?? _base.lessonKindListen;
+
+  @override
+  String get lessonKindWatch =>
+      _words.text('lessonKindWatch') ?? _base.lessonKindWatch;
+
+  @override
+  String coursesCount(int n) =>
+      _words.format('coursesCount', localeName, {'n': n}) ??
+      _base.coursesCount(n);
+
+  @override
+  String lessonsCount(int n) =>
+      _words.format('lessonsCount', localeName, {'n': n}) ??
+      _base.lessonsCount(n);
+
+  @override
+  String partsCount(int n) =>
+      _words.format('partsCount', localeName, {'n': n}) ?? _base.partsCount(n);
+
+  @override
+  String lessonsDoneOf(int done, int total) =>
+      _words.format('lessonsDoneOf', localeName, {
+        'done': done,
+        'total': total,
+      }) ??
+      _base.lessonsDoneOf(done, total);
+
+  @override
+  String doneOf(int done, int total) =>
+      _words.format('doneOf', localeName, {'done': done, 'total': total}) ??
+      _base.doneOf(done, total);
+
+  @override
+  String hoursLabel(int h) =>
+      _words.format('hoursLabel', localeName, {'h': h}) ?? _base.hoursLabel(h);
+
+  @override
+  String hoursMinutesLabel(int h, int m) =>
+      _words.format('hoursMinutesLabel', localeName, {'h': h, 'm': m}) ??
+      _base.hoursMinutesLabel(h, m);
+
+  @override
+  String get courseStart => _words.text('courseStart') ?? _base.courseStart;
+
+  @override
+  String get courseStartAgain =>
+      _words.text('courseStartAgain') ?? _base.courseStartAgain;
+
+  @override
+  String courseContinueLesson(int n) =>
+      _words.format('courseContinueLesson', localeName, {'n': n}) ??
+      _base.courseContinueLesson(n);
+
+  @override
+  String get courseListenRest =>
+      _words.text('courseListenRest') ?? _base.courseListenRest;
+
+  @override
+  String get courseListenAll =>
+      _words.text('courseListenAll') ?? _base.courseListenAll;
+
+  @override
+  String coursePart(int n) =>
+      _words.format('coursePart', localeName, {'n': n}) ?? _base.coursePart(n);
+
+  @override
+  String lessonNumberA11y(String title, int n) =>
+      _words.format('lessonNumberA11y', localeName, {'title': title, 'n': n}) ??
+      _base.lessonNumberA11y(title, n);
+
+  @override
+  String get lessonDoneA11y =>
+      _words.text('lessonDoneA11y') ?? _base.lessonDoneA11y;
+
+  @override
+  String get lessonLockedA11y =>
+      _words.text('lessonLockedA11y') ?? _base.lessonLockedA11y;
+
+  @override
+  String get lessonLockedFirst =>
+      _words.text('lessonLockedFirst') ?? _base.lessonLockedFirst;
+
+  @override
+  String lessonOfTotal(int n, int total) =>
+      _words.format('lessonOfTotal', localeName, {'n': n, 'total': total}) ??
+      _base.lessonOfTotal(n, total);
+
+  @override
+  String get lessonFinishCourse =>
+      _words.text('lessonFinishCourse') ?? _base.lessonFinishCourse;
+
+  @override
+  String get lessonDoneNext =>
+      _words.text('lessonDoneNext') ?? _base.lessonDoneNext;
+
+  @override
+  String get lessonListen => _words.text('lessonListen') ?? _base.lessonListen;
+
+  @override
+  String get audioForward15 =>
+      _words.text('audioForward15') ?? _base.audioForward15;
 }

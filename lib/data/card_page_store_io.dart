@@ -19,6 +19,14 @@ PageStore summaryStoreOnThisPhone() => FilePageStore(
   most: 80,
 );
 
+/// The courses downloaded (lib/courses/course_catalog.dart), kept where the
+/// phone does not clear them: the newest document, one file.
+PageStore courseStoreOnThisPhone() => FilePageStore(
+  directory: getApplicationSupportDirectory,
+  folder: 'courses',
+  most: 4,
+);
+
 /// One file per page, under [folder] (`card_pages/`) in [directory]; the
 /// [most] most recently wanted are kept and the rest let go.
 class FilePageStore implements PageStore {

@@ -28,7 +28,7 @@ class CoursesBlock extends ExploreBlock with SectionLayout {
     final String? page = host.subject;
     final String? key = page == null ? null : (topicKeyForName(page) ?? page);
     final List<Course> shown = key == null
-        ? [for (int i = 0; i < kCourses.length; i += 3) kCourses[i]]
+        ? shelfCourses()
         : coursesOf(key);
     if (shown.isEmpty) return null;
     return SectionFrame(

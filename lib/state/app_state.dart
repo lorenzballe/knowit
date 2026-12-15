@@ -10,6 +10,7 @@ import 'package:intl/date_symbols.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../courses/course_catalog.dart';
 import '../analytics.dart';
 import '../data/card_pages.dart';
 import '../data/card_json.dart';
@@ -712,11 +713,18 @@ class AppState extends ChangeNotifier {
     unawaited(refreshNews());
     // Nor on the server's word about the app, taken up when it arrives.
     unawaited(Remote.refresh(_prefs));
+    // Nor on the courses: the ones the last run downloaded, then the
+    // site's newest, each taken up the moment it is in hand.
+    unawaited(CourseCatalog.restore().then((_) => CourseCatalog.refresh()));
   }
 
-  /// Asks the server for a newer remote document (lib/remote/remote.dart):
-  /// at every return to the app, never more than twice a minute.
-  Future<bool> refreshRemote() => Remote.refresh(_prefs);
+  /// Asks the server for a newer remote document (lib/remote/remote.dart),
+  /// and the site for newer courses (lib/courses/course_catalog.dart): at
+  /// every return to the app, never more than twice a minute.
+  Future<bool> refreshRemote() {
+    unawaited(CourseCatalog.refresh());
+    return Remote.refresh(_prefs);
+  }
 
   /// Says what the reader wants to get better at, or, with null, that they
   /// will say again.

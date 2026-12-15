@@ -9044,4 +9044,129 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get voiceUnavailableBody =>
       'Biraz sonra tekrar dene. Bu arada her haber ve ders burada okunmayı bekliyor.';
+
+  @override
+  String get coursesEmptyTitle => 'Kurslar yolda';
+
+  @override
+  String get coursesEmptyLine =>
+      'Okuyup dinleyebileceğin uzun kurslar yazılıyor. Mini kurslar ve kitaplar şimdiden hazır.';
+
+  @override
+  String get lessonSources => 'Kaynaklar';
+
+  @override
+  String get lessonKindRead => 'Oku';
+
+  @override
+  String get lessonKindListen => 'Dinle';
+
+  @override
+  String get lessonKindWatch => 'İzle';
+
+  @override
+  String coursesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kurs',
+      one: '1 kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ders',
+      one: '1 ders',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String partsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n bölüm',
+      one: '1 bölüm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDoneOf(int done, int total) {
+    return '$total dersten $done tanesi bitti';
+  }
+
+  @override
+  String doneOf(int done, int total) {
+    return '$total dersten $done bitti';
+  }
+
+  @override
+  String hoursLabel(int h) {
+    return '$h sa';
+  }
+
+  @override
+  String hoursMinutesLabel(int h, int m) {
+    return '$h sa $m dk';
+  }
+
+  @override
+  String get courseStart => 'Kursa başla';
+
+  @override
+  String get courseStartAgain => 'Baştan başla';
+
+  @override
+  String courseContinueLesson(int n) {
+    return 'Devam · Ders $n';
+  }
+
+  @override
+  String get courseListenRest => 'Kalanını dinle';
+
+  @override
+  String get courseListenAll => 'Kursu dinle';
+
+  @override
+  String coursePart(int n) {
+    return 'Bölüm $n';
+  }
+
+  @override
+  String lessonNumberA11y(String title, int n) {
+    return '$title, ders $n';
+  }
+
+  @override
+  String get lessonDoneA11y => 'bitti';
+
+  @override
+  String get lessonLockedA11y => 'kilitli';
+
+  @override
+  String get lessonLockedFirst => 'Önce bir önceki dersi bitir.';
+
+  @override
+  String lessonOfTotal(int n, int total) {
+    return 'Ders $n / $total';
+  }
+
+  @override
+  String get lessonFinishCourse => 'Kursu bitir';
+
+  @override
+  String get lessonDoneNext => 'Tamam, sonraki';
+
+  @override
+  String get lessonListen => 'Bu dersi dinle';
+
+  @override
+  String get audioForward15 => '15 saniye ileri';
 }

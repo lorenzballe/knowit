@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/theme_course.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart';
@@ -35,10 +36,54 @@ void main() {
     expect(find.textContaining('lessons'), findsWidgets);
   });
 
-  test('every theme mapped to a course names a real course and theme', () {
-    for (final String genre in kThemeCourse.keys) {
-      expect(courseForTheme(genre), isNotNull, reason: genre);
+  testWidgets('with no course published, Learn shows mini-courses and books '
+      'and no way to the courses', (tester) async {
+    CourseCatalog.adopt(CoursesDoc.none);
+    addTearDown(CourseCatalog.reset);
+    final AppState app = await readyApp();
+    await pumpSections(tester, CoreHost(app), [
+      ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
+    ]);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Learn'), findsOneWidget);
+    expect(find.byKey(const ValueKey('learn-shelf')), findsOneWidget);
+    expect(find.textContaining('Level '), findsWidgets);
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('course-'),
+      ),
+      findsNothing,
+    );
+    expect(find.byKey(const ValueKey('learn-all')), findsNothing);
+  });
+
+  testWidgets('once a course is published, Learn leads to the courses', (
+    tester,
+  ) async {
+    final CoursesDoc fixture = CourseCatalog.doc;
+    CourseCatalog.adopt(CoursesDoc.none);
+    addTearDown(CourseCatalog.reset);
+    final AppState app = await readyApp();
+    await pumpSections(tester, CoreHost(app), [
+      ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
+    ]);
+    expect(find.byKey(const ValueKey('learn-all')), findsNothing);
+    CourseCatalog.adopt(fixture);
+    await pumpSections(tester, CoreHost(app), [
+      ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
+    ]);
+    expect(find.byKey(const ValueKey('learn-all')), findsOneWidget);
+  });
+
+  test('a theme leads to the course that names it, and to none otherwise', () {
+    for (final Course c in kCourses) {
+      for (final String genre in c.themes) {
+        expect(courseForTheme(genre)?.id, c.id, reason: genre);
+      }
     }
+    expect(courseForTheme('economics.no_such_theme'), isNull);
   });
 
   testWidgets('a mini-course whose theme has a course ends on "Continue '

@@ -116,7 +116,7 @@ class _Explore extends StatelessWidget {
                   style: AppText.display(size: 22, color: p.ink),
                 ),
               ),
-              for (final Course c in [kCourses[22], kCourses[9]])
+              for (final Course c in [kCourses[3], kCourses[4]])
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                   child: SizedBox(
@@ -134,6 +134,10 @@ class _Explore extends StatelessWidget {
 }
 
 void main() {
+  // Courses are published with the site; these shots use the tests' fixture.
+  CourseCatalog.adopt(
+    CoursesDoc.parse(File('test/data/courses_fixture.json').readAsStringSync()),
+  );
   setUpAll(() async {
     VoiceMotion.enabled = false;
     VoicePlayer.audio = false;
@@ -141,7 +145,7 @@ void main() {
   });
 
   const Size phone = Size(402, 874);
-  final Course course = kCourses[21];
+  final Course course = kCourses[2];
   final Lesson lesson = course.lessons[2];
 
   Future<void> frame(WidgetTester tester, Widget home) async {
@@ -213,7 +217,7 @@ void main() {
   testWidgets('now playing, the queue', (t) async {
     await frame(t, const _Explore());
     VoicePlayer.instance.setSleep(after: const Duration(minutes: 30));
-    VoicePlayer.instance.playNext(VoiceItem.of(kCourses[9], kCourses[9].lessons[0]));
+    VoicePlayer.instance.playNext(VoiceItem.of(kCourses[4], kCourses[4].lessons[0]));
     VoicePlayer.instance.addToQueue(
       const VoiceItem(
         id: 'card-octopus',
@@ -242,7 +246,7 @@ void main() {
   });
 
   testWidgets('play all on a course', (t) async {
-    await frame(t, CourseScreen(course: kCourses[9]));
+    await frame(t, CourseScreen(course: kCourses[4]));
     VoicePlayer.instance.debugReset();
     await t.pump();
     await t.pump(const Duration(seconds: 1));

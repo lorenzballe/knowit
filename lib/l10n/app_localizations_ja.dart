@@ -8755,4 +8755,128 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get voiceUnavailableBody =>
       'しばらくしてからもう一度お試しください。その間も、ニュースとレッスンはすべて読めます。';
+
+  @override
+  String get coursesEmptyTitle => 'コースは準備中です';
+
+  @override
+  String get coursesEmptyLine => '読んで聴ける長いコースを執筆中です。ミニコースと本はもう楽しめます。';
+
+  @override
+  String get lessonSources => '出典';
+
+  @override
+  String get lessonKindRead => '読む';
+
+  @override
+  String get lessonKindListen => '聴く';
+
+  @override
+  String get lessonKindWatch => '観る';
+
+  @override
+  String coursesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nコース',
+      one: '1コース',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nレッスン',
+      one: '1レッスン',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String partsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nパート',
+      one: '1パート',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDoneOf(int done, int total) {
+    return '$totalレッスン中$done完了';
+  }
+
+  @override
+  String doneOf(int done, int total) {
+    return '$total中$done完了';
+  }
+
+  @override
+  String hoursLabel(int h) {
+    return '$h時間';
+  }
+
+  @override
+  String hoursMinutesLabel(int h, int m) {
+    return '$h時間$m分';
+  }
+
+  @override
+  String get courseStart => 'コースを始める';
+
+  @override
+  String get courseStartAgain => '最初から';
+
+  @override
+  String courseContinueLesson(int n) {
+    return '続ける · レッスン$n';
+  }
+
+  @override
+  String get courseListenRest => '残りを聴く';
+
+  @override
+  String get courseListenAll => 'コースを聴く';
+
+  @override
+  String coursePart(int n) {
+    return 'パート$n';
+  }
+
+  @override
+  String lessonNumberA11y(String title, int n) {
+    return '$title、レッスン$n';
+  }
+
+  @override
+  String get lessonDoneA11y => '完了';
+
+  @override
+  String get lessonLockedA11y => 'ロック中';
+
+  @override
+  String get lessonLockedFirst => '先に前のレッスンを終えてください。';
+
+  @override
+  String lessonOfTotal(int n, int total) {
+    return 'レッスン$n / $total';
+  }
+
+  @override
+  String get lessonFinishCourse => 'コースを終える';
+
+  @override
+  String get lessonDoneNext => '完了、次へ';
+
+  @override
+  String get lessonListen => 'このレッスンを聴く';
+
+  @override
+  String get audioForward15 => '15秒進む';
 }

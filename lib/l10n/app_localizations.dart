@@ -12800,6 +12800,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again in a little while. Every story and lesson is here to read meanwhile.'**
   String get voiceUnavailableBody;
+
+  /// Courses page, when no course is published yet: the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses are on their way'**
+  String get coursesEmptyTitle;
+
+  /// Courses page, when no course is published yet: the line under coursesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Long courses to read and listen to are being written. The mini-courses and the books are ready now.'**
+  String get coursesEmptyLine;
+
+  /// A lesson of a course: the small heading over its sources, at the end of the lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get lessonSources;
+
+  /// Courses: a lesson that is read (its kind).
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get lessonKindRead;
+
+  /// Courses: a lesson that is listened to.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get lessonKindListen;
+
+  /// Courses: a lesson that is watched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get lessonKindWatch;
+
+  /// Courses: how many courses.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 course} other{{n} courses}}'**
+  String coursesCount(int n);
+
+  /// Courses: how many lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 lesson} other{{n} lessons}}'**
+  String lessonsCount(int n);
+
+  /// A course: how many parts it has.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 part} other{{n} parts}}'**
+  String partsCount(int n);
+
+  /// Courses: lessons done out of all.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons done'**
+  String lessonsDoneOf(int done, int total);
+
+  /// A course head: lessons done out of all, short.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String doneOf(int done, int total);
+
+  /// A duration in whole hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h'**
+  String hoursLabel(int h);
+
+  /// A duration in hours and minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String hoursMinutesLabel(int h, int m);
+
+  /// A course: the button to begin it.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the course'**
+  String get courseStart;
+
+  /// A finished course: the button to go through it again.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get courseStartAgain;
+
+  /// A course begun: the button that continues at lesson n.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue · Lesson {n}'**
+  String courseContinueLesson(int n);
+
+  /// A course begun: play the lessons still to come.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the rest'**
+  String get courseListenRest;
+
+  /// A course: play all its lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the course'**
+  String get courseListenAll;
+
+  /// A course: the label over part n (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Part {n}'**
+  String coursePart(int n);
+
+  /// Screen reader: a lesson row.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, lesson {n}'**
+  String lessonNumberA11y(String title, int n);
+
+  /// Screen reader: appended to a lesson row that is done.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get lessonDoneA11y;
+
+  /// Screen reader: appended to a lesson row that is locked.
+  ///
+  /// In en, this message translates to:
+  /// **'locked'**
+  String get lessonLockedA11y;
+
+  /// A course: message when a locked lesson is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the lesson before this one first.'**
+  String get lessonLockedFirst;
+
+  /// A lesson page: where it is in the course (shown in capitals).
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n} of {total}'**
+  String lessonOfTotal(int n, int total);
+
+  /// A lesson page: the button on the last lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the course'**
+  String get lessonFinishCourse;
+
+  /// A lesson page: the button that marks it done and opens the next.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, next'**
+  String get lessonDoneNext;
+
+  /// A lesson page: the pill that reads it aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to this lesson'**
+  String get lessonListen;
+
+  /// Audio controls: skip forward 15 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 15 seconds'**
+  String get audioForward15;
 }
 
 class _AppLocalizationsDelegate
