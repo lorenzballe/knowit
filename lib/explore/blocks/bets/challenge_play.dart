@@ -134,11 +134,13 @@ class FiveIntro extends StatelessWidget {
                 const SizedBox(height: 14),
                 Flexible(
                   flex: 3,
+                  // Three lines: in Italian or German the line is long, and
+                  // the card has the room; two cut it with an ellipsis.
                   child: FitText(
                     l.fiveIntroLine,
                     max: 15,
                     min: 12,
-                    lines: 2,
+                    lines: 3,
                     style: (size) =>
                         AppText.body(size: size, height: 1.35, color: ink.sub),
                   ),

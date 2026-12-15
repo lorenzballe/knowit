@@ -448,8 +448,13 @@ class _PathRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      // A step smaller rather than a word broken in two:
+                      // "Wirtschaftsnachrichten lesen" on an iPhone SE.
+                      FitText(
                         l.themeOf(path.genre),
+                        maxLines: 3,
+                        minSize: 13,
+                        wholeWords: true,
                         style: AppText.body(
                           size: 16,
                           weight: FontWeight.w700,

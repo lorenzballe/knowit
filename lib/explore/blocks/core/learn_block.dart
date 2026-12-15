@@ -67,7 +67,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
         ? null
         : (topicKeyForName(host.subject!) ?? host.subject);
     final List<Course> courses = key == null
-        ? [for (int i = 0; i < kCourses.length; i += 3) kCourses[i]]
+        ? shelfCourses()
         : coursesOf(key);
 
     final List<CardBook> allBooks = booksOf(
@@ -169,8 +169,9 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language) ?? l.learnTitle,
       line: section.subtitle(host.language) ?? l.learnLine,
-      // The way to every course, as the books' row has to the library.
-      trailing: shelf.isEmpty
+      // The way to every course, as the books' row has to the library; none
+      // while there is no course to go to.
+      trailing: courses.isEmpty
           ? null
           : ShelfLink(
               key: const ValueKey('learn-all'),
@@ -607,7 +608,11 @@ class _BookCard extends StatelessWidget {
   final bool heard;
 
   static const double width = 108;
-  static const double height = width * 1.5 + 66;
+
+  /// The cover, and under it three lines of title and the author: a title
+  /// like The Structure of Scientific Revolutions is read whole, never cut
+  /// with an ellipsis.
+  static const double height = width * 1.5 + 82;
 
   @override
   Widget build(BuildContext context) {
@@ -650,7 +655,7 @@ class _BookCard extends StatelessWidget {
               ExcludeSemantics(
                 child: Text(
                   book.book.title,
-                  maxLines: 2,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.body(
                     size: 13,

@@ -2161,9 +2161,11 @@ class _WeekReview extends StatelessWidget {
                     decoration: cardFace(context, pill.color, radius: 2),
                   ),
                   Expanded(
+                    // Whole: a question cut short is not one to answer
+                    // again. Four lines hold the longest on a small phone.
                     child: Text(
                       pill.question,
-                      maxLines: 3,
+                      maxLines: 5,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.display(
                         size: 16,
