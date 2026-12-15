@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 import chrome
+import hero_pool
 import i18n
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,12 +88,14 @@ class Languages(unittest.TestCase):
         self.assertIn("<span>Economia</span>", page)
         self.assertIn("<span>Stranezze</span>", page)
 
-    def test_the_first_screen_reads_its_cards_out_in_the_page_s_language(self):
+    def test_the_first_screen_says_its_own_words_in_the_page_s_language(self):
         page = read("it/index.html")
-        self.assertIn('data-t-card="Una carta di {subject}: {what}"', page)
-        self.assertIn('["science-bradyseism-breathing-ground", "un tempio romano su un suolo che sale e scende sopra il magma"]', page)
+        # The phone's words are the page's; the cards' own stay the cards'.
+        self.assertIn('data-t-commit="{d} · scegli prima di girarla."', page)
+        self.assertIn('data-t-medium="Media"', page)
         self.assertIn("science: ['Scienza', '#00E5A0']", page)
-        self.assertIn("shelf.dataset.tCard", read("index.html"))
+        self.assertIn('q: "Averaged over time, which planet is closest to Earth?"', page)
+        self.assertIn("shelf.dataset.tCommit", read("index.html"))
 
     def test_each_page_picks_its_language_before_it_is_drawn(self):
         english = chrome.lang_script("en", "/")
@@ -305,6 +308,22 @@ class Links(unittest.TestCase):
             text = read(name)
             self.assertIn('<section id="en" lang="en">', text, name)
             self.assertIn('<section id="it" lang="it">', text, name)
+
+
+class FirstScreen(unittest.TestCase):
+    """The first screen's questions are the bank's own words (hero_pool.py)."""
+
+    def test_the_pool_is_the_banks(self):
+        page = read("index.html")
+        self.assertEqual(hero_pool.written(page), page, "run tool/site/hero_pool.py")
+
+    def test_the_pool_is_large_and_every_subject_is_in_it(self):
+        self.assertGreaterEqual(len(hero_pool.IDS), 54)
+        self.assertEqual(len(set(hero_pool.IDS)), len(hero_pool.IDS))
+        subjects = {i.split("-")[0] for i in hero_pool.IDS}
+        script = read("index.html")
+        for s in subjects:
+            self.assertRegex(script, rf"\b{s}: \['[^']+', '#[0-9A-F]{{6}}'\]", s)
 
 
 if __name__ == "__main__":
