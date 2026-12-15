@@ -108,62 +108,74 @@ class FiveIntro extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          // The head and the line take what the card leaves them, set
-          // smaller rather than make the card taller.
+          // The head and the line as tall as they need, set smaller rather
+          // than make the card taller; the five fanned out in what is left.
+          // The card is of one height in every state, so the room under a
+          // short head in English used to stand empty: the hand of five
+          // fills it, whatever the language, and shrinks for a long one.
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Flexible(
-                  flex: 5,
-                  child: FitText(
-                    l.fiveIntroHead,
-                    textKey: const ValueKey('five-intro-head'),
-                    max: 34,
-                    min: 22,
-                    lines: 3,
-                    style: (size) => AppText.display(
-                      size: size,
-                      weight: FontWeight.w600,
-                      height: 1.08,
-                      spacing: -0.027 * size,
-                      color: ink.ink,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                const double hand = 92;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: math.max(0, box.maxHeight - hand),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Flexible(
+                            flex: 5,
+                            child: FitText(
+                              l.fiveIntroHead,
+                              textKey: const ValueKey('five-intro-head'),
+                              max: 34,
+                              min: 22,
+                              lines: 3,
+                              style: (size) => AppText.display(
+                                size: size,
+                                weight: FontWeight.w600,
+                                height: 1.08,
+                                spacing: -0.027 * size,
+                                color: ink.ink,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Flexible(
+                            flex: 3,
+                            // Three lines: in Italian or German the line is
+                            // long; two cut it with an ellipsis.
+                            child: FitText(
+                              l.fiveIntroLine,
+                              max: 15,
+                              min: 12,
+                              lines: 3,
+                              style: (size) => AppText.body(
+                                size: size,
+                                height: 1.35,
+                                color: ink.sub,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Flexible(
-                  flex: 3,
-                  // Three lines: in Italian or German the line is long, and
-                  // the card has the room; two cut it with an ellipsis.
-                  child: FitText(
-                    l.fiveIntroLine,
-                    max: 15,
-                    min: 12,
-                    lines: 3,
-                    style: (size) =>
-                        AppText.body(size: size, height: 1.35, color: ink.sub),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          // The five, one disc a subject, those answered filled.
-          Semantics(
-            label: l.threeStep(at, cards.length),
-            excludeSemantics: true,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                children: [
-                  for (final (int i, Pill p) in cards.indexed) ...[
-                    if (i > 0) const SizedBox(width: 8),
-                    _Disc(pill: p, done: i < at, ink: ink),
+                    // The five, a card a subject, those answered ticked.
+                    Expanded(
+                      child: Semantics(
+                        label: l.threeStep(at, cards.length),
+                        excludeSemantics: true,
+                        child: _Hand(cards: cards, at: at, ink: ink),
+                      ),
+                    ),
                   ],
-                ],
-              ),
+                );
+              },
             ),
           ),
           const SizedBox(height: 14),
@@ -340,34 +352,116 @@ class FitText extends StatelessWidget {
   }
 }
 
-/// A subject's disc on the invitation: its colour and mark, ticked once
-/// answered.
-class _Disc extends StatelessWidget {
-  const _Disc({required this.pill, required this.done, required this.ink});
+/// The five on the invitation, fanned out like a hand of cards: each its
+/// subject's colour and mark, ticked once answered. As large as the room
+/// under the words allows, and centred in it.
+class _Hand extends StatelessWidget {
+  const _Hand({required this.cards, required this.at, required this.ink});
 
-  final Pill pill;
-  final bool done;
+  final List<Pill> cards;
+  final int at;
   final BetInk ink;
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final int n = cards.length;
+        if (n == 0) return const SizedBox.shrink();
+        // A card is 0.74 as wide as tall; each next one 0.64 of a width
+        // along, so five span 3.56 widths. The fan's tilt and lift take a
+        // little more height than the cards themselves.
+        const double aspect = 0.74;
+        const double step = 0.64;
+        final double span = 1 + step * (n - 1);
+        final double tall = math.min(
+          math.min(box.maxHeight / 1.16, 124),
+          box.maxWidth / (span * aspect) / 1.06,
+        );
+        if (tall < 30) return const SizedBox.shrink();
+        final double wide = tall * aspect;
+        final double mid = (n - 1) / 2;
+        return Center(
+          child: SizedBox(
+            width: wide * span * 1.06,
+            height: tall * 1.16,
+            child: Stack(
+              alignment: Alignment.center,
+              clipBehavior: Clip.none,
+              children: [
+                for (final (int i, Pill p) in cards.indexed)
+                  Transform.translate(
+                    offset: Offset(
+                      (i - mid) * wide * step,
+                      (i - mid) * (i - mid) * tall * 0.035,
+                    ),
+                    child: Transform.rotate(
+                      angle: (i - mid) * 0.085,
+                      child: _HandCard(
+                        pill: p,
+                        done: i < at,
+                        width: wide,
+                        height: tall,
+                        ground: ink.ground,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// One card of the hand: its subject's colour, its mark in the middle, its
+/// number in the corner; a tick in place of the mark once answered.
+class _HandCard extends StatelessWidget {
+  const _HandCard({
+    required this.pill,
+    required this.done,
+    required this.width,
+    required this.height,
+    required this.ground,
+  });
+
+  final Pill pill;
+  final bool done;
+  final double width;
+  final double height;
+  final Color ground;
+
+  @override
+  Widget build(BuildContext context) {
+    // A colour too close to the card's ground is lifted by its shadow and
+    // a touch of light, never ringed.
+    final bool faint = _faint(pill.color, ground);
     return Container(
-      width: 40,
-      height: 40,
+      width: width,
+      height: height,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: pill.color,
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: _faint(pill.color, ink.ground)
-              ? ink.ink.withValues(alpha: 0.28)
-              : ink.ground,
-          width: _faint(pill.color, ink.ground) ? 1 : 2,
+        borderRadius: BorderRadius.circular(width * 0.16),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(pill.color, Colors.white, faint ? 0.10 : 0.06)!,
+            Color.lerp(pill.color, Colors.black, faint ? 0.04 : 0.10)!,
+          ],
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: faint ? 0.22 : 0.16),
+            blurRadius: width * 0.18,
+            offset: Offset(0, width * 0.06),
+          ),
+        ],
       ),
       child: done
-          ? Icon(Icons.check_rounded, size: 20, color: pill.ink)
-          : SubjectIcon(subject: pill.topic, size: 18, ink: pill.ink),
+          ? Icon(Icons.check_rounded, size: width * 0.42, color: pill.ink)
+          : SubjectIcon(subject: pill.topic, size: width * 0.38, ink: pill.ink),
     );
   }
 }

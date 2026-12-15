@@ -70,7 +70,7 @@
   "confidenceOpened": "La tua sicurezza era {gap} punti fuori, contro {before} la settimana scorsa. Si è allargata.",
   "nextRung": "Prossimo: {name}",
   "youSaidPercentSure": "Eri sicuro al {n}%",
-  "rungName": "{id, select, day_one{Giorno uno} reading{Lettura} answering{Risposta} saying_how_sure{Dire quanto sei sicuro} calibrated{Calibrato} holding{Tenuta} sharp{Lucido} other{{id}}}",
+  "rungName": "{id, select, day_one{Giorno uno} reading{Lettura} answering{Risposta} saying_how_sure{Dire quanto sei sicuro} calibrated{Calibrato} holding{Memoria salda} sharp{Lucido} other{{id}}}",
   "rungClaim": "{id, select, day_one{Tutti partono da qui.} reading{L’abitudine è partita.} answering{Ti impegni prima di girare la carta.} saying_how_sure{Metti un numero su quello che pensi di sapere.} calibrated{Quello che dici di sapere, lo sai.} holding{Resta con te settimane dopo.} sharp{Sicuro quando devi, e giusto quando lo sei.} other{{id}}}",
   "stepRead": "ancora {n} carte da leggere",
   "stepAnswer": "ancora {n} carte a cui rispondere",

@@ -275,7 +275,7 @@ const Kit = (() => {
       document.querySelectorAll('.foot').forEach(foot => {
         let flip = foot.querySelector(':scope > .kit-flip');
         if (!flip) { flip = document.createElement('span'); flip.className = 'kit-flip'; foot.prepend(flip); }
-        flip.textContent = env().flip || 'TAP TO FLIP';
+        flip.textContent = env().flip || tr('TAP TO FLIP');
       });
       return;
     }
@@ -413,7 +413,7 @@ const Kit = (() => {
     apply();
     if (app) {
       bridge().on(msg => {
-        if (msg.t === 'env') { apply(); deeperFoot(); zonesSoon(); Kit.onEnv?.(env()); }
+        if (msg.t === 'env') { apply(); deeperFoot(); localize(); zonesSoon(); Kit.onEnv?.(env()); }
         else if (msg.t === 'show') enter();
         else if (msg.t === 'hide') { shown && onHide[card.id]?.(); hold(); }
       });
@@ -504,6 +504,144 @@ const Kit = (() => {
     locked = null;
   }
 
+  // ---------- the app's own words on a page, in the reader's language ----------
+
+  // A card's own words are the card's, as written. The words around them are the app's: how sure, tap to flip,
+  // what to keep, drag me, your guess. Written in English by every card, they came out in English inside an app
+  // read in Italian or German. So the kit says them in the reader's language (env.lang), wherever a page puts
+  // them: a whole line of the page (a text node, in HTML or SVG) that is one of them, a number before it
+  // ('2 · How sure are you?'), "drag me" inside a line, and what a canvas draws. Back in English, they come back.
+  const PHRASES = {
+    sure: ['How sure are you?', 'Now: how sure are you?'], sayNow: ['Now say how sure you are.'],
+    sayHappy: ['Happy with it? Say how sure you are.'], pickSay: ['Pick one, then say how sure you are.', 'Pick one. Then say how sure you are.'],
+    flip: ['Tap to flip'], keep: ['What to keep'], guess: ['Your guess'], dragUp: ['Drag up'], dragGuess: ['Drag to guess'],
+    letGo: ['Let go'], tapAgain: ['Tap again.'], keepGoing: ['Keep going.'], holding: ['Keep holding…', 'Keep holding...'],
+    reveal: ['Reveal'], lock: ['Lock in my guess', 'Lock my guess'], mine: ["That's my guess", 'That’s my guess'], pick: ['Pick one'],
+    order: ['Put in order'], ask: ['Ask yourself'], view: ['Point of view'], side: ['This is my side'], stand: ['This is where I stand'],
+    paused: ['Paused']};
+  // In each language: the phrases above, then right, wrong and "you said N%" (the verdict of how sure), and
+  // "drag me" and "drag me round" (inside a line).
+  const CHROME = {
+    it: {sure: 'Quanto sei sicuro?', sayNow: 'Ora di’ quanto sei sicuro.', sayHappy: 'Ti convince? Di’ quanto sei sicuro.', pickSay: 'Scegline una, poi di’ quanto sei sicuro.',
+      flip: 'Tocca per girare', keep: 'Da portare con te', guess: 'La tua stima', dragUp: 'Trascina su', dragGuess: 'Trascina per indovinare',
+      letGo: 'Lascia andare', tapAgain: 'Tocca ancora.', keepGoing: 'Continua.', holding: 'Tieni premuto…', reveal: 'Scopri', lock: 'Conferma la mia stima',
+      mine: 'Questa è la mia stima', pick: 'Scegline una', order: 'Metti in ordine', ask: 'Chiediti', view: 'Punto di vista', side: 'Sto da questa parte',
+      stand: 'Io la penso così', paused: 'In pausa', right: 'Giusto', wrong: 'Sbagliato', said: 'avevi detto {n}%', drag: 'trascinami', dragRound: 'fammi girare'},
+    de: {sure: 'Wie sicher bist du?', sayNow: 'Jetzt sag, wie sicher du bist.', sayHappy: 'Zufrieden? Sag, wie sicher du bist.', pickSay: 'Wähle eine, dann sag, wie sicher du bist.',
+      flip: 'Tippen zum Umdrehen', keep: 'Zum Mitnehmen', guess: 'Deine Schätzung', dragUp: 'Nach oben ziehen', dragGuess: 'Ziehen zum Schätzen',
+      letGo: 'Loslassen', tapAgain: 'Noch mal tippen.', keepGoing: 'Weiter so.', holding: 'Gedrückt halten…', reveal: 'Aufdecken', lock: 'Schätzung festlegen',
+      mine: 'Das ist meine Schätzung', pick: 'Wähle eine', order: 'In Reihenfolge bringen', ask: 'Frag dich selbst', view: 'Standpunkt', side: 'Auf dieser Seite stehe ich',
+      stand: 'Hier stehe ich', paused: 'Pausiert', right: 'Richtig', wrong: 'Falsch', said: 'du sagtest {n} %', drag: 'zieh mich', dragRound: 'dreh mich'},
+    es: {sure: '¿Cómo de seguro estás?', sayNow: 'Ahora di cómo de seguro estás.', sayHappy: '¿Te convence? Di cómo de seguro estás.', pickSay: 'Elige una y di cómo de seguro estás.',
+      flip: 'Toca para girar', keep: 'Lo que te llevas', guess: 'Tu estimación', dragUp: 'Arrastra hacia arriba', dragGuess: 'Arrastra para adivinar',
+      letGo: 'Suelta', tapAgain: 'Toca otra vez.', keepGoing: 'Sigue.', holding: 'Mantén pulsado…', reveal: 'Descubrir', lock: 'Fijar mi estimación',
+      mine: 'Esa es mi estimación', pick: 'Elige una', order: 'Ordénalos', ask: 'Pregúntate', view: 'Punto de vista', side: 'Estoy de este lado',
+      stand: 'Aquí me sitúo', paused: 'En pausa', right: 'Acierto', wrong: 'Fallo', said: 'dijiste {n} %', drag: 'arrástrame', dragRound: 'gírame'},
+    fr: {sure: 'À quel point es-tu sûr ?', sayNow: 'Dis maintenant à quel point tu es sûr.', sayHappy: 'Ça te va ? Dis à quel point tu es sûr.', pickSay: 'Choisis, puis dis à quel point tu es sûr.',
+      flip: 'Touche pour retourner', keep: 'À retenir', guess: 'Ton estimation', dragUp: 'Fais glisser vers le haut', dragGuess: 'Fais glisser pour deviner',
+      letGo: 'Lâche', tapAgain: 'Touche encore.', keepGoing: 'Continue.', holding: 'Maintiens…', reveal: 'Révéler', lock: 'Valider mon estimation',
+      mine: 'C’est mon estimation', pick: 'Choisis', order: 'Remets dans l’ordre', ask: 'Demande-toi', view: 'Point de vue', side: 'Je suis de ce côté',
+      stand: 'Voilà ma position', paused: 'En pause', right: 'Juste', wrong: 'Faux', said: 'tu as dit {n} %', drag: 'fais-moi glisser', dragRound: 'fais-moi tourner'},
+    pt: {sure: 'Quão seguro estás?', sayNow: 'Agora diz quão seguro estás.', sayHappy: 'Convence-te? Diz quão seguro estás.', pickSay: 'Escolhe uma e diz quão seguro estás.',
+      flip: 'Toca para virar', keep: 'Para levar contigo', guess: 'O teu palpite', dragUp: 'Arrasta para cima', dragGuess: 'Arrasta para adivinhar',
+      letGo: 'Larga', tapAgain: 'Toca outra vez.', keepGoing: 'Continua.', holding: 'Mantém premido…', reveal: 'Revelar', lock: 'Confirmar o meu palpite',
+      mine: 'É o meu palpite', pick: 'Escolhe uma', order: 'Põe por ordem', ask: 'Pergunta-te', view: 'Ponto de vista', side: 'Estou deste lado',
+      stand: 'É aqui que fico', paused: 'Em pausa', right: 'Certo', wrong: 'Errado', said: 'disseste {n}%', drag: 'arrasta-me', dragRound: 'roda-me'},
+    nl: {sure: 'Hoe zeker ben je?', sayNow: 'Zeg nu hoe zeker je bent.', sayHappy: 'Tevreden? Zeg hoe zeker je bent.', pickSay: 'Kies er een en zeg hoe zeker je bent.',
+      flip: 'Tik om te draaien', keep: 'Om te onthouden', guess: 'Jouw schatting', dragUp: 'Sleep omhoog', dragGuess: 'Sleep om te raden',
+      letGo: 'Loslaten', tapAgain: 'Tik nog eens.', keepGoing: 'Ga door.', holding: 'Blijf vasthouden…', reveal: 'Onthullen', lock: 'Mijn schatting vastleggen',
+      mine: 'Dit is mijn schatting', pick: 'Kies er een', order: 'Zet op volgorde', ask: 'Vraag jezelf af', view: 'Standpunt', side: 'Dit is mijn kant',
+      stand: 'Hier sta ik', paused: 'Gepauzeerd', right: 'Goed', wrong: 'Fout', said: 'je zei {n}%', drag: 'sleep mij', dragRound: 'draai mij rond'},
+    pl: {sure: 'Jak bardzo jesteś pewien?', sayNow: 'Teraz powiedz, jak bardzo jesteś pewien.', sayHappy: 'Pasuje? Powiedz, jak bardzo jesteś pewien.', pickSay: 'Wybierz jedną, potem powiedz, jak bardzo jesteś pewien.',
+      flip: 'Dotknij, by odwrócić', keep: 'Do zapamiętania', guess: 'Twój typ', dragUp: 'Przeciągnij w górę', dragGuess: 'Przeciągnij, by zgadnąć',
+      letGo: 'Puść', tapAgain: 'Dotknij jeszcze raz.', keepGoing: 'Dalej.', holding: 'Trzymaj dalej…', reveal: 'Odkryj', lock: 'Zatwierdź mój typ',
+      mine: 'To mój typ', pick: 'Wybierz jedną', order: 'Ułóż po kolei', ask: 'Zapytaj siebie', view: 'Punkt widzenia', side: 'Jestem po tej stronie',
+      stand: 'Tu stoję', paused: 'Wstrzymano', right: 'Dobrze', wrong: 'Źle', said: 'mówiłeś {n}%', drag: 'przeciągnij mnie', dragRound: 'obróć mnie'},
+    ru: {sure: 'Насколько ты уверен?', sayNow: 'Теперь скажи, насколько ты уверен.', sayHappy: 'Устраивает? Скажи, насколько ты уверен.', pickSay: 'Выбери один, потом скажи, насколько уверен.',
+      flip: 'Нажми, чтобы перевернуть', keep: 'Что запомнить', guess: 'Твоя оценка', dragUp: 'Потяни вверх', dragGuess: 'Потяни, чтобы угадать',
+      letGo: 'Отпусти', tapAgain: 'Нажми ещё раз.', keepGoing: 'Дальше.', holding: 'Держи…', reveal: 'Показать', lock: 'Зафиксировать оценку',
+      mine: 'Это моя оценка', pick: 'Выбери один', order: 'Расставь по порядку', ask: 'Спроси себя', view: 'Точка зрения', side: 'Я на этой стороне',
+      stand: 'Вот моя позиция', paused: 'Пауза', right: 'Верно', wrong: 'Неверно', said: 'ты сказал {n} %', drag: 'потяни меня', dragRound: 'покрути меня'},
+    tr: {sure: 'Ne kadar eminsin?', sayNow: 'Şimdi ne kadar emin olduğunu söyle.', sayHappy: 'Tamam mı? Ne kadar emin olduğunu söyle.', pickSay: 'Birini seç, sonra ne kadar emin olduğunu söyle.',
+      flip: 'Çevirmek için dokun', keep: 'Akılda kalan', guess: 'Tahminin', dragUp: 'Yukarı sürükle', dragGuess: 'Tahmin için sürükle',
+      letGo: 'Bırak', tapAgain: 'Tekrar dokun.', keepGoing: 'Devam et.', holding: 'Basılı tut…', reveal: 'Göster', lock: 'Tahminimi onayla',
+      mine: 'Tahminim bu', pick: 'Birini seç', order: 'Sıraya koy', ask: 'Kendine sor', view: 'Bakış açısı', side: 'Bu taraftayım',
+      stand: 'Benim yerim burası', paused: 'Duraklatıldı', right: 'Doğru', wrong: 'Yanlış', said: '%{n} dedin', drag: 'beni sürükle', dragRound: 'beni döndür'},
+    ja: {sure: 'どのくらい自信がありますか？', sayNow: 'では、どのくらい自信があるか選んでください。', sayHappy: 'これでいい？どのくらい自信があるか選んでください。', pickSay: '1つ選んで、どのくらい自信があるか答えてください。',
+      flip: 'タップでめくる', keep: '持ち帰ること', guess: 'あなたの予想', dragUp: '上にドラッグ', dragGuess: 'ドラッグして予想',
+      letGo: '離す', tapAgain: 'もう一度タップ。', keepGoing: 'その調子。', holding: '押し続けて…', reveal: '答えを見る', lock: '予想を確定',
+      mine: 'これが私の予想', pick: '1つ選ぶ', order: '順番に並べる', ask: '自分に問う', view: '視点', side: '私はこちら側',
+      stand: 'これが私の立場', paused: '一時停止中', right: '正解', wrong: '不正解', said: '自信{n}%', drag: 'ドラッグしてね', dragRound: '回してね'},
+    ko: {sure: '얼마나 확신하나요?', sayNow: '이제 얼마나 확신하는지 고르세요.', sayHappy: '괜찮나요? 얼마나 확신하는지 고르세요.', pickSay: '하나를 고르고 얼마나 확신하는지 답하세요.',
+      flip: '탭하여 뒤집기', keep: '기억할 것', guess: '내 추측', dragUp: '위로 끌기', dragGuess: '끌어서 추측하기',
+      letGo: '놓기', tapAgain: '한 번 더 탭.', keepGoing: '계속하세요.', holding: '계속 누르세요…', reveal: '공개', lock: '내 추측 확정',
+      mine: '이게 내 추측', pick: '하나 고르기', order: '순서대로 놓기', ask: '스스로 묻기', view: '관점', side: '나는 이쪽',
+      stand: '내 입장은 여기', paused: '일시정지됨', right: '맞음', wrong: '틀림', said: '확신 {n}%', drag: '끌어 보세요', dragRound: '돌려 보세요'},
+    zh: {sure: '你有多确定？', sayNow: '现在说说你有多确定。', sayHappy: '满意吗？说说你有多确定。', pickSay: '选一个，再说说你有多确定。',
+      flip: '点按翻面', keep: '值得记住', guess: '你的猜测', dragUp: '向上拖动', dragGuess: '拖动来猜',
+      letGo: '松开', tapAgain: '再点一下。', keepGoing: '继续。', holding: '继续按住…', reveal: '揭晓', lock: '确定我的猜测',
+      mine: '这就是我的猜测', pick: '选一个', order: '排好顺序', ask: '问问自己', view: '观点', side: '我站这一边',
+      stand: '这是我的立场', paused: '已暂停', right: '答对', wrong: '答错', said: '你说 {n}%', drag: '拖我', dragRound: '转我'}};
+  const LOOKUP = new Map(Object.entries(PHRASES).flatMap(([id, ens]) => ens.map(en => [en.toLowerCase(), id])));
+  const tongue = () => String(env().lang || 'en').slice(0, 2).toLowerCase();
+  const chrome = () => CHROME[tongue()] || null;
+  // In the case the page wrote it in: small capitals stay capitals, a line begun small stays small (German keeps
+  // its nouns' capitals).
+  const cased = (orig, t) => {
+    const letters = orig.replace(/[^A-Za-z]/g, '');
+    if (letters.length > 1 && letters === letters.toUpperCase()) return t.toLocaleUpperCase(tongue());
+    if (/^[a-z]/.test(orig) && tongue() !== 'de') return t.charAt(0).toLocaleLowerCase(tongue()) + t.slice(1);
+    return t;
+  };
+  const whole = (core, w) => { const id = LOOKUP.get(core.toLowerCase()); return id && w[id] ? cased(core, w[id]) : null; };
+  // The app's words for [text], or [text] itself.
+  function tr(text) {
+    const w = chrome(); if (!w || typeof text !== 'string' || text.length > 80) return text;
+    const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(text), core = m[2]; if (!core) return text;
+    const t = whole(core, w); if (t != null) return m[1] + t + m[3];
+    const dot = core.indexOf(' · ');
+    if (dot > 0 && dot < 6) { const rest = whole(core.slice(dot + 3), w); if (rest != null) return m[1] + core.slice(0, dot + 3) + rest + m[3]; }
+    if (/drag me/i.test(core)) return text.replace(/drag me( round)?/gi, (s, round) => cased(s, w[round ? 'dragRound' : 'drag']));
+    return text;
+  }
+  // Each line of the page as written, and as it is shown, so a page that writes it again is read again and a
+  // reader who goes back to English gets the page's own.
+  const written = new WeakMap();
+  let localized = false;
+  function localLine(node) {
+    const p = node.parentNode; if (!p || p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE') return;
+    const was = written.get(node), orig = was && node.data === was[1] ? was[0] : node.data, t = tr(orig);
+    if (t !== node.data) node.data = t;
+    if (t !== orig || was) written.set(node, [orig, t]);
+  }
+  function localize(root) {
+    if (!chrome() && !localized) return;
+    localized = true;
+    const r = root || document.body; if (!r) return;
+    if (r.nodeType === 3) { localLine(r); return; }
+    const walk = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) localLine(n);
+  }
+  function watchWords() {
+    if (!document.body) { addEventListener('DOMContentLoaded', watchWords, {once: true}); return; }
+    localize();
+    new MutationObserver(rs => {
+      if (!chrome() && !localized) return;
+      for (const r of rs) {
+        if (r.type === 'characterData') localLine(r.target);
+        else r.addedNodes.forEach(n => localize(n));
+      }
+    }).observe(document.body, {subtree: true, childList: true, characterData: true});
+  }
+  // What a canvas draws, said the same way.
+  if (typeof CanvasRenderingContext2D !== 'undefined') {
+    const C = CanvasRenderingContext2D.prototype;
+    for (const k of ['fillText', 'strokeText', 'measureText']) {
+      const was = C[k]; C[k] = function (text, ...rest) { return was.call(this, chrome() ? tr(String(text)) : text, ...rest); };
+    }
+  }
+  watchWords();
+
   // How sure: a row of the app's five levels under the reader's answer, off until there is an answer
   // to be sure of (on()), then the verdict in its place (grade()). From the new formats of October 2026.
   const LEVELS = [50, 60, 70, 80, 90];
@@ -513,10 +651,11 @@ const Kit = (() => {
   // which (env.sure false). The row then never shows, on() hands the card no number (onPick(null)) and
   // grade() says right or wrong alone, in the row's place. A card made for kit 2 handles a null pct.
   function sure(host, question, onPick, words = {}) {
-    const w = Object.assign({right: 'Right', wrong: 'Wrong', said: n => `you said ${n}%`}, words);
+    const c = chrome() || {};
+    const w = Object.assign({right: c.right || 'Right', wrong: c.wrong || 'Wrong', said: n => c.said ? c.said.replace('{n}', n) : `you said ${n}%`}, words);
     const asks = () => env().sure !== false;
     // A row kept hidden until the answer is in (class gone) stays hidden when it is built.
-    const build = () => { host.className = 'sure off' + (host.classList.contains('gone') ? ' gone' : '') + (asks() ? '' : ' skip'); host.innerHTML = `<span class="sq">${question}</span><div class="row">${LEVELS.map(v => `<button class="sb" data-v="${v}">${v}%</button>`).join('')}</div>`; };
+    const build = () => { host.className = 'sure off' + (host.classList.contains('gone') ? ' gone' : '') + (asks() ? '' : ' skip'); host.innerHTML = `<span class="sq">${tr(question)}</span><div class="row">${LEVELS.map(v => `<button class="sb" data-v="${v}">${v}%</button>`).join('')}</div>`; };
     build();
     host.addEventListener('click', e => {
       const b = e.target.closest('.sb'); if (!b || !host.classList.contains('sure') || host.classList.contains('off')) return;
@@ -525,7 +664,7 @@ const Kit = (() => {
     return {
       get asks() { return asks(); },
       on() { lock(); if (!asks()) { onPick(null); return; } host.classList.remove('off'); },
-      ask(q) { const e = host.querySelector('.sq'); if (e) e.textContent = q; },
+      ask(q) { const e = host.querySelector('.sq'); if (e) e.textContent = tr(q); },
       reset() { unlock(); build(); },
       grade(ok, pct, note) {
         freeRow();
@@ -605,6 +744,6 @@ const Kit = (() => {
   }
   const base = (() => { const s = document.currentScript && document.currentScript.src; return s ? s.slice(0, s.lastIndexOf('/') + 1) : ''; })();
 
-  return {$, show, hide, fitCanvas, fitSvg, mk, rnd, gauss, onShow, onHide, onEnter, play, deck, single, sure, react, answer, flip, done, haptic, open, url, SUBJECTS, LEVELS, REACTIONS,
+  return {$, show, hide, fitCanvas, fitSvg, mk, rnd, gauss, onShow, onHide, onEnter, play, deck, single, sure, react, tr, answer, flip, done, haptic, open, url, SUBJECTS, LEVELS, REACTIONS,
     get app() { return !!bridge(); }, get env() { return env(); }, get calm() { return calm(); }, get sound() { return env().sound; }, get ready() { return isReady; }};
 })();
