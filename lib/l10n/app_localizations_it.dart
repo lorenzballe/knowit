@@ -8842,4 +8842,99 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Cosa hai portato con te';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Annulla prima del $date e non paghi nulla';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'Ti avvisiamo 2 giorni prima della fine della prova';
+
+  @override
+  String get paywallGetTitle => 'Cosa ottieni';
+
+  @override
+  String get paywallCostTitle => 'Quanto costa';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price al giorno';
+  }
+
+  @override
+  String get paywallCostPlusNote =>
+      'Cinque carte nuove ogni giorno, tutto l\'anno';
+
+  @override
+  String get paywallCostCoffee => 'Un caffè';
+
+  @override
+  String get paywallCostCoffeeNote => 'Finito in dieci minuti';
+
+  @override
+  String get paywallCostBook => 'Un libro';
+
+  @override
+  String get paywallCostBookNote => 'Un argomento, letto una volta';
+
+  @override
+  String get paywallFaqTitle => 'Domande';
+
+  @override
+  String get paywallFaqIncludeQ => 'Cosa include Astute+?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Tutto quello che vedi sopra: cinque carte tue ogni giorno, ogni mini-corso e ogni libro per intero, i tuoi ultimi giorni da riaprire e i tuoi progressi settimana per settimana.';
+
+  @override
+  String get paywallFaqRefundQ => 'Posso avere un rimborso?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'I pagamenti passano dall\'App Store o da Google Play, e così i rimborsi: chiedili ad Apple o a Google, che decidono secondo le loro regole. Noi non possiamo rimborsare un acquisto direttamente.';
+
+  @override
+  String get paywallFaqForgetQ => 'E se mi dimentico di annullare?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Se il telefono permette ad Astute di inviare notifiche, ti avvisiamo due giorni prima della fine della prova gratuita. Se ti viene addebitato comunque, puoi chiedere il rimborso ad Apple o a Google.';
+
+  @override
+  String get paywallFaqCancelQ => 'Come annullo?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Quando vuoi, negli abbonamenti del tuo store: su iPhone in Impostazioni, sotto il tuo nome, poi Abbonamenti; su Android nel Play Store, in Pagamenti e abbonamenti. Oppure da Gestisci abbonamento nel tuo Profilo.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'È adatto ai principianti?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Sì. Le carte partono dal tuo livello e seguono le tue risposte, e ogni carta si spiega da sé. Non serve nessuna base.';
+
+  @override
+  String get paywallFaqMissQ => 'E se salto un giorno?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Non perdi nulla. I giorni letti restano lì da riaprire e le carte di domani ti aspettano. Non c\'è niente da recuperare.';
+
+  @override
+  String get paywallReviewsTitle => 'Cosa dicono i lettori';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Tradotta da: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'italiano';
 }

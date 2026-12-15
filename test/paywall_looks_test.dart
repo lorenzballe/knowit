@@ -235,10 +235,11 @@ void main() {
     expect(buy, findsOneWidget);
   });
 
+  // C ships as the paywall with a fold: what it holds is under the plans
+  // (see paywall_doors_test), so only B and D are held to one screen.
   group('every look holds everything A holds, on one screen', () {
     for (final PaywallLook look in const [
       PaywallLook.b,
-      PaywallLook.c,
       PaywallLook.d,
     ]) {
       testWidgets(look.name, (tester) async {

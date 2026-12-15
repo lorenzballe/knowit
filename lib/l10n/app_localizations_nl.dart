@@ -8845,4 +8845,99 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Wat je meenam';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Zeg op vóór $date en betaal niets';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'We herinneren je 2 dagen voordat je proefperiode afloopt';
+
+  @override
+  String get paywallGetTitle => 'Wat je krijgt';
+
+  @override
+  String get paywallCostTitle => 'Wat het kost';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price per dag';
+  }
+
+  @override
+  String get paywallCostPlusNote =>
+      'Elke dag vijf nieuwe kaarten, het hele jaar';
+
+  @override
+  String get paywallCostCoffee => 'Een koffie';
+
+  @override
+  String get paywallCostCoffeeNote => 'Op in tien minuten';
+
+  @override
+  String get paywallCostBook => 'Een boek';
+
+  @override
+  String get paywallCostBookNote => 'Eén onderwerp, één keer gelezen';
+
+  @override
+  String get paywallFaqTitle => 'Vragen';
+
+  @override
+  String get paywallFaqIncludeQ => 'Wat zit er in Astute+?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Alles hierboven: elke dag vijf eigen kaarten, elke minicursus en elk boek compleet, je recente dagen om opnieuw te openen en je voortgang week na week.';
+
+  @override
+  String get paywallFaqRefundQ => 'Kan ik mijn geld terugkrijgen?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Betalingen lopen via de App Store of Google Play, terugbetalingen dus ook: vraag het aan Apple of Google, die volgens hun eigen regels beslissen. Wij kunnen een aankoop niet zelf terugbetalen.';
+
+  @override
+  String get paywallFaqForgetQ => 'Wat als ik vergeet op te zeggen?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Als je telefoon Astute meldingen laat sturen, herinneren we je twee dagen voordat een gratis proefperiode afloopt. Word je toch belast, dan kun je Apple of Google om terugbetaling vragen.';
+
+  @override
+  String get paywallFaqCancelQ => 'Hoe zeg ik op?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Wanneer je wilt, bij de abonnementen van je store: op iPhone in Instellingen, onder je naam, dan Abonnementen; op Android in de Play Store, onder Betalingen en abonnementen. Of via Abonnement beheren in je Profiel.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Is het voor beginners?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Ja. De kaarten beginnen op jouw niveau en volgen je antwoorden, en elke kaart legt zichzelf uit. Voorkennis is niet nodig.';
+
+  @override
+  String get paywallFaqMissQ => 'Wat als ik een dag mis?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Er gaat niets verloren. De gelezen dagen blijven staan om opnieuw te openen en de kaarten van morgen wachten op je. Je hoeft niets in te halen.';
+
+  @override
+  String get paywallReviewsTitle => 'Wat lezers zeggen';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Vertaald uit: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'Italiaans';
 }

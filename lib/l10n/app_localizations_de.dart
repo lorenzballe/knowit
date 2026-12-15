@@ -8860,4 +8860,99 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Was du mitgenommen hast';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Kündige vor dem $date und zahle nichts';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'Wir erinnern dich 2 Tage vor Ende deines Testzeitraums';
+
+  @override
+  String get paywallGetTitle => 'Was du bekommst';
+
+  @override
+  String get paywallCostTitle => 'Was es kostet';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price pro Tag';
+  }
+
+  @override
+  String get paywallCostPlusNote =>
+      'Jeden Tag fünf neue Karten, das ganze Jahr';
+
+  @override
+  String get paywallCostCoffee => 'Ein Kaffee';
+
+  @override
+  String get paywallCostCoffeeNote => 'In zehn Minuten weg';
+
+  @override
+  String get paywallCostBook => 'Ein Buch';
+
+  @override
+  String get paywallCostBookNote => 'Ein Thema, einmal gelesen';
+
+  @override
+  String get paywallFaqTitle => 'Fragen';
+
+  @override
+  String get paywallFaqIncludeQ => 'Was ist in Astute+ enthalten?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Minikurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.';
+
+  @override
+  String get paywallFaqRefundQ => 'Kann ich eine Erstattung bekommen?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Zahlungen laufen über den App Store oder Google Play, Erstattungen also auch: Frag Apple oder Google, die nach ihren eigenen Regeln entscheiden. Wir selbst können keinen Kauf erstatten.';
+
+  @override
+  String get paywallFaqForgetQ => 'Was, wenn ich das Kündigen vergesse?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Wenn dein Handy Astute Benachrichtigungen erlaubt, erinnern wir dich zwei Tage vor Ende eines kostenlosen Testzeitraums. Wirst du trotzdem belastet, kannst du bei Apple oder Google eine Erstattung beantragen.';
+
+  @override
+  String get paywallFaqCancelQ => 'Wie kündige ich?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Jederzeit in den Abos deines Stores: auf dem iPhone in Einstellungen, unter deinem Namen, dann Abonnements; auf Android im Play Store unter Zahlungen und Abos. Oder über Abo verwalten in deinem Profil.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Ist es für Anfänger?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Ja. Die Karten beginnen auf deinem Niveau, passen sich deinen Antworten an, und jede Karte erklärt sich selbst. Vorwissen ist nicht nötig.';
+
+  @override
+  String get paywallFaqMissQ => 'Was, wenn ich einen Tag verpasse?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Nichts geht verloren. Die gelesenen Tage bleiben zum erneuten Öffnen, und die Karten von morgen warten auf dich. Es gibt nichts nachzuholen.';
+
+  @override
+  String get paywallReviewsTitle => 'Was Leser sagen';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Übersetzt aus: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'Italienisch';
 }

@@ -203,11 +203,17 @@ void main() {
         'starts with free days', (tester) async {
       await open(tester);
       expect(
-        find.descendant(of: under, matching: find.text(_en.paywallWarnBefore)),
+        find.descendant(of: under, matching: find.text(_en.paywallRemindNote)),
         findsOneWidget,
       );
+      // The day the free days end, named: cancel before it, pay nothing.
       expect(
-        find.descendant(of: under, matching: find.text(_en.cancelAnyTime)),
+        find.descendant(
+          of: under,
+          matching: find.textContaining(
+            _en.paywallTrustLine('').split(' ').first,
+          ),
+        ),
         findsOneWidget,
       );
     });
@@ -218,7 +224,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text(_en.paywallWarnBefore), findsNothing);
+      expect(find.text(_en.paywallRemindNote), findsNothing);
       expect(
         find.descendant(
           of: under,
@@ -230,20 +236,20 @@ void main() {
 
     testWidgets('not to a reader the app cannot notify', (tester) async {
       await open(tester, notifies: false, asked: true);
-      expect(find.text(_en.paywallWarnBefore), findsNothing);
-      expect(find.text(_en.cancelAnyTime), findsOneWidget);
+      expect(find.text(_en.paywallRemindNote), findsNothing);
+      expect(find.byKey(const ValueKey('paywall-cancel')), findsOneWidget);
     });
 
     testWidgets('promised to one not asked yet: the sheet asks once the '
         'trial has started', (tester) async {
       await open(tester, notifies: false, asked: false);
-      expect(find.text(_en.paywallWarnBefore), findsOneWidget);
+      expect(find.text(_en.paywallRemindNote), findsOneWidget);
     });
 
     testWidgets('not where the store gives no free days', (tester) async {
       store.answerForTest(offering: _onSale(trial: false));
       await open(tester);
-      expect(find.text(_en.paywallWarnBefore), findsNothing);
+      expect(find.text(_en.paywallRemindNote), findsNothing);
     });
   });
 

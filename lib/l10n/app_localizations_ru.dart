@@ -9425,4 +9425,98 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Что ты забрал';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Отмените до $date и ничего не платите';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'Мы напомним за 2 дня до конца пробного периода';
+
+  @override
+  String get paywallGetTitle => 'Что вы получаете';
+
+  @override
+  String get paywallCostTitle => 'Сколько это стоит';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price в день';
+  }
+
+  @override
+  String get paywallCostPlusNote => 'Пять новых карточек каждый день, весь год';
+
+  @override
+  String get paywallCostCoffee => 'Кофе';
+
+  @override
+  String get paywallCostCoffeeNote => 'Выпит за десять минут';
+
+  @override
+  String get paywallCostBook => 'Книга';
+
+  @override
+  String get paywallCostBookNote => 'Одна тема, прочитана один раз';
+
+  @override
+  String get paywallFaqTitle => 'Вопросы';
+
+  @override
+  String get paywallFaqIncludeQ => 'Что входит в Astute+?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Всё, что выше: пять своих карточек каждый день, каждый мини-курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.';
+
+  @override
+  String get paywallFaqRefundQ => 'Можно ли вернуть деньги?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Оплата идёт через App Store или Google Play, и возвраты тоже: обратитесь к Apple или Google, они решают по своим правилам. Сами мы не можем вернуть деньги за покупку.';
+
+  @override
+  String get paywallFaqForgetQ => 'А если я забуду отменить?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Если телефон разрешает Astute присылать уведомления, мы напомним за два дня до конца бесплатного пробного периода. Если списание всё же прошло, можно запросить возврат у Apple или Google.';
+
+  @override
+  String get paywallFaqCancelQ => 'Как отменить?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'В любой момент в подписках вашего магазина: на iPhone в Настройках, под вашим именем, затем Подписки; на Android в Play Маркете, в разделе Платежи и подписки. Или через «Управлять подпиской» в Профиле.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Подходит ли новичкам?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Да. Карточки начинаются с вашего уровня и подстраиваются под ответы, а каждая карточка объясняет себя сама. Никакой подготовки не нужно.';
+
+  @override
+  String get paywallFaqMissQ => 'А если я пропущу день?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Ничего не пропадёт. Прочитанные дни остаются, чтобы открыть их снова, а завтрашние карточки ждут вас. Наверстывать ничего не нужно.';
+
+  @override
+  String get paywallReviewsTitle => 'Что говорят читатели';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Перевод, язык оригинала: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'итальянский';
 }

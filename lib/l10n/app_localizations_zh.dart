@@ -8378,4 +8378,95 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => '你带走的话';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '在$date前取消，无需付费';
+  }
+
+  @override
+  String get paywallRemindNote => '我们会在试用结束前2天提醒你';
+
+  @override
+  String get paywallGetTitle => '你将获得';
+
+  @override
+  String get paywallCostTitle => '费用';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '每天$price';
+  }
+
+  @override
+  String get paywallCostPlusNote => '全年每天5张新卡片';
+
+  @override
+  String get paywallCostCoffee => '一杯咖啡';
+
+  @override
+  String get paywallCostCoffeeNote => '十分钟就喝完';
+
+  @override
+  String get paywallCostBook => '一本书';
+
+  @override
+  String get paywallCostBookNote => '一个主题，读一遍';
+
+  @override
+  String get paywallFaqTitle => '常见问题';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+包含什么？';
+
+  @override
+  String get paywallFaqIncludeA =>
+      '上面列出的全部：每天5张属于你的卡片、完整的每门迷你课程和每本书、可以重新打开的最近几天，以及每周的进步。';
+
+  @override
+  String get paywallFaqRefundQ => '可以退款吗？';
+
+  @override
+  String get paywallFaqRefundA =>
+      '付款通过App Store或Google Play进行，退款也一样：请向Apple或Google申请，由他们按各自的政策决定。我们无法直接退款。';
+
+  @override
+  String get paywallFaqForgetQ => '忘记取消怎么办？';
+
+  @override
+  String get paywallFaqForgetA =>
+      '如果手机允许Astute发送通知，我们会在免费试用结束前两天提醒你。如果仍被扣款，你可以向Apple或Google申请退款。';
+
+  @override
+  String get paywallFaqCancelQ => '如何取消？';
+
+  @override
+  String get paywallFaqCancelA =>
+      '随时可在应用商店的订阅中取消：iPhone在设置中点你的名字，再点订阅；Android在Play商店的付款和订阅中。也可以在个人资料的管理订阅中取消。';
+
+  @override
+  String get paywallFaqBeginnerQ => '适合初学者吗？';
+
+  @override
+  String get paywallFaqBeginnerA => '适合。卡片从你的水平开始，并随你的回答调整，每张卡片都会自带解释。不需要任何基础。';
+
+  @override
+  String get paywallFaqMissQ => '错过一天怎么办？';
+
+  @override
+  String get paywallFaqMissA => '不会有任何损失。读过的日子可以随时重新打开，明天的卡片也在等你。没有什么需要补的。';
+
+  @override
+  String get paywallReviewsTitle => '读者怎么说';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return '译自$language';
+  }
+
+  @override
+  String get paywallLangItalian => '意大利语';
 }

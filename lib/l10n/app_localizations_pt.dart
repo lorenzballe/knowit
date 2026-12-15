@@ -8900,4 +8900,97 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'O que você levou';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Cancele antes de $date e não pague nada';
+  }
+
+  @override
+  String get paywallRemindNote => 'Avisamos você 2 dias antes do fim do teste';
+
+  @override
+  String get paywallGetTitle => 'O que você ganha';
+
+  @override
+  String get paywallCostTitle => 'Quanto custa';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price por dia';
+  }
+
+  @override
+  String get paywallCostPlusNote => 'Cinco cards novos por dia, o ano todo';
+
+  @override
+  String get paywallCostCoffee => 'Um café';
+
+  @override
+  String get paywallCostCoffeeNote => 'Acaba em dez minutos';
+
+  @override
+  String get paywallCostBook => 'Um livro';
+
+  @override
+  String get paywallCostBookNote => 'Um assunto, lido uma vez';
+
+  @override
+  String get paywallFaqTitle => 'Perguntas';
+
+  @override
+  String get paywallFaqIncludeQ => 'O que o Astute+ inclui?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Tudo o que está acima: cinco cards seus por dia, cada minicurso e cada livro completos, seus últimos dias para abrir de novo e seu progresso semana a semana.';
+
+  @override
+  String get paywallFaqRefundQ => 'Posso pedir reembolso?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Os pagamentos passam pela App Store ou pelo Google Play, e os reembolsos também: peça à Apple ou ao Google, que decidem pelas próprias regras. Nós não conseguimos reembolsar uma compra diretamente.';
+
+  @override
+  String get paywallFaqForgetQ => 'E se eu esquecer de cancelar?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Se o seu celular permitir notificações do Astute, avisamos dois dias antes do fim do teste grátis. Se mesmo assim houver cobrança, você pode pedir reembolso à Apple ou ao Google.';
+
+  @override
+  String get paywallFaqCancelQ => 'Como cancelo?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Quando quiser, nas assinaturas da sua loja: no iPhone em Ajustes, no seu nome, depois Assinaturas; no Android na Play Store, em Pagamentos e assinaturas. Ou em Gerenciar assinatura no seu Perfil.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'É para iniciantes?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Sim. Os cards começam no seu nível e acompanham suas respostas, e cada card se explica sozinho. Não precisa de base.';
+
+  @override
+  String get paywallFaqMissQ => 'E se eu perder um dia?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Nada se perde. Os dias lidos ficam lá para abrir de novo e os cards de amanhã estão esperando. Não há nada para recuperar.';
+
+  @override
+  String get paywallReviewsTitle => 'O que os leitores dizem';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Traduzida de: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'italiano';
 }

@@ -503,7 +503,7 @@ void main() {
         findsOneWidget,
       );
       expect(line, findsOneWidget);
-      expect(find.text('Cancel any time'), findsOneWidget);
+      expect(find.textContaining('Cancel before'), findsOneWidget);
       for (final String gone in const [
         'we remind you',
         'renewing automatically',

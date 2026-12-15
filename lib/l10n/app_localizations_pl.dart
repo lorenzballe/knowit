@@ -9461,4 +9461,99 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Co zabrałeś';
+
+  @override
+  String paywallTrustLine(String date) {
+    return 'Anuluj przed $date i nic nie płacisz';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'Przypomnimy ci 2 dni przed końcem okresu próbnego';
+
+  @override
+  String get paywallGetTitle => 'Co dostajesz';
+
+  @override
+  String get paywallCostTitle => 'Ile to kosztuje';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '$price dziennie';
+  }
+
+  @override
+  String get paywallCostPlusNote =>
+      'Pięć nowych kart każdego dnia, przez cały rok';
+
+  @override
+  String get paywallCostCoffee => 'Kawa';
+
+  @override
+  String get paywallCostCoffeeNote => 'Znika w dziesięć minut';
+
+  @override
+  String get paywallCostBook => 'Książka';
+
+  @override
+  String get paywallCostBookNote => 'Jeden temat, przeczytany raz';
+
+  @override
+  String get paywallFaqTitle => 'Pytania';
+
+  @override
+  String get paywallFaqIncludeQ => 'Co obejmuje Astute+?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Wszystko powyżej: pięć własnych kart każdego dnia, każdy minikurs i każda książka w całości, ostatnie dni do ponownego otwarcia i twoje postępy tydzień po tygodniu.';
+
+  @override
+  String get paywallFaqRefundQ => 'Czy mogę dostać zwrot?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Płatności idą przez App Store lub Google Play, więc zwroty też: poproś Apple lub Google, które decydują według własnych zasad. Sami nie możemy zwrócić pieniędzy za zakup.';
+
+  @override
+  String get paywallFaqForgetQ => 'A jeśli zapomnę anulować?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Jeśli telefon pozwala Astute wysyłać powiadomienia, przypomnimy ci dwa dni przed końcem darmowego okresu próbnego. Jeśli mimo to zostaniesz obciążony, możesz poprosić Apple lub Google o zwrot.';
+
+  @override
+  String get paywallFaqCancelQ => 'Jak anulować?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'W dowolnej chwili w subskrypcjach swojego sklepu: na iPhonie w Ustawieniach, pod swoim imieniem, potem Subskrypcje; na Androidzie w Sklepie Play, w Płatnościach i subskrypcjach. Albo przez Zarządzaj subskrypcją w Profilu.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Czy to dla początkujących?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Tak. Karty zaczynają się na twoim poziomie i podążają za twoimi odpowiedziami, a każda karta sama się tłumaczy. Nie potrzeba żadnych podstaw.';
+
+  @override
+  String get paywallFaqMissQ => 'A jeśli opuszczę dzień?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Nic nie przepada. Przeczytane dni zostają do ponownego otwarcia, a jutrzejsze karty czekają. Nie ma czego nadrabiać.';
+
+  @override
+  String get paywallReviewsTitle => 'Co mówią czytelnicy';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Przetłumaczono z: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'włoskiego';
 }

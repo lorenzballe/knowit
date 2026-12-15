@@ -8668,4 +8668,98 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => 'Yanına aldıkların';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '$date tarihinden önce iptal et, hiçbir şey ödeme';
+  }
+
+  @override
+  String get paywallRemindNote =>
+      'Denemen bitmeden 2 gün önce sana hatırlatacağız';
+
+  @override
+  String get paywallGetTitle => 'Neler alırsın';
+
+  @override
+  String get paywallCostTitle => 'Ne kadar tutar';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return 'Günde $price';
+  }
+
+  @override
+  String get paywallCostPlusNote => 'Her gün beş yeni kart, bütün yıl';
+
+  @override
+  String get paywallCostCoffee => 'Bir kahve';
+
+  @override
+  String get paywallCostCoffeeNote => 'On dakikada biter';
+
+  @override
+  String get paywallCostBook => 'Bir kitap';
+
+  @override
+  String get paywallCostBookNote => 'Tek konu, bir kez okunur';
+
+  @override
+  String get paywallFaqTitle => 'Sorular';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+ neleri içerir?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      'Yukarıdaki her şey: her gün sana ait beş kart, her mini kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.';
+
+  @override
+  String get paywallFaqRefundQ => 'İade alabilir miyim?';
+
+  @override
+  String get paywallFaqRefundA =>
+      'Ödemeler App Store veya Google Play üzerinden yapılır, iadeler de öyle: kendi kurallarına göre karar veren Apple\'a veya Google\'a başvur. Bir satın alımı biz doğrudan iade edemeyiz.';
+
+  @override
+  String get paywallFaqForgetQ => 'İptal etmeyi unutursam?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Telefonun Astute\'un bildirim göndermesine izin veriyorsa, ücretsiz deneme bitmeden iki gün önce sana hatırlatırız. Yine de ücret alınırsa Apple\'dan veya Google\'dan iade isteyebilirsin.';
+
+  @override
+  String get paywallFaqCancelQ => 'Nasıl iptal ederim?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'İstediğin zaman, mağazanın abonelikler bölümünden: iPhone\'da Ayarlar\'da adının altında, sonra Abonelikler; Android\'de Play Store\'da Ödemeler ve abonelikler altında. Ya da Profil\'indeki Aboneliği yönet ile.';
+
+  @override
+  String get paywallFaqBeginnerQ => 'Yeni başlayanlar için mi?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'Evet. Kartlar senin seviyende başlar ve cevaplarını takip eder, her kart kendini açıklar. Ön bilgi gerekmez.';
+
+  @override
+  String get paywallFaqMissQ => 'Bir günü kaçırırsam?';
+
+  @override
+  String get paywallFaqMissA =>
+      'Hiçbir şey kaybolmaz. Okuduğun günler yeniden açmak için orada kalır ve yarının kartları seni bekler. Telafi edecek bir şey yok.';
+
+  @override
+  String get paywallReviewsTitle => 'Okurlar ne diyor';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return 'Çeviri, orijinal dil: $language';
+  }
+
+  @override
+  String get paywallLangItalian => 'İtalyanca';
 }

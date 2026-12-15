@@ -8423,4 +8423,97 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => '가져간 한 줄';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '$date 전에 해지하면 요금이 청구되지 않아요';
+  }
+
+  @override
+  String get paywallRemindNote => '무료 체험이 끝나기 2일 전에 알려 드려요';
+
+  @override
+  String get paywallGetTitle => '받게 되는 것';
+
+  @override
+  String get paywallCostTitle => '비용';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '하루 $price';
+  }
+
+  @override
+  String get paywallCostPlusNote => '1년 내내 매일 새 카드 5장';
+
+  @override
+  String get paywallCostCoffee => '커피 한 잔';
+
+  @override
+  String get paywallCostCoffeeNote => '10분이면 끝';
+
+  @override
+  String get paywallCostBook => '책 한 권';
+
+  @override
+  String get paywallCostBookNote => '한 가지 주제, 한 번 읽기';
+
+  @override
+  String get paywallFaqTitle => '자주 묻는 질문';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+에는 무엇이 포함되나요?';
+
+  @override
+  String get paywallFaqIncludeA =>
+      '위의 모든 것: 매일 나만의 카드 5장, 모든 미니 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.';
+
+  @override
+  String get paywallFaqRefundQ => '환불받을 수 있나요?';
+
+  @override
+  String get paywallFaqRefundA =>
+      '결제는 App Store 또는 Google Play를 통해 이루어지므로 환불도 마찬가지예요. 각자의 정책에 따라 결정하는 Apple이나 Google에 요청해 주세요. 저희가 직접 환불할 수는 없어요.';
+
+  @override
+  String get paywallFaqForgetQ => '해지를 잊으면요?';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Astute 알림이 허용되어 있으면 무료 체험이 끝나기 2일 전에 알려 드려요. 그래도 결제되었다면 Apple이나 Google에 환불을 요청할 수 있어요.';
+
+  @override
+  String get paywallFaqCancelQ => '어떻게 해지하나요?';
+
+  @override
+  String get paywallFaqCancelA =>
+      '언제든 스토어의 구독에서: iPhone은 설정에서 이름, 구독 순으로, Android는 Play 스토어의 결제 및 정기 결제에서. 프로필의 구독 관리에서도 가능해요.';
+
+  @override
+  String get paywallFaqBeginnerQ => '초보자도 괜찮나요?';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      '네. 카드는 내 수준에서 시작해 답에 따라 맞춰지고, 모든 카드에 설명이 있어요. 사전 지식은 필요 없어요.';
+
+  @override
+  String get paywallFaqMissQ => '하루를 놓치면요?';
+
+  @override
+  String get paywallFaqMissA =>
+      '잃는 건 없어요. 읽은 날은 다시 열어 볼 수 있고 내일의 카드가 기다리고 있어요. 따라잡을 것도 없어요.';
+
+  @override
+  String get paywallReviewsTitle => '독자들의 이야기';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return '$language에서 번역됨';
+  }
+
+  @override
+  String get paywallLangItalian => '이탈리아어';
 }

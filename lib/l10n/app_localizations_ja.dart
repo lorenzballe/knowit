@@ -8385,4 +8385,97 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sharpenTakeawaysProfile => '持ち帰った言葉';
+
+  @override
+  String paywallTrustLine(String date) {
+    return '$dateまでに解約すれば料金はかかりません';
+  }
+
+  @override
+  String get paywallRemindNote => '無料体験が終わる2日前にお知らせします';
+
+  @override
+  String get paywallGetTitle => '手に入るもの';
+
+  @override
+  String get paywallCostTitle => 'かかる費用';
+
+  @override
+  String paywallCostPerDay(String price) {
+    return '1日$price';
+  }
+
+  @override
+  String get paywallCostPlusNote => '毎日5枚の新しいカードを1年中';
+
+  @override
+  String get paywallCostCoffee => 'コーヒー1杯';
+
+  @override
+  String get paywallCostCoffeeNote => '10分でなくなる';
+
+  @override
+  String get paywallCostBook => '本1冊';
+
+  @override
+  String get paywallCostBookNote => '1つのテーマを1回読むだけ';
+
+  @override
+  String get paywallFaqTitle => 'よくある質問';
+
+  @override
+  String get paywallFaqIncludeQ => 'Astute+には何が含まれますか？';
+
+  @override
+  String get paywallFaqIncludeA =>
+      '上に挙げたすべて：毎日あなた専用のカード5枚、すべてのミニコースと本を最後まで、最近読んだ日の振り返り、そして週ごとの成長の記録です。';
+
+  @override
+  String get paywallFaqRefundQ => '返金はできますか？';
+
+  @override
+  String get paywallFaqRefundA =>
+      '支払いはApp StoreまたはGoogle Playを通じて行われるため、返金も同様です。各社の規定に基づいて判断するAppleまたはGoogleにお問い合わせください。私たちが直接返金することはできません。';
+
+  @override
+  String get paywallFaqForgetQ => '解約を忘れたら？';
+
+  @override
+  String get paywallFaqForgetA =>
+      'Astuteの通知が許可されていれば、無料体験が終わる2日前にお知らせします。それでも請求された場合は、AppleまたはGoogleに返金を申請できます。';
+
+  @override
+  String get paywallFaqCancelQ => '解約方法は？';
+
+  @override
+  String get paywallFaqCancelA =>
+      'いつでもストアのサブスクリプションから：iPhoneは設定でお名前、サブスクリプションの順に、AndroidはPlayストアのお支払いと定期購入から。プロフィールの「サブスクリプションを管理」からも可能です。';
+
+  @override
+  String get paywallFaqBeginnerQ => '初心者でも大丈夫？';
+
+  @override
+  String get paywallFaqBeginnerA =>
+      'はい。カードはあなたのレベルから始まり、回答に合わせて変わります。どのカードにも解説があるので、予備知識は不要です。';
+
+  @override
+  String get paywallFaqMissQ => '1日休んだら？';
+
+  @override
+  String get paywallFaqMissA =>
+      '何も失われません。読んだ日はいつでも開き直せ、明日のカードも待っています。取り戻す必要はありません。';
+
+  @override
+  String get paywallReviewsTitle => '読者の声';
+
+  @override
+  String get paywallReviewSource => 'Google Play';
+
+  @override
+  String paywallReviewTranslated(String language) {
+    return '$languageからの翻訳';
+  }
+
+  @override
+  String get paywallLangItalian => 'イタリア語';
 }

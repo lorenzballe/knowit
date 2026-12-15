@@ -8357,4 +8357,117 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get sharpenTakeawaysProfile =>
       _words.text('sharpenTakeawaysProfile') ?? _base.sharpenTakeawaysProfile;
+
+  @override
+  String paywallTrustLine(String date) =>
+      _words.format('paywallTrustLine', localeName, {'date': date}) ??
+      _base.paywallTrustLine(date);
+
+  @override
+  String get paywallRemindNote =>
+      _words.text('paywallRemindNote') ?? _base.paywallRemindNote;
+
+  @override
+  String get paywallGetTitle =>
+      _words.text('paywallGetTitle') ?? _base.paywallGetTitle;
+
+  @override
+  String get paywallCostTitle =>
+      _words.text('paywallCostTitle') ?? _base.paywallCostTitle;
+
+  @override
+  String paywallCostPerDay(String price) =>
+      _words.format('paywallCostPerDay', localeName, {'price': price}) ??
+      _base.paywallCostPerDay(price);
+
+  @override
+  String get paywallCostPlusNote =>
+      _words.text('paywallCostPlusNote') ?? _base.paywallCostPlusNote;
+
+  @override
+  String get paywallCostCoffee =>
+      _words.text('paywallCostCoffee') ?? _base.paywallCostCoffee;
+
+  @override
+  String get paywallCostCoffeeNote =>
+      _words.text('paywallCostCoffeeNote') ?? _base.paywallCostCoffeeNote;
+
+  @override
+  String get paywallCostBook =>
+      _words.text('paywallCostBook') ?? _base.paywallCostBook;
+
+  @override
+  String get paywallCostBookNote =>
+      _words.text('paywallCostBookNote') ?? _base.paywallCostBookNote;
+
+  @override
+  String get paywallFaqTitle =>
+      _words.text('paywallFaqTitle') ?? _base.paywallFaqTitle;
+
+  @override
+  String get paywallFaqIncludeQ =>
+      _words.text('paywallFaqIncludeQ') ?? _base.paywallFaqIncludeQ;
+
+  @override
+  String get paywallFaqIncludeA =>
+      _words.text('paywallFaqIncludeA') ?? _base.paywallFaqIncludeA;
+
+  @override
+  String get paywallFaqRefundQ =>
+      _words.text('paywallFaqRefundQ') ?? _base.paywallFaqRefundQ;
+
+  @override
+  String get paywallFaqRefundA =>
+      _words.text('paywallFaqRefundA') ?? _base.paywallFaqRefundA;
+
+  @override
+  String get paywallFaqForgetQ =>
+      _words.text('paywallFaqForgetQ') ?? _base.paywallFaqForgetQ;
+
+  @override
+  String get paywallFaqForgetA =>
+      _words.text('paywallFaqForgetA') ?? _base.paywallFaqForgetA;
+
+  @override
+  String get paywallFaqCancelQ =>
+      _words.text('paywallFaqCancelQ') ?? _base.paywallFaqCancelQ;
+
+  @override
+  String get paywallFaqCancelA =>
+      _words.text('paywallFaqCancelA') ?? _base.paywallFaqCancelA;
+
+  @override
+  String get paywallFaqBeginnerQ =>
+      _words.text('paywallFaqBeginnerQ') ?? _base.paywallFaqBeginnerQ;
+
+  @override
+  String get paywallFaqBeginnerA =>
+      _words.text('paywallFaqBeginnerA') ?? _base.paywallFaqBeginnerA;
+
+  @override
+  String get paywallFaqMissQ =>
+      _words.text('paywallFaqMissQ') ?? _base.paywallFaqMissQ;
+
+  @override
+  String get paywallFaqMissA =>
+      _words.text('paywallFaqMissA') ?? _base.paywallFaqMissA;
+
+  @override
+  String get paywallReviewsTitle =>
+      _words.text('paywallReviewsTitle') ?? _base.paywallReviewsTitle;
+
+  @override
+  String get paywallReviewSource =>
+      _words.text('paywallReviewSource') ?? _base.paywallReviewSource;
+
+  @override
+  String paywallReviewTranslated(String language) =>
+      _words.format('paywallReviewTranslated', localeName, {
+        'language': language,
+      }) ??
+      _base.paywallReviewTranslated(language);
+
+  @override
+  String get paywallLangItalian =>
+      _words.text('paywallLangItalian') ?? _base.paywallLangItalian;
 }

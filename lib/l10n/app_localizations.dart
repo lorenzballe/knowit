@@ -12212,6 +12212,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you took away'**
   String get sharpenTakeawaysProfile;
+
+  /// Paywall: paywallTrustLine
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel before {date} and pay nothing'**
+  String paywallTrustLine(String date);
+
+  /// Paywall: paywallRemindNote
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll remind you 2 days before your trial ends'**
+  String get paywallRemindNote;
+
+  /// Paywall: paywallGetTitle
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get paywallGetTitle;
+
+  /// Paywall: paywallCostTitle
+  ///
+  /// In en, this message translates to:
+  /// **'What it costs'**
+  String get paywallCostTitle;
+
+  /// Paywall: paywallCostPerDay
+  ///
+  /// In en, this message translates to:
+  /// **'{price} a day'**
+  String paywallCostPerDay(String price);
+
+  /// Paywall: paywallCostPlusNote
+  ///
+  /// In en, this message translates to:
+  /// **'Five new cards every day, all year'**
+  String get paywallCostPlusNote;
+
+  /// Paywall: paywallCostCoffee
+  ///
+  /// In en, this message translates to:
+  /// **'A coffee'**
+  String get paywallCostCoffee;
+
+  /// Paywall: paywallCostCoffeeNote
+  ///
+  /// In en, this message translates to:
+  /// **'Gone in ten minutes'**
+  String get paywallCostCoffeeNote;
+
+  /// Paywall: paywallCostBook
+  ///
+  /// In en, this message translates to:
+  /// **'A book'**
+  String get paywallCostBook;
+
+  /// Paywall: paywallCostBookNote
+  ///
+  /// In en, this message translates to:
+  /// **'One subject, read once'**
+  String get paywallCostBookNote;
+
+  /// Paywall: paywallFaqTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Questions'**
+  String get paywallFaqTitle;
+
+  /// Paywall: paywallFaqIncludeQ
+  ///
+  /// In en, this message translates to:
+  /// **'What does Astute+ include?'**
+  String get paywallFaqIncludeQ;
+
+  /// Paywall: paywallFaqIncludeA
+  ///
+  /// In en, this message translates to:
+  /// **'Everything listed above: five cards of your own every day, every mini-course and book whole, your recent days to open again, and your progress week by week.'**
+  String get paywallFaqIncludeA;
+
+  /// Paywall: paywallFaqRefundQ
+  ///
+  /// In en, this message translates to:
+  /// **'Can I get a refund?'**
+  String get paywallFaqRefundQ;
+
+  /// Paywall: paywallFaqRefundA
+  ///
+  /// In en, this message translates to:
+  /// **'Payments go through the App Store or Google Play, so refunds do too: ask Apple or Google, who decide under their own policies. We can\'t refund a purchase ourselves.'**
+  String get paywallFaqRefundA;
+
+  /// Paywall: paywallFaqForgetQ
+  ///
+  /// In en, this message translates to:
+  /// **'What if I forget to cancel?'**
+  String get paywallFaqForgetQ;
+
+  /// Paywall: paywallFaqForgetA
+  ///
+  /// In en, this message translates to:
+  /// **'If your phone lets Astute send notifications, we remind you two days before a free trial ends. If you\'re charged anyway, you can still ask Apple or Google for a refund.'**
+  String get paywallFaqForgetA;
+
+  /// Paywall: paywallFaqCancelQ
+  ///
+  /// In en, this message translates to:
+  /// **'How do I cancel?'**
+  String get paywallFaqCancelQ;
+
+  /// Paywall: paywallFaqCancelA
+  ///
+  /// In en, this message translates to:
+  /// **'Any time, in your store\'s subscriptions: on iPhone in Settings, under your name, then Subscriptions; on Android in the Play Store, under Payments & subscriptions. Or from Manage subscription in your Profile.'**
+  String get paywallFaqCancelA;
+
+  /// Paywall: paywallFaqBeginnerQ
+  ///
+  /// In en, this message translates to:
+  /// **'Is it for beginners?'**
+  String get paywallFaqBeginnerQ;
+
+  /// Paywall: paywallFaqBeginnerA
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. The cards start at your level and follow how you answer, and every card explains itself. No background needed.'**
+  String get paywallFaqBeginnerA;
+
+  /// Paywall: paywallFaqMissQ
+  ///
+  /// In en, this message translates to:
+  /// **'What if I miss a day?'**
+  String get paywallFaqMissQ;
+
+  /// Paywall: paywallFaqMissA
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is lost. The days you read stay there to open again, and tomorrow\'s cards are waiting. There\'s nothing to catch up on.'**
+  String get paywallFaqMissA;
+
+  /// No description provided for @paywallReviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What readers say'**
+  String get paywallReviewsTitle;
+
+  /// No description provided for @paywallReviewSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get paywallReviewSource;
+
+  /// Under a quoted review shown translated. language is the original language name, in the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated from {language}'**
+  String paywallReviewTranslated(String language);
+
+  /// No description provided for @paywallLangItalian.
+  ///
+  /// In en, this message translates to:
+  /// **'Italian'**
+  String get paywallLangItalian;
 }
 
 class _AppLocalizationsDelegate
