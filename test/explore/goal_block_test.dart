@@ -186,6 +186,35 @@ void main() {
     expect(find.text(l.goalShelf(goalName(l, area))), findsNothing);
   });
 
+  testWidgets('a card opened from the useful-for shelf, read, and come '
+      'back from stays where it was: the shelf holds its cards for the day', (
+    tester,
+  ) async {
+    final app = await _app({
+      'knowit.goals': ['money'],
+    });
+    final host = CoreHost(app);
+    final List<Pill> before = Goal.money.cardsFor(app.today, app.seenIds);
+    await pumpSections(tester, host, sections);
+    final Pill first = before.first;
+    final Finder card = find.byWidgetPredicate(
+      (w) => w is Text && (w.data ?? '').contains(first.question),
+    );
+    expect(card, findsWidgets);
+    await tester.tap(card.first);
+    await tester.pump();
+    await app.markReadElsewhere(first.id);
+    expect(app.seenIds, contains(first.id));
+    await pumpSections(tester, host, sections);
+    // Still there, first in the row.
+    expect(card, findsWidgets);
+    expect(
+      Goal.money.cardsFor(app.today, app.seenIds).map((p) => p.id),
+      isNot(contains(first.id)),
+      reason: 'a fresh pick would have dropped it',
+    );
+  });
+
   testWidgets('a reader who said where they want to see more clearly has '
       'its shelf every day, after Today\'s five and what to continue, in '
       'every look of What to learn; with none, Explore as it was sent', (

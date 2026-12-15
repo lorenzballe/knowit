@@ -16,6 +16,7 @@ import '../../../theme.dart';
 import '../../explore_block.dart';
 import 'commit.dart' show shortSide;
 import 'kit.dart';
+import '../core/held.dart';
 
 // ── A step above ─────────────────────────────────────────────────────────
 
@@ -53,13 +54,18 @@ class StepAboveBlock extends ExploreBlock {
     ExploreSection section,
   ) {
     final Map<String, int> levels = host.app.measuredLevels;
-    final List<Pill> cards = cardsOf(
-      host,
-      section,
-      limit: 8,
-      // A card read is not a step anywhere.
-      canDraw: (p) => !host.isRead(p),
-      fits: (p) => p.difficulty == stepAbove(levels[subjectKey(p)] ?? 1),
+    // Held for the day: a card read here stays in its place, marked read.
+    final List<Pill> cards = held(
+      host.app,
+      'step-above:${section.id}',
+      () => cardsOf(
+        host,
+        section,
+        limit: 8,
+        // A card read is not a step anywhere.
+        canDraw: (p) => !host.isRead(p),
+        fits: (p) => p.difficulty == stepAbove(levels[subjectKey(p)] ?? 1),
+      ),
     );
     if (cards.isEmpty) return null;
     final l = context.l10n;
@@ -279,10 +285,14 @@ class ThinSubjectBlock extends ExploreBlock {
       only: asked is String && kTopics.containsKey(asked) ? asked : null,
     );
     if (thin == null) return null;
-    final List<Pill> cards = [
-      for (final Pill p in pool)
-        if (subjectKey(p) == thin.key && !host.isRead(p)) p,
-    ].take(limitOf(section, 8)).toList();
+    final List<Pill> cards = held(
+      host.app,
+      'thin:${section.id}:${thin.key}',
+      () => [
+        for (final Pill p in pool)
+          if (subjectKey(p) == thin.key && !host.isRead(p)) p,
+      ].take(limitOf(section, 8)).toList(),
+    );
     if (cards.isEmpty) return null;
     final l = context.l10n;
     final String lang = host.language;

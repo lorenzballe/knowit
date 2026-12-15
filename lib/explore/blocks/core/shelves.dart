@@ -800,9 +800,9 @@ class ExploreShelves {
   List<Pill> _forYou() {
     final Map<String, double> taste = app.taste;
     if (taste.isEmpty) return const [];
-    final String key =
-        'forYou|$dealtOn|${PillBank.version}|${app.likedIds.length}|'
-        '${app.dislikedIds.length}|${app.readingLog.length}';
+    // Not keyed on what was read since: a card read from the shelf keeps
+    // its place until the next deal, rather than leaving the row.
+    final String key = 'forYou|$dealtOn|${PillBank.version}';
     return _queries[key] ??= () {
       final String salt = 'forYou:$dealtOn';
       final List<(Pill, double)> scored = [
