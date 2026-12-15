@@ -56,6 +56,7 @@ import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/journey_screen.dart';
+import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/journey_record.dart';
 import 'package:astuto/theme.dart';
@@ -176,6 +177,9 @@ void _drawnPages() {
   );
 }
 
+/// Whether the picture is of a page scrolled under the status bar.
+bool _edge = false;
+
 /// What the phone draws over the app: the status bar and the home bar. The
 /// island is the site's own, drawn on its frame.
 class _PhoneOver extends StatelessWidget {
@@ -188,6 +192,30 @@ class _PhoneOver extends StatelessWidget {
     return IgnorePointer(
       child: Stack(
         children: [
+          // A page scrolled under the status bar goes soft and dark there,
+          // as the phone's scroll edge does, so half a row is not left cut
+          // under the clock.
+          if (_edge)
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 124,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.black,
+                      Colors.black,
+                      Colors.black.withValues(alpha: 0),
+                    ],
+                    stops: const [0, 0.66, 1],
+                  ),
+                ),
+              ),
+            ),
           const Positioned(
             top: mid - 11,
             left: 46,
@@ -348,6 +376,8 @@ const Map<String, Object> _quiet = {
   'knowit.reviewAsked': true,
   'knowit.goalAsked': true,
   'knowit.placeAsks': 9,
+  // The parts of a subject already offered: the day done ends on itself.
+  'knowit.partsOffer': 'done',
 };
 
 /// A reader twelve days in, on the free plan, with [deck] dealt today and
@@ -640,6 +670,7 @@ void main() {
   });
 
   tearDown(() {
+    _edge = false;
     WebSurfaces.debugUse(null);
     CardKit.instance = CardKit();
     NewsPaper.reset();
@@ -647,6 +678,7 @@ void main() {
 
   Future<void> shoot(WidgetTester tester, String name) async {
     await _decodeShown(tester);
+    await tester.pump();
     await expectLater(
       find.byKey(const ValueKey('site-phone')),
       matchesGoldenFile('$out/$name.png'),
@@ -726,12 +758,13 @@ void main() {
   // The latest news as the app lays it now, a story to a card across the
   // page, turned to the story of the camera's other picture of the news.
   testWidgets('explore, at the news: a story to a card', (tester) async {
+    _edge = true;
     _paperOfTheMorning();
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
     const Key news = ValueKey('section-news-today');
-    await _scrollTo(tester, news, 74);
+    await _scrollTo(tester, news, 96);
     final Finder pager = find
         .descendant(
           of: find.byKey(news),
@@ -753,23 +786,47 @@ void main() {
   });
 
   testWidgets('explore, at the challenges', (tester) async {
+    _edge = true;
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
-    final Finder title = find.text(
-      lookupAppLocalizations(_locale).challengesTitle,
-    );
-    final Finder down = find
-        .byWidgetPredicate(
-          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-        )
-        .first;
-    await tester.scrollUntilVisible(title, 500, scrollable: down);
-    await _settle(tester, 6);
-    // The paths above, the challenges' first page under them.
-    await tester.drag(down, Offset(0, 360 - tester.getTopLeft(title).dy));
-    await _settle(tester, 20);
+    // The challenges' first page whole, under their title, and what follows
+    // them below.
+    await _scrollTo(tester, const ValueKey('section-quick-games'), 96);
     await shoot(tester, 'challenges');
+  });
+
+  // Explore at Learn: mini-courses, courses and books, each with its time.
+  testWidgets('explore, at learn', (tester) async {
+    _edge = true;
+    await open(tester, _day(_five, read: 2));
+    await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
+    await _settle(tester, 24);
+    await _scrollTo(tester, const ValueKey('section-learn'), 96);
+    await shoot(tester, 'learn');
+  });
+
+  // Explore at Books in pills, their covers on the shelf.
+  testWidgets('explore, at the books', (tester) async {
+    _edge = true;
+    await open(tester, _day(_five, read: 2));
+    await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
+    await _settle(tester, 24);
+    await _scrollTo(tester, const ValueKey('section-books'), 96);
+    await shoot(tester, 'books');
+  });
+
+  // A subject's journey: the reader twelve weeks in, in Space, the subject
+  // they read most.
+  testWidgets('a subject\'s journey', (tester) async {
+    _hold(tester);
+    final reader = _twelveWeeks();
+    final AppState app = await readyApp(reader.prefs);
+    await tester.pumpWidget(
+      _onPhone(_page(SubjectHomeScreen(app: app, topicKey: 'space'))),
+    );
+    await _settle(tester, 30);
+    await shoot(tester, 'subject');
   });
 
   testWidgets('the news: a story\'s page', (tester) async {

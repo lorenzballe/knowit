@@ -500,6 +500,8 @@
     const n = shelfCards.length;
     const DWELL = 6500;
     const bars = $$('.app-bars i', demo).slice(0, n);
+    // Where the reader is in the day, as Today counts it: 1/5, 2/5.
+    const count = $('[data-app-count]', demo);
     const stage = demo.closest('.hero-stage');
     const playBtn = $('[data-shelf-play]');
     const holds = new Set();
@@ -536,6 +538,7 @@
       });
       if (stopped && still) fill(1);
       if (stage) stage.style.setProperty('--glow', glow(shelfCards[at].dataset.colour));
+      if (count) count.textContent = (at + 1) + '/' + n;
     };
 
     const running = () => !stopped && holds.size === 0;
