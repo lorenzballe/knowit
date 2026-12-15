@@ -119,55 +119,6 @@ class _Page extends StatelessWidget {
   }
 }
 
-// ── No course yet ───────────────────────────────────────────────────────
-
-/// What a page of courses says while none is published: a quiet mark, that
-/// they are on their way, and what is ready meanwhile.
-class NoCourses extends StatelessWidget {
-  const NoCourses({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return Center(
-      key: const ValueKey('no-courses'),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(36, 24, 36, 80),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: p.surfaceRaised,
-              ),
-              child: Icon(
-                Icons.auto_stories_rounded,
-                size: 28,
-                color: p.inkMuted,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              context.l10n.coursesEmptyTitle,
-              textAlign: TextAlign.center,
-              style: AppText.display(size: 24, height: 1.15, color: p.ink),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              context.l10n.coursesEmptyLine,
-              textAlign: TextAlign.center,
-              style: AppText.body(size: 15, height: 1.45, color: p.inkMuted),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 // ── All subjects ────────────────────────────────────────────────────────
 
 /// Every subject as a glass tile under a large title: its mark, its name,
@@ -202,16 +153,6 @@ class _CoursesScreenState extends State<CoursesScreen> {
         if (coursesOf(s.key).isNotEmpty) s,
     ];
     final int courses = shown.fold(0, (n, s) => n + coursesOf(s.key).length);
-    if (shown.isEmpty) {
-      // No course published yet: nothing leads here then, but a page
-      // already open when the courses went says so calmly.
-      return _Page(
-        title: context.l10n.learnCoursesTitle,
-        large: true,
-        builder: (context, top) =>
-            Padding(padding: EdgeInsets.only(top: top), child: const NoCourses()),
-      );
-    }
     return _Page(
       title: context.l10n.learnCoursesTitle,
       large: true,
@@ -452,12 +393,6 @@ class SubjectCoursesScreen extends StatelessWidget {
   Widget _list(BuildContext context, double top) {
     final p = context.p;
     final List<Course> shown = coursesOf(subject.key);
-    if (shown.isEmpty) {
-      return Padding(
-        padding: EdgeInsets.only(top: top + 56),
-        child: const NoCourses(),
-      );
-    }
     final List<Lesson> all = [for (final c in shown) ...c.lessons];
     final int minutes = shown.fold(0, (n, c) => n + c.minutes);
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
@@ -1430,29 +1365,6 @@ class LessonScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 14),
-                ],
-                if (lesson.sources.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    context.l10n.lessonSources.toUpperCase(),
-                    key: const ValueKey('lesson-sources'),
-                    style: AppText.label(size: 11, color: p.inkMuted),
-                  ),
-                  const SizedBox(height: 6),
-                  for (final LessonSource src in lesson.sources)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Text(
-                        src.url == null
-                            ? src.title
-                            : '${src.title} · ${Uri.tryParse(src.url!)?.host ?? src.url}',
-                        style: AppText.body(
-                          size: 13,
-                          height: 1.4,
-                          color: p.inkMuted,
-                        ),
-                      ),
-                    ),
                 ],
               ],
             ),
