@@ -1159,7 +1159,10 @@ class _SubjectRow extends StatelessWidget {
                               ? ink
                               : (white
                                     ? context.p.ink
-                                    : legibleOn(subject.color, context.p.surface)),
+                                    : legibleOn(
+                                        subject.color,
+                                        context.p.surface,
+                                      )),
                         ),
                         const SizedBox(width: 8),
                       ],

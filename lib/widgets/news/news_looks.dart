@@ -106,7 +106,10 @@ class _Why extends StatelessWidget {
           Container(
             width: 2,
             decoration: BoxDecoration(
-              color: NewsDesk.of(context, pill).mark(context).withValues(alpha: 0.9),
+              color: NewsDesk.of(
+                context,
+                pill,
+              ).mark(context).withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(1),
             ),
           ),

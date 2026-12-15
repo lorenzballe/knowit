@@ -259,8 +259,12 @@ class _SplitPainter extends CustomPainter {
 /// A card raised off the page in the page's own raised tone, washed at
 /// the top with the subject's colour and fading to the plain ground: the
 /// colour says what it is about without the card shouting it. No outline.
-BoxDecoration editorialFace(BuildContext context, Color colour,
-    {double radius = 24, double wash = 1}) {
+BoxDecoration editorialFace(
+  BuildContext context,
+  Color colour, {
+  double radius = 24,
+  double wash = 1,
+}) {
   final Palette p = context.p;
   return BoxDecoration(
     color: p.surfaceRaised,

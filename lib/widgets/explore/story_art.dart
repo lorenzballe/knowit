@@ -237,9 +237,7 @@ class ArtInk {
         : Color.lerp(ground, const Color(0xFF10100C), 0.62)!;
     // One accent, from the card itself: the ink on a pale ground, the
     // paper on a deep one. No foreign reds or blues.
-    final Color accent = light
-        ? solid
-        : Color.lerp(ground, Colors.white, 0.9)!;
+    final Color accent = light ? solid : Color.lerp(ground, Colors.white, 0.9)!;
     final Color cool = Color.lerp(ground, solid, 0.55)!;
     final Color paper = light
         ? Color.lerp(ground, Colors.white, 0.8)!
@@ -278,9 +276,8 @@ class StoryArtPainter extends CustomPainter {
   final double t;
   final double drift;
 
-  static double _ease(double v) => Curves.easeOutCubic.transform(
-    v.clamp(0.0, 1.0),
-  );
+  static double _ease(double v) =>
+      Curves.easeOutCubic.transform(v.clamp(0.0, 1.0));
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -355,8 +352,11 @@ class StoryArtPainter extends CustomPainter {
           final double bx = w * 0.5 + i * w * 0.14;
           canvas.drawLine(
             Offset(w * 0.5 + i * w * 0.02, h * 0.6),
-            Offset.lerp(Offset(w * 0.5 + i * w * 0.02, h * 0.6),
-                Offset(bx, h), p)!,
+            Offset.lerp(
+              Offset(w * 0.5 + i * w * 0.02, h * 0.6),
+              Offset(bx, h),
+              p,
+            )!,
             row,
           );
         }
@@ -368,13 +368,21 @@ class StoryArtPainter extends CustomPainter {
           Paint()..color = tones.paper.withValues(alpha: 0.55 * p),
         );
         canvas.drawRect(
-          Rect.fromLTWH(win.center.dx - w * 0.006, win.top, w * 0.012,
-              win.height),
+          Rect.fromLTWH(
+            win.center.dx - w * 0.006,
+            win.top,
+            w * 0.012,
+            win.height,
+          ),
           mid,
         );
         canvas.drawRect(
-          Rect.fromLTWH(win.left, win.center.dy - w * 0.006, win.width,
-              w * 0.012),
+          Rect.fromLTWH(
+            win.left,
+            win.center.dy - w * 0.006,
+            win.width,
+            w * 0.012,
+          ),
           mid,
         );
       case Backdrop.map:
@@ -402,7 +410,10 @@ class StoryArtPainter extends CustomPainter {
           ..lineTo(w * (0.5 + 0.34 * p), h * 0.9)
           ..lineTo(w * (0.5 - 0.34 * p), h * 0.9)
           ..close();
-        canvas.drawPath(cone, Paint()..color = tones.paper.withValues(alpha: 0.22));
+        canvas.drawPath(
+          cone,
+          Paint()..color = tones.paper.withValues(alpha: 0.22),
+        );
         canvas.drawOval(
           Rect.fromCenter(
             center: Offset(w * 0.5, h * 0.9),
@@ -446,8 +457,12 @@ class StoryArtPainter extends CustomPainter {
         for (int i = 0; i < 6; i++) {
           final double cx = w * (0.15 + i * 0.14);
           canvas.drawRect(
-            Rect.fromLTWH(cx, top + h * 0.06, w * 0.05,
-                (h * 0.84 - top - h * 0.06) * p),
+            Rect.fromLTWH(
+              cx,
+              top + h * 0.06,
+              w * 0.05,
+              (h * 0.84 - top - h * 0.06) * p,
+            ),
             soft,
           );
         }
@@ -508,17 +523,26 @@ class StoryArtPainter extends CustomPainter {
       );
     }
     // Only a counter moves inside itself, and only where it counts.
-    _Draw(canvas, tones, it, bw, it.prop == Prop.counter ? p : 1, 0.5,
-            it.flip)
-        .run();
+    _Draw(
+      canvas,
+      tones,
+      it,
+      bw,
+      it.prop == Prop.counter ? p : 1,
+      0.5,
+      it.flip,
+    ).run();
     if (fade) canvas.restore();
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(StoryArtPainter old) =>
-      old.art != art || old.t != t || old.drift != drift ||
-      old.tones.ground != tones.ground || old.tones.ink != tones.ink;
+      old.art != art ||
+      old.t != t ||
+      old.drift != drift ||
+      old.tones.ground != tones.ground ||
+      old.tones.ink != tones.ink;
 }
 
 /// Draws one prop in its own box, 100 high and [w] wide.
@@ -603,10 +627,14 @@ class _Draw {
       ),
       fill(body),
     );
-    c.drawRRect(rr(x - 13 * u, foot - 32 * u, 11 * u, 32 * u, 4 * u),
-        fill(head ?? k.ink));
-    c.drawRRect(rr(x + 2 * u, foot - 32 * u, 11 * u, 32 * u, 4 * u),
-        fill(head ?? k.ink));
+    c.drawRRect(
+      rr(x - 13 * u, foot - 32 * u, 11 * u, 32 * u, 4 * u),
+      fill(head ?? k.ink),
+    );
+    c.drawRRect(
+      rr(x + 2 * u, foot - 32 * u, 11 * u, 32 * u, 4 * u),
+      fill(head ?? k.ink),
+    );
   }
 
   void run() {
@@ -657,8 +685,10 @@ class _Draw {
             width: w * 0.34,
             height: 15,
           );
-          c.drawRRect(RRect.fromRectAndRadius(plate, const Radius.circular(3)),
-              fill(k.paper));
+          c.drawRRect(
+            RRect.fromRectAndRadius(plate, const Radius.circular(3)),
+            fill(k.paper),
+          );
           say(it.text, plate.center, 10, k.ink, max: plate.width - 6);
         }
       case Prop.ticket:
@@ -668,18 +698,39 @@ class _Draw {
           c.translate(w / 2, 60);
           c.rotate((i.isEven ? 1 : -1) * (i * 3.2) * math.pi / 180);
           c.translate(-w / 2 + i * 1.5, -60 - i * 3.0);
-          c.drawRRect(rr(4, 6, w - 8, 92, 5), fill(i == 0 ? k.paper : Color.lerp(k.paper, k.mid, 0.35)!));
+          c.drawRRect(
+            rr(4, 6, w - 8, 92, 5),
+            fill(i == 0 ? k.paper : Color.lerp(k.paper, k.mid, 0.35)!),
+          );
           if (i == 0) {
-            c.drawRRect(rr(4, 6, w - 8, 18, 5), fill(it.hot ? k.accent : k.ink));
-            say('TICKET', Offset(w / 2, 15), 8, onHot, spacing: 1.2,
-                max: w - 16);
+            c.drawRRect(
+              rr(4, 6, w - 8, 18, 5),
+              fill(it.hot ? k.accent : k.ink),
+            );
+            say(
+              'TICKET',
+              Offset(w / 2, 15),
+              8,
+              onHot,
+              spacing: 1.2,
+              max: w - 16,
+            );
             final Paint line = fill(k.mid);
             for (int r = 0; r < 4; r++) {
-              c.drawRRect(rr(12, 32 + r * 9.0, (w - 24) * (r.isEven ? 1 : 0.7), 4, 2), line);
+              c.drawRRect(
+                rr(12, 32 + r * 9.0, (w - 24) * (r.isEven ? 1 : 0.7), 4, 2),
+                line,
+              );
             }
             if (it.text.isNotEmpty) {
-              say(it.text, Offset(w / 2, 82), 17, k.accent, serif: true,
-                  max: w - 14);
+              say(
+                it.text,
+                Offset(w / 2, 82),
+                17,
+                k.accent,
+                serif: true,
+                max: w - 14,
+              );
             }
             // The perforation.
             for (double x = 10; x < w - 8; x += 7) {
@@ -689,12 +740,17 @@ class _Draw {
           c.restore();
         }
       case Prop.building:
-        c.drawRect(Rect.fromLTWH(0, 8, w, 92), fill(it.hot ? k.accent : k.deep));
+        c.drawRect(
+          Rect.fromLTWH(0, 8, w, 92),
+          fill(it.hot ? k.accent : k.deep),
+        );
         c.drawRect(Rect.fromLTWH(w * 0.1, 0, w * 0.8, 10), deepP);
         for (double y = 18; y < 86; y += 10) {
           for (double x = w * 0.14; x < w - 6; x += w * 0.24) {
-            c.drawRect(Rect.fromLTWH(x, y, w * 0.14, 5),
-                fill(k.paper.withValues(alpha: 0.8)));
+            c.drawRect(
+              Rect.fromLTWH(x, y, w * 0.14, 5),
+              fill(k.paper.withValues(alpha: 0.8)),
+            );
           }
         }
         if (it.text.isNotEmpty) {
@@ -714,8 +770,10 @@ class _Draw {
         c.drawRect(Rect.fromLTWH(w * 0.2, 22, w * 0.6, 20), inkP);
         c.drawRect(Rect.fromLTWH(w * 0.08, 40, w * 0.84, 60), inkP);
         for (double y = 46; y < 96; y += 7) {
-          c.drawRect(Rect.fromLTWH(w * 0.18, y, w * 0.64, 2.4),
-              fill(k.paper.withValues(alpha: 0.5)));
+          c.drawRect(
+            Rect.fromLTWH(w * 0.18, y, w * 0.64, 2.4),
+            fill(k.paper.withValues(alpha: 0.5)),
+          );
         }
       case Prop.house:
         c.drawPath(
@@ -759,27 +817,42 @@ class _Draw {
         for (int i = 0; i < n; i++) {
           final double y = 92 - i * ch;
           c.drawOval(Rect.fromLTWH(w * 0.1, y - 9, w * 0.8, 18), fill(k.deep));
-          c.drawOval(Rect.fromLTWH(w * 0.1, y - 13, w * 0.8, 18),
-              fill(it.hot ? k.accent : k.ink));
+          c.drawOval(
+            Rect.fromLTWH(w * 0.1, y - 13, w * 0.8, 18),
+            fill(it.hot ? k.accent : k.ink),
+          );
         }
         final double top = 92 - (n - 1) * ch - 13;
-        c.drawOval(Rect.fromLTWH(w * 0.22, top + 3, w * 0.56, 12),
-            fill(k.paper.withValues(alpha: 0.3)));
+        c.drawOval(
+          Rect.fromLTWH(w * 0.22, top + 3, w * 0.56, 12),
+          fill(k.paper.withValues(alpha: 0.3)),
+        );
         if (it.text.isNotEmpty) {
-          say(it.text, Offset(w / 2, top - 12), 16, k.ink, serif: true,
-              max: w);
+          say(it.text, Offset(w / 2, top - 12), 16, k.ink, serif: true, max: w);
         }
       case Prop.banknote:
         for (int i = it.n.toInt().clamp(1, 5) - 1; i >= 0; i--) {
           c.save();
           c.translate(i * 4.0, -i * 5.0);
-          c.drawRRect(rr(0, 30, w, 60, 5),
-              fill(i == 0 ? k.paper : Color.lerp(k.paper, k.mid, 0.4)!));
+          c.drawRRect(
+            rr(0, 30, w, 60, 5),
+            fill(i == 0 ? k.paper : Color.lerp(k.paper, k.mid, 0.4)!),
+          );
           if (i == 0) {
             c.drawRRect(rr(6, 36, w - 12, 48, 3), fill(k.soft));
-            c.drawCircle(Offset(w / 2, 60), 15, fill(it.hot ? k.accent : k.mid));
-            say(it.text.isEmpty ? '\$' : it.text, Offset(w / 2, 60), 13,
-                k.ink, serif: true, max: 28);
+            c.drawCircle(
+              Offset(w / 2, 60),
+              15,
+              fill(it.hot ? k.accent : k.mid),
+            );
+            say(
+              it.text.isEmpty ? '\$' : it.text,
+              Offset(w / 2, 60),
+              13,
+              k.ink,
+              serif: true,
+              max: 28,
+            );
             say('100', const Offset(16, 44), 7, k.deep);
           }
           c.restore();
@@ -795,8 +868,14 @@ class _Draw {
           fill(it.hot ? k.accent : k.ink),
         );
         c.drawRRect(rr(w * 0.32, 14, w * 0.36, 12, 5), fill(k.deep));
-        say(it.text.isEmpty ? '\$' : it.text, Offset(w / 2, 66), 28,
-            k.paper, serif: true, max: w * 0.7);
+        say(
+          it.text.isEmpty ? '\$' : it.text,
+          Offset(w / 2, 66),
+          28,
+          k.paper,
+          serif: true,
+          max: w * 0.7,
+        );
       case Prop.calendar:
         c.drawRRect(rr(0, 8, w, 92, 8), paperP);
         c.drawRRect(rr(0, 8, w, 26, 8), fill(it.hot ? k.accent : k.ink));
@@ -805,8 +884,7 @@ class _Draw {
           c.drawRRect(rr(x - 3, 0, 6, 16, 3), deepP);
         }
         if (it.text.isNotEmpty) {
-          say(it.text, Offset(w / 2, 21), 11, onHot, spacing: 1.4,
-              max: w - 10);
+          say(it.text, Offset(w / 2, 21), 11, onHot, spacing: 1.4, max: w - 10);
         }
         for (int r = 0; r < 4; r++) {
           for (int col = 0; col < 5; col++) {
@@ -824,8 +902,11 @@ class _Draw {
         c.drawCircle(o, 39, paperP);
         for (int i = 0; i < 12; i++) {
           final double a = i / 12 * math.pi * 2;
-          c.drawCircle(o + Offset(math.cos(a), math.sin(a)) * 32,
-              i % 3 == 0 ? 3 : 1.6, inkP);
+          c.drawCircle(
+            o + Offset(math.cos(a), math.sin(a)) * 32,
+            i % 3 == 0 ? 3 : 1.6,
+            inkP,
+          );
         }
         // The hands turn as it arrives, and slowly while it is up.
         final double spin = (p + drift * 0.08) * math.pi * 2;
@@ -848,8 +929,7 @@ class _Draw {
           midP,
         );
         if (it.text.isNotEmpty) {
-          say(it.text, Offset(w / 2, 16), 10, k.ink, max: w - 24,
-              spacing: 1);
+          say(it.text, Offset(w / 2, 16), 10, k.ink, max: w - 24, spacing: 1);
         }
         for (int r = 0; r < 6; r++) {
           c.drawRRect(
@@ -882,7 +962,10 @@ class _Draw {
         for (int r = 0; r < 6; r++) {
           final double y = 32 + r * 9.0;
           c.drawRRect(rr(w * 0.1, y, w * 0.32, 3.4, 2), midP);
-          c.drawRRect(rr(w * 0.58, y, w * (r == 5 ? 0.18 : 0.32), 3.4, 2), midP);
+          c.drawRRect(
+            rr(w * 0.58, y, w * (r == 5 ? 0.18 : 0.32), 3.4, 2),
+            midP,
+          );
         }
         if (it.text.isNotEmpty) {
           say(it.text, Offset(w * 0.27, 84), 8, k.ink, max: w * 0.36);
@@ -891,8 +974,10 @@ class _Draw {
         c.drawRRect(rr(0, 0, w, 100, 10), inkP);
         c.drawRRect(rr(4, 8, w - 8, 84, 5), paperP);
         c.drawRRect(rr(w * 0.12, 18, w * 0.66, 18, 7), midP);
-        c.drawRRect(rr(w * 0.26, 42, w * 0.64, 22, 7),
-            fill(it.hot ? k.accent : k.cool));
+        c.drawRRect(
+          rr(w * 0.26, 42, w * 0.64, 22, 7),
+          fill(it.hot ? k.accent : k.cool),
+        );
         if (it.text.isNotEmpty) {
           say(it.text, Offset(w * 0.58, 53), 7, onHot, max: w * 0.56);
         }
@@ -905,17 +990,28 @@ class _Draw {
           ..lineTo(w * 0.4, 72)
           ..close();
         c.drawPath(b, fill(it.hot ? k.accent : k.paper));
-        say(it.text, Offset(w / 2, 37), 15, it.hot ? k.onAccent : k.ink,
-            serif: true, max: w - 20);
+        say(
+          it.text,
+          Offset(w / 2, 37),
+          15,
+          it.hot ? k.onAccent : k.ink,
+          serif: true,
+          max: w - 20,
+        );
       case Prop.pin:
         final Color pin = it.hot ? k.accent : k.ink;
-        c.drawOval(Rect.fromCenter(center: Offset(w / 2, 97), width: w * 0.7, height: 6),
-            fill(k.mid));
+        c.drawOval(
+          Rect.fromCenter(center: Offset(w / 2, 97), width: w * 0.7, height: 6),
+          fill(k.mid),
+        );
         c.drawPath(
           Path()
             ..moveTo(w / 2, 96)
             ..quadraticBezierTo(w * 0.0, 50, w * 0.04, 34)
-            ..arcToPoint(Offset(w * 0.96, 34), radius: Radius.circular(w * 0.46))
+            ..arcToPoint(
+              Offset(w * 0.96, 34),
+              radius: Radius.circular(w * 0.46),
+            )
             ..quadraticBezierTo(w * 1.0, 50, w / 2, 96)
             ..close(),
           fill(pin),
@@ -925,8 +1021,13 @@ class _Draw {
           final TextPainter tp = TextPainter(
             text: TextSpan(
               text: it.text,
-              style: AppText.label(size: 11, weight: FontWeight.w800,
-                  color: k.paper, spacing: 1, height: 1),
+              style: AppText.label(
+                size: 11,
+                weight: FontWeight.w800,
+                color: k.paper,
+                spacing: 1,
+                height: 1,
+              ),
             ),
             textDirection: TextDirection.ltr,
           )..layout();
@@ -954,10 +1055,17 @@ class _Draw {
             ..close(),
           fill(it.hot ? k.accent : k.paper),
         );
-        say(it.text, Offset((9 + w) / 2, 28), 11, it.hot ? k.onAccent : k.ink,
-            max: w - 18);
+        say(
+          it.text,
+          Offset((9 + w) / 2, 28),
+          11,
+          it.hot ? k.onAccent : k.ink,
+          max: w - 18,
+        );
       case Prop.bars:
-        final List<double> v = it.vals.isEmpty ? const [0.3, 0.5, 0.9] : it.vals;
+        final List<double> v = it.vals.isEmpty
+            ? const [0.3, 0.5, 0.9]
+            : it.vals;
         final double bw = w / (v.length * 1.4);
         c.drawRect(Rect.fromLTWH(0, 97, w, 3), inkP);
         for (int i = 0; i < v.length; i++) {
@@ -973,8 +1081,14 @@ class _Draw {
           );
         }
         if (it.text.isNotEmpty) {
-          say(it.text, Offset(w - bw * 0.7, 97 - 92 * v.last * p - 10), 12,
-              k.ink, serif: true, max: bw * 2.4);
+          say(
+            it.text,
+            Offset(w - bw * 0.7, 97 - 92 * v.last * p - 10),
+            12,
+            k.ink,
+            serif: true,
+            max: bw * 2.4,
+          );
         }
       case Prop.chartUp || Prop.chartDown:
         final bool up = it.prop == Prop.chartUp;
@@ -1005,13 +1119,22 @@ class _Draw {
           ..lineTo(end.dx, 97)
           ..lineTo(pts.first.dx, 97)
           ..close();
-        c.drawPath(area, fill((it.hot ? k.accent : k.ink).withValues(alpha: 0.14)));
+        c.drawPath(
+          area,
+          fill((it.hot ? k.accent : k.ink).withValues(alpha: 0.14)),
+        );
         c.drawPath(line, stroke(it.hot ? k.accent : k.ink, 5));
         c.drawCircle(end, 6.5, fill(it.hot ? k.accent : k.ink));
         c.drawCircle(end, 2.6, paperP);
         if (it.text.isNotEmpty) {
-          say(it.text, end + Offset(-8, up ? -14 : 14), 13, k.ink,
-              serif: true, max: w * 0.6);
+          say(
+            it.text,
+            end + Offset(-8, up ? -14 : 14),
+            13,
+            k.ink,
+            serif: true,
+            max: w * 0.6,
+          );
         }
       case Prop.arrowUp || Prop.arrowDown:
         c.save();
@@ -1047,7 +1170,11 @@ class _Draw {
         );
         c.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromCenter(center: Offset.zero, width: w * 0.92 - 10, height: 36),
+            Rect.fromCenter(
+              center: Offset.zero,
+              width: w * 0.92 - 10,
+              height: 36,
+            ),
             const Radius.circular(7),
           ),
           stroke(k.paper.withValues(alpha: 0.5), 1.6),
@@ -1056,8 +1183,15 @@ class _Draw {
         c.save();
         c.translate(w / 2, 50);
         c.rotate(-10 * math.pi / 180);
-        say(it.text, Offset.zero, 17, onHot, max: w * 0.8, spacing: 2,
-            weight: FontWeight.w900);
+        say(
+          it.text,
+          Offset.zero,
+          17,
+          onHot,
+          max: w * 0.8,
+          spacing: 2,
+          weight: FontWeight.w900,
+        );
         c.restore();
       case Prop.ban:
         final Offset o = Offset(w / 2, 50);
@@ -1112,7 +1246,11 @@ class _Draw {
       case Prop.snail:
         final Color shell = it.hot ? k.accent : k.deep;
         c.drawRRect(rr(w * 0.08, 76, w * 0.88, 22, 11), fill(k.mid));
-        c.drawLine(Offset(w * 0.86, 78), Offset(w * 0.92, 56), stroke(k.mid, 4));
+        c.drawLine(
+          Offset(w * 0.86, 78),
+          Offset(w * 0.92, 56),
+          stroke(k.mid, 4),
+        );
         c.drawLine(Offset(w * 0.8, 78), Offset(w * 0.82, 58), stroke(k.mid, 4));
         c.drawCircle(Offset(w * 0.92, 55), 4, inkP);
         c.drawCircle(Offset(w * 0.82, 57), 4, inkP);
@@ -1120,16 +1258,35 @@ class _Draw {
         final Path spiral = Path();
         for (double a = 0; a < math.pi * 5; a += 0.2) {
           final double r = 34 * a / (math.pi * 5);
-          final Offset q = Offset(w * 0.42 + math.cos(a) * r, 50 + math.sin(a) * r);
+          final Offset q = Offset(
+            w * 0.42 + math.cos(a) * r,
+            50 + math.sin(a) * r,
+          );
           a == 0 ? spiral.moveTo(q.dx, q.dy) : spiral.lineTo(q.dx, q.dy);
         }
         c.drawPath(spiral, stroke(k.paper.withValues(alpha: 0.7), 4));
       case Prop.tree:
         c.drawRect(Rect.fromLTWH(w * 0.42, 60, w * 0.16, 40), fill(k.deep));
-        c.drawCircle(Offset(w * 0.5, 36), w * 0.44, fill(it.hot ? k.accent : k.ink));
-        c.drawCircle(Offset(w * 0.3, 54), w * 0.28, fill(it.hot ? k.accent : k.ink));
-        c.drawCircle(Offset(w * 0.72, 52), w * 0.3, fill(it.hot ? k.accent : k.ink));
-        c.drawCircle(Offset(w * 0.4, 26), w * 0.1, fill(k.paper.withValues(alpha: 0.25)));
+        c.drawCircle(
+          Offset(w * 0.5, 36),
+          w * 0.44,
+          fill(it.hot ? k.accent : k.ink),
+        );
+        c.drawCircle(
+          Offset(w * 0.3, 54),
+          w * 0.28,
+          fill(it.hot ? k.accent : k.ink),
+        );
+        c.drawCircle(
+          Offset(w * 0.72, 52),
+          w * 0.3,
+          fill(it.hot ? k.accent : k.ink),
+        );
+        c.drawCircle(
+          Offset(w * 0.4, 26),
+          w * 0.1,
+          fill(k.paper.withValues(alpha: 0.25)),
+        );
       case Prop.rice:
         for (int i = 0; i < 7; i++) {
           final double x = w * (0.08 + i * 0.14);
@@ -1140,7 +1297,11 @@ class _Draw {
           c.drawLine(Offset(x, 64), Offset(x + 12, 40), stalk);
           for (int g = 0; g < 4; g++) {
             c.drawOval(
-              Rect.fromCenter(center: Offset(x + sway + 4, 24.0 + g * 7), width: 6, height: 9),
+              Rect.fromCenter(
+                center: Offset(x + sway + 4, 24.0 + g * 7),
+                width: 6,
+                height: 9,
+              ),
               fill(it.hot ? k.accent : k.deep),
             );
           }
@@ -1216,17 +1377,29 @@ class _Draw {
         final double lvl = (it.n.toDouble()).clamp(0.05, 1.0) * p;
         c.drawRRect(rr(w * 0.2, 0, w * 0.6, 80, w * 0.3), paperP);
         c.drawCircle(Offset(w / 2, 84), w * 0.48, paperP);
-        c.drawCircle(Offset(w / 2, 84), w * 0.34, fill(it.hot ? k.accent : k.cool));
-        c.drawRRect(rr(w * 0.36, 80 - 70 * lvl, w * 0.28, 70 * lvl + 4, w * 0.14),
-            fill(it.hot ? k.accent : k.cool));
+        c.drawCircle(
+          Offset(w / 2, 84),
+          w * 0.34,
+          fill(it.hot ? k.accent : k.cool),
+        );
+        c.drawRRect(
+          rr(w * 0.36, 80 - 70 * lvl, w * 0.28, 70 * lvl + 4, w * 0.14),
+          fill(it.hot ? k.accent : k.cool),
+        );
       case Prop.bottle:
         c.drawRRect(rr(w * 0.32, 0, w * 0.36, 10, 2), fill(k.deep));
-        c.drawRRect(rr(w * 0.36, 8, w * 0.28, 22, 2), fill(it.hot ? k.accent : k.ink));
+        c.drawRRect(
+          rr(w * 0.36, 8, w * 0.28, 22, 2),
+          fill(it.hot ? k.accent : k.ink),
+        );
         c.drawRRect(rr(0, 26, w, 74, w * 0.3), fill(it.hot ? k.accent : k.ink));
         c.drawRRect(rr(w * 0.1, 50, w * 0.8, 28, 3), paperP);
         say(it.text, Offset(w / 2, 64), 8, k.ink, max: w * 0.74);
       case Prop.lemon:
-        c.drawOval(Rect.fromLTWH(4, 20, w - 8, 76), fill(it.hot ? k.accent : k.ink));
+        c.drawOval(
+          Rect.fromLTWH(4, 20, w - 8, 76),
+          fill(it.hot ? k.accent : k.ink),
+        );
         c.drawCircle(Offset(w - 6, 58), 6, fill(it.hot ? k.accent : k.ink));
         c.drawCircle(const Offset(6, 58), 6, fill(it.hot ? k.accent : k.ink));
         c.drawPath(
@@ -1236,20 +1409,35 @@ class _Draw {
             ..quadraticBezierTo(w * 0.7, 26, w * 0.5, 22),
           fill(k.deep),
         );
-        c.drawOval(Rect.fromLTWH(w * 0.22, 34, w * 0.22, 14),
-            fill(k.paper.withValues(alpha: 0.3)));
+        c.drawOval(
+          Rect.fromLTWH(w * 0.22, 34, w * 0.22, 14),
+          fill(k.paper.withValues(alpha: 0.3)),
+        );
       case Prop.microbe:
         final Color b = it.hot ? k.accent : k.ink;
         final Paint tail = stroke(b, 3);
         for (int i = 0; i < 6; i++) {
           final double a = i / 6 * math.pi * 2 + drift * 2;
-          final Offset s = Offset(w / 2, 52) + Offset(math.cos(a) * 34, math.sin(a) * 28);
-          final Offset e = s + Offset(math.cos(a + 0.5) * 16, math.sin(a + 0.5) * 16);
+          final Offset s =
+              Offset(w / 2, 52) + Offset(math.cos(a) * 34, math.sin(a) * 28);
+          final Offset e =
+              s + Offset(math.cos(a + 0.5) * 16, math.sin(a + 0.5) * 16);
           c.drawLine(s, e, tail);
         }
-        c.drawOval(Rect.fromCenter(center: Offset(w / 2, 52), width: 76, height: 60), fill(b));
-        c.drawCircle(Offset(w / 2 - 12, 46), 8, fill(k.paper.withValues(alpha: 0.6)));
-        c.drawCircle(Offset(w / 2 + 14, 58), 5, fill(k.paper.withValues(alpha: 0.6)));
+        c.drawOval(
+          Rect.fromCenter(center: Offset(w / 2, 52), width: 76, height: 60),
+          fill(b),
+        );
+        c.drawCircle(
+          Offset(w / 2 - 12, 46),
+          8,
+          fill(k.paper.withValues(alpha: 0.6)),
+        );
+        c.drawCircle(
+          Offset(w / 2 + 14, 58),
+          5,
+          fill(k.paper.withValues(alpha: 0.6)),
+        );
       case Prop.scissors:
         final double open = 0.35 + math.sin(drift * math.pi * 6) * 0.08;
         for (final int sgn in [1, -1]) {
@@ -1257,14 +1445,24 @@ class _Draw {
           c.translate(w / 2, 52);
           c.rotate(sgn * open);
           c.drawRRect(rr(-6, -52, 12, 56, 6), fill(k.deep));
-          c.drawCircle(const Offset(0, 26), 14, fill(it.hot ? k.accent : k.ink));
+          c.drawCircle(
+            const Offset(0, 26),
+            14,
+            fill(it.hot ? k.accent : k.ink),
+          );
           c.drawCircle(const Offset(0, 26), 7, fill(k.ground));
           c.restore();
         }
         c.drawCircle(Offset(w / 2, 52), 4, paperP);
       case Prop.chair:
-        c.drawRRect(rr(w * 0.2, 0, w * 0.6, 48, 12), fill(it.hot ? k.accent : k.ink));
-        c.drawRRect(rr(w * 0.08, 44, w * 0.84, 18, 8), fill(it.hot ? k.accent : k.ink));
+        c.drawRRect(
+          rr(w * 0.2, 0, w * 0.6, 48, 12),
+          fill(it.hot ? k.accent : k.ink),
+        );
+        c.drawRRect(
+          rr(w * 0.08, 44, w * 0.84, 18, 8),
+          fill(it.hot ? k.accent : k.ink),
+        );
         c.drawRect(Rect.fromLTWH(w * 0.44, 62, w * 0.12, 28), deepP);
         c.drawRRect(rr(w * 0.18, 90, w * 0.64, 10, 4), deepP);
       case Prop.record:
@@ -1277,14 +1475,22 @@ class _Draw {
         c.drawCircle(o, 17, fill(it.hot ? k.accent : k.paper));
         c.drawCircle(o, 3, inkP);
         final double a = drift * math.pi * 2;
-        c.drawArc(Rect.fromCircle(center: o, radius: 40), a, 0.6, false,
-            stroke(k.paper.withValues(alpha: 0.35), 4));
+        c.drawArc(
+          Rect.fromCircle(center: o, radius: 40),
+          a,
+          0.6,
+          false,
+          stroke(k.paper.withValues(alpha: 0.35), 4),
+        );
       case Prop.camera:
         for (final double x in [w * 0.28, w * 0.58]) {
           c.drawCircle(Offset(x, 20), 19, fill(k.deep));
           c.drawCircle(Offset(x, 20), 6, paperP);
         }
-        c.drawRRect(rr(0, 38, w * 0.78, 54, 8), fill(it.hot ? k.accent : k.ink));
+        c.drawRRect(
+          rr(0, 38, w * 0.78, 54, 8),
+          fill(it.hot ? k.accent : k.ink),
+        );
         c.drawPath(
           Path()
             ..moveTo(w * 0.78, 56)
@@ -1298,10 +1504,20 @@ class _Draw {
       case Prop.ball:
         c.drawCircle(Offset(w / 2, 50), 48, paperP);
         final Paint seam = stroke(k.accent, 3);
-        c.drawArc(Rect.fromCircle(center: Offset(w / 2 - 62, 50), radius: 50),
-            -0.8, 1.6, false, seam);
-        c.drawArc(Rect.fromCircle(center: Offset(w / 2 + 62, 50), radius: 50),
-            math.pi - 0.8, 1.6, false, seam);
+        c.drawArc(
+          Rect.fromCircle(center: Offset(w / 2 - 62, 50), radius: 50),
+          -0.8,
+          1.6,
+          false,
+          seam,
+        );
+        c.drawArc(
+          Rect.fromCircle(center: Offset(w / 2 + 62, 50), radius: 50),
+          math.pi - 0.8,
+          1.6,
+          false,
+          seam,
+        );
       case Prop.bike:
         final Paint frame = stroke(it.hot ? k.accent : k.ink, 5);
         final Paint tyre = stroke(k.ink, 6);
@@ -1321,7 +1537,11 @@ class _Draw {
           frame,
         );
         c.drawLine(Offset(w * 0.42, 40), Offset(w * 0.38, 28), frame);
-        c.drawLine(Offset(w * 0.32, 28), Offset(w * 0.46, 28), stroke(k.ink, 7));
+        c.drawLine(
+          Offset(w * 0.32, 28),
+          Offset(w * 0.46, 28),
+          stroke(k.ink, 7),
+        );
         c.drawLine(Offset(w * 0.72, 40), Offset(w * 0.76, 22), frame);
       case Prop.cell:
         c.drawRect(Rect.fromLTWH(0, 0, w, 100), fill(k.deep));
@@ -1332,8 +1552,10 @@ class _Draw {
         c.drawRect(Rect.fromLTWH(0, 40, w, 6), inkP);
       case Prop.syringe:
         c.drawRRect(rr(w * 0.12, 34, w * 0.6, 32, 6), paperP);
-        c.drawRRect(rr(w * 0.14, 38, w * 0.4 * (0.4 + 0.6 * p), 24, 4),
-            fill(it.hot ? k.accent : k.cool));
+        c.drawRRect(
+          rr(w * 0.14, 38, w * 0.4 * (0.4 + 0.6 * p), 24, 4),
+          fill(it.hot ? k.accent : k.cool),
+        );
         c.drawRect(Rect.fromLTWH(0, 46, w * 0.12, 8), inkP);
         c.drawRect(Rect.fromLTWH(0, 30, 6, 40), inkP);
         c.drawRect(Rect.fromLTWH(w * 0.72, 44, w * 0.08, 12), inkP);
@@ -1347,7 +1569,10 @@ class _Draw {
           c.translate(w * (0.22 + i * 0.28), 60 + (i.isOdd ? -14 : 8));
           c.rotate((i - 1) * 0.6);
           c.drawRRect(
-            RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: 26, height: 60), const Radius.circular(13)),
+            RRect.fromRectAndRadius(
+              Rect.fromCenter(center: Offset.zero, width: 26, height: 60),
+              const Radius.circular(13),
+            ),
             paperP,
           );
           c.drawRRect(
@@ -1365,8 +1590,14 @@ class _Draw {
         c.drawRRect(rr(w * 0.14, 5, w * 0.72, 62, 3), paperP);
         c.drawRRect(rr(0, 76, w, 12, 5), fill(k.deep));
         if (it.text.isNotEmpty) {
-          say(it.text, Offset(w / 2, 36), 13, it.hot ? k.accent : k.ink,
-              serif: true, max: w * 0.62);
+          say(
+            it.text,
+            Offset(w / 2, 36),
+            13,
+            it.hot ? k.accent : k.ink,
+            serif: true,
+            max: w * 0.62,
+          );
         }
       case Prop.balance:
         final double tip = (it.n.toDouble() - 1).clamp(-1.0, 1.0) * 0.2 * p;
@@ -1401,7 +1632,16 @@ class _Draw {
         final Color h = it.hot ? k.accent : k.ink;
         c.drawRRect(rr(w * 0.14, 40, w * 0.72, 56, 18), fill(h));
         for (int i = 0; i < 4; i++) {
-          c.drawRRect(rr(w * (0.16 + i * 0.18), 6.0 + (i == 0 || i == 3 ? 10 : 0), w * 0.15, 50, 8), fill(h));
+          c.drawRRect(
+            rr(
+              w * (0.16 + i * 0.18),
+              6.0 + (i == 0 || i == 3 ? 10 : 0),
+              w * 0.15,
+              50,
+              8,
+            ),
+            fill(h),
+          );
         }
         c.save();
         c.translate(w * 0.14, 64);
@@ -1411,7 +1651,11 @@ class _Draw {
         if (p < 1 || true) {
           final Paint motion = stroke(k.mid, 3);
           for (int i = 0; i < 3; i++) {
-            c.drawLine(Offset(w + 6, 30.0 + i * 16), Offset(w + 22, 30.0 + i * 16), motion);
+            c.drawLine(
+              Offset(w + 6, 30.0 + i * 16),
+              Offset(w + 22, 30.0 + i * 16),
+              motion,
+            );
           }
         }
       case Prop.plane:
@@ -1442,8 +1686,11 @@ class _Draw {
         final Paint ray = stroke(it.hot ? k.accent : k.ink, 5);
         for (int i = 0; i < 12; i++) {
           final double a = i / 12 * math.pi * 2 + drift * 0.5;
-          c.drawLine(o + Offset(math.cos(a), math.sin(a)) * 36,
-              o + Offset(math.cos(a), math.sin(a)) * 48, ray);
+          c.drawLine(
+            o + Offset(math.cos(a), math.sin(a)) * 36,
+            o + Offset(math.cos(a), math.sin(a)) * 48,
+            ray,
+          );
         }
         c.drawCircle(o, 28, fill(it.hot ? k.accent : k.ink));
       case Prop.cloud:
@@ -1476,8 +1723,14 @@ class _Draw {
         c.drawRect(Rect.fromLTWH(w * 0.2, 88, w * 0.1, 12), inkP);
         c.drawRect(Rect.fromLTWH(w * 0.7, 88, w * 0.1, 12), inkP);
         if (it.text.isNotEmpty) {
-          say(it.text, Offset((w - 24) / 2 + 4, 50), 13,
-              it.hot ? k.accent : k.ink, serif: true, max: w - 44);
+          say(
+            it.text,
+            Offset((w - 24) / 2 + 4, 50),
+            13,
+            it.hot ? k.accent : k.ink,
+            serif: true,
+            max: w - 44,
+          );
         }
       case Prop.iceberg:
         c.drawPath(
@@ -1545,18 +1798,31 @@ class _Draw {
         c.drawLine(Offset(w * 0.2, 96), Offset(w * 0.3, 70), stroke(k.mid, 3));
         c.drawLine(Offset(w * 0.8, 96), Offset(w * 0.7, 70), stroke(k.mid, 3));
         c.drawOval(
-          Rect.fromCenter(center: Offset(w / 2, 40), width: 70, height: 70 * spin.abs().clamp(0.15, 1.0)),
+          Rect.fromCenter(
+            center: Offset(w / 2, 40),
+            width: 70,
+            height: 70 * spin.abs().clamp(0.15, 1.0),
+          ),
           fill(it.hot ? k.accent : k.ink),
         );
         if (spin.abs() > 0.6) {
-          say(spin > 0 ? 'H' : 'T', Offset(w / 2, 41), 28, k.paper, serif: true);
+          say(
+            spin > 0 ? 'H' : 'T',
+            Offset(w / 2, 41),
+            28,
+            k.paper,
+            serif: true,
+          );
         }
       case Prop.bed:
         c.drawRRect(rr(0, 30, 10, 70, 3), fill(k.deep));
         c.drawRRect(rr(w - 10, 50, 10, 50, 3), fill(k.deep));
         c.drawRRect(rr(0, 62, w, 22, 5), fill(k.ink));
         c.drawRRect(rr(14, 46, w * 0.22, 18, 8), paperP);
-        c.drawRRect(rr(w * 0.3, 50, w * 0.66, 14, 6), fill(it.hot ? k.accent : k.mid));
+        c.drawRRect(
+          rr(w * 0.3, 50, w * 0.66, 14, 6),
+          fill(it.hot ? k.accent : k.mid),
+        );
       case Prop.door:
         c.drawRRect(rr(0, 0, w, 100, 4), fill(k.deep));
         c.drawRRect(rr(6, 6, w - 12, 94, 3), fill(it.hot ? k.accent : k.ink));
@@ -1581,7 +1847,10 @@ class _Draw {
         c.save();
         c.clipPath(robe);
         for (double x = 0; x < w; x += 9) {
-          c.drawRect(Rect.fromLTWH(x, 0, 3, 100), fill(k.ink.withValues(alpha: 0.35)));
+          c.drawRect(
+            Rect.fromLTWH(x, 0, 3, 100),
+            fill(k.ink.withValues(alpha: 0.35)),
+          );
         }
         c.restore();
         // The lavish lining at the opening.
@@ -1603,9 +1872,16 @@ class _Draw {
       case Prop.lantern:
         c.drawRect(Rect.fromLTWH(w * 0.46, 0, w * 0.08, 10), inkP);
         c.drawRRect(rr(w * 0.2, 8, w * 0.6, 8, 3), inkP);
-        c.drawOval(Rect.fromLTWH(0, 12, w, 78), fill(it.hot ? k.accent : k.ink));
+        c.drawOval(
+          Rect.fromLTWH(0, 12, w, 78),
+          fill(it.hot ? k.accent : k.ink),
+        );
         for (double y = 26; y < 84; y += 12) {
-          c.drawLine(Offset(w * 0.06, y), Offset(w * 0.94, y), stroke(k.deep, 1.5));
+          c.drawLine(
+            Offset(w * 0.06, y),
+            Offset(w * 0.94, y),
+            stroke(k.deep, 1.5),
+          );
         }
         c.drawRRect(rr(w * 0.2, 86, w * 0.6, 8, 3), inkP);
       case Prop.drop:
@@ -1613,29 +1889,56 @@ class _Draw {
           Path()
             ..moveTo(w / 2, 0)
             ..quadraticBezierTo(w, 58, w * 0.92, 70)
-            ..arcToPoint(Offset(w * 0.08, 70), radius: Radius.circular(w * 0.46))
+            ..arcToPoint(
+              Offset(w * 0.08, 70),
+              radius: Radius.circular(w * 0.46),
+            )
             ..quadraticBezierTo(0, 58, w / 2, 0)
             ..close(),
           fill(it.hot ? k.accent : k.ink),
         );
-        c.drawOval(Rect.fromLTWH(w * 0.26, 52, w * 0.16, 22), fill(k.paper.withValues(alpha: 0.35)));
+        c.drawOval(
+          Rect.fromLTWH(w * 0.26, 52, w * 0.16, 22),
+          fill(k.paper.withValues(alpha: 0.35)),
+        );
       case Prop.counter:
         final double v = it.from + (it.n - it.from) * p;
-        final bool whole = it.n == it.n.roundToDouble() && it.from == it.from.roundToDouble();
+        final bool whole =
+            it.n == it.n.roundToDouble() && it.from == it.from.roundToDouble();
         final String num = whole ? _grouped(v.round()) : v.toStringAsFixed(1);
         c.drawRRect(rr(0, 0, w, 100, 14), fill(k.paper));
-        say('${it.pre}$num${it.post}', Offset(w / 2, it.text.isEmpty ? 50 : 44),
-            46, k.ink, serif: true, max: w - 24);
+        say(
+          '${it.pre}$num${it.post}',
+          Offset(w / 2, it.text.isEmpty ? 50 : 44),
+          46,
+          k.ink,
+          serif: true,
+          max: w - 24,
+        );
         if (it.text.isNotEmpty) {
-          c.drawRect(Rect.fromLTWH(w / 2 - 10, 70, 20, 1.5),
-              fill(k.ink.withValues(alpha: 0.35)));
-          say(it.text.toUpperCase(), Offset(w / 2, 84), 8.5,
-              k.ink.withValues(alpha: 0.65), spacing: 1.6, max: w - 22);
+          c.drawRect(
+            Rect.fromLTWH(w / 2 - 10, 70, 20, 1.5),
+            fill(k.ink.withValues(alpha: 0.35)),
+          );
+          say(
+            it.text.toUpperCase(),
+            Offset(w / 2, 84),
+            8.5,
+            k.ink.withValues(alpha: 0.65),
+            spacing: 1.6,
+            max: w - 22,
+          );
         }
       case Prop.label:
         c.drawRRect(rr(0, 30, w, 50, 25), fill(it.hot ? k.accent : k.paper));
-        say(it.text, Offset(w / 2, 55), 20, it.hot ? k.onAccent : k.ink,
-            serif: true, max: w - 24);
+        say(
+          it.text,
+          Offset(w / 2, 55),
+          20,
+          it.hot ? k.onAccent : k.ink,
+          serif: true,
+          max: w - 24,
+        );
     }
   }
 

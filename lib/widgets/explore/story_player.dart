@@ -1434,13 +1434,17 @@ class _StagedBeat extends StatelessWidget {
           under += 10;
         }
         if (_landed) {
-          under += 14 + math.max(
-            tall(scene.options[pick ?? scene.answer], _why(), width - 90),
-            tall(l.sceneYou, _you(), 80) + 8,
-          );
+          under +=
+              14 +
+              math.max(
+                tall(scene.options[pick ?? scene.answer], _why(), width - 90),
+                tall(l.sceneYou, _you(), 80) + 8,
+              );
           under += 10 + tall(scene.why, _why(), width);
         }
-        final double kick = kicker.isEmpty ? 0 : tall(kicker, _kicker(), width - 26) + 12;
+        final double kick = kicker.isEmpty
+            ? 0
+            : tall(kicker, _kicker(), width - 26) + 12;
         double block(double size) =>
             kick + tall(head, _display(size, ink), width) + under + 18;
         final List<String> words = head.split(RegExp(r'\s+'));
@@ -1449,7 +1453,11 @@ class _StagedBeat extends StatelessWidget {
 
         // The drawing takes the top, as much as it is meant to have; the
         // words below take the largest size that leaves it that.
-        final double share = _asks ? 0.4 : _landed ? 0.38 : 0.56;
+        final double share = _asks
+            ? 0.4
+            : _landed
+            ? 0.38
+            : 0.56;
         final double h = box.maxHeight;
         final double max = _asks ? 30 : 36;
         const double min = 20;
@@ -1604,9 +1612,7 @@ class _StagedBeat extends StatelessWidget {
           customSemanticsActions: {
             CustomSemanticsAction(label: l.storyPrevious): ?onBack,
           },
-          child: _asks
-              ? frame
-              : ExcludeSemantics(child: frame),
+          child: _asks ? frame : ExcludeSemantics(child: frame),
         );
       },
     );

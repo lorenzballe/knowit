@@ -1568,10 +1568,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
     while (floor > _questionLeast && needed(floor) > left) {
       floor -= 1;
     }
-    return (
-      height: math.max(left, math.min(needed(floor), share)),
-      min: floor,
-    );
+    return (height: math.max(left, math.min(needed(floor), share)), min: floor);
   }
 
   /// The question's smallest size, and the least it steps down to on a

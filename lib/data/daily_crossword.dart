@@ -54,8 +54,7 @@ class CrosswordEntry {
 
   /// Its squares, first to last.
   List<(int, int)> get cells => [
-    for (int i = 0; i < length; i++)
-      across ? (row, col + i) : (row + i, col),
+    for (int i = 0; i < length; i++) across ? (row, col + i) : (row + i, col),
   ];
 
   bool covers(int r, int c) => across
@@ -78,8 +77,7 @@ class Crossword {
 
   late final Map<(int, int), String> _letters = {
     for (final CrosswordEntry e in entries)
-      for (final (int i, (int, int) cell) in e.cells.indexed)
-        cell: e.answer[i],
+      for (final (int i, (int, int) cell) in e.cells.indexed) cell: e.answer[i],
   };
 
   /// The letter that belongs at [r], [c], or null for no square.
@@ -457,7 +455,8 @@ class DailyCrossword {
       final List<String> tokens = _words(s);
       for (int i = 1; i < tokens.length; i++) {
         final String t = tokens[i];
-        if (t.isNotEmpty && t[0] == t[0].toUpperCase() &&
+        if (t.isNotEmpty &&
+            t[0] == t[0].toUpperCase() &&
             t[0] != t[0].toLowerCase()) {
           consider(t, 1);
         }
@@ -507,21 +506,120 @@ class DailyCrossword {
 
   /// Words too common to be an answer.
   static const Set<String> _stop = {
-    'THIS', 'THAT', 'THESE', 'THOSE', 'WITH', 'FROM', 'INTO', 'ONTO',
-    'OVER', 'UNDER', 'AFTER', 'BEFORE', 'ABOUT', 'AGAINST', 'AMONG',
-    'WHAT', 'WHEN', 'WHERE', 'WHICH', 'WHILE', 'WHOSE', 'THEIR', 'THEY',
-    'THEM', 'THERE', 'THEN', 'THAN', 'HAVE', 'HAS', 'HAVING', 'BEEN',
-    'BEING', 'WERE', 'WILL', 'WOULD', 'COULD', 'SHOULD', 'MIGHT', 'MUST',
-    'SAYS', 'SAID', 'SAYING', 'MORE', 'MOST', 'LESS', 'SOME', 'MANY',
-    'MUCH', 'EVERY', 'EACH', 'ALSO', 'JUST', 'ONLY', 'EVEN', 'STILL',
-    'YEAR', 'YEARS', 'TIME', 'TIMES', 'FIRST', 'LAST', 'NEXT', 'THREE',
-    'FOUR', 'FIVE', 'SEVEN', 'EIGHT', 'NINE', 'MILLION', 'BILLION',
-    'DOZEN', 'WHY', 'HOW', 'NEW', 'NEWS', 'TODAY', 'MAKES', 'MAKE',
-    'MADE', 'TAKES', 'TAKE', 'GIVES', 'GIVE', 'COMES', 'COME', 'GOES',
-    'AMID', 'AMIDST', 'DESPITE', 'THROUGH', 'WITHOUT', 'WITHIN', 'UNTIL',
-    'SINCE', 'OTHER', 'ANOTHER', 'PEOPLE', 'WEEK', 'WEEKS', 'MONTH',
-    'MONTHS', 'DAYS', 'ACROSS', 'AROUND', 'BETWEEN', 'NEARLY', 'ALMOST',
-    'COULDN', 'DOESN', 'ISN', 'WASN', 'AREN', 'YOUR', 'OURS',
+    'THIS',
+    'THAT',
+    'THESE',
+    'THOSE',
+    'WITH',
+    'FROM',
+    'INTO',
+    'ONTO',
+    'OVER',
+    'UNDER',
+    'AFTER',
+    'BEFORE',
+    'ABOUT',
+    'AGAINST',
+    'AMONG',
+    'WHAT',
+    'WHEN',
+    'WHERE',
+    'WHICH',
+    'WHILE',
+    'WHOSE',
+    'THEIR',
+    'THEY',
+    'THEM',
+    'THERE',
+    'THEN',
+    'THAN',
+    'HAVE',
+    'HAS',
+    'HAVING',
+    'BEEN',
+    'BEING',
+    'WERE',
+    'WILL',
+    'WOULD',
+    'COULD',
+    'SHOULD',
+    'MIGHT',
+    'MUST',
+    'SAYS',
+    'SAID',
+    'SAYING',
+    'MORE',
+    'MOST',
+    'LESS',
+    'SOME',
+    'MANY',
+    'MUCH',
+    'EVERY',
+    'EACH',
+    'ALSO',
+    'JUST',
+    'ONLY',
+    'EVEN',
+    'STILL',
+    'YEAR',
+    'YEARS',
+    'TIME',
+    'TIMES',
+    'FIRST',
+    'LAST',
+    'NEXT',
+    'THREE',
+    'FOUR',
+    'FIVE',
+    'SEVEN',
+    'EIGHT',
+    'NINE',
+    'MILLION',
+    'BILLION',
+    'DOZEN',
+    'WHY',
+    'HOW',
+    'NEW',
+    'NEWS',
+    'TODAY',
+    'MAKES',
+    'MAKE',
+    'MADE',
+    'TAKES',
+    'TAKE',
+    'GIVES',
+    'GIVE',
+    'COMES',
+    'COME',
+    'GOES',
+    'AMID',
+    'AMIDST',
+    'DESPITE',
+    'THROUGH',
+    'WITHOUT',
+    'WITHIN',
+    'UNTIL',
+    'SINCE',
+    'OTHER',
+    'ANOTHER',
+    'PEOPLE',
+    'WEEK',
+    'WEEKS',
+    'MONTH',
+    'MONTHS',
+    'DAYS',
+    'ACROSS',
+    'AROUND',
+    'BETWEEN',
+    'NEARLY',
+    'ALMOST',
+    'COULDN',
+    'DOESN',
+    'ISN',
+    'WASN',
+    'AREN',
+    'YOUR',
+    'OURS',
   };
 }
 
@@ -552,7 +650,10 @@ const List<CrosswordWord> evergreenWords = [
   CrosswordWord('SENATE', 'The upper house of many parliaments'),
   CrosswordWord('VETO', 'The power to block a decision alone'),
   CrosswordWord('QUORUM', 'The fewest members a vote needs to count'),
-  CrosswordWord('EQUATOR', 'The line round the Earth halfway between the poles'),
+  CrosswordWord(
+    'EQUATOR',
+    'The line round the Earth halfway between the poles',
+  ),
   CrosswordWord('CANAL', 'A waterway dug by hand or machine'),
   CrosswordWord('MOSAIC', 'A picture made of small tiles'),
   CrosswordWord('FRESCO', 'A painting made on wet plaster'),
