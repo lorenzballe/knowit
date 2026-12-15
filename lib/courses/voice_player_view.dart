@@ -39,6 +39,7 @@ import '../models/pill.dart';
 import '../widgets/news/news_parts.dart' show NewsDesk, newsAgo;
 import '../widgets/subject_icon.dart' show SubjectIcon;
 import '../widgets/hand_glass.dart' show appleGlass;
+import '../widgets/screen_top.dart';
 
 import 'package:native_liquid_glass/native_liquid_glass.dart'
     show
@@ -797,7 +798,11 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
         final bool showQueue = _queue || v.hasNext || v.queueSet;
         return Container(
           key: const ValueKey('now-playing'),
-          height: mq.size.height - mq.padding.top - 6,
+          // Below the status bar and the Dynamic Island, with a little of
+          // the page left in sight over it, as iOS raises a card. The
+          // sheet's own MediaQuery reads no top padding (a modal sheet's
+          // is taken away), so the window's own is asked.
+          height: mq.size.height - screenTopOf(context) - 10,
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.vertical(top: Radius.circular(34)),
           ),
@@ -1116,9 +1121,33 @@ class _ArtView extends StatelessWidget {
         : course.lessons.indexWhere((l) => l.id == lesson.id) + 1;
     return LayoutBuilder(
       builder: (context, box) {
+        // The whole title, never cut: a long headline steps its size down
+        // and takes up to four lines, and the cover gives it the room.
+        final String title = v.title ?? 'Playing';
+        final TextScaler scaler = MediaQuery.textScalerOf(context);
+        final double textWidth = box.maxWidth - 64;
+        TextStyle titleStyle = _titleStyle(25);
+        double titleHeight = 0;
+        for (final (double size, int lines) in const [
+          (25.0, 2),
+          (23.0, 3),
+          (21.0, 3),
+          (19.0, 4),
+        ]) {
+          titleStyle = _titleStyle(size);
+          final TextPainter tp = TextPainter(
+            text: TextSpan(text: title, style: titleStyle),
+            textDirection: Directionality.of(context),
+            textScaler: scaler,
+          )..layout(maxWidth: textWidth);
+          titleHeight = tp.height;
+          final int used = tp.computeLineMetrics().length;
+          tp.dispose();
+          if (used <= lines) break;
+        }
         final double art = math
-            .min(box.maxWidth - 64, box.maxHeight - 130)
-            .clamp(120.0, 340.0);
+            .min(box.maxWidth - 64, box.maxHeight - 72 - titleHeight)
+            .clamp(110.0, 340.0);
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 32),
           child: Column(
@@ -1156,14 +1185,10 @@ class _ArtView extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                v.title ?? 'Playing',
-                maxLines: 2,
+                title,
+                maxLines: 4,
                 overflow: TextOverflow.ellipsis,
-                style: AppText.display(
-                  size: 25,
-                  height: 1.12,
-                  color: Colors.white,
-                ),
+                style: titleStyle,
               ),
               const SizedBox(height: 5),
               Text(
@@ -1190,6 +1215,9 @@ class _ArtView extends StatelessWidget {
     );
   }
 }
+
+TextStyle _titleStyle(double size) =>
+    AppText.display(size: size, height: 1.12, color: Colors.white);
 
 /// What plays now in a line, then "Playing next": the queue, in order,
 /// to change by hand.

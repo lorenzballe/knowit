@@ -42,6 +42,7 @@ import 'skill_score.dart' show scoreBookOf, scoreNumber, scoreUp, signedNumber;
 import 'training.dart' show pickedSkills;
 import 'ui.dart' show PrimaryButton;
 import '../l10n/dates.dart';
+import 'screen_top.dart';
 
 /// Where [app]'s reader stands on the levels, with [told] the highest level
 /// kept as told.
@@ -990,7 +991,8 @@ class _LevelShareSheetState extends State<LevelShareSheet> {
     final Palette p = context.p;
     final l = context.l10n;
     final EdgeInsets safe = MediaQuery.paddingOf(context);
-    final double most = MediaQuery.sizeOf(context).height - safe.top - 24;
+    final double most =
+        MediaQuery.sizeOf(context).height - screenTopOf(context) - 24;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: most),
       child: Container(

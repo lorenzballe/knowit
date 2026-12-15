@@ -18,6 +18,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
@@ -47,6 +48,7 @@ import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
 import 'book_player.dart';
 import 'player_room.dart';
+import '../widgets/screen_top.dart';
 
 export 'player_room.dart';
 
@@ -291,7 +293,14 @@ class BookPlayerSheet extends StatelessWidget {
       data: buildAstutoTheme(Brightness.dark),
       child: Container(
         key: const ValueKey('book-player'),
-        constraints: BoxConstraints(maxHeight: mq.size.height * 0.94),
+        // Clear of the status bar: a modal sheet's MediaQuery reads no top
+        // padding, so the window's own is asked (screenTopOf).
+        constraints: BoxConstraints(
+          maxHeight: math.min(
+            mq.size.height * 0.94,
+            mq.size.height - screenTopOf(context) - 10,
+          ),
+        ),
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.vertical(top: Radius.circular(34)),
           color: Color(0xFF0B0B0D),

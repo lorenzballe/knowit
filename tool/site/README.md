@@ -118,7 +118,10 @@ followed it, which the owner set as the level. Of those, the ones whose
 front shows the real thing big, at a glance, in the house style; then a few
 of the acceptable ones, for subjects the drawn cards rarely reach (space,
 food, sport). Cards on war, drugs or politics were left out of the first
-screen. Each entry is the card's id and a few words on what its drawing
+screen. In December 2026 six of the plainest (a page of
+colour words, two bottles, a monkey's face, an artery, a body between two
+thermometers, a stick-figure jumper) gave way to six drawn well in subjects
+the pool lacked: food, art, music, pop culture and weird facts. Each entry is the card's id and a few words on what its drawing
 shows, which the page reads out to whoever cannot see it.
 
 `test/web/site_hero_test.dart` checks that every card of the pool is in the

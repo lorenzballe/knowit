@@ -27,6 +27,7 @@ import '../widgets/glass_round.dart';
 import '../widgets/premium.dart';
 import '../widgets/subject_icon.dart';
 import 'listen_session.dart';
+import '../widgets/screen_top.dart';
 
 /// Whether Listen is offered on Today: the server's switch on, Firebase up
 /// to ask, and no word from the server, this sitting, that it has no key.
@@ -180,6 +181,11 @@ class ListenSheet extends StatelessWidget {
     final l = context.l10n;
     return Container(
       key: const ValueKey('listen-sheet'),
+      // Never up into the status bar, however long the card read.
+      constraints: BoxConstraints(
+        maxHeight:
+            MediaQuery.sizeOf(context).height - screenTopOf(context) - 10,
+      ),
       decoration: BoxDecoration(
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),

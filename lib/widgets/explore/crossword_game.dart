@@ -35,6 +35,7 @@ import 'challenge_kit.dart';
 import 'challenge_screen.dart';
 import 'challenges.dart';
 import 'parts.dart' show upper;
+import '../screen_top.dart';
 
 /// A square of the grid: its row and column.
 typedef Square = (int, int);
@@ -790,7 +791,9 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.3);
     final double inset = MediaQuery.viewInsetsOf(context).bottom;
-    final double bottom = inset > 0 ? inset : MediaQuery.paddingOf(context).bottom;
+    final double bottom = inset > 0
+        ? inset
+        : MediaQuery.paddingOf(context).bottom;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1331,7 +1334,7 @@ class _ClueSheetState extends State<_ClueSheet> {
       for (final e in grid.entries)
         if (e.across == _across) e,
     ];
-    final double top = MediaQuery.paddingOf(context).top;
+    final double top = screenTopOf(context);
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.sizeOf(context).height - top - 40,

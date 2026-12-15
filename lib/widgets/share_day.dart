@@ -29,6 +29,7 @@ import 'subject_icon.dart';
 import 'web/card_thumb.dart';
 import 'web/web_card_page.dart' show groundOf;
 import '../l10n/dates.dart';
+import 'screen_top.dart';
 
 part 'share_looks.dart';
 
@@ -370,13 +371,13 @@ class _ShareDaySheetState extends State<_ShareDaySheet> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final EdgeInsets safe = MediaQuery.paddingOf(context);
     // Never taller than the screen, with some of the page left in sight
     // above it to tap away on: a story's tall picture shrinks into the room
     // left between the shapes and the buttons. Taller than the screen, the
     // sheet used to scroll where it should have closed, with nothing above
     // it to tap — a story was a sheet with no way out.
-    final double most = MediaQuery.sizeOf(context).height - safe.top - 24;
+    final double most =
+        MediaQuery.sizeOf(context).height - screenTopOf(context) - 24;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: most),
       child: ShareSheetFrame(
