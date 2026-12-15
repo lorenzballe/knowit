@@ -446,7 +446,11 @@ class _Figure extends StatelessWidget {
                 ),
                 const Spacer(),
                 const SizedBox(height: 8),
-                Row(
+                // One line of one height, ticked or not, so the pick
+                // changes nothing of the tile's size.
+                SizedBox(
+                  height: 16,
+                  child: Row(
                   children: [
                     if (big && !page) ...[
                       Icon(Icons.check_rounded, size: 14, color: ink),
@@ -455,6 +459,8 @@ class _Figure extends StatelessWidget {
                     Flexible(
                       child: Text(
                         upper(context, tag),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: AppText.label(
                           size: 9,
                           weight: FontWeight.w700,
@@ -465,6 +471,7 @@ class _Figure extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
                 ),
               ],
             ),

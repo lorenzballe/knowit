@@ -71,7 +71,6 @@ class BetInk {
         sub: subOn(pill),
         onInk: pill.color,
         mark: pill.ink,
-        edge: cardHairline(pill.color, context.p.surface),
       );
     }
     final BetInk page = BetInk.page(context);
@@ -589,6 +588,47 @@ class BetFrame extends StatelessWidget {
         onTap: onOpen,
         child: tile,
       ),
+    );
+  }
+}
+
+/// The foot of a game in a frame of one height: what is shown now, over
+/// the room every other state of the game will take ([room]) — the button
+/// to lay, the step that asks how sure, what the bet came to. All of them
+/// are laid out and the tallest sets the height, so a tap that lays a bet
+/// swaps what is shown inside the same frame, a short fade, and nothing
+/// on the tile or the page moves.
+class BetFoot extends StatelessWidget {
+  const BetFoot({
+    super.key,
+    required this.state,
+    required this.shown,
+    this.room = const [],
+  });
+
+  /// Which state is shown: a change fades the new one in.
+  final Object state;
+  final Widget shown;
+
+  /// Every other state the foot can come to, laid out unseen for its room.
+  final List<Widget> room;
+
+  @override
+  Widget build(BuildContext context) {
+    return IndexedStack(
+      index: 0,
+      alignment: AlignmentDirectional.topStart,
+      children: [
+        TweenAnimationBuilder<double>(
+          key: ValueKey(state),
+          tween: Tween(begin: 0, end: 1),
+          duration: betMotion(context, 220),
+          curve: Curves.easeOut,
+          builder: (context, v, child) => Opacity(opacity: v, child: child),
+          child: shown,
+        ),
+        for (final Widget r in room) ExcludeSemantics(child: r),
+      ],
     );
   }
 }

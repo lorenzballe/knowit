@@ -228,7 +228,7 @@ class NumberTile extends StatelessWidget {
             ],
           );
 
-    Widget settled() {
+    Widget settled({bool ghost = false}) {
       final String response = plainResponse(v);
       final double off = (v - answer.value).abs();
       final bool right = answer.accepts(response);
@@ -237,7 +237,7 @@ class NumberTile extends StatelessWidget {
           : right
           ? l.betsCloseEnough(amount(off))
           : l.betsOffBy(amount(off));
-      final int? s = bet?.confidence;
+      final int? s = ghost ? 90 : bet?.confidence;
       final double top = niceAbove(math.max(v, answer.value) / 0.8);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -366,7 +366,13 @@ class NumberTile extends StatelessWidget {
           ? () =>
                 host.open(shelf.section, [for (final c in cards) c.pill], pill)
           : null,
-      game: game(foot),
+      game: game(
+        BetFoot(
+          state: laid ? 'laid' : (pending ? 'sure' : 'open'),
+          shown: foot,
+          room: [settled(ghost: true), sureStep(), steppers()],
+        ),
+      ),
     );
   }
 }

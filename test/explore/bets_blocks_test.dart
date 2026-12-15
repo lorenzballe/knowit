@@ -11,6 +11,7 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/bets/answers.dart';
 import 'package:astuto/explore/blocks/bets/bets_day.dart';
 import 'package:astuto/explore/blocks/bets/deal.dart' show answerOf;
+import 'package:astuto/explore/blocks/bets/parts.dart' show BetFrame;
 import 'package:astuto/explore/blocks/bets_blocks.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
@@ -116,7 +117,74 @@ Map<String, Object?> section(String block, [Map<String, Object?>? more]) => {
   ...?more,
 };
 
+/// The height of the one tile on the page.
+double tileHeight(WidgetTester tester) =>
+    tester.getSize(find.byType(BetFrame).first).height;
+
 void main() {
+  group('one height', () {
+    for (final String size in ['m', 'l']) {
+      testWidgets('a stake, laid and settled, never changes the tile ($size)',
+          (tester) async {
+        final BetsTestHost host = await start(tester);
+        await show(tester, host, [
+          section('bets-stake', {
+            'size': size,
+            'source': {
+              'ids': [amounts],
+            },
+          }),
+        ]);
+        final double before = tileHeight(tester);
+        await tapKey(tester, 'bets-stake-$amounts-o2');
+        expect(tileHeight(tester), before);
+        await tapKey(tester, 'bets-stake-bet-$amounts');
+        expect(tileHeight(tester), before);
+        await tapKey(tester, 'bets-sure-$amounts-70');
+        expect(BetsDay.instance.betOn('stake', amounts), isNotNull);
+        expect(tileHeight(tester), before);
+      });
+
+      testWidgets('a range, laid, never changes the tile ($size)', (
+        tester,
+      ) async {
+        final BetsTestHost host = await start(tester);
+        await show(tester, host, [
+          section('bets-range', {
+            'size': size,
+            'source': {
+              'ids': [share],
+            },
+          }),
+        ]);
+        final double before = tileHeight(tester);
+        await tapKey(tester, 'bets-range-bet-$share');
+        expect(BetsDay.instance.betOn('range', share), isNotNull);
+        expect(tileHeight(tester), before);
+      });
+
+      testWidgets('the bet of the day, locked in, never changes ($size)', (
+        tester,
+      ) async {
+        final BetsTestHost host = await start(tester);
+        await show(tester, host, [
+          section('bets-day', {
+            'size': size,
+            'source': {
+              'ids': [streak],
+            },
+          }),
+        ]);
+        final double before = tileHeight(tester);
+        await tapKey(tester, 'bets-day-lock-$streak');
+        expect(tileHeight(tester), before);
+        await tapKey(tester, 'bets-sure-$streak-70');
+        expect(BetsDay.instance.betOn('day', streak), isNotNull);
+        expect(tileHeight(tester), before);
+      });
+    }
+  });
+
   group('every block', () {
     for (final String name in [for (final b in blocks) b.name]) {
       testWidgets('$name draws at every size, dark and light', (tester) async {

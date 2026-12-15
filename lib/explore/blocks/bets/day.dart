@@ -236,9 +236,9 @@ class DayTile extends StatelessWidget {
       }
     }
 
-    Widget settled() {
+    Widget settled({bool ghost = false}) {
       final int off = (guess - answer.value).abs().round();
-      final int? s = bet?.confidence;
+      final int? s = ghost ? 90 : bet?.confidence;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -368,7 +368,13 @@ class DayTile extends StatelessWidget {
           ? () =>
                 host.open(shelf.section, [for (final c in cards) c.pill], pill)
           : null,
-      game: game(foot),
+      game: game(
+        BetFoot(
+          state: laid ? 'laid' : (pending ? 'sure' : 'open'),
+          shown: foot,
+          room: [settled(ghost: true), SureStep(pill: pill, ink: ink, width: inner, onPick: (_) {}), BetButton(label: l.betsLockIn, ink: ink, onTap: null)],
+        ),
+      ),
     );
   }
 }

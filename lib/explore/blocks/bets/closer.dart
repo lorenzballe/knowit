@@ -377,7 +377,13 @@ class CloserTile extends StatelessWidget {
           ? () =>
                 host.open(shelf.section, [for (final c in cards) c.pill], pill)
           : null,
-      game: whole(done ? over() : ask()),
+      game: whole(
+        BetFoot(
+          state: done ? 'over' : 'ask',
+          shown: done ? over() : ask(),
+          room: [ask(), over()],
+        ),
+      ),
     );
   }
 }

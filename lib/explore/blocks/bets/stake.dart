@@ -305,10 +305,15 @@ class StakeTile extends StatelessWidget {
             ],
           );
 
-    Widget settled() {
+    Widget settled({bool ghost = false}) {
       final bool w = bet?.right ?? false;
-      final int? s = bet?.confidence;
-      final String verdict = w ? l.betsWin(stake) : l.betsLose(stake);
+      final int? s = ghost ? 90 : bet?.confidence;
+      final String win = l.betsWin(stake), lose = l.betsLose(stake);
+      final String verdict = ghost
+          ? (win.length > lose.length ? win : lose)
+          : w
+          ? win
+          : lose;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -358,7 +363,13 @@ class StakeTile extends StatelessWidget {
           ? () =>
                 host.open(shelf.section, [for (final c in cards) c.pill], pill)
           : null,
-      game: game(foot),
+      game: game(
+        BetFoot(
+          state: laid ? 'laid' : (pending ? 'sure' : 'open'),
+          shown: foot,
+          room: [settled(ghost: true), sureStep(), stakeRow()],
+        ),
+      ),
     );
   }
 }

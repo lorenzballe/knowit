@@ -310,7 +310,17 @@ class RangeTile extends StatelessWidget {
           ? null
           : () =>
                 host.open(shelf.section, [for (final c in cards) c.pill], pill),
-      game: game(foot),
+      game: game(
+        BetFoot(
+          state: laid ? 'laid' : (elsewhere ? 'elsewhere' : 'open'),
+          shown: foot,
+          room: [
+            settled(l.betsInRange(widths.first.pays, said)),
+            settled(l.betsMissedRange(said)),
+            BetButton(label: l.betsBet, ink: ink, onTap: null),
+          ],
+        ),
+      ),
     );
   }
 }
