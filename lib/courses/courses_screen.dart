@@ -119,6 +119,55 @@ class _Page extends StatelessWidget {
   }
 }
 
+// ── No course yet ───────────────────────────────────────────────────────
+
+/// What a page of courses says while none is published: a quiet mark, that
+/// they are on their way, and what is ready meanwhile.
+class NoCourses extends StatelessWidget {
+  const NoCourses({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Center(
+      key: const ValueKey('no-courses'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(36, 24, 36, 80),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.surfaceRaised,
+              ),
+              child: Icon(
+                Icons.auto_stories_rounded,
+                size: 28,
+                color: p.inkMuted,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              context.l10n.coursesEmptyTitle,
+              textAlign: TextAlign.center,
+              style: AppText.display(size: 24, height: 1.15, color: p.ink),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              context.l10n.coursesEmptyLine,
+              textAlign: TextAlign.center,
+              style: AppText.body(size: 15, height: 1.45, color: p.inkMuted),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 // ── All subjects ────────────────────────────────────────────────────────
 
 /// Every subject as a glass tile under a large title: its mark, its name,
@@ -153,8 +202,18 @@ class _CoursesScreenState extends State<CoursesScreen> {
         if (coursesOf(s.key).isNotEmpty) s,
     ];
     final int courses = shown.fold(0, (n, s) => n + coursesOf(s.key).length);
+    if (shown.isEmpty) {
+      // No course published yet: nothing leads here then, but a page
+      // already open when the courses went says so calmly.
+      return _Page(
+        title: context.l10n.learnCoursesTitle,
+        large: true,
+        builder: (context, top) =>
+            Padding(padding: EdgeInsets.only(top: top), child: const NoCourses()),
+      );
+    }
     return _Page(
-      title: 'Courses',
+      title: context.l10n.learnCoursesTitle,
       large: true,
       builder: (context, top) => ListenableBuilder(
         listenable: CourseProgress.instance,
@@ -168,7 +227,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                   // Under the title, where its words start.
                   padding: const EdgeInsets.only(left: 56),
                   child: Text(
-                    '${shown.length} subjects · $courses courses',
+                    context.l10n.coursesIndexLine(shown.length, courses),
                     style: AppText.body(
                       size: 14,
                       height: 1.4,
@@ -236,9 +295,10 @@ class _SubjectTile extends StatelessWidget {
     final List<Lesson> all = [for (final c in courses) ...c.lessons];
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
     final String name = context.l10n.subjectName(subject.key);
-    final String count = courses.length == 1
-        ? '1 course'
-        : '${courses.length} courses';
+    final String count = context.l10n.coursesSubjectLine(
+      courses.length,
+      all.length,
+    );
     final Color tile = Color.alphaBlend(
       subject.color.withValues(alpha: p.isDark ? 0.2 : 0.16),
       p.surfaceRaised,
@@ -300,14 +360,11 @@ class _SubjectTile extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           done == 0
-                              ? '$count · ${all.length} lessons'
-                              : '$done of ${all.length} lessons done',
+                              ? count
+                              : context.l10n.sjLessons(done, all.length),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppText.body(
-                            size: 13,
-                            color: p.inkMuted,
-                          ),
+                          style: AppText.body(size: 13, color: p.inkMuted),
                         ),
                         if (done > 0) ...[
                           const SizedBox(height: 7),
@@ -395,6 +452,12 @@ class SubjectCoursesScreen extends StatelessWidget {
   Widget _list(BuildContext context, double top) {
     final p = context.p;
     final List<Course> shown = coursesOf(subject.key);
+    if (shown.isEmpty) {
+      return Padding(
+        padding: EdgeInsets.only(top: top + 56),
+        child: const NoCourses(),
+      );
+    }
     final List<Lesson> all = [for (final c in shown) ...c.lessons];
     final int minutes = shown.fold(0, (n, c) => n + c.minutes);
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
@@ -1165,8 +1228,13 @@ class _LessonRow extends StatelessWidget {
     };
     return Semantics(
       button: true,
-      label: '${lesson.title}, lesson $number'
-          '${state == _LessonState.done ? ', done' : locked ? ', locked' : ''}',
+      label:
+          '${lesson.title}, lesson $number'
+          '${state == _LessonState.done
+              ? ', done'
+              : locked
+              ? ', locked'
+              : ''}',
       child: GestureDetector(
         key: ValueKey('lesson-${lesson.id}'),
         behavior: HitTestBehavior.opaque,
@@ -1266,7 +1334,6 @@ class _LessonRow extends StatelessWidget {
   }
 }
 
-
 // ── One lesson ──────────────────────────────────────────────────────────
 
 void openLesson(BuildContext context, Course course, Lesson lesson) {
@@ -1363,6 +1430,29 @@ class LessonScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 14),
+                ],
+                if (lesson.sources.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    context.l10n.lessonSources.toUpperCase(),
+                    key: const ValueKey('lesson-sources'),
+                    style: AppText.label(size: 11, color: p.inkMuted),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final LessonSource src in lesson.sources)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(
+                        src.url == null
+                            ? src.title
+                            : '${src.title} · ${Uri.tryParse(src.url!)?.host ?? src.url}',
+                        style: AppText.body(
+                          size: 13,
+                          height: 1.4,
+                          color: p.inkMuted,
+                        ),
+                      ),
+                    ),
                 ],
               ],
             ),
