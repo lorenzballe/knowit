@@ -2099,5 +2099,19 @@
   "sjUnlock": "Astute+で解除",
   "sjEntryStart": "{subject}の歩みを始めよう",
   "sjEntryLevel": "レベル{level}",
-  "sjEntryRight": "正答率{pct}%"
+  "sjEntryRight": "正答率{pct}%",
+ "coursesIndexLine": "{subjects}分野・{courses}コース",
+ "coursesSubjectLine": "{courses}コース・{lessons}レッスン",
+ "voiceLimitEyebrow": "リスニング",
+ "voiceLimitFreeTitle": "今日の無料リスニングはここまで",
+ "voiceLimitFreeBody": "無料プランでは、毎日いくつかのニュースとレッスンを聴けます。Astute+なら、このまま聴き続けられます。",
+ "voiceLimitFreeAction": "Astute+で聴き続ける",
+ "voiceLimitNotNow": "今はしない",
+ "voiceLimitPlusTitle": "今日はたくさん聴きました",
+ "voiceLimitPlusBody": "リスニングは{when}に再開します。それまでは、すべて読むことができます。",
+ "voiceLimitAtTime": "{time}",
+ "voiceLimitTomorrowAt": "明日{time}",
+ "voiceLimitOk": "OK",
+ "voiceUnavailableTitle": "今は聴くことができません",
+ "voiceUnavailableBody": "しばらくしてからもう一度お試しください。その間も、ニュースとレッスンはすべて読めます。"
 }

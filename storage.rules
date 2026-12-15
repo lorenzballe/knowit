@@ -24,6 +24,13 @@ service firebase.storage {
       allow write: if false;
     }
 
+    // The news and the courses read aloud (functions/src/voice.ts): one MP3
+    // per story, desk, briefing or lesson, named by the hash of its words.
+    match /voice/{clip} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
     // Anything not named above is closed.
     match /{all=**} {
       allow read, write: if false;

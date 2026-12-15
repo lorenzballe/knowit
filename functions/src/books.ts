@@ -316,8 +316,9 @@ export function storageBookShelf(
   bucket: BucketLike,
   token: () => string = randomUUID,
   now: () => number = Date.now,
+  where: { index: string; path: (key: string) => string; model: string } = { index: 'bookClips', path: bookClipPath, model: BOOK_MODEL_ID },
 ): BookShelf {
-  const index = db.collection('bookClips');
+  const index = db.collection(where.index);
   const clipOf = (snap: DocumentSnapshot): BookClip | null => {
     const url = snap.get('url');
     return typeof url === 'string' && url
@@ -362,7 +363,7 @@ export function storageBookShelf(
       await index.doc(key).set({ making: FieldValue.delete() }, { merge: true });
     },
     async keep(key, audio, meta) {
-      const path = bookClipPath(key);
+      const path = where.path(key);
       const t = token();
       await bucket.file(path).save(audio, {
         resumable: false,
@@ -381,7 +382,7 @@ export function storageBookShelf(
         chars: meta.chars,
         seconds: meta.seconds,
         voice: VOICE_ID,
-        model: BOOK_MODEL_ID,
+        model: where.model,
         at: FieldValue.serverTimestamp(),
         making: FieldValue.delete(),
       });
@@ -446,8 +447,12 @@ export interface BookLedger {
 
 /** The characters in Firestore, bookSpend/{yyyy-mm}, written by the server alone,
  * to a month's limit that is fixed or read afresh before each clip (the knobs). */
-export function firestoreBookLedger(db: Firestore, limitOf: number | (() => number | Promise<number>) = BOOK_AUDIO_MONTH_CHARS): BookLedger {
-  const doc = (month: string) => db.collection('bookSpend').doc(month);
+export function firestoreBookLedger(
+  db: Firestore,
+  limitOf: number | (() => number | Promise<number>) = BOOK_AUDIO_MONTH_CHARS,
+  collection = 'bookSpend',
+): BookLedger {
+  const doc = (month: string) => db.collection(collection).doc(month);
   return {
     reserve: async (month, chars, whole) => {
       const limit = typeof limitOf === 'function' ? await limitOf() : limitOf;

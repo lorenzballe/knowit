@@ -9755,4 +9755,59 @@ class AppLocalizationsRu extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '$pct% верно';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return 'Тем: $subjects · курсов: $courses';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    return 'Курсов: $courses · уроков: $lessons';
+  }
+
+  @override
+  String get voiceLimitEyebrow => 'Прослушивание';
+
+  @override
+  String get voiceLimitFreeTitle =>
+      'Бесплатное прослушивание на сегодня закончилось';
+
+  @override
+  String get voiceLimitFreeBody =>
+      'В бесплатном плане можно слушать несколько новостей и уроков в день. С Astute+ можно слушать дальше.';
+
+  @override
+  String get voiceLimitFreeAction => 'Слушать дальше с Astute+';
+
+  @override
+  String get voiceLimitNotNow => 'Не сейчас';
+
+  @override
+  String get voiceLimitPlusTitle => 'Сегодня ты послушал очень много';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return 'Прослушивание вернётся $when. А пока всё можно прочитать.';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return 'в $time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return 'завтра в $time';
+  }
+
+  @override
+  String get voiceLimitOk => 'Понятно';
+
+  @override
+  String get voiceUnavailableTitle => 'Прослушивание сейчас недоступно';
+
+  @override
+  String get voiceUnavailableBody =>
+      'Попробуй чуть позже. Пока каждую новость и урок можно прочитать здесь.';
 }

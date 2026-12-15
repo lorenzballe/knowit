@@ -2099,5 +2099,19 @@
   "sjUnlock": "Открыть с Astute+",
   "sjEntryStart": "Начните путь: {subject}",
   "sjEntryLevel": "Уровень {level}",
-  "sjEntryRight": "{pct}% верно"
+  "sjEntryRight": "{pct}% верно",
+ "coursesIndexLine": "Тем: {subjects} · курсов: {courses}",
+ "coursesSubjectLine": "Курсов: {courses} · уроков: {lessons}",
+ "voiceLimitEyebrow": "Прослушивание",
+ "voiceLimitFreeTitle": "Бесплатное прослушивание на сегодня закончилось",
+ "voiceLimitFreeBody": "В бесплатном плане можно слушать несколько новостей и уроков в день. С Astute+ можно слушать дальше.",
+ "voiceLimitFreeAction": "Слушать дальше с Astute+",
+ "voiceLimitNotNow": "Не сейчас",
+ "voiceLimitPlusTitle": "Сегодня ты послушал очень много",
+ "voiceLimitPlusBody": "Прослушивание вернётся {when}. А пока всё можно прочитать.",
+ "voiceLimitAtTime": "в {time}",
+ "voiceLimitTomorrowAt": "завтра в {time}",
+ "voiceLimitOk": "Понятно",
+ "voiceUnavailableTitle": "Прослушивание сейчас недоступно",
+ "voiceUnavailableBody": "Попробуй чуть позже. Пока каждую новость и урок можно прочитать здесь."
 }

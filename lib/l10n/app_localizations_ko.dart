@@ -8739,4 +8739,58 @@ class AppLocalizationsKo extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '정답률 $pct%';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return '분야 $subjects개 · 코스 $courses개';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    return '코스 $courses개 · 수업 $lessons개';
+  }
+
+  @override
+  String get voiceLimitEyebrow => '듣기';
+
+  @override
+  String get voiceLimitFreeTitle => '오늘의 무료 듣기는 여기까지예요';
+
+  @override
+  String get voiceLimitFreeBody =>
+      '무료 플랜에서는 매일 뉴스와 수업 몇 개를 들을 수 있어요. Astute+로 계속 들어 보세요.';
+
+  @override
+  String get voiceLimitFreeAction => 'Astute+로 계속 듣기';
+
+  @override
+  String get voiceLimitNotNow => '나중에';
+
+  @override
+  String get voiceLimitPlusTitle => '오늘 정말 많이 들었어요';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return '듣기는 $when에 다시 열려요. 그동안 모든 내용을 읽을 수 있어요.';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return '$time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return '내일 $time';
+  }
+
+  @override
+  String get voiceLimitOk => '확인';
+
+  @override
+  String get voiceUnavailableTitle => '지금은 듣기를 사용할 수 없어요';
+
+  @override
+  String get voiceUnavailableBody =>
+      '잠시 후 다시 시도해 주세요. 그동안 모든 뉴스와 수업을 읽을 수 있어요.';
 }

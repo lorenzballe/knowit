@@ -299,7 +299,9 @@ service cloud.firestore {
     // (listeners/{uid}), which goes with the account. And the books read
     // aloud, the server's alone too: where each part's clip is
     // (bookClips/{hash}) and the characters read this month
-    // (bookSpend/{month}). Closed to every phone by the rule below; named
+    // (bookSpend/{month}). And the news and the courses read aloud: where
+    // each clip is (voiceClips/{hash}) and the characters read this month
+    // (voiceSpend/{month}). Closed to every phone by the rule below; named
     // here so nobody opens them by mistake.
 
     // The list for the iPhone (site/assets/notify.js): whoever leaves an

@@ -2099,5 +2099,19 @@
   "sjUnlock": "用 Astute+ 解锁",
   "sjEntryStart": "开始你的{subject}之旅",
   "sjEntryLevel": "等级 {level}",
-  "sjEntryRight": "答对 {pct}%"
+  "sjEntryRight": "答对 {pct}%",
+ "coursesIndexLine": "{subjects} 个学科 · {courses} 门课程",
+ "coursesSubjectLine": "{courses} 门课程 · {lessons} 节课",
+ "voiceLimitEyebrow": "收听",
+ "voiceLimitFreeTitle": "今天的免费收听已用完",
+ "voiceLimitFreeBody": "免费版每天可以收听几条新闻和课程。开通 Astute+，就能继续收听。",
+ "voiceLimitFreeAction": "开通 Astute+ 继续收听",
+ "voiceLimitNotNow": "以后再说",
+ "voiceLimitPlusTitle": "今天你已经听了很多",
+ "voiceLimitPlusBody": "收听将于{when}恢复。在此之前，所有内容都可以阅读。",
+ "voiceLimitAtTime": "{time}",
+ "voiceLimitTomorrowAt": "明天{time}",
+ "voiceLimitOk": "知道了",
+ "voiceUnavailableTitle": "暂时无法收听",
+ "voiceUnavailableBody": "请稍后再试。在此期间，每条新闻和每节课程都可以阅读。"
 }

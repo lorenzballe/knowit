@@ -2099,5 +2099,19 @@
   "sjUnlock": "Sblocca con Astute+",
   "sjEntryStart": "Inizia il tuo percorso in {subject}",
   "sjEntryLevel": "Livello {level}",
-  "sjEntryRight": "{pct}% giuste"
+  "sjEntryRight": "{pct}% giuste",
+ "coursesIndexLine": "{subjects} materie · {courses} corsi",
+ "coursesSubjectLine": "{courses, plural, =1{Un corso} other{{courses} corsi}} · {lessons} lezioni",
+ "voiceLimitEyebrow": "Ascolto",
+ "voiceLimitFreeTitle": "Per oggi l'ascolto gratuito è finito",
+ "voiceLimitFreeBody": "Con il piano gratuito ascolti qualche notizia e lezione al giorno. Con Astute+ puoi continuare ad ascoltare.",
+ "voiceLimitFreeAction": "Continua ad ascoltare con Astute+",
+ "voiceLimitNotNow": "Non ora",
+ "voiceLimitPlusTitle": "Per oggi hai ascoltato tantissimo",
+ "voiceLimitPlusBody": "L'ascolto torna {when}. Intanto puoi leggere tutto.",
+ "voiceLimitAtTime": "alle {time}",
+ "voiceLimitTomorrowAt": "domani alle {time}",
+ "voiceLimitOk": "Ho capito",
+ "voiceUnavailableTitle": "L'ascolto non è disponibile al momento",
+ "voiceUnavailableBody": "Riprova tra poco. Intanto ogni notizia e lezione è qui da leggere."
 }

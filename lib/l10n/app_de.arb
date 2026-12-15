@@ -2099,5 +2099,19 @@
   "sjUnlock": "Mit Astute+ freischalten",
   "sjEntryStart": "Beginne deine Reise in {subject}",
   "sjEntryLevel": "Level {level}",
-  "sjEntryRight": "{pct} % richtig"
+  "sjEntryRight": "{pct} % richtig",
+ "coursesIndexLine": "{subjects} Fächer · {courses} Kurse",
+ "coursesSubjectLine": "{courses, plural, =1{Ein Kurs} other{{courses} Kurse}} · {lessons} Lektionen",
+ "voiceLimitEyebrow": "Hören",
+ "voiceLimitFreeTitle": "Das war das kostenlose Hören für heute",
+ "voiceLimitFreeBody": "Im kostenlosen Plan hörst du jeden Tag ein paar Meldungen und Lektionen. Mit Astute+ hörst du einfach weiter.",
+ "voiceLimitFreeAction": "Weiterhören mit Astute+",
+ "voiceLimitNotNow": "Nicht jetzt",
+ "voiceLimitPlusTitle": "Für heute hast du richtig viel gehört",
+ "voiceLimitPlusBody": "Das Hören ist {when} wieder da. Lesen kannst du alles schon jetzt.",
+ "voiceLimitAtTime": "um {time}",
+ "voiceLimitTomorrowAt": "morgen um {time}",
+ "voiceLimitOk": "Verstanden",
+ "voiceUnavailableTitle": "Hören ist gerade nicht verfügbar",
+ "voiceUnavailableBody": "Versuch es gleich noch einmal. Bis dahin kannst du jede Meldung und Lektion lesen."
 }

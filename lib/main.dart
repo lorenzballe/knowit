@@ -341,7 +341,10 @@ class _AstutoAppState extends State<AstutoApp> {
               app: _app,
               // And a lesson heard keeps its own, just above the tab bar on
               // every tab, a tap from "Now playing" (lib/courses/).
-              child: VoicePlayerHost(child: child ?? const SizedBox.shrink()),
+              child: VoicePlayerHost(
+                app: _app,
+                child: child ?? const SizedBox.shrink(),
+              ),
             ),
           ),
         ),

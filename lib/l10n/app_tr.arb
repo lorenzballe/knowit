@@ -2099,5 +2099,19 @@
   "sjUnlock": "Astute+ ile aç",
   "sjEntryStart": "{subject} yolculuğuna başla",
   "sjEntryLevel": "Seviye {level}",
-  "sjEntryRight": "%{pct} doğru"
+  "sjEntryRight": "%{pct} doğru",
+ "coursesIndexLine": "{subjects} konu · {courses} kurs",
+ "coursesSubjectLine": "{courses} kurs · {lessons} ders",
+ "voiceLimitEyebrow": "Dinleme",
+ "voiceLimitFreeTitle": "Bugünkü ücretsiz dinleme bitti",
+ "voiceLimitFreeBody": "Ücretsiz planda her gün birkaç haber ve ders dinlersin. Astute+ ile dinlemeye devam edebilirsin.",
+ "voiceLimitFreeAction": "Astute+ ile dinlemeye devam et",
+ "voiceLimitNotNow": "Şimdi değil",
+ "voiceLimitPlusTitle": "Bugün epey dinledin",
+ "voiceLimitPlusBody": "Dinleme {when} yeniden açılıyor. Bu arada her şeyi okuyabilirsin.",
+ "voiceLimitAtTime": "saat {time}",
+ "voiceLimitTomorrowAt": "yarın saat {time}",
+ "voiceLimitOk": "Anladım",
+ "voiceUnavailableTitle": "Dinleme şu anda kullanılamıyor",
+ "voiceUnavailableBody": "Biraz sonra tekrar dene. Bu arada her haber ve ders burada okunmayı bekliyor."
 }

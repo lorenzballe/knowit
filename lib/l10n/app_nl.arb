@@ -2099,5 +2099,19 @@
   "sjUnlock": "Ontgrendel met Astute+",
   "sjEntryStart": "Begin je reis in {subject}",
   "sjEntryLevel": "Niveau {level}",
-  "sjEntryRight": "{pct}% goed"
+  "sjEntryRight": "{pct}% goed",
+ "coursesIndexLine": "{subjects} onderwerpen · {courses} cursussen",
+ "coursesSubjectLine": "{courses, plural, =1{Eén cursus} other{{courses} cursussen}} · {lessons} lessen",
+ "voiceLimitEyebrow": "Luisteren",
+ "voiceLimitFreeTitle": "Dat was het gratis luisteren voor vandaag",
+ "voiceLimitFreeBody": "Met het gratis abonnement luister je elke dag naar een paar berichten en lessen. Met Astute+ luister je gewoon verder.",
+ "voiceLimitFreeAction": "Verder luisteren met Astute+",
+ "voiceLimitNotNow": "Niet nu",
+ "voiceLimitPlusTitle": "Je hebt vandaag flink geluisterd",
+ "voiceLimitPlusBody": "Luisteren kan weer {when}. Lezen kan nu al.",
+ "voiceLimitAtTime": "om {time}",
+ "voiceLimitTomorrowAt": "morgen om {time}",
+ "voiceLimitOk": "Begrepen",
+ "voiceUnavailableTitle": "Luisteren is nu niet beschikbaar",
+ "voiceUnavailableBody": "Probeer het zo nog eens. Elk bericht en elke les kun je intussen lezen."
 }

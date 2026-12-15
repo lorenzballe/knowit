@@ -8701,4 +8701,58 @@ class AppLocalizationsJa extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '正答率$pct%';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return '$subjects分野・$coursesコース';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    return '$coursesコース・$lessonsレッスン';
+  }
+
+  @override
+  String get voiceLimitEyebrow => 'リスニング';
+
+  @override
+  String get voiceLimitFreeTitle => '今日の無料リスニングはここまで';
+
+  @override
+  String get voiceLimitFreeBody =>
+      '無料プランでは、毎日いくつかのニュースとレッスンを聴けます。Astute+なら、このまま聴き続けられます。';
+
+  @override
+  String get voiceLimitFreeAction => 'Astute+で聴き続ける';
+
+  @override
+  String get voiceLimitNotNow => '今はしない';
+
+  @override
+  String get voiceLimitPlusTitle => '今日はたくさん聴きました';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return 'リスニングは$whenに再開します。それまでは、すべて読むことができます。';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return '$time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return '明日$time';
+  }
+
+  @override
+  String get voiceLimitOk => 'OK';
+
+  @override
+  String get voiceUnavailableTitle => '今は聴くことができません';
+
+  @override
+  String get voiceUnavailableBody =>
+      'しばらくしてからもう一度お試しください。その間も、ニュースとレッスンはすべて読めます。';
 }

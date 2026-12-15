@@ -1,11 +1,13 @@
 /// The voice: words read aloud by ElevenLabs, for lessons, films and cards.
 ///
-/// The app never holds the ElevenLabs key. It asks Astute's server for the
-/// clip of a text (`/voice`, which calls ElevenLabs text-to-speech and keeps
-/// the result), and plays what comes back. Until the server's switch is on,
-/// [VoiceClient.clipFor] answers nothing and a short test clip plays in its
-/// place (assets/audio/voice_test.m4a), so every place that speaks can be
-/// tried in a build already.
+/// The app never holds the ElevenLabs key, nor sends words to be read. It
+/// asks Astute's server for the clip of a lesson or of stories of the news by
+/// their ids (voiceClip, functions/src/voice.ts, through
+/// lib/sync/voice_clip_client.dart), and plays what comes back. A reader past
+/// their clips of the day, or a clip not available right now, is told so by
+/// the sheet of lib/courses/voice_limit_sheet.dart ([VoicePlayer.notice]);
+/// the short test clip (assets/audio/voice_test.m4a) plays only in a debug
+/// build with no server behind it.
 ///
 /// A lesson heard is a lesson of a course: the player knows the course, so
 /// the phone's lock screen and Control Center can name it, the next lesson
@@ -25,26 +27,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/pill.dart';
 import '../models/scenes/news.dart' show NewsScene;
+import '../sync/voice_clip_client.dart';
 import 'cover.dart';
 import 'listen_controls.dart';
 import 'courses.dart';
 import 'voice_background.dart';
 
-/// Asks the server for the clip of a text.
+/// Asks the server for the clip of what is to be heard.
 abstract final class VoiceClient {
-  /// The voice used for lessons (an ElevenLabs voice id).
-  static const String lessonVoice = 'astute-narrator';
+  /// [ask]'s clip, or why there is none (voiceClip on the server).
+  static Future<VoiceReply> clipFor(VoiceAsk ask) =>
+      VoiceClipClient.clipFor(ask);
 
-  /// Whether the server reads aloud yet. Off: the test clip plays.
-  static bool live = false;
+  /// Whether the server can be asked: Firebase up.
+  static bool get reachable => VoiceClipClient.reachable();
+}
 
-  /// The clip of [text], or null when there is none (yet).
-  static Future<Uri?> clipFor(String text, {String voice = lessonVoice}) async {
-    if (!live) return null;
-    // The real call: POST /voice {text, voice} -> {url}. Wired with the
-    // server; until then nothing is asked.
-    return null;
-  }
+/// What the reader is told when something cannot be heard: their clips of
+/// the day are heard ([VoiceLimit]), or it is not available right now.
+@immutable
+class VoiceNotice {
+  const VoiceNotice.limit(VoiceLimit this.limit) : unavailable = false;
+  const VoiceNotice.unavailable() : limit = null, unavailable = true;
+  final VoiceLimit? limit;
+  final bool unavailable;
 }
 
 /// The lesson after [lesson] in [course], or null at the course's end.
@@ -237,6 +243,7 @@ class VoiceItem {
     this.lesson,
     this.minutes,
     this.story,
+    this.ask,
   });
 
   /// [lesson] of [course].
@@ -245,7 +252,8 @@ class VoiceItem {
       title = lesson.title,
       text = lesson.script,
       minutes = lesson.minutes,
-      story = null;
+      story = null,
+      ask = VoiceAsk.lesson(lesson.id);
 
   final String id;
   final String title;
@@ -259,6 +267,10 @@ class VoiceItem {
 
   /// How long it runs, roughly, when known.
   final int? minutes;
+
+  /// What the server is asked to read for it: null for a text the server
+  /// does not hold, which then cannot be heard.
+  final VoiceAsk? ask;
 
   /// Its cover: the course's, or the app's.
   CoverSpec get cover {
@@ -281,8 +293,13 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   /// The app's player.
   static final VoicePlayer instance = VoicePlayer._();
 
-  /// The clip played while the voice is not live.
+  /// The clip played in a debug build with no server behind it.
   static const String testClip = 'assets/audio/voice_test.m4a';
+
+  /// Raised when something asked for cannot be heard: the reader's clips of
+  /// the day are heard, or it is not available right now. The host
+  /// (VoicePlayerHost) shows it as a sheet and sets it back to null.
+  final ValueNotifier<VoiceNotice?> notice = ValueNotifier<VoiceNotice?>(null);
 
   /// The speeds offered, slowest first.
   static const List<double> speeds = ListenControls.speeds;
@@ -321,6 +338,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   final List<VoiceItem> _queue = [];
   bool _queueSet = false;
   String _text = '';
+  VoiceAsk? _ask;
 
   /// What plays after this, in order.
   List<VoiceItem> get upcoming {
@@ -346,6 +364,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
       title: displayTitle ?? '',
       text: _text,
       story: story,
+      ask: _ask,
     );
   }
 
@@ -430,7 +449,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     final Lesson? l = it.lesson;
     if (c != null && l != null) return _playLesson(c, l);
     _nextStory = it.story;
-    return _playText(it.id, it.text, it.title);
+    return _playText(it.id, it.text, it.title, it.ask);
   }
 
   bool playing = false;
@@ -590,6 +609,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
       lesson.id,
       lesson.script,
       lesson.title,
+      VoiceAsk.lesson(lesson.id),
       from: VoiceMemory.instance.positionOf(lesson.id),
     );
   }
@@ -601,12 +621,13 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   }
 
   /// Reads [text] aloud as [id], or goes on with it if it is the one
-  /// loaded.
+  /// loaded: what the server is [ask]ed to read, by ids.
   Future<void> play(
     String id,
     String text, {
     String? title,
     Pill? story,
+    VoiceAsk? ask,
   }) async {
     if (current == id) return resume();
     final (Course, Lesson)? found = findLesson(id);
@@ -615,25 +636,72 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     if (was != null) history.add(was);
     _clearQueue();
     _nextStory = story;
-    return _playText(id, text, title);
+    return _playText(id, text, title, ask);
   }
 
-  Future<void> _playText(String id, String text, String? title) async {
+  Future<void> _playText(
+    String id,
+    String text,
+    String? title,
+    VoiceAsk? ask,
+  ) async {
     if (current == id) return resume();
     await _save(force: true);
     course = null;
     lesson = null;
     _text = text;
-    return _load(id, text, title);
+    return _load(id, text, title, ask);
+  }
+
+  /// The clip of [ask]: the server's; in a debug build with no server, the
+  /// test clip (null); or the notice to raise, when there is none.
+  Future<(Uri?, VoiceNotice?)> _clipOf(VoiceAsk? ask) async {
+    if (!VoiceClient.reachable) {
+      return kDebugMode
+          ? (null, null)
+          : (null, const VoiceNotice.unavailable());
+    }
+    if (ask == null) return (null, const VoiceNotice.unavailable());
+    final VoiceReply r = await VoiceClient.clipFor(ask);
+    return switch (r) {
+      VoiceClip(:final url) => (url, null),
+      VoiceLimit() => (null, VoiceNotice.limit(r)),
+      VoiceNone(:final why, :final detail) => () {
+        debugPrint('voice: none ($why) ${detail ?? ''}');
+        return (null, const VoiceNotice.unavailable());
+      }(),
+    };
+  }
+
+  /// Nothing can be heard for [id]: the player lets go of it, and the
+  /// reader is told why.
+  void _cannot(String id, VoiceNotice why) {
+    if (current != id) return;
+    current = null;
+    title = null;
+    story = null;
+    course = null;
+    lesson = null;
+    _ask = null;
+    playing = false;
+    loading = false;
+    position = Duration.zero;
+    duration = Duration.zero;
+    _clearQueue();
+    _changed();
+    VoiceBackground.stopped();
+    notice.value = why;
   }
 
   Future<void> _load(
     String id,
     String text,
-    String? title, {
+    String? title,
+    VoiceAsk? ask, {
     Duration from = Duration.zero,
   }) async {
     current = id;
+    _ask = ask;
     this.title = title;
     story = _nextStory;
     _nextStory = null;
@@ -642,6 +710,11 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     loading = true;
     _ending = false;
     _changed();
+    // The clip is asked for first: a reader past their day's, or a clip
+    // not available, is told so and nothing plays.
+    final (Uri? clip, VoiceNotice? none) = await _clipOf(ask);
+    if (current != id) return;
+    if (none != null) return _cannot(id, none);
     if (!audio) {
       loading = false;
       _changed();
@@ -652,7 +725,6 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
       final AudioSession session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.speech());
       final AudioPlayer p = _ensure();
-      final Uri? clip = await VoiceClient.clipFor(text);
       final Duration? length = clip != null
           ? await p.setUrl(clip.toString())
           : await p.setAsset(testClip);
@@ -668,6 +740,8 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
       loading = false;
       playing = false;
       _changed();
+      // A clip of the server's that would not play: said, not left silent.
+      if (clip != null) _cannot(id, const VoiceNotice.unavailable());
     }
   }
 
@@ -864,6 +938,8 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   @visibleForTesting
   void debugReset() {
     current = null;
+    _ask = null;
+    notice.value = null;
     title = null;
     story = null;
     course = null;

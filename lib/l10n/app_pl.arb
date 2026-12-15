@@ -2099,5 +2099,19 @@
   "sjUnlock": "Odblokuj z Astute+",
   "sjEntryStart": "Zacznij podróż: {subject}",
   "sjEntryLevel": "Poziom {level}",
-  "sjEntryRight": "{pct}% trafnych"
+  "sjEntryRight": "{pct}% trafnych",
+ "coursesIndexLine": "Tematy: {subjects} · kursy: {courses}",
+ "coursesSubjectLine": "Kursy: {courses} · lekcje: {lessons}",
+ "voiceLimitEyebrow": "Słuchanie",
+ "voiceLimitFreeTitle": "To koniec darmowego słuchania na dziś",
+ "voiceLimitFreeBody": "W darmowym planie słuchasz kilku wiadomości i lekcji dziennie. Z Astute+ możesz słuchać dalej.",
+ "voiceLimitFreeAction": "Słuchaj dalej z Astute+",
+ "voiceLimitNotNow": "Nie teraz",
+ "voiceLimitPlusTitle": "Dziś było naprawdę dużo słuchania",
+ "voiceLimitPlusBody": "Słuchanie wróci {when}. Wszystko możesz już teraz przeczytać.",
+ "voiceLimitAtTime": "o {time}",
+ "voiceLimitTomorrowAt": "jutro o {time}",
+ "voiceLimitOk": "Rozumiem",
+ "voiceUnavailableTitle": "Słuchanie jest teraz niedostępne",
+ "voiceUnavailableBody": "Spróbuj ponownie za chwilę. Każdą wiadomość i lekcję możesz tymczasem przeczytać."
 }
