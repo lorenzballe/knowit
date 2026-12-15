@@ -268,7 +268,9 @@ class _LovesScreenState extends State<LovesScreen> {
         // one.
         safe.top > 14 ? safe.top : 14,
         18,
-        22 + (safe.bottom > 34 ? safe.bottom - 34 : 0),
+        // Clear of the home bar, as the questions before it stand: the
+        // button never reaches into the bar's room.
+        math.max(safe.bottom, 16) + 4,
       ),
       child: scrolls
           ? Column(
@@ -355,12 +357,20 @@ class _LoveGrid extends StatelessWidget {
     }
     return LayoutBuilder(
       builder: (context, box) {
-        final double each = (box.maxHeight - 8 * (slots - 1)) / slots;
-        if (each >= _leastRow) {
+        // The rows' gap closes a little before the grid gives up and
+        // scrolls: on an iPhone SE in Italian, under the line that says the
+        // cards are in English, a few points a row is all that hid the
+        // last subjects below a fade.
+        for (final (double gap, double least) in const [
+          (8.0, _leastRow),
+          (4.0, _leastRow - 2),
+        ]) {
+          final double each = (box.maxHeight - gap * (slots - 1)) / slots;
+          if (each < least) continue;
           return Column(
             children: [
               for (int r = 0; r < rows; r++) ...[
-                if (r > 0) const SizedBox(height: 8),
+                if (r > 0) SizedBox(height: gap),
                 SizedBox(height: each, child: row(r)),
               ],
             ],
