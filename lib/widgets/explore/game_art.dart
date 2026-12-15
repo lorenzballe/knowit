@@ -117,7 +117,6 @@ class _LiveGameEmblemState extends State<LiveGameEmblem>
   );
 }
 
-
 // ── 3-2-1 ────────────────────────────────────────────────────────────────
 
 /// Three, two, one, each numeral landing large and fading, then [onDone].
@@ -638,8 +637,11 @@ class ChallengePosterPainter extends CustomPainter {
       default:
         canvas.save();
         canvas.translate((size.width - s) / 2, (size.height - s) / 2);
-        ChallengeMarkPainter(mark, colour: _v, time: t)
-            .paint(canvas, Size.square(s));
+        ChallengeMarkPainter(
+          mark,
+          colour: _v,
+          time: t,
+        ).paint(canvas, Size.square(s));
         canvas.restore();
     }
   }
@@ -715,7 +717,11 @@ class ChallengePosterPainter extends CustomPainter {
     final double sw = size.width, h = size.height;
     final double y = h * 0.64;
     final double left = sw * 0.06, right = sw * 0.94;
-    canvas.drawLine(Offset(left, y), Offset(right, y), _line(_inkA(0.4), w * 0.8));
+    canvas.drawLine(
+      Offset(left, y),
+      Offset(right, y),
+      _line(_inkA(0.4), w * 0.8),
+    );
     for (int i = 0; i <= 10; i++) {
       final double x = left + (right - left) * i / 10;
       canvas.drawLine(
