@@ -153,9 +153,13 @@ abstract final class UpdateGate {
 
   /// The newest build the server suggests for the phone [at] describes,
   /// when it is newer than the one it runs and the sheet has not been shown
-  /// for it; null otherwise. Never while the gate closes the app.
+  /// for it; null otherwise. Never while the gate closes the app, and
+  /// never on the first day: a reader who just installed has the newest
+  /// build the store had for them, and owes the app nothing yet.
   static int? suggestion(RemoteContext at) {
-    if (at.build < 1 || verdict(at).closes) return null;
+    if (at.build < 1 || at.daysSinceInstall < 1 || verdict(at).closes) {
+      return null;
+    }
     final int? suggested = _forPlatform(_gate['suggestBuild'], at.platform);
     if (suggested == null || suggested <= at.build) return null;
     if (suggested <= _suggestedUpTo) return null;
