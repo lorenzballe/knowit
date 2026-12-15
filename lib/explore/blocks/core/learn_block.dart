@@ -67,7 +67,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
         ? null
         : (topicKeyForName(host.subject!) ?? host.subject);
     final List<Course> courses = key == null
-        ? shelfCourses()
+        ? [for (int i = 0; i < kCourses.length; i += 3) kCourses[i]]
         : coursesOf(key);
 
     final List<CardBook> allBooks = booksOf(
@@ -169,9 +169,8 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language) ?? l.learnTitle,
       line: section.subtitle(host.language) ?? l.learnLine,
-      // The way to every course, as the books' row has to the library; none
-      // while there is no course to go to.
-      trailing: courses.isEmpty
+      // The way to every course, as the books' row has to the library.
+      trailing: shelf.isEmpty
           ? null
           : ShelfLink(
               key: const ValueKey('learn-all'),
