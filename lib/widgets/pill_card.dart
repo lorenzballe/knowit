@@ -2306,73 +2306,79 @@ class _NumberInputState extends State<_NumberInput> {
     return Row(
       children: [
         Expanded(
-          child: Container(
-            height: 54,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            decoration: BoxDecoration(
-              color: taken ? pill.ink : pill.wash,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: taken ? pill.ink : pill.washEdge),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, room) => TextField(
-                      controller: _controller,
-                      onChanged: _edited,
-                      onSubmitted: (_) => _submit(),
-                      readOnly: taken || widget.onAnswer == null,
-                      showCursor: !taken,
-                      enableInteractiveSelection: !taken,
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                        signed: true,
-                      ),
-                      textInputAction: TextInputAction.done,
-                      style: AppText.display(
-                        size: 22,
-                        weight: FontWeight.w600,
-                        color: words,
-                      ),
-                      decoration: InputDecoration(
-                        isDense: true,
-                        border: InputBorder.none,
-                        // A hint only where it fits. Beside a long unit on
-                        // a narrow phone the field is a few digits wide,
-                        // and a hint cut short says less than none — the
-                        // unit beside it already says what to type.
-                        hintText: room.maxWidth >= _hintRoom
-                            ? context.l10n.yourAnswer
-                            : null,
-                        hintStyle: AppText.body(
-                          size: 14,
-                          color: pill.ink.withValues(alpha: 0.4),
+          child: LayoutBuilder(
+            builder: (context, box) => Container(
+              height: 54,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: taken ? pill.ink : pill.wash,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: taken ? pill.ink : pill.washEdge),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, room) => TextField(
+                        controller: _controller,
+                        onChanged: _edited,
+                        onSubmitted: (_) => _submit(),
+                        readOnly: taken || widget.onAnswer == null,
+                        showCursor: !taken,
+                        enableInteractiveSelection: !taken,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
+                        textInputAction: TextInputAction.done,
+                        style: AppText.display(
+                          size: 22,
+                          weight: FontWeight.w600,
+                          color: words,
+                        ),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          border: InputBorder.none,
+                          // A hint only where it fits. Beside a long unit on
+                          // a narrow phone the field is a few digits wide,
+                          // and a hint cut short says less than none — the
+                          // unit beside it already says what to type.
+                          hintText: room.maxWidth >= _hintRoom
+                              ? context.l10n.yourAnswer
+                              : null,
+                          hintStyle: AppText.body(
+                            size: 14,
+                            color: pill.ink.withValues(alpha: 0.4),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                if (unit.isNotEmpty)
-                  // Capped, because the unit is written with the card and the
-                  // row is not. Most are a word — "days", "codes" — but a
-                  // Fermi estimate counts "million journeys", and at a large
-                  // text size, in a wide face, or on a narrow phone that is a
-                  // label long enough to push the field it labels off the
-                  // card. It gives up its own tail first.
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 84),
-                    child: Text(
-                      unit,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 14,
-                        color: words.withValues(alpha: taken ? 0.75 : 0.5),
+                  if (unit.isNotEmpty)
+                    // Capped, because the unit is written with the card and the
+                    // row is not. Most are a word — "days", "codes" — but a
+                    // Fermi estimate counts "million journeys", and at a large
+                    // text size, in a wide face, or on a narrow phone that is a
+                    // label long enough to push the field it labels off the
+                    // card. It takes the row but for room for a few digits, so
+                    // "thousand pounds" is said whole where it fits, and gives
+                    // up its own tail only where it cannot.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: math.max(84, box.maxWidth - 32 - 72),
+                      ),
+                      child: Text(
+                        unit,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 14,
+                          color: words.withValues(alpha: taken ? 0.75 : 0.5),
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
