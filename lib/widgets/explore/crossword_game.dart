@@ -58,11 +58,7 @@ String crosswordClock(int seconds) {
 
 /// The day's crossword, as its screen plays it.
 class CrosswordChallenge extends ChallengeGame {
-  CrosswordChallenge({
-    required this.daily,
-    required this.title,
-    this.onStory,
-  }) {
+  CrosswordChallenge({required this.daily, required this.title, this.onStory}) {
     _restore();
   }
 
@@ -290,11 +286,7 @@ class CrosswordChallenge extends ChallengeGame {
       board: Center(
         child: SizedBox(
           width: 220,
-          child: CrosswordGrid(
-            game: this,
-            accent: kit.look.tone,
-            maxSide: 220,
-          ),
+          child: CrosswordGrid(game: this, accent: kit.look.tone, maxSide: 220),
         ),
       ),
       reviewTitle: daily.stories.isEmpty ? null : l.xwStories,
@@ -356,9 +348,8 @@ class CrosswordOpening extends StatelessWidget {
     final Palette p = kit.palette;
     final ChallengeRoom room = kit.room;
     final Color tone = legibleOn(kit.look.tone.on(p), p.surface);
-    final TextScaler scaler = MediaQuery.textScalerOf(
-      context,
-    ).clamp(maxScaleFactor: 1.6);
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.6);
     final Crossword grid = game.grid;
     final List<Pill> stories = game.daily.stories;
     return Padding(
@@ -404,14 +395,15 @@ class CrosswordOpening extends StatelessWidget {
                       if (stories.isNotEmpty) l.xwStoryCount(stories.length),
                     ].join(' · '),
                     textScaler: scaler,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w500,
-                      height: 1.3,
-                      color: p.inkMuted,
-                    ).copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+                    style:
+                        AppText.body(
+                          size: 15,
+                          weight: FontWeight.w500,
+                          height: 1.3,
+                          color: p.inkMuted,
+                        ).copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                   ),
                   const SizedBox(height: 22),
                   Center(
@@ -488,9 +480,8 @@ class _StoryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final String? outlet = _outlet(story);
-    final TextScaler scaler = MediaQuery.textScalerOf(
-      context,
-    ).clamp(maxScaleFactor: 1.6);
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.6);
     return Semantics(
       button: true,
       child: InkWell(
@@ -730,11 +721,8 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => _ClueSheet(
-        game: game,
-        current: _entry,
-        tone: widget.kit.look.tone,
-      ),
+      builder: (context) =>
+          _ClueSheet(game: game, current: _entry, tone: widget.kit.look.tone),
     );
     if (picked != null && mounted) _toEntry(picked);
   }
@@ -751,9 +739,8 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     final CrosswordEntry entry = _entry;
     final bool wrong = game.full && !game.solved;
     final Color tone = legibleOn(kit.look.tone.on(p), p.surface);
-    final TextScaler scaler = MediaQuery.textScalerOf(
-      context,
-    ).clamp(maxScaleFactor: 1.3);
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.3);
     final double bottom = MediaQuery.paddingOf(context).bottom;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -777,11 +764,14 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
                   key: const ValueKey('crossword-clock'),
                   textScaler: scaler,
                   semanticsLabel: '${l.xwTime} ${crosswordClock(s)}',
-                  style: AppText.body(
-                    size: 15,
-                    weight: FontWeight.w600,
-                    color: p.inkMuted,
-                  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                  style:
+                      AppText.body(
+                        size: 15,
+                        weight: FontWeight.w600,
+                        color: p.inkMuted,
+                      ).copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                 ),
               ),
               const Spacer(),
@@ -806,17 +796,30 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
             child: LayoutBuilder(
-              builder: (context, box) => Center(
-                child: CrosswordGrid(
+              // The grid at its own size, never under 30pt a square: when
+              // the room above the keys is shorter, it scrolls instead.
+              builder: (context, box) {
+                final int rows = game.grid.rows;
+                final double fit = box.maxHeight / rows;
+                final double h = fit < CrosswordGrid.minSide
+                    ? CrosswordGrid.minSide * rows
+                    : box.maxHeight;
+                final Widget board = CrosswordGrid(
                   game: game,
                   accent: kit.look.tone,
                   maxSide: box.maxWidth,
-                  maxHeight: box.maxHeight,
+                  maxHeight: h,
                   at: _at,
                   entry: entry,
                   onTap: _select,
-                ),
-              ),
+                );
+                return h > box.maxHeight
+                    ? SingleChildScrollView(
+                        key: const ValueKey('crossword-grid-scroll'),
+                        child: Center(child: board),
+                      )
+                    : Center(child: board);
+              },
             ),
           ),
         ),
@@ -848,11 +851,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
           ),
         ),
         const SizedBox(height: 8),
-        CrosswordKeyboard(
-          onLetter: _type,
-          onDelete: _delete,
-          bottom: bottom,
-        ),
+        CrosswordKeyboard(onLetter: _type, onDelete: _delete, bottom: bottom),
       ],
     );
   }
@@ -899,9 +898,8 @@ class _Aside extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   label,
-                  textScaler: MediaQuery.textScalerOf(
-                    context,
-                  ).clamp(maxScaleFactor: 1.2),
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.2),
                   style: AppText.body(
                     size: 13.5,
                     weight: FontWeight.w600,
@@ -939,6 +937,9 @@ class CrosswordGrid extends StatelessWidget {
   final Square? at;
   final CrosswordEntry? entry;
   final ValueChanged<Square>? onTap;
+
+  /// The smallest a square gets in play; below it the grid scrolls.
+  static const double minSide = 30;
 
   @override
   Widget build(BuildContext context) {
@@ -988,7 +989,11 @@ class CrosswordGrid extends StatelessWidget {
                 edge: s == at ? shown : p.lineStrong,
                 ink: p.ink,
                 shownInk: shown,
-                label: l.xwSquare(s.$1 + 1, s.$2 + 1, game.filled[s] ?? l.xwEmpty),
+                label: l.xwSquare(
+                  s.$1 + 1,
+                  s.$2 + 1,
+                  game.filled[s] ?? l.xwEmpty,
+                ),
                 onTap: onTap == null ? null : () => onTap!(s),
               ),
             ),
@@ -1123,9 +1128,8 @@ class _ClueBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    final TextScaler scaler = MediaQuery.textScalerOf(
-      context,
-    ).clamp(maxScaleFactor: 1.3);
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.3);
     return Container(
       key: const ValueKey('crossword-clue-bar'),
       constraints: const BoxConstraints(minHeight: 68),
@@ -1240,10 +1244,12 @@ class CrosswordKeyboard extends StatelessWidget {
 
   static const List<String> _rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 
-  /// The pitch of a row: a key of about 43pt and its gap, as on an
-  /// iPhone; a little less on the shortest screens.
-  static double rowHeight(double screenHeight) =>
-      screenHeight < 600 ? 46 : (screenHeight < 700 ? 52 : 54);
+  /// An iPhone key: 44pt tall, 11pt between rows, on every screen.
+  static const double keyHeight = 44;
+  static const double rowGap = 11;
+
+  /// The pitch of a row, key and gap; the same on every phone.
+  static const double rowHeight = keyHeight + rowGap;
 
   @override
   Widget build(BuildContext context) {
@@ -1252,12 +1258,12 @@ class CrosswordKeyboard extends StatelessWidget {
     final Color key = p.isDark
         ? p.ink.withValues(alpha: 0.16)
         : p.surfaceRaised;
-    final double h = rowHeight(MediaQuery.sizeOf(context).height);
+    const double h = rowHeight;
     return ColoredBox(
       key: const ValueKey('crossword-keyboard'),
       color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.06),
       child: Padding(
-        padding: EdgeInsets.fromLTRB(3, 6, 3, bottom > 0 ? bottom : 6),
+        padding: EdgeInsets.fromLTRB(3, 3, 3, bottom > 0 ? bottom : 4),
         child: LayoutBuilder(
           builder: (context, box) {
             final double w = box.maxWidth / 10;
@@ -1347,7 +1353,7 @@ class _Key extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: 3,
-            vertical: (height - 43).clamp(3.0, 5.5),
+            vertical: (height - CrosswordKeyboard.keyHeight) / 2,
           ),
           child: DecoratedBox(
             decoration: BoxDecoration(

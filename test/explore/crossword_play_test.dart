@@ -45,7 +45,10 @@ Future<CrosswordChallenge> _pump(
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   final game = CrosswordChallenge(
-    daily: DailyCrossword.of(DateTime(2026, 12, 14), stories ?? crosswordPills()),
+    daily: DailyCrossword.of(
+      DateTime(2026, 12, 14),
+      stories ?? crosswordPills(),
+    ),
     title: "The day's crossword",
     onStory: (_, p) => opened?.add(p),
   );
@@ -117,9 +120,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('crossword-tab-d')));
     await tester.pump();
     final down = game.grid.entries.firstWhere((e) => !e.across);
-    await tester.tap(
-      find.byKey(ValueKey('crossword-sheet-${down.number}d')),
-    );
+    await tester.tap(find.byKey(ValueKey('crossword-sheet-${down.number}d')));
     await tester.pumpAndSettle();
 
     await _type(tester, game);
@@ -128,10 +129,7 @@ void main() {
     expect(CrosswordChallenge.todayTime(), isNotNull);
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('crossword-scorecard')), findsOneWidget);
-    expect(
-      find.byKey(ValueKey('crossword-story-${first.id}')),
-      findsOneWidget,
-    );
+    expect(find.byKey(ValueKey('crossword-story-${first.id}')), findsOneWidget);
   });
 
   testWidgets('a grid left half done opens where it was', (tester) async {
@@ -165,13 +163,19 @@ void main() {
         find.byKey(const ValueKey('crossword-grid')),
       );
       expect(grid.width, lessThanOrEqualTo(320));
-      expect(tester.getBottomLeft(find.byKey(const ValueKey('crossword-key-Z'))).dy,
-          lessThanOrEqualTo(568));
+      expect(
+        tester.getBottomLeft(find.byKey(const ValueKey('crossword-key-Z'))).dy,
+        lessThanOrEqualTo(568),
+      );
       await tester.pumpWidget(const SizedBox());
     });
   }
 
-  for (final Size size in const [Size(390, 844), Size(375, 667)]) {
+  for (final Size size in const [
+    Size(375, 667),
+    Size(402, 874),
+    Size(430, 932),
+  ]) {
     testWidgets('the keyboard spans the phone and the grid fits above it '
         '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
       await _pump(tester, size: size);
@@ -183,8 +187,32 @@ void main() {
       );
       expect(board.width, size.width);
       expect(board.bottom, lessThanOrEqualTo(size.height));
-      final Size q = tester.getSize(find.byKey(const ValueKey('crossword-key-Q')));
-      expect(q.height, greaterThanOrEqualTo(50));
+      final Size q = tester.getSize(
+        find.byKey(const ValueKey('crossword-key-Q')),
+      );
+      // An iPhone's key: 44pt tall, 11pt apart, letters at 22pt.
+      final Size cap = tester.getSize(
+        find
+            .descendant(
+              of: find.byKey(const ValueKey('crossword-key-Q')),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      expect(q.height, 55);
+      expect(cap.height, 44);
+      final Rect cell = tester.getRect(
+        find
+            .byWidgetPredicate(
+              (w) =>
+                  w.key is ValueKey<String> &&
+                  (w.key! as ValueKey<String>).value.startsWith(
+                    'crossword-cell-',
+                  ),
+            )
+            .first,
+      );
+      expect(cell.width, greaterThanOrEqualTo(30));
       expect(q.width, closeTo((size.width - 6) / 10, 0.5));
       expect(
         tester.getRect(find.byKey(const ValueKey('crossword-grid'))).bottom,
