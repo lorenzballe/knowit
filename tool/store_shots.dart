@@ -1,20 +1,25 @@
-// Photographs the app for its Google Play listing: the five screens the
-// listing shows, as an Android phone shows them — 402 by 830 points, the
-// 18.5:9 of many Android phones, with Android's status bar, the camera's
-// hole in it and the gesture bar — at night, in the language LANG_SHOT
-// names (English when it names none).
+// Photographs the app for the store listings: the screens the listings
+// show, as the device DEVICE names shows them (an Android phone, a 7- or
+// 10-inch Android tablet, a 6.9- or 6.5-inch iPhone, a 13-inch iPad; see
+// _devices), at its own size and with its own status bar and home bar, at
+// night, in the language LANG_SHOT names (English when it names none).
 //
-//   SHOTS=/some/folder LANG_SHOT=it flutter test --no-pub tool/store_shots.dart --update-goldens
-//   python3 store/compose_shots.py /some/folder it
+//   tool/store_shots.sh    # every device and language, then the captions
 //
-// The second line sets each screen in its frame under its caption, as the
-// store's 1080 by 1920 pictures, in store/play/<language>/. A camera, not a
-// check: it lives outside test/ so CI never runs it.
+// or one device and language by hand:
 //
-// The five, in the order the listing shows them: Today on its first card,
-// Etna's flank about to fall into the sea (the card the first morning opens
-// on); a drawn card played through, the MRI counted in Earths; a card in
-// words answered at 80% and turned over; Your journey; Explore at its top.
+//   FACES=... SHOTS=/some/folder DEVICE=iphone69 LANG_SHOT=it flutter test --no-pub tool/store_shots.dart --update-goldens
+//
+// store/compose_shots.py then sets each screen under its caption at each
+// store's sizes. A camera, not a check: it lives outside test/ so CI never
+// runs it.
+//
+// The screens: Today on its first card, Etna's flank about to fall into
+// the sea; a drawn card played through, the MRI counted in Earths; a card
+// in words answered and asked how sure; the same answered at 80% and
+// turned over; Your journey; Explore at its top; and Explore's
+// challenges, books and Learn, each brought to the top as a reader
+// scrolling to it would stop.
 //
 // The drawn cards are pages, which a test cannot run. Each is shown as its
 // own photograph, taken at the card's size on this phone by
@@ -61,12 +66,78 @@ import 'package:astuto/widgets/web/web_surface.dart';
 
 import '../test/explore/core_harness.dart';
 
-/// The phone: its size in points, and the room Android's status bar and
-/// gesture bar take. At this height the card on Today is the 366 by 606 a
-/// 402-wide phone gives it, the size the drawn cards are photographed at.
-const Size _phone = Size(402, 830);
-const EdgeInsets _insets = EdgeInsets.only(top: 32, bottom: 20);
-const double _ratio = 3;
+/// The devices the stores ask pictures of, by the name DEVICE gives:
+/// each one's size in points, the room its status bar and home bar take,
+/// its pixels to a point, and whether it is an iPhone or iPad (Apple's
+/// bars) or an Android phone or tablet (Google's). The pictures are the
+/// app as each device lays it out, at its own size: a tablet is the app on
+/// a tablet, not a phone's picture made bigger.
+class _Device {
+  const _Device(
+    this.size,
+    this.insets,
+    this.ratio, {
+    required this.apple,
+    this.tablet = false,
+  });
+  final Size size;
+  final EdgeInsets insets;
+  final double ratio;
+  final bool apple;
+  final bool tablet;
+}
+
+const Map<String, _Device> _devices = {
+  // An Android phone, 18.5:9, as many are.
+  'android': _Device(
+    Size(402, 830),
+    EdgeInsets.only(top: 32, bottom: 20),
+    3,
+    apple: false,
+  ),
+  // A 7-inch and a 10-inch Android tablet, upright.
+  'tab7': _Device(
+    Size(600, 960),
+    EdgeInsets.only(top: 28, bottom: 20),
+    2,
+    apple: false,
+    tablet: true,
+  ),
+  'tab10': _Device(
+    Size(800, 1280),
+    EdgeInsets.only(top: 28, bottom: 20),
+    2,
+    apple: false,
+    tablet: true,
+  ),
+  // iPhone 16 Pro Max class (6.9-inch): 1320 by 2868 pixels.
+  'iphone69': _Device(
+    Size(440, 956),
+    EdgeInsets.only(top: 62, bottom: 34),
+    3,
+    apple: true,
+  ),
+  // iPhone 11 Pro Max class (6.5-inch): 1242 by 2688 pixels.
+  'iphone65': _Device(
+    Size(414, 896),
+    EdgeInsets.only(top: 48, bottom: 34),
+    3,
+    apple: true,
+  ),
+  // iPad Pro 13-inch: 2064 by 2752 pixels.
+  'ipad13': _Device(
+    Size(1032, 1376),
+    EdgeInsets.only(top: 24, bottom: 20),
+    2,
+    apple: true,
+    tablet: true,
+  ),
+};
+
+final _Device _device = _devices[Platform.environment['DEVICE'] ?? 'android']!;
+final Size _phone = _device.size;
+final EdgeInsets _insets = _device.insets;
+final double _ratio = _device.ratio;
 
 /// The phone's language.
 final Locale _locale = Locale(Platform.environment['LANG_SHOT'] ?? 'en');
@@ -168,95 +239,123 @@ void _drawnPages() {
   );
 }
 
-/// What an Android phone draws over the app: the clock on the left, the
-/// camera's hole in the middle, signal, wifi and battery on the right, and
-/// the gesture bar at the foot.
-class _AndroidOver extends StatelessWidget {
-  const _AndroidOver();
+/// What the device draws over the app, as its own screenshot shows it (a
+/// screenshot shows no camera hole and no Dynamic Island): the clock on
+/// the left; signal, wifi and battery on the right; the home bar at the
+/// foot. Apple's in Apple's proportions, Android's in Google's.
+class _Bars extends StatelessWidget {
+  const _Bars({this.fadeFoot = false});
+
+  /// Whether the page runs under the home bar with no tab bar to stand on,
+  /// and fades there as the system's scroll edge does.
+  final bool fadeFoot;
 
   @override
   Widget build(BuildContext context) {
     const Color ink = Color(0xFFF7F6F2);
-    final double mid = _insets.top / 2;
+    final bool apple = _device.apple;
+    final double mid = _insets.top / 2 + (apple && !_device.tablet ? 3 : 0);
+    final double clock = apple ? (_device.tablet ? 14 : 17) : 14;
+    final double icon = apple ? (_device.tablet ? 15 : 17) : 16;
+    final double side = apple ? (_device.tablet ? 22 : 34) : 22;
+    final Widget battery = Row(
+      children: [
+        Container(
+          width: apple ? 25 : 21,
+          height: apple ? 12 : 11,
+          padding: const EdgeInsets.all(1.6),
+          decoration: BoxDecoration(
+            color: ink.withValues(alpha: 0.32),
+            borderRadius: BorderRadius.circular(apple ? 4 : 3.5),
+          ),
+          child: FractionallySizedBox(
+            alignment: Alignment.centerLeft,
+            widthFactor: 0.86,
+            child: Container(
+              decoration: BoxDecoration(
+                color: ink,
+                borderRadius: BorderRadius.circular(2.4),
+              ),
+            ),
+          ),
+        ),
+        Container(
+          width: 1.6,
+          height: 4,
+          margin: const EdgeInsets.only(left: 1),
+          decoration: BoxDecoration(
+            color: ink.withValues(alpha: 0.4),
+            borderRadius: BorderRadius.circular(1),
+          ),
+        ),
+      ],
+    );
+    // The scroll edge under the status bar, as the system draws it: what
+    // scrolls under the clock fades into the night, never cut by it.
+    Widget edge({required bool top}) => Positioned(
+      top: top ? 0 : null,
+      bottom: top ? null : 0,
+      left: 0,
+      right: 0,
+      height: top ? _insets.top + 6 : _insets.bottom + 26,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: top ? Alignment.topCenter : Alignment.bottomCenter,
+            end: top ? Alignment.bottomCenter : Alignment.topCenter,
+            colors: const [
+              Color(0xF2000000),
+              Color(0xC0000000),
+              Color(0x00000000),
+            ],
+            stops: const [0, 0.6, 1],
+          ),
+        ),
+      ),
+    );
     return IgnorePointer(
       child: Stack(
         children: [
+          edge(top: true),
+          if (fadeFoot) edge(top: false),
           Positioned(
-            top: mid - 9,
-            left: 22,
-            child: const Text(
-              '8:30',
+            top: mid - clock * 0.62,
+            left: side,
+            child: Text(
+              apple ? '9:41' : '8:30',
               style: TextStyle(
                 fontFamily: 'Figtree',
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontSize: clock,
+                fontWeight: apple ? FontWeight.w700 : FontWeight.w600,
                 color: ink,
                 height: 1.25,
               ),
             ),
           ),
           Positioned(
-            top: mid - 6,
-            left: _phone.width / 2 - 6,
-            child: Container(
-              width: 12,
-              height: 12,
-              decoration: const BoxDecoration(
-                color: Color(0xFF000000),
-                shape: BoxShape.circle,
-              ),
-            ),
-          ),
-          Positioned(
-            top: mid - 8,
-            right: 20,
+            top: mid - icon / 2,
+            right: side - 4,
             child: Row(
               children: [
-                const Icon(Icons.signal_cellular_alt_rounded, size: 16, color: ink),
-                const SizedBox(width: 3),
-                const Icon(Icons.wifi_rounded, size: 16, color: ink),
-                const SizedBox(width: 5),
-                // The battery as Android draws it now: a short pill, nearly
-                // full, with its nub.
-                Container(
-                  width: 21,
-                  height: 11,
-                  padding: const EdgeInsets.all(1.4),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: ink.withValues(alpha: 0.5)),
-                    borderRadius: BorderRadius.circular(3.5),
-                  ),
-                  child: FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
-                    widthFactor: 0.86,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: ink,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                  width: 1.6,
-                  height: 4,
-                  margin: const EdgeInsets.only(left: 1),
-                  color: ink.withValues(alpha: 0.5),
-                ),
+                Icon(Icons.signal_cellular_alt_rounded, size: icon, color: ink),
+                const SizedBox(width: 4),
+                Icon(Icons.wifi_rounded, size: icon, color: ink),
+                const SizedBox(width: 6),
+                battery,
               ],
             ),
           ),
           Positioned(
-            bottom: 8,
+            bottom: apple ? 8 : 8,
             left: 0,
             right: 0,
             child: Center(
               child: Container(
-                width: 108,
-                height: 4,
+                width: apple ? (_device.tablet ? 320 : 140) : 108,
+                height: apple ? 5 : 4,
                 decoration: BoxDecoration(
                   color: ink.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(2),
+                  borderRadius: BorderRadius.circular(3),
                 ),
               ),
             ),
@@ -268,13 +367,13 @@ class _AndroidOver extends StatelessWidget {
 }
 
 /// [app] on the phone, with the phone's own bars over it.
-Widget _onPhone(Widget app) => Directionality(
+Widget _onPhone(Widget app, {bool fadeFoot = false}) => Directionality(
   textDirection: TextDirection.ltr,
   child: Stack(
     key: const ValueKey('store-phone'),
     children: [
       app,
-      const Positioned.fill(child: _AndroidOver()),
+      Positioned.fill(child: _Bars(fadeFoot: fadeFoot)),
     ],
   ),
 );
@@ -322,7 +421,9 @@ Future<void> _decodeShown(WidgetTester tester) async {
 /// The phone, held for [tester]: its size, its bars, Android, and the
 /// language asked for.
 void _hold(WidgetTester tester) {
-  debugDefaultTargetPlatformOverride = TargetPlatform.android;
+  debugDefaultTargetPlatformOverride = _device.apple
+      ? TargetPlatform.iOS
+      : TargetPlatform.android;
   // Shadows blurred, as on a phone, while the pictures are taken.
   debugDisableShadows = false;
   final view = tester.view;
@@ -573,7 +674,7 @@ void main() {
   testWidgets('1: today, on the first card', (tester) async {
     await open(tester, _day(_five));
     await _settle(tester, 10);
-    await shoot(tester, 'play-1-today');
+    await shoot(tester, 'shot-today');
   });
 
   testWidgets('2: a drawn card, played through', (tester) async {
@@ -581,12 +682,19 @@ void main() {
     addTearDown(_turned.clear);
     await open(tester, _day([_played, ..._five.skip(1)]));
     await _settle(tester, 10);
-    await shoot(tester, 'play-2-drawn');
+    await shoot(tester, 'shot-drawn');
   });
 
-  testWidgets('3: a card in words, answered at 80% and turned', (
-    tester,
-  ) async {
+  testWidgets('3: a card in words, answered, asked how sure', (tester) async {
+    await open(tester, _day([_words, ..._five.where((id) => id != _words)]));
+    final Pill pill = PillBank.byId(_words)!;
+    final PickOne asked = pill.challenge as PickOne;
+    await tester.tap(find.text(asked.options[asked.correct]));
+    await _settle(tester, 12);
+    await shoot(tester, 'shot-sure');
+  });
+
+  testWidgets('4: a card in words, answered at 80% and turned', (tester) async {
     await open(tester, _day([_words, ..._five.where((id) => id != _words)]));
     final Pill pill = PillBank.byId(_words)!;
     final PickOne asked = pill.challenge as PickOne;
@@ -602,10 +710,10 @@ void main() {
       await _settle(tester, 20);
     }
     await _settle(tester, 20);
-    await shoot(tester, 'play-3-answer');
+    await shoot(tester, 'shot-answer');
   });
 
-  testWidgets('4: your journey', (tester) async {
+  testWidgets('5: your journey', (tester) async {
     _hold(tester);
     final reader = _twelveWeeks();
     final AppState app = await readyApp(reader.prefs);
@@ -617,18 +725,56 @@ void main() {
     // Told already: the journey opens on itself, not on a new level.
     await LevelMemory.keep(levelStandingOf(app, null).reached);
     await tester.pumpWidget(
-      _onPhone(_page(JourneyScreen(app: app, onBack: () {}))),
+      _onPhone(_page(JourneyScreen(app: app, onBack: () {})), fadeFoot: true),
     );
     for (int f = 0; f < 40; f++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    await shoot(tester, 'play-4-journey');
+    await shoot(tester, 'shot-journey');
   });
 
-  testWidgets('5: explore, at its top', (tester) async {
+  testWidgets('6: explore, at its top and further down', (tester) async {
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
-    await shoot(tester, 'play-5-explore');
+    await shoot(tester, 'shot-explore');
+    // Further down: each section's title brought to the top, under the
+    // status bar, as a reader scrolling to it would stop.
+    final AppLocalizations l = AppLocalizations.of(
+      tester.element(find.byKey(const ValueKey('tab-Explore')).first),
+    );
+    const Map<String, String> books = {
+      'en': 'Books in pills',
+      'it': 'Libri in pillole',
+      'de': 'Bücher in Häppchen',
+      'es': 'Libros en píldoras',
+      'fr': 'Livres en pilules',
+      'pt': 'Livros em pílulas',
+    };
+    final Finder list = find
+        .descendant(
+          of: find.byType(CustomScrollView).first,
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    for (final (String title, String name) in [
+      (l.challengesTitle, 'shot-challenges'),
+      (books[_locale.languageCode] ?? books['en']!, 'shot-books'),
+      (l.learnTitle, 'shot-learn'),
+    ]) {
+      final Finder head = find.text(title, skipOffstage: false);
+      for (int i = 0; i < 40 && head.hitTestable().evaluate().isEmpty; i++) {
+        await tester.drag(list, const Offset(0, -240));
+        await _settle(tester, 4);
+      }
+      if (head.hitTestable().evaluate().isEmpty) {
+        debugPrint('store-shot: no "$title" on Explore');
+        continue;
+      }
+      final double top = tester.getTopLeft(head.hitTestable().first).dy;
+      await tester.drag(list, Offset(0, -(top - _insets.top - 6)));
+      await _settle(tester, 16);
+      await shoot(tester, name);
+    }
   });
 }
