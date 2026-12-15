@@ -31,7 +31,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-
 import '../../books/player_room.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
@@ -1027,17 +1026,18 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           out.figures[i].value,
                           maxLines: 1,
                           textScaler: scaler.clamp(maxScaleFactor: 1.3),
-                          style: AppText.display(
-                            size: 22,
-                            weight: FontWeight.w600,
-                            height: 1,
-                            spacing: -0.4,
-                            color: ink,
-                          ).copyWith(
-                            fontFeatures: const [
-                              FontFeature.tabularFigures(),
-                            ],
-                          ),
+                          style:
+                              AppText.display(
+                                size: 22,
+                                weight: FontWeight.w600,
+                                height: 1,
+                                spacing: -0.4,
+                                color: ink,
+                              ).copyWith(
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
                         ),
                       ],
                     ),
@@ -1215,11 +1215,7 @@ class _ScoreCount extends StatelessWidget {
 /// A round that beat the reader's best: said as the app says a gain, a
 /// small green pill, coming in once.
 class _PersonalBest extends StatelessWidget {
-  const _PersonalBest({
-    super.key,
-    required this.text,
-    required this.calm,
-  });
+  const _PersonalBest({super.key, required this.text, required this.calm});
 
   final String text;
   final bool calm;
@@ -1438,15 +1434,16 @@ class ChallengeRunningHead extends StatelessWidget {
                   count,
                   key: ValueKey('$id-count'),
                   textScaler: scaler,
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    height: 1,
-                    spacing: 0.2,
-                    color: p.ink.withValues(alpha: 0.64),
-                  ).copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+                  style:
+                      AppText.body(
+                        size: 12,
+                        weight: FontWeight.w600,
+                        height: 1,
+                        spacing: 0.2,
+                        color: p.ink.withValues(alpha: 0.64),
+                      ).copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                 ),
               ),
             ],

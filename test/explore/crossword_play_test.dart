@@ -72,6 +72,15 @@ Future<CrosswordChallenge> _pump(
   return game;
 }
 
+/// A letter from the phone's keyboard, into the unseen field.
+Future<void> _key(WidgetTester tester, String letter) async {
+  await tester.enterText(
+    find.byKey(const ValueKey('crossword-input')),
+    '\u200B$letter',
+  );
+  await tester.pump();
+}
+
 Future<void> _type(WidgetTester tester, CrosswordChallenge game) async {
   // Square by square: a tap on it, and its letter on the keyboard.
   for (final Square s in game.grid.cells.toList()) {
@@ -79,8 +88,7 @@ Future<void> _type(WidgetTester tester, CrosswordChallenge game) async {
     if (game.filled[s] == right) continue;
     await tester.tap(find.byKey(ValueKey('crossword-cell-${s.$1}-${s.$2}')));
     await tester.pump();
-    await tester.tap(find.byKey(ValueKey('crossword-key-$right')));
-    await tester.pump();
+    await _key(tester, right);
   }
 }
 
@@ -93,7 +101,7 @@ void main() {
   });
 
   testWidgets('the stories first, each a tap from its page; then the grid, '
-      'solved on its own keyboard, kept for the day, and the report', (
+      'solved on the phone keyboard, kept for the day, and the report', (
     tester,
   ) async {
     final List<Pill> opened = [];
@@ -106,7 +114,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('crossword-begin')));
     await tester.pump();
     expect(find.byKey(const ValueKey('crossword-grid')), findsOneWidget);
-    expect(find.byType(EditableText), findsNothing);
+    expect(find.byType(EditableText), findsOneWidget);
 
     // A revealed letter is counted.
     await tester.tap(find.byKey(const ValueKey('crossword-reveal')));
@@ -136,13 +144,28 @@ void main() {
     var game = await _pump(tester);
     await tester.tap(find.byKey(const ValueKey('crossword-begin')));
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('crossword-key-Q')));
-    await tester.pump();
+    await _key(tester, 'Q');
     await tester.pumpWidget(const SizedBox());
     game = await _pump(tester);
     expect(game.begun, isTrue);
     expect(game.filled.values, contains('Q'));
     expect(find.byKey(const ValueKey('crossword-grid')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the phone keyboard: a letter goes in, backspace takes it out',
+      (tester) async {
+    final game = await _pump(tester);
+    await tester.tap(find.byKey(const ValueKey('crossword-begin')));
+    await tester.pump();
+    await _key(tester, 'q');
+    expect(game.filled.values, contains('Q'));
+    // Backspace takes the sentinel: the field comes back empty.
+    await tester.enterText(find.byKey(const ValueKey('crossword-input')), '');
+    await tester.pump();
+    await tester.enterText(find.byKey(const ValueKey('crossword-input')), '');
+    await tester.pump();
+    expect(game.filled.values, isNot(contains('Q')));
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -159,13 +182,9 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('crossword-begin')));
       await tester.pump();
       expect(tester.takeException(), isNull);
-      final Size grid = tester.getSize(
-        find.byKey(const ValueKey('crossword-grid')),
-      );
-      expect(grid.width, lessThanOrEqualTo(320));
       expect(
-        tester.getBottomLeft(find.byKey(const ValueKey('crossword-key-Z'))).dy,
-        lessThanOrEqualTo(568),
+        tester.getSize(find.byKey(const ValueKey('crossword-grid'))).width,
+        lessThanOrEqualTo(320),
       );
       await tester.pumpWidget(const SizedBox());
     });
@@ -176,31 +195,15 @@ void main() {
     Size(402, 874),
     Size(430, 932),
   ]) {
-    testWidgets('the keyboard spans the phone and the grid fits above it '
+    testWidgets('above the phone keyboard the grid and clue stay in view '
         '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
+      const double keys = 336;
+      tester.view.viewInsets = FakeViewPadding(bottom: keys * 3);
+      addTearDown(tester.view.resetViewInsets);
       await _pump(tester, size: size);
       await tester.tap(find.byKey(const ValueKey('crossword-begin')));
       await tester.pump();
       expect(tester.takeException(), isNull);
-      final Rect board = tester.getRect(
-        find.byKey(const ValueKey('crossword-keyboard')),
-      );
-      expect(board.width, size.width);
-      expect(board.bottom, lessThanOrEqualTo(size.height));
-      final Size q = tester.getSize(
-        find.byKey(const ValueKey('crossword-key-Q')),
-      );
-      // An iPhone's key: 44pt tall, 11pt apart, letters at 22pt.
-      final Size cap = tester.getSize(
-        find
-            .descendant(
-              of: find.byKey(const ValueKey('crossword-key-Q')),
-              matching: find.byType(DecoratedBox),
-            )
-            .first,
-      );
-      expect(q.height, 55);
-      expect(cap.height, 44);
       final Rect cell = tester.getRect(
         find
             .byWidgetPredicate(
@@ -213,10 +216,14 @@ void main() {
             .first,
       );
       expect(cell.width, greaterThanOrEqualTo(30));
-      expect(q.width, closeTo((size.width - 6) / 10, 0.5));
       expect(
-        tester.getRect(find.byKey(const ValueKey('crossword-grid'))).bottom,
-        lessThanOrEqualTo(board.top),
+        tester.getRect(find.byKey(const ValueKey('crossword-reveal'))).top,
+        greaterThanOrEqualTo(0),
+      );
+      final double top = size.height - keys;
+      expect(
+        tester.getRect(find.byKey(const ValueKey('crossword-clues'))).bottom,
+        lessThanOrEqualTo(top),
       );
       final String? dir = Platform.environment['XW_SHOTS'];
       if (dir != null) {

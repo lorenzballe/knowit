@@ -616,7 +616,12 @@ class ChallengeTile extends StatefulWidget {
     color: ink,
   );
   static TextStyle figureLabelStyle(Color ink, [double size = 11.5]) =>
-      AppText.body(size: size, weight: FontWeight.w700, height: 1.2, color: ink);
+      AppText.body(
+        size: size,
+        weight: FontWeight.w700,
+        height: 1.2,
+        color: ink,
+      );
   static TextStyle figureStyle(Color ink) => AppText.body(
     size: 12.5,
     weight: FontWeight.w800,
@@ -1002,4 +1007,3 @@ class _ChallengeTileState extends State<ChallengeTile> {
     );
   }
 }
-
