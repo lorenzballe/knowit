@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/theme_course.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart';
@@ -130,6 +131,10 @@ Widget _explore(BuildContext context, AppState app, String lang) {
 
 void main() {
   setUpAll(loadFonts);
+  // Courses are published with the site; these shots use the tests' fixture.
+  CourseCatalog.adopt(
+    CoursesDoc.parse(File('test/data/courses_fixture.json').readAsStringSync()),
+  );
   // The books' real covers from the site's folder, and the voice there.
   final Map<String, ImageProvider> covers = {};
   setUp(() {

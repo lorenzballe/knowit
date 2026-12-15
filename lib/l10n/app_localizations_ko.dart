@@ -8793,4 +8793,129 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get voiceUnavailableBody =>
       '잠시 후 다시 시도해 주세요. 그동안 모든 뉴스와 수업을 읽을 수 있어요.';
+
+  @override
+  String get coursesEmptyTitle => '코스를 준비하고 있어요';
+
+  @override
+  String get coursesEmptyLine =>
+      '읽고 들을 수 있는 긴 코스를 쓰고 있어요. 미니 코스와 책은 지금 바로 볼 수 있어요.';
+
+  @override
+  String get lessonSources => '출처';
+
+  @override
+  String get lessonKindRead => '읽기';
+
+  @override
+  String get lessonKindListen => '듣기';
+
+  @override
+  String get lessonKindWatch => '보기';
+
+  @override
+  String coursesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '코스 $n개',
+      one: '코스 1개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '레슨 $n개',
+      one: '레슨 1개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String partsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '파트 $n개',
+      one: '파트 1개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDoneOf(int done, int total) {
+    return '레슨 $total개 중 $done개 완료';
+  }
+
+  @override
+  String doneOf(int done, int total) {
+    return '$total개 중 $done개 완료';
+  }
+
+  @override
+  String hoursLabel(int h) {
+    return '$h시간';
+  }
+
+  @override
+  String hoursMinutesLabel(int h, int m) {
+    return '$h시간 $m분';
+  }
+
+  @override
+  String get courseStart => '코스 시작하기';
+
+  @override
+  String get courseStartAgain => '처음부터';
+
+  @override
+  String courseContinueLesson(int n) {
+    return '계속하기 · 레슨 $n';
+  }
+
+  @override
+  String get courseListenRest => '나머지 듣기';
+
+  @override
+  String get courseListenAll => '코스 듣기';
+
+  @override
+  String coursePart(int n) {
+    return '파트 $n';
+  }
+
+  @override
+  String lessonNumberA11y(String title, int n) {
+    return '$title, 레슨 $n';
+  }
+
+  @override
+  String get lessonDoneA11y => '완료';
+
+  @override
+  String get lessonLockedA11y => '잠김';
+
+  @override
+  String get lessonLockedFirst => '먼저 이전 레슨을 끝내세요.';
+
+  @override
+  String lessonOfTotal(int n, int total) {
+    return '레슨 $n / $total';
+  }
+
+  @override
+  String get lessonFinishCourse => '코스 마치기';
+
+  @override
+  String get lessonDoneNext => '완료, 다음';
+
+  @override
+  String get lessonListen => '이 레슨 듣기';
+
+  @override
+  String get audioForward15 => '15초 앞으로';
 }

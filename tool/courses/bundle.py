@@ -1,0 +1,325 @@
+#!/usr/bin/env python3
+"""Turns the courses into what the app and the server read.
+
+    python3 tool/courses/bundle.py           # check, then write every copy
+    python3 tool/courses/bundle.py --check   # fail if a course is wrong or a copy stale
+
+A course is one JSON file in `tool/courses/src/`, named by its id
+(`tool/courses/src/<id>.json`); docs/COURSES.md says how to write one. Every
+course is checked here first (`check_course`), and nothing is written while
+any of them fails.
+
+The courses travel the remote document's road (tool/remote/bundle.py): one
+document, written from the same bytes to
+
+* `web/courses/courses.json`, which the deploy copies to the site
+  (astutetheapp.com/courses/courses.json), beside `web/courses/version.json`
+  naming it: every phone asks the note, and downloads the document only when
+  it names one the phone does not hold (lib/courses/course_catalog.dart);
+* `lib/data/embedded_courses.dart`, the copy built into the app, so a phone
+  that has never been online has the courses the build shipped with;
+* `functions/data/courses.json`, the copy the functions are deployed with:
+  the server reads a lesson aloud only from its own copy, never from words a
+  phone sends, and asks the site's note too (functions/src/voice.ts), so a
+  course published after the deploy is read aloud as well.
+
+A document is named by the hash of what it holds, so the same courses are
+the same document, and a check needs no clock. A course with `"draft": true`
+is checked but left out: it can be written in the repository, and reviewed,
+long before it is published.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT / "tool" / "cards"))
+
+SOURCES = HERE / "src"
+PUBLISHED = ROOT / "web" / "courses" / "courses.json"
+VERSION = ROOT / "web" / "courses" / "version.json"
+EMBEDDED = ROOT / "lib" / "data" / "embedded_courses.dart"
+SERVER = ROOT / "functions" / "data" / "courses.json"
+SUBJECTS_DART = ROOT / "lib" / "screens" / "mix_screen.dart"
+
+SCHEMA = 1
+
+COURSE_ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
+LESSON_ID = re.compile(r"^[a-z0-9][a-z0-9-]{1,120}$")
+KINDS = ("read", "listen", "watch")
+
+#: What the voice reads at most in one clip (MOST_CLIP in functions/src/voice.ts):
+#: a lesson whose title and paragraphs are longer would be cut short.
+MOST_SCRIPT = 9000
+
+#: Words that only a stand-in says: a course that still has them is not ready.
+PLACEHOLDER = re.compile(
+    r"lorem ipsum|sample lesson|real text will be written|placeholder|\bTODO\b|\bTBD\b|\bXXX\b",
+    re.IGNORECASE,
+)
+
+COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts"}
+PART_KEYS = {"title", "lessons"}
+LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources"}
+SOURCE_KEYS = {"title", "url"}
+
+
+def subjects() -> list[str]:
+    """The subjects the app has, in its own order (kMixSubjects)."""
+    text = SUBJECTS_DART.read_text(encoding="utf-8")
+    return re.findall(r"MixSubject\('([a-z_]+)'", text)
+
+
+def themes() -> set[str]:
+    """Every theme a mini-course can be about (the genres' ids)."""
+    try:
+        import genres  # tool/cards/genres.py
+
+        return set(genres.genres_by_id())
+    except Exception:  # noqa: BLE001 - no genres to hand: any id is taken
+        return set()
+
+
+def _text(value: object) -> bool:
+    return isinstance(value, str) and value.strip() != "" and value == value.strip()
+
+
+def check_course(doc: object, name: str, known_subjects: list[str], known_themes: set[str]) -> list[str]:
+    """Everything wrong with one course file, as lines to print."""
+    out: list[str] = []
+
+    def bad(msg: str) -> None:
+        out.append(f"{name}: {msg}")
+
+    if not isinstance(doc, dict):
+        return [f"{name}: a course is a JSON object"]
+    for key in sorted(set(doc) - COURSE_KEYS):
+        bad(f"unknown key {key!r} (a course has {', '.join(sorted(COURSE_KEYS))})")
+    cid = doc.get("id")
+    if not isinstance(cid, str) or not COURSE_ID.match(cid):
+        bad("id: lowercase letters, digits and dashes, like economics-how-money-works")
+    elif cid != name:
+        bad(f"id {cid!r} is not the file's name ({name}.json)")
+    if doc.get("subject") not in known_subjects:
+        bad(f"subject {doc.get('subject')!r} is not one of {', '.join(known_subjects)}")
+    for key in ("title", "line"):
+        if not _text(doc.get(key)):
+            bad(f"{key}: a line of text, no spaces at either end")
+    th = doc.get("themes", [])
+    if not isinstance(th, list) or not all(isinstance(t, str) for t in th):
+        bad("themes: a list of mini-course themes (genre ids, like economics.money_and_banks)")
+    elif known_themes:
+        for t in th:
+            if t not in known_themes:
+                bad(f"themes: {t!r} is not a theme the cards have")
+    if "order" in doc and (not isinstance(doc["order"], int) or isinstance(doc["order"], bool)):
+        bad("order: a whole number")
+    if "draft" in doc and not isinstance(doc["draft"], bool):
+        bad("draft: true or false")
+    parts = doc.get("parts")
+    if not isinstance(parts, list) or not parts:
+        bad("parts: at least one part")
+        return out
+    for pi, part in enumerate(parts, 1):
+        where = f"part {pi}"
+        if not isinstance(part, dict):
+            bad(f"{where}: a part is an object with a title and lessons")
+            continue
+        for key in sorted(set(part) - PART_KEYS):
+            bad(f"{where}: unknown key {key!r}")
+        if not _text(part.get("title")):
+            bad(f"{where}: title")
+        lessons = part.get("lessons")
+        if not isinstance(lessons, list) or not lessons:
+            bad(f"{where}: at least one lesson")
+            continue
+        for li, lesson in enumerate(lessons, 1):
+            out.extend(f"{name}: {where}, lesson {li}: {m}" for m in check_lesson(lesson))
+    return out
+
+
+def check_lesson(lesson: object) -> list[str]:
+    out: list[str] = []
+    if not isinstance(lesson, dict):
+        return ["a lesson is an object"]
+    for key in sorted(set(lesson) - LESSON_KEYS):
+        out.append(f"unknown key {key!r} (a lesson has {', '.join(sorted(LESSON_KEYS))})")
+    lid = lesson.get("id")
+    if not isinstance(lid, str) or not LESSON_ID.match(lid):
+        out.append("id: lowercase letters, digits and dashes, never changed once published")
+    if not _text(lesson.get("title")):
+        out.append("title")
+    if lesson.get("kind") not in KINDS:
+        out.append(f"kind: one of {', '.join(KINDS)}")
+    minutes = lesson.get("minutes")
+    if not isinstance(minutes, int) or isinstance(minutes, bool) or not 1 <= minutes <= 60:
+        out.append("minutes: a whole number from 1 to 60")
+    paras = lesson.get("paragraphs")
+    if not isinstance(paras, list) or not paras or not all(_text(p) for p in paras):
+        out.append("paragraphs: a list of paragraphs, none empty")
+        paras = []
+    sources = lesson.get("sources")
+    if not isinstance(sources, list) or not sources:
+        out.append("sources: at least one, where what the lesson says can be checked")
+    else:
+        for si, s in enumerate(sources, 1):
+            if not isinstance(s, dict) or not _text(s.get("title")):
+                out.append(f"source {si}: an object with a title (and a url)")
+                continue
+            for key in sorted(set(s) - SOURCE_KEYS):
+                out.append(f"source {si}: unknown key {key!r}")
+            url = s.get("url")
+            if url is not None and (not isinstance(url, str) or not url.startswith("https://")):
+                out.append(f"source {si}: url starts with https://")
+    title = lesson.get("title") if isinstance(lesson.get("title"), str) else ""
+    script = "\n\n".join([title, *[p for p in paras if isinstance(p, str)]])
+    if len(script) > MOST_SCRIPT:
+        out.append(f"{len(script)} characters, more than the voice reads in one go ({MOST_SCRIPT}): split it")
+    if PLACEHOLDER.search(script):
+        out.append("still has stand-in words (sample, placeholder, TODO): write the real lesson")
+    return out
+
+
+def load() -> tuple[list[dict], list[str]]:
+    """Every course file, checked: the courses to publish, in the app's
+    order, and what is wrong."""
+    known_subjects = subjects()
+    known_themes = themes()
+    problems: list[str] = []
+    courses: list[dict] = []
+    lesson_ids: dict[str, str] = {}
+    for path in sorted(SOURCES.glob("*.json")) if SOURCES.exists() else []:
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            problems.append(f"{path.stem}: not JSON ({e})")
+            continue
+        found = check_course(doc, path.stem, known_subjects, known_themes)
+        problems.extend(found)
+        if found:
+            continue
+        for part in doc["parts"]:
+            for lesson in part["lessons"]:
+                other = lesson_ids.get(lesson["id"])
+                if other:
+                    problems.append(f"{path.stem}: lesson id {lesson['id']!r} is already {other}'s")
+                lesson_ids[lesson["id"]] = path.stem
+        if not doc.get("draft"):
+            courses.append(doc)
+    courses.sort(key=lambda c: (known_subjects.index(c["subject"]), c.get("order", 0), c["id"]))
+    return [published(c) for c in courses], problems
+
+
+def published(c: dict) -> dict:
+    """A course as the app and the server read it."""
+    return {
+        "id": c["id"],
+        "subject": c["subject"],
+        "title": c["title"],
+        "line": c["line"],
+        "themes": list(c.get("themes", [])),
+        "parts": [
+            {
+                "title": p["title"],
+                "lessons": [
+                    {
+                        "id": l["id"],
+                        "title": l["title"],
+                        "kind": l["kind"],
+                        "minutes": l["minutes"],
+                        "paragraphs": list(l["paragraphs"]),
+                        "sources": [
+                            {k: s[k] for k in ("title", "url") if k in s} for s in l["sources"]
+                        ],
+                    }
+                    for l in p["lessons"]
+                ],
+            }
+            for p in c["parts"]
+        ],
+    }
+
+
+def build(courses: list[dict]) -> dict:
+    body = {"schema": SCHEMA, "courses": courses}
+    canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
+    return {"schema": SCHEMA, "hash": digest, "courses": courses}
+
+
+def version_note(doc: dict) -> str:
+    return json.dumps({"schema": doc["schema"], "hash": doc["hash"]}) + "\n"
+
+
+def render_dart(text: str) -> str:
+    return (
+        "// GENERATED by tool/courses/bundle.py from tool/courses/src/. Do not\n"
+        "// edit: change the courses and run the bundler. CI checks this is current.\n"
+        "\n"
+        "/// The courses the app ships with, as the JSON the site also serves.\n"
+        "/// Parsed once, by CourseCatalog.embedded.\n"
+        "const String kEmbeddedCourses = r'''\n" + text + "''';\n"
+    )
+
+
+def read_embedded() -> str | None:
+    if not EMBEDDED.exists():
+        return None
+    text = EMBEDDED.read_text(encoding="utf-8")
+    start, end = text.find("r'''\n"), text.rfind("''';")
+    if start < 0 or end < 0:
+        return None
+    return text[start + 5:end]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="only report whether the copies are current")
+    args = ap.parse_args(argv)
+
+    courses, problems = load()
+    if problems:
+        for p in problems:
+            print(p)
+        print("the courses do not pass; nothing written")
+        return 1
+
+    doc = build(courses)
+    text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+    if "'''" in text:
+        print("a course holds ''' somewhere, which the Dart copy cannot carry")
+        return 1
+
+    copies = {
+        "lib/data/embedded_courses.dart": read_embedded() == text,
+        "web/courses/courses.json": PUBLISHED.exists() and PUBLISHED.read_text(encoding="utf-8") == text,
+        "web/courses/version.json": VERSION.exists() and VERSION.read_text(encoding="utf-8") == version_note(doc),
+        "functions/data/courses.json": SERVER.exists() and SERVER.read_text(encoding="utf-8") == text,
+    }
+    lessons = sum(len(p["lessons"]) for c in courses for p in c["parts"])
+    said = f"courses {doc['hash']} ({len(courses)} courses, {lessons} lessons)"
+    if all(copies.values()):
+        print(f"{said}: every copy current")
+        return 0
+    if args.check:
+        print("stale: " + " ".join(k for k, ok in copies.items() if not ok))
+        print("run python3 tool/courses/bundle.py")
+        return 1
+    for path in (EMBEDDED, PUBLISHED, SERVER):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    EMBEDDED.write_text(render_dart(text), encoding="utf-8")
+    PUBLISHED.write_text(text, encoding="utf-8")
+    VERSION.write_text(version_note(doc), encoding="utf-8")
+    SERVER.write_text(text, encoding="utf-8")
+    print(f"wrote {said}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

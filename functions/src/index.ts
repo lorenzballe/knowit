@@ -95,7 +95,7 @@ import { type Headers, Window, callerAddress, firestoreSalts, memorySalts, type 
 import { ALL_PER_DAY, MODEL, SHARED, answer as answerAsk, askWorst, cacheKey, readAsk } from './ask.js';
 import { Bank, currentBank, dateKey, localDate, parseDate, shiftDate } from './bank.js';
 import { BOOK_MODEL_ID, type BookShelf, firestoreBookLedger, hearBook, readBookAsk, siteLibrary, storageBookShelf } from './books.js';
-import { type NewsStory, type VoicePlan, deployedLessons, hearVoice, readVoiceAsk } from './voice.js';
+import { type NewsStory, type VoicePlan, currentLessons, hearVoice, readVoiceAsk } from './voice.js';
 import { BudgetSpent, type Spent, firestoreLedger, spendDay, withinBudget, type Usage } from './budget.js';
 import { type Knobs, knobsReader } from './knobs.js';
 import { type Allowance, addressGate, firestoreMeter, pruneCounts } from './meter.js';
@@ -799,7 +799,7 @@ export const voiceClip = onCall(
     try {
       out = await hearVoice(ask, {
         configured: true,
-        source: { stories: newsStories, lessons: deployedLessons },
+        source: { stories: newsStories, lessons: currentLessons },
         shelf: voiceShelf(),
         ledger: voiceLedger,
         voice: elevenLabs(key, fetch, undefined, BOOK_MODEL_ID),

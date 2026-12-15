@@ -1,0 +1,1183 @@
+{
+ "schema": 1,
+ "hash": "03d34a16427ce62d",
+ "courses": [
+  {
+   "id": "test-economics-money",
+   "subject": "economics",
+   "title": "Money, fixture course",
+   "line": "A course that exists only in the tests.",
+   "themes": [
+    "economics.money_and_banks"
+   ],
+   "parts": [
+    {
+     "title": "First part",
+     "lessons": [
+      {
+       "id": "test-economics-money-1",
+       "title": "Fixture lesson 1",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 1 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-2",
+       "title": "Fixture lesson 2",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 2 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-3",
+       "title": "Fixture lesson 3",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 3 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-4",
+       "title": "Fixture lesson 4",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 4 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Second part",
+     "lessons": [
+      {
+       "id": "test-economics-money-5",
+       "title": "Fixture lesson 5",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 5 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-6",
+       "title": "Fixture lesson 6",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 6 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-7",
+       "title": "Fixture lesson 7",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 7 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third part",
+     "lessons": [
+      {
+       "id": "test-economics-money-8",
+       "title": "Fixture lesson 8",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 8 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-9",
+       "title": "Fixture lesson 9",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 9 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-money-10",
+       "title": "Fixture lesson 10",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 10 in Money, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-economics-crises",
+   "subject": "economics",
+   "title": "Crises, fixture course",
+   "line": "A second economics course for the tests.",
+   "themes": [
+    "economics.crises"
+   ],
+   "parts": [
+    {
+     "title": "First part",
+     "lessons": [
+      {
+       "id": "test-economics-crises-1",
+       "title": "Fixture lesson 1",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 1 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-2",
+       "title": "Fixture lesson 2",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 2 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-3",
+       "title": "Fixture lesson 3",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 3 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-4",
+       "title": "Fixture lesson 4",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 4 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Second part",
+     "lessons": [
+      {
+       "id": "test-economics-crises-5",
+       "title": "Fixture lesson 5",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 5 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-6",
+       "title": "Fixture lesson 6",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 6 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-7",
+       "title": "Fixture lesson 7",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 7 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third part",
+     "lessons": [
+      {
+       "id": "test-economics-crises-8",
+       "title": "Fixture lesson 8",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 8 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-9",
+       "title": "Fixture lesson 9",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 9 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-economics-crises-10",
+       "title": "Fixture lesson 10",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 10 in Crises, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-maths-everyday",
+   "subject": "maths",
+   "title": "Everyday numbers, fixture course",
+   "line": "A maths course for the tests.",
+   "themes": [
+    "maths.everyday_maths"
+   ],
+   "parts": [
+    {
+     "title": "First part",
+     "lessons": [
+      {
+       "id": "test-maths-everyday-1",
+       "title": "Fixture lesson 1",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 1 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-2",
+       "title": "Fixture lesson 2",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 2 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-3",
+       "title": "Fixture lesson 3",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 3 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-4",
+       "title": "Fixture lesson 4",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 4 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Second part",
+     "lessons": [
+      {
+       "id": "test-maths-everyday-5",
+       "title": "Fixture lesson 5",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 5 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-6",
+       "title": "Fixture lesson 6",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 6 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-7",
+       "title": "Fixture lesson 7",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 7 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third part",
+     "lessons": [
+      {
+       "id": "test-maths-everyday-8",
+       "title": "Fixture lesson 8",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 8 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-9",
+       "title": "Fixture lesson 9",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 9 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-everyday-10",
+       "title": "Fixture lesson 10",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 10 in Everyday numbers, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-maths-shapes",
+   "subject": "maths",
+   "title": "Shapes, fixture course",
+   "line": "A second maths course for the tests.",
+   "themes": [
+    "maths.shapes"
+   ],
+   "parts": [
+    {
+     "title": "First part",
+     "lessons": [
+      {
+       "id": "test-maths-shapes-1",
+       "title": "Fixture lesson 1",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 1 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-2",
+       "title": "Fixture lesson 2",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 2 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-3",
+       "title": "Fixture lesson 3",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 3 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-4",
+       "title": "Fixture lesson 4",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 4 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Second part",
+     "lessons": [
+      {
+       "id": "test-maths-shapes-5",
+       "title": "Fixture lesson 5",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 5 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-6",
+       "title": "Fixture lesson 6",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 6 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-7",
+       "title": "Fixture lesson 7",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 7 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third part",
+     "lessons": [
+      {
+       "id": "test-maths-shapes-8",
+       "title": "Fixture lesson 8",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 8 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-9",
+       "title": "Fixture lesson 9",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 9 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-maths-shapes-10",
+       "title": "Fixture lesson 10",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 10 in Shapes, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-space-stars",
+   "subject": "space",
+   "title": "Stars, fixture course",
+   "line": "A space course for the tests.",
+   "themes": [
+    "space.black_holes"
+   ],
+   "parts": [
+    {
+     "title": "First part",
+     "lessons": [
+      {
+       "id": "test-space-stars-1",
+       "title": "Fixture lesson 1",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 1 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-2",
+       "title": "Fixture lesson 2",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 2 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-3",
+       "title": "Fixture lesson 3",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 3 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-4",
+       "title": "Fixture lesson 4",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 4 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Second part",
+     "lessons": [
+      {
+       "id": "test-space-stars-5",
+       "title": "Fixture lesson 5",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 5 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-6",
+       "title": "Fixture lesson 6",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 6 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-7",
+       "title": "Fixture lesson 7",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 7 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third part",
+     "lessons": [
+      {
+       "id": "test-space-stars-8",
+       "title": "Fixture lesson 8",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 8 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-9",
+       "title": "Fixture lesson 9",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 9 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-space-stars-10",
+       "title": "Fixture lesson 10",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 10 in Stars, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-history-rome",
+   "subject": "history",
+   "title": "Rome, fixture course",
+   "line": "A history course for the tests.",
+   "themes": [
+    "history.ancient_rome"
+   ],
+   "parts": [
+    {
+     "title": "First part",
+     "lessons": [
+      {
+       "id": "test-history-rome-1",
+       "title": "Fixture lesson 1",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 1 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-2",
+       "title": "Fixture lesson 2",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 2 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-3",
+       "title": "Fixture lesson 3",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 3 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-4",
+       "title": "Fixture lesson 4",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 4 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Second part",
+     "lessons": [
+      {
+       "id": "test-history-rome-5",
+       "title": "Fixture lesson 5",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 5 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-6",
+       "title": "Fixture lesson 6",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 6 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-7",
+       "title": "Fixture lesson 7",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 7 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Third part",
+     "lessons": [
+      {
+       "id": "test-history-rome-8",
+       "title": "Fixture lesson 8",
+       "kind": "watch",
+       "minutes": 4,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 8 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-9",
+       "title": "Fixture lesson 9",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 9 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      },
+      {
+       "id": "test-history-rome-10",
+       "title": "Fixture lesson 10",
+       "kind": "listen",
+       "minutes": 6,
+       "paragraphs": [
+        "Fixture paragraph one of lesson 10 in Rome, fixture course: test text that the app never ships.",
+        "A second paragraph, long enough to wrap over a couple of lines on a phone, so the reader and the voice have something to show.",
+        "A third and last paragraph."
+       ],
+       "sources": [
+        {
+         "title": "Fixture source",
+         "url": "https://example.org/fixture"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "Fixture courses for the tests only (tool/courses/bundle.py format); never published."
+}

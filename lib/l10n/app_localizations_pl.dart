@@ -9847,4 +9847,135 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get voiceUnavailableBody =>
       'Spróbuj ponownie za chwilę. Każdą wiadomość i lekcję możesz tymczasem przeczytać.';
+
+  @override
+  String get coursesEmptyTitle => 'Kursy są w drodze';
+
+  @override
+  String get coursesEmptyLine =>
+      'Piszemy długie kursy do czytania i słuchania. Minikursy i książki już na Ciebie czekają.';
+
+  @override
+  String get lessonSources => 'Źródła';
+
+  @override
+  String get lessonKindRead => 'Czytaj';
+
+  @override
+  String get lessonKindListen => 'Słuchaj';
+
+  @override
+  String get lessonKindWatch => 'Oglądaj';
+
+  @override
+  String coursesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kursu',
+      many: '$n kursów',
+      few: '$n kursy',
+      one: '1 kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lekcji',
+      many: '$n lekcji',
+      few: '$n lekcje',
+      one: '1 lekcja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String partsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n części',
+      many: '$n części',
+      few: '$n części',
+      one: '1 część',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDoneOf(int done, int total) {
+    return 'Ukończone lekcje: $done z $total';
+  }
+
+  @override
+  String doneOf(int done, int total) {
+    return 'Ukończone: $done z $total';
+  }
+
+  @override
+  String hoursLabel(int h) {
+    return '$h godz.';
+  }
+
+  @override
+  String hoursMinutesLabel(int h, int m) {
+    return '$h godz. $m min';
+  }
+
+  @override
+  String get courseStart => 'Zacznij kurs';
+
+  @override
+  String get courseStartAgain => 'Zacznij od nowa';
+
+  @override
+  String courseContinueLesson(int n) {
+    return 'Dalej · Lekcja $n';
+  }
+
+  @override
+  String get courseListenRest => 'Posłuchaj reszty';
+
+  @override
+  String get courseListenAll => 'Posłuchaj kursu';
+
+  @override
+  String coursePart(int n) {
+    return 'Część $n';
+  }
+
+  @override
+  String lessonNumberA11y(String title, int n) {
+    return '$title, lekcja $n';
+  }
+
+  @override
+  String get lessonDoneA11y => 'ukończona';
+
+  @override
+  String get lessonLockedA11y => 'zablokowana';
+
+  @override
+  String get lessonLockedFirst => 'Najpierw ukończ poprzednią lekcję.';
+
+  @override
+  String lessonOfTotal(int n, int total) {
+    return 'Lekcja $n z $total';
+  }
+
+  @override
+  String get lessonFinishCourse => 'Ukończ kurs';
+
+  @override
+  String get lessonDoneNext => 'Gotowe, dalej';
+
+  @override
+  String get lessonListen => 'Posłuchaj tej lekcji';
+
+  @override
+  String get audioForward15 => '15 sekund do przodu';
 }

@@ -7,3 +7,6 @@ PageStore pageStoreOnThisPhone() => MemoryPageStore();
 
 /// On the web the browser keeps the summaries it fetched too.
 PageStore summaryStoreOnThisPhone() => MemoryPageStore();
+
+/// On the web the browser keeps the courses it fetched too.
+PageStore courseStoreOnThisPhone() => MemoryPageStore();

@@ -13,11 +13,15 @@ import {
   type VoiceListening,
   WEEK_INTRO,
   WEEK_OUTRO,
-  deployedLessons,
+  COURSES_FRESH_MS,
+  COURSES_URL,
+  COURSES_VERSION_URL,
+  bundledLessons,
   deskName,
   fit,
   hearVoice,
   lessonSpoken,
+  lessonsReader,
   newsSpoken,
   nextDayIso,
   parseCourses,
@@ -52,16 +56,31 @@ const STORIES = new Map<string, NewsStory>([
   ['news-w', story('news-w', { topic: 'world' })],
 ]);
 
-const LESSONS = parseCourses(
-  JSON.stringify({
+/** A document of courses as tool/courses/bundle.py publishes it. */
+function coursesDoc(hash: string, lessons: { id: string; title: string; paragraphs: string[] }[]): string {
+  return JSON.stringify({
+    schema: 1,
+    hash,
     courses: [
       {
-        id: 'economics-0',
-        title: 'How money works',
-        lessons: [{ id: 'economics-0-0', title: 'Where it all starts', paragraphs: ['First, a question.', 'Then 2 × 3 is six.'] }],
+        id: 'test-economics',
+        subject: 'economics',
+        title: 'A fixture course',
+        line: 'Only in the tests.',
+        themes: [],
+        parts: [
+          {
+            title: 'First part',
+            lessons: lessons.map((l) => ({ ...l, kind: 'read', minutes: 3, sources: [{ title: 'Fixture' }] })),
+          },
+        ],
       },
     ],
-  }),
+  });
+}
+
+const LESSONS = parseCourses(
+  coursesDoc('h1', [{ id: 'economics-0-0', title: 'Where it all starts', paragraphs: ['First, a question.', 'Then 2 × 3 is six.'] }]),
 );
 
 function fakeVoice(): Voice & { asked: string[] } {
@@ -160,12 +179,80 @@ test('a lesson reads as its script, signs said as words; too long is cut at a se
   assert.ok(long.length <= MOST_CLIP && long.endsWith('.'));
 });
 
-test('the deploy carries every lesson of the app', () => {
-  const lessons = deployedLessons();
-  // Twenty subjects, three courses each, sixteen lessons a course.
-  assert.ok(lessons.size >= 900, `only ${lessons.size} lessons in data/courses.json`);
-  const first = lessons.get('economics-0-0');
-  assert.ok(first && first.title && first.paragraphs.length > 0);
+test('the deploy carries the published document of courses, the same bytes as the site', async () => {
+  const { readFileSync } = await import('node:fs');
+  const deployed = readFileSync(new URL('../data/courses.json', import.meta.url), 'utf8');
+  const site = readFileSync(new URL('../../web/courses/courses.json', import.meta.url), 'utf8');
+  assert.equal(deployed, site, 'run python3 tool/courses/bundle.py');
+  const lessons = bundledLessons();
+  const doc = JSON.parse(deployed) as { hash: string; courses: { parts: { lessons: unknown[] }[] }[] };
+  assert.equal(lessons.hash, doc.hash);
+  const count = doc.courses.reduce((n, c) => n + c.parts.reduce((m, p) => m + p.lessons.length, 0), 0);
+  assert.equal(lessons.size, count);
+});
+
+test('a document of courses is read part by part; anything else is no lesson', () => {
+  assert.equal(LESSONS.hash, 'h1');
+  assert.deepEqual(LESSONS.get('economics-0-0'), {
+    title: 'Where it all starts',
+    paragraphs: ['First, a question.', 'Then 2 × 3 is six.'],
+  });
+  assert.equal(parseCourses('not json').size, 0);
+  assert.equal(parseCourses('{"courses": 3}').size, 0);
+  const empty = parseCourses(coursesDoc('h2', [{ id: 'x-1', title: 'No words', paragraphs: ['  '] }]));
+  assert.equal(empty.size, 0);
+});
+
+/** A site that answers [routes], counting what it was asked. */
+function site(routes: Record<string, () => Response>): typeof fetch & { asked: string[] } {
+  const asked: string[] = [];
+  const f = (async (url: string | URL | Request) => {
+    const u = String(url);
+    asked.push(u);
+    const r = routes[u];
+    return r ? r() : new Response('', { status: 404 });
+  }) as typeof fetch & { asked: string[] };
+  f.asked = asked;
+  return f;
+}
+
+test('a course published after the deploy is read aloud with no deploy', async () => {
+  let now = 0;
+  const newer = coursesDoc('h9', [{ id: 'new-course-1', title: 'A new lesson', paragraphs: ['Published today.'] }]);
+  const f = site({
+    [COURSES_VERSION_URL]: () => Response.json({ schema: 1, hash: 'h9' }),
+    [COURSES_URL]: () => new Response(newer),
+  });
+  const read = lessonsReader(f, () => LESSONS, () => now);
+  const got = await read();
+  assert.equal(got.hash, 'h9');
+  assert.ok(got.get('new-course-1'));
+  // Asked again within the ten minutes: the note is not asked.
+  now += COURSES_FRESH_MS - 1;
+  await read();
+  assert.equal(f.asked.length, 2);
+  // Past them, the note names the same document: only the note is asked.
+  now += 2;
+  assert.equal((await read()).hash, 'h9');
+  assert.deepEqual(f.asked.slice(2), [COURSES_VERSION_URL]);
+});
+
+test('the courses in hand stand when the site is out, or serves a stale copy', async () => {
+  const down = lessonsReader(site({}), () => LESSONS, () => 0);
+  assert.equal(await down(), LESSONS);
+  const stale = lessonsReader(
+    site({
+      [COURSES_VERSION_URL]: () => Response.json({ hash: 'h9' }),
+      [COURSES_URL]: () => new Response(coursesDoc('h8', [])),
+    }),
+    () => LESSONS,
+    () => 0,
+  );
+  assert.equal(await stale(), LESSONS);
+  const throwing = lessonsReader((async () => {
+    throw new Error('offline');
+  }) as typeof fetch, () => LESSONS, () => 0);
+  assert.equal(await throwing(), LESSONS);
 });
 
 test('a lesson is read once, then kept for every reader', async () => {

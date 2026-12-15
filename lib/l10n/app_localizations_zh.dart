@@ -8744,4 +8744,128 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get voiceUnavailableBody => '请稍后再试。在此期间，每条新闻和每节课程都可以阅读。';
+
+  @override
+  String get coursesEmptyTitle => '课程即将上线';
+
+  @override
+  String get coursesEmptyLine => '可读可听的长课程正在撰写中。迷你课程和书籍现在就能看。';
+
+  @override
+  String get lessonSources => '来源';
+
+  @override
+  String get lessonKindRead => '阅读';
+
+  @override
+  String get lessonKindListen => '收听';
+
+  @override
+  String get lessonKindWatch => '观看';
+
+  @override
+  String coursesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 门课程',
+      one: '1 门课程',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 节课',
+      one: '1 节课',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String partsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 部分',
+      one: '1 部分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDoneOf(int done, int total) {
+    return '已完成 $done/$total 节课';
+  }
+
+  @override
+  String doneOf(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String hoursLabel(int h) {
+    return '$h 小时';
+  }
+
+  @override
+  String hoursMinutesLabel(int h, int m) {
+    return '$h 小时 $m 分钟';
+  }
+
+  @override
+  String get courseStart => '开始课程';
+
+  @override
+  String get courseStartAgain => '重新开始';
+
+  @override
+  String courseContinueLesson(int n) {
+    return '继续 · 第 $n 课';
+  }
+
+  @override
+  String get courseListenRest => '收听剩余部分';
+
+  @override
+  String get courseListenAll => '收听整门课程';
+
+  @override
+  String coursePart(int n) {
+    return '第 $n 部分';
+  }
+
+  @override
+  String lessonNumberA11y(String title, int n) {
+    return '$title，第 $n 课';
+  }
+
+  @override
+  String get lessonDoneA11y => '已完成';
+
+  @override
+  String get lessonLockedA11y => '未解锁';
+
+  @override
+  String get lessonLockedFirst => '请先完成上一节课。';
+
+  @override
+  String lessonOfTotal(int n, int total) {
+    return '第 $n 课，共 $total 课';
+  }
+
+  @override
+  String get lessonFinishCourse => '完成课程';
+
+  @override
+  String get lessonDoneNext => '完成，下一课';
+
+  @override
+  String get lessonListen => '收听这节课';
+
+  @override
+  String get audioForward15 => '快进 15 秒';
 }

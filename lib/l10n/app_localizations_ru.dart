@@ -9810,4 +9810,135 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get voiceUnavailableBody =>
       'Попробуй чуть позже. Пока каждую новость и урок можно прочитать здесь.';
+
+  @override
+  String get coursesEmptyTitle => 'Курсы уже в пути';
+
+  @override
+  String get coursesEmptyLine =>
+      'Мы пишем длинные курсы, которые можно читать и слушать. Мини-курсы и книги уже ждут вас.';
+
+  @override
+  String get lessonSources => 'Источники';
+
+  @override
+  String get lessonKindRead => 'Читать';
+
+  @override
+  String get lessonKindListen => 'Слушать';
+
+  @override
+  String get lessonKindWatch => 'Смотреть';
+
+  @override
+  String coursesCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n курса',
+      many: '$n курсов',
+      few: '$n курса',
+      one: '1 курс',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n урока',
+      many: '$n уроков',
+      few: '$n урока',
+      one: '1 урок',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String partsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n части',
+      many: '$n частей',
+      few: '$n части',
+      one: '1 часть',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lessonsDoneOf(int done, int total) {
+    return 'Пройдено уроков: $done из $total';
+  }
+
+  @override
+  String doneOf(int done, int total) {
+    return 'Пройдено: $done из $total';
+  }
+
+  @override
+  String hoursLabel(int h) {
+    return '$h ч';
+  }
+
+  @override
+  String hoursMinutesLabel(int h, int m) {
+    return '$h ч $m мин';
+  }
+
+  @override
+  String get courseStart => 'Начать курс';
+
+  @override
+  String get courseStartAgain => 'Начать заново';
+
+  @override
+  String courseContinueLesson(int n) {
+    return 'Дальше · Урок $n';
+  }
+
+  @override
+  String get courseListenRest => 'Слушать остальное';
+
+  @override
+  String get courseListenAll => 'Слушать курс';
+
+  @override
+  String coursePart(int n) {
+    return 'Часть $n';
+  }
+
+  @override
+  String lessonNumberA11y(String title, int n) {
+    return '$title, урок $n';
+  }
+
+  @override
+  String get lessonDoneA11y => 'пройден';
+
+  @override
+  String get lessonLockedA11y => 'закрыт';
+
+  @override
+  String get lessonLockedFirst => 'Сначала пройдите предыдущий урок.';
+
+  @override
+  String lessonOfTotal(int n, int total) {
+    return 'Урок $n из $total';
+  }
+
+  @override
+  String get lessonFinishCourse => 'Завершить курс';
+
+  @override
+  String get lessonDoneNext => 'Готово, дальше';
+
+  @override
+  String get lessonListen => 'Слушать этот урок';
+
+  @override
+  String get audioForward15 => 'Вперёд на 15 секунд';
 }

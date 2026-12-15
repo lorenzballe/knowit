@@ -207,6 +207,10 @@ class _BookDock extends StatelessWidget {
 }
 
 void main() {
+  // Courses are published with the site; these shots use the tests' fixture.
+  CourseCatalog.adopt(
+    CoursesDoc.parse(File('test/data/courses_fixture.json').readAsStringSync()),
+  );
   late Map<String, Object?> paper;
 
   setUpAll(() async {

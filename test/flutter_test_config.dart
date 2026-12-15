@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
+import 'package:astuto/courses/course_catalog.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/widgets/launch_intro.dart';
@@ -22,6 +24,10 @@ import 'package:astuto/widgets/web/card_thumb.dart';
 /// made — an Explore of the week, words of the day — and a test that rested
 /// on it would stop the next one from being published.
 ///
+/// The courses are the same: a test starts from fixture courses
+/// (test/data/courses_fixture.json, never published), not from whatever the
+/// build happens to ship with, and a test about no courses at all says so.
+///
 /// A free card's picture is fetched like any picture in a feed. Under test
 /// none comes, so the card is drawn as it is without one; a test about the
 /// pictures gives its own.
@@ -38,8 +44,14 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     parts: {},
   );
   Remote.reset();
+  CourseCatalog.baseline = fixtureCourses();
+  CourseCatalog.reset();
   await testMain();
 }
+
+/// The fixture courses every test starts from.
+CoursesDoc fixtureCourses() =>
+    CoursesDoc.parse(File('test/data/courses_fixture.json').readAsStringSync());
 
 /// A picture that never comes: it fails at once, as one from a site out of
 /// reach does. Never kept in the image cache, which outlives a test: a
