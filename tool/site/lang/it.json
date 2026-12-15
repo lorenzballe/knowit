@@ -190,7 +190,7 @@
  "A coach every week": "Un coach ogni settimana",
  "A short note on where you slipped and what to practise next, written by an AI model from your week’s numbers.": "Una breve nota su dove sei scivolato e su cosa allenare dopo, scritta da un modello di IA a partire dai numeri della tua settimana.",
  "The day’s five as a picture, and a new level when you reach one.": "Le cinque del giorno in un’immagine, e un nuovo livello quando lo raggiungi.",
- "Your score is on your profile on every plan, and every new level is told. Your journey, week by week, and the coach come with Astute": "Il punteggio è sul tuo profilo con ogni piano, e ogni nuovo livello te lo diciamo. Il tuo viaggio, settimana per settimana, e il coach arrivano con Astute",
+ "Your score is on your profile on every plan, and every new level is told. Your journey, week by week, a journey for each subject and the coach come with Astute": "Il punteggio è sul tuo profilo con ogni piano, e ogni nuovo livello te lo diciamo. Il tuo viaggio, settimana per settimana, un percorso per ogni materia e il coach arrivano con Astute",
  "A new level, Judgement, reached at an Astute score of 158, with the skill that rose most this week": "Un nuovo livello, Giudizio, raggiunto con un punteggio Astute di 158, con l’abilità cresciuta di più questa settimana",
  "Your journey: an Astute score of 217, the level Judgement, 33 points from Insight, and a score for each skill": "Il tuo viaggio: un punteggio Astute di 217, il livello Giudizio, a 33 punti da Intuito, e un punteggio per ogni abilità",
  "Subjects": "Materie",
@@ -267,7 +267,6 @@
  "An assistant that explains any card, then tests you on it": "Un assistente che ti spiega qualsiasi carta, poi ti mette alla prova",
  "A note from your coach every week": "Una nota del tuo coach ogni settimana",
  "Your journey, week by week": "Il tuo viaggio, settimana per settimana",
- "Every path and every book, whole": "Ogni percorso e ogni libro, interi",
  "Every day you’ve read, to open again": "Ogni giorno che hai letto, da riaprire",
  "Try 14 days free, then €29.99/yr": "14 giorni gratis, poi 29,99 €/anno",
  "Cancel any time, in the App Store or Google Play": "Disdici quando vuoi, dall’App Store o da Google Play",
@@ -333,5 +332,13 @@
  "The day ends on tomorrow’s first subject and when it comes. A streak, with freezes for the evening you forget.": "La giornata finisce sulla prima materia di domani e su quando arriva. Una serie, con i jolly per la sera in cui te ne dimentichi.",
  "The day done: the five read, a Nature card on half of Etna falling into the sea at the front, tomorrow’s first subject and when it comes, and the way to Your journey": "La giornata finita: le cinque lette, davanti una carta di Natura su mezzo Etna che cade in mare, la prima materia di domani e quando arriva, e la strada per Il tuo viaggio",
  "Pick yours when you start, and change them whenever you like.": "Scegli le tue all’inizio, e cambiale quando vuoi.",
- "All twenty subjects": "Tutte e venti le materie"
+ "All twenty subjects": "Tutte e venti le materie",
+ "Mini-courses": "Mini-corsi",
+ "Ten cards on one theme, from the easiest to the hardest. New ones every week.": "Dieci carte su un tema, dalla più facile alla più difficile. Nuovi ogni settimana.",
+ "Your library": "La tua libreria",
+ "The books you saved for later, the ones you started and the ones you finished, on one shelf.": "I libri salvati per dopo, quelli iniziati e quelli finiti, su un solo scaffale.",
+ "A journey for each subject": "Un percorso per ogni materia",
+ "Your accuracy in it, your last eight weeks, its courses and books, and the ideas to review before they fade.": "Quanto ci azzecchi, le tue ultime otto settimane, i suoi corsi e libri, e le idee da ripassare prima che svaniscano.",
+ "Every mini-course and every book, whole": "Ogni mini-corso e ogni libro, interi",
+ "A journey for each of your subjects": "Un percorso per ogni tua materia"
 }
