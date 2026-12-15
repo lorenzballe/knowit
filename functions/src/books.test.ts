@@ -214,13 +214,13 @@ test('the month counts what is left of a book: a book half read is finished whil
 test('the week\'s free book is the one every phone works out, and the day the week turns both books are free', () => {
   // The bank as the deploy carries it, as the phones hold it.
   const shipped = Bank.bundled();
-  assert.equal(bookOfTheWeek(shipped, '2026-11-27'), 'the-structure-of-scientific-revolutions');
-  assert.equal(bookOfTheWeek(shipped, '2026-12-03'), 'thinking-fast-and-slow');
+  assert.equal(bookOfTheWeek(shipped, '2026-11-27'), 'the-sports-gene');
+  assert.equal(bookOfTheWeek(shipped, '2026-12-03'), 'the-story-of-art');
   assert.deepEqual(
     [...freeBooks(shipped, '2026-12-03')].sort(),
-    ['the-structure-of-scientific-revolutions', 'thinking-fast-and-slow'],
+    ['the-sports-gene', 'the-story-of-art'],
   );
-  assert.deepEqual([...freeBooks(shipped, '2026-11-27')], ['the-structure-of-scientific-revolutions']);
+  assert.deepEqual([...freeBooks(shipped, '2026-11-27')], ['the-sports-gene']);
   // The books in the order of their ids, turned one place a week.
   const bank = bankOf(['b', 'a', 'c']);
   assert.equal(bookOfTheWeek(bank, '2026-01-01'), 'a');
