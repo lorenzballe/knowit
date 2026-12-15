@@ -158,13 +158,25 @@ Widget? _drawn(
 /// by its id, so a newer list — the same sections moved, one added above —
 /// finds the ones already on screen where they were and leaves them there.
 class ExploreSliver extends StatelessWidget {
-  const ExploreSliver({super.key, required this.host, required this.slots});
+  const ExploreSliver({
+    super.key,
+    required this.host,
+    required this.slots,
+    this.aside,
+    this.asideAfter = 2,
+  });
 
   /// What the sections are drawn for, and with.
   final ExploreHost host;
 
   /// The sections to draw, as [exploreSlots] gave them.
   final List<ExploreSlot> slots;
+
+  /// Something of the page's own set among the sections rather than over
+  /// them (a subject's way into its journey): after the first
+  /// [asideAfter] of them, or after the last where there are fewer.
+  final Widget? aside;
+  final int asideAfter;
 
   @override
   Widget build(BuildContext context) {
@@ -182,11 +194,22 @@ class ExploreSliver extends StatelessWidget {
     };
     final Widget list = SliverList(
       delegate: SliverChildBuilderDelegate(
-        (context, i) => _Slot(
-          key: ValueKey('section-${listed[i].section.id}'),
-          host: host,
-          slot: listed[i],
-        ),
+        (context, i) {
+          final Widget slot = _Slot(host: host, slot: listed[i]);
+          final bool asideHere =
+              aside != null &&
+              i == (asideAfter.clamp(1, listed.length) - 1);
+          return KeyedSubtree(
+            key: ValueKey('section-${listed[i].section.id}'),
+            child: asideHere
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [slot, const SizedBox(height: 14), aside!],
+                  )
+                : slot,
+          );
+        },
         childCount: listed.length,
         findChildIndexCallback: (Key key) {
           if (key is! ValueKey<String>) return null;
@@ -194,9 +217,17 @@ class ExploreSliver extends StatelessWidget {
         },
       ),
     );
-    if (endless == null) return list;
+    // No section to stand after: it stands first, alone.
+    final Widget? asideAlone = aside != null && listed.isEmpty
+        ? SliverToBoxAdapter(child: aside)
+        : null;
+    if (endless == null) {
+      if (asideAlone == null) return list;
+      return SliverMainAxisGroup(slivers: [asideAlone, list]);
+    }
     return SliverMainAxisGroup(
       slivers: [
+        ?asideAlone,
         list,
         SliverPadding(
           padding: EdgeInsets.only(top: endless.gap),
@@ -214,7 +245,7 @@ class ExploreSliver extends StatelessWidget {
 /// One section on the page: the room above it, and what its block draws,
 /// watched for whether it is on screen when it is a shelf.
 class _Slot extends StatelessWidget {
-  const _Slot({super.key, required this.host, required this.slot});
+  const _Slot({required this.host, required this.slot});
 
   final ExploreHost host;
   final ExploreSlot slot;

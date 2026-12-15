@@ -644,16 +644,6 @@ class ExploreScreenState extends State<ExploreScreen>
                     ),
                   ),
                 ),
-                // A subject in view: the way into its own journey, first.
-                if (_subject != null)
-                  if (SubjectJourneyEntry.keyOf(_subject!)
-                      case final String key)
-                    SliverToBoxAdapter(
-                      child: SubjectJourneyEntry(
-                        app: widget.app,
-                        topicKey: key,
-                      ),
-                    ),
                 SliverPadding(
                   // The foot also clears the small player while a book plays.
                   padding: EdgeInsets.only(
@@ -662,7 +652,23 @@ class ExploreScreenState extends State<ExploreScreen>
                         (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
                         bookPlayerRoom(context),
                   ),
-                  sliver: ExploreSliver(host: this, slots: slots),
+                  // A subject in view: the way into its own journey, among
+                  // the shelves after the first two, never over them (the
+                  // owner: the cards first, the journey once the reader
+                  // has seen what the subject holds).
+                  sliver: ExploreSliver(
+                    host: this,
+                    slots: slots,
+                    aside: _subject == null
+                        ? null
+                        : switch (SubjectJourneyEntry.keyOf(_subject!)) {
+                            final String key => SubjectJourneyEntry(
+                              app: widget.app,
+                              topicKey: key,
+                            ),
+                            null => null,
+                          },
+                  ),
                 ),
               ],
             ),
