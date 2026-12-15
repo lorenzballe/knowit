@@ -8764,10 +8764,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallLangItalian => 'İtalyanca';
 
   @override
-  String get paywallFoldLine =>
-      'Seviyende günde beş kart, akılda kalana kadar.';
-
-  @override
   String get paywallTlToday => 'Bugün';
 
   @override
@@ -8789,10 +8785,209 @@ class AppLocalizationsTr extends AppLocalizations {
       'Planın başlar. Önce iptal et, hiçbir şey ödeme';
 
   @override
-  String paywallMonthYear(String price) {
-    return 'Yılda $price';
+  String paywallHeroTitle(String month) {
+    return '$month ayına kadar daha keskin';
   }
 
   @override
-  String get paywallBestValue => 'En avantajlı';
+  String paywallHeroPlan(String subjects) {
+    return 'Planın: $subjects · Günde 5 kart';
+  }
+
+  @override
+  String get paywallHeroPlanPlain => 'Planın: Seviyene göre günde 5 kart';
+
+  @override
+  String paywallFinishBy(String date) {
+    return 'Yolunu $date tarihine kadar tamamla';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days gün ücretsiz deneme';
+  }
+
+  @override
+  String get paywallBilledYearly => 'yılda bir kez faturalanır';
+
+  @override
+  String get paywallBilledMonthly => 'her ay faturalanır';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return '$date tarihinden önce iptal et, hiçbir şey ödeme';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return '$price karşılığında dene';
+  }
+
+  @override
+  String get paywallContinue => 'Devam et';
+
+  @override
+  String get paywallTrialHowTitle => 'Ücretsiz deneme nasıl işler';
+
+  @override
+  String get paywallCompareTitle => 'Ücretsiz ve Astute+';
+
+  @override
+  String get paywallCompareFree => 'Ücretsiz';
+
+  @override
+  String get paywallCompareDaily => 'Günde beş kart';
+
+  @override
+  String get paywallCompareWeekly => 'Haftanın kitabı';
+
+  @override
+  String get libraryTitle => 'Kitaplık';
+
+  @override
+  String get libraryBooks => 'Kitaplar';
+
+  @override
+  String get libraryMyList => 'Listem';
+
+  @override
+  String get libraryStarted => 'Başlanan';
+
+  @override
+  String get libraryFinished => 'Bitirilen';
+
+  @override
+  String get libraryEmptyMyList =>
+      'Sonra okumak için bir kitabı sayfasından kaydet.';
+
+  @override
+  String get libraryEmptyStarted => 'Başladığın kitaplar burada görünür.';
+
+  @override
+  String get libraryEmptyFinished =>
+      'Sonuna kadar okuduğun kitaplar burada görünür.';
+
+  @override
+  String get libraryBrowseBooks => 'Kitaplara göz at';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Listende $n kitap',
+      zero: 'Kitapların ve kartların',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => 'Listeme kaydet';
+
+  @override
+  String get bookRemoveFromList => 'Listemden çıkar';
+
+  @override
+  String get bookAddedToList => 'Listene kaydedildi';
+
+  @override
+  String get bookRemovedFromList => 'Listenden çıkarıldı';
+
+  @override
+  String sjKicker(String subject) {
+    return '$subject yolculuğun';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$subject alanında öğrenilen fikir',
+      one: '$subject alanında öğrenilen fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => 'Doğru';
+
+  @override
+  String get sjThisWeek => 'Bu hafta';
+
+  @override
+  String get sjToReview => 'Tekrar';
+
+  @override
+  String get sjWeeks => 'Son sekiz haftan';
+
+  @override
+  String get sjWeeksLine => 'Her hafta öğrenilen fikirler';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return 'Birkaç $subject kartı oku, haftaların burada dolsun.';
+  }
+
+  @override
+  String get sjCourses => 'Kurslar';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$done/$total ders';
+  }
+
+  @override
+  String get sjContinue => 'Devam et';
+
+  @override
+  String get sjStart => 'Başla';
+
+  @override
+  String get sjBooks => 'Kitaplar';
+
+  @override
+  String get sjFinished => 'Bitti';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tekrar edilecek $n fikir',
+      one: 'Tekrar edilecek bir fikir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => 'Unutmadan önce yeniden yanıtla.';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return 'Tüm $subject yolculuğunu gör';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return 'Doğruluğun, haftaların, kursların ve kitapların, ve unutmadan tekrar edeceklerin. Hepsi $subject alanında.';
+  }
+
+  @override
+  String get sjUnlock => 'Astute+ ile aç';
+
+  @override
+  String sjEntryStart(String subject) {
+    return '$subject yolculuğuna başla';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '%$pct doğru';
+  }
 }

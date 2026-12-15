@@ -48,6 +48,7 @@ import '../widgets/top_edge.dart' show UnderStatusBar;
 import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'saved_screen.dart';
+import 'reader_library_screen.dart' show openReaderLibrary;
 import 'how_screen.dart';
 import 'paywall_screen.dart';
 import '../widgets/learn_looks.dart';
@@ -522,7 +523,27 @@ class ProfileScreen extends StatelessWidget {
           // behind it before it is opened — how many cards, how far back,
           // which city, which plan — where a list of bare labels made each
           // one a door to try.
-          ProfileHeader(context.l10n.yourCards, top: 30, bottom: 12),
+          ProfileHeader(context.l10n.libraryTitle, top: 30, bottom: 12),
+          // The reader's library: the books on their list, begun and read
+          // whole, and the two card shelves, each with how many it holds.
+          ProfileBox(
+            children: [
+              ProfileRow(
+                key: const ValueKey('profile-library'),
+                mark: ProfileMarks.book,
+                label: context.l10n.libraryTitle,
+                value: context.l10n.libraryProfileValue(
+                  app.bookListIds.length,
+                ),
+                onTap: () => openReaderLibrary(
+                  context,
+                  app,
+                  onBackToToday: () => _backToToday(context),
+                ),
+              ),
+            ],
+          ),
+          ProfileHeader(context.l10n.yourCards, top: 26, bottom: 12),
           // Your own shelf, which is a thing you own and not a place to go
           // looking — so it lives here, with the rest of what is yours,
           // rather than taking one of three tabs. Shown as a hand of its own

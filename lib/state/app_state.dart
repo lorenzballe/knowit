@@ -98,6 +98,7 @@ class AppState extends ChangeNotifier {
   static const _kStreakTold = 'knowit.streakTold';
   static const _kCompletedDates = 'knowit.completedDates';
   static const _kSavedIds = 'knowit.savedIds';
+  static const _kBookListIds = 'knowit.bookListIds';
   static const _kLikedIds = 'knowit.likedIds';
   static const _kDislikedIds = 'knowit.dislikedIds';
   static const _kFriendCodes = 'knowit.friendCodes';
@@ -232,6 +233,9 @@ class AppState extends ChangeNotifier {
   /// Saved pill ids, most recently kept first. A bookmark: the cards the
   /// reader wants to find again.
   List<String> savedIds = [];
+
+  /// Book ids the reader put on their list to read later, newest first.
+  List<String> bookListIds = [];
 
   /// Liked pill ids, most recently liked first. A card held down. What the
   /// reader liked is what the app deals more of, where it deals anything
@@ -833,6 +837,7 @@ class AppState extends ChangeNotifier {
     ];
     completedDates = _prefs.getStringList(_kCompletedDates) ?? [];
     savedIds = _prefs.getStringList(_kSavedIds) ?? [];
+    bookListIds = _prefs.getStringList(_kBookListIds) ?? [];
     likedIds = _prefs.getStringList(_kLikedIds) ?? [];
     dislikedIds = _prefs.getStringList(_kDislikedIds) ?? [];
     friendCodes = _prefs.getStringList(_kFriendCodes) ?? [];
@@ -2893,6 +2898,20 @@ class AppState extends ChangeNotifier {
   }
 
   bool isSaved(String pillId) => savedIds.contains(pillId);
+
+  bool onBookList(String bookId) => bookListIds.contains(bookId);
+
+  /// Puts a book on the reader's list to read later, or takes it off.
+  Future<void> toggleBookList(String bookId) async {
+    final bool had = bookListIds.remove(bookId);
+    if (!had) bookListIds.insert(0, bookId);
+    await _prefs.setStringList(_kBookListIds, bookListIds);
+    Analytics.capture(had ? 'book unlisted' : 'book listed', {
+      'book': bookId,
+      'list_size': bookListIds.length,
+    });
+    notifyListeners();
+  }
 
   Future<void> toggleSaved(String pillId) async {
     final bool had = savedIds.contains(pillId);

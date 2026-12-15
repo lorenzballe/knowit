@@ -619,9 +619,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
     if (widget.app.paidPlus) return l.plusIsActive;
     if (_buying) return l.oneMoment;
     final Plan plan = _shown;
+    final int? days = _freeDays(plan);
+    final PaywallLook look = DebugLooks.paywallPicked;
+    if (look == PaywallLook.a || look == PaywallLook.c) {
+      // The plan's price is on its row; the button says what pressing it
+      // costs today: nothing, where the plan starts with free days.
+      return days != null ? l.paywallTryFor(_zeroPrice()) : l.paywallContinue;
+    }
     final String suffix = plan == Plan.year ? l.perYearShort : l.perMonthShort;
     final String price = _priceFor(plan);
-    final int? days = _freeDays(plan);
     return days != null
         ? l.tryFreeThen(days, price, suffix)
         : l.subscribeFor(price, suffix);
@@ -885,69 +891,115 @@ class _PaywallScreenState extends State<PaywallScreen> {
   );
 
   /// The badge, and the way out.
-  Widget _topRow(BuildContext context) {
+  Widget _topRow(BuildContext context, {bool quiet = false}) {
     final l = context.l10n;
     final p = context.p;
+    final Widget badge = GestureDetector(
+      // Google Play's reviewers get in here with the code Play Console
+      // gives them; see review_access.dart.
+      onLongPress: reviewCodeOffered ? _askReviewCode : null,
+      child: Container(
+        height: 34,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: p.inverse,
+          borderRadius: BorderRadius.circular(99),
+        ),
+        child: Text(
+          l.plusNameCaps,
+          style: AppText.label(
+            size: 12,
+            weight: FontWeight.w700,
+            spacing: 2.4,
+            height: 1,
+            color: p.onInverse,
+          ),
+        ),
+      ),
+    );
+    final Widget close = GlassRound(
+      symbol: GlassRound.close,
+      label: l.closeLabel,
+      onPressed: () => _leaveBy('close'),
+      size: 44,
+      iconSize: 16,
+      fallback: Semantics(
+        button: true,
+        label: l.closeLabel,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _leaveBy('close'),
+          // A finger's room around a mark drawn smaller.
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Center(
+              child: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: p.ink.withValues(alpha: 0.06),
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.close_rounded,
+                  size: 16,
+                  color: p.ink.withValues(alpha: 0.6),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!quiet) return Row(children: [badge, const Spacer(), close]);
+    // The way out small and quiet at the top left, where a reader looks
+    // for it without it pulling the eye from the offer.
     return Row(
       children: [
-        GestureDetector(
-          // Google Play's reviewers get in here with the code Play Console
-          // gives them; see review_access.dart.
-          onLongPress: reviewCodeOffered ? _askReviewCode : null,
-          child: Container(
-            height: 34,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: p.inverse,
-              borderRadius: BorderRadius.circular(99),
-            ),
-            child: Text(
-              l.plusNameCaps,
-              style: AppText.label(
-                size: 12,
-                weight: FontWeight.w700,
-                spacing: 2.4,
-                height: 1,
-                color: p.onInverse,
+        Semantics(
+          button: true,
+          label: l.closeLabel,
+          child: GestureDetector(
+            key: const ValueKey('paywall-close'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => _leaveBy('close'),
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: p.ink.withValues(alpha: 0.06),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.close_rounded,
+                    size: 15,
+                    color: p.ink.withValues(alpha: 0.45),
+                  ),
+                ),
               ),
             ),
           ),
         ),
         const Spacer(),
-        GlassRound(
-          symbol: GlassRound.close,
-          label: l.closeLabel,
-          onPressed: () => _leaveBy('close'),
-          size: 44,
-          iconSize: 16,
-          fallback: Semantics(
-            button: true,
-            label: l.closeLabel,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => _leaveBy('close'),
-              // A finger's room around a mark drawn smaller.
-              child: SizedBox(
-                width: 44,
-                height: 44,
-                child: Center(
-                  child: Container(
-                    width: 34,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: p.ink.withValues(alpha: 0.06),
-                    ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.close_rounded,
-                      size: 16,
-                      color: p.ink.withValues(alpha: 0.6),
-                    ),
-                  ),
-                ),
-              ),
+        GestureDetector(
+          onLongPress: reviewCodeOffered ? _askReviewCode : null,
+          child: Text(
+            l.plusNameCaps,
+            style: AppText.label(
+              size: 12,
+              weight: FontWeight.w700,
+              spacing: 2.4,
+              height: 1,
+              color: p.ink.withValues(alpha: 0.55),
             ),
           ),
         ),
@@ -1001,9 +1053,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final l = context.l10n;
     final p = context.p;
     final double homeBar = MediaQuery.viewPaddingOf(context).bottom;
-    final opening = look == PaywallLook.c
-        ? _madeFor(l, _variant, widget.app)
-        : _opening(l, _variant, widget.app);
     final double scale = MediaQuery.textScalerOf(context).scale(100) / 100;
     // One screen with nothing to scroll, up to a little past the default
     // text size. Past that the words need more than one screen has, and
@@ -1018,38 +1067,53 @@ class _PaywallScreenState extends State<PaywallScreen> {
             MediaQuery.paddingOf(context).vertical <
         700;
 
-    final Widget top = _topRow(context);
+    final Widget top = _topRow(context, quiet: true);
+    final String locale = Localizations.localeOf(context).toString();
+    final DateTime target = _today.add(const Duration(days: _pathDays));
 
-    // One short line under the headline, unless the door has something
-    // of the reader's own to say there: their numbers, their subjects.
-    final String foldLine = opening.line == l.paywallOutcomeLine
-        ? l.paywallFoldLine
-        : opening.line;
+    // The outcome, with a day on it: sharper by a month eight weeks from
+    // today, the plan it takes under it, made of the reader's own subjects
+    // where they leaned towards some, and the day the path ends.
+    final String? subjects = _subjectsSaid(l, leaningSubjects(widget.app));
+    final String month = DateFormat.MMMM(locale).format(target);
     final List<Widget> opener = [
-      SizedBox(height: short ? 2 : 6),
-      // What the reader becomes, not what the app has: the door's own
-      // outcome, the words in it painted in the lights.
+      SizedBox(height: short ? 4 : 10),
       _Headline(
         key: const ValueKey('paywall-headline'),
-        text: opening.title,
-        mark: opening.mark,
+        text: l.paywallHeroTitle(month),
+        mark: month,
         size: short
-            ? 32
+            ? 36
             : MediaQuery.sizeOf(context).height >= 860
-            ? 48
+            ? 46
             : 42,
       ),
       Padding(
-        padding: EdgeInsets.only(top: short ? 6 : 10),
+        padding: EdgeInsets.only(top: short ? 8 : 12),
         child: FitText(
-          foldLine,
+          subjects == null
+              ? l.paywallHeroPlanPlain
+              : l.paywallHeroPlan(subjects),
           key: const ValueKey('paywall-line'),
           maxLines: 2,
           minSize: 12.5,
           style: AppText.body(
-            size: short ? 13.5 : 14.5,
-            height: 1.38,
-            color: p.ink.withValues(alpha: 0.62),
+            size: short ? 14 : 15.5,
+            weight: FontWeight.w500,
+            height: 1.35,
+            color: p.ink.withValues(alpha: 0.66),
+          ),
+        ),
+      ),
+      Padding(
+        padding: EdgeInsets.only(top: short ? 14 : 20),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: _FinishPill(
+            key: const ValueKey('paywall-finish'),
+            text: l.paywallFinishBy(
+              formatDay(DateFormat.MMMMd(locale), target),
+            ),
           ),
         ),
       ),
@@ -1057,29 +1121,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     final _Offer offer = _offer;
     final bool canBuy = offer == _Offer.plans || offer == _Offer.preview;
-    // What happens next, in the room over the plans: the free days laid
-    // out where the plan starts with them, or what the reader gets where
-    // it does not.
     final int? trialDays = canBuy && !widget.app.paidPlus
         ? _freeDays(_shown)
         : null;
-    opener.add(
-      Padding(
-        padding: EdgeInsets.only(top: short ? 18 : 28),
-        child: trialDays != null
-            ? _FoldTimeline(
-                key: const ValueKey('paywall-timeline'),
-                days: trialDays,
-                remind: _canRemind,
-              )
-            : _FoldOutcomes(
-                key: const ValueKey('paywall-outcomes'),
-                lines: [l.perkOwnFiveTitle, l.perkShelvesTitle, l.perkGapTitle],
-              ),
-      ),
-    );
     final Widget plans = canBuy
-        ? _plansRow(context, stacked: scale >= 1.6)
+        ? _planRows(context)
         : _StorePanel(
             key: const ValueKey('paywall-store'),
             offer: offer,
@@ -1087,10 +1133,35 @@ class _PaywallScreenState extends State<PaywallScreen> {
             onTryAgain: () => _store.reloadOffering(),
           );
 
-    // Under the fold, for the reader who wants to be sure: what they get,
-    // what it costs set against two things they already pay for, and the
-    // questions people ask before they start a trial.
+    // Under the fold, for the reader who wants to be sure: what the free
+    // plan has and what Astute+ adds, how the free days go, what they get,
+    // what it costs set against two things they already pay for, readers'
+    // words, and the questions people ask before they start a trial.
     final List<Widget> below = [
+      _SectionTitle(l.paywallCompareTitle),
+      _Compare(
+        key: const ValueKey('paywall-compare'),
+        rows: [
+          (Icons.layers_rounded, l.paywallCompareDaily, true),
+          (Icons.menu_book_rounded, l.paywallCompareWeekly, true),
+          (Icons.auto_awesome_rounded, l.perkOwnFiveTitle, false),
+          (Icons.local_library_rounded, l.perkShelvesTitle, false),
+          (Icons.history_rounded, l.perkReadTitle, false),
+          (Icons.insights_rounded, l.perkGapTitle, false),
+          if (_ai) ...[
+            (Icons.forum_rounded, l.perkAskTitle, false),
+            (Icons.event_note_rounded, l.perkCoachTitle, false),
+          ],
+        ],
+      ),
+      if (trialDays != null) ...[
+        _SectionTitle(l.paywallTrialHowTitle),
+        _FoldTimeline(
+          key: const ValueKey('paywall-timeline'),
+          days: trialDays,
+          remind: _canRemind,
+        ),
+      ],
       _SectionTitle(l.paywallGetTitle),
       KeyedSubtree(
         key: const ValueKey('paywall-features'),
@@ -1102,10 +1173,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
         _SectionTitle(l.paywallCostTitle),
         _CostCompare(
           key: const ValueKey('paywall-cost'),
-          perDay: planPerDay(
-            _shown,
-            locale: Localizations.localeOf(context).toString(),
-          ),
+          perDay: planPerDay(_shown, locale: locale),
         ),
       ],
       // Readers' own words, from Google Play. Stand-ins for the layout
@@ -1131,14 +1199,24 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     final List<Widget> foot = [
       if (canBuy) ...[
-        ..._trustLines(context, short: short),
-        SizedBox(height: short ? 8 : 10),
-        _buyButton(context, short: short),
+        if (!widget.app.paidPlus)
+          _TrustLine(
+            key: const ValueKey('paywall-cancel'),
+            text: trialDays != null
+                ? l.paywallCancelBefore(
+                    formatDay(
+                      DateFormat.MMMMd(locale),
+                      _today.add(Duration(days: trialDays)),
+                    ),
+                  )
+                : l.cancelAnyTime,
+          ),
+        SizedBox(height: short ? 8 : 12),
+        _buyButton(context, short: short, accent: true),
         if (widget.app.paidPlus) _manageLink(context),
       ],
       _links(context, short: short),
     ];
-
     final EdgeInsets padding = EdgeInsets.fromLTRB(
       22,
       6,
@@ -1193,7 +1271,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                           builder: (context, fold) => FittedBox(
                                             key: const ValueKey('paywall-fit'),
                                             fit: BoxFit.scaleDown,
-                                            alignment: const Alignment(0, -0.3),
+                                            alignment: const Alignment(-1, 0.45),
                                             child: SizedBox(
                                               width: fold.maxWidth,
                                               child: Column(
@@ -1227,9 +1305,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
                   // scroll away.
                   Padding(
                     padding: const EdgeInsets.fromLTRB(22, 6, 22, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: foot,
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: oneScreen ? 1.25 : 2,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: foot,
+                      ),
                     ),
                   ),
                 ],
@@ -1241,45 +1322,85 @@ class _PaywallScreenState extends State<PaywallScreen> {
     );
   }
 
-  /// Over the button: what not paying takes — cancelling before the day
-  /// the free days end, named — and that the app warns before then, where
-  /// it can. A plan charged today says so; a reader on Astute+ is told
-  /// nothing here.
-  List<Widget> _trustLines(BuildContext context, {required bool short}) {
-    final l = context.l10n;
-    if (widget.app.paidPlus) return const [];
-    // With free days, the timeline over the plans says when to cancel and
-    // that the app reminds; here only the plain line.
-    return [
-      _CheckLine(
-        _freeDays(_shown) != null ? l.cancelAnyTime : l.paywallChargedToday,
-        key: const ValueKey('paywall-cancel'),
-      ),
-    ];
+  /// The weeks a path to sharper takes: the headline's month and the
+  /// pill's day are this many days from today.
+  static const int _pathDays = 56;
+
+  /// Today, at midnight, so a day added to it is a day.
+  DateTime get _today {
+    final DateTime now = DateTime.now();
+    return DateTime(now.year, now.month, now.day);
   }
 
-  /// The plans side by side, the year first and picked; one under the
-  /// other at the largest text sizes, so a price never breaks.
-  Widget _plansRow(BuildContext context, {required bool stacked}) {
-    final List<Widget> tiles = _planTiles(context);
-    if (stacked || tiles.length < 2) {
-      return Column(
+  /// Nothing, in the store's currency, as the reader's language writes
+  /// it: what the free days cost today.
+  String _zeroPrice() {
+    final String code = _package?.storeProduct.currencyCode ?? 'EUR';
+    try {
+      return NumberFormat.simpleCurrency(
+        locale: Localizations.localeOf(context).toString(),
+        name: code,
+      ).format(0);
+    } catch (_) {
+      return '€0.00';
+    }
+  }
+
+  /// The plans one under the other, full width, the year first and
+  /// picked: its free days under its name, its price and what that comes
+  /// to a month at the right, and what it saves on a chip.
+  Widget _planRows(BuildContext context) {
+    final l = context.l10n;
+    final String locale = Localizations.localeOf(context).toString();
+    final List<Plan> sale = _plansOnSale;
+    final Plan shown = _shown;
+    // The rows grow with the reader's text only so far: past that a name
+    // would break a letter a line beside its price.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.2,
+      child: Column(
+        key: const ValueKey('paywall-plans'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final (int i, Widget tile) in tiles.indexed) ...[
-            if (i > 0) const SizedBox(height: 14),
-            tile,
+          for (final (int i, Plan plan) in [
+            ...sale.where((x) => x == Plan.year),
+            ...sale.where((x) => x != Plan.year),
+          ].indexed) ...[
+            if (i > 0) const SizedBox(height: 10),
+            if (plan == Plan.year)
+              _PlanRow(
+                key: const ValueKey('paywall-plan-year'),
+                label: l.planYearly,
+                sub: switch (_freeDays(Plan.year)) {
+                  final int days => l.paywallYearTrial(days),
+                  null => l.paywallBilledYearly,
+                },
+                price: '${_priceFor(Plan.year)}${l.perYearShort}',
+                under: '${yearPerMonth(locale: locale)}${l.perMonthShort}',
+                chip: sale.length < 2
+                    ? null
+                    : switch (yearlySaving()) {
+                        final int saving => l.savePercent(saving),
+                        null => null,
+                      },
+                selected: shown == Plan.year,
+                onTap: () => _pick(Plan.year),
+              )
+            else
+              _PlanRow(
+                key: const ValueKey('paywall-plan-month'),
+                label: l.planMonthly,
+                sub: switch (_freeDays(Plan.month)) {
+                  final int days => l.paywallYearTrial(days),
+                  null => l.paywallBilledMonthly,
+                },
+                price: '${_priceFor(Plan.month)}${l.perMonthShort}',
+                selected: shown == Plan.month,
+                onTap: () => _pick(Plan.month),
+              ),
           ],
         ],
-      );
-    }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: tiles[0]),
-        const SizedBox(width: 10),
-        Expanded(child: tiles[1]),
-      ],
+      ),
     );
   }
 
@@ -1314,11 +1435,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 label: l.planMonthly,
                 price: _priceFor(Plan.month),
                 per: l.perMonthShort,
-                note: l.paywallMonthYear(
-                  monthTimesTwelve(
-                    locale: Localizations.localeOf(context).toString(),
-                  ),
-                ),
+                note: l.paywallBilledMonthly,
                 selected: shown == Plan.month,
                 onTap: () => _pick(Plan.month),
               ),
@@ -1336,10 +1453,27 @@ class _PaywallScreenState extends State<PaywallScreen> {
     Key key = const ValueKey('paywall-buy'),
     String? label,
     VoidCallback? onPressed,
+    bool accent = false,
   }) {
     final p = context.p;
     final bool dark = p.isDark;
     final bool still = widget.app.paidPlus || _buying;
+    if (accent) {
+      return ChunkyButton(
+        key: key,
+        label: label ?? _cta,
+        height: short ? 58 : 62,
+        depth: 0,
+        radius: 20,
+        labelSize: 17,
+        labelSpacing: 0.2,
+        fill: _accent(p),
+        ink: _onAccent(p),
+        edge: _accent(p),
+        shadow: const [],
+        onPressed: still ? null : (onPressed ?? _start),
+      );
+    }
     return _Sheen(
       on: !still,
       face: short ? 60 : 65,
@@ -2845,7 +2979,7 @@ class _PlanTile extends StatelessWidget {
                 top: -11,
                 right: 16,
                 child: Semantics(
-                  label: '${context.l10n.paywallBestValue}, $badge',
+                  label: badge,
                   child: ExcludeSemantics(
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -3436,44 +3570,399 @@ class _FoldTimeline extends StatelessWidget {
   }
 }
 
-/// Without free days: what the reader gets, in three short rows.
-class _FoldOutcomes extends StatelessWidget {
-  const _FoldOutcomes({super.key, required this.lines});
+/// The offer's one colour: the button, the chosen plan, the checks. The
+/// headline's teal, bright at night and deepened on paper enough to carry
+/// white words.
+Color _accent(Palette p) =>
+    p.isDark ? const Color(0xFF2DE0D2) : const Color(0xFF00897E);
 
-  final List<String> lines;
+/// What is written on [_accent].
+Color _onAccent(Palette p) => p.isDark ? const Color(0xFF04211F) : Colors.white;
+
+/// A filled circle of the accent with a check in it.
+class _AccentCheck extends StatelessWidget {
+  const _AccentCheck({super.key, this.size = 22});
+
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
-    final List<Color> hues = p.isDark ? _perkHues : _perkHuesOnPaper;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (int i, String line) in lines.indexed)
-          Padding(
-            padding: EdgeInsets.only(top: i == 0 ? 0 : 12),
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: _accent(p)),
+      child: CustomPaint(painter: _Tick(_onAccent(p))),
+    );
+  }
+}
+
+/// One plan, full width: a circle that fills when picked, its name and a
+/// line under it at the left, its price and what that comes to a month at
+/// the right, and what it saves on a chip. Picked, a tint of the accent;
+/// not, a tint of the ink. No lines round either.
+class _PlanRow extends StatelessWidget {
+  const _PlanRow({
+    super.key,
+    required this.label,
+    required this.sub,
+    required this.price,
+    required this.selected,
+    required this.onTap,
+    this.under,
+    this.chip,
+  });
+
+  final String label;
+  final String sub;
+  final String price;
+  final String? under;
+  final String? chip;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final bool dark = p.isDark;
+    final Color accent = _accent(p);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: [label, sub, price, ?under, ?chip].join(', '),
+      child: ExcludeSemantics(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
+            decoration: BoxDecoration(
+              color: selected
+                  ? accent.withValues(alpha: dark ? 0.17 : 0.12)
+                  : p.ink.withValues(alpha: dark ? 0.07 : 0.045),
+              borderRadius: BorderRadius.circular(20),
+            ),
             child: Row(
               children: [
-                Icon(
-                  Icons.check_circle_rounded,
-                  size: 20,
-                  color: hues[i % hues.length],
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 180),
+                  child: selected
+                      ? const _AccentCheck(key: ValueKey(true), size: 24)
+                      : Container(
+                          key: const ValueKey(false),
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: p.ink.withValues(alpha: 0.1),
+                          ),
+                        ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    line,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w600,
-                      color: p.ink,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            label,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: AppText.body(
+                              size: 16.5,
+                              weight: FontWeight.w700,
+                              height: 1.15,
+                              color: p.ink,
+                            ),
+                          ),
+                          if (chip != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                chip!,
+                                style: AppText.label(
+                                  size: 9.5,
+                                  weight: FontWeight.w800,
+                                  spacing: 0.8,
+                                  height: 1,
+                                  color: _onAccent(p),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 3),
+                      FitText(
+                        sub,
+                        maxLines: 1,
+                        minSize: 10,
+                        style: AppText.body(
+                          size: 13,
+                          weight: selected ? FontWeight.w600 : FontWeight.w500,
+                          height: 1.25,
+                          color: selected
+                              ? Color.lerp(accent, p.ink, dark ? 0.15 : 0.25)!
+                              : p.ink.withValues(alpha: 0.55),
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+                const SizedBox(width: 10),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      price,
+                      maxLines: 1,
+                      style: AppText.body(
+                        size: 16,
+                        weight: FontWeight.w700,
+                        height: 1.15,
+                        color: p.ink,
+                      ),
+                    ),
+                    if (under != null) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        under!,
+                        maxLines: 1,
+                        style: AppText.body(
+                          size: 12.5,
+                          weight: FontWeight.w500,
+                          height: 1.25,
+                          color: p.ink.withValues(alpha: 0.55),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The day the path ends, on a soft pill under the headline.
+class _FinishPill extends StatelessWidget {
+  const _FinishPill({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final Color accent = _accent(p);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 9, 16, 9),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: p.isDark ? 0.14 : 0.1),
+        borderRadius: BorderRadius.circular(99),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.flag_rounded, size: 17, color: accent),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              text,
+              style: AppText.body(
+                size: 14,
+                weight: FontWeight.w700,
+                height: 1.2,
+                color: p.ink,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Over the button: what not paying takes, with a filled check.
+class _TrustLine extends StatelessWidget {
+  const _TrustLine({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const ExcludeSemantics(child: _AccentCheck(size: 17)),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: AppText.body(
+              size: 13.5,
+              weight: FontWeight.w600,
+              height: 1.3,
+              color: p.ink.withValues(alpha: 0.78),
+            ),
+          ),
+        ),
       ],
+    );
+  }
+}
+
+/// What the free plan has against what Astute+ has, a row a thing: a
+/// muted check or a dash under Free, a filled check under Astute+, whose
+/// column is a tint of the accent from the top of the table to its foot.
+class _Compare extends StatelessWidget {
+  const _Compare({super.key, required this.rows});
+
+  /// Each thing's mark, its name, and whether the free plan has it.
+  final List<(IconData, String, bool)> rows;
+
+  static const double _free = 56;
+  static const double _plus = 76;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final p = context.p;
+    final Color accent = _accent(p);
+    final TextStyle head = AppText.label(
+      size: 11,
+      weight: FontWeight.w800,
+      spacing: 0.6,
+      height: 1.2,
+      color: p.ink.withValues(alpha: 0.5),
+    );
+    Widget row(int i, IconData icon, String name, bool free) => Padding(
+      padding: EdgeInsets.only(top: i == 0 ? 0 : 2),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            const SizedBox(width: 14),
+            Icon(icon, size: 19, color: p.ink.withValues(alpha: 0.55)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  name,
+                  style: AppText.body(
+                    size: 14.5,
+                    weight: FontWeight.w600,
+                    height: 1.25,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: _free,
+              child: Center(
+                child: free
+                    ? Icon(
+                        Icons.check_rounded,
+                        size: 20,
+                        color: p.ink.withValues(alpha: 0.4),
+                      )
+                    : Container(
+                        width: 12,
+                        height: 2.5,
+                        decoration: BoxDecoration(
+                          color: p.ink.withValues(alpha: 0.22),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+              ),
+            ),
+            const SizedBox(
+              width: _plus,
+              child: Center(child: _AccentCheck(size: 22)),
+            ),
+          ],
+        ),
+      ),
+    );
+    return Container(
+      decoration: BoxDecoration(
+        color: p.ink.withValues(alpha: p.isDark ? 0.05 : 0.035),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned(
+            top: 0,
+            bottom: 0,
+            right: 0,
+            width: _plus,
+            child: ColoredBox(
+              color: accent.withValues(alpha: p.isDark ? 0.14 : 0.1),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 46,
+                  child: Row(
+                    children: [
+                      const Spacer(),
+                      SizedBox(
+                        width: _free,
+                        child: Text(
+                          l.paywallCompareFree.toUpperCase(),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: head,
+                        ),
+                      ),
+                      SizedBox(
+                        width: _plus,
+                        child: FitText(
+                          l.plusName,
+                          maxLines: 1,
+                          minSize: 10,
+                          textAlign: TextAlign.center,
+                          style: head.copyWith(
+                            color: p.ink,
+                            fontSize: 12.5,
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                for (final (int i, (IconData icon, String name, bool free))
+                    in rows.indexed)
+                  row(i, icon, name, free),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

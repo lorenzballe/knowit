@@ -9521,10 +9521,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paywallLangItalian => 'итальянский';
 
   @override
-  String get paywallFoldLine =>
-      'Пять карточек в день на вашем уровне, пока не запомнятся.';
-
-  @override
   String get paywallTlToday => 'Сегодня';
 
   @override
@@ -9546,10 +9542,217 @@ class AppLocalizationsRu extends AppLocalizations {
       'Начинается подписка. Отмените раньше — ничего не платите';
 
   @override
-  String paywallMonthYear(String price) {
-    return '$price в год';
+  String paywallHeroTitle(String month) {
+    return 'Острее ума к $month';
   }
 
   @override
-  String get paywallBestValue => 'Выгоднее всего';
+  String paywallHeroPlan(String subjects) {
+    return 'Твой план: $subjects · 5 карточек в день';
+  }
+
+  @override
+  String get paywallHeroPlanPlain =>
+      'Твой план: 5 карточек в день, на твоём уровне';
+
+  @override
+  String paywallFinishBy(String date) {
+    return 'Пройди свой путь к $date';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days дней бесплатно';
+  }
+
+  @override
+  String get paywallBilledYearly => 'оплата раз в год';
+
+  @override
+  String get paywallBilledMonthly => 'оплата каждый месяц';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return 'Отмени до $date — и ничего не заплатишь';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return 'Попробовать за $price';
+  }
+
+  @override
+  String get paywallContinue => 'Продолжить';
+
+  @override
+  String get paywallTrialHowTitle => 'Как работает пробный период';
+
+  @override
+  String get paywallCompareTitle => 'Бесплатно или Astute+';
+
+  @override
+  String get paywallCompareFree => 'Бесплатно';
+
+  @override
+  String get paywallCompareDaily => 'Пять карточек в день';
+
+  @override
+  String get paywallCompareWeekly => 'Книга недели';
+
+  @override
+  String get libraryTitle => 'Библиотека';
+
+  @override
+  String get libraryBooks => 'Книги';
+
+  @override
+  String get libraryMyList => 'Мой список';
+
+  @override
+  String get libraryStarted => 'Начатые';
+
+  @override
+  String get libraryFinished => 'Прочитанные';
+
+  @override
+  String get libraryEmptyMyList =>
+      'Сохрани книгу на её странице, чтобы прочитать позже.';
+
+  @override
+  String get libraryEmptyStarted => 'Здесь появятся книги, которые ты начал.';
+
+  @override
+  String get libraryEmptyFinished =>
+      'Здесь появятся книги, прочитанные до конца.';
+
+  @override
+  String get libraryBrowseBooks => 'Смотреть книги';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n книги в списке',
+      many: '$n книг в списке',
+      few: '$n книги в списке',
+      one: '$n книга в списке',
+      zero: 'Твои книги и карточки',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => 'Сохранить в мой список';
+
+  @override
+  String get bookRemoveFromList => 'Убрать из списка';
+
+  @override
+  String get bookAddedToList => 'Сохранено в список';
+
+  @override
+  String get bookRemovedFromList => 'Убрано из списка';
+
+  @override
+  String sjKicker(String subject) {
+    return 'Ваш путь: $subject';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'идей изучено: $subject',
+      many: 'идей изучено: $subject',
+      few: 'идеи изучены: $subject',
+      one: 'идея изучена: $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => 'Верно';
+
+  @override
+  String get sjThisWeek => 'Эта неделя';
+
+  @override
+  String get sjToReview => 'Повторить';
+
+  @override
+  String get sjWeeks => 'Последние восемь недель';
+
+  @override
+  String get sjWeeksLine => 'Идеи, изученные за неделю';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return 'Прочитайте несколько карточек по теме $subject, и здесь появятся ваши недели.';
+  }
+
+  @override
+  String get sjCourses => 'Курсы';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$done из $total уроков';
+  }
+
+  @override
+  String get sjContinue => 'Продолжить';
+
+  @override
+  String get sjStart => 'Начать';
+
+  @override
+  String get sjBooks => 'Книги';
+
+  @override
+  String get sjFinished => 'Прочитана';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n идей к повторению',
+      many: '$n идей к повторению',
+      few: '$n идеи к повторению',
+      one: 'Одна идея к повторению',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => 'Ответьте снова, пока они не забылись.';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return 'Весь ваш путь: $subject';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return 'Точность, недели, курсы и книги, и что повторить, пока не забылось. Всё по теме $subject.';
+  }
+
+  @override
+  String get sjUnlock => 'Открыть с Astute+';
+
+  @override
+  String sjEntryStart(String subject) {
+    return 'Начните путь: $subject';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return 'Уровень $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '$pct% верно';
+  }
 }

@@ -979,7 +979,7 @@ void main() {
 
       // Taking the trial carries the reader through to the journey.
       await _tapJourneyButton(tester);
-      await tester.tap(find.textContaining('Try 14 days free, then'));
+      await tester.tap(find.byKey(const ValueKey('paywall-buy')));
       await _settle(tester);
       expect(find.byType(JourneyScreen), findsOneWidget);
 
@@ -1046,7 +1046,7 @@ void main() {
       // The paywall stands in for the journey; taking the trial should
       // carry the reader through to what they reached for.
       await _openJourney(tester, plus: false);
-      await tester.tap(find.textContaining('Try 14 days free, then'));
+      await tester.tap(find.byKey(const ValueKey('paywall-buy')));
       await _settle(tester);
 
       final prefs = await SharedPreferences.getInstance();
@@ -2481,7 +2481,9 @@ void main() {
       'Every mini-course and every book',
       'Watch the gap close',
     ]) {
-      expect(find.text(perk), findsOneWidget, reason: perk);
+      // In the list of what Astute+ gives, and in the table of free
+      // against Astute+.
+      expect(find.text(perk), findsNWidgets(2), reason: perk);
     }
     // And nothing it no longer delivers.
     expect(find.textContaining('extra'), findsNothing);
@@ -2502,26 +2504,27 @@ void main() {
     await tester.tap(find.text('See the plans'));
     await _settle(tester);
 
-    // Yearly leads and is preselected, so the call to action opens on it:
-    // the year starts with two weeks free, and its price is on the button.
-    // Under it one line, and the links. A debug build with no store shows
-    // the plans as sold; a store build shows only the store's
+    // Yearly leads and is preselected: its row says the two weeks free,
+    // and the call to action what starting costs today, nothing. Over it
+    // the day to cancel by, and under it the links. A debug build with no
+    // store shows the plans as sold; a store build shows only the store's
     // (paywall_doors_test).
-    expect(find.text('Try 14 days free, then €29,99/yr'), findsOneWidget);
-    expect(find.text('Cancel any time'), findsOneWidget);
+    expect(find.text('14-day free trial'), findsOneWidget);
+    expect(find.text('€29,99/yr'), findsOneWidget);
+    expect(find.text('Try for €0.00'), findsOneWidget);
+    expect(find.textContaining('and pay nothing'), findsWidgets);
     expect(find.textContaining('Today · all of Astute+'), findsNothing);
 
     // The saving is worked out from the two prices rather than asserted.
     expect(find.text('SAVE 37%'), findsOneWidget);
 
-    // The month has no free days, so it does not promise any, and the line
-    // under the button says the charge is today (the paywall that ships, C,
-    // says so where A did not).
+    // The month has no free days, so it does not promise any: the button
+    // only goes on, and the line over it says cancel any time.
     await tester.tap(find.text('Monthly'));
     await _settle(tester);
-    expect(find.text('Subscribe for €3,99/mo'), findsOneWidget);
-    expect(find.textContaining('Try 14 days free'), findsNothing);
-    expect(find.text('Charged today · Cancel any time'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Try for €0.00'), findsNothing);
+    expect(find.text('Cancel any time'), findsOneWidget);
   });
 
   testWidgets('the paywall links the terms and the privacy policy', (
@@ -2570,7 +2573,7 @@ void main() {
     await _settle(tester);
 
     // The whole line is one text, for a screen reader and for a finder; the
-    // gradient is a layer over "fools." alone.
+    // gradient is a layer over the month alone.
     expect(_paywallHeadline, findsOneWidget);
     final masked = find.descendant(
       of: find.byKey(const ValueKey('paywall-headline')),

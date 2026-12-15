@@ -6,10 +6,12 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/analytics.dart';
+import 'package:astuto/debug_flags.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/l10n/app_localizations.dart';
@@ -18,6 +20,7 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/purchase_success_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 
@@ -145,6 +148,9 @@ class _Recorder implements AnalyticsSink {
 /// button, a trial is told as the days it will go by.
 void main() {
   late _Recorder sink;
+
+  /// Whether the paywall opens as look B (see lookB).
+  bool inB = false;
   late Subscription store;
   final Subscription before = Subscription.instance;
 
@@ -190,6 +196,7 @@ void main() {
       'knowit.onboarded': true,
       'knowit.plus': plus,
       ...prefs,
+      if (inB) 'knowit.debug.paywallLook': 'b',
     });
     final AppState reader = app ?? AppState();
     await reader.init();
@@ -218,6 +225,12 @@ void main() {
     }
   }
 
+  /// [title] in the list of what Astute+ gives, under the fold.
+  Finder feature(String title) => find.descendant(
+    of: find.byKey(const ValueKey('paywall-features')),
+    matching: find.text(title),
+  );
+
   /// The words under the headline.
   String line(WidgetTester tester) => tester
       .widgetList<Text>(
@@ -228,6 +241,121 @@ void main() {
       )
       .single
       .data!;
+
+  /// The door's own words are B's and D's opening now; the page that
+  /// ships opens on the outcome with its date (see 'the fold').
+  void lookB() {
+    final bool tools = debugToolsOn;
+    debugToolsOn = true;
+    inB = true;
+    DebugLooks.paywall.value = PaywallLook.b;
+    addTearDown(() {
+      inB = false;
+      DebugLooks.paywall.value = DebugLooks.paywallShips;
+      debugToolsOn = tools;
+    });
+  }
+
+  void inLookB() {
+    final bool tools = debugToolsOn;
+    setUp(() {
+      debugToolsOn = true;
+      inB = true;
+      DebugLooks.paywall.value = PaywallLook.b;
+    });
+    tearDown(() {
+      inB = false;
+      DebugLooks.paywall.value = DebugLooks.paywallShips;
+      debugToolsOn = tools;
+    });
+  }
+
+  group('the fold', () {
+    String month() =>
+        DateFormat.MMMM('en')
+            .format(DateTime.now().add(const Duration(days: 56)));
+
+    testWidgets('the outcome with its month, painted, on every door', (
+      tester,
+    ) async {
+      for (final String source in const ['see the plans', 'journey']) {
+        await open(tester, source);
+        expect(find.text('Sharper by ${month()}'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('paywall-headline')),
+            matching: find.byType(ShaderMask),
+          ),
+          findsOneWidget,
+        );
+        expect(find.byKey(const ValueKey('paywall-finish')), findsOneWidget);
+        expect(find.textContaining('Finish your path by'), findsOneWidget);
+      }
+    });
+
+    testWidgets('the plan: the reader\'s subjects, or five cards a day', (
+      tester,
+    ) async {
+      await open(tester, 'see the plans');
+      expect(line(tester), 'Your plan: 5 cards a day, at your level');
+      await open(
+        tester,
+        'see the plans',
+        prefs: {
+          'knowit.topicWeights': jsonEncode({'psychology': 3, 'economics': 2}),
+        },
+      );
+      expect(
+        line(tester),
+        'Your plan: Psychology and Economics · 5 cards a day',
+      );
+    });
+
+    testWidgets('the year first and picked, with its free days and saving', (
+      tester,
+    ) async {
+      await open(tester, 'see the plans');
+      final Finder year = find.byKey(const ValueKey('paywall-plan-year'));
+      final Finder month = find.byKey(const ValueKey('paywall-plan-month'));
+      expect(tester.getTopLeft(year).dy, lessThan(tester.getTopLeft(month).dy));
+      expect(
+        find.descendant(of: year, matching: find.text('14-day free trial')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: year, matching: find.textContaining('SAVE')),
+        findsOneWidget,
+      );
+      expect(find.text('billed every month'), findsOneWidget);
+      expect(find.text('Try for €0.00'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('paywall-cancel')),
+          matching: find.textContaining('Cancel before'),
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(month);
+      await tester.pump();
+      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Cancel any time'), findsOneWidget);
+    });
+
+    testWidgets('under the fold: free against Astute+, then the trial', (
+      tester,
+    ) async {
+      await open(tester, 'see the plans');
+      final Finder compare = find.byKey(const ValueKey('paywall-compare'));
+      final Finder timeline = find.byKey(const ValueKey('paywall-timeline'));
+      expect(compare, findsOneWidget);
+      expect(timeline, findsOneWidget);
+      expect(
+        tester.getTopLeft(compare).dy,
+        lessThan(tester.getTopLeft(timeline).dy),
+      );
+      expect(find.text('How your free trial works'), findsOneWidget);
+    });
+  });
 
   group('each door opens on what it was reached for', () {
     const String record = 'See how much you really know.';
@@ -244,6 +372,7 @@ void main() {
       ('archive', "What you've read, day by day.", 'D'),
     ]) {
       testWidgets('$source: "$headline"', (tester) async {
+        lookB();
         await open(tester, source);
         expect(find.text(headline), findsOneWidget);
         // The word it leans on is painted, and only that.
@@ -271,6 +400,7 @@ void main() {
     testWidgets('the line under each says what that door is about', (
       tester,
     ) async {
+      lookB();
       await open(tester, 'journey');
       expect(
         line(tester),
@@ -280,8 +410,8 @@ void main() {
       await open(tester, 'see the plans');
       expect(
         line(tester),
-        // The everyday door's line, short: one line over the timeline.
-        'Five cards a day at your level, until they stick.',
+        'Five cards a day at your level. The ones you miss come back until '
+        'they stick. And you see yourself change, week by week.',
       );
       // The free day as dealDay deals it: two of the reader's own, three the
       // morning after a week in a row.
@@ -310,8 +440,8 @@ void main() {
       ];
       double last = -1;
       for (final String title in order) {
-        expect(find.text(title), findsOneWidget, reason: title);
-        final double y = tester.getTopLeft(find.text(title)).dy;
+        expect(feature(title), findsOneWidget, reason: title);
+        final double y = tester.getTopLeft(feature(title)).dy;
         expect(y, greaterThan(last), reason: title);
         last = y;
       }
@@ -329,6 +459,7 @@ void main() {
       expect(find.text('Your assistant'), findsNothing);
       expect(find.text('A coach every week'), findsNothing);
       expect(find.text('NEW'), findsNothing);
+      expect(find.text('Five cards a day'), findsOneWidget);
       // The rest of it, all of it.
       for (final String title in [
         'Five of your own cards',
@@ -336,14 +467,15 @@ void main() {
         'Watch the gap close',
         'What you\'ve read',
       ]) {
-        expect(find.text(title), findsOneWidget, reason: title);
+        expect(feature(title), findsOneWidget, reason: title);
       }
 
-      // Switched on, both are offered again, first.
+      // Switched on, both are offered again, first, in the table too.
       _cardAi(on: true);
       await open(tester, 'see the plans');
-      expect(find.text('Your assistant'), findsOneWidget);
-      expect(find.text('A coach every week'), findsOneWidget);
+      expect(feature('Your assistant'), findsOneWidget);
+      expect(feature('A coach every week'), findsOneWidget);
+      expect(find.text('Your assistant'), findsNWidgets(2));
     });
 
     testWidgets('the door puts its own feature first', (tester) async {
@@ -373,6 +505,7 @@ void main() {
   });
 
   group('the record door tells a reader their own numbers', () {
+    inLookB();
     testWidgets('with twelve answers said how sure, and not with eleven', (
       tester,
     ) async {
@@ -462,7 +595,7 @@ void main() {
             l.perkReadTitle,
             l.perkReadShort,
           ]) {
-            expect(find.text(words), findsOneWidget, reason: '$source $words');
+            expect(find.text(words), findsWidgets, reason: '$source $words');
           }
           expect(find.byKey(const ValueKey('paywall-cancel')), findsOneWidget);
           expect(find.text(l.restorePurchases), findsOneWidget);
@@ -495,15 +628,23 @@ void main() {
         offering: _yearAt('\$29.99', intro: _freeFor(PeriodUnit.week, 1)),
       );
       await open(tester, 'journey', notifies: true);
+      // Nothing today on the button; the price on the year's row.
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-buy')),
-          matching: find.textContaining('\$29.99'),
+          matching: find.text('Try for \$0.00'),
         ),
         findsOneWidget,
       );
+      expect(find.text('\$29.99/yr'), findsOneWidget);
       expect(line, findsOneWidget);
-      expect(find.textContaining('Cancel before'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: line,
+          matching: find.textContaining('Cancel before'),
+        ),
+        findsOneWidget,
+      );
       for (final String gone in const [
         'we remind you',
         'renewing automatically',
@@ -577,7 +718,7 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Asking Google Play for the prices…'), findsNothing);
-      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
+      expect(find.text('Try for \$0.00'), findsOneWidget);
     });
 
     testWidgets('on an iPhone: the App Store, then its price and one line', (
@@ -588,7 +729,8 @@ void main() {
       store.answerForTest(offering: _yearAt('\$29.99'));
       await tester.pump();
       // A year with no free days: charged today, and said so.
-      expect(find.text('Charged today · Cancel any time'), findsOneWidget);
+      expect(find.text('Cancel any time'), findsOneWidget);
+      expect(find.text('Continue'), findsOneWidget);
       expect(find.textContaining('Settings ›'), findsNothing);
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
@@ -629,7 +771,7 @@ void main() {
       // Backed out of the store's sheet: the button is the offer again.
       till.reply.complete(PurchaseOutcome.cancelled);
       await frames(tester);
-      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
+      expect(find.text('Try for \$0.00'), findsOneWidget);
       await tester.tap(buy);
       await tester.pump();
       expect(till.buys, 2);
@@ -762,7 +904,7 @@ void main() {
       expect(find.byType(PurchaseSuccessScreen), findsNothing);
       expect(find.byType(PaywallScreen), findsOneWidget);
       expect(find.text('That did not go through.'), findsOneWidget);
-      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
+      expect(find.text('Try for \$0.00'), findsOneWidget);
     });
 
     testWidgets('backed out of the store’s sheet: answered at once, no wait '
@@ -775,7 +917,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       await frames(tester);
       expect(find.byType(PurchaseSuccessScreen), findsNothing);
-      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
+      expect(find.text('Try for \$0.00'), findsOneWidget);
     });
   });
 }

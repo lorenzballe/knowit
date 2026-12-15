@@ -8480,9 +8480,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallLangItalian => 'イタリア語';
 
   @override
-  String get paywallFoldLine => 'あなたのレベルで1日5枚、身につくまで。';
-
-  @override
   String get paywallTlToday => '今日';
 
   @override
@@ -8503,10 +8500,205 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallTlStartLine => 'プラン開始。それまでに解約すれば無料';
 
   @override
-  String paywallMonthYear(String price) {
-    return '年$price';
+  String paywallHeroTitle(String month) {
+    return '$monthには、もっと鋭く';
   }
 
   @override
-  String get paywallBestValue => 'いちばんお得';
+  String paywallHeroPlan(String subjects) {
+    return 'あなたのプラン：$subjects・1日5枚';
+  }
+
+  @override
+  String get paywallHeroPlanPlain => 'あなたのプラン：レベルに合わせて1日5枚';
+
+  @override
+  String paywallFinishBy(String date) {
+    return '$dateまでに道のりを完了';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days日間の無料体験';
+  }
+
+  @override
+  String get paywallBilledYearly => '年1回のお支払い';
+
+  @override
+  String get paywallBilledMonthly => '毎月のお支払い';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return '$dateまでに解約すれば無料';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return '$priceで試す';
+  }
+
+  @override
+  String get paywallContinue => '続ける';
+
+  @override
+  String get paywallTrialHowTitle => '無料体験のしくみ';
+
+  @override
+  String get paywallCompareTitle => '無料版とAstute+';
+
+  @override
+  String get paywallCompareFree => '無料';
+
+  @override
+  String get paywallCompareDaily => '1日5枚のカード';
+
+  @override
+  String get paywallCompareWeekly => '今週の本';
+
+  @override
+  String get libraryTitle => 'ライブラリ';
+
+  @override
+  String get libraryBooks => '本';
+
+  @override
+  String get libraryMyList => 'マイリスト';
+
+  @override
+  String get libraryStarted => '読みかけ';
+
+  @override
+  String get libraryFinished => '読了';
+
+  @override
+  String get libraryEmptyMyList => '本のページから保存して、あとで読めます。';
+
+  @override
+  String get libraryEmptyStarted => '読み始めた本がここに並びます。';
+
+  @override
+  String get libraryEmptyFinished => '最後まで読んだ本がここに並びます。';
+
+  @override
+  String get libraryBrowseBooks => '本を見る';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'リストに$n冊',
+      zero: 'あなたの本とカード',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => 'マイリストに保存';
+
+  @override
+  String get bookRemoveFromList => 'マイリストから外す';
+
+  @override
+  String get bookAddedToList => 'リストに保存しました';
+
+  @override
+  String get bookRemovedFromList => 'リストから外しました';
+
+  @override
+  String sjKicker(String subject) {
+    return 'あなたの$subjectの歩み';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$subjectで学んだアイデア',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => '正解';
+
+  @override
+  String get sjThisWeek => '今週';
+
+  @override
+  String get sjToReview => '復習';
+
+  @override
+  String get sjWeeks => '直近8週間';
+
+  @override
+  String get sjWeeksLine => '週ごとに学んだアイデア';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return '$subjectのカードを何枚か読むと、ここに週が記録されます。';
+  }
+
+  @override
+  String get sjCourses => 'コース';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$totalレッスン中$done';
+  }
+
+  @override
+  String get sjContinue => '続ける';
+
+  @override
+  String get sjStart => '始める';
+
+  @override
+  String get sjBooks => '本';
+
+  @override
+  String get sjFinished => '読了';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '復習するアイデア$n件',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => '忘れる前にもう一度答えましょう。';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return '$subjectの歩みをすべて見る';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return '正答率、週ごとの記録、コースと本、忘れる前に復習すべきもの。すべて$subjectで。';
+  }
+
+  @override
+  String get sjUnlock => 'Astute+で解除';
+
+  @override
+  String sjEntryStart(String subject) {
+    return '$subjectの歩みを始めよう';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return 'レベル$level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '正答率$pct%';
+  }
 }

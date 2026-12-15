@@ -17,6 +17,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -238,10 +239,7 @@ void main() {
   // C ships as the paywall with a fold: what it holds is under the plans
   // (see paywall_doors_test), so only B and D are held to one screen.
   group('every look holds everything A holds, on one screen', () {
-    for (final PaywallLook look in const [
-      PaywallLook.b,
-      PaywallLook.d,
-    ]) {
+    for (final PaywallLook look in const [PaywallLook.b, PaywallLook.d]) {
       testWidgets(look.name, (tester) async {
         store.answerForTest(offering: _onSale());
         final l = lookupAppLocalizations(const Locale('en'));
@@ -380,7 +378,18 @@ void main() {
           expect(find.byKey(const ValueKey('paywall-days')), findsNothing);
         }
         expect(rail, findsNothing);
-        expect(find.textContaining('free'), findsNothing);
+        // No free day promised (a card's own words may say "free").
+        expect(
+          find.textContaining(RegExp(r'days? free|free (trial|day)')),
+          findsNothing,
+        );
+        if (look == PaywallLook.c) {
+          // The price on the year's row; the button only goes on.
+          expect(find.text(r'$29.99/yr'), findsOneWidget);
+          expect(find.text('Continue'), findsOneWidget);
+          expect(find.text('Cancel any time'), findsOneWidget);
+          return;
+        }
         expect(find.text(r'Subscribe for $29.99/yr'), findsOneWidget);
         expect(find.text('Charged today · Cancel any time'), findsOneWidget);
       });
@@ -388,16 +397,22 @@ void main() {
   });
 
   group('C opens on the reader', () {
-    testWidgets('their goal in the headline, their subjects in the line', (
+    String month() =>
+        DateFormat.MMMM('en')
+            .format(DateTime.now().add(const Duration(days: 56)));
+
+    testWidgets('the outcome with its month, their subjects in the line', (
       tester,
     ) async {
       await open(tester, PaywallLook.c, prefs: _decides);
-      expect(headline(tester), 'For people who want to decide better.');
+      expect(headline(tester), 'Sharper by ${month()}');
       expect(
-        find.textContaining('from Psychology, Economics and Science'),
+        find.text(
+          'Your plan: Psychology, Economics and Science · 5 cards a day',
+        ),
         findsOneWidget,
       );
-      // The word it leans on is painted, and only that.
+      // The month is painted, and only that.
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-headline')),
@@ -407,24 +422,22 @@ void main() {
       );
     });
 
-    testWidgets('a reader who told it nothing: the door’s own words', (
+    testWidgets('a reader who told it nothing: five cards a day', (
       tester,
     ) async {
       await open(tester, PaywallLook.c);
-      expect(headline(tester), 'Be the one nobody fools.');
+      expect(headline(tester), 'Sharper by ${month()}');
       expect(
-        find.textContaining('Five cards a day at your level'),
+        find.text('Your plan: 5 cards a day, at your level'),
         findsOneWidget,
       );
     });
 
-    testWidgets('a door reached for one thing still opens on that thing', (
-      tester,
-    ) async {
+    testWidgets('every door opens on the same outcome', (tester) async {
       await open(tester, PaywallLook.c, source: 'journey', prefs: _decides);
-      expect(headline(tester), 'See how much you really know.');
+      expect(headline(tester), 'Sharper by ${month()}');
       await open(tester, PaywallLook.c, source: 'sixth card', prefs: _decides);
-      expect(headline(tester), 'All five, yours.');
+      expect(headline(tester), 'Sharper by ${month()}');
     });
 
     testWidgets('B, the same reader: the door’s own words', (tester) async {
@@ -621,7 +634,11 @@ void main() {
             l.perkReadTitle,
             l.perkReadShort,
           ]) {
-            expect(find.text(words), findsOneWidget, reason: '$source $words');
+            expect(
+              find.text(words),
+              look == PaywallLook.c ? findsWidgets : findsOneWidget,
+              reason: '$source $words',
+            );
           }
           // The way on, and what Apple asks for, on the screen.
           final Finder press = look == PaywallLook.d ? next : buy;

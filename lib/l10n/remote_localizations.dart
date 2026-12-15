@@ -8472,10 +8472,6 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallLangItalian') ?? _base.paywallLangItalian;
 
   @override
-  String get paywallFoldLine =>
-      _words.text('paywallFoldLine') ?? _base.paywallFoldLine;
-
-  @override
   String get paywallTlToday =>
       _words.text('paywallTlToday') ?? _base.paywallTlToday;
 
@@ -8501,11 +8497,209 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallTlStartLine') ?? _base.paywallTlStartLine;
 
   @override
-  String paywallMonthYear(String price) =>
-      _words.format('paywallMonthYear', localeName, {'price': price}) ??
-      _base.paywallMonthYear(price);
+  String paywallHeroTitle(String month) =>
+      _words.format('paywallHeroTitle', localeName, {'month': month}) ??
+      _base.paywallHeroTitle(month);
 
   @override
-  String get paywallBestValue =>
-      _words.text('paywallBestValue') ?? _base.paywallBestValue;
+  String paywallHeroPlan(String subjects) =>
+      _words.format('paywallHeroPlan', localeName, {'subjects': subjects}) ??
+      _base.paywallHeroPlan(subjects);
+
+  @override
+  String get paywallHeroPlanPlain =>
+      _words.text('paywallHeroPlanPlain') ?? _base.paywallHeroPlanPlain;
+
+  @override
+  String paywallFinishBy(String date) =>
+      _words.format('paywallFinishBy', localeName, {'date': date}) ??
+      _base.paywallFinishBy(date);
+
+  @override
+  String paywallYearTrial(int days) =>
+      _words.format('paywallYearTrial', localeName, {'days': days}) ??
+      _base.paywallYearTrial(days);
+
+  @override
+  String get paywallBilledYearly =>
+      _words.text('paywallBilledYearly') ?? _base.paywallBilledYearly;
+
+  @override
+  String get paywallBilledMonthly =>
+      _words.text('paywallBilledMonthly') ?? _base.paywallBilledMonthly;
+
+  @override
+  String paywallCancelBefore(String date) =>
+      _words.format('paywallCancelBefore', localeName, {'date': date}) ??
+      _base.paywallCancelBefore(date);
+
+  @override
+  String paywallTryFor(String price) =>
+      _words.format('paywallTryFor', localeName, {'price': price}) ??
+      _base.paywallTryFor(price);
+
+  @override
+  String get paywallContinue =>
+      _words.text('paywallContinue') ?? _base.paywallContinue;
+
+  @override
+  String get paywallTrialHowTitle =>
+      _words.text('paywallTrialHowTitle') ?? _base.paywallTrialHowTitle;
+
+  @override
+  String get paywallCompareTitle =>
+      _words.text('paywallCompareTitle') ?? _base.paywallCompareTitle;
+
+  @override
+  String get paywallCompareFree =>
+      _words.text('paywallCompareFree') ?? _base.paywallCompareFree;
+
+  @override
+  String get paywallCompareDaily =>
+      _words.text('paywallCompareDaily') ?? _base.paywallCompareDaily;
+
+  @override
+  String get paywallCompareWeekly =>
+      _words.text('paywallCompareWeekly') ?? _base.paywallCompareWeekly;
+
+  @override
+  String get libraryTitle => _words.text('libraryTitle') ?? _base.libraryTitle;
+
+  @override
+  String get libraryBooks => _words.text('libraryBooks') ?? _base.libraryBooks;
+
+  @override
+  String get libraryMyList =>
+      _words.text('libraryMyList') ?? _base.libraryMyList;
+
+  @override
+  String get libraryStarted =>
+      _words.text('libraryStarted') ?? _base.libraryStarted;
+
+  @override
+  String get libraryFinished =>
+      _words.text('libraryFinished') ?? _base.libraryFinished;
+
+  @override
+  String get libraryEmptyMyList =>
+      _words.text('libraryEmptyMyList') ?? _base.libraryEmptyMyList;
+
+  @override
+  String get libraryEmptyStarted =>
+      _words.text('libraryEmptyStarted') ?? _base.libraryEmptyStarted;
+
+  @override
+  String get libraryEmptyFinished =>
+      _words.text('libraryEmptyFinished') ?? _base.libraryEmptyFinished;
+
+  @override
+  String get libraryBrowseBooks =>
+      _words.text('libraryBrowseBooks') ?? _base.libraryBrowseBooks;
+
+  @override
+  String libraryProfileValue(int n) =>
+      _words.format('libraryProfileValue', localeName, {'n': n}) ??
+      _base.libraryProfileValue(n);
+
+  @override
+  String get bookAddToList =>
+      _words.text('bookAddToList') ?? _base.bookAddToList;
+
+  @override
+  String get bookRemoveFromList =>
+      _words.text('bookRemoveFromList') ?? _base.bookRemoveFromList;
+
+  @override
+  String get bookAddedToList =>
+      _words.text('bookAddedToList') ?? _base.bookAddedToList;
+
+  @override
+  String get bookRemovedFromList =>
+      _words.text('bookRemovedFromList') ?? _base.bookRemovedFromList;
+
+  @override
+  String sjKicker(String subject) =>
+      _words.format('sjKicker', localeName, {'subject': subject}) ??
+      _base.sjKicker(subject);
+
+  @override
+  String sjIdeasIn(int n, String subject) =>
+      _words.format('sjIdeasIn', localeName, {'n': n, 'subject': subject}) ??
+      _base.sjIdeasIn(n, subject);
+
+  @override
+  String get sjRight => _words.text('sjRight') ?? _base.sjRight;
+
+  @override
+  String get sjThisWeek => _words.text('sjThisWeek') ?? _base.sjThisWeek;
+
+  @override
+  String get sjToReview => _words.text('sjToReview') ?? _base.sjToReview;
+
+  @override
+  String get sjWeeks => _words.text('sjWeeks') ?? _base.sjWeeks;
+
+  @override
+  String get sjWeeksLine => _words.text('sjWeeksLine') ?? _base.sjWeeksLine;
+
+  @override
+  String sjWeeksEmpty(String subject) =>
+      _words.format('sjWeeksEmpty', localeName, {'subject': subject}) ??
+      _base.sjWeeksEmpty(subject);
+
+  @override
+  String get sjCourses => _words.text('sjCourses') ?? _base.sjCourses;
+
+  @override
+  String sjLessons(int done, int total) =>
+      _words.format('sjLessons', localeName, {'done': done, 'total': total}) ??
+      _base.sjLessons(done, total);
+
+  @override
+  String get sjContinue => _words.text('sjContinue') ?? _base.sjContinue;
+
+  @override
+  String get sjStart => _words.text('sjStart') ?? _base.sjStart;
+
+  @override
+  String get sjBooks => _words.text('sjBooks') ?? _base.sjBooks;
+
+  @override
+  String get sjFinished => _words.text('sjFinished') ?? _base.sjFinished;
+
+  @override
+  String sjReviewDue(int n) =>
+      _words.format('sjReviewDue', localeName, {'n': n}) ??
+      _base.sjReviewDue(n);
+
+  @override
+  String get sjReviewLine => _words.text('sjReviewLine') ?? _base.sjReviewLine;
+
+  @override
+  String sjLockedTitle(String subject) =>
+      _words.format('sjLockedTitle', localeName, {'subject': subject}) ??
+      _base.sjLockedTitle(subject);
+
+  @override
+  String sjLockedLine(String subject) =>
+      _words.format('sjLockedLine', localeName, {'subject': subject}) ??
+      _base.sjLockedLine(subject);
+
+  @override
+  String get sjUnlock => _words.text('sjUnlock') ?? _base.sjUnlock;
+
+  @override
+  String sjEntryStart(String subject) =>
+      _words.format('sjEntryStart', localeName, {'subject': subject}) ??
+      _base.sjEntryStart(subject);
+
+  @override
+  String sjEntryLevel(int level) =>
+      _words.format('sjEntryLevel', localeName, {'level': level}) ??
+      _base.sjEntryLevel(level);
+
+  @override
+  String sjEntryRight(int pct) =>
+      _words.format('sjEntryRight', localeName, {'pct': pct}) ??
+      _base.sjEntryRight(pct);
 }

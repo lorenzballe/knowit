@@ -57,6 +57,8 @@ import '../../explore_block.dart';
 import 'founders_block.dart' show FounderFace, FounderPhotoCredit, FounderWords;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
+import '../../../screens/reader_library_screen.dart'
+    show BookListButton, openReaderLibrary;
 
 /// The block: see the library's own words.
 /// A book's title by its id, from the bank; the id when it is not there.
@@ -101,13 +103,25 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       title: section.title(host.language),
       line: section.subtitle(host.language),
       // Every book at once, on a page of its own: the library.
-      trailing: books.length > 3
-          ? ShelfLink(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // The reader's own shelves: their list, begun, finished.
+          ShelfLink(
+            key: const ValueKey('books-my-library'),
+            label: context.l10n.libraryTitle,
+            onTap: () => openReaderLibrary(context, app, from: 'explore'),
+          ),
+          if (books.length > 3) ...[
+            const SizedBox(width: 14),
+            ShelfLink(
               key: const ValueKey('books-see-all'),
               label: context.l10n.booksSeeAll,
               onTap: () => openLibrary(context, app, weekly: weekly),
-            )
-          : null,
+            ),
+          ],
+        ],
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -835,6 +849,8 @@ class BookScreen extends StatelessWidget {
             header: Row(
               children: [
                 BackCircle(onPressed: () => Navigator.of(context).pop()),
+                const Spacer(),
+                BookListButton(app: app, book: book),
               ],
             ),
             builder: (context, top) => ListView(

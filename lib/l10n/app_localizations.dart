@@ -12375,12 +12375,6 @@ abstract class AppLocalizations {
   /// **'Italian'**
   String get paywallLangItalian;
 
-  /// No description provided for @paywallFoldLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Five cards a day at your level, until they stick.'**
-  String get paywallFoldLine;
-
   /// No description provided for @paywallTlToday.
   ///
   /// In en, this message translates to:
@@ -12417,17 +12411,311 @@ abstract class AppLocalizations {
   /// **'Your plan starts. Cancel before and pay nothing'**
   String get paywallTlStartLine;
 
-  /// No description provided for @paywallMonthYear.
+  /// Paywall headline: the reader is sharper by a month eight weeks from today. month is the month's name, painted.
   ///
   /// In en, this message translates to:
-  /// **'{price} a year'**
-  String paywallMonthYear(String price);
+  /// **'Sharper by {month}'**
+  String paywallHeroTitle(String month);
 
-  /// No description provided for @paywallBestValue.
+  /// Under the paywall headline: the reader's top subjects and five cards a day.
   ///
   /// In en, this message translates to:
-  /// **'Best value'**
-  String get paywallBestValue;
+  /// **'Your plan: {subjects} · 5 cards a day'**
+  String paywallHeroPlan(String subjects);
+
+  /// Under the paywall headline when the reader picked no subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan: 5 cards a day, at your level'**
+  String get paywallHeroPlanPlain;
+
+  /// Paywall pill: date eight weeks from today.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your path by {date}'**
+  String paywallFinishBy(String date);
+
+  /// Paywall yearly plan row, under its name: the free trial's length.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial'**
+  String paywallYearTrial(int days);
+
+  /// Paywall yearly plan row without a trial.
+  ///
+  /// In en, this message translates to:
+  /// **'billed once a year'**
+  String get paywallBilledYearly;
+
+  /// Paywall monthly plan row, under its name.
+  ///
+  /// In en, this message translates to:
+  /// **'billed every month'**
+  String get paywallBilledMonthly;
+
+  /// Over the paywall button: cancel before the trial's last day.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel before {date} and pay nothing'**
+  String paywallCancelBefore(String date);
+
+  /// Paywall button with a free trial; price is zero in the store's currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Try for {price}'**
+  String paywallTryFor(String price);
+
+  /// Paywall button without a free trial.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get paywallContinue;
+
+  /// Paywall section heading over the trial timeline.
+  ///
+  /// In en, this message translates to:
+  /// **'How your free trial works'**
+  String get paywallTrialHowTitle;
+
+  /// Paywall section heading: free plan against Astute+.
+  ///
+  /// In en, this message translates to:
+  /// **'Free vs Astute+'**
+  String get paywallCompareTitle;
+
+  /// Paywall comparison table: the free plan's column.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get paywallCompareFree;
+
+  /// Paywall comparison row: five daily cards, on both plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Five cards a day'**
+  String get paywallCompareDaily;
+
+  /// Paywall comparison row: the free book of the week, on both plans.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s book'**
+  String get paywallCompareWeekly;
+
+  /// Reader's Library (Profile and Explore books): libraryTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get libraryTitle;
+
+  /// Reader's Library (Profile and Explore books): libraryBooks
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get libraryBooks;
+
+  /// Reader's Library (Profile and Explore books): libraryMyList
+  ///
+  /// In en, this message translates to:
+  /// **'My list'**
+  String get libraryMyList;
+
+  /// Reader's Library (Profile and Explore books): libraryStarted
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get libraryStarted;
+
+  /// Reader's Library (Profile and Explore books): libraryFinished
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get libraryFinished;
+
+  /// Reader's Library (Profile and Explore books): libraryEmptyMyList
+  ///
+  /// In en, this message translates to:
+  /// **'Save a book from its page to read it later.'**
+  String get libraryEmptyMyList;
+
+  /// Reader's Library (Profile and Explore books): libraryEmptyStarted
+  ///
+  /// In en, this message translates to:
+  /// **'Books you begin show up here.'**
+  String get libraryEmptyStarted;
+
+  /// Reader's Library (Profile and Explore books): libraryEmptyFinished
+  ///
+  /// In en, this message translates to:
+  /// **'Books you read to the end show up here.'**
+  String get libraryEmptyFinished;
+
+  /// Reader's Library (Profile and Explore books): libraryBrowseBooks
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the books'**
+  String get libraryBrowseBooks;
+
+  /// Reader's Library (Profile and Explore books): libraryProfileValue
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Your books and cards} =1{1 book on your list} other{{n} books on your list}}'**
+  String libraryProfileValue(int n);
+
+  /// Reader's Library (Profile and Explore books): bookAddToList
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my list'**
+  String get bookAddToList;
+
+  /// Reader's Library (Profile and Explore books): bookRemoveFromList
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from my list'**
+  String get bookRemoveFromList;
+
+  /// Reader's Library (Profile and Explore books): bookAddedToList
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your list'**
+  String get bookAddedToList;
+
+  /// Reader's Library (Profile and Explore books): bookRemovedFromList
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from your list'**
+  String get bookRemovedFromList;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {subject} journey'**
+  String sjKicker(String subject);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{idea learned in {subject}} other{ideas learned in {subject}}}'**
+  String sjIdeasIn(int n, String subject);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get sjRight;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get sjThisWeek;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get sjToReview;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last eight weeks'**
+  String get sjWeeks;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas learned each week'**
+  String get sjWeeksLine;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Read a few {subject} cards and your weeks fill in here.'**
+  String sjWeeksEmpty(String subject);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses'**
+  String get sjCourses;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} lessons'**
+  String sjLessons(int done, int total);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get sjContinue;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get sjStart;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get sjBooks;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get sjFinished;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One idea to review} other{{n} ideas to review}}'**
+  String sjReviewDue(int n);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer them again before they fade.'**
+  String get sjReviewLine;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'See your whole {subject} journey'**
+  String sjLockedTitle(String subject);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your accuracy, your weeks, your courses and books, and what to review before it fades. All of it in {subject}.'**
+  String sjLockedLine(String subject);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with Astute+'**
+  String get sjUnlock;
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your {subject} journey'**
+  String sjEntryStart(String subject);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String sjEntryLevel(int level);
+
+  /// Subject journey page / Explore entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% right'**
+  String sjEntryRight(int pct);
 }
 
 class _AppLocalizationsDelegate

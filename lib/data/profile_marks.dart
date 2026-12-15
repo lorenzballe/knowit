@@ -15,6 +15,17 @@ abstract final class ProfileMarks {
   static const String bookmark =
       'M7 3h10a2 2 0 0 1 2 2v16l-7-4.2L5 21V5a2 2 0 0 1 2-2z';
 
+  /// A book: two pages open.
+  static const String book =
+      'M3.5 5.5c2.8-1 5.7-.8 8.5 1v13c-2.8-1.8-5.7-2-8.5-1z '
+      'M20.5 5.5c-2.8-1-5.7-.8-8.5 1v13c2.8-1.8 5.7-2 8.5-1z';
+
+  /// Begun: a page turning on.
+  static const String started = 'M8 5.5v13l10-6.5z';
+
+  /// Read to the end.
+  static const String finished = 'M5 12.5l4.5 4.5L19 7.5';
+
   /// Liked.
   static final String heart = kSubjectIcons['Human body']!;
 

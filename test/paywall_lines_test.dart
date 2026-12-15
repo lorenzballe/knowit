@@ -199,7 +199,7 @@ void main() {
       expect(_en.paywallWarnBefore, 'We warn you two days before the charge');
     });
 
-    testWidgets('in the timeline over the plans, on a plan that starts '
+    testWidgets('in the timeline under the fold, on a plan that starts '
         'with free days, and the way out under the button', (tester) async {
       await open(tester);
       final Finder timeline = find.byKey(const ValueKey('paywall-timeline'));
@@ -213,7 +213,10 @@ void main() {
       expect(find.text(_en.paywallTlDay(12)), findsOneWidget);
       expect(find.text(_en.paywallTlDay(14)), findsOneWidget);
       expect(
-        find.descendant(of: under, matching: find.text(_en.cancelAnyTime)),
+        find.descendant(
+          of: under,
+          matching: find.textContaining('Cancel before'),
+        ),
         findsOneWidget,
       );
     });
@@ -226,10 +229,7 @@ void main() {
       }
       expect(find.text(_en.paywallTlRemindLine), findsNothing);
       expect(
-        find.descendant(
-          of: under,
-          matching: find.text(_en.paywallChargedToday),
-        ),
+        find.descendant(of: under, matching: find.text(_en.cancelAnyTime)),
         findsOneWidget,
       );
     });

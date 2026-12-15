@@ -8939,10 +8939,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get paywallLangItalian => 'italiano';
 
   @override
-  String get paywallFoldLine =>
-      'Cinque carte al giorno al tuo livello, finché restano.';
-
-  @override
   String get paywallTlToday => 'Oggi';
 
   @override
@@ -8965,10 +8961,210 @@ class AppLocalizationsIt extends AppLocalizations {
       'Parte il piano. Annulla prima e non paghi nulla';
 
   @override
-  String paywallMonthYear(String price) {
-    return '$price all\'anno';
+  String paywallHeroTitle(String month) {
+    return 'Più sveglio a $month';
   }
 
   @override
-  String get paywallBestValue => 'Più conveniente';
+  String paywallHeroPlan(String subjects) {
+    return 'Il tuo piano: $subjects · 5 carte al giorno';
+  }
+
+  @override
+  String get paywallHeroPlanPlain =>
+      'Il tuo piano: 5 carte al giorno, al tuo livello';
+
+  @override
+  String paywallFinishBy(String date) {
+    return 'Completa il tuo percorso entro il $date';
+  }
+
+  @override
+  String paywallYearTrial(int days) {
+    return '$days giorni di prova gratuita';
+  }
+
+  @override
+  String get paywallBilledYearly => 'addebitato una volta all’anno';
+
+  @override
+  String get paywallBilledMonthly => 'addebitato ogni mese';
+
+  @override
+  String paywallCancelBefore(String date) {
+    return 'Disdici prima del $date e non paghi nulla';
+  }
+
+  @override
+  String paywallTryFor(String price) {
+    return 'Prova a $price';
+  }
+
+  @override
+  String get paywallContinue => 'Continua';
+
+  @override
+  String get paywallTrialHowTitle => 'Come funziona la prova gratuita';
+
+  @override
+  String get paywallCompareTitle => 'Gratis o Astute+';
+
+  @override
+  String get paywallCompareFree => 'Gratis';
+
+  @override
+  String get paywallCompareDaily => 'Cinque carte al giorno';
+
+  @override
+  String get paywallCompareWeekly => 'Il libro della settimana';
+
+  @override
+  String get libraryTitle => 'Libreria';
+
+  @override
+  String get libraryBooks => 'Libri';
+
+  @override
+  String get libraryMyList => 'La mia lista';
+
+  @override
+  String get libraryStarted => 'Iniziati';
+
+  @override
+  String get libraryFinished => 'Finiti';
+
+  @override
+  String get libraryEmptyMyList =>
+      'Salva un libro dalla sua pagina per leggerlo più tardi.';
+
+  @override
+  String get libraryEmptyStarted => 'Qui trovi i libri che inizi.';
+
+  @override
+  String get libraryEmptyFinished => 'Qui trovi i libri letti fino in fondo.';
+
+  @override
+  String get libraryBrowseBooks => 'Sfoglia i libri';
+
+  @override
+  String libraryProfileValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n libri nella tua lista',
+      one: '1 libro nella tua lista',
+      zero: 'I tuoi libri e le tue card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookAddToList => 'Salva nella mia lista';
+
+  @override
+  String get bookRemoveFromList => 'Togli dalla mia lista';
+
+  @override
+  String get bookAddedToList => 'Salvato nella tua lista';
+
+  @override
+  String get bookRemovedFromList => 'Tolto dalla tua lista';
+
+  @override
+  String sjKicker(String subject) {
+    return 'Il tuo percorso in $subject';
+  }
+
+  @override
+  String sjIdeasIn(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'idee imparate in $subject',
+      one: 'idea imparata in $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjRight => 'Giuste';
+
+  @override
+  String get sjThisWeek => 'Questa settimana';
+
+  @override
+  String get sjToReview => 'Da ripassare';
+
+  @override
+  String get sjWeeks => 'Le tue ultime otto settimane';
+
+  @override
+  String get sjWeeksLine => 'Idee imparate ogni settimana';
+
+  @override
+  String sjWeeksEmpty(String subject) {
+    return 'Leggi qualche carta di $subject e qui si riempiono le tue settimane.';
+  }
+
+  @override
+  String get sjCourses => 'Corsi';
+
+  @override
+  String sjLessons(int done, int total) {
+    return '$done lezioni su $total';
+  }
+
+  @override
+  String get sjContinue => 'Continua';
+
+  @override
+  String get sjStart => 'Inizia';
+
+  @override
+  String get sjBooks => 'Libri';
+
+  @override
+  String get sjFinished => 'Finito';
+
+  @override
+  String sjReviewDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n idee da ripassare',
+      one: 'Un\'idea da ripassare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sjReviewLine => 'Rispondi di nuovo prima che sbiadiscano.';
+
+  @override
+  String sjLockedTitle(String subject) {
+    return 'Vedi tutto il tuo percorso in $subject';
+  }
+
+  @override
+  String sjLockedLine(String subject) {
+    return 'La tua precisione, le tue settimane, i corsi e i libri, e cosa ripassare prima che sbiadisca. Tutto in $subject.';
+  }
+
+  @override
+  String get sjUnlock => 'Sblocca con Astute+';
+
+  @override
+  String sjEntryStart(String subject) {
+    return 'Inizia il tuo percorso in $subject';
+  }
+
+  @override
+  String sjEntryLevel(int level) {
+    return 'Livello $level';
+  }
+
+  @override
+  String sjEntryRight(int pct) {
+    return '$pct% giuste';
+  }
 }
