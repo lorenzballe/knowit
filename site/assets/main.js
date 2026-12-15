@@ -408,6 +408,9 @@
   }
   // Where there is no pointer to hover with, a tap turns a card round.
   if (!finePointer) $$('.orb').forEach(orb => orb.addEventListener('click', () => orb.classList.toggle('turned')));
+  // A card around the phone with a chart turns over by itself now and then,
+  // so that its chart is seen; it waits while the page is hidden.
+  if (!still) setInterval(() => { if (!document.hidden) $$('.orb.charted:not(:hover)').forEach(orb => orb.classList.toggle('turned')); }, 5200);
 
   // Every card's question is set as the app's cards set theirs: in the middle
   // of the room under the subject, as large as that room holds between the

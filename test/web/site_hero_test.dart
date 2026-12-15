@@ -1,7 +1,8 @@
 // The cards on the landing page's first screen (tool/site/README.md): the
 // pool the page deals today's nine from, five on the phone's shelf and four
 // around it, set in type as the app sets a question. Every one must be a
-// card the app deals, a pick of three, with the bank's own words
+// card the app deals, a pick of three, with the bank's own words and,
+// turned over, its answer and its chart
 // (tool/site/hero_pool.py copies them in), named for its subject as the
 // page's script expects: the subject is read from the card's id, painted in
 // the colour the page gives that subject, in the ink the app gives it.
@@ -13,6 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/explore_mix.dart' show subjectKeyOf;
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/models/diagram.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/state/app_state.dart';
 
@@ -23,6 +25,8 @@ typedef _Entry = ({
   int c,
   String d,
   String k,
+  String a,
+  Map<String, Object?>? g,
 });
 
 void main() {
@@ -31,19 +35,28 @@ void main() {
   final int to = page.indexOf('// /@pool');
   final String block = page.substring(from, to);
   final String after = page.substring(to, page.indexOf('</script>', to));
-  final String s = r'"((?:[^"\\]|\\.)*)"';
+  // One card a line, written as JSON with its keys bare: quoted, it is JSON.
+  final RegExp key = RegExp(r'([{,\[] ?)(id|q|o|c|d|k|a|g|t|u|r|n): ');
   final List<_Entry> pool = [
-    for (final RegExpMatch m in RegExp(
-      '\\{ id: $s, q: $s, o: \\[$s, $s, $s\\], c: (\\d), d: $s, k: $s \\}',
-    ).allMatches(block))
-      (
-        id: jsonDecode('"${m.group(1)}"') as String,
-        q: jsonDecode('"${m.group(2)}"') as String,
-        o: [for (final int g in [3, 4, 5]) jsonDecode('"${m.group(g)}"') as String],
-        c: int.parse(m.group(6)!),
-        d: jsonDecode('"${m.group(7)}"') as String,
-        k: jsonDecode('"${m.group(8)}"') as String,
-      ),
+    for (final String l in block.split('\n'))
+      if (l.trimLeft().startsWith('{ id: '))
+        (() {
+          final String json = l
+              .trim()
+              .replaceAll(RegExp(r',$'), '')
+              .replaceAllMapped(key, (m) => '${m[1]}"${m[2]}": ');
+          final Map<String, Object?> m = jsonDecode(json) as Map<String, Object?>;
+          return (
+            id: m['id']! as String,
+            q: m['q']! as String,
+            o: (m['o']! as List<Object?>).cast<String>(),
+            c: m['c']! as int,
+            d: m['d']! as String,
+            k: m['k']! as String,
+            a: m['a']! as String,
+            g: m['g'] as Map<String, Object?>?,
+          );
+        })(),
   ];
   final Map<String, String> colours = {
     for (final RegExpMatch m in RegExp(
@@ -90,6 +103,30 @@ void main() {
       expect(e.c, pick.correct);
       expect(e.d, card.difficulty.name);
       expect(e.k, card.barMove);
+      // Turned over: the answer in the bank's words, and its chart, drawn
+      // as the app draws bars or a split, from the bank's own figures.
+      expect(e.a, card.answer);
+      final Diagram? drawn = card.diagram;
+      if (drawn is BarsDiagram || drawn is SplitDiagram) {
+        expect(e.g, isNotNull, reason: 'its chart is left out');
+        final List<DiagramItem> items = drawn is BarsDiagram
+            ? drawn.items
+            : (drawn as SplitDiagram).parts;
+        expect(e.g!['t'], drawn is BarsDiagram ? 'bars' : 'split');
+        expect(e.g!['u'], drawn is BarsDiagram ? drawn.unit : (drawn as SplitDiagram).unit);
+        expect(e.g!['n'], drawn!.caption);
+        if (drawn is BarsDiagram) expect(drawn.log, isFalse, reason: 'drawn on a straight axis');
+        final List<Object?> rows = e.g!['r']! as List<Object?>;
+        expect(rows, hasLength(items.length));
+        for (int i = 0; i < items.length; i++) {
+          final List<Object?> row = rows[i]! as List<Object?>;
+          expect(row[0], items[i].label);
+          expect((row[1]! as num).toDouble(), items[i].value);
+          expect(row.length == 3, items[i].highlight, reason: items[i].label);
+        }
+      } else {
+        expect(e.g, isNull, reason: 'a chart the app does not draw on the card');
+      }
       final String subject = e.id.split('-').first;
       expect(subjectKeyOf(card), subject);
       expect(colours[subject], AppState.hexOf(card.color), reason: subject);

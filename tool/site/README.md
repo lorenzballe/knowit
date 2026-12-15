@@ -110,28 +110,47 @@ running: the page's own script (`site/index.html`, after the phone) deals
 them from the date, out of a pool written into it, and `site/assets/main.js`
 moves them.
 
-They are set in type, with no drawings: the owner found the drawn ones
-looked cheap beside the phone (December 2026) and asked for questions that
-make a reader sharp, set like a magazine's cover. The card on the phone is
-the app's own card in words, drawn to its measures (`lib/widgets/pill_card.dart`
-and Today on a 402 by 874 phone): the subject, the question as large as its
-room holds, the three answers, how hard it is; a pick lights the right one
-and says the line to keep. The four around it carry their subject's mark,
-large and faint, off a corner, and turn over to the answer.
+They are set in type: the owner found the drawn ones looked cheap beside
+the phone (December 2026) and asked for questions that make a reader sharp,
+set like a magazine's cover. The card on the phone is the app's own card in
+words, drawn to its measures (`lib/widgets/pill_card.dart` and Today on a
+402 by 874 phone, the card 18 points under the Today row, 366 wide, the
+next one peeking 6 points under it): the subject, the question as large as
+its room holds, the three answers in the app's boxes, how hard it is. A pick
+keeps the answer taken and asks How sure are you? from 50 to 90 per cent, as
+the app does; a level turns the card over to Right or Not quite, the answer,
+its chart where the card has one, and the line to keep, the answer set no
+larger than the card holds. The four around it turn over to the answer, and
+a card with a chart shows it there, turning by itself. No subject mark sits
+large behind any of them: the owner saw it run over the words (December
+2026).
 
-The pool is 76 questions that ask (pickOne), three or four for each of the
-21 subjects, chosen by eye for what makes a reader stop and wonder, leaving
-out war, politics, death and the grim. `tool/site/hero_pool.py` holds the
-list and copies each card's words from the bank into the page, between
-`// @pool` and `// /@pool`; nothing is written by hand. The cards stay in
-English on the Italian page, as the app deals them.
+The pool is 72 questions that ask (pickOne), three or four for each of the
+21 subjects, chosen by eye for what makes a reader stop and want to answer
+(a surprising figure, a fact that runs against intuition, an everyday
+mystery, a what happens if), never rote trivia (no what year, who
+invented, where was it founded: the owner wants questions to reason out,
+not to remember), leaving out war, politics, death and the grim. Thirteen carry a
+chart the app draws on the card turned over (bars or a split, in the bank's
+own figures): one leads the phone every day, and the ring shows at most one
+more. `tool/site/hero_pool.py` holds the list and copies each card's words,
+answer and chart from the bank into the page, between `// @pool` and
+`// /@pool`; nothing is written by hand. The cards stay in English on the
+Italian page, as the app deals them.
 
 `python3 tool/site/hero_pool.py --check` fails when the page's words are not
 the bank's, and `test/web/site_hero_test.dart` checks that every card is in
 the bank, dealt, a pick of three, with the bank's question, answers, right
-answer, difficulty and line to keep, and named, coloured and inked for its
-subject as the page expects. To change the pool, change the list in
-`hero_pool.py` and run it.
+answer, difficulty, line to keep, answer and chart, and named, coloured and
+inked for its subject as the page expects. To change the pool, change the
+list in `hero_pool.py` and run it.
+
+Nothing the site shows of a card scrolls inside it: neither a card of the
+first screen, picked and turned over, nor a card of Today's challenge opened
+on its own page (`/c/<id>`), on a phone or a computer. `node
+tool/site/fit_check.js <served site> <its five/>` opens every one, in both
+languages, and fails on any that would (it needs Playwright; how to run it
+is at its top).
 
 # Today's challenge
 

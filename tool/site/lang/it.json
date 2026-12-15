@@ -297,5 +297,9 @@
  "Medium": "Media",
  "Hard": "Difficile",
  "Medium · commit, then turn it.": "Media · scegli prima di girarla.",
- "A Nature card answered: a forecast's 30 per cent chance of rain, the answer picked, and How sure are you? from 50 to 90 per cent": "Una carta di Natura con la risposta scelta: un 30 per cento di probabilità di pioggia in una previsione, e Quanto sei sicuro? dal 50 al 90 per cento"
+ "A Nature card answered: a forecast's 30 per cent chance of rain, the answer picked, and How sure are you? from 50 to 90 per cent": "Una carta di Natura con la risposta scelta: un 30 per cento di probabilità di pioggia in una previsione, e Quanto sei sicuro? dal 50 al 90 per cento",
+ "Being right matters less than knowing how often you are.": "Avere ragione conta meno che sapere quanto spesso ce l’hai.",
+ "Right.": "Giusto.",
+ "Not quite.": "Non proprio.",
+ "You were {n}% sure.": "Eri sicuro al {n}%."
 }

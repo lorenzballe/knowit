@@ -95,7 +95,11 @@ class Languages(unittest.TestCase):
         self.assertIn('data-t-medium="Media"', page)
         self.assertIn("science: ['Scienza', '#00E5A0']", page)
         self.assertIn('q: "Averaged over time, which planet is closest to Earth?"', page)
-        self.assertIn("shelf.dataset.tCommit", read("index.html"))
+        self.assertIn("const t = shelf ? shelf.dataset : {};", read("index.html"))
+        self.assertIn("t.tCommit.replace('{d}'", read("index.html"))
+        # Picked, it asks how sure, and turned over it says so, in Italian.
+        self.assertIn('data-t-sure="Quanto sei sicuro?"', page)
+        self.assertIn('data-t-was="Eri sicuro al {n}%."', page)
 
     def test_each_page_picks_its_language_before_it_is_drawn(self):
         english = chrome.lang_script("en", "/")
