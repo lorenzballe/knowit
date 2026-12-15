@@ -6,6 +6,8 @@
 // draw is not counted as shown.
 //
 //   flutter test test/explore/host_test.dart
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +27,7 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/trace.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/pull_refresh.dart' show PagePullSliver;
 
 import 'core_harness.dart';
 
@@ -234,6 +237,67 @@ void main() {
     // A new round, said: with no feed to deal again, nothing is new.
     expect(sink.last('explore refreshed')!['round'], 1);
     expect(find.byKey(const ValueKey('explore-fresh')), findsOneWidget);
+  });
+
+  testWidgets('on an iPhone the pull is iOS\'s: the shelves come down, '
+      'and the spinner stands in the room they open under the status bar, '
+      'never under the time nor over the subjects; let go, the page comes '
+      'again', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    tester.view.padding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
+    addTearDown(tester.view.resetPadding);
+    final List<Pill> cards = PillBank.cards.sublist(10, 13);
+    final AppState app = await readyApp();
+    _adopt({
+      'sections': [
+        {
+          'id': 'picked',
+          'block': 'list',
+          'source': {
+            'ids': [for (final p in cards) p.id],
+          },
+        },
+      ],
+    });
+    await _pumpScreen(tester, app, size: const Size(390, 852));
+    expect(find.byKey(const ValueKey('explore-refresh')), findsOneWidget);
+    // No Material disc over the page.
+    expect(find.byType(RefreshIndicator), findsNothing);
+    final Finder head = find.byKey(const ValueKey('explore-head'));
+    final Finder mark = find.byKey(const ValueKey('pull-mark'));
+    final double rest = tester.getTopLeft(head).dy;
+    expect(mark, findsNothing);
+
+    final TestGesture finger = await tester.startGesture(
+      tester.getCenter(find.byType(CustomScrollView).first),
+    );
+    double last = rest;
+    for (int i = 0; i < 16; i++) {
+      await finger.moveBy(const Offset(0, 24));
+      await tester.pump(const Duration(milliseconds: 16));
+      final double pulled = tester.getTopLeft(head).dy - rest;
+      // The page follows the finger down, never back up.
+      expect(tester.getTopLeft(head).dy, greaterThanOrEqualTo(last - 0.01));
+      last = tester.getTopLeft(head).dy;
+      if (pulled > 24) {
+        final Rect spinner = tester.getRect(mark);
+        // Under the status bar's line, above the subjects' row.
+        expect(spinner.top, greaterThanOrEqualTo(59 - 0.01));
+        expect(spinner.bottom, lessThanOrEqualTo(59 + pulled + 0.01));
+      }
+    }
+    expect(last - rest, greaterThan(PagePullSliver.trigger));
+    await finger.up();
+    for (int i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(tester.takeException(), isNull);
+    expect(sink.last('explore refreshed'), isNotNull);
+    // Back where it rests, nothing left over it.
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(tester.getTopLeft(head).dy, closeTo(rest, 0.5));
+    expect(mark, findsNothing);
   });
 
   testWidgets('a card opened from a section opens among the section\'s '

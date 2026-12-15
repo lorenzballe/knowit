@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:purchases_flutter/purchases_flutter.dart';
 
@@ -532,9 +533,7 @@ class ProfileScreen extends StatelessWidget {
                 key: const ValueKey('profile-library'),
                 mark: ProfileMarks.book,
                 label: context.l10n.libraryTitle,
-                value: context.l10n.libraryProfileValue(
-                  app.bookListIds.length,
-                ),
+                value: context.l10n.libraryProfileValue(app.bookListIds.length),
                 onTap: () => openReaderLibrary(
                   context,
                   app,
@@ -923,7 +922,19 @@ class ProfileScreen extends StatelessWidget {
     // arrives from the tip; nothing at any other time.
     return Stack(
       children: [
-        page,
+        // The reader's own finger on the page puts the guide away: a page
+        // that went on gliding and lighting under it fought the finger.
+        NotificationListener<UserScrollNotification>(
+          onNotification: (n) {
+            if (n.depth == 0 &&
+                n.metrics.axis == Axis.vertical &&
+                n.direction != ScrollDirection.idle) {
+              guide!.stop();
+            }
+            return false;
+          },
+          child: page,
+        ),
         Positioned(
           left: 16,
           right: 16,
