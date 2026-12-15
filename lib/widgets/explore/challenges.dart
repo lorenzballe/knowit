@@ -473,7 +473,9 @@ class _ChallengePagerState extends State<ChallengePager> {
                 itemBuilder: (context, i) => page(i),
               ),
             ),
-            const SizedBox(height: 8),
+            // The dots straight under the tiles' ledges: their own padding
+            // is the room above and below them, so the section ends where
+            // the others do, not a strip of black further down.
             ChallengeDots(controller: _pages, count: _count, onPick: _go),
           ],
         );
@@ -535,10 +537,9 @@ class ChallengeDots extends StatelessWidget {
                     behavior: HitTestBehavior.opaque,
                     onTap: () => onPick(i),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 3,
-                        vertical: 12,
-                      ),
+                      // Room to tap above the dot, none under it: the
+                      // next section's own gap is the room below.
+                      padding: const EdgeInsets.fromLTRB(3, 8, 3, 0),
                       child: Builder(
                         builder: (context) {
                           final double near = (1 - (at - i).abs()).clamp(
