@@ -70,6 +70,47 @@ void main() {
       m.group(1)!,
   };
 
+  // The drawn ones (hero_pool.py, PAGES): one in front on the phone every
+  // day, the bank's own page, live once in front.
+  final int pFrom = page.indexOf('// @pages');
+  final int pTo = page.indexOf('// /@pages');
+  final List<Map<String, Object?>> drawn = [
+    for (final String l in page.substring(pFrom, pTo).split('\n'))
+      if (l.trimLeft().startsWith('{ p: '))
+        jsonDecode(
+          l
+              .trim()
+              .replaceAll(RegExp(r',$'), '')
+              .replaceAllMapped(RegExp(r'([{,] ?)(p|q|l): '), (m) => '${m[1]}"${m[2]}": '),
+        ) as Map<String, Object?>,
+  ];
+
+  test('a drawn card for every day', () {
+    expect(pFrom, greaterThan(0));
+    expect(drawn.length, greaterThanOrEqualTo(pool.length ~/ 9));
+    expect({for (final d in drawn) d['p']}, hasLength(drawn.length));
+  });
+
+  for (final Map<String, Object?> d in drawn) {
+    test('drawn: ${d['p']}', () {
+      final String id = d['p']! as String;
+      final Pill? card = PillBank.byId(id);
+      expect(card, isNotNull, reason: 'not in the bank');
+      expect(PillBank.cards.any((p) => p.id == id), isTrue, reason: 'not dealt');
+      expect(card!.mature, isFalse);
+      expect(card.web, isNotNull, reason: 'not a drawn card');
+      expect(card.web!.showable, isTrue);
+      expect(card.web!.ground, isNull, reason: 'drawn on its subject, as the page paints it');
+      expect(d['q'], card.question);
+      expect(d['l'], card.web!.label);
+      expect(File('web/cards/pages/$id.html').existsSync(), isTrue);
+      expect(File('web/cards/thumbs/large/$id-front.webp').existsSync(), isTrue);
+      final String subject = id.split('-').first;
+      expect(subjectKeyOf(card), subject);
+      expect(colours[subject], AppState.hexOf(card.color), reason: subject);
+    });
+  }
+
   test('the pool is there, large enough for a different nine every day', () {
     // Every entry between the marks was read.
     expect(pool.length, RegExp(r'\{ id: ').allMatches(block).length);

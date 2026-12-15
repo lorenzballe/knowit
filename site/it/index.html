@@ -228,6 +228,20 @@
       { id: "weird_facts-dates-10", q: "Visa and refugee records show a huge spike of birthdays on 1 January. What mainly produces it?", o: ["Clerks filling in an unknown birth date", "Couples conceiving in the spring holidays", "Families timing births for tax years"], c: 0, d: "medium", k: "Before explaining a pattern in records, ask how the records were filled in.", a: "Clerks filling in an unknown birth date. Where births went unregistered, as in wartime Afghanistan, forms still demand a date, and 1 January is the default; US immigration files carry it for many refugees whose papers had no date. These birthdays mark a form being filled in, not a delivery." },
       { id: "weird_facts-goosebumps-4", q: "When music gives a listener chills, when does the brain start releasing dopamine?", o: ["Only at the moment of the chill", "Only once the music has stopped", "Already in the seconds before it"], c: 2, d: "medium", k: "Much of a pleasure is paid out in waiting for it.", a: "Already in the seconds before it. Scanning listeners with PET, Salimpoor and colleagues found dopamine released in the caudate while they anticipated a favourite passage, and in the nucleus accumbens at the peak itself. Two regions, two moments: the wanting and the having. A familiar crescendo pays out before it arrives." }      // /@pool
       ];
+      // And the drawn ones, one on the phone every day, in front: the bank's
+      // own pages, as the app shows them, first as their picture and then,
+      // in front and in sight, live (main.js). Copied by hero_pool.py too.
+      const PAGES = [
+      // @pages
+      { p: "space-nearest-day", q: "When in the year does the Earth pass closest to the Sun?", l: "The Earth's orbit drawn to scale on a night sky, with the months around it. You drag the Earth to where you think it passes nearest the Sun; then it runs on to early January and the two distances appear." },
+      { p: "maths-coin-rotation-paradox", q: "Roll a coin around an identical coin. How many times does it turn?", l: "A coin rolls around an identical fixed coin. A scale with a draggable pin asks the reader to guess how many turns the rolling coin makes, then how sure they are. The reader can also drag the coin to roll it around." },
+      { p: "science-pinhole-sun-image", q: "How does a tiny hole in paper make a picture of the sun?", l: "A quiz asks how a tiny hole in paper makes a round bright spot that is a picture of the sun. Four choices are offered: the top of the bright spot, the bottom of the bright spot, all over the spot evenly, or the bottom of the spot. It then asks where on the wall light from the sun's red top edge lands." },
+      { p: "science-hanging-wheel-precession", q: "A spinning wheel hangs from one end of its axle. Where does it go?", l: "A diagram of a spinning wheel hanging from one end of its axle, with a spin arrow and a weight's twist arrow at right angles to it. The reader is asked to drag an arrow to show where the wheel goes once let go." },
+      { p: "thinking-noisy-tit-for-tat", q: "Two Tit for Tats mishear one move. How much long-run score survives?", l: "Astute free card on game theory. Asks how much long-run score survives when two Tit for Tat players mishear one move. Options: nearly all, about two-thirds, about one-third. Reader bets, then watches one misread play out." },
+      { p: "space-dzhanibekov-flip", q: "Spin a T-handle in zero-G. Which spin keeps flipping over?", l: "Card asking which of three spins of a T-handle in zero gravity keeps flipping over: around the bar, around the stem, or flat like a propeller. The reader picks one, then rates how sure they are." },
+      { p: "history-straight-ramp-waste", q: "Why couldn't the Egyptians just use one long, straight ramp?", l: "A diagram of a pyramid with a straight ramp climbing to its top, drawn as a large wedge that looks bigger than the pyramid. A draggable bar asks how much stone that straight ramp would need." },
+      { p: "science-light-fields-in-phase", q: "In a light wave, how do the electric and magnetic fields line up?", l: "Quiz asking how the electric and magnetic fields in a light wave line up. Four options are offered, each describing their angle and peak timing. Tapping the wave pictures adds a magnetic wave, and the reader picks the real light." }      // /@pages
+      ];
       const SUBJECTS = { science: ['Scienza', '#00E5A0'], technology: ['Tecnologia', '#00A6FF'], nature: ['Natura', '#00D451'], history: ['Storia', '#FFB000'], thinking: ['Pensiero', '#F2F1EC'], medicine: ['Medicina', '#FF3B30'], maths: ['Matematica', '#0E9A70'], psychology: ['Psicologia', '#9B5CFF'], economics: ['Economia', '#FFE600'], human_body: ['Corpo umano', '#FF2D5F'], food: ['Cibo', '#FF7A1A'], space: ['Spazio', '#2B5CFF'], sport: ['Sport', '#A6FF00'], art: ['Arte', '#FF00A8'], music: ['Musica', '#C13AFF'], pop_culture: ['Cultura pop', '#FF3D7F'], weird_facts: ['Stranezze', '#E040FB'], cinema: ['Cinema', '#6E3AFF'], language: ['Lingua', '#00D9D9'], life: ['Vita', '#FFC49B'], philosophy: ['Filosofia', '#4C6FFF'] };
       // The subjects whose colour takes dark ink, as the app's cards do.
       const DARK = ['science', 'technology', 'nature', 'history', 'thinking', 'economics', 'food', 'sport', 'language', 'life'];
@@ -251,6 +265,11 @@
           for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
           phone = []; ring = [];
           for (let g = 0; g < DAYS; g++) { phone.push([]); ring.push([]); }
+          // A drawn card in front on every day's phone, in an order of
+          // their own.
+          const pages = PAGES.map(x => ({ id: x.p, s: x.p.split('-')[0], q: x.q, l: x.l, page: true }));
+          for (let i = pages.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [pages[i], pages[j]] = [pages[j], pages[i]]; }
+          for (let g = 0; g < DAYS && pages.length; g++) phone[g].push(pages[g % pages.length]);
           // A card with a chart first on every day's phone; the charts left
           // over go round the phone, one a day.
           const charts = cards.filter(x => x.g);
@@ -357,7 +376,33 @@
       };
       const shelf = document.querySelector('[data-shelf]');
       const t = shelf ? shelf.dataset : {};
+      // A drawn card: its picture, as the app shows one not yet opened; the
+      // site's script puts the page itself over it once it is in front.
+      const drawn = (c, i) => {
+        const colour = (SUBJECTS[c.s] || ['', '#F2F1EC'])[1];
+        const card = el('figure', 'shelf-card drawn' + (i === 0 ? ' front' : ''));
+        card.dataset.id = c.id;
+        card.dataset.colour = colour;
+        card.dataset.page = '/cards/pages/' + c.id + '.html';
+        card.dataset.title = c.q;
+        card.setAttribute('role', 'group');
+        card.setAttribute('aria-roledescription', t.tSlide);
+        card.setAttribute('aria-label', t.tOf.replace('{n}', i + 1));
+        card.style.setProperty('--c', colour);
+        card.style.setProperty('--o', i === 4 ? -1 : i);
+        const img = el('img', 'dposter');
+        img.src = '/cards/thumbs/large/' + c.id + '-front.webp';
+        img.alt = c.l;
+        img.lang = 'en';
+        img.width = 366;
+        img.height = 606;
+        img.decoding = 'async';
+        if (i === 0) img.fetchPriority = 'high';
+        card.appendChild(img);
+        return card;
+      };
       if (shelf) five.forEach((c, i) => {
+        if (c.page) return shelf.appendChild(drawn(c, i));
         const colour = (SUBJECTS[c.s] || ['', '#F2F1EC'])[1];
         const card = el('figure', 'shelf-card' + (i === 0 ? ' front' : ''));
         card.dataset.id = c.id;
@@ -1152,6 +1197,7 @@
         </a>
         <p>Cinque carte al giorno. Un po’ più svegli. Gratis su Android, e presto su iPhone. L’app in tredici lingue, e niente pubblicità.</p>
         <div class="stores small"><a class="store store-app-store store-soon" href="/it/get#notify" aria-label="App Store: in arrivo. Fatti avvisare il giorno in cui c’è"><svg viewBox="0 0 119.66407 40" width="156" height="52" aria-hidden="true" focusable="false"><use href="#badge-app-store"/></svg><span class="soon" aria-hidden="true">In arrivo</span></a><a class="store store-google-play" href="https://play.google.com/store/apps/details?id=com.astuto.app" aria-label="Disponibile su Google Play"><svg viewBox="-0.11 0 239.17 70.87" width="175" height="52" aria-hidden="true" focusable="false"><use href="#badge-google-play"/></svg></a></div>
+        <nav class="foot-social" aria-label="Astute altrove"><a href="https://www.instagram.com/astutetheapp/" target="_blank" rel="noopener" aria-label="Astute su Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.youtube.com/@Astutetheapp" target="_blank" rel="noopener" aria-label="Astute su YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.tiktok.com/@astutetheapp" target="_blank" rel="noopener" aria-label="Astute su TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></nav>
       </div>
       <nav class="foot-cols" aria-label="Piè di pagina">
         <div>

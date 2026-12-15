@@ -20,6 +20,18 @@ chart, so that every day's five have one. Its words are the bank's own,
 copied here between `// @pool` and `// /@pool`; nothing is written by hand,
 and a card edited in the bank is written again here (or the check fails).
 The cards stay in English on the Italian page too, as the app deals them.
+
+And a few drawn ones (PAGES): the owner, seeing only type, asked for some of
+the bank's drawn and moving cards too, the best made, and to reason out: the
+Earth's orbit round the year, a coin rolling round a coin, a pinhole turning
+the Sun upside down. Not hand sketches (those he found cheap) but the
+bank's own pages, as polished as anything in the app, chosen by eye in
+December 2026 from their pictures, start and end. One is on the phone every
+day, in front; never around it. It is shown as the app shows it: first its
+picture (web/cards/thumbs/large, published at /cards/thumbs/), then the page
+itself (/cards/pages/<id>.html), live and playable, once it is in front and
+in sight. Each is written between `// @pages` and `// /@pages`: its id, its
+question and what it shows said in words, for a reader who cannot see it.
 """
 import json
 import re
@@ -54,7 +66,18 @@ IDS = [
     'weird_facts-odd-fines-3', 'weird_facts-dates-10', 'weird_facts-goosebumps-4',
 ]
 
+# The drawn ones, as many as the days a round of the pool lasts, so that
+# every day has one: one a subject at most but space, the one he asked for.
+PAGES = [
+    'space-nearest-day', 'maths-coin-rotation-paradox', 'science-pinhole-sun-image',
+    'science-hanging-wheel-precession', 'thinking-noisy-tit-for-tat', 'space-dzhanibekov-flip',
+    'history-straight-ramp-waste', 'science-light-fields-in-phase',
+]
+
+WEB = ROOT / 'web' / 'cards'
+
 BLOCK = re.compile(r'(// @pool\n)(.*?)(\s*// /@pool)', re.S)
+PAGES_BLOCK = re.compile(r'(// @pages\n)(.*?)(\s*// /@pages)', re.S)
 
 
 def card(id_: str) -> dict:
@@ -91,11 +114,38 @@ def line(d: dict) -> str:
             f'a: {q(d["answer"])}{chart(d)} }}')
 
 
+def drawn(id_: str) -> dict:
+    """A drawn card the phone can show: a page the app deals, its page and
+    its picture published beside the bank."""
+    found = list(BANK.glob(f'*/{id_}.json'))
+    if len(found) != 1:
+        raise SystemExit(f'{id_}: not in the bank')
+    d = json.loads(found[0].read_text())
+    if d.get('kind') != 'page' or d.get('mature') or d.get('disabled'):
+        raise SystemExit(f'{id_}: not a drawn card the app deals')
+    if (d.get('web') or {}).get('ground'):
+        raise SystemExit(f'{id_}: drawn on a ground of its own, not its subject\'s')
+    for f in (WEB / 'pages' / f'{id_}.html', WEB / 'thumbs' / 'large' / f'{id_}-front.webp'):
+        if not f.is_file():
+            raise SystemExit(f'{id_}: no {f.relative_to(ROOT)}')
+    return d
+
+
+def page_line(d: dict) -> str:
+    q = lambda s: json.dumps(s, ensure_ascii=False)
+    return f'      {{ p: {q(d["id"])}, q: {q(d["question"])}, l: {q(d["web"]["label"])} }}'
+
+
 def written(page: str) -> str:
     body = ',\n'.join(line(card(i)) for i in IDS)
     m = BLOCK.search(page)
     if not m:
         raise SystemExit('site/index.html: no // @pool block')
+    page = page[:m.start(2)] + body + page[m.end(2):]
+    body = ',\n'.join(page_line(drawn(i)) for i in PAGES)
+    m = PAGES_BLOCK.search(page)
+    if not m:
+        raise SystemExit('site/index.html: no // @pages block')
     return page[:m.start(2)] + body + page[m.end(2):]
 
 
@@ -109,7 +159,7 @@ def main(argv: list[str]) -> int:
         print('the first screen\'s pool is current')
         return 0
     PAGE.write_text(new)
-    print(f'wrote {len(IDS)} cards into {PAGE.relative_to(ROOT)}')
+    print(f'wrote {len(IDS)} cards and {len(PAGES)} drawn ones into {PAGE.relative_to(ROOT)}')
     return 0
 
 

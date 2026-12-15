@@ -330,5 +330,50 @@ class FirstScreen(unittest.TestCase):
             self.assertRegex(script, rf"\b{s}: \['[^']+', '#[0-9A-F]{{6}}'\]", s)
 
 
+class DrawnOnTheFirstScreen(unittest.TestCase):
+    """The drawn cards on the phone (hero_pool.py, PAGES): the bank's own
+    pages, one in front every day, shown by their picture and then live."""
+
+    def test_one_a_day_each_a_page_with_its_picture(self):
+        days = len(hero_pool.IDS) // 9
+        self.assertGreaterEqual(len(hero_pool.PAGES), days, "a drawn card for every day of a round")
+        self.assertEqual(len(set(hero_pool.PAGES)), len(hero_pool.PAGES))
+        self.assertFalse(set(hero_pool.PAGES) & set(hero_pool.IDS))
+        for i in hero_pool.PAGES:
+            d = hero_pool.drawn(i)
+            self.assertEqual(d["kind"], "page", i)
+            self.assertTrue(d["web"]["label"], i)
+
+    def test_the_page_shows_them_as_the_app_does(self):
+        page = read("index.html")
+        for i in hero_pool.PAGES:
+            self.assertIn(f'{{ p: "{i}", ', page)
+        # Its picture first, the page itself over it, each from where the
+        # deploy publishes the bank's (cards/thumbs, cards/pages).
+        self.assertIn("'/cards/thumbs/large/' + c.id + '-front.webp'", page)
+        self.assertIn("'/cards/pages/' + c.id + '.html'", page)
+        script = read("assets/main.js")
+        self.assertIn("f.setAttribute('scrolling', 'no')", script)
+        css = read("assets/landing.css")
+        # Never caught by a thumb scrolling past: no pointer till woken.
+        self.assertRegex(css, r"\.dlive \{[^}]*pointer-events: none")
+        # Italian too: the Italian page is the English one said again.
+        self.assertIn('{ p: "space-nearest-day", ', read("it/index.html"))
+
+
+class SocialLinks(unittest.TestCase):
+    """Astute's accounts in every page's footer (chrome.py, SOCIAL)."""
+
+    def test_every_footer_links_them(self):
+        urls = ("https://www.instagram.com/astutetheapp/", "https://www.youtube.com/@Astutetheapp",
+                "https://www.tiktok.com/@astutetheapp")
+        self.assertEqual(tuple(u for _, u, _ in chrome.SOCIAL), urls)
+        for name in ("index.html", "it/index.html", "get.html", "privacy.html", "support.html"):
+            text = read(name)
+            for u in urls:
+                self.assertIn(f'<a href="{u}" target="_blank" rel="noopener" aria-label=', text, name)
+        self.assertIn('aria-label="Astute su Instagram"', read("it/index.html"))
+
+
 if __name__ == "__main__":
     unittest.main()
