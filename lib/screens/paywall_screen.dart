@@ -1138,6 +1138,21 @@ class _PaywallScreenState extends State<PaywallScreen> {
     // what it costs set against two things they already pay for, readers'
     // words, and the questions people ask before they start a trial.
     final List<Widget> below = [
+      if (trialDays != null) ...[
+        _SectionTitle(l.paywallTrialHowTitle),
+        _FoldTimeline(
+          key: const ValueKey('paywall-timeline'),
+          days: trialDays,
+          remind: _canRemind,
+        ),
+      ],
+      _SectionTitle(l.paywallGetTitle),
+      KeyedSubtree(
+        key: const ValueKey('paywall-features'),
+        child: _FeatureList(features: _features(l, _variant, ai: _ai)),
+      ),
+      const SizedBox(height: 14),
+      const _ScienceLine(key: ValueKey('paywall-science')),
       _SectionTitle(l.paywallCompareTitle),
       _Compare(
         key: const ValueKey('paywall-compare'),
@@ -1154,21 +1169,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
           ],
         ],
       ),
-      if (trialDays != null) ...[
-        _SectionTitle(l.paywallTrialHowTitle),
-        _FoldTimeline(
-          key: const ValueKey('paywall-timeline'),
-          days: trialDays,
-          remind: _canRemind,
-        ),
-      ],
-      _SectionTitle(l.paywallGetTitle),
-      KeyedSubtree(
-        key: const ValueKey('paywall-features'),
-        child: _FeatureList(features: _features(l, _variant, ai: _ai)),
-      ),
-      const SizedBox(height: 14),
-      const _ScienceLine(key: ValueKey('paywall-science')),
       if (canBuy) ...[
         _SectionTitle(l.paywallCostTitle),
         _CostCompare(
@@ -1212,7 +1212,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 : l.cancelAnyTime,
           ),
         SizedBox(height: short ? 8 : 12),
-        _buyButton(context, short: short, accent: true),
+        _buyButton(context, short: short),
         if (widget.app.paidPlus) _manageLink(context),
       ],
       _links(context, short: short),
@@ -1259,41 +1259,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
                               // smaller where it would not fit over the
                               // plans; past a little over the default
                               // text size, everything at its full size.
-                              if (oneScreen)
-                                SizedBox(
-                                  height: room.maxHeight,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      Expanded(
-                                        child: LayoutBuilder(
-                                          builder: (context, fold) => FittedBox(
-                                            key: const ValueKey('paywall-fit'),
-                                            fit: BoxFit.scaleDown,
-                                            alignment: const Alignment(-1, 0.45),
-                                            child: SizedBox(
-                                              width: fold.maxWidth,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.stretch,
-                                                children: opener,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      SizedBox(height: short ? 10 : 16),
-                                      plans,
-                                      _MoreBelow(short: short),
-                                    ],
-                                  ),
-                                )
-                              else ...[
-                                ...opener,
-                                const SizedBox(height: 18),
-                                plans,
-                              ],
+                              // The offer from the top, no empty band:
+                              // what follows peeks in under the plans.
+                              ...opener,
+                              SizedBox(height: short ? 14 : 20),
+                              plans,
+                              _MoreBelow(short: short),
                               ...below,
                             ],
                           ),
@@ -3573,11 +3544,10 @@ class _FoldTimeline extends StatelessWidget {
 /// The offer's one colour: the button, the chosen plan, the checks. The
 /// headline's teal, bright at night and deepened on paper enough to carry
 /// white words.
-Color _accent(Palette p) =>
-    p.isDark ? const Color(0xFF2DE0D2) : const Color(0xFF00897E);
+Color _accent(Palette p) => p.inverse;
 
 /// What is written on [_accent].
-Color _onAccent(Palette p) => p.isDark ? const Color(0xFF04211F) : Colors.white;
+Color _onAccent(Palette p) => p.onInverse;
 
 /// A filled circle of the accent with a check in it.
 class _AccentCheck extends StatelessWidget {

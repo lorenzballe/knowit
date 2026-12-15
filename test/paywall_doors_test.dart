@@ -341,7 +341,7 @@ void main() {
       expect(find.text('Cancel any time'), findsOneWidget);
     });
 
-    testWidgets('under the fold: free against Astute+, then the trial', (
+    testWidgets('under the fold: the trial, then free against Astute+', (
       tester,
     ) async {
       await open(tester, 'see the plans');
@@ -350,8 +350,8 @@ void main() {
       expect(compare, findsOneWidget);
       expect(timeline, findsOneWidget);
       expect(
-        tester.getTopLeft(compare).dy,
-        lessThan(tester.getTopLeft(timeline).dy),
+        tester.getTopLeft(timeline).dy,
+        lessThan(tester.getTopLeft(compare).dy),
       );
       expect(find.text('How your free trial works'), findsOneWidget);
     });
