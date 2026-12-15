@@ -467,6 +467,9 @@
   // Measured with the fonts in; anything measured before they came is
   // measured again.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitted.clear(); fitQuestions(); });
+  // A face first used after that (a question dealt in by the first screen's
+  // script) comes in later still: measured in the fallback, it would spill.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { fitted.clear(); fitQuestions(); });
   else window.addEventListener('load', fitQuestions);
   // Cards that change width with the window (the two that flip, today's)
   // are measured again when it settles.
@@ -484,37 +487,29 @@
     demo.addEventListener('focusout', e => { if (!demo.contains(e.relatedTarget) && !demo.matches(':hover')) phone.classList.remove('facing'); });
   }
   // The phone's shelf: today's five cards, dealt by the page's own script
-  // (index.html) from the bank's most beautiful drawings, one in front and
-  // the next showing at each edge. It goes on by itself, as the app's shelf
-  // goes on under a thumb: a card every few seconds, its bar filling the
-  // while, the light behind the phone taking its colour. It waits while it is
-  // out of sight, while its page is hidden, while the pointer is on the phone
-  // and while a card is being played; the button under it stops it, and
-  // back and on step by hand. Asked for less motion, it stands still and
-  // steps only by hand. Where there is a pointer, the card in front is its
-  // own page from the site, live, put in once it has come to rest; on a
-  // touch screen, once it is tapped.
+  // (index.html, from the pool tool/site/hero_pool.py writes) and set as the
+  // app sets a question, one in front and the next one's edge under it. It
+  // goes on by itself: a card every few seconds, the light behind the phone
+  // taking its colour. It waits while it is out of sight, while its page is
+  // hidden, while the pointer is on the phone and while a card is being
+  // answered; the button under it stops it, and back and on step by hand.
+  // Asked for less motion, it stands still and steps only by hand.
   const shelf = demo && $('[data-shelf]', demo);
   const shelfCards = shelf ? $$('.shelf-card', shelf) : [];
   if (shelf && shelfCards.length > 1) {
     const n = shelfCards.length;
     const DWELL = 6500;
-    const bars = $$('.app-bars i', demo).slice(0, n);
     // Where the reader is in the day, as Today counts it: 1/5, 2/5.
     const count = $('[data-app-count]', demo);
     const stage = demo.closest('.hero-stage');
     const playBtn = $('[data-shelf-play]');
     const holds = new Set();
     let at = 0, elapsed = 0, last = 0, raf = 0, stopped = still;
-    let live = null, liveTimer = 0, idleTimer = 0;
+    let idleTimer = 0;
 
     const glow = hex => {
       const h = parseInt(String(hex).slice(1), 16) || 0x2B5CFF;
       return ((h >> 16) & 255) + ' ' + ((h >> 8) & 255) + ' ' + (h & 255) + ' / .42';
-    };
-    const fill = p => {
-      const bar = bars[at] && bars[at].firstElementChild;
-      if (bar) bar.style.setProperty('--p', p.toFixed(4));
     };
     // Each card at its place from the one in front: the one just gone at -1,
     // the rest waiting off to the right. A card that would cross the screen
@@ -532,12 +527,9 @@
       });
       void shelf.offsetWidth;
       shelfCards.forEach(card => card.classList.remove('jump'));
-      bars.forEach((bar, i) => {
-        bar.classList.toggle('done', i < at);
-        if (bar.firstElementChild) bar.firstElementChild.style.setProperty('--p', i < at ? 1 : 0);
-      });
-      if (stopped && still) fill(1);
       if (stage) stage.style.setProperty('--glow', glow(shelfCards[at].dataset.colour));
+      // The next card's edge shows under this one, as the deck shows it.
+      shelf.style.setProperty('--next', shelfCards[(at + 1) % n].dataset.colour);
       if (count) count.textContent = (at + 1) + '/' + n;
     };
 
@@ -547,7 +539,6 @@
       if (!running()) { last = 0; return; }
       if (last) elapsed += Math.min(now - last, 100);
       last = now;
-      fill(Math.min(1, elapsed / DWELL));
       if (elapsed >= DWELL) go(at + 1);
       raf = requestAnimationFrame(tick);
     };
@@ -555,62 +546,20 @@
     const hold = why => holds.add(why);
     const release = why => { holds.delete(why); kick(); };
 
-    // The page of the card in front, over its picture: laid out at the app's
-    // size, shown once its drawing has come in, so that it takes the
-    // picture's place without being seen to. Played with, it holds the
-    // shelf until it has been left alone for a while.
-    const dropLive = () => {
-      clearTimeout(liveTimer);
+    // A card answered holds the shelf until it has been left alone for a
+    // while.
+    const played = () => {
+      hold('play');
       clearTimeout(idleTimer);
-      holds.delete('play');
-      shelfCards.forEach(card => card.classList.remove('live'));
-      if (!live) return;
-      const frame = live;
-      live = null;
-      frame.classList.remove('on');
-      setTimeout(() => frame.remove(), 450);
-    };
-    // Asked for with a tap, it shows at once, coming in as it does in the app.
-    const makeLive = asked => {
-      const card = shelfCards[at];
-      // A plain card has no page of its own: its picture is all of it.
-      if (!card || live || 'plain' in card.dataset) return;
-      const frame = document.createElement('iframe');
-      frame.className = 'shelf-live';
-      frame.title = (card.querySelector('img') || {}).alt || 'A card from Astute';
-      frame.src = '/cards/pages/' + encodeURIComponent(card.dataset.id) + '.html';
-      frame.addEventListener('load', () => {
-        if (live !== frame) return;
-        // The page draws on its card's colour, as the app's frame gives it:
-        // its picture goes as the page comes.
-        setTimeout(() => {
-          if (live !== frame) return;
-          frame.classList.add('on');
-          card.classList.add('live');
-        }, still || asked === true ? 0 : 1300);
-        try {
-          const played = () => {
-            hold('play');
-            clearTimeout(idleTimer);
-            idleTimer = setTimeout(() => release('play'), 15000);
-          };
-          ['pointerdown', 'keydown', 'wheel'].forEach(t => frame.contentDocument.addEventListener(t, played, { passive: true }));
-        } catch (e) { /* a page that is not the site's own says nothing */ }
-      });
-      live = frame;
-      shelf.appendChild(frame);
-    };
-    const soonLive = () => {
-      clearTimeout(liveTimer);
-      if (finePointer) liveTimer = setTimeout(makeLive, still ? 0 : 1100);
+      idleTimer = setTimeout(() => release('play'), 15000);
     };
 
     function go(to) {
-      dropLive();
+      clearTimeout(idleTimer);
+      holds.delete('play');
       at = ((to % n) + n) % n;
       elapsed = 0;
       place(still);
-      soonLive();
     }
 
     const say = () => {
@@ -626,9 +575,8 @@
     });
     $$('[data-shelf-go]').forEach(b => b.addEventListener('click', () => go(at + Number(b.dataset.shelfGo))));
 
-    // A card at the edge brings itself to the front; a tap on the one in
-    // front, on a touch screen, puts its page in to be played; a swipe goes
-    // back or on.
+    // A swipe goes back or on; a tap on the card in front (an answer
+    // picked) holds it there.
     let down = null;
     shelf.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, id: e.pointerId }; });
     shelf.addEventListener('pointerup', e => {
@@ -637,16 +585,10 @@
       down = null;
       if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) { go(at + (dx < 0 ? 1 : -1)); return; }
       if (Math.abs(dx) > 8 || Math.abs(dy) > 8) return;
-      const card = e.target.closest && e.target.closest('.shelf-card');
-      if (!card) return;
-      const o = parseFloat(card.style.getPropertyValue('--o'));
-      if (o === 1 || o === -1) go(at + o);
-      else if (o === 0 && !live) {
-        makeLive(true);
-        hold('play');
-        idleTimer = setTimeout(() => release('play'), 15000);
-      }
+      if (e.target.closest && e.target.closest('.shelf-card.front')) played();
     });
+    // Answered with the keyboard, the same.
+    shelf.addEventListener('click', e => { if (e.detail === 0 && e.target.closest('.topt')) played(); });
     shelf.addEventListener('pointercancel', () => { down = null; });
 
     demo.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold('hover'); });
@@ -661,7 +603,6 @@
     // The clock starts once the phone has risen into place.
     hold('rising');
     setTimeout(() => release('rising'), still ? 0 : 1300);
-    soonLive();
   }
 
   // A row that scrolls sideways: arrows on a wide screen, soft edges where

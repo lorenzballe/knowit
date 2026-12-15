@@ -43,6 +43,9 @@
 //   finished, a first day finished, a return the next day — added to that
 //   day's total (steps.ts). Sent with nothing that says
 //   who, not even the account, and kept as a number per step per day.
+// - `voiceClip` (callable): a story of the news, a desk's stories, the
+//   week's briefing or a lesson of a course read aloud by ElevenLabs, by
+//   their ids, never their words (voice.ts); so many a day by plan.
 // - `bookClip` (callable): a part of a book's summary read aloud by
 //   ElevenLabs (books.ts), one clip a part in Storage, made once for
 //   everybody and kept under the hash of its words. The week's free book and
@@ -92,6 +95,7 @@ import { type Headers, Window, callerAddress, firestoreSalts, memorySalts, type 
 import { ALL_PER_DAY, MODEL, SHARED, answer as answerAsk, askWorst, cacheKey, readAsk } from './ask.js';
 import { Bank, currentBank, dateKey, localDate, parseDate, shiftDate } from './bank.js';
 import { BOOK_MODEL_ID, type BookShelf, firestoreBookLedger, hearBook, readBookAsk, siteLibrary, storageBookShelf } from './books.js';
+import { type NewsStory, type VoicePlan, deployedLessons, hearVoice, readVoiceAsk } from './voice.js';
 import { BudgetSpent, type Spent, firestoreLedger, spendDay, withinBudget, type Usage } from './budget.js';
 import { type Knobs, knobsReader } from './knobs.js';
 import { type Allowance, addressGate, firestoreMeter, pruneCounts } from './meter.js';
@@ -470,7 +474,10 @@ function fitSteps(card: unknown): unknown {
   return card;
 }
 
-export const newsToday = onCall({ enforceAppCheck: false, maxInstances: 10, memory: '256MiB' }, async () => {
+export const newsToday = onCall({ enforceAppCheck: false, maxInstances: 10, memory: '256MiB' }, async () => latestNews());
+
+/** The latest news as newsToday hands it out, kept a minute in memory. */
+async function latestNews(): Promise<{ date: string | null; cards: unknown[] }> {
   const nowMs = Date.now();
   if (newsHeld && nowMs - newsHeld.at < NEWS_FRESH_MS) return newsHeld.value;
   const recent = await db.collection('news').orderBy('date', 'desc').limit(NEWS_LATEST_DAYS).get();
@@ -492,7 +499,7 @@ export const newsToday = onCall({ enforceAppCheck: false, maxInstances: 10, memo
   }
   newsHeld = { at: nowMs, value: { date, cards } };
   return newsHeld.value;
-});
+}
 
 // ── The day's games, counted ─────────────────────────────────────────────
 
@@ -733,6 +740,85 @@ export const bookClip = onCall(
       logger.warn('book audio not available', { book: ask.book, part: ask.part, none: out.none, why: 'why' in out ? out.why : undefined });
     } else {
       logger.info('book heard', { book: ask.book, part: ask.part, plan, heard: 'url' in out, appCheck: appCheckOf(request) });
+    }
+    return out;
+  },
+);
+
+// ── The news and the courses read aloud ──────────────────────────────────
+
+/** The characters the news and the courses may have read, so many a month
+ * (the knob `voice.monthChars`, read afresh before each clip), counted in
+ * voiceSpend/{yyyy-mm}. */
+const voiceLedger = firestoreBookLedger(db, async () => (await knobs()).number('voice.monthChars'), 'voiceSpend');
+
+/** Where their clips are kept: voice/{key}.mp3, indexed in voiceClips/{key}. */
+let voiceShelfHeld: BookShelf | null = null;
+const voiceShelf = (): BookShelf =>
+  (voiceShelfHeld ??= storageBookShelf(db, getStorage().bucket(), undefined, undefined, {
+    index: 'voiceClips',
+    path: (key) => `voice/${key}.mp3`,
+    model: BOOK_MODEL_ID,
+  }));
+
+/** The stories of the last week's papers, by id, as the phones have them. */
+async function newsStories(): Promise<ReadonlyMap<string, NewsStory>> {
+  const { cards } = await latestNews();
+  const out = new Map<string, NewsStory>();
+  for (const c of cards) {
+    const id = (c as { id?: unknown })?.id;
+    if (typeof id === 'string') out.set(id, c as NewsStory);
+  }
+  return out;
+}
+
+/** The clips of the news and the courses a reader on [plan] may ask for in a day. */
+function voicePerDay(plan: Plan, k: Knobs): number {
+  return k.number(plan === 'plus' ? 'voice.plusPerDay' : plan === 'trial' ? 'voice.trialPerDay' : 'voice.freePerDay');
+}
+
+export const voiceClip = onCall(
+  { enforceAppCheck: false, secrets: [elevenKey, revenuecatKey], maxInstances: 10, timeoutSeconds: 120, memory: '256MiB' },
+  async (request) => {
+    const uid = request.auth?.uid;
+    if (!uid) throw new HttpsError('unauthenticated', 'Sign in, even anonymously.');
+    const ask = readVoiceAsk(request.data);
+    if (!ask) throw new HttpsError('invalid-argument', 'A lesson, or stories of the news.');
+    const k = await knobs();
+    vouched(request, k);
+    const key = elevenKey.value();
+    if (!configured(key)) return { none: 'not-configured' };
+    const nowMs = Date.now();
+    const day = spendDay(nowMs);
+    const where = await whereOf(request.rawRequest, day);
+    // The plan as the server knows it (plan.ts): a reader it cannot tell is
+    // on the free plan, and has the free plan's clips.
+    const plan = await planFor(uid, where, k, nowMs);
+    const perDay = voicePerDay(plan, k);
+    let out: Awaited<ReturnType<typeof hearVoice>>;
+    try {
+      out = await hearVoice(ask, {
+        configured: true,
+        source: { stories: newsStories, lessons: deployedLessons },
+        shelf: voiceShelf(),
+        ledger: voiceLedger,
+        voice: elevenLabs(key, fetch, undefined, BOOK_MODEL_ID),
+        month: day.slice(0, 7),
+        gate: addressGate(meter, where.day, day, k.number('audio.perAddressDayChars')),
+        plan: plan as VoicePlan,
+        perDay,
+        nowMs,
+        take: async () => (await meter.take(uid, where.day, day, 'voice', { account: perDay })) === 'ok',
+        giveBack: () => meter.giveBack(uid, where.day, day, 'voice', false),
+      });
+    } catch (e) {
+      logger.error('voice failed', { ask, error: String(e) });
+      throw new HttpsError('unavailable', 'Try again in a moment.');
+    }
+    if ('none' in out && out.none !== 'nothing' && out.none !== 'limit') {
+      logger.warn('voice not available', { kind: ask.kind, none: out.none, why: 'why' in out ? out.why : undefined });
+    } else {
+      logger.info('voice heard', { kind: ask.kind, plan, heard: 'url' in out, none: 'none' in out ? out.none : undefined, appCheck: appCheckOf(request) });
     }
     return out;
   },

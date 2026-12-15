@@ -114,8 +114,10 @@
    by main.js and carried in the page as --fs), weight 600, lines at 1.08,
    the tracking tightening as the type grows: -0.4 less 2.8% of the size.
    The optical size follows the type size, as the app's does. */
-[data-fit] { display: flex; flex-direction: column; justify-content: center; min-height: 0; margin: 0; font: 600 var(--fs, 22px)/1.08 var(--font-display); letter-spacing: calc(-.4px - var(--fs, 22px) * .028); font-optical-sizing: auto; font-variation-settings: 'SOFT' 30, 'WONK' 0; text-wrap: pretty; }
-[data-fit] > span { display: block; }
+[data-fit] { display: flex; flex-direction: column; justify-content: center; min-height: 0; margin: 0; font: 600 var(--fs, 22px)/1.08 var(--font-display); letter-spacing: calc(-.4px - var(--fs, 22px) * .028); font-optical-sizing: auto; font-variation-settings: 'SOFT' 30, 'WONK' 0; text-wrap: pretty; transition-property: none; }
+/* (Never eased: asked for less motion, the site's 0.01ms would ease its
+   size, and main.js would measure the size it was leaving.) */
+[data-fit] > span { display: block; transition-property: none; }
 
 /* Things come into view as they are reached: they rise, and sharpen. */
 .js [data-reveal] {
@@ -386,26 +388,24 @@
 .ios-icons svg { display: block; fill: currentColor; }
 .ios-island { position: absolute; z-index: 4; top: 11px; left: 138px; width: 126px; height: 37px; border-radius: 19px; background: linear-gradient(180deg, #111114, #000 72%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .075), 0 0 0 1px #000; }
 .ios-island i { position: absolute; right: 11px; top: 11.5px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 36% 33%, #56679c 0 7%, #1c2340 26%, #0b0d17 55%, #050507 75%); box-shadow: 0 0 0 1.5px #111115; }
-.ios-home { position: absolute; z-index: 5; left: 131.5px; bottom: 8px; width: 139px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .7); pointer-events: none; }
+.ios-home { position: absolute; z-index: 5; left: 131.5px; bottom: 8px; width: 139px; height: 5px; border-radius: 3px; background: rgba(242, 241, 236, .95); pointer-events: none; }
 .app { position: absolute; left: 0; right: 0; top: 62px; bottom: 104px; display: flex; flex-direction: column; padding: 10px 18px 8px; }
-.app-head { display: flex; align-items: center; height: 26px; padding: 0 6px; }
+.app-head { display: flex; align-items: center; height: 28px; padding: 0 6px; }
 .app-title { font: 600 20px/1.3 var(--font-display); letter-spacing: -.4px; font-variation-settings: 'opsz' 20; }
 .app-streak { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 6px 11px; border-radius: 999px; background: #1E1E22; font: 600 12px/1.2 var(--font-text); }
 .app-streak i { width: 6px; height: 6px; border-radius: 50%; background: #F2F1EC; }
 .app-count { margin-left: auto; padding-right: 4px; font: 600 13px/1.2 var(--font-text); font-variant-numeric: tabular-nums; color: rgba(242, 241, 236, .62); }
-.app-head + .shelf { margin-top: 30px; }
-.app-bars { display: flex; gap: 5px; margin-top: 16px; padding: 0 6px; }
-.app-bars i { flex: 1; height: 3px; border-radius: 9px; background: #1E1E22; transition: background-color .4s ease; }
-.app-bars i.on { background: #F2F1EC; }
-.app-tabs { position: absolute; left: 18px; right: 18px; bottom: 42px; height: 58px; display: flex; align-items: center; border-radius: 26px; background: #121215; border: 1px solid #1E1E22; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
-.app-tabs .tab { flex: 100; display: flex; justify-content: center; color: #6A6A72; }
-.app-tabs .tab.on { flex: 160; }
-.app-tabs svg { width: 19px; height: 19px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.app-tabs svg .ring { fill: none; stroke-width: 1.9; }
-.app-tabs svg path { stroke: none; }
-.app-tabs .tab-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 16px; background: #F2F1EC; color: #08080A; }
-.app-tabs .tab-pill svg path { stroke: currentColor; fill: none; }
-.app-tabs b { font: 700 13px/1 var(--font-text); }
+/* Today as the app lays it out on a 402 by 874 phone (today_screen.dart,
+   pill_card_stack.dart): the card from 138 to 748, 18 from either side,
+   the next one's edge under it to 758, the bar from 770 to 832. */
+.app-head + .shelf { margin-top: 38px; }
+.app-tabs { position: absolute; left: 18px; right: 18px; bottom: 42px; height: 62px; display: flex; border-radius: 26px; background: #121215; border: 1px solid #1E1E22; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.app-tabs .tab { flex: 1; margin: 5px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 20px; color: #6A6A72; }
+.app-tabs .tab.on { background: rgba(242, 241, 236, .09); color: #F2F1EC; }
+.app-tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-tabs svg.fill circle, .app-tabs svg .solid { fill: currentColor; }
+.app-tabs b { font: 500 10.5px/1.25 var(--font-text); }
+.app-tabs .on b { font-weight: 700; }
 
 /* The deck: the card on top, the next under it at half strength, the rest
    waiting. A card that has been read is thrown off to the left. */
@@ -754,17 +754,6 @@
 .step .k { margin: 0 0 16px; font: 700 11px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--cream-50); }
 .step h3 { margin: 0 0 10px; font: 500 25px/1.1 var(--font-display); letter-spacing: -.015em; font-variation-settings: 'opsz' 144; }
 .step p { margin: 0 0 22px; font: 400 15px/1.5 var(--font-text); color: var(--cream-60); }
-.step-art { margin-top: auto; }
-.mini-card { border-radius: 18px; padding: 16px; height: 168px; display: flex; flex-direction: column; color: rgb(var(--ink)); background-color: var(--c); }
-.mini-q { flex: 1 1 0; margin-top: 10px; }
-.mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; height: 168px; }
-/* The mix in small, each subject with its mark, as the app's mix draws them. */
-.mini-grid div { border-radius: 14px; padding: 12px; display: flex; align-items: flex-end; gap: 7px; font: 700 10px/16px var(--font-text); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; background: var(--c); color: rgb(var(--ink)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
-.mini-conf { height: 168px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
-.mini-conf .k { margin: 0; }
-.mini-conf div { display: flex; gap: 6px; }
-.mini-conf span { flex: 1; height: 40px; border-radius: 20px; display: grid; place-items: center; background: rgba(242, 241, 236, .08); font: 600 13px/1 var(--font-text); }
-.mini-conf span.on { background: var(--cream); color: var(--night); }
 .peek { margin: auto -26px -26px; height: 214px; position: relative; overflow: hidden; }
 .peek .device { position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
 /* The day as it is sent is a picture, not a screen: no phone around it. */
@@ -1126,57 +1115,58 @@ a.src:hover { color: var(--night); border-color: rgba(20, 20, 22, .4); }
 
 /* The phone holds today's cards from the app, on its shelf, and the cards
    around it are real ones too. The shelf is drawn in the app's points, as
-   the screen is: a card 340 across at the proportion the app gives it on
-   Today (366 by 606), its neighbours showing at either edge. Each card
+   the screen is: a card 366 by 610, 18 from either side, as Today has it,
+   the next one's edge under it; the others wait off the screen. Each card
    stands at --o places from the one in front, and moves there. */
-.orb-pic { padding: 0; overflow: hidden; background: var(--c); }
-.orb-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
-.orb-pic.orb-back > * { opacity: 1; transform: none; }
-.shelf { position: relative; flex: none; height: 563px; margin: 18px -18px 0; touch-action: pan-y; }
+.shelf { position: relative; flex: none; height: 620px; margin: 18px -18px 0; touch-action: pan-y; }
+/* The next card's edge, under the one in front, as the deck shows it. */
+.shelf::before { content: ''; position: absolute; left: 29px; right: 29px; top: 20px; bottom: 0; border-radius: 34px; background: var(--next, #1E1E22); filter: brightness(.6) saturate(.9); transition: background-color .6s ease; }
 .shelf-card {
-  --step: 352px;
+  --step: 384px;
   position: absolute;
-  left: 31px;
+  left: 18px;
   top: 0;
-  width: 340px;
-  height: 563px;
+  width: 366px;
+  height: 610px;
   margin: 0;
-  border-radius: 30px;
+  border-radius: 34px;
   overflow: hidden;
   background: var(--c);
-  box-shadow: 0 26px 60px -18px rgba(0, 0, 0, .7);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6);
   transform: translateX(calc(var(--o, 0) * var(--step))) scale(.93);
   filter: brightness(.6) saturate(.9);
   transition: transform 1s cubic-bezier(.2, .75, .15, 1), filter 1s ease;
 }
 .shelf-card.front { transform: translateX(0) scale(1); filter: none; }
 .shelf-card.jump { transition: none; }
-.shelf-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s ease; }
-.shelf-card.live img { opacity: 0; }
+/* A card in words, as the app sets one: the subject, the question as large
+   as its room holds, the three answers under it; picked, the right one
+   stays, lit, and the line to keep comes up under it. */
+.tcard { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 26px 28px 26px; overflow: hidden; border-radius: inherit; background-color: var(--c); color: rgb(var(--ink)); }
+.tcard > *, .orb-face > * { position: relative; }
+.wm { position: absolute !important; top: -34px; right: -40px; width: 190px; height: 190px; fill: none; stroke: rgb(var(--ink)); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; opacity: .13; pointer-events: none; }
+.orb-face .wm { top: auto; bottom: -26px; right: -30px; width: 120px; height: 120px; opacity: .14; }
+/* As pill_card.dart sets a pick: the question as large as its room holds
+   up to 16% of the face's width, lines at 1.14, then the three answers,
+   each in a wash of the ink at 9% with an edge at 16%, 10 apart; under them
+   how hard it is, and the bookmark and share. */
+.tq { flex: 1 1 0; margin: 2px 0 22px; justify-content: flex-start; line-height: 1.14; letter-spacing: calc(-.3px - var(--fs, 22px) * .018); }
+.topts { display: flex; flex-direction: column; gap: 10px; }
+.topt { display: block; width: 100%; margin: 0; padding: 16px 18px; border: 0; border-radius: 16px; background: rgb(var(--ink) / .09); box-shadow: inset 0 0 0 1px rgb(var(--ink) / .16); color: inherit; font: 500 15.5px/1.35 var(--font-text); text-align: left; cursor: pointer; transition: background-color .25s ease, color .25s ease, opacity .25s ease; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .shelf-card:not(.picked) .topt:hover { background: rgb(var(--ink) / .16); } }
+.topt:focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 2px; }
+.picked .topt:not(.right):not(.chosen) { display: none; }
+.picked .topt.chosen:not(.right) { opacity: .6; text-decoration: line-through; cursor: default; }
+.picked .topt.right { background: rgb(var(--ink)); box-shadow: none; color: var(--c); font-weight: 600; cursor: default; }
+.tkeep { display: none; margin: 10px 0 0; padding: 12px 14px 13px; border-radius: 16px; background: rgb(var(--ink) / .1); font: 500 13.5px/1.4 var(--font-text); }
+.tkeep b { display: block; margin-bottom: 6px; font: 700 9.5px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.picked .tkeep { display: block; animation: keep-in .5s var(--ease) both; }
+@keyframes keep-in { from { opacity: 0; transform: translateY(6px); } }
+.tfoot { display: flex; align-items: center; gap: 30px; height: 44px; margin: 20px 0 -8px; font: 500 12.5px/1.2 var(--font-text); color: rgb(var(--ink) / .55); }
+.tfoot span { flex: 1; }
+.tfoot svg { flex: none; width: 22px; height: 22px; fill: none; stroke: rgb(var(--ink) / .7); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.picked .tfoot { display: none; }
 .shelf-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); pointer-events: none; }
-/* The card in front, live: its page from the site, laid out at the app's
-   own size and shown at the shelf's. */
-.shelf-live {
-  position: absolute;
-  z-index: 2;
-  left: 31px;
-  top: 0;
-  width: 366px;
-  height: 606px;
-  border: 0;
-  border-radius: 32px;
-  background: transparent;
-  transform: scale(.929);
-  transform-origin: 0 0;
-  opacity: 0;
-  transition: opacity .45s ease;
-}
-.shelf-live.on { opacity: 1; }
-/* The bars over the shelf are the day's five: the one on screen fills as
-   its time goes by, as a story's does. */
-.app-bars i { position: relative; overflow: hidden; }
-.app-bars i b { position: absolute; inset: 0; border-radius: inherit; background: #F2F1EC; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
-.app-bars i.done b { --p: 1; }
 /* Under the phone: back, pause and on. */
 .phone-controls { position: relative; z-index: 3; display: flex; justify-content: center; gap: 6px; margin: 18px auto 0; width: max-content; padding: 4px; border-radius: 999px; border: 1px solid rgba(242, 241, 236, .14); background: rgba(20, 20, 22, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 html:not(.js) .phone-controls { display: none; }
@@ -1189,7 +1179,7 @@ html:not(.js) .phone-controls { display: none; }
 .pc-play[aria-pressed="true"] .i-play { display: block; }
 .phone-note { margin: 10px 0 0; text-align: center; font: 500 12.5px/1.45 var(--font-text); color: var(--cream-50); }
 @media (prefers-reduced-motion: reduce) {
-  .shelf-card, .shelf-live { transition: none; }
+  .shelf-card { transition: none; }
   .pc-play { display: none; }
 }
 

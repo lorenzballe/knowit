@@ -8702,4 +8702,70 @@ class RemoteLocalizations extends AppLocalizations {
   String sjEntryRight(int pct) =>
       _words.format('sjEntryRight', localeName, {'pct': pct}) ??
       _base.sjEntryRight(pct);
+
+  @override
+  String coursesIndexLine(int subjects, int courses) =>
+      _words.format('coursesIndexLine', localeName, {
+        'subjects': subjects,
+        'courses': courses,
+      }) ??
+      _base.coursesIndexLine(subjects, courses);
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) =>
+      _words.format('coursesSubjectLine', localeName, {
+        'courses': courses,
+        'lessons': lessons,
+      }) ??
+      _base.coursesSubjectLine(courses, lessons);
+
+  @override
+  String get voiceLimitEyebrow =>
+      _words.text('voiceLimitEyebrow') ?? _base.voiceLimitEyebrow;
+
+  @override
+  String get voiceLimitFreeTitle =>
+      _words.text('voiceLimitFreeTitle') ?? _base.voiceLimitFreeTitle;
+
+  @override
+  String get voiceLimitFreeBody =>
+      _words.text('voiceLimitFreeBody') ?? _base.voiceLimitFreeBody;
+
+  @override
+  String get voiceLimitFreeAction =>
+      _words.text('voiceLimitFreeAction') ?? _base.voiceLimitFreeAction;
+
+  @override
+  String get voiceLimitNotNow =>
+      _words.text('voiceLimitNotNow') ?? _base.voiceLimitNotNow;
+
+  @override
+  String get voiceLimitPlusTitle =>
+      _words.text('voiceLimitPlusTitle') ?? _base.voiceLimitPlusTitle;
+
+  @override
+  String voiceLimitPlusBody(String when) =>
+      _words.format('voiceLimitPlusBody', localeName, {'when': when}) ??
+      _base.voiceLimitPlusBody(when);
+
+  @override
+  String voiceLimitAtTime(String time) =>
+      _words.format('voiceLimitAtTime', localeName, {'time': time}) ??
+      _base.voiceLimitAtTime(time);
+
+  @override
+  String voiceLimitTomorrowAt(String time) =>
+      _words.format('voiceLimitTomorrowAt', localeName, {'time': time}) ??
+      _base.voiceLimitTomorrowAt(time);
+
+  @override
+  String get voiceLimitOk => _words.text('voiceLimitOk') ?? _base.voiceLimitOk;
+
+  @override
+  String get voiceUnavailableTitle =>
+      _words.text('voiceUnavailableTitle') ?? _base.voiceUnavailableTitle;
+
+  @override
+  String get voiceUnavailableBody =>
+      _words.text('voiceUnavailableBody') ?? _base.voiceUnavailableBody;
 }

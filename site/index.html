@@ -99,10 +99,10 @@
     <div class="hero-stage"><div class="stage-inner">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="orbit" aria-hidden="true">
-        <div class="orb o1" style="--d:.35s"><div class="orb-bob" style="--bob:7.5s; --bd:-2s"><div class="orb-card"><div class="orb-face orb-pic"></div><div class="orb-face orb-back orb-pic"></div></div></div></div>
-        <div class="orb o2" style="--d:.5s"><div class="orb-bob" style="--bob:8s; --bd:-5s"><div class="orb-card"><div class="orb-face orb-pic"></div><div class="orb-face orb-back orb-pic"></div></div></div></div>
-        <div class="orb o3" style="--d:.25s"><div class="orb-bob" style="--bob:6.5s; --bd:-1s"><div class="orb-card"><div class="orb-face orb-pic"></div><div class="orb-face orb-back orb-pic"></div></div></div></div>
-        <div class="orb o4" style="--d:.45s"><div class="orb-bob" style="--bob:7s; --bd:-3.5s"><div class="orb-card"><div class="orb-face orb-pic"></div><div class="orb-face orb-back orb-pic"></div></div></div></div>
+        <div class="orb o1" style="--d:.35s"><div class="orb-bob" style="--bob:7.5s; --bd:-2s"><div class="orb-card"></div></div></div>
+        <div class="orb o2" style="--d:.5s"><div class="orb-bob" style="--bob:8s; --bd:-5s"><div class="orb-card"></div></div></div>
+        <div class="orb o3" style="--d:.25s"><div class="orb-bob" style="--bob:6.5s; --bd:-1s"><div class="orb-card"></div></div></div>
+        <div class="orb o4" style="--d:.45s"><div class="orb-bob" style="--bob:7s; --bd:-3.5s"><div class="orb-card"></div></div></div>
       </div>
       <div class="hero-device">
         <div class="float">
@@ -117,11 +117,11 @@
                     <i class="ios-island" aria-hidden="true"><i></i></i>
                     <div class="app">
                       <div class="app-head" aria-hidden="true"><p class="app-title">Today</p><p class="app-streak"><i></i>12 days</p><p class="app-count" data-app-count>1/5</p></div>
-                      <div class="shelf" data-shelf aria-live="off" data-t-card="A {subject} card: {what}" data-t-of="{n} of 5" data-t-slide="slide">
-                        <noscript><figure class="shelf-card front" style="--c:#00E5A0"><img src="/cards/thumbs/large/science-bradyseism-breathing-ground-front.webp" width="915" height="1515" alt="A Science card: a Roman temple on ground that rises and sinks over magma"></figure></noscript>
+                      <div class="shelf" data-shelf aria-live="off" data-t-of="{n} of 5" data-t-slide="slide" data-t-keep="What to keep" data-t-commit="{d} · commit, then turn it." data-t-easy="Easy" data-t-medium="Medium" data-t-hard="Hard">
+                        <noscript><figure class="shelf-card front" style="--c:#2B5CFF"><div class="tcard" style="--c:#2B5CFF; --ink:255 255 255"><p class="label"><svg class="mark" aria-hidden="true"><use href="#subject-space"/></svg><span>Space</span></p><p class="tq" style="--fs:40px"><span>Averaged over time, which planet is closest to Earth?</span></p><div class="topts"><span class="topt">Venus</span><span class="topt">Mars</span><span class="topt">Mercury</span></div><p class="tfoot"><span>Medium · commit, then turn it.</span></p></div></figure></noscript>
                       </div>
                     </div>
-                    <div class="app-tabs" aria-hidden="true"><span class="tab on"><span class="tab-pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.7v2M12 19.3v2M2.7 12h2M19.3 12h2M5.4 5.4l1.4 1.4M17.2 17.2l1.4 1.4M5.4 18.6l1.4-1.4M17.2 6.8l1.4-1.4"/></svg><b>Today</b></span></span><span class="tab"><svg viewBox="0 0 24 24"><circle class="ring" cx="12" cy="12" r="8.4"/><path d="M15.7 8.3l-2.3 5.1-5.1 2.3 2.3-5.1z"/></svg></span><span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4"/><path d="M4.5 19.3c0-2.8 5-4.4 7.5-4.4s7.5 1.6 7.5 4.4v1.2h-15z"/></svg></span></div>
+                    <div class="app-tabs" aria-hidden="true"><span class="tab on"><svg viewBox="0 0 24 24" class="fill"><circle cx="12" cy="12" r="5"/><path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6M4.65 4.65l1.84 1.84M17.51 17.51l1.84 1.84M4.65 19.35l1.84-1.84M17.51 6.49l1.84-1.84"/></svg><b>Today</b></span><span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="solid" d="M16.2 7.8l-2.6 5.8-5.8 2.6 2.6-5.8z"/></svg><b>Explore</b></span><span class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20c0-3.3 3.2-5.6 7.2-5.6s7.2 2.3 7.2 5.6z"/></svg><b>Profile</b></span></div>
                     <i class="ios-home" aria-hidden="true"></i>
                   </div>
                 </div>
@@ -135,97 +135,105 @@
           <button type="button" class="pc pc-play" data-shelf-play aria-label="Pause the cards"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.8v10.4l8.2-5.2z"/></svg></button>
           <button type="button" class="pc" data-shelf-go="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
         </div>
-        <p class="phone-note">Real cards from the app, many drawn to be played.<br>Five more tomorrow.</p>
+        <p class="phone-note">Real questions from the app. Pick an answer.<br>Five more tomorrow.</p>
       </div>
     </div></div>
     <script>
-    // Today's cards on the phone and around it, from the bank's most beautiful
-    // drawings (tool/site/README.md says how they were chosen): five a day on
-    // the phone, each of another subject, and four more around it. The same
-    // for everyone on a day, a new nine every day, and no card two days
-    // running: the pool is dealt out over a few days at a time, in an order
-    // drawn from those days' number, and each round starts clear of the day
-    // before it. Written here, before the pictures are asked for, so only
-    // today's are fetched; the motion is the site's script's (main.js). The
-    // words a card is read out with are the shelf's (data-t-*), and the
-    // pool's and the subjects' are said again in the page's other languages
-    // (tool/site/i18n.py).
+    // Today's cards on the phone and around it, set in type as the app sets a
+    // card in words: the subject, the question, its three answers; turned
+    // over, the right one and the line to keep. The pool is questions from the
+    // bank that make a reader stop and wonder, copied by tool/site/hero_pool.py
+    // (which says how they were chosen): five a day on the phone, each of
+    // another subject, and four more around it. The same for everyone on a
+    // day, a new nine every day, and no card two days running: the pool is
+    // dealt out over a few days at a time, in an order drawn from those days'
+    // number, and each round starts clear of the day before it. A card's own
+    // words stay in English, as the app deals them; the shelf's (data-t-*)
+    // and the subjects' names are said again in the page's other languages
+    // (tool/site/i18n.py). The motion is the site's script's (main.js).
     (() => {
       const POOL = [
-      ["science-bradyseism-breathing-ground", "a Roman temple on ground that rises and sinks over magma"],
-      ["science-impact-vs-sumatra", "a dinosaur watching an asteroid fall into the sea"],
-      ["science-bermuda-gas-myth", "a cargo ship over methane bubbling up from the seabed"],
-      ["science-campi-flegrei-cycles", "a town above a chamber of magma"],
-      ["science-vapor-lava-bubbles", "a drop of water falling onto molten lava"],
-      ["science-volcano-breathing", "Pozzuoli's columns, town and harbour on rising ground"],
-      ["science-quasi-crystal-icosahedrons", "atoms gathered into an icosahedron"],
-      ["science-push-spins-globe", "a desk globe pushed to spin"],
-      ["technology-eshima-rigid-frame", "the steep Eshima Ohashi bridge, cars climbing it"],
-      ["technology-hoover-dam-blocks", "the Hoover Dam poured as a grid of blocks"],
-      ["technology-ballast-drains-water", "a railway track on its bed of stones"],
-      ["technology-graphene-plastic-century", "plastic in 1919, graphene in 2019"],
-      ["technology-tatara-steel-race", "a modern mill against an old tatara furnace"],
-      ["technology-tower-leg-sections", "a section of a bridge tower lifted from a ship"],
-      ["technology-twin-tunnel-links", "a train in one of two tunnel tubes"],
-      ["technology-closed-loop-geothermal", "a heat pump's sealed loop through warm rock"],
-      ["nature-half-mountain-tsunami", "half of Etna's flank sliding into the sea"],
-      ["nature-mosquito-blood-eggs", "a mosquito between a flower and a drop of blood"],
-      ["nature-nacre-two-components", "an open oyster and its pearl"],
-      ["nature-permafrost-thaw-line", "a building on piles over frozen ground"],
-      ["nature-mosquito-winter-basement", "a house and the basement where mosquitoes winter"],
-      ["nature-clay-slide-plane", "houses on a layered hillside in the rain"],
-      ["nature-glass-co2-savings", "crates of glass, a furnace and its cloud of CO2"],
-      ["history-jack-foley-maps", "Jack Foley beside a film screen"],
-      ["history-llull-before-condorcet", "Ramon Llull and Condorcet, five centuries apart"],
-      ["history-first-plastic-plant", "the first plastic recycling plant"],
-      ["history-pyramid-sun-rays", "a pyramid of stone blocks, its smooth sides still to come"],
-      ["history-baia-sunken-city", "Baia's temple and houses sinking into the sea"],
-      ["history-titanic-open-bulkheads", "the Titanic and its sixteen compartments"],
-      ["history-wet-sand-sled", "Egyptians dragging a stone over wet sand"],
-      ["thinking-hidden-popcorn", "a cinema screen, its audience and a box of popcorn"],
-      ["thinking-tester-probes-forgiveness", "two players, one throwing a stone"],
-      ["thinking-two-four-seven", "two people testing the rule behind 2, 4, 8"],
-      ["thinking-confusion-helps-memory", "a blackboard over a class"],
-      ["thinking-fukushima-radiation-toll", "the Fukushima plant, a town and the wave"],
-      ["medicine-eclipse-blind-spot", "an eclipse's light falling into an eye"],
-      ["medicine-firefighters-blood-donation", "two firefighters, a year apart"],
-      ["medicine-mri-field-strength", "a patient in an MRI scanner"],
-      ["medicine-dupont-safe-dose", "a factory, a water tank and a scale"],
-      ["maths-knot-tricolorability", "a red knot with three crossings"],
-      ["maths-collatz-peak", "a mountain for the numbers to climb"],
-      ["maths-fermat-padic-numbers", "an open book and a long scroll of years"],
-      ["maths-wyoming-mercator-pole", "Wyoming on a Mercator map"],
-      ["psychology-effort-means-learning", "two students and two science videos"],
-      ["psychology-rumor-communicating-vessels", "glasses joined at the bottom, a rumour poured in"],
-      ["economics-gulf-idle-fleet", "a thousand ships at anchor in the Gulf"],
-      ["economics-coltan-price-spike", "a pile of coltan in a mine, a phone above it"],
-      ["human_body-egg-breaks-spell", "an egg ringed by sperm"],
-      ["food-estimated-weight-mark", "a pack of penne on a kitchen scale"],
-      ["food-shark-fin-soup", "a bowl of shark-fin soup and its price tag"],
-      ["space-frozen-horizon-light", "a black hole and its event horizon"],
-      ["space-red-moon-eclipse", "the Sun, the Earth and the Moon in eclipse"],
-      ["space-van-allen-donut", "the Earth inside the Van Allen belts"],
-      ["space-moon-flag-wave", "a flag planted on the Moon"],
-      ["food-apple-slow-breath", "two apples, one kept warm and one kept cool"],
-      ["food-mine-apple-cells", "apples stored in a mine under a mountain"],
-      ["art-florence-5", "oxen turning the hoist that lifted the dome's stones"],
-      ["music-piano-1", "a piano keyboard and its two kinds of octave"],
-      ["pop_culture-denim-6", "jeans lifted out of an indigo dye bath"],
-      ["weird_facts-covered-ferris-wheel", "Ashgabat's covered Ferris wheel"]
+      // @pool
+      { id: "art-lost-colour-10", q: "Why do most Roman marble portraits carved before about AD 130 stare with smooth, blank eyeballs?", o: ["Blank eyes signalled calm or divinity", "Irises and pupils were painted on", "Glass eyes were set in and fell out"], c: 1, d: "medium", k: "A missing detail is not proof it was never there." },
+      { id: "art-mummy-brown-4", q: "What did Edward Burne-Jones do with his tube of mummy brown once he learned what it was made of?", o: ["Sent it back to his colourman", "Used it up on one last canvas", "Buried it in his garden"], c: 2, d: "medium", k: "Knowing where a material comes from can end a habit overnight." },
+      { id: "art-ultramarine-8", q: "Ground in egg, ultramarine glows; ground in linseed oil, the same powder looks dark and dull. Why?", o: ["The oil yellows over the blue", "The oil bends light like the grains", "The oil dissolves some of the blue"], c: 1, d: "hard", k: "What surrounds a particle can matter as much as the particle." },
+      { id: "art-famous-fakes-1", q: "Why did Dutch experts accept van Meegeren's Supper at Emmaus as a Vermeer in 1937?", o: ["Its style matched Vermeer's famous interiors", "It filled a gap a leading scholar predicted", "It came with a documented noble provenance"], c: 1, d: "medium", k: "Be most suspicious of the evidence you were hoping to find." },
+      { id: "cinema-destroyed-8", q: "A nitrate reel never meets a flame. Left for decades in a warm, damp can, what does it become?", o: ["A faded but intact reel", "A brown, acrid powder", "A solid, welded block"], c: 1, d: "medium", k: "The dramatic danger is rarely the one that does most of the damage." },
+      { id: "cinema-miniatures-9", q: "How were the rolling, glowing storm clouds of Close Encounters of the Third Kind, 1977, made?", o: ["Smoke filmed at high speed", "Cotton wool animated frame by frame", "Paint injected into a tank of water"], c: 2, d: "medium", k: "To fake something huge, find a small system that behaves the same way." },
+      { id: "cinema-rediscovered-3", q: "In 1981 a print of Dreyer's own cut of The Passion of Joan of Arc turned up. Where?", o: ["In a Paris film archive", "In the director's Copenhagen home", "In a Norwegian psychiatric hospital"], c: 2, d: "medium", k: "Look for the lost thing where it was last sent, not where it belongs." },
+      { id: "cinema-lighting-7", q: "A softbox 1 m from an actor's face is moved back to 4 m. What happens to the shadows?", o: ["They get harder-edged", "They get softer", "They stay the same"], c: 0, d: "medium", k: "Judge a source by how big it looks from where the subject stands." },
+      { id: "economics-geography-2", q: "Among lands colonised by Europeans, which tend to be richest today?", o: ["Those poorest in 1500", "Those richest in 1500", "No link with 1500"], c: 0, d: "medium", k: "If the land stayed the same and fortunes flipped, look at the rules." },
+      { id: "economics-too-good-to-be-true-3", q: "Why are so many scam emails wildly implausible, full of strange stories and obvious errors?", o: ["Their senders write poor English", "To filter out sceptical readers", "To slip past spam filters"], c: 1, d: "medium", k: "Ask who an offer is designed to attract, and who it is designed to repel." },
+      { id: "economics-silk-roads-4", q: "Why have so many ordinary Tang-era contracts and official papers from the Turfan oasis survived?", o: ["They were archived in Buddhist monasteries", "They were copied onto stone tablets", "They were cut into clothes for the dead"], c: 2, d: "medium", k: "Ask why a record survived before trusting what it seems to show." },
+      { id: "economics-loyalty-traps-3", q: "Café regulars need 10 stamps for a free coffee. How does their buying change as the card fills up?", o: ["They buy more often near the end", "They keep a steady pace", "They slow down near the end"], c: 0, d: "medium", k: "Notice when a reward is setting the pace of your choices." },
+      { id: "food-emulsions-6", q: "A mayonnaise turns so stiff and greasy that more oil will not go in. What lets it take more?", o: ["A spoonful of water", "Another egg yolk", "A pinch of salt"], c: 0, d: "hard", k: "Find which ingredient has run out before adding more of the famous one." },
+      { id: "food-crust-5", q: "What is the main job of the slash a baker cuts across a loaf just before baking?", o: ["To let steam escape from inside", "To help heat reach the centre", "To choose where the loaf bursts"], c: 2, d: "medium", k: "If something is bound to break, decide in advance where." },
+      { id: "food-local-or-not-1", q: "For a kilo of beef, what share of its climate footprint comes from transporting it?", o: ["About half", "About a quarter", "Under 1%"], c: 2, d: "medium", k: "Fix the biggest part of a cost before the most visible one." },
+      { id: "food-taste-and-smell-2", q: "Volunteers in a brain scanner tasted one wine, labelled once at $90 and once at $10. What changed?", o: ["Only what they claimed to prefer", "Their pleasure and its brain signal", "Nothing that could be measured"], c: 1, d: "medium", k: "A price on the label is part of what the senses report." },
+      { id: "history-straight-lines-8", q: "Why does a piece of Minnesota lie north of the 49th parallel, reachable by road only through Canada?", o: ["A swap to keep a fur-trading post", "An undivided reserve of a Native nation", "A treaty drafted on a faulty map"], c: 2, d: "medium", k: "Old boundary wording outlives the map it was written against." },
+      { id: "history-the-fall-2", q: "Lead from Roman silver smelting settled on Greenland's ice. When did those emissions collapse?", o: ["Around 165, with a plague", "Around 410, with the sack of Rome", "Around 476, with the last emperor"], c: 0, d: "medium", k: "The date everyone remembers is rarely when the change began." },
+      { id: "history-cathedrals-9", q: "Who did most of the building work on the Gothic cathedrals of England and France?", o: ["Pious volunteers giving their labour", "Paid masons, carpenters and labourers", "Serfs owed labour to the bishop"], c: 1, d: "medium", k: "Account books describe the ordinary; chronicles describe the unusual." },
+      { id: "human_body-grey-hair-4", q: "When a person's hair seems to turn white in a few days, what is the likeliest explanation?", o: ["Stress bleaching pigment inside the hairs", "Dark hairs falling out, sparing grey ones", "Air bubbles forming inside the hair shafts"], c: 1, d: "medium", k: "When a crowd changes colour overnight, ask who left." },
+      { id: "human_body-microbiome-6", q: "How much do all the bacteria living in an adult's body weigh together?", o: ["About 200 grams", "About 2 kilograms", "About 20 grams"], c: 0, d: "medium", k: "Before repeating a striking figure, ask when someone last measured it." },
+      { id: "human_body-digestion-4", q: "Counting every fold and villus, how large is the inner surface of the adult gut?", o: ["About 250 square metres", "About 2 square metres", "About 30 square metres"], c: 2, d: "medium", k: "A dramatic comparison deserves one look at how it was measured." },
+      { id: "human_body-circulation-7", q: "At rest, which part of the circulation holds the most blood?", o: ["The capillaries", "The arteries", "The veins"], c: 2, d: "medium", k: "The part that stores a thing is often not the part that uses it." },
+      { id: "language-false-origins-3", q: "When SOS became the international distress signal in 1906, what did its three letters stand for?", o: ["Save Our Souls", "Nothing at all", "Save Our Ship"], c: 1, d: "medium", k: "A meaning attached afterwards can feel older than the thing it explains." },
+      { id: "language-latin-roots-8", q: "French tête, head, descends from a Latin word. What did that Latin word first mean?", o: ["Head", "Pot or shell", "Helmet"], c: 1, d: "medium", k: "Ask what people said at home, not what they wrote for posterity." },
+      { id: "language-brand-names-2", q: "Where was the ice-cream brand Häagen-Dazs founded?", o: ["The Bronx, New York", "Copenhagen, Denmark", "Amsterdam, Netherlands"], c: 0, d: "medium", k: "Test a clue by asking whether the genuine article would look like that." },
+      { id: "language-words-that-changed-meaning-2", q: "Around 1300, an English writer used the word girl. Who could that word describe?", o: ["Any child, boy or girl", "A young unmarried woman", "A female servant of any age"], c: 0, d: "medium", k: "Before trusting an old text, check what its plain words meant then." },
+      { id: "life-starting-again-3", q: "Among the fastest-growing US start-ups, what was the founder's average age when the company began?", o: ["About 35", "About 45", "About 25"], c: 1, d: "medium", k: "Judge what is typical from the whole record, not the famous cases." },
+      { id: "life-mornings-2", q: "Across a large survey of sleep times, at about what age is the typical body clock at its latest?", o: ["About 13", "About 20", "About 45"], c: 1, d: "medium", k: "Before calling someone lazy, ask what their body clock says the time is." },
+      { id: "life-practice-that-works-3", q: "Does rehearsing a skill only in your head, without moving, improve how you later perform it?", o: ["No, it changes nothing", "Yes, but less than real practice", "Yes, as much as real practice"], c: 1, d: "medium", k: "When you cannot practise, rehearse in your head, then test it for real." },
+      { id: "maths-paradoxes-6", q: "On the second floor of a seven-storey building, the first lift to arrive is usually going down. Why?", o: ["Lifts rest at the ground floor", "Most of the shaft lies above you", "People call lifts downwards more"], c: 1, d: "medium", k: "What you see depends on where you stand; ask what your position samples." },
+      { id: "maths-logic-4", q: "What is the fewest given numbers a Sudoku can start with and still have exactly one solution?", o: ["12", "17", "22"], c: 1, d: "medium", k: "Showing something never happens can take far more work than one example." },
+      { id: "maths-averages-6", q: "At a 1906 fair, 787 people guessed an ox's weight. How close did the middle guess come to the truth?", o: ["Within 1%", "Within 10%", "Off by about a quarter"], c: 0, d: "medium", k: "The middle of many independent guesses often beats nearly every single one." },
+      { id: "maths-scaling-7", q: "Halve an A4 sheet and you get A5, the same shape. What ratio of sides allows that?", o: ["3 to 2", "The golden ratio, 1.618", "Square root of 2, about 1.414"], c: 2, d: "medium", k: "A shape survives halving only if its sides stand at 1.414 to 1." },
+      { id: "medicine-blood-tests-3", q: "Which of these can push a healthy person's potassium result high enough to look dangerous?", o: ["A banana eaten before the test", "A clenched fist during the draw", "A glass of water beforehand"], c: 1, d: "medium", k: "Ask what the act of measuring did to the thing measured." },
+      { id: "medicine-hospitals-4", q: "What did most to cut deaths at Britain's Scutari army hospital during the Crimean War, in 1855?", o: ["Nightingale's nurses arriving", "Engineers clearing drains and sewers", "A new medicine for fevers"], c: 1, d: "medium", k: "The famous figure on the scene is not always what changed the outcome." },
+      { id: "medicine-scans-1", q: "Among 20-year-olds with no back pain at all, what share show disc degeneration on a spine scan?", o: ["About 1 in 3", "About 1 in 50", "About 9 in 10"], c: 0, d: "medium", k: "Before blaming a finding, ask how often it turns up in the healthy." },
+      { id: "music-frequencies-9", q: "How does an unamplified opera tenor get heard over a full orchestra playing at the same time?", o: ["More power than the whole orchestra", "Notes above the orchestra's range", "A strong peak near 3,000 Hz"], c: 2, d: "medium", k: "To be heard in a crowd, be different rather than louder." },
+      { id: "music-hooks-7", q: "In a 2015 experiment, which activity cut how often a just-heard song replayed in people's heads?", o: ["Tapping a finger steadily", "Chewing gum", "Sitting still with eyes closed"], c: 1, d: "hard", k: "To stop a habit of mind, occupy the machinery it runs on." },
+      { id: "music-techno-5", q: "What was the Roland TB-303, the box behind acid's squelching basslines, originally built to do?", o: ["Make squelching effects for dance clubs", "Test loudspeakers in hi-fi shops", "Stand in for a bassist at practice"], c: 2, d: "medium", k: "A failed product may be waiting for users it was never designed for." },
+      { id: "music-silence-3", q: "Cage's 4′33″ lasts 273 seconds, and absolute zero is minus 273 °C. What best explains the match?", o: ["Coincidence, the lengths came by chance", "A deliberate nod to absolute zero", "The standard length of a radio slot"], c: 0, d: "medium", k: "With enough numbers around, some of them will match." },
+      { id: "nature-seeing-like-an-animal-3", q: "To the eyes of a deer, what does a tiger's orange coat look most like?", o: ["Glowing orange, as to us", "Green, like the leaves", "Dull grey, like rock"], c: 1, d: "medium", k: "Judge a disguise by the eyes it has to fool, not your own." },
+      { id: "nature-unintended-fixes-2", q: "In 1902, French officials in Hanoi paid a bounty for each rat tail handed in. What soon appeared?", o: ["Rats running free without tails", "Far fewer rats in the sewers", "Cats bred to hunt rats"], c: 0, d: "medium", k: "Reward the result you want, not a token that can be faked." },
+      { id: "nature-ants-1", q: "All the world's ants together weigh how much, compared with all the world's people?", o: ["About the same", "About a fifth as much", "About ten times as much"], c: 1, d: "medium", k: "A figure repeated often enough starts to sound measured; ask who measured it." },
+      { id: "nature-night-vision-5", q: "Roughly how many times dimmer than direct sunlight is the light of a full moon?", o: ["About 400 times", "About 40,000 times", "About 400,000 times"], c: 2, d: "medium", k: "Senses report big ratios as small steps; measure before trusting brightness or loudness." },
+      { id: "philosophy-science-1", q: "In 1919 Karl Popper watched Alfred Adler's theory handle a case. What made him distrust it?", o: ["It fitted a child Adler never saw", "Its prediction about the child failed", "It had no laboratory experiments"], c: 0, d: "medium", k: "Ask what would count against a theory before counting what fits it." },
+      { id: "philosophy-ship-of-theseus-3", q: "Over a whole human lifetime, roughly what share of the heart's muscle cells ever gets replaced?", o: ["Under half", "All of them, several times", "None at all"], c: 0, d: "medium", k: "Renewal is rarely uniform; ask which parts are replaced and which never are." },
+      { id: "philosophy-trust-and-experts-1", q: "Philip Tetlock scored about 28,000 forecasts by political experts. Which experts did worst?", o: ["Those forecasting outside their field", "Those with the fewest years' experience", "Those who knew one big idea"], c: 2, d: "medium", k: "Trust the expert who can say what would change their mind." },
+      { id: "pop_culture-denim-10", q: "Where have many of the oldest surviving Levi's jeans been found?", o: ["In the company's own archive", "In wealthy families' attics", "In abandoned mines"], c: 2, d: "medium", k: "Ask what conditions let the old examples survive before reading history from them." },
+      { id: "pop_culture-memes-10", q: "How many Britons saw the 1939 Keep Calm and Carry On poster on a wall during the war?", o: ["Hardly any: it was held back", "Millions, through the Blitz", "Londoners only, in 1940"], c: 0, d: "medium", k: "The one copy that survived can stand in for a past that never happened." },
+      { id: "pop_culture-status-signals-1", q: "Within one luxury brand's range of handbags, how does the size of the logo relate to the price?", o: ["Bigger logos on dearer bags", "Smaller logos on dearer bags", "No link between them"], c: 1, d: "medium", k: "The highest status signal is often the one only insiders can read." },
+      { id: "pop_culture-forums-4", q: "In a typical large online community, roughly what share of users never post anything?", o: ["About 90%", "About 50%", "About 10%"], c: 0, d: "medium", k: "The loudest voices in a room are a sample, not a census." },
+      { id: "psychology-gut-feelings-1", q: "When students change an answer on a multiple-choice exam, which kind of change is most common?", o: ["Right to wrong", "Wrong to right", "Wrong to another wrong"], c: 1, d: "medium", k: "Count the times second thoughts saved you, not just the times they cost you." },
+      { id: "psychology-sunk-cost-3", q: "A health club bills its members twice a year. In which month does attendance peak?", o: ["Spread evenly through the year", "The month before each bill", "The month dues are paid"], c: 2, d: "medium", k: "Spread payments out if the point is to keep people coming." },
+      { id: "psychology-insomnia-4", q: "Which instruction is a core part of the leading non-drug treatment for chronic insomnia?", o: ["Spend less time in bed", "Go to bed earlier to catch up", "Nap to repay lost sleep"], c: 0, d: "medium", k: "Sometimes the cure is less of what seems to be missing." },
+      { id: "science-averages-3", q: "In 1950 the US Air Force measured 4,063 pilots on ten body sizes. How many were average on all ten?", o: ["About a quarter", "About one in twenty", "Not a single one"], c: 2, d: "medium", k: "Require more traits at once and fewer real people qualify." },
+      { id: "science-energy-1", q: "Gram for gram, which stores more energy: a bar of milk chocolate or the explosive TNT?", o: ["TNT, by about five times", "About the same", "Chocolate, by about five times"], c: 2, d: "medium", k: "Ask how fast energy is released, not only how much there is." },
+      { id: "science-pigments-2", q: "Why do the trees in many 17th-century Dutch landscape paintings look blue?", o: ["The painters chose blue foliage", "Their yellow has faded away", "Old varnish has turned them blue"], c: 1, d: "medium", k: "What looks like the original taste may be only what lasted." },
+      { id: "science-optical-illusions-3", q: "The Moon rising over a rooftop looks huge; hours later, high overhead, it looks small. What changed?", o: ["The air magnified it near the horizon", "The brain's judgement of its size", "Its distance from the viewer"], c: 1, d: "medium", k: "Measure before explaining; the thing to explain may lie in the observer." },
+      { id: "space-distances-2", q: "Averaged over time, which planet is closest to Earth?", o: ["Venus", "Mars", "Mercury"], c: 2, d: "medium", k: "The best-case number and the average can crown different winners." },
+      { id: "space-star-death-1", q: "The largest share of the iron in human blood was made in which kind of stellar death?", o: ["A massive star's core collapsing", "A white dwarf blowing itself apart", "A red giant shedding its layers"], c: 1, d: "medium", k: "Where something is made matters less than whether it gets out." },
+      { id: "space-tides-7", q: "What mainly gives the Bay of Fundy tides of up to 16 m?", o: ["Its funnel shape squeezing the water", "Its position facing the open Atlantic", "Its water sloshing at the tide's rhythm"], c: 2, d: "medium", k: "Small pushes, timed to a thing's own rhythm, build enormous motion." },
+      { id: "sport-ancient-3", q: "What paid for the row of bronze Zeus statues lining the entrance to Olympia's stadium?", o: ["Victors' thank-offerings to Zeus", "Tribute from allied city-states", "Fines imposed on cheating athletes"], c: 2, d: "medium", k: "A penalty seen by everyone who comes next works twice." },
+      { id: "sport-balls-8", q: "Batters swear a hard, backspinning fastball rises as it reaches them. What does the ball do?", o: ["Climbs above its release line", "Drops less than gravity alone", "Drops like a spinless ball"], c: 1, d: "medium", k: "Something falling less than expected is easily mistaken for something rising." },
+      { id: "sport-streaks-2", q: "A team's 82 games are each a pure coin flip. How long is its longest losing run in a typical season?", o: ["About 2 games", "About 15 games", "About 5 games"], c: 2, d: "medium", k: "Long runs are what chance looks like, so do not explain every one." },
+      { id: "technology-refresh-rates-8", q: "Which upgrade cuts the time between frames more: 30 to 60 Hz, or 60 to 360 Hz?", o: ["30 to 60 Hz", "60 to 360 Hz", "Both cut it equally"], c: 0, d: "hard", k: "When a rate rises, compare the time it saves, not the rates." },
+      { id: "technology-telephones-9", q: "Why were Bell System telephones built to survive decades of drops and daily use?", o: ["Makers simply built things better then", "Regulators set strict durability rules", "Bell owned the phones and paid repairs"], c: 2, d: "medium", k: "To predict how long a thing lasts, ask who pays when it breaks." },
+      { id: "technology-limits-3", q: "A pneumonia-spotting AI could tell which hospital an X-ray came from. Why did that help its scores?", o: ["Sharper scanners at one hospital", "Much more pneumonia at one hospital", "Stricter labelling at one hospital"], c: 1, d: "medium", k: "Before crediting a signal, ask what else travels with it." },
+      { id: "thinking-h6", q: "A rope hugs the equator. Add 1 m to its length and raise it evenly all round. Can a cat crawl under?", o: ["No, the gap is microscopic", "Yes, the gap is about 16 cm", "Barely, the gap is about 1 mm"], c: 1, d: "medium", k: "When the intuition comes from size, check whether size appears in the formula." },
+      { id: "thinking-s1", q: "\"Old buildings were built to last — look how many are still standing.\" What is wrong with this?", o: ["Nothing, older methods were better", "The badly built ones already fell down", "Old buildings are repaired more often"], c: 1, d: "medium", k: "Every past era looks well made, because the bad parts are not there to see." },
+      { id: "thinking-z11", q: "A menu opens with a €95 tasting menu almost nobody orders. Why is it there?", o: ["Some people order it", "It makes €40 look modest", "Prestige"], c: 1, d: "medium", k: "The dish nobody orders is doing most of the work on the menu." },
+      { id: "thinking-z15", q: "An airline surveys passengers at the gate about punctuality. What is skewed?", o: ["Nothing", "The badly delayed have gone home", "The time of day"], c: 1, d: "medium", k: "Ask where the people you need are, not where the people are." },
+      { id: "weird_facts-names-8", q: "The bell-shaped curve of errors is called Gaussian. Who published it first?", o: ["Carl Friedrich Gauss, in 1809", "Pierre-Simon Laplace, in 1810", "Abraham de Moivre, in 1733"], c: 2, d: "medium", k: "A name on an idea records who made it famous, not who made it." },
+      { id: "weird_facts-dates-10", q: "Visa and refugee records show a huge spike of birthdays on 1 January. What mainly produces it?", o: ["Clerks filling in an unknown birth date", "Couples conceiving in the spring holidays", "Families timing births for tax years"], c: 0, d: "medium", k: "Before explaining a pattern in records, ask how the records were filled in." },
+      { id: "weird_facts-ghost-towns-8", q: "What emptied Humberstone and the other saltpetre towns of Chile's Atacama Desert?", o: ["The nitrate deposits running out", "Fertiliser made from air in Germany", "Earthquakes and water shortages"], c: 1, d: "medium", k: "A business can lose to a substitute long before it runs out." },
+      { id: "weird_facts-goosebumps-4", q: "When music gives a listener chills, when does the brain start releasing dopamine?", o: ["Only at the moment of the chill", "Only once the music has stopped", "Already in the seconds before it"], c: 2, d: "medium", k: "Much of a pleasure is paid out in waiting for it." }      // /@pool
       ];
-      // And a few of the plain cards, the ones without a drawing, as most of
-      // the app's cards are: one of them on the phone every day, in the
-      // middle of the five, its picture the app's own (tool/site_plain_shots.dart).
-      const PLAIN = [
-      ["maths-area-and-volume-5", "which is the most pizza, one large or several small"],
-      ["maths-big-numbers-4", "how many people have ever been born"],
-      ["maths-averages-8", "what a 3.5-star average is made of"],
-      ["thinking-9", "what buy three, get the cheapest free really takes off"],
-      ["thinking-11", "whether a long run of passed checks makes a failure due"],
-      ["maths-algorithms-3", "how many higher-or-lower guesses find a number up to a million"],
-      ["economics-4", "how average pay can rise while everyone earns less"]
-      ];
-      const SUBJECTS = { science: ['Science', '#00E5A0'], technology: ['Technology', '#00A6FF'], nature: ['Nature', '#00D451'], history: ['History', '#FFB000'], thinking: ['Thinking', '#F2F1EC'], medicine: ['Medicine', '#FF3B30'], maths: ['Maths', '#0E9A70'], psychology: ['Psychology', '#9B5CFF'], economics: ['Economics', '#FFE600'], human_body: ['Human body', '#FF2D5F'], food: ['Food', '#FF7A1A'], space: ['Space', '#2B5CFF'], sport: ['Sport', '#A6FF00'], art: ['Art', '#FF00A8'], music: ['Music', '#C13AFF'], pop_culture: ['Pop culture', '#FF3D7F'], weird_facts: ['Weird facts', '#E040FB'] };
+      const SUBJECTS = { science: ['Science', '#00E5A0'], technology: ['Technology', '#00A6FF'], nature: ['Nature', '#00D451'], history: ['History', '#FFB000'], thinking: ['Thinking', '#F2F1EC'], medicine: ['Medicine', '#FF3B30'], maths: ['Maths', '#0E9A70'], psychology: ['Psychology', '#9B5CFF'], economics: ['Economics', '#FFE600'], human_body: ['Human body', '#FF2D5F'], food: ['Food', '#FF7A1A'], space: ['Space', '#2B5CFF'], sport: ['Sport', '#A6FF00'], art: ['Art', '#FF00A8'], music: ['Music', '#C13AFF'], pop_culture: ['Pop culture', '#FF3D7F'], weird_facts: ['Weird facts', '#E040FB'], cinema: ['Cinema', '#6E3AFF'], language: ['Language', '#00D9D9'], life: ['Life', '#FFC49B'], philosophy: ['Philosophy', '#4C6FFF'] };
+      // The subjects whose colour takes dark ink, as the app's cards do.
+      const DARK = ['science', 'technology', 'nature', 'history', 'thinking', 'economics', 'food', 'sport', 'language', 'life'];
       const now = new Date();
       const day = Math.max(0, Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 864e5));
       const DAYS = Math.floor(POOL.length / 9);
@@ -242,7 +250,7 @@
             t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
             return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
           };
-          const cards = POOL.map(([id, what]) => ({ id, what, s: id.split('-')[0] }));
+          const cards = POOL.map(x => Object.assign({ s: x.id.split('-')[0] }, x));
           for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
           phone = []; ring = [];
           for (let g = 0; g < DAYS; g++) { phone.push([]); ring.push([]); }
@@ -267,19 +275,50 @@
         dealt = dealCycle(c, last);
         last = dealt.phone[DAYS - 1].concat(dealt.ring[DAYS - 1]).map(x => x.id);
       }
-      const five = dealt.phone[at].slice(), four = dealt.ring[at];
-      for (let k = 0; k < PLAIN.length; k++) {
-        const [id, what] = PLAIN[(day + k) % PLAIN.length], sub = id.split('-')[0];
-        if (five.some((x, i) => i !== 2 && x.s === sub)) continue;
-        five[2] = { id, what, s: sub, plain: true };
-        break;
-      }
-      const pic = (id, side, large) => '/cards/thumbs/' + (large ? 'large/' : '') + id + '-' + side + '.webp';
+      const five = dealt.phone[at], four = dealt.ring[at];
+      const el = (tag, cls, text) => {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      };
+      // A subject's mark, from the marks stamped into the page.
+      const mark = (s, cls) => {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#subject-' + s.replace(/_/g, '-'));
+        svg.setAttribute('class', cls);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.appendChild(use);
+        return svg;
+      };
+      // A card's face: its colour and ink, and its subject named over it;
+      // around the phone ([wm]), its mark again, large and faint, run off
+      // the corner. On the phone it is the app's card, with nothing added.
+      const face = (c, cls, wm) => {
+        const [name, colour] = SUBJECTS[c.s] || ['Astute', '#F2F1EC'];
+        const f = el('div', cls);
+        f.style.setProperty('--c', colour);
+        f.style.setProperty('--ink', DARK.includes(c.s) ? '16 16 12' : '255 255 255');
+        const label = el('p', 'label');
+        label.appendChild(mark(c.s, 'mark'));
+        label.appendChild(el('span', '', name));
+        f.appendChild(label);
+        if (wm) f.prepend(mark(c.s, 'wm'));
+        return f;
+      };
+      const question = (c, cls, fit) => {
+        const q = el('p', cls);
+        q.dataset.fit = fit;
+        const span = el('span', '', c.q);
+        span.lang = 'en';
+        q.appendChild(span);
+        return q;
+      };
       const shelf = document.querySelector('[data-shelf]');
       if (shelf) five.forEach((c, i) => {
-        const [name, colour] = SUBJECTS[c.s] || ['Astute', '#F2F1EC'];
-        const card = document.createElement('figure');
-        card.className = 'shelf-card' + (i === 0 ? ' front' : '');
+        const colour = (SUBJECTS[c.s] || ['', '#F2F1EC'])[1];
+        const card = el('figure', 'shelf-card' + (i === 0 ? ' front' : ''));
         card.dataset.id = c.id;
         card.dataset.colour = colour;
         card.setAttribute('role', 'group');
@@ -287,33 +326,56 @@
         card.setAttribute('aria-label', shelf.dataset.tOf.replace('{n}', i + 1));
         card.style.setProperty('--c', colour);
         card.style.setProperty('--o', i === 4 ? -1 : i);
-        const img = document.createElement('img');
-        if (c.plain) {
-          card.dataset.plain = '';
-          img.src = '/assets/plain/' + c.id + '-front.webp';
-        } else {
-          img.src = pic(c.id, 'front', true);
-          img.srcset = pic(c.id, 'front') + ' 458w, ' + pic(c.id, 'front', true) + ' 915w';
-          img.sizes = '240px';
-        }
-        img.width = 915; img.height = 1515;
-        img.decoding = 'async';
-        img.alt = shelf.dataset.tCard.replace('{subject}', name).replace('{what}', c.what);
-        card.appendChild(img);
+        const f = face(c, 'tcard');
+        f.appendChild(question(c, 'tq', '26 49'));
+        const opts = el('div', 'topts');
+        opts.lang = 'en';
+        c.o.forEach((o, k) => {
+          const b = el('button', 'topt', o);
+          b.type = 'button';
+          b.addEventListener('click', () => {
+            if (card.classList.contains('picked')) return;
+            card.classList.add('picked');
+            b.classList.add('chosen');
+            opts.children[c.c].classList.add('right');
+          });
+          opts.appendChild(b);
+        });
+        f.appendChild(opts);
+        const keep = el('p', 'tkeep');
+        keep.appendChild(el('b', '', shelf.dataset.tKeep));
+        const k = el('span', '', c.k);
+        k.lang = 'en';
+        keep.appendChild(k);
+        f.appendChild(keep);
+        // Under the answers, as the app says it before a card is answered:
+        // how hard it is, and to commit before turning it; the bookmark and
+        // share at the corner.
+        const foot = el('p', 'tfoot');
+        foot.appendChild(el('span', '', shelf.dataset.tCommit.replace('{d}', shelf.dataset['t' + c.d[0].toUpperCase() + c.d.slice(1)] || c.d)));
+        foot.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3.2M8 7l4-4 4 4M7.5 10H5.5v10.5h13V10h-2"/></svg>');
+        f.appendChild(foot);
+        card.appendChild(f);
         shelf.appendChild(card);
       });
       document.querySelectorAll('.orbit .orb').forEach((orb, i) => {
         const c = four[i];
         if (!c) return;
-        orb.querySelector('.orb-card').style.setProperty('--c', (SUBJECTS[c.s] || ['', '#F2F1EC'])[1]);
-        const faces = orb.querySelectorAll('.orb-face');
-        [['front', 'eager'], ['back', 'lazy']].forEach(([side, loading], k) => {
-          const img = document.createElement('img');
-          img.src = pic(c.id, side);
-          img.width = 458; img.height = 758;
-          img.alt = ''; img.loading = loading; img.decoding = 'async';
-          faces[k].appendChild(img);
-        });
+        const faces = orb.querySelector('.orb-card');
+        faces.textContent = '';
+        const front = face(c, 'orb-face paper', true);
+        front.appendChild(question(c, 'orb-q', '13 19'));
+        const back = face(c, 'orb-face orb-back paper', true);
+        const a = el('p', 'orb-a', c.o[c.c]);
+        a.lang = 'en';
+        back.appendChild(a);
+        const move = el('div', 'orb-move');
+        move.appendChild(el('p', 'k', shelf ? shelf.dataset.tKeep : 'What to keep'));
+        const m = el('p', '', c.k);
+        m.lang = 'en';
+        move.appendChild(m);
+        back.appendChild(move);
+        faces.append(front, back);
       });
     })();
     </script>
@@ -387,9 +449,11 @@
       <p class="k">Your call</p>
       <h3>Say how sure you are</h3>
       <p>Then see whether you were right to be.</p>
-      <div class="step-art mini-conf" aria-hidden="true">
-        <p class="k">How sure?</p>
-        <div><span>50</span><span>60</span><span class="on">70</span><span>80</span><span>90</span></div>
+      <div class="peek foot">
+        <div class="device" style="--w:230px">
+          <img class="screen" src="/assets/app-sure.webp" width="840" height="1826" alt="A Nature card answered: a forecast's 30 per cent chance of rain, the answer picked, and How sure are you? from 50 to 90 per cent" loading="lazy" decoding="async">
+          <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
+        </div>
       </div>
     </article>
     <article class="step lift" data-reveal data-spot style="--d:360ms">

@@ -29,6 +29,10 @@ import {
   LISTEN_DAY_CHARS,
   LISTEN_MONTH_CHARS,
   MONTH_BUDGET_USD,
+  VOICE_FREE_PER_DAY,
+  VOICE_MONTH_CHARS,
+  VOICE_PLUS_PER_DAY,
+  VOICE_TRIAL_PER_DAY,
 } from './limits.js';
 
 /** A number the server tunes by: what it keeps without a document, and the range a document may set. */
@@ -71,6 +75,14 @@ export const TUNABLES = {
   'books.trialPartsPerDay': { default: 24, min: 0, max: 500 },
   /** The same on Astute+. */
   'books.plusPartsPerDay': { default: 60, min: 0, max: 1000 },
+  /** Characters the news and the courses may have read aloud in a calendar month (voice.ts): under what the ElevenLabs plan holds. */
+  'voice.monthChars': { default: VOICE_MONTH_CHARS, min: 0, max: 100_000_000 },
+  /** Clips of the news and the courses an account on the free plan may ask to hear in a day. */
+  'voice.freePerDay': { default: VOICE_FREE_PER_DAY, min: 0, max: 500 },
+  /** The same on a trial. */
+  'voice.trialPerDay': { default: VOICE_TRIAL_PER_DAY, min: 0, max: 1000 },
+  /** The same on Astute+. */
+  'voice.plusPerDay': { default: VOICE_PLUS_PER_DAY, min: 0, max: 2000 },
   /** New characters read aloud in a day, Listen and books together, for every account on one network address. */
   'audio.perAddressDayChars': { default: 30_000, min: 0, max: 10_000_000 },
   /** Gifts the server opens in a calendar month for accounts first seen on one network address. */

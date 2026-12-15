@@ -56,12 +56,15 @@ class TopEdge extends StatelessWidget {
   static const double _faint = 0.3;
 
   /// The page's colour over the page down the edge at rest, as a share of
-  /// [most], at each share of the way down: whole at the top, a little more
-  /// than half at 45%, a fifth at 75%, none at the foot.
+  /// [most], at each share of the way down: whole at the top, still four
+  /// fifths at 45%, where the time and the island stand, two fifths at 75%,
+  /// none at the foot. Thinner than that, a bright card passing under the
+  /// time read as drawn under the status bar on a phone (the owner, on an
+  /// iPhone, December 2026); this still dissolves rather than cuts.
   static const List<(double, double)> cover = [
     (0, 1),
-    (0.45, 0.55 / most),
-    (0.75, 0.18 / most),
+    (0.45, 0.8 / most),
+    (0.75, 0.4 / most),
     (1, 0),
   ];
 
@@ -184,12 +187,10 @@ class _AtRest extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              ground.withValues(alpha: TopEdge.most),
-              ground.withValues(alpha: 0.55),
-              ground.withValues(alpha: 0.18),
-              ground.withValues(alpha: 0),
+              for (final (_, double share) in TopEdge.cover)
+                ground.withValues(alpha: TopEdge.most * share),
             ],
-            stops: const [0, 0.45, 0.75, 1],
+            stops: [for (final (double t, _) in TopEdge.cover) t],
           ),
         ),
       ),

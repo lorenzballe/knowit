@@ -19,6 +19,7 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../courses/mini_dock.dart' show voiceDockRoom;
 import '../../courses/voice.dart' show VoicePlayer;
+import '../../sync/voice_clip_client.dart' show VoiceAsk;
 import '../../data/news_paper.dart';
 import '../../data/news_week.dart';
 import '../../l10n/l10n.dart';
@@ -39,6 +40,10 @@ void Function(NewsWeek week, String text, String title) newsListenWeek =
         text,
         title: title,
         story: week.top.isEmpty ? null : week.top.first,
+        ask: VoiceAsk.news([
+          for (final t in week.themes)
+            for (final Pill p in t.shown) p.id,
+        ], brief: true),
       );
     };
 

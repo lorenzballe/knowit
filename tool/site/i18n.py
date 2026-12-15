@@ -61,7 +61,7 @@ WORD_ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'aria-roledescription
 # The metas whose content is words, by name or property.
 WORD_METAS = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
 # The classes whose words are a card's own, kept in the card's language.
-KEEP = {'deck-q'}
+KEEP = {'deck-q', 'tq', 'topts'}
 # The pages in both languages at one address: a link to one goes to its half.
 BOTH = ('/privacy', '/terms', '/support', '/delete-account')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}

@@ -2099,5 +2099,19 @@
   "sjUnlock": "Astute+로 잠금 해제",
   "sjEntryStart": "{subject} 여정을 시작하세요",
   "sjEntryLevel": "레벨 {level}",
-  "sjEntryRight": "정답률 {pct}%"
+  "sjEntryRight": "정답률 {pct}%",
+ "coursesIndexLine": "분야 {subjects}개 · 코스 {courses}개",
+ "coursesSubjectLine": "코스 {courses}개 · 수업 {lessons}개",
+ "voiceLimitEyebrow": "듣기",
+ "voiceLimitFreeTitle": "오늘의 무료 듣기는 여기까지예요",
+ "voiceLimitFreeBody": "무료 플랜에서는 매일 뉴스와 수업 몇 개를 들을 수 있어요. Astute+로 계속 들어 보세요.",
+ "voiceLimitFreeAction": "Astute+로 계속 듣기",
+ "voiceLimitNotNow": "나중에",
+ "voiceLimitPlusTitle": "오늘 정말 많이 들었어요",
+ "voiceLimitPlusBody": "듣기는 {when}에 다시 열려요. 그동안 모든 내용을 읽을 수 있어요.",
+ "voiceLimitAtTime": "{time}",
+ "voiceLimitTomorrowAt": "내일 {time}",
+ "voiceLimitOk": "확인",
+ "voiceUnavailableTitle": "지금은 듣기를 사용할 수 없어요",
+ "voiceUnavailableBody": "잠시 후 다시 시도해 주세요. 그동안 모든 뉴스와 수업을 읽을 수 있어요."
 }

@@ -32,7 +32,7 @@ jobs:
 
       # The bank's own gate, and both copies of it current: a card edited by
       # hand and not bundled would ship one thing to the phone and another
-      # to the site.
+      # to the site. The courses' and the remote document's the same.
       - run: |
           pip install -q -r tool/cards/requirements.txt
           python3 tool/cards/check.py
@@ -46,6 +46,8 @@ jobs:
           python3 -m unittest discover -s tool/site -p "test_*.py"
           python3 tool/remote/check.py
           python3 tool/remote/bundle.py --check
+          python3 tool/courses/bundle.py --check
+          python3 -m unittest discover -s tool/courses -p "test_*.py"
           python3 tool/remote/gen_strings.py --check
           python3 -m unittest discover -s tool/remote -p "test_*.py"
 
@@ -105,6 +107,9 @@ jobs:
           cp -r site/. _site/
           cp -r web/cards _site/cards
           cp -r web/remote _site/remote
+          # The courses (tool/courses/bundle.py): the phones and the voice
+          # read /courses/courses.json, named by /courses/version.json.
+          cp -r web/courses _site/courses
           # A free card's page loads its kit from beside it (kit/...): in the
           # app the app hands it over; on the site it has to be there, for a
           # friend sent a card to play it in a browser (/c/<id>.html).
@@ -133,11 +138,14 @@ jobs:
         run: |
           v="${GITHUB_SHA::12}"
           sed -i -E "s#/assets/(site\.css|landing\.css|account\.css|main\.js|account\.js|notify\.js)\"#/assets/\1?v=$v\"#g" _site/*.html _site/it/*.html _site/q/*.html
+          # And the app's pictures: a screen retaken keeps its name.
+          sed -i -E "s#(/assets/[a-z0-9/_-]+\.webp)\"#\1?v=$v\"#g" _site/*.html _site/it/*.html
           sed -i "s#'./keys.js'#'./keys.js?v=$v'#" _site/assets/account.js _site/assets/notify.js
           grep -o 'site.css?v=[0-9a-f]*' _site/index.html | head -1
           grep -o "keys.js?v=[0-9a-f]*" _site/assets/account.js | head -1
           grep -o 'landing.css?v=[0-9a-f]*' _site/index.html | head -1
           grep -o 'main.js?v=[0-9a-f]*' _site/privacy.html | head -1
+          grep -o 'app-today.webp?v=[0-9a-f]*' _site/index.html | head -1
 
       # The question of the day for the next two months, where the iPhone
       # widget looks when the app has not handed it anything yet; and Today's

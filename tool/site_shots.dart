@@ -730,6 +730,14 @@ void main() {
     await shoot(tester, 'answer-words');
   });
 
+  testWidgets('how sure: a card in words, picked', (tester) async {
+    await open(tester, _day([_words, ..._five.where((id) => id != _words)]));
+    final PickOne asked = PillBank.byId(_words)!.challenge as PickOne;
+    await tester.tap(find.text(asked.options[asked.correct]));
+    await _settle(tester, 20);
+    await shoot(tester, 'sure');
+  });
+
   testWidgets('go deeper: what is below the card', (tester) async {
     await open(tester, _day(_five));
     GoDeeper.open!(

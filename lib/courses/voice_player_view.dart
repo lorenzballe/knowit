@@ -33,6 +33,8 @@ import 'listen_controls.dart';
 import 'mini_dock.dart';
 import 'courses.dart';
 import 'voice.dart';
+import 'voice_limit_sheet.dart' show showVoiceNotice;
+import '../state/app_state.dart' show AppState;
 import '../data/subject_icons.dart' show kSubjectIcons;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
@@ -277,12 +279,19 @@ class VoicePlayerRoom extends StatelessWidget {
 /// bar on the tabs, at the foot of any other page; never over a card, a
 /// sheet or a dialog. Sits above the navigator (MaterialApp's builder).
 class VoicePlayerHost extends StatelessWidget {
-  const VoicePlayerHost({super.key, required this.child});
+  const VoicePlayerHost({super.key, required this.child, this.app});
   final Widget child;
+
+  /// The app, for the limit sheet's way to Astute+.
+  final AppState? app;
 
   @override
   Widget build(BuildContext context) {
     final VoicePlayer v = VoicePlayer.instance;
+    return _VoiceNotices(app: app, child: _dock(context, v));
+  }
+
+  Widget _dock(BuildContext context, VoicePlayer v) {
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -2442,3 +2451,53 @@ class _Wavelet extends StatelessWidget {
 /// night) would draw a pale cover; it takes a deep slate instead.
 Color storyTone(Color c) =>
     c.computeLuminance() > 0.85 ? const Color(0xFF39404F) : c;
+
+/// Shows the player's notices as they come ([VoicePlayer.notice]): the
+/// day's listening heard, or a clip not available. The host sits above the
+/// navigator, so the sheet is raised in the navigator's own overlay.
+class _VoiceNotices extends StatefulWidget {
+  const _VoiceNotices({required this.child, this.app});
+  final Widget child;
+  final AppState? app;
+
+  @override
+  State<_VoiceNotices> createState() => _VoiceNoticesState();
+}
+
+class _VoiceNoticesState extends State<_VoiceNotices> {
+  final ValueNotifier<VoiceNotice?> _notice = VoicePlayer.instance.notice;
+  bool _showing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _notice.addListener(_heard);
+  }
+
+  @override
+  void dispose() {
+    _notice.removeListener(_heard);
+    super.dispose();
+  }
+
+  Future<void> _heard() async {
+    final VoiceNotice? n = _notice.value;
+    if (n == null || _showing) return;
+    final BuildContext? at =
+        BookPlayerRoom.navigator.currentState?.overlay?.context;
+    if (at == null) {
+      _notice.value = null;
+      return;
+    }
+    _showing = true;
+    try {
+      await showVoiceNotice(at, n, app: widget.app);
+    } finally {
+      _showing = false;
+      _notice.value = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}

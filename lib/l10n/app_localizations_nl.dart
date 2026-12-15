@@ -9170,4 +9170,64 @@ class AppLocalizationsNl extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '$pct% goed';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return '$subjects onderwerpen · $courses cursussen';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    String _temp0 = intl.Intl.pluralLogic(
+      courses,
+      locale: localeName,
+      other: '$courses cursussen',
+      one: 'Eén cursus',
+    );
+    return '$_temp0 · $lessons lessen';
+  }
+
+  @override
+  String get voiceLimitEyebrow => 'Luisteren';
+
+  @override
+  String get voiceLimitFreeTitle => 'Dat was het gratis luisteren voor vandaag';
+
+  @override
+  String get voiceLimitFreeBody =>
+      'Met het gratis abonnement luister je elke dag naar een paar berichten en lessen. Met Astute+ luister je gewoon verder.';
+
+  @override
+  String get voiceLimitFreeAction => 'Verder luisteren met Astute+';
+
+  @override
+  String get voiceLimitNotNow => 'Niet nu';
+
+  @override
+  String get voiceLimitPlusTitle => 'Je hebt vandaag flink geluisterd';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return 'Luisteren kan weer $when. Lezen kan nu al.';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return 'om $time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return 'morgen om $time';
+  }
+
+  @override
+  String get voiceLimitOk => 'Begrepen';
+
+  @override
+  String get voiceUnavailableTitle => 'Luisteren is nu niet beschikbaar';
+
+  @override
+  String get voiceUnavailableBody =>
+      'Probeer het zo nog eens. Elk bericht en elke les kun je intussen lezen.';
 }

@@ -154,7 +154,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
     ];
     final int courses = shown.fold(0, (n, s) => n + coursesOf(s.key).length);
     return _Page(
-      title: 'Courses',
+      title: context.l10n.learnCoursesTitle,
       large: true,
       builder: (context, top) => ListenableBuilder(
         listenable: CourseProgress.instance,
@@ -168,7 +168,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                   // Under the title, where its words start.
                   padding: const EdgeInsets.only(left: 56),
                   child: Text(
-                    '${shown.length} subjects · $courses courses',
+                    context.l10n.coursesIndexLine(shown.length, courses),
                     style: AppText.body(
                       size: 14,
                       height: 1.4,
@@ -236,9 +236,10 @@ class _SubjectTile extends StatelessWidget {
     final List<Lesson> all = [for (final c in courses) ...c.lessons];
     final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
     final String name = context.l10n.subjectName(subject.key);
-    final String count = courses.length == 1
-        ? '1 course'
-        : '${courses.length} courses';
+    final String count = context.l10n.coursesSubjectLine(
+      courses.length,
+      all.length,
+    );
     final Color tile = Color.alphaBlend(
       subject.color.withValues(alpha: p.isDark ? 0.2 : 0.16),
       p.surfaceRaised,
@@ -300,14 +301,11 @@ class _SubjectTile extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           done == 0
-                              ? '$count · ${all.length} lessons'
-                              : '$done of ${all.length} lessons done',
+                              ? count
+                              : context.l10n.sjLessons(done, all.length),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppText.body(
-                            size: 13,
-                            color: p.inkMuted,
-                          ),
+                          style: AppText.body(size: 13, color: p.inkMuted),
                         ),
                         if (done > 0) ...[
                           const SizedBox(height: 7),
@@ -1165,8 +1163,13 @@ class _LessonRow extends StatelessWidget {
     };
     return Semantics(
       button: true,
-      label: '${lesson.title}, lesson $number'
-          '${state == _LessonState.done ? ', done' : locked ? ', locked' : ''}',
+      label:
+          '${lesson.title}, lesson $number'
+          '${state == _LessonState.done
+              ? ', done'
+              : locked
+              ? ', locked'
+              : ''}',
       child: GestureDetector(
         key: ValueKey('lesson-${lesson.id}'),
         behavior: HitTestBehavior.opaque,
@@ -1265,7 +1268,6 @@ class _LessonRow extends StatelessWidget {
     );
   }
 }
-
 
 // ── One lesson ──────────────────────────────────────────────────────────
 

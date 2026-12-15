@@ -599,9 +599,11 @@ class _DayCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Three lines, so a long question is read whole rather
+                  // than cut short with an ellipsis.
                   Text(
                     pill.question,
-                    maxLines: 2,
+                    maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.body(
                       size: 13,
@@ -781,8 +783,9 @@ class _LockedDays extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.fromLTRB(15, 14, 15, 14),
+          // Filled like the day above it rather than outlined.
           decoration: BoxDecoration(
-            border: Border.all(color: context.p.line),
+            color: context.p.surfaceRaised,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Row(

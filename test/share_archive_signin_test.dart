@@ -301,6 +301,14 @@ void main() {
       expect(tops, orderedEquals([...tops]..sort()));
       // Nine days back is outside the week: counted under the lock.
       final Finder locked = find.byKey(const ValueKey('archive-locked'));
+      // Below today's cards on a short test screen: scrolled to first.
+      await tester.scrollUntilVisible(
+        locked,
+        200,
+        scrollable: find
+            .ancestor(of: find.text('Today'), matching: find.byType(Scrollable))
+            .first,
+      );
       expect(
         find.descendant(of: locked, matching: find.text('1 day')),
         findsOneWidget,

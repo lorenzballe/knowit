@@ -9793,4 +9793,58 @@ class AppLocalizationsPl extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '$pct% trafnych';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return 'Tematy: $subjects · kursy: $courses';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    return 'Kursy: $courses · lekcje: $lessons';
+  }
+
+  @override
+  String get voiceLimitEyebrow => 'Słuchanie';
+
+  @override
+  String get voiceLimitFreeTitle => 'To koniec darmowego słuchania na dziś';
+
+  @override
+  String get voiceLimitFreeBody =>
+      'W darmowym planie słuchasz kilku wiadomości i lekcji dziennie. Z Astute+ możesz słuchać dalej.';
+
+  @override
+  String get voiceLimitFreeAction => 'Słuchaj dalej z Astute+';
+
+  @override
+  String get voiceLimitNotNow => 'Nie teraz';
+
+  @override
+  String get voiceLimitPlusTitle => 'Dziś było naprawdę dużo słuchania';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return 'Słuchanie wróci $when. Wszystko możesz już teraz przeczytać.';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return 'o $time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return 'jutro o $time';
+  }
+
+  @override
+  String get voiceLimitOk => 'Rozumiem';
+
+  @override
+  String get voiceUnavailableTitle => 'Słuchanie jest teraz niedostępne';
+
+  @override
+  String get voiceUnavailableBody =>
+      'Spróbuj ponownie za chwilę. Każdą wiadomość i lekcję możesz tymczasem przeczytać.';
 }

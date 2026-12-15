@@ -8692,4 +8692,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '答对 $pct%';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return '$subjects 个学科 · $courses 门课程';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    return '$courses 门课程 · $lessons 节课';
+  }
+
+  @override
+  String get voiceLimitEyebrow => '收听';
+
+  @override
+  String get voiceLimitFreeTitle => '今天的免费收听已用完';
+
+  @override
+  String get voiceLimitFreeBody => '免费版每天可以收听几条新闻和课程。开通 Astute+，就能继续收听。';
+
+  @override
+  String get voiceLimitFreeAction => '开通 Astute+ 继续收听';
+
+  @override
+  String get voiceLimitNotNow => '以后再说';
+
+  @override
+  String get voiceLimitPlusTitle => '今天你已经听了很多';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return '收听将于$when恢复。在此之前，所有内容都可以阅读。';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return '$time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return '明天$time';
+  }
+
+  @override
+  String get voiceLimitOk => '知道了';
+
+  @override
+  String get voiceUnavailableTitle => '暂时无法收听';
+
+  @override
+  String get voiceUnavailableBody => '请稍后再试。在此期间，每条新闻和每节课程都可以阅读。';
 }

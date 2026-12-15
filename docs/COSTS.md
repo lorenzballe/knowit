@@ -239,6 +239,10 @@ their defaults and ranges in `tool/remote/parts/server_knobs.json` and
 | `books.freePartsPerDay` | 12 | one account on the free plan |
 | `books.trialPartsPerDay` | 24 | one account on a trial |
 | `books.plusPartsPerDay` | 60 | one account on Astute+ |
+| `voice.monthChars` | 200000 | the news' and the courses' month read aloud (voice.ts), under the ElevenLabs plan |
+| `voice.freePerDay` | 5 | clips of the news and the courses for one account on the free plan, or one the server cannot tell |
+| `voice.trialPerDay` | 30 | the same on a trial |
+| `voice.plusPerDay` | 60 | the same on Astute+ |
 | `audio.perAddressDayChars` | 30000 | new audio for every account on one address |
 | `gift.perAddressMonth` | 5 | gift windows from one address in a month |
 | `appCheck.enforce` | off | the paid calls ask for App Check |

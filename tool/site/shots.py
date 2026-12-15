@@ -32,6 +32,7 @@ SHOTS = {
     'today': ('app-today', PHONE),
     'answer': ('app-flipped', PHONE),
     'answer-words': ('app-words', PHONE),
+    'sure': ('app-sure', PHONE),
     'deeper': ('app-deeper', PHONE),
     'done': ('app-day-done', PHONE),
     'explore': ('app-explore', PHONE),

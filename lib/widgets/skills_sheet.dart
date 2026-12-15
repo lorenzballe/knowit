@@ -258,7 +258,8 @@ class SkillsReading extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: glow.withValues(alpha: 0.45), width: 1.2),
+        // No outline: the best skill's light from the corner and the glow
+        // under it set the box apart.
         boxShadow: [
           BoxShadow(
             color: glow.withValues(alpha: p.isDark ? 0.22 : 0.16),

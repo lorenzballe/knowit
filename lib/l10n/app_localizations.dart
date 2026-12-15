@@ -12716,6 +12716,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{pct}% right'**
   String sjEntryRight(int pct);
+
+  /// Courses, the page of every subject: the line under its title, how many subjects and courses.
+  ///
+  /// In en, this message translates to:
+  /// **'{subjects} subjects · {courses} courses'**
+  String coursesIndexLine(int subjects, int courses);
+
+  /// Courses, a subject's row: how many courses it holds and their lessons, before any is begun.
+  ///
+  /// In en, this message translates to:
+  /// **'{courses, plural, =1{One course} other{{courses} courses}} · {lessons} lessons'**
+  String coursesSubjectLine(int courses, int lessons);
+
+  /// Voice limit sheet: small label above the title, naming listening (news and lessons read aloud).
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get voiceLimitEyebrow;
+
+  /// Voice limit sheet, free plan: title when the reader has used the stories and lessons they may hear today.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s today\'s free listening'**
+  String get voiceLimitFreeTitle;
+
+  /// Voice limit sheet, free plan: why, and that Astute+ keeps listening going.
+  ///
+  /// In en, this message translates to:
+  /// **'The free plan reads a few stories and lessons aloud each day. With Astute+ you can keep listening.'**
+  String get voiceLimitFreeBody;
+
+  /// Voice limit sheet, free plan: button opening Astute+.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep listening with Astute+'**
+  String get voiceLimitFreeAction;
+
+  /// Voice limit sheet, free plan: button closing the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get voiceLimitNotNow;
+
+  /// Voice limit sheet, Astute+: title when an Astute+ reader has used the day's listening.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s plenty of listening for today'**
+  String get voiceLimitPlusTitle;
+
+  /// Voice limit sheet, Astute+: when listening comes back. {when} is voiceLimitAtTime or voiceLimitTomorrowAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening is back {when}. Everything is still here to read.'**
+  String voiceLimitPlusBody(String when);
+
+  /// Voice limit sheet: later today, at a time ({time}, e.g. 4:00 PM). Goes into voiceLimitPlusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'at {time}'**
+  String voiceLimitAtTime(String time);
+
+  /// Voice limit sheet: tomorrow, at a time ({time}, e.g. 01:00). Goes into voiceLimitPlusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow at {time}'**
+  String voiceLimitTomorrowAt(String time);
+
+  /// Voice limit sheet: button closing the sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get voiceLimitOk;
+
+  /// Voice sheet: title when a story or lesson cannot be read aloud right now.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening isn\'t available right now'**
+  String get voiceUnavailableTitle;
+
+  /// Voice sheet: calm line under voiceUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a little while. Every story and lesson is here to read meanwhile.'**
+  String get voiceUnavailableBody;
 }
 
 class _AppLocalizationsDelegate

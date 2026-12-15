@@ -20,7 +20,7 @@
 import { FieldValue, type Firestore } from 'firebase-admin/firestore';
 
 /** What is counted. */
-export type Measure = 'ai' | 'books' | 'deals';
+export type Measure = 'ai' | 'books' | 'deals' | 'voice';
 
 /** How many of a measure an account, the address and everybody may take in the day; a missing one is not counted against. */
 export interface Allowance {

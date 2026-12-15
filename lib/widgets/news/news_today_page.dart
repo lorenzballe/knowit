@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../../courses/voice.dart' show VoicePlayer;
+import '../../sync/voice_clip_client.dart' show VoiceAsk;
 import '../../data/news_paper.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
@@ -36,6 +37,9 @@ void Function(List<Pill> stories) newsListenAll = (List<Pill> stories) {
         ? (stories.first.scene! as NewsScene).headline
         : null,
     story: stories.first,
+    ask: VoiceAsk.news([
+      for (final Pill p in stories.take(VoiceAsk.mostStories)) p.id,
+    ]),
   );
 };
 

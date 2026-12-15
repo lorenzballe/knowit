@@ -607,7 +607,11 @@ class _BookCard extends StatelessWidget {
   final bool heard;
 
   static const double width = 108;
-  static const double height = width * 1.5 + 66;
+
+  /// The cover, and under it three lines of title and the author: a title
+  /// like The Structure of Scientific Revolutions is read whole, never cut
+  /// with an ellipsis.
+  static const double height = width * 1.5 + 82;
 
   @override
   Widget build(BuildContext context) {
@@ -650,7 +654,7 @@ class _BookCard extends StatelessWidget {
               ExcludeSemantics(
                 child: Text(
                   book.book.title,
-                  maxLines: 2,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.body(
                     size: 13,

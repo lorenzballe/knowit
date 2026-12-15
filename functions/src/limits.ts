@@ -47,3 +47,22 @@ export const LISTEN_CARDS_PER_DAY = 15;
 
 /** The most a calendar month (UTC) may have read aloud for books. */
 export const BOOK_AUDIO_MONTH_CHARS = 120_000;
+
+// What the voice may read for the news and the courses (voice.ts): a story,
+// a desk's stories, the week's briefing or a lesson, read by ElevenLabs on
+// Eleven v4 Turbo, $0.04 for a thousand characters, once for every reader
+// and kept. A story is about 1,200 characters (5 cents), a lesson about
+// 500, a desk's day about 6,000: what is spent is new stories and lessons,
+// never readers. Counted apart from Listen's and the books'
+// (voiceSpend/{yyyy-mm}); the month stops here, so the plan is never
+// overdrawn. Once it is spent nothing new is read until it turns.
+
+/** The most a calendar month (UTC) may have read aloud for the news and the courses. */
+export const VOICE_MONTH_CHARS = 200_000;
+
+/** Clips of the news and the courses one reader may ask to hear in a UTC
+ * day, by plan (the knobs `voice.freePerDay`, `voice.trialPerDay`,
+ * `voice.plusPerDay`): a few on the free plan, plenty on Astute+. */
+export const VOICE_FREE_PER_DAY = 5;
+export const VOICE_TRIAL_PER_DAY = 30;
+export const VOICE_PLUS_PER_DAY = 60;

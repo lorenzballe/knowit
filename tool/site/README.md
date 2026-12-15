@@ -103,32 +103,35 @@ The camera says in its header what each picture shows.
 
 # The cards on the first screen
 
-The phone on the landing page holds five of the bank's drawn cards on its
+The phone on the landing page holds five of the bank's questions on its
 shelf, going on by themselves, and four more stand around it. They are a
 new nine every day, the same for everyone that day, never a card two days
 running: the page's own script (`site/index.html`, after the phone) deals
 them from the date, out of a pool written into it, and `site/assets/main.js`
 moves them.
 
-The pool is the bank's most beautiful drawings, chosen by eye in November
-2026 from two lists: the ranking every drawn card was given against the
-owner's lessons on drawings (docs/cards/ESEMPI.md, lessons 3, 5 and 6: of
-934, one excellent and 34 good), and the cards redrawn in the waves that
-followed it, which the owner set as the level. Of those, the ones whose
-front shows the real thing big, at a glance, in the house style; then a few
-of the acceptable ones, for subjects the drawn cards rarely reach (space,
-food, sport). Cards on war, drugs or politics were left out of the first
-screen. In December 2026 six of the plainest (a page of
-colour words, two bottles, a monkey's face, an artery, a body between two
-thermometers, a stick-figure jumper) gave way to six drawn well in subjects
-the pool lacked: food, art, music, pop culture and weird facts. Each entry is the card's id and a few words on what its drawing
-shows, which the page reads out to whoever cannot see it.
+They are set in type, with no drawings: the owner found the drawn ones
+looked cheap beside the phone (December 2026) and asked for questions that
+make a reader sharp, set like a magazine's cover. The card on the phone is
+the app's own card in words, drawn to its measures (`lib/widgets/pill_card.dart`
+and Today on a 402 by 874 phone): the subject, the question as large as its
+room holds, the three answers, how hard it is; a pick lights the right one
+and says the line to keep. The four around it carry their subject's mark,
+large and faint, off a corner, and turn over to the answer.
 
-`test/web/site_hero_test.dart` checks that every card of the pool is in the
-bank, dealt, drawn, with its pictures and its page on the site, and named
-for its subject as the page expects. To change the pool, change the list in
-the page; a card taken out of the bank fails the test until it is taken out
-of the list too.
+The pool is 76 questions that ask (pickOne), three or four for each of the
+21 subjects, chosen by eye for what makes a reader stop and wonder, leaving
+out war, politics, death and the grim. `tool/site/hero_pool.py` holds the
+list and copies each card's words from the bank into the page, between
+`// @pool` and `// /@pool`; nothing is written by hand. The cards stay in
+English on the Italian page, as the app deals them.
+
+`python3 tool/site/hero_pool.py --check` fails when the page's words are not
+the bank's, and `test/web/site_hero_test.dart` checks that every card is in
+the bank, dealt, a pick of three, with the bank's question, answers, right
+answer, difficulty and line to keep, and named, coloured and inked for its
+subject as the page expects. To change the pool, change the list in
+`hero_pool.py` and run it.
 
 # Today's challenge
 

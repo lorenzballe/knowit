@@ -13,6 +13,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../courses/voice.dart' show VoicePlayer;
+import '../../sync/voice_clip_client.dart' show VoiceAsk;
 import '../../data/news_paper.dart';
 import '../../data/topics.dart';
 import '../../l10n/l10n.dart';
@@ -68,6 +69,7 @@ void Function(Pill pill) newsListen = (Pill pill) {
         ? (pill.scene! as NewsScene).headline
         : pill.question,
     story: pill,
+    ask: VoiceAsk.news([pill.id]),
   );
 };
 

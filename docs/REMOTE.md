@@ -284,6 +284,10 @@ paid for.
 | `books.freePartsPerDay` | number | 12 | 0 to 200 | parts of books an account on the free plan may ask to hear in a day |
 | `books.trialPartsPerDay` | number | 24 | 0 to 500 | the same on a trial |
 | `books.plusPartsPerDay` | number | 60 | 0 to 1000 | the same on Astute+ |
+| `voice.monthChars` | number | 200000 | 0 to 100000000 | characters the news and the courses may have read aloud in the month (functions/src/voice.ts, voiceSpend/{month}): under what the ElevenLabs plan holds; past it a reader who taps Listen is told, calmly, that it is not available right now |
+| `voice.freePerDay` | number | 5 | 0 to 500 | clips of the news and the courses (a story, a desk's stories, the week's briefing, a lesson) an account on the free plan, or one the server cannot tell, may ask to hear in a UTC day; past it the app's "today's listening is used" sheet offers Astute+ (paywall source `voice limit`) |
+| `voice.trialPerDay` | number | 30 | 0 to 1000 | the same on a trial; past it the sheet says when listening is back, with no offer |
+| `voice.plusPerDay` | number | 60 | 0 to 2000 | the same on Astute+ |
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
@@ -296,6 +300,8 @@ Changing them from the server:
   `"tunables": {"ai.dayCents": 0}`;
 - a bigger ElevenLabs plan bought, 600,000 characters a month for Listen:
   `"tunables": {"listen.monthChars": 600000, "listen.dayChars": 60000}`;
+- free readers hear three stories or lessons a day, Astute+ a hundred:
+  `"tunables": {"voice.freePerDay": 3, "voice.plusPerDay": 100}`;
 - App Check asked of every paid call, once its consoles are set up:
   `"flags": {"appCheck.enforce": true}`.
 

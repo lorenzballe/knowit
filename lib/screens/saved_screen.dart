@@ -424,7 +424,7 @@ class _BlockHead extends StatelessWidget {
   }
 }
 
-/// The dashed, fanned placeholder from the empty-state board.
+/// The fanned placeholder from the empty-state board.
 class _EmptyState extends StatelessWidget {
   final VoidCallback onBackToToday;
   final bool liked;
@@ -439,7 +439,7 @@ class _EmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _DashedStack(liked: liked),
+              _FannedStack(liked: liked),
               const SizedBox(height: 24),
               Text(
                 liked
@@ -480,61 +480,69 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-class _DashedStack extends StatelessWidget {
-  const _DashedStack({required this.liked});
+/// Three cards fanned, filled and without an outline: the empty shelf's
+/// picture, each a shade of the page's ink over the page, the front one
+/// the strongest, so it reads on the night paper and the day's alike.
+class _FannedStack extends StatelessWidget {
+  const _FannedStack({required this.liked});
 
   final bool liked;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.p;
+    Widget card(double radius, Color fill, {Widget? child}) => DecoratedBox(
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: BorderRadius.circular(radius),
+      ),
+      child: child,
+    );
     return SizedBox(
       width: 150,
       height: 120,
       child: Stack(
         children: [
+          // Fanned to either side of the front one, so they show.
           Positioned(
-            left: 16,
-            right: 16,
-            top: 12,
+            left: 6,
+            top: 14,
+            width: 96,
+            height: 82,
             child: Transform.rotate(
-              angle: -0.14,
-              child: CustomPaint(
-                size: const Size(double.infinity, 92),
-                painter: _DashedBorderPainter(
-                  radius: 20,
-                  ink: context.p.inkFaint,
-                ),
+              angle: -0.2,
+              child: card(
+                20,
+                Color.alphaBlend(p.ink.withValues(alpha: 0.05), p.surface),
               ),
             ),
           ),
           Positioned(
-            left: 8,
-            right: 8,
-            top: 6,
+            right: 6,
+            top: 14,
+            width: 96,
+            height: 82,
             child: Transform.rotate(
-              angle: 0.087,
-              child: CustomPaint(
-                size: const Size(double.infinity, 100),
-                painter: _DashedBorderPainter(
-                  radius: 22,
-                  ink: context.p.inkFaint,
-                ),
+              angle: 0.2,
+              child: card(
+                20,
+                Color.alphaBlend(p.ink.withValues(alpha: 0.08), p.surface),
               ),
             ),
           ),
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _DashedBorderPainter(
-                radius: 24,
-                ink: context.p.inkMuted,
-              ),
+          Positioned(
+            left: 25,
+            top: 26,
+            width: 100,
+            height: 88,
+            child: card(
+              22,
+              Color.alphaBlend(p.ink.withValues(alpha: 0.12), p.surface),
               child: Center(
                 child: Icon(
-                  liked
-                      ? Icons.favorite_border_rounded
-                      : Icons.bookmark_border_rounded,
+                  liked ? Icons.favorite_rounded : Icons.bookmark_rounded,
                   size: 26,
-                  color: context.p.inkFaint,
+                  color: p.inkFaint,
                 ),
               ),
             ),
@@ -543,42 +551,6 @@ class _DashedStack extends StatelessWidget {
       ),
     );
   }
-}
-
-class _DashedBorderPainter extends CustomPainter {
-  final double radius;
-  final Color ink;
-  const _DashedBorderPainter({required this.radius, required this.ink});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..color = ink;
-
-    final rrect = RRect.fromRectAndRadius(
-      Offset.zero & size,
-      Radius.circular(radius),
-    );
-    final path = Path()..addRRect(rrect);
-
-    // Walk the outline and stroke every other segment to fake a dashed border.
-    const dash = 5.0;
-    const gap = 4.0;
-    for (final metric in path.computeMetrics()) {
-      var distance = 0.0;
-      while (distance < metric.length) {
-        final next = (distance + dash).clamp(0.0, metric.length);
-        canvas.drawPath(metric.extractPath(distance, next), paint);
-        distance = next + gap;
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter old) =>
-      old.radius != radius || old.ink != ink;
 }
 
 /// A kept card in small: the picture of its back, since it was read — the

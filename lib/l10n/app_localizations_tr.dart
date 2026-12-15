@@ -8990,4 +8990,58 @@ class AppLocalizationsTr extends AppLocalizations {
   String sjEntryRight(int pct) {
     return '%$pct doğru';
   }
+
+  @override
+  String coursesIndexLine(int subjects, int courses) {
+    return '$subjects konu · $courses kurs';
+  }
+
+  @override
+  String coursesSubjectLine(int courses, int lessons) {
+    return '$courses kurs · $lessons ders';
+  }
+
+  @override
+  String get voiceLimitEyebrow => 'Dinleme';
+
+  @override
+  String get voiceLimitFreeTitle => 'Bugünkü ücretsiz dinleme bitti';
+
+  @override
+  String get voiceLimitFreeBody =>
+      'Ücretsiz planda her gün birkaç haber ve ders dinlersin. Astute+ ile dinlemeye devam edebilirsin.';
+
+  @override
+  String get voiceLimitFreeAction => 'Astute+ ile dinlemeye devam et';
+
+  @override
+  String get voiceLimitNotNow => 'Şimdi değil';
+
+  @override
+  String get voiceLimitPlusTitle => 'Bugün epey dinledin';
+
+  @override
+  String voiceLimitPlusBody(String when) {
+    return 'Dinleme $when yeniden açılıyor. Bu arada her şeyi okuyabilirsin.';
+  }
+
+  @override
+  String voiceLimitAtTime(String time) {
+    return 'saat $time';
+  }
+
+  @override
+  String voiceLimitTomorrowAt(String time) {
+    return 'yarın saat $time';
+  }
+
+  @override
+  String get voiceLimitOk => 'Anladım';
+
+  @override
+  String get voiceUnavailableTitle => 'Dinleme şu anda kullanılamıyor';
+
+  @override
+  String get voiceUnavailableBody =>
+      'Biraz sonra tekrar dene. Bu arada her haber ve ders burada okunmayı bekliyor.';
 }

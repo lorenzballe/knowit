@@ -16,6 +16,10 @@
   "books.freePartsPerDay": {"type": "count", "default": 12, "min": 0, "max": 200},
   "books.trialPartsPerDay": {"type": "count", "default": 24, "min": 0, "max": 500},
   "books.plusPartsPerDay": {"type": "count", "default": 60, "min": 0, "max": 1000},
+  "voice.monthChars": {"type": "count", "default": 200000, "min": 0, "max": 100000000},
+  "voice.freePerDay": {"type": "count", "default": 5, "min": 0, "max": 500},
+  "voice.trialPerDay": {"type": "count", "default": 30, "min": 0, "max": 1000},
+  "voice.plusPerDay": {"type": "count", "default": 60, "min": 0, "max": 2000},
   "audio.perAddressDayChars": {"type": "count", "default": 30000, "min": 0, "max": 10000000},
   "gift.perAddressMonth": {"type": "count", "default": 5, "min": 0, "max": 10000}
  }
