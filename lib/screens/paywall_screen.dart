@@ -57,6 +57,9 @@ import '../widgets/sheet_actions.dart';
 import '../widgets/ui.dart' show ScreenView;
 import 'purchase_success_screen.dart';
 import '../widgets/glass_round.dart';
+import '../widgets/hand_glass.dart' show LiquidGlass;
+import '../widgets/top_edge.dart' show TopEdge;
+import '../books/player_room.dart' show PlayerAway;
 import '../l10n/dates.dart';
 
 part 'trial_offer.dart';
@@ -638,6 +641,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   @override
   void dispose() {
+    _scrolled.dispose();
     Analytics.capture('paywall closed', {
       'source': widget.source,
       'left_by': _leftBy,
@@ -881,14 +885,29 @@ class _PaywallScreenState extends State<PaywallScreen> {
   @override
   Widget build(BuildContext context) => ScreenView(
     name: 'paywall',
-    // The store can answer while the screen is open — a try after a wait,
-    // Try again — and the plans come in when it does. A look picked in the
-    // developer tools shows at once.
-    child: ListenableBuilder(
-      listenable: Listenable.merge([_store, DebugLooks.paywall]),
-      builder: (context, _) => _page(context),
+    // Nothing of a small player over the button to buy or the links under
+    // it (the owner, December 2026: a story's player stood over both).
+    child: PlayerAway(
+      // The store can answer while the screen is open — a try after a
+      // wait, Try again — and the plans come in when it does. A look picked
+      // in the developer tools shows at once.
+      child: ListenableBuilder(
+        listenable: Listenable.merge([_store, DebugLooks.paywall]),
+        builder: (context, _) => _page(context),
+      ),
     ),
   );
+
+  /// How far the page has gone from its top: the edge under the status bar
+  /// and the way out grows in with it.
+  final ValueNotifier<double> _scrolled = ValueNotifier<double>(0);
+
+  bool _onScroll(ScrollMetrics m, int depth) {
+    if (depth == 0 && m.axis == Axis.vertical) {
+      _scrolled.value = m.pixels - m.minScrollExtent;
+    }
+    return false;
+  }
 
   /// The badge, and the way out.
   Widget _topRow(BuildContext context, {bool quiet = false}) {
@@ -955,57 +974,88 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ),
     );
     if (!quiet) return Row(children: [badge, const Spacer(), close]);
-    // The way out small and quiet at the top left, where a reader looks
-    // for it without it pulling the eye from the offer.
-    return Row(
-      children: [
-        Semantics(
-          button: true,
-          label: l.closeLabel,
-          child: GestureDetector(
+    // The way out at the top left, where a reader looks for it, in the
+    // glass of the app's other ways out: Apple's own on iOS 26, glass
+    // drawn by hand before it, the raised ground with a hairline where
+    // there is no glass. It floats over the page, which runs on under it,
+    // so it is never a hole in it. The name at the right, on the button's
+    // centre line, quiet, where it does not pull the eye from the offer.
+    final Widget mark = Icon(
+      Icons.close_rounded,
+      size: 17,
+      color: p.ink.withValues(alpha: 0.8),
+    );
+    return SizedBox(
+      height: _headRow,
+      child: Row(
+        children: [
+          GlassRound(
             key: const ValueKey('paywall-close'),
-            behavior: HitTestBehavior.opaque,
-            onTap: () => _leaveBy('close'),
-            child: SizedBox(
-              width: 44,
-              height: 44,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Container(
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: p.ink.withValues(alpha: 0.06),
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    Icons.close_rounded,
-                    size: 15,
-                    color: p.ink.withValues(alpha: 0.45),
+            symbol: GlassRound.close,
+            label: l.closeLabel,
+            onPressed: () => _leaveBy('close'),
+            size: 44,
+            iconSize: 17,
+            fallback: Semantics(
+              button: true,
+              label: l.closeLabel,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _leaveBy('close'),
+                child: SizedBox.square(
+                  dimension: 44,
+                  child: Center(
+                    child: SizedBox.square(
+                      dimension: 40,
+                      child: LiquidGlass(
+                        circle: true,
+                        child: Center(child: mark),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-        const Spacer(),
-        GestureDetector(
-          onLongPress: reviewCodeOffered ? _askReviewCode : null,
-          child: Text(
-            l.plusNameCaps,
-            style: AppText.label(
-              size: 12,
-              weight: FontWeight.w700,
-              spacing: 2.4,
-              height: 1,
-              color: p.ink.withValues(alpha: 0.55),
+          const Spacer(),
+          GestureDetector(
+            onLongPress: reviewCodeOffered ? _askReviewCode : null,
+            child: Text(
+              l.plusNameCaps,
+              style: AppText.label(
+                size: 12,
+                weight: FontWeight.w700,
+                spacing: 2.4,
+                height: 1,
+                color: p.ink.withValues(alpha: 0.55),
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
+
+  /// The row of the way out and the name: a finger's height.
+  static const double _headRow = 44;
+
+  /// The page's ground: its colour and, over it, the three lights at its
+  /// top, laid from the top left of the screen. Drawn again, through the
+  /// edge under the status bar, as the ground the page dissolves into.
+  Widget _ground(BuildContext context, Animation<double> drift) => Stack(
+    fit: StackFit.expand,
+    clipBehavior: Clip.hardEdge,
+    children: [
+      ColoredBox(color: context.p.surface),
+      Positioned(
+        left: -80,
+        top: -60,
+        width: 560,
+        height: 380,
+        child: _Lights(drift: drift),
+      ),
+    ],
+  );
 
   /// What Apple requires beside a subscription, always on screen: a way
   /// back to something already paid for — which needs no plans, so it is
@@ -1217,78 +1267,113 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ],
       _links(context, short: short),
     ];
-    final EdgeInsets padding = EdgeInsets.fromLTRB(
-      22,
-      6,
-      22,
-      homeBar > 0 ? 0 : 16,
-    );
+    // The page runs on to the top of the screen, under the way out and the
+    // status bar, as an Apple page runs under its bar: what scrolls up goes
+    // soft and dissolves into the page's own ground, lights and all, over
+    // the status bar and the row of the way out ([TopEdge]), never cut at a
+    // line under them. At the top nothing is under them, and nothing shows.
+    final EdgeInsets safe = MediaQuery.paddingOf(context);
+    final double headTop = safe.top + 6;
+    final double headFoot = headTop + _headRow;
+    // The edge reaches a little past the row's foot, so the row stands on
+    // it rather than at its end.
+    final double edge = headFoot + 16;
     return Scaffold(
       backgroundColor: p.surface,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          const Positioned(
-            left: -80,
-            top: -60,
-            width: 560,
-            height: 380,
-            child: _Lights(),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: padding.copyWith(left: 0, right: 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 22),
-                    child: top,
-                  ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, room) => _FadeFoot(
-                        child: SingleChildScrollView(
-                          key: const ValueKey('paywall-scroll'),
-                          padding: const EdgeInsets.symmetric(horizontal: 22),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              // The top fold: everything needed to buy,
-                              // on one screen. The opening is drawn
-                              // smaller where it would not fit over the
-                              // plans; past a little over the default
-                              // text size, everything at its full size.
-                              // The offer from the top, no empty band:
-                              // what follows peeks in under the plans.
-                              ...opener,
-                              SizedBox(height: short ? 14 : 20),
-                              plans,
-                              _MoreBelow(short: short),
-                              ...below,
-                            ],
+      body: _Drift(
+        builder: (context, drift) => Stack(
+          fit: StackFit.expand,
+          children: [
+            Positioned.fill(child: _ground(context, drift)),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: NotificationListener<ScrollMetricsNotification>(
+                    onNotification: (n) => _onScroll(n.metrics, n.depth),
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: (n) => _onScroll(n.metrics, n.depth),
+                      child: _FadeFoot(
+                        top: false,
+                        child: MediaQuery.removePadding(
+                          context: context,
+                          removeTop: true,
+                          removeBottom: true,
+                          child: SingleChildScrollView(
+                            key: const ValueKey('paywall-scroll'),
+                            padding: EdgeInsets.fromLTRB(
+                              22 + safe.left,
+                              headFoot,
+                              22 + safe.right,
+                              0,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                // The top fold: everything needed to buy,
+                                // on one screen. The offer from the top,
+                                // no empty band: what follows peeks in
+                                // under the plans.
+                                ...opener,
+                                SizedBox(height: short ? 14 : 20),
+                                plans,
+                                _MoreBelow(short: short),
+                                ...below,
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                  // Pinned: the promise, the button and the links never
-                  // scroll away.
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(22, 6, 22, 0),
-                    child: MediaQuery.withClampedTextScaling(
-                      maxScaleFactor: oneScreen ? 1.25 : 2,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: foot,
-                      ),
+                ),
+                // Pinned: the promise, the button and the links never
+                // scroll away.
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    22 + safe.left,
+                    6,
+                    22 + safe.right,
+                    safe.bottom + (homeBar > 0 ? 0 : 16),
+                  ),
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: oneScreen ? 1.25 : 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: foot,
                     ),
                   ),
-                ],
+                ),
+              ],
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: edge,
+              child: IgnorePointer(
+                child: ValueListenableBuilder<double>(
+                  valueListenable: _scrolled,
+                  builder: (context, scrolled, _) => TopEdge(
+                    key: const ValueKey('paywall-top-edge'),
+                    ground: p.surface,
+                    rest: safe.top,
+                    // In with the first points of scroll, whole by the
+                    // time the opening's first line reaches the row.
+                    strength: (scrolled / 40).clamp(0.0, 1.0),
+                    backdrop: _ground(context, drift),
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
+            Positioned(
+              left: 16 + safe.left,
+              right: 22 + safe.right,
+              top: headTop,
+              child: top,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -2094,24 +2179,70 @@ class _SmallLink extends StatelessWidget {
 /// and back, seven seconds each way. Still when the phone asks for no
 /// motion.
 class _Lights extends StatelessWidget {
-  const _Lights();
+  const _Lights({this.drift});
+
+  /// Where the drift is, 0 to 1, from a clock the page keeps ([_Drift]),
+  /// so the lights drawn again through the top edge move as one with
+  /// these; null for a clock of their own.
+  final Animation<double>? drift;
+
+  Widget _at(double t) {
+    final double e = Curves.easeInOut.transform(t);
+    return Transform.translate(
+      offset: Offset(14 * e, -10 * e),
+      // Blurred once and moved whole: the drift never repaints it.
+      child: const RepaintBoundary(child: _LightField()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final Animation<double>? drift = this.drift;
     return IgnorePointer(
-      child: AmbientLoop(
-        period: const Duration(seconds: 7),
-        builder: (context, t) {
-          final double e = Curves.easeInOut.transform(t);
-          return Transform.translate(
-            offset: Offset(14 * e, -10 * e),
-            // Blurred once and moved whole: the drift never repaints it.
-            child: const RepaintBoundary(child: _LightField()),
-          );
-        },
-      ),
+      child: drift == null
+          ? AmbientLoop(
+              period: const Duration(seconds: 7),
+              builder: (context, t) => _at(t),
+            )
+          : AnimatedBuilder(
+              animation: drift,
+              builder: (context, _) => _at(drift.value),
+            ),
     );
   }
+}
+
+/// The lights' clock, seven seconds each way, kept once for the page, so
+/// every drawing of the lights drifts as one. Still, halfway, when the
+/// phone asks for no motion.
+class _Drift extends StatefulWidget {
+  const _Drift({required this.builder});
+
+  final Widget Function(BuildContext context, Animation<double> drift) builder;
+
+  @override
+  State<_Drift> createState() => _DriftState();
+}
+
+class _DriftState extends State<_Drift> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 7),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(
+    context,
+    MediaQuery.disableAnimationsOf(context)
+        ? const AlwaysStoppedAnimation<double>(0.5)
+        : _c,
+  );
 }
 
 class _LightField extends StatelessWidget {
@@ -2352,12 +2483,16 @@ class _Headline extends StatelessWidget {
 /// fade grows in with the first points of scroll, so the page at rest is
 /// exactly as drawn.
 class _FadeFoot extends StatefulWidget {
-  const _FadeFoot({required this.child});
+  const _FadeFoot({required this.child, this.top = true});
 
   final Widget child;
 
+  /// Whether the top end fades here: not where the page runs on under the
+  /// status bar, whose own edge ([TopEdge]) dissolves it there.
+  final bool top;
+
   /// How deep the veil goes at the top and at the bottom.
-  static const double top = 64;
+  static const double topDepth = 64;
   static const double bottom = 56;
 
   @override
@@ -2371,7 +2506,9 @@ class _FadeFootState extends State<_FadeFoot> {
 
   bool _read(ScrollMetrics m) {
     if (m.axis != Axis.vertical) return false;
-    final double top = ((m.pixels - m.minScrollExtent) / 24).clamp(0.0, 1.0);
+    final double top = widget.top
+        ? ((m.pixels - m.minScrollExtent) / 24).clamp(0.0, 1.0)
+        : 0.0;
     final double bottom = ((m.maxScrollExtent - m.pixels) / 24).clamp(0.0, 1.0);
     if (top != _top || bottom != _bottom) {
       setState(() {
@@ -2392,7 +2529,7 @@ class _FadeFootState extends State<_FadeFoot> {
             blendMode: BlendMode.dstIn,
             shaderCallback: (r) {
               final double h = math.max(1, r.height);
-              final double a = (_FadeFoot.top / h).clamp(0.0, 0.5);
+              final double a = (_FadeFoot.topDepth / h).clamp(0.0, 0.5);
               final double b = (_FadeFoot.bottom / h).clamp(0.0, 0.5);
               final Color top = Colors.white.withValues(alpha: 1 - _top);
               final Color bottom = Colors.white.withValues(alpha: 1 - _bottom);

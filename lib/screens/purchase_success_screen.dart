@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/ui.dart' show ScreenView;
+import '../books/player_room.dart' show PlayerAway;
 
 /// The screen after the store's purchase sheet closes — design 129a,
 /// "check → plus → logo", carried over as it was drawn.
@@ -241,8 +242,13 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
 
   void _start() => Navigator.of(context).pop();
 
+  // Nothing of a small player over its foot: a button to go on stands
+  // there (BookPlayerRoom).
   @override
   Widget build(BuildContext context) =>
+      PlayerAway(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) =>
       ScreenView(name: widget.screenName, child: _page(context));
 
   Widget _page(BuildContext context) {

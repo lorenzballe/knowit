@@ -12,6 +12,7 @@ import '../widgets/fit_text.dart';
 import '../analytics.dart';
 import 'how_screen.dart';
 import 'intro_scenes.dart';
+import '../books/player_room.dart' show PlayerAway;
 
 /// The welcome: the first thing the app shows, three scenes that say what
 /// Astute is, in the subjects' own colours over a dark ground that keeps
@@ -280,8 +281,13 @@ class _IntroScreenState extends State<IntroScreen> {
         .push(MaterialPageRoute<void>(builder: (_) => const HowScreen()));
   }
 
+  // Nothing of a small player over its foot: a button to go on stands
+  // there (BookPlayerRoom).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      PlayerAway(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
       body: GestureDetector(

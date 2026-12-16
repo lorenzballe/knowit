@@ -166,8 +166,13 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
       remindersSupported &&
       (widget.app.notificationsAllowed || !widget.app.pushAsked);
 
+  // Nothing of a small player over its foot: a button to go on stands
+  // there (BookPlayerRoom).
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
+  Widget build(BuildContext context) =>
+      PlayerAway(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) => ListenableBuilder(
     listenable: _store,
     builder: (context, _) {
       final Package? year = _store.yearly;
