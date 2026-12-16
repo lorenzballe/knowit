@@ -769,9 +769,16 @@ class _PillCardStackState extends State<PillCardStack>
     final CardRead? read = _read;
     if (read != null && widget.index < widget.deck.length) _close(read, exit);
     final double length = heading.distance;
-    await _animateTo(
+    // The last thing on the table, thrown (see below): whoever holds the
+    // deck is told as soon as the card is well on its way, not once its
+    // flight has eased to a stop far off the screen, so what comes after
+    // rises while the card is still going rather than after a beat of
+    // empty table.
+    final bool last = widget.count > 1 && widget.index >= widget.count - 1;
+    final Future<void> flight = _animateTo(
       length == 0 ? const Offset(480, 0) : heading * (1100 / length),
     );
+    await (last ? _flown(0.4, flight) : flight);
     if (!mounted) return;
     if (dislike != null) widget.onDislike!(dislike);
 
@@ -792,8 +799,18 @@ class _PillCardStackState extends State<PillCardStack>
     _rising = widget.index + 1 < widget.deck.length
         ? widget.deck[widget.index + 1].id
         : null;
+    // The last thing on the table, thrown: whoever holds the deck takes
+    // it away now (Today's shelf comes up, the viewer closes), and the
+    // deck is faded out as it is. Put back, the card that had just left
+    // came back to the middle of the fading table and was seen going
+    // twice.
+    final int thrownAt = widget.index;
     await widget.onAdvance();
     if (!mounted) return;
+    if (last && widget.index == thrownAt) {
+      _throwing = false;
+      return;
+    }
 
     // Unless nothing arrived. A deck of one wraps to the same index, and a
     // state that declines to advance would otherwise leave the reader
@@ -958,6 +975,21 @@ class _PillCardStackState extends State<PillCardStack>
             : DateTime.now().difference(upAt).inMilliseconds,
       });
     }
+  }
+
+  /// Done once the throw's controller has run [share] of its way, or once
+  /// [flight] is over, whichever comes first.
+  Future<void> _flown(double share, Future<void> flight) {
+    final Completer<void> done = Completer<void>();
+    void check() {
+      if (!done.isCompleted && _controller.value >= share) done.complete();
+    }
+
+    _controller.addListener(check);
+    flight.whenComplete(() {
+      if (!done.isCompleted) done.complete();
+    });
+    return done.future.whenComplete(() => _controller.removeListener(check));
   }
 
   Future<void> _animateTo(Offset target) async {

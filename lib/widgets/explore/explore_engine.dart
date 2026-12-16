@@ -18,6 +18,8 @@ library;
 
 import 'package:flutter/widgets.dart';
 
+import '../motion.dart' show Motion;
+
 import '../../explore/blocks/core/layout.dart';
 import '../../explore/blocks/core/own_explore.dart';
 import '../../explore/catalogue.dart';
@@ -157,17 +159,28 @@ Widget? _drawn(
 /// The sections, as a sliver: each built as it comes near the screen, kept
 /// by its id, so a newer list — the same sections moved, one added above —
 /// finds the ones already on screen where they were and leaves them there.
-class ExploreSliver extends StatelessWidget {
+///
+/// A section that comes or goes while the page is up (a shelf filled once
+/// the reader's place is known, one with nothing left to show) opens or
+/// closes over [Motion.change] rather than in one frame, the page under it
+/// moving up or down with it. A whole new list — a subject picked — is
+/// simply drawn.
+class ExploreSliver extends StatefulWidget {
   const ExploreSliver({
     super.key,
     required this.host,
     required this.slots,
     this.aside,
     this.asideAfter = 2,
+    this.moves = false,
   });
 
   /// What the sections are drawn for, and with.
   final ExploreHost host;
+
+  /// Whether a section coming or going while the page is up opens and
+  /// closes rather than appearing and vanishing: Explore's own page.
+  final bool moves;
 
   /// The sections to draw, as [exploreSlots] gave them.
   final List<ExploreSlot> slots;
@@ -179,33 +192,134 @@ class ExploreSliver extends StatelessWidget {
   final int asideAfter;
 
   @override
+  State<ExploreSliver> createState() => _ExploreSliverState();
+}
+
+/// A section on its way out, drawn where it stood until it has closed.
+typedef _Leaving = ({ExploreSlot slot, int at});
+
+class _ExploreSliverState extends State<ExploreSliver> {
+  /// The most sections that may come and go at once and still be moved:
+  /// more than this is a new page, not a change on this one.
+  static const int _fewest = 2;
+
+  final Map<String, _Leaving> _leaving = {};
+  final Set<String> _arriving = {};
+
+  static List<ExploreSlot> _listed(List<ExploreSlot> slots) =>
+      slots.isNotEmpty && slots.last.block is EndlessBlock
+      ? slots.sublist(0, slots.length - 1)
+      : slots;
+
+  @override
+  void didUpdateWidget(covariant ExploreSliver old) {
+    super.didUpdateWidget(old);
+    if (!widget.moves ||
+        !identical(old.host, widget.host) ||
+        old.host.subject != widget.host.subject ||
+        Motion.still(context)) {
+      _leaving.clear();
+      _arriving.clear();
+      return;
+    }
+    final List<ExploreSlot> before = _listed(old.slots);
+    // A newer document is a new page, drawn at once: its sections are read
+    // afresh. Only the same document's sections coming and going — a shelf
+    // with something to show now, or nothing more — are moved.
+    final Map<String, ExploreSection> had = {
+      for (final ExploreSlot s in before) s.section.id: s.section,
+    };
+    final List<ExploreSlot> after = _listed(widget.slots);
+    final bool sameDocument =
+        after.any((s) => had.containsKey(s.section.id)) &&
+        after.every(
+          (s) =>
+              !had.containsKey(s.section.id) ||
+              identical(had[s.section.id], s.section),
+        );
+    if (!sameDocument) {
+      _leaving.clear();
+      _arriving.clear();
+      return;
+    }
+    final Set<String> now = {
+      for (final ExploreSlot s in _listed(widget.slots)) s.section.id,
+    };
+    final Set<String> was = {for (final ExploreSlot s in before) s.section.id};
+    final List<String> gone = [
+      for (final String id in was)
+        if (!now.contains(id) && !_leaving.containsKey(id)) id,
+    ];
+    final List<String> come = [
+      for (final String id in now)
+        if (!was.contains(id)) id,
+    ];
+    // A section back before it had finished going simply stays.
+    _leaving.removeWhere((id, _) => now.contains(id));
+    if (gone.length + come.length > _fewest) {
+      _leaving.clear();
+      _arriving.clear();
+      return;
+    }
+    for (int i = 0; i < before.length; i++) {
+      final String id = before[i].section.id;
+      if (gone.contains(id)) _leaving[id] = (slot: before[i], at: i);
+    }
+    _arriving.addAll(come);
+  }
+
+  void _gone(String id) {
+    if (!mounted || !_leaving.containsKey(id)) return;
+    setState(() => _leaving.remove(id));
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final ExploreHost host = widget.host;
+    final List<ExploreSlot> slots = widget.slots;
+    final Widget? aside = widget.aside;
     // A section that goes on without an end can only stand last; it is
     // drawn after the others, as a sliver of its own.
     final ExploreSlot? endless =
         slots.isNotEmpty && slots.last.block is EndlessBlock
         ? slots.last
         : null;
-    final List<ExploreSlot> listed = endless == null
-        ? slots
-        : slots.sublist(0, slots.length - 1);
+    final List<ExploreSlot> listed = [..._listed(slots)];
+    final Set<String> leaving = {};
+    for (final _Leaving l in [
+      ..._leaving.values,
+    ]..sort((a, b) => a.at.compareTo(b.at))) {
+      listed.insert(l.at.clamp(0, listed.length), l.slot);
+      leaving.add(l.slot.section.id);
+    }
     final Map<String, int> at = {
       for (int i = 0; i < listed.length; i++) listed[i].section.id: i,
     };
     final Widget list = SliverList(
       delegate: SliverChildBuilderDelegate(
         (context, i) {
-          final Widget slot = _Slot(host: host, slot: listed[i]);
+          final String id = listed[i].section.id;
+          final Widget slot = _Slot(
+            host: host,
+            slot: listed[i],
+            phase: leaving.contains(id)
+                ? _Phase.leaving
+                : _arriving.contains(id)
+                ? _Phase.arriving
+                : _Phase.standing,
+            onGone: () => _gone(id),
+            onCome: () => _arriving.remove(id),
+          );
           final bool asideHere =
               aside != null &&
-              i == (asideAfter.clamp(1, listed.length) - 1);
+              i == (widget.asideAfter.clamp(1, listed.length) - 1);
           return KeyedSubtree(
-            key: ValueKey('section-${listed[i].section.id}'),
+            key: ValueKey('section-$id'),
             child: asideHere
                 ? Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [slot, const SizedBox(height: 14), aside!],
+                    children: [slot, const SizedBox(height: 14), aside],
                   )
                 : slot,
           );
@@ -242,25 +356,123 @@ class ExploreSliver extends StatelessWidget {
   }
 }
 
+/// Where a section is in its life on the page.
+enum _Phase { arriving, standing, leaving }
+
 /// One section on the page: the room above it, and what its block draws,
-/// watched for whether it is on screen when it is a shelf.
-class _Slot extends StatelessWidget {
-  const _Slot({required this.host, required this.slot});
+/// watched for whether it is on screen when it is a shelf. Opens from
+/// nothing when it comes after the page was drawn, and closes to nothing,
+/// still showing what it last drew, when it goes.
+class _Slot extends StatefulWidget {
+  const _Slot({
+    required this.host,
+    required this.slot,
+    required this.phase,
+    required this.onGone,
+    required this.onCome,
+  });
 
   final ExploreHost host;
   final ExploreSlot slot;
+  final _Phase phase;
+  final VoidCallback onGone;
+  final VoidCallback onCome;
+
+  @override
+  State<_Slot> createState() => _SlotState();
+}
+
+class _SlotState extends State<_Slot> with SingleTickerProviderStateMixin {
+  late final AnimationController _open = AnimationController(
+    vsync: this,
+    duration: Motion.change,
+    value: widget.phase == _Phase.arriving ? 0 : 1,
+  );
+  late final Animation<double> _eased = CurvedAnimation(
+    parent: _open,
+    curve: Motion.curve,
+    reverseCurve: Curves.easeInOutCubic,
+  );
+
+  /// What the block last drew, for a section closing after its block has
+  /// nothing more to draw.
+  Widget? _last;
+
+  @override
+  void initState() {
+    super.initState();
+    _follow();
+  }
+
+  @override
+  void didUpdateWidget(covariant _Slot old) {
+    super.didUpdateWidget(old);
+    if (old.phase != widget.phase) _follow();
+  }
+
+  void _follow() {
+    switch (widget.phase) {
+      case _Phase.arriving:
+        _open.forward().whenCompleteOrCancel(() {
+          if (_open.value == 1) widget.onCome();
+        });
+      case _Phase.standing:
+        if (_open.value < 1) _open.forward();
+      case _Phase.leaving:
+        _open.reverse().whenCompleteOrCancel(() {
+          if (mounted && _open.value == 0) widget.onGone();
+        });
+    }
+  }
+
+  @override
+  void dispose() {
+    _open.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final Widget? drawn = _drawn(context, host, slot.block, slot.section);
-    if (drawn == null) return const SizedBox.shrink();
-    final Widget watched = sectionIsShelf(slot.block)
-        ? host.watch(slot.section, drawn)
-        : drawn;
-    if (slot.gap <= 0) return watched;
-    return Padding(
-      padding: EdgeInsets.only(top: slot.gap),
-      child: watched,
+    final ExploreSlot slot = widget.slot;
+    final Widget? fresh = widget.phase == _Phase.leaving
+        ? null
+        : _drawn(context, widget.host, slot.block, slot.section);
+    if (fresh != null) _last = fresh;
+    final Widget? drawn =
+        fresh ?? (widget.phase == _Phase.leaving ? _last : null);
+    final Widget body;
+    if (drawn == null) {
+      body = const SizedBox.shrink();
+    } else {
+      final Widget watched =
+          sectionIsShelf(slot.block) && widget.phase != _Phase.leaving
+          ? widget.host.watch(slot.section, drawn)
+          : drawn;
+      body = slot.gap <= 0
+          ? watched
+          : Padding(
+              padding: EdgeInsets.only(top: slot.gap),
+              child: watched,
+            );
+    }
+    if (Motion.still(context)) return body;
+    // The same widgets at rest and on the move, so a section never builds
+    // again for having come or gone; clipped only while it opens or closes,
+    // so a shelf's glow may spill at rest as it always has.
+    return AnimatedBuilder(
+      animation: _eased,
+      builder: (context, child) {
+        final double v = _eased.value.clamp(0.0, 1.0);
+        return ClipRect(
+          clipBehavior: v < 1 ? Clip.hardEdge : Clip.none,
+          child: Align(
+            alignment: Alignment.topCenter,
+            heightFactor: v,
+            child: Opacity(opacity: v, child: child),
+          ),
+        );
+      },
+      child: body,
     );
   }
 }

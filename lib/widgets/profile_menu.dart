@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../theme.dart';
 import 'card_edge.dart';
+import 'motion.dart' show Motion, SmoothSwitcher;
 import 'subject_icon.dart';
 import 'ui.dart';
 
@@ -247,7 +248,19 @@ class ProfileRow extends StatelessWidget {
                 ),
                 if (value != null && beside) ...[
                   const SizedBox(width: 12),
-                  Text(value!, textAlign: TextAlign.end, style: valueStyle),
+                  // A value that changes (a place found, a time picked)
+                  // fades from the old to the new rather than swapping.
+                  SmoothSwitcher(
+                    duration: Motion.quick,
+                    alignment: AlignmentDirectional.centerEnd,
+                    rise: 0,
+                    child: Text(
+                      value!,
+                      key: ValueKey(value),
+                      textAlign: TextAlign.end,
+                      style: valueStyle,
+                    ),
+                  ),
                 ],
                 if (trailing != null) ...[const SizedBox(width: 12), trailing!],
                 if (showChevron) ...[
