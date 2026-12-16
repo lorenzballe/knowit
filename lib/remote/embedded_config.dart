@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "7c5c77708c14032c",
+ "hash": "6c85e934147b915b",
  "app": {
   "gate": null,
   "flags": {
@@ -15,8 +15,8 @@ const String kEmbeddedRemote = r'''
    "offer.firstMonth": true,
    "cardAi": true,
    "share.challenge": true,
-   "listen": false,
-   "bookAudio": false,
+   "listen": true,
+   "bookAudio": true,
    "invite": false,
    "journey.preview": true,
    "week.sunday": true,
