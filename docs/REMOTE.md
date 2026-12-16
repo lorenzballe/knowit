@@ -277,19 +277,20 @@ paid for.
 | `ai.plusPerDay` | number | 30 | 0 to 500 | the same for Astute+ paid for |
 | `ai.perAddressDay` | number | 100 | 0 to 100000 | the same for every account on one network address together |
 | `listen.dayChars` | number | 25000 | 0 to 10000000 | characters Listen may have read aloud in a UTC day, for everybody |
-| `listen.monthChars` | number | 250000 | 0 to 100000000 | the same for the month: under what the ElevenLabs plan holds |
+| `listen.monthChars` | number | 300000 | 0 to 100000000 | the same for the month: with the books' and the news', inside Google's free million characters a month (functions/src/limits.ts) |
 | `listen.trialCardsPerDay` | number | 5 | 1 to 50 | cards an account on a trial may hear in a day (the free plan hears one, as designed) |
 | `listen.plusCardsPerDay` | number | 15 | 1 to 100 | the same on Astute+ |
-| `books.monthChars` | number | 120000 | 0 to 100000000 | characters the books may have read aloud in the month: under what the ElevenLabs plan holds |
+| `books.monthChars` | number | 300000 | 0 to 100000000 | characters the books may have read aloud in the month: with Listen's and the news', inside Google's free million |
 | `books.freePartsPerDay` | number | 12 | 0 to 200 | parts of books an account on the free plan may ask to hear in a day |
 | `books.trialPartsPerDay` | number | 24 | 0 to 500 | the same on a trial |
 | `books.plusPartsPerDay` | number | 60 | 0 to 1000 | the same on Astute+ |
-| `voice.monthChars` | number | 200000 | 0 to 100000000 | characters the news and the courses may have read aloud in the month (functions/src/voice.ts, voiceSpend/{month}): under what the ElevenLabs plan holds; past it a reader who taps Listen is told, calmly, that it is not available right now |
+| `voice.monthChars` | number | 350000 | 0 to 100000000 | characters the news and the courses may have read aloud in the month (functions/src/voice.ts, voiceSpend/{month}): with Listen's and the books', inside Google's free million; past it a reader who taps Listen is told, calmly, that it is not available right now |
 | `voice.freePerDay` | number | 5 | 0 to 500 | clips of the news and the courses (a story, a desk's stories, the week's briefing, a lesson) an account on the free plan, or one the server cannot tell, may ask to hear in a UTC day; past it the app's "today's listening is used" sheet offers Astute+ (paywall source `voice limit`) |
 | `voice.trialPerDay` | number | 30 | 0 to 1000 | the same on a trial; past it the sheet says when listening is back, with no offer |
 | `voice.plusPerDay` | number | 60 | 0 to 2000 | the same on Astute+ |
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
+| `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
 
 Changing them from the server:
@@ -298,8 +299,10 @@ Changing them from the server:
   `"tunables": {"ai.dayCents": 300}`;
 - no answers by Claude at all, for anyone, until it is set back:
   `"tunables": {"ai.dayCents": 0}`;
-- a bigger ElevenLabs plan bought, 600,000 characters a month for Listen:
+- more of Listen past Google's free million ($30 a million after it):
   `"tunables": {"listen.monthChars": 600000, "listen.dayChars": 60000}`;
+- every clip read by ElevenLabs again, with its key and a plan:
+  `"flags": {"audio.elevenlabs": true}`;
 - free readers hear three stories or lessons a day, Astute+ a hundred:
   `"tunables": {"voice.freePerDay": 3, "voice.plusPerDay": 100}`;
 - App Check asked of every paid call, once its consoles are set up:

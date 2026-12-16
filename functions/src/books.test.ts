@@ -208,7 +208,7 @@ test('the month counts what is left of a book: a book half read is finished whil
   const later = { ...l, ledger: memoryBookLedger(rest) };
   assert.equal((await bookClipFor(s, 3, later)).made, true);
   assert.ok(read > 0 && later.ledger.spend.get(MONTH)!.chars === lengths[3]);
-  assert.equal(BOOK_AUDIO_MONTH_CHARS, 120_000);
+  assert.equal(BOOK_AUDIO_MONTH_CHARS, 300_000);
 });
 
 test('the week\'s free book is the one every phone works out, and the day the week turns both books are free', () => {

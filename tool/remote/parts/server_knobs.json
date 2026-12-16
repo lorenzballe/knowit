@@ -1,6 +1,7 @@
 {
  "flags": {
-  "appCheck.enforce": {"default": false}
+  "appCheck.enforce": {"default": false},
+  "audio.elevenlabs": {"default": false}
  },
  "tunables": {
   "ai.dayCents": {"type": "count", "default": 100, "min": 0, "max": 100000},
@@ -9,14 +10,14 @@
   "ai.plusPerDay": {"type": "count", "default": 30, "min": 0, "max": 500},
   "ai.perAddressDay": {"type": "count", "default": 100, "min": 0, "max": 100000},
   "listen.dayChars": {"type": "count", "default": 25000, "min": 0, "max": 10000000},
-  "listen.monthChars": {"type": "count", "default": 250000, "min": 0, "max": 100000000},
+  "listen.monthChars": {"type": "count", "default": 300000, "min": 0, "max": 100000000},
   "listen.trialCardsPerDay": {"type": "count", "default": 5, "min": 1, "max": 50},
   "listen.plusCardsPerDay": {"type": "count", "default": 15, "min": 1, "max": 100},
-  "books.monthChars": {"type": "count", "default": 120000, "min": 0, "max": 100000000},
+  "books.monthChars": {"type": "count", "default": 300000, "min": 0, "max": 100000000},
   "books.freePartsPerDay": {"type": "count", "default": 12, "min": 0, "max": 200},
   "books.trialPartsPerDay": {"type": "count", "default": 24, "min": 0, "max": 500},
   "books.plusPartsPerDay": {"type": "count", "default": 60, "min": 0, "max": 1000},
-  "voice.monthChars": {"type": "count", "default": 200000, "min": 0, "max": 100000000},
+  "voice.monthChars": {"type": "count", "default": 350000, "min": 0, "max": 100000000},
   "voice.freePerDay": {"type": "count", "default": 5, "min": 0, "max": 500},
   "voice.trialPerDay": {"type": "count", "default": 30, "min": 0, "max": 1000},
   "voice.plusPerDay": {"type": "count", "default": 60, "min": 0, "max": 2000},

@@ -33,7 +33,8 @@
 //   judged here and added once to the counts of everybody who played the
 //   same cards that day (daily.ts), which the phone shows on the result.
 // - `listenCard` (callable): a card of the reader's day read aloud by
-//   ElevenLabs (listen.ts): its question and its answer as two clips in
+//   Google Cloud Text-to-Speech (tts.ts; ElevenLabs while the server switch
+//   `audio.elevenlabs` is on) (listen.ts): its question and its answer as two clips in
 //   Storage, made once for everybody and kept under the hash of their
 //   words. The first card of a day for everyone, the rest for Astute+.
 // - `listenAhead` (twice a day, 03:35 and 18:35 UTC): the next days' cards
@@ -44,10 +45,11 @@
 //   day's total (steps.ts). Sent with nothing that says
 //   who, not even the account, and kept as a number per step per day.
 // - `voiceClip` (callable): a story of the news, a desk's stories, the
-//   week's briefing or a lesson of a course read aloud by ElevenLabs, by
+//   week's briefing or a lesson of a course read aloud (Google Cloud
+//   Text-to-Speech, tts.ts, or ElevenLabs with `audio.elevenlabs` on), by
 //   their ids, never their words (voice.ts); so many a day by plan.
-// - `bookClip` (callable): a part of a book's summary read aloud by
-//   ElevenLabs (books.ts), one clip a part in Storage, made once for
+// - `bookClip` (callable): a part of a book's summary read aloud by the
+//   same voice (books.ts), one clip a part in Storage, made once for
 //   everybody and kept under the hash of its words. The week's free book and
 //   the first part of any book for everyone, the rest for Astute+.
 // - `inviteState` and `redeemInvite` (callable): Invita un amico
@@ -109,6 +111,8 @@ import {
   AHEAD_DAYS,
   type Ahead,
   type Shelf,
+  MODEL_ID,
+  type Voice,
   aheadCards,
   configured,
   elevenLabs,
@@ -119,6 +123,7 @@ import {
   readListen,
   storageShelf,
 } from './listen.js';
+import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from './tts.js';
 import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
 import { search as searchBank } from './search.js';
 import type { Presence } from './profile.js';
@@ -564,10 +569,36 @@ export const countStep = onRequest({ cors: false, invoker: 'public', maxInstance
 
 // ── The day's five, read aloud ───────────────────────────────────────────
 
-/** The key the cards are read aloud with, kept in Secret Manager. Without
- * one, the deploy keeps a stand-in there (cloud-deploy.yml) and Listen says
- * it is not configured. */
+/** ElevenLabs' key, kept in Secret Manager, read only while the server
+ * switch `audio.elevenlabs` is on; Google's voice (tts.ts), the one used
+ * otherwise, needs no key. Without one, the deploy keeps a stand-in there
+ * (cloud-deploy.yml), and with the switch on Listen says it is not
+ * configured. */
 const elevenKey = defineSecret('ELEVENLABS_API_KEY');
+
+/** Google's voice (tts.ts), as the functions' own service account: one
+ * token source for every call, renewed by the library. A refusal that means
+ * the API is not set up is said in the log with where to switch it on. */
+const googleToken = adcToken();
+const googleLog: GoogleLog = (why, status, said) => {
+  if (why === 'key') logger.error(`Google Text-to-Speech is not set up for the functions (HTTP ${status}): switch the API on at ${ENABLE_URL}`, { said });
+  else if (why === 'credit') logger.error(`Google Text-to-Speech has no billing or quota (HTTP ${status})`, { said });
+  else logger.warn('Google Text-to-Speech would not read', { why, status, said });
+};
+
+/**
+ * The voice every clip is read with: Google Cloud Text-to-Speech, unless
+ * the server switch `audio.elevenlabs` (remote/app.json) says ElevenLabs,
+ * read with [model]; null when that switch is on and there is no
+ * ElevenLabs key, which the phones are told as "not configured".
+ */
+function voiceOf(k: Knobs, model: string): Voice | null {
+  if (k.on('audio.elevenlabs')) {
+    const key = elevenKey.value();
+    return configured(key) ? elevenLabs(key, fetch, undefined, model) : null;
+  }
+  return googleVoice(googleToken, fetch, undefined, GOOGLE_VOICE, googleLog);
+}
 
 /** The characters the voice may read, so many a month and a day (the knobs
  * `listen.monthChars` and `listen.dayChars`, read afresh before each clip). */
@@ -590,8 +621,8 @@ export const listenCard = onCall(
     if (!ask) throw new HttpsError('invalid-argument', 'A card, and its day.');
     const k = await knobs();
     vouched(request, k);
-    const key = elevenKey.value();
-    if (!configured(key)) return { none: 'not-configured' };
+    const voice = voiceOf(k, MODEL_ID);
+    if (!voice) return { none: 'not-configured' };
     const nowMs = Date.now();
     // The reader's today, give or take a day: the free card is one a day,
     // and a phone may not make up days to hear more.
@@ -610,7 +641,7 @@ export const listenCard = onCall(
         claims: listenClaims,
         shelf: listenShelf(),
         ledger: listenLedger,
-        voice: elevenLabs(key),
+        voice,
         day,
         perDay: k.number(plan === 'plus' ? 'listen.plusCardsPerDay' : 'listen.trialCardsPerDay'),
         gate: addressGate(meter, where.day, day, k.number('audio.perAddressDayChars')),
@@ -640,8 +671,8 @@ export const listenCard = onCall(
 export const listenAhead = onSchedule(
   { schedule: '35 3,18 * * *', timeZone: 'Etc/UTC', timeoutSeconds: 540, maxInstances: 1, memory: '512MiB', secrets: [elevenKey] },
   async () => {
-    const key = elevenKey.value();
-    if (!configured(key)) return;
+    const voice = voiceOf(await knobs(), MODEL_ID);
+    if (!voice) return;
     const nowMs = Date.now();
     const recent = await db.collection('listeners').where('at', '>=', nowMs - AHEAD_DAYS * 86_400_000).get();
     const readers: Ahead[] = [];
@@ -670,7 +701,7 @@ export const listenAhead = onSchedule(
     }
     const bank = await dealingBank();
     const cards = aheadCards(readers, bank);
-    const run = await makeAhead(cards, { shelf: listenShelf(), ledger: listenLedger, voice: elevenLabs(key), day: spendDay(nowMs) });
+    const run = await makeAhead(cards, { shelf: listenShelf(), ledger: listenLedger, voice, day: spendDay(nowMs) });
     logger.info('listen ahead', { listeners: uids.length, cards: cards.length, ...run });
   },
 );
@@ -703,8 +734,8 @@ export const bookClip = onCall(
     if (!ask) throw new HttpsError('invalid-argument', 'A book, one of its parts, and the day.');
     const k = await knobs();
     vouched(request, k);
-    const key = elevenKey.value();
-    if (!configured(key)) return { none: 'not-configured' };
+    const voice = voiceOf(k, BOOK_MODEL_ID);
+    if (!voice) return { none: 'not-configured' };
     const nowMs = Date.now();
     // The reader's today, give or take a day: the week's free book is the
     // week's, and a phone may not make up days to hear another for free.
@@ -723,7 +754,7 @@ export const bookClip = onCall(
         library: bookLibrary,
         shelf: bookShelf(),
         ledger: bookLedger,
-        voice: elevenLabs(key, fetch, undefined, BOOK_MODEL_ID),
+        voice,
         month: day.slice(0, 7),
         gate: addressGate(meter, where.day, day, k.number('audio.perAddressDayChars')),
         take: async () => (await meter.take(uid, where.day, day, 'books', { account: parts })) === 'ok',
@@ -786,8 +817,8 @@ export const voiceClip = onCall(
     if (!ask) throw new HttpsError('invalid-argument', 'A lesson, or stories of the news.');
     const k = await knobs();
     vouched(request, k);
-    const key = elevenKey.value();
-    if (!configured(key)) return { none: 'not-configured' };
+    const voice = voiceOf(k, BOOK_MODEL_ID);
+    if (!voice) return { none: 'not-configured' };
     const nowMs = Date.now();
     const day = spendDay(nowMs);
     const where = await whereOf(request.rawRequest, day);
@@ -802,7 +833,7 @@ export const voiceClip = onCall(
         source: { stories: newsStories, lessons: currentLessons },
         shelf: voiceShelf(),
         ledger: voiceLedger,
-        voice: elevenLabs(key, fetch, undefined, BOOK_MODEL_ID),
+        voice,
         month: day.slice(0, 7),
         gate: addressGate(meter, where.day, day, k.number('audio.perAddressDayChars')),
         plan: plan as VoicePlan,

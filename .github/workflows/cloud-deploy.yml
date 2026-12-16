@@ -14,15 +14,22 @@
 # function reads it, so the service account needs Secret Manager Admin too.
 #
 # The day's five read aloud (Listen: listenCard and listenAhead,
-# functions/src/listen.ts) and the books' summaries read aloud (bookClip,
-# functions/src/books.ts) are read by ElevenLabs with ELEVENLABS_API_KEY,
-# kept in Secret Manager the same way. It never stops a deploy: without it
+# functions/src/listen.ts), the books' summaries (bookClip,
+# functions/src/books.ts) and the news and the courses (voiceClip,
+# functions/src/voice.ts) are read by Google Cloud Text-to-Speech
+# (functions/src/tts.ts) as the functions' own service account: no key, only
+# the API switched on in the project. The deploy switches it on when its
+# account may (Service Usage Admin), and otherwise says where to; after the
+# deploy it reads three words in the functions' own voice and says in the
+# summary whether Google reads. Neither ever stops a deploy.
+#
+# ElevenLabs is the alternative, read only while the server switch
+# `audio.elevenlabs` is on (remote/app.json), with ELEVENLABS_API_KEY kept
+# in Secret Manager the same way. It never stops a deploy either: without it
 # (or with a key ElevenLabs says is not a key) a stand-in is kept in its
-# place, the functions answer "not configured", and the phones hide Listen
-# and the books' listening.
-# A real key is checked by reading three characters in Listen's own voice,
-# and kept even when the account has no credit yet, so buying the plan is
-# all it then takes; the summary says which.
+# place, which matters only with the switch on. A real key is checked by
+# reading three characters in Listen's own voice, and kept even when the
+# account has no credit yet; the summary says which.
 #
 # The Storage rules (storage.rules: the clips, read by signed-in readers,
 # written only by the functions) go out after the rest, and a project whose
@@ -148,8 +155,20 @@ jobs:
               fi
             fi
           ;; esac
-          # The key Listen reads the cards aloud with. Whatever it is, the
-          # deploy goes on.
+          # Google Cloud Text-to-Speech, the voice, switched on in the
+          # project: through Service Usage, as the deploy's account, when it
+          # may; otherwise the summary says where to click. Never fatal.
+          case "${{ inputs.only }}" in *functions*)
+            enabled="$(cd functions && node --input-type=module -e 'import { enableGoogle } from "./lib/tts.js"; console.log(JSON.stringify(await enableGoogle()));' 2>/dev/null || echo '{"on": false, "status": 0, "said": "the step did not run"}')"
+            if printf '%s' "$enabled" | python3 -c 'import sys, json; sys.exit(0 if json.load(sys.stdin).get("on") else 1)' 2>/dev/null; then
+              echo "Google Cloud Text-to-Speech is switched on in the project."
+            else
+              why="$(printf '%s' "$enabled" | python3 -c 'import sys, json; d = json.load(sys.stdin); print("HTTP %s: %s" % (d.get("status"), d.get("said")))' 2>/dev/null || true)"
+              echo "::notice::The deploy could not switch Google Cloud Text-to-Speech on itself ($why). If the check after the deploy says it is off, switch it on at https://console.cloud.google.com/apis/library/texttospeech.googleapis.com?project=astuto-3d398"
+            fi
+          ;; esac
+          # ElevenLabs' key, the alternative voice (`audio.elevenlabs`).
+          # Whatever it is, the deploy goes on.
           case "${{ inputs.only }}" in *functions*)
             umask 077
             # The functions name the secret, and a deploy stops on a secret
@@ -165,13 +184,8 @@ jobs:
               fi
             }
             if [ -z "$ELEVENLABS" ]; then
-              echo "::notice::ELEVENLABS_API_KEY is not set, so Listen stays off. Add it in GitHub under Settings → Secrets and variables → Actions, then deploy again."
+              echo "::notice::ELEVENLABS_API_KEY is not set. Google Cloud Text-to-Speech reads; ElevenLabs is needed only with the server switch audio.elevenlabs on."
               standin
-              {
-                echo "### Listen is off: there is no ElevenLabs key"
-                echo
-                echo "Make a key at elevenlabs.io → Developers → API keys, with Text to Speech allowed, and put it in GitHub under Settings → Secrets and variables → Actions → ELEVENLABS_API_KEY, then deploy again. Until then the app hides Listen."
-              } >> "$GITHUB_STEP_SUMMARY"
             else
               # Three characters read in Listen's own voice and model
               # (checkKey, functions/src/listen.ts, built by the tests
@@ -191,39 +205,20 @@ jobs:
               else
                 standin
               fi
+              # ElevenLabs is the alternative voice: whatever it says, Google
+              # reads, and this matters only with `audio.elevenlabs` on.
               case "$verdict" in
                 works)
-                  echo "ElevenLabs takes the key: Listen can read the cards."
+                  echo "ElevenLabs takes the key: it can read if the server switch audio.elevenlabs is turned on."
                   ;;
                 credit)
-                  echo "::notice::ElevenLabs takes the key, but the account has no credit for Listen yet (HTTP $status: $said). The key is kept; Listen says it is not available until a plan is bought."
-                  {
-                    echo "### Listen: the key is in, the credit is not"
-                    echo
-                    echo "ElevenLabs takes the key but will not read yet (HTTP $status): $said"
-                    echo
-                    echo "The key is kept. Buy a plan at elevenlabs.io → Subscription (Starter, \$6 a month, holds what the books read aloud may spend, functions/src/books.ts; Creator, \$22, if Listen is turned on too): the voice comes from the Voice Library, which the free plan cannot use through the API. Nothing needs deploying again: the first part read after the plan is bought just works. Until then a reader who taps Listen is told, calmly, that it is not available right now."
-                  } >> "$GITHUB_STEP_SUMMARY"
+                  echo "::notice::ElevenLabs takes the key but the account cannot pay for the voice (HTTP $status: $said). Google Cloud Text-to-Speech reads; this matters only with audio.elevenlabs on."
                   ;;
                 key)
-                  echo "::warning::ElevenLabs turned the ELEVENLABS_API_KEY secret away (HTTP $status: $said). Listen stays off."
-                  {
-                    echo "### ElevenLabs turned the key away (HTTP $status)"
-                    echo
-                    echo "$said"
-                    echo
-                    echo "Make a new key at elevenlabs.io → Developers → API keys, with Text to Speech allowed, put it in GitHub under Settings → Secrets and variables → Actions → ELEVENLABS_API_KEY, and deploy again. Until then the app hides Listen."
-                  } >> "$GITHUB_STEP_SUMMARY"
+                  echo "::notice::ElevenLabs turned the ELEVENLABS_API_KEY secret away (HTTP $status: $said). Google Cloud Text-to-Speech reads; this matters only with audio.elevenlabs on."
                   ;;
                 *)
-                  echo "::warning::ElevenLabs could not be asked about the key (HTTP $status: $said). The key is kept; Listen says it is not available while this lasts."
-                  {
-                    echo "### ElevenLabs did not read the test (HTTP $status)"
-                    echo
-                    echo "$said"
-                    echo
-                    echo "The key is kept. If this says the voice was not found, open the Voice Library at elevenlabs.io, find Finley (Articulate Anchor) and add it to My Voices, then nothing else is needed."
-                  } >> "$GITHUB_STEP_SUMMARY"
+                  echo "::notice::ElevenLabs could not be asked about the key (HTTP $status: $said). The key is kept. Google Cloud Text-to-Speech reads; this matters only with audio.elevenlabs on."
                   ;;
               esac
             fi
@@ -245,3 +240,31 @@ jobs:
               } >> "$GITHUB_STEP_SUMMARY"
             fi
           ;; esac
+      # Three words read by Google Cloud Text-to-Speech in the functions' own
+      # voice (checkGoogle, functions/src/tts.ts), as the deploy's account in
+      # the same project: whether the voice reads, or why not. Never fails
+      # the deploy.
+      - name: Check the voice
+        if: ${{ success() && contains(inputs.only, 'functions') }}
+        continue-on-error: true
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$KEY" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          check="$(cd functions && node --input-type=module -e 'import { checkGoogle, GOOGLE_VOICE } from "./lib/tts.js"; console.log(JSON.stringify({ voice: GOOGLE_VOICE, ...(await checkGoogle()) }));' 2>/dev/null || echo '{"verdict": "unreachable", "status": 0, "said": "the check did not run"}')"
+          rm -f "$RUNNER_TEMP/sa.json"
+          field() { printf '%s' "$check" | python3 -c "import sys, json; print(str(json.load(sys.stdin).get('$1', '')).replace('\n', ' '))" 2>/dev/null || true; }
+          verdict="$(field verdict)"; status="$(field status)"; said="$(field said)"; voice="$(field voice)"
+          link="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com?project=astuto-3d398"
+          {
+            echo "### The voice: Google Cloud Text-to-Speech ($voice)"
+            echo
+            case "$verdict" in
+              works) echo "OK: Google read three words. Listen, the books, the news and the courses can be heard." ;;
+              key) echo "Not set up (HTTP $status): $said"; echo; echo "Switch the API on: [$link]($link). Nothing needs deploying again: the next clip asked for is read." ;;
+              credit) echo "Billing or quota (HTTP $status): $said"; echo; echo "Check billing on the project, then nothing needs deploying again." ;;
+              *) echo "Not read (${verdict:-unknown}, HTTP $status): $said" ;;
+            esac
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$verdict" = works ]; then echo "Google Cloud Text-to-Speech reads ($voice)."; else echo "::warning::Google Cloud Text-to-Speech did not read ($verdict, HTTP $status): $said. Switch it on at $link"; fi

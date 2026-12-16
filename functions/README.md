@@ -18,6 +18,8 @@ against the same Firestore the app writes to.
                      and the cards readers say are untrue held out of the deal
     src/daily.ts     the day's games: a play judged as the phone judges it,
                      and counted once with everybody's who played its cards
+    src/tts.ts       the voice: Google Cloud Text-to-Speech as the service
+                     account, long texts in pieces joined into one MP3
     src/listen.ts    the day's five read aloud: what a card says, ElevenLabs,
                      the clips kept in Storage by hash, the characters it may
                      read, and who may hear what
@@ -149,7 +151,13 @@ the deploy goes on, keeps a stand-in there (a function cannot be deployed
 naming a secret Secret Manager has never had), and the two invitation
 functions answer "not configured", so every phone hides the invitation.
 
-Listen reads with `ELEVENLABS_API_KEY`, another repository secret: the
+Listen, the books, the news and the courses are read by Google Cloud
+Text-to-Speech (`src/tts.ts`) as the functions' own service account: no
+key, only the API switched on in the project, which the workflow does when
+its account may (and otherwise names the console link), and a check after
+the deploy reads three words and says in the summary whether Google reads.
+ElevenLabs is the alternative, used only while the server switch
+`audio.elevenlabs` is on: it reads with `ELEVENLABS_API_KEY`, another repository secret: the
 workflow checks it by reading three characters in Listen's own voice, keeps
 it in Secret Manager, and says in the run's summary what ElevenLabs made of
 it (works, no credit yet, or not a key). Without it, or with a key that is
