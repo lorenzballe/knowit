@@ -587,7 +587,14 @@ class _BannerTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CardMark(pill: pill, size: 24, ink: pill.ink),
+                // A card that also trains a reasoning move carries
+                // Thinking's lightbulb beside its mark: the two together
+                // are wider than the column, and are drawn to fit it.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: CardMark(pill: pill, size: 24, ink: pill.ink),
+                ),
                 if (read) ...[
                   const SizedBox(height: 8),
                   ReadTick(pill: pill, color: pill.ink, size: 15),
