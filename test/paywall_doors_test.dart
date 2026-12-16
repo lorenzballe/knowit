@@ -327,7 +327,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('billed every month'), findsOneWidget);
-      expect(find.text('Try for €0.00'), findsOneWidget);
+      expect(find.text('Try 14 days free, then €29,99/yr'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-cancel')),
@@ -637,7 +637,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-buy')),
-          matching: find.text('Try for \$0.00'),
+          matching: find.text('Try 7 days free, then \$29.99/yr'),
         ),
         findsOneWidget,
       );
@@ -737,7 +737,7 @@ void main() {
       );
       await tester.pump();
       expect(find.text('Asking Google Play for the prices…'), findsNothing);
-      expect(find.text('Try for \$0.00'), findsOneWidget);
+      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
     });
 
     testWidgets('on an iPhone: the App Store, then its price and one line', (
@@ -794,7 +794,7 @@ void main() {
       // Backed out of the store's sheet: the button is the offer again.
       till.reply.complete(PurchaseOutcome.cancelled);
       await frames(tester);
-      expect(find.text('Try for \$0.00'), findsOneWidget);
+      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
       await tester.tap(buy);
       await tester.pump();
       expect(till.buys, 2);
@@ -927,7 +927,7 @@ void main() {
       expect(find.byType(PurchaseSuccessScreen), findsNothing);
       expect(find.byType(PaywallScreen), findsOneWidget);
       expect(find.text('That did not go through.'), findsOneWidget);
-      expect(find.text('Try for \$0.00'), findsOneWidget);
+      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
     });
 
     testWidgets('backed out of the store’s sheet: answered at once, no wait '
@@ -940,7 +940,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       await frames(tester);
       expect(find.byType(PurchaseSuccessScreen), findsNothing);
-      expect(find.text('Try for \$0.00'), findsOneWidget);
+      expect(find.text('Try 7 days free, then \$29.99/yr'), findsOneWidget);
     });
   });
 }
