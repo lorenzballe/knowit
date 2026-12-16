@@ -27,6 +27,7 @@ import '../listen/listen_sheet.dart';
 import '../sync/listen_client.dart';
 import '../widgets/sixth_card.dart';
 import '../data/pills_repository.dart';
+import '../widgets/motion.dart';
 import '../widgets/pill_card_stack.dart';
 import '../widgets/premium.dart';
 import '../widgets/share_sheet.dart';
@@ -475,9 +476,12 @@ class _TodayScreenState extends State<TodayScreen> {
     // shelf rises once it has gone.
     if (!onTable && _levelDue && !_celebrating) _riseLevel();
     if (!onTable && _pointsDue && !_celebrating) _tellPoints();
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 420),
-      switchInCurve: Curves.easeOutCubic,
+    // The deck gives way to the shelf as one scene: the table fades as it
+    // was left, and the shelf comes up from a touch lower and smaller.
+    return SmoothSwitcher(
+      duration: Motion.scene,
+      alignment: Alignment.center,
+      rise: 14,
       child: onTable
           ? _reading(context, key: const ValueKey('deck'))
           : _again

@@ -655,6 +655,7 @@ class ExploreScreenState extends State<ExploreScreen>
           sliver: ExploreSliver(
             host: this,
             slots: slots,
+            moves: true,
             aside: _subject == null
                 ? null
                 : switch (SubjectJourneyEntry.keyOf(_subject!)) {

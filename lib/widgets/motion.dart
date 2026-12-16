@@ -175,3 +175,117 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
     );
   }
 }
+
+/// The app's one set of timings for a change on screen: something that
+/// comes, goes, or is swapped for something else after the reader did
+/// something. One duration and one curve everywhere, so every change moves
+/// alike — quick, eased out, never bouncing.
+abstract final class Motion {
+  /// A small change: a line, a button, a row.
+  static const Duration quick = Duration(milliseconds: 220);
+
+  /// A change of content in place: a shelf filling, a panel swapped.
+  static const Duration change = Duration(milliseconds: 320);
+
+  /// A whole screen's worth changing: the day's deck giving way to its
+  /// shelf.
+  static const Duration scene = Duration(milliseconds: 420);
+
+  /// In, and settling.
+  static const Curve curve = Curves.easeOutCubic;
+
+  /// Whether the reader asked the phone for less motion.
+  static bool still(BuildContext context) =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+  /// [d], or nothing for a reader who asked for less motion.
+  static Duration of(BuildContext context, [Duration d = change]) =>
+      still(context) ? Duration.zero : d;
+
+  /// What comes in fades up from a touch smaller and a little lower; what
+  /// goes fades as it is. For [AnimatedSwitcher.transitionBuilder].
+  static Widget transition(
+    Widget child,
+    Animation<double> animation, {
+    double rise = 8,
+  }) {
+    return FadeTransition(
+      opacity: animation,
+      child: AnimatedBuilder(
+        animation: animation,
+        builder: (context, child) {
+          // Only what is arriving moves; the one going just fades, so the
+          // two never slide across each other.
+          final bool arriving =
+              animation.status == AnimationStatus.forward ||
+              animation.status == AnimationStatus.completed;
+          // The same widgets either way, only at rest when going: a change
+          // of shape here would build what is going again from nothing.
+          final double t = arriving ? animation.value : 1;
+          return Transform.translate(
+            offset: Offset(0, rise * (1 - t)),
+            child: Transform.scale(scale: 0.985 + 0.015 * t, child: child),
+          );
+        },
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Swaps one child for another with [Motion.transition] rather than in one
+/// frame: give each child its own key. Children are stacked from
+/// [alignment] while they cross, so the one coming does not jump.
+class SmoothSwitcher extends StatelessWidget {
+  const SmoothSwitcher({
+    super.key,
+    required this.child,
+    this.duration = Motion.change,
+    this.alignment = Alignment.topCenter,
+    this.rise = 8,
+  });
+
+  final Widget child;
+  final Duration duration;
+  final AlignmentGeometry alignment;
+  final double rise;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: Motion.of(context, duration),
+      switchInCurve: Motion.curve,
+      switchOutCurve: Curves.easeInCubic,
+      layoutBuilder: (current, previous) =>
+          Stack(alignment: alignment, children: [...previous, ?current]),
+      transitionBuilder: (child, animation) =>
+          Motion.transition(child, animation, rise: rise),
+      child: child,
+    );
+  }
+}
+
+/// Grows and shrinks to its child's size over [Motion.change] instead of
+/// jumping, from the top; at once for a reader who asked for less motion.
+class SmoothSize extends StatelessWidget {
+  const SmoothSize({
+    super.key,
+    required this.child,
+    this.duration = Motion.change,
+    this.alignment = Alignment.topCenter,
+  });
+
+  final Widget child;
+  final Duration duration;
+  final AlignmentGeometry alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSize(
+      duration: Motion.of(context, duration),
+      curve: Motion.curve,
+      alignment: alignment,
+      child: child,
+    );
+  }
+}

@@ -273,6 +273,79 @@ void main() {
       expect(find.byKey(const ValueKey('mini-voice-player')), findsNothing);
     });
 
+    testWidgets('flicked down, it glides all the way off the screen and '
+        'only then stops', (t) async {
+      // An iPhone's screen, which is where "off the screen" is measured.
+      t.view.physicalSize = const Size(402, 874) * 3;
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(app());
+      VoicePlayer.instance.debugShow(course, lessons[1]);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      final Finder mini = find.byKey(const ValueKey('mini-voice-player'));
+      // Inside what moves: the capsule's own box stays where it was laid out.
+      final Finder face = find.byKey(const ValueKey('mini-voice-open'));
+      Duration at = Duration.zero;
+      final TestGesture g = await t.startGesture(t.getCenter(face));
+      // Past the touch slop, so the drag is the capsule's.
+      at += const Duration(milliseconds: 16);
+      await g.moveBy(const Offset(0, 20), timeStamp: at);
+      await t.pump(const Duration(milliseconds: 16));
+      final double held = t.getRect(face).top;
+      for (int i = 0; i < 3; i++) {
+        at += const Duration(milliseconds: 16);
+        await g.moveBy(const Offset(0, 8), timeStamp: at);
+        await t.pump(const Duration(milliseconds: 16));
+      }
+      // It follows the finger.
+      expect(t.getRect(face).top, closeTo(held + 24, 1));
+      at += const Duration(milliseconds: 16);
+      await g.moveBy(const Offset(0, 20), timeStamp: at);
+      await g.up(timeStamp: at + const Duration(milliseconds: 4));
+      // After the finger, it keeps going down, frame after frame, without
+      // stopping part way, until it is under the foot of the screen.
+      double last = t.getRect(face).top;
+      bool under = false;
+      for (int f = 0; f < 40 && !under; f++) {
+        await t.pump(const Duration(milliseconds: 16));
+        if (face.evaluate().isEmpty) break;
+        final double y = t.getRect(face).top;
+        expect(y, greaterThan(last), reason: 'stalled on frame $f');
+        last = y;
+        under = y >= 874;
+        if (!under) expect(VoicePlayer.instance.current, isNotNull);
+      }
+      expect(under, isTrue);
+      await t.pump(const Duration(milliseconds: 16));
+      await t.pumpAndSettle();
+      expect(VoicePlayer.instance.current, isNull);
+      expect(mini, findsNothing);
+    });
+
+    testWidgets('pulled down a little and let go, it springs back and plays '
+        'on', (t) async {
+      await t.pumpWidget(app());
+      VoicePlayer.instance.debugShow(course, lessons[1]);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      // Inside what moves: the capsule's own box stays where it was laid out.
+      final Finder face = find.byKey(const ValueKey('mini-voice-open'));
+      final double rest = t.getRect(face).top;
+      final TestGesture g = await t.startGesture(t.getCenter(face));
+      // Past the touch slop, then a little further, slowly.
+      await g.moveBy(const Offset(0, 20));
+      await t.pump(const Duration(milliseconds: 200));
+      await g.moveBy(const Offset(0, 10));
+      await t.pump(const Duration(milliseconds: 200));
+      // Held a little way down, under the finger.
+      expect(t.getRect(face).top, closeTo(rest + 10, 1));
+      await g.up();
+      await t.pumpAndSettle();
+      expect(t.getRect(face).top, closeTo(rest, 0.5));
+      expect(VoicePlayer.instance.current, lessons[1].id);
+    });
+
     testWidgets('the queue opens in place of the cover, and trims', (t) async {
       await t.binding.setSurfaceSize(const Size(402, 874));
       addTearDown(() => t.binding.setSurfaceSize(null));
