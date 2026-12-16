@@ -1004,8 +1004,9 @@ class _PillCardStackState extends State<PillCardStack>
   static const double _air = 10;
 
   /// The least kept above it, under the row over the deck: little, so the
-  /// card stands with its page's head rather than apart from it.
-  static const double _airTop = 2;
+  /// card stands with its page's head rather than apart from it, but not
+  /// touching it (two read as stuck to "Today" on a phone, 16 December).
+  static const double _airTop = 7;
 
   /// The card's height in [box]: the room less the air above and below,
   /// up to a card's tallest proportion.
