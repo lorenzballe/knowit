@@ -66,9 +66,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     final String? key = host.subject == null
         ? null
         : (topicKeyForName(host.subject!) ?? host.subject);
-    final List<Course> courses = key == null
-        ? shelfCourses()
-        : coursesOf(key);
+    final List<Course> courses = key == null ? shelfCourses() : coursesOf(key);
 
     final List<CardBook> allBooks = booksOf(
       PillBank.live,
@@ -101,14 +99,14 @@ class LearnBlock extends ExploreBlock with SectionLayout {
         ListenableBuilder(
           key: const ValueKey('learn-shelf'),
           listenable: CourseProgress.instance,
-          builder: (context, _) => _Row(
+          builder: (context, _) => LearnRow(
             height: MiniCourseTile.heightFor(context),
             gap: 12,
             count: shelf.length,
             builder: (context, i) {
               final Object item = shelf[i];
               if (item is Course) {
-                return _CourseCard(
+                return LearnCourseCard(
                   course: item,
                   onTap: () {
                     host.note(section, 'course opened', {'course': item.id});
@@ -150,11 +148,11 @@ class LearnBlock extends ExploreBlock with SectionLayout {
           ),
         )
         ..add(
-          _Row(
-            height: _BookCard.height,
+          LearnRow(
+            height: LearnBookCard.height,
             count: books.length,
             gap: 14,
-            builder: (context, i) => _BookCard(
+            builder: (context, i) => LearnBookCard(
               book: books[i],
               heard: BookCover.canListen(app, books[i]),
               onTap: () {
@@ -228,8 +226,9 @@ List<Object> learnShelf(List<CardPath> minis, List<Course> courses) {
 }
 
 /// A horizontal row at the page's gutter.
-class _Row extends StatelessWidget {
-  const _Row({
+class LearnRow extends StatelessWidget {
+  const LearnRow({
+    super.key,
     required this.height,
     required this.count,
     required this.builder,
@@ -515,8 +514,8 @@ class MiniCourseTile extends StatelessWidget {
 
 /// One course, as a book on a shelf: its drawn cover with "Course" in the
 /// corner; under it how far, and its lessons and minutes.
-class _CourseCard extends StatelessWidget {
-  const _CourseCard({required this.course, required this.onTap});
+class LearnCourseCard extends StatelessWidget {
+  const LearnCourseCard({super.key, required this.course, required this.onTap});
 
   final Course course;
   final VoidCallback onTap;
@@ -593,8 +592,9 @@ class _CourseCard extends StatelessWidget {
 }
 
 /// One book: its cover, its title, and its fifteen minutes.
-class _BookCard extends StatelessWidget {
-  const _BookCard({
+class LearnBookCard extends StatelessWidget {
+  const LearnBookCard({
+    super.key,
     required this.book,
     required this.onTap,
     this.heard = false,

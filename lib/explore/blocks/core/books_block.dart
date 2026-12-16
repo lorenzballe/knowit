@@ -38,6 +38,7 @@ import '../../../courses/cover.dart' show CoverSpec, paintCover;
 import '../../../books/book_player.dart';
 import '../../../books/sharpen_view.dart';
 import '../../../books/summary_entry.dart';
+import '../../../data/book_areas.dart';
 import '../../../data/founders.dart';
 import '../../../data/books.dart';
 import '../../../data/topics.dart' show kTopics, legibleOn;
@@ -95,10 +96,12 @@ class BooksBlock extends ExploreBlock with SectionLayout {
     // The week's book at the head when it is among them (on a subject's
     // page it may not be), the others in a row under it.
     final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
-    final List<CardBook> rest = [
+    // The books of the reader's own areas first (lib/data/book_areas.dart),
+    // the week's turn kept among them.
+    final List<CardBook> rest = favouring([
       for (final CardBook b in books)
         if (b.id != weekly) b,
-    ];
+    ], app.aims);
     int readOf(CardBook b) =>
         b.cards.where((p) => app.seenIds.contains(p.id)).length;
     const double width = _BookTile.rowWidth;
@@ -1533,8 +1536,13 @@ class LibraryScreen extends StatefulWidget {
   State<LibraryScreen> createState() => _LibraryScreenState();
 }
 
+/// What the library's first chip narrows the shelf to: the books of the
+/// reader's own areas, "For you".
+const String _kForYou = '\u0000for-you';
+
 class _LibraryScreenState extends State<LibraryScreen> {
-  /// The subject the shelf is narrowed to, or none for every book.
+  /// The subject the shelf is narrowed to ([_kForYou] for the reader's
+  /// own), or none for every book.
   String? _subject;
 
   @override
@@ -1547,16 +1555,33 @@ class _LibraryScreenState extends State<LibraryScreen> {
       body: ListenableBuilder(
         listenable: app,
         builder: (context, _) {
-          final List<CardBook> every = booksOf(PillBank.live, today: app.today);
+          final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
+          // The week's book first, then the books of the reader's own areas
+          // (lib/data/book_areas.dart), then the rest, each in the turn.
+          final List<CardBook> every = [
+            ...turn.where((b) => b.id == weekly),
+            ...favouring([
+              for (final CardBook b in turn)
+                if (b.id != weekly) b,
+            ], app.aims),
+          ];
+          final bool forYou = every.any((b) => isBookFor(b, app.aims));
           // The subjects that have books, in the order their first book
           // stands on the shelf.
           final List<String> subjects = <String>{
             for (final CardBook b in every) b.first.topic,
           }.toList();
-          final String? only = subjects.contains(_subject) ? _subject : null;
+          final String? only =
+              subjects.contains(_subject) || (forYou && _subject == _kForYou)
+              ? _subject
+              : null;
           final List<CardBook> books = [
             for (final CardBook b in every)
-              if (only == null || b.first.topic == only) b,
+              if (only == null ||
+                  (only == _kForYou
+                      ? isBookFor(b, app.aims)
+                      : b.first.topic == only))
+                b,
           ];
           return LayoutBuilder(
             builder: (context, box) {
@@ -1597,6 +1622,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   itemBuilder: (context, at) => at == 0
                       ? _SubjectChips(
                           subjects: subjects,
+                          forYou: forYou,
                           picked: only,
                           onPick: (s) => setState(() => _subject = s),
                         )
@@ -1668,9 +1694,13 @@ class _SubjectChips extends StatelessWidget {
     required this.subjects,
     required this.picked,
     required this.onPick,
+    this.forYou = false,
   });
 
   final List<String> subjects;
+
+  /// Whether "For you" leads them: the books of the reader's own areas.
+  final bool forYou;
   final String? picked;
   final ValueChanged<String?> onPick;
 
@@ -1743,6 +1773,13 @@ class _SubjectChips extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             children: [
               chip('all', l.all, picked == null, () => onPick(null)),
+              if (forYou)
+                chip(
+                  'for-you',
+                  l.libraryForYou,
+                  picked == _kForYou,
+                  () => onPick(_kForYou),
+                ),
               for (final String s in subjects)
                 chip(s, l.subjectOf(s), picked == s, () => onPick(s)),
             ],

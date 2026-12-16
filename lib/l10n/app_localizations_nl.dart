@@ -9382,4 +9382,16 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get renewCancelAndroid =>
       'Wordt automatisch verlengd. Altijd opzegbaar in Google Play.';
+
+  @override
+  String learnForShelf(String skill) {
+    return 'Om te leren: $skill';
+  }
+
+  @override
+  String get learnForLine =>
+      'Kaarten, boeken en minicursussen voor wat je wilt leren.';
+
+  @override
+  String get libraryForYou => 'Voor jou';
 }

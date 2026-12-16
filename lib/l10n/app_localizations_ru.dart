@@ -9976,4 +9976,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get renewCancelAndroid =>
       'Продлевается автоматически. Отменить можно в любой момент в Google Play.';
+
+  @override
+  String learnForShelf(String skill) {
+    return 'Учимся: $skill';
+  }
+
+  @override
+  String get learnForLine =>
+      'Карточки, книги и мини-курсы о том, чему ты хочешь научиться.';
+
+  @override
+  String get libraryForYou => 'Для тебя';
 }

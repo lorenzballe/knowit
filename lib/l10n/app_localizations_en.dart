@@ -9322,4 +9322,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get renewCancelAndroid =>
       'Renews automatically. Cancel any time in Google Play.';
+
+  @override
+  String learnForShelf(String skill) {
+    return 'To learn: $skill';
+  }
+
+  @override
+  String get learnForLine =>
+      'Cards, books and mini-courses for what you want to learn.';
+
+  @override
+  String get libraryForYou => 'For you';
 }

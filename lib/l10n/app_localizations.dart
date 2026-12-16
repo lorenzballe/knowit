@@ -13010,6 +13010,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renews automatically. Cancel any time in Google Play.'**
   String get renewCancelAndroid;
+
+  /// Explore: a shelf for one skill the reader picked in What you want to learn (cards, books and mini-courses for it). skill is the skill's name, as skillName gives it.
+  ///
+  /// In en, this message translates to:
+  /// **'To learn: {skill}'**
+  String learnForShelf(String skill);
+
+  /// Explore: the line under a shelf for one skill the reader wants to learn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards, books and mini-courses for what you want to learn.'**
+  String get learnForLine;
+
+  /// The books' library: the chip that narrows the shelf to the books recommended for the reader's own areas. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get libraryForYou;
 }
 
 class _AppLocalizationsDelegate

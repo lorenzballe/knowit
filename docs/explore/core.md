@@ -776,6 +776,7 @@ that are the names their shelves have always been measured under.
 | `did-you-know` | Did you know (its own frame) | — |
 | `surprise` | Not sure where to start: one card from anywhere | `title`, `subtitle` |
 | `practical` | Something to use before tonight | `title`, `subtitle` |
+| `learn-for` | For one thing the reader wants to learn ("To learn: Persuasion"): cards that train it, the books for its area, the mini-courses and courses of its themes. The app adds one or two a day itself, the reader's skills in turn; none for a reader with no skill picked and no aim | `skill` (a key of lib/data/skills.dart), `index` (0, the day's first, or 1, its second) |
 
 ```json
 {"id": "today", "block": "today", "gap": 0,

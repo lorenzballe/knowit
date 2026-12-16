@@ -2148,5 +2148,8 @@
   "lessonListen": "이 레슨 듣기",
   "audioForward15": "15초 앞으로",
   "renewCancelIos": "자동으로 갱신됩니다. 설정에서 언제든 해지할 수 있어요.",
-  "renewCancelAndroid": "자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요."
+  "renewCancelAndroid": "자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요.",
+  "learnForShelf": "배우고 싶은 것: {skill}",
+  "learnForLine": "배우고 싶은 것을 위한 카드, 책, 미니 코스.",
+  "libraryForYou": "추천"
 }

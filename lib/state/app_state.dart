@@ -50,6 +50,7 @@ import '../utils/reminders.dart';
 import 'journey_record.dart';
 import 'debug_looks.dart';
 import 'music_sound.dart';
+import 'personal_answers.dart';
 import 'progress.dart';
 import 'card_notes.dart';
 import 'reading_log.dart';
@@ -383,6 +384,19 @@ class AppState extends ChangeNotifier {
 
   /// The first of [goals], or null.
   String? get goal => goals.isEmpty ? null : goals.first;
+
+  /// The areas the reader aims at: their [goals], picked on the profile or
+  /// read from the skills they want to learn; with none, the areas their
+  /// first-run answer to why they learn stands for
+  /// (PersonalAnswers.goalsOf), which never takes the place of a pick.
+  /// What "Useful for" turns through, the deals lean to, and the books are
+  /// recommended for.
+  List<Goal> get aims {
+    final List<Goal> picked = [for (final String k in goals) ?Goal.of(k)];
+    return picked.isNotEmpty
+        ? picked
+        : PersonalAnswers.goalsOf(PersonalAnswers.current.why);
+  }
 
   /// What the reader wants to learn (lib/data/skills.dart), by key, in the
   /// order they picked. Asked on the profile; each picks its area of life
@@ -2257,25 +2271,86 @@ class AppState extends ChangeNotifier {
   /// [ReaderProfile.weightsOn]), and so are the second set and the swaps.
   Map<String, double> get leanedWeights {
     final Map<String, double> leaned = _leanedByReading;
-    final Set<String> aimed = {
-      for (final String k in goals) ...?Goal.of(k)?.topics,
-    };
+    final List<Goal> aims = this.aims;
+    final Set<String> aimed = {for (final Goal g in aims) ...g.topics};
+    final Map<String, double> near = aimNudges(aims);
     final List<String> loved = profile.loved;
     if (aimed.isEmpty && loved.isEmpty) return leaned;
     final base = leaned.isEmpty
         ? {for (final key in kTopicOrder) key: 1.0}
         : leaned;
     // What the reader wants to get better at counts half again, and a
-    // subject they love twice.
+    // subject they love twice; a subject that is not one of the aims' own
+    // but holds their genres or trains their moves, a little
+    // ([aimNudges]).
     return {
       for (final e in base.entries)
         e.key:
             (e.value *
-                    (aimed.contains(e.key) ? kGoalLean : 1) *
+                    (aimed.contains(e.key) ? kGoalLean : (near[e.key] ?? 1)) *
                     (loved.contains(e.key) ? kLoveLean : 1))
                 .clamp(0.05, 3.0)
                 .toDouble(),
     };
+  }
+
+  /// How much more a subject that holds one of the aims' genres is dealt,
+  /// when it is not one of their subjects: Life's work and career for
+  /// business, Food's food claims for health. Gently, a tenth of a goal's
+  /// subject's lean and a little.
+  static const double kGenreLean = 1.15;
+
+  /// How much more a subject is dealt where many of its cards train one
+  /// of the aims' moves: at most this, for a subject whose every card does.
+  static const double kMoveLean = 1.25;
+
+  /// A subject's moves count only where at least this share of its cards
+  /// train one: a few cards here and there say nothing of the subject.
+  static const double kMoveShare = 0.12;
+
+  static final Map<String, Map<String, double>> _nudges = {};
+
+  /// The subjects near [aims] that are not their own, and how much each
+  /// is leaned: one holding their genres by [kGenreLean], one whose cards
+  /// train their moves by up to [kMoveLean], the larger of the two. Worked
+  /// out once a set of aims and a bank.
+  static Map<String, double> aimNudges(List<Goal> aims) {
+    if (aims.isEmpty) return const {};
+    final List<Pill> bank = PillBank.live;
+    final String key =
+        '${identityHashCode(bank)}|${[for (final g in aims) g.key].join(',')}';
+    final Map<String, double>? kept = _nudges[key];
+    if (kept != null) return kept;
+    final Set<String> own = {for (final Goal g in aims) ...g.topics};
+    final Set<String> genres = {for (final Goal g in aims) ...g.genres};
+    final Set<Principle> moves = {for (final Goal g in aims) ...g.moves};
+    final Map<String, double> out = {};
+    for (final String genre in genres) {
+      final String subject = genre.split('.').first;
+      if (!own.contains(subject) && kTopics.containsKey(subject)) {
+        out[subject] = kGenreLean;
+      }
+    }
+    if (moves.isNotEmpty) {
+      final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
+      final Map<String, int> all = {}, training = {};
+      for (final Pill p in bank) {
+        final String? subject = keyOf[p.topic];
+        if (subject == null || own.contains(subject)) continue;
+        all[subject] = (all[subject] ?? 0) + 1;
+        if (moves.contains(p.principle)) {
+          training[subject] = (training[subject] ?? 0) + 1;
+        }
+      }
+      for (final MapEntry<String, int> e in training.entries) {
+        final double share = e.value / all[e.key]!;
+        if (share < kMoveShare) continue;
+        final double lean = 1 + (kMoveLean - 1) * share;
+        if (lean > (out[e.key] ?? 1)) out[e.key] = lean;
+      }
+    }
+    if (_nudges.length > 32) _nudges.clear();
+    return _nudges[key] = Map.unmodifiable(out);
   }
 
   /// The mix leaned by what the reader liked, threw down, held and skipped.

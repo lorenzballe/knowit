@@ -1,0 +1,128 @@
+/// What Explore shows for what the reader wants to learn: which of their
+/// skills have a shelf on a day, and what each shelf holds of the cards and
+/// the books (lib/explore/blocks/core/learn_for_block.dart draws them, with
+/// the mini-courses and the courses of the skill's themes).
+///
+/// The skills are the ones picked on What you want to learn
+/// (AppState.skills); a reader who picked none but aims somewhere
+/// (AppState.aims: the areas picked on the profile, or read from why they
+/// said they learn) has the skills of those areas. They take turns, one or
+/// two a day, so every one comes back within a few days and no day is the
+/// one before it again.
+library;
+
+import '../models/pill.dart';
+import '../state/app_state.dart';
+import 'book_areas.dart';
+import 'books.dart';
+import 'goals.dart';
+import 'pill_bank.dart';
+import 'pills_repository.dart' show dealableOn;
+import 'skill_levels.dart';
+import 'skills.dart';
+import 'topics.dart' show topicKeyForName;
+
+/// The skills Explore has shelves for: the reader's picks, in the order
+/// they picked them; with none, the skills that serve the areas they aim
+/// at (Skill.area), in What to learn's order; with neither, none.
+List<Skill> learnSkillsOf(AppState app) {
+  final List<Skill> picked = [for (final String k in app.skills) ?Skill.of(k)];
+  if (picked.isNotEmpty) return picked;
+  final Set<String> areas = {for (final Goal g in app.aims) g.key};
+  return [
+    for (final Skill s in Skill.values)
+      if (areas.contains(s.area)) s,
+  ];
+}
+
+/// How many of [count] skills have a shelf a day: one of one or two, two
+/// of three or more, so the page never fills with them.
+int learnShelvesPerDay(int count) => count >= 3 ? 2 : (count > 0 ? 1 : 0);
+
+/// The skills of [skills] with a shelf on [day], in turn: the list turned
+/// by as many places a day as it shows, so every skill comes back within a
+/// few days, and with two or more the same shelf never stands two days
+/// running in the same place (with two, they take a day each).
+List<Skill> skillsOfDay(List<Skill> skills, DateTime day) {
+  final int per = learnShelvesPerDay(skills.length);
+  if (per == 0) return const [];
+  final int start = (dayOrdinal(day) * per) % skills.length;
+  return [for (int i = 0; i < per; i++) skills[(start + i) % skills.length]];
+}
+
+/// The cards of [skill] for the reader on [day]: not read yet, not a
+/// book's idea (a book is read in the book), dealable that day, and not in
+/// [skip] (what the shelf of the area of the day shows already), the ones
+/// that train it most closely first, each kind in the day's own order;
+/// [count] at most.
+List<Pill> learnForCards(
+  Skill skill,
+  DateTime day,
+  Set<String> read, {
+  Set<String> skip = const {},
+  int count = 10,
+}) {
+  final int seed = dayOrdinal(day) * 31 + skill.index;
+  int mix(String id) {
+    var h = 0x811c9dc5 ^ seed;
+    for (final int c in id.codeUnits) {
+      h ^= c;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h;
+  }
+
+  final List<(int, int, Pill)> pool = [
+    for (final Pill p in PillBank.cards)
+      if (p.book == null &&
+          !read.contains(p.id) &&
+          !skip.contains(p.id) &&
+          dealableOn(p, day))
+        if (skill.fitOf(p) case final int fit) (fit, mix(p.id), p),
+  ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2.compareTo(b.$2));
+  return [for (final (_, _, Pill p) in pool.take(count)) p];
+}
+
+/// The books that are about a skill itself, before the rest of its area:
+/// Influence for persuasion, before a book that is only about people.
+const Map<Skill, List<String>> kSkillBooks = {
+  Skill.critical: ['the-demon-haunted-world', 'thinking-fast-and-slow'],
+  Skill.decisions: ['thinking-in-bets', 'thinking-fast-and-slow'],
+  Skill.money: ['the-psychology-of-money', 'the-intelligent-investor'],
+  Skill.numbers: ['how-not-to-be-wrong', 'the-signal-and-the-noise'],
+  Skill.talk: ['because-internet', 'the-language-instinct'],
+  Skill.persuade: ['influence', 'nudge'],
+  Skill.people: ['quiet', 'influence'],
+  Skill.fakes: ['bad-science', 'the-demon-haunted-world'],
+  Skill.science: ['the-structure-of-scientific-revolutions', 'bad-science'],
+  Skill.focus: ['deep-work', 'atomic-habits', 'the-shallows'],
+  Skill.lead: ['high-output-management', 'shoe-dog'],
+  Skill.culture: ['the-story-of-art', 'a-short-history-of-nearly-everything'],
+};
+
+/// The books recommended for [skill], of [books]: its own first
+/// ([kSkillBooks]), then those of its area
+/// (kBookAreas), the ones the area is closest to first, and of two as
+/// close the one about the skill's own subjects; for General knowledge,
+/// which is no area, the books of no area, the reading of culture.
+List<CardBook> booksForSkill(Skill skill, List<CardBook> books) {
+  final Goal? area = Goal.of(skill.area);
+  final List<String> lead = kSkillBooks[skill] ?? const [];
+  int? rank(CardBook b) {
+    final int led = lead.indexOf(b.id);
+    if (led >= 0) return -lead.length + led;
+    final List<Goal> areas = areasOfBook(b.id);
+    if (area == null) return areas.isEmpty ? 0 : null;
+    final int at = areas.indexOf(area);
+    if (at < 0) return null;
+    final String? subject = topicKeyForName(b.first.topic);
+    final bool own = subject != null && skill.subjects.contains(subject);
+    return at * 2 + (own ? 0 : 1);
+  }
+
+  final List<(int, int, CardBook)> ranked = [
+    for (final (int i, CardBook b) in books.indexed)
+      if (rank(b) case final int r) (r, i, b),
+  ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+  return [for (final (_, _, CardBook b) in ranked) b];
+}

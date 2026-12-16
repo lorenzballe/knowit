@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import '../courses/course_catalog.dart';
 import '../l10n/l10n.dart';
 
-import '../data/goals.dart' show Goal;
 import '../data/card_pages.dart';
 import '../data/local_cards.dart';
 import '../data/pills_repository.dart';
@@ -15,7 +14,9 @@ import '../data/topics.dart' show inkOn, kThinkingWhite, legibleOn;
 import '../data/video_cards.dart';
 import '../explore/blocks/bets/bet_host.dart';
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
+import '../explore/catalogue.dart' show kExploreBlocks;
 import '../explore/daily_rows.dart';
+import '../explore/blocks/core/learn_for_block.dart' show learnForSections;
 import '../explore/endless_deck.dart';
 import '../explore/blocks/core/shelves.dart';
 import '../explore/explore_block.dart';
@@ -990,13 +991,25 @@ class ExploreScreenState extends State<ExploreScreen>
   /// where the document asks for them (`"daily": true`, as
   /// remote/explore.json does). A document that does not ask, and the
   /// build's own Explore, are drawn as they are.
+  ///
+  /// Only what reaches this reader counts (its audience, a block this build
+  /// draws); with `"dailyThemes": true` the document's themed rows give way
+  /// to the day's turn of them; and the shelves of what the reader wants to
+  /// learn come in among them (learnForSections).
   List<ExploreSection> _withDay(List<ExploreSection> sections) {
     final Map<String, Object?> part = Remote.config.part('explore');
     if (part['daily'] != true) return sections;
+    final RemoteContext who = widget.app.remoteContext(language);
     return withDailyRows(
       sections,
       widget.app.today,
-      goalPicked: Goal.of(widget.app.goal) != null,
+      goalPicked: widget.app.aims.isNotEmpty,
+      shown: (s) =>
+          kExploreBlocks.containsKey(s.block) &&
+          !isReplaced(s) &&
+          Audience.allows(s.audience, who, salt: s.id),
+      themes: part['dailyThemes'] == true,
+      personal: learnForSections(widget.app),
     );
   }
 

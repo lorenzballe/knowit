@@ -8891,4 +8891,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get renewCancelAndroid => '自动续订。可随时在 Google Play 中取消。';
+
+  @override
+  String learnForShelf(String skill) {
+    return '想学的：$skill';
+  }
+
+  @override
+  String get learnForLine => '为你想学的内容准备的卡片、书和微课程。';
+
+  @override
+  String get libraryForYou => '为你推荐';
 }

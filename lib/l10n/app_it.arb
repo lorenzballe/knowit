@@ -2148,5 +2148,8 @@
   "lessonListen": "Ascolta questa lezione",
   "audioForward15": "Avanti di 15 secondi",
   "renewCancelIos": "Si rinnova da solo. Disdici quando vuoi in Impostazioni.",
-  "renewCancelAndroid": "Si rinnova da solo. Disdici quando vuoi su Google Play."
+  "renewCancelAndroid": "Si rinnova da solo. Disdici quando vuoi su Google Play.",
+  "learnForShelf": "Da imparare: {skill}",
+  "learnForLine": "Carte, libri e mini-corsi per ciò che vuoi imparare.",
+  "libraryForYou": "Per te"
 }
