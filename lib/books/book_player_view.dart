@@ -156,6 +156,7 @@ class BookPlayerHost extends StatelessWidget {
                 BookPlayerRoom.routes.revision,
                 BookPlayerRoom.todayDeck,
                 BookPlayerRoom.cards,
+                BookPlayerRoom.footTaken,
               ]),
               builder: (context, _) {
                 final BookRoutes routes = BookPlayerRoom.routes;
@@ -164,8 +165,9 @@ class BookPlayerHost extends StatelessWidget {
                 // (TodayDockRoom). Still put away over a screen of cards of its
                 // own (a card's page, a challenge, a deck read again), whose
                 // buttons stand at the very foot it would cover.
-                final bool hidden =
-                    routes.popupOnTop || BookPlayerRoom.cards.value > 0;
+                // And away over a screen whose foot is its own: the
+                // paywall's button to buy and its links, an offer.
+                final bool hidden = routes.popupOnTop || BookPlayerRoom.away;
                 return Positioned(
                   left: MiniDock.side(),
                   right: MiniDock.side(),

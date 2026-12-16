@@ -40,6 +40,7 @@ import '../../../books/sharpen_view.dart';
 import '../../../books/summary_entry.dart';
 import '../../../data/founders.dart';
 import '../../../data/books.dart';
+import '../../../data/topics.dart' show kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
 import '../../../l10n/l10n.dart';
 import '../../../legal.dart' show openLink;
@@ -48,7 +49,9 @@ import '../../../models/pill.dart';
 import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
+import '../../../widgets/fit_text.dart';
 import '../../../widgets/premium.dart';
+import '../../../widgets/subject_icon.dart';
 import '../../../widgets/sheet_actions.dart' show SheetPrimary, SheetTonal;
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
@@ -727,7 +730,15 @@ class _BookTile extends StatelessWidget {
                 )
               else if ((boxes?.line ?? 0) > 0)
                 SizedBox(height: boxes!.line),
-              Text(book.book.title, style: _titleStyle(p)),
+              // A step smaller rather than a word broken in two
+              // ("Superforecastin / g" on a phone, 16 December).
+              FitText(
+                book.book.title,
+                style: _titleStyle(p),
+                maxLines: 3,
+                minSize: 10.5,
+                wholeWords: true,
+              ),
               Text(book.book.author, style: _authorStyle(p)),
             ],
           ),
@@ -1667,6 +1678,13 @@ class _SubjectChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
+    Color? colourOf(String name) {
+      for (final t in kTopics.values) {
+        if (t.name == name) return t.color;
+      }
+      return null;
+    }
+
     Widget chip(String key, String label, bool on, VoidCallback tap) => Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: Semantics(
@@ -1684,13 +1702,29 @@ class _SubjectChips extends StatelessWidget {
               color: on ? p.ink : p.ink.withValues(alpha: 0.07),
               borderRadius: BorderRadius.circular(18),
             ),
-            child: Text(
-              label,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                color: on ? p.surface : p.ink,
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // The subject's own mark in its colour beside its name, as
+                // Explore's row has it (the owner, 16 December); legible on
+                // the chip whether it is lit or not.
+                if (colourOf(key) case final Color colour) ...[
+                  SubjectIcon(
+                    subject: key,
+                    size: 15,
+                    ink: legibleOn(colour, on ? p.ink : p.surface),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                Text(
+                  label,
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: on ? p.surface : p.ink,
+                  ),
+                ),
+              ],
             ),
           ),
         ),

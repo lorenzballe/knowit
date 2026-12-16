@@ -233,6 +233,31 @@ void main() {
       expect(opacity(t), 1);
     });
 
+    testWidgets('steps aside for a screen whose foot is its own, as the '
+        "paywall's button to buy and its links are", (t) async {
+      await t.pumpWidget(app());
+      VoicePlayer.instance.debugShow(course, lessons[1]);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 300));
+      expect(opacity(t), 1);
+      BookPlayerRoom.navigator.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (_) => const PlayerAway(child: Scaffold(body: SizedBox())),
+        ),
+      );
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      expect(opacity(t), 0);
+      BookPlayerRoom.navigator.currentState!.pop();
+      // The page goes at the end of its way out, and says so after that
+      // frame.
+      for (int i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(BookPlayerRoom.footTaken.value, 0);
+      expect(opacity(t), 1);
+    });
+
     testWidgets('a swipe down stops it and it goes', (t) async {
       await t.pumpWidget(app());
       VoicePlayer.instance.debugShow(course, lessons[1]);

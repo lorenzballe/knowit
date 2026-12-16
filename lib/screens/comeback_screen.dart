@@ -6,6 +6,7 @@ import '../data/topics.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/ui.dart';
+import '../books/player_room.dart' show PlayerAway;
 
 /// Shown once when a streak has lapsed: glad the reader is here, what the
 /// lapse did not take, and the way in.
@@ -41,8 +42,13 @@ class ComebackScreen extends StatelessWidget {
     return best.key;
   }
 
+  // Nothing of a small player over its foot: a button to go on stands
+  // there (BookPlayerRoom).
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      PlayerAway(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) {
     final favourite = _favouriteTopic;
     final int due = app.dueReviews.length;
     final bool kept = app.keptWeeks > 0 || favourite != null || due > 0;

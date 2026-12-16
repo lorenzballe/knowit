@@ -309,6 +309,7 @@ class VoicePlayerHost extends StatelessWidget {
                     BookPlayerRoom.routes.revision,
                     BookPlayerRoom.todayDeck,
                     BookPlayerRoom.cards,
+                    BookPlayerRoom.footTaken,
                   ])
                 : Listenable.merge([v, BookPlayer.current]),
             builder: (context, _) {
@@ -319,8 +320,10 @@ class VoicePlayerHost extends StatelessWidget {
               // (TodayDockRoom). Still put away over a screen of cards of its
               // own (a card's page, a challenge, a deck read again), whose
               // buttons stand at the very foot it would cover.
+              // And away over a screen whose foot is its own: the paywall's
+              // button to buy and its links, an offer, the opening.
               final bool hidden =
-                  !shown || routes.popupOnTop || BookPlayerRoom.cards.value > 0;
+                  !shown || routes.popupOnTop || BookPlayerRoom.away;
               // A book playing too keeps its own player where this one
               // would sit; this one goes just above it.
               final double book = BookPlayer.current.value == null

@@ -5,6 +5,7 @@
 /// its own, so the screens of cards can say so without knowing the player.
 library;
 
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/widgets.dart';
 
 /// Where the small player may sit, as the screens say it: not while Today's
@@ -22,12 +23,23 @@ abstract final class BookPlayerRoom {
   static void cardsOpened() => cards.value++;
   static void cardsClosed() => cards.value = (cards.value - 1).clamp(0, 999);
 
+  /// How many full screens are open whose foot is their own (the paywall,
+  /// an offer, the opening of the app): a button to buy or to go on stands
+  /// at their very foot, and nothing may cover it. Each says so through
+  /// [PlayerAway].
+  static final ValueNotifier<int> footTaken = ValueNotifier<int>(0);
+
+  /// Whether the small players step aside: a screen of cards, or a screen
+  /// whose foot is its own, is open.
+  static bool get away => cards.value > 0 || footTaken.value > 0;
+
   /// As at a launch: no deck, no cards, no routes. For the tests, which
   /// build one app after another.
   @visibleForTesting
   static void reset() {
     todayDeck.value = false;
     cards.value = 0;
+    footTaken.value = 0;
     routes._stack.clear();
     routes.revision.value++;
   }
@@ -41,6 +53,46 @@ abstract final class BookPlayerRoom {
   /// open the whole player under it.
   static final GlobalKey<NavigatorState> navigator =
       GlobalKey<NavigatorState>();
+}
+
+/// Puts the small players away for as long as [child] is on screen: a
+/// full screen whose foot is its own, with a button to buy or to go on at
+/// the very foot the small player would cover (the paywall, Astute+'s first
+/// offers, the opening of the app). Said after the frame, as a screen opens
+/// in the middle of one and goes in the middle of another.
+class PlayerAway extends StatefulWidget {
+  const PlayerAway({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<PlayerAway> createState() => _PlayerAwayState();
+}
+
+class _PlayerAwayState extends State<PlayerAway> {
+  @override
+  void initState() {
+    super.initState();
+    _after(() => BookPlayerRoom.footTaken.value++);
+  }
+
+  @override
+  void dispose() {
+    _after(
+      () => BookPlayerRoom.footTaken.value =
+          (BookPlayerRoom.footTaken.value - 1).clamp(0, 999),
+    );
+    super.dispose();
+  }
+
+  static void _after(VoidCallback said) {
+    final SchedulerBinding b = SchedulerBinding.instance;
+    b.addPostFrameCallback((_) => said());
+    b.ensureVisualUpdate();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The app's routes, counted: [pages] full pages (the shell is the first),

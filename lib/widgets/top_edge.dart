@@ -29,7 +29,15 @@ class TopEdge extends StatelessWidget {
     required this.ground,
     this.rest,
     this.strength = 0,
+    this.backdrop,
   });
+
+  /// The page's own ground where it is more than [ground]'s one colour: a
+  /// light behind the top of the page, as the paywall's. Laid from the top
+  /// left of the screen, as the page lays it, and shown through the edge
+  /// where the colour would be, so the page dissolves into its own ground,
+  /// light and all, rather than into a plain band over it.
+  final Widget? backdrop;
 
   /// The page's colour.
   final Color ground;
@@ -138,12 +146,13 @@ class TopEdge extends StatelessWidget {
           child: SizedBox(
             width: double.infinity,
             height: atRest,
-            child: _AtRest(ground: ground),
+            child: _AtRest(ground: ground, backdrop: backdrop),
           ),
         );
       }
       return _Deeper(
         ground: ground,
+        backdrop: backdrop,
         rest: atRest,
         whole: whole,
         strength: grown,
@@ -155,9 +164,10 @@ class TopEdge extends StatelessWidget {
 /// The edge at rest, the status bar's room: eight slices, and the page's
 /// colour over them.
 class _AtRest extends StatelessWidget {
-  const _AtRest({required this.ground});
+  const _AtRest({required this.ground, this.backdrop});
 
   final Color ground;
+  final Widget? backdrop;
 
   @override
   Widget build(BuildContext context) => Stack(
@@ -181,18 +191,11 @@ class _AtRest extends StatelessWidget {
       // The page's own colour over the blur, nearly whole at the edge of
       // the screen and gone at the foot: what passes under the time
       // dissolves into the page rather than being cut by a line.
-      DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              for (final (_, double share) in TopEdge.cover)
-                ground.withValues(alpha: TopEdge.most * share),
-            ],
-            stops: [for (final (double t, _) in TopEdge.cover) t],
-          ),
-        ),
+      _Cover(
+        ground: ground,
+        backdrop: backdrop,
+        shares: [for (final (_, double share) in TopEdge.cover) share],
+        stops: [for (final (double t, _) in TopEdge.cover) t],
       ),
     ],
   );
@@ -206,12 +209,14 @@ class _AtRest extends StatelessWidget {
 class _Deeper extends StatelessWidget {
   const _Deeper({
     required this.ground,
+    this.backdrop,
     required this.rest,
     required this.whole,
     required this.strength,
   });
 
   final Color ground;
+  final Widget? backdrop;
   final double rest;
   final double whole;
   final double strength;
@@ -268,24 +273,55 @@ class _Deeper extends StatelessWidget {
             ],
           ),
         ),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                for (final double y in turns)
-                  ground.withValues(
-                    alpha:
-                        TopEdge.most *
-                        _mix(TopEdge.cover, TopEdge.coverDeeper, y),
-                  ),
-              ],
-              stops: [for (final double y in turns) y / whole],
-            ),
-          ),
+        _Cover(
+          ground: ground,
+          backdrop: backdrop,
+          shares: [
+            for (final double y in turns)
+              _mix(TopEdge.cover, TopEdge.coverDeeper, y),
+          ],
+          stops: [for (final double y in turns) y / whole],
         ),
       ],
+    );
+  }
+}
+
+/// The page's ground over the blurred edge, [shares] of [TopEdge.most] of
+/// it at [stops] of the way down: its colour, or its [backdrop] seen
+/// through as much.
+class _Cover extends StatelessWidget {
+  const _Cover({
+    required this.ground,
+    required this.backdrop,
+    required this.shares,
+    required this.stops,
+  });
+
+  final Color ground;
+  final Widget? backdrop;
+  final List<double> shares;
+  final List<double> stops;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color tone = backdrop == null ? ground : const Color(0xFFFFFFFF);
+    final Gradient gradient = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        for (final double share in shares)
+          tone.withValues(alpha: TopEdge.most * share),
+      ],
+      stops: stops,
+    );
+    if (backdrop == null) {
+      return DecoratedBox(decoration: BoxDecoration(gradient: gradient));
+    }
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: gradient.createShader,
+      child: ClipRect(child: backdrop),
     );
   }
 }
