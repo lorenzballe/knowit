@@ -9418,4 +9418,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get audioForward15 => 'Avancer de 15 secondes';
+
+  @override
+  String get renewCancelIos =>
+      'Renouvellement automatique. Résiliable à tout moment dans Réglages.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Renouvellement automatique. Résiliable à tout moment dans Google Play.';
 }

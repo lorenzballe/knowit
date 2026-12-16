@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "コースを終える",
   "lessonDoneNext": "完了、次へ",
   "lessonListen": "このレッスンを聴く",
-  "audioForward15": "15秒進む"
+  "audioForward15": "15秒進む",
+  "renewCancelIos": "自動更新されます。「設定」からいつでも解約できます。",
+  "renewCancelAndroid": "自動更新されます。Google Playからいつでも解約できます。"
 }

@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "Rond de cursus af",
   "lessonDoneNext": "Klaar, volgende",
   "lessonListen": "Luister naar deze les",
-  "audioForward15": "15 seconden vooruit"
+  "audioForward15": "15 seconden vooruit",
+  "renewCancelIos": "Wordt automatisch verlengd. Altijd opzegbaar in Instellingen.",
+  "renewCancelAndroid": "Wordt automatisch verlengd. Altijd opzegbaar in Google Play."
 }

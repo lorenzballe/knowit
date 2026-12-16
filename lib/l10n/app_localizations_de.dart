@@ -9391,4 +9391,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get audioForward15 => '15 Sekunden vor';
+
+  @override
+  String get renewCancelIos =>
+      'Verlängert sich automatisch. Jederzeit in den Einstellungen kündbar.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Verlängert sich automatisch. Jederzeit in Google Play kündbar.';
 }

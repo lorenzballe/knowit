@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "Ukończ kurs",
   "lessonDoneNext": "Gotowe, dalej",
   "lessonListen": "Posłuchaj tej lekcji",
-  "audioForward15": "15 sekund do przodu"
+  "audioForward15": "15 sekund do przodu",
+  "renewCancelIos": "Odnawia się automatycznie. Anuluj w dowolnej chwili w Ustawieniach.",
+  "renewCancelAndroid": "Odnawia się automatycznie. Anuluj w dowolnej chwili w Google Play."
 }

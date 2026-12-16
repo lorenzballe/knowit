@@ -9877,5 +9877,9 @@
  "lessonListen": "Listen to this lesson",
  "@lessonListen": {"description": "A lesson page: the pill that reads it aloud."},
  "audioForward15": "Forward 15 seconds",
- "@audioForward15": {"description": "Audio controls: skip forward 15 seconds."}
+ "@audioForward15": {"description": "Audio controls: skip forward 15 seconds."},
+  "renewCancelIos": "Renews automatically. Cancel any time in Settings.",
+  "renewCancelAndroid": "Renews automatically. Cancel any time in Google Play.",
+  "@renewCancelIos": {"description": "One line under the subscribe button on iPhone: the plan renews by itself, and where to cancel (the Settings app)."},
+  "@renewCancelAndroid": {"description": "One line under the subscribe button on Android: the plan renews by itself, and where to cancel (Google Play)."}
 }

@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "Kurs abschließen",
   "lessonDoneNext": "Fertig, weiter",
   "lessonListen": "Diese Lektion anhören",
-  "audioForward15": "15 Sekunden vor"
+  "audioForward15": "15 Sekunden vor",
+  "renewCancelIos": "Verlängert sich automatisch. Jederzeit in den Einstellungen kündbar.",
+  "renewCancelAndroid": "Verlängert sich automatisch. Jederzeit in Google Play kündbar."
 }

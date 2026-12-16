@@ -652,10 +652,7 @@ void main() {
       );
       expect(find.textContaining('we remind you'), findsNothing);
       for (final String said in const [
-        '7 days free, then \$29.99/yr',
-        'renewing automatically until you cancel',
-        'Google Play › Payments & subscriptions › Subscriptions',
-        'at least 24 hours before it renews',
+        'Renews automatically. Cancel any time in Google Play.',
       ]) {
         expect(
           find.descendant(of: terms, matching: find.textContaining(said)),
@@ -677,7 +674,7 @@ void main() {
         find.descendant(
           of: terms,
           matching: find.textContaining(
-            '\$29.99/yr charged today, renewing automatically',
+            'Renews automatically. Cancel any time in Google Play.',
           ),
         ),
         findsOneWidget,
@@ -752,7 +749,7 @@ void main() {
       expect(find.text('Continue'), findsOneWidget);
       // Where to cancel, as an iPhone names it.
       expect(
-        find.textContaining('Settings › your name › Subscriptions'),
+        find.textContaining('Cancel any time in Settings.'),
         findsOneWidget,
       );
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));

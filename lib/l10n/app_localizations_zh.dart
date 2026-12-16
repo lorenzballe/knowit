@@ -8885,4 +8885,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get audioForward15 => '快进 15 秒';
+
+  @override
+  String get renewCancelIos => '自动续订。可随时在“设置”中取消。';
+
+  @override
+  String get renewCancelAndroid => '自动续订。可随时在 Google Play 中取消。';
 }

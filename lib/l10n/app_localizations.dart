@@ -12998,6 +12998,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forward 15 seconds'**
   String get audioForward15;
+
+  /// One line under the subscribe button on iPhone: the plan renews by itself, and where to cancel (the Settings app).
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically. Cancel any time in Settings.'**
+  String get renewCancelIos;
+
+  /// One line under the subscribe button on Android: the plan renews by itself, and where to cancel (Google Play).
+  ///
+  /// In en, this message translates to:
+  /// **'Renews automatically. Cancel any time in Google Play.'**
+  String get renewCancelAndroid;
 }
 
 class _AppLocalizationsDelegate

@@ -9371,4 +9371,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get audioForward15 => 'Avanti di 15 secondi';
+
+  @override
+  String get renewCancelIos =>
+      'Si rinnova da solo. Disdici quando vuoi in Impostazioni.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Si rinnova da solo. Disdici quando vuoi su Google Play.';
 }
