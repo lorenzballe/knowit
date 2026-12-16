@@ -387,7 +387,9 @@ export function storageBookShelf(
         voice: VOICE_ID,
         model: where.model,
         at: FieldValue.serverTimestamp(),
-        making: FieldValue.delete(),
+        // No `making: FieldValue.delete()` here: a set() without merge
+        // replaces the whole document, which drops the claim already, and
+        // Firestore refuses a delete in one (every clip failed so).
       });
       return { url, seconds: meta.seconds, chars: meta.chars };
     },
