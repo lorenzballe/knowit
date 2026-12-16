@@ -161,7 +161,10 @@ async function deck() {
 async function single() {
   // The card's face on Today (lib/widgets/pill_card_stack.dart, measured in the app): the phone, and
   // the card the deck gives it, 18 a side and what the bars and the header leave.
-  const phones = {small: {phone: '375x667', width: 339, height: 475}, medium: {phone: '402x874', width: 366, height: 606}, large: {phone: '430x932', width: 394, height: 667}};
+  let phones = {small: {phone: '375x667', width: 339, height: 475}, medium: {phone: '402x874', width: 366, height: 606}, large: {phone: '430x932', width: 394, height: 667}};
+  // CARD=WxH photographs the card at one size only, the one the store's camera measured on a device
+  // (tool/store_shots.dart), named medium as that camera looks for it.
+  if (process.env.CARD) { const [w, h] = process.env.CARD.split('x').map(Number); phones = {medium: {phone: process.env.CARD, width: w, height: h}}; }
   // The save and share sit 17 from the right and 15 from the bottom, two 44-point targets 4 apart
   // (_CardControl in lib/widgets/pill_card.dart); inside the page's padding they take 88 by 37.
   const CORNER = {w: 88, h: 37}, CONTROLS = {right: 17, bottom: 15, width: 92, height: 44};
@@ -187,7 +190,7 @@ async function single() {
   const say = (where, list) => { if (!list.length) return; problems += list.length; console.log(`✗ ${name} ${where}: ${list.join('; ')}`); };
 
   async function open(vp, opts) {
-    const page = await browser.newPage({viewport: {width: vp.width, height: vp.height}, deviceScaleFactor: 2});
+    const page = await browser.newPage({viewport: {width: vp.width, height: vp.height}, deviceScaleFactor: Number(process.env.SCALE || 2)});
     const heard = [], errors = [], asked = [];
     await page.exposeFunction('__astuteHeard', text => heard.push(JSON.parse(text)));
     // The foot as a card of the day has it in the app (lib/widgets/pill_card_stack.dart): Go deeper's name before

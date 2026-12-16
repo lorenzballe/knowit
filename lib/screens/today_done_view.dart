@@ -18,6 +18,7 @@ import '../state/debug_looks.dart';
 import '../sync/subscription.dart';
 import '../analytics.dart';
 import '../theme.dart';
+import '../widgets/pill_card_stack.dart' show kDeckMargin, kTodayHeadTop;
 import '../widgets/card_edge.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/hard_ring.dart';
@@ -507,9 +508,15 @@ class _TodayDoneViewState extends State<TodayDoneView>
           color: ink,
         );
         return Padding(
-          // Today's name, while the five are read, stands 24 in and its
-          // middle 23 down; the day's stands there too.
-          padding: const EdgeInsets.fromLTRB(24, 5, 18, 0),
+          // Today's name, while the five are read, stands the deck's margin
+          // and six in, under its row's top room; the day's stands there
+          // too.
+          padding: const EdgeInsets.fromLTRB(
+            kDeckMargin + 6,
+            kTodayHeadTop - 5,
+            kDeckMargin,
+            0,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,

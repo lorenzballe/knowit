@@ -156,5 +156,60 @@ class PlayPageTest(unittest.TestCase):
         self.assertTrue(check_listing.play_page(check_listing.fields(LISTING), page))
 
 
+class OtherLanguagesTest(unittest.TestCase):
+    def test_every_language_is_read(self):
+        self.assertEqual(set(check_listing.fields(LISTING)), {"en", "it", "de", "es", "fr", "pt"})
+
+    def test_a_wrong_figure_is_caught(self):
+        found = problems(swapped("beginnt mit 14 Tagen gratis", "beginnt mit 7 Tagen gratis"))
+        self.assertTrue(any("[de]" in p and "7" in p for p in found), found)
+        self.assertTrue(any("[de]" in p and "trial" in p for p in found), found)
+
+    def test_the_cards_in_english_are_said(self):
+        found = problems(swapped("Las cartas, por ahora, están en inglés.", ""))
+        self.assertTrue(any("[es]" in p and "in English" in p for p in found), found)
+
+    def test_an_off_feature_is_caught_in_french(self):
+        facts = dict(FACTS, flags=dict(FACTS["flags"], listen=False))
+        text = swapped("Une habitude qui reste petite", "Écoute tes cinq cartes. Une habitude qui reste petite")
+        found = check_listing.problems(text, facts)
+        self.assertTrue(any("[fr]" in p and "listen" in p for p in found), found)
+
+    def test_gratis_in_a_portuguese_title_is_refused(self):
+        found = problems(swapped("Astute: Curiosidades e Quiz", "Astute: Quiz grátis"))
+        self.assertTrue(any("[pt]" in p and "Google Play refuses" in p for p in found), found)
+
+    def test_whats_new_is_held_to_play_500(self):
+        found = problems(swapped("La primera versión de Astute.", "La primera versión de Astute. " + "x" * 500))
+        self.assertTrue(any("[es] What's New" in p and "500" in p for p in found), found)
+
+
+class ImagesTest(unittest.TestCase):
+    def test_the_pictures_as_they_stand_pass(self):
+        self.assertEqual(check_listing.images(), [])
+
+    def test_a_wrong_size_and_transparency_are_caught(self):
+        import tempfile
+
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            phone = root / "google-play" / "en" / "phone"
+            phone.mkdir(parents=True)
+            Image.new("RGB", (1080, 1920)).save(phone / "01.jpg")
+            Image.new("RGBA", (1080, 1920)).save(phone / "02.png")
+            Image.new("RGB", (1080, 2000)).save(phone / "03.jpg")
+            ipad = root / "app-store" / "en" / "ipad-13"
+            ipad.mkdir(parents=True)
+            Image.new("RGB", (2048, 2732)).save(ipad / "01.jpg")
+            found = check_listing.images(root)
+        self.assertTrue(any("02.png" in p and "transparency" in p for p in found), found)
+        self.assertTrue(any("03.jpg" in p and "1080 by 2000" in p for p in found), found)
+        self.assertTrue(any("feature graphic" in p for p in found), found)
+        self.assertTrue(any("icon" in p for p in found), found)
+        self.assertFalse(any("ipad-13/01.jpg" in p for p in found), found)
+
+
 if __name__ == "__main__":
     unittest.main()

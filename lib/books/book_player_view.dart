@@ -160,10 +160,12 @@ class BookPlayerHost extends StatelessWidget {
               builder: (context, _) {
                 final BookRoutes routes = BookPlayerRoom.routes;
                 final bool onTabs = routes.pages <= 1;
+                // Shown on Today's cards too, which step up to leave it room
+                // (TodayDockRoom). Still put away over a screen of cards of its
+                // own (a card's page, a challenge, a deck read again), whose
+                // buttons stand at the very foot it would cover.
                 final bool hidden =
-                    routes.popupOnTop ||
-                    BookPlayerRoom.cards.value > 0 ||
-                    (onTabs && BookPlayerRoom.todayDeck.value);
+                    routes.popupOnTop || BookPlayerRoom.cards.value > 0;
                 return Positioned(
                   left: MiniDock.side(),
                   right: MiniDock.side(),

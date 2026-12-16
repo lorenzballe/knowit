@@ -31,6 +31,7 @@ import '../theme.dart';
 import '../widgets/explore/explore_engine.dart';
 import '../widgets/explore/first_shelves.dart' show CardRow;
 import '../widgets/explore/search_start.dart';
+import '../widgets/pull_refresh.dart';
 import '../widgets/explore/section_page.dart';
 import '../widgets/explore/story_player.dart';
 import '../widgets/premium.dart';
@@ -615,58 +616,76 @@ class ExploreScreenState extends State<ExploreScreen>
         if (slot.position case final int position) slot.section.id: position,
     };
 
+    // Pulled down from its top, Explore is read again from the server, as a
+    // feed is: the shelves the server assembled since, and the tallies under
+    // them. On an iPhone as iOS pulls (lib/widgets/pull_refresh.dart): the
+    // shelves come down and a spinner ticks in the room over them, under
+    // the status bar's line; elsewhere Material's disc, below the status
+    // bar, where the head stands.
+    final bool ios = pullsTheIosWay(context);
+    final Widget list = CustomScrollView(
+      controller: _list,
+      // Always pullable, however short the page.
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: [
+        if (ios)
+          PagePullSliver(onRefresh: _reload, top: top, color: context.p.ink),
+        SliverToBoxAdapter(
+          child: ColoredBox(
+            key: const ValueKey('explore-head'),
+            color: context.p.surface,
+            child: Padding(
+              padding: EdgeInsets.only(top: top),
+              child: SizedBox(height: _headRow, child: head),
+            ),
+          ),
+        ),
+        SliverPadding(
+          // The foot also clears the small player while a book plays.
+          padding: EdgeInsets.only(
+            bottom:
+                30 +
+                (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
+                bookPlayerRoom(context),
+          ),
+          // A subject in view: the way into its own journey, among
+          // the shelves after the first two, never over them (the
+          // owner: the cards first, the journey once the reader
+          // has seen what the subject holds).
+          sliver: ExploreSliver(
+            host: this,
+            slots: slots,
+            aside: _subject == null
+                ? null
+                : switch (SubjectJourneyEntry.keyOf(_subject!)) {
+                    final String key => SubjectJourneyEntry(
+                      app: widget.app,
+                      topicKey: key,
+                    ),
+                    null => null,
+                  },
+          ),
+        ),
+      ],
+    );
+
     return Stack(
       children: [
         NotificationListener<ScrollNotification>(
           onNotification: _headFollows,
-          // Pulled down from its top, Explore is read again from the
-          // server, as a feed is: the shelves the server assembled since,
-          // and the tallies under them.
-          child: RefreshIndicator(
-            key: const ValueKey('explore-refresh'),
-            color: context.p.ink,
-            backgroundColor: context.p.surfaceRaised,
-            onRefresh: _reload,
-            // Below the status bar, where the head stands.
-            edgeOffset: top,
-            child: CustomScrollView(
-              controller: _list,
-              // Always pullable, however short the page.
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: ColoredBox(
-                    key: const ValueKey('explore-head'),
-                    color: context.p.surface,
-                    child: Padding(
-                      padding: EdgeInsets.only(top: top),
-                      child: SizedBox(height: _headRow, child: head),
-                    ),
-                  ),
+          child: ios
+              ? KeyedSubtree(
+                  key: const ValueKey('explore-refresh'),
+                  child: list,
+                )
+              : RefreshIndicator(
+                  key: const ValueKey('explore-refresh'),
+                  color: context.p.ink,
+                  backgroundColor: context.p.surfaceRaised,
+                  onRefresh: _reload,
+                  edgeOffset: top,
+                  child: list,
                 ),
-                // A subject in view: the way into its own journey, first.
-                if (_subject != null)
-                  if (SubjectJourneyEntry.keyOf(_subject!)
-                      case final String key)
-                    SliverToBoxAdapter(
-                      child: SubjectJourneyEntry(
-                        app: widget.app,
-                        topicKey: key,
-                      ),
-                    ),
-                SliverPadding(
-                  // The foot also clears the small player while a book plays.
-                  padding: EdgeInsets.only(
-                    bottom:
-                        30 +
-                        (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
-                        bookPlayerRoom(context),
-                  ),
-                  sliver: ExploreSliver(host: this, slots: slots),
-                ),
-              ],
-            ),
-          ),
         ),
         // The shelves run under the tab bar rather than stopping short of
         // it, so the last one has to say it is not the end: under a solid

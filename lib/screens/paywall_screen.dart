@@ -1666,21 +1666,23 @@ class _PaywallScreenState extends State<PaywallScreen> {
             children: [
               top,
               Expanded(
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.only(bottom: bottom + 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ...above,
-                      const SizedBox(height: 6),
-                      Padding(
-                        padding: side,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: foot,
+                child: _FadeFoot(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.only(bottom: bottom + 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ...above,
+                        const SizedBox(height: 6),
+                        Padding(
+                          padding: side,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: foot,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -2342,24 +2344,88 @@ class _Headline extends StatelessWidget {
   }
 }
 
-/// The bottom of the scrolling part fades into the plans, so what goes on
-/// under them is seen to go on rather than to stop at a line.
-class _FadeFoot extends StatelessWidget {
+/// Both ends of the scrolling part fade into the page, so what goes on
+/// under the close button and over the button to buy is seen to go on,
+/// softly, rather than sliced at a line (the owner, 15 December 2026: the
+/// big month cut in half under ASTUTE+, a feature's line cut over the
+/// button). Each end fades only while there is something past it, and the
+/// fade grows in with the first points of scroll, so the page at rest is
+/// exactly as drawn.
+class _FadeFoot extends StatefulWidget {
   const _FadeFoot({required this.child});
 
   final Widget child;
 
+  /// How deep the veil goes at the top and at the bottom.
+  static const double top = 64;
+  static const double bottom = 56;
+
   @override
-  Widget build(BuildContext context) => ShaderMask(
-    blendMode: BlendMode.dstIn,
-    shaderCallback: (r) => LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: const [Colors.white, Colors.white, Colors.transparent],
-      stops: [0, 1 - (18 / r.height).clamp(0.0, 1.0), 1],
-    ).createShader(r),
-    child: child,
-  );
+  State<_FadeFoot> createState() => _FadeFootState();
+}
+
+class _FadeFootState extends State<_FadeFoot> {
+  /// How much of each veil is drawn, 0 to 1.
+  double _top = 0;
+  double _bottom = 0;
+
+  bool _read(ScrollMetrics m) {
+    if (m.axis != Axis.vertical) return false;
+    final double top = ((m.pixels - m.minScrollExtent) / 24).clamp(0.0, 1.0);
+    final double bottom = ((m.maxScrollExtent - m.pixels) / 24).clamp(0.0, 1.0);
+    if (top != _top || bottom != _bottom) {
+      setState(() {
+        _top = top;
+        _bottom = bottom;
+      });
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => n.depth == 0 && _read(n.metrics),
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (n) => n.depth == 0 && _read(n.metrics),
+          child: ShaderMask(
+            blendMode: BlendMode.dstIn,
+            shaderCallback: (r) {
+              final double h = math.max(1, r.height);
+              final double a = (_FadeFoot.top / h).clamp(0.0, 0.5);
+              final double b = (_FadeFoot.bottom / h).clamp(0.0, 0.5);
+              final Color top = Colors.white.withValues(alpha: 1 - _top);
+              final Color bottom = Colors.white.withValues(alpha: 1 - _bottom);
+              // Eased rather than straight: a straight ramp reads as a band.
+              return LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  top,
+                  top,
+                  Color.lerp(top, Colors.white, 0.5)!,
+                  Colors.white,
+                  Colors.white,
+                  Color.lerp(bottom, Colors.white, 0.5)!,
+                  bottom,
+                  bottom,
+                ],
+                stops: [
+                  0,
+                  a * 0.15,
+                  a * 0.6,
+                  a,
+                  1 - b,
+                  1 - b * 0.6,
+                  1 - b * 0.12,
+                  1,
+                ],
+              ).createShader(r);
+            },
+            child: widget.child,
+          ),
+        ),
+      );
 }
 
 /// Its child at its own size where it fits in [height]; where it nearly

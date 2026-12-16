@@ -172,6 +172,17 @@ void main() {
         );
         await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
         await _settle(tester);
+        // Never first: the subject's shelves come before it.
+        expect(
+          find.byKey(const ValueKey('subject-journey-entry')).hitTestable(),
+          findsNothing,
+        );
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('subject-journey-entry')),
+          300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await _settle(tester);
         expect(
           find.byKey(const ValueKey('subject-journey-entry')),
           findsOneWidget,

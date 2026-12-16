@@ -25,6 +25,11 @@ import 'ui.dart' show clockTime;
 
 /// Puts the tip over everything. True for "Open Profile"; false for
 /// "Later", a tap on the dim, or the system's back.
+///
+/// "Open Profile" answers only once the tip has gone: the shell cuts to
+/// Profile on the answer, and a Profile cut to under a tip still sinking,
+/// its words fading over the page through a dim still blurring it, read as
+/// the screen breaking (the owner, on an iPhone, December 2026).
 Future<bool> showProfileTip(
   BuildContext context, {
   List<String> subjects = const [],
@@ -32,18 +37,32 @@ Future<bool> showProfileTip(
   String time = '08:30',
 }) async {
   HapticFeedback.mediumImpact();
-  final bool? open = await showGeneralDialog<bool>(
-    context: context,
-    useRootNavigator: true,
-    barrierDismissible: false,
-    barrierColor: Colors.transparent,
-    transitionDuration: const Duration(milliseconds: 560),
+  final _TipRoute route = _TipRoute(
     pageBuilder: (_, _, _) =>
         ProfileTip(subjects: subjects, skills: skills, time: time),
-    transitionBuilder: (context, animation, _, child) =>
-        ProfileTipMotion(animation: animation, child: child),
   );
+  final bool? open = await Navigator.of(
+    context,
+    rootNavigator: true,
+  ).push<bool>(route);
+  if (open ?? false) await route.completed;
   return open ?? false;
+}
+
+/// The tip's route: up on a spring in 560ms, away in 300, quick and clean,
+/// as a sheet put away is.
+class _TipRoute extends RawDialogRoute<bool> {
+  _TipRoute({required super.pageBuilder})
+    : super(
+        barrierDismissible: false,
+        barrierColor: Colors.transparent,
+        transitionDuration: const Duration(milliseconds: 560),
+        transitionBuilder: (context, animation, _, child) =>
+            ProfileTipMotion(animation: animation, child: child),
+      );
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 300);
 }
 
 /// Where the Profile tab sits on a screen of [size] with [foot] of safe

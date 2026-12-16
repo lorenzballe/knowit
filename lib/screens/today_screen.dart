@@ -1,6 +1,6 @@
 import 'dart:async' show unawaited;
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
+import 'dart:ui' show FlutterView, ImageFilter;
 
 import 'package:flutter/material.dart';
 
@@ -19,6 +19,8 @@ import '../theme.dart';
 import '../data/skill_levels.dart';
 import '../data/why.dart';
 import '../data/story_day.dart';
+import '../books/book_player.dart' show BookPlayer;
+import '../courses/mini_dock.dart' show MiniDock;
 import '../widgets/press_scale.dart';
 import '../widgets/explore/story_player.dart';
 import '../listen/listen_sheet.dart';
@@ -528,7 +530,12 @@ class _TodayScreenState extends State<TodayScreen> {
       key: key,
       // The sides come from the deck's own constant, so Today and the
       // re-read cannot drift apart again.
-      padding: const EdgeInsets.fromLTRB(kDeckMargin, 10, kDeckMargin, 8),
+      padding: const EdgeInsets.fromLTRB(
+        kDeckMargin,
+        kTodayHeadTop,
+        kDeckMargin,
+        kTodayFoot,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -567,144 +574,152 @@ class _TodayScreenState extends State<TodayScreen> {
           // ("2/5"), and the five bars that said it under the header gave
           // their room to the card (the owner, 15 December 2026).
           const SizedBox(height: kTodayHeadGap),
-          // The deck takes every pixel that is left.
+          // The deck takes every pixel that is left, less the room a small
+          // player playing over the tab bar takes: the card steps up out of
+          // its way rather than the player going (lib/courses/mini_dock.dart).
           Expanded(
-            child: PillCardStack(
-              deck: app.todaysDeck,
-              index: app.todayIndex,
-              // After the last pill, on the free plan, the card that offers
-              // the whole day: one true thing about the reader's own day,
-              // and what Astute+ would have done with it
-              // (lib/widgets/sixth_card.dart). It is thrown like the rest,
-              // and it says where the reader's week has got to.
-              trailing: app.isPlus
-                  ? null
-                  // Kept out of sight while the first day's celebration is
-                  // up: the reward first, whole, and never over the offer;
-                  // the offer is what is left once it has gone.
-                  : AnimatedOpacity(
-                      opacity: _offerHeld(app) ? 0 : 1,
-                      duration: Duration(
-                        milliseconds: _offerHeld(app) ? 0 : 360,
+            child: TodayDockRoom(
+              child: PillCardStack(
+                deck: app.todaysDeck,
+                index: app.todayIndex,
+                // After the last pill, on the free plan, the card that offers
+                // the whole day: one true thing about the reader's own day,
+                // and what Astute+ would have done with it
+                // (lib/widgets/sixth_card.dart). It is thrown like the rest,
+                // and it says where the reader's week has got to.
+                trailing: app.isPlus
+                    ? null
+                    // Kept out of sight while the first day's celebration is
+                    // up: the reward first, whole, and never over the offer;
+                    // the offer is what is left once it has gone.
+                    : AnimatedOpacity(
+                        opacity: _offerHeld(app) ? 0 : 1,
+                        duration: Duration(
+                          milliseconds: _offerHeld(app) ? 0 : 360,
+                        ),
+                        curve: Curves.easeOut,
+                        child: SixthCard(
+                          key: const ValueKey('magic-card'),
+                          app: app,
+                          onAction: () => _offer(context),
+                        ),
                       ),
-                      curve: Curves.easeOut,
-                      child: SixthCard(
-                        key: const ValueKey('magic-card'),
-                        app: app,
-                        onAction: () => _offer(context),
-                      ),
+                // How each card was read: a card thrown on is said with the
+                // day moving on past it ('card advanced'); one left standing
+                // for another tab or the background is said as it is left.
+                onRead: (stint) {
+                  if (stint.thrown) {
+                    _thrown = stint;
+                  } else {
+                    app.cardClosed(stint, where: 'today');
+                  }
+                },
+                // The first card of a start standing on screen: how long the
+                // reader waited for it.
+                onStand: (_) => FirstCard.shown(app.firstCardFacts),
+                onAdvance: () {
+                  final CardStint? thrown = _thrown;
+                  _thrown = null;
+                  if (app.todayIndex >= app.todaysDeck.length) {
+                    _throwMagic();
+                    return null;
+                  }
+                  return app.advance(read: thrown?.facts ?? const {});
+                },
+                isSaved: app.isSaved,
+                onSave: (pill) => app.toggleSaved(pill.id),
+                isLiked: app.isLiked,
+                onLike: (pill) => app.toggleLiked(pill.id),
+                onDislike: (pill) => _dislike(context, pill),
+                onShare: (pill) => showShareSheet(context, pill),
+                onMoreLess: (pill, more) => PersonalAnswers.moreLess(
+                  app,
+                  pill.topic,
+                  more: more,
+                  card: pill.id,
+                ),
+                onMotion: widget.onCardMotion,
+                // The card about where the reader lives says so on its front.
+                home: app.place,
+                // Beside the words in the header, the first card shows how card
+                // two is reached, once, to a reader who has never sent a card on.
+                swipeHint: app.pillsRead == 0,
+                reviewIds: app.reviewIdsToday,
+                // Which cards are the reader's own, on the day that has
+                // others: Astute+ has no others to tell them from.
+                ownIds: app.isPlus ? const {} : app.ownIdsToday,
+                // Every card says why it is here under its head, where a
+                // card about a place says so: the move it trains and the
+                // reader keeps missing, their goal, their level, the one more
+                // of their own on their Sunday, or chance. A tap on the line
+                // opens what the deal knew, and more or less like it.
+                // One word for one thing: a card for the reader's goal that
+                // carries the mark of a skill they picked says so by the mark
+                // alone, not by the mark and a line saying it again.
+                // Most cards have no line now; every one reaches the sheet all
+                // the same, from its back's foot or, with the foot being tried
+                // that says it on the front, from a line there (cardNote).
+                notes: {
+                  for (final MapEntry<String, CardWhy> e in whys.entries)
+                    if (cardNote(
+                          context.l10n,
+                          e.value,
+                          marked: goalUnsaid(
+                            app,
+                            marked:
+                                skillMarkOf(e.value.pill, markedSkills(app)) !=
+                                null,
+                          ),
+                        )
+                        case (final String line, _))
+                      e.key: line,
+                },
+                noteIcons: {
+                  for (final MapEntry<String, CardWhy> e in whys.entries)
+                    e.key:
+                        cardNote(
+                          context.l10n,
+                          e.value,
+                          marked: goalUnsaid(
+                            app,
+                            marked:
+                                skillMarkOf(e.value.pill, markedSkills(app)) !=
+                                null,
+                          ),
+                        )?.$2 ??
+                        whyIcon(e.value.kind),
+                },
+                onNote: (pill) => showWhySheet(
+                  context,
+                  app,
+                  pill,
+                  sunday: pill.id == _sundaysOwn(app),
+                ),
+                // A card that trains a skill the reader put in focus carries
+                // its small mark beside the heart; a tap says what it means.
+                skillOf: (pill) => skillMarkOf(pill, markedSkills(app)),
+                // The score the answer moved, beside its verdict.
+                moveOf: (pill) => todayMoveOf(
+                  app,
+                  pill,
+                  skillMarkOf(pill, scoredSkills(app)),
+                ),
+                onSkill: (pill, skill) =>
+                    showSkillMarkSheet(context, app, skill, cardId: pill.id),
+                answerFor: app.answerFor,
+                onAnswer: (id, response, confidence, reason) =>
+                    app.recordAnswer(
+                      id,
+                      response,
+                      confidence: confidence,
+                      reason: reason,
                     ),
-              // How each card was read: a card thrown on is said with the
-              // day moving on past it ('card advanced'); one left standing
-              // for another tab or the background is said as it is left.
-              onRead: (stint) {
-                if (stint.thrown) {
-                  _thrown = stint;
-                } else {
-                  app.cardClosed(stint, where: 'today');
-                }
-              },
-              // The first card of a start standing on screen: how long the
-              // reader waited for it.
-              onStand: (_) => FirstCard.shown(app.firstCardFacts),
-              onAdvance: () {
-                final CardStint? thrown = _thrown;
-                _thrown = null;
-                if (app.todayIndex >= app.todaysDeck.length) {
-                  _throwMagic();
-                  return null;
-                }
-                return app.advance(read: thrown?.facts ?? const {});
-              },
-              isSaved: app.isSaved,
-              onSave: (pill) => app.toggleSaved(pill.id),
-              isLiked: app.isLiked,
-              onLike: (pill) => app.toggleLiked(pill.id),
-              onDislike: (pill) => _dislike(context, pill),
-              onShare: (pill) => showShareSheet(context, pill),
-              onMoreLess: (pill, more) => PersonalAnswers.moreLess(
-                app,
-                pill.topic,
-                more: more,
-                card: pill.id,
+                onReact: app.react,
+                // Some days one of the five is a true story: a cover that
+                // plays full screen, read once it is played to its end.
+                storyId: dayStoryId(app.todaysDeck),
+                onPlayStory: (pill) => _playStory(context, pill),
               ),
-              onMotion: widget.onCardMotion,
-              // The card about where the reader lives says so on its front.
-              home: app.place,
-              // Beside the words in the header, the first card shows how card
-              // two is reached, once, to a reader who has never sent a card on.
-              swipeHint: app.pillsRead == 0,
-              reviewIds: app.reviewIdsToday,
-              // Which cards are the reader's own, on the day that has
-              // others: Astute+ has no others to tell them from.
-              ownIds: app.isPlus ? const {} : app.ownIdsToday,
-              // Every card says why it is here under its head, where a
-              // card about a place says so: the move it trains and the
-              // reader keeps missing, their goal, their level, the one more
-              // of their own on their Sunday, or chance. A tap on the line
-              // opens what the deal knew, and more or less like it.
-              // One word for one thing: a card for the reader's goal that
-              // carries the mark of a skill they picked says so by the mark
-              // alone, not by the mark and a line saying it again.
-              // Most cards have no line now; every one reaches the sheet all
-              // the same, from its back's foot or, with the foot being tried
-              // that says it on the front, from a line there (cardNote).
-              notes: {
-                for (final MapEntry<String, CardWhy> e in whys.entries)
-                  if (cardNote(
-                        context.l10n,
-                        e.value,
-                        marked: goalUnsaid(
-                          app,
-                          marked:
-                              skillMarkOf(e.value.pill, markedSkills(app)) !=
-                              null,
-                        ),
-                      )
-                      case (final String line, _))
-                    e.key: line,
-              },
-              noteIcons: {
-                for (final MapEntry<String, CardWhy> e in whys.entries)
-                  e.key:
-                      cardNote(
-                        context.l10n,
-                        e.value,
-                        marked: goalUnsaid(
-                          app,
-                          marked:
-                              skillMarkOf(e.value.pill, markedSkills(app)) !=
-                              null,
-                        ),
-                      )?.$2 ??
-                      whyIcon(e.value.kind),
-              },
-              onNote: (pill) => showWhySheet(
-                context,
-                app,
-                pill,
-                sunday: pill.id == _sundaysOwn(app),
-              ),
-              // A card that trains a skill the reader put in focus carries
-              // its small mark beside the heart; a tap says what it means.
-              skillOf: (pill) => skillMarkOf(pill, markedSkills(app)),
-              // The score the answer moved, beside its verdict.
-              moveOf: (pill) =>
-                  todayMoveOf(app, pill, skillMarkOf(pill, scoredSkills(app))),
-              onSkill: (pill, skill) =>
-                  showSkillMarkSheet(context, app, skill, cardId: pill.id),
-              answerFor: app.answerFor,
-              onAnswer: (id, response, confidence, reason) => app.recordAnswer(
-                id,
-                response,
-                confidence: confidence,
-                reason: reason,
-              ),
-              onReact: app.react,
-              // Some days one of the five is a true story: a cover that
-              // plays full screen, read once it is played to its end.
-              storyId: dayStoryId(app.todaysDeck),
-              onPlayStory: (pill) => _playStory(context, pill),
             ),
           ),
         ],
@@ -795,7 +810,12 @@ class TodaySkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     // The padding, the header and the gaps of [_TodayScreenState._reading].
     return const Padding(
-      padding: EdgeInsets.fromLTRB(kDeckMargin, 10, kDeckMargin, 8),
+      padding: EdgeInsets.fromLTRB(
+        kDeckMargin,
+        kTodayHeadTop,
+        kDeckMargin,
+        kTodayFoot,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -840,7 +860,8 @@ class _ReadingHeader extends StatelessWidget {
     // (DeckViewerScreen), so a card is the same size read and read again.
     final int at = index < 0 ? 0 : math.min(index + 1, total);
     return SizedBox(
-      height: kTodayHeadHeight,
+      // A way back is a ring of forty-four, which the row grows to hold.
+      height: onBack == null ? kTodayHeadHeight : 44,
       // The row where it always stood, at the top of its room: the shelf's
       // "Day N" takes the same place.
       // Laid out unbounded in height, as the row was in the column, so the
@@ -868,7 +889,7 @@ class _ReadingHeader extends StatelessWidget {
                       maxLines: 1,
                       style:
                           AppText.body(
-                            size: 13.5,
+                            size: 15,
                             weight: FontWeight.w600,
                             color: context.p.inkMuted,
                           ).copyWith(
@@ -930,7 +951,7 @@ class _ReadingHeader extends StatelessWidget {
                 Text(
                   context.l10n.streakDays(streak),
                   style: AppText.body(
-                    size: 12,
+                    size: 13,
                     weight: FontWeight.w600,
                     color: context.p.ink,
                   ),
@@ -1041,14 +1062,14 @@ class _SwipeHint extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               ExcludeSemantics(
-                child: Icon(Icons.swipe_left_rounded, size: 16, color: ink),
+                child: Icon(Icons.swipe_left_rounded, size: 18, color: ink),
               ),
               const SizedBox(width: 6),
               Text(
                 text,
                 maxLines: 1,
                 style: AppText.body(
-                  size: 12.5,
+                  size: 14,
                   weight: FontWeight.w500,
                   color: ink,
                 ),
@@ -1286,4 +1307,53 @@ class _GlassNote extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Keeps the deck clear of the small players (a lesson's or a story's
+/// voice, a book) docked over the tab bar while Today's cards are on the
+/// table. They used to be hidden there, so that nothing covered a card, and
+/// the owner went back to Today to find what was playing gone (15 December
+/// 2026). Now the player stays, as on every other tab, and the deck gives it
+/// the room it takes: the card grows a little shorter, smoothly, and a free
+/// card's page is drawn again at its new size (PillCardStack tells it).
+class TodayDockRoom extends StatelessWidget {
+  const TodayDockRoom({super.key, required this.child});
+
+  final Widget child;
+
+  /// The room the docked players take over Today's foot: from the page's
+  /// own bottom edge (the tab bar's top, as the shell pads it) to just over
+  /// the highest capsule.
+  static double roomFor(BuildContext context, {required int capsules}) {
+    if (capsules <= 0) return 0;
+    final FlutterView view = View.of(context);
+    // The screen's own inset: the shell's padding here holds the bar too.
+    final double foot = view.padding.bottom / view.devicePixelRatio;
+    final double top =
+        MiniDock.barTop(foot) +
+        MiniDock.gap +
+        capsules * MiniDock.heightOf(context) +
+        (capsules - 1) * MiniDock.gap;
+    final double page = MediaQuery.paddingOf(context).bottom;
+    // A little air over the capsule, for the card behind's edge.
+    return math.max(0, top + MiniDock.gap - page - kTodayFoot);
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([MiniDock.voiceShown, BookPlayer.current]),
+    builder: (context, _) {
+      final int capsules =
+          (MiniDock.voiceShown.value ? 1 : 0) +
+          (BookPlayer.current.value == null ? 0 : 1);
+      return AnimatedPadding(
+        padding: EdgeInsets.only(bottom: roomFor(context, capsules: capsules)),
+        duration: Duration(
+          milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 320,
+        ),
+        curve: Curves.easeOutCubic,
+        child: child,
+      );
+    },
+  );
 }

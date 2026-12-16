@@ -64,7 +64,12 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
       body: SafeArea(
         child: Padding(
           // Today's own margins, so the card stands where the day's will.
-          padding: const EdgeInsets.fromLTRB(kDeckMargin, 10, kDeckMargin, 8),
+          padding: const EdgeInsets.fromLTRB(
+            kDeckMargin,
+            kTodayHeadTop,
+            kDeckMargin,
+            kTodayFoot,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -111,9 +116,9 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                               key: const ValueKey('first-card-hint'),
                               maxLines: 1,
                               style: AppText.body(
-                                size: 12.5,
+                                size: 14,
                                 weight: FontWeight.w500,
-                                color: p.inkFaint,
+                                color: p.inkMuted,
                               ),
                             ),
                           ),
@@ -123,7 +128,7 @@ class _FirstCardScreenState extends State<FirstCardScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
               Expanded(
                 child: PillCardStack(
                   key: const ValueKey('first-card-deck'),

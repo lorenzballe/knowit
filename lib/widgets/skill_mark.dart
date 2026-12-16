@@ -109,8 +109,8 @@ class SkillMark extends StatelessWidget {
       return w;
     }
 
-    double left = CardTags.margin + 16 + 8 + measure(subject, 11, 1.4);
-    if (chip != null) left += 9 + measure(chip, 9.5, 1) + 16;
+    double left = CardTags.margin + 16 + 9 + measure(subject, 13, 1.5);
+    if (chip != null) left += 9 + measure(chip, 11.5, 1) + 20;
     return width - middle - size / 2 - gap >= left + extra;
   }
 

@@ -30,10 +30,16 @@ abbiano ancora (l’ascolto e «Invita un amico» sono spenti, quindi non ci son
 ## Come incollare
 
 - **Inglese (en-US)** è la lingua principale: nome, breve descrizione e
-  descrizione completa qui sotto. Screenshot per il telefono: i cinque di
-  `store/play/en/`, nell’ordine dei numeri, da 01 a 05.
-- **Italiano (it-IT)**: i testi italiani qui sotto e i cinque screenshot di
-  `store/play/it/`.
+  descrizione completa qui sotto. Le immagini sono in
+  `store/google-play/en/`: `phone/` (telefono, 8 immagini, nell’ordine
+  dei numeri), `tablet-7/` e `tablet-10/` (tablet), `feature-graphic.jpg`
+  (grafica in primo piano) e, una volta sola per tutte le lingue,
+  `store/google-play/icon-512.png` (icona).
+- **Italiano (it-IT)**: i testi italiani qui sotto e le immagini di
+  `store/google-play/it/`, cartella per cartella come per l’inglese.
+- **Tedesco, spagnolo, francese, portoghese**: i testi sono in
+  `store/listing.md`, le immagini in `store/google-play/de|es|fr|pt/`.
+  `store/GUIDA.md` dice campo per campo dove va ciascuno.
 - **Togli tutti i vecchi screenshot**, quelli con l’iPhone.
 - **Video (facoltativo):** quando un video di una carta è su YouTube, il suo
   link può andare nel campo del video di YouTube della scheda.

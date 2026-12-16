@@ -20,6 +20,7 @@ import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
+import '../measure/screens.dart' show ScreenPresence;
 import '../theme.dart';
 
 /// The guide's timeline: which of the three is lit now (0 the subjects,
@@ -34,14 +35,23 @@ class GuideCue extends ValueNotifier<int?> {
   /// Where the line over the page ends, from the top of the screen, once it
   /// has been laid out: the first section is brought to just under it.
   double? bannerBottom;
+
+  /// Whether the line over the page is up: while it is, nothing the guide
+  /// lights is brought under it.
+  bool bannerUp = false;
+
+  /// Counts the times the guide was put away before its end: the reader
+  /// took the page into their own hands, or left the tab. The line over the
+  /// page goes with it.
+  int stops = 0;
   final List<Timer> _steps = [];
+
+  /// Whether the guide is still to play some of its turns.
+  bool get running => _steps.any((t) => t.isActive);
 
   /// Starts the guide: the tab arrives, then each section's turn.
   void start() {
-    for (final Timer t in _steps) {
-      t.cancel();
-    }
-    _steps.clear();
+    _cancel();
     arrivals++;
     value = null;
     notifyListeners();
@@ -49,6 +59,25 @@ class GuideCue extends ValueNotifier<int?> {
       _steps.add(Timer(kGuideArrive + kGuideStep * i, () => value = i));
     }
     _steps.add(Timer(kGuideArrive + kGuideStep * 3, () => value = null));
+  }
+
+  /// Puts the guide away where it is: no more turns, nothing lit, nothing
+  /// moved. Once the reader drags the page themselves, or leaves the tab, a
+  /// page that went on gliding and lighting under their finger, or on a
+  /// tab they are not looking at, is a page fighting them.
+  void stop() {
+    if (!running && value == null) return;
+    _cancel();
+    stops++;
+    value = null;
+    notifyListeners();
+  }
+
+  void _cancel() {
+    for (final Timer t in _steps) {
+      t.cancel();
+    }
+    _steps.clear();
   }
 
   @override
@@ -63,8 +92,11 @@ class GuideCue extends ValueNotifier<int?> {
 /// How long the tab change takes before the guide starts.
 const Duration kGuideArrive = Duration(milliseconds: 460);
 
-/// How far apart the three glows start.
-const Duration kGuideStep = Duration(milliseconds: 900);
+/// How far apart the three glows start: the glide to a section and its
+/// glow at its height, before the page moves on to the next one. At 900 the
+/// next glide began while the last glow was still at its brightest, and a
+/// lit section was carried up under the line over the page.
+const Duration kGuideStep = Duration(milliseconds: 1250);
 
 /// How far the glow reaches past the section it lights, the same on every
 /// side. Less than half the 22 between the profile's sections, so a lit
@@ -123,11 +155,25 @@ class _GuideSpotState extends State<GuideSpot>
   }
 
   void _arrived() {
-    if (widget.guide?.value == widget.order) _play();
+    if (widget.guide?.value == widget.order) {
+      _play();
+    } else if (_glow.isAnimating || (_glow.value > 0 && _glow.value < 1)) {
+      // Its turn is over (the next one's glide is starting, or the guide was
+      // put away): the glow goes quickly rather than riding the page up.
+      _glow.animateTo(
+        1,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOut,
+      );
+    }
   }
 
+  /// Whether the tab this is on is the one in front: a guide never moves or
+  /// lights a page nobody is looking at.
+  bool get _inFront => ScreenPresence.maybeOf(context)?.showing ?? true;
+
   Future<void> _play() async {
-    if (!mounted) return;
+    if (!mounted || !_inFront) return;
     final bool still = MediaQuery.disableAnimationsOf(context);
     final ScrollableState? scroll = Scrollable.maybeOf(context);
     final Duration glide = still
@@ -148,14 +194,23 @@ class _GuideSpotState extends State<GuideSpot>
       // it wraps to two lines in some languages and at large text.
       final double under =
           (widget.guide?.bannerBottom ?? safe.top + 8 + 64) + 14 + kGuideHalo;
+      // The others never under the line while it is up, nor under the
+      // status bar: if the whole of one cannot be shown, its top is.
+      final double clear = widget.guide?.bannerUp ?? false
+          ? under
+          : safe.top + 12 + kGuideHalo;
+      final double top = viewport.getOffsetToReveal(box, 0).offset;
       final double to = widget.order == 0
-          ? viewport.getOffsetToReveal(box, 0).offset - under
-          : math.max(
-              at.pixels,
-              viewport.getOffsetToReveal(box, 1).offset +
-                  safe.bottom +
-                  24 +
-                  kGuideHalo,
+          ? top - under
+          : math.min(
+              math.max(
+                at.pixels,
+                viewport.getOffsetToReveal(box, 1).offset +
+                    safe.bottom +
+                    24 +
+                    kGuideHalo,
+              ),
+              top - clear,
             );
       final double clamped = to.clamp(at.minScrollExtent, at.maxScrollExtent);
       if ((clamped - at.pixels).abs() > 1) {
@@ -170,7 +225,8 @@ class _GuideSpotState extends State<GuideSpot>
         }
       }
     }
-    if (!mounted) return;
+    // Put away during the glide: the reader has the page now.
+    if (!mounted || widget.guide?.value != widget.order || !_inFront) return;
     HapticFeedback.selectionClick();
     _glow.forward(from: 0);
   }
@@ -269,10 +325,24 @@ class _GuideBannerState extends State<GuideBanner>
   /// to the reminder.
   static const Duration _stay = Duration(milliseconds: 2600);
 
+  /// The tab this is on, told when it stops being the one in front.
+  ScreenPresence? _presence;
+  int _stopsSeen = 0;
+
   @override
   void initState() {
     super.initState();
     widget.guide?.addListener(_arrived);
+    _stopsSeen = widget.guide?.stops ?? 0;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final ScreenPresence? presence = ScreenPresence.maybeOf(context);
+    if (presence == _presence) return;
+    _presence?.removeListener(_away);
+    _presence = presence?..addListener(_away);
   }
 
   @override
@@ -281,28 +351,47 @@ class _GuideBannerState extends State<GuideBanner>
     if (old.guide != widget.guide) {
       old.guide?.removeListener(_arrived);
       widget.guide?.addListener(_arrived);
+      _stopsSeen = widget.guide?.stops ?? 0;
     }
   }
 
   @override
   void dispose() {
     widget.guide?.removeListener(_arrived);
+    _presence?.removeListener(_away);
     _out?.cancel();
     _show.dispose();
     super.dispose();
   }
 
+  /// The tab left mid-guide: the guide is put away, and the line with it,
+  /// so nothing goes on moving behind the reader's back.
+  void _away() {
+    if (_presence?.showing ?? true) return;
+    widget.guide?.stop();
+    _hide();
+  }
+
   void _arrived() {
     final GuideCue? cue = widget.guide;
-    if (cue == null || cue.value != 0 || cue.arrivals == _seen) return;
+    if (cue == null) return;
+    if (cue.stops != _stopsSeen) {
+      _stopsSeen = cue.stops;
+      _hide();
+      return;
+    }
+    if (cue.value != 0 || cue.arrivals == _seen) return;
+    if (!(_presence?.showing ?? true)) return;
     _seen = cue.arrivals;
     _out?.cancel();
+    cue.bannerUp = true;
     _show.forward();
     _out = Timer(_stay, _hide);
   }
 
   void _hide() {
     _out?.cancel();
+    widget.guide?.bannerUp = false;
     if (mounted) _show.reverse();
   }
 
@@ -313,18 +402,29 @@ class _GuideBannerState extends State<GuideBanner>
     return AnimatedBuilder(
       animation: _show,
       builder: (context, child) {
+        final double raw = _show.value;
         final double t = still
-            ? (_show.value > 0 ? 1 : 0)
-            : Curves.easeOutCubic.transform(_show.value);
+            ? (raw > 0 ? 1 : 0)
+            : Curves.easeOutCubic.transform(raw);
+        // Solid early, as iOS's own banners are: faded in over the whole of
+        // its rise, its words were read through, over the page's words.
+        final double solid = still
+            ? t
+            : Curves.easeOut.transform((raw * 2.2).clamp(0.0, 1.0));
         _measure();
-        if (t == 0) {
-          return Offstage(child: IgnorePointer(child: child));
-        }
-        return Opacity(
-          opacity: t,
-          child: Transform.translate(
-            offset: Offset(0, -14 * (1 - t)),
-            child: child,
+        // One shape of tree at every value, so the line is never taken out
+        // and put back between frames.
+        return Offstage(
+          offstage: t == 0,
+          child: IgnorePointer(
+            ignoring: t < 1 && _show.status != AnimationStatus.forward,
+            child: Opacity(
+              opacity: solid,
+              child: Transform.translate(
+                offset: Offset(0, -18 * (1 - t)),
+                child: child,
+              ),
+            ),
           ),
         );
       },
