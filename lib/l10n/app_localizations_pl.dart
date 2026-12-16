@@ -9849,6 +9849,20 @@ class AppLocalizationsPl extends AppLocalizations {
       'Spróbuj ponownie za chwilę. Każdą wiadomość i lekcję możesz tymczasem przeczytać.';
 
   @override
+  String get voiceOfflineTitle => 'Nie można połączyć się z Astute';
+
+  @override
+  String get voiceOfflineBody =>
+      'Sprawdź połączenie i ponownie stuknij odtwarzanie.';
+
+  @override
+  String get voiceTomorrowTitle => 'Słuchanie wróci jutro';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Z tego połączenia słuchano dziś bardzo dużo. Każdą wiadomość i lekcję możesz tymczasem przeczytać.';
+
+  @override
   String get coursesEmptyTitle => 'Kursy są w drodze';
 
   @override

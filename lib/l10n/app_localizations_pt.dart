@@ -9284,6 +9284,20 @@ class AppLocalizationsPt extends AppLocalizations {
       'Tenta de novo daqui a pouco. Entretanto, cada notícia e lição está aqui para ler.';
 
   @override
+  String get voiceOfflineTitle => 'Não foi possível ligar ao Astute';
+
+  @override
+  String get voiceOfflineBody =>
+      'Verifica a ligação e toca de novo em reproduzir.';
+
+  @override
+  String get voiceTomorrowTitle => 'Ouvir volta amanhã';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Esta ligação já ouviu muito hoje. Entretanto, cada notícia e lição está aqui para ler.';
+
+  @override
   String get coursesEmptyTitle => 'Os cursos estão a caminho';
 
   @override

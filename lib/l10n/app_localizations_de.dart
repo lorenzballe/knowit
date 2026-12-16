@@ -9249,6 +9249,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Versuch es gleich noch einmal. Bis dahin kannst du jede Meldung und Lektion lesen.';
 
   @override
+  String get voiceOfflineTitle => 'Astute ist gerade nicht erreichbar';
+
+  @override
+  String get voiceOfflineBody =>
+      'Prüf deine Verbindung und tippe dann noch einmal auf Abspielen.';
+
+  @override
+  String get voiceTomorrowTitle => 'Hören geht morgen wieder';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Über diese Verbindung wurde heute schon viel gehört. Bis dahin kannst du jede Meldung und Lektion lesen.';
+
+  @override
   String get coursesEmptyTitle => 'Die Kurse sind unterwegs';
 
   @override

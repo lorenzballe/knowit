@@ -35,9 +35,9 @@ import 'voice_background.dart';
 
 /// Asks the server for the clip of what is to be heard.
 abstract final class VoiceClient {
-  /// [ask]'s clip, or why there is none (voiceClip on the server).
-  static Future<VoiceReply> clipFor(VoiceAsk ask) =>
-      VoiceClipClient.clipFor(ask);
+  /// [part] of [ask]'s clip, or why there is none (voiceClip on the server).
+  static Future<VoiceReply> clipFor(VoiceAsk ask, {int part = 0}) =>
+      VoiceClipClient.clipFor(ask, part: part);
 
   /// Whether the server can be asked: Firebase up.
   static bool get reachable => VoiceClipClient.reachable();
@@ -47,10 +47,33 @@ abstract final class VoiceClient {
 /// the day are heard ([VoiceLimit]), or it is not available right now.
 @immutable
 class VoiceNotice {
-  const VoiceNotice.limit(VoiceLimit this.limit) : unavailable = false;
-  const VoiceNotice.unavailable() : limit = null, unavailable = true;
+  const VoiceNotice.limit(VoiceLimit this.limit)
+    : unavailable = false,
+      offline = false,
+      tomorrow = false;
+
+  /// Not available right now; [offline] when the server could not be
+  /// reached at all, [tomorrow] when this connection's listening of the day
+  /// is used up.
+  const VoiceNotice.unavailable({this.offline = false, this.tomorrow = false})
+    : limit = null,
+      unavailable = true;
   final VoiceLimit? limit;
   final bool unavailable;
+  final bool offline;
+  final bool tomorrow;
+
+  /// What to tell the reader for [r], a reply with nothing to play.
+  factory VoiceNotice.of(VoiceReply r) => switch (r) {
+    VoiceLimit() => VoiceNotice.limit(r),
+    VoiceNone(why: VoiceWhyNot.later) => const VoiceNotice.unavailable(
+      offline: true,
+    ),
+    VoiceNone(why: VoiceWhyNot.tomorrow) => const VoiceNotice.unavailable(
+      tomorrow: true,
+    ),
+    _ => const VoiceNotice.unavailable(),
+  };
 }
 
 /// The lesson after [lesson] in [course], or null at the course's end.
@@ -231,6 +254,77 @@ class VoiceMemory extends ChangeNotifier {
   }
 }
 
+/// How the parts of one thing heard line up in time: a long lesson or the
+/// week's briefing comes a minute at a time (voiceClip, functions/src/
+/// voice.ts), and is shown and sought as one. A part's length is its own once
+/// it has loaded, the server's count of it once it is made, and until then
+/// told from its characters at the pace of the parts heard so far.
+class VoiceParts {
+  VoiceParts([List<int> chars = const []])
+    : chars = chars.isEmpty ? const [0] : List.unmodifiable(chars);
+
+  /// The characters of each part; one part of unknown length for a clip of
+  /// the whole.
+  final List<int> chars;
+
+  /// Each part's length, as far as it is known.
+  final Map<int, Duration> known = {};
+
+  /// The voice's pace before any part is known: Chirp 3 HD reads about
+  /// fifteen characters a second.
+  static const double charsPerSecond = 15;
+
+  int get count => chars.length;
+
+  /// Characters per millisecond, from the parts whose length is known.
+  double get _pace {
+    int c = 0;
+    int ms = 0;
+    for (final MapEntry<int, Duration> e in known.entries) {
+      if (e.key < chars.length && chars[e.key] > 0) {
+        c += chars[e.key];
+        ms += e.value.inMilliseconds;
+      }
+    }
+    return c > 0 && ms > 0 ? c / ms : charsPerSecond / 1000;
+  }
+
+  /// How long part [i] runs.
+  Duration lengthOf(int i) {
+    final Duration? k = known[i];
+    if (k != null) return k;
+    if (i < 0 || i >= chars.length) return Duration.zero;
+    return Duration(milliseconds: (chars[i] / _pace).round());
+  }
+
+  /// Where part [i] starts in the whole.
+  Duration startOf(int i) {
+    Duration at = Duration.zero;
+    for (int j = 0; j < i && j < count; j++) {
+      at += lengthOf(j);
+    }
+    return at;
+  }
+
+  /// How long the whole runs.
+  Duration get total => startOf(count);
+
+  /// The part [at] falls in, and where in it.
+  (int, Duration) partAt(Duration at) {
+    if (at <= Duration.zero) return (0, Duration.zero);
+    Duration start = Duration.zero;
+    for (int i = 0; i < count; i++) {
+      final Duration l = lengthOf(i);
+      if (at < start + l || i == count - 1) {
+        final Duration within = at - start;
+        return (i, within > l ? l : within);
+      }
+      start += l;
+    }
+    return (0, Duration.zero);
+  }
+}
+
 /// One thing to hear, in the queue: a lesson of a course, or any text read
 /// aloud (a card, a page).
 @immutable
@@ -314,6 +408,40 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
 
   AudioPlayer? _player;
   final List<StreamSubscription<Object?>> _subs = [];
+
+  /// The parts of what is loaded, and those had from the server so far.
+  VoiceParts _parts = VoiceParts();
+  final Map<int, VoiceClip> _clips = {};
+  final Map<int, Future<VoiceReply>> _asking = {};
+
+  /// The parts in the audio player's sequence: [_seqCount] of them, from
+  /// part [_seqBase]; and the part playing.
+  int _seqBase = 0;
+  int _seqCount = 0;
+  int _part = 0;
+  Duration _inPart = Duration.zero;
+
+  /// Counts the things loaded, so what comes back for one gone is dropped.
+  int _loads = 0;
+
+  /// Waiting for the next part at the end of the one before.
+  bool _waiting = false;
+
+  /// The parts of what is loaded: how many, and which is playing.
+  @visibleForTesting
+  int get partCount => _parts.count;
+  @visibleForTesting
+  int get partPlaying => _part;
+
+  /// The end of the part playing, as the audio player says it. For the
+  /// tests, which have no player.
+  @visibleForTesting
+  Future<void> debugPartEnded() => _onward();
+
+  /// The parts asked of the server for what is loaded, in the order asked.
+  @visibleForTesting
+  List<int> get partsAsked => List.unmodifiable(_askedOrder);
+  final List<int> _askedOrder = [];
 
   /// What is playing, by the caller's own id.
   String? current;
@@ -557,11 +685,18 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
           final bool was = playing;
           playing = s.playing && s.processingState != ProcessingState.completed;
           loading =
+              _waiting ||
               s.processingState == ProcessingState.loading ||
               s.processingState == ProcessingState.buffering;
           if (s.processingState == ProcessingState.completed) {
-            position = duration;
-            unawaited(_ended());
+            if (_part + 1 < _parts.count) {
+              // The end of a part, not of the whole: on to the next, as
+              // soon as it is here.
+              unawaited(_onward());
+            } else {
+              position = duration;
+              unawaited(_ended());
+            }
           } else if (was && !playing) {
             unawaited(_save(force: true));
           }
@@ -569,15 +704,31 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
         }),
       )
       ..add(
+        p.currentIndexStream.listen((i) {
+          if (i == null || _seqCount == 0) return;
+          final int part = _seqBase + i;
+          if (part == _part) return;
+          _part = part;
+          _inPart = Duration.zero;
+          _place();
+          _ahead();
+          _changed();
+        }),
+      )
+      ..add(
         p.positionStream.listen((d) {
-          position = d;
+          _inPart = d;
+          _place();
           unawaited(_save());
           _changed();
         }),
       )
       ..add(
         p.durationStream.listen((d) {
-          duration = d ?? Duration.zero;
+          if (d != null && d > Duration.zero && _seqCount > 0) {
+            _parts.known[_seqBase + (p.currentIndex ?? 0)] = d;
+          }
+          _place();
           _changed();
         }),
       );
@@ -587,6 +738,157 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   void _changed() {
     notifyListeners();
     VoiceBackground.update(this);
+  }
+
+  /// The position and length of the whole, from the part playing.
+  void _place() {
+    duration = _parts.total;
+    position = _parts.startOf(_part) + _inPart;
+    if (position > duration) position = duration;
+  }
+
+  /// Part [i] of what is loaded: had, being asked for, or asked for now.
+  Future<VoiceReply> _partOf(int i) {
+    final VoiceClip? had = _clips[i];
+    if (had != null) return Future.value(had);
+    final VoiceAsk? ask = _ask;
+    if (ask == null) return Future.value(const VoiceNone(VoiceWhyNot.nothing));
+    final int load = _loads;
+    return _asking[i] ??= () async {
+      _askedOrder.add(i);
+      final VoiceReply r = await VoiceClient.clipFor(ask, part: i);
+      if (load != _loads) return r;
+      _asking.remove(i);
+      if (r is VoiceClip) {
+        _clips[i] = r;
+        if (r.seconds > 0) {
+          _parts.known.putIfAbsent(i, () => Duration(seconds: r.seconds));
+        }
+      }
+      return r;
+    }();
+  }
+
+  static VoiceNotice _noticeOf(VoiceReply r) => VoiceNotice.of(r);
+
+  /// The part after the one playing, asked for now and put after it in the
+  /// player, so it follows with no gap: made by the server while this one
+  /// plays, and never further ahead than that.
+  void _ahead() {
+    final int next = _part + 1;
+    if (next >= _parts.count) return;
+    if (next < _seqBase + _seqCount) return;
+    final int load = _loads;
+    unawaited(() async {
+      final VoiceReply r = await _partOf(next);
+      if (load != _loads || r is! VoiceClip) return;
+      await _append(next, r);
+    }());
+  }
+
+  /// Puts part [i] at the end of the player's sequence, when it is the next.
+  Future<void> _append(int i, VoiceClip clip) async {
+    if (i != _seqBase + _seqCount) return;
+    _seqCount++;
+    final AudioPlayer? p = _player;
+    if (p == null) return;
+    try {
+      await p.addAudioSource(AudioSource.uri(clip.url));
+    } catch (e) {
+      debugPrint('voice: $e');
+    }
+  }
+
+  /// A part played to its end before the next was in the player: the next
+  /// is waited for, then plays; one that cannot be had stops here, and the
+  /// reader is told why.
+  Future<void> _onward() async {
+    if (_waiting) return;
+    final int next = _part + 1;
+    final int load = _loads;
+    final String? id = current;
+    _waiting = true;
+    loading = true;
+    _changed();
+    final VoiceReply r = await _partOf(next);
+    _waiting = false;
+    if (load != _loads || current != id) return;
+    if (r is! VoiceClip) {
+      loading = false;
+      playing = false;
+      _changed();
+      await _save(force: true);
+      notice.value = _noticeOf(r);
+      return;
+    }
+    await _append(next, r);
+    final AudioPlayer? p = _player;
+    if (next < _seqBase + _seqCount) {
+      _part = next;
+      _inPart = Duration.zero;
+      if (p != null) {
+        await p.seek(Duration.zero, index: next - _seqBase);
+        unawaited(p.play());
+      }
+    } else {
+      await _startAt(next, Duration.zero, play: true);
+    }
+    loading = false;
+    _place();
+    _changed();
+  }
+
+  /// Plays from [within] part [i], putting the player's sequence there when
+  /// the part is not in it: a jump ahead makes only the part jumped to.
+  Future<bool> _startAt(int i, Duration within, {required bool play}) async {
+    final int load = _loads;
+    final String? id = current;
+    final AudioPlayer? p = _player;
+    if (i >= _seqBase && i < _seqBase + _seqCount) {
+      _part = i;
+      _inPart = within;
+      _place();
+      _changed();
+      await p?.seek(within, index: i - _seqBase);
+      _ahead();
+      return true;
+    }
+    loading = true;
+    _changed();
+    final VoiceReply r = await _partOf(i);
+    if (load != _loads || current != id) return false;
+    if (r is! VoiceClip) {
+      loading = false;
+      _changed();
+      notice.value = _noticeOf(r);
+      return false;
+    }
+    if (i == _seqBase + _seqCount && _seqCount > 0) {
+      await _append(i, r);
+      return _startAt(i, within, play: play);
+    }
+    // A new sequence from part [i], with the parts already had after it.
+    final List<AudioSource> sources = [AudioSource.uri(r.url)];
+    for (int j = i + 1; _clips[j] != null; j++) {
+      sources.add(AudioSource.uri(_clips[j]!.url));
+    }
+    _seqBase = i;
+    _seqCount = sources.length;
+    _part = i;
+    _inPart = within;
+    _place();
+    if (p != null) {
+      try {
+        await p.setAudioSources(sources, initialPosition: within);
+        if (play) unawaited(p.play());
+      } catch (e) {
+        debugPrint('voice: $e');
+      }
+    }
+    loading = false;
+    _changed();
+    _ahead();
+    return true;
   }
 
   /// Plays [lesson] of [course], from where the reader stopped in it.
@@ -653,30 +955,26 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     return _load(id, text, title, ask);
   }
 
-  /// The clip of [ask]: the server's; in a debug build with no server, the
-  /// test clip (null); or the notice to raise, when there is none.
-  Future<(Uri?, VoiceNotice?)> _clipOf(VoiceAsk? ask) async {
+  /// The first part of [ask]: the server's; in a debug build with no
+  /// server, the test clip (null); or the notice to raise, when there is
+  /// none.
+  Future<(VoiceClip?, VoiceNotice?)> _clipOf(VoiceAsk? ask) async {
     if (!VoiceClient.reachable) {
       return kDebugMode
           ? (null, null)
           : (null, const VoiceNotice.unavailable());
     }
     if (ask == null) return (null, const VoiceNotice.unavailable());
-    final VoiceReply r = await VoiceClient.clipFor(ask);
-    return switch (r) {
-      VoiceClip(:final url) => (url, null),
-      VoiceLimit() => (null, VoiceNotice.limit(r)),
-      VoiceNone(:final why, :final detail) => () {
-        debugPrint('voice: none ($why) ${detail ?? ''}');
-        return (null, const VoiceNotice.unavailable());
-      }(),
-    };
+    final VoiceReply r = await _partOf(0);
+    if (r is VoiceNone) debugPrint('voice: none (${r.why}) ${r.detail ?? ''}');
+    return r is VoiceClip ? (r, null) : (null, VoiceNotice.of(r));
   }
 
   /// Nothing can be heard for [id]: the player lets go of it, and the
   /// reader is told why.
   void _cannot(String id, VoiceNotice why) {
     if (current != id) return;
+    _loads++;
     current = null;
     title = null;
     story = null;
@@ -705,17 +1003,51 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     this.title = title;
     story = _nextStory;
     _nextStory = null;
+    _loads++;
+    _parts = VoiceParts();
+    _clips.clear();
+    _asking.clear();
+    _askedOrder.clear();
+    _seqBase = 0;
+    _seqCount = 0;
+    _part = 0;
+    _inPart = Duration.zero;
+    _waiting = false;
     position = Duration.zero;
     duration = Duration.zero;
     loading = true;
     _ending = false;
     _changed();
-    // The clip is asked for first: a reader past their day's, or a clip
-    // not available, is told so and nothing plays.
-    final (Uri? clip, VoiceNotice? none) = await _clipOf(ask);
-    if (current != id) return;
+    final int load = _loads;
+    // The first part is asked for first: a reader past their day's, or a
+    // clip not available, is told so and nothing plays.
+    final (VoiceClip? clip, VoiceNotice? none) = await _clipOf(ask);
+    if (current != id || load != _loads) return;
     if (none != null) return _cannot(id, none);
+    if (clip != null) {
+      _parts = VoiceParts(clip.partChars)..known.addAll(_parts.known);
+    }
+    // Where to start: where the reader stopped, as long as the whole is
+    // told from its parts (the length kept with the place, else told now).
+    final Duration kept = lesson != null && lesson!.id == id
+        ? VoiceMemory.instance.lengthOf(id)
+        : Duration.zero;
+    final Duration start = resumePoint(
+      from,
+      kept > Duration.zero ? kept : _parts.total,
+    );
+    final (int startPart, Duration within) = _parts.partAt(start);
     if (!audio) {
+      if (clip != null) {
+        if (startPart == 0) {
+          _seqCount = 1;
+          _inPart = within;
+          _place();
+          _ahead();
+        } else {
+          await _startAt(startPart, within, play: false);
+        }
+      }
       loading = false;
       _changed();
       return;
@@ -725,12 +1057,27 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
       final AudioSession session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.speech());
       final AudioPlayer p = _ensure();
-      final Duration? length = clip != null
-          ? await p.setUrl(clip.toString())
-          : await p.setAsset(testClip);
-      final Duration start = resumePoint(from, length ?? Duration.zero);
-      if (start > Duration.zero) await p.seek(start);
       await p.setSpeed(speed);
+      if (clip == null) {
+        await p.setAsset(testClip);
+      } else if (startPart == 0) {
+        _seqBase = 0;
+        _seqCount = 1;
+        _inPart = within;
+        await p.setAudioSources([
+          AudioSource.uri(clip.url),
+        ], initialPosition: within > Duration.zero ? within : null);
+        _place();
+        _ahead();
+      } else if (!await _startAt(startPart, within, play: false)) {
+        // The part to pick up in could not be had: from the top.
+        _seqBase = 0;
+        _seqCount = 1;
+        await p.setAudioSources([AudioSource.uri(clip.url)]);
+        _place();
+        _ahead();
+      }
+      if (current != id || load != _loads) return;
       await session.setActive(true);
       unawaited(p.play());
     } catch (e) {
@@ -775,8 +1122,11 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     final AudioPlayer? p = _player;
     if (p == null) return;
     if (p.processingState == ProcessingState.completed) {
+      // Stopped at the end of a part whose next could not be had: tried
+      // again. At the very end: from the top.
+      if (_part + 1 < _parts.count) return _onward();
       _ending = false;
-      await p.seek(Duration.zero);
+      await seek(Duration.zero);
     }
     unawaited(p.play());
   }
@@ -792,20 +1142,30 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   }
 
   Future<void> seekTo(double share) async {
-    final AudioPlayer? p = _player;
-    if (p == null || duration == Duration.zero) return;
-    await p.seek(duration * share.clamp(0.0, 1.0));
+    if (current == null || duration == Duration.zero) return;
+    await seek(duration * share.clamp(0.0, 1.0));
   }
 
-  Future<void> seek(Duration to) async => _player?.seek(to);
+  /// To [to] in the whole, whichever part it falls in: a part not had yet
+  /// is asked for, and only that one.
+  Future<void> seek(Duration to) async {
+    if (current == null) return;
+    if (_seqCount == 0) {
+      await _player?.seek(to);
+      return;
+    }
+    final (int i, Duration within) = _parts.partAt(to);
+    final bool wasPlaying = playing || _waiting;
+    _ending = false;
+    await _startAt(i, within, play: wasPlaying);
+  }
 
   Future<void> skip(Duration by) async {
-    final AudioPlayer? p = _player;
-    if (p == null) return;
+    if (current == null) return;
     Duration to = position + by;
     if (to < Duration.zero) to = Duration.zero;
     if (to > duration) to = duration;
-    await p.seek(to);
+    await seek(to);
   }
 
   /// On to the next in the queue, if there is one.
@@ -824,7 +1184,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     if (position > const Duration(seconds: 3) || history.isEmpty) {
       position = Duration.zero;
       _changed();
-      await _player?.seek(Duration.zero);
+      await seek(Duration.zero);
       return;
     }
     _fix();
@@ -885,6 +1245,8 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     lesson = null;
     playing = false;
     position = Duration.zero;
+    _loads++;
+    _waiting = false;
     history.clear();
     _clearQueue();
     cancelSleep();
@@ -939,6 +1301,16 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   void debugReset() {
     current = null;
     _ask = null;
+    _loads++;
+    _parts = VoiceParts();
+    _clips.clear();
+    _asking.clear();
+    _askedOrder.clear();
+    _seqBase = 0;
+    _seqCount = 0;
+    _part = 0;
+    _inPart = Duration.zero;
+    _waiting = false;
     notice.value = null;
     title = null;
     story = null;

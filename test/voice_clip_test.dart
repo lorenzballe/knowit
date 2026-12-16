@@ -28,6 +28,7 @@ void main() {
   final Course course = kCourses[0];
   final Lesson lesson = course.lessons.first;
   final List<VoiceAsk> asked = [];
+  final List<int> partsAsked = [];
 
   setUp(() {
     VoiceMotion.enabled = false;
@@ -39,13 +40,15 @@ void main() {
     VoiceClipClient.resetForTest();
     VoiceClipClient.reachable = () => true;
     asked.clear();
+    partsAsked.clear();
   });
 
   tearDown(VoiceClipClient.resetForTest);
 
   void answer(VoiceReply Function(VoiceAsk) with_) {
-    VoiceClipClient.call = (VoiceAsk a) async {
+    VoiceClipClient.call = (VoiceAsk a, int part) async {
       asked.add(a);
+      partsAsked.add(part);
       return with_(a);
     };
   }
@@ -112,7 +115,7 @@ void main() {
         why({'none': 'unavailable', 'why': 'address', 'until': 'tomorrow'}),
         VoiceWhyNot.tomorrow,
       );
-      expect(why({'url': 'http://insecure'}), VoiceWhyNot.later);
+      expect(why({'url': 'http://insecure'}), VoiceWhyNot.unavailable);
       expect(VoiceClipClient.read(null), isA<VoiceNone>());
     });
 
@@ -169,11 +172,185 @@ void main() {
       expect(VoicePlayer.instance.notice.value?.unavailable, isTrue);
     });
 
+    test('a connection past its day is told when it is back', () {
+      final VoiceNotice n = VoiceNotice.of(
+        const VoiceNone(VoiceWhyNot.tomorrow),
+      );
+      expect((n.unavailable, n.tomorrow, n.offline), (true, true, false));
+      expect(
+        VoiceNotice.of(const VoiceNone(VoiceWhyNot.unavailable)).offline,
+        isFalse,
+      );
+    });
+
     test('a text the server does not hold is not heard', () async {
       answer((_) => VoiceClip(url: Uri.parse('https://x/clip.mp3')));
       await VoicePlayer.instance.play('free-text', 'anything at all');
       expect(asked, isEmpty);
       expect(VoicePlayer.instance.notice.value?.unavailable, isTrue);
+    });
+  });
+
+  group('a part at a time', () {
+    const int parts = 6;
+    const List<int> chars = [900, 900, 900, 900, 900, 600];
+
+    /// Answers every part of a long lesson, or [refuse] for the parts it names.
+    void long({Map<int, VoiceReply> refuse = const {}}) {
+      VoiceClipClient.call = (VoiceAsk a, int part) async {
+        asked.add(a);
+        partsAsked.add(part);
+        return refuse[part] ??
+            VoiceClip(
+              url: Uri.parse('https://x/part-$part.mp3'),
+              seconds: 60,
+              part: part,
+              parts: parts,
+              partChars: chars,
+            );
+      };
+    }
+
+    Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+    test('the ask names the part; an older ask names none', () {
+      expect(const VoiceAsk.lesson('l').toJson(part: 2), {
+        'kind': 'lesson',
+        'lesson': 'l',
+        'part': 2,
+      });
+      expect(const VoiceAsk.lesson('l').toJson().containsKey('part'), isFalse);
+      final VoiceClip c = VoiceClipClient.read({
+        'url': 'https://x/p.mp3',
+        'seconds': 58,
+        'part': 1,
+        'parts': 3,
+        'partChars': [900, 900, 400],
+        'totalChars': 2200,
+      }) as VoiceClip;
+      expect((c.part, c.parts), (1, 3));
+      expect(c.partChars, [900, 900, 400]);
+      // A server from before the parts: one part, the whole.
+      final VoiceClip whole = VoiceClipClient.read({
+        'url': 'https://x/w.mp3',
+        'seconds': 400,
+      }) as VoiceClip;
+      expect((whole.part, whole.parts), (0, 1));
+    });
+
+    test('the first part plays, the next is asked for while it plays, '
+        'and no further', () async {
+      long();
+      await VoicePlayer.instance.playLesson(course, lesson);
+      await settle();
+      final VoicePlayer v = VoicePlayer.instance;
+      expect(partsAsked, [0, 1]);
+      expect(v.partCount, parts);
+      expect(v.partPlaying, 0);
+      // The whole is shown: five minutes and forty seconds, told from the
+      // characters at the pace of the parts heard.
+      expect(v.duration, const Duration(seconds: 340));
+      expect(v.notice.value, isNull);
+    });
+
+    test('a seek past the parts made asks for that part only', () async {
+      long();
+      await VoicePlayer.instance.playLesson(course, lesson);
+      await settle();
+      final VoicePlayer v = VoicePlayer.instance;
+      await v.seek(const Duration(minutes: 3, seconds: 30));
+      await settle();
+      expect(v.partPlaying, 3);
+      expect(v.position, const Duration(minutes: 3, seconds: 30));
+      expect(partsAsked, [0, 1, 3, 4]);
+      // Back fifteen seconds from the start of a part: into the one before,
+      // asked for now.
+      await v.seek(const Duration(minutes: 3));
+      await v.skip(const Duration(seconds: -15));
+      await settle();
+      expect(v.partPlaying, 2);
+      expect(v.position, const Duration(minutes: 2, seconds: 45));
+      expect(partsAsked, [0, 1, 3, 4, 2]);
+      // Back to a part had: not asked again.
+      await v.seek(const Duration(seconds: 10));
+      expect(v.partPlaying, 0);
+      expect(partsAsked, [0, 1, 3, 4, 2]);
+    });
+
+    test('a lesson picks up where the reader stopped, in its part', () async {
+      long();
+      await VoiceMemory.instance.load();
+      await VoiceMemory.instance.remember(
+        lesson.id,
+        const Duration(minutes: 2, seconds: 32),
+        const Duration(seconds: 340),
+      );
+      await VoicePlayer.instance.playLesson(course, lesson);
+      await settle();
+      final VoicePlayer v = VoicePlayer.instance;
+      expect(v.partPlaying, 2);
+      expect(v.position, const Duration(minutes: 2, seconds: 30));
+      expect(partsAsked, [0, 2, 3]);
+    });
+
+    test('a later part not to be had: it stops where it got to, and says '
+        'why', () async {
+      long(
+        refuse: {
+          1: VoiceLimit(plus: false, resets: DateTime.utc(2026, 12, 17)),
+        },
+      );
+      await VoicePlayer.instance.playLesson(course, lesson);
+      await settle();
+      final VoicePlayer v = VoicePlayer.instance;
+      // Asked ahead and refused: nothing said yet, the first part plays.
+      expect(v.notice.value, isNull);
+      expect(v.current, lesson.id);
+      await v.debugPartEnded();
+      expect(v.notice.value?.limit, isNotNull);
+      expect(v.current, lesson.id, reason: 'kept, to pick up later');
+      expect(v.playing, isFalse);
+      expect(v.loading, isFalse);
+    });
+
+    test('a short story is one part, asked once', () async {
+      answer((_) => VoiceClip(url: Uri.parse('https://x/clip.mp3')));
+      await VoicePlayer.instance.play(
+        'news-1',
+        'words',
+        ask: const VoiceAsk.news(['news-1']),
+      );
+      await settle();
+      expect(partsAsked, [0]);
+      expect(VoicePlayer.instance.partCount, 1);
+    });
+
+    test('a part given is kept for the sitting, part by part', () async {
+      long();
+      await VoiceClipClient.clipFor(const VoiceAsk.lesson('l-1'), part: 2);
+      await VoiceClipClient.clipFor(const VoiceAsk.lesson('l-1'), part: 2);
+      await VoiceClipClient.clipFor(const VoiceAsk.lesson('l-1'), part: 3);
+      expect(partsAsked, [2, 3]);
+    });
+  });
+
+  group('the parts in time', () {
+    test('told from characters, then from what is known', () {
+      final VoiceParts p = VoiceParts([1500, 1500, 750]);
+      expect(p.total, const Duration(seconds: 250));
+      expect(p.partAt(const Duration(seconds: 150)), (
+        1,
+        const Duration(seconds: 50),
+      ));
+      p.known[0] = const Duration(seconds: 120);
+      // The pace of the part heard: 12.5 characters a second.
+      expect(p.lengthOf(1), const Duration(seconds: 120));
+      expect(p.total, const Duration(seconds: 300));
+      expect(p.partAt(const Duration(hours: 1)), (
+        2,
+        const Duration(seconds: 60),
+      ));
+      expect(VoiceParts().count, 1);
     });
   });
 
@@ -222,6 +399,27 @@ void main() {
       expect(find.byKey(const ValueKey('voice-limit-plus')), findsNothing);
     });
 
+    testWidgets('no connection is said as such, with what to do', (
+      tester,
+    ) async {
+      await tester.pumpWidget(host());
+      answer((_) => const VoiceNone(VoiceWhyNot.later));
+      unawaited(
+        VoicePlayer.instance.play(
+          'news-1',
+          'words',
+          ask: const VoiceAsk.news(['news-1']),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(VoicePlayer.instance.current, isNull);
+      expect(find.text("Can't reach Astute right now"), findsOneWidget);
+      expect(
+        find.text('Check your connection, then tap play again.'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('later today reads "at"', (tester) async {
       late String said;
       await tester.pumpWidget(
@@ -262,6 +460,8 @@ void main() {
             false,
           ),
           (const VoiceNotice.unavailable(), false),
+          (const VoiceNotice.unavailable(offline: true), false),
+          (const VoiceNotice.unavailable(tomorrow: true), false),
         ]) {
           await tester.pumpWidget(
             MaterialApp(

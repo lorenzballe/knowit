@@ -9173,6 +9173,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Try again in a little while. Every story and lesson is here to read meanwhile.';
 
   @override
+  String get voiceOfflineTitle => 'Can\'t reach Astute right now';
+
+  @override
+  String get voiceOfflineBody => 'Check your connection, then tap play again.';
+
+  @override
+  String get voiceTomorrowTitle => 'Listening is back tomorrow';
+
+  @override
+  String get voiceTomorrowBody =>
+      'This connection has had a lot of listening today. Every story and lesson is here to read meanwhile.';
+
+  @override
   String get coursesEmptyTitle => 'Courses are on their way';
 
   @override

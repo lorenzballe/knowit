@@ -8746,6 +8746,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get voiceUnavailableBody => '请稍后再试。在此期间，每条新闻和每节课程都可以阅读。';
 
   @override
+  String get voiceOfflineTitle => '暂时无法连接 Astute';
+
+  @override
+  String get voiceOfflineBody => '请检查网络连接，然后再次点按播放。';
+
+  @override
+  String get voiceTomorrowTitle => '明天可以继续收听';
+
+  @override
+  String get voiceTomorrowBody => '今天通过此连接已收听了很多内容。在此期间，每条新闻和每节课程都可以阅读。';
+
+  @override
   String get coursesEmptyTitle => '课程即将上线';
 
   @override
