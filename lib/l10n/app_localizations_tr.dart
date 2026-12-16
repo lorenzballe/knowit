@@ -9188,4 +9188,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get audioForward15 => '15 saniye ileri';
+
+  @override
+  String get renewCancelIos =>
+      'Otomatik yenilenir. İstediğin zaman Ayarlar\'dan iptal et.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Otomatik yenilenir. İstediğin zaman Google Play\'den iptal et.';
 }

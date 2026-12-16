@@ -9374,4 +9374,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get audioForward15 => '15 seconden vooruit';
+
+  @override
+  String get renewCancelIos =>
+      'Wordt automatisch verlengd. Altijd opzegbaar in Instellingen.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Wordt automatisch verlengd. Altijd opzegbaar in Google Play.';
 }

@@ -8935,4 +8935,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get audioForward15 => '15초 앞으로';
+
+  @override
+  String get renewCancelIos => '자동으로 갱신됩니다. 설정에서 언제든 해지할 수 있어요.';
+
+  @override
+  String get renewCancelAndroid => '자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요.';
 }

@@ -636,20 +636,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
         : l.subscribeFor(price, suffix);
   }
 
-  /// What the plan on screen costs once any free days are over, and that it
-  /// renews until cancelled: the first line of the small print under the
-  /// button ([_RenewalTerms]).
-  String _renewLine(BuildContext context) {
-    final l = context.l10n;
-    final Plan plan = _shown;
-    final String suffix = plan == Plan.year ? l.perYearShort : l.perMonthShort;
-    final String price = _priceFor(plan);
-    final int? days = _freeDays(plan);
-    return days != null
-        ? l.renewsAfterFree(days, price, suffix)
-        : l.chargedTodayRenews(price, suffix);
-  }
-
   /// The package for the plan on screen, if the store has offered one.
   Package? get _package => _shown == Plan.year ? _store.yearly : _store.monthly;
 
@@ -1280,10 +1266,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
         if (widget.app.paidPlus)
           _manageLink(context)
         else
-          _RenewalTerms(
-            key: const ValueKey('paywall-terms'),
-            renew: _renewLine(context),
-          ),
+          const _RenewalTerms(key: ValueKey('paywall-terms')),
       ],
       _links(context, short: short),
     ];
@@ -2192,11 +2175,12 @@ class _RenewalTerms extends StatelessWidget {
 
   final String? renew;
 
-  /// Where the reader's subscriptions are managed, as the strings name it.
-  static String whereToCancel(AppLocalizations l) =>
+  /// One line: it renews by itself, and where to stop it. The price and
+  /// the free days are on the button just over it.
+  static String shortLine(AppLocalizations l) =>
       defaultTargetPlatform == TargetPlatform.iOS
-      ? l.cancelWhereIos
-      : l.cancelWhereAndroid;
+      ? l.renewCancelIos
+      : l.renewCancelAndroid;
 
   @override
   Widget build(BuildContext context) {
@@ -2208,7 +2192,7 @@ class _RenewalTerms extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
-        [?renew, l.cancelHow(whereToCancel(l))].join('\n'),
+        [?renew, shortLine(l)].join('\n'),
         textAlign: TextAlign.center,
         style: style,
       ),

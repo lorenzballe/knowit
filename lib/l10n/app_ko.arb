@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "코스 마치기",
   "lessonDoneNext": "완료, 다음",
   "lessonListen": "이 레슨 듣기",
-  "audioForward15": "15초 앞으로"
+  "audioForward15": "15초 앞으로",
+  "renewCancelIos": "자동으로 갱신됩니다. 설정에서 언제든 해지할 수 있어요.",
+  "renewCancelAndroid": "자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요."
 }

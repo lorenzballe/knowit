@@ -8914,4 +8914,12 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get audioForward15 =>
       _words.text('audioForward15') ?? _base.audioForward15;
+
+  @override
+  String get renewCancelIos =>
+      _words.text('renewCancelIos') ?? _base.renewCancelIos;
+
+  @override
+  String get renewCancelAndroid =>
+      _words.text('renewCancelAndroid') ?? _base.renewCancelAndroid;
 }

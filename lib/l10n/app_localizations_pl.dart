@@ -10005,4 +10005,12 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get audioForward15 => '15 sekund do przodu';
+
+  @override
+  String get renewCancelIos =>
+      'Odnawia się automatycznie. Anuluj w dowolnej chwili w Ustawieniach.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Odnawia się automatycznie. Anuluj w dowolnej chwili w Google Play.';
 }

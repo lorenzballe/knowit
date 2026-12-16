@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "完成课程",
   "lessonDoneNext": "完成，下一课",
   "lessonListen": "收听这节课",
-  "audioForward15": "快进 15 秒"
+  "audioForward15": "快进 15 秒",
+  "renewCancelIos": "自动续订。可随时在“设置”中取消。",
+  "renewCancelAndroid": "自动续订。可随时在 Google Play 中取消。"
 }

@@ -8896,4 +8896,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get audioForward15 => '15秒進む';
+
+  @override
+  String get renewCancelIos => '自動更新されます。「設定」からいつでも解約できます。';
+
+  @override
+  String get renewCancelAndroid => '自動更新されます。Google Playからいつでも解約できます。';
 }

@@ -9968,4 +9968,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get audioForward15 => 'Вперёд на 15 секунд';
+
+  @override
+  String get renewCancelIos =>
+      'Продлевается автоматически. Отменить можно в любой момент в Настройках.';
+
+  @override
+  String get renewCancelAndroid =>
+      'Продлевается автоматически. Отменить можно в любой момент в Google Play.';
 }

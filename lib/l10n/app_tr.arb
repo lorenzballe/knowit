@@ -2146,5 +2146,7 @@
   "lessonFinishCourse": "Kursu bitir",
   "lessonDoneNext": "Tamam, sonraki",
   "lessonListen": "Bu dersi dinle",
-  "audioForward15": "15 saniye ileri"
+  "audioForward15": "15 saniye ileri",
+  "renewCancelIos": "Otomatik yenilenir. İstediğin zaman Ayarlar'dan iptal et.",
+  "renewCancelAndroid": "Otomatik yenilenir. İstediğin zaman Google Play'den iptal et."
 }
