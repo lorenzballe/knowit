@@ -14,7 +14,8 @@
 // Each text is read once for every reader alike, and kept in Storage under
 // the hash of its words and how they were read (voiceClipKey): a story or a
 // lesson heard by a thousand readers is paid for once. The voice is the
-// books' (books.ts): Finley on Eleven v4 Turbo, made for long passages.
+// books' (books.ts): Google Cloud Text-to-Speech (tts.ts), or with the
+// server switch `audio.elevenlabs` on, Finley on Eleven v4 Turbo.
 //
 // What it may cost. The voice keeps to its own month of characters
 // (`voice.monthChars`, VOICE_MONTH_CHARS in limits.ts), counted in
@@ -57,8 +58,8 @@ const MADE_WITH = [
 ].join('|');
 
 /** The name a clip is kept under: the hash of how it is read and what. */
-export function voiceClipKey(text: string): string {
-  return createHash('sha256').update(`${MADE_WITH}\n${text}`).digest('hex');
+export function voiceClipKey(text: string, madeWith: string = MADE_WITH): string {
+  return createHash('sha256').update(`${madeWith}\n${text}`).digest('hex');
 }
 
 /** The most one clip reads: a desk of the day's stories, a lesson, the
@@ -350,7 +351,7 @@ const WAIT_STEP_MS = 1_500;
 /** [text]'s clip: the one kept, at no cost; else one read now, within the
  * month's characters, and kept for every reader after. */
 export async function voiceClipFor(text: string, label: string, m: VoiceMaking): Promise<{ clip: BookClip; made: boolean }> {
-  const key = voiceClipKey(text);
+  const key = voiceClipKey(text, m.voice.madeWith);
   const kept = await m.shelf.find(key);
   if (kept) return { clip: kept, made: false };
   if (!(await m.shelf.ready())) throw new ShelfMissing();

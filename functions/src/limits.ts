@@ -11,6 +11,15 @@ export const MONTH_BUDGET_USD = 15;
 /** The most a day (UTC) may spend. */
 export const DAY_BUDGET_USD = 1;
 
+// The voice is Google Cloud Text-to-Speech now (tts.ts), unless the server
+// switch `audio.elevenlabs` says ElevenLabs: Chirp 3: HD reads the first
+// million characters of every month free and charges $30 a million after
+// (2026). The three months below come to 950,000 together, Listen's,
+// the books' and the news' and courses', so the voice stays inside the free
+// million; raising any knob costs $0.03 a thousand past it. On ElevenLabs
+// the plan's own characters are the bound, and the knobs would want
+// lowering to it. What follows was written for ElevenLabs' prices.
+//
 // What the voice may read, in characters, for Listen (listen.ts): the day's
 // five read aloud by ElevenLabs, which charges by the character, $0.08 for a
 // thousand on Eleven v4. Each card is read once for everybody and kept, so
@@ -22,7 +31,7 @@ export const DAY_BUDGET_USD = 1;
 // number here, and nothing else.
 
 /** The most a calendar month (UTC) may have read aloud. */
-export const LISTEN_MONTH_CHARS = 250_000;
+export const LISTEN_MONTH_CHARS = 300_000;
 
 /** The most a day (UTC) may have read aloud. */
 export const LISTEN_DAY_CHARS = 25_000;
@@ -46,7 +55,7 @@ export const LISTEN_CARDS_PER_DAY = 15;
 // the books' alone, and switching Listen on means a plan that holds both.
 
 /** The most a calendar month (UTC) may have read aloud for books. */
-export const BOOK_AUDIO_MONTH_CHARS = 120_000;
+export const BOOK_AUDIO_MONTH_CHARS = 300_000;
 
 // What the voice may read for the news and the courses (voice.ts): a story,
 // a desk's stories, the week's briefing or a lesson, read by ElevenLabs on
@@ -58,7 +67,7 @@ export const BOOK_AUDIO_MONTH_CHARS = 120_000;
 // overdrawn. Once it is spent nothing new is read until it turns.
 
 /** The most a calendar month (UTC) may have read aloud for the news and the courses. */
-export const VOICE_MONTH_CHARS = 200_000;
+export const VOICE_MONTH_CHARS = 350_000;
 
 /** Clips of the news and the courses one reader may ask to hear in a UTC
  * day, by plan (the knobs `voice.freePerDay`, `voice.trialPerDay`,

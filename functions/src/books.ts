@@ -31,7 +31,8 @@
 // before still plays. The caller's network address has a day's characters of
 // new audio of its own, shared with Listen (`audio.perAddressDayChars`).
 //
-// The voice is Listen's (listen.ts): Finley, "Articulate Anchor", on Eleven
+// The voice is Listen's: Google Cloud Text-to-Speech (tts.ts), or, with the
+// server switch `audio.elevenlabs` on, ElevenLabs (listen.ts): Finley, "Articulate Anchor", on Eleven
 // v4 Turbo, which reads long passages naturally at half the price of v4. The
 // key is Listen's too: without it every call says "not configured", and the
 // phone hides listening; with a key but no credit, it is calmly "not
@@ -47,6 +48,7 @@ import { type DocumentSnapshot, FieldValue, type Firestore } from 'firebase-admi
 import { type Bank, parseDate } from './bank.js';
 import { BOOK_AUDIO_MONTH_CHARS } from './limits.js';
 import { AddressSpent, type Gate } from './meter.js';
+import { mp3Seconds } from './tts.js';
 import {
   type BucketLike,
   type CharSpend,
@@ -84,17 +86,18 @@ const MADE_WITH = [
 ].join('|');
 
 /** The name a part's clip is kept under: the hash of how it is read and what. */
-export function bookClipKey(text: string): string {
-  return createHash('sha256').update(`${MADE_WITH}\n${text}`).digest('hex');
+export function bookClipKey(text: string, madeWith: string = MADE_WITH): string {
+  return createHash('sha256').update(`${madeWith}\n${text}`).digest('hex');
 }
 
 /** The most one clip reads: well past any part the gate lets through (520
  * words), and a stop for one that is not a part. */
 export const MOST_PART = 6000;
 
-/** About how long a clip plays: the audio is MP3 at a steady 128 kbps. */
+/** About how long a clip plays: the MP3 at the steady bitrate of its first
+ * frame (128 kbps from ElevenLabs, 32 from Google; tts.ts, mp3Seconds). */
 export function secondsOf(audio: Buffer): number {
-  return Math.round((audio.length * 8) / 128_000);
+  return mp3Seconds(audio);
 }
 
 // ── The summary ──────────────────────────────────────────────────────────
@@ -556,7 +559,7 @@ const WAIT_STEP_MS = 1_500;
  */
 export async function bookClipFor(summary: Summary, part: number, m: BookMaking): Promise<{ clip: BookClip; made: boolean }> {
   const texts = summary.parts.map((_, i) => spokenPart(summary, i) ?? '');
-  const keys = texts.map(bookClipKey);
+  const keys = texts.map((t) => bookClipKey(t, m.voice.madeWith));
   const key = keys[part];
   const text = texts[part];
   if (key === undefined || !text) throw new RangeError(`no part ${part} in ${summary.book}`);

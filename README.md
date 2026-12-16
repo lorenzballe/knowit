@@ -1472,7 +1472,17 @@ passed over and the player says so. In the bank as it ships, 934 drawn
 cards are live, 93 lose a sentence or more, and none is left with nothing
 to hear.
 
-The voice is ElevenLabs' (`functions/src/listen.ts`): Finley, "Articulate
+The voice is Google Cloud Text-to-Speech now (`functions/src/tts.ts`):
+Chirp 3: HD Charon, read as the functions' own service account with no key,
+the first million characters of a month free and $30 a million after; the
+months of Listen, the books and the news together stay inside the free
+million. The *Cloud deploy* workflow switches the API on when it may and
+says after the deploy whether Google reads; otherwise switch it on at
+https://console.cloud.google.com/apis/library/texttospeech.googleapis.com?project=astuto-3d398 .
+With the server switch `audio.elevenlabs` on (docs/REMOTE.md) the voice is
+ElevenLabs' again, as described below.
+
+The ElevenLabs voice (`functions/src/listen.ts`): Finley, "Articulate
 Anchor", a calm, crisp British voice made for explainers, on Eleven v4, its
 newest model. Each clip is made once, for every reader alike, kept in
 Firebase Storage under the hash of its words and voice, so a card whose

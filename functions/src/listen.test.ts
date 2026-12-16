@@ -36,6 +36,7 @@ import {
   VoiceRefused,
 } from './listen.js';
 import { addressGate, memoryMeter } from './meter.js';
+import { BOOK_AUDIO_MONTH_CHARS, VOICE_MONTH_CHARS } from './limits.js';
 
 const DAY = '2026-11-27';
 
@@ -132,8 +133,9 @@ test('a card whose words change is heard anew, and only the part that changed is
 
 test('the characters have a hard stop: so many a day and a month, held before a clip is read, and nothing read past them', async () => {
   assert.deepEqual(CHAR_LIMITS, { day: LISTEN_DAY_CHARS, month: LISTEN_MONTH_CHARS });
-  // Under the Creator plan's 275,000 a month, so the plan is never overdrawn.
-  assert.ok(LISTEN_MONTH_CHARS <= 275_000);
+  // Listen's, the books' and the news' months together inside Google's free
+  // million characters a month (limits.ts), so the voice costs nothing.
+  assert.ok(LISTEN_MONTH_CHARS + BOOK_AUDIO_MONTH_CHARS + VOICE_MONTH_CHARS <= 1_000_000);
   assert.ok(LISTEN_DAY_CHARS <= LISTEN_MONTH_CHARS / 10);
 
   const l = listening({ ledger: memoryCharLedger({ day: 1_000_000, month: 300 }) });

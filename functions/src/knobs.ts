@@ -61,13 +61,13 @@ export const TUNABLES = {
   'ai.perAddressDay': { default: 100, min: 0, max: 100_000 },
   /** Characters Listen may have read aloud in a UTC day, for everybody. */
   'listen.dayChars': { default: LISTEN_DAY_CHARS, min: 0, max: 10_000_000 },
-  /** Characters Listen may have read aloud in a calendar month: under what the ElevenLabs plan holds. */
+  /** Characters Listen may have read aloud in a calendar month: within what the voice's plan holds (Google's free million a month, limits.ts). */
   'listen.monthChars': { default: LISTEN_MONTH_CHARS, min: 0, max: 100_000_000 },
   /** Cards one account on a trial may hear in a day: the day's five. */
   'listen.trialCardsPerDay': { default: 5, min: 1, max: 50 },
   /** Cards one account on Astute+ may hear in a day: today's, tomorrow's and a few more. */
   'listen.plusCardsPerDay': { default: LISTEN_CARDS_PER_DAY, min: 1, max: 100 },
-  /** Characters the books may have read aloud in a calendar month: under what the ElevenLabs plan holds. */
+  /** Characters the books may have read aloud in a calendar month: within what the voice's plan holds (Google's free million a month, limits.ts). */
   'books.monthChars': { default: BOOK_AUDIO_MONTH_CHARS, min: 0, max: 100_000_000 },
   /** Parts of books one account on the free plan may ask to hear in a day: the week's book and some first parts. */
   'books.freePartsPerDay': { default: 12, min: 0, max: 200 },
@@ -75,7 +75,7 @@ export const TUNABLES = {
   'books.trialPartsPerDay': { default: 24, min: 0, max: 500 },
   /** The same on Astute+. */
   'books.plusPartsPerDay': { default: 60, min: 0, max: 1000 },
-  /** Characters the news and the courses may have read aloud in a calendar month (voice.ts): under what the ElevenLabs plan holds. */
+  /** Characters the news and the courses may have read aloud in a calendar month (voice.ts): within what the voice's plan holds (Google's free million a month, limits.ts). */
   'voice.monthChars': { default: VOICE_MONTH_CHARS, min: 0, max: 100_000_000 },
   /** Clips of the news and the courses an account on the free plan may ask to hear in a day. */
   'voice.freePerDay': { default: VOICE_FREE_PER_DAY, min: 0, max: 500 },
@@ -95,6 +95,8 @@ export type TunableName = keyof typeof TUNABLES;
 export const SWITCHES = {
   /** The calls that spend money or give Astute+ refuse a phone App Check has not vouched for. */
   'appCheck.enforce': { default: false },
+  /** Every clip read by ElevenLabs (with ELEVENLABS_API_KEY) in place of Google Cloud Text-to-Speech (tts.ts), as it was. */
+  'audio.elevenlabs': { default: false },
 } as const satisfies Record<string, { default: boolean }>;
 
 export type SwitchName = keyof typeof SWITCHES;

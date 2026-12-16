@@ -31,9 +31,12 @@
 // ever have the bank's own cards read, each once for everybody: nothing a
 // phone sends is read aloud.
 //
-// Without a key (the Actions secret ELEVENLABS_API_KEY not set, so the deploy
-// kept a stand-in in its place), every call says "not configured" and the
-// phone hides Listen.
+// The voice is Google Cloud Text-to-Speech (tts.ts), which needs no key,
+// unless the server switch `audio.elevenlabs` says ElevenLabs, as it was
+// (below). With Google's API switched off in the project, or with the switch
+// on and no ElevenLabs key (the Actions secret ELEVENLABS_API_KEY not set, so
+// the deploy kept a stand-in in its place), every call says "not
+// configured" and the phone hides Listen.
 
 import { createHash, randomUUID } from 'node:crypto';
 
@@ -89,9 +92,10 @@ const MADE_WITH = [
   'en',
 ].join('|');
 
-/** The name a clip is kept under: the hash of how it is said and what. */
-export function clipKey(text: string): string {
-  return createHash('sha256').update(`${MADE_WITH}\n${text}`).digest('hex');
+/** The name a clip is kept under: the hash of how it is said and what
+ * (ElevenLabs' way, unless a voice names its own). */
+export function clipKey(text: string, madeWith: string = MADE_WITH): string {
+  return createHash('sha256').update(`${madeWith}\n${text}`).digest('hex');
 }
 
 // ── What a card says aloud ───────────────────────────────────────────────
@@ -206,6 +210,10 @@ export function spokenOf(card: Card): Spoken | null {
 
 /** What reads a text aloud. */
 export interface Voice {
+  /** Everything a clip is read with besides its words, when the voice is
+   * not ElevenLabs' (tts.ts, googleMadeWith): part of every clip's key, so
+   * another voice makes new clips and never plays one of the other's. */
+  readonly madeWith?: string;
   /** [text] read: the audio, and the characters it was charged. */
   speak(text: string): Promise<{ audio: Buffer; chars: number }>;
 }
@@ -613,7 +621,7 @@ const PARTS: readonly Part[] = ['question', 'answer'];
  * when ElevenLabs will not read.
  */
 export async function clipsFor(card: string, spoken: Spoken, m: Making): Promise<Clips> {
-  const keys = PARTS.map((p) => clipKey(spoken[p]));
+  const keys = PARTS.map((p) => clipKey(spoken[p], m.voice.madeWith));
   const kept = await Promise.all(keys.map((k) => m.shelf.find(k)));
   const missing = PARTS.filter((_, i) => kept[i] === null);
   const out: Partial<Record<Part, Clip>> = {};

@@ -1,8 +1,10 @@
 # What costs money, and what holds it
 
 Astute spends money in three places: Claude (the answers in Go deeper, the
-weekly coach, the morning's news), ElevenLabs (Listen and the books read
-aloud), and Google Cloud (Firestore, Cloud Functions, Storage). This page lists
+weekly coach, the morning's news), the voice (Listen, the books, the news
+and the courses read aloud: Google Cloud Text-to-Speech, or ElevenLabs with
+the server switch `audio.elevenlabs` on), and Google Cloud (Firestore, Cloud
+Functions, Storage). This page lists
 every path that spends, who can make it spend, what holds it, and the worst
 one person could cost in a day; then how to change the numbers.
 
@@ -23,9 +25,14 @@ The short of it:
   `appCheck.enforce` is switched on, after the consoles below.
 
 Prices used here, as the code has them: Claude Haiku 5.5 is $0.10 a million
-tokens read and $0.50 a million written (`budget.ts`); ElevenLabs is about
-$0.08 a thousand characters on Eleven v4 (Listen) and $0.04 on Eleven v4
-Turbo (books), within the plan bought (`limits.ts`). Firestore's free quota is
+tokens read and $0.50 a million written (`budget.ts`); Google Cloud
+Text-to-Speech, the voice (`tts.ts`), reads Chirp 3: HD's first million
+characters of a month free and $30 a million after (Neural2 a million free,
+then $16; Standard four million free, then $4), and the three months of the
+voice together (950,000) stay inside the free million (`limits.ts`);
+ElevenLabs, with `audio.elevenlabs` on, is about $0.08 a thousand characters
+on Eleven v4 (Listen) and $0.04 on Eleven v4 Turbo (books), within the plan
+bought. Firestore's free quota is
 50,000 reads, 20,000 writes and 20,000 deletes a day; past it, cents per
 100,000 operations ([the price page](https://cloud.google.com/firestore/pricing)).
 
@@ -90,8 +97,9 @@ news keeps the paper it has.
 
 Listen has the same in characters (`listen.dayChars`, `listen.monthChars`,
 counted in `listenSpend/`), and the books their month (`books.monthChars`,
-`bookSpend/`), set under what the ElevenLabs plan holds, so the plan is never
-overdrawn. Past the day, the player says **"That's all the listening for
+`bookSpend/`), and the news and the courses theirs (`voice.monthChars`,
+`voiceSpend/`), together inside Google's free million characters a month, so
+the voice costs nothing until a knob is raised. Past the day, the player says **"That's all the listening for
 today: more tomorrow."**; past the month, that listening is not available
 right now. What was made before still plays.
 
@@ -232,19 +240,20 @@ their defaults and ranges in `tool/remote/parts/server_knobs.json` and
 | `ai.plusPerDay` | 30 | one account on Astute+ |
 | `ai.perAddressDay` | 100 | every account on one address |
 | `listen.dayChars` | 25000 | Listen's day, for everybody |
-| `listen.monthChars` | 250000 | Listen's month, under the ElevenLabs plan |
+| `listen.monthChars` | 300000 | Listen's month, inside Google's free million with the two below |
 | `listen.trialCardsPerDay` | 5 | one account on a trial |
 | `listen.plusCardsPerDay` | 15 | one account on Astute+ |
-| `books.monthChars` | 120000 | the books' month, under the ElevenLabs plan |
+| `books.monthChars` | 300000 | the books' month |
 | `books.freePartsPerDay` | 12 | one account on the free plan |
 | `books.trialPartsPerDay` | 24 | one account on a trial |
 | `books.plusPartsPerDay` | 60 | one account on Astute+ |
-| `voice.monthChars` | 200000 | the news' and the courses' month read aloud (voice.ts), under the ElevenLabs plan |
+| `voice.monthChars` | 350000 | the news' and the courses' month read aloud (voice.ts) |
 | `voice.freePerDay` | 5 | clips of the news and the courses for one account on the free plan, or one the server cannot tell |
 | `voice.trialPerDay` | 30 | the same on a trial |
 | `voice.plusPerDay` | 60 | the same on Astute+ |
 | `audio.perAddressDayChars` | 30000 | new audio for every account on one address |
 | `gift.perAddressMonth` | 5 | gift windows from one address in a month |
+| `audio.elevenlabs` | off | the voice: off, Google Cloud Text-to-Speech (no key); on, ElevenLabs with its key and plan |
 | `appCheck.enforce` | off | the paid calls ask for App Check |
 
 To change one, put it in `remote/app.json` (the app's own tunables sit beside
