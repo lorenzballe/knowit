@@ -358,59 +358,44 @@ class CrosswordOpening extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ChallengeRunningHead(
-            id: game.id,
-            room: room,
-            skill: kit.look.skill,
-            mark: kit.look.mark,
-          ),
+          // The name in the head, as on every challenge's screen.
+          ChallengeRunningHead(id: game.id, room: room, title: kit.look.title),
           Expanded(
             child: SingleChildScrollView(
               key: const ValueKey('crossword-opening'),
-              padding: const EdgeInsets.fromLTRB(24, 18, 24, 24),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
                     upper(context, gameDate(context)),
                     textScaler: scaler,
-                    style: challengeSmallCaps(tone, 11.5),
+                    style: challengeSmallCaps(tone, 12),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    kit.look.title,
-                    key: const ValueKey('crossword-title'),
-                    textScaler: scaler,
-                    style: AppText.display(
-                      size: 34,
-                      weight: FontWeight.w600,
-                      height: 1.08,
-                      spacing: -0.8,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   Text(
                     [
                       l.xwWordCount(grid.entries.length),
                       if (stories.isNotEmpty) l.xwStoryCount(stories.length),
                     ].join(' · '),
+                    key: const ValueKey('crossword-title'),
                     textScaler: scaler,
                     style:
-                        AppText.body(
-                          size: 15,
-                          weight: FontWeight.w500,
-                          height: 1.3,
-                          color: p.inkMuted,
+                        AppText.display(
+                          size: 24,
+                          weight: FontWeight.w600,
+                          height: 1.15,
+                          spacing: -0.4,
+                          color: p.ink,
                         ).copyWith(
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 28),
                   Center(
                     child: ExcludeSemantics(
                       child: CustomPaint(
-                        size: Size(grid.cols * 15.0, grid.rows * 15.0),
+                        size: Size(grid.cols * 28.0, grid.rows * 28.0),
                         painter: _ShapePainter(
                           grid: grid,
                           ink: p.ink,
@@ -419,7 +404,7 @@ class CrosswordOpening extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 32),
                   if (stories.isNotEmpty) ...[
                     ChallengeRule(colour: tone),
                     const SizedBox(height: 8),
@@ -436,9 +421,10 @@ class CrosswordOpening extends StatelessWidget {
                       l.xwEvergreen,
                       textScaler: scaler,
                       style: AppText.body(
-                        size: 15,
+                        size: 16,
+                        weight: FontWeight.w500,
                         height: 1.4,
-                        color: p.inkMuted,
+                        color: p.ink.withValues(alpha: 0.86),
                       ),
                     ),
                   const SizedBox(height: 18),
@@ -446,7 +432,7 @@ class CrosswordOpening extends StatelessWidget {
                     '${l.xwRules} ${l.xwHow}',
                     textScaler: scaler,
                     style: AppText.body(
-                      size: 14,
+                      size: 15,
                       height: 1.45,
                       color: p.inkMuted,
                     ),
@@ -551,16 +537,13 @@ class _ShapePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final double s = size.width / grid.cols;
-    final Paint fill = Paint()..color = tone.withValues(alpha: 0.16);
-    final Paint line = Paint()
-      ..color = ink.withValues(alpha: 0.42)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8;
+    // Filled squares, no outlines: the shape in the page's ink, warmed a
+    // touch by the challenge's tone.
+    final Paint fill = Paint()..color = ink.withValues(alpha: 0.14);
     for (final Square c in grid.cells) {
-      final Rect r = Rect.fromLTWH(c.$2 * s, c.$1 * s, s, s).deflate(1);
-      final RRect rr = RRect.fromRectAndRadius(r, const Radius.circular(2));
+      final Rect r = Rect.fromLTWH(c.$2 * s, c.$1 * s, s, s).deflate(1.2);
+      final RRect rr = RRect.fromRectAndRadius(r, const Radius.circular(3));
       canvas.drawRRect(rr, fill);
-      canvas.drawRRect(rr, line);
     }
   }
 
@@ -825,18 +808,13 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
             ),
           ),
         ),
-        ChallengeRunningHead(
-          id: game.id,
-          room: room,
-          skill: kit.look.skill,
-          mark: kit.look.mark,
-        ),
+        ChallengeRunningHead(id: game.id, room: room, title: kit.look.title),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 16, 0),
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
           child: Row(
             children: [
-              Icon(Icons.timer_outlined, size: 16, color: p.inkMuted),
-              const SizedBox(width: 5),
+              Icon(Icons.timer_outlined, size: 18, color: p.inkMuted),
+              const SizedBox(width: 6),
               ValueListenableBuilder<int>(
                 valueListenable: game.seconds,
                 builder: (context, s, _) => Text(
@@ -846,9 +824,9 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
                   semanticsLabel: '${l.xwTime} ${crosswordClock(s)}',
                   style:
                       AppText.body(
-                        size: 15,
+                        size: 17,
                         weight: FontWeight.w600,
-                        color: p.inkMuted,
+                        color: p.ink,
                       ).copyWith(
                         fontFeatures: const [FontFeature.tabularFigures()],
                       ),
@@ -966,9 +944,8 @@ class _Aside extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(
-              color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+              color: p.ink.withValues(alpha: p.isDark ? 0.09 : 0.06),
               borderRadius: BorderRadius.circular(99),
-              border: Border.all(color: p.line, width: 0.8),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -980,7 +957,7 @@ class _Aside extends StatelessWidget {
                   textScaler: MediaQuery.textScalerOf(context)
                       .clamp(maxScaleFactor: 1.2),
                   style: AppText.body(
-                    size: 13.5,
+                    size: 14,
                     weight: FontWeight.w600,
                     color: p.ink,
                   ),
@@ -1030,9 +1007,9 @@ class CrosswordGrid extends StatelessWidget {
       maxHeight / grid.rows,
       48.0,
     ].reduce((a, b) => a < b ? a : b).floorToDouble();
-    final Color square = p.isDark
-        ? Color.alphaBlend(p.ink.withValues(alpha: 0.08), p.surface)
-        : p.surfaceRaised;
+    // A wash of the ink rather than a colour of its own, so the squares
+    // read on the page and on the report's panel alike.
+    final Color square = p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08);
     final Color word = Color.alphaBlend(
       accent.vivid.withValues(alpha: p.isDark ? 0.20 : 0.16),
       square,
@@ -1065,7 +1042,6 @@ class CrosswordGrid extends StatelessWidget {
                     : (entry?.covers(s.$1, s.$2) ?? false)
                     ? word
                     : square,
-                edge: s == at ? shown : p.lineStrong,
                 ink: p.ink,
                 shownInk: shown,
                 label: l.xwSquare(
@@ -1090,7 +1066,6 @@ class _Cell extends StatelessWidget {
     required this.letter,
     required this.revealed,
     required this.ground,
-    required this.edge,
     required this.ink,
     required this.shownInk,
     required this.label,
@@ -1102,7 +1077,6 @@ class _Cell extends StatelessWidget {
   final String? letter;
   final bool revealed;
   final Color ground;
-  final Color edge;
   final Color ink;
   final Color shownInk;
   final String label;
@@ -1123,8 +1097,7 @@ class _Cell extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: ground,
-              borderRadius: BorderRadius.circular(side * 0.12),
-              border: Border.all(color: edge, width: 0.8),
+              borderRadius: BorderRadius.circular(side * 0.14),
             ),
             child: Stack(
               children: [
@@ -1136,7 +1109,7 @@ class _Cell extends StatelessWidget {
                       '$number',
                       textScaler: TextScaler.noScaling,
                       style: AppText.body(
-                        size: (side * 0.24).clamp(6.0, 11.0),
+                        size: (side * 0.26).clamp(8.0, 12.0),
                         weight: FontWeight.w600,
                         height: 1,
                         color: ink.withValues(alpha: 0.7),
@@ -1156,19 +1129,6 @@ class _Cell extends StatelessWidget {
                           height: 1,
                           color: revealed ? shownInk : ink,
                         ),
-                      ),
-                    ),
-                  ),
-                if (revealed)
-                  Positioned(
-                    right: side * 0.1,
-                    bottom: side * 0.1,
-                    child: Container(
-                      width: (side * 0.1).clamp(2.0, 4.0),
-                      height: (side * 0.1).clamp(2.0, 4.0),
-                      decoration: BoxDecoration(
-                        color: shownInk,
-                        shape: BoxShape.circle,
                       ),
                     ),
                   ),
@@ -1217,7 +1177,6 @@ class _ClueBar extends StatelessWidget {
             ? Color.alphaBlend(p.ink.withValues(alpha: 0.07), p.surface)
             : p.surfaceRaised,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: p.line, width: 0.8),
       ),
       child: Row(
         children: [
@@ -1242,7 +1201,7 @@ class _ClueBar extends StatelessWidget {
                       key: const ValueKey('crossword-clue-label'),
                       maxLines: 1,
                       textScaler: scaler,
-                      style: challengeSmallCaps(tone, 10.5),
+                      style: challengeSmallCaps(tone, 12),
                     ),
                     const SizedBox(height: 3),
                     Text(
@@ -1252,7 +1211,7 @@ class _ClueBar extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textScaler: scaler,
                       style: AppText.display(
-                        size: 16,
+                        size: 17,
                         weight: FontWeight.w500,
                         height: 1.25,
                         color: p.ink,

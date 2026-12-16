@@ -432,14 +432,18 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
       actions: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // Two answers, one shape and one face: neither is coloured
+          // before it is given. The one given takes the verdict's colour
+          // for a moment, and lets it go.
           Row(
             children: [
               Expanded(
                 child: _SayTile(
                   key: const ValueKey('sixty-false'),
                   label: l.sayFalse,
-                  colour: challengeWrong(kit.palette),
                   icon: Icons.close_rounded,
+                  told: _leaving?.said == false ? _told : null,
+                  verdict: _verdict,
                   onTap: () => _say(false),
                 ),
               ),
@@ -448,8 +452,9 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                 child: _SayTile(
                   key: const ValueKey('sixty-true'),
                   label: l.sayTrue,
-                  colour: challengeRight(kit.palette),
                   icon: Icons.check_rounded,
+                  told: _leaving?.said == true ? _told : null,
+                  verdict: _verdict,
                   onTap: () => _say(true),
                 ),
               ),
@@ -511,7 +516,7 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
                   Text(
                     v ? l.gameRight : l.gameWrong,
                     style: AppText.body(
-                      size: 14,
+                      size: 15,
                       weight: FontWeight.w700,
                       height: 1.2,
                       color: on,
@@ -589,27 +594,44 @@ class _SixtyPlayState extends State<_SixtyPlay> with TickerProviderStateMixin {
   }
 }
 
-/// The minute running down: a hairline the width of the page emptying
-/// towards the left, and the time left at its end, in tabular figures.
-/// No title, no "60": only what is left.
+/// The minute running down: a rule the width of the page emptying towards
+/// the left, in the page's ink, and the time left at its end in large
+/// tabular figures. In the last ten seconds both warm, a second at a time,
+/// to the alert, and each new second lands with a small beat; nothing
+/// moves but the rule for a reader who asked for less motion.
 class _SixtyClock extends StatelessWidget {
   const _SixtyClock({required this.game});
 
   final SixtyChallenge game;
+
+  /// From how many seconds left the clock warns.
+  static const int _late = 10;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
     final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final bool calm = MediaQuery.disableAnimationsOf(context);
     return AnimatedBuilder(
       animation: game.clock,
       builder: (context, _) {
         final int secs = game.secondsLeft;
-        final double left = game.left / SixtyRound.seconds;
-        // The last ten seconds in the alert.
-        final bool late = secs <= 10 && secs > 0;
-        final Color colour = late ? challengeWrong(p) : p.ink;
+        final double leftS = game.left;
+        final double left = leftS / SixtyRound.seconds;
+        // How far into the warning: none until ten seconds are left, then
+        // eased in over that one second, so the colour never snaps.
+        final double warn = secs <= 0
+            ? 0
+            : Curves.easeOutCubic.transform(
+                (_late - leftS + 1).clamp(0.0, 1.0),
+              );
+        final Color colour = Color.lerp(p.ink, challengeWrong(p), warn)!;
+        // Each new second of the warning lands with a small beat.
+        final double since = 1 - (leftS - leftS.floor());
+        final double beat = calm || warn == 0 || secs == 0
+            ? 0
+            : 1 - Curves.easeOutCubic.transform((since / 0.3).clamp(0.0, 1.0));
         final String shown =
             '${secs ~/ 60}:${(secs % 60).toString().padLeft(2, '0')}';
         return Semantics(
@@ -623,25 +645,31 @@ class _SixtyClock extends StatelessWidget {
                   child: CustomPaint(
                     painter: _ClockRule(
                       left: left,
-                      track: p.ink.withValues(alpha: p.isDark ? 0.10 : 0.07),
-                      colour: late
-                          ? colour
-                          : ChallengeToneScope.maybeOf(context)?.on(p) ?? p.ink,
+                      track: p.ink.withValues(alpha: p.isDark ? 0.10 : 0.08),
+                      colour: colour,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
-              Text(
-                shown,
-                key: const ValueKey('sixty-clock'),
-                textScaler: scaler.clamp(maxScaleFactor: 1.1),
-                style: AppText.body(
-                  size: 15,
-                  weight: FontWeight.w700,
-                  height: 1,
-                  color: late ? colour : p.ink.withValues(alpha: 0.86),
-                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              const SizedBox(width: 16),
+              Transform.scale(
+                scale: 1 + 0.08 * beat,
+                alignment: Alignment.centerRight,
+                child: Text(
+                  shown,
+                  key: const ValueKey('sixty-clock'),
+                  textScaler: scaler.clamp(maxScaleFactor: 1.1),
+                  style:
+                      AppText.body(
+                        size: 22,
+                        weight: FontWeight.w700,
+                        height: 1,
+                        spacing: -0.2,
+                        color: colour,
+                      ).copyWith(
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                ),
               ),
             ],
           ),
@@ -651,8 +679,8 @@ class _SixtyClock extends StatelessWidget {
   }
 }
 
-/// The rule the minute runs down: a hairline the whole way, and over it,
-/// from the left, what is left of the minute.
+/// The rule the minute runs down: a faint track the whole way, and over
+/// it, from the left, what is left of the minute.
 class _ClockRule extends CustomPainter {
   const _ClockRule({
     required this.left,
@@ -721,21 +749,27 @@ class _SixtyClaim extends StatelessWidget {
   }
 }
 
-/// An answer: a flat tile on the page's own face, the word alone in its
-/// colour. Under the finger it sinks a little and takes on its colour.
+/// An answer: a tile on the page's own face, the same for True and False
+/// — its mark and word in the page's ink. Under the finger it sinks a
+/// little and its face deepens; once it is the answer given, it takes the
+/// verdict's colour for a moment ([told]) and lets it go.
 class _SayTile extends StatefulWidget {
   const _SayTile({
     super.key,
     required this.label,
-    required this.colour,
     required this.icon,
     required this.onTap,
+    this.told,
+    this.verdict,
   });
 
   final String label;
-  final Color colour;
   final IconData icon;
   final VoidCallback onTap;
+
+  /// The verdict's time on screen, where this was the answer given.
+  final Animation<double>? told;
+  final bool? verdict;
 
   @override
   State<_SayTile> createState() => _SayTileState();
@@ -748,21 +782,32 @@ class _SayTileState extends State<_SayTile> {
     if (_down != down) setState(() => _down = down);
   }
 
+  /// How strongly the verdict shows at [t] of its time: in quickly, held,
+  /// then out slowly.
+  static double _strength(double t) => t <= 0 || t >= 1
+      ? 0
+      : t < 0.12
+      ? Curves.easeOut.transform(t / 0.12)
+      : t < 0.4
+      ? 1
+      : Curves.easeInOut.transform((1 - t) / 0.6);
+
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final bool calm = MediaQuery.disableAnimationsOf(context);
     final Duration quick = calm
         ? Duration.zero
-        : const Duration(milliseconds: 110);
-    // Filled and tonal: the answer's own colour as a wash, its word and
-    // mark in that colour; under the finger the wash deepens.
-    final Color face = Color.alphaBlend(
-      widget.colour.withValues(
-        alpha: _down ? (p.isDark ? 0.30 : 0.22) : (p.isDark ? 0.16 : 0.11),
+        : const Duration(milliseconds: 140);
+    final Color base = Color.alphaBlend(
+      p.ink.withValues(
+        alpha: _down ? (p.isDark ? 0.17 : 0.12) : (p.isDark ? 0.09 : 0.06),
       ),
       p.surface,
     );
+    final Animation<double> told =
+        widget.told ?? const AlwaysStoppedAnimation(0);
+    final bool? v = widget.verdict;
     return Semantics(
       button: true,
       label: widget.label,
@@ -777,40 +822,61 @@ class _SayTileState extends State<_SayTile> {
         child: AnimatedScale(
           scale: _down && !calm ? 0.97 : 1,
           duration: quick,
-          curve: Curves.easeOut,
-          child: AnimatedContainer(
-            duration: quick,
-            curve: Curves.easeOut,
-            height: 68,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: face,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(widget.icon, size: 20, color: widget.colour),
-                    const SizedBox(width: 8),
-                    Text(
-                      widget.label,
-                      maxLines: 1,
-                      style: AppText.body(
-                        size: 17,
-                        weight: FontWeight.w700,
-                        height: 1,
-                        spacing: 0.1,
-                        color: widget.colour,
-                      ),
-                    ),
-                  ],
+          curve: Curves.easeOutCubic,
+          child: AnimatedBuilder(
+            animation: told,
+            builder: (context, _) {
+              final double k = v == null ? 0 : _strength(told.value);
+              final Color hue = v == true
+                  ? challengeRight(p)
+                  : challengeWrong(p);
+              // The verdict's colour whole, never a wash of it: a wash
+              // of red or green on the dark page reads as mud.
+              final Color on =
+                  ThemeData.estimateBrightnessForColor(hue) == Brightness.dark
+                  ? Colors.white
+                  : const Color(0xFF0B0B0C);
+              final Color face = Color.lerp(base, hue, k)!;
+              final Color ink = Color.lerp(p.ink, on, k)!;
+              return AnimatedContainer(
+                duration: quick,
+                curve: Curves.easeOutCubic,
+                height: 64,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: face,
+                  borderRadius: BorderRadius.circular(20),
                 ),
-              ),
-            ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          widget.icon,
+                          size: 20,
+                          color: k > 0 ? ink : p.ink.withValues(alpha: 0.7),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          widget.label,
+                          maxLines: 1,
+                          style: AppText.body(
+                            size: 17,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: 0,
+                            color: ink,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
       ),
