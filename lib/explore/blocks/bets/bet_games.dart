@@ -237,9 +237,12 @@ abstract class BetChallenge extends ChallengeGame {
   /// came to, and why.
   Widget card(BuildContext context, int i, {String? told}) {
     final Pill p = cards[i].pill;
+    final bool? came = told == null ? null : rightAt(i);
     return SubjectCard(
       key: ValueKey('$id-card-${p.id}'),
       pill: p,
+      // Once told, the verdict at the card's head, as on every game.
+      trailing: came == null ? null : GameVerdictBadge(right: came),
       child: told == null
           ? SubjectWords(text: p.question, ink: p.ink)
           : SubjectTold(
@@ -525,13 +528,22 @@ class _Half extends StatelessWidget {
           : '${pill.question} ${l.biggerAsk}',
       excludeSemantics: true,
       onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: GamePress(
         onTap: onTap,
         child: SubjectCard(
           pill: pill,
-          picked: mine,
-          trailing: big ? SubjectTag(pill: pill, text: l.betsBigger) : null,
+          // Once picked, the pick carries its verdict at its head and the
+          // bigger one says so: no ring round either.
+          trailing: done && (big || mine)
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (big) SubjectTag(pill: pill, text: l.betsBigger),
+                    if (big && mine) const SizedBox(width: 10),
+                    if (mine) GameVerdictBadge(right: big),
+                  ],
+                )
+              : null,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1207,9 +1219,9 @@ class RangeChallenge extends BetChallenge {
                     overflow: TextOverflow.ellipsis,
                     textScaler: scaler.clamp(maxScaleFactor: 1.3),
                     style: AppText.label(
-                      size: 10,
+                      size: 12,
                       spacing: 1.3,
-                      color: kit.palette.ink.withValues(alpha: 0.48),
+                      color: kit.palette.inkMuted,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -1251,8 +1263,8 @@ class RangeChallenge extends BetChallenge {
             for (final RangeWidth w in widths) l.rangeOption(w.half, w.pays),
           ],
           selected: at,
-          height: 46,
-          labelSize: 13.5,
+          height: 48,
+          labelSize: 14,
           onPick: open
               ? (j) {
                   if (j == at) return;

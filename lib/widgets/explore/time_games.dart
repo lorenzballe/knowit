@@ -356,7 +356,13 @@ class _InOrderPlayState extends State<_InOrderPlay> {
       status: GameStatus(
         prompt,
         key: const ValueKey('in-order-prompt'),
-        verdict: _told && _game.right == n ? true : null,
+        verdict: !_told
+            ? null
+            : _game.right == n
+            ? true
+            : _game.right == 0
+            ? false
+            : null,
       ),
       body: LayoutBuilder(
         builder: (context, box) {
@@ -433,9 +439,8 @@ class _Moment extends StatelessWidget {
       ].join(' '),
       excludeSemantics: true,
       onTap: told ? null : onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
+      child: GamePress(
+        onTap: told ? null : onTap,
         child: SubjectCard(
           pill: line.pill,
           small: true,
@@ -470,7 +475,6 @@ class _Place extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final Color ink = pill.ink;
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.2);
@@ -490,18 +494,8 @@ class _Place extends StatelessWidget {
               color: ink,
             ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
-          const SizedBox(width: 8),
-          Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(color: p.surface, shape: BoxShape.circle),
-            alignment: Alignment.center,
-            child: GameVerdictGlyph(
-              right: ok,
-              colour: ok ? challengeRight(p) : challengeWrong(p),
-              size: 12,
-            ),
-          ),
+          const SizedBox(width: 10),
+          GameVerdictBadge(right: ok),
         ],
       );
     }
