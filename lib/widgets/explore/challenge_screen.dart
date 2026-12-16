@@ -472,17 +472,15 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     final GameKit kit = _kit(room, p);
     final Widget shown = switch (_moment) {
       GameMoment.intro => _intro(context, room, p),
-      GameMoment.play => GameAnswerFeedback(
-        right: challengeRight(p),
-        wrong: challengeWrong(p),
-        child: _game.play(context, kit),
-      ),
+      // The verdict is told where the answer was given — on the button,
+      // on the card — never by washing the whole screen in a colour.
+      GameMoment.play => _game.play(context, kit),
       GameMoment.result => _result(context, kit),
     };
     return AnimatedSwitcher(
-      duration: _motion(220),
+      duration: _motion(320),
       // The moment going is gone quickly, so the two never read as one.
-      reverseDuration: _motion(150),
+      reverseDuration: _motion(200),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeOut,
       layoutBuilder: (current, previous) =>
@@ -609,7 +607,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           textScaler: scaler,
                           style:
                               AppText.body(
-                                size: 13,
+                                size: 14,
                                 weight: FontWeight.w600,
                                 height: 1.2,
                                 color: p.ink.withValues(alpha: 0.7),
@@ -1009,10 +1007,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                           overflow: TextOverflow.ellipsis,
                           textScaler: scaler.clamp(maxScaleFactor: 1.3),
                           style: AppText.body(
-                            size: 12,
+                            size: 13,
                             weight: FontWeight.w600,
                             height: 1.2,
-                            color: ink.withValues(alpha: 0.52),
+                            color: ink.withValues(alpha: 0.56),
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -1072,10 +1070,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                   key: ValueKey('$_id-verdict'),
                   textScaler: scaler.clamp(maxScaleFactor: 1.3),
                   style: AppText.display(
-                    size: 30,
+                    size: 34,
                     weight: FontWeight.w600,
-                    height: 1.1,
-                    spacing: -0.6,
+                    height: 1.08,
+                    spacing: -0.8,
                     color: kit.ink,
                   ),
                 ),
@@ -1227,7 +1225,7 @@ class _PersonalBest extends StatelessWidget {
         text,
         textAlign: TextAlign.center,
         style: AppText.body(
-          size: 12.5,
+          size: 13,
           weight: FontWeight.w700,
           height: 1.1,
           color: green,
@@ -1265,7 +1263,7 @@ class _Tomorrow extends StatelessWidget {
         textAlign: TextAlign.center,
         textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4),
         style: AppText.body(
-          size: 13.5,
+          size: 15,
           weight: FontWeight.w600,
           height: 1.25,
           color: p.inkMuted,
@@ -1298,6 +1296,9 @@ class ChallengeRunningHead extends StatelessWidget {
   final String? title;
   final String? count;
 
+  /// The name's size: a page's title, never a caption.
+  static const double _titleSize = 28;
+
   /// Right answers in a row, shown as a combo from two.
   final int streak;
 
@@ -1314,47 +1315,37 @@ class ChallengeRunningHead extends StatelessWidget {
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.3);
     if (skill != null) {
+      // Over a moment that sets the name large itself: the skill as a
+      // quiet eyebrow — the mark in the challenge's tone, the word in the
+      // page's muted ink — never a coloured chip.
       final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
-      final Color chip = tone?.vivid ?? p.inverse;
-      final Color chipInk = tone?.ink ?? p.onInverse;
+      final Color markInk = tone?.on(p) ?? p.inkMuted;
       return Padding(
         padding: EdgeInsets.only(top: room.top, left: 20, right: 70),
         child: SizedBox(
           height: room.head - room.top,
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(10, 7, 13, 7),
-              decoration: BoxDecoration(
-                color: chip,
-                borderRadius: BorderRadius.circular(99),
-                boxShadow: gameLift(gameLedge(chip), dy: 3),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (mark != null) ...[
-                    ChallengeMarkView(mark: mark, colour: chipInk, size: 15),
-                    const SizedBox(width: 7),
-                  ],
-                  Flexible(
-                    child: Text(
-                      upper(context, skill),
-                      key: ValueKey('$id-skill'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textScaler: scaler,
-                      style: AppText.label(
-                        size: 11,
-                        weight: FontWeight.w800,
-                        spacing: 1.3,
-                        color: chipInk,
-                      ),
-                    ),
+          child: Row(
+            children: [
+              if (mark != null) ...[
+                ChallengeMarkView(mark: mark, colour: markInk, size: 16),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: Text(
+                  upper(context, skill),
+                  key: ValueKey('$id-skill'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textScaler: scaler,
+                  style: AppText.label(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    spacing: 1.4,
+                    color: p.inkMuted,
                   ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
         ),
       );
@@ -1365,9 +1356,9 @@ class ChallengeRunningHead extends StatelessWidget {
         height: room.head - room.top,
         child: Row(
           children: [
-            // The name whole: a long one ("Platziere deinen Einsatz" beside
-            // "1 von 4" on a small phone) gives way by a size or two rather
-            // than lose its end to an ellipsis.
+            // The name large, as a page's title: a long one ("Platziere
+            // deinen Einsatz" beside "1 von 4" on a small phone) gives way
+            // by a size or two rather than lose its end to an ellipsis.
             Expanded(
               child: LayoutBuilder(
                 builder: (context, box) {
@@ -1376,14 +1367,14 @@ class ChallengeRunningHead extends StatelessWidget {
                     size: size,
                     weight: FontWeight.w600,
                     height: 1.1,
-                    spacing: -0.3 * size / 22,
+                    spacing: -0.5 * size / 26,
                     color: p.ink,
                   );
                   final TextPainter t = TextPainter(
                     text: TextSpan(
                       text: name,
                       style: DefaultTextStyle.of(context).style
-                          .merge(style(19)),
+                          .merge(style(_titleSize)),
                     ),
                     textDirection: Directionality.of(context),
                     textScaler: scaler,
@@ -1392,8 +1383,11 @@ class ChallengeRunningHead extends StatelessWidget {
                   final double wide = t.width;
                   t.dispose();
                   final double size = wide <= box.maxWidth || wide == 0
-                      ? 19
-                      : (19 * box.maxWidth / wide * 0.98).clamp(15.0, 19.0);
+                      ? _titleSize
+                      : (_titleSize * box.maxWidth / wide * 0.98).clamp(
+                          20.0,
+                          _titleSize,
+                        );
                   return Text(
                     name,
                     maxLines: 1,
@@ -1416,16 +1410,13 @@ class ChallengeRunningHead extends StatelessWidget {
                 count,
                 key: ValueKey('$id-count'),
                 textScaler: scaler,
-                style:
-                    AppText.body(
-                      size: 13,
-                      weight: FontWeight.w600,
-                      height: 1,
-                      spacing: 0.1,
-                      color: p.ink.withValues(alpha: 0.56),
-                    ).copyWith(
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
+                style: AppText.body(
+                  size: 15,
+                  weight: FontWeight.w600,
+                  height: 1,
+                  spacing: 0.1,
+                  color: p.inkMuted,
+                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ],
           ],
@@ -1599,19 +1590,17 @@ class GameStreak extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ChallengeTone? tone = ChallengeToneScope.maybeOf(context);
-    final Color colour = tone?.vivid ?? const Color(0xFFFF8A1F);
     final bool calm = MediaQuery.disableAnimationsOf(context);
-    // Quiet: the flame in the challenge's colour and the run in the
-    // page's ink, beside the count rather than shouting over it.
+    // Quiet: the flame and the run in the page's ink on a faint wash of
+    // it, beside the count rather than shouting over it.
     final Palette p = context.p;
-    final Color flame = tone == null ? colour : tone.on(p);
+    final Color flame = p.ink;
     final Widget chip = Container(
       key: ValueKey('$id-streak'),
       height: 26,
       padding: const EdgeInsets.fromLTRB(6, 0, 9, 0),
       decoration: BoxDecoration(
-        color: flame.withValues(alpha: p.isDark ? 0.16 : 0.12),
+        color: flame.withValues(alpha: p.isDark ? 0.10 : 0.07),
         borderRadius: BorderRadius.circular(99),
       ),
       child: Row(
@@ -1624,7 +1613,7 @@ class GameStreak extends StatelessWidget {
             textScaler: MediaQuery.textScalerOf(context)
                 .clamp(maxScaleFactor: 1.2),
             style: AppText.body(
-              size: 13,
+              size: 14,
               weight: FontWeight.w700,
               height: 1,
               color: p.ink,
@@ -1637,10 +1626,10 @@ class GameStreak extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       key: ValueKey('$id-streak-$streak'),
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 420),
-      curve: Curves.elasticOut,
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutBack,
       builder: (context, t, child) =>
-          Transform.scale(scale: 0.6 + 0.4 * t, child: child),
+          Transform.scale(scale: 0.8 + 0.2 * t, child: child),
       child: Semantics(label: '$streak', child: chip),
     );
   }
@@ -1681,13 +1670,13 @@ class _ArriveState extends State<_Arrive> {
     if (widget.calm) return widget.child;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 520),
-      curve: Curves.easeOutBack,
+      duration: const Duration(milliseconds: 360),
+      curve: Curves.easeOutCubic,
       builder: (context, t, child) => Opacity(
         opacity: t.clamp(0.0, 1.0),
         child: Transform.translate(
-          offset: Offset(0, 18 * (1 - t)),
-          child: Transform.scale(scale: 0.94 + 0.06 * t, child: child),
+          offset: Offset(0, 12 * (1 - t)),
+          child: Transform.scale(scale: 0.98 + 0.02 * t, child: child),
         ),
       ),
       child: widget.child,
@@ -1770,13 +1759,10 @@ class _StarPainter extends CustomPainter {
       i == 0 ? star.moveTo(pt.dx, pt.dy) : star.lineTo(pt.dx, pt.dy);
     }
     star.close();
+    // Earned in ink, the rest a faint fill: no outlined shapes.
     canvas.drawPath(
       star,
-      Paint()
-        ..color = filled ? ink : ink.withValues(alpha: 0.28)
-        ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
-        ..strokeWidth = 1.6
-        ..strokeJoin = StrokeJoin.round,
+      Paint()..color = filled ? ink : ink.withValues(alpha: 0.14),
     );
   }
 

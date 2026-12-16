@@ -153,9 +153,9 @@ Future<void> shareGame(
 /// ([SubjectHead]), with [trailing] at the head's end; under the head,
 /// [child], in the card's ink.
 ///
-/// [small] for the cards a screen shows several of at once. [picked] rings
-/// it in the page's ink: the one chosen. [quiet] draws it back a little,
-/// for a card the round has done with.
+/// [small] for the cards a screen shows several of at once. [quiet] draws
+/// it back a little, for a card the round has done with — or the one not
+/// picked: no ring round the one that was, the rest stepping back says it.
 class SubjectCard extends StatelessWidget {
   const SubjectCard({
     super.key,
@@ -163,7 +163,6 @@ class SubjectCard extends StatelessWidget {
     this.child,
     this.trailing,
     this.small = false,
-    this.picked = false,
     this.quiet = false,
   });
 
@@ -174,7 +173,6 @@ class SubjectCard extends StatelessWidget {
   final Widget? child;
   final Widget? trailing;
   final bool small;
-  final bool picked;
   final bool quiet;
 
   /// The corners of a card the screen's, and of one of several.
@@ -204,9 +202,9 @@ class SubjectCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF000000)
-                .withValues(alpha: p.isDark ? 0.42 : 0.14),
-            blurRadius: small ? 14 : 28,
-            offset: Offset(0, small ? 6 : 14),
+                .withValues(alpha: p.isDark ? 0.42 : 0.05),
+            blurRadius: small ? 12 : 18,
+            offset: Offset(0, small ? 3 : 5),
           ),
           BoxShadow(
             color: gameLedge(pill.color, 0.5).withValues(alpha: 0.35),
@@ -245,35 +243,13 @@ class SubjectCard extends StatelessWidget {
               ],
             ),
     );
-    if (quiet) card = Opacity(opacity: 0.62, child: card);
     final bool calm = MediaQuery.disableAnimationsOf(context);
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Positioned.fill(child: card),
-        // The ring of the one picked, round the card and clear of it, in the
-        // page's ink: on any colour of the wheel, it reads.
-        Positioned(
-          left: -5,
-          top: -5,
-          right: -5,
-          bottom: -5,
-          child: IgnorePointer(
-            child: AnimatedOpacity(
-              opacity: picked ? 1 : 0,
-              duration: calm
-                  ? Duration.zero
-                  : const Duration(milliseconds: 160),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(r + 5),
-                  border: Border.all(color: p.ink, width: 2.5),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+    // Stepping back is eased, never a jump.
+    return AnimatedOpacity(
+      opacity: quiet ? 0.5 : 1,
+      duration: calm ? Duration.zero : const Duration(milliseconds: 300),
+      curve: Curves.easeOutCubic,
+      child: card,
     );
   }
 }
@@ -308,9 +284,9 @@ class SubjectHead extends StatelessWidget {
             textScaler: MediaQuery.textScalerOf(context)
                 .clamp(maxScaleFactor: 1.4),
             style: AppText.label(
-              size: small ? 10 : 11,
-              spacing: small ? 1.2 : 1.4,
-              color: pill.ink.withValues(alpha: 0.72),
+              size: 12,
+              spacing: small ? 1.1 : 1.3,
+              color: pill.ink.withValues(alpha: 0.76),
             ),
           ),
         ),
@@ -334,7 +310,7 @@ class SubjectTag extends StatelessWidget {
     maxLines: 1,
     textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4),
     style: AppText.label(
-      size: 11,
+      size: 12,
       weight: FontWeight.w800,
       spacing: 1.2,
       color: pill.ink,
@@ -466,7 +442,7 @@ class SubjectTold extends StatelessWidget {
       color: ink.withValues(alpha: 0.94),
     );
     final TextStyle keptLabel = AppText.label(
-      size: 10.5,
+      size: 12,
       spacing: 1.2,
       color: ink.withValues(alpha: 0.6),
     );
@@ -669,6 +645,46 @@ class _WhyFit extends StatelessWidget {
 }
 
 // ── The page's own controls ─────────────────────────────────────────────
+
+/// A card that is also a button: under the finger it gives a little, as
+/// the kit's buttons do, and comes back on letting go — so a tap on a card
+/// is felt before its verdict comes. Nothing moves with motion reduced.
+class GamePress extends StatefulWidget {
+  const GamePress({super.key, required this.onTap, required this.child});
+
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  State<GamePress> createState() => _GamePressState();
+}
+
+class _GamePressState extends State<GamePress> {
+  bool _down = false;
+
+  void _press(bool down) {
+    if (widget.onTap == null) return;
+    if (_down != down) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool calm = MediaQuery.disableAnimationsOf(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => _press(true),
+      onTapUp: (_) => _press(false),
+      onTapCancel: () => _press(false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _down && !calm ? 0.975 : 1,
+        duration: calm ? Duration.zero : const Duration(milliseconds: 140),
+        curve: Curves.easeOutCubic,
+        child: widget.child,
+      ),
+    );
+  }
+}
 
 /// The way out, as the app's controls are drawn: Apple's own glass on iOS
 /// 26 and later, and elsewhere a hairline circle round a cross.
@@ -902,47 +918,53 @@ class _GameButtonState extends State<GameButton> {
         onTapUp: (_) => _press(false),
         onTapCancel: () => _press(false),
         onTap: on ? _tap : null,
-        child: AnimatedOpacity(
-          opacity: waiting ? 1 : (!on ? 0.45 : 1),
-          duration: quick,
-          curve: Curves.easeOut,
-          child: AnimatedContainer(
+        child: AnimatedScale(
+          // Under the finger it gives a little and dims: calm, at once.
+          scale: _down && !calm ? 0.98 : 1,
+          duration: calm ? Duration.zero : const Duration(milliseconds: 140),
+          curve: Curves.easeOutCubic,
+          child: AnimatedOpacity(
+            opacity: waiting ? 1 : (!on ? 0.45 : (_down ? 0.86 : 1)),
             duration: quick,
             curve: Curves.easeOut,
-            height: widget.height,
-            transform: Matrix4.translationValues(
-              0,
-              GameKitLook.ledge - rise,
-              0,
-            ),
-            decoration: BoxDecoration(
-              color: face,
-              borderRadius: BorderRadius.circular(GameKitLook.buttonRadius),
-              boxShadow: gameLift(ledge, dy: rise),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            alignment: Alignment.center,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (widget.icon != null) ...[
-                    Icon(widget.icon, size: widget.size + 2, color: ink),
-                    const SizedBox(width: 8),
-                  ],
-                  Text(
-                    widget.label,
-                    maxLines: 1,
-                    style: AppText.body(
-                      size: widget.size + 0.5,
-                      weight: FontWeight.w600,
-                      height: 1,
-                      spacing: 0,
-                      color: ink,
+            child: AnimatedContainer(
+              duration: quick,
+              curve: Curves.easeOut,
+              height: widget.height,
+              transform: Matrix4.translationValues(
+                0,
+                GameKitLook.ledge - rise,
+                0,
+              ),
+              decoration: BoxDecoration(
+                color: face,
+                borderRadius: BorderRadius.circular(GameKitLook.buttonRadius),
+                boxShadow: gameLift(ledge, dy: rise),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              alignment: Alignment.center,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.icon != null) ...[
+                      Icon(widget.icon, size: widget.size + 2, color: ink),
+                      const SizedBox(width: 8),
+                    ],
+                    Text(
+                      widget.label,
+                      maxLines: 1,
+                      style: AppText.body(
+                        size: widget.size + 0.5,
+                        weight: FontWeight.w600,
+                        height: 1,
+                        spacing: 0,
+                        color: ink,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -1216,7 +1238,7 @@ class GameLabel extends StatelessWidget {
     overflow: TextOverflow.ellipsis,
     textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4),
     style: AppText.label(
-      size: 10.5,
+      size: 12,
       weight: FontWeight.w700,
       spacing: 1.2,
       height: 1.3,
@@ -1314,9 +1336,7 @@ class ChallengePanel extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: p.isDark
-            ? p.surfaceRaised
-            : p.ink.withValues(alpha: 0.04),
+        color: p.isDark ? p.surfaceRaised : p.ink.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(20),
       ),
       child: name == null
@@ -1571,20 +1591,21 @@ class GameSegments extends StatelessWidget {
                 ),
                 duration: calm
                     ? Duration.zero
-                    : const Duration(milliseconds: 180),
-                curve: Curves.easeOut,
-                height: 7,
+                    : const Duration(milliseconds: 300),
+                curve: Curves.easeOutCubic,
+                height: 5,
                 decoration: BoxDecoration(
                   color: switch (marks[i]) {
                     true => challengeRight(p),
                     false => challengeWrong(p),
                     // Done with, told nothing: placed, or answered before.
                     null when i < at => p.inkMuted,
+                    // The one in front in the page's ink: no colour of
+                    // its own to argue with the verdicts'.
                     null =>
                       i == at
-                          ? (ChallengeToneScope.maybeOf(context)?.vivid ??
-                                p.ink)
-                          : p.lineStrong,
+                          ? p.ink
+                          : p.ink.withValues(alpha: p.isDark ? 0.14 : 0.1),
                   },
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -1676,6 +1697,43 @@ class _GameSquaresState extends State<GameSquares>
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A verdict on a card or a control, the same everywhere: a disc of the
+/// page's own ground, its tick in the calm green or its cross in the alert
+/// — so it reads on a card of any colour of the wheel, red and green ones
+/// too. Comes in with a small settle; at once with motion reduced.
+class GameVerdictBadge extends StatelessWidget {
+  const GameVerdictBadge({super.key, required this.right, this.size = 24});
+
+  final bool right;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Color fill = p.surface;
+    final Color ink = right ? challengeRight(p) : challengeWrong(p);
+    final Widget disc = Container(
+      key: ValueKey('verdict-badge-${right ? 'right' : 'wrong'}'),
+      width: size,
+      height: size,
+      decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
+      alignment: Alignment.center,
+      child: GameVerdictGlyph(right: right, colour: ink, size: size * 0.52),
+    );
+    if (MediaQuery.disableAnimationsOf(context)) return disc;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutBack,
+      builder: (context, t, child) => Opacity(
+        opacity: t.clamp(0.0, 1.0),
+        child: Transform.scale(scale: 0.7 + 0.3 * t, child: child),
+      ),
+      child: disc,
     );
   }
 }
@@ -1810,7 +1868,7 @@ class GameNextCard extends StatelessWidget {
                       look.line,
                       textScaler: scaler,
                       style: AppText.body(
-                        size: 13.5,
+                        size: 14.5,
                         weight: FontWeight.w500,
                         height: 1.3,
                         color: p.inkMuted,
@@ -1940,7 +1998,7 @@ class GameReview extends StatelessWidget {
         tag,
         textAlign: TextAlign.right,
         style: AppText.body(
-          size: 14,
+          size: 15,
           weight: strong ? FontWeight.w700 : FontWeight.w600,
           height: 1.32,
           color: p.ink.withValues(alpha: strong ? 0.9 : 0.7),
@@ -1988,7 +2046,7 @@ class GameReview extends StatelessWidget {
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(
-                        size: 14,
+                        size: 15,
                         weight: FontWeight.w500,
                         height: 1.4,
                         color: p.ink.withValues(alpha: 0.92),
@@ -2003,7 +2061,7 @@ class GameReview extends StatelessWidget {
                       Text(
                         detail,
                         style: AppText.body(
-                          size: 12.5,
+                          size: 13,
                           weight: FontWeight.w500,
                           height: 1.3,
                           color: p.inkMuted,

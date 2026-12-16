@@ -507,6 +507,7 @@
   "trialReminder": "Dzień {day} · przypominamy ci",
   "trialCharge": "Dzień {day} · {price} {plan, select, year{rocznie} other{miesięcznie}}, odnawiane automatycznie, dopóki nie anulujesz",
   "chargedTodayRenews": "{price}{suffix} pobrane dziś, odnawiane automatycznie, dopóki nie anulujesz",
+  "renewsAfterFree": "{days, plural, one{{days} dzień} few{{days} dni} many{{days} dni} other{{days} dnia}} gratis, potem {price}{suffix}, odnawiane automatycznie, dopóki nie anulujesz",
   "cancelHow": "Anuluj w dowolnej chwili: {where}, najpóźniej 24 godziny przed odnowieniem.",
   "cancelWhereIos": "Ustawienia › twoje imię › Subskrypcje",
   "cancelWhereAndroid": "Google Play › Płatności i subskrypcje › Subskrypcje",

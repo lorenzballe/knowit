@@ -636,6 +636,20 @@ class _PaywallScreenState extends State<PaywallScreen> {
         : l.subscribeFor(price, suffix);
   }
 
+  /// What the plan on screen costs once any free days are over, and that it
+  /// renews until cancelled: the first line of the small print under the
+  /// button ([_RenewalTerms]).
+  String _renewLine(BuildContext context) {
+    final l = context.l10n;
+    final Plan plan = _shown;
+    final String suffix = plan == Plan.year ? l.perYearShort : l.perMonthShort;
+    final String price = _priceFor(plan);
+    final int? days = _freeDays(plan);
+    return days != null
+        ? l.renewsAfterFree(days, price, suffix)
+        : l.chargedTodayRenews(price, suffix);
+  }
+
   /// The package for the plan on screen, if the store has offered one.
   Package? get _package => _shown == Plan.year ? _store.yearly : _store.monthly;
 
@@ -1263,7 +1277,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
           ),
         SizedBox(height: short ? 8 : 12),
         _buyButton(context, short: short),
-        if (widget.app.paidPlus) _manageLink(context),
+        if (widget.app.paidPlus)
+          _manageLink(context)
+        else
+          _RenewalTerms(
+            key: const ValueKey('paywall-terms'),
+            renew: _renewLine(context),
+          ),
       ],
       _links(context, short: short),
     ];
@@ -2172,6 +2192,42 @@ class _SmallLink extends StatelessWidget {
       child: Text(label, style: _smallPrintStyle(context)),
     ),
   );
+}
+
+/// The terms of a subscription, in small print right over the links under
+/// the button that starts it: what it costs after any free days, that it
+/// renews on its own until cancelled, and where and by when to cancel.
+/// Apple (guideline 3.1.2), Google Play and California's automatic-renewal
+/// law all ask for these beside the button, not only in the store's sheet
+/// or under the fold. [renew] is the first line, left out where the page
+/// already says it beside the price (the trial's rail).
+class _RenewalTerms extends StatelessWidget {
+  const _RenewalTerms({super.key, this.renew});
+
+  final String? renew;
+
+  /// Where the reader's subscriptions are managed, as the strings name it.
+  static String whereToCancel(AppLocalizations l) =>
+      defaultTargetPlatform == TargetPlatform.iOS
+      ? l.cancelWhereIos
+      : l.cancelWhereAndroid;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final TextStyle style = _smallPrintStyle(context).copyWith(
+      fontSize: 12,
+      color: context.p.ink.withValues(alpha: 0.55),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        [?renew, l.cancelHow(whereToCancel(l))].join('\n'),
+        textAlign: TextAlign.center,
+        style: style,
+      ),
+    );
+  }
 }
 
 /// The three lights behind the top of the paywall: yellow, teal and violet,

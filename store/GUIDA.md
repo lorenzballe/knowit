@@ -115,9 +115,9 @@ ricontrolla misure e testi.
 | Posizione approssimativa (solo se acconsenti) | Sì | Sì | No | Funzionalità, personalizzazione |
 | Dati sugli arresti, prestazioni, diagnostica | Sì | Sì | No | Funzionalità, analisi |
 
-   Il file elenca anche «Contatti», che veniva dagli amici (tolti prima
-   del lancio): da verificare prima dell'invio. Se l'app non lo raccoglie
-   più, va tolto dal file e non dichiarato.
+   «Contatti» non va dichiarato: veniva dagli amici, tolti prima del
+   lancio, e il file non lo elenca più (nessun codice aggiunge codici
+   amico, e la rubrica del telefono non è mai letta).
 
 6. **Abbonamenti:** Astute+ mensile e annuale «Pronti per l'invio» e
    allegati alla versione; l'offerta di 14 giorni gratis solo

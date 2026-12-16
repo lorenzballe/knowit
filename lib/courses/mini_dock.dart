@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart' show SpringDescription, SpringSimulation;
 import 'package:flutter/rendering.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 
@@ -234,23 +235,23 @@ class MiniDockCapsule extends StatelessWidget {
       ],
     );
 
-    void dismissed(DismissDirection _) {
-      HapticFeedback.lightImpact();
-      onClose();
-    }
-
-    // Swiped down, or away to either side, it stops and goes, as Apple
-    // Music's and Podcasts' do; held, a menu with Close.
+    // Swiped away to either side, it stops and goes, as Apple Music's and
+    // Podcasts' do. Pulled down it follows the finger, and let go far
+    // enough or with a flick it carries on down off the screen at the speed
+    // it was thrown, and only then stops; short of that it springs back.
+    // Held, a menu with Close.
     return Dismissible(
       key: ValueKey(('side', dismissKey)),
       direction: DismissDirection.horizontal,
-      onDismissed: dismissed,
-      child: Dismissible(
+      onDismissed: (_) {
+        HapticFeedback.lightImpact();
+        onClose();
+      },
+      child: DownToClose(
         key: dismissKey,
-        direction: DismissDirection.down,
-        onDismissed: dismissed,
-        child: GestureDetector(
-          onLongPressStart: (d) => _menu(context, d.globalPosition),
+        onClose: onClose,
+        builder: (context, leave) => GestureDetector(
+          onLongPressStart: (d) => _menu(context, d.globalPosition, leave),
           child: Semantics(
             container: true,
             label: '$title, $subtitle',
@@ -351,7 +352,11 @@ class MiniDockCapsule extends StatelessWidget {
   /// Held: a small menu by the finger with Close, as a long press on
   /// Apple Music's player offers. Opened on the app's navigator, since the
   /// capsule sits above it.
-  Future<void> _menu(BuildContext context, Offset at) async {
+  Future<void> _menu(
+    BuildContext context,
+    Offset at,
+    VoidCallback leave,
+  ) async {
     final BuildContext? under = BookPlayerRoom.navigator.currentContext;
     if (under == null) return;
     HapticFeedback.mediumImpact();
@@ -381,8 +386,142 @@ class MiniDockCapsule extends StatelessWidget {
     );
     if (close == true) {
       HapticFeedback.lightImpact();
-      onClose();
+      // Down and away, as a swipe sends it, rather than gone in a frame.
+      leave();
     }
+  }
+}
+
+/// Lets its child be pulled down and thrown off the foot of the screen.
+///
+/// The child follows the finger down (and gives only a little upward). Let
+/// go past a third of its height, or flicked down, it carries on at the
+/// speed it was let go with, easing out, until it is wholly under the
+/// screen's foot, fading as it goes; then [onClose] is called, once. Let
+/// go short of that, it springs back to its place without overshooting.
+///
+/// [builder] is handed a `leave` that sends it down the same way without a
+/// finger, for a Close picked from a menu. For a reader who asked for less
+/// motion it goes at once.
+class DownToClose extends StatefulWidget {
+  const DownToClose({super.key, required this.onClose, required this.builder});
+
+  final VoidCallback onClose;
+  final Widget Function(BuildContext context, VoidCallback leave) builder;
+
+  /// A flick down at least this fast, in logical pixels a second, sends it
+  /// whatever the distance.
+  static const double flick = 550;
+
+  @override
+  State<DownToClose> createState() => _DownToCloseState();
+}
+
+class _DownToCloseState extends State<DownToClose>
+    with SingleTickerProviderStateMixin {
+  /// How far down it is, in logical pixels.
+  late final AnimationController _y = AnimationController.unbounded(
+    vsync: this,
+  );
+
+  bool _leaving = false;
+  bool _closed = false;
+
+  @override
+  void dispose() {
+    _y.dispose();
+    super.dispose();
+  }
+
+  /// From where it stands to wholly under the foot of the screen.
+  double _offScreen() {
+    final RenderObject? box = context.findRenderObject();
+    final double screen = MediaQuery.sizeOf(context).height;
+    if (box is! RenderBox || !box.hasSize) return screen;
+    final double top = box.localToGlobal(Offset.zero).dy - _y.value;
+    return math.max(screen - top, box.size.height) + 8;
+  }
+
+  double _height() {
+    final RenderObject? box = context.findRenderObject();
+    return box is RenderBox && box.hasSize ? box.size.height : 56;
+  }
+
+  void _drag(DragUpdateDetails d) {
+    if (_leaving) return;
+    _y.stop();
+    final double next = _y.value + d.delta.dy;
+    // Down as far as it is pulled; up only a little, and stiffly.
+    _y.value = next >= 0 ? next : math.max(next * 0.5, -10);
+  }
+
+  void _end(DragEndDetails d) {
+    if (_leaving) return;
+    final double v = d.velocity.pixelsPerSecond.dy;
+    final bool away =
+        v > DownToClose.flick || (_y.value > _height() / 3 && v > -200);
+    if (away) {
+      HapticFeedback.lightImpact();
+      _leave(velocity: v);
+    } else {
+      // Back, critically damped: carried by the throw, never past home.
+      _y.animateWith(
+        SpringSimulation(
+          SpringDescription.withDampingRatio(mass: 1, stiffness: 420, ratio: 1),
+          _y.value,
+          0,
+          v,
+        ),
+      );
+    }
+  }
+
+  /// Down off the screen, then closed.
+  Future<void> _leave({double velocity = 0}) async {
+    if (_leaving) return;
+    _leaving = true;
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      final double to = _offScreen();
+      final double left = math.max(0, to - _y.value);
+      // Eased out from the speed it was let go with: an ease-out cubic
+      // starts at three times its average speed, so the time is the one
+      // that makes its first speed the finger's, held between a fast
+      // flick's and an unhurried close's.
+      final double speed = math.max(velocity, 700);
+      final int ms = (3 * left / speed * 1000).clamp(220, 420).round();
+      await _y.animateTo(
+        to,
+        duration: Duration(milliseconds: ms),
+        curve: Curves.easeOutCubic,
+      );
+    }
+    if (!mounted || _closed) return;
+    _closed = true;
+    widget.onClose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget child = widget.builder(context, () => _leave());
+    return GestureDetector(
+      onVerticalDragUpdate: _drag,
+      onVerticalDragEnd: _end,
+      child: AnimatedBuilder(
+        animation: _y,
+        builder: (context, child) {
+          final double y = _y.value;
+          // Whole while it is held and as it sets off; only on the last of
+          // its way, going under the tab bar and the screen's edge, does
+          // it fade, so it reads as carried away rather than switched off.
+          final double far = y <= 0 ? 0 : (y / _offScreen()).clamp(0.0, 1.0);
+          return Opacity(
+            opacity: 1 - 0.7 * far * far,
+            child: Transform.translate(offset: Offset(0, y), child: child),
+          );
+        },
+        child: child,
+      ),
+    );
   }
 }
 

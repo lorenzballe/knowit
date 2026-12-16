@@ -507,6 +507,7 @@
   "trialReminder": "Tag {day} · wir erinnern dich",
   "trialCharge": "Tag {day} · {price} {plan, select, year{im Jahr} other{im Monat}}, automatisch verlängert, bis du kündigst",
   "chargedTodayRenews": "{price}{suffix}, heute abgebucht und automatisch verlängert, bis du kündigst",
+  "renewsAfterFree": "{days} Tage gratis, dann {price}{suffix}, automatisch verlängert, bis du kündigst",
   "cancelHow": "Kündige jederzeit unter {where}, spätestens 24 Stunden vor der Verlängerung.",
   "cancelWhereIos": "Einstellungen › dein Name › Abonnements",
   "cancelWhereAndroid": "Google Play › Zahlungen & Abos › Abos",

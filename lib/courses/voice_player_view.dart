@@ -146,7 +146,7 @@ class _PlayerPressState extends State<PlayerPress> {
             ? widget.scale
             : 1,
         duration: Duration(milliseconds: _down ? 90 : 260),
-        curve: _down ? Curves.easeOut : Curves.easeOutBack,
+        curve: _down ? Curves.easeOut : Curves.easeOutCubic,
         child: AnimatedOpacity(
           opacity: _down ? 0.7 : 1,
           duration: const Duration(milliseconds: 120),
@@ -348,7 +348,7 @@ class VoicePlayerHost extends StatelessWidget {
                             ? const Offset(0, 0.6)
                             : Offset.zero,
                         duration: Duration(milliseconds: moves ? 520 : 0),
-                        curve: hidden ? Curves.easeInCubic : Curves.easeOutBack,
+                        curve: hidden ? Curves.easeInCubic : Curves.easeOutCubic,
                         child: shown
                             ? MiniVoicePlayer(
                                 onOpen: () {

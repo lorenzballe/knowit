@@ -2668,6 +2668,19 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dnia',
+      many: '$days dni',
+      few: '$days dni',
+      one: '$days dzień',
+    );
+    return '$_temp0 gratis, potem $price$suffix, odnawiane automatycznie, dopóki nie anulujesz';
+  }
+
+  @override
   String cancelHow(String where) {
     return 'Anuluj w dowolnej chwili: $where, najpóźniej 24 godziny przed odnowieniem.';
   }

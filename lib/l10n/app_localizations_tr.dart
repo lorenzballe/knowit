@@ -2337,6 +2337,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    return '$days gün ücretsiz, sonra $price$suffix; iptal edene kadar otomatik yenilenir';
+  }
+
+  @override
   String cancelHow(String where) {
     return 'İstediğin zaman $where bölümünden iptal et; yenilemeden en az 24 saat önce.';
   }

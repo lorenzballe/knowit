@@ -34,6 +34,7 @@ import '../../../widgets/explore/surprise_me.dart';
 import '../../../widgets/explore/unmask_chart.dart';
 import '../../../widgets/explore/where_you_live.dart';
 import '../../../widgets/explore/work_it_out.dart';
+import '../../../widgets/motion.dart' show SmoothSize, SmoothSwitcher;
 import '../../../widgets/place_ask.dart';
 import '../../../widgets/signature_shelves.dart';
 import '../../explore_block.dart';
@@ -477,10 +478,13 @@ class WhereYouLiveBlock extends ExploreBlock with SectionLayout {
         key: const ValueKey('shelf-where-you-live'),
         title: title,
         line: line,
-        child: WhereYouLiveAsk(
-          // The place capture's own sheet, as from Profile: the system's
-          // prompt only after a yes on it.
-          onSwitchOn: () => askForPlace(context, host.app, from: 'explore'),
+        child: _placeSwap(
+          WhereYouLiveAsk(
+            key: const ValueKey('where-you-live-asking'),
+            // The place capture's own sheet, as from Profile: the system's
+            // prompt only after a yes on it.
+            onSwitchOn: () => askForPlace(context, host.app, from: 'explore'),
+          ),
         ),
       );
     }
@@ -490,15 +494,24 @@ class WhereYouLiveBlock extends ExploreBlock with SectionLayout {
       key: const ValueKey('shelf-where-you-live'),
       title: title,
       line: line,
-      child: TileRow(
-        size: TileSize.m,
-        pills: local,
-        isRead: host.isRead,
-        onOpen: _opener(host, section),
-        onShown: _shower(host, section),
+      child: _placeSwap(
+        TileRow(
+          key: const ValueKey('where-you-live-cards'),
+          size: TileSize.m,
+          pills: local,
+          isRead: host.isRead,
+          onOpen: _opener(host, section),
+          onShown: _shower(host, section),
+        ),
       ),
     );
   }
+
+  /// The offer giving way to the cards once the place is known: the
+  /// shelf's height eases to the row's and the cards fade up into it,
+  /// rather than the one swapped for the other in a frame.
+  static Widget _placeSwap(Widget child) =>
+      SmoothSize(child: SmoothSwitcher(child: child));
 }
 
 // ── The mix ─────────────────────────────────────────────────────────────

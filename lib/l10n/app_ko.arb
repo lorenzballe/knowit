@@ -507,6 +507,7 @@
   "trialReminder": "{day}일째 · 미리 알려드려요",
   "trialCharge": "{day}일째 · {plan, select, year{연} other{월}} {price}, 해지할 때까지 자동 갱신",
   "chargedTodayRenews": "오늘 청구 금액: {price}{suffix}. 해지할 때까지 자동으로 갱신돼요",
+  "renewsAfterFree": "{days}일 무료, 이후 {price}{suffix}. 해지할 때까지 자동으로 갱신돼요",
   "cancelHow": "{where}에서 언제든 해지할 수 있어요. 갱신 24시간 전까지 해지하세요.",
   "cancelWhereIos": "설정 › 내 이름 › 구독",
   "cancelWhereAndroid": "Google Play › 결제 및 정기 결제 › 정기 결제",

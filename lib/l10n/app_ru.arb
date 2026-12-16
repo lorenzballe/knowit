@@ -507,6 +507,7 @@
   "trialReminder": "День {day} · мы напомним",
   "trialCharge": "День {day} · {price} {plan, select, year{в год} other{в месяц}}, с автопродлением, пока не отменишь",
   "chargedTodayRenews": "{price}{suffix} списываются сегодня, с автопродлением, пока не отменишь",
+  "renewsAfterFree": "{days, plural, one{{days} день} few{{days} дня} many{{days} дней} other{{days} дня}} бесплатно, затем {price}{suffix}, с автопродлением, пока не отменишь",
   "cancelHow": "Отменить можно когда угодно: {where}, не позже чем за 24 часа до продления.",
   "cancelWhereIos": "Настройки › твоё имя › Подписки",
   "cancelWhereAndroid": "Google Play › Платежи и подписки › Подписки",

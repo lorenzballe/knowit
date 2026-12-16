@@ -53,6 +53,26 @@ class _Tall extends ExploreBlock {
   }
 }
 
+/// A section of 150 that has something to show only while [open] says so:
+/// a shelf filled, or emptied, while the page is up.
+class _Gate extends ExploreBlock {
+  const _Gate();
+
+  static final ValueNotifier<bool> open = ValueNotifier(true);
+
+  @override
+  String get name => 'test-gate';
+
+  @override
+  Widget? build(
+    BuildContext context,
+    ExploreHost host,
+    ExploreSection section,
+  ) => open.value
+      ? SizedBox(key: ValueKey('gate-${section.id}'), height: 150)
+      : null;
+}
+
 class _Counted extends StatelessWidget {
   const _Counted({required this.id, required this.height});
 
@@ -463,6 +483,84 @@ void main() {
       expect(reported, isNotEmpty);
       expect(reported.first.exception, isA<StateError>());
       expect(reported.first.library, 'explore');
+    });
+  });
+
+  group('a section that comes or goes while the page is up', () {
+    const List<ExploreSection> sections = [
+      ExploreSection(id: 'g', block: 'test-gate'),
+      ExploreSection(id: 'after', block: 'test-tall'),
+    ];
+
+    Future<void> pump(WidgetTester tester, {bool calm = false}) async {
+      kExploreBlocks['test-gate'] = const _Gate();
+      _Gate.open.value = true;
+      final CoreHost host = CoreHost(await readyApp());
+      await tester.pumpWidget(
+        MaterialApp(
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: calm),
+            child: Scaffold(
+              body: ValueListenableBuilder<bool>(
+                valueListenable: _Gate.open,
+                builder: (context, _, _) => CustomScrollView(
+                  slivers: [
+                    ExploreSliver(
+                      host: host,
+                      moves: true,
+                      slots: exploreSlots(
+                        context,
+                        host,
+                        sections,
+                        host.app.remoteContext(host.language),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    double below(WidgetTester tester) =>
+        tester.getTopLeft(find.byKey(const ValueKey('tall-after'))).dy;
+
+    testWidgets('closes, the page under it rising with it, rather than '
+        'vanishing in a frame; and opens again the same way', (tester) async {
+      await pump(tester);
+      final double open = below(tester);
+      _Gate.open.value = false;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 120));
+      final double midway = below(tester);
+      expect(midway, lessThan(open));
+      expect(find.byKey(const ValueKey('gate-g')), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('gate-g')), findsNothing);
+      final double closed = below(tester);
+      expect(closed, lessThan(midway));
+
+      _Gate.open.value = true;
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 120));
+      expect(below(tester), allOf(greaterThan(closed), lessThan(open)));
+      await tester.pumpAndSettle();
+      expect(below(tester), open);
+    });
+
+    testWidgets('for a reader who asked for less motion, at once', (
+      tester,
+    ) async {
+      await pump(tester, calm: true);
+      final double open = below(tester);
+      _Gate.open.value = false;
+      await tester.pump();
+      expect(find.byKey(const ValueKey('gate-g')), findsNothing);
+      expect(below(tester), lessThan(open));
     });
   });
 }

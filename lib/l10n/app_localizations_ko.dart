@@ -2268,6 +2268,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    return '$days일 무료, 이후 $price$suffix. 해지할 때까지 자동으로 갱신돼요';
+  }
+
+  @override
   String cancelHow(String where) {
     return '$where에서 언제든 해지할 수 있어요. 갱신 24시간 전까지 해지하세요.';
   }
