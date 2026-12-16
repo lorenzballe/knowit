@@ -37,4 +37,4 @@ jobs:
           gcloud logging read \
             "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"$name\" AND timestamp>=\"$since\" AND severity>=DEFAULT" \
             --project astuto-3d398 --limit 200 --order desc \
-            --format 'value(timestamp,severity,textPayload,jsonPayload.message,httpRequest.status)'
+            --format 'value(timestamp,severity,textPayload,jsonPayload.message,jsonPayload.error,jsonPayload.ask,httpRequest.status)'
