@@ -2256,6 +2256,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    return '免费 $days 天，之后 $price$suffix，取消前自动续订';
+  }
+
+  @override
   String cancelHow(String where) {
     return '可随时在“$where”中取消，请在续订前至少 24 小时操作。';
   }

@@ -2264,6 +2264,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    return '$days日間無料、その後$price$suffix。キャンセルするまで自動更新されます';
+  }
+
+  @override
   String cancelHow(String where) {
     return '$whereからいつでもキャンセルできます（更新の24時間前まで）。';
   }

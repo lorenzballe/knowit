@@ -507,6 +507,7 @@
   "trialReminder": "第 {day} 天 · 我们会提醒你",
   "trialCharge": "第 {day} 天 · {plan, select, year{每年} other{每月}} {price}，取消前自动续订",
   "chargedTodayRenews": "今天扣款 {price}{suffix}，取消前自动续订",
+  "renewsAfterFree": "免费 {days} 天，之后 {price}{suffix}，取消前自动续订",
   "cancelHow": "可随时在“{where}”中取消，请在续订前至少 24 小时操作。",
   "cancelWhereIos": "设置 › 你的姓名 › 订阅",
   "cancelWhereAndroid": "Google Play › 付款和订阅 › 订阅",

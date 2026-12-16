@@ -459,6 +459,9 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
         label: l.firstOfferNotNow,
         onTap: _buying ? null : () => _leave('not now'),
       ),
+      // Where and by when to cancel; the price and the renewal are on the
+      // rail of the trial's days just above.
+      const _RenewalTerms(key: ValueKey('first-offer-terms')),
       // What Apple asks for beside a subscription: a way back to what was
       // already paid for, the terms and the privacy policy.
       Padding(

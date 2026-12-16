@@ -2120,6 +2120,15 @@ class RemoteLocalizations extends AppLocalizations {
       _base.chargedTodayRenews(price, suffix);
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) =>
+      _words.format('renewsAfterFree', localeName, {
+        'days': days,
+        'price': price,
+        'suffix': suffix,
+      }) ??
+      _base.renewsAfterFree(days, price, suffix);
+
+  @override
   String cancelHow(String where) =>
       _words.format('cancelHow', localeName, {'where': where}) ??
       _base.cancelHow(where);

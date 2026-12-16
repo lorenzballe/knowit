@@ -507,6 +507,7 @@
   "trialReminder": "Giorno {day} · te lo ricordiamo",
   "trialCharge": "Giorno {day} · {price} {plan, select, year{all’anno} other{al mese}}, con rinnovo automatico finché non disdici",
   "chargedTodayRenews": "{price}{suffix} addebitati oggi, con rinnovo automatico finché non disdici",
+  "renewsAfterFree": "{days} giorni gratis, poi {price}{suffix}, con rinnovo automatico finché non disdici",
   "cancelHow": "Disdici quando vuoi da {where}, almeno 24 ore prima del rinnovo.",
   "cancelWhereIos": "Impostazioni › il tuo nome › Abbonamenti",
   "cancelWhereAndroid": "Google Play › Pagamenti e abbonamenti › Abbonamenti",
