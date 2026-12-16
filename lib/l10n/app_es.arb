@@ -507,6 +507,7 @@
   "trialReminder": "Día {day} · te avisamos",
   "trialCharge": "Día {day} · {price} {plan, select, year{al año} other{al mes}}, con renovación automática hasta que canceles",
   "chargedTodayRenews": "{price}{suffix} cobrados hoy, con renovación automática hasta que canceles",
+  "renewsAfterFree": "{days} días gratis, luego {price}{suffix}, con renovación automática hasta que canceles",
   "cancelHow": "Cancela cuando quieras en {where}, al menos 24 horas antes de la renovación.",
   "cancelWhereIos": "Ajustes › tu nombre › Suscripciones",
   "cancelWhereAndroid": "Google Play › Pagos y suscripciones › Suscripciones",

@@ -507,6 +507,7 @@
   "trialReminder": "{day}日目 · お知らせします",
   "trialCharge": "{day}日目 · {plan, select, year{年額} other{月額}}{price}、キャンセルするまで自動更新",
   "chargedTodayRenews": "本日{price}{suffix}を請求し、キャンセルするまで自動更新されます",
+  "renewsAfterFree": "{days}日間無料、その後{price}{suffix}。キャンセルするまで自動更新されます",
   "cancelHow": "{where}からいつでもキャンセルできます（更新の24時間前まで）。",
   "cancelWhereIos": "設定 › あなたの名前 › サブスクリプション",
   "cancelWhereAndroid": "Google Play › お支払いと定期購入 › 定期購入",

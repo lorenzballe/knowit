@@ -617,10 +617,15 @@ void main() {
     }
   });
 
-  group('under the button, one line and the links', () {
-    // The owner asked for the room back: no trial calendar, no lines of
-    // terms. The price and the plan are on the button and the tiles.
+  group('under the button, one line, the terms and the links', () {
+    // The owner asked for the room back: no trial calendar over the button,
+    // one line. Under it, in small print, what the law and the stores ask
+    // for beside a subscription and nothing more: the price once any free
+    // days are over, that it renews until cancelled, and where and by when
+    // to cancel (Apple 3.1.2, Google Play, California's automatic-renewal
+    // law).
     final Finder line = find.byKey(const ValueKey('paywall-cancel'));
+    final Finder terms = find.byKey(const ValueKey('paywall-terms'));
 
     testWidgets('a trial: its days and price on the button, one line under '
         'it', (tester) async {
@@ -645,12 +650,18 @@ void main() {
         ),
         findsOneWidget,
       );
-      for (final String gone in const [
-        'we remind you',
-        'renewing automatically',
-        'at least 24 hours',
+      expect(find.textContaining('we remind you'), findsNothing);
+      for (final String said in const [
+        '7 days free, then \$29.99/yr',
+        'renewing automatically until you cancel',
+        'Google Play › Payments & subscriptions › Subscriptions',
+        'at least 24 hours before it renews',
       ]) {
-        expect(find.textContaining(gone), findsNothing, reason: gone);
+        expect(
+          find.descendant(of: terms, matching: find.textContaining(said)),
+          findsOneWidget,
+          reason: said,
+        );
       }
       expect(find.text('Restore purchases'), findsOneWidget);
       expect(find.text('Terms of Use'), findsOneWidget);
@@ -662,7 +673,15 @@ void main() {
       store.answerForTest(offering: _yearAt('\$29.99'));
       await open(tester, 'sixth card');
       expect(line, findsOneWidget);
-      expect(find.textContaining('charged today'), findsNothing);
+      expect(
+        find.descendant(
+          of: terms,
+          matching: find.textContaining(
+            '\$29.99/yr charged today, renewing automatically',
+          ),
+        ),
+        findsOneWidget,
+      );
       // Only the year is on sale, so only the year is shown: no month at a
       // price the store never gave.
       expect(find.text('Monthly'), findsNothing);
@@ -731,7 +750,11 @@ void main() {
       // A year with no free days: charged today, and said so.
       expect(find.text('Cancel any time'), findsOneWidget);
       expect(find.text('Continue'), findsOneWidget);
-      expect(find.textContaining('Settings ›'), findsNothing);
+      // Where to cancel, as an iPhone names it.
+      expect(
+        find.textContaining('Settings › your name › Subscriptions'),
+        findsOneWidget,
+      );
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     test('the terms are Apple’s on an iPhone and the site’s elsewhere', () {

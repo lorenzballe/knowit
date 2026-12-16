@@ -2384,6 +2384,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    return '$days dias grátis, depois $price$suffix, com renovação automática até cancelares';
+  }
+
+  @override
   String cancelHow(String where) {
     return 'Cancela quando quiseres em $where, pelo menos 24 horas antes da renovação.';
   }

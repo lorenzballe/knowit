@@ -64,8 +64,8 @@
 			</array>
 		</dict>
 		<dict>
-			<!-- The name the reader chose in the app, kept in the backup and
-			     shown on the board their friends see, and the name Apple or
+			<!-- The name the reader chose in the app, kept in the backup,
+			     and the name Apple or
 			     Google passes on at sign-in, which Firebase Authentication
 			     keeps with the account. -->
 			<key>NSPrivacyCollectedDataType</key>
@@ -80,25 +80,11 @@
 			</array>
 		</dict>
 		<dict>
-			<!-- The friend codes the reader has added, kept in the backup:
-			     their circle inside the app, which Apple counts as a social
-			     graph. The phone's own contacts are never read. -->
-			<key>NSPrivacyCollectedDataType</key>
-			<string>NSPrivacyCollectedDataTypeContacts</string>
-			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<true/>
-			<key>NSPrivacyCollectedDataTypeTracking</key>
-			<false/>
-			<key>NSPrivacyCollectedDataTypePurposes</key>
-			<array>
-				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
-			</array>
-		</dict>
-		<dict>
 			<!-- What the reader does with the cards: the backup of their
 			     progress and their friends' board, the record the server
-			     deals their cards from, and PostHog's events and replays,
-			     with every word on the screen hidden. -->
+			     deals their cards from, and PostHog's events, only after the
+			     reader's yes. No screen is recorded (kSessionReplay is off
+			     in every build, lib/analytics.dart). -->
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>

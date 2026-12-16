@@ -2370,6 +2370,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String renewsAfterFree(int days, String price, String suffix) {
+    return '$days jours gratuits, puis $price$suffix, renouvelés automatiquement jusqu’à résiliation';
+  }
+
+  @override
   String cancelHow(String where) {
     return 'Résilie à tout moment dans $where, au moins 24 heures avant le renouvellement.';
   }

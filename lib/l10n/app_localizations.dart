@@ -3189,6 +3189,12 @@ abstract class AppLocalizations {
   /// **'{price}{suffix} charged today, renewing automatically until you cancel'**
   String chargedTodayRenews(String price, String suffix);
 
+  /// Under the button that starts a subscription with free days, on a line of its own: the price once they are over, and that it renews automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days free, then {price}{suffix}, renewing automatically until you cancel'**
+  String renewsAfterFree(int days, String price, String suffix);
+
   /// Under the paywall's terms: where the plan is cancelled, and by when. {where} is cancelWhereIos or cancelWhereAndroid.
   ///
   /// In en, this message translates to:

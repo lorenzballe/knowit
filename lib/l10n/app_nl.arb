@@ -507,6 +507,7 @@
   "trialReminder": "Dag {day} · we herinneren je eraan",
   "trialCharge": "Dag {day} · {price} {plan, select, year{per jaar} other{per maand}}, automatisch verlengd tot je opzegt",
   "chargedTodayRenews": "{price}{suffix} vandaag afgeschreven, automatisch verlengd tot je opzegt",
+  "renewsAfterFree": "{days} dagen gratis, daarna {price}{suffix}, automatisch verlengd tot je opzegt",
   "cancelHow": "Zeg op wanneer je wilt via {where}, uiterlijk 24 uur voor de verlenging.",
   "cancelWhereIos": "Instellingen › je naam › Abonnementen",
   "cancelWhereAndroid": "Google Play › Betalingen en abonnementen › Abonnementen",

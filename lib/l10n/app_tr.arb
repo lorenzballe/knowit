@@ -507,6 +507,7 @@
   "trialReminder": "{day}. gün · sana hatırlatırız",
   "trialCharge": "{day}. gün · {plan, select, year{yıllık} other{aylık}} {price}, iptal edene kadar otomatik yenilenir",
   "chargedTodayRenews": "{price}{suffix} bugün ödenir, iptal edene kadar otomatik yenilenir",
+  "renewsAfterFree": "{days} gün ücretsiz, sonra {price}{suffix}; iptal edene kadar otomatik yenilenir",
   "cancelHow": "İstediğin zaman {where} bölümünden iptal et; yenilemeden en az 24 saat önce.",
   "cancelWhereIos": "Ayarlar › adın › Abonelikler",
   "cancelWhereAndroid": "Google Play › Ödemeler ve abonelikler › Abonelikler",

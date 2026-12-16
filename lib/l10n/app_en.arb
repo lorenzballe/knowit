@@ -2584,6 +2584,21 @@
    }
   }
  },
+ "renewsAfterFree": "{days} days free, then {price}{suffix}, renewing automatically until you cancel",
+ "@renewsAfterFree": {
+  "description": "Under the button that starts a subscription with free days, on a line of its own: the price once they are over, and that it renews automatically.",
+  "placeholders": {
+   "days": {
+    "type": "int"
+   },
+   "price": {
+    "type": "String"
+   },
+   "suffix": {
+    "type": "String"
+   }
+  }
+ },
  "cancelHow": "Cancel any time in {where}, at least 24 hours before it renews.",
  "@cancelHow": {
   "description": "Under the paywall's terms: where the plan is cancelled, and by when. {where} is cancelWhereIos or cancelWhereAndroid.",
