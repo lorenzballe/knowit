@@ -857,7 +857,8 @@ class _DailyStep extends StatelessWidget {
                     firstLines(pill.answer, max: null),
                     // As large as the room under the verdict holds.
                     max: 19,
-                    min: 11,
+                    min: 14,
+                    floor: 14,
                     lines: 14,
                     style: (size) => AppText.body(
                       size: size,
@@ -877,7 +878,7 @@ class _DailyStep extends StatelessWidget {
               pill.question,
               textKey: ValueKey('three-question-${pill.id}'),
               max: max,
-              min: 16,
+              min: laid ? 15 : 16,
               lines: 9,
               style: (size) => questionStyle(size, ink.ink),
             ),
@@ -944,10 +945,15 @@ class _DailyStep extends StatelessWidget {
                 // the answers leave it, set as large as that room holds;
                 // once answered, a box of one height, the rest for what
                 // it came to.
+                // Once answered, the question, read already, gives the
+                // explanation under the verdict room to be set at a size
+                // that is read, not a small print.
                 if (laid)
                   ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: question),
-                    child: words(26),
+                    constraints: BoxConstraints(
+                      maxHeight: (question * 0.72).clamp(64.0, question),
+                    ),
+                    child: words(22),
                   )
                 else
                   Expanded(child: words(40)),

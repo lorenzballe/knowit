@@ -59,14 +59,14 @@ class WebCardPoster extends StatelessWidget {
                 Row(
                   children: [
                     CardMark(pill: pill, size: 16, ink: ink),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: 9),
                     Flexible(
                       child: Text(
                         context.l10n.subjectOf(pill.topic).toUpperCase(),
                         maxLines: 1,
                         style: AppText.label(
-                          size: 11,
-                          spacing: 1.4,
+                          size: 13,
+                          spacing: 1.5,
                           height: 1,
                           color: ink.withValues(alpha: 0.72),
                         ),
@@ -76,8 +76,8 @@ class WebCardPoster extends StatelessWidget {
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
+                          horizontal: 10,
+                          vertical: 4,
                         ),
                         decoration: BoxDecoration(
                           color: ink.withValues(alpha: 0.09),
@@ -86,7 +86,7 @@ class WebCardPoster extends StatelessWidget {
                         child: Text(
                           chip,
                           style: AppText.label(
-                            size: 9.5,
+                            size: 11.5,
                             spacing: 1,
                             height: 1,
                             color: ink.withValues(alpha: 0.7),
@@ -101,7 +101,7 @@ class WebCardPoster extends StatelessWidget {
                   Text(
                     note,
                     style: AppText.body(
-                      size: 12.5,
+                      size: 13.5,
                       weight: FontWeight.w500,
                       height: 1.25,
                       color: ink.withValues(alpha: 0.66),

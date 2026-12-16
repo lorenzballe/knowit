@@ -93,14 +93,15 @@ const ScoreMove _move = ScoreMove(
 );
 
 const Size _phone = Size(360, 740);
-const Size _card = Size(324, 520);
+// The deck's margins are 12 a side (kDeckMargin): the card is 336 wide.
+const Size _card = Size(336, 520);
 
 /// The two smallest phones a reader still carries, with the card the Today
 /// deck gives each, measured in the app: a 375×667 phone with its 20-point
 /// status bar and no home bar, and the 320-wide phone the same way.
 const Map<String, (Size, Size)> _smallest = {
-  'a 375×667 phone': (Size(375, 667), Size(339, 475)),
-  'the 320-wide phone': (Size(320, 568), Size(284, 376)),
+  'a 375×667 phone': (Size(375, 667), Size(351, 517)),
+  'the 320-wide phone': (Size(320, 568), Size(296, 418)),
 };
 
 /// What a back says, in letters: the answer, the working, the boxes at its

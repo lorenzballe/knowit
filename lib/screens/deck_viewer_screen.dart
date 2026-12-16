@@ -336,6 +336,11 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
     return width + 2 > 44 ? width + 2 : 44;
   }
 
+  /// The way out's ring: a finger's 44, or inside Today the height of
+  /// Today's own row and the room over it, so a card re-read there stands
+  /// where it was dealt.
+  double get _ring => _embedded ? kTodayHeadTop + kTodayHeadHeight : 44;
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -356,10 +361,12 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
               children: [
                 Container(
                   // Inside Today, its header's place and height exactly.
+                  // Today's row is shorter than the way out's ring of 44,
+                  // so the ring takes the row and its room above it whole.
                   padding: _embedded
-                      ? const EdgeInsets.fromLTRB(15, 10, 15, 0)
+                      ? const EdgeInsets.fromLTRB(15, 0, 15, 0)
                       : const EdgeInsets.fromLTRB(15, 3, 15, 0),
-                  height: _embedded ? 10 + kTodayHeadHeight : null,
+                  height: _embedded ? _ring : null,
                   child: Row(
                     children: [
                       // A ring of 38, in a target a finger finds: 44.
@@ -372,7 +379,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                             label: MaterialLocalizations.of(context)
                                 .closeButtonTooltip,
                             onPressed: _close,
-                            size: 44,
+                            size: _ring,
                             iconSize: 17,
                             fallback: Semantics(
                               button: true,
@@ -382,8 +389,8 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                                 behavior: HitTestBehavior.opaque,
                                 onTap: _close,
                                 child: SizedBox(
-                                  width: 44,
-                                  height: 44,
+                                  width: _ring,
+                                  height: _ring,
                                   child: Center(
                                     child: Container(
                                       width: 38,

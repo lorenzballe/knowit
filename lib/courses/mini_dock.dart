@@ -61,8 +61,14 @@ abstract final class MiniDock {
   /// The top of the tab bar, from the screen's bottom edge: where a capsule
   /// on the tabs starts [gap] above. main.dart lays the bar out with the
   /// same numbers.
+  ///
+  /// Apple's bar: its frame is [appleBarFoot] up to [appleBarHeight] and
+  /// [appleBarOverflow] over it, and the system draws the glass's top edge
+  /// about three points under the frame's (the owner's iPhone, 390 by 844:
+  /// glass from 103 points over the bottom edge, frame to 106). Twelve
+  /// under it, as this was, put the capsule's foot on the glass.
   static double barTop(double foot) => appleGlass
-      ? appleBarFoot(foot) + appleBarHeight + appleBarOverflow - 12
+      ? appleBarFoot(foot) + appleBarHeight + appleBarOverflow - 3
       : solidBarFoot(foot) + solidBarHeight;
 
   /// Whether the voice's capsule is up, for the room pages keep under it.

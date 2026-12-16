@@ -215,13 +215,15 @@ void main() {
       expect(opacity(t), 1);
     });
 
-    testWidgets("steps aside for Today's deck and a card", (t) async {
+    testWidgets("stays over Today's deck, which makes room for it; steps "
+        'aside for a screen of cards', (t) async {
       await t.pumpWidget(app());
       VoicePlayer.instance.debugShow(course, lessons[1]);
       await t.pump();
       BookPlayerRoom.todayDeck.value = true;
       await t.pump();
-      expect(opacity(t), 0);
+      await t.pump(const Duration(milliseconds: 300));
+      expect(opacity(t), 1);
       BookPlayerRoom.todayDeck.value = false;
       BookPlayerRoom.cardsOpened();
       await t.pump();

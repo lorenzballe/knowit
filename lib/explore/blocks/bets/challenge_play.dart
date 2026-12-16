@@ -288,12 +288,19 @@ class FitText extends StatelessWidget {
     this.lines = 3,
     this.textKey,
     this.align = TextAlign.start,
+    this.floor,
   });
 
   final String text;
   final TextStyle Function(double size) style;
   final double max;
   final double min;
+
+  /// The least it is ever set at, where even [min] does not fit, before
+  /// whole lines are given up: two thirds of [min] unless said. Words to be
+  /// read through (an answer's explanation) say [min], since two thirds of
+  /// eleven was print the owner could not read (15 December 2026).
+  final double? floor;
   final int lines;
   final Key? textKey;
   final TextAlign align;
@@ -324,7 +331,7 @@ class FitText extends StatelessWidget {
         }
         // Still too much for the box: a little smaller, down to two thirds
         // of the least, before it is cut.
-        while (size > min * 0.67 && !fits(size)) {
+        while (size > (floor ?? min * 0.67) && !fits(size)) {
           size -= 0.5;
         }
         // Even the least too tall: as many whole lines as the box holds,

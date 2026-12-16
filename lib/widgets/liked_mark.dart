@@ -107,8 +107,8 @@ abstract final class CardTags {
   /// stands, in the page's points: past the card's margin and, on a card
   /// with a tag, the tag and the gap after it. The tag is measured as the
   /// kit sets it in the app (`.kit-app .tag` in docs/cards/kit/astute-card.css:
-  /// 10 points, a tenth of that between letters, 9 either side), and the
-  /// head stands 26 down, 20 high.
+  /// 11.5 points, a tenth of that between letters, 10 either side), and
+  /// the head stands 26 down, 22 high.
   static double heartRight(String? tag) {
     if (tag == null || tag.isEmpty) return margin;
     final TextPainter painter = TextPainter(
@@ -116,9 +116,9 @@ abstract final class CardTags {
         text: tag.toUpperCase(),
         style: const TextStyle(
           fontFamily: 'Figtree',
-          fontSize: 10,
+          fontSize: 11.5,
           fontWeight: FontWeight.w800,
-          letterSpacing: 1,
+          letterSpacing: 1.15,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -126,10 +126,10 @@ abstract final class CardTags {
     )..layout();
     final double width = painter.width;
     painter.dispose();
-    return margin + width + 18 + 8;
+    return margin + width + 20 + 8;
   }
 
   /// The page's side margin, and the middle of its head, from the top.
   static const double margin = 28;
-  static const double headMiddle = 36;
+  static const double headMiddle = 37;
 }

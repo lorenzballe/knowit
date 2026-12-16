@@ -180,7 +180,7 @@ class HardTag extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: const ValueKey('hard-tag'),
-      padding: EdgeInsets.symmetric(horizontal: 7 * scale, vertical: 4 * scale),
+      padding: EdgeInsets.symmetric(horizontal: 8 * scale, vertical: 5 * scale),
       decoration: BoxDecoration(
         color: accent,
         borderRadius: BorderRadius.circular(6 * scale),
@@ -190,7 +190,7 @@ class HardTag extends StatelessWidget {
         maxLines: 1,
         softWrap: false,
         style: AppText.label(
-          size: 9 * scale,
+          size: 11 * scale,
           weight: FontWeight.w700,
           spacing: 1,
           height: 1,

@@ -315,11 +315,12 @@ class VoicePlayerHost extends StatelessWidget {
               final bool shown = voiceMiniShown(v);
               final BookRoutes routes = BookPlayerRoom.routes;
               final bool onTabs = routes.pages <= 1;
+              // Shown on Today's cards too, which step up to leave it room
+              // (TodayDockRoom). Still put away over a screen of cards of its
+              // own (a card's page, a challenge, a deck read again), whose
+              // buttons stand at the very foot it would cover.
               final bool hidden =
-                  !shown ||
-                  routes.popupOnTop ||
-                  BookPlayerRoom.cards.value > 0 ||
-                  (onTabs && BookPlayerRoom.todayDeck.value);
+                  !shown || routes.popupOnTop || BookPlayerRoom.cards.value > 0;
               // A book playing too keeps its own player where this one
               // would sit; this one goes just above it.
               final double book = BookPlayer.current.value == null

@@ -314,7 +314,7 @@ class PillCard extends StatelessWidget {
         subject: context.l10n.subjectOf(pill.topic),
         chip: chip,
         // A hard card ringed carries HARD in its head too.
-        extra: _accent == null ? 0 : 9 + 44,
+        extra: _accent == null ? 0 : 9 + 52,
         scaler: drawn ? TextScaler.noScaling : MediaQuery.textScalerOf(context),
       )) {
         return const SizedBox.shrink();
@@ -357,11 +357,13 @@ class PillCard extends StatelessWidget {
   double _headMiddle(BuildContext context, String? chip) {
     final TextScaler scaler = MediaQuery.textScalerOf(context);
     final TextStyle base = DefaultTextStyle.of(context).style;
-    double lineOf(String text, double size, double spacing) {
+    double lineOf(String text, double size, double spacing, {double? height}) {
       final TextPainter t = TextPainter(
         text: TextSpan(
           text: text.toUpperCase(),
-          style: base.merge(AppText.label(size: size, spacing: spacing)),
+          style: base.merge(
+            AppText.label(size: size, spacing: spacing, height: height),
+          ),
         ),
         textDirection: TextDirection.ltr,
         textScaler: scaler,
@@ -374,9 +376,11 @@ class PillCard extends StatelessWidget {
 
     double row = math.max(
       16,
-      lineOf(context.l10n.subjectOf(pill.topic), 11, 1.4),
+      lineOf(context.l10n.subjectOf(pill.topic), 13, 1.5, height: 1),
     );
-    if (chip != null) row = math.max(row, 6 + lineOf(chip, 9.5, 1));
+    if (chip != null) {
+      row = math.max(row, 8 + lineOf(chip, 11.5, 1, height: 1));
+    }
     return 26 + row / 2;
   }
 
@@ -455,13 +459,19 @@ class PillCard extends StatelessWidget {
                       // the card ends the day on: one card, drawn one way. On a
                       // hard card ringed, both in the ring's colour, and HARD
                       // after them, as Explore's shelf of the hardest has them.
+                      // Thirteen, not eleven: at eleven the subject's name
+                      // was small print the owner would rather not have at
+                      // all (15 December 2026). Set tight, a line of its
+                      // own height, so the head keeps the mark's sixteen
+                      // and the back under it keeps the room it measured.
                       CardMark(pill: pill, size: 16, ink: _accent ?? pill.ink),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 9),
                       Text(
                         context.l10n.subjectOf(pill.topic).toUpperCase(),
                         style: AppText.label(
-                          size: 11,
-                          spacing: 1.4,
+                          size: 13,
+                          spacing: 1.5,
+                          height: 1,
                           color: _accent ?? pill.ink.withValues(alpha: 0.72),
                         ),
                       ),
@@ -491,8 +501,8 @@ class PillCard extends StatelessWidget {
                         const SizedBox(width: 9),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
+                            horizontal: 10,
+                            vertical: 4,
                           ),
                           decoration: BoxDecoration(
                             color: pill.wash,
@@ -503,8 +513,9 @@ class PillCard extends StatelessWidget {
                                 ? context.l10n.againChip
                                 : context.l10n.forYouChip,
                             style: AppText.label(
-                              size: 9.5,
+                              size: 11.5,
                               spacing: 1,
+                              height: 1,
                               color: pill.ink.withValues(alpha: 0.7),
                             ),
                           ),
@@ -523,8 +534,8 @@ class PillCard extends StatelessWidget {
                       Text(
                         indexLabel!,
                         style: AppText.label(
-                          size: 11,
-                          color: pill.ink.withValues(alpha: 0.55),
+                          size: 13,
+                          color: pill.ink.withValues(alpha: 0.6),
                         ),
                       ),
                   ],
@@ -647,7 +658,7 @@ class PlacePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color muted = ink.withValues(alpha: 0.72);
     final Widget pill = Container(
-      padding: const EdgeInsets.fromLTRB(6, 3, 8, 3),
+      padding: const EdgeInsets.fromLTRB(7, 4, 10, 4),
       decoration: BoxDecoration(
         color: wash,
         borderRadius: BorderRadius.circular(999),
@@ -656,13 +667,13 @@ class PlacePill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ExcludeSemantics(
-            child: Icon(Icons.near_me_rounded, size: 10, color: muted),
+            child: Icon(Icons.near_me_rounded, size: 12, color: muted),
           ),
-          const SizedBox(width: 3),
+          const SizedBox(width: 4),
           Text(
             text,
             maxLines: 1,
-            style: AppText.label(size: 9.5, spacing: 0.4, color: muted),
+            style: AppText.label(size: 11.5, spacing: 0.4, color: muted),
           ),
         ],
       ),
@@ -705,7 +716,7 @@ class _WhyLine extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 1.5),
-            child: ExcludeSemantics(child: Icon(icon, size: 13, color: muted)),
+            child: ExcludeSemantics(child: Icon(icon, size: 14, color: muted)),
           ),
           const SizedBox(width: 5),
           Flexible(
@@ -719,7 +730,7 @@ class _WhyLine extends StatelessWidget {
                     TextSpan(
                       text: '\u00a0\u203a',
                       style: AppText.body(
-                        size: 12.5,
+                        size: 13.5,
                         weight: FontWeight.w800,
                         height: 1.25,
                         color: muted,
@@ -728,7 +739,7 @@ class _WhyLine extends StatelessWidget {
                 ],
               ),
               style: AppText.body(
-                size: 12.5,
+                size: 13.5,
                 weight: FontWeight.w500,
                 height: 1.25,
                 color: muted,
@@ -1442,9 +1453,9 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
   );
 
   static TextStyle _promptStyle(Pill pill) => AppText.body(
-    size: 12.5,
+    size: 14,
     weight: FontWeight.w500,
-    color: pill.ink.withValues(alpha: 0.55),
+    color: pill.ink.withValues(alpha: 0.62),
   );
 
   /// The line under the input, before the reader has answered, or once
@@ -2492,7 +2503,7 @@ class _ChoiceButton extends StatelessWidget {
   static const double mark = 18;
 
   static TextStyle tagStyle(Color ink) =>
-      AppText.label(size: 9.5, spacing: 1, color: ink.withValues(alpha: 0.72));
+      AppText.label(size: 11, spacing: 1, color: ink.withValues(alpha: 0.72));
 
   /// How wide the word that marks the reader's own option sets.
   /// Between the word that marks the reader's own option and its words,

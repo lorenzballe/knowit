@@ -38,11 +38,27 @@ import 'web/web_surface.dart';
 /// Named because two screens draw this deck and they have to agree: a card
 /// re-read in the viewer that comes out wider than the one dealt on Today is
 /// the same card at two sizes, which reads as two designs.
-const double kDeckMargin = 18;
+///
+/// Twelve, not eighteen: the owner found the card narrow on his own phone
+/// (15 December 2026), with a band of black down each side it had no use for.
+const double kDeckMargin = 12;
 
 /// The row over the deck on Today, and over the day's five read again: one
 /// height and one gap under it on both, so the card is one size on both.
-const double kTodayHeadHeight = 44;
+///
+/// Thirty-four, over a top of [kTodayHeadTop]: the word Today is about
+/// thirty high, and a row of forty-four under ten of padding stood the card
+/// some twenty points under it, which on the owner's phone read as a card
+/// set apart from its own page (15 December 2026). Now the card's top is a
+/// few points under the word's descenders.
+const double kTodayHeadHeight = 34;
+
+/// The room over that row, under the status bar.
+const double kTodayHeadTop = 6;
+
+/// The room under the deck, over the tab bar: the next card's edge has its
+/// own air in the deck ([PillCardStack]), so the page adds only a little.
+const double kTodayFoot = 4;
 
 /// The gap under that row. Twelve, with the deck's own ten of air above
 /// the card, left the card some forty points under the word Today on a
@@ -978,7 +994,11 @@ class _PillCardStackState extends State<PillCardStack>
   /// the middle of the screen with a band of black above and below, which
   /// reads as a card measured for a smaller phone; past this it stops
   /// being a card and becomes a column.
-  static const double _cardAspect = 1.82;
+  ///
+  /// 1.92: at 1.82 a tall Android phone (412 by 915) stopped the card some
+  /// thirty points short of the tab bar, a band of black the owner reads as
+  /// a card too small for its phone.
+  static const double _cardAspect = 1.92;
 
   /// The least black kept below the deck: room for the next card's edge.
   static const double _air = 10;
