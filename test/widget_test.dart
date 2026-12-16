@@ -2518,7 +2518,7 @@ void main() {
     // (paywall_doors_test).
     expect(find.text('14-day free trial'), findsOneWidget);
     expect(find.text('€29,99/yr'), findsOneWidget);
-    expect(find.text('Try for €0.00'), findsOneWidget);
+    expect(find.text('Try 14 days free, then €29,99/yr'), findsOneWidget);
     expect(find.textContaining('and pay nothing'), findsWidgets);
     expect(find.textContaining('Today · all of Astute+'), findsNothing);
 
@@ -2530,7 +2530,7 @@ void main() {
     await tester.tap(find.text('Monthly'));
     await _settle(tester);
     expect(find.text('Continue'), findsOneWidget);
-    expect(find.text('Try for €0.00'), findsNothing);
+    expect(find.text('Try 14 days free, then €29,99/yr'), findsNothing);
     expect(find.text('Cancel any time'), findsOneWidget);
   });
 

@@ -625,9 +625,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final int? days = _freeDays(plan);
     final PaywallLook look = DebugLooks.paywallPicked;
     if (look == PaywallLook.a || look == PaywallLook.c) {
-      // The plan's price is on its row; the button says what pressing it
-      // costs today: nothing, where the plan starts with free days.
-      return days != null ? l.paywallTryFor(_zeroPrice()) : l.paywallContinue;
+      // Apple wants the amount billed to be the clearest price: the button
+      // says the free days and what follows them, never only "0".
+      if (days == null) return l.paywallContinue;
     }
     final String suffix = plan == Plan.year ? l.perYearShort : l.perMonthShort;
     final String price = _priceFor(plan);
@@ -1406,20 +1406,6 @@ class _PaywallScreenState extends State<PaywallScreen> {
   DateTime get _today {
     final DateTime now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
-  }
-
-  /// Nothing, in the store's currency, as the reader's language writes
-  /// it: what the free days cost today.
-  String _zeroPrice() {
-    final String code = _package?.storeProduct.currencyCode ?? 'EUR';
-    try {
-      return NumberFormat.simpleCurrency(
-        locale: Localizations.localeOf(context).toString(),
-        name: code,
-      ).format(0);
-    } catch (_) {
-      return '€0.00';
-    }
   }
 
   /// The plans one under the other, full width, the year first and
