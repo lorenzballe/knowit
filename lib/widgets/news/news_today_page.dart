@@ -160,7 +160,6 @@ class _ListenButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: p.line),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

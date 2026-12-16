@@ -400,16 +400,17 @@ class NewsPlay extends StatelessWidget {
       key: ValueKey('news-play-${pill.id}'),
       behavior: HitTestBehavior.opaque,
       onTap: () => newsListen(pill),
-      child: LiquidGlass(
-        circle: true,
-        shadow: false,
-        child: SizedBox.square(
-          dimension: size,
-          child: Icon(
-            Icons.play_arrow_rounded,
-            size: size * 0.6,
-            color: context.p.ink,
-          ),
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: context.p.ink,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          Icons.play_arrow_rounded,
+          size: size * 0.62,
+          color: context.p.surface,
         ),
       ),
     ),
