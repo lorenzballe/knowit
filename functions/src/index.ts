@@ -48,6 +48,10 @@
 //   week's briefing or a lesson of a course read aloud (Google Cloud
 //   Text-to-Speech, tts.ts, or ElevenLabs with `audio.elevenlabs` on), by
 //   their ids, never their words (voice.ts); so many a day by plan.
+//   Long ones a minute at a time: a phone asks part by part as it plays,
+//   so nothing past where the listener stops is read.
+// - `voiceAhead` (06:40 to 10:40, Rome time): the first minute of each of
+//   the morning's stories, made before anyone asks.
 // - `bookClip` (callable): a part of a book's summary read aloud by the
 //   same voice (books.ts), one clip a part in Storage, made once for
 //   everybody and kept under the hash of its words. The week's free book and
@@ -97,7 +101,7 @@ import { type Headers, Window, callerAddress, firestoreSalts, memorySalts, type 
 import { ALL_PER_DAY, MODEL, SHARED, answer as answerAsk, askWorst, cacheKey, readAsk } from './ask.js';
 import { Bank, currentBank, dateKey, localDate, parseDate, shiftDate } from './bank.js';
 import { BOOK_MODEL_ID, type BookShelf, firestoreBookLedger, hearBook, readBookAsk, siteLibrary, storageBookShelf } from './books.js';
-import { type NewsStory, type VoicePlan, currentLessons, hearVoice, readVoiceAsk } from './voice.js';
+import { type NewsStory, type VoicePlan, currentLessons, hearVoice, makeAhead as makeVoiceAhead, readVoiceAsk } from './voice.js';
 import { BudgetSpent, type Spent, firestoreLedger, spendDay, withinBudget, type Usage } from './budget.js';
 import { type Knobs, knobsReader } from './knobs.js';
 import { type Allowance, addressGate, firestoreMeter, pruneCounts } from './meter.js';
@@ -839,19 +843,53 @@ export const voiceClip = onCall(
         plan: plan as VoicePlan,
         perDay,
         nowMs,
-        take: async () => (await meter.take(uid, where.day, day, 'voice', { account: perDay })) === 'ok',
-        giveBack: () => meter.giveBack(uid, where.day, day, 'voice', false),
+        // One of the day's clips an item: the next parts of a lesson begun,
+        // or a story heard again, take none (meter.ts).
+        take: async (item) => {
+          const r = await meter.take(uid, where.day, day, 'voice', { account: perDay }, item);
+          return r === 'ok' || r === 'again' ? r : false;
+        },
+        giveBack: (item) => meter.giveBack(uid, where.day, day, 'voice', false, item),
       });
     } catch (e) {
       logger.error('voice failed', { ask, error: String(e) });
       throw new HttpsError('unavailable', 'Try again in a moment.');
     }
     if ('none' in out && out.none !== 'nothing' && out.none !== 'limit') {
-      logger.warn('voice not available', { kind: ask.kind, none: out.none, why: 'why' in out ? out.why : undefined });
+      logger.warn('voice not available', { kind: ask.kind, part: ask.part, none: out.none, why: 'why' in out ? out.why : undefined });
     } else {
-      logger.info('voice heard', { kind: ask.kind, plan, heard: 'url' in out, none: 'none' in out ? out.none : undefined, appCheck: appCheckOf(request) });
+      logger.info('voice heard', {
+        kind: ask.kind,
+        part: ask.part,
+        parts: 'parts' in out ? out.parts : undefined,
+        plan,
+        heard: 'url' in out,
+        none: 'none' in out ? out.none : undefined,
+        appCheck: appCheckOf(request),
+      });
     }
     return out;
+  },
+);
+
+// After the morning's paper (newsMorning, from six, Rome time), and again
+// within the morning for a paper that came late: the first minute of each of
+// the newest paper's stories read before anyone asks, so the first tap plays
+// at once. Kept for every reader alike; a part already made costs nothing,
+// so the runs after the first are a look at Storage.
+export const voiceAhead = onSchedule(
+  { schedule: '40 6-10 * * *', timeZone: 'Europe/Rome', timeoutSeconds: 540, maxInstances: 1, memory: '512MiB', secrets: [elevenKey] },
+  async () => {
+    const voice = voiceOf(await knobs(), BOOK_MODEL_ID);
+    if (!voice) return;
+    const nowMs = Date.now();
+    const recent = await db.collection('news').orderBy('date', 'desc').limit(2).get();
+    const paper = recent.docs.find((d) => Array.isArray(d.get('cards')) && (d.get('cards') as unknown[]).length > 0);
+    const cards = paper?.get('cards') as unknown[] | undefined;
+    if (!paper || !cards) return;
+    const stories = cards.filter((c): c is NewsStory => typeof (c as { id?: unknown })?.id === 'string');
+    const run = await makeVoiceAhead(stories, { shelf: voiceShelf(), ledger: voiceLedger, voice, month: spendDay(nowMs).slice(0, 7) });
+    logger.info('voice ahead', { date: paper.get('date'), stories: stories.length, ...run });
   },
 );
 

@@ -6,8 +6,18 @@ import { Knobs } from './knobs.js';
 import { VoiceRefused, type Voice } from './listen.js';
 import { addressGate, memoryMeter } from './meter.js';
 import {
+  LEAST_PART,
+  MOST_AHEAD,
   MOST_CLIP,
+  MOST_PARTED,
   MOST_STORIES,
+  ONE_PART,
+  PART_CHARS,
+  type VoicePart,
+  itemOf,
+  makeAhead,
+  partsOf,
+  textOf,
   type NewsStory,
   VOICE_MONTH_CHARS,
   type VoiceListening,
@@ -117,8 +127,11 @@ function hearing(over: Partial<VoiceListening> = {}, meter = memoryMeter(), uid 
     plan: 'free',
     perDay,
     nowMs: NOW,
-    take: async () => (await meter.take(uid, null, DAY, 'voice', { account: perDay })) === 'ok',
-    giveBack: () => meter.giveBack(uid, null, DAY, 'voice', false),
+    take: async (item: string) => {
+      const r = await meter.take(uid, null, DAY, 'voice', { account: perDay }, item);
+      return r === 'ok' || r === 'again' ? r : false;
+    },
+    giveBack: (item: string) => meter.giveBack(uid, null, DAY, 'voice', false, item),
     pause: async () => {},
     ...over,
     meter,
@@ -336,4 +349,159 @@ test('an address past its new audio of the day, a missing bucket, a refusing voi
 
 test('the day turns at UTC midnight', () => {
   assert.equal(nextDayIso(Date.UTC(2026, 11, 31, 23, 59)), '2027-01-01T00:00:00.000Z');
+});
+
+// ── A part at a time ─────────────────────────────────────────────────────
+
+/** A long lesson: [n] paragraphs of a few sentences each, every sentence its own. */
+function longLesson(n: number): { id: string; title: string; paragraphs: string[] } {
+  return {
+    id: 'long-0-0',
+    title: 'A long lesson',
+    paragraphs: Array.from({ length: n }, (_, i) =>
+      Array.from({ length: 4 }, (_, j) => `Paragraph ${i} says thing ${j}, at a steady length to read aloud well.`).join(' '),
+    ),
+  };
+}
+
+const LONG = parseCourses(coursesDoc('h3', [longLesson(60), { id: 'short-0-0', title: 'Short', paragraphs: ['One line.'] }]));
+const LONG_TEXT = lessonSpoken(LONG.get('long-0-0')!, MOST_PARTED);
+
+test('a long text is cut into parts of about a minute, at the ends of sentences', () => {
+  assert.ok(LONG_TEXT.length > MOST_CLIP, 'longer than one clip may read whole');
+  const parts = partsOf(LONG_TEXT);
+  assert.ok(parts.length > 10);
+  for (const [i, p] of parts.entries()) {
+    assert.ok(p.length <= PART_CHARS + LEAST_PART, `part ${i} is ${p.length}`);
+    assert.ok(/[.!?]$/.test(p), `part ${i} ends a sentence: …${p.slice(-20)}`);
+    if (i < parts.length - 1) assert.ok(p.length > PART_CHARS / 2, `part ${i} is not tiny`);
+  }
+  // Nothing lost, nothing added: the parts are the text, in order.
+  assert.equal(parts.join(' ').replace(/\s+/g, ' '), LONG_TEXT.replace(/\s+/g, ' '));
+  // The same text is always cut the same way.
+  assert.deepEqual(partsOf(LONG_TEXT), parts);
+});
+
+test('a short text is one part; a tiny tail joins the part before; a huge sentence is cut at a comma', () => {
+  assert.deepEqual(partsOf('One line.'), ['One line.']);
+  const short = 'A sentence of a story. '.repeat(Math.floor(ONE_PART / 24)).trim();
+  assert.equal(partsOf(short).length, 1);
+  const text = `${'A sentence long enough to count for something here. '.repeat(30)}End.`;
+  const parts = partsOf(text);
+  assert.ok(parts.at(-1)!.endsWith('End.') && parts.at(-1)!.length > LEAST_PART);
+  const run = `${'word, '.repeat(400)}end.`;
+  const cut = partsOf(run);
+  assert.ok(cut.length > 1 && cut.every((p) => p.length <= PART_CHARS));
+  assert.deepEqual(partsOf(''), []);
+});
+
+test("a long story's first part is the same alone and first among others", () => {
+  const long = story('news-long', {}, { summary: 'A line of the summary that goes on for a while. '.repeat(40) });
+  const alone = partsOf(newsSpoken([long], false, MOST_PARTED))[0];
+  const first = partsOf(newsSpoken([long, STORIES.get('news-a')!, STORIES.get('news-b')!], false, MOST_PARTED))[0];
+  assert.equal(first, alone);
+});
+
+test('an ask may name a part; a bad part is no ask; an older build names none', () => {
+  assert.deepEqual(readVoiceAsk({ kind: 'lesson', lesson: 'long-0-0', part: 3 }), { kind: 'lesson', lesson: 'long-0-0', part: 3 });
+  assert.deepEqual(readVoiceAsk({ kind: 'news', stories: ['a'], part: 0 }), { kind: 'news', stories: ['a'], brief: false, part: 0 });
+  for (const part of [-1, 1.5, '2', 10_000]) {
+    assert.equal(readVoiceAsk({ kind: 'lesson', lesson: 'x', part }), null, String(part));
+  }
+  assert.equal(readVoiceAsk({ kind: 'lesson', lesson: 'x' })?.part, undefined);
+  // One item whichever part.
+  assert.equal(itemOf({ kind: 'lesson', lesson: 'x', part: 0 }), itemOf({ kind: 'lesson', lesson: 'x', part: 7 }));
+  assert.notEqual(itemOf({ kind: 'news', stories: ['a'], brief: false }), itemOf({ kind: 'news', stories: ['a'], brief: true }));
+});
+
+function longHearing(over: Partial<VoiceListening> = {}, meter = memoryMeter(), uid = 'reader') {
+  return hearing({ source: { stories: async () => STORIES, lessons: () => LONG }, ...over }, meter, uid);
+}
+
+test('a part at a time: only the parts asked for are read, each kept on its own', async () => {
+  const h = longHearing();
+  const parts = partsOf(LONG_TEXT);
+  const first = (await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 0 }, h)) as VoicePart;
+  assert.equal(first.part, 0);
+  assert.equal(first.parts, parts.length);
+  assert.deepEqual(first.partChars, parts.map((p) => p.length));
+  assert.equal(first.totalChars, parts.reduce((n, p) => n + p.length, 0));
+  const voice = h.voice as ReturnType<typeof fakeVoice>;
+  assert.deepEqual(voice.asked, [parts[0]]);
+  // A jump ahead reads only the part jumped to.
+  const fifth = (await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 5 }, h)) as VoicePart;
+  assert.equal(fifth.part, 5);
+  assert.notEqual(fifth.url, first.url);
+  assert.deepEqual(voice.asked, [parts[0], parts[5]]);
+  assert.equal(h.ledger.spend.get('2026-12')?.chars, parts[0].length + parts[5].length);
+  // Each part is kept under the hash of its own words, for every reader.
+  assert.ok(h.shelf.kept.has(voiceClipKey(parts[5])));
+  const other = longHearing({ shelf: h.shelf, ledger: h.ledger, voice: h.voice }, memoryMeter(), 'other');
+  assert.deepEqual(await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 5 }, other), fifth);
+  assert.equal(voice.asked.length, 2);
+  // Past the last part is nothing.
+  assert.deepEqual(await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: parts.length }, h), { none: 'nothing' });
+});
+
+test("the parts of one lesson count as one of the day's clips, and only that lesson's", async () => {
+  const h = longHearing({ perDay: 1 });
+  for (const part of [0, 1, 2]) {
+    assert.ok('url' in (await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part }, h)), `part ${part}`);
+  }
+  assert.equal(h.meter.accounts.get(`reader/${DAY}`)?.voice, 1);
+  // The limit reached: another lesson's part, even a later one, is not free.
+  const other = await hearVoice({ kind: 'lesson', lesson: 'short-0-0', part: 0 }, h);
+  assert.equal('none' in other && other.none, 'limit');
+  const skipped = await hearVoice({ kind: 'news', stories: ['news-a'], brief: false, part: 0 }, h);
+  assert.equal('none' in skipped && skipped.none, 'limit');
+  // The lesson begun goes on.
+  assert.ok('url' in (await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 3 }, h)));
+});
+
+test('a later part asked first counts the item; one that fails gives it back', async () => {
+  const h = longHearing({ ledger: memoryBookLedger(10) });
+  assert.deepEqual(await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 4 }, h), { none: 'unavailable', why: 'spent' });
+  assert.equal(h.meter.accounts.get(`reader/${DAY}`)?.voice, 0);
+  assert.equal(h.meter.items.get(`reader/${DAY}/voice`)?.size ?? 0, 0);
+  // A part that fails after the item was taken does not give the clip back
+  // twice: the part before was heard.
+  const g = longHearing({ perDay: 3 });
+  assert.ok('url' in (await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 0 }, g)));
+  const failing = longHearing({ shelf: g.shelf, voice: refusing('credit'), perDay: 3 }, g.meter);
+  assert.deepEqual(await hearVoice({ kind: 'lesson', lesson: 'long-0-0', part: 1 }, failing), { none: 'unavailable', why: 'credit' });
+  assert.equal(g.meter.accounts.get(`reader/${DAY}`)?.voice, 1);
+});
+
+test('an older build, asking with no part, still gets the whole clip', async () => {
+  const h = hearing();
+  const whole = await hearVoice({ kind: 'lesson', lesson: 'economics-0-0' }, h);
+  assert.deepEqual(Object.keys(whole).sort(), ['seconds', 'url']);
+  // And a short lesson asked as part 0 is the very same clip, kept once.
+  const part = (await hearVoice({ kind: 'lesson', lesson: 'economics-0-0', part: 0 }, h)) as VoicePart;
+  assert.equal(part.url, (whole as { url: string }).url);
+  assert.equal(part.parts, 1);
+  assert.equal(h.shelf.kept.size, 1);
+  // A long lesson whole is still cut at one clip's length, as before.
+  const said = await textOf({ kind: 'lesson', lesson: 'long-0-0' }, { stories: async () => STORIES, lessons: () => LONG });
+  assert.ok(said!.text.length <= MOST_CLIP);
+});
+
+test("the morning's stories have their first minute made ahead, once", async () => {
+  const shelf = memoryBookShelf();
+  const ledger = memoryBookLedger(VOICE_MONTH_CHARS);
+  const voice = fakeVoice();
+  const long = story('news-long', {}, { summary: 'A line of the summary that goes on for a while. '.repeat(40) });
+  const stories = [long, ...STORIES.values()];
+  const m = { shelf, ledger, voice, month: DAY.slice(0, 7), pause: async () => {} };
+  assert.deepEqual(await makeAhead(stories, m), { made: 4, kept: 0, failed: 0, spent: false });
+  assert.deepEqual(await makeAhead(stories, m), { made: 0, kept: 4, failed: 0, spent: false });
+  assert.equal(voice.asked[0].length <= PART_CHARS, true);
+  // What a reader then asks for is the clip made ahead.
+  const h = hearing({ shelf, ledger, voice });
+  await hearVoice({ kind: 'news', stories: ['news-long'], brief: false, part: 0 }, { ...h, source: { stories: async () => new Map([['news-long', long]]), lessons: () => LESSONS } });
+  assert.equal(voice.asked.length, 4);
+  // Within the month's characters: spent, it stops.
+  const poor = await makeAhead(stories, { ...m, shelf: memoryBookShelf(), ledger: memoryBookLedger(10) });
+  assert.equal(poor.spent, true);
+  assert.ok(MOST_AHEAD >= 20);
 });
