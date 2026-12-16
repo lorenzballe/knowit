@@ -9812,6 +9812,20 @@ class AppLocalizationsRu extends AppLocalizations {
       'Попробуй чуть позже. Пока каждую новость и урок можно прочитать здесь.';
 
   @override
+  String get voiceOfflineTitle => 'Не удаётся связаться с Astute';
+
+  @override
+  String get voiceOfflineBody =>
+      'Проверь подключение и снова нажми «Воспроизвести».';
+
+  @override
+  String get voiceTomorrowTitle => 'Прослушивание вернётся завтра';
+
+  @override
+  String get voiceTomorrowBody =>
+      'С этого подключения сегодня слушали очень много. Пока каждую новость и урок можно прочитать здесь.';
+
+  @override
   String get coursesEmptyTitle => 'Курсы уже в пути';
 
   @override

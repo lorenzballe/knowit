@@ -69,21 +69,107 @@ export const MOST_CLIP = 9000;
 /** The most stories one ask may name: a desk's day, or the week's briefing. */
 export const MOST_STORIES = 16;
 
-/** [text] cut to [MOST_CLIP], at the end of a sentence. */
-export function fit(text: string): string {
-  if (text.length <= MOST_CLIP) return text;
-  const cut = text.slice(0, MOST_CLIP);
+/** The most a text read a part at a time reads: a long lesson or a full
+ * week whole (about half an hour), since only the parts heard are made. */
+export const MOST_PARTED = 30000;
+
+/** [text] cut to [most], at the end of a sentence. */
+export function fit(text: string, most: number = MOST_CLIP): string {
+  if (text.length <= most) return text;
+  const cut = text.slice(0, most);
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\n'));
   return end > 0 ? cut.slice(0, end + 1) : cut;
 }
 
 /** [parts] as one text to read: a pause between each, signs said as words. */
-function spoken(parts: string[]): string {
+function spoken(parts: string[], most: number = MOST_CLIP): string {
   return fit(
     asWords(parts.map((p) => p.trim()).filter(Boolean).join('\n\n'))
       .replace(/ *\n */g, '\n')
       .replace(/\n{3,}/g, '\n\n'),
+    most,
   );
+}
+
+// ── A part at a time ─────────────────────────────────────────────────────
+
+// A long text (a lesson of a quarter of an hour, the week's briefing) is not
+// read whole before the first word is heard: it is cut into parts of about a
+// minute, at the ends of sentences, and each part is read only when the
+// phone asks for it, while the part before plays. What nobody listens to is
+// never paid for, the first word comes in seconds, and each part is kept
+// under the hash of its own words, for every reader.
+
+/** About a minute of the voice (Chirp 3 HD reads some 14 to 16 characters a
+ * second): the most a part reads, unless one sentence alone is longer. */
+export const PART_CHARS = 950;
+
+/** A text up to this long is one part: a short story is one clip. */
+export const ONE_PART = 1100;
+
+/** A last part shorter than this joins the part before it. */
+export const LEAST_PART = 300;
+
+/** The most parts a text has (MOST_PARTED in parts of a few hundred). */
+export const MOST_PARTS = 200;
+
+/** [text] in pieces that each end a sentence or a paragraph, the space
+ * after kept with it: joined, the pieces are the text. */
+function sentences(text: string): string[] {
+  const out: string[] = [];
+  const end = /[.!?\u2026]+["'\u201d\u2019)\]]*\s+|\n{2,}/g;
+  let from = 0;
+  for (let m = end.exec(text); m; m = end.exec(text)) {
+    const to = m.index + m[0].length;
+    out.push(text.slice(from, to));
+    from = to;
+  }
+  if (from < text.length) out.push(text.slice(from));
+  return out;
+}
+
+/** A sentence longer than a part, cut at a comma or a space before [most]. */
+function cutLong(s: string, most: number): string[] {
+  const out: string[] = [];
+  let rest = s;
+  while (rest.length > most) {
+    const head = rest.slice(0, most);
+    let at = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '));
+    if (at < most / 2) at = head.lastIndexOf(' ');
+    if (at <= 0) at = most - 1;
+    out.push(rest.slice(0, at + 1));
+    rest = rest.slice(at + 1);
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
+/**
+ * [text] in parts of about a minute, each ending a sentence, in order: the
+ * same text is always cut the same way. A text of [ONE_PART] or less is one
+ * part; past that, a part not among the last two depends only on the words
+ * up to its end, so a long story's first part is the same alone or first among
+ * others (what voiceAhead makes ahead is what the phones then ask for).
+ */
+export function partsOf(text: string): string[] {
+  const whole = text.trim();
+  if (!whole) return [];
+  if (whole.length <= ONE_PART) return [whole];
+  const parts: string[] = [];
+  let cur = '';
+  for (const s of sentences(whole).flatMap((x) => cutLong(x, PART_CHARS))) {
+    if (cur && (cur + s).trim().length > PART_CHARS) {
+      parts.push(cur.trim());
+      cur = '';
+    }
+    cur += s;
+  }
+  if (cur.trim()) {
+    const tail = cur.trim();
+    if (tail.length < LEAST_PART && parts.length > 0) parts[parts.length - 1] = `${parts[parts.length - 1]}\n\n${tail}`;
+    else parts.push(tail);
+  }
+  return parts.filter(Boolean).slice(0, MOST_PARTS);
 }
 
 // ── The news ─────────────────────────────────────────────────────────────
@@ -147,8 +233,8 @@ export const WEEK_OUTRO = 'That was your week. Every story is in the app wheneve
  * stories' headlines and lines, and the outro (NewsWeek.spoken in
  * lib/data/news_week.dart).
  */
-export function newsSpoken(stories: NewsStory[], brief: boolean): string {
-  if (!brief) return spoken(stories.flatMap((s) => [storySpoken(s).join('\n\n')]));
+export function newsSpoken(stories: NewsStory[], brief: boolean, most: number = MOST_CLIP): string {
+  if (!brief) return spoken(stories.flatMap((s) => [storySpoken(s).join('\n\n')]), most);
   const parts = [WEEK_INTRO];
   let desk: string | null = null;
   for (const s of stories) {
@@ -160,7 +246,7 @@ export function newsSpoken(stories: NewsStory[], brief: boolean): string {
     parts.push([str(s.scene?.headline), lineOf(s)].filter(Boolean).join('. '));
   }
   parts.push(WEEK_OUTRO);
-  return spoken(parts);
+  return spoken(parts, most);
 }
 
 // ── The courses ──────────────────────────────────────────────────────────
@@ -266,29 +352,43 @@ export const currentLessons = lessonsReader();
 
 /** What a lesson says aloud, as the phone's Lesson.script has it: its title,
  * then its paragraphs. */
-export function lessonSpoken(l: LessonText): string {
-  return spoken([l.title, ...l.paragraphs]);
+export function lessonSpoken(l: LessonText, most: number = MOST_CLIP): string {
+  return spoken([l.title, ...l.paragraphs], most);
 }
 
 // ── The ask ──────────────────────────────────────────────────────────────
 
-/** What a phone asks for: a lesson, or stories of the news. */
-export type VoiceAsk = { kind: 'lesson'; lesson: string } | { kind: 'news'; stories: string[]; brief: boolean };
+/** What a phone asks for: a lesson, or stories of the news; and, from a
+ * build that hears a part at a time, which part (from 0). An ask with no
+ * part is an older build's: it gets the whole clip, as it always did. */
+export type VoiceAsk = ({ kind: 'lesson'; lesson: string } | { kind: 'news'; stories: string[]; brief: boolean }) & { part?: number };
 
 const ID = /^[A-Za-z0-9_.:-]{1,160}$/;
 
 export function readVoiceAsk(data: unknown): VoiceAsk | null {
-  const d = (data ?? {}) as { kind?: unknown; lesson?: unknown; stories?: unknown; brief?: unknown };
+  const d = (data ?? {}) as { kind?: unknown; lesson?: unknown; stories?: unknown; brief?: unknown; part?: unknown };
+  let part: { part?: number } = {};
+  if (d.part !== undefined && d.part !== null) {
+    if (typeof d.part !== 'number' || !Number.isInteger(d.part) || d.part < 0 || d.part >= MOST_PARTS) return null;
+    part = { part: d.part };
+  }
   if (d.kind === 'lesson') {
-    return typeof d.lesson === 'string' && ID.test(d.lesson) ? { kind: 'lesson', lesson: d.lesson } : null;
+    return typeof d.lesson === 'string' && ID.test(d.lesson) ? { kind: 'lesson', lesson: d.lesson, ...part } : null;
   }
   if (d.kind === 'news') {
     if (!Array.isArray(d.stories) || d.stories.length === 0 || d.stories.length > MOST_STORIES) return null;
     if (!d.stories.every((s): s is string => typeof s === 'string' && ID.test(s))) return null;
     if (new Set(d.stories).size !== d.stories.length) return null;
-    return { kind: 'news', stories: d.stories, brief: d.brief === true };
+    return { kind: 'news', stories: d.stories, brief: d.brief === true, ...part };
   }
   return null;
+}
+
+/** The one name of what [ask] reads, whichever part: a reader's clips of
+ * the day are counted by it, so the parts of one lesson count once. */
+export function itemOf(ask: VoiceAsk): string {
+  const what = ask.kind === 'lesson' ? `lesson ${ask.lesson}` : `${ask.brief ? 'week' : 'news'} ${ask.stories.join(',')}`;
+  return createHash('sha256').update(what).digest('hex').slice(0, 20);
 }
 
 /** Where the server finds what an ask names. */
@@ -300,11 +400,15 @@ export interface VoiceSource {
 }
 
 /** The words [ask] names, or null when any of them is not the server's. */
-export async function textOf(ask: VoiceAsk, source: VoiceSource): Promise<{ text: string; label: string } | null> {
+export async function textOf(
+  ask: VoiceAsk,
+  source: VoiceSource,
+  most: number = ask.part === undefined ? MOST_CLIP : MOST_PARTED,
+): Promise<{ text: string; label: string } | null> {
   if (ask.kind === 'lesson') {
     const l = (await source.lessons()).get(ask.lesson);
     if (!l) return null;
-    const text = lessonSpoken(l);
+    const text = lessonSpoken(l, most);
     return text ? { text, label: `lesson:${ask.lesson}` } : null;
   }
   const all = await source.stories();
@@ -314,7 +418,7 @@ export async function textOf(ask: VoiceAsk, source: VoiceSource): Promise<{ text
     if (!s) return null;
     found.push(s);
   }
-  const text = newsSpoken(found, ask.brief);
+  const text = newsSpoken(found, ask.brief, most);
   return text ? { text, label: ask.brief ? `week:${ask.stories[0]}` : `news:${ask.stories[0]}` } : null;
 }
 
@@ -350,7 +454,12 @@ const WAIT_STEP_MS = 1_500;
 
 /** [text]'s clip: the one kept, at no cost; else one read now, within the
  * month's characters, and kept for every reader after. */
-export async function voiceClipFor(text: string, label: string, m: VoiceMaking): Promise<{ clip: BookClip; made: boolean }> {
+export async function voiceClipFor(
+  text: string,
+  label: string,
+  m: VoiceMaking,
+  part = 0,
+): Promise<{ clip: BookClip; made: boolean }> {
   const key = voiceClipKey(text, m.voice.madeWith);
   const kept = await m.shelf.find(key);
   if (kept) return { clip: kept, made: false };
@@ -373,7 +482,7 @@ export async function voiceClipFor(text: string, label: string, m: VoiceMaking):
     if (!reserved) throw new VoiceSpent(m.month);
     const read = await m.voice.speak(text);
     used = read.chars;
-    const clip = await m.shelf.keep(key, read.audio, { book: label, part: 0, chars: read.chars, seconds: secondsOf(read.audio) });
+    const clip = await m.shelf.keep(key, read.audio, { book: label, part, chars: read.chars, seconds: secondsOf(read.audio) });
     made = 1;
     return { clip, made: true };
   } finally {
@@ -396,9 +505,22 @@ export type VoiceUnavailable = 'spent' | 'address' | 'credit' | 'busy' | 'refuse
  * day turns (an ISO time, UTC midnight). */
 export type VoiceReply =
   | { url: string; seconds: number }
+  | VoicePart
   | { none: 'not-configured' | 'nothing' }
   | { none: 'unavailable'; why: VoiceUnavailable; until?: 'tomorrow' }
   | { none: 'limit'; plan: VoicePlan; perDay: number; resets: string };
+
+/** A part of what was asked, to a build that hears a part at a time: the
+ * part, how many there are, and the characters of each, so the phone can
+ * tell how long the whole runs before every part is made. */
+export interface VoicePart {
+  url: string;
+  seconds: number;
+  part: number;
+  parts: number;
+  partChars: number[];
+  totalChars: number;
+}
 
 /** When the UTC day of [nowMs] turns: the meter's day (spendDay). */
 export function nextDayIso(nowMs: number): string {
@@ -413,10 +535,13 @@ export interface VoiceListening extends VoiceMaking {
   plan: VoicePlan;
   /** The reader's clips a day, by their plan. */
   perDay: number;
-  /** Takes one of the reader's clips of the day: false when they are spent. */
-  take: () => Promise<boolean>;
-  /** Gives one back: the ask made nothing for the reader to hear. */
-  giveBack?: () => Promise<void>;
+  /** Takes one of the reader's clips of the day for [item] (itemOf):
+   * 'again' when the reader already has it today (another part of the same
+   * lesson, or the same story heard again), which takes nothing; false when
+   * their clips are spent. */
+  take: (item: string) => Promise<'ok' | 'again' | false>;
+  /** Gives back the clip taken for [item]: the ask made nothing to hear. */
+  giveBack?: (item: string) => Promise<void>;
   nowMs: number;
 }
 
@@ -430,12 +555,28 @@ export async function hearVoice(ask: VoiceAsk, l: VoiceListening): Promise<Voice
   if (!l.configured) return { none: 'not-configured' };
   const said = await textOf(ask, l.source);
   if (!said) return { none: 'nothing' };
-  if (!(await l.take())) return { none: 'limit', plan: l.plan, perDay: l.perDay, resets: nextDayIso(l.nowMs) };
+  // A part at a time: only the part asked for is read. Past the last part
+  // is nothing.
+  const parts = ask.part === undefined ? null : partsOf(said.text);
+  const text = parts === null ? said.text : parts[ask.part ?? 0];
+  if (text === undefined) return { none: 'nothing' };
+  const item = itemOf(ask);
+  const took = await l.take(item);
+  if (!took) return { none: 'limit', plan: l.plan, perDay: l.perDay, resets: nextDayIso(l.nowMs) };
   let heard = false;
   try {
-    const { clip } = await voiceClipFor(said.text, said.label, l);
+    const { clip } = await voiceClipFor(text, said.label, l, ask.part ?? 0);
     heard = true;
-    return { url: clip.url, seconds: clip.seconds };
+    if (parts === null) return { url: clip.url, seconds: clip.seconds };
+    const partChars = parts.map((p) => p.length);
+    return {
+      url: clip.url,
+      seconds: clip.seconds,
+      part: ask.part ?? 0,
+      parts: parts.length,
+      partChars,
+      totalChars: partChars.reduce((a, b) => a + b, 0),
+    };
   } catch (e) {
     if (e instanceof VoiceSpent) return { none: 'unavailable', why: 'spent' };
     if (e instanceof AddressSpent) return { none: 'unavailable', why: 'address', until: 'tomorrow' };
@@ -446,7 +587,44 @@ export async function hearVoice(ask: VoiceAsk, l: VoiceListening): Promise<Voice
     }
     throw e;
   } finally {
-    // Nothing to hear is not the reader's doing: the clip is given back.
-    if (!heard && l.giveBack) await l.giveBack();
+    // Nothing to hear is not the reader's doing: the clip is given back,
+    // when this ask took it.
+    if (!heard && took === 'ok' && l.giveBack) await l.giveBack(item);
   }
+}
+
+// ── Ahead of the morning ─────────────────────────────────────────────────
+
+/** The most stories made ahead in one run. */
+export const MOST_AHEAD = 40;
+
+/**
+ * The first part of each of [stories], made before anyone asks (voiceAhead
+ * in index.ts, after the morning's paper): the first tap on a story, or on
+ * the day's stories one after another when the first is a long one, then
+ * plays at once, from the clip kept for every reader. Only first parts, a
+ * minute each at most, within the month's characters: what follows is made
+ * only for a reader who listens on. A part already kept costs nothing.
+ */
+export async function makeAhead(
+  stories: NewsStory[],
+  m: VoiceMaking,
+): Promise<{ made: number; kept: number; failed: number; spent: boolean }> {
+  const out = { made: 0, kept: 0, failed: 0, spent: false };
+  for (const s of stories.slice(0, MOST_AHEAD)) {
+    const first = partsOf(newsSpoken([s], false, MOST_PARTED))[0];
+    if (!first) continue;
+    try {
+      const { made } = await voiceClipFor(first, `news:${s.id}`, m, 0);
+      if (made) out.made++;
+      else out.kept++;
+    } catch (e) {
+      if (e instanceof VoiceSpent) {
+        out.spent = true;
+        break;
+      }
+      out.failed++;
+    }
+  }
+  return out;
 }

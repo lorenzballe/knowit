@@ -9046,6 +9046,20 @@ class AppLocalizationsTr extends AppLocalizations {
       'Biraz sonra tekrar dene. Bu arada her haber ve ders burada okunmayı bekliyor.';
 
   @override
+  String get voiceOfflineTitle => 'Astute\'a şu anda ulaşılamıyor';
+
+  @override
+  String get voiceOfflineBody =>
+      'Bağlantını kontrol et, sonra yeniden oynat\'a dokun.';
+
+  @override
+  String get voiceTomorrowTitle => 'Dinleme yarın geri geliyor';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Bu bağlantıdan bugün çok dinlendi. Bu arada her haber ve ders burada okunmayı bekliyor.';
+
+  @override
   String get coursesEmptyTitle => 'Kurslar yolda';
 
   @override

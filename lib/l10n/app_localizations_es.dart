@@ -9230,6 +9230,19 @@ class AppLocalizationsEs extends AppLocalizations {
       'Vuelve a intentarlo en un rato. Mientras, cada noticia y lección está aquí para leer.';
 
   @override
+  String get voiceOfflineTitle => 'No se puede conectar con Astute';
+
+  @override
+  String get voiceOfflineBody => 'Revisa tu conexión y vuelve a pulsar play.';
+
+  @override
+  String get voiceTomorrowTitle => 'La escucha vuelve mañana';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Hoy se ha escuchado mucho desde esta conexión. Mientras, cada noticia y lección está aquí para leer.';
+
+  @override
   String get coursesEmptyTitle => 'Los cursos están en camino';
 
   @override

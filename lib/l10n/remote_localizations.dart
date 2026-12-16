@@ -8770,6 +8770,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('voiceUnavailableBody') ?? _base.voiceUnavailableBody;
 
   @override
+  String get voiceOfflineTitle =>
+      _words.text('voiceOfflineTitle') ?? _base.voiceOfflineTitle;
+
+  @override
+  String get voiceOfflineBody =>
+      _words.text('voiceOfflineBody') ?? _base.voiceOfflineBody;
+
+  @override
+  String get voiceTomorrowTitle =>
+      _words.text('voiceTomorrowTitle') ?? _base.voiceTomorrowTitle;
+
+  @override
+  String get voiceTomorrowBody =>
+      _words.text('voiceTomorrowBody') ?? _base.voiceTomorrowBody;
+
+  @override
   String get coursesEmptyTitle =>
       _words.text('coursesEmptyTitle') ?? _base.coursesEmptyTitle;
 

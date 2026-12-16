@@ -45,7 +45,11 @@ Future<void> showVoiceNotice(
   final bool upsell = limit != null && !limit.plus && !(app?.isPlus ?? false);
   Analytics.capture('voice notice', {
     'kind': limit == null
-        ? 'unavailable'
+        ? (notice.offline
+              ? 'offline'
+              : notice.tomorrow
+              ? 'tomorrow'
+              : 'unavailable')
         : (upsell ? 'free limit' : 'plus limit'),
   });
   final String? choice = await showAstuteSheet<String>(
@@ -99,7 +103,13 @@ class VoiceNoticeSheet extends StatelessWidget {
     final VoiceLimit? limit = notice.limit;
     final String title;
     final String body;
-    if (limit == null) {
+    if (limit == null && notice.offline) {
+      title = l.voiceOfflineTitle;
+      body = l.voiceOfflineBody;
+    } else if (limit == null && notice.tomorrow) {
+      title = l.voiceTomorrowTitle;
+      body = l.voiceTomorrowBody;
+    } else if (limit == null) {
       title = l.voiceUnavailableTitle;
       body = l.voiceUnavailableBody;
     } else if (upsell) {

@@ -9229,6 +9229,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Riprova tra poco. Intanto ogni notizia e lezione è qui da leggere.';
 
   @override
+  String get voiceOfflineTitle => 'Astute non è raggiungibile';
+
+  @override
+  String get voiceOfflineBody =>
+      'Controlla la connessione, poi tocca di nuovo play.';
+
+  @override
+  String get voiceTomorrowTitle => 'L\'ascolto torna domani';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Da questa connessione oggi si è ascoltato molto. Intanto ogni notizia e lezione è qui da leggere.';
+
+  @override
   String get coursesEmptyTitle => 'I corsi stanno arrivando';
 
   @override

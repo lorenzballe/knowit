@@ -37,11 +37,14 @@ export interface Meter {
   /**
    * Takes one [what] for [uid] on [day], and for the address [addressDay]
    * (its hash for the day, or null when it could not be read): 'ok' and
-   * counted, or which allowance is spent, and nothing counted.
+   * counted, or which allowance is spent, and nothing counted. With an
+   * [item], one per item a day: an item the account already took today is
+   * 'again', and counts nothing, whatever is left (the next minute of a
+   * lesson begun is not cut off by the limit).
    */
-  take(uid: string, addressDay: string | null, day: string, what: Measure, allow: Allowance): Promise<'ok' | Spent>;
-  /** Gives back one [what] taken. */
-  giveBack(uid: string, addressDay: string | null, day: string, what: Measure, everyone: boolean): Promise<void>;
+  take(uid: string, addressDay: string | null, day: string, what: Measure, allow: Allowance, item?: string): Promise<'ok' | 'again' | Spent>;
+  /** Gives back one [what] taken, and the [item] it was taken for. */
+  giveBack(uid: string, addressDay: string | null, day: string, what: Measure, everyone: boolean, item?: string): Promise<void>;
   /** Whether [addressDay] may still have [chars] characters of new audio made on [day] within [most]. */
   mayMake(addressDay: string | null, chars: number, most: number): Promise<boolean>;
   /** Counts [chars] characters of new audio made for [addressDay] on [day]. */
@@ -58,23 +61,33 @@ export function firestoreMeter(db: Firestore, now: () => number = Date.now): Met
   const place = (key: string) => db.collection('addresses').doc(key);
   const everybody = (day: string) => db.collection('ai').doc(day);
   return {
-    take: (uid, addressDay, day, what, allow) =>
+    take: (uid, addressDay, day, what, allow, item) =>
       db.runTransaction(async (t) => {
         const a = mine(uid, day);
         const p = addressDay && allow.address !== undefined ? place(addressDay) : null;
         const e = what === 'ai' && allow.everyone !== undefined ? everybody(day) : null;
         const [am, pm, em] = await Promise.all([t.get(a), p ? t.get(p) : null, e ? t.get(e) : null]);
+        const items = am.get(`${what}Items`);
+        if (item && Array.isArray(items) && items.includes(item)) return 'again';
         if (count(am.get(what)) >= allow.account) return 'account';
         if (p && pm && count(pm.get(what)) >= (allow.address ?? Infinity)) return 'address';
         if (e && em && count(em.get('n')) >= (allow.everyone ?? Infinity)) return 'everyone';
-        t.set(a, { [what]: FieldValue.increment(1), day, at: now() }, { merge: true });
+        t.set(
+          a,
+          { [what]: FieldValue.increment(1), day, at: now(), ...(item ? { [`${what}Items`]: FieldValue.arrayUnion(item) } : {}) },
+          { merge: true },
+        );
         if (p) t.set(p, { [what]: FieldValue.increment(1), day }, { merge: true });
         if (e) t.set(e, { n: FieldValue.increment(1) }, { merge: true });
         return 'ok';
       }),
-    async giveBack(uid, addressDay, day, what, everyone) {
+    async giveBack(uid, addressDay, day, what, everyone, item) {
       const batch = db.batch();
-      batch.set(mine(uid, day), { [what]: FieldValue.increment(-1) }, { merge: true });
+      batch.set(
+        mine(uid, day),
+        { [what]: FieldValue.increment(-1), ...(item ? { [`${what}Items`]: FieldValue.arrayRemove(item) } : {}) },
+        { merge: true },
+      );
       if (addressDay) batch.set(place(addressDay), { [what]: FieldValue.increment(-1), day }, { merge: true });
       if (everyone && what === 'ai') batch.set(everybody(day), { n: FieldValue.increment(-1) }, { merge: true });
       await batch.commit();
@@ -94,12 +107,14 @@ export function firestoreMeter(db: Firestore, now: () => number = Date.now): Met
 /** The counts in memory, for the tests: accounts under uid/day, addresses under their hash, everybody under the day. */
 export function memoryMeter(): Meter & {
   accounts: Map<string, Record<string, number>>;
+  items: Map<string, Set<string>>;
   places: Map<string, Record<string, number>>;
   everyone: Map<string, number>;
 } {
   const accounts = new Map<string, Record<string, number>>();
   const places = new Map<string, Record<string, number>>();
   const everyone = new Map<string, number>();
+  const items = new Map<string, Set<string>>();
   const of = (m: Map<string, Record<string, number>>, k: string) => {
     let r = m.get(k);
     if (!r) {
@@ -110,10 +125,13 @@ export function memoryMeter(): Meter & {
   };
   return {
     accounts,
+    items,
     places,
     everyone,
-    async take(uid, addressDay, day, what, allow) {
+    async take(uid, addressDay, day, what, allow, item) {
       const a = of(accounts, `${uid}/${day}`);
+      const had = items.get(`${uid}/${day}/${what}`) ?? new Set<string>();
+      if (item && had.has(item)) return 'again';
       const p = addressDay && allow.address !== undefined ? of(places, addressDay) : null;
       const counted = what === 'ai' && allow.everyone !== undefined;
       if ((a[what] ?? 0) >= allow.account) return 'account';
@@ -122,11 +140,13 @@ export function memoryMeter(): Meter & {
       a[what] = (a[what] ?? 0) + 1;
       if (p) p[what] = (p[what] ?? 0) + 1;
       if (counted) everyone.set(day, (everyone.get(day) ?? 0) + 1);
+      if (item) items.set(`${uid}/${day}/${what}`, had.add(item));
       return 'ok';
     },
-    async giveBack(uid, addressDay, day, what, all) {
+    async giveBack(uid, addressDay, day, what, all, item) {
       const a = of(accounts, `${uid}/${day}`);
       a[what] = (a[what] ?? 0) - 1;
+      if (item) items.get(`${uid}/${day}/${what}`)?.delete(item);
       if (addressDay) {
         const p = of(places, addressDay);
         p[what] = (p[what] ?? 0) - 1;

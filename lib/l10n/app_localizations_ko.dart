@@ -8795,6 +8795,18 @@ class AppLocalizationsKo extends AppLocalizations {
       '잠시 후 다시 시도해 주세요. 그동안 모든 뉴스와 수업을 읽을 수 있어요.';
 
   @override
+  String get voiceOfflineTitle => '지금 Astute에 연결할 수 없어요';
+
+  @override
+  String get voiceOfflineBody => '연결을 확인한 뒤 다시 재생을 눌러 주세요.';
+
+  @override
+  String get voiceTomorrowTitle => '듣기는 내일 다시 돼요';
+
+  @override
+  String get voiceTomorrowBody => '오늘 이 연결에서 많이 들었어요. 그동안 모든 뉴스와 수업을 읽을 수 있어요.';
+
+  @override
   String get coursesEmptyTitle => '코스를 준비하고 있어요';
 
   @override

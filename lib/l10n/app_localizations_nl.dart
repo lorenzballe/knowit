@@ -9232,6 +9232,20 @@ class AppLocalizationsNl extends AppLocalizations {
       'Probeer het zo nog eens. Elk bericht en elke les kun je intussen lezen.';
 
   @override
+  String get voiceOfflineTitle => 'Astute is nu niet bereikbaar';
+
+  @override
+  String get voiceOfflineBody =>
+      'Controleer je verbinding en tik dan opnieuw op afspelen.';
+
+  @override
+  String get voiceTomorrowTitle => 'Luisteren kan morgen weer';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Via deze verbinding is vandaag al veel geluisterd. Elk bericht en elke les kun je intussen lezen.';
+
+  @override
   String get coursesEmptyTitle => 'De cursussen komen eraan';
 
   @override

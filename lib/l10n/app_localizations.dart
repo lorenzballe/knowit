@@ -12801,6 +12801,30 @@ abstract class AppLocalizations {
   /// **'Try again in a little while. Every story and lesson is here to read meanwhile.'**
   String get voiceUnavailableBody;
 
+  /// Voice sheet: title when the phone could not reach the server (offline, or the connection timed out).
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach Astute right now'**
+  String get voiceOfflineTitle;
+
+  /// Voice sheet: line under voiceOfflineTitle, what to do.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection, then tap play again.'**
+  String get voiceOfflineBody;
+
+  /// Voice sheet: title when this network connection's listening for the day is used up; back tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening is back tomorrow'**
+  String get voiceTomorrowTitle;
+
+  /// Voice sheet: line under voiceTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This connection has had a lot of listening today. Every story and lesson is here to read meanwhile.'**
+  String get voiceTomorrowBody;
+
   /// Courses page, when no course is published yet: the title.
   ///
   /// In en, this message translates to:

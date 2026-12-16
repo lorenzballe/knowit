@@ -9276,6 +9276,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Réessaie dans un petit moment. Chaque actu et leçon reste à lire ici.';
 
   @override
+  String get voiceOfflineTitle => 'Impossible de joindre Astute';
+
+  @override
+  String get voiceOfflineBody =>
+      'Vérifie ta connexion, puis appuie de nouveau sur lecture.';
+
+  @override
+  String get voiceTomorrowTitle => 'L\'écoute revient demain';
+
+  @override
+  String get voiceTomorrowBody =>
+      'Cette connexion a déjà beaucoup écouté aujourd\'hui. Chaque actu et leçon reste à lire ici.';
+
+  @override
   String get coursesEmptyTitle => 'Les cours arrivent bientôt';
 
   @override

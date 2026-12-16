@@ -8757,6 +8757,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'しばらくしてからもう一度お試しください。その間も、ニュースとレッスンはすべて読めます。';
 
   @override
+  String get voiceOfflineTitle => 'Astuteに接続できません';
+
+  @override
+  String get voiceOfflineBody => '接続を確認してから、もう一度再生をタップしてください。';
+
+  @override
+  String get voiceTomorrowTitle => '聴くのはまた明日';
+
+  @override
+  String get voiceTomorrowBody => 'この接続からは今日たくさん聴かれました。その間も、ニュースとレッスンはすべて読めます。';
+
+  @override
   String get coursesEmptyTitle => 'コースは準備中です';
 
   @override
