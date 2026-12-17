@@ -24,6 +24,7 @@ import '../../../courses/courses_screen.dart';
 import '../../../courses/cover.dart';
 import '../../../courses/theme_course.dart';
 import '../../../data/books.dart';
+import '../../../data/learn_for.dart';
 import '../../../data/genre_names.dart';
 import '../../../data/pill_bank.dart';
 import '../../../models/book_summary.dart' show SummaryRef;
@@ -77,9 +78,12 @@ class LearnBlock extends ExploreBlock with SectionLayout {
       for (final CardBook b in allBooks)
         if (PillBank.summaryOf(b.id) != null) b,
     ];
-    final List<CardBook> books = (summarised.isEmpty ? allBooks : summarised)
-        .take(10)
-        .toList();
+    // On the page for every subject, the covers the Books shelf and the
+    // shelves of what the reader wants to learn showed higher up come last.
+    final List<CardBook> books = shownLast(
+      summarised.isEmpty ? allBooks : summarised,
+      host.subject == null ? booksShownOnPage(app) : const {},
+    ).take(10).toList();
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
     if (minis.isEmpty && courses.isEmpty && books.isEmpty) return null;
@@ -376,7 +380,7 @@ class GlassChip extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.label(
-                    size: 10.5,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 0.2,
                     color: ink,
@@ -671,7 +675,7 @@ class LearnBookCard extends StatelessWidget {
                   book.book.author,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: AppText.body(size: 11.5, color: p.inkMuted),
+                  style: AppText.body(size: 12, color: p.inkMuted),
                 ),
               ),
             ],

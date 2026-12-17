@@ -45,9 +45,8 @@ class ContinueWithCourse extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: course.color.withValues(alpha: 0.12),
+            color: course.color.withValues(alpha: 0.16),
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: course.color.withValues(alpha: 0.4)),
           ),
           child: Row(
             children: [
@@ -66,7 +65,7 @@ class ContinueWithCourse extends StatelessWidget {
                     Text(
                       context.l10n.learnContinueCourse.toUpperCase(),
                       style: AppText.label(
-                        size: 10.5,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.1,
                         color: course.color,
@@ -105,7 +104,7 @@ CoverSpec miniCourseCover(BuildContext context, CardPath path) {
     color: style.color,
     seed: 'mini/${path.genre.id}/${path.part}',
     subject: style.name,
-    title: l.themeOf(path.genre),
+    title: l.themeBreakableOf(path.genre),
     eyebrow: l.subjectOf(style.name),
   );
 }

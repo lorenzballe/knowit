@@ -58,7 +58,7 @@ class StoryCover extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.label(
-                              size: 11,
+                              size: 12,
                               spacing: 1.4,
                               color: ink.withValues(alpha: 0.72),
                             ),
@@ -98,7 +98,7 @@ class StoryCover extends StatelessWidget {
                             child: Text(
                               upper(context, l.storyCardKind(frames)),
                               style: AppText.label(
-                                size: 10,
+                                size: 12,
                                 weight: FontWeight.w800,
                                 spacing: 1.3,
                                 color: p.color,

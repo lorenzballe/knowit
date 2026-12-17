@@ -96,9 +96,6 @@ class _SurpriseMeState extends State<SurpriseMe> {
                               ? const Color(0xFF0E0E10)
                               : context.p.surfaceRaised,
                           borderRadius: BorderRadius.circular(22),
-                          border: Border.all(
-                            color: ink.withValues(alpha: 0.12),
-                          ),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

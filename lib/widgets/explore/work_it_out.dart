@@ -218,7 +218,7 @@ class _Head extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppText.label(
-                size: 9,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1,
                 height: 1,
@@ -595,7 +595,7 @@ class _SlideCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppText.label(
-                size: 9,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.2,
                 color: checked ? p.ink : subOn(p),
@@ -712,7 +712,7 @@ class _CloserCard extends StatelessWidget {
     );
 
     final TextStyle tick = AppText.body(
-      size: 10,
+      size: 12,
       weight: FontWeight.w600,
       height: 1,
       color: subOn(p),
@@ -807,7 +807,7 @@ class _CloserCard extends StatelessWidget {
                 Text(
                   upper(context, l.stepOf(taps.length + 1, steps)),
                   style: AppText.label(
-                    size: 9,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.2,
                     color: subOn(p),
@@ -925,7 +925,7 @@ class _BiggerCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.label(
-                              size: 9,
+                              size: 12,
                               weight: FontWeight.w700,
                               spacing: 1.2,
                               color: big ? p.ink : subOn(p),
@@ -1032,7 +1032,7 @@ class _RangeCard extends StatelessWidget {
             side: Text(
               '${lo.round()}–${hi.round()}%',
               style: AppText.body(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w700,
                 height: 1,
                 color: p.ink,
@@ -1176,7 +1176,7 @@ class _StakeCard extends StatelessWidget {
                 Text(
                   upper(context, l.stakeLabel),
                   style: AppText.label(
-                    size: 9,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.2,
                     color: subOn(p),
@@ -1242,7 +1242,7 @@ class _StakeCard extends StatelessWidget {
                       textAlign: TextAlign.right,
                       maxLines: 2,
                       style: AppText.body(
-                        size: 11.5,
+                        size: 12,
                         weight: FontWeight.w600,
                         height: 1.2,
                         color: subOn(p),

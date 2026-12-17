@@ -331,7 +331,7 @@ class _StoryState extends State<_Story> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        NewsEyebrow(pill: pill, size: 11.5, outlets: true),
+        NewsEyebrow(pill: pill, size: 12, outlets: true),
         const SizedBox(height: 14),
         Text(
           s.headline,
@@ -563,7 +563,6 @@ class _Sides extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: p.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -824,7 +823,7 @@ class _Label extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     text.toUpperCase(),
-    style: AppText.label(size: 11.5, spacing: 1.2, color: context.p.inkFaint),
+    style: AppText.label(size: 12, spacing: 1.2, color: context.p.inkFaint),
   );
 }
 

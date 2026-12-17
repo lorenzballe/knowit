@@ -263,7 +263,7 @@ class _ChartCardState extends State<_ChartCard>
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.body(
-                    size: 11.5,
+                    size: 12,
                     weight: FontWeight.w600,
                     height: 1.2,
                     color: subOn(p),
@@ -303,7 +303,7 @@ class _ChartCardState extends State<_ChartCard>
                               child: Text(
                                 upper(context, s.name),
                                 style: AppText.label(
-                                  size: 9,
+                                  size: 12,
                                   weight: FontWeight.w700,
                                   spacing: 1,
                                   height: 1,
@@ -508,7 +508,7 @@ class _AskCardState extends State<_AskCard>
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
-              size: 8.5,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.1,
               color: subOn(p),
@@ -554,7 +554,7 @@ class _AskCardState extends State<_AskCard>
     maxLines: 1,
     overflow: TextOverflow.ellipsis,
     style: AppText.body(
-      size: 11,
+      size: 12,
       weight: FontWeight.w600,
       height: 1.2,
       color: subOn(widget.pill),
@@ -734,7 +734,7 @@ class _Tag extends StatelessWidget {
             upper(context, name),
             maxLines: 1,
             style: AppText.label(
-              size: 8,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 0.9,
               height: 1,
@@ -749,7 +749,7 @@ class _Tag extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.body(
-              size: 10.5,
+              size: 12,
               weight: FontWeight.w600,
               height: 1.2,
               color: subOn(p),

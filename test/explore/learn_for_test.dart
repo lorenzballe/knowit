@@ -304,6 +304,37 @@ void main() {
       ]);
     });
 
+    test('a skill\'s shelf shows no cover the Books shelf leads with, nor '
+        'one an earlier skill\'s shelf shows', () async {
+      final AppState app = await readyApp({
+        'knowit.skills': ['persuade', 'people', 'critical', 'decisions'],
+        'knowit.goals': ['people', 'decide'],
+      });
+      final List<CardBook> all = booksOf(PillBank.live, today: app.today);
+      final Set<String> lead = booksShelfLead(
+        all,
+        bookOfTheWeek(PillBank.live, app.today),
+        app.aims,
+      );
+      expect(lead, isNotEmpty);
+      final List<Skill> day = skillsOfDay(learnSkillsOf(app), app.today);
+      expect(day, hasLength(2));
+      final List<Set<String>> shelves = [
+        for (final Skill s in day)
+          {for (final CardBook b in booksOfSkillShelf(s, app)) b.id},
+      ];
+      for (final Set<String> ids in shelves) {
+        expect(ids, isNotEmpty);
+        expect(ids.intersection(lead), isEmpty);
+      }
+      expect(shelves[0].intersection(shelves[1]), isEmpty);
+      // Its own first, then the other books of its subjects.
+      final List<CardBook> near = booksNearSkill(Skill.persuade, all);
+      final List<CardBook> own = booksForSkill(Skill.persuade, all);
+      expect(near.take(own.length).map((b) => b.id), own.map((b) => b.id));
+      expect(near.map((b) => b.id).toSet(), hasLength(near.length));
+    });
+
     test('every book in pills has its areas, and every area its books', () {
       final List<CardBook> books = booksOf(
         PillBank.live,

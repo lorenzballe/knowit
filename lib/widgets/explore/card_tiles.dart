@@ -337,7 +337,7 @@ class TileLook {
 
   /// How long the card takes, in the foot.
   TextStyle minutesStyle(Pill pill) => AppText.label(
-    size: 9,
+    size: 12,
     weight: FontWeight.w700,
     spacing: 1.2,
     color: pill.ink.withValues(alpha: 0.66),
@@ -345,7 +345,7 @@ class TileLook {
 
   /// The line to keep, in the foot of a card read.
   TextStyle moveStyle(Pill pill) => AppText.body(
-    size: 11.5,
+    size: 12,
     weight: FontWeight.w500,
     height: 1.3,
     color: pill.ink,

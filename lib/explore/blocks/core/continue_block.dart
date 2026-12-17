@@ -359,9 +359,8 @@ class StartedTile extends StatelessWidget {
                   height: 34,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: locked ? p.surface : style.color,
+                    color: locked ? p.ink.withValues(alpha: 0.08) : style.color,
                     shape: BoxShape.circle,
-                    border: locked ? Border.all(color: p.lineStrong) : null,
                   ),
                   child: Icon(
                     locked ? Icons.lock_rounded : Icons.arrow_forward_rounded,

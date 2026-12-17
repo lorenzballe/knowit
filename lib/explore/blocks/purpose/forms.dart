@@ -297,7 +297,7 @@ class _HeadTileState extends State<HeadTile> {
                   upper(context, l.purposeInYourHead),
                   maxLines: 1,
                   style: AppText.label(
-                    size: 9,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.1,
                     height: 1,
@@ -760,7 +760,7 @@ class MechanismBlock extends ExploreBlock {
                         child: Text(
                           upper(context, l.purposeMechanism),
                           style: AppText.label(
-                            size: 9,
+                            size: 12,
                             weight: FontWeight.w700,
                             spacing: 1.2,
                             height: 1,
@@ -992,7 +992,7 @@ class MovingBlock extends ExploreBlock {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.body(
-                          size: 11.5,
+                          size: 12,
                           weight: FontWeight.w600,
                           height: 1.25,
                           color: p.ink.withValues(alpha: 0.72),

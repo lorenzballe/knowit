@@ -485,7 +485,7 @@ class FiguresBlock extends ShapeBlock {
                                 child: Text(
                                   context.l10n.subjectOf(p.topic),
                                   style: AppText.body(
-                                    size: 10.5,
+                                    size: 12,
                                     weight: FontWeight.w500,
                                     height: 1.2,
                                     spacing: 0.3,

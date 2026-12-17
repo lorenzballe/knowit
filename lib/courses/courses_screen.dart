@@ -655,7 +655,7 @@ class _CourseCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.right,
                       style: AppText.label(
-                        size: 11,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.2,
                         color: current ? tone : p.inkFaint,
@@ -1147,7 +1147,7 @@ class _PartSection extends StatelessWidget {
                       Text(
                         context.l10n.coursePart(number).toUpperCase(),
                         style: AppText.label(
-                          size: 11,
+                          size: 12,
                           weight: FontWeight.w700,
                           spacing: 1.3,
                           color: p.inkFaint,
@@ -1306,7 +1306,7 @@ class _LessonRow extends StatelessWidget {
                           Text(
                             number == 1 ? 'START HERE' : 'UP NEXT',
                             style: AppText.label(
-                              size: 10.5,
+                              size: 12,
                               weight: FontWeight.w700,
                               spacing: 1.2,
                               color: tone,
@@ -1409,7 +1409,7 @@ class LessonScreen extends StatelessWidget {
                           '${kindName(context, lesson.kind)}'
                       .toUpperCase(),
                   style: AppText.label(
-                    size: 11,
+                    size: 12,
                     color: legibleOn(course.color, p.surface),
                   ),
                 ),
@@ -1454,7 +1454,7 @@ class LessonScreen extends StatelessWidget {
                   Text(
                     context.l10n.lessonSources.toUpperCase(),
                     key: const ValueKey('lesson-sources'),
-                    style: AppText.label(size: 11, color: p.inkMuted),
+                    style: AppText.label(size: 12, color: p.inkMuted),
                   ),
                   const SizedBox(height: 6),
                   for (final LessonSource src in lesson.sources)

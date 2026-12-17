@@ -141,7 +141,7 @@ class VoiceNoticeSheet extends StatelessWidget {
               Text(
                 l.voiceLimitEyebrow.toUpperCase(),
                 textAlign: TextAlign.center,
-                style: AppText.label(size: 11.5, color: p.inkFaint),
+                style: AppText.label(size: 12, color: p.inkFaint),
               ),
               const SizedBox(height: 8),
               Text(

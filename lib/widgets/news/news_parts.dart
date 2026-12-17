@@ -64,7 +64,7 @@ class NewsEyebrow extends StatelessWidget {
   const NewsEyebrow({
     super.key,
     required this.pill,
-    this.size = 11,
+    this.size = 12,
     this.outlets = false,
   });
 

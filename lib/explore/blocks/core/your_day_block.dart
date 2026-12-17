@@ -144,7 +144,6 @@ class DayPanel extends StatelessWidget {
           decoration: BoxDecoration(
             color: context.p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: context.p.line),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -313,7 +312,7 @@ class _Week extends StatelessWidget {
                       letter.format(day),
                       maxLines: 1,
                       style: AppText.label(
-                        size: 10,
+                        size: 12,
                         spacing: 0.4,
                         color: isToday
                             ? ink

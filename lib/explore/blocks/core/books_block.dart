@@ -105,32 +105,47 @@ class BooksBlock extends ExploreBlock with SectionLayout {
     int readOf(CardBook b) =>
         b.cards.where((p) => app.seenIds.contains(p.id)).length;
     const double width = _BookTile.rowWidth;
-    return SectionFrame(
-      title: section.title(host.language),
-      line: section.subtitle(host.language),
-      // Every book at once, on a page of its own: the library.
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // The reader's own shelves: their list, begun, finished.
+    final String? title = section.title(host.language);
+    // Every book at once, on a page of its own: the library.
+    final Widget links = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // The reader's own shelves: their list, begun, finished.
+        ShelfLink(
+          key: const ValueKey('books-my-library'),
+          label: context.l10n.libraryTitle,
+          onTap: () => openReaderLibrary(context, app, from: 'explore'),
+        ),
+        if (books.length > 3) ...[
+          const SizedBox(width: 14),
           ShelfLink(
-            key: const ValueKey('books-my-library'),
-            label: context.l10n.libraryTitle,
-            onTap: () => openReaderLibrary(context, app, from: 'explore'),
+            key: const ValueKey('books-see-all'),
+            label: context.l10n.booksSeeAll,
+            onTap: () => openLibrary(context, app, weekly: weekly),
           ),
-          if (books.length > 3) ...[
-            const SizedBox(width: 14),
-            ShelfLink(
-              key: const ValueKey('books-see-all'),
-              label: context.l10n.booksSeeAll,
-              onTap: () => openLibrary(context, app, weekly: weekly),
-            ),
-          ],
         ],
-      ),
+      ],
+    );
+    // Beside the name while it keeps to one line there; where a longer
+    // language would push it onto two or three, under the line instead.
+    final bool beside =
+        title == null ||
+        _headFits(context, title, [
+          context.l10n.libraryTitle,
+          if (books.length > 3) context.l10n.booksSeeAll,
+        ]);
+    return SectionFrame(
+      title: title,
+      line: section.subtitle(host.language),
+      trailing: beside ? links : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (!beside)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 20, 14),
+              child: Align(alignment: Alignment.centerLeft, child: links),
+            ),
           // A book finished three days or two weeks ago comes back with a
           // question (lib/books/sharpen_view.dart); nothing when none is due.
           Padding(
@@ -175,6 +190,31 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       ),
     );
   }
+}
+
+/// Whether a shelf's [title] keeps to one line with [links] (ShelfLink
+/// labels) beside it, at the page's width and the reader's text size.
+bool _headFits(BuildContext context, String title, List<String> links) {
+  final TextScaler scale = MediaQuery.textScalerOf(context);
+  double widthOf(String text, TextStyle style) => (TextPainter(
+    text: TextSpan(text: text, style: style),
+    textDirection: Directionality.of(context),
+    textScaler: scale,
+    maxLines: 1,
+  )..layout()).width;
+  final double room = MediaQuery.sizeOf(context).width - 40;
+  double used = widthOf(
+    title,
+    AppText.body(size: 19, weight: FontWeight.w700, spacing: -0.45),
+  );
+  for (final (int i, String label) in links.indexed) {
+    used +=
+        (i == 0 ? 12 : 14) +
+        8 +
+        widthOf(label, AppText.body(size: 13.5, weight: FontWeight.w600)) +
+        scale.scale(18);
+  }
+  return used <= room;
 }
 
 /// The book of the week at the head of the books: its cover large, on a
@@ -267,7 +307,7 @@ class WeekBook extends StatelessWidget {
                         Text(
                           l.bookOfTheWeek.toUpperCase(),
                           style: AppText.label(
-                            size: 10.5,
+                            size: 12,
                             weight: FontWeight.w800,
                             spacing: 1.2,
                             height: 1.25,
@@ -625,7 +665,7 @@ class _BookTile extends StatelessWidget {
   }
 
   static TextStyle _lineStyle(Palette p) => AppText.body(
-    size: 10,
+    size: 12,
     weight: FontWeight.w800,
     height: 1.25,
     spacing: 0.7,
@@ -798,7 +838,7 @@ class _Chip extends StatelessWidget {
     ),
     child: Text(
       text,
-      style: AppText.body(size: 10.5, weight: FontWeight.w800, color: ink),
+      style: AppText.body(size: 12, weight: FontWeight.w800, color: ink),
     ),
   );
 }
@@ -974,7 +1014,7 @@ class BookScreen extends StatelessWidget {
                   Text(
                     l.bookRecommendedBy.toUpperCase(),
                     style: AppText.body(
-                      size: 11,
+                      size: 12,
                       weight: FontWeight.w800,
                       spacing: 1.3,
                       color: p.ink.withValues(alpha: 0.5),
@@ -992,7 +1032,7 @@ class BookScreen extends StatelessWidget {
                 Text(
                   l.bookTheIdeas.toUpperCase(),
                   style: AppText.body(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w800,
                     spacing: 1.3,
                     color: p.ink.withValues(alpha: 0.5),
@@ -1260,7 +1300,7 @@ class BookMore extends StatelessWidget {
                 child: Text(
                   '${book.book.title} · ${book.book.author}'.toUpperCase(),
                   style: AppText.label(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.1,
                     color: ink.withValues(alpha: 0.72),
@@ -1408,7 +1448,7 @@ class _BookDoneState extends State<BookDone> {
                 child: Text(
                   '${book.book.title} · ${book.book.author}'.toUpperCase(),
                   style: AppText.label(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.1,
                     color: ink.withValues(alpha: 0.72),
@@ -1463,7 +1503,7 @@ class _BookDoneState extends State<BookDone> {
             Text(
               l.bookDoneNext.toUpperCase(),
               style: AppText.label(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.1,
                 color: ink.withValues(alpha: 0.72),

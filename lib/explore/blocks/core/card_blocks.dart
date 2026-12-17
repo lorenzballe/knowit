@@ -802,7 +802,7 @@ class _ListRow extends StatelessWidget {
                         child: Text(
                           context.l10n.subjectOf(pill.topic),
                           style: AppText.body(
-                            size: 11,
+                            size: 12,
                             weight: FontWeight.w500,
                             height: 1.1,
                             spacing: 0.3,

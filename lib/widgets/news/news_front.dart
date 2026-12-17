@@ -184,7 +184,7 @@ class _Row extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              NewsEyebrow(pill: pill, size: 10.5),
+              NewsEyebrow(pill: pill, size: 12),
               const SizedBox(height: 9),
               Text(
                 s.headline,

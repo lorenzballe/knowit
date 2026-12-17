@@ -394,7 +394,7 @@ class _Bar extends StatelessWidget {
                     height: 38,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: p.line),
+                      color: p.ink.withValues(alpha: 0.07),
                     ),
                     alignment: Alignment.center,
                     child: Icon(Icons.toc_rounded, size: 19, color: p.ink),
@@ -490,7 +490,7 @@ class _Eyebrow extends StatelessWidget {
     final Widget where = Text(
       l.summaryPartOf(part + 1, summary.parts.length).toUpperCase(),
       style: AppText.label(
-        size: 11,
+        size: 12,
         weight: FontWeight.w800,
         spacing: 1.4,
         color: p.ink.withValues(alpha: 0.5),
@@ -525,7 +525,7 @@ class _Eyebrow extends StatelessWidget {
                     Text(
                       l.summaryNowPlaying.toUpperCase(),
                       style: AppText.label(
-                        size: 11,
+                        size: 12,
                         weight: FontWeight.w800,
                         spacing: 1.4,
                         color: p.ink.withValues(alpha: 0.7),
@@ -668,7 +668,7 @@ class _Next extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 14, 14, 15),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: p.lineStrong),
+            color: p.surfaceRaised,
           ),
           child: Row(
             children: [
@@ -679,7 +679,7 @@ class _Next extends StatelessWidget {
                     Text(
                       l.summaryNextPart.toUpperCase(),
                       style: AppText.label(
-                        size: 10.5,
+                        size: 12,
                         weight: FontWeight.w800,
                         spacing: 1.4,
                         color: p.ink.withValues(alpha: 0.5),
@@ -736,7 +736,7 @@ class _Gate extends StatelessWidget {
         Text(
           l.summaryPartOf(part + 1, summary.parts.length).toUpperCase(),
           style: AppText.label(
-            size: 11,
+            size: 12,
             weight: FontWeight.w800,
             spacing: 1.4,
             color: p.ink.withValues(alpha: 0.5),
@@ -782,7 +782,6 @@ class _Gate extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: p.line),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -790,7 +789,7 @@ class _Gate extends StatelessWidget {
               Text(
                 l.plusNameCaps,
                 style: AppText.label(
-                  size: 10.5,
+                  size: 12,
                   weight: FontWeight.w700,
                   spacing: 1.6,
                   color: p.link,
@@ -1031,7 +1030,7 @@ class SummaryContents extends StatelessWidget {
             Text(
               l.summaryContents.toUpperCase(),
               style: AppText.label(
-                size: 10.5,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.6,
                 color: p.ink.withValues(alpha: 0.45),
@@ -1059,7 +1058,6 @@ class SummaryContents extends StatelessWidget {
                       ? BoxDecoration(
                           color: p.surfaceRaised,
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: p.line),
                         )
                       : null,
                   child: Row(
