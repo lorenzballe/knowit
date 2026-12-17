@@ -28,6 +28,11 @@
 /// - **For what you want to learn.** One or two shelves of the reader's own
 ///   skills (learn_for_block.dart), their skills in turn (skillsOfDay).
 ///
+/// The document can steer all of it from the server (lib/explore/
+/// theme_rules.dart): `rota` gives the order and how many a day, `themes`
+/// takes a row off ([ThemeRules.off]) and gives a row its words, its cards
+/// and its size, which the rows the turn adds take like the document's own.
+///
 /// Only the sections that reach the reader count ([withDailyRows]'s
 /// `shown`: the audience, a block this build knows): a row the list places
 /// for somebody else (the rows builds 54 and older keep on an iPhone, a
@@ -38,6 +43,7 @@ library;
 import '../data/goals.dart' show dayOrdinal;
 import 'catalogue.dart';
 import 'explore_block.dart';
+import 'theme_rules.dart';
 
 /// The themed rows the day picks from, by block name, in the order they
 /// come round: kinds that read differently side by side, so a day's three
@@ -68,17 +74,26 @@ int dayNumber(DateTime day) => dayOrdinal(day);
 /// The pool's blocks shown on [day], [perDay] of them, in the day's order:
 /// the pool turned by [perDay] places a day, so two days running never
 /// share a row and every row comes back within five days.
-List<String> dailyBlocks(DateTime day, {Set<String> skip = const {}}) {
+///
+/// [rules] give the pool's order and how many a day where the document
+/// says, and leave out the rows that are off.
+List<String> dailyBlocks(
+  DateTime day, {
+  Set<String> skip = const {},
+  ThemeRules rules = ThemeRules.none,
+}) {
+  final int count = rules.perDay ?? perDay;
   final List<String> pool = [
-    for (final String b in kDailyPool)
-      if (kExploreBlocks.containsKey(b) && !skip.contains(b)) b,
+    for (final String b in rules.order ?? kDailyPool)
+      if (kExploreBlocks.containsKey(b) && !skip.contains(b) && !rules.isOff(b))
+        b,
   ];
-  if (pool.isEmpty) return const [];
+  if (pool.isEmpty || count <= 0) return const [];
   // Turn the pool by the day, so consecutive days start at different rows.
   final int n = dayNumber(day);
-  final int turn = (n * perDay) % pool.length;
+  final int turn = (n * count) % pool.length;
   final List<String> turned = [...pool.skip(turn), ...pool.take(turn)];
-  return turned.take(perDay).toList();
+  return turned.take(count).toList();
 }
 
 /// [sections] with the day's rows in: after the cover (or what to continue,
@@ -90,7 +105,11 @@ List<String> dailyBlocks(DateTime day, {Set<String> skip = const {}}) {
 /// this build knows); every section does when it is not given. With
 /// [themes] the list's own themed rows that reach the reader give way to
 /// the day's. [personal] are the reader's own shelves of the day (what they
-/// want to learn), met down the page between the themed rows.
+/// want to learn), met down the page between the themed rows. [rules] are
+/// the document's word on the themed rows ([ThemeRules]): the rows it adds
+/// take their words, cards and size from it, and a row that is off is
+/// neither added nor kept. [taken] are blocks shown elsewhere on the page
+/// (a special theme's own rows), which the turn passes over.
 List<ExploreSection> withDailyRows(
   List<ExploreSection> sections,
   DateTime day, {
@@ -98,9 +117,12 @@ List<ExploreSection> withDailyRows(
   bool Function(ExploreSection)? shown,
   bool themes = false,
   List<ExploreSection> personal = const [],
+  ThemeRules rules = ThemeRules.none,
+  Set<String> taken = const {},
 }) {
   bool reaches(ExploreSection s) => shown?.call(s) ?? true;
-  final Set<String> pool = kDailyPool.toSet();
+  final Set<String> pool = {...kDailyPool, ...?rules.order};
+  sections = rules.applyTo(sections);
   // The document's themed rows, handed over to the turn.
   final List<ExploreSection> kept = themes
       ? [
@@ -109,10 +131,11 @@ List<ExploreSection> withDailyRows(
         ]
       : sections;
   final Set<String> placed = {
+    ...taken,
     for (final ExploreSection s in kept)
       if (reaches(s)) s.block,
   };
-  final List<String> picks = dailyBlocks(day, skip: placed);
+  final List<String> picks = dailyBlocks(day, skip: placed, rules: rules);
   final bool goal =
       !goalPicked &&
       !placed.contains('goal') &&
@@ -137,7 +160,9 @@ List<ExploreSection> withDailyRows(
   final List<ExploreSection> day0 = [];
   for (var i = 0; i < picks.length || i < mine.length; i++) {
     if (i < picks.length) {
-      day0.add(ExploreSection(id: 'day-${picks[i]}', block: picks[i]));
+      day0.add(
+        rules.apply(ExploreSection(id: 'day-${picks[i]}', block: picks[i])),
+      );
     }
     if (i < mine.length) day0.add(mine[i]);
   }

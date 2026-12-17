@@ -237,49 +237,122 @@ String? shelfFigure(Pill p) {
   return null;
 }
 
+/// [theme]'s cards in [pool] for [day]: [kThemeCards] in the day's order,
+/// at most two from one subject, or null when fewer than [kThemeMinimum]
+/// fit. With [lean] (the reader's areas, readerLean in
+/// lib/data/learn_for.dart), at least half of them pass it where the pool
+/// holds enough that do; without it, the deal everybody gets.
 ThemedShelf? dealTheme(
   ShelfTheme theme,
   int variant,
   List<Pill> pool,
-  int day,
-) {
-  {
-    final fits =
-        pool
-            .where(
-              (p) =>
-                  _fits(theme, variant, p) &&
-                  (theme != ShelfTheme.numbers || shelfFigure(p) != null) &&
-                  // Something to try today is not an argument to have.
-                  (theme != ShelfTheme.practical || p.challenge is! TakeASide),
-            )
-            .toList()
-          ..sort(
-            (a, b) =>
-                shelfHash('$day:${theme.name}:${a.id}')
-                    .compareTo(shelfHash('$day:${theme.name}:${b.id}')),
-          );
-    final picked = <Pill>[];
-    final perTopic = <String, int>{};
-    for (final p in fits) {
-      if ((perTopic[p.topic] ?? 0) >= 2) continue;
-      picked.add(p);
-      perTopic[p.topic] = (perTopic[p.topic] ?? 0) + 1;
-      if (picked.length == kThemeCards) break;
-    }
-    // Narrowed to one subject, the two-a-subject rule would leave two; fill
-    // from the rest of the theme in the day's order.
-    if (picked.length < kThemeCards) {
-      for (final p in fits) {
-        if (picked.length == kThemeCards) break;
-        if (!picked.contains(p)) picked.add(p);
-      }
-    }
-    if (picked.length >= kThemeMinimum) {
-      return ThemedShelf(theme, variant, picked);
-    }
-    return null;
+  int day, {
+  bool Function(Pill)? lean,
+}) {
+  final fits =
+      pool
+          .where(
+            (p) =>
+                _fits(theme, variant, p) &&
+                (theme != ShelfTheme.numbers || shelfFigure(p) != null) &&
+                // Something to try today is not an argument to have.
+                (theme != ShelfTheme.practical || p.challenge is! TakeASide),
+          )
+          .toList()
+        ..sort(
+          (a, b) =>
+              shelfHash('$day:${theme.name}:${a.id}')
+                  .compareTo(shelfHash('$day:${theme.name}:${b.id}')),
+        );
+  final picked = pickLeaning(fits, count: kThemeCards, perTopic: 2, lean: lean);
+  if (picked.length >= kThemeMinimum) {
+    return ThemedShelf(theme, variant, picked);
   }
+  return null;
+}
+
+/// [count] of [ordered], taken in its order with at most [perTopic] from
+/// one subject, then, where that leaves the row short (a pool narrowed to
+/// one subject), the rest in order regardless.
+///
+/// With [lean], the reader's own come first and every other place after:
+/// one of theirs, one of anybody's, one of theirs…, each lot in [ordered]'s
+/// order, so at least half the row passes [lean] wherever [ordered] holds
+/// enough that do, and the rest keeps the row as varied as everybody's.
+/// The same [ordered] and [lean] always give the same row.
+List<Pill> pickLeaning(
+  List<Pill> ordered, {
+  required int count,
+  int perTopic = 2,
+  bool Function(Pill)? lean,
+}) {
+  if (count <= 0) return [];
+  final picked = <Pill>[];
+  final perSubject = <String, int>{};
+  bool room(Pill p) => (perSubject[p.topic] ?? 0) < perTopic;
+  void take(Pill p) {
+    picked.add(p);
+    perSubject[p.topic] = (perSubject[p.topic] ?? 0) + 1;
+  }
+
+  final List<Pill> fill;
+  if (lean == null) {
+    for (final p in ordered) {
+      if (!room(p)) continue;
+      take(p);
+      if (picked.length == count) return picked;
+    }
+    fill = ordered;
+  } else {
+    final List<Pill> mine = [
+      for (final p in ordered)
+        if (lean(p)) p,
+    ];
+    final List<Pill> rest = [
+      for (final p in ordered)
+        if (!lean(p)) p,
+    ];
+    var m = 0;
+    var r = 0;
+    var ofMine = 0;
+    // The next of a lot with room for its subject, or null; a card passed
+    // over never has room later, as the counts only grow.
+    Pill? next(List<Pill> lot, bool isMine) {
+      var i = isMine ? m : r;
+      while (i < lot.length && !room(lot[i])) {
+        i++;
+      }
+      final Pill? p = i < lot.length ? lot[i] : null;
+      if (isMine) {
+        m = i + 1;
+      } else {
+        r = i + 1;
+      }
+      return p;
+    }
+
+    while (picked.length < count) {
+      final bool wantMine = ofMine * 2 <= picked.length;
+      Pill? p = next(wantMine ? mine : rest, wantMine);
+      final bool tookMine;
+      if (p != null) {
+        tookMine = wantMine;
+      } else {
+        p = next(wantMine ? rest : mine, !wantMine);
+        tookMine = !wantMine;
+      }
+      if (p == null) break;
+      take(p);
+      if (tookMine) ofMine++;
+    }
+    if (picked.length == count) return picked;
+    fill = [...mine, ...rest];
+  }
+  for (final p in fill) {
+    if (picked.length == count) break;
+    if (!picked.contains(p)) picked.add(p);
+  }
+  return picked;
 }
 
 /// Days since the epoch for [on], in local time, which is when the reader's

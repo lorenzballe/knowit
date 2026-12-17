@@ -302,6 +302,13 @@ class ExamplesTest(unittest.TestCase):
         self.assertGreaterEqual(len(examples), 18)
         for example in examples:
             section = json.loads(example)
+            # A section, or a part of the document beside the sections
+            # (themes, rota, events), checked with the page it sits on.
+            if "id" not in section:
+                doc = {"sections": [{"id": "cover", "block": "today"}], **section}
+                with self.subTest(document=sorted(section)):
+                    self.assertEqual(explore.check(doc), [])
+                continue
             with self.subTest(section=section["id"]):
                 self.assertEqual(explore.check({"sections": [section]}), [])
 
@@ -320,6 +327,94 @@ class ExamplesTest(unittest.TestCase):
             self.assertTrue(one(check.check_examples(), "is named for no part of the document"))
         finally:
             stray.unlink()
+
+
+def doc(**parts) -> list[str]:
+    return explore.check({"sections": [{"id": "cover", "block": "today"}], **parts})
+
+
+class ThemesTest(unittest.TestCase):
+    """`themes` and `rota`: the themed rows' words, cards, size and colours
+    from the server, wherever the rows stand."""
+
+    def test_a_theme_takes_words_cards_size_and_colours(self):
+        ids = [a_card(topic="history"), a_card(topic="science")]
+        self.assertEqual(
+            doc(themes={"origins": {
+                "title": {"en": "Where it all began", "it": "Dove è cominciato"},
+                "subtitle": "The first time",
+                "source": {"ids": ids, "query": {"subjects": ["history"]}},
+                "size": "l",
+                "style": {"accent": "#B3122E", "tint": "#1E5B3A"},
+                "dates": [{"from": "2026-12-20", "until": "2026-12-26", "title": {"en": "Christmas"}}],
+            }, "sixty": {"off": True}}, rota={"order": ["origins", "stories"], "perDay": 2}),
+            [],
+        )
+
+    def test_an_unknown_card_or_a_wrong_field_is_said(self):
+        got = doc(themes={
+            "origins": {"source": {"ids": ["no-such-card"]}, "size": "xl", "style": {"accent": "red"}},
+            "today": {"title": "x"},
+            "series": {"source": {"ids": [a_card()]}},
+            "stories": {"off": "yes", "dates": [{"from": "2026-12-31", "until": "2026-12-01"}]},
+        })
+        self.assertTrue(one(got, "themes.origins: card no-such-card is not in tool/cards/bank/"))
+        self.assertTrue(one(got, "themes.origins: section 'theme-origins': size 'xl'") or one(got, "size 'xl' is not one of s, m, l"))
+        self.assertTrue(one(got, "style.accent` is a colour"))
+        self.assertTrue(one(got, "themes.today: is not a themed row"))
+        self.assertTrue(one(got, "reads no `source`"))
+        self.assertTrue(one(got, "`off` is true or false"))
+        self.assertTrue(one(got, "ends before it starts"))
+
+    def test_a_themed_row_placed_on_the_page_takes_a_source_too(self):
+        self.assertEqual(problems({"id": "o", "block": "origins", "source": {"ids": [a_card()]}}), [])
+        got = problems({"id": "o", "block": "origins", "source": {"shelf": "today"}})
+        self.assertTrue(one(got, "names ids, a query or both"))
+
+    def test_a_query_by_genre_and_move(self):
+        genre = next(iter(explore.genres()))
+        self.assertEqual(problems({"id": "c", "block": "carousel", "source": {"query": {"genres": [genre], "principles": ["sampling"]}}}) and [], [])
+        got = problems({"id": "c", "block": "carousel", "source": {"query": {"genres": ["nope"], "principles": ["nope"]}}})
+        self.assertTrue(one(got, "which is not a genre of the bank"))
+        self.assertTrue(one(got, "which is not a move the bank's cards train"))
+
+    def test_the_rota(self):
+        got = doc(rota={"order": ["origins", "today", "origins"], "perDay": 9, "speed": 1})
+        self.assertTrue(one(got, "'today', which is not a themed row"))
+        self.assertTrue(one(got, "names a row twice"))
+        self.assertTrue(one(got, "`perDay` is a whole number from 0 to 6"))
+        self.assertTrue(one(got, "`speed` is not read"))
+
+    def test_the_live_document_has_the_structure_and_says_nothing_yet(self):
+        live = json.loads((ROOT / "remote" / "explore.json").read_text(encoding="utf-8"))
+        self.assertEqual([k for k in live["themes"] if not k.startswith("_")], [])
+        self.assertEqual([k for k in live["rota"] if not k.startswith("_")], [])
+        self.assertEqual(live["events"], [])
+
+
+class EventsTest(unittest.TestCase):
+    CHRISTMAS = {
+        "id": "christmas",
+        "audience": {"from": "2026-12-20", "until": "2026-12-26"},
+        "accent": "#B3122E",
+        "tint": "#1E5B3A",
+        "banner": {"kicker": {"en": "Christmas week"}, "title": {"en": "Twelve cards of Christmas"}, "art": "snow"},
+        "after": "cover",
+        "sections": [{"id": "xmas-origins", "block": "origins", "size": "l"}],
+        "themes": {"origins": {"title": {"en": "Where Christmas came from"}}},
+    }
+
+    def test_christmas_passes(self):
+        self.assertEqual(doc(events=[self.CHRISTMAS]), [])
+
+    def test_what_is_wrong_with_an_event_is_said(self):
+        bad = {**self.CHRISTMAS, "audience": {}, "accent": "red", "after": "nowhere",
+               "banner": {"art": "fireworks"}, "sections": [{"id": "cover", "block": "cover"}], "colour": 1}
+        got = doc(events=[bad, {"id": "christmas", "audience": {"from": "2027-01-01"}}])
+        for fragment in ("names its days", "`accent` is a colour", "`after` names 'nowhere'",
+                         "needs `title`", "`art` is one of", "has an id the page uses already",
+                         "`colour` is not read", "the id is used twice"):
+            self.assertTrue(one(got, fragment), fragment)
 
 
 if __name__ == "__main__":

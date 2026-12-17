@@ -707,7 +707,9 @@ only colour each story's subject:
 | `lead` | one story leads, large: its headline, why it matters (the story's own step of what it means, beside a rule in its subject's colour) and its outlets; then two more as compact rows, where each is filed, how many outlets report it and when, over its headline |
 | `pager` | a story to a card, each across the page and as tall as the tallest, the next a swipe away, dots under them that say how many: its headline, its two lines, why it matters and its outlets at its foot |
 
-Fields: `title`, `subtitle`, `look`.
+Fields: `title`, `subtitle`, `look`, `size` (`s`, `m` — the default — or `l`:
+the cards of `row` taller and wider, the headline of `front`, `lead` and
+`pager` larger; for a day of big news).
 
 ```json
 {"id": "news-today", "block": "news-today", "look": "lead",
@@ -741,8 +743,12 @@ Fields: `title`, `subtitle`.
 Each draws its shelf exactly as Explore drew it, from the same reckoning
 (`ExploreShelves`): the server's Explore when it has answered, the phone's own
 before it, narrowed to the subject chip, dealt once a day from what the reader
-had not read. They deal their own cards and read no `source`; most take the
-section's `title` and `subtitle` in place of their own. The build's own list
+had not read. They deal their own cards; most take the section's `title` and
+`subtitle` in place of their own. The themed rows among them (marked ★) also
+take a `source` that picks their cards, a `size` and a `style`, and all of it
+can be sent for every row of a theme at once, placed or added by the day's
+rota: see "Themed rows from the server" below. The rows marked ◆ take a
+`size` and a `style` too. The build's own list
 (`own_explore.dart`, and `remote/examples/explore-today.json`) gives them ids
 that are the names their shelves have always been measured under.
 
@@ -756,29 +762,212 @@ that are the names their shelves have always been measured under.
 | `asking` | A question from every subject, as rows | `title`, `subtitle`, `limit` (6) |
 | `mine` | The reader's own subject: the one they pushed up, or read most of | `title`, `subtitle` |
 | `where-you-live` | The cards about the reader's place, or the tile that offers to switch it on | `title`, `subtitle` |
-| `month` | A month of one subject | `title`, `subtitle` |
-| `numbers` | Numbers that surprise, the figure set large | `title`, `subtitle` |
-| `debates` | Pick a side, with the "or" to slide | `title`, `subtitle` |
-| `sharpest` | For the sharpest | `title`, `subtitle` |
-| `origins` | Where it came from | `title`, `subtitle` |
-| `stories` | True stories, played a beat at a time | `title`, `subtitle` |
-| `true-false` | True or false, decided on the shelf, with spot the false one under it | `title`, `subtitle`, `spot` (true) |
+| `month` ◆ | A month of one subject | `title`, `subtitle`, `size` |
+| `numbers` ★ | Numbers that surprise, the figure set large | `title`, `subtitle`, `source`, `size` |
+| `debates` ★ | Pick a side, with the "or" to slide | `title`, `subtitle`, `source`, `size` |
+| `sharpest` ★ | For the sharpest | `title`, `subtitle`, `source`, `size` |
+| `origins` ★ | Where it came from | `title`, `subtitle`, `source`, `size` |
+| `stories` ★ | True stories, played a beat at a time | `title`, `subtitle`, `source`, `size` |
+| `true-false` ★ | True or false, decided on the shelf, with spot the false one under it | `title`, `subtitle`, `source`, `size`, `spot` (true) |
 | `spot-false` | Spot the false one, on its own | — |
-| `came-back` | The cards that came back, to answer again | `title`, `subtitle` |
-| `move-sampling`, `move-compared` | The two questions to ask of a number | `title`, `subtitle` |
-| `work` | Work it out: every way to play a number, with the points left | `title`, `subtitle` |
-| `unmask` | Charts that mislead: "This chart misleads. Can you see how?", then the trick said and the same numbers drawn fairly | `title`, `subtitle`, `look`: `before-after` (the default: the original and the corrected chart one over the other, each named), `in-place` (the chart turns fair where it stands, with a switch back to the original) or `current` (the first version, "Unmask the chart") |
-| `how-sure` | How sure am I, and why (its own frame) | — |
-| `what-if` | What if it's true | `title`, `subtitle` |
-| `series` | A few cards that only make the point together | `title`, `subtitle` |
-| `sixty` | Sixty seconds: eight claims against the clock | `title`, `subtitle` |
+| `came-back` ◆ | The cards that came back, to answer again | `title`, `subtitle`, `size` |
+| `move-sampling`, `move-compared` ◆ | The two questions to ask of a number | `title`, `subtitle`, `size` |
+| `work` ◆ | Work it out: every way to play a number, with the points left | `title`, `subtitle`, `size` |
+| `unmask` ★ | Charts that mislead: "This chart misleads. Can you see how?", then the trick said and the same numbers drawn fairly | `title`, `subtitle`, `source`, `size`, `look`: `before-after` (the default: the original and the corrected chart one over the other, each named), `in-place` (the chart turns fair where it stands, with a switch back to the original) or `current` (the first version, "Unmask the chart") |
+| `how-sure` ★ | How sure am I, and why (its own frame: `title` is the question set large, `subtitle` the word over it) | `title`, `subtitle`, `source`, `size` |
+| `what-if` ★ | What if it's true | `title`, `subtitle`, `source`, `size` |
+| `series` ★ | A few cards that only make the point together (sets the app makes: no `source`) | `title`, `subtitle`, `size` |
+| `sixty` ★ | Sixty seconds: eight claims against the clock | `title`, `subtitle`, `source`, `size` |
 | `mood` | Your mood, your minutes (its own frame) | — |
-| `did-you-know` | Did you know (its own frame) | — |
-| `surprise` | Not sure where to start: one card from anywhere | `title`, `subtitle` |
-| `practical` | Something to use before tonight | `title`, `subtitle` |
+| `did-you-know` ★ | Did you know (its own frame) | `title`, `subtitle`, `source`, `size` |
+| `surprise` ★ | Not sure where to start: one card from anywhere (a `source` narrows the anywhere) | `title`, `subtitle`, `source`, `size` |
+| `practical` ★ | Something to use before tonight | `title`, `subtitle`, `source`, `size` |
 | `learn-for` | For one thing the reader wants to learn ("To learn: Persuasion"): cards that train it, the books for its area, the mini-courses and courses of its themes. The app adds one or two a day itself, the reader's skills in turn; none for a reader with no skill picked and no aim | `skill` (a key of lib/data/skills.dart), `index` (0, the day's first, or 1, its second) |
 
 ```json
 {"id": "today", "block": "today", "gap": 0,
  "title": {"en": "Today's shelf", "it": "Lo scaffale di oggi"}, "limit": 10}
 ```
+
+## Themed rows from the server
+
+The themed rows — `stories`, `debates` (Pick a side), `did-you-know`,
+`origins` (Where it came from), `true-false`, `practical`, `sharpest`,
+`what-if`, `series`, `unmask`, `how-sure`, `sixty`, `surprise` and `numbers` —
+can be changed entirely from the server, without a build: their words, which
+cards they show, how big they are, their colour, whether they are on the page
+at all, and which of them the day's rota shows. Two keys of the `explore`
+part, beside `sections`, say it (lib/explore/theme_rules.dart):
+
+- **`themes`** — one entry per themed block. Its fields are given to *every*
+  section that block draws: the ones the document places and the ones the
+  day's rota adds (`day-origins`, …), which have no words of their own. A
+  section's own field wins over the theme's; the theme's wins over the app's.
+  - `title`, `subtitle` — one string, or one per language with `en`, which
+    every other language falls back on.
+  - `source` — which cards: `{"ids": [...]}`, `{"query": {...}}` or both
+    (below).
+  - `size` — `s`, `m` (the size the row always had) or `l`.
+  - `style` — `accent` and `tint` (see "Size and style").
+  - `look` (`unmask`), `spot` (`true-false`) — as on the block.
+  - `off` — `true` takes the row off the page altogether: the document's
+    own sections of that block and the rota's.
+  - `dates` — a list of spans, `{"from": "YYYY-MM-DD", "until": "YYYY-MM-DD",
+    …fields}`, both days included: on those days their fields lie over the
+    theme's (a Christmas title for a week, a row off for a weekend).
+- **`rota`** — the day's turn of themed rows (lib/explore/daily_rows.dart,
+  with `"daily": true` and `"dailyThemes": true`): `order`, the rows it
+  turns through, in that order (any themed rows; the default is the
+  thirteen); `perDay`, how many a day, 0 to 6 (3). The turn is the same
+  for everybody on a day, and no row comes two days running while there
+  are more rows than twice `perDay`.
+
+**Which cards: `source`.** Without one, a row deals its own cards for the
+day, as it always has, leaning to the reader (below). With one:
+
+| `source` | The cards |
+|---|---|
+| `{"ids": [...]}` | those cards, in that order — the ones the reader had not read when the day was dealt first. A card the phone has not got, that is retired, of another subject than the chip in view, or that the row cannot draw (a card with no side to pick for Pick a side, no claim for true or false, no number for numbers) is passed over |
+| `{"query": {...}}` | the theme's own cards that the query lets through — `subjects`, `genres` (lib/data/genres.dart ids, `economics.pricing_tricks`), `principles` (the moves a card trains: `baseRate`, `sampling`, `anchoring`…), `formats`, `difficulty`, `unread`, `perSubject` (2), `limit` — in the day's order, the unread first, leaning to the reader |
+| both | the ids first, then the query's |
+
+When a source gives fewer cards than the row needs (4 for most, 3 for what
+if and how sure, 8 for sixty seconds), the row is filled from the day's own
+deal, so a mistyped id never empties a row. A section's `limit` caps it;
+otherwise a row shows as many ids as it names, or its usual eight.
+`series` is the one themed row without a `source`: its sets are made by the
+app.
+
+**For the reader.** With no `ids`, the cards of each themed row lean to the
+reader's own areas and skills — the areas of life they aim at
+(AppState.aims) and what they want to learn (AppState.skills): every other
+place in the row goes to a card in one of them (its genre, the move it
+trains, its subject), starting with the first, so at least half the row is
+theirs wherever enough cards are, and the rest stays anybody's, so a row is
+still a theme and not one subject's shelf. Deterministic for a day; a reader
+with no areas and no skills gets everybody's deal, unchanged
+(`readerLean`, lib/data/learn_for.dart; `pickLeaning`,
+lib/data/themed_shelves.dart). The round of sixty seconds, the series, the
+month and the moves stay everybody's.
+
+**A worked example: Where it came from.** A new name, a new line, five cards
+picked by hand, larger, on every phone from the next time Explore is read:
+
+```json
+{"themes": {
+  "origins": {
+    "title": {"en": "Where it all began", "it": "Dove è cominciato tutto"},
+    "subtitle": {"en": "The first time, for things you use every day",
+                 "it": "La prima volta delle cose di tutti i giorni"},
+    "source": {"ids": ["economics-digital-money-1", "language-false-origins-3",
+                       "music-strange-ones-2", "weird_facts-names-8",
+                       "art-synthetics-6"]},
+    "size": "l"
+  },
+  "sixty": {"off": true}
+},
+ "rota": {"order": ["origins", "stories", "debates", "did-you-know", "true-false",
+                    "practical", "what-if", "surprise"], "perDay": 2}}
+```
+
+Edit `remote/explore.json`, then `python3 tool/remote/bundle.py`,
+`python3 tool/remote/bundle.py --check` and `pytest tool/remote`: the checker
+reads `themes` and `rota` as it reads sections — every field against the
+block's own, a card that is not in the bank, retired or about a place, a row
+that is not a themed row, a span that ends before it starts, a rota longer
+than a day can hold — and refuses the document until it is right.
+
+Builds before this one read no `themes`, no `rota` and no `source` on a
+themed row: they draw the rows as the document places them, with the app's
+words and the day's cards.
+
+## Size and style
+
+Every section may say how big it is and what colour it is drawn in. Which
+`size` a block takes:
+
+| Blocks | `size` | What it changes |
+|---|---|---|
+| `carousel` | `xs`, `s`, `m`, `l`, `xl` | the tile (above) |
+| `grid`, `bento` | — (`columns`, `shape`, `items`) | the boxes |
+| `hero` | `m`, `l`, `xl` | the card's height |
+| `pair`, `list`, `stack` | `s`, `m`, `l` | the tiles |
+| `ticker` | `xs`, `s`, `m` | the line |
+| `banner`, `single` | their own steps (above) | the card |
+| the themed rows ★, `month`, `came-back`, `move-sampling`, `move-compared`, `work` | `s` (0.86×), `m` (as always), `l` (1.2×) | the row's cards, wider and taller; at `l` the row's name a little larger |
+| `news-today` | `s`, `m`, `l` | the `row`'s cards taller (and wider on a wide phone), the headline of `front`, `lead`, `pager` larger |
+| the rest (the cover, books, the feed, games, text…) | — | drawn at their own size |
+
+`style`, besides what a block reads of it (`style.align` of `text`,
+`style.tone` of the bets…), takes two keys on **any** section:
+
+| `style` | What it does |
+|---|---|
+| `accent` | `#RRGGBB`: the colour the section's name is set in (every shelf with a name, did you know, how sure) |
+| `tint` | `#RRGGBB`: a soft wash of that colour behind the whole section, a fill and never an outline, deeper at night than on paper |
+
+Both can be sent for a themed row through `themes` (and for some days only
+through its `dates`), so the rota's rows take them too
+(lib/widgets/explore/section_look.dart).
+
+```json
+{"id": "big-news", "block": "news-today", "look": "lead", "size": "l",
+ "style": {"tint": "#2B5CFF"},
+ "title": {"en": "The big story", "it": "La notizia del giorno"}}
+```
+
+## Special themes: `events`
+
+A special theme for some days — Christmas, the summer, an eclipse — is sent
+with the document too (lib/explore/explore_event.dart). `events` is a list;
+the first whose `audience` lets the reader in is the day's (the same rule
+every section is aimed with: `from`, `until`, `languages`, `plus`,
+`rollout`… docs/REMOTE.md), so its days are its `from` and `until`:
+
+| Field | What it says |
+|---|---|
+| `id` | its name: the banner is the section `event-<id>` |
+| `audience` | who and when; the checker asks for `from` or `until`, so an event always ends |
+| `accent` | `#RRGGBB`: the banner's colour, and the colour of the names of the event's own sections |
+| `tint` | `#RRGGBB`: a soft wash at the top of the page, behind the shelves, fading within a screen's height |
+| `banner` | the panel that opens the page (the `event` block): `kicker`, `title` (required), `subtitle`, `art` — `snow`, `stars`, `lights` or `none`, drawn by the app in fills, the same every time; `false` for none |
+| `after` | the id of the section the event's own sections follow (after the banner when not given) |
+| `sections` | sections for those days only, as any section — a row of Christmas cards (`origins` with a `source`), a countdown, a text |
+| `themes` | as `themes` above, laid over the document's for those days, block by block, field by field |
+
+The `event` block can also be placed by the document like any section, with
+`title`, `subtitle`, `kicker`, `accent` and `art`:
+
+```json
+{"id": "eclipse-banner", "block": "event", "accent": "#20264A", "art": "stars",
+ "title": {"en": "The eclipse is on Wednesday"},
+ "audience": {"from": "2027-07-30", "until": "2027-08-02"}}
+```
+
+A worked example, Christmas week:
+
+```json
+{"events": [{
+  "id": "christmas",
+  "audience": {"from": "2026-12-20", "until": "2026-12-26"},
+  "accent": "#9E1B32",
+  "tint": "#1E5B3A",
+  "banner": {"kicker": {"en": "Christmas week", "it": "Settimana di Natale"},
+             "title": {"en": "Twelve cards of Christmas", "it": "Dodici carte di Natale"},
+             "subtitle": {"en": "Where the tree, the carols and the cards came from",
+                          "it": "Da dove vengono l'albero, i canti e i biglietti"},
+             "art": "snow"},
+  "after": "cover",
+  "sections": [
+    {"id": "xmas-origins", "block": "origins", "size": "l",
+     "title": {"en": "Where Christmas came from", "it": "Da dove viene il Natale"},
+     "source": {"ids": ["economics-digital-money-1", "language-false-origins-3",
+                        "music-strange-ones-2", "weird_facts-names-8"]}}
+  ],
+  "themes": {"surprise": {"title": {"en": "A card under the tree"}},
+             "sixty": {"off": true}}
+}]}
+```
+
+Builds before this one read no `events` and draw no `event` block: Explore is
+the document's own on those days.

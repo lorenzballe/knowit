@@ -40,7 +40,7 @@ COMMON = {"id", "block", "title", "subtitle", "source", "size", "style", "limit"
 # Where a section's cards can come from (ExploreHost.cardsFor).
 SHELVES = {"today", "asking", "topWeek", "topMonth", "loved", "mine", "forYou", "local"}
 MINE = {"saved", "liked", "due", "forYou"}
-QUERY_KEYS = {"subjects", "formats", "difficulty", "unread", "perSubject", "limit", "seed"}
+QUERY_KEYS = {"subjects", "genres", "principles", "formats", "difficulty", "unread", "perSubject", "limit", "seed"}
 SEEDS = {"day", "week", "fixed"}
 DIFFICULTY = {"easy", "medium", "hard"}
 KINDS = {"read", "pickOne", "number", "estimate", "debate", "trueOrFalse", "diagram"}
@@ -82,6 +82,8 @@ def bank() -> dict:
             "disabled": bool(card.get("disabled")),
             "place": bool(card.get("place")),
             "question": card.get("question", ""),
+            "genre": card.get("genre"),
+            "principle": card.get("principle") or "none",
         }
     return out
 
@@ -100,6 +102,16 @@ def scene_kinds() -> set[str]:
         if isinstance(node, ast.Assign) and any(getattr(t, "id", None) == "KINDS" for t in node.targets):
             return set(ast.literal_eval(node.value))
     return set()
+
+
+def genres() -> set[str]:
+    """The genres the bank's cards are filed under (lib/data/genres.dart ids)."""
+    return {c["genre"] for c in bank().values() if c.get("genre")}
+
+
+def principles() -> set[str]:
+    """The reasoning moves the bank's cards train, by the names the app reads."""
+    return {c["principle"] for c in bank().values() if c.get("principle") not in (None, "none")}
 
 
 def formats() -> set[str]:
@@ -181,6 +193,8 @@ def check_source(source, where: str) -> list[str]:
         return [f"{where}: query `{key}` has {x!r}, which is not {label}" for x in raw if x not in known]
 
     problems += names("subjects", subjects(), "a subject of the bank")
+    problems += names("genres", genres(), "a genre of the bank (lib/data/genres.dart)")
+    problems += names("principles", principles(), "a move the bank's cards train")
     problems += names("formats", formats(), "a kind of card or of scene")
     problems += names("difficulty", DIFFICULTY, "easy, medium or hard")
     if "unread" in value and not isinstance(value["unread"], bool):
@@ -196,9 +210,199 @@ def check_source(source, where: str) -> list[str]:
     return problems
 
 
+# The themed rows (lib/explore/theme_rules.dart kThemedBlocks): what
+# `themes` and `rota` may name, and the blocks whose `source` picks cards
+# for a row the app would otherwise deal itself.
+THEMED = {
+    "stories", "debates", "did-you-know", "origins", "true-false", "practical",
+    "sharpest", "what-if", "series", "unmask", "how-sure", "sixty", "surprise", "numbers",
+}
+# The themed rows whose cards a `source` can pick: a series is a set the app
+# makes, so it takes words and a size but not cards.
+THEMED_SOURCED = THEMED - {"series"}
+# The most themed rows a day (kMostPerDay).
+MOST_PER_DAY = 6
+# What a shelf the engine sizes may be (kShelfSizes in
+# lib/widgets/explore/section_look.dart).
+SHELF_SIZES = ("s", "m", "l")
+# The art an event's banner may carry (kEventArts).
+EVENT_ARTS = {"snow", "stars", "lights", "none"}
+HEX = __import__("re").compile(r"^#?[0-9a-fA-F]{6}$")
+
+
+def check_themed_source(source, where: str) -> list[str]:
+    """A themed row's `source`: cards by `ids`, a `query` that narrows the
+    theme's own cards, or both (the ids first). Checked as any source is."""
+    if not isinstance(source, dict):
+        return [f"{where}: `source` is not an object"]
+    keys = set(source)
+    if not keys or not keys <= {"ids", "query"}:
+        return [f"{where}: a themed row's `source` names ids, a query or both, and nothing else"]
+    problems = []
+    for key in ("ids", "query"):
+        if key in source:
+            problems += check_source({key: source[key]}, where)
+    return problems
+
+
+def check_colour(value, where: str, field: str) -> list[str]:
+    if value is None:
+        return []
+    if not isinstance(value, str) or not HEX.match(value):
+        return [f"{where}: `{field}` is a colour written #RRGGBB"]
+    return []
+
+
+def check_date(value, where: str, field: str) -> list[str]:
+    if value is None:
+        return []
+    import datetime
+    try:
+        datetime.date.fromisoformat(value)
+        if len(value) == 10:
+            return []
+    except (TypeError, ValueError):
+        pass
+    return [f"{where}: `{field}` is a day written YYYY-MM-DD"]
+
+
+def check_theme_fields(block: str, fields: dict, where: str) -> list[str]:
+    """A theme's fields (or one span of its `dates`), checked as the block's
+    own section would be."""
+    problems = []
+    if "off" in fields and not isinstance(fields["off"], bool):
+        problems.append(f"{where}: `off` is true or false")
+    section = {k: v for k, v in fields.items() if k not in ("off", "dates", "from", "until")}
+    section.update({"id": f"theme-{block}", "block": block})
+    problems += [p.replace(f"section 'theme-{block}'", where) for p in _check_section(section, f"section 'theme-{block}'")]
+    return problems
+
+
+def check_themes(themes, rota) -> list[str]:
+    """`themes`: per themed block, its words, cards, size, colours and `off`,
+    with `dates` laying more over them on some days; `rota`: the day's
+    order and how many a day."""
+    problems: list[str] = []
+    if themes is not None:
+        if not isinstance(themes, dict):
+            problems.append("themes: is not an object, one entry per themed block")
+        else:
+            for block, rule in themes.items():
+                if block.startswith("_"):
+                    continue
+                where = f"themes.{block}"
+                if block not in THEMED:
+                    problems.append(f"{where}: is not a themed row ({', '.join(sorted(THEMED))})")
+                    continue
+                if not isinstance(rule, dict):
+                    problems.append(f"{where}: is not an object")
+                    continue
+                problems += check_theme_fields(block, rule, where)
+                dates = rule.get("dates")
+                if dates is not None:
+                    if not isinstance(dates, list):
+                        problems.append(f"{where}: `dates` is a list of spans, each with from and until")
+                    else:
+                        for i, span in enumerate(dates):
+                            w = f"{where}.dates[{i}]"
+                            if not isinstance(span, dict):
+                                problems.append(f"{w}: is not an object")
+                                continue
+                            if "from" not in span and "until" not in span:
+                                problems.append(f"{w}: names no day (`from`, `until`)")
+                            problems += check_date(span.get("from"), w, "from")
+                            problems += check_date(span.get("until"), w, "until")
+                            if isinstance(span.get("from"), str) and isinstance(span.get("until"), str) and span["from"] > span["until"]:
+                                problems.append(f"{w}: ends before it starts")
+                            problems += check_theme_fields(block, span, w)
+    if rota is not None:
+        if not isinstance(rota, dict):
+            problems.append("rota: is not an object")
+        else:
+            for k in rota:
+                if k not in ("order", "perDay") and not k.startswith("_"):
+                    problems.append(f"rota: `{k}` is not read (order, perDay)")
+            order = rota.get("order")
+            if order is not None:
+                if not isinstance(order, list) or not order:
+                    problems.append("rota: `order` is a list of themed rows")
+                else:
+                    for name in order:
+                        if name not in THEMED:
+                            problems.append(f"rota: `order` has {name!r}, which is not a themed row")
+                    if len(set(map(str, order))) != len(order):
+                        problems.append("rota: `order` names a row twice")
+            n = rota.get("perDay")
+            if n is not None and (not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= MOST_PER_DAY):
+                problems.append(f"rota: `perDay` is a whole number from 0 to {MOST_PER_DAY}")
+    return problems
+
+
+EVENT_KEYS = {"id", "audience", "accent", "tint", "banner", "after", "sections", "themes"}
+
+
+def check_events(events, page_ids: set[str]) -> list[str]:
+    """`events`: special themes on their days — a banner, a tint, their own
+    sections and themes."""
+    if events is None:
+        return []
+    if not isinstance(events, list):
+        return ["events: is not a list"]
+    problems: list[str] = []
+    seen: set[str] = set()
+    for i, event in enumerate(events):
+        if not isinstance(event, dict):
+            problems.append(f"events[{i}]: is not an object")
+            continue
+        eid = event.get("id")
+        if not isinstance(eid, str) or not eid:
+            problems.append(f"events[{i}]: has no id")
+            continue
+        where = f"event {eid!r}"
+        if eid in seen:
+            problems.append(f"{where}: the id is used twice")
+        seen.add(eid)
+        for k in event:
+            if k not in EVENT_KEYS and not k.startswith("_"):
+                problems.append(f"{where}: `{k}` is not read ({', '.join(sorted(EVENT_KEYS))})")
+        audience = event.get("audience")
+        problems += check_audience(audience, where)
+        if not isinstance(audience, dict) or ("from" not in audience and "until" not in audience):
+            problems.append(f"{where}: its `audience` names its days (from, until), or it never ends")
+        problems += check_colour(event.get("accent"), where, "accent")
+        problems += check_colour(event.get("tint"), where, "tint")
+        banner = event.get("banner")
+        if banner is not None and banner is not False:
+            if not isinstance(banner, dict):
+                problems.append(f"{where}: `banner` is an object, or false for none")
+            else:
+                section = {"id": f"event-{eid}", "block": "event", **banner}
+                problems += [p.replace(f"section 'event-{eid}'", f"{where}.banner") for p in _check_section(section, f"section 'event-{eid}'")]
+        own = event.get("sections", [])
+        ids = set(page_ids)
+        if not isinstance(own, list):
+            problems.append(f"{where}: `sections` is a list of sections")
+        else:
+            for j, section in enumerate(own):
+                if not isinstance(section, dict) or not isinstance(section.get("id"), str):
+                    problems.append(f"{where}.sections[{j}]: is not a section with an id")
+                    continue
+                if section["id"] in ids:
+                    problems.append(f"{where}: section {section['id']!r} has an id the page uses already")
+                ids.add(section["id"])
+                problems += [f"{where}: {p}" for p in _check_section(section, f"section {section['id']!r}")]
+        after = event.get("after")
+        if after is not None and after not in page_ids:
+            problems.append(f"{where}: `after` names {after!r}, which is no section of the page")
+        problems += [f"{where}: {p}" for p in check_themes(event.get("themes"), None)]
+    return problems
+
+
 def query_cards(query: dict) -> list[str]:
     """The ids a query can find in the bank, read or not."""
     subj = set(query.get("subjects") or []) or None
+    gens = set(query.get("genres") or []) or None
+    moves = set(query.get("principles") or []) or None
     fmts = set(query.get("formats") or []) or None
     diff = set(query.get("difficulty") or []) or None
     return [
@@ -207,6 +411,8 @@ def query_cards(query: dict) -> list[str]:
         if not card["disabled"]
         and not card["place"]
         and (subj is None or card["topic"] in subj)
+        and (gens is None or card.get("genre") in gens)
+        and (moves is None or card.get("principle") in moves)
         and (fmts is None or card["formats"] & fmts)
         and (diff is None or card.get("difficulty") in diff)
     ]
@@ -218,7 +424,10 @@ def check_common(section: dict, where: str) -> list[str]:
     problems += check_words(section.get("title"), where, "title")
     problems += check_words(section.get("subtitle"), where, "subtitle")
     if "source" in section:
-        problems += check_source(section["source"], where)
+        if section.get("block") in THEMED_SOURCED:
+            problems += check_themed_source(section["source"], where)
+        else:
+            problems += check_source(section["source"], where)
     if "limit" in section:
         n = section["limit"]
         if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MOST_CARDS:
@@ -233,8 +442,13 @@ def check_common(section: dict, where: str) -> list[str]:
         problems.append(f"{where}: `subjectPages` is true or false: whether the section is drawn on a subject's page too")
     if "size" in section and not isinstance(section["size"], str):
         problems.append(f"{where}: `size` is a name, like m or xl")
-    if "style" in section and not isinstance(section["style"], dict):
-        problems.append(f"{where}: `style` is an object")
+    if "style" in section:
+        style = section["style"]
+        if not isinstance(style, dict):
+            problems.append(f"{where}: `style` is an object")
+        else:
+            problems += check_colour(style.get("accent"), where, "style.accent")
+            problems += check_colour(style.get("tint"), where, "style.tint")
     return problems
 
 
@@ -250,6 +464,16 @@ def check_audience(rule, where: str) -> list[str]:
     if "not" in rule:
         problems += check_audience(rule["not"], f"{where}.not")
     return problems
+
+
+def _check_section(section: dict, where: str) -> list[str]:
+    """One section whose id is read already: its block, the fields every
+    section shares and its block's own."""
+    known = blocks()
+    block = section.get("block")
+    if block not in known:
+        return [f"{where}: block {block!r} is not one the app can draw"]
+    return check_common(section, where) + [f"{where}: {p}" for p in known[block](section)]
 
 
 def check(doc) -> list[str]:
@@ -274,11 +498,13 @@ def check(doc) -> list[str]:
         if sid in seen:
             problems.append(f"{where}: the id is used twice")
         seen.add(sid)
-        if block not in known:
-            problems.append(f"{where}: block {block!r} is not one the app can draw")
-            continue
-        problems += check_common(section, where)
-        problems += [f"{where}: {p}" for p in known[block](section)]
+        problems += _check_section(section, where)
+    page_ids = {s.get("id") for s in doc["sections"] if isinstance(s, dict)}
+    problems += check_themes(doc.get("themes"), doc.get("rota"))
+    problems += check_events(doc.get("events"), page_ids)
+    for key in ("daily", "dailyThemes"):
+        if key in doc and not isinstance(doc[key], bool):
+            problems.append(f"`{key}` is true or false")
     # The feed goes on without an end: a section after it could never be reached.
     listed = [s for s in doc["sections"] if isinstance(s, dict)]
     for i, section in enumerate(listed[:-1]):

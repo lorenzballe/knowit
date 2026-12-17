@@ -9,6 +9,7 @@ import '../../models/pill.dart';
 import '../../theme.dart';
 import '../subject_icon.dart';
 import 'parts.dart';
+import 'section_look.dart';
 import '../card_edge.dart';
 
 /// The shelves whose cards are cards — sideways rows and short lists — each
@@ -145,7 +146,7 @@ class _TrueFalseCard extends StatelessWidget {
       pill: pill,
       onTap: onOpen,
       child: SizedBox(
-        width: 200,
+        width: 200 * ShelfScale.of(context),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(22),
           child: CustomPaint(
@@ -354,7 +355,7 @@ class EditorialRow extends StatelessWidget {
           pill: p,
           onTap: () => onOpen(pills, p),
           child: Container(
-            width: 232,
+            width: 232 * ShelfScale.of(context),
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
             decoration: editorialFace(context, p.color),
             child: Column(
@@ -426,7 +427,7 @@ class StoryRow extends StatelessWidget {
             pill: p,
             onTap: () => onPlay(pills, p, at(tile)),
             child: Container(
-              width: 252,
+              width: 252 * ShelfScale.of(context),
               padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
               decoration: editorialFace(context, p.color, radius: 26),
               child: Column(
@@ -554,7 +555,7 @@ class OriginRow extends StatelessWidget {
           pill: p,
           onTap: () => onOpen(pills, p),
           child: Container(
-            width: 206,
+            width: 206 * ShelfScale.of(context),
             padding: const EdgeInsets.all(16),
             decoration: cardFace(context, p.color, radius: 22),
             child: Column(
@@ -683,7 +684,7 @@ class SharpRow extends StatelessWidget {
           pill: p,
           onTap: () => onOpen(pills, p),
           child: Container(
-            width: 204,
+            width: 204 * ShelfScale.of(context),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: ground,
@@ -785,7 +786,7 @@ class CameBackRow extends StatelessWidget {
           pill: p,
           onTap: () => onOpen(shelf, p),
           child: Container(
-            width: 200,
+            width: 200 * ShelfScale.of(context),
             padding: const EdgeInsets.all(16),
             decoration: cardFace(context, p.color, radius: 22),
             child: Column(
@@ -895,7 +896,7 @@ class MoveRow extends StatelessWidget {
           pill: p,
           onTap: () => onOpen(pills, p),
           child: Container(
-            width: 196,
+            width: 196 * ShelfScale.of(context),
             padding: const EdgeInsets.all(16),
             decoration: cardFace(context, p.color, radius: 20),
             child: Column(
@@ -1013,7 +1014,7 @@ class WhatIfRow extends StatelessWidget {
           pill: p,
           onTap: () => onOpen(pills, p),
           child: Container(
-            width: 300,
+            width: 300 * ShelfScale.of(context),
             decoration: cardFace(context, p.color, radius: 22),
             clipBehavior: Clip.antiAlias,
             child: Stack(
@@ -1110,7 +1111,14 @@ class HowSureShelf extends StatelessWidget {
     required this.isRead,
     required this.onOpen,
     this.onShown,
+    this.title,
+    this.kicker,
   });
+
+  /// The question set large, and the word over it, when the section gives
+  /// its own.
+  final String? title;
+  final String? kicker;
 
   final List<Pill> pills;
   final bool Function(Pill) isRead;
@@ -1130,7 +1138,7 @@ class HowSureShelf extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Kicker(context.l10n.whatYouBelieve),
+                  Kicker(kicker ?? context.l10n.whatYouBelieve),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Container(
@@ -1142,13 +1150,13 @@ class HowSureShelf extends StatelessWidget {
               ),
               const SizedBox(height: 9),
               Text(
-                context.l10n.howSure,
+                title ?? context.l10n.howSure,
                 style: AppText.display(
                   size: 25,
                   weight: FontWeight.w600,
                   height: 1.12,
                   spacing: -0.6,
-                  color: ink,
+                  color: ShelfAccent.of(context) ?? ink,
                 ),
               ),
             ],
@@ -1165,7 +1173,7 @@ class HowSureShelf extends StatelessWidget {
               pill: p,
               onTap: () => onOpen(pills, p),
               child: Container(
-                width: 290,
+                width: 290 * ShelfScale.of(context),
                 padding: const EdgeInsets.all(16),
                 decoration: cardFace(context, p.color, radius: 20),
                 child: Column(

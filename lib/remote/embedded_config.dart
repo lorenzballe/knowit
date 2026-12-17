@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "44c7ad8ab06aed76",
+ "hash": "591d15db74227ee1",
  "app": {
   "gate": null,
   "flags": {
@@ -42,6 +42,13 @@ const String kEmbeddedRemote = r'''
  "explore": {
   "daily": true,
   "dailyThemes": true,
+  "themes": {
+   "_": "Per themed row (stories, debates, did-you-know, origins, true-false, practical, sharpest, what-if, series, unmask, how-sure, sixty, surprise, numbers): title, subtitle, source (ids and/or query), size (s, m, l), style (accent, tint), off, and dates [{from, until, ...}] for some days only. Given to the row wherever it stands, the document's own or the day's rota. Empty: every row as the app has it. docs/explore/core.md, \"Themed rows from the server\"."
+  },
+  "rota": {
+   "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day."
+  },
+  "events": [],
   "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, debates on Wednesday, where it came from on Thursday, for the sharpest on Friday, useful in everyday life on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "sections": [
    {

@@ -11,6 +11,7 @@ import '../../state/explore_play.dart';
 import '../../theme.dart';
 import '../card_edge.dart';
 import 'parts.dart';
+import 'section_look.dart';
 
 /// Did you know? — artboard 141b's pile.
 ///
@@ -28,7 +29,13 @@ class DidYouKnow extends StatefulWidget {
     required this.onOpen,
     required this.onRead,
     this.onShown,
+    this.title,
+    this.line,
   });
+
+  /// The row's name and the line under it, when the section gives its own.
+  final String? title;
+  final String? line;
 
   final List<Pill> pills;
   final void Function(List<Pill>, Pill) onOpen;
@@ -139,18 +146,18 @@ class _DidYouKnowState extends State<DidYouKnow>
                       children: [
                         // Named as every shelf on Explore is named.
                         Text(
-                          l.didYouKnow,
+                          widget.title ?? l.didYouKnow,
                           style: AppText.body(
                             size: 19,
                             weight: FontWeight.w700,
                             height: 1.15,
                             spacing: -0.45,
-                            color: ink,
+                            color: ShelfAccent.of(context) ?? ink,
                           ),
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          l.didYouKnowLine,
+                          widget.line ?? l.didYouKnowLine,
                           style: AppText.body(
                             size: 13,
                             height: 1.3,

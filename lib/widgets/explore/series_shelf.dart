@@ -6,6 +6,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import '../subject_icon.dart';
+import 'section_look.dart';
 
 /// In a few cards — artboard 140d's series.
 ///
@@ -44,7 +45,7 @@ class SeriesRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color ink = context.p.ink;
     return SizedBox(
-      height: 292,
+      height: 292 * ShelfScale.of(context),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
@@ -61,7 +62,7 @@ class SeriesRow extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: () => onOpen(s.cards, s.cards.first),
             child: Container(
-              width: 286,
+              width: 286 * ShelfScale.of(context),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: ink.withValues(alpha: 0.06),
