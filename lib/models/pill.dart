@@ -663,6 +663,13 @@ class WebFace {
   /// whole card with its drawing, rather than as words about it.
   final WebThumbs? thumbs;
 
+  /// The face to show when this one's page cannot be had in time: on a card
+  /// the server published in place of one of the bank's
+  /// (lib/remote/remote_cards.dart), the bank's own page, so a phone that
+  /// cannot fetch the new one shows the card as the build knew it rather
+  /// than no drawing at all. Null on every other card.
+  final WebFace? fallback;
+
   const WebFace({
     this.html,
     this.page,
@@ -672,7 +679,12 @@ class WebFace {
     this.label = '',
     this.ground,
     this.thumbs,
+    this.fallback,
   }) : assert(html != null || page != null, 'a free card has a page');
+
+  /// Whether the page was published from the server, beside the remote
+  /// document, rather than with the bank (`remote/<id>.html?v=<hash>`).
+  bool get remote => page?.startsWith('remote/') ?? false;
 
   /// Whether this build carries the kit the page needs.
   bool get showable => kit <= kCardKit;

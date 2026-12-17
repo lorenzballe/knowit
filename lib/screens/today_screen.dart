@@ -464,6 +464,7 @@ class _TodayScreenState extends State<TodayScreen> {
           onShare: (p) => showShareSheet(context, p),
           isLiked: app.isLiked,
           onLike: (p) => app.toggleLiked(p.id),
+          onReact: app.react,
         );
     }
   }

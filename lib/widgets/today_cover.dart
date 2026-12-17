@@ -83,7 +83,11 @@ class _Cover extends StatelessWidget {
           CardPresent.story => l.todayCoverStory,
           _ => l.todayCoverFull,
         };
-    final String title = TodayPresent.wordIn(how.title, language) ?? p.ask;
+    // The card's own question to carry, or, on a card without one (a card
+    // the server published in words of its own), its question.
+    final String title =
+        TodayPresent.wordIn(how.title, language) ??
+        (p.ask.trim().isEmpty ? p.question : p.ask);
     final String button =
         TodayPresent.wordIn(how.button, language) ??
         (how.mode == CardPresent.video ? l.todayCoverPlay : l.todayCoverStart);

@@ -153,6 +153,8 @@ Map<String, Object?> webToJson(WebFace web, {required Challenge challenge}) => {
     if (web.bytes > 0) 'bytes': web.bytes,
   },
   if (web.thumbs case final WebThumbs thumbs) 'thumbs': thumbsToJson(thumbs),
+  if (web.fallback case final WebFace fallback)
+    'fallback': webToJson(fallback, challenge: challenge),
 };
 
 /// A free card's pictures as the bundle carries them: its own front and
@@ -167,15 +169,20 @@ Map<String, Object?> thumbsToJson(WebThumbs thumbs) => {
 };
 
 /// What a card may name as its page: a file under the bank's `pages/`, and
-/// the hash of what is in it. Nothing that could lead anywhere else.
+/// the hash of what is in it; or one the server published beside the
+/// remote document, under `remote/`, always with its hash
+/// (lib/remote/remote_cards.dart). Nothing that could lead anywhere else.
 final RegExp _pageRef = RegExp(
-  r'^pages/[a-z0-9_-]+\.html(\?v=[0-9a-f]{6,64})?$',
+  r'^(pages/[a-z0-9_-]+\.html(\?v=[0-9a-f]{6,64})?'
+  r'|remote/[a-z0-9-]+\.html\?v=[0-9a-f]{12,64})$',
 );
 
 /// What a card may name as a picture of its page: a WebP under the bank's
-/// `thumbs/`, front or back, and the hash of the page it was taken from.
+/// `thumbs/`, or a card from the server's beside its page under `remote/`,
+/// front or back, and the hash of the page it was taken from.
 final RegExp _thumbRef = RegExp(
-  r'^thumbs/[a-z0-9_-]+-(front|back)\.webp(\?v=[0-9a-f]{6,64})?$',
+  r'^(thumbs/[a-z0-9_-]+-(front|back)\.webp(\?v=[0-9a-f]{6,64})?'
+  r'|remote/[a-z0-9-]+-(front|back)\.webp\?v=[0-9a-f]{12,64})$',
 );
 
 /// A free card's pictures from their JSON object, or null when it names
@@ -256,7 +263,21 @@ WebFace? webFromJson(Object? raw, {Object? id}) {
     label: label,
     ground: colour,
     thumbs: thumbsFromJson(raw['thumbs']),
+    fallback: _fallbackFromJson(raw['fallback'], id),
   );
+}
+
+/// The bank's own face kept under a card the server replaced: one level
+/// only, and passed over rather than refusing the card when it will not
+/// read, since the card is whole without it.
+WebFace? _fallbackFromJson(Object? raw, Object? id) {
+  if (raw is! Map || raw.containsKey('fallback')) return null;
+  try {
+    final WebFace? face = webFromJson(raw, id: id);
+    return face == null || face.remote ? null : face;
+  } on FormatException {
+    return null;
+  }
 }
 
 /// Where a card's claim can be checked, as a link: the reference itself when
