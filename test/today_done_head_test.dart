@@ -113,8 +113,8 @@ void main() {
     TestWidgetsFlutterBinding.instance.platformDispatcher.views.first.reset();
   });
 
-  testWidgets('in every language on an everyday phone: no See again on the '
-      'shelf (Explore keeps it), the day sent beside the day\'s name', (
+  testWidgets('in every language on an everyday phone: See again on the '
+      'shelf (and in Explore), the day sent beside the day\'s name', (
     tester,
   ) async {
     // The row as the camera can still draw it.
@@ -127,10 +127,10 @@ void main() {
       await tester.pumpWidget(_host(app, locale));
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull, reason: '$locale');
-      expect(_worded(tester, locale), isFalse, reason: '$locale');
+      expect(_worded(tester, locale), isTrue, reason: '$locale');
       expect(
         find.byKey(const ValueKey('shelf-see-again')),
-        findsNothing,
+        findsOneWidget,
         reason: '$locale',
       );
       final Rect send = tester.getRect(
@@ -160,7 +160,9 @@ void main() {
             final String at = '${phone.width} ${text}x $language';
             expect(tester.takeException(), isNull, reason: at);
             final Finder again = find.byKey(const ValueKey('shelf-see-again'));
-            expect(again, findsNothing, reason: at);
+            if (head == DoneHead.title) {
+              expect(again, findsOneWidget, reason: at);
+            }
             if (head == DoneHead.title) {
               final Finder name = find.byKey(const ValueKey('shelf-day'));
               expect(
