@@ -312,6 +312,9 @@ void main() {
         'knowit.completedDates': [_key(-1), _key(0)],
         'knowit.streak': 2,
       });
+      // On a later day the sheet waits for the shelf's own line first.
+      await tester.pump(const Duration(seconds: 2));
+      await _settle(tester);
       expect(find.byKey(const ValueKey('reminder-ask')), findsOneWidget);
       expect(_card, findsNothing);
       await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
