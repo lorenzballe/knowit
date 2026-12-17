@@ -19,6 +19,7 @@ library;
 import 'package:flutter/widgets.dart';
 
 import '../motion.dart' show Motion;
+import 'section_look.dart';
 
 import '../../explore/blocks/core/layout.dart';
 import '../../explore/blocks/core/own_explore.dart';
@@ -140,7 +141,8 @@ Widget? _drawn(
   ExploreSection section,
 ) {
   try {
-    return block.build(context, host, section);
+    final Widget? drawn = block.build(context, host, section);
+    return drawn == null ? null : sectionLook(section, drawn);
   } catch (error, stack) {
     FlutterError.reportError(
       FlutterErrorDetails(

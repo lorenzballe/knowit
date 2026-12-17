@@ -16,6 +16,9 @@ import '../explore/blocks/bets/bet_host.dart';
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
 import '../explore/catalogue.dart' show kExploreBlocks;
 import '../explore/daily_rows.dart';
+import '../explore/explore_event.dart';
+import '../explore/blocks/core/event_block.dart' show EventWash;
+import '../widgets/explore/section_look.dart' show colourOf;
 import '../explore/blocks/core/learn_for_block.dart' show learnForSections;
 import '../explore/endless_deck.dart';
 import '../explore/blocks/core/shelves.dart';
@@ -671,8 +674,18 @@ class ExploreScreenState extends State<ExploreScreen>
       ],
     );
 
+    final Color? wash = colourOf(_event?.tint);
     return Stack(
       children: [
+        // A special theme's tint, behind the shelves at the top of the page.
+        if (wash != null)
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 560,
+            child: EventWash(tint: wash),
+          ),
         NotificationListener<ScrollNotification>(
           onNotification: _headFollows,
           child: ios
@@ -996,19 +1009,26 @@ class ExploreScreenState extends State<ExploreScreen>
   /// draws); with `"dailyThemes": true` the document's themed rows give way
   /// to the day's turn of them; and the shelves of what the reader wants to
   /// learn come in among them (learnForSections).
+  /// The special theme of the day, as [_withDay] last found it.
+  ExploreEvent? _event;
+
   List<ExploreSection> _withDay(List<ExploreSection> sections) {
     final Map<String, Object?> part = Remote.config.part('explore');
-    if (part['daily'] != true) return sections;
     final RemoteContext who = widget.app.remoteContext(language);
-    return withDailyRows(
+    // A special theme on its days (`events`): its banner and sections on
+    // the page, its themes over the document's, its tint at the top.
+    final ExploreEvent? event = ExploreEvent.of(part, who);
+    _event = event;
+    return dayPage(
       sections,
+      part,
       widget.app.today,
+      event: event,
       goalPicked: widget.app.aims.isNotEmpty,
       shown: (s) =>
           kExploreBlocks.containsKey(s.block) &&
           !isReplaced(s) &&
           Audience.allows(s.audience, who, salt: s.id),
-      themes: part['dailyThemes'] == true,
       personal: learnForSections(widget.app),
     );
   }

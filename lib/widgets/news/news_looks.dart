@@ -26,6 +26,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import 'news_parts.dart';
+import '../explore/section_look.dart' show ShelfScale;
 
 /// How the latest news is laid out (see the library's own words).
 enum NewsLook {
@@ -252,7 +253,7 @@ class _LeadStory extends StatelessWidget {
           Text(
             s.headline,
             style: AppText.display(
-              size: 28,
+              size: 28 * ShelfScale.of(context),
               weight: FontWeight.w600,
               height: 1.12,
               spacing: -0.6,
@@ -452,7 +453,7 @@ class _StoryCard extends StatelessWidget {
           Text(
             s.headline,
             style: AppText.display(
-              size: 24,
+              size: 24 * ShelfScale.of(context),
               weight: FontWeight.w600,
               height: 1.14,
               spacing: -0.5,

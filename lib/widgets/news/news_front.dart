@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import 'news_parts.dart';
+import '../explore/section_look.dart' show ShelfScale;
 
 class NewsFront extends StatefulWidget {
   const NewsFront({
@@ -131,7 +132,7 @@ class _Lead extends StatelessWidget {
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.display(
-                  size: 25,
+                  size: 25 * ShelfScale.of(context),
                   weight: FontWeight.w600,
                   height: 1.15,
                   spacing: -0.5,

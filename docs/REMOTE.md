@@ -380,6 +380,20 @@ first edit of it as a front page, each section once, is
 seventeen sections on a Wednesday, `remote/examples/explore-long.json`.
 Either, copied over `remote/explore.json` and bundled, is back.
 
+Beside `sections`, the part may say:
+
+| Key | What it does |
+|---|---|
+| `daily` | `true`: the app adds the day's own rows over the list (three themed rows from a rota, the area of the day, what the reader wants to learn) |
+| `dailyThemes` | `true`: the document's own themed rows give way to that rota |
+| `themes` | per themed row (`origins`, `stories`, `debates`…): its `title`, `subtitle`, cards (`source`: `ids` and/or a `query`), `size`, `style`, `off`, and `dates` for some days only; given to the row wherever it stands, placed or added by the rota |
+| `rota` | the rota's `order` and how many a day (`perDay`) |
+| `events` | special themes by date (Christmas…): a banner, a tint, their own sections and themes |
+
+docs/explore/core.md ("Themed rows from the server", "Size and style",
+"Special themes") has the fields and a worked example of each. Builds before
+the one that reads a key pass it over.
+
 A section:
 
 | Field | What it says |

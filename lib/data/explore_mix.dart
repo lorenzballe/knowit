@@ -25,7 +25,8 @@ import 'topics.dart';
 /// Deals [count] cards from [fits] in the day's order for [salt], at most
 /// [perTopic] from one subject unless that would leave the shelf short.
 /// Cards that pass [first] are dealt before any that do not, each lot in
-/// the day's order.
+/// the day's order. With [lean], at least half pass it where enough do
+/// ([pickLeaning]).
 List<Pill> dealCards(
   Iterable<Pill> fits, {
   required String salt,
@@ -33,6 +34,7 @@ List<Pill> dealCards(
   int count = kThemeCards,
   int perTopic = 2,
   bool Function(Pill)? first,
+  bool Function(Pill)? lean,
 }) {
   if (count <= 0) return [];
   int ahead(Pill p) => first != null && first(p) ? 0 : 1;
@@ -41,20 +43,12 @@ List<Pill> dealCards(
       final int lot = ahead(a.$2).compareTo(ahead(b.$2));
       return lot != 0 ? lot : a.$1.compareTo(b.$1);
     });
-  final picked = <Pill>[];
-  final perSubject = <String, int>{};
-  for (final (_, p) in keyed) {
-    if ((perSubject[p.topic] ?? 0) >= perTopic) continue;
-    picked.add(p);
-    perSubject[p.topic] = (perSubject[p.topic] ?? 0) + 1;
-    if (picked.length == count) return picked;
-  }
-  // Narrowed to one subject, the rule would leave a shelf of two.
-  for (final (_, p) in keyed) {
-    if (picked.length == count) break;
-    if (!picked.contains(p)) picked.add(p);
-  }
-  return picked;
+  return pickLeaning(
+    [for (final (_, p) in keyed) p],
+    count: count,
+    perTopic: perTopic,
+    lean: lean,
+  );
 }
 
 // ── A month of one subject ───────────────────────────────────────────────
@@ -205,12 +199,17 @@ bool tellsAStory(Pill p) =>
 /// play first, since they are the better telling, then the stories cards
 /// tell in their answers, each lot in the day's order and at most two from
 /// a subject. Null when the pool has too few to make a shelf.
-ThemedShelf? trueStories(Iterable<Pill> pool, {required int day}) {
+ThemedShelf? trueStories(
+  Iterable<Pill> pool, {
+  required int day,
+  bool Function(Pill)? lean,
+}) {
   final List<Pill> cards = dealCards(
     pool.where(tellsAStory),
     salt: 'stories',
     day: day,
     first: (p) => p.scene is StoryScene,
+    lean: lean,
   );
   return cards.length < kThemeMinimum
       ? null
@@ -865,11 +864,21 @@ class ExploreMix {
 /// The day's mix. [bank] is every card in the subject chosen, for the
 /// shelves that are the same for everybody; [pool] is the ones not read and
 /// not on today's shelf, for the shelves that are for finding things.
+///
+/// [lean] is the reader's areas and skills (readerLean in
+/// lib/data/learn_for.dart): the themed rows (true stories, numbers, true
+/// or false, something to use, Pick a side, the sharpest, did you know,
+/// charts that mislead, where it came from, what if, how sure) give at
+/// least half their places to cards that pass it, where enough do, and the
+/// rest to anybody's, so a row stays a theme and not one subject's shelf.
+/// The round of sixty seconds, the series, the month and the moves are
+/// everybody's. Without it, every reader of a subject gets the same deal.
 ExploreMix dealExploreMix({
   required List<Pill> bank,
   required List<Pill> pool,
   required int day,
   required DateTime on,
+  bool Function(Pill)? lean,
 }) {
   final taken = <String>{};
   List<Pill> left() => pool.where((p) => !taken.contains(p.id)).toList();
@@ -890,7 +899,7 @@ ExploreMix dealExploreMix({
   // The stories before anything else: the few written as a story to play
   // are every one of them a card some other shelf could take, and none of
   // the others plays it.
-  final stories = claim(trueStories(left(), day: day));
+  final stories = claim(trueStories(left(), day: day, lean: lean));
 
   final String monthKey = monthSubject(on);
   final month = claim(
@@ -901,18 +910,28 @@ ExploreMix dealExploreMix({
       perTopic: kThemeCards,
     ),
   );
-  final numbers = claim(dealTheme(ShelfTheme.numbers, 0, left(), day));
-  final trueFalse = claim(dealTheme(ShelfTheme.trueOrFalse, 0, left(), day));
+  final numbers = claim(
+    dealTheme(ShelfTheme.numbers, 0, left(), day, lean: lean),
+  );
+  final trueFalse = claim(
+    dealTheme(ShelfTheme.trueOrFalse, 0, left(), day, lean: lean),
+  );
   final spot = spotTheFalse(left(), day: day);
   taken.addAll([for (final p in spot?.cards ?? const <Pill>[]) p.id]);
-  final practical = claim(dealTheme(ShelfTheme.practical, 0, left(), day));
-  final debates = claim(dealTheme(ShelfTheme.debates, 0, left(), day));
+  final practical = claim(
+    dealTheme(ShelfTheme.practical, 0, left(), day, lean: lean),
+  );
+  final debates = claim(
+    dealTheme(ShelfTheme.debates, 0, left(), day, lean: lean),
+  );
   final work = workItOut(left(), day: day);
   taken.addAll(work.cards.map((p) => p.id));
 
-  final sharpest = claim(dealTheme(ShelfTheme.sharpest, 0, left(), day));
+  final sharpest = claim(
+    dealTheme(ShelfTheme.sharpest, 0, left(), day, lean: lean),
+  );
   final dyk = claim(
-    dealCards(left().where(isPlainRead), salt: 'dyk', day: day),
+    dealCards(left().where(isPlainRead), salt: 'dyk', day: day, lean: lean),
   );
   final compared = claim(
     dealCards(
@@ -938,6 +957,7 @@ ExploreMix dealExploreMix({
       day: day,
       count: 6,
       perTopic: 1,
+      lean: lean,
     ),
   );
   final series = seriesOfTheDay(left(), day: day);
@@ -945,12 +965,26 @@ ExploreMix dealExploreMix({
     taken.addAll(s.cards.map((p) => p.id));
   }
   final List<Pill> moodPool = left();
-  final origins = claim(dealTheme(ShelfTheme.origins, 0, left(), day));
+  final origins = claim(
+    dealTheme(ShelfTheme.origins, 0, left(), day, lean: lean),
+  );
   final whatIf = claim(
-    dealCards(left().where(keepsWorking), salt: 'what-if', day: day, count: 6),
+    dealCards(
+      left().where(keepsWorking),
+      salt: 'what-if',
+      day: day,
+      count: 6,
+      lean: lean,
+    ),
   );
   final howSure = claim(
-    dealCards(left().where(asksHowSure), salt: 'how-sure', day: day, count: 6),
+    dealCards(
+      left().where(asksHowSure),
+      salt: 'how-sure',
+      day: day,
+      count: 6,
+      lean: lean,
+    ),
   );
   return ExploreMix(
     monthSubjectKey: monthKey,

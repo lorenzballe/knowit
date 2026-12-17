@@ -6,6 +6,7 @@ import '../../theme.dart';
 import '../scaled_text.dart';
 import '../segmented.dart';
 import '../subject_icon.dart';
+import 'section_look.dart';
 
 /// The pieces every shelf under the ones that were always there is built
 /// from: the head of a card, its question, the darker tones its signature is
@@ -173,7 +174,8 @@ class SideRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: height,
+      // A shelf the document sizes (ShelfScale) is as much taller.
+      height: height * ShelfScale.of(context),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),

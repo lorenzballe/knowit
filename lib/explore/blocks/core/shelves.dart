@@ -14,6 +14,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../data/dated_lines.dart';
 import '../../../data/explore_mix.dart';
+import '../../../data/learn_for.dart' show readerLeanOf;
 import '../../../data/local_cards.dart';
 import '../../../data/pill_bank.dart';
 import '../../../data/pills_repository.dart';
@@ -485,8 +486,12 @@ class ExploreShelves {
     // Today's shelf comes from the server when it has answered, and from
     // the phone before: the mix follows it once, when it arrives.
     final String source = _served == null ? 'phone' : 'served';
+    // The themed rows lean to the reader's areas and skills: a pick changed
+    // on the profile deals them again.
+    final (bool Function(Pill)? lean, String leanKey) = readerLeanOf(app);
     final String key =
-        '$day|${_subject ?? ''}|$dealtOn|${PillBank.version}|$source';
+        '$day|${_subject ?? ''}|$dealtOn|${PillBank.version}|$source|'
+        '$leanKey';
     if (_mix != null && key == _mixKey) return _mix!;
     _mixKey = key;
     moodMemo.clear();
@@ -504,7 +509,125 @@ class ExploreShelves {
       // cards, the same rules.
       day: day + _round * 31,
       on: _clock(),
+      lean: lean,
     );
+  }
+
+  /// The reader's lean, as the mix in force was dealt with it.
+  bool Function(Pill)? get _lean => readerLeanOf(app).$1;
+
+  // ── A themed row's own cards ────────────────────────────────────────
+
+  final Map<String, List<Pill>> _themed = {};
+
+  /// The cards of a themed row (origins, true stories, Pick a side…):
+  /// [dealt], the mix's own for it, unless [section] names a `source`.
+  ///
+  /// * `{"ids": [...]}` — those cards, in that order, the ones the reader
+  ///   had not read when the day was dealt first; a card this phone has not
+  ///   got, retired, of another subject than the chip in view, or that the
+  ///   row cannot draw ([form]: a side to pick for Pick a side, a claim for
+  ///   true or false) is passed over.
+  /// * `{"query": {...}}` — cards of the theme ([theme], or [form] when it
+  ///   has none) that the query lets through ([queryFilter]: `subjects`,
+  ///   `genres`, `principles`, `formats`, `difficulty`, `unread`), dealt
+  ///   in the day's order at most `perSubject` (2) a subject, the unread
+  ///   first, leaning to the reader's areas like the mix.
+  /// * Both — the ids first, then the query's.
+  ///
+  /// Where that gives fewer than [least], the row is filled from [dealt]
+  /// up to [most], so a source that finds too little never empties a row
+  /// the day's deal would have shown. At most the section's `limit`, or
+  /// [most], or as many ids as it names.
+  List<Pill> themed(
+    ExploreSection section,
+    List<Pill> dealt, {
+    bool Function(Pill)? theme,
+    bool Function(Pill) form = _anyCard,
+    int least = kThemeMinimum,
+    int most = kThemeCards,
+  }) {
+    final Object? source = section.source;
+    if (source is! Map) return dealt;
+    // The mix first: its key is what the row is dealt again under.
+    mix;
+    final String key =
+        '${section.id}|${section.block}|${_keyOf(source)}|$_mixKey|'
+        '$least|$most|${section.limit}';
+    if (_themed.length > 100) _themed.clear();
+    return _themed[key] ??= _themedOf(
+      section,
+      source,
+      dealt,
+      theme ?? form,
+      form,
+      least,
+      most,
+    );
+  }
+
+  static bool _anyCard(Pill _) => true;
+
+  List<Pill> _themedOf(
+    ExploreSection section,
+    Map source,
+    List<Pill> dealt,
+    bool Function(Pill) theme,
+    bool Function(Pill) form,
+    int least,
+    int most,
+  ) {
+    final List<Pill> out = [];
+    final Set<String> have = {};
+    void add(Pill p) {
+      if (have.add(p.id)) out.add(p);
+    }
+
+    int cap = most;
+    if (source['ids'] case final List ids) {
+      final List<Pill> found = [
+        for (final Pill p in _ids(ids))
+          if (form(p)) p,
+      ];
+      if (found.length > cap) cap = found.length;
+      for (final Pill p in found) {
+        if (unread(p)) add(p);
+      }
+      for (final Pill p in found) {
+        add(p);
+      }
+    }
+    if (source['query'] case final Map query) {
+      final bool Function(Pill) lets = queryFilter(query);
+      final Object? per = query['perSubject'];
+      final Object? own = query['limit'];
+      final int count = own is num && own > 0 ? own.toInt() : most;
+      for (final Pill p in dealCards(
+        only(PillBank.cards).where(
+          (p) =>
+              !have.contains(p.id) &&
+              reachesReader(p, app.place) &&
+              theme(p) &&
+              form(p) &&
+              lets(p),
+        ),
+        salt: 'theme:${section.id}',
+        day: themeDay(_clock()) + _round * 31,
+        count: count,
+        perTopic: per is num && per > 0 ? per.toInt() : 2,
+        first: unread,
+        lean: _lean,
+      )) {
+        add(p);
+      }
+    }
+    if (out.length < least) {
+      for (final Pill p in dealt) {
+        if (out.length >= most) break;
+        add(p);
+      }
+    }
+    return out.take(section.limit ?? cap).toList();
   }
 
   /// The day of the mix, for the shelves that deal again from it.
@@ -745,15 +868,8 @@ class ExploreShelves {
   }
 
   List<Pill> _query(ExploreSection section, Map query) {
-    Set<String>? strings(String key) {
-      final Object? raw = query[key];
-      return raw is List ? raw.whereType<String>().toSet() : null;
-    }
-
-    final Set<String>? subjects = strings('subjects');
-    final Set<String>? formats = strings('formats');
-    final Set<String>? difficulty = strings('difficulty');
-    final bool unreadOnly = query['unread'] == true;
+    final Set<String>? formats = _names(query, 'formats');
+    final Set<String>? difficulty = _names(query, 'difficulty');
     final Object? per = query['perSubject'];
     final int perSubject = per is num && per > 0 ? per.toInt() : 2;
     final DateTime now = _clock();
@@ -772,16 +888,13 @@ class ExploreShelves {
     final List<Pill> films =
         kFilmBlocks.contains(section.block) &&
             formats == null &&
-            difficulty == null
+            difficulty == null &&
+            query['genres'] == null &&
+            query['principles'] == null
         ? videoPills(_language)
         : const [];
-    final Iterable<Pill> fits = only([...PillBank.cards, ...films]).where(
-      (p) =>
-          (subjects == null || subjects.contains(subjectKeyOf(p))) &&
-          (formats == null || formats.any((f) => isFormat(p, f))) &&
-          (difficulty == null || difficulty.contains(p.difficulty.name)) &&
-          (!unreadOnly || unread(p)),
-    );
+    final Iterable<Pill> fits = only([...PillBank.cards, ...films])
+        .where(queryFilter(query));
     final Object? own = query['limit'];
     return dealCards(
       fits,
@@ -790,6 +903,33 @@ class ExploreShelves {
       count: own is num && own > 0 ? own.toInt() : 120,
       perTopic: perSubject,
     );
+  }
+
+  static Set<String>? _names(Map query, String key) {
+    final Object? raw = query[key];
+    return raw is List ? raw.whereType<String>().toSet() : null;
+  }
+
+  /// What a query of the bank lets through: `subjects` (keys), `genres`
+  /// (lib/data/genres.dart ids, `economics.pricing_tricks`), `principles`
+  /// (the moves a card trains, `baseRate`, `sampling`…), `formats` (see
+  /// [isFormat]), `difficulty`, and `unread` (not read when the day was
+  /// dealt). A key it does not know lets everything through, as a build
+  /// before this one lets `genres` and `principles` through.
+  bool Function(Pill) queryFilter(Map query) {
+    final Set<String>? subjects = _names(query, 'subjects');
+    final Set<String>? genres = _names(query, 'genres');
+    final Set<String>? principles = _names(query, 'principles');
+    final Set<String>? formats = _names(query, 'formats');
+    final Set<String>? difficulty = _names(query, 'difficulty');
+    final bool unreadOnly = query['unread'] == true;
+    return (p) =>
+        (subjects == null || subjects.contains(subjectKeyOf(p))) &&
+        (genres == null || genres.contains(p.genre)) &&
+        (principles == null || principles.contains(p.principle.name)) &&
+        (formats == null || formats.any((f) => isFormat(p, f))) &&
+        (difficulty == null || difficulty.contains(p.difficulty.name)) &&
+        (!unreadOnly || unread(p));
   }
 
   /// For you, worked out on the phone: the cards not read yet that lean

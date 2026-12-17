@@ -35,6 +35,29 @@ List<Skill> learnSkillsOf(AppState app) {
   ];
 }
 
+/// What Explore's themed rows lean towards for a reader who aims at [aims]
+/// and wants to learn [skills] (keys of lib/data/skills.dart): a card in one
+/// of their areas (Goal.fits: its genres, its moves, its subjects) or that
+/// trains one of their skills (Skill.trains). Null for a reader with
+/// neither, whose rows are everybody's. The rows give it at least half their
+/// places where enough cards pass it (dealExploreMix), never all of them.
+bool Function(Pill)? readerLean(List<Goal> aims, Iterable<String> skills) {
+  final List<Skill> picked = [for (final String k in skills) ?Skill.of(k)];
+  if (aims.isEmpty && picked.isEmpty) return null;
+  final Map<String, bool> known = {};
+  return (p) => known[p.id] ??=
+      aims.any((g) => g.fits(p)) || picked.any((s) => s.trains(p));
+}
+
+/// [readerLean] for [app]'s reader, and a key that changes when it does.
+(bool Function(Pill)?, String) readerLeanOf(AppState app) {
+  final List<Goal> aims = app.aims;
+  return (
+    readerLean(aims, app.skills),
+    '${[for (final g in aims) g.key].join(',')}/${app.skills.join(',')}',
+  );
+}
+
 /// How many of [count] skills have a shelf a day: one of one or two, two
 /// of three or more, so the page never fills with them.
 int learnShelvesPerDay(int count) => count >= 3 ? 2 : (count > 0 ? 1 : 0);

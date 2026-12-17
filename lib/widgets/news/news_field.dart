@@ -21,6 +21,7 @@ import '../../models/pill.dart';
 import '../../theme.dart';
 import '../hand_glass.dart' show LiquidGlass;
 import 'news_parts.dart';
+import '../explore/section_look.dart' show ShelfScale;
 
 /// The drawings a story's field can carry.
 enum NewsMotif { bars, orbit, contour, grid, wave, rings }
@@ -594,13 +595,15 @@ class _NewsCarouselState extends State<NewsCarousel> {
   /// Where the first card's edge stands, and the gap between two cards.
   static const double _gutter = 16, _gap = 10;
 
-  PageController _controller(double width) {
+  PageController _controller(double width, double scale) {
     // The pages start [_gap] short of the gutter, each card after a gap, so
     // every card that settles stands at the gutter and the one before it
     // is out of sight. A card is as wide as leaves the next one's edge
     // peeking, never wider than a reading width.
     final double view = width - (_gutter - _gap);
-    final double card = math.min(width - _gutter - 44, 360);
+    // Larger (`size` l), a card takes more of the page, up to all of it
+    // but the next one's edge.
+    final double card = math.min(width - _gutter - 44, 360 * scale);
     final double fraction = ((card + _gap) / view).clamp(0.3, 1.0);
     if (_pages == null || (fraction - _fraction).abs() > 0.001) {
       final int at = _pages?.hasClients == true
@@ -616,6 +619,9 @@ class _NewsCarouselState extends State<NewsCarousel> {
   @override
   Widget build(BuildContext context) {
     final int count = widget.stories.length;
+    // The document sizes the row (`size`: s, m, l): the cards as much taller.
+    final double scale = ShelfScale.of(context);
+    final double height = widget.height * scale;
     if (count == 1) {
       // One story: the card full width between the gutters, as the other
       // blocks' cards stand, nothing to swipe to and no dots.
@@ -623,7 +629,7 @@ class _NewsCarouselState extends State<NewsCarousel> {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: _gutter),
         child: SizedBox(
-          height: widget.height,
+          height: height,
           child: NewsRowCard(
             pill: only,
             read: widget.isRead(only),
@@ -634,12 +640,12 @@ class _NewsCarouselState extends State<NewsCarousel> {
     }
     return LayoutBuilder(
       builder: (context, box) {
-        final PageController pages = _controller(box.maxWidth);
+        final PageController pages = _controller(box.maxWidth, scale);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              height: widget.height,
+              height: height,
               padding: const EdgeInsets.only(left: _gutter - _gap),
               child: NewsSideFade(
                 start: 6,
