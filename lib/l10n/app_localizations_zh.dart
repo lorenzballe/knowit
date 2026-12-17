@@ -670,6 +670,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get howFoot => '每一条报告我们都会读。比起为一张卡片辩护，我们更愿意把它改对。';
 
   @override
+  String get howCoverCredit => '书籍封面来自 Open Library，© 各出版社';
+
+  @override
   String get signingIn => '登录中…';
 
   @override

@@ -636,6 +636,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get howFoot => _words.text('howFoot') ?? _base.howFoot;
 
   @override
+  String get howCoverCredit =>
+      _words.text('howCoverCredit') ?? _base.howCoverCredit;
+
+  @override
   String get signingIn => _words.text('signingIn') ?? _base.signingIn;
 
   @override

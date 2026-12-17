@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "a0b5762d8f752443",
+ "hash": "0476c89e133f07e1",
  "app": {
   "gate": null,
   "flags": {
@@ -1104,10 +1104,10 @@ const String kEmbeddedRemote = r'''
     "id": "rich-dad-poor-dad",
     "override": true,
     "cover": {
-     "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
-     "credit": "Astute",
-     "file": "remote/books/rich-dad-poor-dad-cover.jpg?v=652277650ac3",
-     "bytes": 52773,
+     "source": "The publisher's cover, from Open Library: cover 15105825 (https://covers.openlibrary.org/b/id/15105825-L.jpg) of edition OL40479274M (https://openlibrary.org/books/OL40479274M)",
+     "credit": "Cover image via Open Library; © the publisher",
+     "file": "remote/books/rich-dad-poor-dad-cover.jpg?v=91fce4be1c54",
+     "bytes": 136265,
      "width": 600,
      "height": 900
     }
@@ -1116,12 +1116,12 @@ const String kEmbeddedRemote = r'''
     "id": "the-little-book-of-common-sense-investing",
     "override": true,
     "cover": {
-     "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
-     "credit": "Astute",
-     "file": "remote/books/the-little-book-of-common-sense-investing-cover.jpg?v=d09790bf367c",
-     "bytes": 55264,
-     "width": 600,
-     "height": 900
+     "source": "The publisher's cover, from Open Library: cover 15095436 (https://covers.openlibrary.org/b/id/15095436-L.jpg) of edition OL26941335M (https://openlibrary.org/books/OL26941335M)",
+     "credit": "Cover image via Open Library; © the publisher",
+     "file": "remote/books/the-little-book-of-common-sense-investing-cover.jpg?v=fb91c9be4abc",
+     "bytes": 40674,
+     "width": 360,
+     "height": 540
     }
    }
   ]

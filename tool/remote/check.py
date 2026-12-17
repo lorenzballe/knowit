@@ -65,6 +65,8 @@ def load_and_check() -> tuple[dict, list[str]]:
         module = importlib.import_module(f"parts.{name}")
         problems.extend(f"{name}: {p}" for p in module.check(parts[name]))
     problems.extend(check_examples())
+    # The site's covers of the bank's books, each with its recorded source.
+    problems.extend(f"books: {p}" for p in importlib.import_module("parts.books").check_site_covers())
     return parts, problems
 
 

@@ -819,6 +819,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Мы читаем каждое сообщение и скорее исправим карточку, чем станем её защищать.';
 
   @override
+  String get howCoverCredit =>
+      'Обложки книг — через Open Library, © соответствующие издательства.';
+
+  @override
   String get signingIn => 'Вход…';
 
   @override

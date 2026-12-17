@@ -163,6 +163,21 @@ class HowScreen extends StatelessWidget {
                           color: context.p.inkFaint,
                         ),
                       ),
+                      // The books' covers are their publishers' own,
+                      // fetched from Open Library: said where the app says
+                      // how it is made (web/cards/covers/SOURCES.json has
+                      // each one's record).
+                      const SizedBox(height: 14),
+                      Text(
+                        l.howCoverCredit,
+                        key: const ValueKey('how-cover-credit'),
+                        textAlign: TextAlign.center,
+                        style: AppText.body(
+                          size: 11,
+                          height: 1.5,
+                          color: context.p.inkFaint,
+                        ),
+                      ),
                     ],
                   ),
                 ),

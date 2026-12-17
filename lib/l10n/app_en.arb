@@ -649,6 +649,10 @@
  "@howFoot": {
   "description": "The foot of How cards are written, under the way to report a card."
  },
+ "howCoverCredit": "Book covers via Open Library, © their publishers.",
+ "@howCoverCredit": {
+  "description": "The last line of How cards are written: where the books' covers come from (Open Library, a non-profit catalogue of books) and that they belong to their publishers. Keep 'Open Library' as it is."
+ },
  "signingIn": "Signing in…",
  "signInWithApple": "Sign in with Apple",
  "signInWithGoogle": "Sign in with Google",

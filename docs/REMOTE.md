@@ -704,22 +704,28 @@ folder with a new name is a new book.
 
 #### Changing a book's cover
 
-1. Make the picture: 2:3 (for example 600 x 900), between 360 and 1600
-   pixels wide, at most 400 KB, JPEG, PNG or WebP. To draw one in the app's
-   own style, add the book's picture to `tool/books/covers/art.cjs` (or keep
-   the one there) and run
-   `node tool/books/covers/render.cjs --out remote/books/<id> --name cover.jpg <id>`.
+1. Get the picture: the book's real cover, the publisher's own, from Open
+   Library. Find the book at
+   `https://openlibrary.org/search.json?title=<title>&author=<author>&fields=key,title,author_name,cover_i,edition_key&limit=5`
+   (or `https://openlibrary.org/isbn/<isbn>.json`, whose `covers` are that
+   edition's), pick the English edition's cover, and download it whole from
+   `https://covers.openlibrary.org/b/id/<cover id>.jpg` (the `-L.jpg` size is
+   at most 500 pixels tall). Look at it: the right book, in English, sharp,
+   no library sticker. Make it 2:3 (600 x 900 is right; between 360 and
+   1600 pixels wide, at most 400 KB, JPEG, PNG or WebP), cropping or padding
+   by as little as it takes and never stretching it.
 2. Put it in `remote/books/<id>/cover.jpg`, beside a `book.json`:
 
    ```json
    {"id": "rich-dad-poor-dad", "override": true,
-    "cover": {"source": "Drawn for Astute (tool/books/covers)", "credit": "Astute"}}
+    "cover": {"source": "The publisher's cover, from Open Library: cover 15105825 (https://covers.openlibrary.org/b/id/15105825-L.jpg) of edition OL40479274M (https://openlibrary.org/books/OL40479274M)",
+              "credit": "Cover image via Open Library; © the publisher"}}
    ```
 
    `cover.source` is required: where the picture comes from and on what
-   terms (drawn for Astute; or the publisher, the licence and a link). A
-   cover with no source is refused. `credit` (optional) is a short line
-   naming who made it.
+   terms (the Open Library cover and edition, as above; or drawn for
+   Astute, `tool/books/covers`). A cover with no source is refused.
+   `credit` (optional) is a short line naming whose cover it is.
 3. `python3 tool/remote/check.py`, then `python3 tool/remote/bundle.py`,
    and merge. With the next deploy, every phone shows the new cover at its
    next refresh (launch or return to the app), keeps it for offline use,
@@ -757,7 +763,7 @@ to change those, change the bank.
    8 parts, 2000 to 2500 words in all, with the sources (the first names the
    book's ISBN with a link), checked like the bank's summaries
    (`tool/cards/summaries.py`).
-5. **Make its cover** (see above) as `cover.jpg`.
+5. **Get its cover** (see above: the real one from Open Library) as `cover.jpg`.
 6. **Recordings** (optional): `audio/part-1.mp3` … one MP3 per part of the
    summary, each at most 8 MB. With them, the book can be heard (see Limits).
 7. **Check, bundle, merge**: `python3 tool/remote/check.py` says, in a line
@@ -790,175 +796,25 @@ it keeps working offline.
 - **The site's deploy.** A change reaches phones with the deploy of `main`,
   then at each phone's next refresh.
 
+#### The covers the build knows (web/cards/covers/)
+
+Every book of the bank has its real cover, the publisher's own, at
+`web/cards/covers/<id>.jpg`, taken from Open Library; and
+`web/cards/covers/SOURCES.json` records, for each, the Open Library cover
+and edition it comes from, its credit ("Cover image via Open Library;
+© the publisher") and the hash of its bytes. The app says "Book covers via
+Open Library, © their publishers" at the foot of How cards are written.
+`python3 tool/remote/check.py` refuses a cover there without its record, or
+changed since it was recorded. To change one of these in the build (not
+from the server): replace the JPEG, write its record, run
+`python3 tool/books/cover_sources.py --write` and set `kBookCoversVersion`
+(`lib/explore/blocks/core/books_block.dart`) to the version it prints, so
+phones that kept the old cover fetch the new one. From the server, without
+a release, use `remote/books/<id>/` as above: its cover wins over these.
+
 #### Proposed covers, not active
 
-The 54 covers in `web/cards/covers/` are publishers' pictures with no
-recorded source or licence. `remote/proposals/book-covers/<id>.jpg` holds a
-cover drawn for Astute for each of them. Nothing reads that folder. To use
-one, move it to `remote/books/<id>/cover.jpg` with an override `book.json`
-as above, and bundle.
-
-`tool/book_covers_shots.dart` photographs the books block and My list
-before and after, and the example book on the shelf, its page and the
-player (`SHOTS=<dir> flutter test tool/book_covers_shots.dart --update-goldens`).
-
-### `looks` — how native cards look
-
-Reserved; null today.
-
-### Free cards
-
-A card whose inside is a web page made with the card kit
-(`docs/cards/kit/`), shown inside the native card frame. It travels in the
-bank like every card. There are no blocks to choose from: the page is the
-card, made the way the prototypes are made (the `astute-cards` skill,
-`docs/cards/CRITERI.md`), and the app keeps only its frame — the shape, the
-shadow, the save and share in the corner, the throw.
-
-**What a free card is in the bank.** Two files side by side in
-`tool/cards/bank/<topic>/`: the card, `<id>.json`, with every field a card
-has, and its page, `<id>.html`. The JSON says what the page needs in `web`:
-
-| key | |
-|---|---|
-| `kit` | the kit version the page was made with (today 1). |
-| `touch` | `taps` or `drags`, below. |
-| `label` | what the page shows, in words, for screen readers (20–400 characters). |
-| `graded` | `false` for a page that marks nothing. |
-| `ground` | `#rrggbb` when the page's ground is not the subject's colour (a night card). |
-
-Any kind may have a web face. A `pickOne` with a page keeps its options in
-the JSON: the page sends the option's index, the app records it as it
-records a native pick, and a build without the page draws the native card.
-The kind `page` is for what options cannot say (a place on an orbit, a
-drawing): the page marks the answer itself, and the app keeps it as
-`1|what they said` (right), `0|…` (wrong) or `-|…` (nothing to mark), with
-the reader's how-sure. A page card is never the question of the day.
-
-**Making one.**
-
-1. Copy `tool/cards/web/template.html`. A page is one `<article
-   class="card">` with the card's `data-topic`, a `.q` holding the JSON's
-   `question` word for word, and `Kit.single()` at the end. It links only
-   the kit: `kit/astute-card.css`, `kit/fonts.css`, `kit/astute-card.js`,
-   `kit/vendor/…` (CDN links to what the kit vendors are read as the kit's
-   copy). Fraunces, Figtree, JetBrains Mono and Caveat are in `fonts.css`.
-2. An asking card answers with `Kit.answer({choice, correct, sure})`; the
-   kit's how-sure row (`Kit.sure`) gives the app's five levels. A page can
-   also `Kit.flip()`, `Kit.done()` (move on), `Kit.haptic(kind)` and
-   `Kit.open(url)` (the reader's browser, http and https only).
-3. `Kit.play.card` plays it through as a reader would, for the checker.
-   `Kit.onShow.card` draws (it runs again on every resize),
-   `Kit.onEnter.card` starts the entrance once the card is on top.
-   `Kit.calm` is true when the phone asks for less motion: the end state
-   must be the same without it.
-4. Leave the corner bottom right to the save and share (`.foot` already
-   does). Nothing from the network: no fetch, no outside images, no
-   iframes. At most 200 KB, the vendored libraries not counted.
-
-**Checking it.**
-
-- `python3 tool/cards/check.py` — the card and its page together
-  (`tool/cards/pages.py`): the page is beside the card, links only the kit,
-  asks nothing of the network, says the card's question, answers when the
-  card asks, marks `data-drag` when it takes drags, is small enough.
-- `node tool/cards/card_check.cjs tool/cards/bank/<topic>/<id>.html [out]`
-  — the page as the app shows it, on the three phones' card sizes
-  (339×475, 366×606, 394×667), at the start and played through, with
-  motion and with less: ready said, the answer the app would record,
-  nothing spilling, overlapping, scrolling, under the save and share,
-  smaller than 9 px, no script errors, no network. Then look at every
-  photograph. `BARE=1` photographs the page without the app's corners, for
-  a camera that sets it in the native frame.
-
-**Publishing it.** `python3 tool/cards/bundle.py` publishes the page as a
-file of its own, `web/cards/pages/<id>.html`, and the card names it with the
-hash of its bytes, `web.page` = `pages/<id>.html?v=<hash>` (and `web.bytes`,
-its size), in the app's embedded bank and in `web/cards/v2/cards.json`, the
-bundle the phones download and the server deals from (`--today` with the
-date of the last bundle keeps the calendar of questions as it was). Commit,
-merge: the deploy publishes it, and the server deals it by id like any card.
-The bank stays small however many pages there are: a page is fetched by the
-phone only when its card is near.
-
-Builds from before pages travelled alone read `web/cards/cards.json`,
-written beside it from the same bank (format 1): the pages they already knew
-(`tool/cards/legacy_pages.txt`) inside their cards, and no free card after
-them, nor a day of the calendar that names one. Their bank never grows by a
-page; they meet new free cards once they update.
-A build whose kit is older than the card's `kit` keeps the card but never
-deals it; `kCardKit` (`lib/models/pill.dart`) and `KIT_VERSION`
-(`tool/cards/pages.py`) move together when the kit changes in a way an
-older build cannot show.
-
-**How the page reaches the phone.** Like a picture in a feed
-(`lib/data/card_pages.dart`): a deck fetches the page of its top card and
-the next one, and the pages of the next four free cards after them, before
-the reader gets there; each is kept in the app's cache (the 400 most
-recently wanted) and in memory (16), so a card met once opens again without
-the network. A page kept is the one its name promises — its hash begins
-with the `v` — or it is shown once and fetched again. A page that cannot be
-had, on a phone with no signal that never met the card, is a page that
-breaks: the card is drawn natively.
-
-**How the app shows it.** `CardKit` (`lib/widgets/web/card_kit.dart`) puts
-the page together offline: the kit's files from the app's assets, inlined
-(fonts and binaries as data URLs), a content policy that refuses the network,
-the app's environment and the bridge first in the head. It is loaded into a
-web view (`webview_flutter`: WKWebView on iOS, the Android WebView; an iframe
-on the web build) behind `WebSurface` (`lib/widgets/web/`), with
-`FakeWebSurface` for tests. A deck keeps two pages alive, the top card and
-the next, so a card is ready before it comes up; under each page sits a
-native poster of the card (its ground, subject, question) until the page
-says it is ready, and after six seconds without that the card is shown as a
-native read card. A page's clocks (GSAP, CSS animations,
-requestAnimationFrame) are held until its card is on top.
-
-**The bridge.** One JSON message at a time each way
-(`docs/cards/kit/astute-bridge.js`, `lib/widgets/web/page_messages.dart`).
-The page says `ready`, `answer`, `flip`, `tap` (a tap the page did not use:
-the card turns over, as a native one does), `done`, `haptic`, `open`,
-`zones` (where it wants the finger), `pan` (web build only: a drag that is
-not its own) and `error`. The app says `env` (dark, language, less motion,
-sound, touch, platform, size, the corner to leave, the subject, the line and
-the chip a native card carries, the foot, and, on a hard card, which is
-read ringed, `hard`: the colours to draw itself in and the tag it carries,
-lib/widgets/hard_ring.dart), `show` and `hide`. A page told no `hard` draws
-as it always has. A page drawn in the kit's ink and ground (`--k`, `--c`,
-`--edge`) is right ringed by itself; one with colours of its own lights them
-up or takes them down under `.kit-hard[data-theme=dark]` or `…=light`, and a
-hard page is checked as it is, with `HARD=1` and with `HARD=day`.
-
-**Touch.** With `taps`, a tap goes to the page; a drag anywhere throws the
-card and a long press keeps it, as on any card. With `drags`, a touch that
-starts inside one of the page's zones (anything marked `data-drag`, or held
-with `touch-action: none`) is the page's; everywhere else the deck keeps
-its throw. A page that has taken the finger lets the reader move on with
-`Kit.done()`, or with the native affordance outside its zones; after the
-answer a page usually gives its zones back (`data-drag="off"`).
-
-**Cards for a later build.** From this build on, a card written for a
-later one — a kind, a subject, a principle, a difficulty or a place the
-build does not know (`LaterCard`, `lib/data/card_json.dart`) — is passed
-over wherever it comes: in the bundle (with the day of the calendar that
-names it, which then asks its own question), in a served day, on a served
-shelf, in search. The rest is kept. More than a quarter of a bundle for a
-later build is no bundle for this one, and is refused whole. Anything else
-wrong with a card is a bad build and still refuses the whole of what it
-came in.
-
-A build from before free cards refuses a bundle that holds a `page` card as
-a whole, and keeps the bank it had; a served day with one is refused too,
-and the phone deals its own. Nothing breaks, but those phones stop taking
-bank updates. While readers are on such builds, prefer a native kind with a
-web face (`pickOne` with `web`, as two of the first three are), which every
-build reads and the ones with the kit show as pages.
-
-## Changing something
-
-1. Edit the sources under `remote/` (a card from the server in
-   `remote/cards/<id>/`, or the bank's in `tool/cards/bank/`).
-2. `python3 tool/remote/check.py`, then `python3 tool/remote/bundle.py`.
-3. Render what changed on three phones and look at it.
-4. Commit, open the pull request, merge: the deploy publishes it, and phones
-   take it up at their next launch or return.
+`remote/proposals/book-covers/<id>.jpg` holds a cover drawn for Astute for
+each of the 54 books. Nothing reads that folder. To use one, move it to
+`remote/books/<id>/cover.jpg` with an override `book.json` as above
+(`"source": "Drawn for Astute (tool/books/covers)"`), and bundle.

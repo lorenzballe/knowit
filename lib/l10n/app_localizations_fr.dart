@@ -707,6 +707,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nous lisons chaque signalement, et nous préférons corriger une carte plutôt que la défendre.';
 
   @override
+  String get howCoverCredit =>
+      'Couvertures des livres via Open Library, © leurs éditeurs.';
+
+  @override
   String get signingIn => 'Connexion…';
 
   @override

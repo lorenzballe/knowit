@@ -153,6 +153,7 @@
   "howReportTitle": "Tu as trouvé une erreur ?",
   "howReportLine": "Touche le drapeau à côté de la source d'une carte pour la signaler.",
   "howFoot": "Nous lisons chaque signalement, et nous préférons corriger une carte plutôt que la défendre.",
+  "howCoverCredit": "Couvertures des livres via Open Library, © leurs éditeurs.",
   "signingIn": "Connexion…",
   "signInWithApple": "Se connecter avec Apple",
   "signInWithGoogle": "Se connecter avec Google",

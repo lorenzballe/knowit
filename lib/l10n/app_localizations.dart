@@ -1035,6 +1035,12 @@ abstract class AppLocalizations {
   /// **'We read every report, and we’d rather fix a card than defend it.'**
   String get howFoot;
 
+  /// The last line of How cards are written: where the books' covers come from (Open Library, a non-profit catalogue of books) and that they belong to their publishers. Keep 'Open Library' as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Book covers via Open Library, © their publishers.'**
+  String get howCoverCredit;
+
   /// No description provided for @signingIn.
   ///
   /// In en, this message translates to:

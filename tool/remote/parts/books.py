@@ -446,7 +446,7 @@ def check_book(entry: dict, where: str) -> list[str]:
     if isbn is not None and (not isinstance(isbn, str) or not re.fullmatch(r"97[89]\d{10}", isbn)):
         problems.append(f"{where}.isbn: the edition read, as 13 digits")
     if "_cover" not in entry:
-        problems.append(f"{where}: a new book has its cover, cover.jpg beside book.json (tool/books/covers draws one)")
+        problems.append(f"{where}: a new book has its cover, cover.jpg beside book.json (its real cover, from Open Library: docs/REMOTE.md, Changing a book's cover)")
     cards = entry.get("cards")
     if not isinstance(cards, list) or not CARDS[0] <= len(cards) <= CARDS[1]:
         problems.append(f"{where}: a new book has {CARDS[0]} to {CARDS[1]} cards, cards/1.json, cards/2.json … in its order")
@@ -502,6 +502,103 @@ def check_book(entry: dict, where: str) -> list[str]:
                 problems.append(f"{where}/audio/part-{n}.mp3 is {len(data) // 1_000_000} MB; at most {AUDIO_MAX // 1_000_000} (64 kbps mono is plenty for a voice)")
             if len(data) < AUDIO_MIN:
                 problems.append(f"{where}/audio/part-{n}.mp3 is {len(data)} bytes, too short to be a part read aloud")
+    return problems
+
+
+# --------------------------------------------------------------------------
+# The site's covers of the bank's books (web/cards/covers/)
+
+SITE_COVERS = ROOT / "web" / "cards" / "covers"
+SITE_SOURCES = "SOURCES.json"
+SITE_COVER_KEYS = {"title", "isbn", "source", "credit", "open_library", "note", "sha256"}
+OPEN_LIBRARY_KEYS = {"cover_id", "url", "original", "edition", "work"}
+
+
+def cover_hash(data: bytes) -> str:
+    """What SOURCES.json records of a cover's bytes."""
+    return hashlib.sha256(data).hexdigest()[:12]
+
+
+def covers_version(hashes: dict[str, str]) -> str:
+    """One name for the whole set of covers: the hash of every cover's
+    hash, in order of the books. The app asks for each cover under it
+    (kBookCoversVersion), so a phone that kept an old cover fetches the new
+    one."""
+    joined = "\n".join(f"{k}={hashes[k]}" for k in sorted(hashes))
+    return hashlib.sha256(joined.encode("utf-8")).hexdigest()[:12]
+
+
+def check_site_covers(folder: Path = SITE_COVERS) -> list[str]:
+    """The site's covers, each with its record in SOURCES.json: where the
+    picture comes from and on what terms, its credit, the Open Library
+    cover and edition it was taken from, and the hash of its bytes; and
+    each a JPEG, two by three, 360 to 1600 pixels wide. A cover with no
+    recorded source is not published (as for the server's covers)."""
+    if not folder.is_dir():
+        return []
+    where = "web/cards/covers"
+    path = folder / SITE_SOURCES
+    if not path.is_file():
+        return [f"{where}/{SITE_SOURCES}: is missing; every cover has its source recorded there"]
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return [f"{where}/{SITE_SOURCES}: not JSON: {e}"]
+    if not isinstance(doc, dict) or not isinstance(doc.get("covers"), dict):
+        return [f"{where}/{SITE_SOURCES}: is {{\"credit\": …, \"version\": …, \"covers\": {{<book id>: {{…}}}}}}"]
+    problems: list[str] = []
+    credit = doc.get("credit")
+    if not isinstance(credit, str) or not credit.strip():
+        problems.append(f"{where}/{SITE_SOURCES}.credit: is the line the app shows for all the covers")
+    entries: dict = doc["covers"]
+    files = {p.stem: p for p in sorted(folder.iterdir()) if p.is_file() and p.name != SITE_SOURCES and not p.name.startswith(".")}
+    for stem, p in files.items():
+        if p.suffix != ".jpg":
+            problems.append(f"{where}/{p.name}: the folder holds the books' covers, <book id>.jpg, and {SITE_SOURCES}")
+    hashes: dict[str, str] = {}
+    for bid in sorted(set(files) | set(entries)):
+        at = f"{where}/{bid}.jpg"
+        entry = entries.get(bid)
+        p = files.get(bid)
+        if p is None:
+            problems.append(f"{at}: {SITE_SOURCES} records a cover the folder does not have")
+            continue
+        if not isinstance(entry, dict):
+            problems.append(f"{at}: has no record in {SITE_SOURCES}: where the picture comes from, on what terms, and its credit")
+            continue
+        for key in entry:
+            if key not in SITE_COVER_KEYS:
+                problems.append(f"{at}: {key!r} is not a key of a cover's record ({', '.join(sorted(SITE_COVER_KEYS))})")
+        source = entry.get("source")
+        if not isinstance(source, str) or not SOURCE_CHARS[0] <= len(source.strip()) <= SOURCE_CHARS[1]:
+            problems.append(f"{at}: source says where the picture comes from and on what terms, {SOURCE_CHARS[0]} to {SOURCE_CHARS[1]} characters")
+        c = entry.get("credit")
+        if not isinstance(c, str) or not c.strip() or len(c) > 120:
+            problems.append(f"{at}: credit is the line that names whose cover it is, up to 120 characters")
+        ol = entry.get("open_library")
+        if ol is not None:
+            if not isinstance(ol, dict) or not isinstance(ol.get("cover_id"), int) or not isinstance(ol.get("url"), str) \
+                    or not (isinstance(ol.get("edition"), str) or isinstance(ol.get("work"), str)) or set(ol) - OPEN_LIBRARY_KEYS:
+                problems.append(f"{at}: open_library is {{\"cover_id\": 123, \"url\": \"https://covers.openlibrary.org/b/id/123-L.jpg\", \"edition\": \"OL…M\"}}")
+            elif not ol["url"].startswith(f"https://covers.openlibrary.org/b/id/{ol['cover_id']}"):
+                problems.append(f"{at}: open_library.url is the cover {ol['cover_id']}'s own address")
+        data = p.read_bytes()
+        hashes[bid] = cover_hash(data)
+        if entry.get("sha256") != hashes[bid]:
+            problems.append(f"{at}: the cover changed since its record ({SITE_SOURCES} says {entry.get('sha256')!r}, the file is {hashes[bid]!r}): record its new source, then python3 tool/books/cover_sources.py --write")
+        info = image_info(data)
+        if info is None or info[0] != "JPEG":
+            problems.append(f"{at}: is not a JPEG")
+            continue
+        _, w, h = info
+        if not COVER_WIDTH[0] <= w <= COVER_WIDTH[1]:
+            problems.append(f"{at}: is {w} pixels wide; {COVER_WIDTH[0]} to {COVER_WIDTH[1]}")
+        if abs(h / w - COVER_RATIO) > COVER_RATIO_SLACK:
+            problems.append(f"{at}: is {w} x {h}; a cover is two by three")
+        if len(data) > COVER_MAX:
+            problems.append(f"{at}: is {len(data) // 1000} KB; at most {COVER_MAX // 1000}")
+    if not problems and doc.get("version") != covers_version(hashes):
+        problems.append(f"{where}/{SITE_SOURCES}.version: is {covers_version(hashes)!r} for these covers (python3 tool/books/cover_sources.py --write), and kBookCoversVersion in the app with it")
     return problems
 
 
