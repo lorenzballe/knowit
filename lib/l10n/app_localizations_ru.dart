@@ -10111,4 +10111,22 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Скрыть это сообщение';
+
+  @override
+  String get messageOpen => 'Открыть';
+
+  @override
+  String get messageNotNow => 'Не сейчас';
+
+  @override
+  String get playerBack15 => 'Назад на 15 секунд';
+
+  @override
+  String get playerForward15 => 'Вперёд на 15 секунд';
+
+  @override
+  String get archiveSearchEvery => 'Искать по всем карточкам';
 }

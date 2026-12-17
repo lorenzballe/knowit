@@ -9515,4 +9515,22 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Dit bericht verbergen';
+
+  @override
+  String get messageOpen => 'Openen';
+
+  @override
+  String get messageNotNow => 'Niet nu';
+
+  @override
+  String get playerBack15 => '15 seconden terug';
+
+  @override
+  String get playerForward15 => '15 seconden vooruit';
+
+  @override
+  String get archiveSearchEvery => 'Zoek in alle kaarten';
 }

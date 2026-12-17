@@ -2180,5 +2180,11 @@
  "slotPicked": "今天为你挑选。",
  "slotOpen": "打开",
  "slotWatch": "观看",
- "slotHead": "{n, plural, other{{n}道题，一个分数。}}"
+ "slotHead": "{n, plural, other{{n}道题，一个分数。}}",
+ "messageHide": "隐藏此消息",
+ "messageOpen": "打开",
+ "messageNotNow": "以后再说",
+ "playerBack15": "后退15秒",
+ "playerForward15": "前进15秒",
+ "archiveSearchEvery": "搜索所有卡片"
 }

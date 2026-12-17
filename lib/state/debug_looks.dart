@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../debug_flags.dart';
+import '../remote/remote_screens.dart';
 
 /// The welcome, the first screen a new reader sees (lib/screens/
 /// intro_screen.dart, its pictures in intro_scenes.dart): four ways of
@@ -318,8 +319,10 @@ abstract final class DebugLooks {
 
   /// Where the day is sent from in this run: as it ships, unless the tools
   /// are on and another way was picked.
-  static ShareDayPick get shareDayPicked =>
-      debugToolsOn ? shareDay.value : shareDayShips;
+  static ShareDayPick get shareDayPicked => debugToolsOn
+      ? shareDay.value
+      : ShareDayPick.values.asNameMap()[LooksRemote.of('shareDay')] ??
+            shareDayShips;
 
   /// Where the day is sent from that ships: "See again" and the share mark
   /// over the shelf (A). The owner wanted the five back on Today itself
@@ -328,12 +331,15 @@ abstract final class DebugLooks {
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
-  static PaywallLook get paywallPicked =>
-      debugToolsOn ? paywall.value : paywallShips;
+  static PaywallLook get paywallPicked => debugToolsOn
+      ? paywall.value
+      : PaywallLook.values.asNameMap()[PaywallRemote.look()] ?? paywallShips;
 
   /// What to learn's look for this run: as it ships, unless the tools are
   /// on and another was picked.
-  static LearnLook get learnPicked => debugToolsOn ? learn.value : learnShips;
+  static LearnLook get learnPicked => debugToolsOn
+      ? learn.value
+      : LearnLook.values.asNameMap()[LooksRemote.of('learn')] ?? learnShips;
 
   /// The card's foot as picked for this run: none, so the build's own,
   /// unless the tools are on and one was picked.
@@ -342,18 +348,24 @@ abstract final class DebugLooks {
 
   /// The picture the day is sent as in this run: the one that ships, unless
   /// the tools are on and another was picked.
-  static SharePictureLook get sharePicturePicked =>
-      debugToolsOn ? sharePicture.value : sharePictureShips;
+  static SharePictureLook get sharePicturePicked => debugToolsOn
+      ? sharePicture.value
+      : SharePictureLook.values.asNameMap()[LooksRemote.of('sharePicture')] ??
+            sharePictureShips;
 
   /// How a hard card looks in this run: ringed, as it ships, unless the
   /// tools are on and as today was picked.
-  static HardCardLook get hardCardsPicked =>
-      debugToolsOn ? hardCards.value : hardCardsShips;
+  static HardCardLook get hardCardsPicked => debugToolsOn
+      ? hardCards.value
+      : HardCardLook.values.asNameMap()[LooksRemote.of('hardCards')] ??
+            hardCardsShips;
 
   /// How the first finished day ends in this run: celebrated, as it ships,
   /// unless the tools are on and as before was picked.
-  static FirstDayEndLook get firstDayEndPicked =>
-      debugToolsOn ? firstDayEnd.value : firstDayEndShips;
+  static FirstDayEndLook get firstDayEndPicked => debugToolsOn
+      ? firstDayEnd.value
+      : FirstDayEndLook.values.asNameMap()[LooksRemote.of('firstDayEnd')] ??
+            firstDayEndShips;
 
   /// Reads what this phone keeps. Nothing kept is the app as it ships.
   static void load(SharedPreferences prefs) {

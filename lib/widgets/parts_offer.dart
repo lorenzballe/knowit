@@ -104,7 +104,6 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: p.line),
       ),
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.5,

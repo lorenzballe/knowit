@@ -9329,4 +9329,22 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Bu mesajı gizle';
+
+  @override
+  String get messageOpen => 'Aç';
+
+  @override
+  String get messageNotNow => 'Şimdi değil';
+
+  @override
+  String get playerBack15 => '15 saniye geri';
+
+  @override
+  String get playerForward15 => '15 saniye ileri';
+
+  @override
+  String get archiveSearchEvery => 'Tüm kartlarda ara';
 }

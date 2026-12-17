@@ -21,7 +21,13 @@
 /// * `app` — the update gate, the switches, the numbers the app tunes by;
 /// * `strings` — words that replace the build's own, by language;
 /// * `explore` — the shelves of Explore, their order, their sizes;
-/// * `looks` — how cards look, and which look goes on which card.
+/// * `looks` — which of the build's finished looks is worn
+///   (lib/remote/remote_screens.dart);
+/// * `messages` — banners, cards and sheets in Today, Explore, Profile and
+///   the library (lib/remote/remote_messages.dart);
+/// * `profile`, `paywall`, `onboarding`, `games`, `notifications` — the
+///   order, visibility and words of screens the build has
+///   (lib/remote/remote_screens.dart);
 /// * `today` — days of Today played by hand: their cards, and how each is
 ///   shown (lib/remote/today_plan.dart).
 /// * `cards` — cards published from the server, new or in place of the
@@ -136,6 +142,10 @@ class RemoteContext {
   /// The phone's own clock, now.
   final DateTime now;
 
+  /// Whether the reader's Astute+ is a trial: the store's free days, the
+  /// new reader's gift, or a friend's week — not yet paid for.
+  final bool trial;
+
   const RemoteContext({
     required this.platform,
     required this.build,
@@ -143,6 +153,7 @@ class RemoteContext {
     required this.plus,
     required this.daysSinceInstall,
     required this.now,
+    this.trial = false,
   });
 }
 
@@ -165,6 +176,12 @@ class Remote {
   /// one, so no test may rest on what it says today. Null in the app.
   @visibleForTesting
   static RemoteConfig? baseline;
+
+  /// Who is looking now, for whatever reads a part with no reader of its
+  /// own at hand (lib/remote/remote_screens.dart): set by the app's state
+  /// once it is read; null before, when only what is said for everybody
+  /// applies.
+  static RemoteContext Function()? who;
 
   /// The document in use.
   static RemoteConfig get config => _current ??= baseline ?? embedded;
@@ -342,6 +359,8 @@ class Remote {
 /// * `minBuild`, `maxBuild`: the build number, inclusive
 /// * `languages`: `["it", "en"]`
 /// * `plus`: true for Astute+ only, false for the free plan only
+/// * `trial`: true for a reader whose Astute+ is a trial or a gift, false
+///   for everybody else
 /// * `minDays`, `maxDays`: days since the install, inclusive
 /// * `from`, `until`: date keys, `2026-10-20`, inclusive, on the phone's
 ///   calendar
@@ -383,6 +402,8 @@ abstract final class Audience {
         return value is List && value.contains(at.language);
       case 'plus':
         return value is bool && at.plus == value;
+      case 'trial':
+        return value is bool && at.trial == value;
       case 'minDays':
         return value is num && at.daysSinceInstall >= value;
       case 'maxDays':

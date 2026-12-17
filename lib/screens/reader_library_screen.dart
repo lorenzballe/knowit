@@ -14,6 +14,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/sheet_actions.dart' show SheetTonal;
 import '../widgets/ui.dart' show BackCircle;
 import 'saved_screen.dart';
+import '../widgets/remote_message.dart';
 
 /// The reader's own shelves of books: the list kept to read later, the
 /// books begun and the books read whole.
@@ -157,6 +158,12 @@ class ReaderLibraryScreen extends StatelessWidget {
         return _Page(
           title: l.libraryTitle,
           children: [
+            // A message from the server, when one is due here.
+            RemoteMessageSlot(
+              app: app,
+              place: 'library',
+              padding: const EdgeInsets.only(top: 8, bottom: 14),
+            ),
             ProfileHeader(l.libraryBooks, top: 8, bottom: 12),
             ProfileBox(
               children: [

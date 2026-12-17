@@ -2751,8 +2751,8 @@ void main() {
     );
     expect(share.center.dy, closeTo(line.center.dy, 1.5));
     expect(share.left, greaterThan(line.right));
-    // See again is Explore's now ("Your five from today"), not the shelf's.
-    expect(find.byKey(const ValueKey('shelf-see-again')), findsNothing);
+    // See again is on the shelf again (the owner, 17 December 2026).
+    expect(find.byKey(const ValueKey('shelf-see-again')), findsOneWidget);
     // Each answers where it is drawn, its face edge to edge, and not a
     // finger's width over it (on the web the two answered well above).
     for (final String key in ['shelf-share-day']) {

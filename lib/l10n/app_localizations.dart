@@ -13202,6 +13202,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n, plural, =1{One question. One score.} other{{n} questions. One score.}}'**
   String slotHead(int n);
+
+  /// The accessibility label of the small cross that puts away a message the server placed on a screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this message'**
+  String get messageHide;
+
+  /// The button of a message from the server when the message gives no words of its own. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get messageOpen;
+
+  /// The quiet button under a message from the server shown as a sheet: closes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get messageNotNow;
+
+  /// Accessibility label of the player's button that goes back 15 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Back 15 seconds'**
+  String get playerBack15;
+
+  /// Accessibility label of the player's button that goes forward 15 seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward 15 seconds'**
+  String get playerForward15;
+
+  /// Accessibility label of the archive's search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search every card'**
+  String get archiveSearchEvery;
 }
 
 class _AppLocalizationsDelegate

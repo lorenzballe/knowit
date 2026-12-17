@@ -2180,5 +2180,11 @@
  "slotPicked": "今日のあなたのためのセレクト。",
  "slotOpen": "開く",
  "slotWatch": "見る",
- "slotHead": "{n, plural, other{{n}問。スコアはひとつ。}}"
+ "slotHead": "{n, plural, other{{n}問。スコアはひとつ。}}",
+ "messageHide": "このメッセージを非表示",
+ "messageOpen": "開く",
+ "messageNotNow": "今はしない",
+ "playerBack15": "15秒戻る",
+ "playerForward15": "15秒進む",
+ "archiveSearchEvery": "すべてのカードを検索"
 }

@@ -5,6 +5,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../remote/remote_screens.dart';
 import '../analytics.dart';
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
@@ -97,7 +98,26 @@ int _cardsADay(int minutes) => minutes <= 2
     : 5;
 
 class _PersonalizeScreenState extends State<PersonalizeScreen> {
-  late int _page = widget.startAt;
+  /// The pages asked, in order: the four as built, or the ones the server
+  /// names (lib/remote/remote_screens.dart, OnboardingRemote), read once.
+  late final List<String> _steps = OnboardingRemote.pagesFor();
+  late int _page = widget.startAt.clamp(0, _steps.length - 1);
+
+  /// The page on screen, by name.
+  String get _step => _steps[_page];
+
+  /// To the next page, or the end after the last.
+  void _onward() {
+    if (_page + 1 >= _steps.length) {
+      _finish();
+      return;
+    }
+    HapticFeedback.lightImpact();
+    setState(() {
+      _forward = true;
+      _page++;
+    });
+  }
   bool _forward = true;
   LearnWhy? _why;
   int? _minutes;
@@ -118,11 +138,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
     _next?.cancel();
     _next = Timer(Duration(milliseconds: hold), () {
       if (!mounted) return;
-      HapticFeedback.lightImpact();
-      setState(() {
-        _forward = true;
-        _page++;
-      });
+      _onward();
     });
   }
 
@@ -153,14 +169,14 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
   }
 
   /// The welcome's three lights, leaning to what this page is about.
-  List<Color> get _blooms => switch (_page) {
-    0 => [
+  List<Color> get _blooms => switch (_step) {
+    'why' => [
       _why == null ? const Color(0xFF2B4BFF) : _subject(_whySubject[_why]!),
       _subject('economics'),
       _subject('pop_culture'),
     ],
-    1 => [const Color(0xFF2B4BFF), const Color(0xFFFFC93C), _flame],
-    2 => [
+    'time' => [const Color(0xFF2B4BFF), const Color(0xFFFFC93C), _flame],
+    'when' => [
       (_moment(_when ?? ReadWhen.evening)).ground,
       const Color(0xFF2B4BFF),
       const Color(0xFFC24BE0),
@@ -223,6 +239,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                 children: [
                   _Header(
                     page: _page,
+                    count: _steps.length,
                     side: side,
                     onBack: _page > 0 ? _back : null,
                     onSkip: () => _finish(skipped: true),
@@ -271,8 +288,8 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
 
   Widget _question(BuildContext context) {
     final l = context.l10n;
-    switch (_page) {
-      case 0:
+    switch (_step) {
+      case 'why':
         final List<(LearnWhy, String, String, double)> whys = [
           (LearnWhy.work, l.personalWhyWork, l.personalWhyWorkLine, -0.7),
           (
@@ -307,7 +324,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
               ),
           ],
         );
-      case 1:
+      case 'time':
         return _Question(
           title: l.personalTimeTitle,
           line: l.personalTimeLine,
@@ -330,7 +347,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
               ),
           ],
         );
-      case 2:
+      case 'when':
         final ReadWhen shown = _when ?? ReadWhen.evening;
         final Widget scene = _NudgeScene(
           moment: _moment(shown),
@@ -402,7 +419,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                 : HapticFeedback.selectionClick();
             setState(() => _goal = g);
           },
-          onCommit: _finish,
+          onCommit: _page + 1 >= _steps.length ? _finish : _onward,
         );
     }
   }
@@ -432,12 +449,16 @@ ReminderMoment _moment(ReadWhen w) => switch (w) {
 class _Header extends StatelessWidget {
   const _Header({
     required this.page,
+    required this.count,
     required this.side,
     required this.onBack,
     required this.onSkip,
   });
 
   final int page;
+
+  /// How many pages there are: the dots.
+  final int count;
   final double side;
   final VoidCallback? onBack;
   final VoidCallback onSkip;
@@ -450,7 +471,7 @@ class _Header extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          _Dots(count: PersonalizeScreen.pages, active: page),
+          _Dots(count: count, active: page),
           Row(
             children: [
               AnimatedOpacity(

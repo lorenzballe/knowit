@@ -9947,5 +9947,17 @@
  "slotWatch": "Watch",
  "@slotWatch": {"description": "The button on the top slot's cover that plays a video card. One word."},
  "slotHead": "{n, plural, =1{One question. One score.} other{{n} questions. One score.}}",
- "@slotHead": {"description": "Today's challenge before it is played, when the remote document sets another number of questions than five: the head on its card. n is the number of questions.", "placeholders": {"n": {"type": "int"}}}
+ "@slotHead": {"description": "Today's challenge before it is played, when the remote document sets another number of questions than five: the head on its card. n is the number of questions.", "placeholders": {"n": {"type": "int"}}},
+ "messageHide": "Hide this message",
+ "@messageHide": {"description": "The accessibility label of the small cross that puts away a message the server placed on a screen."},
+ "messageOpen": "Open",
+ "@messageOpen": {"description": "The button of a message from the server when the message gives no words of its own. One word."},
+ "messageNotNow": "Not now",
+ "@messageNotNow": {"description": "The quiet button under a message from the server shown as a sheet: closes it."},
+ "playerBack15": "Back 15 seconds",
+ "@playerBack15": {"description": "Accessibility label of the player's button that goes back 15 seconds."},
+ "playerForward15": "Forward 15 seconds",
+ "@playerForward15": {"description": "Accessibility label of the player's button that goes forward 15 seconds."},
+ "archiveSearchEvery": "Search every card",
+ "@archiveSearchEvery": {"description": "Accessibility label of the archive's search field."}
 }

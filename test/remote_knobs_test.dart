@@ -70,6 +70,8 @@ final List<Object> _declared = [
   AppState.kEarlyReadingFlag,
   AppState.kLovesFlag,
   AppState.kPartsOfferFlag,
+  AppState.kWidgetAskFlag,
+  AppState.kComebackFlag,
   AppState.kPushAskGapKnob,
   AppState.kPushDeferralsKnob,
   kReminderTimesKnob,
