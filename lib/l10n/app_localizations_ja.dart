@@ -8209,7 +8209,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get xwReveal => '表示';
 
   @override
-  String get xwRevealHint => '1文字表示';
+  String get xwRevealHint => '1文字・単語・盤面を表示';
 
   @override
   String get xwDelete => '消去';
@@ -8221,7 +8221,49 @@ class AppLocalizationsJa extends AppLocalizations {
   String get xwNext => '次のヒント';
 
   @override
-  String get xwNotYet => 'もう少し：1〜2文字が違います。';
+  String get xwCheck => 'チェック';
+
+  @override
+  String get xwCheckHint => '1文字・単語・盤面をチェック';
+
+  @override
+  String get xwCheckLine => '違う文字に印が付きます。答えは表示されません。';
+
+  @override
+  String get xwRevealLine => '表示した文字は記録されます。';
+
+  @override
+  String get xwThisLetter => 'この文字';
+
+  @override
+  String get xwThisWord => 'この単語';
+
+  @override
+  String get xwWholeGrid => '盤面全体';
+
+  @override
+  String xwOff(int count) {
+    return 'もう少し：$count文字が違います。';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    return '$count文字が違います。';
+  }
+
+  @override
+  String get xwCheckFine => 'ここまではすべて正解です。';
+
+  @override
+  String get xwCheckEmpty => 'まだチェックできる文字がありません。';
+
+  @override
+  String xwChecked(int count) {
+    return '違う文字を$count個指摘しました。';
+  }
+
+  @override
+  String get xwMarked => '違う印付き';
 
   @override
   String xwSolved(String time) {

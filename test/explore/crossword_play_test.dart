@@ -92,6 +92,39 @@ Future<void> _type(WidgetTester tester, CrosswordChallenge game) async {
   }
 }
 
+/// Check or Reveal, and one of its choices: letter, word or grid.
+Future<void> _help(WidgetTester tester, String kind, String scope) async {
+  await tester.tap(find.byKey(ValueKey('crossword-$kind')));
+  await tester.pumpAndSettle();
+  expect(find.byKey(ValueKey('crossword-$kind-sheet')), findsOneWidget);
+  await tester.tap(find.byKey(ValueKey('crossword-$kind-$scope')));
+  await tester.pumpAndSettle();
+}
+
+/// A letter that is not [right].
+String _other(String right) => right == 'Q' ? 'Z' : 'Q';
+
+/// [s] tapped, and [letter] typed into it.
+Future<void> _put(WidgetTester tester, Square s, String letter) async {
+  await tester.tap(find.byKey(ValueKey('crossword-cell-${s.$1}-${s.$2}')));
+  await tester.pump();
+  await _key(tester, letter);
+}
+
+/// The grid taken to [entry] by way of the clues.
+Future<void> _toWord(WidgetTester tester, CrosswordEntry entry) async {
+  final String d = entry.across ? 'a' : 'd';
+  await tester.tap(find.byKey(const ValueKey('crossword-clues')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(ValueKey('crossword-tab-$d')));
+  await tester.pump();
+  await tester.tap(find.byKey(ValueKey('crossword-sheet-${entry.number}$d')));
+  await tester.pumpAndSettle();
+}
+
+String _message(WidgetTester tester) =>
+    tester.widget<Text>(find.byKey(const ValueKey('crossword-not-yet'))).data!;
+
 void main() {
   setUpAll(loadFonts);
   setUp(ExplorePlay.resetForTest);
@@ -117,8 +150,7 @@ void main() {
     expect(find.byType(EditableText), findsOneWidget);
 
     // A revealed letter is counted.
-    await tester.tap(find.byKey(const ValueKey('crossword-reveal')));
-    await tester.pump();
+    await _help(tester, 'reveal', 'letter');
     expect(game.revealed, hasLength(1));
 
     // The clues, Across and Down.
@@ -140,6 +172,145 @@ void main() {
     expect(find.byKey(ValueKey('crossword-story-${first.id}')), findsOneWidget);
   });
 
+  testWidgets('a grid filled but not right says how many letters are off, '
+      'marks them, and a letter typed over loses its mark', (tester) async {
+    final game = await _pump(tester);
+    await tester.tap(find.byKey(const ValueKey('crossword-begin')));
+    await tester.pump();
+    final List<Square> cells = game.grid.cells.toList();
+    final Square a = cells[1], b = cells[cells.length - 2];
+    String right(Square s) => game.grid.solutionAt(s.$1, s.$2)!;
+    for (final Square s in cells) {
+      await _put(tester, s, s == a || s == b ? _other(right(s)) : right(s));
+    }
+    expect(game.full, isTrue);
+    expect(game.over, isFalse);
+    expect(game.marked, {a, b});
+    expect(_message(tester), 'Not quite: 2 letters are off.');
+    expect(find.byKey(const ValueKey('crossword-mark')), findsNWidgets(2));
+    // The answers stay hidden.
+    expect(game.filled[a], _other(right(a)));
+    expect(game.revealed, isEmpty);
+
+    // Typed over, wrong again: its mark goes, the other's stays.
+    await _put(tester, a, right(a) == 'X' ? 'K' : 'X');
+    expect(game.marked, {b});
+    expect(_message(tester), 'Not quite: 1 letter is off.');
+    // The last mark typed over, the grid still not right: marked again.
+    await _put(tester, b, right(b));
+    expect(game.marked, {a});
+    // Kept for the day, marks and all.
+    expect((ExplorePlay.instance['crossword'] as Map)['bad'], [
+      '${a.$1}.${a.$2}',
+    ]);
+    await _put(tester, a, right(a));
+    expect(game.over, isTrue);
+    expect(game.marked, isEmpty);
+    expect(game.flagged, {a, b});
+    expect(game.revealed, isEmpty);
+    await tester.pump(const Duration(seconds: 1));
+    // Pointed out, so not a clean solve: said so in the report.
+    expect(
+      find.textContaining('2 wrong letters were pointed out'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Every square your own'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Check marks a wrong letter, a word or the grid without '
+      'showing the answers', (tester) async {
+    final game = await _pump(tester);
+    await tester.tap(find.byKey(const ValueKey('crossword-begin')));
+    await tester.pump();
+    final entry = game.grid.entries.first;
+    final Square first = entry.cells.first, second = entry.cells[1];
+    String right(Square s) => game.grid.solutionAt(s.$1, s.$2)!;
+
+    // Nothing in the square yet.
+    await tester.tap(
+      find.byKey(ValueKey('crossword-cell-${first.$1}-${first.$2}')),
+    );
+    await tester.pump();
+    await _help(tester, 'check', 'letter');
+    expect(_message(tester), 'Nothing to check yet.');
+    expect(game.marked, isEmpty);
+
+    await _put(tester, first, _other(right(first)));
+    await _put(tester, second, right(second));
+    await tester.tap(
+      find.byKey(ValueKey('crossword-cell-${second.$1}-${second.$2}')),
+    );
+    await tester.pump();
+    await _help(tester, 'check', 'letter');
+    expect(_message(tester), 'All right so far.');
+    expect(game.marked, isEmpty);
+
+    await _toWord(tester, entry);
+    await _help(tester, 'check', 'word');
+    expect(game.marked, {first});
+    expect(_message(tester), '1 letter is off.');
+    expect(game.filled[first], _other(right(first)));
+    expect(game.revealed, isEmpty);
+    expect(find.byKey(const ValueKey('crossword-mark')), findsOneWidget);
+
+    await _help(tester, 'check', 'grid');
+    expect(game.marked, {first});
+    expect(game.flagged, {first});
+
+    // Typed over: the mark, and what the check said, go.
+    await _put(tester, first, right(first));
+    expect(game.marked, isEmpty);
+    expect(find.byKey(const ValueKey('crossword-mark')), findsNothing);
+    expect(find.byKey(const ValueKey('crossword-not-yet')), findsNothing);
+    expect(game.flagged, {first});
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Reveal shows a letter, a word, or the grid, each counted', (
+    tester,
+  ) async {
+    final game = await _pump(tester);
+    await tester.tap(find.byKey(const ValueKey('crossword-begin')));
+    await tester.pump();
+    final entry = game.grid.entries.first;
+    final Square first = entry.cells.first;
+    String right(Square s) => game.grid.solutionAt(s.$1, s.$2)!;
+
+    await _put(tester, first, _other(right(first)));
+    await _put(tester, entry.cells[2], right(entry.cells[2]));
+    await _toWord(tester, entry);
+    await _help(tester, 'check', 'word');
+    expect(game.marked, {first});
+    await tester.tap(
+      find.byKey(ValueKey('crossword-cell-${first.$1}-${first.$2}')),
+    );
+    await tester.pump();
+    await _help(tester, 'reveal', 'letter');
+    expect(game.revealed, {first});
+    expect(game.filled[first], right(first));
+    expect(game.marked, isEmpty);
+
+    // The word: its squares not yet right shown, the rest left the
+    // reader's own.
+    final Square own = entry.cells[1];
+    await _put(tester, own, right(own));
+    await _toWord(tester, entry);
+    await _help(tester, 'reveal', 'word');
+    for (final Square s in entry.cells) {
+      expect(game.filled[s], right(s));
+    }
+    expect(game.revealed, {...entry.cells}..removeAll([own, entry.cells[2]]));
+    expect(game.over, isFalse);
+
+    // The whole grid, the last: solved, every letter shown counted.
+    await _help(tester, 'reveal', 'grid');
+    expect(game.over, isTrue);
+    expect(game.revealed.length, game.grid.cells.length - 2);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a grid left half done opens where it was', (tester) async {
     var game = await _pump(tester);
     await tester.tap(find.byKey(const ValueKey('crossword-begin')));
@@ -153,8 +324,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the phone keyboard: a letter goes in, backspace takes it out',
-      (tester) async {
+  testWidgets('the phone keyboard: a letter goes in, backspace takes it out', (
+    tester,
+  ) async {
     final game = await _pump(tester);
     await tester.tap(find.byKey(const ValueKey('crossword-begin')));
     await tester.pump();

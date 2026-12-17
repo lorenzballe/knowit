@@ -8653,7 +8653,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get xwReveal => 'Rivela';
 
   @override
-  String get xwRevealHint => 'Rivela una lettera';
+  String get xwRevealHint => 'Rivela una lettera, una parola o la griglia';
 
   @override
   String get xwDelete => 'Cancella';
@@ -8665,7 +8665,68 @@ class AppLocalizationsIt extends AppLocalizations {
   String get xwNext => 'Definizione successiva';
 
   @override
-  String get xwNotYet => 'Non ancora: una lettera o due sono sbagliate.';
+  String get xwCheck => 'Verifica';
+
+  @override
+  String get xwCheckHint => 'Verifica una lettera, una parola o la griglia';
+
+  @override
+  String get xwCheckLine =>
+      'Le lettere sbagliate vengono segnate. Le risposte restano nascoste.';
+
+  @override
+  String get xwRevealLine => 'Ogni lettera rivelata viene contata.';
+
+  @override
+  String get xwThisLetter => 'Questa lettera';
+
+  @override
+  String get xwThisWord => 'Questa parola';
+
+  @override
+  String get xwWholeGrid => 'Tutta la griglia';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quasi: $count lettere sono sbagliate.',
+      one: 'Quasi: 1 lettera è sbagliata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lettere sono sbagliate.',
+      one: '1 lettera è sbagliata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Finora tutto giusto.';
+
+  @override
+  String get xwCheckEmpty => 'Ancora niente da verificare.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lettere sbagliate sono state segnalate.',
+      one: '1 lettera sbagliata è stata segnalata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'segnata come sbagliata';
 
   @override
   String xwSolved(String time) {

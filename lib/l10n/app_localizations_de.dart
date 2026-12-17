@@ -8671,7 +8671,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get xwReveal => 'Aufdecken';
 
   @override
-  String get xwRevealHint => 'Einen Buchstaben aufdecken';
+  String get xwRevealHint =>
+      'Einen Buchstaben, ein Wort oder das Gitter aufdecken';
 
   @override
   String get xwDelete => 'Löschen';
@@ -8683,7 +8684,68 @@ class AppLocalizationsDe extends AppLocalizations {
   String get xwNext => 'Nächster Hinweis';
 
   @override
-  String get xwNotYet => 'Noch nicht: ein, zwei Buchstaben stimmen nicht.';
+  String get xwCheck => 'Prüfen';
+
+  @override
+  String get xwCheckHint => 'Einen Buchstaben, ein Wort oder das Gitter prüfen';
+
+  @override
+  String get xwCheckLine =>
+      'Falsche Buchstaben werden markiert. Die Lösungen bleiben verborgen.';
+
+  @override
+  String get xwRevealLine => 'Jeder aufgedeckte Buchstabe wird gezählt.';
+
+  @override
+  String get xwThisLetter => 'Dieser Buchstabe';
+
+  @override
+  String get xwThisWord => 'Dieses Wort';
+
+  @override
+  String get xwWholeGrid => 'Das ganze Gitter';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Fast: $count Buchstaben stimmen nicht.',
+      one: 'Fast: 1 Buchstabe stimmt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Buchstaben stimmen nicht.',
+      one: '1 Buchstabe stimmt nicht.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Bisher alles richtig.';
+
+  @override
+  String get xwCheckEmpty => 'Noch nichts zu prüfen.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count falsche Buchstaben wurden angezeigt.',
+      one: '1 falscher Buchstabe wurde angezeigt.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'als falsch markiert';
 
   @override
   String xwSolved(String time) {

@@ -9278,7 +9278,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get xwReveal => 'Odkryj';
 
   @override
-  String get xwRevealHint => 'Odkryj literę';
+  String get xwRevealHint => 'Odkryj literę, słowo lub całą krzyżówkę';
 
   @override
   String get xwDelete => 'Usuń';
@@ -9290,7 +9290,68 @@ class AppLocalizationsPl extends AppLocalizations {
   String get xwNext => 'Następna podpowiedź';
 
   @override
-  String get xwNotYet => 'Jeszcze nie: litera czy dwie są błędne.';
+  String get xwCheck => 'Sprawdź';
+
+  @override
+  String get xwCheckHint => 'Sprawdź literę, słowo lub całą krzyżówkę';
+
+  @override
+  String get xwCheckLine =>
+      'Błędne litery zostaną zaznaczone. Odpowiedzi pozostaną ukryte.';
+
+  @override
+  String get xwRevealLine => 'Każda odkryta litera jest liczona.';
+
+  @override
+  String get xwThisLetter => 'Ta litera';
+
+  @override
+  String get xwThisWord => 'To słowo';
+
+  @override
+  String get xwWholeGrid => 'Cała krzyżówka';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prawie: błędne litery: $count.',
+      one: 'Prawie: 1 litera jest błędna.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Błędne litery: $count.',
+      one: '1 litera jest błędna.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Na razie wszystko dobrze.';
+
+  @override
+  String get xwCheckEmpty => 'Na razie nie ma czego sprawdzać.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wskazane błędne litery: $count.',
+      one: 'Wskazano 1 błędną literę.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'zaznaczona jako błędna';
 
   @override
   String xwSolved(String time) {

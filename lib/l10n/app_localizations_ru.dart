@@ -9240,7 +9240,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get xwReveal => 'Открыть';
 
   @override
-  String get xwRevealHint => 'Открыть букву';
+  String get xwRevealHint => 'Открыть букву, слово или всю сетку';
 
   @override
   String get xwDelete => 'Стереть';
@@ -9252,7 +9252,68 @@ class AppLocalizationsRu extends AppLocalizations {
   String get xwNext => 'Следующая подсказка';
 
   @override
-  String get xwNotYet => 'Пока нет: одна-две буквы неверны.';
+  String get xwCheck => 'Проверить';
+
+  @override
+  String get xwCheckHint => 'Проверить букву, слово или всю сетку';
+
+  @override
+  String get xwCheckLine =>
+      'Неверные буквы будут отмечены. Ответы останутся скрытыми.';
+
+  @override
+  String get xwRevealLine => 'Каждая открытая буква учитывается.';
+
+  @override
+  String get xwThisLetter => 'Эта буква';
+
+  @override
+  String get xwThisWord => 'Это слово';
+
+  @override
+  String get xwWholeGrid => 'Вся сетка';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Почти: неверных букв: $count.',
+      one: 'Почти: 1 буква неверна.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Неверных букв: $count.',
+      one: '1 буква неверна.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Пока всё верно.';
+
+  @override
+  String get xwCheckEmpty => 'Пока нечего проверять.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Указано неверных букв: $count.',
+      one: 'Указана 1 неверная буква.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'отмечена как неверная';
 
   @override
   String xwSolved(String time) {

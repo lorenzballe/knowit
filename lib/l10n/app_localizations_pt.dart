@@ -8711,7 +8711,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get xwReveal => 'Revelar';
 
   @override
-  String get xwRevealHint => 'Revelar uma letra';
+  String get xwRevealHint => 'Revelar uma letra, uma palavra ou a grade';
 
   @override
   String get xwDelete => 'Apagar';
@@ -8723,7 +8723,68 @@ class AppLocalizationsPt extends AppLocalizations {
   String get xwNext => 'Pista seguinte';
 
   @override
-  String get xwNotYet => 'Ainda não: uma ou duas letras estão erradas.';
+  String get xwCheck => 'Verificar';
+
+  @override
+  String get xwCheckHint => 'Verificar uma letra, uma palavra ou a grade';
+
+  @override
+  String get xwCheckLine =>
+      'As letras erradas são marcadas. As respostas continuam escondidas.';
+
+  @override
+  String get xwRevealLine => 'Cada letra revelada é contada.';
+
+  @override
+  String get xwThisLetter => 'Esta letra';
+
+  @override
+  String get xwThisWord => 'Esta palavra';
+
+  @override
+  String get xwWholeGrid => 'A grade inteira';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quase: $count letras estão erradas.',
+      one: 'Quase: 1 letra está errada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letras estão erradas.',
+      one: '1 letra está errada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Tudo certo até agora.';
+
+  @override
+  String get xwCheckEmpty => 'Ainda não há nada para verificar.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letras erradas foram apontadas.',
+      one: '1 letra errada foi apontada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'marcada como errada';
 
   @override
   String xwSolved(String time) {

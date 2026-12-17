@@ -8186,7 +8186,49 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwNext => _words.text('xwNext') ?? _base.xwNext;
 
   @override
-  String get xwNotYet => _words.text('xwNotYet') ?? _base.xwNotYet;
+  String get xwCheck => _words.text('xwCheck') ?? _base.xwCheck;
+
+  @override
+  String get xwCheckHint => _words.text('xwCheckHint') ?? _base.xwCheckHint;
+
+  @override
+  String get xwCheckLine => _words.text('xwCheckLine') ?? _base.xwCheckLine;
+
+  @override
+  String get xwRevealLine => _words.text('xwRevealLine') ?? _base.xwRevealLine;
+
+  @override
+  String get xwThisLetter => _words.text('xwThisLetter') ?? _base.xwThisLetter;
+
+  @override
+  String get xwThisWord => _words.text('xwThisWord') ?? _base.xwThisWord;
+
+  @override
+  String get xwWholeGrid => _words.text('xwWholeGrid') ?? _base.xwWholeGrid;
+
+  @override
+  String xwOff(int count) =>
+      _words.format('xwOff', localeName, {'count': count}) ??
+      _base.xwOff(count);
+
+  @override
+  String xwCheckOff(int count) =>
+      _words.format('xwCheckOff', localeName, {'count': count}) ??
+      _base.xwCheckOff(count);
+
+  @override
+  String get xwCheckFine => _words.text('xwCheckFine') ?? _base.xwCheckFine;
+
+  @override
+  String get xwCheckEmpty => _words.text('xwCheckEmpty') ?? _base.xwCheckEmpty;
+
+  @override
+  String xwChecked(int count) =>
+      _words.format('xwChecked', localeName, {'count': count}) ??
+      _base.xwChecked(count);
+
+  @override
+  String get xwMarked => _words.text('xwMarked') ?? _base.xwMarked;
 
   @override
   String xwSolved(String time) =>

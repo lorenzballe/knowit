@@ -8599,7 +8599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get xwReveal => 'Reveal';
 
   @override
-  String get xwRevealHint => 'Reveal a letter';
+  String get xwRevealHint => 'Reveal a letter, a word or the grid';
 
   @override
   String get xwDelete => 'Delete';
@@ -8611,7 +8611,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get xwNext => 'Next clue';
 
   @override
-  String get xwNotYet => 'Not quite: a letter or two is wrong.';
+  String get xwCheck => 'Check';
+
+  @override
+  String get xwCheckHint => 'Check a letter, a word or the grid';
+
+  @override
+  String get xwCheckLine =>
+      'Wrong letters are marked. The answers stay hidden.';
+
+  @override
+  String get xwRevealLine => 'Each letter shown is counted.';
+
+  @override
+  String get xwThisLetter => 'This letter';
+
+  @override
+  String get xwThisWord => 'This word';
+
+  @override
+  String get xwWholeGrid => 'The whole grid';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Not quite: $count letters are off.',
+      one: 'Not quite: 1 letter is off.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letters are off.',
+      one: '1 letter is off.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'All right so far.';
+
+  @override
+  String get xwCheckEmpty => 'Nothing to check yet.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wrong letters were pointed out.',
+      one: '1 wrong letter was pointed out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'marked wrong';
 
   @override
   String xwSolved(String time) {
