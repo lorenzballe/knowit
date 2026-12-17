@@ -511,9 +511,10 @@ class _ChallengeButton extends StatelessWidget {
             ),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          // Filled, never outlined: the page's ink let down over it.
           decoration: BoxDecoration(
+            color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: p.lineStrong),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -679,9 +680,8 @@ class _Close extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: p.surfaceRaised,
+              color: p.ink.withValues(alpha: p.isDark ? 0.12 : 0.07),
               shape: BoxShape.circle,
-              border: Border.all(color: p.line),
             ),
             child: Icon(Icons.close_rounded, size: 18, color: p.inkMuted),
           ),
@@ -1678,9 +1678,8 @@ class _Shape extends StatelessWidget {
           height: 36,
           padding: const EdgeInsets.fromLTRB(11, 0, 14, 0),
           decoration: BoxDecoration(
-            color: on ? p.inverse : p.surfaceRaised,
+            color: on ? p.inverse : p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
             borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: on ? Colors.transparent : p.line),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

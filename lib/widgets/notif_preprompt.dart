@@ -458,12 +458,9 @@ class _TimeChip extends StatelessWidget {
           height: 36,
           padding: const EdgeInsets.fromLTRB(12, 0, 10, 0),
           decoration: BoxDecoration(
-            color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+            // Filled, no hairline round it.
+            color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.07),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.07),
-              width: 0.8,
-            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

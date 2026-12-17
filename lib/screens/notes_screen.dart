@@ -77,19 +77,53 @@ class NotesScreen extends StatelessWidget {
                         ],
                       ),
                       builder: (context, top) => cards.isEmpty
-                          ? ListView(
-                              padding: EdgeInsets.fromLTRB(24, top + 28, 24, 0),
-                              children: [
-                                Text(
-                                  l.notesEmpty,
-                                  key: const ValueKey('notes-empty'),
-                                  style: AppText.body(
-                                    size: 15,
-                                    height: 1.45,
-                                    color: p.inkMuted,
+                          // An empty page said as the saved shelf says its
+                          // own: a filled mark in the middle of the room,
+                          // what goes here under it, not a grey line at the
+                          // top of an empty screen.
+                          ? Padding(
+                              padding: EdgeInsets.fromLTRB(32, top, 32, 0),
+                              child: Center(
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        width: 84,
+                                        height: 84,
+                                        decoration: BoxDecoration(
+                                          color: Color.alphaBlend(
+                                            p.ink.withValues(alpha: 0.08),
+                                            p.surface,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            24,
+                                          ),
+                                        ),
+                                        child: Icon(
+                                          Icons.edit_note_rounded,
+                                          size: 34,
+                                          color: p.inkFaint,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 22),
+                                      Text(
+                                        l.notesEmpty,
+                                        key: const ValueKey('notes-empty'),
+                                        textAlign: TextAlign.center,
+                                        style: AppText.body(
+                                          size: 16,
+                                          height: 1.5,
+                                          color: p.inkMuted,
+                                        ),
+                                      ),
+                                      // A touch above the middle, where the
+                                      // eye lands.
+                                      const SizedBox(height: 64),
+                                    ],
                                   ),
                                 ),
-                              ],
+                              ),
                             )
                           : ListView.separated(
                               padding: EdgeInsets.fromLTRB(
@@ -146,6 +180,12 @@ class _NoteRow extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     final TopicStyle? style = kTopics[topicKeyForName(pill.topic) ?? ''];
+    // The subject's own colour, walked darker on paper where it is pale:
+    // its ink (white on most) was lost on the raised white card, mark and
+    // rule both.
+    final Color? accent = style == null
+        ? null
+        : legibleOn(style.color, p.surfaceRaised);
     return Material(
       color: p.surfaceRaised,
       borderRadius: BorderRadius.circular(16),
@@ -162,8 +202,8 @@ class _NoteRow extends StatelessWidget {
                   if (style != null) ...[
                     SubjectIcon(
                       subject: style.name,
-                      size: 13,
-                      ink: p.isDark ? style.color : style.ink,
+                      size: 14,
+                      ink: accent!,
                     ),
                     const SizedBox(width: 6),
                   ],
@@ -173,9 +213,9 @@ class _NoteRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.label(
-                        size: 10.5,
+                        size: 12,
                         weight: FontWeight.w700,
-                        spacing: 1.2,
+                        spacing: 1.1,
                         color: p.inkMuted,
                       ),
                     ),
@@ -202,7 +242,7 @@ class _NoteRow extends StatelessWidget {
                     left: BorderSide(
                       color: style == null
                           ? p.lineStrong
-                          : (p.isDark ? style.color : style.ink),
+                          : accent!,
                       width: 3,
                     ),
                   ),

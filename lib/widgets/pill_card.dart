@@ -2322,9 +2322,11 @@ class _NumberInputState extends State<_NumberInput> {
               height: 54,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: taken ? pill.ink : pill.wash,
+                // Filled, never outlined: a touch deeper than the panels'
+                // wash, which leaned on a hairline to stand off the card.
+                color: taken ? pill.ink : pill.ink.withValues(alpha: 0.13),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: taken ? pill.ink : pill.washEdge),
+                border: Border.all(color: Colors.transparent),
               ),
               child: Row(
                 children: [
@@ -2553,15 +2555,16 @@ class _ChoiceButton extends StatelessWidget {
               horizontal: padX,
               vertical: padY,
             ),
+            // Filled, never outlined: the option a touch deeper than the
+            // card's panels, the reader's own read again deeper still. The
+            // edge keeps its width, clear, so nothing inside moves.
             decoration: BoxDecoration(
-              color: filled ? ink : fill,
+              color: filled
+                  ? ink
+                  : ink.withValues(alpha: taken ? 0.24 : 0.13),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: filled
-                    ? ink
-                    : taken
-                    ? ink.withValues(alpha: 0.8)
-                    : edge,
+                color: Colors.transparent,
                 width: taken ? takenEdgeWidth : edgeWidth,
               ),
             ),
@@ -2731,9 +2734,10 @@ class _ConfidenceStep extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: padX, vertical: 13),
             alignment: padX == 0 ? Alignment.center : null,
             decoration: BoxDecoration(
-              color: on ? pill.ink : pill.wash,
+              // Filled, never outlined (see _ChoiceButton).
+              color: on ? pill.ink : pill.ink.withValues(alpha: 0.13),
               borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: on ? pill.ink : pill.washEdge),
+              border: Border.all(color: Colors.transparent),
             ),
             child: Text(
               '$level%',
