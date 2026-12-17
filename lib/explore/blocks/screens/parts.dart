@@ -664,7 +664,7 @@ class ColourTile extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.label(
-                          size: 9,
+                          size: 12,
                           weight: FontWeight.w700,
                           spacing: 1.2,
                           color: ink.withValues(alpha: 0.66),

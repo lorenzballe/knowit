@@ -121,7 +121,7 @@ class _Why extends StatelessWidget {
                 Text(
                   context.l10n.newsWhyItMatters.toUpperCase(),
                   style: AppText.label(
-                    size: 10.5,
+                    size: 12,
                     spacing: 1.2,
                     height: 1.2,
                     color: p.inkFaint,
@@ -290,7 +290,7 @@ class _CompactRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          NewsEyebrow(pill: pill, size: 10.5, outlets: true),
+          NewsEyebrow(pill: pill, size: 12, outlets: true),
           const SizedBox(height: 8),
           Text(
             s.headline,

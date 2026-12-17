@@ -78,7 +78,7 @@ class CardHead extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
-              size: 9,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.2,
               color: labelInk ?? subOn(pill),
@@ -338,7 +338,7 @@ class Kicker extends StatelessWidget {
     return Text(
       upper(context, text),
       style: AppText.label(
-        size: 9.5,
+        size: 12,
         weight: FontWeight.w700,
         spacing: 1.3,
         color: color ?? context.p.ink.withValues(alpha: 0.45),

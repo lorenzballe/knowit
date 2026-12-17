@@ -545,7 +545,7 @@ class _SixtySecondsState extends State<SixtySeconds>
                   truth ? context.l10n.sayTrue : context.l10n.sayFalse,
                 ),
                 style: AppText.label(
-                  size: 10,
+                  size: 12,
                   weight: FontWeight.w700,
                   spacing: 0.8,
                   height: 1,

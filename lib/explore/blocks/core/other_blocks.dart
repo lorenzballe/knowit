@@ -251,7 +251,7 @@ class CountdownBlock extends ExploreBlock with SectionLayout {
                             child: Text(
                               upper(context, l.dayWord(days)),
                               style: AppText.label(
-                                size: 11,
+                                size: 12,
                                 weight: FontWeight.w700,
                                 spacing: 1.4,
                                 color: ink.withValues(alpha: 0.7),

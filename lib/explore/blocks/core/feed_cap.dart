@@ -49,7 +49,6 @@ class FeedCapCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: p.line, width: 1.2),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +56,7 @@ class FeedCapCard extends StatelessWidget {
             Text(
               l.plusNameCaps,
               style: AppText.label(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 2.4,
                 color: p.inkMuted,

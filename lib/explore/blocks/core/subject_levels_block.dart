@@ -167,7 +167,7 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(
-                  size: 11.5,
+                  size: 12,
                   weight: on ? FontWeight.w700 : FontWeight.w600,
                   height: 1.2,
                   color: on

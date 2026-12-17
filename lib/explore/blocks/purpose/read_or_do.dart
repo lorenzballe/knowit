@@ -157,7 +157,7 @@ class VerbChip extends StatelessWidget {
                 verbLabel(context.l10n, verb, pill),
                 maxLines: 1,
                 style: AppText.body(
-                  size: 11.5,
+                  size: 12,
                   weight: FontWeight.w700,
                   height: 1,
                   color: fore,

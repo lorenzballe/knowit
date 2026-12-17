@@ -118,6 +118,7 @@ class AstuteSurface extends StatelessWidget {
     this.glow = kSheetGlow,
     this.lift = false,
     this.glowHeight = 300,
+    this.rim = true,
   });
 
   final Widget child;
@@ -125,6 +126,10 @@ class AstuteSurface extends StatelessWidget {
   final List<Color> glow;
   final bool lift;
   final double glowHeight;
+
+  /// Whether the hairline rim is drawn: a sheet's edge against the page;
+  /// a surface set in a page stands on its fill alone.
+  final bool rim;
 
   @override
   Widget build(BuildContext context) {
@@ -196,13 +201,14 @@ class AstuteSurface extends StatelessWidget {
               ),
             child,
             // The rim: a hairline that is brightest where the light is.
-            Positioned.fill(
-              child: IgnorePointer(
-                child: CustomPaint(
-                  painter: _Rim(radius: radius, dark: p.isDark),
+            if (rim)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    painter: _Rim(radius: radius, dark: p.isDark),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),

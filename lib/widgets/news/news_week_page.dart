@@ -207,7 +207,7 @@ class _Numbered extends StatelessWidget {
                 ),
                 if (!dense) ...[
                   const SizedBox(height: 6),
-                  NewsDeskTag(desk: desk, size: 10),
+                  NewsDeskTag(desk: desk, size: 12),
                 ],
               ],
             ),
@@ -359,7 +359,7 @@ class NewsWeekPage extends StatelessWidget {
               l.newsWeek,
               if (range.isNotEmpty) range,
             ].join('  ·  ').toUpperCase(),
-            style: AppText.label(size: 11, spacing: 1.1, color: p.inkMuted),
+            style: AppText.label(size: 12, spacing: 1.1, color: p.inkMuted),
           ),
           const SizedBox(height: 10),
           Text(
@@ -390,7 +390,7 @@ Widget _eyebrow(BuildContext context, String text) => Padding(
   padding: const EdgeInsets.fromLTRB(_gutter, 0, _gutter, 4),
   child: Text(
     text.toUpperCase(),
-    style: AppText.label(size: 11, spacing: 1.1, color: context.p.inkMuted),
+    style: AppText.label(size: 12, spacing: 1.1, color: context.p.inkMuted),
   ),
 );
 

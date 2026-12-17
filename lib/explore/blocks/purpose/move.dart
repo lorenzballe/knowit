@@ -156,7 +156,7 @@ class MoveBox extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: ink.withValues(alpha: 0.12)),
+          color: ink.withValues(alpha: 0.06),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,7 +173,7 @@ class MoveBox extends StatelessWidget {
                 Text(
                   upper(context, context.l10n.purposeMoveKicker),
                   style: AppText.label(
-                    size: 9.5,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.4,
                     color: ink.withValues(alpha: 0.45),
@@ -269,7 +269,7 @@ class MoveTile extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(
-                        size: 11,
+                        size: 12,
                         weight: FontWeight.w600,
                         height: 1,
                         color: p.ink,

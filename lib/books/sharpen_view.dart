@@ -22,9 +22,10 @@ const Color _kRight = Color(0xFF2F7D5B);
 Widget _eyebrow(BuildContext context, String text) => Text(
   text.toUpperCase(),
   style: AppText.label(
-    size: 10.5,
+    size: 12,
     weight: FontWeight.w800,
     spacing: 1.4,
+    height: 1.1,
     color: context.p.ink.withValues(alpha: 0.5),
   ),
 );
@@ -252,7 +253,7 @@ class ExerciseCard extends StatelessWidget {
               Text(
                 l.sharpenExerciseEyebrow.toUpperCase(),
                 style: AppText.label(
-                  size: 10.5,
+                  size: 12,
                   weight: FontWeight.w800,
                   spacing: 1.4,
                   color: p.onInverse.withValues(alpha: 0.6),

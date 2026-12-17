@@ -165,7 +165,7 @@ class SummaryBlock extends StatelessWidget {
           Text(
             l.summaryTitle.toUpperCase(),
             style: AppText.body(
-              size: 11,
+              size: 12,
               weight: FontWeight.w800,
               spacing: 1.3,
               color: p.ink.withValues(alpha: 0.5),
@@ -315,7 +315,7 @@ class SummaryPartRow extends StatelessWidget {
                       child: Text(
                         l.summaryNowPlaying.toUpperCase(),
                         style: AppText.label(
-                          size: 10,
+                          size: 12,
                           weight: FontWeight.w700,
                           spacing: 1.4,
                           color: p.ink.withValues(alpha: 0.6),
@@ -369,7 +369,6 @@ class SummaryPartRow extends StatelessWidget {
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: p.line),
               ),
               child: row,
             )

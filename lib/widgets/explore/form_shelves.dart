@@ -123,7 +123,7 @@ class _TrueFalseCard extends StatelessWidget {
                 word,
                 style:
                     AppText.label(
-                      size: 10,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 1.4,
                       color: picked ? pill.color : pill.ink,
@@ -309,7 +309,7 @@ class _SubjectLine extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
-              size: 9.5,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.3,
               color: subjectInk(context, pill),
@@ -483,7 +483,7 @@ class StoryRow extends StatelessWidget {
                         Text(
                           context.l10n.minutesShort(storyMinutes(p)),
                           style: AppText.label(
-                            size: 10,
+                            size: 12,
                             weight: FontWeight.w700,
                             spacing: 1.1,
                             color: p.ink,
@@ -545,7 +545,7 @@ class OriginRow extends StatelessWidget {
         final Pill p = pills[i];
         onShown?.call(p);
         final TextStyle label = AppText.label(
-          size: 9,
+          size: 12,
           weight: FontWeight.w700,
           spacing: 1.2,
           color: subOn(p),
@@ -724,7 +724,7 @@ class SharpRow extends StatelessWidget {
                   child: Text(
                     upper(context, context.l10n.hardBadge),
                     style: AppText.label(
-                      size: 9,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 1,
                       height: 1,
@@ -809,7 +809,7 @@ class CameBackRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppText.label(
-                            size: 9,
+                            size: 12,
                             weight: FontWeight.w700,
                             spacing: 1.1,
                             height: 1,
@@ -845,7 +845,7 @@ class CameBackRow extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.body(
-                          size: 11,
+                          size: 12,
                           weight: FontWeight.w600,
                           height: 1,
                           color: subOn(p),
@@ -931,7 +931,7 @@ class MoveRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppText.body(
-                            size: 11,
+                            size: 12,
                             weight: FontWeight.w600,
                             height: 1,
                             color: p.ink,
@@ -964,16 +964,15 @@ class MoveBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
-        color: lit ? context.p.inverse : null,
+        color: lit ? context.p.inverse : ink.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(8),
-        border: lit ? null : Border.all(color: ink.withValues(alpha: 0.3)),
       ),
       child: Text(
         label,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: AppText.body(
-          size: 10.5,
+          size: 12,
           weight: FontWeight.w700,
           height: 1,
           color: lit ? context.p.onInverse : ink,
@@ -1078,7 +1077,7 @@ class WhatIfRow extends StatelessWidget {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppText.body(
-                                  size: 11.5,
+                                  size: 12,
                                   weight: FontWeight.w600,
                                   height: 1.3,
                                   color: p.ink,

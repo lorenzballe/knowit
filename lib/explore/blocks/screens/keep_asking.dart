@@ -407,7 +407,7 @@ class _Join extends StatelessWidget {
             child: Text(
               label,
               style: AppText.body(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w700,
                 height: 1,
                 color: ink,
@@ -489,7 +489,7 @@ class _Step extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.label(
-                    size: 9,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.2,
                     color: ink.withValues(alpha: 0.66),
@@ -583,7 +583,7 @@ class _Bottom extends StatelessWidget {
                 Text(
                   l.screensWhySource(source),
                   style: AppText.body(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w500,
                     height: 1.35,
                     color: p.ink.withValues(alpha: 0.45),
@@ -664,7 +664,7 @@ class _Hole extends StatelessWidget {
               Text(
                 context.l10n.screensWhyCount(chain.steps.length),
                 style: AppText.body(
-                  size: 11,
+                  size: 12,
                   weight: FontWeight.w600,
                   height: 1,
                   color: p.ink.withValues(alpha: 0.45),

@@ -72,7 +72,7 @@ class NewsBlock extends ExploreBlock with SectionLayout {
       MaterialLocalizations.of(context)
           .formatShortMonthDay(paper)
           .toUpperCase(),
-      style: AppText.label(size: 11, spacing: 1.1, color: context.p.inkFaint),
+      style: AppText.label(size: 12, spacing: 1.1, color: context.p.inkFaint),
     );
     return SectionFrame(
       title: section.title(host.language),

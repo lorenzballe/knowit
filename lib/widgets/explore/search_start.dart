@@ -196,7 +196,7 @@ class _Label extends StatelessWidget {
       child: Text(
         text.toUpperCase(),
         style: AppText.label(
-          size: 11.5,
+          size: 12,
           weight: FontWeight.w700,
           spacing: 1.3,
           color: context.p.inkMuted,

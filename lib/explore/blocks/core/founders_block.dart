@@ -295,7 +295,7 @@ class FounderPhotoCredit extends StatelessWidget {
             '${context.l10n.founderPhoto(photo.author, photo.licence)}'
             '\u00A0↗',
             textAlign: center ? TextAlign.center : TextAlign.start,
-            style: AppText.body(size: 11, height: 1.35, color: p.inkFaint),
+            style: AppText.body(size: 12, height: 1.35, color: p.inkFaint),
           ),
         ),
       ),
@@ -324,7 +324,7 @@ class FounderTile extends StatelessWidget {
   static const double width = 150, face = 58;
 
   static TextStyle _countStyle(Palette p) => AppText.label(
-    size: 9.5,
+    size: 12,
     weight: FontWeight.w700,
     spacing: 1.1,
     height: 1.25,
@@ -356,17 +356,19 @@ class FounderTile extends StatelessWidget {
         context,
         l.founderBookCount(s.books.length).toUpperCase(),
         _countStyle(p),
-        inner - face - 8,
+        inner,
       );
       most = math.max(
         most,
         14 +
-            math.max(face, count) +
+            face +
             14 +
             wordsHeight(context, s.founder.name, _nameStyle(p), inner) +
             6 +
             wordsHeight(context, l.roleOf(s.founder), _roleStyle(p), inner) +
-            10 +
+            12 +
+            count +
+            6 +
             4 +
             14,
       );
@@ -394,30 +396,20 @@ class FounderTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
-            border: p.isDark ? null : Border.all(color: p.line),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FounderFace(founder: f, size: face),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l.founderBookCount(n).toUpperCase(),
-                      textAlign: TextAlign.end,
-                      style: _countStyle(p),
-                    ),
-                  ),
-                ],
-              ),
+              FounderFace(founder: f, size: face),
               const Spacer(),
               Text(f.name, style: _nameStyle(p)),
               const SizedBox(height: 6),
               Text(l.roleOf(f), style: _roleStyle(p)),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
+              // How many books, over a step for each: the count never
+              // squeezed beside the face, in any language.
+              Text(l.founderBookCount(n).toUpperCase(), style: _countStyle(p)),
+              const SizedBox(height: 6),
               // A step for each of their books, the ones read whole filled.
               ExcludeSemantics(
                 child: Row(
@@ -576,7 +568,7 @@ class FounderScreen extends StatelessWidget {
                 child: Text(
                   l.founderTheirBooks.toUpperCase(),
                   style: AppText.body(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w800,
                     spacing: 1.3,
                     color: p.ink.withValues(alpha: 0.5),

@@ -212,7 +212,7 @@ class CardRow extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppText.body(
-                                  size: 10.5,
+                                  size: 12,
                                   weight: FontWeight.w500,
                                   height: 1,
                                   spacing: 0.3,
@@ -276,8 +276,7 @@ class ReadTick extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: color.withValues(alpha: 0.14),
-          border: Border.all(color: color.withValues(alpha: 0.38)),
+          color: color.withValues(alpha: 0.2),
         ),
         alignment: Alignment.center,
         child: Icon(
@@ -338,7 +337,7 @@ class WindowSwitch extends StatelessWidget {
                 child: Text(
                   label,
                   style: AppText.body(
-                    size: 11.5,
+                    size: 12,
                     weight: FontWeight.w600,
                     height: 1,
                     color: on
@@ -580,7 +579,7 @@ class TopPlaced extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.label(
-                        size: 8.5,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.1,
                         color: sub,
@@ -629,7 +628,7 @@ class TopPlaced extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(
-                  size: 11,
+                  size: 12,
                   weight: FontWeight.w600,
                   height: 1,
                   color: pill.ink.withValues(alpha: 0.72),

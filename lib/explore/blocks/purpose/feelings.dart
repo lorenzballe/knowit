@@ -143,7 +143,7 @@ class WhyTile extends StatelessWidget {
                         context.l10n.purposeWhyBand(minutesFor(p)),
                       ),
                       style: AppText.label(
-                        size: 9,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.2,
                         height: 1.25,
@@ -396,7 +396,7 @@ class _MarkButton extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.body(
-                      size: 11.5,
+                      size: 12,
                       weight: FontWeight.w700,
                       height: 1,
                       color: fore,

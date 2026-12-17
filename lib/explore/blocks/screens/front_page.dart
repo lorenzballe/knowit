@@ -147,7 +147,7 @@ String frontDate(BuildContext context, DateTime on) {
 }
 
 TextStyle _caps(Color colour) => AppText.label(
-  size: 9.5,
+  size: 12,
   weight: FontWeight.w700,
   spacing: 1.3,
   height: 1.2,
@@ -178,7 +178,7 @@ class _Dotted extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
-              size: 9,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.2,
               color: ink.withValues(alpha: 0.55),
@@ -570,7 +570,7 @@ class FrontNumbersBlock extends ExploreBlock {
                             maxLines: 5,
                             overflow: TextOverflow.ellipsis,
                             style: AppText.body(
-                              size: 11,
+                              size: 12,
                               weight: FontWeight.w500,
                               height: 1.35,
                               color: p.ink.withValues(alpha: 0.58),
@@ -628,7 +628,7 @@ class FrontCorrectionBlock extends ExploreBlock {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: p.ink.withValues(alpha: 0.16)),
+              color: p.ink.withValues(alpha: 0.06),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

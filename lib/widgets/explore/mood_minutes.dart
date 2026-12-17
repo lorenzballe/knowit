@@ -253,7 +253,7 @@ class _Grid extends StatelessWidget {
             Text(
               context.l10n.minutesShort(minutesFor(p)),
               style: AppText.label(
-                size: 9,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.2,
                 color: p.ink,

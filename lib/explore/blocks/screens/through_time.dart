@@ -293,7 +293,7 @@ class _Time extends StatelessWidget {
                         Text(
                           upper(context, stop.label),
                           style: AppText.label(
-                            size: 9.5,
+                            size: 12,
                             weight: FontWeight.w700,
                             spacing: 1.3,
                             height: 1.2,
@@ -346,7 +346,7 @@ class _Time extends StatelessWidget {
               child: Text(
                 l.screensTimeCaption,
                 style: AppText.body(
-                  size: 11,
+                  size: 12,
                   weight: FontWeight.w500,
                   height: 1.35,
                   color: p.ink.withValues(alpha: 0.42),
@@ -441,7 +441,7 @@ class _Ruler extends StatelessWidget {
     ];
     final String locale = Localizations.localeOf(context).toString();
     final TextStyle caption = AppText.body(
-      size: 10,
+      size: 12,
       weight: FontWeight.w600,
       height: 1,
       color: p.ink.withValues(alpha: 0.42),

@@ -135,10 +135,9 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
       'learn-for:${skill.name}',
       () => learnForCards(skill, app.today, app.seenIds, skip: area),
     );
-    final List<CardBook> books = booksForSkill(
-      skill,
-      booksOf(PillBank.live, today: app.today),
-    ).take(8).toList();
+    // Not the covers the Books shelf leads with, nor an earlier skill's:
+    // one cover met twice a scroll apart reads as a slip.
+    final List<CardBook> books = booksOfSkillShelf(skill, app);
     final List<Object> learn = learnShelf(
       pathsForSkill(skill, today: app.today, read: app.seenIds),
       coursesForSkill(skill).take(4).toList(),
@@ -270,7 +269,7 @@ class _Label extends StatelessWidget {
     child: Text(
       text.toUpperCase(),
       style: AppText.label(
-        size: 11.5,
+        size: 12,
         weight: FontWeight.w700,
         spacing: 1.3,
         color: context.p.inkMuted,

@@ -290,7 +290,7 @@ class ReadBadge extends StatelessWidget {
             upper(context, context.l10n.readMark),
             maxLines: 1,
             style: AppText.label(
-              size: 9,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1,
               height: 1,
@@ -816,7 +816,7 @@ class SetRing extends StatelessWidget {
                     Text(
                       done ? l.purposeComplete : l.purposeOf(read, of),
                       style: AppText.body(
-                        size: 11,
+                        size: 12,
                         weight: FontWeight.w600,
                         height: 1.1,
                         color: pal.ink.withValues(alpha: 0.45),
