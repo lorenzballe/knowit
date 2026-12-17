@@ -257,12 +257,17 @@ class _GuideSpotState extends State<GuideSpot>
                 top: -kGuideHalo,
                 bottom: -kGuideHalo,
                 child: IgnorePointer(
-                  // A wash of the link colour and a wide soft bloom: lit,
-                  // never boxed in by a line.
+                  // A wash of the link colour, a lit edge and a wide soft
+                  // bloom: the guide must be seen, so this is the one place
+                  // a line is kept (the owner, 17 December 2026).
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: tint.withValues(alpha: 0.06 * a),
+                      color: tint.withValues(alpha: 0.08 * a),
                       borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: tint.withValues(alpha: 0.45 * a),
+                        width: 1.5,
+                      ),
                       boxShadow: [
                         BoxShadow(
                           color: tint.withValues(alpha: 0.12 * a),
