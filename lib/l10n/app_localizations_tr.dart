@@ -8482,7 +8482,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get xwReveal => 'Göster';
 
   @override
-  String get xwRevealHint => 'Bir harf göster';
+  String get xwRevealHint => 'Bir harfi, bir kelimeyi ya da bulmacayı göster';
 
   @override
   String get xwDelete => 'Sil';
@@ -8494,7 +8494,68 @@ class AppLocalizationsTr extends AppLocalizations {
   String get xwNext => 'Sonraki ipucu';
 
   @override
-  String get xwNotYet => 'Henüz değil: bir iki harf yanlış.';
+  String get xwCheck => 'Kontrol';
+
+  @override
+  String get xwCheckHint =>
+      'Bir harfi, bir kelimeyi ya da bulmacayı kontrol et';
+
+  @override
+  String get xwCheckLine => 'Yanlış harfler işaretlenir. Cevaplar gizli kalır.';
+
+  @override
+  String get xwRevealLine => 'Gösterilen her harf sayılır.';
+
+  @override
+  String get xwThisLetter => 'Bu harf';
+
+  @override
+  String get xwThisWord => 'Bu kelime';
+
+  @override
+  String get xwWholeGrid => 'Bütün bulmaca';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Az kaldı: $count harf yanlış.',
+      one: 'Az kaldı: 1 harf yanlış.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count harf yanlış.',
+      one: '1 harf yanlış.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Şimdiye kadar hepsi doğru.';
+
+  @override
+  String get xwCheckEmpty => 'Henüz kontrol edilecek bir şey yok.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yanlış harf gösterildi.',
+      one: '1 yanlış harf gösterildi.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'yanlış olarak işaretli';
 
   @override
   String xwSolved(String time) {

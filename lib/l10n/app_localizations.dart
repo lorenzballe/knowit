@@ -11925,10 +11925,10 @@ abstract class AppLocalizations {
   /// **'Reveal'**
   String get xwReveal;
 
-  /// The daily crossword: RevealHint.
+  /// Accessibility label of the crossword's Reveal button: it opens a choice of a letter, a word or the grid.
   ///
   /// In en, this message translates to:
-  /// **'Reveal a letter'**
+  /// **'Reveal a letter, a word or the grid'**
   String get xwRevealHint;
 
   /// The daily crossword: Delete.
@@ -11949,11 +11949,83 @@ abstract class AppLocalizations {
   /// **'Next clue'**
   String get xwNext;
 
-  /// The daily crossword: NotYet.
+  /// The daily crossword: the button that marks wrong letters without showing the answers.
   ///
   /// In en, this message translates to:
-  /// **'Not quite: a letter or two is wrong.'**
-  String get xwNotYet;
+  /// **'Check'**
+  String get xwCheck;
+
+  /// Accessibility label of the crossword's Check button: it opens a choice of a letter, a word or the grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a letter, a word or the grid'**
+  String get xwCheckHint;
+
+  /// The crossword's Check sheet: what checking does.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong letters are marked. The answers stay hidden.'**
+  String get xwCheckLine;
+
+  /// The crossword's Reveal sheet: revealing is counted in the result.
+  ///
+  /// In en, this message translates to:
+  /// **'Each letter shown is counted.'**
+  String get xwRevealLine;
+
+  /// Check/Reveal sheet choice: the square in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'This letter'**
+  String get xwThisLetter;
+
+  /// Check/Reveal sheet choice: the word in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'This word'**
+  String get xwThisWord;
+
+  /// Check/Reveal sheet choice: the whole crossword grid.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole grid'**
+  String get xwWholeGrid;
+
+  /// Under a crossword grid that is full but not right: how many letters are wrong (they are marked).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Not quite: 1 letter is off.} other{Not quite: {count} letters are off.}}'**
+  String xwOff(int count);
+
+  /// After a check in the crossword: how many of the checked letters are wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 letter is off.} other{{count} letters are off.}}'**
+  String xwCheckOff(int count);
+
+  /// After a check in the crossword: every checked letter is right.
+  ///
+  /// In en, this message translates to:
+  /// **'All right so far.'**
+  String get xwCheckFine;
+
+  /// After a check in the crossword: the checked squares are all empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check yet.'**
+  String get xwCheckEmpty;
+
+  /// The crossword's result: how many wrong letters a check (or a full but wrong grid) pointed out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 wrong letter was pointed out.} other{{count} wrong letters were pointed out.}}'**
+  String xwChecked(int count);
+
+  /// Accessibility: appended to a crossword square's label when its letter is marked wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'marked wrong'**
+  String get xwMarked;
 
   /// The crossword's result: how long it took, e.g. 'Solved in 3:42'.
   ///

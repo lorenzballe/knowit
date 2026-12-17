@@ -8654,7 +8654,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get xwReveal => 'Revelar';
 
   @override
-  String get xwRevealHint => 'Revelar una letra';
+  String get xwRevealHint => 'Revelar una letra, una palabra o la cuadrícula';
 
   @override
   String get xwDelete => 'Borrar';
@@ -8666,7 +8666,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get xwNext => 'Pista siguiente';
 
   @override
-  String get xwNotYet => 'Aún no: una o dos letras están mal.';
+  String get xwCheck => 'Comprobar';
+
+  @override
+  String get xwCheckHint => 'Comprobar una letra, una palabra o la cuadrícula';
+
+  @override
+  String get xwCheckLine =>
+      'Las letras incorrectas se marcan. Las respuestas siguen ocultas.';
+
+  @override
+  String get xwRevealLine => 'Cada letra revelada cuenta.';
+
+  @override
+  String get xwThisLetter => 'Esta letra';
+
+  @override
+  String get xwThisWord => 'Esta palabra';
+
+  @override
+  String get xwWholeGrid => 'Toda la cuadrícula';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Casi: $count letras están mal.',
+      one: 'Casi: 1 letra está mal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letras están mal.',
+      one: '1 letra está mal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Todo bien hasta ahora.';
+
+  @override
+  String get xwCheckEmpty => 'Aún no hay nada que comprobar.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se señalaron $count letras incorrectas.',
+      one: 'Se señaló 1 letra incorrecta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'marcada como incorrecta';
 
   @override
   String xwSolved(String time) {

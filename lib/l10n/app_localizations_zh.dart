@@ -8202,7 +8202,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get xwReveal => '揭示';
 
   @override
-  String get xwRevealHint => '揭示一个字母';
+  String get xwRevealHint => '揭示一个字母、一个单词或整个网格';
 
   @override
   String get xwDelete => '删除';
@@ -8214,7 +8214,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get xwNext => '下一条提示';
 
   @override
-  String get xwNotYet => '还差一点：有一两个字母不对。';
+  String get xwCheck => '检查';
+
+  @override
+  String get xwCheckHint => '检查一个字母、一个单词或整个网格';
+
+  @override
+  String get xwCheckLine => '错误的字母会被标出，答案不会显示。';
+
+  @override
+  String get xwRevealLine => '每个揭示的字母都会计入。';
+
+  @override
+  String get xwThisLetter => '这个字母';
+
+  @override
+  String get xwThisWord => '这个单词';
+
+  @override
+  String get xwWholeGrid => '整个网格';
+
+  @override
+  String xwOff(int count) {
+    return '还差一点：有 $count 个字母不对。';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    return '有 $count 个字母不对。';
+  }
+
+  @override
+  String get xwCheckFine => '目前全部正确。';
+
+  @override
+  String get xwCheckEmpty => '还没有可检查的内容。';
+
+  @override
+  String xwChecked(int count) {
+    return '指出了 $count 个错误字母。';
+  }
+
+  @override
+  String get xwMarked => '标为错误';
 
   @override
   String xwSolved(String time) {
