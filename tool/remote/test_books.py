@@ -334,6 +334,33 @@ class SiteCoversTest(unittest.TestCase):
         self.save(doc)
         self.assertProblem("a cover is two by three")
 
+    def test_the_document_carries_the_covers_version(self):
+        """The bundler puts SOURCES.json's version in the document
+        (books.coversVersion), so a cover changed on the site reaches the
+        phones with the next document, without a release."""
+        part = books.load()
+        self.assertEqual(part["coversVersion"], books.site_covers_version())
+        self.assertEqual(books.check(part), [])
+        published = json.loads((ROOT / "web" / "remote" / "config.json").read_text(encoding="utf-8"))
+        self.assertEqual(published["books"]["coversVersion"], books.site_covers_version(),
+                         "run python3 tool/remote/bundle.py")
+        # A cover changed without its version: the checker says so.
+        (self.dir / "sapiens.jpg").write_bytes(picture(360, 540))
+        doc = self.doc()
+        doc["covers"]["sapiens"]["sha256"] = books.cover_hash((self.dir / "sapiens.jpg").read_bytes())
+        self.save(doc)
+        self.assertProblem("SOURCES.json.version")
+        # Its new version, read into the part.
+        hashes = {p.stem: books.cover_hash(p.read_bytes()) for p in self.dir.glob("*.jpg")}
+        doc["version"] = books.covers_version(hashes)
+        self.save(doc)
+        self.assertEqual(books.check_site_covers(self.dir), [])
+        self.assertEqual(books.load(covers=self.dir)["coversVersion"], doc["version"])
+        self.assertNotEqual(doc["version"], books.site_covers_version())
+
+    def test_a_covers_version_is_a_version(self):
+        self.assertTrue(any("coversVersion" in p for p in books.check({"coversVersion": "x", "books": []})))
+
     def test_the_version_follows_the_covers(self):
         doc = self.doc()
         doc["version"] = "000000000000"

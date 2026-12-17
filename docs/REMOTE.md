@@ -804,13 +804,22 @@ Every book of the bank has its real cover, the publisher's own, at
 and edition it comes from, its credit ("Cover image via Open Library;
 © the publisher") and the hash of its bytes. The app says "Book covers via
 Open Library, © their publishers" at the foot of How cards are written.
-`python3 tool/remote/check.py` refuses a cover there without its record, or
-changed since it was recorded. To change one of these in the build (not
-from the server): replace the JPEG, write its record, run
-`python3 tool/books/cover_sources.py --write` and set `kBookCoversVersion`
-(`lib/explore/blocks/core/books_block.dart`) to the version it prints, so
-phones that kept the old cover fetch the new one. From the server, without
-a release, use `remote/books/<id>/` as above: its cover wins over these.
+`python3 tool/remote/check.py` (and so `bundle.py` and `bundle.py --check`)
+refuses a cover there without its record, or changed since it was
+recorded, or a document whose covers' version is not theirs.
+
+To change one of these covers, no release needed: replace the JPEG (the
+real cover from Open Library, as above), write its record in
+`SOURCES.json` (`source`, `credit`, `open_library`), then
+`python3 tool/books/cover_sources.py --write` (it records the file's hash
+and the covers' new `version`) and `python3 tool/remote/bundle.py`, which
+puts that version in the document as `books.coversVersion`. Merge; with the
+next deploy every phone asks for the covers under the new version, so even
+one that kept the old cover fetches the new one. (`kBookCoversVersion` in
+`lib/explore/blocks/core/books_block.dart` is only what a phone with no
+document at all uses; it may lag behind, and can be refreshed at any
+release.) A cover in `remote/books/<id>/`
+still wins over the site's.
 
 #### Proposed covers, not active
 

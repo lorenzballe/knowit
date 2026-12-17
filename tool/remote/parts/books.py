@@ -285,15 +285,37 @@ def _safe(fn, default):
         return default
 
 
-def load(root: Path = SOURCES) -> dict | None:
-    """remote/books/ as the document's part: {"books": [...]}, or None when
-    there is nothing to publish."""
-    if not root.is_dir():
+def site_covers_version(folder: Path | None = None) -> str | None:
+    """The version web/cards/covers/SOURCES.json gives the site's covers, or
+    None when there is none."""
+    path = (folder or SITE_COVERS) / SITE_SOURCES
+    try:
+        v = json.loads(path.read_text(encoding="utf-8")).get("version")
+    except (OSError, json.JSONDecodeError, AttributeError):
         return None
-    folders = sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith("."))
-    if not folders:
-        return None
-    return {"books": [load_book(f) for f in folders]}
+    return v if isinstance(v, str) and COVERS_VERSION.match(v) else None
+
+
+def load(root: Path = SOURCES, covers: Path | None = None) -> dict | None:
+    """remote/books/ as the document's part: {"coversVersion": …, "books":
+    [...]}, or None when there is nothing to publish.
+
+    `coversVersion` is the version of the site's covers of the bank's books
+    (web/cards/covers/SOURCES.json): the app asks for each cover under it,
+    so a cover changed on the site reaches every phone with the next
+    document, without a release (kBookCoversVersion is only what a phone
+    uses before it has any document). Read from the real site's covers only
+    when [root] is the real remote/books/."""
+    out: dict = {}
+    version = site_covers_version(covers) if covers is not None or root == SOURCES else None
+    if version:
+        out["coversVersion"] = version
+    folders = sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")) if root.is_dir() else []
+    if folders:
+        out["books"] = [load_book(f) for f in folders]
+    elif out:
+        out["books"] = []
+    return out or None
 
 
 def published(doc) -> dict:
@@ -510,6 +532,7 @@ def check_book(entry: dict, where: str) -> list[str]:
 
 SITE_COVERS = ROOT / "web" / "cards" / "covers"
 SITE_SOURCES = "SOURCES.json"
+COVERS_VERSION = re.compile(r"^[0-9a-f]{12}$")
 SITE_COVER_KEYS = {"title", "isbn", "source", "credit", "open_library", "note", "sha256"}
 OPEN_LIBRARY_KEYS = {"cover_id", "url", "original", "edition", "work"}
 
@@ -598,7 +621,7 @@ def check_site_covers(folder: Path = SITE_COVERS) -> list[str]:
         if len(data) > COVER_MAX:
             problems.append(f"{at}: is {len(data) // 1000} KB; at most {COVER_MAX // 1000}")
     if not problems and doc.get("version") != covers_version(hashes):
-        problems.append(f"{where}/{SITE_SOURCES}.version: is {covers_version(hashes)!r} for these covers (python3 tool/books/cover_sources.py --write), and kBookCoversVersion in the app with it")
+        problems.append(f"{where}/{SITE_SOURCES}.version: is {covers_version(hashes)!r} for these covers (python3 tool/books/cover_sources.py --write, then python3 tool/remote/bundle.py)")
     return problems
 
 
@@ -607,7 +630,10 @@ def check(doc) -> list[str]:
         return []
     if not isinstance(doc, dict):
         return ["is {\"books\": […]}, or nothing at all"]
-    problems = [f"{k!r} is not a key of books (books)" for k in doc if k != "books"]
+    problems = [f"{k!r} is not a key of books (books, coversVersion)" for k in doc if k not in ("books", "coversVersion")]
+    cv = doc.get("coversVersion")
+    if cv is not None and (not isinstance(cv, str) or not COVERS_VERSION.match(cv)):
+        problems.append("coversVersion: is the version of web/cards/covers/SOURCES.json, 12 hex digits (the bundler writes it)")
     books = doc.get("books")
     if not isinstance(books, list):
         return problems + ["books: is a list of books"]

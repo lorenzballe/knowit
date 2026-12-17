@@ -1,5 +1,5 @@
 {
- "about": "Where each cover in this folder comes from: the publisher's own cover of the book, fetched from Open Library (openlibrary.org), the Internet Archive's non-profit catalogue of books. Each cover belongs to its publisher. Checked by tool/remote/parts/books.py (check_site_covers); after changing a cover, run python3 tool/books/cover_sources.py --write and set kBookCoversVersion (lib/explore/blocks/core/books_block.dart) to the version it prints.",
+ "about": "Where each cover in this folder comes from: the publisher's own cover of the book, fetched from Open Library (openlibrary.org), the Internet Archive's non-profit catalogue of books. Each cover belongs to its publisher. Checked by tool/remote/parts/books.py (check_site_covers); after changing a cover, record its source here, run python3 tool/books/cover_sources.py --write and then python3 tool/remote/bundle.py, which puts the version in the remote document (books.coversVersion): phones fetch the new cover with the next document, no release needed.",
  "credit": "Book covers via Open Library, © their publishers",
  "version": "870ee133796a",
  "covers": {

@@ -13,9 +13,12 @@ check_site_covers).
 
 To change a cover: put the new <id>.jpg in place (a JPEG, two by three, 600
 x 900 at best), write its `source`, `credit` and `open_library` in
-SOURCES.json, run this with --write, and set kBookCoversVersion
-(lib/explore/blocks/core/books_block.dart) to the version it prints, so
-phones that kept the old cover fetch the new one. A cover changed only from
+SOURCES.json, run this with --write, then python3 tool/remote/bundle.py:
+it puts the covers' version in the remote document (books.coversVersion),
+so with the next deploy every phone, even one that kept the old cover,
+fetches the new one, no release needed (kBookCoversVersion in
+lib/explore/blocks/core/books_block.dart is only for a phone with no
+document at all). A cover changed only from
 the server, without a release, goes in remote/books/<id>/ instead
 (docs/REMOTE.md, "`books`").
 """
@@ -45,7 +48,7 @@ def main(argv: list[str]) -> int:
     problems = books.check_site_covers()
     for p in problems:
         print(p)
-    print(f"version {books.covers_version(hashes)}: kBookCoversVersion in lib/explore/blocks/core/books_block.dart")
+    print(f"version {books.covers_version(hashes)}: now python3 tool/remote/bundle.py")
     return 1 if problems else 0
 
 
