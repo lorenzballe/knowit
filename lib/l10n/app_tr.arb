@@ -2179,5 +2179,11 @@
  "slotPicked": "Bugün senin için seçildi.",
  "slotOpen": "Aç",
  "slotWatch": "İzle",
- "slotHead": "{n, plural, =1{Bir soru. Tek skor.} other{{n} soru. Tek skor.}}"
+ "slotHead": "{n, plural, =1{Bir soru. Tek skor.} other{{n} soru. Tek skor.}}",
+ "messageHide": "Bu mesajı gizle",
+ "messageOpen": "Aç",
+ "messageNotNow": "Şimdi değil",
+ "playerBack15": "15 saniye geri",
+ "playerForward15": "15 saniye ileri",
+ "archiveSearchEvery": "Tüm kartlarda ara"
 }

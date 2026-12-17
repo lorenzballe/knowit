@@ -8999,4 +8999,22 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => '隐藏此消息';
+
+  @override
+  String get messageOpen => '打开';
+
+  @override
+  String get messageNotNow => '以后再说';
+
+  @override
+  String get playerBack15 => '后退15秒';
+
+  @override
+  String get playerForward15 => '前进15秒';
+
+  @override
+  String get archiveSearchEvery => '搜索所有卡片';
 }

@@ -10144,4 +10144,22 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Ukryj tę wiadomość';
+
+  @override
+  String get messageOpen => 'Otwórz';
+
+  @override
+  String get messageNotNow => 'Nie teraz';
+
+  @override
+  String get playerBack15 => '15 sekund wstecz';
+
+  @override
+  String get playerForward15 => '15 sekund do przodu';
+
+  @override
+  String get archiveSearchEvery => 'Szukaj we wszystkich kartach';
 }

@@ -9563,4 +9563,22 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Ocultar esta mensagem';
+
+  @override
+  String get messageOpen => 'Abrir';
+
+  @override
+  String get messageNotNow => 'Agora não';
+
+  @override
+  String get playerBack15 => 'Voltar 15 segundos';
+
+  @override
+  String get playerForward15 => 'Avançar 15 segundos';
+
+  @override
+  String get archiveSearchEvery => 'Pesquisar em todos os cartões';
 }

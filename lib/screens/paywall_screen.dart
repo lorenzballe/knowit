@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
+import '../remote/remote_screens.dart';
 import '../analytics.dart';
 import '../l10n/l10n.dart';
 import '../legal.dart';
@@ -514,7 +515,13 @@ class PaywallScreen extends StatefulWidget {
 }
 
 class _PaywallScreenState extends State<PaywallScreen> {
-  late Plan _plan = widget.app.plan;
+  /// The plan picked as the paywall opens: the server's, where it names
+  /// one, else the reader's own.
+  late Plan _plan = switch (PaywallRemote.plan()) {
+    'year' => Plan.year,
+    'month' => Plan.month,
+    _ => widget.app.plan,
+  };
 
   /// Whether the answers by Claude are on for this reader: the assistant
   /// and the coach are offered only then.
@@ -1598,9 +1605,22 @@ class _PaywallScreenState extends State<PaywallScreen> {
             MediaQuery.paddingOf(context).vertical <
         700;
     final bool twoSteps = look == PaywallLook.d;
-    final opening = look == PaywallLook.c
+    final built = look == PaywallLook.c
         ? _madeFor(l, _variant, widget.app)
         : _opening(l, _variant, widget.app);
+    // The server's headline for this door, where it gives one: its words
+    // over the build's, its painted word only where it stands in the title
+    // (lib/remote/remote_screens.dart, PaywallRemote). Never a price, a
+    // trial or a term: those are the store's, and the renewal terms under
+    // the button are the build's own words.
+    final remote = PaywallRemote.headline(widget.source, l.localeName);
+    final opening = remote == null
+        ? built
+        : (
+            title: remote.title,
+            mark: remote.mark ?? '',
+            line: remote.line ?? built.line,
+          );
 
     // The cards: in C, of the subjects the reader leaned towards when there
     // are some; otherwise of every subject they read, those first.

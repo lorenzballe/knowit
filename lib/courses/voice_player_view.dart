@@ -941,7 +941,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                         ),
                         PlayerPress(
                           key: const ValueKey('now-playing-back'),
-                          label: 'Back 15 seconds',
+                          label: context.l10n.playerBack15,
                           onTap: () => v.skip(-VoicePlayer.skipBy),
                           child: const PlayerGlassButton(
                             size: 58,
@@ -997,7 +997,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                         ),
                         PlayerPress(
                           key: const ValueKey('now-playing-forward'),
-                          label: 'Forward 15 seconds',
+                          label: context.l10n.playerForward15,
                           onTap: () => v.skip(VoicePlayer.skipBy),
                           child: const PlayerGlassButton(
                             size: 58,

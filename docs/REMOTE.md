@@ -12,7 +12,14 @@ remote/                     the sources, reviewed like code
   app.json                  update gate, switches, tunables, experiments
   strings/<language>.json   words that replace the build's own
   explore.json              the shelves of Explore (null: the build's own)
-  looks.json                how cards look (null: as built)
+  looks.json                which finished look is worn (null: as built)
+  messages.json             banners, cards and sheets in Today, Explore, Profile, Library
+  profile.json              Profile's sections: order, hidden, heads
+  paywall.json              the paywall's look, plan, offering, headlines (never prices)
+  onboarding.json           the first run's question steps and pages
+  games.json                the challenges' games: order, on/off, words, picks
+  notifications.json        the daily nudge's words by date, lapse messages on/off
+  examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
   books/<id>/               books from the server: a new cover, a change, or a whole new book
@@ -73,6 +80,7 @@ know makes the rule false.
 | `minBuild`, `maxBuild` | the build number is in range, inclusive |
 | `languages` | the app's language is listed: `it`, `en`, … |
 | `plus` | `true`: Astute+ only; `false`: free plan only |
+| `trial` | `true`: in a free trial or the gift now; `false`: not (builds with the screens kit) |
 | `minDays`, `maxDays` | days since the install are in range, inclusive |
 | `from`, `until` | today, on the phone's calendar, is in range: `2026-10-20` |
 | `weekdays` | today is listed; Monday is 1, Sunday 7 |
@@ -211,6 +219,8 @@ The knobs this build reads:
 | `opening.dayLine` | switch | on | — | the line at the top of Today on a new reader's second and third days: which day it is, how the day before went in its own numbers ("Day 2. Yesterday 2 of 2, and you were 80% sure."), and the subject met for the first time today, when there is one | `AppState.dayLineOn` (lib/widgets/today_line.dart) |
 | `streak.told` | switch | on | — | the streak told: on the morning after a freeze kept the streak, Today says so first ("You skipped yesterday: your streak is safe."); the finished day says that one missed day is covered and how many freezes the reader has; and a streak reaching two, three or seven days rises once, small, after the five (never with a level, never with the first week's page) | `AppState.streakToldOn` (lib/widgets/today_line.dart, lib/widgets/streak_moment.dart) |
 | `points.moment` | switch | on | — | the day's points told as the finished day's shelf lands, on every day after the first (the first has its celebration): a dark capsule over the shelf's head with the streak and what the day's answers added to the Astute score, and confetti in the colours of the day's five bursting inside it, never over a word, gone in about two seconds. Never a screen of its own and never in the way of a touch; nothing waits for it, and whatever rises that evening (a level, the first week's or month's page, the week's streak, the reminder, account, place, widget or rating asks) covers it and it lets go; once a day, only when the day is finished in that sitting; off, the shelf lands as it did | `AppState.pointsMomentOn` (lib/widgets/points_moment.dart) |
+| `widget.ask` | switch | on | — | the sheet that offers the home-screen widget after the second finished day; off, it is never put (the widget stays in the phone's own gallery) | `AppState.shouldAskForWidget` |
+| `comeback` | switch | on | — | the come-back screen on the morning after a streak lapsed; off, the app opens straight on Today | `AppState.shouldShowComeback` |
 | `push.askGapDays` | number | 3 | 1 to 30 | the days a "Not now" holds the reminder sheet back | `AppState.shouldAskForPush` |
 | `push.deferralsAllowed` | number | 3 | 1 to 10 | how many "Not now"s the sheet takes before it stops coming | `AppState.shouldAskForPush` |
 | `push.times` | three times | 08:30, 12:30, 19:00 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the reminder sheet offers, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/widgets/reminder_ask.dart` |
@@ -802,9 +812,128 @@ as above, and bundle.
 before and after, and the example book on the shelf, its page and the
 player (`SHOTS=<dir> flutter test tool/book_covers_shots.dart --update-goldens`).
 
-### `looks` — how native cards look
+### The screens kit: what the owner changes without a build
 
-Reserved; null today.
+Seven parts change the screens the build already has. None of them ships
+code: each picks, orders, hides or rewords things the build carries, and
+each is read defensively — a part that is missing, `null`, or wrong in one
+key leaves that key as built and the rest applies. Old builds ignore these
+parts entirely. Every part takes an `audience` (above), or a list of
+`layouts`, the first whose audience lets the reader in being theirs:
+
+    {"layouts": [
+      {"audience": {"plus": false, "minDays": 7}, "order": ["plus", "top"]},
+      {"order": ["top"]}]}
+
+Words are one string for every language, or one per language
+(`{"en": "…", "it": "…"}`, English for a language left out). A ready example
+of every part is in `remote/examples/`: copy one over the part's file
+(`remote/<part>.json`), change it, check, bundle.
+
+**Doing it, step by step (the same for every part):**
+
+1. Open `remote/<part>.json` (it holds `null`: the screen as built).
+2. Paste the example from `remote/examples/` and change it.
+3. `python3 tool/remote/check.py` — it says, line by line, what to fix.
+4. `python3 tool/remote/bundle.py`.
+5. Commit, pull request, merge. Phones take it at their next launch.
+6. To undo: put `null` back, bundle, merge.
+
+#### `messages` — banners, cards and sheets
+
+Up to 40 messages, each shown in one place: `today` (under the finished
+day), `explore` (under the head of Explore), `profile` (under the record),
+`library` (top of the library). One message per place at a time: the
+highest `priority`, the first in the list on a tie.
+
+| Key | |
+|---|---|
+| `id` | lower-case letters, digits, hyphens; never reuse one (the phone remembers it) |
+| `place` | `today`, `explore`, `profile`, `library` |
+| `style` | `banner` (a slim line), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day) |
+| `title` | up to 90 characters; a banner, 70 |
+| `kicker`, `body`, `button` | optional; 28, 240 (banner 120), 24 characters |
+| `subject` | the colour and mark: a subject id (`space`, `history`, …) |
+| `action` | what a tap opens, below; no action, no tap |
+| `audience` | who and when (dates with `from`/`until`; `trial`, `plus`, `minDays`, …) |
+| `subjects` | shown only to readers who keep one of these subjects |
+| `times` | on at most this many days, ever |
+| `everyDays` | days to wait between showings (1: every day) |
+| `priority` | higher wins the place |
+| `dismissible` | `false` hides the ×; the reader's × puts it away for good |
+
+Actions, `{"open": …}`: `card` (`id` of a card), `book` (`id`), `course`
+(`id`), `courses`, `subject` (`id`), `library`, `journey`, `paywall`, `url`
+(`url`, https on astutetheapp.com only). The checker refuses an id the bank
+or the server does not have; a phone that does not have it skips the
+message. Taps, showings and ×s go to PostHog as `message shown`,
+`message tapped`, `message dismissed` with the id.
+
+#### `profile` — Profile's sections
+
+`{"order": [...], "hidden": [...], "titles": {id: words}}`. The sections:
+`top` (the score and the week), `messages`, `plus` (the offer), `appearance`,
+`topics`, `loves`, `takeaways`, `learn`, `calibration`, `nudge`, `library`,
+`cards`, `more`, `invite`, `account`, `about`. Named ones come first in that
+order, the rest after as built. `account` and `about` (the plan, signing
+out, privacy, terms) can be moved but never hidden; deleting the account
+always stays last. Heads that take other words: `appearance`, `topics`,
+`calibration`, `nudge`, `library`, `cards`, `account`, `about`.
+
+#### `paywall` — what it opens on
+
+`look` (`a`–`d`, the paywall's built looks), `plan` (`year` or `month`
+picked as it opens), `offering` (a RevenueCat offering's identifier, else
+the dashboard's current one), and `headlines` by door: the `source` the
+paywall was opened from (`journey`, `explore end`, `book summary`,
+`sixth card`, `first run`, `see the plans`, `message`, …) or `*` for every
+door. A headline has `title` (80), `mark` (the painted word, which must be
+in the title) and `line` (220).
+
+Never here: prices, free days, discounts and renewal terms. They come from
+the store through RevenueCat, and the renewal text Apple asks for
+(Guideline 3.1.2) is the build's own; the checker refuses words like a price,
+"free", "trial" or "% off" in a headline so the paywall can never promise
+what the store does not sell.
+
+#### `onboarding` — the first run's questions
+
+`{"steps": ["personalize", "loves"], "personalize": ["why", "time", "when", "goal"]}`.
+`steps` orders the question steps (an empty list goes straight from the
+welcome to the day); `personalize` picks and orders the pages of the few
+questions. The welcome is always first; the gift and the trial stay the
+switches' (`trial.firstRun`, `trial.reverse`), and `firstRun.loves` still
+switches the loves off.
+
+#### `games` — the challenges
+
+`order` (game keys: `sixty`, `bets-bigger`, `bets-range`, `in-order`,
+`crossword`), `off` (games not shown), and `games` per key: `title`,
+`skill`, `asks` (words), `audience`, `limit` (rounds of a bets game, 1–12),
+`picks` (`[{"date": "2026-12-24", "ids": [...]}]`: Sixty seconds' eight
+true-or-false cards picked by hand for that day).
+
+#### `notifications` — the daily nudge
+
+`days`: `[{"dates": ["2026-12-24"], "title": words, "body": words}]` —
+the nudge on those dates (`date` for one; title up to 60, body 180, an
+optional `audience`), `{question}` standing for the day's question.
+`off`: the lapse's own messages not sent (`freeze`, `sure`, `twoWeeks`,
+`book`). The warning before a trial charges is never changed. The times
+the reader chose stay theirs.
+
+#### `looks` — which finished look is worn
+
+Each key a look's name, or `{"look": …, "audience": …}`: `shareDay`
+(`a`–`d`), `sharePicture` (`a`–`c`), `hardCards` (`today`, `ringed`),
+`firstDayEnd` (`celebration`, `asBefore`), `learn` (`today`, `score`, `aim`,
+`profile`, `aimProfile`, `weekly`, `mix`). The paywall's look is in
+`paywall`. On a phone with the developer tools on, the look picked there wins.
+
+#### Switches added with the kit
+
+`app.flags` also takes `widget.ask` (ask to add the home-screen widget) and
+`comeback` (the welcome back after days away), both on as built.
 
 ### Free cards
 

@@ -58,6 +58,7 @@ import 'widgets/deeper_sheet.dart';
 import 'widgets/place_ask.dart';
 import 'widgets/launch_intro.dart' show LaunchIntro, LaunchMark;
 import 'widgets/widget_ask.dart';
+import 'remote/remote_screens.dart';
 import 'remote/build_number.dart';
 import 'remote/gate.dart';
 import 'remote/knobs.dart';
@@ -1541,23 +1542,33 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _afterIntro() async {
     await _app.passedIntro();
     if (!mounted) return;
-    _go(_Stage.personalize);
+    await _askStep(null);
+  }
+
+  /// The first run's next question after [after] (null: after the
+  /// welcome), in the order the server gives and with the steps it asks
+  /// (lib/remote/remote_screens.dart, OnboardingRemote) — as built, the
+  /// few questions, then the three loved behind `firstRun.loves` — or the
+  /// end of the questions when none is left.
+  Future<void> _askStep(String? after) async {
+    if (!mounted) return;
+    switch (OnboardingRemote.next(after, lovesOn: _app.lovesAsked)) {
+      case 'personalize':
+        _go(_Stage.personalize);
+      case 'loves':
+        _go(_Stage.loves);
+      default:
+        await _endOnboardingAsked();
+    }
   }
 
   /// The few questions that change the app answered, the first run on.
-  Future<void> _afterPersonalize() async {
-    if (!mounted) return;
-    if (_app.lovesAsked) {
-      _go(_Stage.loves);
-    } else {
-      await _endOnboardingAsked();
-    }
-  }
+  Future<void> _afterPersonalize() => _askStep('personalize');
 
   /// The three loved answered, picked or skipped, and the first run on.
   Future<void> _lovesAnswered(List<String> loved, {required String by}) async {
     await _app.setLoved(loved, by: by);
-    if (mounted) await _endOnboardingAsked();
+    await _askStep('loves');
   }
 
   /// The onboarding's questions are over, answered or passed over. As

@@ -2179,5 +2179,11 @@
  "slotPicked": "Elegidas para ti hoy.",
  "slotOpen": "Abrir",
  "slotWatch": "Ver",
- "slotHead": "{n, plural, =1{Una pregunta. Una puntuación.} other{{n} preguntas. Una puntuación.}}"
+ "slotHead": "{n, plural, =1{Una pregunta. Una puntuación.} other{{n} preguntas. Una puntuación.}}",
+ "messageHide": "Ocultar este mensaje",
+ "messageOpen": "Abrir",
+ "messageNotNow": "Ahora no",
+ "playerBack15": "Retroceder 15 segundos",
+ "playerForward15": "Avanzar 15 segundos",
+ "archiveSearchEvery": "Buscar en todas las tarjetas"
 }

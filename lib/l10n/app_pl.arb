@@ -2179,5 +2179,11 @@
  "slotPicked": "Wybrane dziś dla ciebie.",
  "slotOpen": "Otwórz",
  "slotWatch": "Obejrzyj",
- "slotHead": "{n, plural, =1{Jedno pytanie. Jeden wynik.} few{{n} pytania. Jeden wynik.} many{{n} pytań. Jeden wynik.} other{{n} pytania. Jeden wynik.}}"
+ "slotHead": "{n, plural, =1{Jedno pytanie. Jeden wynik.} few{{n} pytania. Jeden wynik.} many{{n} pytań. Jeden wynik.} other{{n} pytania. Jeden wynik.}}",
+ "messageHide": "Ukryj tę wiadomość",
+ "messageOpen": "Otwórz",
+ "messageNotNow": "Nie teraz",
+ "playerBack15": "15 sekund wstecz",
+ "playerForward15": "15 sekund do przodu",
+ "archiveSearchEvery": "Szukaj we wszystkich kartach"
 }

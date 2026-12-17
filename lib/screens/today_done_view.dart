@@ -39,6 +39,7 @@ import '../widgets/learn_looks.dart' show markedSkills;
 import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
+import '../widgets/remote_message.dart';
 
 /// The Today tab once the five are done, from artboard 66a.
 ///
@@ -455,6 +456,13 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // usage data, or Which parts, once. A card among the rest, never a
         // sheet over them (lib/widgets/shelf_ask.dart).
         ShelfAsk(app: app, padding: const EdgeInsets.fromLTRB(24, 14, 24, 0)),
+        // And a message from the server, when one is due on the finished
+        // day (lib/widgets/remote_message.dart): nothing otherwise.
+        RemoteMessageSlot(
+          app: app,
+          place: 'today',
+          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+        ),
         // What the canvas leaves between the last line and the tab bar.
         const SizedBox(height: 16),
       ],

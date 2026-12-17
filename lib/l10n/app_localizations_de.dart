@@ -9529,4 +9529,22 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Diese Nachricht ausblenden';
+
+  @override
+  String get messageOpen => 'Öffnen';
+
+  @override
+  String get messageNotNow => 'Nicht jetzt';
+
+  @override
+  String get playerBack15 => '15 Sekunden zurück';
+
+  @override
+  String get playerForward15 => '15 Sekunden vor';
+
+  @override
+  String get archiveSearchEvery => 'Alle Karten durchsuchen';
 }

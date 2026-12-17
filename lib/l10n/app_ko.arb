@@ -2179,5 +2179,11 @@
  "slotPicked": "오늘 당신을 위해 골랐어요.",
  "slotOpen": "열기",
  "slotWatch": "보기",
- "slotHead": "{n, plural, other{{n}문제. 점수는 하나.}}"
+ "slotHead": "{n, plural, other{{n}문제. 점수는 하나.}}",
+ "messageHide": "이 메시지 숨기기",
+ "messageOpen": "열기",
+ "messageNotNow": "나중에",
+ "playerBack15": "15초 뒤로",
+ "playerForward15": "15초 앞으로",
+ "archiveSearchEvery": "모든 카드 검색"
 }

@@ -2179,5 +2179,11 @@
  "slotPicked": "Heute für dich ausgewählt.",
  "slotOpen": "Öffnen",
  "slotWatch": "Ansehen",
- "slotHead": "{n, plural, =1{Eine Frage. Ein Ergebnis.} other{{n} Fragen. Ein Ergebnis.}}"
+ "slotHead": "{n, plural, =1{Eine Frage. Ein Ergebnis.} other{{n} Fragen. Ein Ergebnis.}}",
+ "messageHide": "Diese Nachricht ausblenden",
+ "messageOpen": "Öffnen",
+ "messageNotNow": "Nicht jetzt",
+ "playerBack15": "15 Sekunden zurück",
+ "playerForward15": "15 Sekunden vor",
+ "archiveSearchEvery": "Alle Karten durchsuchen"
 }

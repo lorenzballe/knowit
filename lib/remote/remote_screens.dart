@@ -1,0 +1,450 @@
+/// The screens from the server: which sections Profile shows and in what
+/// order, what the paywall opens on and which of its looks it wears, which
+/// steps the first run asks, which games the challenges hold, what the
+/// daily nudge says on a given day, and which of the app's finished looks
+/// is worn — the parts `profile`, `paywall`, `onboarding`, `games`,
+/// `notifications` and `looks` of the remote document (docs/REMOTE.md).
+///
+/// Nothing here draws. Each part is read here into plain values, and the
+/// screen that owns the thing asks for them. Every reader is defensive in
+/// the same way as the rest of the document: no part, a part that is not an
+/// object, a key this build does not know, a value of the wrong kind or an
+/// id it has never heard of, and the screen is exactly as built — one key
+/// at a time, never the whole part.
+///
+/// A part can say one thing for everybody, or say it for some readers:
+///
+/// ```json
+/// {"layouts": [
+///   {"audience": {"plus": false, "minDays": 7}, "order": ["plus", "top"]},
+///   {"order": ["top"]}]}
+/// ```
+///
+/// The first layout whose audience lets the reader in is theirs; a part
+/// with no `layouts` is one layout, aimed by its own `audience` when it has
+/// one. Who the reader is comes from [Remote.who].
+library;
+
+import 'remote.dart';
+
+/// Words from the document: one string for every language, or one per
+/// language, `{"en": "…", "it": "…"}`, English for a language left out.
+/// Null for nothing, empty words, or words past [max] characters.
+String? remoteText(Object? raw, String language, {int max = 600}) {
+  String? fit(Object? v) =>
+      v is String && v.trim().isNotEmpty && v.length <= max ? v : null;
+  if (raw is String) return fit(raw);
+  if (raw is Map) return fit(raw[language]) ?? fit(raw['en']);
+  return null;
+}
+
+/// The reader the document is aimed at now, or null before the app's state
+/// has been read: then only what is said for everybody applies.
+RemoteContext? _here() {
+  try {
+    return Remote.who?.call();
+  } catch (_) {
+    return null;
+  }
+}
+
+/// The layout of the part [name] for the reader [at] (or [Remote.who]):
+/// the first of its `layouts` whose audience lets them in, else the part
+/// itself when its own audience does. Null when nothing applies.
+Map<Object?, Object?>? remoteLayout(String name, {RemoteContext? at}) {
+  final Object? part = Remote.config[name];
+  if (part is! Map) return null;
+  final RemoteContext? who = at ?? _here();
+  bool lets(Map<Object?, Object?> m, String salt) {
+    final Object? audience = m['audience'];
+    if (audience == null) return true;
+    if (who == null) return false;
+    return Audience.allows(audience, who, salt: salt);
+  }
+
+  final Object? layouts = part['layouts'];
+  if (layouts is List) {
+    for (final (int i, Object? l) in layouts.indexed) {
+      if (l is Map && lets(l, '$name:$i')) return l;
+    }
+  }
+  return lets(part, name) ? part : null;
+}
+
+/// A list of words from [raw], or empty.
+List<String> _strings(Object? raw) => raw is List
+    ? [
+        for (final Object? v in raw)
+          if (v is String) v,
+      ]
+    : const [];
+
+/// [built], ids and items in the build's order, put in the order the
+/// server names in [order] — the named ids first, in that order, then every
+/// other in the build's — without those in [hidden], unless they are in
+/// [keep]: what may never be taken away. An id the build does not have is
+/// passed over; an id named twice counts once.
+List<T> arrangeRemote<T>(
+  List<(String, T)> built, {
+  List<String> order = const [],
+  Set<String> hidden = const {},
+  Set<String> keep = const {},
+}) {
+  final Map<String, T> byId = {for (final (String id, T t) in built) id: t};
+  final List<String> ids = [
+    for (final String id in order)
+      if (byId.containsKey(id)) id,
+  ];
+  final List<String> seen = <String>[];
+  for (final String id in [...ids, for (final (String id, _) in built) id]) {
+    if (!seen.contains(id)) seen.add(id);
+  }
+  return [
+    for (final String id in seen)
+      if (keep.contains(id) || !hidden.contains(id)) byId[id] as T,
+  ];
+}
+
+// ── Profile ────────────────────────────────────────────────────────────
+
+/// Profile's sections, as the server orders, hides and names them
+/// (`profile`): `{"order": [...], "hidden": [...], "titles": {id: words}}`.
+abstract final class ProfileLayout {
+  /// Profile's sections, in the build's own order: what `order` and
+  /// `hidden` name (lib/screens/profile_screen.dart builds each).
+  static const List<String> sections = [
+    'top',
+    'messages',
+    'plus',
+    'appearance',
+    'topics',
+    'loves',
+    'takeaways',
+    'learn',
+    'calibration',
+    'nudge',
+    'library',
+    'cards',
+    'more',
+    'invite',
+    'account',
+    'about',
+  ];
+
+  /// What can never be hidden: the plan and the way to sign out, the
+  /// privacy policy and the terms (and, after every section, deleting the
+  /// account, which is not a section and does not move).
+  static const Set<String> kept = {'account', 'about'};
+
+  /// The sections whose head can be given other words in `titles`.
+  static const Set<String> titled = {
+    'appearance',
+    'topics',
+    'calibration',
+    'nudge',
+    'library',
+    'cards',
+    'account',
+    'about',
+  };
+
+  /// The ids in the order the server gives (the rest after, as built).
+  static List<String> order({RemoteContext? at}) =>
+      _strings(remoteLayout('profile', at: at)?['order']);
+
+  /// The ids the server hides, less what can never be hidden.
+  static Set<String> hidden({RemoteContext? at}) => {
+    for (final String id in _strings(remoteLayout('profile', at: at)?['hidden']))
+      if (!kept.contains(id)) id,
+  };
+
+  /// The head of section [id] in [language], or null for the build's own.
+  static String? title(String id, String language, {RemoteContext? at}) {
+    if (!titled.contains(id)) return null;
+    final Object? titles = remoteLayout('profile', at: at)?['titles'];
+    return titles is Map ? remoteText(titles[id], language, max: 40) : null;
+  }
+
+  /// [built], ordered and thinned as the server says.
+  static List<T> arrange<T>(List<(String, T)> built, {RemoteContext? at}) =>
+      arrangeRemote(
+        built,
+        order: order(at: at),
+        hidden: hidden(at: at),
+        keep: kept,
+      );
+}
+
+// ── Paywall ────────────────────────────────────────────────────────────
+
+/// What the paywall opens on, from the server (`paywall`): never a price,
+/// a trial or a term — those are the store's, through RevenueCat — nor the
+/// renewal terms Apple asks for, which are the build's own words and stay.
+///
+/// ```json
+/// {"look": "c", "plan": "year", "offering": "winter",
+///  "headlines": {"*": {"title": {"en": "…"}, "mark": {"en": "…"}, "line": {"en": "…"}},
+///                "journey": {…}}}
+/// ```
+abstract final class PaywallRemote {
+  /// The looks a paywall can wear (PaywallLook's names).
+  static const List<String> looks = ['a', 'b', 'c', 'd'];
+
+  /// The look the server gives this reader, or null for the build's.
+  static String? look({RemoteContext? at}) {
+    final Object? raw = remoteLayout('paywall', at: at)?['look'];
+    return raw is String && looks.contains(raw) ? raw : null;
+  }
+
+  /// The plan the paywall opens with picked, `year` or `month`, or null
+  /// for the reader's own.
+  static String? plan({RemoteContext? at}) {
+    final Object? raw = remoteLayout('paywall', at: at)?['plan'];
+    return raw == 'year' || raw == 'month' ? raw as String : null;
+  }
+
+  /// The RevenueCat offering to sell from, by its identifier, in place of
+  /// the dashboard's current one; null for the current. An offering the
+  /// store does not have leaves the current.
+  static String? offering({RemoteContext? at}) {
+    final Object? raw = remoteLayout('paywall', at: at)?['offering'];
+    return raw is String && RegExp(r'^[A-Za-z0-9_.\-]{1,64}$').hasMatch(raw)
+        ? raw
+        : null;
+  }
+
+  /// The headline for the door [source] in [language]: the door's own, or
+  /// `*`'s for every door the part does not name; null for the build's.
+  /// The painted word ([mark]) must stand in the title, or nothing is
+  /// painted; a title without a line keeps the build's line.
+  static ({String title, String? mark, String? line})? headline(
+    String source,
+    String language, {
+    RemoteContext? at,
+  }) {
+    final Object? all = remoteLayout('paywall', at: at)?['headlines'];
+    if (all is! Map) return null;
+    final Object? door = all[source] ?? all['*'];
+    if (door is! Map) return null;
+    final String? title = remoteText(door['title'], language, max: 80);
+    if (title == null) return null;
+    final String? mark = remoteText(door['mark'], language, max: 40);
+    return (
+      title: title,
+      mark: mark != null && title.contains(mark) ? mark : null,
+      line: remoteText(door['line'], language, max: 220),
+    );
+  }
+}
+
+// ── Onboarding ─────────────────────────────────────────────────────────
+
+/// The first run's steps, from the server (`onboarding`):
+/// `{"steps": ["personalize", "loves"], "personalize": ["why", "time", "when", "goal"]}`.
+/// The welcome is always first and the day always last; what comes
+/// between them after the questions (a first card, the gift, the trial)
+/// is the switches' (`trial.firstRun`, `trial.reverse`).
+abstract final class OnboardingRemote {
+  /// The question steps, in the build's order.
+  static const List<String> steps = ['personalize', 'loves'];
+
+  /// The pages of the few questions, in the build's order.
+  static const List<String> pages = ['why', 'time', 'when', 'goal'];
+
+  /// The steps the server asks, in its order; null for the build's. An
+  /// empty list asks none: the welcome goes straight to the day.
+  static List<String>? stepsFor({RemoteContext? at}) {
+    final Object? raw = remoteLayout('onboarding', at: at)?['steps'];
+    if (raw is! List) return null;
+    final List<String> out = [];
+    for (final String s in _strings(raw)) {
+      if (steps.contains(s) && !out.contains(s)) out.add(s);
+    }
+    return out;
+  }
+
+  /// The pages the few questions ask, in the server's order; the build's
+  /// four when it names none it knows.
+  static List<String> pagesFor({RemoteContext? at}) {
+    final List<String> out = [];
+    for (final String s in _strings(
+      remoteLayout('onboarding', at: at)?['personalize'],
+    )) {
+      if (pages.contains(s) && !out.contains(s)) out.add(s);
+    }
+    return out.isEmpty ? pages : out;
+  }
+
+  /// The step that follows [step] (null for the welcome), or null when the
+  /// questions are over. [lovesOn] is the switch `firstRun.loves`, which a
+  /// build without this part reads alone.
+  static String? next(String? step, {required bool lovesOn, RemoteContext? at}) {
+    final List<String> asked = [
+      for (final String s in stepsFor(at: at) ?? steps)
+        if (s != 'loves' || lovesOn) s,
+    ];
+    if (step == null) return asked.isEmpty ? null : asked.first;
+    final int i = asked.indexOf(step);
+    return i < 0 || i + 1 >= asked.length ? null : asked[i + 1];
+  }
+}
+
+// ── Games ──────────────────────────────────────────────────────────────
+
+/// The challenges' games, from the server (`games`):
+///
+/// ```json
+/// {"order": ["crossword", "sixty"], "off": ["bets-range"],
+///  "games": {"sixty": {"title": {"en": "…"}, "skill": {…}, "asks": {…},
+///                      "audience": {…},
+///                      "picks": [{"date": "2026-12-24", "ids": [8 ids]}]},
+///            "bets-bigger": {"limit": 4}}}
+/// ```
+abstract final class GamesRemote {
+  static Map<Object?, Object?>? get _part => remoteLayout('games');
+
+  static Map<Object?, Object?> _game(String key) {
+    final Object? games = _part?['games'];
+    final Object? g = games is Map ? games[key] : null;
+    return g is Map ? g : const {};
+  }
+
+  /// The games' keys in the server's order, then the rest as built,
+  /// without those switched off or aimed at somebody else.
+  static List<String> arrange(List<String> built, {RemoteContext? at}) {
+    final RemoteContext? who = at ?? _here();
+    final Map<Object?, Object?>? part = _part;
+    final Set<String> off = {..._strings(part?['off'])};
+    for (final String key in built) {
+      final Object? audience = _game(key)['audience'];
+      if (audience != null &&
+          (who == null || !Audience.allows(audience, who, salt: 'game:$key'))) {
+        off.add(key);
+      }
+    }
+    return arrangeRemote(
+      [for (final String k in built) (k, k)],
+      order: _strings(part?['order']),
+      hidden: off,
+    );
+  }
+
+  /// Whether the game [key] is on: not in `off` and its audience allows.
+  static bool on(String key, {RemoteContext? at}) =>
+      arrange([key], at: at).isNotEmpty;
+
+  /// The game's words of [kind] (`title`, `skill`, `asks`) in [language],
+  /// or null for the build's.
+  static String? words(String key, String kind, String language) =>
+      remoteText(_game(key)[kind], language, max: kind == 'asks' ? 90 : 32);
+
+  /// How many rounds a game of bets deals, 1 to 12, or null for its own.
+  static int? limit(String key) {
+    final Object? raw = _game(key)['limit'];
+    return raw is int && raw >= 1 && raw <= 12 ? raw : null;
+  }
+
+  /// The cards the server picked for the game [key] on [day] (a date key,
+  /// `2026-12-24`), or null for the day's own deal.
+  static List<String>? picks(String key, String day) {
+    final Object? raw = _game(key)['picks'];
+    if (raw is! List) return null;
+    for (final Object? p in raw) {
+      if (p is Map && p['date'] == day) {
+        final List<String> ids = _strings(p['ids']);
+        return ids.isEmpty ? null : ids;
+      }
+    }
+    return null;
+  }
+}
+
+// ── Notifications ──────────────────────────────────────────────────────
+
+/// The daily nudge, from the server (`notifications`): what it says on a
+/// given day, and which of the lapse's own messages are sent. The warning
+/// before a trial's charge is never the server's to change.
+///
+/// ```json
+/// {"days": [{"date": "2026-12-24", "title": {"en": "…"}, "body": {"en": "… {question}"}}],
+///  "off": ["book"]}
+/// ```
+abstract final class NudgeRemote {
+  /// The lapse's messages the server can switch off.
+  static const List<String> kinds = ['freeze', 'sure', 'twoWeeks', 'book'];
+
+  /// Whether the nudge's message [kind] is sent.
+  static bool on(String kind, {RemoteContext? at}) =>
+      !_strings(remoteLayout('notifications', at: at)?['off']).contains(kind);
+
+  /// The nudge for [day] (a date key) in [language], with `{question}` in
+  /// its body as the day's question; null for the build's own. A title
+  /// with no body keeps the day's question as the body.
+  static ({String title, String body})? forDay(
+    String day,
+    String language, {
+    required String question,
+    RemoteContext? at,
+  }) {
+    final Object? days = remoteLayout('notifications', at: at)?['days'];
+    if (days is! List) return null;
+    final RemoteContext? who = at ?? _here();
+    for (final Object? d in days) {
+      if (d is! Map) continue;
+      final Object? dates = d['dates'];
+      final bool named =
+          d['date'] == day || (dates is List && dates.contains(day));
+      if (!named) continue;
+      final Object? audience = d['audience'];
+      if (audience != null &&
+          (who == null || !Audience.allows(audience, who, salt: 'nudge:$day'))) {
+        continue;
+      }
+      final String? title = remoteText(d['title'], language, max: 60);
+      if (title == null) continue;
+      final String? body = remoteText(d['body'], language, max: 180);
+      return (
+        title: title,
+        body: body == null ? question : body.replaceAll('{question}', question),
+      );
+    }
+    return null;
+  }
+}
+
+// ── Looks ──────────────────────────────────────────────────────────────
+
+/// Which of the app's finished looks is worn, from the server (`looks`):
+/// `{"shareDay": "b", "sharePicture": "c", "hardCards": "ringed",
+///   "firstDayEnd": "celebration", "learn": "mix"}`,
+/// each a look's name or `{"look": "…", "audience": {…}}`. Every look is
+/// one the build carries (lib/state/debug_looks.dart); the developer tools'
+/// pick still wins on a phone that has them on. The paywall's look is the
+/// `paywall` part's (`look`), beside the rest of what it opens on.
+abstract final class LooksRemote {
+  /// Each look the server can pick, and the names it takes.
+  static const Map<String, List<String>> kinds = {
+    'shareDay': ['a', 'b', 'c', 'd'],
+    'sharePicture': ['a', 'b', 'c'],
+    'hardCards': ['today', 'ringed'],
+    'firstDayEnd': ['celebration', 'asBefore'],
+    'learn': ['today', 'score', 'aim', 'profile', 'aimProfile', 'weekly', 'mix'],
+  };
+
+  /// The look named for [kind], or null for the build's.
+  static String? of(String kind, {RemoteContext? at}) {
+    final Object? part = Remote.config['looks'];
+    if (part is! Map) return null;
+    Object? raw = part[kind];
+    if (raw is Map) {
+      final Object? audience = raw['audience'];
+      final RemoteContext? who = at ?? _here();
+      if (audience != null &&
+          (who == null || !Audience.allows(audience, who, salt: 'look:$kind'))) {
+        return null;
+      }
+      raw = raw['look'];
+    }
+    return raw is String && (kinds[kind]?.contains(raw) ?? false) ? raw : null;
+  }
+}

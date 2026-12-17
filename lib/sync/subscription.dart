@@ -6,6 +6,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../remote/remote_screens.dart';
 import '../analytics.dart';
 import '../models/trial.dart';
 import 'review_access.dart';
@@ -409,7 +410,13 @@ class Subscription extends ChangeNotifier {
     notifyListeners();
     Object? failure;
     try {
-      _offering = (await Purchases.getOfferings()).current;
+      final Offerings offerings = await Purchases.getOfferings();
+      // The offering the server names, where the store has it (a
+      // RevenueCat offering of the dashboard's, by its identifier): its
+      // prices are still the store's. Otherwise the dashboard's current.
+      final String? named = PaywallRemote.offering();
+      _offering = (named == null ? null : offerings.all[named]) ??
+          offerings.current;
     } catch (error, stack) {
       failure = error;
       debugPrint('Could not read the offerings: $error');
