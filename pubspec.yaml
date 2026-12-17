@@ -189,6 +189,12 @@ flutter:
     # The fronts of five real cards, small, for the welcome: there before
     # the network is (lib/screens/intro_scenes.dart, tool/intro_cards.py).
     - assets/welcome/
+    # The covers and summaries of the books the server publishes
+    # (remote/books/, tool/remote/bundle.py), so a book the build ships with
+    # shows whole on a phone that has never been online
+    # (lib/remote/remote_books.dart).
+    - assets/books/covers/
+    - assets/books/summaries/
     # Listen's pause to think and its breath between cards, a few kilobytes
     # each (tool/media/listen_tones.py).
     - assets/audio/

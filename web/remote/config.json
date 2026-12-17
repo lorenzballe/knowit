@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "0d6d36162a0713c3",
+ "hash": "a0b5762d8f752443",
  "app": {
   "gate": null,
   "flags": {
@@ -1091,5 +1091,33 @@
  },
  "looks": null,
  "today": null,
- "cards": null
+ "cards": null,
+ "books": {
+  "books": [
+   {
+    "id": "rich-dad-poor-dad",
+    "override": true,
+    "cover": {
+     "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
+     "credit": "Astute",
+     "file": "remote/books/rich-dad-poor-dad-cover.jpg?v=652277650ac3",
+     "bytes": 52773,
+     "width": 600,
+     "height": 900
+    }
+   },
+   {
+    "id": "the-little-book-of-common-sense-investing",
+    "override": true,
+    "cover": {
+     "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
+     "credit": "Astute",
+     "file": "remote/books/the-little-book-of-common-sense-investing-cover.jpg?v=d09790bf367c",
+     "bytes": 55264,
+     "width": 600,
+     "height": 900
+    }
+   }
+  ]
+ }
 }

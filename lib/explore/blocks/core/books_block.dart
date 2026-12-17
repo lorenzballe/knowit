@@ -33,7 +33,7 @@ import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
 import '../../../books/book_player_view.dart'
-    show bookAudioOffered, bookPlayerRoom;
+    show bookAudioOffered, bookHeard, bookPlayerRoom;
 import '../../../courses/cover.dart' show CoverSpec, paintCover;
 import '../../../books/book_player.dart';
 import '../../../books/sharpen_view.dart';
@@ -47,6 +47,7 @@ import '../../../l10n/l10n.dart';
 import '../../../legal.dart' show openLink;
 import '../../../models/book_summary.dart';
 import '../../../models/pill.dart';
+import '../../../remote/remote_books.dart';
 import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
@@ -68,7 +69,7 @@ import '../../../screens/reader_library_screen.dart'
 /// A book's title by its id, from the bank; the id when it is not there.
 String bookTitleOf(String id) {
   for (final Pill p in PillBank.live) {
-    if (p.book?.id == id) return p.book!.title;
+    if (p.book?.id == id) return bookEdits().named(p.book!).title;
   }
   return id;
 }
@@ -440,10 +441,16 @@ Future<void> openBook(
 /// (`web/cards/covers/<id>.jpg`, the edition its `isbn` names).
 Uri bookCoverUrl(PillBook book) => CardThumb.urlOf('covers/${book.id}.jpg');
 
-/// A book's cover: the edition's own front ([bookCoverUrl]), which gives the
-/// shelf its weight. While it loads, or where it cannot be had, the cover is
-/// drawn instead: the subject's colour, its mark, the title in the app's
-/// serif and the author (lib/courses/cover.dart).
+/// The picture on [book]'s cover: the server's, when it publishes one and
+/// it is at hand (`remote/books/<id>/`, lib/remote/remote_books.dart), else
+/// the site's ([bookCoverUrl]).
+ImageProvider bookCoverImage(PillBook book) =>
+    RemoteBooks.coverOf(book.id) ?? CardThumb.image(bookCoverUrl(book));
+
+/// A book's cover: the server's ([bookCoverImage]) or the edition's own
+/// front, which gives the shelf its weight. While it loads, or where it
+/// cannot be had, the cover is drawn instead: the subject's colour, its
+/// mark, the title in the app's serif and the author (lib/courses/cover.dart).
 class BookCover extends StatelessWidget {
   const BookCover({
     super.key,
@@ -464,7 +471,7 @@ class BookCover extends StatelessWidget {
   /// voice). The one test behind the headphones on a cover, the minutes
   /// chip on Learn and Listen on the book's page, so they always agree.
   static bool canListen(AppState app, CardBook book) =>
-      PillBank.summaryOf(book.id) != null && bookAudioOffered(app);
+      PillBank.summaryOf(book.id) != null && bookHeard(app, book.id);
 
   /// What the cover shows.
   static CoverSpec specOf(CardBook book) => CoverSpec(
@@ -476,7 +483,13 @@ class BookCover extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(
+    // A cover from the server comes in the moment it is on the phone.
+    valueListenable: RemoteBooks.revision,
+    builder: (context, _, _) => _cover(context),
+  );
+
+  Widget _cover(BuildContext context) {
     final double height = width * 1.5;
     final Widget drawn = RepaintBoundary(
       child: CustomPaint(
@@ -502,7 +515,7 @@ class BookCover extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: Image(
-          image: CardThumb.image(bookCoverUrl(book.book)),
+          image: bookCoverImage(book.book),
           fit: BoxFit.cover,
           width: width,
           height: height,

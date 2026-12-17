@@ -1,0 +1,20 @@
+{
+ "id": "nature-book-on-the-origin-of-species-2",
+ "genre": "nature.evolution",
+ "strand": "nature.evolution.natural_selection",
+ "principle": "none",
+ "numeracy": 1,
+ "question": "Elephants breed slowly. Why did Darwin say even they would overrun the earth?",
+ "answer": "Because any growth that never stops becomes enormous. Darwin worked out that a single pair of elephants, breeding at their slow pace, would leave millions of descendants within a few centuries. Since the world is not full of elephants, most young of every species must die before they breed.",
+ "move": "When numbers could explode and do not, ask what is stopping them.",
+ "simply": "A pond's lily pads double each day. If the pond is not covered, something is eating the pads.",
+ "why": "The gap between how many could live and how many do is where selection works.",
+ "keywords": ["struggle for existence", "malthus", "elephants", "population"],
+ "era": "nineteenth",
+ "hook": "number",
+ "mood": "wonder",
+ "abstraction": "mixed",
+ "source": "Charles Darwin, On the Origin of Species, 1859",
+ "reference": "Charles Darwin, On the Origin of Species (Penguin Classics, 2009; first published 1859), chapter 3",
+ "written": "2026-12-17"
+}

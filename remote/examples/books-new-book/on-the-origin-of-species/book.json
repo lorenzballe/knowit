@@ -1,0 +1,16 @@
+{
+ "id": "on-the-origin-of-species",
+ "title": "On the Origin of Species",
+ "titles": {"it": "L'origine delle specie", "es": "El origen de las especies", "fr": "L'Origine des espèces", "de": "Über die Entstehung der Arten"},
+ "author": "Charles Darwin",
+ "year": 1859,
+ "subject": "nature",
+ "isbn": "9780140439120",
+ "badge": "The book that founded the theory of evolution",
+ "areas": ["news"],
+ "position": 2,
+ "cover": {
+  "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture",
+  "credit": "Astute"
+ }
+}

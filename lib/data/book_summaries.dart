@@ -58,12 +58,25 @@ class BookSummaries {
   final Map<String, Future<BookSummary>> _coming = {};
   final Map<String, DateTime> _failedAt = {};
 
+  /// The text of a summary kept by someone else, by its name: a book the
+  /// server added keeps its own, checked by its hash
+  /// (lib/remote/remote_books.dart). Null when it has none.
+  static String? Function(String file) heldElsewhere = _none;
+
+  static String? _none(String file) => null;
+
+  /// As [heldElsewhere], for a text that has to be read first (from the
+  /// phone, or from the build).
+  static Future<String?> Function(String file) readElsewhere = _noneLater;
+
+  static Future<String?> _noneLater(String file) async => null;
+
   /// The summary [ref] names, at once, when it is built in or already in
   /// hand; null when it has to be fetched.
   BookSummary? inHand(SummaryRef ref) {
     final BookSummary? held = _held[ref.file];
     if (held != null) return held;
-    final String? text = builtIn[ref.file];
+    final String? text = builtIn[ref.file] ?? heldElsewhere(ref.file);
     if (text == null) return null;
     try {
       return _held[ref.file] = BookSummary.parse(text);
@@ -108,6 +121,10 @@ class BookSummaries {
   void forget() => _held.clear();
 
   Future<BookSummary> _load(SummaryRef ref) async {
+    try {
+      final String? elsewhere = await readElsewhere(ref.file);
+      if (elsewhere != null) return _held[ref.file] = BookSummary.parse(elsewhere);
+    } catch (_) {}
     try {
       final String? kept = await store.read(ref.file);
       if (kept != null) return _held[ref.file] = BookSummary.parse(kept);

@@ -1,0 +1,80 @@
+{
+ "book": "on-the-origin-of-species",
+ "title": "On the Origin of Species",
+ "author": "Charles Darwin",
+ "year": 1859,
+ "language": "en",
+ "parts": [
+  {
+   "title": "Pigeons before the wild",
+   "text": [
+    "Charles Darwin published On the Origin of Species in November 1859, after more than twenty years of private work. He called the finished book one long argument, and he built it the way a careful lawyer builds a case: begin with what the jury already accepts, then move step by step toward what it does not. He wrote it fast, as a short version of a much larger book, because another naturalist, Alfred Russel Wallace, had sent him a paper in 1858 that reached the same idea on his own.",
+    "The argument opens with farms, gardens and pigeon lofts. Darwin bred pigeons himself and joined the clubs of London fanciers to learn their craft. The pouter, the fantail, the carrier and the tumbler look so different that a naturalist who met them in the wild would call them separate species, perhaps separate genera. Yet Darwin gathered strong evidence that all of them descend from one wild bird, the rock pigeon.",
+    "How had breeders done it? Each generation, they kept the birds that showed a little more of what they liked, a fuller tail, a longer beak, and bred from those. Nobody planned the final shape. Small choices, repeated over many generations, piled up into large differences. Darwin called this selection, and he showed that it worked on cattle, dogs, wheat and roses as well as pigeons.",
+    "Two facts carry the rest of the book. Living things vary: no two seedlings or puppies are quite alike. And much of that variation is inherited, even though nobody in 1859 knew how. Darwin admitted the laws of inheritance were unknown to him. What mattered for the argument was only that offspring tend to resemble their parents, which every breeder could confirm.",
+    "Darwin also looked at variation in the wild. Naturalists of his day disagreed constantly over whether two similar forms were separate species or varieties of one. To Darwin the disagreement was itself evidence: if species arise from varieties, there should be many cases where nobody can draw the line, and there were.",
+    "With that, the reader has already accepted something remarkable: that a species can be changed, and changed a great deal, without any new creation. The open question is whether anything in nature plays the breeder's part."
+   ]
+  },
+  {
+   "title": "More born than can live",
+   "text": [
+    "Darwin's next step came from an economist. Thomas Malthus had argued that human populations tend to grow faster than their food. Darwin applied the same arithmetic to every plant and animal, and found it far more severe in nature, where there is no farming and no restraint on breeding.",
+    "He chose the slowest breeder he could think of to make the point. An elephant starts breeding late, lives long and has few calves. Even so, Darwin worked out that one pair, left unchecked, would leave millions of descendants within a few centuries. A plant that sets a few seeds a year would cover a continent faster still. Since the world is not covered in elephants or in any single weed, most of the young of every species must die before they breed.",
+    "Darwin called this the struggle for existence, and he warned that he used the phrase in a large and metaphorical sense. Two dogs fighting over a bone struggle, but so does a plant at the edge of a desert against drought, and so does a seed among thousands that fall where only a few can grow. The struggle includes dependence on other living things: a bird that eats the seed, an insect that carries the pollen, a parasite that kills the host.",
+    "He gave a famous example of how far such links can run. Some flowers depend on bumblebees to be pollinated; the bees' nests are raided by field mice; mice are hunted by cats. So, he suggested, the number of cats in a district could affect which flowers bloom there. The point was the web itself: every living thing is held in place by many others.",
+    "Darwin also noted what keeps numbers down in practice. Frosts kill many birds in a hard winter; seedlings are eaten by slugs before they rise; predators take the young. The checks differ from place to place and year to year, which means the advantage of any small difference differs too.",
+    "The struggle is fiercest between members of the same species, because they need the same food, the same space and the same partners. That is where small differences between individuals start to matter."
+   ]
+  },
+  {
+   "title": "Selection with no one choosing",
+   "text": [
+    "Put the pieces together and the conclusion follows almost by itself. Individuals vary. Many of the variations are inherited. Far more are born than can survive. Any variation that helps its owner live a little longer or leave a few more young will therefore be passed on more often than its rivals. Over many generations, the helpful variations accumulate. Darwin named the process natural selection, by analogy with the breeder's choice.",
+    "Nature's selection works on a larger scale and for longer than any breeder. A breeder looks at the outside of a bird for a few decades; nature tests every part of every individual, inside and out, for every moment of its life, over spans of time Darwin compared to the slow work of geology. He borrowed his sense of time from Charles Lyell, who had shown that valleys and cliffs were cut by ordinary forces acting over immense ages.",
+    "Darwin added a second kind of selection. In many species the males compete for the females, by fighting or by display. A peacock's tail does nothing to keep the bird alive, and may cost it a great deal, but a male with a finer tail leaves more offspring. Sexual selection, as he called it, explained features that the struggle to survive could not.",
+    "The book has only one illustration: a branching diagram. Darwin used it to show divergence. When the descendants of one species spread into different ways of life, the most different forms do best, because they compete least with each other. Over time one stem splits into branches, the branches split again, and most of them end in extinction. A few reach the present, where we see them as separate species, related by descent.",
+    "Selection, in Darwin's account, is slow and quiet. It cannot look ahead or aim at anything; it only keeps what works better now, in the place where an animal lives. That is why he expected change to be gradual, and why he thought each species should fit its own conditions well but never perfectly.",
+    "He drew the moral at once. The relations between species, which naturalists had long arranged in groups within groups, look exactly like the branches of a family tree, because that is what they are."
+   ]
+  },
+  {
+   "title": "Facing the hardest objections",
+   "text": [
+    "What makes the book unusual is how much of it attacks its own case. Darwin devoted whole chapters to the objections he expected, and he stated several of them more sharply than his critics later did.",
+    "The eye was the most famous. To suppose that an organ so finely made could arise by natural selection seemed, he wrote, \"absurd in the highest possible degree.\" Then he answered it. Living animals show every stage between a patch of cells sensitive to light and a camera eye with a lens. If each stage is useful to its owner, and each varies a little, selection can climb the whole way by small steps. An organ that could not have formed by many small useful changes, he said, would break his theory, and he knew of none.",
+    "Instinct was another difficulty. How could selection build the honeybee's comb, whose cells use the least wax for the most storage? Darwin compared hive bees with bumblebees and with stingless bees that build simpler cells, and argued that small improvements in the habit of building would each save wax and labour, and so be favoured.",
+    "The fossils posed the problem he found hardest. If species change by fine steps, the rocks should be full of intermediate forms, and they are not. Darwin's answer was that the geological record is extremely imperfect. Fossils form only under rare conditions, most rocks that held them have been worn away or lie unexplored, and the record we have is like a history of which only a few pages of a few volumes survive.",
+    "Hybrids raised a further puzzle. Crosses between species are often sterile, while crosses between varieties of one species usually are not. Critics took this as a sign that species are fixed kinds. Darwin gathered the breeders' and botanists' records and showed that sterility comes in every degree, from none to total, as a theory of gradual divergence would predict.",
+    "He did not claim to have answered everything. He asked readers to weigh the difficulties against the many facts that the theory explained and that no rival did."
+   ]
+  },
+  {
+   "title": "What islands and embryos reveal",
+   "text": [
+    "The last third of the book turns from defence to evidence. Darwin collected facts that make sense if species descend from common ancestors and look arbitrary if each was created separately.",
+    "Geography came first. Oceanic islands lack frogs and land mammals other than bats, though both thrive when people bring them. Darwin tested how seeds survive in salt water and how birds and floating wood carry living things, and argued that islands receive only what can cross the sea. Their species also resemble those of the nearest mainland. The birds of the Galápagos are American in type, unlike those of other hot volcanic islands, and differ from one island to the next. Colonists arrived from the nearest land, he concluded, and changed in isolation.",
+    "Classification came next. Naturalists group bats with mammals, not with birds, whatever they do with their wings. The deep likeness that decides the groups is the likeness of shared descent; the surface likeness of a way of life is what selection adds later. The bones of a human hand, a bat's wing, a porpoise's flipper and a horse's leg follow one plan, because they are one limb inherited and modified.",
+    "Embryos told the same story. The embryos of very different vertebrates look much alike at early stages, and differences appear as they grow. Darwin read this as a trace of their common ancestry.",
+    "Darwin stressed that none of these facts was proof on its own. Their force lay in how many separate kinds of evidence, from rocks, maps, skeletons and embryos, all pointed the same way.",
+    "Rudimentary organs completed the case. Some beetles of Madeira have wings sealed under wing cases that never open. Unborn whales grow teeth that never cut the gum. Such organs are useless now and baffling as designs, but they are just what we would expect as leftovers from ancestors that used them."
+   ]
+  },
+  {
+   "title": "A view of life with grandeur",
+   "text": [
+    "Darwin ends with a recapitulation and an image. He asks the reader to look at a tangled bank, covered with plants of many kinds, birds singing in the bushes, insects in the air and worms crawling through the damp earth. Every one of those forms, so different from each other and so dependent on each other, was produced by laws acting around us: growth, inheritance, variation, a struggle for life and the selection that follows from it.",
+    "His last sentence says there is grandeur in this view of life, in which from so simple a beginning \"endless forms most beautiful\" have been and are being evolved. That final word is the only form of evolve in the first edition. The word evolution entered the book only in the sixth edition of 1872, and the phrase survival of the fittest, which Herbert Spencer coined, in the fifth.",
+    "The book says almost nothing about humans. Darwin limited himself to one line promising that light would be thrown on our origin and history, and left the subject for The Descent of Man in 1871. Readers drew the conclusion anyway, and that is where most of the public quarrel began.",
+    "Much of the argument was accepted within his lifetime: most naturalists came to agree that species descend from one another. Natural selection itself convinced fewer, partly because Darwin could not say how inheritance worked. The answer was in the experiments of Gregor Mendel, published in 1866 and noticed only after 1900. In the 1930s and 1940s biologists joined Mendel's genetics to Darwin's selection, and the combination became the foundation of modern biology.",
+    "Darwin himself kept revising it. He published six editions in thirteen years, answering critics in each, and the later ones are longer and more cautious than the first.",
+    "Read today, the book is still a model of scientific writing: patient, built from evidence, and candid about its own weak points."
+   ]
+  }
+ ],
+ "sources": [
+  "Charles Darwin, On the Origin of Species, edited by William Bynum (Penguin Classics, 2009), ISBN 9780140439120, https://openlibrary.org/isbn/9780140439120",
+  "The first edition of 1859, in full, on Darwin Online: https://darwin-online.org.uk/content/frameset?itemID=F373&viewtype=text&pageseq=1"
+ ],
+ "written": "2026-12-17"
+}

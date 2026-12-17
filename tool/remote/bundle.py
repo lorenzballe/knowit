@@ -8,8 +8,11 @@ The remote document is everything about the app that can change without a
 release: the update gate and the switches (`remote/app.json`), words that
 replace the build's own (`remote/strings/<language>.json`), the shelves of
 Explore (`remote/explore.json`), how cards look (`remote/looks.json`), days
-of Today played by hand (`remote/today.json`) and cards published from the
-server (`remote/cards/<id>/`, whose pages go to `web/cards/remote/`).
+of Today played by hand (`remote/today.json`), cards published from the
+server (`remote/cards/<id>/`, whose pages go to `web/cards/remote/`) and
+books (`remote/books/<id>/`: covers, new books, their summaries and voice,
+whose files go to `web/cards/remote/books/`, and whose covers and summaries
+the build carries too, in `assets/books/`).
 Each is checked by its own part of `tool/remote/check.py` first; nothing is
 written while any of them fails.
 
@@ -34,6 +37,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
 import check  # noqa: E402
+from parts import books as books_part  # noqa: E402
 from parts import cards as cards_part  # noqa: E402
 
 # The pages of the cards published from the server (parts/cards.py), each
@@ -54,6 +58,8 @@ def build(parts: dict) -> dict:
         body[name] = parts.get(name)
     # The cards go in without their pages, which are files of their own.
     body["cards"] = cards_part.published(body.get("cards"))
+    # And the books without their files.
+    body["books"] = books_part.published(body.get("books"))
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
     return {"schema": SCHEMA, "hash": digest, **{k: v for k, v in body.items() if k != "schema"}}
@@ -115,6 +121,40 @@ def write_pages(pages: dict[str, str | bytes]) -> None:
             path.write_bytes(_bytes(content))
 
 
+def _tree(root: Path) -> dict[str, Path]:
+    """Every file under [root], by its path from there."""
+    if not root.is_dir():
+        return {}
+    # A file whose name starts with a dot (.gitkeep) keeps a folder the
+    # build names, and is never the bundler's.
+    return {p.relative_to(root).as_posix(): p for p in root.rglob("*")
+            if p.is_file() and not p.name.startswith(".")}
+
+
+def tree_current(root: Path, files: dict[str, bytes]) -> bool:
+    """Whether [root] holds exactly [files], byte for byte."""
+    there = _tree(root)
+    if set(there) != set(files):
+        return False
+    return all(there[n].read_bytes() == data for n, data in files.items())
+
+
+def write_tree(root: Path, files: dict[str, bytes]) -> None:
+    """[root] as [files]: new ones written, gone ones taken away."""
+    for name, path in _tree(root).items():
+        if name not in files:
+            path.unlink()
+    for name, data in files.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists() or path.read_bytes() != data:
+            path.write_bytes(data)
+    if root.is_dir():
+        for d in sorted((p for p in root.rglob("*") if p.is_dir()), key=lambda p: -len(p.parts)):
+            if not any(d.iterdir()):
+                d.rmdir()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="only report whether the copies are current")
@@ -135,24 +175,30 @@ def main(argv: list[str] | None = None) -> int:
 
     pages = cards_part.pages_of(parts.get("cards"))
     pages_ok = pages_current(pages)
+    book_files = books_part.files_of(parts.get("books"))
+    book_assets = books_part.assets_of(parts.get("books"))
+    books_ok = tree_current(books_part.PUBLISHED, book_files) and tree_current(books_part.ASSETS, book_assets)
     embedded_ok = read_embedded() == text
     published_ok = PUBLISHED.exists() and PUBLISHED.read_text(encoding="utf-8") == text
     version_ok = VERSION.exists() and VERSION.read_text(encoding="utf-8") == version_note(doc)
     if args.check:
-        if embedded_ok and published_ok and version_ok and pages_ok:
+        if embedded_ok and published_ok and version_ok and pages_ok and books_ok:
             print(f"remote document {doc['hash']}: both copies current")
             return 0
         print("stale:" + ("" if embedded_ok else " lib/remote/embedded_config.dart")
               + ("" if published_ok else " web/remote/config.json")
               + ("" if version_ok else " web/remote/version.json")
-              + ("" if pages_ok else " web/cards/remote/"))
+              + ("" if pages_ok else " web/cards/remote/")
+              + ("" if books_ok else " web/cards/remote/books/ assets/books/"))
         print("run python3 tool/remote/bundle.py")
         return 1
 
-    if embedded_ok and published_ok and version_ok and pages_ok:
+    if embedded_ok and published_ok and version_ok and pages_ok and books_ok:
         print(f"remote document {doc['hash']}: nothing to do")
         return 0
     write_pages(pages)
+    write_tree(books_part.PUBLISHED, book_files)
+    write_tree(books_part.ASSETS, book_assets)
     EMBEDDED.parent.mkdir(parents=True, exist_ok=True)
     PUBLISHED.parent.mkdir(parents=True, exist_ok=True)
     EMBEDDED.write_text(render_dart(text), encoding="utf-8")

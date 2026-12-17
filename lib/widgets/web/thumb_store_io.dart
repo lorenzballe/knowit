@@ -11,13 +11,29 @@ export 'thumb_store_base.dart';
 /// when it runs short of room: a picture cleared is fetched again.
 ThumbStore thumbStoreOnThisPhone() => FileThumbStore();
 
+/// The files of the books the server added (lib/remote/remote_books.dart):
+/// their covers, summaries and recordings, in the app's own support
+/// directory, which the phone does not clear, so a book once complete stays
+/// complete offline. A few hundred at most.
+ThumbStore remoteBookStoreOnThisPhone() => FileThumbStore(
+  directory: getApplicationSupportDirectory,
+  folder: 'remote_books',
+  most: 2000,
+);
+
 /// One file per picture, under `card_thumbs/` in [directory]; the [most]
 /// most recently wanted are kept and the rest let go. A picture is named by
 /// its address, version and all, so a card drawn again is a new file and the
 /// old one goes in time.
 class FileThumbStore implements ThumbStore {
-  FileThumbStore({Future<Directory> Function()? directory, this.most = 700})
-    : _directory = directory ?? getApplicationCacheDirectory;
+  FileThumbStore({
+    Future<Directory> Function()? directory,
+    this.most = 700,
+    this.folder = 'card_thumbs',
+  }) : _directory = directory ?? getApplicationCacheDirectory;
+
+  /// The folder, in [directory], the files are kept in.
+  final String folder;
 
   /// How many pictures are kept, at the most: a few weeks of days, the
   /// reader's shelves and what Explore showed them, at some 40 KB each.
@@ -28,7 +44,7 @@ class FileThumbStore implements ThumbStore {
   int _writes = 0;
 
   Future<Directory> get _folder => _home ??= () async {
-    final Directory d = Directory('${(await _directory()).path}/card_thumbs');
+    final Directory d = Directory('${(await _directory()).path}/$folder');
     await d.create(recursive: true);
     return d;
   }();
@@ -55,6 +71,12 @@ class FileThumbStore implements ThumbStore {
 
   @override
   Future<bool> has(String name) async => (await _file(name)).exists();
+
+  @override
+  Future<String?> pathOf(String name) async {
+    final File f = await _file(name);
+    return await f.exists() ? f.path : null;
+  }
 
   @override
   Future<void> write(String name, Uint8List bytes) async {

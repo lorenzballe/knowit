@@ -1,0 +1,19 @@
+{
+ "id": "nature-book-on-the-origin-of-species-1",
+ "genre": "nature.evolution",
+ "strand": "nature.evolution.natural_selection",
+ "principle": "none",
+ "question": "Why did Darwin open a book about wild nature with pigeons?",
+ "answer": "Because breeders had already shown what selection can do. From the rock pigeon, fanciers had made pouters, fantails and tumblers so unlike each other that a naturalist would call them separate species. If people choosing a little each generation could do that, nature choosing all the time could do far more.",
+ "move": "Start from a change people have watched happen, then scale it up.",
+ "simply": "If a gardener can turn a wild cabbage into broccoli in a few centuries, imagine what a million years of weeding could do.",
+ "why": "Every new idea is easier to accept when it starts from something the listener has already seen.",
+ "keywords": ["artificial selection", "pigeons", "breeders", "variation"],
+ "era": "nineteenth",
+ "hook": "story",
+ "mood": "wonder",
+ "abstraction": "concrete",
+ "source": "Charles Darwin, On the Origin of Species, 1859",
+ "reference": "Charles Darwin, On the Origin of Species (Penguin Classics, 2009; first published 1859), chapter 1",
+ "written": "2026-12-17"
+}

@@ -86,16 +86,28 @@ abstract final class BookAudioClient {
   @visibleForTesting
   static void resetForTest() {
     call = _callable;
+    recorded = _noRecording;
     reachable = () => Cloud.ready;
     unconfigured.value = false;
   }
+
+  /// A part read aloud that is not the server's to make: a book the server
+  /// added with its own recordings (lib/remote/remote_books.dart), played
+  /// from the phone once kept, from the site until then. Null: ask the
+  /// server.
+  static Future<BookAudioReply?> Function(String book, int part) recorded =
+      _noRecording;
+
+  static Future<BookAudioReply?> _noRecording(String book, int part) async =>
+      null;
 
   static Future<BookAudioReply> _callable(
     String book,
     int part, {
     required String date,
     required int tz,
-  }) => _ask(book, part, date, tz, again: true);
+  }) async =>
+      await recorded(book, part) ?? await _ask(book, part, date, tz, again: true);
 
   static Future<BookAudioReply> _ask(
     String book,
