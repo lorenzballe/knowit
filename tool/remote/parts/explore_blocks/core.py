@@ -485,6 +485,13 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # (lib/widgets/learn_looks.dart): cards that train it. Works out its
     # own; in every other look, no section.
     "focus": shelf(),
+    # A shelf for one thing the reader wants to learn: cards that train it,
+    # the books for its area and the mini-courses of its themes. The app
+    # adds one or two a day itself (lib/explore/daily_rows.dart); a section
+    # placed here shows the day's first, or with `index` 1 its second, or
+    # the skill it names (`skill`, a key of lib/data/skills.dart) when the
+    # reader picked it. No skill picked and no aim, no section.
+    "learn-for": shelf("skill", "index"),
     # Cards that are short films (lib/data/video_cards.dart), opened to the
     # whole screen and played with a second tap: they are its own.
     "video-cards": shelf(),

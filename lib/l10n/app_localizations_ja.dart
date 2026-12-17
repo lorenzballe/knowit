@@ -8902,4 +8902,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get renewCancelAndroid => '自動更新されます。Google Playからいつでも解約できます。';
+
+  @override
+  String learnForShelf(String skill) {
+    return '学びたいこと：$skill';
+  }
+
+  @override
+  String get learnForLine => '学びたいことのためのカード、本、ミニコース。';
+
+  @override
+  String get libraryForYou => 'おすすめ';
 }

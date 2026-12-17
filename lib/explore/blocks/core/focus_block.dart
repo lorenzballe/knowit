@@ -40,8 +40,12 @@ class FocusBlock extends ExploreBlock with SectionLayout {
     // the goal often share cards, and one card twice in two rows reads as
     // a slip.
     final Set<String> aimShows = {
-      if (Goal.of(app.goal) case final Goal aim)
-        for (final Pill p in aim.cardsFor(app.today, app.seenIds)) p.id,
+      if (app.aims.isNotEmpty)
+        for (final Pill p in Goal.ofDayAmong(
+          app.aims,
+          app.today,
+        ).cardsFor(app.today, app.seenIds))
+          p.id,
     };
     final List<Pill> cards = [
       for (final Pill p in practiceCards(app, skill, count: 20))

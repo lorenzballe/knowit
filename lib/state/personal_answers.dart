@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../analytics.dart';
+import '../data/goals.dart';
 import '../screens/mix_screen.dart' show kMixSubjects;
 import 'app_state.dart';
 
@@ -47,6 +48,16 @@ class PersonalAnswers {
     ReadWhen.morning => '08:00',
     ReadWhen.lunch => '12:30',
     ReadWhen.evening => '20:30',
+  };
+
+  /// The areas of life (lib/data/goals.dart) each reason stands for, while
+  /// the reader has picked none of their own (AppState.aims): learning for
+  /// work is business, and the day's decisions; to have something to say,
+  /// people, and the news. Curiosity takes no area: every one in turn.
+  static List<Goal> goalsOf(LearnWhy? why) => switch (why) {
+    LearnWhy.work => const [Goal.business, Goal.decide],
+    LearnWhy.impress => const [Goal.people, Goal.news],
+    LearnWhy.curiosity || null => const [],
   };
 
   /// The subjects each reason leans to, and by how much.

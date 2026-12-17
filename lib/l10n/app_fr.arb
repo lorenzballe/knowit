@@ -2148,5 +2148,8 @@
   "lessonListen": "Écouter cette leçon",
   "audioForward15": "Avancer de 15 secondes",
   "renewCancelIos": "Renouvellement automatique. Résiliable à tout moment dans Réglages.",
-  "renewCancelAndroid": "Renouvellement automatique. Résiliable à tout moment dans Google Play."
+  "renewCancelAndroid": "Renouvellement automatique. Résiliable à tout moment dans Google Play.",
+  "learnForShelf": "À apprendre : {skill}",
+  "learnForLine": "Des cartes, des livres et des mini-cours pour ce que tu veux apprendre.",
+  "libraryForYou": "Pour toi"
 }

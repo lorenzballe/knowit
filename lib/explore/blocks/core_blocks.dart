@@ -15,6 +15,7 @@ import 'core/focus_block.dart';
 import 'core/founders_block.dart';
 import 'core/goal_block.dart';
 import 'core/learn_block.dart';
+import 'core/learn_for_block.dart';
 import 'core/like_saved_block.dart';
 import 'core/line_block.dart';
 import 'core/maths_daily_block.dart';
@@ -53,4 +54,5 @@ const List<ExploreBlock> blocks = [
   VideoCardsBlock(),
   CoursesBlock(),
   LearnBlock(),
+  LearnForBlock(),
 ];

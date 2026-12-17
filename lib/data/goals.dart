@@ -3,6 +3,15 @@ import 'pill_bank.dart';
 import 'pills_repository.dart' show dealableOn;
 import 'topics.dart';
 
+/// The day's number, counted from 1 January 2026 on the calendar (in UTC,
+/// so a change of the clocks never makes two days one): what every choice
+/// that turns with the day is seeded from.
+int dayOrdinal(DateTime day) => DateTime.utc(
+  day.year,
+  day.month,
+  day.day,
+).difference(DateTime.utc(2026)).inDays;
+
 /// How many goals a reader can hold at once: enough for a person's few
 /// real aims, few enough that each still has its shelf and its lean.
 const int kMostGoals = 3;
@@ -132,12 +141,14 @@ enum Goal {
   /// The area Explore shows on [day]: each in turn, a day each, the same
   /// for everybody.
   static Goal ofDay(DateTime day) =>
-      Goal.values[DateTime(
-            day.year,
-            day.month,
-            day.day,
-          ).difference(DateTime(2026)).inDays %
-          Goal.values.length];
+      Goal.values[dayOrdinal(day) % Goal.values.length];
+
+  /// The area "Useful for" shows on [day] to a reader who aims at [aims]:
+  /// each of theirs in turn, a day each, so a reader with two or three
+  /// never meets the same one two days running; with none, every area in
+  /// turn ([ofDay]).
+  static Goal ofDayAmong(List<Goal> aims, DateTime day) =>
+      aims.isEmpty ? ofDay(day) : aims[dayOrdinal(day) % aims.length];
 
   /// The area [p] pays off in, when it is one of the area's own (in its
   /// genres, or training one of its moves): the closest, and of two as

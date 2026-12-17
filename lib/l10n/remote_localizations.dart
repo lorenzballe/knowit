@@ -8922,4 +8922,16 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get renewCancelAndroid =>
       _words.text('renewCancelAndroid') ?? _base.renewCancelAndroid;
+
+  @override
+  String learnForShelf(String skill) =>
+      _words.format('learnForShelf', localeName, {'skill': skill}) ??
+      _base.learnForShelf(skill);
+
+  @override
+  String get learnForLine => _words.text('learnForLine') ?? _base.learnForLine;
+
+  @override
+  String get libraryForYou =>
+      _words.text('libraryForYou') ?? _base.libraryForYou;
 }

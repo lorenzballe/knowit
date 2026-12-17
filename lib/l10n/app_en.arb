@@ -9881,5 +9881,11 @@
   "renewCancelIos": "Renews automatically. Cancel any time in Settings.",
   "renewCancelAndroid": "Renews automatically. Cancel any time in Google Play.",
   "@renewCancelIos": {"description": "One line under the subscribe button on iPhone: the plan renews by itself, and where to cancel (the Settings app)."},
-  "@renewCancelAndroid": {"description": "One line under the subscribe button on Android: the plan renews by itself, and where to cancel (Google Play)."}
+  "@renewCancelAndroid": {"description": "One line under the subscribe button on Android: the plan renews by itself, and where to cancel (Google Play)."},
+  "learnForShelf": "To learn: {skill}",
+  "learnForLine": "Cards, books and mini-courses for what you want to learn.",
+  "libraryForYou": "For you",
+  "@learnForShelf": {"description": "Explore: a shelf for one skill the reader picked in What you want to learn (cards, books and mini-courses for it). skill is the skill's name, as skillName gives it.", "placeholders": {"skill": {"type": "String"}}},
+  "@learnForLine": {"description": "Explore: the line under a shelf for one skill the reader wants to learn."},
+  "@libraryForYou": {"description": "The books' library: the chip that narrows the shelf to the books recommended for the reader's own areas. Short."}
 }

@@ -8941,4 +8941,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get renewCancelAndroid => '자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요.';
+
+  @override
+  String learnForShelf(String skill) {
+    return '배우고 싶은 것: $skill';
+  }
+
+  @override
+  String get learnForLine => '배우고 싶은 것을 위한 카드, 책, 미니 코스.';
+
+  @override
+  String get libraryForYou => '추천';
 }

@@ -17,12 +17,13 @@ import 'held.dart';
 
 /// Where a card pays off in a life (lib/data/goals.dart), on Explore for
 /// every subject, under the same words its cards carry on their backs:
-/// "Useful for: Money and shopping". The reader's own area, every day, once
-/// they have said on the profile where they want to see more clearly
-/// (lib/widgets/aim_picker.dart), and Explore puts it among the first
-/// shelves ([withAimShelf]); where the server's Explore names the block
-/// for a reader who has said nothing, an area a day, each in turn, the same
-/// for everybody.
+/// "Useful for: Money and shopping". For a reader who aims somewhere
+/// (AppState.aims: the areas picked on the profile, read from what they
+/// want to learn, or, with neither, from why they said they learn), one of
+/// their areas a day, each in turn, so two or three never show the same
+/// one two days running, and Explore puts it among the first shelves
+/// ([withAimShelf]); for a reader who aims nowhere, every area in turn, an
+/// area a day, the same for everybody (Goal.ofDayAmong).
 class GoalBlock extends ExploreBlock with SectionLayout {
   const GoalBlock();
 
@@ -38,7 +39,7 @@ class GoalBlock extends ExploreBlock with SectionLayout {
     if (host.subject != null) return null;
     final AppState app = host.app;
     final l = context.l10n;
-    final Goal area = Goal.of(app.goal) ?? Goal.ofDay(app.today);
+    final Goal area = Goal.ofDayAmong(app.aims, app.today);
     // Held for the day: a card read and come back from stays in its place.
     final List<Pill> cards = held(
       app,
@@ -89,7 +90,7 @@ class GoalBlock extends ExploreBlock with SectionLayout {
 /// skill has its shelf there too, over the goal's (FocusBlock).
 List<ExploreSection> withAimShelf(AppState app, List<ExploreSection> sections) {
   final bool aim =
-      Goal.of(app.goal) != null && !sections.any((s) => s.block == 'goal');
+      app.aims.isNotEmpty && !sections.any((s) => s.block == 'goal');
   final bool focus =
       DebugLooks.learnPicked == LearnLook.weekly &&
       !sections.any((s) => s.block == 'focus');

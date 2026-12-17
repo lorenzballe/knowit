@@ -9379,4 +9379,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get renewCancelAndroid =>
       'Se renueva sola. Cancela cuando quieras en Google Play.';
+
+  @override
+  String learnForShelf(String skill) {
+    return 'Para aprender: $skill';
+  }
+
+  @override
+  String get learnForLine =>
+      'Tarjetas, libros y minicursos para lo que quieres aprender.';
+
+  @override
+  String get libraryForYou => 'Para ti';
 }
