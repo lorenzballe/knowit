@@ -1410,15 +1410,10 @@ class _Option extends StatelessWidget {
               color: lit
                   ? ink.ink
                   : state == _OptionState.wrong
-                  ? ink.ink.withValues(alpha: 0)
+                  // The wrong pick is a deeper fill, never a line.
+                  ? ink.ink.withValues(alpha: 0.16)
                   : ink.fill,
               borderRadius: BorderRadius.circular(letter == null ? 14 : 18),
-              border: Border.all(
-                color: state == _OptionState.wrong
-                    ? ink.ink
-                    : ink.ink.withValues(alpha: 0),
-                width: 2,
-              ),
             ),
             child: Row(
               children: [
@@ -2883,9 +2878,8 @@ class _OutlineButton extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: filled ? ink.ink : null,
+          color: filled ? ink.ink : ink.ink.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: ink.ink, width: 1.6),
         ),
         child: Text(
           label,
