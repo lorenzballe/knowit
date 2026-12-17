@@ -171,6 +171,14 @@ Future<List<String>> play(
 
 bool _always(int i) => true;
 
+/// What a subject's own three are picked for: the reader as the host has
+/// them.
+DailyReader readerOf(BetsTestHost host) => DailyReader(
+  seen: host.app.seenIds,
+  answered: {for (final e in host.app.answers.entries) e.key: e.value.response},
+  aims: host.app.aims,
+);
+
 void main() {
   setUp(() {
     // ignore: invalid_use_of_visible_for_testing_member
@@ -378,8 +386,10 @@ void main() {
       expect(dealt([science[0], art, science[1], science[2]]), [
         for (final p in science) p.id,
       ]);
+      // Too few named: the subject's own three, picked for the reader.
       expect(dealt([science[0], art, science[1]]), [
-        for (final p in DailyDeal.three(sunday, 'science')) p.id,
+        for (final p in DailyDeal.personal(sunday, 'science', readerOf(host)))
+          p.id,
       ]);
     });
 
@@ -687,10 +697,16 @@ void main() {
     final MemoryDailyStore store = MemoryDailyStore(judge: judge);
     DailyCrowd.useForTest(store);
     final BetsTestHost host = await start(tester, subject: 'Science');
+    final List<String> picked = [
+      for (final p in DailyDeal.personal(sunday, 'science', readerOf(host)))
+        p.id,
+    ];
     await show(tester, host);
     expect(find.text(l.threeTitle.toUpperCase()), findsOneWidget);
+    // Picked for the reader, so said so; never "the same for everyone".
+    expect(find.text(l.threePicked), findsOneWidget);
     final List<String> ids = await play(tester, count: 3);
-    expect(ids, [for (final p in DailyDeal.three(sunday, 'science')) p.id]);
+    expect(ids, picked);
     expect(ids.every((id) => PillBank.byId(id)!.topic == 'Science'), isTrue);
     expect(textOf(tester, 'three-score'), '300');
     expect(find.text(l.dailyOf(300)), findsOneWidget);

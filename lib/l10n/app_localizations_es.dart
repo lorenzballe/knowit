@@ -9400,4 +9400,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Para ti';
+
+  @override
+  String get threePicked => 'Elegidas para ti hoy. Un minuto, más o menos.';
+
+  @override
+  String get slotTitle => 'La elección de hoy';
+
+  @override
+  String get slotSame => 'Lo mismo para todos hoy.';
+
+  @override
+  String get slotPicked => 'Elegidas para ti hoy.';
+
+  @override
+  String get slotOpen => 'Abrir';
+
+  @override
+  String get slotWatch => 'Ver';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n preguntas. Una puntuación.',
+      one: 'Una pregunta. Una puntuación.',
+    );
+    return '$_temp0';
+  }
 }

@@ -21,6 +21,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,7 +30,14 @@ import '../../../analytics.dart';
 import '../../../data/explore_mix.dart' show subjectKeyOf;
 import '../../../data/pill_bank.dart';
 import '../../../data/pills_repository.dart' show dateKey;
-import '../../../data/topics.dart' show topicKeyForName;
+import '../../../courses/course_catalog.dart' show CourseCatalog;
+import '../../../courses/courses.dart' show Course;
+import '../../../courses/courses_screen.dart' show openCourse, openCourses;
+import '../../../data/books.dart' show CardBook, booksOf, bookOfTheWeek;
+import '../../../data/topics.dart' show kTopics, topicKeyForName;
+import '../../../data/video_cards.dart';
+import '../../../screens/mix_screen.dart' show kMixSubjects;
+import '../core/books_block.dart' show openBookPage;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../sync/daily_crowd.dart';
@@ -44,12 +52,14 @@ import 'bet_host.dart';
 import 'bets_day.dart';
 import 'block.dart';
 import 'daily_deal.dart';
+import 'daily_slot.dart';
 import 'deal.dart';
 import 'five_challenge.dart';
 import 'parts.dart';
 import '../../../l10n/dates.dart';
 
 part 'challenge_play.dart';
+part 'slot_cover.dart';
 
 /// What a guess is worth: a hundred for the answer itself, three fewer for
 /// every point off, nothing past thirty-three; in tens, so a day's score
@@ -252,15 +262,25 @@ class ThreeBlock extends BetBlock {
   @override
   String line(AppLocalizations l, BetSection shelf) => l.threeSame;
 
+  /// The subject of the page [host] is showing, as a key; '' on Explore
+  /// for every subject; null on a page this build has no subject for.
+  String? _pageOf(ExploreHost host) {
+    final String? subject = host.subject;
+    if (subject == null) return '';
+    return topicKeyForName(subject);
+  }
+
   /// The game on the page [host] is showing: the five on Explore for every
   /// subject, the subject's three on its page; null on a page this build
-  /// has no subject for.
-  DailyGame? gameOf(ExploreHost host) {
+  /// has no subject for. As many cards as the day's slot holds.
+  DailyGame? gameOf(ExploreHost host, [BetSection? shelf]) {
     final String day = BetsDay.instance.today;
-    final String? subject = host.subject;
-    if (subject == null) return DailyGame.five(day);
-    final String? key = topicKeyForName(subject);
-    return key == null ? null : DailyGame.three(day, key);
+    final String? page = _pageOf(host);
+    if (page == null) return null;
+    final int? size = shelf == null ? null : dayOf(host, shelf)?.cards.length;
+    return page.isEmpty
+        ? DailyGame.five(day, size: size)
+        : DailyGame.three(day, page, size: size);
   }
 
   /// The cards a section names, when it names enough of them for [game]:
@@ -282,39 +302,122 @@ class ThreeBlock extends BetBlock {
     return out.length == game.size ? out : null;
   }
 
-  /// The day's deal for [game], from the date alone.
-  List<Pill> _dealt(DailyGame game) {
+  /// The day's deal for [game] when nothing names its cards: the five from
+  /// the date alone, the same for everyone; a subject's three picked for
+  /// the reader from the subject's own (DailyDeal.personal).
+  List<Pill> _dealt(ExploreHost host, DailyGame game) {
     final DateTime now = BetsDay.instance.now;
-    return game.subject == null
-        ? DailyDeal.five(now)
-        : DailyDeal.three(now, game.subject!);
+    if (game.subject == null) return DailyDeal.five(now);
+    final app = host.app;
+    return DailyDeal.personal(
+      now,
+      game.subject!,
+      DailyReader(
+        seen: app.seenIds,
+        answered: {
+          for (final MapEntry<String, Answer> a in app.answers.entries)
+            a.key: a.value.response,
+        },
+        aims: app.aims,
+      ),
+    );
   }
 
-  /// [game]'s cards: the ones the section names, when it names enough;
-  /// otherwise the day's deal. Kept for the day, so a bank that arrives at
-  /// noon never changes a game half played, and every other shelf of bets
-  /// leaves them alone.
-  List<Pill> cardsOf(ExploreHost host, BetSection shelf, DailyGame game) {
+  /// The day's slot on the page [host] is showing: what the remote
+  /// document picks for the page and the day (daily_slot.dart), the cards
+  /// a section names, or the build's own deal; the cards kept for the day,
+  /// so a bank that arrives at noon never changes a game half played, and
+  /// every other shelf of bets leaves them alone. Null on a page with no
+  /// subject this build knows, or with no cards.
+  ({List<Pill> cards, SlotPick? pick, bool personal, SlotFormat format})? dayOf(
+    ExploreHost host,
+    BetSection shelf, {
+    bool keep = false,
+  }) {
+    final String? page = _pageOf(host);
+    if (page == null) return null;
+    final String? subject = page.isEmpty ? null : page;
+    final BetsDay day = BetsDay.instance;
+    final DailySlot slot = DailySlot.of(shelf.section);
+    SlotPick? pick = slot.pickFor(subject, day.now);
+    if (pick != null && !pick.known) pick = null;
+    final DailyGame standard = subject == null
+        ? DailyGame.five(day.today)
+        : DailyGame.three(day.today, subject);
+    if (pick == null) return _fallback(host, shelf, standard, keep: keep);
+    final String key = shelf.dealKey(host, 'daily~${pick.signature}');
+    final List<String>? kept = day.deal(key);
+    List<Pill>? cards;
+    if (kept != null) {
+      cards = [
+        for (final String id in kept)
+          if (slotCard(id, host.language) case final Pill p) p,
+      ];
+    }
+    if (cards == null || cards.isEmpty) {
+      cards = slotCards(
+        pick,
+        subject: subject,
+        date: day.now,
+        language: host.language,
+        defaultCount: standard.size,
+      );
+      // A pick that comes to no card here: the build's own day.
+      if (cards.isEmpty) return _fallback(host, shelf, standard, keep: keep);
+      if (keep) day.keepDeal(key, [for (final Pill p in cards) p.id]);
+    }
+    return (
+      cards: cards,
+      pick: pick,
+      personal: false,
+      format: pick.format ?? SlotFormat.quiz,
+    );
+  }
+
+  /// The build's own day: the cards the section names, else the deal.
+  ({List<Pill> cards, SlotPick? pick, bool personal, SlotFormat format})?
+  _fallback(
+    ExploreHost host,
+    BetSection shelf,
+    DailyGame game, {
+    required bool keep,
+  }) {
     final BetsDay day = BetsDay.instance;
     final String key = shelf.dealKey(host, 'daily');
+    final List<Pill>? named = _named(host, shelf, game);
+    final bool personal = named == null && game.subject != null;
     final List<String>? kept = day.deal(key);
+    List<Pill> cards;
     if (kept != null) {
-      return [
+      cards = [
         for (final String id in kept)
           if (PillBank.byId(id) case final Pill p) p,
       ];
+    } else {
+      cards = named ?? _dealt(host, game);
+      if (keep && cards.isNotEmpty) {
+        day.keepDeal(key, [for (final Pill p in cards) p.id]);
+      }
     }
-    final List<Pill> cards = _named(host, shelf, game) ?? _dealt(game);
-    day.keepDeal(key, [for (final Pill p in cards) p.id]);
-    return cards;
+    // The five is five or nothing; a subject with fewer than three plays
+    // what it has.
+    if (cards.isEmpty) return null;
+    if (game.subject == null && cards.length < game.size) return null;
+    return (
+      cards: cards,
+      pick: null,
+      personal: personal,
+      format: SlotFormat.quiz,
+    );
   }
 
+  /// [game]'s cards, kept for the day (see [dayOf]).
+  List<Pill> cardsOf(ExploreHost host, BetSection shelf, DailyGame game) =>
+      dayOf(host, shelf, keep: true)?.cards ?? const [];
+
   @override
-  bool canShow(ExploreHost host, BetSection shelf) {
-    final DailyGame? game = gameOf(host);
-    if (game == null) return false;
-    return (_named(host, shelf, game) ?? _dealt(game)).length == game.size;
-  }
+  bool canShow(ExploreHost host, BetSection shelf) =>
+      dayOf(host, shelf) != null;
 
   /// Never asked: [shelfOf] draws the game, which plays cards that have no
   /// number for an answer as well.
@@ -326,25 +429,46 @@ class ThreeBlock extends BetBlock {
     List<BetAnswer> cards,
   ) => const SizedBox.shrink();
 
-  /// No shelf's head: the card says what it is itself.
+  /// No shelf's head: the card says what it is itself. A quiz is the day's
+  /// game; any other format a cover that opens its cards (slot_cover.dart).
   @override
   Widget? shelfOf(BuildContext context, ExploreHost host, BetSection shelf) {
-    final DailyGame? game = gameOf(host);
-    if (game == null) return null;
-    final List<Pill> cards = cardsOf(host, shelf, game);
-    if (cards.length < game.size) return null;
+    final today = dayOf(host, shelf, keep: true);
+    if (today == null) return null;
+    final String? page = _pageOf(host);
+    if (page == null) return null;
+    final List<Pill> cards = today.cards;
+    final DailyGame game = page.isEmpty
+        ? DailyGame.five(BetsDay.instance.today, size: cards.length)
+        : DailyGame.three(BetsDay.instance.today, page, size: cards.length);
     unawaited(ThreeDays.instance.load());
-    return Padding(
-      key: ValueKey('bets-${shelf.section.id}'),
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-      child: ListenableBuilder(
-        listenable: Listenable.merge([
-          BetsDay.instance,
-          ThreeDays.instance,
-          host.app,
-        ]),
-        builder: (context, _) =>
-            DailyCard(host: host, shelf: shelf, game: game, cards: cards),
+    return SlotScope(
+      slot: DailySlot.of(shelf.section),
+      pick: today.pick,
+      personal: today.personal,
+      child: Padding(
+        key: ValueKey('bets-${shelf.section.id}'),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+        child: today.format == SlotFormat.quiz
+            ? ListenableBuilder(
+                listenable: Listenable.merge([
+                  BetsDay.instance,
+                  ThreeDays.instance,
+                  host.app,
+                ]),
+                builder: (context, _) => DailyCard(
+                  host: host,
+                  shelf: shelf,
+                  game: game,
+                  cards: cards,
+                ),
+              )
+            : SlotCover(
+                host: host,
+                section: shelf.section,
+                cards: cards,
+                format: today.format,
+              ),
       ),
     );
   }
@@ -454,17 +578,6 @@ class _DailyStep extends StatelessWidget {
   final bool bare;
 
   bool get _last => at == cards.length - 1;
-
-  /// A bet as it might come in, unseen: the room what it comes to takes.
-  Bet _ghostBet(Pill pill) => Bet(
-    kind: kDailyBet,
-    section: shelf.id,
-    pill: pill.id,
-    said: pill.challenge is PickOne ? '0' : '50',
-    right: false,
-    facts: const {},
-    at: 0,
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -618,8 +731,21 @@ class _DailyStep extends StatelessWidget {
               color: ink.ink,
             ),
           ),
-        BetWhy(pill, ink: ink),
-        const SizedBox(height: 14),
+        // Why, at a size that is read, not a small print.
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            firstLines(pill.answer, max: null),
+            key: ValueKey('three-explained-${pill.id}'),
+            style: AppText.body(
+              size: 14.5,
+              weight: FontWeight.w500,
+              height: 1.42,
+              color: ink.ink.withValues(alpha: 0.8),
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
         BetButton(
           key: const ValueKey('three-next'),
           label: _last ? l.threeSeeScore : l.threeNext,
@@ -649,7 +775,8 @@ class _DailyStep extends StatelessWidget {
         if (!bare)
           Center(
             child: Text(
-              game.kind == DailyGameKind.five ? l.fiveSame : l.threeSame,
+              dailyLine(context, game, cards.length),
+              key: const ValueKey('three-line'),
               textAlign: TextAlign.center,
               style: AppText.body(size: 12, color: ink.sub),
             ),
@@ -671,80 +798,115 @@ class _DailyStep extends StatelessWidget {
       );
     }
 
-    return Container(
-      key: ValueKey('three-card-${pill.id}'),
-      decoration: bare
-          ? null
-          : BoxDecoration(
-              color: ink.ground,
-              borderRadius: BorderRadius.circular(26),
-              border: ink.edge,
+    // The card on a subject's page: as tall as what it holds, or, where
+    // the day's slot asks for more room (tall, hero), at least that tall,
+    // the question set larger and balanced in the room over the answers,
+    // which stay at the foot with the button. Never a band of nothing
+    // under the last line: what an answer comes to grows the card, gently.
+    final SlotScope? scope = SlotScope.maybeOf(context);
+    final SlotHeight height = scope?.height ?? SlotHeight.standard;
+    final double least = math.max(0, slotLeast(context, height) - 36);
+    final bool roomy = least > 0;
+    final (double qMax, int qLines) = switch (height) {
+      SlotHeight.compact => (20.0, 4),
+      SlotHeight.standard => (26.0, 5),
+      SlotHeight.tall || SlotHeight.hero => (34.0, 7),
+    };
+    final String? subtitle = scope?.text('subtitle', host.language);
+    final Widget top = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _DailyHead(game: game, at: at, of: cards.length, ink: ink),
+        if (subtitle != null) ...[
+          const SizedBox(height: 10),
+          Text(
+            subtitle,
+            key: const ValueKey('three-subtitle'),
+            style: AppText.body(
+              size: 14,
+              weight: FontWeight.w600,
+              height: 1.35,
+              color: ink.sub,
             ),
-      padding: bare
-          ? EdgeInsets.zero
-          : const EdgeInsets.fromLTRB(20, 18, 20, 18),
+          ),
+        ],
+        SizedBox(height: height == SlotHeight.compact ? 10 : 14),
+        // The card's subject, as its own head says it.
+        Row(
+          children: [
+            CardMark(pill: pill, size: 14, ink: ink.mark),
+            const SizedBox(width: 7),
+            Flexible(
+              child: Text(
+                l.subjectOf(pill.topic).toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.label(
+                  size: 10.5,
+                  spacing: 1.3,
+                  color: ink.ink.withValues(alpha: 0.72),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+    final Widget question = Padding(
+      padding: EdgeInsets.only(top: height == SlotHeight.compact ? 8 : 10),
+      child: LayoutBuilder(
+        builder: (context, box) => Text(
+          pill.question,
+          key: ValueKey('three-question-${pill.id}'),
+          style: questionStyle(
+            questionSizeFor(
+              context,
+              pill.question,
+              box.maxWidth,
+              max: qMax,
+              min: 17,
+              lines: qLines,
+            ),
+            ink.ink,
+          ),
+        ),
+      ),
+    );
+    final Widget bottom = Padding(
+      padding: EdgeInsets.only(top: height == SlotHeight.compact ? 14 : 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (!bare) ...[
-            _DailyHead(game: game, at: at, of: cards.length, ink: ink),
-            const SizedBox(height: 12),
-          ],
-          // The card's subject, as its own head says it.
-          Row(
-            children: [
-              CardMark(pill: pill, size: bare ? 18 : 14, ink: ink.mark),
-              SizedBox(width: bare ? 9 : 7),
-              Flexible(
-                child: Text(
-                  l.subjectOf(pill.topic).toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: bare ? 12 : 10.5,
-                    spacing: 1.3,
-                    color: ink.ink.withValues(alpha: 0.72),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: bare ? 14 : 8),
-          LayoutBuilder(
-            builder: (context, box) => Text(
-              pill.question,
-              style: questionStyle(
-                questionSizeFor(
-                  context,
-                  pill.question,
-                  box.maxWidth,
-                  max: bare ? 30 : 22,
-                  min: bare ? 20 : 17,
-                  lines: bare ? 6 : 4,
-                ),
-                ink.ink,
-              ),
-            ),
-          ),
-          SizedBox(height: bare ? 26 : 14),
           game0,
-          SizedBox(height: bare ? 22 : 14),
-          // The button to lock in, and what the pick came to, in a foot of
-          // one height: locking in changes nothing of the card's size.
+          const SizedBox(height: 14),
           BetFoot(
             state: laid ? 'laid' : 'open',
             shown: Column(
+              key: ValueKey('three-foot-${pill.id}'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: foot,
             ),
-            room: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: laid ? openFoot() : laidFoot(_ghostBet(pill)),
-              ),
-            ],
           ),
         ],
+      ),
+    );
+    return AnimatedSize(
+      duration: betMotion(context, 260),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: Container(
+        key: ValueKey('three-card-${pill.id}'),
+        decoration: BoxDecoration(
+          color: ink.ground,
+          borderRadius: BorderRadius.circular(26),
+          border: ink.edge,
+        ),
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
+        child: SlotSpread(
+          least: least,
+          balance: roomy,
+          children: [top, question, bottom],
+        ),
       ),
     );
   }
@@ -1343,10 +1505,7 @@ class _DailyHead extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: BetKicker(
-            game.kind == DailyGameKind.five ? l.fiveTitle : l.threeTitle,
-            color: ink.ink,
-          ),
+          child: BetKicker(dailyTitle(context, game, of), color: ink.ink),
         ),
         BetKicker(l.threeStep(at + 1, of), color: ink.ink),
         const SizedBox(width: 8),
@@ -1369,6 +1528,39 @@ class _DailyHead extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The slot's title: the remote document's for the page and the day, else
+/// Today's challenge or Today's three, and Today's pick for any other
+/// number of cards.
+String dailyTitle(BuildContext context, DailyGame game, int count) {
+  final l = context.l10n;
+  final SlotScope? scope = SlotScope.maybeOf(context);
+  final String? remote = scope?.text(
+    'title',
+    Localizations.localeOf(context).languageCode,
+  );
+  if (remote != null) return remote;
+  if (game.kind == DailyGameKind.five) return l.fiveTitle;
+  return count == 3 ? l.threeTitle : l.slotTitle;
+}
+
+/// The line under the slot's button: the remote document's, else whether
+/// the cards are the same for everyone today (a remote pick, the five) or
+/// picked for this reader (a subject's own three, by default).
+String dailyLine(BuildContext context, DailyGame game, int count) {
+  final l = context.l10n;
+  final SlotScope? scope = SlotScope.maybeOf(context);
+  final String? remote = scope?.text(
+    'line',
+    Localizations.localeOf(context).languageCode,
+  );
+  if (remote != null) return remote;
+  final bool personal = scope?.personal ?? false;
+  if (personal) return count == 3 ? l.threePicked : l.slotPicked;
+  if (game.kind == DailyGameKind.five && count == 5) return l.fiveSame;
+  if (game.kind == DailyGameKind.three && count == 3) return l.threeSame;
+  return l.slotSame;
 }
 
 /// The last card is in: the score kept, the play sent to be counted, and
@@ -1399,6 +1591,9 @@ void finishDaily(DailyGame game, List<Pill> cards) {
 /// so one the server could not take is tried again at the next.
 void sendDaily(DailyGame game, List<Pill> cards) {
   if (ThreeDays.instance.counted(game)) return;
+  // A slot of another number, or of cards the server would not take as
+  // the game, is scored on the phone alone (DailyGame.countable).
+  if (!game.countable(cards)) return;
   final BetsDay day = BetsDay.instance;
   final List<(String, String)> said = [
     for (final Pill c in cards)
@@ -1674,8 +1869,13 @@ class _DailyResultState extends State<DailyResult> {
                     counts: counts,
                     ink: ink,
                     numbers: n,
-                    onTap: () =>
-                        widget.host.open(widget.shelf.section, widget.cards, c),
+                    onTap: () => openSlotCard(
+                      context,
+                      widget.host,
+                      widget.shelf.section,
+                      widget.cards,
+                      c,
+                    ),
                   ),
               ],
               const SizedBox(height: 12),
@@ -1946,8 +2146,13 @@ class _DailyResultState extends State<DailyResult> {
     );
   }
 
-  void _openWhy() =>
-      widget.host.open(widget.shelf.section, widget.cards, widget.cards.first);
+  void _openWhy() => openSlotCard(
+    context,
+    widget.host,
+    widget.shelf.section,
+    widget.cards,
+    widget.cards.first,
+  );
 
   /// Question by question, on a sheet: where the score stands in full,
   /// with the spread of today's players, yesterday's, and the five.
@@ -2043,7 +2248,13 @@ class _DailyResultState extends State<DailyResult> {
                   numbers: n,
                   onTap: () {
                     Navigator.of(sheet).pop();
-                    widget.host.open(widget.shelf.section, widget.cards, c);
+                    openSlotCard(
+                      context,
+                      widget.host,
+                      widget.shelf.section,
+                      widget.cards,
+                      c,
+                    );
                   },
                 ),
             ],
@@ -2058,7 +2269,9 @@ class _DailyResultState extends State<DailyResult> {
     key: const ValueKey('three-why'),
     label: l.threeWhy,
     ink: ink,
-    onTap: () => widget.host.open(
+    onTap: () => openSlotCard(
+      context,
+      widget.host,
       widget.shelf.section,
       widget.cards,
       widget.cards.first,
