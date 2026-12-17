@@ -9013,4 +9013,22 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'このメッセージを非表示';
+
+  @override
+  String get messageOpen => '開く';
+
+  @override
+  String get messageNotNow => '今はしない';
+
+  @override
+  String get playerBack15 => '15秒戻る';
+
+  @override
+  String get playerForward15 => '15秒進む';
+
+  @override
+  String get archiveSearchEvery => 'すべてのカードを検索';
 }

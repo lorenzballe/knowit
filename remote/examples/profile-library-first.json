@@ -1,0 +1,10 @@
+{"_": "Profile with the library and the cards straight under the record, the reader's settings after them; the books' lines hidden; the library's head named \"Your shelf\". For readers on the free plan, the offer goes under the library instead.",
+ "layouts": [
+  {"audience": {"plus": false},
+   "order": ["top", "messages", "library", "plus", "cards", "more", "nudge"],
+   "hidden": ["takeaways"],
+   "titles": {"library": {"en": "Your shelf", "it": "Il tuo scaffale"}}},
+  {"order": ["top", "messages", "library", "cards", "more", "nudge"],
+   "hidden": ["takeaways"],
+   "titles": {"library": {"en": "Your shelf", "it": "Il tuo scaffale"}}}
+ ]}

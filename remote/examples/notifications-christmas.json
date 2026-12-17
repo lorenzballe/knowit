@@ -1,0 +1,7 @@
+{"_": "Christmas Eve's and Christmas Day's nudge in our own words, the day's question under it; and no Monday book.",
+ "days": [
+  {"dates": ["2026-12-24", "2026-12-25"],
+   "title": {"en": "A card under the tree", "it": "Una carta sotto l'albero"},
+   "body": {"en": "{question}", "it": "{question}"}}
+ ],
+ "off": ["book"]}

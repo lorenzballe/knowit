@@ -25,7 +25,7 @@ ROOT = HERE.parent.parent.parent
 BANK = ROOT / "tool" / "cards" / "bank"
 
 AUDIENCE_KEYS = {
-    "platforms", "minBuild", "maxBuild", "languages", "plus", "minDays", "maxDays",
+    "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
     "from", "until", "weekdays", "hours", "rollout", "salt", "all", "any", "not",
 }
 

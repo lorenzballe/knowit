@@ -22,7 +22,9 @@
   "week.sunday": {"default": false},
   "calibration.early": {"default": true},
   "firstRun.loves": {"default": true},
-  "parts.offer": {"default": true}
+  "parts.offer": {"default": true},
+  "widget.ask": {"default": true},
+  "comeback": {"default": true}
  },
  "tunables": {
   "push.askGapDays": {"type": "count", "default": 3, "min": 1, "max": 30},

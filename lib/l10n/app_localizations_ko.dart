@@ -9052,4 +9052,22 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => '이 메시지 숨기기';
+
+  @override
+  String get messageOpen => '열기';
+
+  @override
+  String get messageNotNow => '나중에';
+
+  @override
+  String get playerBack15 => '15초 뒤로';
+
+  @override
+  String get playerForward15 => '15초 앞으로';
+
+  @override
+  String get archiveSearchEvery => '모든 카드 검색';
 }

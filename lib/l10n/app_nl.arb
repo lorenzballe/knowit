@@ -2180,5 +2180,11 @@
  "slotPicked": "Vandaag voor jou gekozen.",
  "slotOpen": "Openen",
  "slotWatch": "Bekijken",
- "slotHead": "{n, plural, =1{Eén vraag. Eén score.} other{{n} vragen. Eén score.}}"
+ "slotHead": "{n, plural, =1{Eén vraag. Eén score.} other{{n} vragen. Eén score.}}",
+ "messageHide": "Dit bericht verbergen",
+ "messageOpen": "Openen",
+ "messageNotNow": "Niet nu",
+ "playerBack15": "15 seconden terug",
+ "playerForward15": "15 seconden vooruit",
+ "archiveSearchEvery": "Zoek in alle kaarten"
 }

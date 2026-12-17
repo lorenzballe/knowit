@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "ca2a1a9fd8ef722b",
+ "hash": "488e940a74ccbef3",
  "app": {
   "gate": null,
   "flags": {
@@ -1126,6 +1126,12 @@ const String kEmbeddedRemote = r'''
     }
    }
   ]
- }
+ },
+ "messages": null,
+ "profile": null,
+ "paywall": null,
+ "onboarding": null,
+ "games": null,
+ "notifications": null
 }
 ''';

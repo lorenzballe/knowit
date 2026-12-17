@@ -57,7 +57,7 @@ PLATFORMS = ("ios", "android", "web")
 MESSAGE_MAX = 300
 
 AUDIENCE_KEYS = (
-    "platforms", "minBuild", "maxBuild", "languages", "plus", "minDays", "maxDays",
+    "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
     "from", "until", "weekdays", "hours", "rollout", "salt", "all", "any", "not",
 )
 
@@ -140,6 +140,9 @@ def check_audience(rule, where: str) -> list[str]:
         elif key == "plus":
             if not isinstance(value, bool):
                 problems.append(f"{at}: is true (Astute+ only) or false (the free plan only)")
+        elif key == "trial":
+            if not isinstance(value, bool):
+                problems.append(f"{at}: is true (Astute+ on a trial or a gift) or false (everybody else)")
         elif key in ("from", "until"):
             if _day(value) is None:
                 problems.append(f"{at}: is a date, like \"2026-10-20\"")

@@ -52,6 +52,7 @@ import '../measure/shelves.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/top_edge.dart';
 import '../widgets/video_card.dart' show openVideoCard, videoHeroTag;
+import '../widgets/remote_message.dart';
 
 /// Cards nobody dealt you — artboard 72a.
 ///
@@ -645,6 +646,16 @@ class ExploreScreenState extends State<ExploreScreen>
             ),
           ),
         ),
+        // A message from the server, when one is due on Explore, over the
+        // shelves of every subject (lib/widgets/remote_message.dart).
+        if (_subject == null)
+          SliverToBoxAdapter(
+            child: RemoteMessageSlot(
+              app: widget.app,
+              place: 'explore',
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
+            ),
+          ),
         SliverPadding(
           // The foot also clears the small player while a book plays.
           padding: EdgeInsets.only(

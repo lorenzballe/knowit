@@ -9037,4 +9037,25 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String slotHead(int n) =>
       _words.format('slotHead', localeName, {'n': n}) ?? _base.slotHead(n);
+
+  @override
+  String get messageHide => _words.text('messageHide') ?? _base.messageHide;
+
+  @override
+  String get messageOpen => _words.text('messageOpen') ?? _base.messageOpen;
+
+  @override
+  String get messageNotNow =>
+      _words.text('messageNotNow') ?? _base.messageNotNow;
+
+  @override
+  String get playerBack15 => _words.text('playerBack15') ?? _base.playerBack15;
+
+  @override
+  String get playerForward15 =>
+      _words.text('playerForward15') ?? _base.playerForward15;
+
+  @override
+  String get archiveSearchEvery =>
+      _words.text('archiveSearchEvery') ?? _base.archiveSearchEvery;
 }

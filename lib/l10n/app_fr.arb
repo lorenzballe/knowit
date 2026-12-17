@@ -2180,5 +2180,11 @@
  "slotPicked": "Choisies pour toi aujourd’hui.",
  "slotOpen": "Ouvrir",
  "slotWatch": "Regarder",
- "slotHead": "{n, plural, =1{Une question. Un score.} other{{n} questions. Un score.}}"
+ "slotHead": "{n, plural, =1{Une question. Un score.} other{{n} questions. Un score.}}",
+ "messageHide": "Masquer ce message",
+ "messageOpen": "Ouvrir",
+ "messageNotNow": "Pas maintenant",
+ "playerBack15": "Reculer de 15 secondes",
+ "playerForward15": "Avancer de 15 secondes",
+ "archiveSearchEvery": "Chercher dans toutes les cartes"
 }

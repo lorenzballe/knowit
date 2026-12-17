@@ -422,7 +422,7 @@ class _Head extends StatelessWidget {
           Semantics(
             key: const ValueKey('archive-search'),
             button: true,
-            label: 'Search every card',
+            label: context.l10n.archiveSearchEvery,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onOpenSearch,

@@ -1,0 +1,201 @@
+"""The screens from the server: the checkers of remote/profile.json,
+paywall.json, onboarding.json, games.json, notifications.json, looks.json
+and messages.json (tool/remote/parts/)."""
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from parts import games, kit, looks, messages, notifications, onboarding, paywall, profile  # noqa: E402
+from parts.explore import bank  # noqa: E402
+
+EXAMPLES = HERE.parent.parent / "remote" / "examples"
+
+
+def _tf(n: int) -> list[str]:
+    return [cid for cid, c in sorted(bank().items())
+            if "trueOrFalse" in c["formats"] and not c["disabled"] and not c["place"]][:n]
+
+
+def _said(problems: list[str], words: str) -> bool:
+    return any(words in p for p in problems)
+
+
+class NamesFromTheAppTest(unittest.TestCase):
+    def test_the_names_are_read_from_the_apps_code(self):
+        self.assertIn("account", kit.screens("sections"))
+        self.assertEqual(set(kit.screens("kept")), {"account", "about"})
+        self.assertEqual(kit.screens("steps"), ("personalize", "loves"))
+        self.assertEqual(kit.screens("pages"), ("why", "time", "when", "goal"))
+        self.assertIn("crossword", kit.quick_games())
+        self.assertIn("sharePicture", kit.looks())
+        self.assertIn("paywall", kit.messages("kMessageActions"))
+
+    def test_every_example_passes(self):
+        mods = {"profile": profile, "paywall": paywall, "onboarding": onboarding, "games": games,
+                "notifications": notifications, "looks": looks, "messages": messages}
+        seen = set()
+        for path in sorted(EXAMPLES.glob("*.json")):
+            part = path.stem.split("-", 1)[0]
+            if part in mods:
+                seen.add(part)
+                self.assertEqual(mods[part].check(json.loads(path.read_text())), [], path.name)
+        self.assertEqual(seen, set(mods))
+
+    def test_nothing_said_is_as_built(self):
+        for mod in (profile, paywall, onboarding, games, notifications, looks, messages):
+            self.assertEqual(mod.check(None), [], mod.__name__)
+
+
+class ProfileTest(unittest.TestCase):
+    def test_an_order_and_titles(self):
+        self.assertEqual(profile.check({"order": ["library", "top"], "hidden": ["takeaways"],
+                                        "titles": {"library": {"en": "Shelf", "it": "Scaffale"}}}), [])
+
+    def test_the_plan_and_the_policy_are_never_hidden(self):
+        p = profile.check({"hidden": ["account", "about"]})
+        self.assertEqual(len([x for x in p if "can never be hidden" in x]), 2, p)
+
+    def test_unknown_sections_keys_and_titles(self):
+        p = profile.check({"order": ["topp"], "colour": "red", "titles": {"plus": "Buy"}})
+        self.assertTrue(_said(p, "'topp' is not one of"), p)
+        self.assertTrue(_said(p, "colour: is not a key"), p)
+        self.assertTrue(_said(p, "has no head to rename"), p)
+
+    def test_layouts_by_audience(self):
+        self.assertEqual(profile.check({"layouts": [{"audience": {"plus": False}, "order": ["plus"]},
+                                                    {"order": ["top"]}]}), [])
+        p = profile.check({"layouts": [{"audience": {"stars": 5}, "order": ["plus"]}]})
+        self.assertTrue(_said(p, "'stars' is not an audience key"), p)
+
+    def test_a_title_needs_english(self):
+        self.assertTrue(_said(profile.check({"titles": {"library": {"it": "Scaffale"}}}), "has no \"en\""))
+
+
+class PaywallTest(unittest.TestCase):
+    def test_look_plan_offering_headline(self):
+        self.assertEqual(paywall.check({"look": "d", "plan": "year", "offering": "winter_2026",
+                                        "headlines": {"journey": {"title": {"en": "See your record"},
+                                                                  "mark": {"en": "record"}}}}), [])
+
+    def test_no_prices_free_days_or_terms(self):
+        p = paywall.check({"price": "9.99", "headlines": {"*": {"title": {"en": "7 days free, then €29.99"}}}})
+        self.assertTrue(_said(p, "price: is not a key"), p)
+        self.assertTrue(_said(p, "only the store says those"), p)
+
+    def test_the_painted_word_is_in_the_title(self):
+        p = paywall.check({"headlines": {"*": {"title": {"en": "Know more"}, "mark": {"en": "spring"}}}})
+        self.assertTrue(_said(p, "is not in the title"), p)
+
+    def test_a_look_the_build_has_not_got(self):
+        self.assertTrue(_said(paywall.check({"look": "z", "plan": "week"}), "is one of the paywall's looks"))
+
+
+class OnboardingTest(unittest.TestCase):
+    def test_steps_and_pages(self):
+        self.assertEqual(onboarding.check({"steps": [], "personalize": ["goal", "why"]}), [])
+
+    def test_unknown_steps_and_no_pages(self):
+        p = onboarding.check({"steps": ["quiz"], "personalize": []})
+        self.assertTrue(_said(p, "'quiz' is not one of"), p)
+        self.assertTrue(_said(p, "names at least one"), p)
+
+
+class GamesTest(unittest.TestCase):
+    def test_order_off_words_limit_picks(self):
+        doc = {"order": ["crossword"], "off": ["in-order"],
+               "games": {"sixty": {"title": "One minute", "picks": [{"date": "2026-12-24", "ids": _tf(8)}]},
+                         "bets-range": {"limit": 5, "audience": {"minDays": 2}}}}
+        self.assertEqual(games.check(doc), [])
+
+    def test_picks_must_fit_the_game(self):
+        not_tf = next(cid for cid, c in sorted(bank().items()) if "trueOrFalse" not in c["formats"])
+        p = games.check({"games": {"sixty": {"picks": [{"date": "2026-12-24", "ids": _tf(7) + [not_tf]}]},
+                                   "crossword": {"picks": []}}})
+        self.assertTrue(_said(p, "is not a true-or-false card"), p)
+        self.assertTrue(_said(p, "only sixty plays"), p)
+
+    def test_limit_only_on_bets_and_not_every_game_off(self):
+        p = games.check({"off": list(kit.quick_games()), "games": {"sixty": {"limit": 3}}})
+        self.assertTrue(_said(p, "switches every game off"), p)
+        self.assertTrue(_said(p, "only the games of bets"), p)
+
+    def test_the_explore_checker_knows_the_crossword(self):
+        from parts.explore_blocks import core
+        self.assertIn("crossword", core.QUICK_GAMES)
+
+
+class NotificationsTest(unittest.TestCase):
+    def test_a_day_and_off(self):
+        self.assertEqual(notifications.check({"days": [{"date": "2026-12-24", "title": {"en": "Hi"},
+                                                        "body": {"en": "Today: {question}"}}],
+                                              "off": ["freeze", "book"]}), [])
+
+    def test_placeholders_and_the_trial_warning(self):
+        p = notifications.check({"days": [{"date": "x", "title": {"en": "{name}"}, "body": {"en": "{streak}"}}],
+                                 "trialWarning": False, "off": ["gift"]})
+        self.assertTrue(_said(p, "says its day"), p)
+        self.assertTrue(_said(p, "{name} is not something"), p)
+        self.assertTrue(_said(p, "{streak} is not something"), p)
+        self.assertTrue(_said(p, "the trial's warning is never the server's"), p)
+        self.assertTrue(_said(p, "'gift' is not one of"), p)
+
+
+class LooksTest(unittest.TestCase):
+    def test_looks_and_audiences(self):
+        self.assertEqual(looks.check({"shareDay": "c", "learn": {"look": "weekly", "audience": {"plus": True}}}), [])
+
+    def test_unknown_looks(self):
+        p = looks.check({"paywall": "c", "hardCards": "neon"})
+        self.assertTrue(_said(p, "remote/paywall.json"), p)
+        self.assertTrue(_said(p, "hardCards: is one of"), p)
+
+
+class MessagesTest(unittest.TestCase):
+    def _m(self, **over) -> dict:
+        m = {"id": "a-message", "place": "today", "style": "card", "title": {"en": "Hello"}}
+        m.update(over)
+        return m
+
+    def test_every_action(self):
+        card = _tf(1)[0]
+        msgs = [self._m(id=f"m{i}", action=a) for i, a in enumerate([
+            {"open": "card", "id": card}, {"open": "book", "id": "a-brief-history-of-time"},
+            {"open": "subject", "id": "space"}, {"open": "library"}, {"open": "journey"},
+            {"open": "paywall"}, {"open": "url", "url": "https://astutetheapp.com/sfida"},
+            {"open": "courses"}])]
+        self.assertEqual(messages.check({"messages": msgs}), [])
+
+    def test_what_a_phone_would_drop_is_refused(self):
+        p = messages.check({"messages": [
+            self._m(place="settings", style="popup", action={"open": "url", "url": "https://example.com/"}),
+            self._m(action={"open": "book", "id": "no-such-book"}, subject="astrology"),
+            self._m(id="Bad Id", button={"en": "Go"}),
+            self._m(id="b", action={"open": "course", "id": "no-such-course"}),
+        ]})
+        for words in ("place: is one of", "style: is one of", "a page of our own site", "not a book the app has",
+                      "'astrology' is not a subject", "the id is taken", "is its own name",
+                      "a button needs an action", "not a course the app has"):
+            self.assertTrue(_said(p, words), (words, p))
+
+    def test_caps_and_a_sheet_closes(self):
+        p = messages.check({"messages": [self._m(times=0, everyDays="2", style="sheet", dismissible=False)]})
+        self.assertTrue(_said(p, "times: is a whole number"), p)
+        self.assertTrue(_said(p, "everyDays: is a whole number"), p)
+        self.assertTrue(_said(p, "a sheet can always be closed"), p)
+
+    def test_a_banner_is_short(self):
+        p = messages.check({"messages": [self._m(style="banner", title={"en": "x" * 80})]})
+        self.assertTrue(_said(p, "make it a card"), p)
+
+    def test_audience_with_trial(self):
+        self.assertEqual(messages.check({"messages": [self._m(audience={"trial": True, "platforms": ["ios"]})]}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

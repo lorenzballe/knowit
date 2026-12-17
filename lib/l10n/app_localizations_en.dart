@@ -9455,4 +9455,22 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get messageHide => 'Hide this message';
+
+  @override
+  String get messageOpen => 'Open';
+
+  @override
+  String get messageNotNow => 'Not now';
+
+  @override
+  String get playerBack15 => 'Back 15 seconds';
+
+  @override
+  String get playerForward15 => 'Forward 15 seconds';
+
+  @override
+  String get archiveSearchEvery => 'Search every card';
 }

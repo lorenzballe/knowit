@@ -13,6 +13,7 @@ import re
 from typing import Callable
 
 from parts import explore as common
+from parts import kit
 
 # The narrowest phone the app is drawn for, which is where a tile is smallest.
 PHONE = 375
@@ -376,13 +377,15 @@ def web(section: dict) -> list[str]:
 
 
 # The games a tile of the challenges (the `quick-games` block) can open, by
-# the names `games` gives them (lib/explore/blocks/core/quick_games_block.dart,
-# kQuickGames).
-QUICK_GAMES = (
-    "sixty", "spot-false", "true-false", "bets-bigger",
-    "bets-closer", "bets-magnitude", "bets-range", "bets-stake", "bets-number",
-    "in-order", "what-year", "before-after",
+# the names `games` gives them, read from the app's own list (kQuickGames in
+# lib/explore/blocks/core/quick_games_block.dart, through parts/kit.py), and
+# the games cut in December 2026, which older documents still name and the
+# app passes over.
+RETIRED_GAMES = (
+    "spot-false", "true-false", "bets-closer", "bets-magnitude", "bets-stake",
+    "bets-number", "what-year", "before-after",
 )
+QUICK_GAMES = tuple(kit.quick_games()) + RETIRED_GAMES
 
 
 def quick_games(section: dict) -> list[str]:

@@ -43,8 +43,10 @@ import '../../../data/daily_crossword.dart';
 import '../../../data/explore_mix.dart' show isTrueOrFalse;
 import '../../../data/dated_lines.dart';
 import '../../../data/news_paper.dart';
+import '../../../data/pills_repository.dart' show dateKey, pillById;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/remote_screens.dart';
 import '../../../widgets/explore/challenge_kit.dart';
 import '../../../widgets/explore/challenge_marks.dart';
 import '../../../widgets/explore/challenge_screen.dart';
@@ -107,7 +109,10 @@ class QuickGame {
   final ChallengeOf play;
 
   /// The game's own name, in the reader's language.
-  String title(AppLocalizations l) => switch (key) {
+  String title(AppLocalizations l) =>
+      GamesRemote.words(key, 'title', l.localeName) ?? _builtTitle(l);
+
+  String _builtTitle(AppLocalizations l) => switch (key) {
     'sixty' => l.sixtyTitle,
     'bets-range' => l.betsRangeTitle,
     'in-order' => l.inOrderTitle,
@@ -116,7 +121,10 @@ class QuickGame {
   };
 
   /// The skill it trains, in the reader's language.
-  String skill(AppLocalizations l) => switch (key) {
+  String skill(AppLocalizations l) =>
+      GamesRemote.words(key, 'skill', l.localeName) ?? _builtSkill(l);
+
+  String _builtSkill(AppLocalizations l) => switch (key) {
     'sixty' => l.sixtySkill,
     'bets-range' => l.rangeSkill,
     'in-order' => l.inOrderSkill,
@@ -125,7 +133,10 @@ class QuickGame {
   };
 
   /// What it asks, in a quiet line.
-  String asks(AppLocalizations l) => switch (key) {
+  String asks(AppLocalizations l) =>
+      GamesRemote.words(key, 'asks', l.localeName) ?? _builtAsks(l);
+
+  String _builtAsks(AppLocalizations l) => switch (key) {
     'sixty' => l.sixtyAsks,
     'bets-range' => l.rangeAsks,
     'in-order' => l.inOrderAsks,
@@ -163,7 +174,14 @@ class QuickGame {
   ExploreSection sectionUnder(ExploreSection parent) => ExploreSection(
     id: '${parent.id}-$key',
     block: block?.name ?? key,
-    json: {'id': '${parent.id}-$key', 'block': block?.name ?? key, ...extra},
+    json: {
+      'id': '${parent.id}-$key',
+      'block': block?.name ?? key,
+      ...extra,
+      // How many rounds the server has a game of bets deal.
+      if (block != null && GamesRemote.limit(key) != null)
+        'limit': GamesRemote.limit(key),
+    },
   );
 
   /// Whether the game has anything to play today: asked of its block as
@@ -275,7 +293,9 @@ void Function(List<Pill>, Pill) _opener(
     (shelf, pill) => host.open(inner, shelf, pill);
 
 ChallengeGame? _sixty(ExploreHost host, ExploreSection inner, String title) {
-  final List<Pill> pills = ExploreShelves.of(host).mix.sixty;
+  final List<Pill> pills =
+      _picked('sixty', host, fits: isTrueOrFalse, count: 8) ??
+      ExploreShelves.of(host).mix.sixty;
   if (pills.length != 8) return null;
   return SixtyChallenge(
     pills: pills,
@@ -356,13 +376,38 @@ ChallengeGame? _inOrder(ExploreHost host, ExploreSection inner, String title) =>
       ),
     );
 
-/// The games [section] names in `games`, in its order, or all of them.
+/// The cards the server picked for the game [key] today
+/// (lib/remote/remote_screens.dart, GamesRemote), when there are [count]
+/// of them, every one in the bank and fit for the game; else null, and the
+/// day's own deal.
+List<Pill>? _picked(
+  String key,
+  ExploreHost host, {
+  required bool Function(Pill) fits,
+  required int count,
+}) {
+  final List<String>? ids = GamesRemote.picks(key, dateKey(host.app.today));
+  if (ids == null || ids.length != count) return null;
+  final List<Pill> pills = [
+    for (final String id in ids)
+      if (pillById(id) case final Pill p when fits(p) && !p.isAboutAPlace) p,
+  ];
+  return pills.length == count ? pills : null;
+}
+
+/// The games [section] names in `games`, in its order, or all of them in
+/// the order the server gives (lib/remote/remote_screens.dart,
+/// GamesRemote); never one the server has switched off.
 List<QuickGame> gamesOf(ExploreSection section) {
   final Object? named = section.json['games'];
-  if (named is! List) return kQuickGames;
+  final List<String> keys = named is List
+      ? [
+          for (final Object? key in named.toSet())
+            if (key is String && GamesRemote.on(key)) key,
+        ]
+      : GamesRemote.arrange([for (final QuickGame g in kQuickGames) g.key]);
   return [
-    for (final Object? key in named.toSet())
-      ...kQuickGames.where((g) => g.key == key),
+    for (final String key in keys) ...kQuickGames.where((g) => g.key == key),
   ];
 }
 

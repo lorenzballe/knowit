@@ -39,6 +39,8 @@ import '../models/place.dart';
 import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
+import '../remote/remote_messages.dart';
+import '../remote/remote_screens.dart';
 import '../remote/remote.dart';
 import '../remote/remote_books.dart';
 import '../remote/remote_cards.dart';
@@ -793,6 +795,10 @@ class AppState extends ChangeNotifier {
     // And its books: new covers, books changed or hidden, and the books it
     // added, whole once on the phone (lib/remote/remote_books.dart).
     RemoteBooks.restore(_prefs, who: () => _here);
+    // And whatever reads a screen's part with no reader at hand
+    // (lib/remote/remote_screens.dart, lib/remote/remote_messages.dart).
+    Remote.who = () => _here;
+    MessageLog.restore(_prefs);
     summaries.restore(_prefs);
     sharpen.restore(_prefs);
     today = _clock();
@@ -890,6 +896,7 @@ class AppState extends ChangeNotifier {
     plus: isPlus,
     daysSinceInstall: daysSinceInstall,
     now: _clock(),
+    trial: onGift || (trial != null && !trial!.endsAt.isBefore(_clock())),
   );
 
   /// The day turned while the app stayed in memory: it is dealt as a launch
@@ -1768,8 +1775,16 @@ class AppState extends ChangeNotifier {
   /// yet today.
   bool get shouldShowComeback {
     if (missedDays < 1 || streak < 1) return false;
+    if (!kComebackFlag.on(_here)) return false;
     return _prefs.getString(_kComebackSeen) != dateKey(today);
   }
+
+  /// The come-back screen after a lapsed streak (`comeback`), which the
+  /// server can hold back: the app opens straight on Today. On as built.
+  static const RemoteFlag kComebackFlag = RemoteFlag(
+    'comeback',
+    fallback: true,
+  );
 
   Future<void> dismissComeback() async {
     await _prefs.setString(_kComebackSeen, dateKey(today));
@@ -4038,16 +4053,19 @@ class AppState extends ChangeNotifier {
         final int gap = lastDone == null ? 0 : daysBetween(lastDone, day);
         String title = l.nudgeTitle;
         String body = lead.question;
-        if (gap == 2 && freezes > 0) {
+        bool gift = false;
+        if (gap == 2 && freezes > 0 && NudgeRemote.on('freeze')) {
           title = l.nudgeFreezeTitle;
           body = l.nudgeFreezeBody(lead.question);
-        } else if (gap == 7 && misses.any((m) => !m.pill.isAboutAPlace)) {
+        } else if (gap == 7 &&
+            NudgeRemote.on('sure') &&
+            misses.any((m) => !m.pill.isAboutAPlace)) {
           // A card about the reader's home is never quoted on a lock
           // screen, where anyone can read where it is.
           final Miss miss = misses.firstWhere((m) => !m.pill.isAboutAPlace);
           title = l.nudgeSureTitle;
           body = l.nudgeSureBody(miss.pill.question, miss.confidence);
-        } else if (gap == 14) {
+        } else if (gap == 14 && NudgeRemote.on('twoWeeks')) {
           final double? off = confidenceGap;
           title = l.nudgeTwoWeeksTitle(seenIds.length);
           body = off == null
@@ -4058,7 +4076,10 @@ class AppState extends ChangeNotifier {
           // the one notification the gift ever sends, and only to a reader
           // who has the nudge on.
           title = l.giftEndsSoon(kGiftNoticeDays);
-        } else if (day.weekday == DateTime.monday && gap < 2) {
+          gift = true;
+        } else if (day.weekday == DateTime.monday &&
+            gap < 2 &&
+            NudgeRemote.on('book')) {
           // On Mondays a reader who keeps coming is told the week's free
           // book: something new to open, once a week.
           final List<CardBook> books = booksOf(PillBank.live, today: day);
@@ -4070,6 +4091,20 @@ class AppState extends ChangeNotifier {
               book.book.author,
               bookMinutes(book),
             );
+          }
+        }
+        // The server's words for this day, where it has some
+        // (lib/remote/remote_screens.dart, NudgeRemote): over every other
+        // but the gift's one notice.
+        if (!gift) {
+          final said = NudgeRemote.forDay(
+            dateKey(day),
+            l.localeName,
+            question: lead.question,
+          );
+          if (said != null) {
+            title = said.title;
+            body = said.body;
           }
         }
         plan.add(Reminder(id: i + 1, when: at, title: title, body: body));
@@ -5139,10 +5174,18 @@ class AppState extends ChangeNotifier {
   /// evening the first week's page or the first month's rose
   /// ([firstOfferRoseToday]): that evening asks nothing more.
   bool get shouldAskForWidget =>
+      kWidgetAskFlag.on(_here) &&
       !widgetAsked &&
       dayClosed &&
       completedDates.length >= kWidgetAskDays &&
       !firstOfferRoseToday;
+
+  /// The widget's sheet (`widget.ask`), which the server can hold back:
+  /// the widget stays in the phone's own gallery. On as built.
+  static const RemoteFlag kWidgetAskFlag = RemoteFlag(
+    'widget.ask',
+    fallback: true,
+  );
 
   /// The days finished before the widget is offered: the second, once the
   /// first day's own questions — the reminder, the account — have had theirs.
