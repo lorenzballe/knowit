@@ -1302,7 +1302,6 @@ class _ClueSheetState extends State<_ClueSheet> {
         decoration: BoxDecoration(
           color: p.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border.all(color: p.line, width: 0.8),
         ),
         child: SafeArea(
           top: false,

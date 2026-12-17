@@ -30,6 +30,7 @@ import '../screens/journey_screen.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
+import 'card_edge.dart' show cardLift;
 import 'skill_score.dart';
 import 'ui.dart' show Eyebrow;
 
@@ -165,11 +166,11 @@ class _ScoreTop extends StatelessWidget {
         else
           Text(
             l.trainingLine,
-            style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
+            style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
           ),
         const SizedBox(height: 18),
         _JourneyRow(app: app),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
         _WeekTile(app: app, onToday: onToday),
       ],
     );
@@ -200,7 +201,8 @@ class _WeekTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: p.surfaceRaised,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: p.line),
+          // Filled, never outlined: a soft lift on paper, none at night.
+          boxShadow: cardLift(p),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -302,7 +304,7 @@ class _WeekTop extends StatelessWidget {
         _DayBars(app: app, score: score),
         const SizedBox(height: 18),
         _JourneyRow(app: app),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         _TodayTap(
           app: app,
           onToday: onToday,
@@ -312,7 +314,8 @@ class _WeekTop extends StatelessWidget {
             decoration: BoxDecoration(
               color: p.surfaceRaised,
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: p.line),
+              // Filled, never outlined: a soft lift on paper, none at night.
+              boxShadow: cardLift(p),
             ),
             child: _TodayHead(app: app, bars: true),
           ),
@@ -390,7 +393,7 @@ class _DayBars extends StatelessWidget {
                     letter.format(b.day),
                     maxLines: 1,
                     style: AppText.label(
-                      size: 10,
+                      size: 12,
                       spacing: 0.4,
                       color: b.today ? p.ink : p.ink.withValues(alpha: 0.45),
                     ),
@@ -517,7 +520,8 @@ class _BoardTop extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: p.line),
+            // Filled, never outlined: a soft lift on paper, none at night.
+            boxShadow: cardLift(p),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -763,7 +767,7 @@ class _Hero extends StatelessWidget {
 /// Astute+ mark, so the plans it opens are no surprise — but no lock: the
 /// score above it is the reader's, whole, and the row is more of it.
 class _JourneyRow extends StatelessWidget {
-  const _JourneyRow({required this.app, this.boxed = false});
+  const _JourneyRow({required this.app, this.boxed = true});
 
   final AppState app;
 
@@ -832,7 +836,8 @@ class _JourneyRow extends StatelessWidget {
               ? BoxDecoration(
                   color: p.surfaceRaised,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: p.line),
+                  // Filled, never outlined: a soft lift on paper, none at night.
+                  boxShadow: cardLift(p),
                 )
               : BoxDecoration(
                   border: Border(
@@ -863,7 +868,7 @@ class _PlusTag extends StatelessWidget {
       child: Text(
         context.l10n.plusName,
         style: AppText.label(
-          size: 9.5,
+          size: 12,
           weight: FontWeight.w700,
           spacing: 0.6,
           color: p.link,
@@ -1078,7 +1083,7 @@ class _Week extends StatelessWidget {
                         letter.format(day),
                         maxLines: 1,
                         style: AppText.label(
-                          size: 10,
+                          size: 12,
                           spacing: 0.4,
                           color: isToday
                               ? ink

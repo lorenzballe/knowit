@@ -441,16 +441,24 @@ class _Moment extends StatelessWidget {
       onTap: told ? null : onTap,
       child: GamePress(
         onTap: told ? null : onTap,
+        // On the page's own face, the subject in its mark alone: four
+        // bright faces stacked at once would shout over the moments.
         child: SubjectCard(
           pill: line.pill,
           small: true,
+          plain: true,
           trailing: _Place(
             pill: line.pill,
             rank: r,
             year: told ? line.year : null,
             right: right,
           ),
-          child: MomentWords(line: line, min: 13, max: 32),
+          child: MomentWords(
+            line: line,
+            min: 13,
+            max: 32,
+            ink: SubjectCard.inkOf(context, line.pill, plain: true),
+          ),
         ),
       ),
     );
@@ -475,7 +483,9 @@ class _Place extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = pill.ink;
+    // On the page's own face: the page's ink, its place reversed out.
+    final Palette p = context.p;
+    final Color ink = p.ink;
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.2);
     final int? y = year;
@@ -500,12 +510,16 @@ class _Place extends StatelessWidget {
       );
     }
     final int? r = rank;
-    return Container(
+    return AnimatedContainer(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 200),
+      curve: Curves.easeOutCubic,
       width: 26,
       height: 26,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: r == null ? ink.withValues(alpha: 0.16) : ink,
+        color: r == null ? ink.withValues(alpha: p.isDark ? 0.14 : 0.08) : ink,
       ),
       alignment: Alignment.center,
       child: r == null
@@ -517,7 +531,7 @@ class _Place extends StatelessWidget {
                 size: 14,
                 weight: FontWeight.w700,
                 height: 1,
-                color: pill.color,
+                color: p.surfaceRaised,
               ),
             ),
     );
@@ -943,7 +957,7 @@ class _YearDialState extends State<YearDial>
               faint: p.inkMuted,
               right: challengeRight(p),
               digits: AppText.body(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w700,
                 height: 1,
                 color: p.inkMuted,
@@ -1296,10 +1310,19 @@ class _BeforeAfterPlayState extends State<_BeforeAfterPlay> {
 /// kept back — the year is told once, where the game tells it — in the
 /// card's serif and ink, as large as the card takes ([SubjectWords]).
 class MomentWords extends StatelessWidget {
-  const MomentWords({super.key, required this.line, this.min = 18, this.max});
+  const MomentWords({
+    super.key,
+    required this.line,
+    this.min = 18,
+    this.max,
+    this.ink,
+  });
 
   final DatedLine line;
   final double min;
+
+  /// The words' ink; unset, the card's own.
+  final Color? ink;
 
   /// The largest the words are set; unset, as a card's question.
   final double? max;
@@ -1308,7 +1331,7 @@ class MomentWords extends StatelessWidget {
   Widget build(BuildContext context) => SubjectWords(
     key: ValueKey('moment-${line.pill.id}'),
     text: line.statement,
-    ink: line.pill.ink,
+    ink: ink ?? line.pill.ink,
     min: min,
     max: max,
     alignment: max == null

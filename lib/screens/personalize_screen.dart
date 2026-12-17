@@ -974,7 +974,7 @@ class _WhyCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.label(
-                      size: 11,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 1.4,
                       color: ink.withValues(alpha: 0.72),
@@ -1414,7 +1414,7 @@ class _NudgeScene extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppText.label(
-                                size: 11,
+                                size: 12,
                                 weight: FontWeight.w700,
                                 spacing: 1.3,
                                 color: on.withValues(alpha: 0.8),
@@ -2489,7 +2489,7 @@ class _GoalPicker extends StatelessWidget {
                             maxLines: 1,
                             softWrap: false,
                             style: AppText.label(
-                              size: 9,
+                              size: 12,
                               weight: FontWeight.w800,
                               spacing: 0.8,
                               color: dark ? Colors.black : Colors.white,

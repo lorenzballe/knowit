@@ -319,7 +319,7 @@ class _ClearCard extends StatelessWidget {
           Text(
             _upper(context, l.journeyClearEyebrow),
             style: AppText.body(
-              size: 10.5,
+              size: 12,
               weight: FontWeight.w800,
               spacing: 1.4,
               color: ink.withValues(alpha: 0.5),
@@ -331,7 +331,7 @@ class _ClearCard extends StatelessWidget {
               _upper(context, tag),
               key: const ValueKey('journey-clear-early'),
               style: AppText.body(
-                size: 10,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.2,
                 color: _green(context),

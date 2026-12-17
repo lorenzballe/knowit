@@ -27,6 +27,7 @@ import '../screens/skills_screen.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
+import 'card_edge.dart' show cardLift;
 import 'chunky.dart';
 import 'count_since.dart';
 import 'fit_text.dart';
@@ -461,7 +462,7 @@ class TrainingChapter extends StatelessWidget {
                   Text(
                     _caps(context, l.trainingOthers),
                     style: AppText.body(
-                      size: 9.5,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 1.3,
                       color: p.ink.withValues(alpha: 0.45),
@@ -535,7 +536,7 @@ class _Overall extends StatelessWidget {
           Text(
             _caps(context, context.l10n.scoreTitle),
             style: AppText.body(
-              size: 9.5,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.3,
               color: p.ink.withValues(alpha: 0.45),
@@ -684,7 +685,8 @@ class ProfileTraining extends StatelessWidget {
               decoration: BoxDecoration(
                 color: p.surfaceRaised,
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: p.line),
+                // Filled, never outlined: a soft lift on paper, none at night.
+                boxShadow: cardLift(p),
               ),
               child: Row(
                 children: [

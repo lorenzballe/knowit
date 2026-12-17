@@ -9380,6 +9380,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get playerPlaying => 'ИГРАЕТ';
 
   @override
+  String get playerPreparing => 'ПОДГОТОВКА';
+
+  @override
+  String get playerPaused => 'ПАУЗА';
+
+  @override
+  String get playerContinueListening => 'ПРОДОЛЖИТЬ СЛУШАТЬ';
+
+  @override
   String get playerPlayingFromQueue => 'ИЗ ВАШЕЙ ОЧЕРЕДИ';
 
   @override

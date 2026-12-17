@@ -26,7 +26,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill, kConfidenceLevels;
 import '../../theme.dart';
 import '../../utils/share_link.dart';
-import '../card_edge.dart' show cardFace, cardHairline;
+import '../card_edge.dart' show cardFace, cardHairline, cardLift;
 import '../glass_round.dart';
 import '../scaled_text.dart';
 import '../subject_icon.dart' show CardMark, SubjectIcon;
@@ -164,9 +164,21 @@ class SubjectCard extends StatelessWidget {
     this.trailing,
     this.small = false,
     this.quiet = false,
+    this.plain = false,
   });
 
   final Pill pill;
+
+  /// Set on the page's own raised face, its subject told by its mark
+  /// alone, in the subject's colour: for a round that stacks several cards
+  /// of different subjects, where four bright faces at once would shout.
+  /// Its words then go in the page's ink ([inkOf]).
+  final bool plain;
+
+  /// The ink a card's words go in: its subject's, or the page's on a
+  /// [plain] one.
+  static Color inkOf(BuildContext context, Pill pill, {bool plain = false}) =>
+      plain ? context.p.ink : pill.ink;
 
   /// What the card says, under its head. None: a card of the deck still to
   /// come, its face alone.
@@ -184,65 +196,82 @@ class SubjectCard extends StatelessWidget {
     final Palette p = context.p;
     final double r = small ? smallRadius : radius;
     final Widget? words = child;
-    Widget card = Container(
-      decoration: cardFace(context, pill.color, radius: r).copyWith(
-        // A face lit from above: the subject's colour a touch brighter at
-        // its head and deeper at its foot, so it reads as a thing in the
-        // hand, not a slab of paint.
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.lerp(pill.color, const Color(0xFFFFFFFF), 0.07)!,
-            pill.color,
-            Color.lerp(pill.color, const Color(0xFF000000), 0.12)!,
-          ],
-          stops: const [0, 0.45, 1],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF000000)
-                .withValues(alpha: p.isDark ? 0.42 : 0.05),
-            blurRadius: small ? 12 : 18,
-            offset: Offset(0, small ? 3 : 5),
-          ),
-          BoxShadow(
-            color: gameLedge(pill.color, 0.5).withValues(alpha: 0.35),
-            blurRadius: small ? 2 : 3,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(r),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.center,
-          colors: [
-            const Color(0xFFFFFFFF).withValues(alpha: 0.10),
-            const Color(0x00FFFFFF),
-          ],
-        ),
-      ),
-      padding: words == null
-          ? EdgeInsets.zero
-          : small
-          ? const EdgeInsets.fromLTRB(16, 16, 16, 16)
-          : const EdgeInsets.fromLTRB(24, 24, 24, 24),
-      child: words == null
-          ? null
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SubjectHead(pill: pill, trailing: trailing, small: small),
-                if (!small)
-                  const SizedBox(height: 20)
-                else
-                  const SizedBox(height: 8),
-                Expanded(child: words),
+    final EdgeInsets inset = words == null
+        ? EdgeInsets.zero
+        : small
+        ? const EdgeInsets.fromLTRB(16, 16, 16, 16)
+        : const EdgeInsets.fromLTRB(24, 24, 24, 24);
+    final Widget? body = words == null
+        ? null
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SubjectHead(
+                pill: pill,
+                trailing: trailing,
+                small: small,
+                plain: plain,
+              ),
+              if (!small)
+                const SizedBox(height: 20)
+              else
+                const SizedBox(height: 8),
+              Expanded(child: words),
+            ],
+          );
+    Widget card = plain
+        ? Container(
+            decoration: BoxDecoration(
+              color: p.surfaceRaised,
+              borderRadius: BorderRadius.circular(r),
+              boxShadow: cardLift(p),
+            ),
+            padding: inset,
+            child: body,
+          )
+        : Container(
+            decoration: cardFace(context, pill.color, radius: r).copyWith(
+              // A face lit from above: the subject's colour a touch brighter at
+              // its head and deeper at its foot, so it reads as a thing in the
+              // hand, not a slab of paint.
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color.lerp(pill.color, const Color(0xFFFFFFFF), 0.07)!,
+                  pill.color,
+                  Color.lerp(pill.color, const Color(0xFF000000), 0.12)!,
+                ],
+                stops: const [0, 0.45, 1],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF000000)
+                      .withValues(alpha: p.isDark ? 0.42 : 0.05),
+                  blurRadius: small ? 12 : 18,
+                  offset: Offset(0, small ? 3 : 5),
+                ),
+                BoxShadow(
+                  color: gameLedge(pill.color, 0.5).withValues(alpha: 0.35),
+                  blurRadius: small ? 2 : 3,
+                  offset: const Offset(0, 1),
+                ),
               ],
             ),
-    );
+            foregroundDecoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(r),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.center,
+                colors: [
+                  const Color(0xFFFFFFFF).withValues(alpha: 0.10),
+                  const Color(0x00FFFFFF),
+                ],
+              ),
+            ),
+            padding: inset,
+            child: body,
+          );
     final bool calm = MediaQuery.disableAnimationsOf(context);
     // Stepping back is eased, never a jump.
     return AnimatedOpacity(
@@ -263,18 +292,30 @@ class SubjectHead extends StatelessWidget {
     required this.pill,
     this.trailing,
     this.small = false,
+    this.plain = false,
   });
 
   final Pill pill;
   final Widget? trailing;
   final bool small;
 
+  /// On the page's own face: the mark in the subject's colour, the name in
+  /// the page's quieter ink.
+  final bool plain;
+
   @override
   Widget build(BuildContext context) {
     final Widget? end = trailing;
+    final Color name = plain
+        ? context.p.inkMuted
+        : pill.ink.withValues(alpha: 0.76);
     return Row(
       children: [
-        CardMark(pill: pill, size: small ? 14 : 16, ink: pill.ink),
+        CardMark(
+          pill: pill,
+          size: small ? 14 : 16,
+          ink: plain ? pill.color : pill.ink,
+        ),
         SizedBox(width: small ? 7 : 8),
         Expanded(
           child: Text(
@@ -286,7 +327,7 @@ class SubjectHead extends StatelessWidget {
             style: AppText.label(
               size: 12,
               spacing: small ? 1.1 : 1.3,
-              color: pill.ink.withValues(alpha: 0.76),
+              color: name,
             ),
           ),
         ),

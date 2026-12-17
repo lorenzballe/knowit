@@ -12105,6 +12105,24 @@ abstract class AppLocalizations {
   /// **'PLAYING'**
   String get playerPlaying;
 
+  /// Small caps over the player queue while a voice is being prepared.
+  ///
+  /// In en, this message translates to:
+  /// **'PREPARING'**
+  String get playerPreparing;
+
+  /// Small caps over the player queue while paused.
+  ///
+  /// In en, this message translates to:
+  /// **'PAUSED'**
+  String get playerPaused;
+
+  /// Small caps at the head of the card that resumes a voice course.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE LISTENING'**
+  String get playerContinueListening;
+
   /// Audio player: eyebrow when playing from the reader's queue.
   ///
   /// In en, this message translates to:

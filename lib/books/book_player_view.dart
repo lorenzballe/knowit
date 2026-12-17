@@ -377,7 +377,7 @@ class _Body extends StatelessWidget {
                       l.listenEntryShort.toUpperCase(),
                       maxLines: 1,
                       style: AppText.label(
-                        size: 9.5,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.6,
                         color: Colors.white.withValues(alpha: 0.55),
@@ -708,7 +708,6 @@ class _PartRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.10),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -725,7 +724,7 @@ class _PartRow extends StatelessWidget {
                     child: Text(
                       l.summaryNowPlaying.toUpperCase(),
                       style: AppText.label(
-                        size: 10.5,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.4,
                         color: p.ink.withValues(alpha: 0.6),
@@ -1081,7 +1080,6 @@ class _Offer extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: p.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1089,7 +1087,7 @@ class _Offer extends StatelessWidget {
           Text(
             l.plusNameCaps,
             style: AppText.label(
-              size: 10.5,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.6,
               color: p.link,

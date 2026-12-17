@@ -8832,6 +8832,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get playerPlaying => 'EN LECTURE';
 
   @override
+  String get playerPreparing => 'PRÉPARATION';
+
+  @override
+  String get playerPaused => 'EN PAUSE';
+
+  @override
+  String get playerContinueListening => 'REPRENDRE L\'ÉCOUTE';
+
+  @override
   String get playerPlayingFromQueue => 'DEPUIS TA FILE';
 
   @override
