@@ -40,6 +40,7 @@ import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
 import '../remote/remote.dart';
+import '../remote/remote_books.dart';
 import '../remote/remote_cards.dart';
 import '../remote/today_plan.dart';
 import '../data/video_cards.dart' show videoPills;
@@ -789,6 +790,9 @@ class AppState extends ChangeNotifier {
     // The cards the server published, laid over the bank before a card is
     // dealt (lib/remote/remote_cards.dart).
     RemoteCards.restore(_prefs);
+    // And its books: new covers, books changed or hidden, and the books it
+    // added, whole once on the phone (lib/remote/remote_books.dart).
+    RemoteBooks.restore(_prefs, who: () => _here);
     summaries.restore(_prefs);
     sharpen.restore(_prefs);
     today = _clock();

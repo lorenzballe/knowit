@@ -10,6 +10,10 @@ abstract class ThumbStore {
 
   /// Keeps [bytes] under [name].
   Future<void> write(String name, Uint8List bytes);
+
+  /// Where the file kept under [name] is on the phone, for a player that
+  /// reads it from there; null when it is not kept, or not in a file.
+  Future<String?> pathOf(String name);
 }
 
 /// Pictures kept in memory only, for as long as the store lives: the web's,
@@ -26,4 +30,7 @@ class MemoryThumbStore implements ThumbStore {
   @override
   Future<void> write(String name, Uint8List bytes) async =>
       pictures[name] = bytes;
+
+  @override
+  Future<String?> pathOf(String name) async => null;
 }

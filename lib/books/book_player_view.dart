@@ -40,6 +40,7 @@ import '../data/pills_repository.dart' show dateKey;
 import '../explore/blocks/core/books_block.dart' show BookCover;
 import '../l10n/l10n.dart';
 import '../models/book_summary.dart';
+import '../remote/remote_books.dart';
 import '../screens/today_done_view.dart' show plusActionOf;
 import '../state/app_state.dart';
 import '../sync/book_audio_client.dart';
@@ -59,6 +60,13 @@ bool bookAudioOffered(AppState app) =>
     app.bookAudioOn &&
     BookAudioClient.reachable() &&
     !BookAudioClient.unconfigured.value;
+
+/// Whether the book [id] can be heard: a book the server added, from its own
+/// recordings (the server's voice reads only the bank's books), with the
+/// switch on; any other, as [bookAudioOffered] says.
+bool bookHeard(AppState app, String id) => RemoteBooks.isAdded(id)
+    ? RemoteBooks.hasRecording(id) && app.bookAudioOn
+    : bookAudioOffered(app);
 
 /// Starts reading [summary] aloud from part [at], and opens the player over
 /// [context]. Whatever book played before stops.

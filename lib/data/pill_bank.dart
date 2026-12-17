@@ -268,6 +268,22 @@ class PillBank {
     return _ownIndex[id];
   }
 
+  static BankBundle? _booksFrom;
+  static Set<String> _ownBooks = const {};
+
+  /// Whether [id] is a book of the bank itself, whatever is laid over it.
+  static bool ownBook(String id) {
+    final BankBundle bundle = _current ?? embedded;
+    if (!identical(bundle, _booksFrom)) {
+      _booksFrom = bundle;
+      _ownBooks = {
+        for (final Pill p in bundle.cards)
+          if (p.book != null) p.book!.id,
+      };
+    }
+    return _ownBooks.contains(id);
+  }
+
   /// Whether the bank itself retired [id], whatever is laid over it.
   static bool ownRetired(String id) =>
       (_current ?? embedded).retired.contains(id);
@@ -354,8 +370,16 @@ class PillBank {
   /// The frozen common cards, by edition. See [BankBundle.commons].
   static Map<int, List<String>> get commons => _bundle.commons;
 
-  /// The summary of the book [book], when it has one to read.
-  static SummaryRef? summaryOf(String book) => _bundle.summaries[book];
+  /// The summary of the book [book], when it has one to read: the bank's,
+  /// or, for a book the server added, the server's ([remoteSummary]).
+  static SummaryRef? summaryOf(String book) =>
+      _bundle.summaries[book] ?? remoteSummary(book);
+
+  /// The summary of a book the server added (lib/remote/remote_books.dart
+  /// sets it), once it is on the phone.
+  static SummaryRef? Function(String book) remoteSummary = _noSummary;
+
+  static SummaryRef? _noSummary(String book) => null;
 
   /// The stamp of the bundle in use; higher is newer.
   static int get version => _bundle.version;

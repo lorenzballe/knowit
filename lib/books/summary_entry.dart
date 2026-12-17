@@ -86,7 +86,7 @@ class SummaryBlock extends StatelessWidget {
         : finished
         ? l.summaryAgain
         : l.summaryReadIn(summaryRef.minutes);
-    final bool listen = bookAudioOffered(app);
+    final bool listen = bookHeard(app, book.id);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

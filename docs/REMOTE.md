@@ -15,12 +15,15 @@ remote/                     the sources, reviewed like code
   looks.json                how cards look (null: as built)
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
+  books/<id>/               books from the server: a new cover, a change, or a whole new book
 tool/remote/check.py        every part checked by tool/remote/parts/<part>.py
 tool/remote/bundle.py       one document, written twice from the same bytes:
   lib/remote/embedded_config.dart   baked into the build (offline, first run)
   web/remote/config.json            published with the site, beside
   web/remote/version.json           a note naming it by hash
   web/cards/remote/<id>.html        each server card's page, named in the document by its hash
+  web/cards/remote/books/           each book's cover, summary and recordings, named by hash
+  assets/books/                     the same covers and summaries, carried in the build
 ```
 
 The deploy (`.github/workflows/deploy.yml`) checks the sources, refuses a stale
@@ -679,6 +682,125 @@ folder `CARD_FOLDER` names) in Today — the cover, the whole screen, the
 whole screen answered — and on two shelves of Explore, on two phones, at
 night and on paper. The page itself is photographed by a browser at the
 very size the app gives it, so the camera runs twice; its head says how.
+
+### `books` — covers, changes and whole new books, from the server
+
+`remote/books/<id>/`, one folder a book; no folder, and the part is null.
+Read by `lib/remote/remote_books.dart`, checked by
+`tool/remote/parts/books.py` (and `bundle.py --check`), with a worked
+example of a whole new book in `remote/examples/books-new-book/`.
+
+```
+remote/books/<id>/
+  book.json          what the book is, and where it goes
+  cover.jpg          its cover (.jpg, .png or .webp), two by three
+  cards/1.json ...   a new book's ideas, one card each, in order (4 to 8)
+  summary.json       its summary, read and heard (optional)
+  audio/part-1.mp3   each part of the summary read aloud (optional)
+```
+
+A folder named after a book the app already has changes that book. A
+folder with a new name is a new book.
+
+#### Changing a book's cover
+
+1. Make the picture: 2:3 (for example 600 x 900), between 360 and 1600
+   pixels wide, at most 400 KB, JPEG, PNG or WebP. To draw one in the app's
+   own style, add the book's picture to `tool/books/covers/art.cjs` (or keep
+   the one there) and run
+   `node tool/books/covers/render.cjs --out remote/books/<id> --name cover.jpg <id>`.
+2. Put it in `remote/books/<id>/cover.jpg`, beside a `book.json`:
+
+   ```json
+   {"id": "rich-dad-poor-dad", "override": true,
+    "cover": {"source": "Drawn for Astute (tool/books/covers)", "credit": "Astute"}}
+   ```
+
+   `cover.source` is required: where the picture comes from and on what
+   terms (drawn for Astute; or the publisher, the licence and a link). A
+   cover with no source is refused. `credit` (optional) is a short line
+   naming who made it.
+3. `python3 tool/remote/check.py`, then `python3 tool/remote/bundle.py`,
+   and merge. With the next deploy, every phone shows the new cover at its
+   next refresh (launch or return to the app), keeps it for offline use,
+   and shows the old one until the new one has arrived. Remove the folder,
+   bundle, and the old cover is back.
+
+#### Changing or hiding a book
+
+The same `book.json` with `"override": true` may also set: `title` (or
+`titles`, one per language: `{"it": "…"}`), `author`, `badge` (the line on
+its page), `areas` (the goals of "Per te": `money`, `business`, `people`,
+`news`, `health`, `decide`), `position` (its place in the books block and
+the library, 1 is first), `audience` (who sees it, as everywhere else), and
+`"hidden": true` to take it off every shelf, the library's My list,
+Started and Finished included (remove `hidden` and it is back, with the
+reader's place in it kept). Its cards, summary and voice stay the bank's;
+to change those, change the bank.
+
+#### Adding a new book, step by step
+
+1. **Copy the example.** Copy
+   `remote/examples/books-new-book/on-the-origin-of-species/` into
+   `remote/books/` and rename the folder to the new book's id: the title in
+   lower-case words joined by hyphens (`the-wealth-of-nations`).
+2. **Describe it** in `book.json`: `id` (the same as the folder), `title`,
+   `titles` for the other languages, `author`, `year`, `subject` (one of the
+   app's subjects: `economics`, `nature`, `psychology`, …), `isbn`, a
+   `badge`, its `areas`, its `position`, and `cover.source`. Leave out
+   `override`.
+3. **Write its cards**, 4 to 8, in `cards/1.json`, `cards/2.json`, … in the
+   order they are read. Each is a card of the bank (`tool/cards/schema.json`,
+   like `tool/cards/bank/`), held to the bank's own checks; the bundler
+   fills in each card's `book` (id, title, author, year, part) for you.
+4. **Write its summary** in `summary.json` (optional but recommended): 5 to
+   8 parts, 2000 to 2500 words in all, with the sources (the first names the
+   book's ISBN with a link), checked like the bank's summaries
+   (`tool/cards/summaries.py`).
+5. **Make its cover** (see above) as `cover.jpg`.
+6. **Recordings** (optional): `audio/part-1.mp3` … one MP3 per part of the
+   summary, each at most 8 MB. With them, the book can be heard (see Limits).
+7. **Check, bundle, merge**: `python3 tool/remote/check.py` says, in a line
+   each, what is wrong; nothing is bundled while anything is.
+   `python3 tool/remote/bundle.py` writes the document and the files.
+
+After the next deploy the book shows everywhere a book shows: Explore's
+books block (at its `position`), "Per te" (by its `areas`), its subject's
+filter, the book's page, the reader, the player, My list / Started /
+Finished, Continue and the mini player. A phone shows it only once its
+cover and summary have arrived; a book that is broken or half downloaded is
+not shown at all. Once seen, its cards and files are kept on the phone, so
+it keeps working offline.
+
+#### Limits
+
+- **Voice.** The app hears a book's summary through the server
+  (`bookClip`, `functions/src/books.ts`), which voices only the bank's
+  summaries. A new book is heard only through its own recordings
+  (`audio/part-N.mp3`), which the phone streams and then keeps. Without
+  recordings its Listen button is not shown and it can only be read.
+  Teaching the server to voice remote summaries means changing and
+  deploying the functions (no app release), and has not been done.
+- **The book of the week** is chosen from the bank's own books, the same
+  way the server chooses it for free listening. A new book is never the
+  book of the week; hiding the week's book leaves the week without one.
+- **First run with no network.** A book in the document the build was made
+  with is carried in the build (`assets/books/`). One added later needs
+  the phone to have been online once.
+- **The site's deploy.** A change reaches phones with the deploy of `main`,
+  then at each phone's next refresh.
+
+#### Proposed covers, not active
+
+The 54 covers in `web/cards/covers/` are publishers' pictures with no
+recorded source or licence. `remote/proposals/book-covers/<id>.jpg` holds a
+cover drawn for Astute for each of them. Nothing reads that folder. To use
+one, move it to `remote/books/<id>/cover.jpg` with an override `book.json`
+as above, and bundle.
+
+`tool/book_covers_shots.dart` photographs the books block and My list
+before and after, and the example book on the shelf, its page and the
+player (`SHOTS=<dir> flutter test tool/book_covers_shots.dart --update-goldens`).
 
 ### `looks` — how native cards look
 

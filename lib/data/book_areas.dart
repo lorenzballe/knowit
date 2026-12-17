@@ -96,9 +96,11 @@ const Map<String, List<Goal>> kBookAreas = {
   'the-disappearing-spoon': [],
 };
 
-/// The areas of the book [id], the closest first: none for a book of
-/// general knowledge, or one this build has not met.
-List<Goal> areasOfBook(String id) => kBookAreas[id] ?? const [];
+/// The areas of the book [id], the closest first: as the server says them
+/// (`remote/books/<id>/book.json`, `areas`), else as listed here; none for a
+/// book of general knowledge, or one this build has not met.
+List<Goal> areasOfBook(String id) =>
+    bookEdits().areas[id] ?? kBookAreas[id] ?? const [];
 
 /// How close [book] is to [aims]: 0 when its first area is the first aim,
 /// growing with how far down either list they meet; null when they never

@@ -125,7 +125,10 @@ def _tree(root: Path) -> dict[str, Path]:
     """Every file under [root], by its path from there."""
     if not root.is_dir():
         return {}
-    return {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
+    # A file whose name starts with a dot (.gitkeep) keeps a folder the
+    # build names, and is never the bundler's.
+    return {p.relative_to(root).as_posix(): p for p in root.rglob("*")
+            if p.is_file() and not p.name.startswith(".")}
 
 
 def tree_current(root: Path, files: dict[str, bytes]) -> bool:
