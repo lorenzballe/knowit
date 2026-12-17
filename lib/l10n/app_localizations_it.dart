@@ -8786,6 +8786,24 @@ class AppLocalizationsIt extends AppLocalizations {
   String get storyCardPlay => 'Tocca per guardarla';
 
   @override
+  String get todayCoverFull => 'A tutto schermo';
+
+  @override
+  String get todayCoverStory => 'Storia';
+
+  @override
+  String get todayCoverStart => 'Inizia';
+
+  @override
+  String get todayCoverPlay => 'Play';
+
+  @override
+  String get todayCoverHint => 'Si apre a tutto schermo';
+
+  @override
+  String get todayFullContinue => 'Continua';
+
+  @override
   String get playerPlaying => 'IN RIPRODUZIONE';
 
   @override

@@ -8829,6 +8829,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get storyCardPlay => 'Touchez pour la voir';
 
   @override
+  String get todayCoverFull => 'Plein écran';
+
+  @override
+  String get todayCoverStory => 'Histoire';
+
+  @override
+  String get todayCoverStart => 'Commencer';
+
+  @override
+  String get todayCoverPlay => 'Lire';
+
+  @override
+  String get todayCoverHint => 'S’ouvre en plein écran';
+
+  @override
+  String get todayFullContinue => 'Continuer';
+
+  @override
   String get playerPlaying => 'EN LECTURE';
 
   @override

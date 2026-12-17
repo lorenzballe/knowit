@@ -12099,6 +12099,42 @@ abstract class AppLocalizations {
   /// **'Tap to play'**
   String get storyCardPlay;
 
+  /// Today: the chip on the cover of a card the server shows on the whole screen. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get todayCoverFull;
+
+  /// Today: the chip on the cover of a card the server plays as a story. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get todayCoverStory;
+
+  /// Today: the button on a cover that opens the card on the whole screen. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get todayCoverStart;
+
+  /// Today: the button on a cover that plays a film. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get todayCoverPlay;
+
+  /// Today: what a screen reader says a tap on a card's cover does.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens full screen'**
+  String get todayCoverHint;
+
+  /// Today: the button under a card opened on the whole screen, once it is read: back to the day, the card goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get todayFullContinue;
+
   /// Audio player: eyebrow over the title while something plays.
   ///
   /// In en, this message translates to:

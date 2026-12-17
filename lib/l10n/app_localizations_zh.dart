@@ -8323,6 +8323,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storyCardPlay => '点按播放';
 
   @override
+  String get todayCoverFull => '全屏';
+
+  @override
+  String get todayCoverStory => '故事';
+
+  @override
+  String get todayCoverStart => '开始';
+
+  @override
+  String get todayCoverPlay => '播放';
+
+  @override
+  String get todayCoverHint => '以全屏打开';
+
+  @override
+  String get todayFullContinue => '继续';
+
+  @override
   String get playerPlaying => '正在播放';
 
   @override

@@ -8368,6 +8368,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get storyCardPlay => '눌러서 재생';
 
   @override
+  String get todayCoverFull => '전체 화면';
+
+  @override
+  String get todayCoverStory => '스토리';
+
+  @override
+  String get todayCoverStart => '시작';
+
+  @override
+  String get todayCoverPlay => '재생';
+
+  @override
+  String get todayCoverHint => '전체 화면으로 열려요';
+
+  @override
+  String get todayFullContinue => '계속';
+
+  @override
   String get playerPlaying => '재생 중';
 
   @override

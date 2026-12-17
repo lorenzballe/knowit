@@ -16,6 +16,7 @@ import '../measure/card_read.dart';
 import '../measure/screens.dart';
 import '../models/pill.dart';
 import '../models/place.dart';
+import '../remote/today_plan.dart';
 import '../state/debug_looks.dart';
 import '../state/music_sound.dart';
 import '../sync/served.dart';
@@ -25,7 +26,7 @@ import 'card_edge.dart';
 import 'flip_card.dart';
 import 'hard_ring.dart';
 import 'pill_card.dart';
-import 'explore/story_cover.dart';
+import 'today_cover.dart';
 import 'place_line.dart';
 import 'source_foot.dart';
 import 'web/page_messages.dart';
@@ -221,7 +222,18 @@ class PillCardStack extends StatefulWidget {
     this.onReact,
     this.storyId,
     this.onPlayStory,
+    this.covers = const {},
+    this.onOpenCover,
   });
+
+  /// The cards of the deck shown under a cover, by id, and how each opens
+  /// (lib/remote/today_plan.dart): on the whole screen, as a story, as a
+  /// film. A card missing here, or shown as a card, is a card.
+  final Map<String, TodayPresent> covers;
+
+  /// Opens card [Pill] from its cover, as [TodayPresent] says, and says
+  /// whether it was read there: then the deck moves on, as after a throw.
+  final Future<bool> Function(Pill pill, TodayPresent how)? onOpenCover;
 
   /// The card in the deck told as a story (lib/data/story_day.dart): its
   /// front is a cover, and a tap plays it rather than turning it over.
@@ -611,12 +623,36 @@ class _PillCardStackState extends State<PillCardStack>
       );
   }
 
-  /// The story on top, played full screen; played to its end, it is read
-  /// and goes on as a finished page does.
-  Future<void> _playStory(Pill pill) async {
+  /// How [pill] opens from a cover, or null for a card shown as a card.
+  TodayPresent? _coverOf(Pill pill) {
+    if (widget.onOpenCover != null) {
+      final TodayPresent? how = widget.covers[pill.id];
+      if (how != null) return how.covered ? how : null;
+    }
+    if (pill.id == widget.storyId && widget.onPlayStory != null) {
+      return const TodayPresent(CardPresent.story);
+    }
+    return null;
+  }
+
+  /// True while a cover's card is open, so a second tap opens nothing.
+  bool _opening = false;
+
+  /// The cover on top, opened on the whole screen; read there, it goes on
+  /// as a finished page does.
+  Future<void> _openCover(Pill pill, TodayPresent how) async {
+    if (_opening) return;
+    _opening = true;
     HapticFeedback.selectionClick();
-    _read?.opened('story');
-    final bool done = await widget.onPlayStory!(pill);
+    _read?.opened(how.mode.name);
+    bool done = false;
+    try {
+      done = widget.onOpenCover != null && widget.covers[pill.id] != null
+          ? await widget.onOpenCover!(pill, how)
+          : await widget.onPlayStory!(pill);
+    } finally {
+      _opening = false;
+    }
     if (!done || !mounted || _top?.id != pill.id) return;
     await _sendOn();
   }
@@ -947,8 +983,8 @@ class _PillCardStackState extends State<PillCardStack>
     // card that has come back has an answer already, so it must be asked
     // again rather than opened for free.
     final top = widget.deck[widget.index];
-    if (top.id == widget.storyId && widget.onPlayStory != null) {
-      _playStory(top);
+    if (_coverOf(top) case final TodayPresent how) {
+      _openCover(top, how);
       return;
     }
     final mustAnswer =
@@ -1157,10 +1193,11 @@ class _PillCardStackState extends State<PillCardStack>
               _read?.opened('skill');
               widget.onSkill!(pill, skill);
             };
+      final TodayPresent? cover = pill == null ? null : _coverOf(pill);
       Widget card = pill == null
           ? widget.trailing!
-          : pill.id == widget.storyId && widget.onPlayStory != null
-          ? StoryCover(pill: pill)
+          : cover != null
+          ? TodayCover(pill: pill, how: cover)
           : FlipCard(
               showBack: isTop && _flipped,
               onTurned: isTop ? () => _turning = false : null,

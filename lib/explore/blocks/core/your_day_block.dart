@@ -62,9 +62,10 @@ class YourDayBlock extends ExploreBlock with SectionLayout {
     if (host.subject != null || app.todaysDeck.isEmpty) return null;
     // A second set dealt after the five does not make the day longer: the
     // panel counts the five.
-    final int read = app.dayClosed
-        ? kPillsPerDay
-        : app.todayIndex.clamp(0, kPillsPerDay);
+    // A day the server played by hand can hold fewer (lib/remote/
+    // today_plan.dart): the panel counts the day's own.
+    final int five = app.todaysDeck.length.clamp(1, kPillsPerDay);
+    final int read = app.dayClosed ? five : app.todayIndex.clamp(0, five);
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
@@ -72,14 +73,14 @@ class YourDayBlock extends ExploreBlock with SectionLayout {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: DayPanel(
           read: read,
-          of: kPillsPerDay,
+          of: five,
           streak: app.liveStreak,
           week: weekOf(app, app.today),
           today: app.today,
           // The five read, the panel is the way back into them: the cards
           // themselves at full size, not the tab where they sit in small.
-          seeAgain: read >= kPillsPerDay,
-          onTap: read >= kPillsPerDay
+          seeAgain: read >= five,
+          onTap: read >= five
               ? () {
                   openTodaysFive(
                     context,

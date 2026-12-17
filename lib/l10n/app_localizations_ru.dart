@@ -9377,6 +9377,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get storyCardPlay => 'Нажмите, чтобы смотреть';
 
   @override
+  String get todayCoverFull => 'Во весь экран';
+
+  @override
+  String get todayCoverStory => 'История';
+
+  @override
+  String get todayCoverStart => 'Начать';
+
+  @override
+  String get todayCoverPlay => 'Смотреть';
+
+  @override
+  String get todayCoverHint => 'Откроется во весь экран';
+
+  @override
+  String get todayFullContinue => 'Дальше';
+
+  @override
   String get playerPlaying => 'ИГРАЕТ';
 
   @override

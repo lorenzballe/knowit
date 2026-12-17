@@ -31,7 +31,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 # The parts of the document, in the order the document lists them.
-PARTS = ("app", "strings", "explore", "looks")
+PARTS = ("app", "strings", "explore", "looks", "today")
 
 
 def load_part(name: str):
