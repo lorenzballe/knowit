@@ -178,7 +178,7 @@ class _Problem extends StatelessWidget {
                   'pill_id': pill.id,
                   'streak': streak,
                 });
-                host.open(section, [pill], pill);
+                host.review(section, [pill], pill);
               },
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),

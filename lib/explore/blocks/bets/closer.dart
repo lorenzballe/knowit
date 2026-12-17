@@ -374,8 +374,9 @@ class CloserTile extends StatelessWidget {
       size: size,
       read: host.isRead(pill),
       onOpen: done
-          ? () =>
-                host.open(shelf.section, [for (final c in cards) c.pill], pill)
+          ? () => host.review(shelf.section, [
+              for (final c in cards) c.pill,
+            ], pill)
           : null,
       game: whole(
         BetFoot(

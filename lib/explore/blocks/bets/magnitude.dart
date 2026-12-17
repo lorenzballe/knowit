@@ -256,8 +256,9 @@ class MagnitudeTile extends StatelessWidget {
       size: size,
       read: host.isRead(pill),
       onOpen: laid || elsewhere
-          ? () =>
-                host.open(shelf.section, [for (final c in cards) c.pill], pill)
+          ? () => host.review(shelf.section, [
+              for (final c in cards) c.pill,
+            ], pill)
           : null,
       game: game(
         BetFoot(

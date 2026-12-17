@@ -1674,8 +1674,11 @@ class _DailyResultState extends State<DailyResult> {
                     counts: counts,
                     ink: ink,
                     numbers: n,
-                    onTap: () =>
-                        widget.host.open(widget.shelf.section, widget.cards, c),
+                    onTap: () => widget.host.review(
+                      widget.shelf.section,
+                      widget.cards,
+                      c,
+                    ),
                   ),
               ],
               const SizedBox(height: 12),
@@ -1946,8 +1949,11 @@ class _DailyResultState extends State<DailyResult> {
     );
   }
 
-  void _openWhy() =>
-      widget.host.open(widget.shelf.section, widget.cards, widget.cards.first);
+  void _openWhy() => widget.host.review(
+    widget.shelf.section,
+    widget.cards,
+    widget.cards.first,
+  );
 
   /// Question by question, on a sheet: where the score stands in full,
   /// with the spread of today's players, yesterday's, and the five.
@@ -2043,7 +2049,7 @@ class _DailyResultState extends State<DailyResult> {
                   numbers: n,
                   onTap: () {
                     Navigator.of(sheet).pop();
-                    widget.host.open(widget.shelf.section, widget.cards, c);
+                    widget.host.review(widget.shelf.section, widget.cards, c);
                   },
                 ),
             ],
@@ -2058,7 +2064,7 @@ class _DailyResultState extends State<DailyResult> {
     key: const ValueKey('three-why'),
     label: l.threeWhy,
     ink: ink,
-    onTap: () => widget.host.open(
+    onTap: () => widget.host.review(
       widget.shelf.section,
       widget.cards,
       widget.cards.first,

@@ -809,10 +809,15 @@ void main() {
     await show(tester, host);
     final List<String> ids = await play(tester);
     await tapKey(tester, 'three-why');
-    expect(host.opened.last, ('three', ids.first));
+    // Read back, not opened among Explore's: the day's cards alone, in the
+    // order played, which the viewer ends after (ExploreHost.review).
+    expect(host.reviewed.last.$1, 'three');
+    expect(host.reviewed.last.$2, ids);
+    expect(host.reviewed.last.$3, ids.first);
     await tapKey(tester, 'three-each');
     await tapKey(tester, 'three-row-${ids[2]}');
-    expect(host.opened.last, ('three', ids[2]));
+    expect(host.reviewed.last.$2, ids);
+    expect(host.reviewed.last.$3, ids[2]);
   });
 
   testWidgets('every step and the result fit at twice the text size on the '

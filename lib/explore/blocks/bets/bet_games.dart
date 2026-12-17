@@ -159,7 +159,7 @@ abstract class BetChallenge extends ChallengeGame {
 
   /// Opens [pill]'s card, among the round's.
   void open(Pill pill) =>
-      host.open(shelf.section, [for (final c in cards) c.pill], pill);
+      host.review(shelf.section, [for (final c in cards) c.pill], pill);
 
   BetNumbers numbers(BuildContext context) =>
       BetNumbers(Localizations.localeOf(context).languageCode);

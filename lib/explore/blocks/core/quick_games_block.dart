@@ -265,12 +265,13 @@ ChallengeGame? _crossword(
 
 // ── What plays each game ─────────────────────────────────────────────────
 
-/// A card opened from a game's screen, as from its shelf.
+/// A card opened from a game's screen: the round's cards read back, those
+/// alone, ending where the round ended (ExploreHost.review).
 void Function(List<Pill>, Pill) _opener(
   ExploreHost host,
   ExploreSection inner,
 ) =>
-    (shelf, pill) => host.open(inner, shelf, pill);
+    (shelf, pill) => host.review(inner, shelf, pill);
 
 ChallengeGame? _sixty(ExploreHost host, ExploreSection inner, String title) {
   final List<Pill> pills = ExploreShelves.of(host).mix.sixty;
