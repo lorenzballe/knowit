@@ -1,0 +1,791 @@
+{
+ "about": "Where each cover in this folder comes from: the publisher's own cover of the book, fetched from Open Library (openlibrary.org), the Internet Archive's non-profit catalogue of books. Each cover belongs to its publisher. Checked by tool/remote/parts/books.py (check_site_covers); after changing a cover, record its source here, run python3 tool/books/cover_sources.py --write and then python3 tool/remote/bundle.py, which puts the version in the remote document (books.coversVersion): phones fetch the new cover with the next document, no release needed.",
+ "credit": "Book covers via Open Library, © their publishers",
+ "version": "870ee133796a",
+ "covers": {
+  "a-brief-history-of-time": {
+   "title": "A Brief History of Time",
+   "isbn": "9780553380163",
+   "source": "The publisher's cover, from Open Library: cover 15139590 (https://covers.openlibrary.org/b/id/15139590-L.jpg) of edition OL361722M (https://openlibrary.org/books/OL361722M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15139590,
+    "url": "https://covers.openlibrary.org/b/id/15139590-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15139590.jpg",
+    "edition": "OL361722M"
+   },
+   "note": "Sharper scan of the same Bantam tenth-anniversary cover",
+   "sha256": "0d1ecf8e2468"
+  },
+  "a-short-history-of-nearly-everything": {
+   "title": "A Short History of Nearly Everything",
+   "isbn": "9780767908184",
+   "source": "The publisher's cover, from Open Library: cover 10701445 (https://covers.openlibrary.org/b/id/10701445-L.jpg) of edition OL7441792M (https://openlibrary.org/books/OL7441792M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 10701445,
+    "url": "https://covers.openlibrary.org/b/id/10701445-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/10701445.jpg",
+    "edition": "OL7441792M"
+   },
+   "note": "The previous cover was a worn, glare-marked scan; this is a clean 900 px copy of the same Broadway cover",
+   "sha256": "14ff17b9e690"
+  },
+  "adventures-in-the-screen-trade": {
+   "title": "Adventures in the Screen Trade",
+   "isbn": "9780446391177",
+   "source": "The publisher's cover, from Open Library: cover 11981156 (https://covers.openlibrary.org/b/id/11981156-L.jpg) of edition OL23004907M (https://openlibrary.org/books/OL23004907M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 11981156,
+    "url": "https://covers.openlibrary.org/b/id/11981156-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/11981156.jpg",
+    "edition": "OL23004907M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "1b8ce1edc033"
+  },
+  "amusing-ourselves-to-death": {
+   "title": "Amusing Ourselves to Death",
+   "isbn": "9780140094381",
+   "source": "The publisher's cover, from Open Library: cover 15238802 (https://covers.openlibrary.org/b/id/15238802-L.jpg) of edition OL2716407M (https://openlibrary.org/books/OL2716407M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15238802,
+    "url": "https://covers.openlibrary.org/b/id/15238802-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15238802.jpg",
+    "edition": "OL2716407M"
+   },
+   "note": "Already this cover; the larger copy is creased and torn",
+   "sha256": "9695b8c2a47e"
+  },
+  "atomic-habits": {
+   "title": "Atomic Habits",
+   "isbn": "9780735211292",
+   "source": "The publisher's cover, from Open Library: cover 8260535 (https://covers.openlibrary.org/b/id/8260535-L.jpg) of edition OL26502528M (https://openlibrary.org/books/OL26502528M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8260535,
+    "url": "https://covers.openlibrary.org/b/id/8260535-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8260535.jpg",
+    "edition": "OL26502528M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "8eeee6be0a73"
+  },
+  "bad-science": {
+   "title": "Bad Science",
+   "isbn": "9780865479180",
+   "source": "The publisher's cover, from Open Library: cover 14827471 (https://covers.openlibrary.org/b/id/14827471-L.jpg) of edition OL24468384M (https://openlibrary.org/books/OL24468384M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 14827471,
+    "url": "https://covers.openlibrary.org/b/id/14827471-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/14827471.jpg",
+    "edition": "OL24468384M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "9bb011d57a50"
+  },
+  "because-internet": {
+   "title": "Because Internet",
+   "isbn": "9780735210936",
+   "source": "The publisher's cover, from Open Library: cover 8760086 (https://covers.openlibrary.org/b/id/8760086-L.jpg) of edition OL27277435M (https://openlibrary.org/books/OL27277435M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8760086,
+    "url": "https://covers.openlibrary.org/b/id/8760086-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8760086.jpg",
+    "edition": "OL27277435M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "715f7441fe15"
+  },
+  "business-adventures": {
+   "title": "Business Adventures",
+   "isbn": "9781497644892",
+   "source": "The publisher's cover, from Open Library: cover 13161734 (https://covers.openlibrary.org/b/id/13161734-L.jpg) of edition OL34154155M (https://openlibrary.org/books/OL34154155M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 13161734,
+    "url": "https://covers.openlibrary.org/b/id/13161734-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/13161734.jpg",
+    "edition": "OL34154155M"
+   },
+   "note": "Already this cover (Open Road paperback); no sharper copy",
+   "sha256": "6416c13ceb01"
+  },
+  "cosmos": {
+   "title": "Cosmos",
+   "isbn": "9780345539434",
+   "source": "The publisher's cover, from Open Library: cover 8283901 (https://covers.openlibrary.org/b/id/8283901-L.jpg) of work OL15829966W (https://openlibrary.org/works/OL15829966W)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8283901,
+    "url": "https://covers.openlibrary.org/b/id/8283901-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8283901.jpg",
+    "work": "OL15829966W"
+   },
+   "note": "Sharper copy of the same Ballantine cover",
+   "sha256": "99d41bacaa36"
+  },
+  "deep-work": {
+   "title": "Deep Work",
+   "isbn": "9781455586691",
+   "source": "The publisher's cover, from Open Library: cover 14859612 (https://covers.openlibrary.org/b/id/14859612-L.jpg) of edition OL26314691M (https://openlibrary.org/books/OL26314691M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 14859612,
+    "url": "https://covers.openlibrary.org/b/id/14859612-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/14859612.jpg",
+    "edition": "OL26314691M"
+   },
+   "note": "Sharper copy of the same Grand Central cover",
+   "sha256": "369263f6fc63"
+  },
+  "factfulness": {
+   "title": "Factfulness",
+   "isbn": "9781250107817",
+   "source": "The publisher's cover, from Open Library: cover 8186237 (https://covers.openlibrary.org/b/id/8186237-L.jpg) of edition OL26457627M (https://openlibrary.org/books/OL26457627M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8186237,
+    "url": "https://covers.openlibrary.org/b/id/8186237-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8186237.jpg",
+    "edition": "OL26457627M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "feaedd678b97"
+  },
+  "guns-germs-and-steel": {
+   "title": "Guns, Germs, and Steel",
+   "isbn": "9780393354324",
+   "source": "The publisher's cover, from Open Library: cover 14631255 (https://covers.openlibrary.org/b/id/14631255-L.jpg) of edition OL27413716M (https://openlibrary.org/books/OL27413716M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 14631255,
+    "url": "https://covers.openlibrary.org/b/id/14631255-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/14631255.jpg",
+    "edition": "OL27413716M"
+   },
+   "note": "Sharper copy of the same 20th-anniversary cover",
+   "sha256": "34d33c83ec53"
+  },
+  "gut": {
+   "title": "Gut",
+   "isbn": "9781771641494",
+   "source": "The publisher's cover, from Open Library: cover 12846797 (https://covers.openlibrary.org/b/id/12846797-L.jpg) of edition OL27186333M (https://openlibrary.org/books/OL27186333M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 12846797,
+    "url": "https://covers.openlibrary.org/b/id/12846797-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/12846797.jpg",
+    "edition": "OL27186333M"
+   },
+   "note": "Sharper scan of the same Greystone cover",
+   "sha256": "2e306811120e"
+  },
+  "high-output-management": {
+   "title": "High Output Management",
+   "isbn": "9780679762881",
+   "source": "The publisher's cover, from Open Library: cover 12722803 (https://covers.openlibrary.org/b/id/12722803-L.jpg) of edition OL533591M (https://openlibrary.org/books/OL533591M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 12722803,
+    "url": "https://covers.openlibrary.org/b/id/12722803-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/12722803.jpg",
+    "edition": "OL533591M"
+   },
+   "note": "Sharper copy of the same Vintage cover",
+   "sha256": "a42f1dc6f142"
+  },
+  "hit-makers": {
+   "title": "Hit Makers",
+   "isbn": "9781101980323",
+   "source": "The publisher's cover, from Open Library: cover 7899784 (https://covers.openlibrary.org/b/id/7899784-L.jpg) of edition OL26226603M (https://openlibrary.org/books/OL26226603M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 7899784,
+    "url": "https://covers.openlibrary.org/b/id/7899784-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/7899784.jpg",
+    "edition": "OL26226603M"
+   },
+   "note": "Larger copy of the same Penguin Press cover",
+   "sha256": "711230f2edfa"
+  },
+  "how-not-to-be-wrong": {
+   "title": "How Not to Be Wrong",
+   "isbn": "9780143127536",
+   "source": "The publisher's cover, from Open Library: cover 8739268 (https://covers.openlibrary.org/b/id/8739268-L.jpg) of edition OL27100249M (https://openlibrary.org/books/OL27100249M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8739268,
+    "url": "https://covers.openlibrary.org/b/id/8739268-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8739268.jpg",
+    "edition": "OL27100249M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "9e99c100e467"
+  },
+  "humble-pi": {
+   "title": "Humble Pi",
+   "isbn": "9780141989143",
+   "source": "The publisher's cover, from Open Library: cover 10472117 (https://covers.openlibrary.org/b/id/10472117-L.jpg) of edition OL29448812M (https://openlibrary.org/books/OL29448812M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 10472117,
+    "url": "https://covers.openlibrary.org/b/id/10472117-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/10472117.jpg",
+    "edition": "OL29448812M"
+   },
+   "note": "Sharper copy of the same Allen Lane cover",
+   "sha256": "3aac03712e13"
+  },
+  "in-the-blink-of-an-eye": {
+   "title": "In the Blink of an Eye",
+   "isbn": "9781879505629",
+   "source": "The publisher's cover, from Open Library: cover 6800953 (https://covers.openlibrary.org/b/id/6800953-L.jpg) of edition OL24747279M (https://openlibrary.org/books/OL24747279M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 6800953,
+    "url": "https://covers.openlibrary.org/b/id/6800953-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/6800953.jpg",
+    "edition": "OL24747279M"
+   },
+   "note": "Sharper scan of the same 2nd-edition cover",
+   "sha256": "f5e88eb5c3e1"
+  },
+  "influence": {
+   "title": "Influence",
+   "isbn": "9780061899874",
+   "source": "The publisher's cover, from Open Library: cover 47633 (https://covers.openlibrary.org/b/id/47633-L.jpg) of edition OL7289448M (https://openlibrary.org/books/OL7289448M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 47633,
+    "url": "https://covers.openlibrary.org/b/id/47633-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/47633.jpg",
+    "edition": "OL7289448M"
+   },
+   "note": "The previous cover was a side-cropped Harper cover; this is the uncropped Collins Business Essentials cover of the edition the ISBN names",
+   "sha256": "9550716eec8b"
+  },
+  "justice": {
+   "title": "Justice",
+   "isbn": "9780374532505",
+   "source": "The publisher's cover, from Open Library: cover 15769668 (https://covers.openlibrary.org/b/id/15769668-L.jpg) of edition OL63945294M (https://openlibrary.org/books/OL63945294M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15769668,
+    "url": "https://covers.openlibrary.org/b/id/15769668-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15769668.jpg",
+    "edition": "OL63945294M"
+   },
+   "note": "The previous cover was not the book's real cover; this is the FSG cover with the crowd-filled JUSTICE",
+   "sha256": "e3e9d0c24467"
+  },
+  "mans-search-for-meaning": {
+   "title": "Man's Search for Meaning",
+   "isbn": "9780807014295",
+   "source": "The publisher's cover, from Open Library: cover 8513458 (https://covers.openlibrary.org/b/id/8513458-L.jpg) of edition OL7944581M (https://openlibrary.org/books/OL7944581M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8513458,
+    "url": "https://covers.openlibrary.org/b/id/8513458-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8513458.jpg",
+    "edition": "OL7944581M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "995bbfb3130e"
+  },
+  "moneyball": {
+   "title": "Moneyball",
+   "isbn": "9780393324815",
+   "source": "The publisher's cover, from Open Library: cover 250590 (https://covers.openlibrary.org/b/id/250590-L.jpg) of edition OL7454028M (https://openlibrary.org/books/OL7454028M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 250590,
+    "url": "https://covers.openlibrary.org/b/id/250590-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/250590.jpg",
+    "edition": "OL7454028M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "f64376614418"
+  },
+  "musicophilia": {
+   "title": "Musicophilia",
+   "isbn": "9781400033539",
+   "source": "The publisher's cover, from Open Library: cover 11422448 (https://covers.openlibrary.org/b/id/11422448-L.jpg) of edition OL22797127M (https://openlibrary.org/books/OL22797127M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 11422448,
+    "url": "https://covers.openlibrary.org/b/id/11422448-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/11422448.jpg",
+    "edition": "OL22797127M"
+   },
+   "note": "Larger copy of the same Vintage cover",
+   "sha256": "96a40d43dc18"
+  },
+  "nudge": {
+   "title": "Nudge",
+   "isbn": "9780300122237",
+   "source": "The publisher's cover, from Open Library: cover 9512498 (https://covers.openlibrary.org/b/id/9512498-L.jpg) of edition OL25565624M (https://openlibrary.org/books/OL25565624M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 9512498,
+    "url": "https://covers.openlibrary.org/b/id/9512498-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/9512498.jpg",
+    "edition": "OL25565624M"
+   },
+   "note": "Sharper scan of the same Yale cover",
+   "sha256": "1bed59cb93c6"
+  },
+  "quiet": {
+   "title": "Quiet",
+   "isbn": "9780307352156",
+   "source": "The publisher's cover, from Open Library: cover 8142530 (https://covers.openlibrary.org/b/id/8142530-L.jpg) of edition OL26431677M (https://openlibrary.org/books/OL26431677M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8142530,
+    "url": "https://covers.openlibrary.org/b/id/8142530-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8142530.jpg",
+    "edition": "OL26431677M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "afa9b6ff94a8"
+  },
+  "range": {
+   "title": "Range",
+   "isbn": "9780735214484",
+   "source": "The publisher's cover, from Open Library: cover 8782615 (https://covers.openlibrary.org/b/id/8782615-L.jpg) of edition OL27311259M (https://openlibrary.org/books/OL27311259M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8782615,
+    "url": "https://covers.openlibrary.org/b/id/8782615-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8782615.jpg",
+    "edition": "OL27311259M"
+   },
+   "note": "Sharper copy of the same Riverhead cover",
+   "sha256": "4dd6f8d7b9dc"
+  },
+  "rich-dad-poor-dad": {
+   "title": "Rich Dad Poor Dad",
+   "isbn": "9781612680194",
+   "source": "The publisher's cover, from Open Library: cover 15105825 (https://covers.openlibrary.org/b/id/15105825-L.jpg) of edition OL40479274M (https://openlibrary.org/books/OL40479274M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15105825,
+    "url": "https://covers.openlibrary.org/b/id/15105825-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15105825.jpg",
+    "edition": "OL40479274M"
+   },
+   "note": "Real 20th-anniversary cover replaces the drawn one",
+   "sha256": "91fce4be1c54"
+  },
+  "salt-fat-acid-heat": {
+   "title": "Salt, Fat, Acid, Heat",
+   "isbn": "9781476753836",
+   "source": "The publisher's cover, from Open Library: cover 8315567 (https://covers.openlibrary.org/b/id/8315567-L.jpg) of edition OL26632002M (https://openlibrary.org/books/OL26632002M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8315567,
+    "url": "https://covers.openlibrary.org/b/id/8315567-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8315567.jpg",
+    "edition": "OL26632002M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "aaa8a5975d62"
+  },
+  "sapiens": {
+   "title": "Sapiens",
+   "isbn": "9780062316097",
+   "source": "The publisher's cover, from Open Library: cover 8594920 (https://covers.openlibrary.org/b/id/8594920-L.jpg) of edition OL27000666M (https://openlibrary.org/books/OL27000666M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8594920,
+    "url": "https://covers.openlibrary.org/b/id/8594920-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8594920.jpg",
+    "edition": "OL27000666M"
+   },
+   "note": "Already this cover (Harper US); no sharper copy of it",
+   "sha256": "e78f75f53546"
+  },
+  "shoe-dog": {
+   "title": "Shoe Dog",
+   "isbn": "9781501135910",
+   "source": "The publisher's cover, from Open Library: cover 12288384 (https://covers.openlibrary.org/b/id/12288384-L.jpg) of edition OL34011401M (https://openlibrary.org/books/OL34011401M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 12288384,
+    "url": "https://covers.openlibrary.org/b/id/12288384-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/12288384.jpg",
+    "edition": "OL34011401M"
+   },
+   "note": "Already this cover; the larger copy on Open Library is a flattened variant without the bestseller line",
+   "sha256": "ed0a9276915a"
+  },
+  "silent-spring": {
+   "title": "Silent Spring",
+   "isbn": "9780618249060",
+   "source": "The publisher's cover, from Open Library: cover 15265348 (https://covers.openlibrary.org/b/id/15265348-L.jpg) of edition OL3670355M (https://openlibrary.org/books/OL3670355M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15265348,
+    "url": "https://covers.openlibrary.org/b/id/15265348-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15265348.jpg",
+    "edition": "OL3670355M"
+   },
+   "note": "Sharper photo of the same 40th-anniversary Mariner cover",
+   "sha256": "8075fef4e9f3"
+  },
+  "stumbling-on-happiness": {
+   "title": "Stumbling on Happiness",
+   "isbn": "9781400077427",
+   "source": "The publisher's cover, from Open Library: cover 6803663 (https://covers.openlibrary.org/b/id/6803663-L.jpg) of edition OL24749930M (https://openlibrary.org/books/OL24749930M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 6803663,
+    "url": "https://covers.openlibrary.org/b/id/6803663-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/6803663.jpg",
+    "edition": "OL24749930M"
+   },
+   "note": "Sharper scan of the same Vintage cover",
+   "sha256": "61adb12ce3bd"
+  },
+  "superforecasting": {
+   "title": "Superforecasting",
+   "isbn": "9780804136693",
+   "source": "The publisher's cover, from Open Library: cover 8355274 (https://covers.openlibrary.org/b/id/8355274-L.jpg) of edition OL26682260M (https://openlibrary.org/books/OL26682260M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8355274,
+    "url": "https://covers.openlibrary.org/b/id/8355274-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8355274.jpg",
+    "edition": "OL26682260M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "b01430d0911c"
+  },
+  "the-black-swan": {
+   "title": "The Black Swan",
+   "isbn": "9781400063512",
+   "source": "The publisher's cover, from Open Library: cover 6307302 (https://covers.openlibrary.org/b/id/6307302-L.jpg) of edition OL23276245M (https://openlibrary.org/books/OL23276245M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 6307302,
+    "url": "https://covers.openlibrary.org/b/id/6307302-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/6307302.jpg",
+    "edition": "OL23276245M"
+   },
+   "note": "The previous cover was enlarged from a 260 px copy; this is a 884 px copy of the same Random House cover",
+   "sha256": "6f7c8683756f"
+  },
+  "the-demon-haunted-world": {
+   "title": "The Demon-Haunted World",
+   "isbn": "9780394535128",
+   "source": "The publisher's cover, from Open Library: cover 13129044 (https://covers.openlibrary.org/b/id/13129044-L.jpg) of edition OL21569627M (https://openlibrary.org/books/OL21569627M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 13129044,
+    "url": "https://covers.openlibrary.org/b/id/13129044-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/13129044.jpg",
+    "edition": "OL21569627M"
+   },
+   "note": "Sharper copy of the same Random House cover",
+   "sha256": "08562c9df832"
+  },
+  "the-disappearing-spoon": {
+   "title": "The Disappearing Spoon",
+   "isbn": "9780316051637",
+   "source": "The publisher's cover, from Open Library: cover 14410532 (https://covers.openlibrary.org/b/id/14410532-L.jpg) of edition OL24909020M (https://openlibrary.org/books/OL24909020M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 14410532,
+    "url": "https://covers.openlibrary.org/b/id/14410532-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/14410532.jpg",
+    "edition": "OL24909020M"
+   },
+   "note": "Already this cover; the larger copies have library barcodes on them",
+   "sha256": "a60d217fa618"
+  },
+  "the-double-helix": {
+   "title": "The Double Helix",
+   "isbn": "9780743216302",
+   "source": "The publisher's cover, from Open Library: cover 7305276 (https://covers.openlibrary.org/b/id/7305276-L.jpg) of edition OL18290353M (https://openlibrary.org/books/OL18290353M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 7305276,
+    "url": "https://covers.openlibrary.org/b/id/7305276-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/7305276.jpg",
+    "edition": "OL18290353M"
+   },
+   "note": "Sharper copy of the same Touchstone cover",
+   "sha256": "744af4c07535"
+  },
+  "the-immortal-life-of-henrietta-lacks": {
+   "title": "The Immortal Life of Henrietta Lacks",
+   "isbn": "9781400052172",
+   "source": "The publisher's cover, from Open Library: cover 8364870 (https://covers.openlibrary.org/b/id/8364870-L.jpg) of edition OL24073723M (https://openlibrary.org/books/OL24073723M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8364870,
+    "url": "https://covers.openlibrary.org/b/id/8364870-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8364870.jpg",
+    "edition": "OL24073723M"
+   },
+   "note": "Sharper copy of the same Broadway cover",
+   "sha256": "92b4de9edbd3"
+  },
+  "the-intelligent-investor": {
+   "title": "The Intelligent Investor",
+   "isbn": "9780063423527",
+   "source": "The publisher's cover, from Open Library: cover 15236195 (https://covers.openlibrary.org/b/id/15236195-L.jpg) of edition OL62257186M (https://openlibrary.org/books/OL62257186M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15236195,
+    "url": "https://covers.openlibrary.org/b/id/15236195-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15236195.jpg",
+    "edition": "OL62257186M"
+   },
+   "note": "Already this cover (third edition, Zweig commentary)",
+   "sha256": "67480fdae880"
+  },
+  "the-language-instinct": {
+   "title": "The Language Instinct",
+   "isbn": "9780060958336",
+   "source": "The publisher's cover, from Open Library: cover 42202 (https://covers.openlibrary.org/b/id/42202-L.jpg) of edition OL7285660M (https://openlibrary.org/books/OL7285660M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 42202,
+    "url": "https://covers.openlibrary.org/b/id/42202-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/42202.jpg",
+    "edition": "OL7285660M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "5ef86d5b1bc2"
+  },
+  "the-little-book-of-common-sense-investing": {
+   "title": "The Little Book of Common Sense Investing",
+   "isbn": "9781119404507",
+   "source": "The publisher's cover, from Open Library: cover 15095436 (https://covers.openlibrary.org/b/id/15095436-L.jpg) of edition OL26941335M (https://openlibrary.org/books/OL26941335M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15095436,
+    "url": "https://covers.openlibrary.org/b/id/15095436-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15095436.jpg",
+    "edition": "OL26941335M"
+   },
+   "note": "Real 10th-anniversary cover replaces the drawn one",
+   "sha256": "fb91c9be4abc"
+  },
+  "the-man-who-mistook-his-wife-for-a-hat": {
+   "title": "The Man Who Mistook His Wife for a Hat",
+   "isbn": "9780684853949",
+   "source": "The publisher's cover, from Open Library: cover 8103158 (https://covers.openlibrary.org/b/id/8103158-L.jpg) of edition OL26403948M (https://openlibrary.org/books/OL26403948M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8103158,
+    "url": "https://covers.openlibrary.org/b/id/8103158-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8103158.jpg",
+    "edition": "OL26403948M"
+   },
+   "note": "Cleaner, larger copy of the same Touchstone cover",
+   "sha256": "aa20b3bda20c"
+  },
+  "the-omnivores-dilemma": {
+   "title": "The Omnivore's Dilemma",
+   "isbn": "9780143038580",
+   "source": "The publisher's cover, from Open Library: cover 8596704 (https://covers.openlibrary.org/b/id/8596704-L.jpg) of edition OL7361725M (https://openlibrary.org/books/OL7361725M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8596704,
+    "url": "https://covers.openlibrary.org/b/id/8596704-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8596704.jpg",
+    "edition": "OL7361725M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "77dc1a824cce"
+  },
+  "the-psychology-of-money": {
+   "title": "The Psychology of Money",
+   "isbn": "9780857197689",
+   "source": "The publisher's cover, from Open Library: cover 15256769 (https://covers.openlibrary.org/b/id/15256769-L.jpg) of edition OL62588694M (https://openlibrary.org/books/OL62588694M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15256769,
+    "url": "https://covers.openlibrary.org/b/id/15256769-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15256769.jpg",
+    "edition": "OL62588694M"
+   },
+   "note": "Sharper scan of the same Harriman House cover",
+   "sha256": "6a9fb5bf85b9"
+  },
+  "the-selfish-gene": {
+   "title": "The Selfish Gene",
+   "isbn": "9780198788607",
+   "source": "The publisher's cover, from Open Library: cover 15179535 (https://covers.openlibrary.org/b/id/15179535-L.jpg) of edition OL28000467M (https://openlibrary.org/books/OL28000467M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15179535,
+    "url": "https://covers.openlibrary.org/b/id/15179535-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15179535.jpg",
+    "edition": "OL28000467M"
+   },
+   "note": "Already this cover (40th anniversary); no sharper copy",
+   "sha256": "6867d9e408e5"
+  },
+  "the-shallows": {
+   "title": "The Shallows",
+   "isbn": "9780393339758",
+   "source": "The publisher's cover, from Open Library: cover 8138392 (https://covers.openlibrary.org/b/id/8138392-L.jpg) of edition OL26428782M (https://openlibrary.org/books/OL26428782M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8138392,
+    "url": "https://covers.openlibrary.org/b/id/8138392-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8138392.jpg",
+    "edition": "OL26428782M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "69c32efc0aff"
+  },
+  "the-signal-and-the-noise": {
+   "title": "The Signal and the Noise",
+   "isbn": "9780143125082",
+   "source": "The publisher's cover, from Open Library: cover 9151130 (https://covers.openlibrary.org/b/id/9151130-L.jpg) of edition OL27725010M (https://openlibrary.org/books/OL27725010M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 9151130,
+    "url": "https://covers.openlibrary.org/b/id/9151130-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/9151130.jpg",
+    "edition": "OL27725010M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "5afc15b87e6b"
+  },
+  "the-sports-gene": {
+   "title": "The Sports Gene",
+   "isbn": "9781617230127",
+   "source": "The publisher's cover, from Open Library: cover 10675291 (https://covers.openlibrary.org/b/id/10675291-L.jpg) of edition OL32008038M (https://openlibrary.org/books/OL32008038M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 10675291,
+    "url": "https://covers.openlibrary.org/b/id/10675291-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/10675291.jpg",
+    "edition": "OL32008038M"
+   },
+   "note": "Already this cover; the larger copy has a library barcode on it",
+   "sha256": "73c0243a4a2d"
+  },
+  "the-story-of-art": {
+   "title": "The Story of Art",
+   "isbn": "9780714832470",
+   "source": "The publisher's cover, from Open Library: cover 14858422 (https://covers.openlibrary.org/b/id/14858422-L.jpg) of edition OL22114394M (https://openlibrary.org/books/OL22114394M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 14858422,
+    "url": "https://covers.openlibrary.org/b/id/14858422-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/14858422.jpg",
+    "edition": "OL22114394M"
+   },
+   "note": "Sharper scan of the same Phaidon cover (1080 px source)",
+   "sha256": "fa4f8612155d"
+  },
+  "the-structure-of-scientific-revolutions": {
+   "title": "The Structure of Scientific Revolutions",
+   "isbn": "9780226458120",
+   "source": "The publisher's cover, from Open Library: cover 12131388 (https://covers.openlibrary.org/b/id/12131388-L.jpg) of edition OL25067548M (https://openlibrary.org/books/OL25067548M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 12131388,
+    "url": "https://covers.openlibrary.org/b/id/12131388-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/12131388.jpg",
+    "edition": "OL25067548M"
+   },
+   "note": "Sharper scan of the same 50th-anniversary cover",
+   "sha256": "b7450de5d940"
+  },
+  "thinking-fast-and-slow": {
+   "title": "Thinking, Fast and Slow",
+   "isbn": "9780374533557",
+   "source": "The publisher's cover, from Open Library: cover 7889800 (https://covers.openlibrary.org/b/id/7889800-L.jpg) of edition OL26208390M (https://openlibrary.org/books/OL26208390M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 7889800,
+    "url": "https://covers.openlibrary.org/b/id/7889800-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/7889800.jpg",
+    "edition": "OL26208390M"
+   },
+   "note": "Already this cover; no sharper copy",
+   "sha256": "f8c20d274003"
+  },
+  "thinking-in-bets": {
+   "title": "Thinking in Bets",
+   "isbn": "9780735216358",
+   "source": "The publisher's cover, from Open Library: cover 15275325 (https://covers.openlibrary.org/b/id/15275325-L.jpg) of edition OL26949376M (https://openlibrary.org/books/OL26949376M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15275325,
+    "url": "https://covers.openlibrary.org/b/id/15275325-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15275325.jpg",
+    "edition": "OL26949376M"
+   },
+   "note": "Sharper copy of the same Portfolio cover",
+   "sha256": "8d0d1e929bb7"
+  },
+  "this-is-your-brain-on-music": {
+   "title": "This Is Your Brain on Music",
+   "isbn": "9780452288522",
+   "source": "The publisher's cover, from Open Library: cover 15146110 (https://covers.openlibrary.org/b/id/15146110-L.jpg) of edition OL7591261M (https://openlibrary.org/books/OL7591261M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 15146110,
+    "url": "https://covers.openlibrary.org/b/id/15146110-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/15146110.jpg",
+    "edition": "OL7591261M"
+   },
+   "note": "Sharper copy of the same Plume cover",
+   "sha256": "be1134521049"
+  },
+  "ways-of-seeing": {
+   "title": "Ways of Seeing",
+   "isbn": "9780141035796",
+   "source": "The publisher's cover, from Open Library: cover 6670504 (https://covers.openlibrary.org/b/id/6670504-L.jpg) of edition OL24466349M (https://openlibrary.org/books/OL24466349M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 6670504,
+    "url": "https://covers.openlibrary.org/b/id/6670504-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/6670504.jpg",
+    "edition": "OL24466349M"
+   },
+   "note": "Already this cover; Open Library has no sharper copy of the Penguin Modern Classics cover",
+   "sha256": "7d4869d0a9b3"
+  },
+  "weapons-of-math-destruction": {
+   "title": "Weapons of Math Destruction",
+   "isbn": "9780553418835",
+   "source": "The publisher's cover, from Open Library: cover 8165878 (https://covers.openlibrary.org/b/id/8165878-L.jpg) of edition OL26445402M (https://openlibrary.org/books/OL26445402M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 8165878,
+    "url": "https://covers.openlibrary.org/b/id/8165878-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/8165878.jpg",
+    "edition": "OL26445402M"
+   },
+   "note": "Sharper copy of the same Crown cover",
+   "sha256": "9a9662b96d0e"
+  },
+  "zero-to-one": {
+   "title": "Zero to One",
+   "isbn": "9780804139298",
+   "source": "The publisher's cover, from Open Library: cover 10240969 (https://covers.openlibrary.org/b/id/10240969-L.jpg) of edition OL26498045M (https://openlibrary.org/books/OL26498045M)",
+   "credit": "Cover image via Open Library; © the publisher",
+   "open_library": {
+    "cover_id": 10240969,
+    "url": "https://covers.openlibrary.org/b/id/10240969-L.jpg",
+    "original": "https://covers.openlibrary.org/b/id/10240969.jpg",
+    "edition": "OL26498045M"
+   },
+   "note": "Already this cover (made from this 399 px copy)",
+   "sha256": "8c186f58fb3e"
+  }
+ }
+}

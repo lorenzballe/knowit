@@ -677,6 +677,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get howFoot => '신고는 모두 읽어요. 카드를 변호하기보다 고치는 쪽을 택해요.';
 
   @override
+  String get howCoverCredit => '책 표지는 Open Library 제공, © 각 출판사';
+
+  @override
   String get signingIn => '로그인 중…';
 
   @override

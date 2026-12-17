@@ -711,6 +711,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Lemos todos os avisos, e preferimos corrigir uma carta a defendê-la.';
 
   @override
+  String get howCoverCredit =>
+      'Capas dos livros via Open Library, © das respetivas editoras.';
+
+  @override
   String get signingIn => 'A entrar…';
 
   @override

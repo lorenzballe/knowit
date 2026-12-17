@@ -675,6 +675,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get howFoot => '報告はすべて読んでいます。カードを弁護するより、直すほうを選びます。';
 
   @override
+  String get howCoverCredit => '本の表紙は Open Library より。© 各出版社';
+
+  @override
   String get signingIn => 'ログイン中…';
 
   @override

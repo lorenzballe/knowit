@@ -278,5 +278,95 @@ class RemoteBooksTest(unittest.TestCase):
                         "run python3 tool/remote/bundle.py")
 
 
+class SiteCoversTest(unittest.TestCase):
+    """The site's covers of the bank's books (web/cards/covers/), each with
+    its source recorded in SOURCES.json."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.dir = self.tmp / "covers"
+        shutil.copytree(books.SITE_COVERS, self.dir)
+        self.sources = self.dir / books.SITE_SOURCES
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def doc(self) -> dict:
+        return json.loads(self.sources.read_text(encoding="utf-8"))
+
+    def save(self, doc: dict) -> None:
+        self.sources.write_text(json.dumps(doc), encoding="utf-8")
+
+    def assertProblem(self, words: str):
+        found = books.check_site_covers(self.dir)
+        self.assertTrue(any(words in p for p in found), f"{words!r} not in {found}")
+
+    def test_the_sites_covers_pass(self):
+        self.assertEqual(books.check_site_covers(), [])
+
+    def test_every_book_of_the_bank_has_its_real_cover_recorded(self):
+        doc = json.loads((books.SITE_COVERS / books.SITE_SOURCES).read_text(encoding="utf-8"))
+        self.assertEqual(set(books.bank_books()) - set(doc["covers"]), set())
+        for bid, c in doc["covers"].items():
+            self.assertIn("Open Library", c["source"], bid)
+            self.assertIn("© the publisher", c["credit"], bid)
+
+    def test_a_cover_needs_its_record(self):
+        doc = self.doc()
+        del doc["covers"]["sapiens"]
+        self.save(doc)
+        self.assertProblem("sapiens.jpg: has no record")
+
+    def test_a_cover_needs_its_source(self):
+        doc = self.doc()
+        doc["covers"]["sapiens"]["source"] = "web"
+        self.save(doc)
+        self.assertProblem("sapiens.jpg: source says where the picture comes from")
+
+    def test_a_changed_cover_is_caught(self):
+        (self.dir / "sapiens.jpg").write_bytes(picture(360, 540))
+        self.assertProblem("the cover changed since its record")
+
+    def test_a_cover_is_two_by_three(self):
+        (self.dir / "sapiens.jpg").write_bytes(picture(400, 400))
+        doc = self.doc()
+        doc["covers"]["sapiens"]["sha256"] = books.cover_hash((self.dir / "sapiens.jpg").read_bytes())
+        self.save(doc)
+        self.assertProblem("a cover is two by three")
+
+    def test_the_document_carries_the_covers_version(self):
+        """The bundler puts SOURCES.json's version in the document
+        (books.coversVersion), so a cover changed on the site reaches the
+        phones with the next document, without a release."""
+        part = books.load()
+        self.assertEqual(part["coversVersion"], books.site_covers_version())
+        self.assertEqual(books.check(part), [])
+        published = json.loads((ROOT / "web" / "remote" / "config.json").read_text(encoding="utf-8"))
+        self.assertEqual(published["books"]["coversVersion"], books.site_covers_version(),
+                         "run python3 tool/remote/bundle.py")
+        # A cover changed without its version: the checker says so.
+        (self.dir / "sapiens.jpg").write_bytes(picture(360, 540))
+        doc = self.doc()
+        doc["covers"]["sapiens"]["sha256"] = books.cover_hash((self.dir / "sapiens.jpg").read_bytes())
+        self.save(doc)
+        self.assertProblem("SOURCES.json.version")
+        # Its new version, read into the part.
+        hashes = {p.stem: books.cover_hash(p.read_bytes()) for p in self.dir.glob("*.jpg")}
+        doc["version"] = books.covers_version(hashes)
+        self.save(doc)
+        self.assertEqual(books.check_site_covers(self.dir), [])
+        self.assertEqual(books.load(covers=self.dir)["coversVersion"], doc["version"])
+        self.assertNotEqual(doc["version"], books.site_covers_version())
+
+    def test_a_covers_version_is_a_version(self):
+        self.assertTrue(any("coversVersion" in p for p in books.check({"coversVersion": "x", "books": []})))
+
+    def test_the_version_follows_the_covers(self):
+        doc = self.doc()
+        doc["version"] = "000000000000"
+        self.save(doc)
+        self.assertProblem("SOURCES.json.version")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -844,6 +844,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Czytamy każde zgłoszenie i wolimy poprawić kartę, niż jej bronić.';
 
   @override
+  String get howCoverCredit => 'Okładki książek z Open Library, © ich wydawcy.';
+
+  @override
   String get signingIn => 'Logowanie…';
 
   @override

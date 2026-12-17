@@ -314,6 +314,19 @@ abstract final class RemoteBooks {
   // ------------------------------------------------------------------
   // What the shelves read
 
+  /// The version of the site's covers of the bank's books
+  /// (web/cards/covers/, `books.coversVersion` in the document, which the
+  /// bundler writes from web/cards/covers/SOURCES.json), or null when the
+  /// document in use has none. The app asks for each cover under it
+  /// (bookCoverUrl), so a cover changed on the site reaches every phone
+  /// with the next document, without a release, even one that kept the old
+  /// cover.
+  static String? get coversVersion {
+    final Object? part = Remote.config['books'];
+    final Object? v = part is Map ? part['coversVersion'] : null;
+    return v is String && RegExp(r'^[0-9a-f]{12}$').hasMatch(v) ? v : null;
+  }
+
   /// The server's changes to the books, for [booksOf].
   static BookEdits edits() => _current().edits;
 

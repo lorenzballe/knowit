@@ -2,7 +2,7 @@
  "id": "rich-dad-poor-dad",
  "override": true,
  "cover": {
-  "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
-  "credit": "Astute"
+  "source": "The publisher's cover, from Open Library: cover 15105825 (https://covers.openlibrary.org/b/id/15105825-L.jpg) of edition OL40479274M (https://openlibrary.org/books/OL40479274M)",
+  "credit": "Cover image via Open Library; © the publisher"
  }
 }

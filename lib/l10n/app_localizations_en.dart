@@ -702,6 +702,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We read every report, and we’d rather fix a card than defend it.';
 
   @override
+  String get howCoverCredit =>
+      'Book covers via Open Library, © their publishers.';
+
+  @override
   String get signingIn => 'Signing in…';
 
   @override

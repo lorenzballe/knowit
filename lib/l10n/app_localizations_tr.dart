@@ -693,6 +693,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her bildirimi okuyoruz; bir kartı savunmaktansa düzeltmeyi tercih ederiz.';
 
   @override
+  String get howCoverCredit =>
+      'Kitap kapakları Open Library aracılığıyla, © ilgili yayınevleri.';
+
+  @override
   String get signingIn => 'Giriş yapılıyor…';
 
   @override
