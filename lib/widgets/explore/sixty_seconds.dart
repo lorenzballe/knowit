@@ -14,8 +14,23 @@ import '../card_edge.dart';
 /// (lib/widgets/explore/sixty_game.dart): the answers given, in order, how
 /// long the round took, the day's round kept as it ended (`sixty` in
 /// [ExplorePlay]), and the events that say it was started and finished.
+///
+/// A claim is the card's own question, so what the reader says of it is
+/// the card's answer: given to [onCommit] as the card takes it, the index
+/// of "True" or "False", the moment it is said — the round has told them
+/// right or wrong at once, and the card must not take a second answer
+/// given knowing. A claim the time ran out on has its answer shown at the
+/// end all the same: given to [onRevealed], so the card is not answered
+/// for credit afterwards either.
 class SixtyRound {
-  SixtyRound(this.pills);
+  SixtyRound(this.pills, {this.onCommit, this.onRevealed});
+
+  /// A claim said true or false: its card, and the response its own
+  /// challenge takes.
+  final void Function(Pill pill, String response)? onCommit;
+
+  /// A claim whose answer the round's end shows without one given.
+  final ValueChanged<Pill>? onRevealed;
 
   /// How long a round lasts.
   static const int seconds = 60;
@@ -61,7 +76,10 @@ class SixtyRound {
   bool answer(bool sayTrue) {
     final List<bool>? given = answers;
     if (given == null || took != null) return false;
+    if (given.length >= pills.length) return true;
+    final Pill pill = pills[given.length];
     given.add(sayTrue);
+    onCommit?.call(pill, '${trueOrFalseIndex(pill, sayTrue)}');
     return given.length >= pills.length;
   }
 
@@ -70,6 +88,9 @@ class SixtyRound {
   int finish(double took) {
     this.took = took;
     final int right = this.right;
+    for (int i = answers?.length ?? 0; i < pills.length; i++) {
+      onRevealed?.call(pills[i]);
+    }
     ExplorePlay.instance.put('sixty', {
       'ids': [for (final p in pills) p.id],
       'a': [...?answers],
@@ -127,9 +148,18 @@ class SixtySeconds extends StatefulWidget {
     required this.onOpen,
     this.onShown,
     this.onFinished,
+    this.onCommit,
+    this.onRevealed,
   });
 
   final List<Pill> pills;
+
+  /// A claim said true or false, as its card's answer ([SixtyRound.onCommit]).
+  final void Function(Pill, String)? onCommit;
+
+  /// A claim's answer shown at the end without one given
+  /// ([SixtyRound.onRevealed]).
+  final ValueChanged<Pill>? onRevealed;
   final void Function(List<Pill>, Pill) onOpen;
   final ValueChanged<Pill>? onShown;
 
@@ -157,7 +187,11 @@ class _SixtySecondsState extends State<SixtySeconds>
 
   /// The round: what was answered, and how long it took. A round played
   /// earlier today is shown as it ended.
-  late final SixtyRound _game = SixtyRound(widget.pills)..restore();
+  late final SixtyRound _game = SixtyRound(
+    widget.pills,
+    onCommit: (pill, response) => widget.onCommit?.call(pill, response),
+    onRevealed: (pill) => widget.onRevealed?.call(pill),
+  )..restore();
 
   List<bool>? get _answers => _game.answers;
   double? get _took => _game.took;

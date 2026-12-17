@@ -57,8 +57,15 @@ Future<void> layBet(
 }
 
 /// Says [pill]'s answer was shown on [section]'s shelf without being
-/// answered: to a [BetHost], which counts it read; to any host, as a note.
+/// answered: to a [BetHost], which counts it read and takes no answer to
+/// it afterwards; to any host, as a note.
 void revealCard(ExploreHost host, ExploreSection section, Pill pill) {
   host.note(section, 'bet revealed', {'pill_id': pill.id});
+  revealIn(host, section, pill);
+}
+
+/// [pill]'s answer shown by a game on [section] without the reader giving
+/// one, told to a host that can hear it ([BetHost.revealed]).
+void revealIn(ExploreHost host, ExploreSection section, Pill pill) {
   if (host is BetHost) host.revealed(section, pill);
 }

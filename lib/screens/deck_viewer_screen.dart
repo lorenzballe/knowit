@@ -497,6 +497,10 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                       onRead: (stint) =>
                           widget.app.cardClosed(stint, where: widget.source),
                       readBefore: (id) => widget.app.seenIds.contains(id),
+                      // A card whose answer a game showed opens on its back,
+                      // and takes no answer: the answer is known. A deck
+                      // answered only for the reader asks it all the same.
+                      revealed: widget.records ? widget.app.isRevealed : null,
                       home: widget.app.place,
                       onAdvance: _advance,
                       trailing: widget.end != null

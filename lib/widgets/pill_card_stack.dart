@@ -170,6 +170,11 @@ class PillCardStack extends StatefulWidget {
   /// them here, for a deck of cards read back.
   final bool Function(String id)? readBefore;
 
+  /// Whether a game showed this card's answer without the reader giving
+  /// one ([AppState.isRevealed]), for a deck of cards read back: such a
+  /// card takes no answer here, and comes up on its back, its answer told.
+  final bool Function(String id)? revealed;
+
   /// Where the reader lives, so a card about a place can say on its front
   /// why it is here; null when they have not said.
   final Place? home;
@@ -215,6 +220,7 @@ class PillCardStack extends StatefulWidget {
     this.onRead,
     this.onStand,
     this.readBefore,
+    this.revealed,
     this.home,
     this.swipeHint = false,
     this.onSwipeHint,
@@ -256,6 +262,21 @@ class _PillCardStackState extends State<PillCardStack>
   /// turned the card straight back to its question.
   bool _turning = false;
 
+  /// Whether [pill], read back, had its answer shown by a game and never
+  /// given: it is not to be answered here, as the answer is known.
+  bool _shownBefore(Pill pill) =>
+      !widget.answering &&
+      widget.answerFor(pill.id) == null &&
+      (widget.revealed?.call(pill.id) ?? false);
+
+  /// Whether the card on top comes up on its back: one whose answer a game
+  /// showed, which has nothing left to ask. A page draws its own back, so
+  /// a free card stays as it is.
+  bool get _upOnBack {
+    final Pill? top = _top;
+    return top != null && !top.hasPage && _shownBefore(top);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -263,6 +284,7 @@ class _PillCardStackState extends State<PillCardStack>
       vsync: this,
       duration: const Duration(milliseconds: 300),
     );
+    _flipped = _upOnBack;
     _upAt = DateTime.now();
     MusicSound.on.addListener(_queuePages);
     DebugLooks.cardFoot.addListener(_footChanged);
@@ -345,7 +367,7 @@ class _PillCardStackState extends State<PillCardStack>
     }
     if (old.index != widget.index) {
       _drag = Offset.zero;
-      _flipped = false;
+      _flipped = _upOnBack;
       _answeredHere = false;
       _turning = false;
       _upAt = DateTime.now();
@@ -561,6 +583,8 @@ class _PillCardStackState extends State<PillCardStack>
     // Read back, a card answered before keeps its answer; one passed by
     // can be answered now, as on the day.
     if (!widget.answering && widget.answerFor(pill.id) != null) return;
+    // Its answer shown by a game: nothing said now, knowing it, is taken.
+    if (_shownBefore(pill)) return;
     final String? response = pageResponse(pill.challenge, answer);
     if (response == null) return;
     if (pill.isGraded && !pill.challenge.accepts(response)) {
@@ -1216,7 +1240,8 @@ class _PillCardStackState extends State<PillCardStack>
                     (widget.readBefore?.call(pill.id) ?? false),
                 onAnswer:
                     !controls ||
-                        !(widget.answering || given == null || _answeredHere)
+                        !(widget.answering || given == null || _answeredHere) ||
+                        _shownBefore(pill)
                     ? null
                     : (response, confidence, reason) {
                         // The answer's own feel, on the frame it is given:

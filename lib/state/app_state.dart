@@ -152,6 +152,7 @@ class AppState extends ChangeNotifier {
   static const _kName = 'knowit.name';
   static const _kPlus = 'knowit.plus';
   static const _kSeenIds = 'knowit.seenIds';
+  static const _kRevealedIds = 'knowit.revealedIds';
   static const _kDeckIds = 'knowit.todayDeckIds';
 
   /// Today's cards whole, as the server dealt them: a card the phone's own
@@ -257,6 +258,14 @@ class AppState extends ChangeNotifier {
 
   /// Every pill id already read, so later days open on something new.
   Set<String> seenIds = {};
+
+  /// Cards whose answer a game showed without the reader giving one — a
+  /// claim the time ran out on in Sixty seconds, two figures compared in
+  /// Which is bigger. The card's answer is known now, so an answer given
+  /// to it afterwards is not taken ([recordAnswer]) and the viewer opens
+  /// it on its back ([isRevealed]). A card answered is never here: its
+  /// answer already stands.
+  Set<String> revealedIds = {};
 
   /// Where the reader is in each book's summary (lib/data/book_summaries.dart):
   /// the part, how far into it, the parts read or heard. A book's page and
@@ -919,6 +928,7 @@ class AppState extends ChangeNotifier {
     MusicSound.load(_prefs);
     DebugLooks.load(_prefs);
     seenIds = (_prefs.getStringList(_kSeenIds) ?? []).toSet();
+    revealedIds = (_prefs.getStringList(_kRevealedIds) ?? []).toSet();
     ownIdsToday = (_prefs.getStringList(_kOwnIds) ?? []).toSet();
     answers = _decodeAnswers(_prefs.getString(_kAnswers));
     pushAsked = _prefs.getBool(_kPushAsked) ?? false;
@@ -1752,6 +1762,27 @@ class AppState extends ChangeNotifier {
   /// again, and Explore's shelves for finding things stop offering it. A
   /// card met in Explore and handed back as a daily card months later is
   /// the one thing that would make Explore feel like a spoiler.
+  /// [pillId]'s answer was shown by a game without the reader giving one:
+  /// read, and closed to an answer for credit, as a card answered is,
+  /// until it comes back for review. Nothing for a card already answered.
+  Future<void> markRevealed(String pillId) async {
+    if (answers.containsKey(pillId)) {
+      await markReadElsewhere(pillId);
+      return;
+    }
+    if (revealedIds.add(pillId)) {
+      await _prefs.setStringList(_kRevealedIds, revealedIds.toList());
+      Analytics.capture('card revealed', cardFacts(pillId));
+      notifyListeners();
+    }
+    await markReadElsewhere(pillId);
+  }
+
+  /// Whether [pillId]'s answer was shown by a game, never given: the
+  /// viewer opens it on its back and takes no answer for it.
+  bool isRevealed(String pillId) =>
+      !answers.containsKey(pillId) && revealedIds.contains(pillId);
+
   Future<void> markReadElsewhere(String pillId) async {
     if (!seenIds.add(pillId)) return;
     await _prefs.setStringList(_kSeenIds, seenIds.toList());
@@ -2492,7 +2523,8 @@ class AppState extends ChangeNotifier {
   ///
   /// A card can be answered again only when it has come back for review —
   /// otherwise the first answer stands, so a score cannot be retaken by
-  /// reopening a card from the archive.
+  /// reopening a card from the archive. A card whose answer a game showed
+  /// before one was given ([markRevealed]) takes none.
   Future<void> recordAnswer(
     String pillId,
     String response, {
@@ -2501,6 +2533,9 @@ class AppState extends ChangeNotifier {
   }) async {
     final existing = answers[pillId];
     if (existing != null && !isDueForReview(pillId)) return;
+    // Its answer shown by a game before one was given: anything said now
+    // is said knowing it, and is not taken.
+    if (existing == null && revealedIds.contains(pillId)) return;
 
     final pill = pillById(pillId);
     final graded = pill?.isGraded ?? false;
@@ -4809,6 +4844,7 @@ class AppState extends ChangeNotifier {
     themeMode = ThemeMode.dark;
     MusicSound.load(_prefs);
     seenIds = {};
+    revealedIds = {};
     summaries.forget();
     sharpen.forget();
     pushAsked = false;

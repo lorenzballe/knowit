@@ -38,6 +38,7 @@ import '../../../widgets/motion.dart' show SmoothSize, SmoothSwitcher;
 import '../../../widgets/place_ask.dart';
 import '../../../widgets/signature_shelves.dart';
 import '../../explore_block.dart';
+import '../bets/bet_host.dart' show revealIn;
 import 'layout.dart';
 import 'shelves.dart';
 
@@ -1032,6 +1033,8 @@ class SixtyBlock extends ExploreBlock with SectionLayout {
         onOpen: _opener(host, section),
         onShown: _shower(host, section),
         onFinished: host.app.noteSixtyRound,
+        onCommit: host.commit,
+        onRevealed: (pill) => revealIn(host, section, pill),
       ),
     );
   }

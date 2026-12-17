@@ -57,7 +57,7 @@ class BetsTestHost extends FakeExploreHost implements BetHost {
   @override
   void revealed(ExploreSection section, Pill pill) {
     revealedCards.add((section.id, pill.id));
-    if (records) app.markReadElsewhere(pill.id);
+    if (records) app.markRevealed(pill.id);
   }
 }
 
