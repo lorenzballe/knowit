@@ -1,0 +1,19 @@
+{
+ "id": "nature-book-on-the-origin-of-species-3",
+ "genre": "nature.evolution",
+ "strand": "nature.evolution.natural_selection",
+ "principle": "none",
+ "question": "Nobody chooses which wild animals breed. So what does the choosing?",
+ "answer": "Survival itself. Individuals differ a little, and some of the differences are inherited. Those that help an animal live long enough to breed get passed on more often. Over many generations the small advantages add up. Darwin called this natural selection, by analogy with the breeder's choice.",
+ "move": "Variation plus inheritance plus unequal survival is enough; no designer is needed.",
+ "simply": "Shake a sieve long enough and only the pieces that fit through are left. Nobody picked them.",
+ "why": "The same three ingredients explain change wherever copies compete, from bacteria to ideas.",
+ "keywords": ["natural selection", "variation", "inheritance", "survival"],
+ "era": "nineteenth",
+ "hook": "mechanism",
+ "mood": "wonder",
+ "abstraction": "mixed",
+ "source": "Charles Darwin, On the Origin of Species, 1859",
+ "reference": "Charles Darwin, On the Origin of Species (Penguin Classics, 2009; first published 1859), chapter 4",
+ "written": "2026-12-17"
+}

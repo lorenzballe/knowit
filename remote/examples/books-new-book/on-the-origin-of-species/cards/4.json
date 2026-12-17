@@ -1,0 +1,19 @@
+{
+ "id": "nature-book-on-the-origin-of-species-4",
+ "genre": "nature.evolution",
+ "strand": "nature.evolution.common_myths",
+ "principle": "none",
+ "question": "If species change slowly, why are the in-between forms so rare among fossils?",
+ "answer": "Because the record is mostly missing. Darwin compared it to a history of which only a few pages of a few volumes survive. Fossils form only in rare conditions, and erosion destroys most of them later. He treated the gaps as the hardest objection to his theory and answered it at length.",
+ "move": "A missing record is not a record of absence.",
+ "simply": "Finding only three photos of a friend's childhood does not mean they skipped being eight.",
+ "why": "Darwin met the strongest objection head on, which is part of why the book persuaded people.",
+ "keywords": ["fossil record", "geology", "gaps", "transitional forms"],
+ "era": "nineteenth",
+ "hook": "puzzle",
+ "mood": "sober",
+ "abstraction": "mixed",
+ "source": "Charles Darwin, On the Origin of Species, 1859",
+ "reference": "Charles Darwin, On the Origin of Species (Penguin Classics, 2009; first published 1859), chapter 9",
+ "written": "2026-12-17"
+}

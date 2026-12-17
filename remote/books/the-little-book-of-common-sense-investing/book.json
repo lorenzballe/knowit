@@ -1,0 +1,8 @@
+{
+ "id": "the-little-book-of-common-sense-investing",
+ "override": true,
+ "cover": {
+  "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
+  "credit": "Astute"
+ }
+}

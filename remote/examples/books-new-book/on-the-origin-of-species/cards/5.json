@@ -1,0 +1,20 @@
+{
+ "id": "nature-book-on-the-origin-of-species-5",
+ "genre": "nature.evolution",
+ "strand": "nature.evolution.natural_selection",
+ "principle": "none",
+ "question": "Why are the animals of the Galápagos so like those of South America?",
+ "answer": "Because their ancestors came from there. The islands are volcanic and much younger than the continent, yet their birds and plants resemble the mainland's rather than those of other hot, dry islands. Darwin read this as descent: colonists arrived from the nearest land and then changed in isolation.",
+ "move": "Look at who the neighbours are: family likeness often reveals where something came from.",
+ "simply": "Islanders who speak a language close to the nearest coast's probably came from that coast.",
+ "why": "Geography became evidence for history, an argument biologists still use.",
+ "keywords": ["galapagos", "islands", "biogeography", "descent"],
+ "era": "nineteenth",
+ "region": "americas",
+ "hook": "puzzle",
+ "mood": "wonder",
+ "abstraction": "concrete",
+ "source": "Charles Darwin, On the Origin of Species, 1859",
+ "reference": "Charles Darwin, On the Origin of Species (Penguin Classics, 2009; first published 1859), chapters 12 and 13",
+ "written": "2026-12-17"
+}
