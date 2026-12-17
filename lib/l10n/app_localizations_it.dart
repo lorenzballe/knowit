@@ -9530,4 +9530,86 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get archiveSearchEvery => 'Cerca tra tutte le carte';
+
+  @override
+  String get crowdTitle => 'Come hanno risposto i lettori';
+
+  @override
+  String get crowdTodayTitle => 'Come hanno risposto i giocatori di oggi';
+
+  @override
+  String get crowdSidesTitle => 'Cosa dicono gli altri';
+
+  @override
+  String crowdRight(int pct) {
+    return 'Il $pct% ha risposto giusto';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count risposte',
+      one: '1 risposta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count giocatori oggi',
+      one: '1 giocatore oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Finora hanno risposto $count lettori.',
+      one: 'Finora ha risposto 1 lettore.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => 'Tu';
+
+  @override
+  String get crowdRightAnswer => 'Risposta giusta';
+
+  @override
+  String get crowdAnswerMark => 'Risposta';
+
+  @override
+  String crowdMedian(String value) {
+    return 'Risposta mediana: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return 'Risposta media: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return 'Il $pct% sta dalla tua parte';
+  }
+
+  @override
+  String get crowdTooLow => 'Troppo basso';
+
+  @override
+  String get crowdTooHigh => 'Troppo alto';
 }

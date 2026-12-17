@@ -225,6 +225,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.byKey(ValueKey('sixty-miss-${claims[2].id}')));
     expect(host.opened.last, ('quick-games-sixty', claims[2].id));
+    // Read back among the round's eight and no others: the viewer ends
+    // after them rather than dealing on (ExploreHost.review).
+    expect(host.reviewed.last.$2, [for (final p in claims) p.id]);
+    expect(host.reviewed.last.$3, claims[2].id);
 
     await tester.tap(find.byKey(const ValueKey('sixty-close')));
     await tester.pumpAndSettle();

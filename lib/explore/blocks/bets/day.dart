@@ -365,14 +365,19 @@ class DayTile extends StatelessWidget {
       read: host.isRead(pill),
       top: shelf.flag('tag', true) ? tag : null,
       onOpen: laid || elsewhere
-          ? () =>
-                host.open(shelf.section, [for (final c in cards) c.pill], pill)
+          ? () => host.review(shelf.section, [
+              for (final c in cards) c.pill,
+            ], pill)
           : null,
       game: game(
         BetFoot(
           state: laid ? 'laid' : (pending ? 'sure' : 'open'),
           shown: foot,
-          room: [settled(ghost: true), SureStep(pill: pill, ink: ink, width: inner, onPick: (_) {}), BetButton(label: l.betsLockIn, ink: ink, onTap: null)],
+          room: [
+            settled(ghost: true),
+            SureStep(pill: pill, ink: ink, width: inner, onPick: (_) {}),
+            BetButton(label: l.betsLockIn, ink: ink, onTap: null),
+          ],
         ),
       ),
     );

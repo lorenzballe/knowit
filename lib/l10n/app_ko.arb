@@ -2186,5 +2186,21 @@
  "messageNotNow": "나중에",
  "playerBack15": "15초 뒤로",
  "playerForward15": "15초 앞으로",
- "archiveSearchEvery": "모든 카드 검색"
+ "archiveSearchEvery": "모든 카드 검색",
+  "crowdTitle": "독자들의 답",
+  "crowdTodayTitle": "오늘 플레이어들의 답",
+  "crowdSidesTitle": "다른 사람들의 생각",
+  "crowdRight": "{pct}%가 맞혔어요",
+  "crowdAnswers": "{n, plural, other{답변 {count}개}}",
+  "crowdPlayers": "{n, plural, other{오늘 플레이어 {count}명}}",
+  "crowdFewSoFar": "{n, plural, other{지금까지 {count}명이 답했어요.}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "나",
+  "crowdRightAnswer": "정답",
+  "crowdAnswerMark": "정답",
+  "crowdMedian": "중앙값: {value}",
+  "crowdAverage": "평균: {value}",
+  "crowdSameSide": "{pct}%가 같은 편",
+  "crowdTooLow": "너무 낮음",
+  "crowdTooHigh": "너무 높음"
 }

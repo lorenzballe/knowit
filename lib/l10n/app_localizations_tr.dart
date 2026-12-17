@@ -9347,4 +9347,86 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get archiveSearchEvery => 'Tüm kartlarda ara';
+
+  @override
+  String get crowdTitle => 'Okurlar nasıl yanıtladı';
+
+  @override
+  String get crowdTodayTitle => 'Bugünün oyuncuları nasıl yanıtladı';
+
+  @override
+  String get crowdSidesTitle => 'Başkaları ne diyor';
+
+  @override
+  String crowdRight(int pct) {
+    return '%$pct doğru bildi';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count yanıt',
+      one: '1 yanıt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bugün $count oyuncu',
+      one: 'Bugün 1 oyuncu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Şimdiye dek $count okur yanıtladı.',
+      one: 'Şimdiye dek 1 okur yanıtladı.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '%$pct';
+  }
+
+  @override
+  String get crowdYou => 'Sen';
+
+  @override
+  String get crowdRightAnswer => 'Doğru yanıt';
+
+  @override
+  String get crowdAnswerMark => 'Yanıt';
+
+  @override
+  String crowdMedian(String value) {
+    return 'Ortanca tahmin: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return 'Ortalama tahmin: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '%$pct senin tarafında';
+  }
+
+  @override
+  String get crowdTooLow => 'Çok düşük';
+
+  @override
+  String get crowdTooHigh => 'Çok yüksek';
 }

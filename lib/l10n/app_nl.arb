@@ -2186,5 +2186,21 @@
  "messageNotNow": "Niet nu",
  "playerBack15": "15 seconden terug",
  "playerForward15": "15 seconden vooruit",
- "archiveSearchEvery": "Zoek in alle kaarten"
+ "archiveSearchEvery": "Zoek in alle kaarten",
+  "crowdTitle": "Zo antwoordden lezers",
+  "crowdTodayTitle": "Zo antwoordden de spelers van vandaag",
+  "crowdSidesTitle": "Wat anderen zeggen",
+  "crowdRight": "{pct}% had het goed",
+  "crowdAnswers": "{n, plural, =1{1 antwoord} other{{count} antwoorden}}",
+  "crowdPlayers": "{n, plural, =1{1 speler vandaag} other{{count} spelers vandaag}}",
+  "crowdFewSoFar": "{n, plural, =1{Tot nu toe heeft 1 lezer geantwoord.} other{Tot nu toe hebben {count} lezers geantwoord.}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "Jij",
+  "crowdRightAnswer": "Juiste antwoord",
+  "crowdAnswerMark": "Antwoord",
+  "crowdMedian": "Middelste gok: {value}",
+  "crowdAverage": "Gemiddelde gok: {value}",
+  "crowdSameSide": "{pct}% koos jouw kant",
+  "crowdTooLow": "Te laag",
+  "crowdTooHigh": "Te hoog"
 }

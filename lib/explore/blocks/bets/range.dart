@@ -308,8 +308,9 @@ class RangeTile extends StatelessWidget {
       read: host.isRead(pill),
       onOpen: open
           ? null
-          : () =>
-                host.open(shelf.section, [for (final c in cards) c.pill], pill),
+          : () => host.review(shelf.section, [
+              for (final c in cards) c.pill,
+            ], pill),
       game: game(
         BetFoot(
           state: laid ? 'laid' : (elsewhere ? 'elsewhere' : 'open'),

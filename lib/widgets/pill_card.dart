@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -14,9 +15,10 @@ import '../measure/card_read.dart';
 import '../models/pill.dart';
 import '../models/place.dart';
 import '../state/personal_answers.dart';
-import '../sync/served.dart';
+import '../sync/crowd.dart';
 import '../theme.dart';
 import 'card_edge.dart';
+import 'crowd_panel.dart';
 import 'hard_ring.dart';
 import 'hold_to_keep.dart';
 import 'liked_mark.dart';
@@ -902,6 +904,19 @@ class _BackFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Answer? given = this.given;
+    // How the other readers answered, once this one has: read for the
+    // card's subject as it turns, and drawn again when it comes.
+    if (given == null) return _build(context, null);
+    unawaited(CardCrowd.instance.want(pill));
+    return ListenableBuilder(
+      listenable: CardCrowd.instance,
+      builder: (context, _) =>
+          _build(context, CrowdShown.of(pill, given.response)),
+    );
+  }
+
+  Widget _build(BuildContext context, CrowdShown? crowd) {
     final given = this.given;
     final Estimate? estimate = switch (pill.challenge) {
       final Estimate e when pill.isGraded => e,
@@ -993,6 +1008,7 @@ class _BackFace extends StatelessWidget {
       leastLeadHeight: leastLeadHeight,
       cornerRoom: cornerRoom,
       onWhy: onWhy,
+      crowd: crowd,
       // On a card that asked first, the scene waits for the answer: played
       // before, it would have given it away.
       scene: pill.scene != null && pill.asksSomething
@@ -1149,8 +1165,18 @@ class _Verdict extends StatelessWidget {
   /// who got it right, beside a right answer, or wrong too, beside a wrong
   /// one. Null where too few have answered for the number to mean anything.
   String? _crowd(BuildContext context) {
-    final double? wrong = Served.instance.lastExplore?.wrongShare(pill.id);
-    if (wrong == null) return null;
+    // What CardCrowd knows — today's players on a card of the day's
+    // challenge, every reader's otherwise — under its switches and its
+    // line; nothing under the line, where a share of a handful says
+    // nothing.
+    final CardCrowd crowd = CardCrowd.instance;
+    final CrowdStats? stats = crowd.of(pill);
+    final double? rightShare =
+        stats == null || stats.n < crowd.least(stats.scope)
+        ? null
+        : stats.rightShare;
+    if (rightShare == null) return null;
+    final double wrong = 1 - rightShare;
     return right
         ? context.l10n.crowdGotRight(((1 - wrong) * 100).round())
         : context.l10n.crowdGotWrong((wrong * 100).round());
@@ -2559,9 +2585,7 @@ class _ChoiceButton extends StatelessWidget {
             // card's panels, the reader's own read again deeper still. The
             // edge keeps its width, clear, so nothing inside moves.
             decoration: BoxDecoration(
-              color: filled
-                  ? ink
-                  : ink.withValues(alpha: taken ? 0.24 : 0.13),
+              color: filled ? ink : ink.withValues(alpha: taken ? 0.24 : 0.13),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: Colors.transparent,

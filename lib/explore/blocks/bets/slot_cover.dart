@@ -133,11 +133,14 @@ void openSlotCard(
       host.playStory(section, cards, pill, _rectOf(context));
     case SlotOpens.link:
       if (!openSlotLink(context, host, scope?.pick?.link)) {
-        host.open(section, cards, pill);
+        host.review(section, cards, pill);
       }
-    // A film plays as one (ExploreHost.open); any other card opens.
-    case SlotOpens.video || SlotOpens.card:
+    // A film plays as one (ExploreHost.open); a card reads back the game's
+    // own cards and ends there, never Explore's endless deal.
+    case SlotOpens.video:
       host.open(section, cards, pill);
+    case SlotOpens.card:
+      host.review(section, cards, pill);
   }
 }
 

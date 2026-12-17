@@ -26,6 +26,7 @@ import 'package:astuto/l10n/l10n.dart' show Quoting;
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/sync/daily_crowd.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/utils/share_link.dart' show sendText;
@@ -184,6 +185,7 @@ void main() {
     // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({});
     DailyCrowd.useForTest(null);
+    CardCrowd.useForTest(CardCrowd(storeOverride: MemoryCrowdStore()));
   });
   tearDown(() {
     DailyCrowd.useForTest(null, on: false);
@@ -564,18 +566,37 @@ void main() {
     await tapKey(tester, 'three-each');
     expect(find.byKey(const ValueKey('three-spread')), findsOneWidget);
     expect(find.byKey(const ValueKey('three-you')), findsOneWidget);
+    // Each question with how today's players answered it in full: on a
+    // pick the share right and every option's, on a share where the
+    // guesses fell and their average.
     for (final String id in ids) {
       final bool pick = PillBank.byId(id)!.challenge is PickOne;
-      final BetNumbers n = BetNumbers('en');
+      final Finder panel = find.byKey(ValueKey('three-row-panel-$id'));
+      expect(panel, findsOneWidget, reason: id);
+      expect(find.byKey(ValueKey('three-row-crowd-$id')), findsNothing);
+      if (pick) {
+        expect(
+          find.descendant(of: panel, matching: find.text(l.crowdRight(10))),
+          findsOneWidget,
+          reason: id,
+        );
+      } else {
+        expect(
+          find.descendant(
+            of: panel,
+            matching: find.byKey(const ValueKey('crowd-after')),
+          ),
+          findsOneWidget,
+          reason: id,
+        );
+      }
+      // And the card itself, read back after the result, says the same.
       expect(
-        textOf(tester, 'three-row-crowd-$id'),
-        pick
-            ? l.dailyItemRight(10)
-            : l.dailyItemGuess(
-                n.percent(answerOf(PillBank.byId(id)!)!.value / 10),
-              ),
+        CardCrowd.instance.of(PillBank.byId(id)!)?.scope,
+        CrowdScope.today,
         reason: id,
       );
+      expect(CardCrowd.instance.of(PillBank.byId(id)!)?.n, 10, reason: id);
     }
 
     // Another player comes in, on everything.
@@ -825,10 +846,15 @@ void main() {
     await show(tester, host);
     final List<String> ids = await play(tester);
     await tapKey(tester, 'three-why');
-    expect(host.opened.last, ('three', ids.first));
+    // Read back, not opened among Explore's: the day's cards alone, in the
+    // order played, which the viewer ends after (ExploreHost.review).
+    expect(host.reviewed.last.$1, 'three');
+    expect(host.reviewed.last.$2, ids);
+    expect(host.reviewed.last.$3, ids.first);
     await tapKey(tester, 'three-each');
     await tapKey(tester, 'three-row-${ids[2]}');
-    expect(host.opened.last, ('three', ids[2]));
+    expect(host.reviewed.last.$2, ids);
+    expect(host.reviewed.last.$3, ids[2]);
   });
 
   testWidgets('every step and the result fit at twice the text size on the '

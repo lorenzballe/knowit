@@ -46,6 +46,7 @@ import '../remote/remote_books.dart';
 import '../remote/remote_cards.dart';
 import '../remote/today_plan.dart';
 import '../data/video_cards.dart' show videoPills;
+import '../sync/crowd.dart';
 import '../sync/place_finder.dart';
 import '../sync/reader_snapshot.dart';
 import '../sync/served.dart';
@@ -772,6 +773,8 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> init() async {
+    // Who is reading, for the switches of the crowd on the cards.
+    CardCrowd.instance.reader = () => _here;
     _prefs = await SharedPreferences.getInstance();
     // What the start shows while the rest is read and the day dealt: Today
     // in grey to a reader who has a Today, and nothing to a first open,
@@ -2700,8 +2703,11 @@ class AppState extends ChangeNotifier {
       'review': existing != null,
       'review_stage': existing?.stage,
       // Which option, or what number: the shape of the wrong answers is
-      // what tells a trap from a slip. A number, never the reason.
-      'response_index': pill?.challenge is PickOne
+      // what tells a trap from a slip. A number, never the reason. A side
+      // taken on a debate is counted by its place too, so the card can say
+      // how readers split (functions/src/scorecard.ts, crowdDetailOf).
+      'response_index':
+          pill?.challenge is PickOne || pill?.challenge is TakeASide
           ? int.tryParse(response)
           : null,
       'response_value':

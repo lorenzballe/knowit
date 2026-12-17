@@ -70,10 +70,37 @@ export const TALLY_FIELDS = [
   'dislikes', 'undislikes', 'shares', 'said',
 ] as const satisfies readonly (keyof CardTally)[];
 
-/** A tally, and the first answers by option on a card with options. */
+/**
+ * A tally; the first answers by option, on a card with options or sides;
+ * and on a card answered with a number, where the first answers fell
+ * ([numBucket]), for how far off the crowd is and its median.
+ */
 export interface Counted {
   tally: CardTally;
   picks: number[];
+  nums?: Record<string, number>;
+}
+
+/**
+ * Where a number answer is counted: by tenths of a power of ten, so 100 and
+ * 126 are neighbours and 100 and 1000 ten places apart — a crowd guessing a
+ * figure is wrong by factors, not by units, and one scale holds a card about
+ * grams and one about light years. `z` for nought, `n` before the place for
+ * a number below it. The place `b` stands for 10^(b/10) (lib/sync/crowd.dart,
+ * CrowdStats.valueOf).
+ */
+export function numBucket(v: number): string {
+  if (v === 0) return 'z';
+  const b = Math.max(-90, Math.min(190, Math.round(10 * Math.log10(Math.abs(v)))));
+  return v < 0 ? `n${b}` : String(b);
+}
+
+/** [from] added into [into], place by place. */
+function addNums(into: Record<string, number>, from: Record<string, number> | undefined): Record<string, number> {
+  for (const [k, v] of Object.entries(from ?? {})) {
+    if (typeof v === 'number' && Number.isFinite(v) && v > 0) into[k] = (into[k] ?? 0) + v;
+  }
+  return into;
 }
 
 /** The confidence from which a reader is sure: the top two of the app's steps. */
@@ -108,6 +135,7 @@ export function tallyDay(events: Event[]): Map<string, Counted> {
   for (const [id, gestures] of did) {
     const t = emptyTally();
     const picks: number[] = [];
+    const nums: Record<string, number> = {};
     t.readers = 1;
     const had = (code: string) => (gestures.has(code) ? 1 : 0);
     t.exposures = gestures.has('view') || gestures.has('open') || gestures.has('read') ? 1 : 0;
@@ -134,6 +162,7 @@ export function tallyDay(events: Event[]): Map<string, Counted> {
         while (picks.length <= a.a) picks.push(0);
         picks[a.a] = 1;
       }
+      if (typeof a.v === 'number' && Number.isFinite(a.v)) nums[numBucket(a.v)] = 1;
     }
     const r = firstReview.get(id);
     if (r) {
@@ -144,7 +173,7 @@ export function tallyDay(events: Event[]): Map<string, Counted> {
       t.dwellMs += ms;
       t.dwells += 1;
     }
-    out.set(id, { tally: t, picks });
+    out.set(id, Object.keys(nums).length > 0 ? { tally: t, picks, nums } : { tally: t, picks });
   }
   return out;
 }
@@ -156,6 +185,7 @@ export function addCounted(into: Counted, from: Counted): Counted {
     while (into.picks.length <= i) into.picks.push(0);
     into.picks[i] += from.picks[i];
   }
+  if (from.nums && Object.keys(from.nums).length > 0) into.nums = addNums(into.nums ?? {}, from.nums);
   return into;
 }
 
@@ -164,7 +194,7 @@ export function encode(c: Counted): number[] {
   return TALLY_FIELDS.map((f) => c.tally[f]);
 }
 
-export function decode(numbers: unknown, picks: unknown): Counted {
+export function decode(numbers: unknown, picks: unknown, nums?: unknown): Counted {
   const tally = emptyTally();
   if (Array.isArray(numbers)) {
     TALLY_FIELDS.forEach((f, i) => {
@@ -172,7 +202,12 @@ export function decode(numbers: unknown, picks: unknown): Counted {
       if (typeof v === 'number' && Number.isFinite(v)) tally[f] = v;
     });
   }
-  return { tally, picks: Array.isArray(picks) ? picks.map((v) => (typeof v === 'number' ? v : 0)) : [] };
+  const out: Counted = { tally, picks: Array.isArray(picks) ? picks.map((v) => (typeof v === 'number' ? v : 0)) : [] };
+  if (nums && typeof nums === 'object' && !Array.isArray(nums)) {
+    const kept = addNums({}, nums as Record<string, number>);
+    if (Object.keys(kept).length > 0) out.nums = kept;
+  }
+  return out;
 }
 
 /** Where a card's totals are kept: the part of its id before the first dash, as for the counts. */
@@ -438,15 +473,18 @@ export async function addDay(db: Firestore, day: string, counted: Map<string, Co
       if (days.includes(day)) return;
       const stored = (snap.get('cards') ?? {}) as Record<string, unknown>;
       const picks = (snap.get('picks') ?? {}) as Record<string, unknown>;
+      const nums = (snap.get('nums') ?? {}) as Record<string, unknown>;
       for (const [id, c] of cards) {
-        const total = addCounted(decode(stored[id], picks[id]), c);
+        const total = addCounted(decode(stored[id], picks[id], nums[id]), c);
         stored[id] = encode(total);
         if (total.picks.length > 0) picks[id] = total.picks;
+        if (total.nums) nums[id] = total.nums;
       }
       tx.set(ref, {
         fields: [...TALLY_FIELDS],
         cards: stored,
         picks,
+        nums,
         days: [...days, day].sort().slice(-60),
       });
       written++;
@@ -462,7 +500,8 @@ export async function readTotals(db: Firestore): Promise<Map<string, Counted>> {
   for (const d of shards.docs) {
     const cards = (d.get('cards') ?? {}) as Record<string, unknown>;
     const picks = (d.get('picks') ?? {}) as Record<string, unknown>;
-    for (const [id, numbers] of Object.entries(cards)) out.set(id, decode(numbers, picks[id]));
+    const nums = (d.get('nums') ?? {}) as Record<string, unknown>;
+    for (const [id, numbers] of Object.entries(cards)) out.set(id, decode(numbers, picks[id], nums[id]));
   }
   return out;
 }
@@ -481,6 +520,79 @@ export function crowdOf(totals: Map<string, Counted>, min = MIN_ANSWERS): Record
   const out: Record<string, [number, number]> = {};
   for (const [id, c] of [...totals.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     if (c.tally.answers >= min) out[id] = [c.tally.answers, Math.min(c.tally.right, c.tally.answers)];
+  }
+  return out;
+}
+
+/**
+ * The fewest first answers a card's breakdown is published from: how many
+ * were right, which option or side each took, where the numbers fell. Under
+ * it only how many answered goes out — a share of a handful would be a
+ * handful's answers, and one reader's could be read back out of it. The
+ * phone holds its own line above this one, which the server can move
+ * (`crowd.minAnswers`, lib/sync/crowd.dart); this is the floor it cannot go
+ * under.
+ */
+export const CROWD_FLOOR = 10;
+
+/** The most number places kept for one card: the fullest, which carry the crowd. */
+export const CROWD_NUM_PLACES = 48;
+
+/** One card as every phone may read it: `n` first answers; from [CROWD_FLOOR], `r` right, `p` by option, `v` by number place. */
+export interface CrowdCard {
+  n: number;
+  r?: number;
+  p?: number[];
+  v?: Record<string, number>;
+}
+
+/**
+ * How readers answered, card by card, for the card backs (lib/sync/crowd.dart):
+ * by shard ([shardOf], a subject), so a phone reads the subject of the card
+ * in front of it and nothing else. Counts only, as the scorecard keeps them,
+ * nothing about who. Debates count by side as picks do; a card nobody
+ * answered is not here.
+ */
+export function crowdDetailOf(totals: Map<string, Counted>, floor = CROWD_FLOOR): Map<string, Record<string, CrowdCard>> {
+  const out = new Map<string, Record<string, CrowdCard>>();
+  for (const [id, c] of [...totals.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    const n = c.tally.answers;
+    if (n <= 0) continue;
+    const card: CrowdCard = { n };
+    if (n >= floor) {
+      card.r = Math.min(c.tally.right, n);
+      if (c.picks.some((v) => v > 0)) card.p = c.picks.map((v) => Math.max(0, Math.round(v)));
+      const places = Object.entries(c.nums ?? {}).filter(([, v]) => v > 0);
+      if (places.length > 0) {
+        places.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+        card.v = Object.fromEntries(places.slice(0, CROWD_NUM_PLACES));
+      }
+    }
+    const shard = shardOf(id);
+    const into = out.get(shard) ?? {};
+    into[id] = card;
+    out.set(shard, into);
+  }
+  return out;
+}
+
+/** A shard's cards as they fit one document: the cards fewest answered lose their number places first, then go. */
+export function fitCrowd(cards: Record<string, CrowdCard>, limit = MAX_DOC_CHARS): Record<string, CrowdCard> {
+  if (JSON.stringify(cards).length <= limit) return cards;
+  const bare = (c: CrowdCard): CrowdCard => ({ n: c.n, ...(c.r !== undefined ? { r: c.r } : {}), ...(c.p ? { p: c.p } : {}) });
+  const order = Object.entries(cards).sort((a, b) => b[1].n - a[1].n || (a[0] < b[0] ? -1 : 1));
+  // Every card without its number places; the least answered left out while even that is too much.
+  let kept = order.map(([id, c]) => [id, bare(c)] as [string, CrowdCard]);
+  while (kept.length > 0 && JSON.stringify(Object.fromEntries(kept)).length > limit) kept = kept.slice(0, -1);
+  const out: Record<string, CrowdCard> = Object.fromEntries(kept);
+  let size = JSON.stringify(out).length;
+  // Then the number places back, the most answered first, while they fit.
+  for (const [id, c] of order) {
+    if (!c.v || !(id in out)) continue;
+    const extra = JSON.stringify(c).length - JSON.stringify(out[id]).length;
+    if (size + extra > limit) continue;
+    out[id] = c;
+    size += extra;
   }
   return out;
 }
@@ -551,6 +663,10 @@ export async function runScorecard(db: Firestore, bank: Bank, nowMs: number): Pr
   await db.collection('quality').doc('notes').set({ at: nowMs, cards: notesOf(standing(bank, reports)) });
   // Beside Explore's lists, which every signed-in phone reads (firestore.rules, explore/{doc}).
   await db.collection('explore').doc('crowd').set({ at: nowMs, min: MIN_ANSWERS, cards: crowdOf(totals) });
+  // The breakdown, a subject a document, for the card backs: explore/crowd-{subject}.
+  for (const [shard, cards] of crowdDetailOf(totals)) {
+    await db.collection('explore').doc(`crowd-${shard}`).set({ at: nowMs, floor: CROWD_FLOOR, cards: fitCrowd(cards) });
+  }
   return { days: counted, readers, assessment };
 }
 

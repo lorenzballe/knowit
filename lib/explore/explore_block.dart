@@ -148,6 +148,15 @@ abstract class ExploreHost {
   /// the rest of [shelf] a swipe away, the card counted as read.
   void open(ExploreSection section, List<Pill> shelf, Pill pill);
 
+  /// Reads a game's own [cards] back from its result — "See the why", a
+  /// card tapped on the result of the day's challenge, of a round of bets,
+  /// of a game played on its screen — from [pill], in the order they were
+  /// played. Unlike [open], nothing is dealt after them: the viewer counts
+  /// them out of how many ("2/5") and ends on the card that says they are
+  /// done, as a round does. Each answered card shows on its face what the
+  /// reader said and what was right.
+  void review(ExploreSection section, List<Pill> cards, Pill pill);
+
   /// A true story played full screen out of the tile at [from].
   void playStory(
     ExploreSection section,

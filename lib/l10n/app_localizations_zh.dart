@@ -9020,4 +9020,83 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get archiveSearchEvery => '搜索所有卡片';
+
+  @override
+  String get crowdTitle => '读者怎么答';
+
+  @override
+  String get crowdTodayTitle => '今天的玩家怎么答';
+
+  @override
+  String get crowdSidesTitle => '别人怎么说';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct%答对了';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count个回答',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '今天$count位玩家',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '目前有$count位读者作答。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => '你';
+
+  @override
+  String get crowdRightAnswer => '正确答案';
+
+  @override
+  String get crowdAnswerMark => '答案';
+
+  @override
+  String crowdMedian(String value) {
+    return '中位猜测：$value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return '平均猜测：$value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct%和你站同一边';
+  }
+
+  @override
+  String get crowdTooLow => '太低';
+
+  @override
+  String get crowdTooHigh => '太高';
 }

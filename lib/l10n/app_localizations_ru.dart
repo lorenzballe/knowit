@@ -10129,4 +10129,92 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get archiveSearchEvery => 'Искать по всем карточкам';
+
+  @override
+  String get crowdTitle => 'Как ответили читатели';
+
+  @override
+  String get crowdTodayTitle => 'Как ответили сегодняшние игроки';
+
+  @override
+  String get crowdSidesTitle => 'Что говорят другие';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct% ответили верно';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count ответа',
+      many: '$count ответов',
+      few: '$count ответа',
+      one: '$count ответ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count игрока сегодня',
+      many: '$count игроков сегодня',
+      few: '$count игрока сегодня',
+      one: '$count игрок сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Пока ответили $count читателя.',
+      many: 'Пока ответили $count читателей.',
+      few: 'Пока ответили $count читателя.',
+      one: 'Пока ответил $count читатель.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => 'Вы';
+
+  @override
+  String get crowdRightAnswer => 'Верный ответ';
+
+  @override
+  String get crowdAnswerMark => 'Ответ';
+
+  @override
+  String crowdMedian(String value) {
+    return 'Средний ответ: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return 'Среднее: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct% на вашей стороне';
+  }
+
+  @override
+  String get crowdTooLow => 'Слишком мало';
+
+  @override
+  String get crowdTooHigh => 'Слишком много';
 }
