@@ -23,6 +23,10 @@ import '../books/book_player.dart' show BookPlayer;
 import '../courses/mini_dock.dart' show MiniDock;
 import '../widgets/press_scale.dart';
 import '../widgets/explore/story_player.dart';
+import '../remote/today_plan.dart';
+import '../widgets/full_card_screen.dart';
+import '../widgets/today_cover.dart' show todayCoverHero;
+import '../widgets/video_card.dart' show openVideoCard;
 import '../listen/listen_sheet.dart';
 import '../sync/listen_client.dart';
 import '../widgets/sixth_card.dart';
@@ -417,6 +421,54 @@ class _TodayScreenState extends State<TodayScreen> {
     return done;
   }
 
+  /// A card under a cover, opened on the whole screen as [how] says; true
+  /// once it was read there: a story played to its end, a film watched to
+  /// its end, a card answered or turned.
+  Future<bool> _openCover(
+    BuildContext context,
+    Pill pill,
+    TodayPresent how,
+  ) async {
+    final app = widget.app;
+    switch (how.mode) {
+      case CardPresent.story:
+        return _playStory(context, pill);
+      case CardPresent.video when how.film != null:
+        bool done = false;
+        await openVideoCard(
+          context,
+          how.film!,
+          language: Localizations.localeOf(context).languageCode,
+          heroTag: todayCoverHero(pill.id),
+          onFinished: () => done = true,
+        );
+        return done;
+      case CardPresent.card:
+        return false;
+      case CardPresent.full || CardPresent.video:
+        return openFullCard(
+          context,
+          pill: pill,
+          answerFor: app.answerFor,
+          onAnswer: (id, response, confidence, reason) => app.recordAnswer(
+            id,
+            response,
+            confidence: confidence,
+            reason: reason,
+          ),
+          isReview: app.reviewIdsToday.contains(pill.id),
+          isOwn: !app.isPlus && app.ownIdsToday.contains(pill.id),
+          home: app.place,
+          isSaved: app.isSaved,
+          onSave: (p) => app.toggleSaved(p.id),
+          onShare: (p) => showShareSheet(context, p),
+          isLiked: app.isLiked,
+          onLike: (p) => app.toggleLiked(p.id),
+          onReact: app.react,
+        );
+    }
+  }
+
   void _dislike(BuildContext context, Pill pill) {
     final app = widget.app;
     app.dislike(pill.id);
@@ -720,9 +772,13 @@ class _TodayScreenState extends State<TodayScreen> {
                     ),
                 onReact: app.react,
                 // Some days one of the five is a true story: a cover that
-                // plays full screen, read once it is played to its end.
+                // plays full screen, read once it is played to its end. And
+                // any card the server plays by hand under a cover (the
+                // `today` part): on the whole screen, as a story, as a film.
                 storyId: dayStoryId(app.todaysDeck),
                 onPlayStory: (pill) => _playStory(context, pill),
+                covers: app.presentsToday,
+                onOpenCover: (pill, how) => _openCover(context, pill, how),
               ),
             ),
           ),

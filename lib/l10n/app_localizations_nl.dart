@@ -8656,7 +8656,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get xwReveal => 'Onthullen';
 
   @override
-  String get xwRevealHint => 'Een letter onthullen';
+  String get xwRevealHint => 'Een letter, een woord of het rooster onthullen';
 
   @override
   String get xwDelete => 'Wissen';
@@ -8668,7 +8668,68 @@ class AppLocalizationsNl extends AppLocalizations {
   String get xwNext => 'Volgende omschrijving';
 
   @override
-  String get xwNotYet => 'Nog niet: een letter of twee klopt niet.';
+  String get xwCheck => 'Controleren';
+
+  @override
+  String get xwCheckHint => 'Een letter, een woord of het rooster controleren';
+
+  @override
+  String get xwCheckLine =>
+      'Foute letters worden gemarkeerd. De antwoorden blijven verborgen.';
+
+  @override
+  String get xwRevealLine => 'Elke onthulde letter telt mee.';
+
+  @override
+  String get xwThisLetter => 'Deze letter';
+
+  @override
+  String get xwThisWord => 'Dit woord';
+
+  @override
+  String get xwWholeGrid => 'Het hele rooster';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bijna: $count letters kloppen niet.',
+      one: 'Bijna: 1 letter klopt niet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letters kloppen niet.',
+      one: '1 letter klopt niet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Tot nu toe alles goed.';
+
+  @override
+  String get xwCheckEmpty => 'Nog niets om te controleren.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count foute letters werden aangewezen.',
+      one: '1 foute letter werd aangewezen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'als fout gemarkeerd';
 
   @override
   String xwSolved(String time) {
@@ -8787,6 +8848,24 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Tik om af te spelen';
+
+  @override
+  String get todayCoverFull => 'Volledig scherm';
+
+  @override
+  String get todayCoverStory => 'Verhaal';
+
+  @override
+  String get todayCoverStart => 'Starten';
+
+  @override
+  String get todayCoverPlay => 'Afspelen';
+
+  @override
+  String get todayCoverHint => 'Opent op volledig scherm';
+
+  @override
+  String get todayFullContinue => 'Verder';
 
   @override
   String get playerPlaying => 'SPEELT AF';
@@ -9403,4 +9482,33 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Voor jou';
+
+  @override
+  String get threePicked => 'Vandaag voor jou gekozen. Ongeveer een minuut.';
+
+  @override
+  String get slotTitle => 'Keuze van vandaag';
+
+  @override
+  String get slotSame => 'Vandaag voor iedereen hetzelfde.';
+
+  @override
+  String get slotPicked => 'Vandaag voor jou gekozen.';
+
+  @override
+  String get slotOpen => 'Openen';
+
+  @override
+  String get slotWatch => 'Bekijken';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n vragen. Eén score.',
+      one: 'Eén vraag. Eén score.',
+    );
+    return '$_temp0';
+  }
 }

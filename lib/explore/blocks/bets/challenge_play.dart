@@ -51,6 +51,17 @@ class FiveIntro extends StatelessWidget {
     )?.players;
     final int streak = ThreeDays.instance.streak(now);
     final bool begun = at > 0;
+    // The remote slot's words for the day, where it has some
+    // (daily_slot.dart); the build's own otherwise.
+    final SlotScope? scope = SlotScope.maybeOf(context);
+    final String lang = Localizations.localeOf(context).languageCode;
+    final int count = cards.length;
+    final String head =
+        scope?.text('subtitle', lang) ??
+        (count == 5 ? l.fiveIntroHead : l.slotHead(count));
+    final String introLine =
+        scope?.text('line', lang) ??
+        (count == 5 ? l.fiveIntroLine : l.slotSame);
 
     Widget fact(IconData icon, String text) => Row(
       mainAxisSize: MainAxisSize.min,
@@ -91,7 +102,12 @@ class FiveIntro extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: BetKicker(l.fiveTitle, color: ink.ink)),
+              Expanded(
+                child: BetKicker(
+                  dailyTitle(context, game, count),
+                  color: ink.ink,
+                ),
+              ),
               const SizedBox(width: 10),
               Flexible(
                 child: Text(
@@ -131,7 +147,7 @@ class FiveIntro extends StatelessWidget {
                           Flexible(
                             flex: 5,
                             child: FitText(
-                              l.fiveIntroHead,
+                              head,
                               textKey: const ValueKey('five-intro-head'),
                               max: 34,
                               min: 22,
@@ -151,7 +167,7 @@ class FiveIntro extends StatelessWidget {
                             // Three lines: in Italian or German the line is
                             // long; two cut it with an ellipsis.
                             child: FitText(
-                              l.fiveIntroLine,
+                              introLine,
                               max: 15,
                               min: 12,
                               lines: 3,
@@ -197,7 +213,9 @@ class FiveIntro extends StatelessWidget {
           const SizedBox(height: 16),
           SheetPrimary(
             key: const ValueKey('five-start'),
-            label: begun ? l.fiveResume(at + 1, cards.length) : l.fiveStart,
+            label: begun
+                ? l.fiveResume(at + 1, cards.length)
+                : scope?.text('button', lang) ?? l.fiveStart,
             onTap: () {
               BetFeel.lay();
               Analytics.capture('five opened', {'at': at});
@@ -213,9 +231,20 @@ class FiveIntro extends StatelessWidget {
 /// How tall the challenge's card on Explore is, whatever it holds: the
 /// invitation, the five half played, the result. The same every day, a
 /// little taller at a large text size (clamped at 1.3 inside the card).
+///
+/// The remote slot sets how much room it takes (SlotHeight): compact a
+/// little less, tall most of the screen, hero all of it.
 double fiveCardHeight(BuildContext context) {
   final double s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3);
-  return 490 + (s - 1) * 200;
+  final double standard = 490 + (s - 1) * 200;
+  final SlotHeight height =
+      SlotScope.maybeOf(context)?.height ?? SlotHeight.standard;
+  return switch (height) {
+    SlotHeight.compact => standard - 50,
+    SlotHeight.standard => standard,
+    SlotHeight.tall ||
+    SlotHeight.hero => math.max(standard, slotLeast(context, height)),
+  };
 }
 
 /// The challenge's card on Explore, of one height in every state: its
@@ -378,13 +407,25 @@ class _Hand extends StatelessWidget {
         // A card is 0.74 as wide as tall; each next one 0.64 of a width
         // along, so five span 3.56 widths. The fan's tilt and lift take a
         // little more height than the cards themselves.
+        // Where the card is taller (a tall or hero slot), the cards grow
+        // into the room and overlap more, a hand held closer, rather than
+        // leave a band of nothing round a small fan.
         const double aspect = 0.74;
-        const double step = 0.64;
+        final double most = n <= 1 ? 1 : n - 1.0;
+        double tall = math.min(box.maxHeight / 1.16, 190);
+        double step = ((box.maxWidth / 1.06 / (tall * aspect)) - 1) / most;
+        if (step > 0.64) {
+          step = 0.64;
+          tall = math.min(tall, 124);
+          tall = math.min(
+            tall,
+            box.maxWidth / ((1 + step * most) * aspect) / 1.06,
+          );
+        } else if (step < 0.36) {
+          step = 0.36;
+          tall = box.maxWidth / ((1 + step * most) * aspect) / 1.06;
+        }
         final double span = 1 + step * (n - 1);
-        final double tall = math.min(
-          math.min(box.maxHeight / 1.16, 124),
-          box.maxWidth / (span * aspect) / 1.06,
-        );
         if (tall < 30) return const SizedBox.shrink();
         final double wide = tall * aspect;
         final double mid = (n - 1) / 2;

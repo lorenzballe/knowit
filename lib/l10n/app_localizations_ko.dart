@@ -8246,7 +8246,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get xwReveal => '보기';
 
   @override
-  String get xwRevealHint => '한 글자 보기';
+  String get xwRevealHint => '한 글자·단어·전체 보기';
 
   @override
   String get xwDelete => '지우기';
@@ -8258,7 +8258,49 @@ class AppLocalizationsKo extends AppLocalizations {
   String get xwNext => '다음 힌트';
 
   @override
-  String get xwNotYet => '아직이에요: 한두 글자가 틀렸어요.';
+  String get xwCheck => '확인';
+
+  @override
+  String get xwCheckHint => '한 글자·단어·전체 확인';
+
+  @override
+  String get xwCheckLine => '틀린 글자에 표시가 붙어요. 답은 보이지 않아요.';
+
+  @override
+  String get xwRevealLine => '본 글자는 기록돼요.';
+
+  @override
+  String get xwThisLetter => '이 글자';
+
+  @override
+  String get xwThisWord => '이 단어';
+
+  @override
+  String get xwWholeGrid => '전체 퍼즐';
+
+  @override
+  String xwOff(int count) {
+    return '거의 다 왔어요: $count글자가 틀렸어요.';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    return '$count글자가 틀렸어요.';
+  }
+
+  @override
+  String get xwCheckFine => '지금까지 모두 맞아요.';
+
+  @override
+  String get xwCheckEmpty => '아직 확인할 글자가 없어요.';
+
+  @override
+  String xwChecked(int count) {
+    return '틀린 글자 $count개를 짚어 줬어요.';
+  }
+
+  @override
+  String get xwMarked => '틀림 표시';
 
   @override
   String xwSolved(String time) {
@@ -8366,6 +8408,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get storyCardPlay => '눌러서 재생';
+
+  @override
+  String get todayCoverFull => '전체 화면';
+
+  @override
+  String get todayCoverStory => '스토리';
+
+  @override
+  String get todayCoverStart => '시작';
+
+  @override
+  String get todayCoverPlay => '재생';
+
+  @override
+  String get todayCoverHint => '전체 화면으로 열려요';
+
+  @override
+  String get todayFullContinue => '계속';
 
   @override
   String get playerPlaying => '재생 중';
@@ -8961,4 +9021,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get libraryForYou => '추천';
+
+  @override
+  String get threePicked => '오늘 당신을 위해 골랐어요. 1분 정도.';
+
+  @override
+  String get slotTitle => '오늘의 픽';
+
+  @override
+  String get slotSame => '오늘은 모두에게 같아요.';
+
+  @override
+  String get slotPicked => '오늘 당신을 위해 골랐어요.';
+
+  @override
+  String get slotOpen => '열기';
+
+  @override
+  String get slotWatch => '보기';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n문제. 점수는 하나.',
+    );
+    return '$_temp0';
+  }
 }

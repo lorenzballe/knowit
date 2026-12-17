@@ -1,0 +1,62 @@
+{
+ "_": "The top slot played from the server (docs/explore/daily.md): the box at the top of Explore (Today's challenge) and at the top of each subject's page (Today's three). Copy the `slot` of the three section into remote/explore.json and bundle. The first pick that matches the page and the day wins; with none, the build's own day: the five dealt from the date, and on a subject's page three of its cards picked for the reader.",
+ "sections": [
+  {
+   "id": "three",
+   "block": "three",
+   "gap": 6,
+   "slot": {
+    "height": "standard",
+    "picks": [
+     {
+      "_": "Christmas Eve on Nature's page: four chosen questions, a little taller, our own words.",
+      "subject": "nature",
+      "date": "2026-12-24",
+      "format": "quiz",
+      "height": "tall",
+      "ids": ["nature-adaptation-2", "nature-ancient-trees-2", "nature-ancient-trees-8", "nature-animal-minds-2"],
+      "title": {"en": "Christmas four", "it": "I quattro di Natale"},
+      "line": {"en": "The same four for everyone tonight.", "it": "Gli stessi quattro per tutti, stasera."}
+     },
+     {
+      "_": "History's page for three days: the film, on the whole screen.",
+      "subject": "history",
+      "from": "2026-12-26",
+      "until": "2026-12-28",
+      "format": "video",
+      "height": "hero",
+      "ids": ["video-eratosthenes"]
+     },
+     {
+      "_": "Every subject's page on Sundays: one card played as a story.",
+      "subject": "*",
+      "weekdays": [7],
+      "format": "story",
+      "count": 1,
+      "filter": {"difficulty": "easy"}
+     },
+     {
+      "_": "Space's page on New Year's Day: a cover that opens Space's courses.",
+      "subject": "space",
+      "date": "2027-01-01",
+      "format": "link",
+      "ids": ["space-1"],
+      "link": {"courses": "space"},
+      "button": {"en": "See the courses", "it": "Vedi i corsi"}
+     },
+     {
+      "_": "Explore for every subject on New Year's Day: four true-or-false questions, a tap on each in the result playing it as a story.",
+      "subject": "all",
+      "date": "2027-01-01",
+      "format": "quiz",
+      "count": 4,
+      "opens": "story",
+      "filter": {"kinds": ["trueOrFalse"]},
+      "title": {"en": "New Year: true or false"},
+      "subtitle": {"en": "Four claims. One score."}
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -11925,10 +11925,10 @@ abstract class AppLocalizations {
   /// **'Reveal'**
   String get xwReveal;
 
-  /// The daily crossword: RevealHint.
+  /// Accessibility label of the crossword's Reveal button: it opens a choice of a letter, a word or the grid.
   ///
   /// In en, this message translates to:
-  /// **'Reveal a letter'**
+  /// **'Reveal a letter, a word or the grid'**
   String get xwRevealHint;
 
   /// The daily crossword: Delete.
@@ -11949,11 +11949,83 @@ abstract class AppLocalizations {
   /// **'Next clue'**
   String get xwNext;
 
-  /// The daily crossword: NotYet.
+  /// The daily crossword: the button that marks wrong letters without showing the answers.
   ///
   /// In en, this message translates to:
-  /// **'Not quite: a letter or two is wrong.'**
-  String get xwNotYet;
+  /// **'Check'**
+  String get xwCheck;
+
+  /// Accessibility label of the crossword's Check button: it opens a choice of a letter, a word or the grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a letter, a word or the grid'**
+  String get xwCheckHint;
+
+  /// The crossword's Check sheet: what checking does.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong letters are marked. The answers stay hidden.'**
+  String get xwCheckLine;
+
+  /// The crossword's Reveal sheet: revealing is counted in the result.
+  ///
+  /// In en, this message translates to:
+  /// **'Each letter shown is counted.'**
+  String get xwRevealLine;
+
+  /// Check/Reveal sheet choice: the square in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'This letter'**
+  String get xwThisLetter;
+
+  /// Check/Reveal sheet choice: the word in hand.
+  ///
+  /// In en, this message translates to:
+  /// **'This word'**
+  String get xwThisWord;
+
+  /// Check/Reveal sheet choice: the whole crossword grid.
+  ///
+  /// In en, this message translates to:
+  /// **'The whole grid'**
+  String get xwWholeGrid;
+
+  /// Under a crossword grid that is full but not right: how many letters are wrong (they are marked).
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Not quite: 1 letter is off.} other{Not quite: {count} letters are off.}}'**
+  String xwOff(int count);
+
+  /// After a check in the crossword: how many of the checked letters are wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 letter is off.} other{{count} letters are off.}}'**
+  String xwCheckOff(int count);
+
+  /// After a check in the crossword: every checked letter is right.
+  ///
+  /// In en, this message translates to:
+  /// **'All right so far.'**
+  String get xwCheckFine;
+
+  /// After a check in the crossword: the checked squares are all empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check yet.'**
+  String get xwCheckEmpty;
+
+  /// The crossword's result: how many wrong letters a check (or a full but wrong grid) pointed out.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 wrong letter was pointed out.} other{{count} wrong letters were pointed out.}}'**
+  String xwChecked(int count);
+
+  /// Accessibility: appended to a crossword square's label when its letter is marked wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'marked wrong'**
+  String get xwMarked;
 
   /// The crossword's result: how long it took, e.g. 'Solved in 3:42'.
   ///
@@ -12098,6 +12170,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to play'**
   String get storyCardPlay;
+
+  /// Today: the chip on the cover of a card the server shows on the whole screen. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get todayCoverFull;
+
+  /// Today: the chip on the cover of a card the server plays as a story. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get todayCoverStory;
+
+  /// Today: the button on a cover that opens the card on the whole screen. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get todayCoverStart;
+
+  /// Today: the button on a cover that plays a film. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get todayCoverPlay;
+
+  /// Today: what a screen reader says a tap on a card's cover does.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens full screen'**
+  String get todayCoverHint;
+
+  /// Today: the button under a card opened on the whole screen, once it is read: back to the day, the card goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get todayFullContinue;
 
   /// Audio player: eyebrow over the title while something plays.
   ///
@@ -13046,6 +13154,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For you'**
   String get libraryForYou;
+
+  /// Under the button of a subject's Today's three when its three were picked for this reader (no remote pick): replaces 'The same three for everyone today'.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked for you today. About a minute.'**
+  String get threePicked;
+
+  /// The small title of the top slot of a subject's page (or Explore) when it holds something other than three questions: one card, a story, a video, a link, or another number of questions. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s pick'**
+  String get slotTitle;
+
+  /// Under the button of the top slot when its cards are the same for everyone today, and they are not three (or five).
+  ///
+  /// In en, this message translates to:
+  /// **'The same for everyone today.'**
+  String get slotSame;
+
+  /// Under the button of the top slot when its cards were picked for this reader, and they are not three.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked for you today.'**
+  String get slotPicked;
+
+  /// The button on the top slot's cover that opens a card, or another part of the app. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get slotOpen;
+
+  /// The button on the top slot's cover that plays a video card. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get slotWatch;
+
+  /// Today's challenge before it is played, when the remote document sets another number of questions than five: the head on its card. n is the number of questions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One question. One score.} other{{n} questions. One score.}}'**
+  String slotHead(int n);
 }
 
 class _AppLocalizationsDelegate

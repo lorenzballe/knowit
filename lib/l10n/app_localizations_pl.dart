@@ -9278,7 +9278,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get xwReveal => 'Odkryj';
 
   @override
-  String get xwRevealHint => 'Odkryj literę';
+  String get xwRevealHint => 'Odkryj literę, słowo lub całą krzyżówkę';
 
   @override
   String get xwDelete => 'Usuń';
@@ -9290,7 +9290,68 @@ class AppLocalizationsPl extends AppLocalizations {
   String get xwNext => 'Następna podpowiedź';
 
   @override
-  String get xwNotYet => 'Jeszcze nie: litera czy dwie są błędne.';
+  String get xwCheck => 'Sprawdź';
+
+  @override
+  String get xwCheckHint => 'Sprawdź literę, słowo lub całą krzyżówkę';
+
+  @override
+  String get xwCheckLine =>
+      'Błędne litery zostaną zaznaczone. Odpowiedzi pozostaną ukryte.';
+
+  @override
+  String get xwRevealLine => 'Każda odkryta litera jest liczona.';
+
+  @override
+  String get xwThisLetter => 'Ta litera';
+
+  @override
+  String get xwThisWord => 'To słowo';
+
+  @override
+  String get xwWholeGrid => 'Cała krzyżówka';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prawie: błędne litery: $count.',
+      one: 'Prawie: 1 litera jest błędna.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Błędne litery: $count.',
+      one: '1 litera jest błędna.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Na razie wszystko dobrze.';
+
+  @override
+  String get xwCheckEmpty => 'Na razie nie ma czego sprawdzać.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wskazane błędne litery: $count.',
+      one: 'Wskazano 1 błędną literę.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'zaznaczona jako błędna';
 
   @override
   String xwSolved(String time) {
@@ -9411,6 +9472,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Dotknij, by obejrzeć';
+
+  @override
+  String get todayCoverFull => 'Pełny ekran';
+
+  @override
+  String get todayCoverStory => 'Historia';
+
+  @override
+  String get todayCoverStart => 'Zacznij';
+
+  @override
+  String get todayCoverPlay => 'Odtwórz';
+
+  @override
+  String get todayCoverHint => 'Otwiera się na pełnym ekranie';
+
+  @override
+  String get todayFullContinue => 'Dalej';
 
   @override
   String get playerPlaying => 'ODTWARZANIE';
@@ -10034,4 +10113,35 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Dla ciebie';
+
+  @override
+  String get threePicked => 'Wybrane dziś dla ciebie. Około minuty.';
+
+  @override
+  String get slotTitle => 'Dzisiejszy wybór';
+
+  @override
+  String get slotSame => 'Dziś to samo dla wszystkich.';
+
+  @override
+  String get slotPicked => 'Wybrane dziś dla ciebie.';
+
+  @override
+  String get slotOpen => 'Otwórz';
+
+  @override
+  String get slotWatch => 'Obejrzyj';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pytania. Jeden wynik.',
+      many: '$n pytań. Jeden wynik.',
+      few: '$n pytania. Jeden wynik.',
+      one: 'Jedno pytanie. Jeden wynik.',
+    );
+    return '$_temp0';
+  }
 }

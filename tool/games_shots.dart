@@ -236,10 +236,9 @@ void main() {
     await snap(t, 'crossword-3-typing');
     t.view.viewInsets = FakeViewPadding.zero;
     await frames(t, 6);
-    for (int i = 0; i < 200 && !game.over; i++) {
-      await t.tap(key('crossword-reveal'));
-      await t.pump(const Duration(milliseconds: 16));
-    }
+    await t.tap(key('crossword-reveal'));
+    await frames(t, 12);
+    await t.tap(key('crossword-reveal-grid'));
     await frames(t, 40);
     await snap(t, 'crossword-5-result');
   });

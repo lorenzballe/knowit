@@ -8186,7 +8186,49 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwNext => _words.text('xwNext') ?? _base.xwNext;
 
   @override
-  String get xwNotYet => _words.text('xwNotYet') ?? _base.xwNotYet;
+  String get xwCheck => _words.text('xwCheck') ?? _base.xwCheck;
+
+  @override
+  String get xwCheckHint => _words.text('xwCheckHint') ?? _base.xwCheckHint;
+
+  @override
+  String get xwCheckLine => _words.text('xwCheckLine') ?? _base.xwCheckLine;
+
+  @override
+  String get xwRevealLine => _words.text('xwRevealLine') ?? _base.xwRevealLine;
+
+  @override
+  String get xwThisLetter => _words.text('xwThisLetter') ?? _base.xwThisLetter;
+
+  @override
+  String get xwThisWord => _words.text('xwThisWord') ?? _base.xwThisWord;
+
+  @override
+  String get xwWholeGrid => _words.text('xwWholeGrid') ?? _base.xwWholeGrid;
+
+  @override
+  String xwOff(int count) =>
+      _words.format('xwOff', localeName, {'count': count}) ??
+      _base.xwOff(count);
+
+  @override
+  String xwCheckOff(int count) =>
+      _words.format('xwCheckOff', localeName, {'count': count}) ??
+      _base.xwCheckOff(count);
+
+  @override
+  String get xwCheckFine => _words.text('xwCheckFine') ?? _base.xwCheckFine;
+
+  @override
+  String get xwCheckEmpty => _words.text('xwCheckEmpty') ?? _base.xwCheckEmpty;
+
+  @override
+  String xwChecked(int count) =>
+      _words.format('xwChecked', localeName, {'count': count}) ??
+      _base.xwChecked(count);
+
+  @override
+  String get xwMarked => _words.text('xwMarked') ?? _base.xwMarked;
 
   @override
   String xwSolved(String time) =>
@@ -8287,6 +8329,30 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get storyCardPlay =>
       _words.text('storyCardPlay') ?? _base.storyCardPlay;
+
+  @override
+  String get todayCoverFull =>
+      _words.text('todayCoverFull') ?? _base.todayCoverFull;
+
+  @override
+  String get todayCoverStory =>
+      _words.text('todayCoverStory') ?? _base.todayCoverStory;
+
+  @override
+  String get todayCoverStart =>
+      _words.text('todayCoverStart') ?? _base.todayCoverStart;
+
+  @override
+  String get todayCoverPlay =>
+      _words.text('todayCoverPlay') ?? _base.todayCoverPlay;
+
+  @override
+  String get todayCoverHint =>
+      _words.text('todayCoverHint') ?? _base.todayCoverHint;
+
+  @override
+  String get todayFullContinue =>
+      _words.text('todayFullContinue') ?? _base.todayFullContinue;
 
   @override
   String get playerPlaying =>
@@ -8945,4 +9011,26 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get libraryForYou =>
       _words.text('libraryForYou') ?? _base.libraryForYou;
+
+  @override
+  String get threePicked => _words.text('threePicked') ?? _base.threePicked;
+
+  @override
+  String get slotTitle => _words.text('slotTitle') ?? _base.slotTitle;
+
+  @override
+  String get slotSame => _words.text('slotSame') ?? _base.slotSame;
+
+  @override
+  String get slotPicked => _words.text('slotPicked') ?? _base.slotPicked;
+
+  @override
+  String get slotOpen => _words.text('slotOpen') ?? _base.slotOpen;
+
+  @override
+  String get slotWatch => _words.text('slotWatch') ?? _base.slotWatch;
+
+  @override
+  String slotHead(int n) =>
+      _words.format('slotHead', localeName, {'n': n}) ?? _base.slotHead(n);
 }

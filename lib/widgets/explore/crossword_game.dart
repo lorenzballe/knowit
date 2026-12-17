@@ -8,9 +8,14 @@
 ///   it with the previous and the next a tap either side, the clues all
 ///   together a tap away, Across and Down, and a keyboard of its own: the
 ///   phone's never rises over the grid. A clock runs quietly at the top;
-///   a letter can be revealed, and is counted.
-/// - Solved, the screen's own report: the time, the letters revealed, the
-///   grid as it was filled, and the stories again.
+///   beside it Check, which marks the wrong letters of a square, a word or
+///   the grid without showing what goes there, and Reveal, which shows a
+///   square, a word or the grid. Both are counted.
+/// - A grid filled but not right says how many letters are off and marks
+///   them, their words washed faintly; a letter typed over loses its mark.
+/// - Solved, the screen's own report: the time, the letters revealed and
+///   the wrong ones pointed out, the grid as it was filled, and the stories
+///   again.
 ///
 /// The day's progress is kept as it is played (`ExplorePlay`): a screen
 /// opened again opens on the grid as it was left, its clock where it
@@ -81,6 +86,14 @@ class CrosswordChallenge extends ChallengeGame {
   /// The squares revealed.
   final Set<Square> revealed = {};
 
+  /// The squares marked wrong, by a check or by a grid filled but not
+  /// right; a mark stays until its square is typed over.
+  final Set<Square> marked = {};
+
+  /// Every square ever marked wrong: the help a check gave, each square
+  /// counted once however often it was marked.
+  final Set<Square> flagged = {};
+
   bool _begun = false;
   bool _done = false;
   int _keptMs = 0;
@@ -123,12 +136,19 @@ class CrosswordChallenge extends ChallengeGame {
         }
       }
     }
-    final Object? rev = kept['rev'];
-    if (rev is List) {
-      for (final Object? k in rev) {
-        if (_squareOf(k) case final Square s) revealed.add(s);
+    void squares(Object? list, Set<Square> into) {
+      if (list is! List) return;
+      for (final Object? k in list) {
+        if (_squareOf(k) case final Square s
+            when grid.solutionAt(s.$1, s.$2) != null) {
+          into.add(s);
+        }
       }
     }
+
+    squares(kept['rev'], revealed);
+    squares(kept['bad'], marked);
+    squares(kept['chk'], flagged);
     _keptMs = kept['ms'] is int ? kept['ms'] as int : 0;
     _begun = kept['b'] == true;
     _done = kept['done'] == true;
@@ -142,6 +162,8 @@ class CrosswordChallenge extends ChallengeGame {
         _squareKey(e.key): e.value,
     },
     'rev': [for (final Square s in revealed) _squareKey(s)],
+    'bad': [for (final Square s in marked) _squareKey(s)],
+    'chk': [for (final Square s in flagged) _squareKey(s)],
     'ms': elapsedMs,
     'b': _begun,
     'done': _done,
@@ -217,36 +239,91 @@ class CrosswordChallenge extends ChallengeGame {
   bool get solved =>
       grid.cells.every((s) => filled[s] == grid.solutionAt(s.$1, s.$2));
 
+  /// Whether the letter in [s] is the one that belongs there.
+  bool rightAt(Square s) => filled[s] == grid.solutionAt(s.$1, s.$2);
+
+  /// The squares of the grid whose letter is there and wrong.
+  Iterable<Square> get _wrong =>
+      grid.cells.where((s) => filled.containsKey(s) && !rightAt(s));
+
   /// Puts [letter] in [s], or empties it; a revealed square keeps its own.
+  /// Either way its mark, if it had one, goes.
   void put(Square s, String? letter) {
     if (_done || revealed.contains(s)) return;
+    final bool wasFull = full;
     if (letter == null) {
       filled.remove(s);
     } else {
       filled[s] = letter;
     }
-    _settle();
+    marked.remove(s);
+    _settle(wasFull: wasFull);
   }
 
   /// Shows the letter that belongs in [s].
-  void reveal(Square s) {
-    if (_done) return;
-    final String? right = grid.solutionAt(s.$1, s.$2);
-    if (right == null) return;
-    filled[s] = right;
-    revealed.add(s);
-    _settle();
+  void reveal(Square s) => revealAll([s]);
+
+  /// Shows the letters that belong in [squares]; a square already right
+  /// stays the reader's own and is not counted. How many were shown.
+  int revealAll(Iterable<Square> squares) {
+    if (_done) return 0;
+    final bool wasFull = full;
+    int shown = 0;
+    for (final Square s in squares) {
+      final String? right = grid.solutionAt(s.$1, s.$2);
+      if (right == null || filled[s] == right) continue;
+      filled[s] = right;
+      revealed.add(s);
+      marked.remove(s);
+      shown++;
+    }
+    if (shown > 0) _settle(wasFull: wasFull);
+    return shown;
   }
 
-  void _settle() {
+  /// Marks the wrong letters among [squares], without showing what goes
+  /// there; an empty square is passed over. How many letters were looked
+  /// at, and how many of them are wrong.
+  ({int seen, int wrong}) check(Iterable<Square> squares) {
+    if (_done) return (seen: 0, wrong: 0);
+    int seen = 0, wrong = 0;
+    for (final Square s in squares) {
+      if (!filled.containsKey(s)) continue;
+      seen++;
+      if (!rightAt(s)) {
+        marked.add(s);
+        flagged.add(s);
+        wrong++;
+      }
+    }
+    if (wrong > 0) {
+      Analytics.capture('explore crossword checked', {'wrong': wrong});
+    }
+    _keep();
+    notifyListeners();
+    return (seen: seen, wrong: wrong);
+  }
+
+  void _settle({required bool wasFull}) {
     if (full && solved) {
       _pause();
       _done = true;
+      marked.clear();
       Analytics.capture('explore crossword finished', {
         'seconds': _keptMs ~/ 1000,
         'revealed': revealed.length,
+        'checked': flagged.length,
         'news': grid.fromNews,
       });
+    } else if (full && (!wasFull || marked.isEmpty)) {
+      // Filled, and not right: the wrong letters are marked, as a check
+      // would, when the last square goes in, and again once every mark has
+      // been typed over and the grid is still not right; not at each
+      // letter in between, so the grid can't be solved by trying letters.
+      for (final Square s in _wrong) {
+        marked.add(s);
+        flagged.add(s);
+      }
     }
     _keep();
     notifyListeners();
@@ -270,9 +347,11 @@ class CrosswordChallenge extends ChallengeGame {
   GameOutcome outcome(BuildContext context, GameKit kit) {
     final l = context.l10n;
     final String time = crosswordClock(_keptMs ~/ 1000);
-    final int shown = revealed.length;
+    final int shown = revealed.length, checked = flagged.length;
     final List<String> lines = [
-      shown == 0 ? l.xwClean : l.xwHelped(shown),
+      if (shown == 0 && checked == 0) l.xwClean,
+      if (shown > 0) l.xwHelped(shown),
+      if (checked > 0) l.xwChecked(checked),
       if (grid.fromNews) l.xwFromNews,
     ];
     return GameOutcome(
@@ -319,7 +398,11 @@ class CrosswordChallenge extends ChallengeGame {
         ShareRef.challenges.link,
       ].join('\n'),
       event: 'explore crossword shared',
-      facts: {'seconds': _keptMs ~/ 1000, 'revealed': revealed.length},
+      facts: {
+        'seconds': _keptMs ~/ 1000,
+        'revealed': revealed.length,
+        'checked': flagged.length,
+      },
     );
   }
 }
@@ -573,6 +656,11 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
   late Square _at;
   bool _across = true;
 
+  /// What the last check found, said where the grid's own news goes,
+  /// until the next letter or square.
+  String? _note;
+  bool _noteOff = false;
+
   /// The phone's own keyboard, typing into a field no one sees. A
   /// zero-width space always sits in it, so a backspace has something to
   /// take and is noticed.
@@ -640,6 +728,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
   void _select(Square s) {
     _openKeys();
     setState(() {
+      _note = null;
       if (s == _at) {
         if (grid.entryAt(s.$1, s.$2, across: !_across) != null) {
           _across = !_across;
@@ -655,6 +744,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
 
   void _toEntry(CrosswordEntry e) {
     setState(() {
+      _note = null;
       _across = e.across;
       _at = _firstOpen(e) ?? (e.row, e.col);
     });
@@ -696,6 +786,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     if (game.over) return;
     HapticFeedback.selectionClick();
     setState(() {
+      _note = null;
       if (!game.revealed.contains(_at)) game.put(_at, letter);
       if (!game.over) _advance();
     });
@@ -706,6 +797,7 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     if (game.over) return;
     HapticFeedback.selectionClick();
     setState(() {
+      _note = null;
       if (game.filled.containsKey(_at) && !game.revealed.contains(_at)) {
         game.put(_at, null);
         return;
@@ -719,9 +811,12 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     });
   }
 
-  void _reveal() {
+  /// Reveal's square: the one in hand, or, when its letter is already
+  /// right, the first of the word's that is not.
+  void _revealLetter() {
     if (game.over) return;
     setState(() {
+      _note = null;
       Square target = _at;
       final String? right = grid.solutionAt(_at.$1, _at.$2);
       if (game.filled[_at] == right) {
@@ -734,6 +829,56 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
       }
       game.reveal(target);
       _at = target;
+      if (!game.over) _advance();
+    });
+    _finishIfDone();
+  }
+
+  /// The squares a check or a reveal is for.
+  Iterable<Square> _scope(_Scope scope) => switch (scope) {
+    _Scope.letter => [_at],
+    _Scope.word => _entry.cells,
+    _Scope.grid => grid.cells,
+  };
+
+  Future<_Scope?> _ask({required bool check}) async {
+    final _Scope? picked = await showModalBottomSheet<_Scope>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => _HelpSheet(check: check),
+    );
+    if (mounted) _openKeys();
+    return mounted ? picked : null;
+  }
+
+  /// Check: the wrong letters of the square, the word or the grid marked,
+  /// and what was found said under the grid.
+  Future<void> _check() async {
+    if (game.over) return;
+    final _Scope? scope = await _ask(check: true);
+    if (scope == null || game.over || !mounted) return;
+    final l = context.l10n;
+    final ({int seen, int wrong}) found = game.check(_scope(scope));
+    HapticFeedback.lightImpact();
+    setState(() {
+      _noteOff = found.wrong > 0;
+      _note = found.seen == 0
+          ? l.xwCheckEmpty
+          : found.wrong == 0
+          ? l.xwCheckFine
+          : l.xwCheckOff(found.wrong);
+    });
+  }
+
+  /// Reveal: the square in hand, the word, or the grid, the last of all.
+  Future<void> _reveal() async {
+    if (game.over) return;
+    final _Scope? scope = await _ask(check: false);
+    if (scope == null || game.over || !mounted) return;
+    if (scope == _Scope.letter) return _revealLetter();
+    setState(() {
+      _note = null;
+      game.revealAll(_scope(scope));
       if (!game.over) _advance();
     });
     _finishIfDone();
@@ -769,7 +914,9 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
     final Palette p = kit.palette;
     final ChallengeRoom room = kit.room;
     final CrosswordEntry entry = _entry;
-    final bool wrong = game.full && !game.solved;
+    final bool off = game.full && !game.solved && game.marked.isNotEmpty;
+    final String? message = _note ?? (off ? l.xwOff(game.marked.length) : null);
+    final bool alarm = _note == null ? off : _noteOff;
     final Color tone = legibleOn(kit.look.tone.on(p), p.surface);
     final TextScaler scaler = MediaQuery.textScalerOf(context)
         .clamp(maxScaleFactor: 1.3);
@@ -832,20 +979,74 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
                       ),
                 ),
               ),
-              const Spacer(),
-              _Aside(
-                key: const ValueKey('crossword-clues'),
-                icon: Icons.format_list_bulleted_rounded,
-                label: l.xwClues,
-                onTap: _clues,
-              ),
-              const SizedBox(width: 8),
-              _Aside(
-                key: const ValueKey('crossword-reveal'),
-                icon: Icons.lightbulb_outline_rounded,
-                label: l.xwReveal,
-                semantics: l.xwRevealHint,
-                onTap: _reveal,
+              const SizedBox(width: 12),
+              Expanded(
+                child: LayoutBuilder(
+                  // Three ways aside, named; where their names don't fit,
+                  // the clues' goes first, then the others', their icons
+                  // staying.
+                  builder: (context, box) {
+                    final List<(String, IconData, String?, VoidCallback)>
+                    asides = [
+                      (
+                        'clues',
+                        Icons.format_list_bulleted_rounded,
+                        null,
+                        _clues,
+                      ),
+                      (
+                        'check',
+                        Icons.spellcheck_rounded,
+                        l.xwCheckHint,
+                        _check,
+                      ),
+                      (
+                        'reveal',
+                        Icons.lightbulb_outline_rounded,
+                        l.xwRevealHint,
+                        _reveal,
+                      ),
+                    ];
+                    final List<String> names = [
+                      l.xwClues,
+                      l.xwCheck,
+                      l.xwReveal,
+                    ];
+                    final TextScaler small = MediaQuery.textScalerOf(context)
+                        .clamp(maxScaleFactor: 1.2);
+                    double width(int named) {
+                      double w = 8.0 * (asides.length - 1);
+                      for (int i = 0; i < asides.length; i++) {
+                        w += _Aside.widthOf(
+                          i >= asides.length - named ? names[i] : null,
+                          small,
+                        );
+                      }
+                      return w;
+                    }
+
+                    int named = asides.length;
+                    while (named > 0 && width(named) > box.maxWidth - 4) {
+                      named--;
+                    }
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        for (int i = 0; i < asides.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 8),
+                          _Aside(
+                            key: ValueKey('crossword-${asides[i].$1}'),
+                            icon: asides[i].$2,
+                            label: names[i],
+                            semantics: asides[i].$3,
+                            named: i >= asides.length - named,
+                            onTap: asides[i].$4,
+                          ),
+                        ],
+                      ],
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -881,18 +1082,21 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
             ),
           ),
         ),
-        if (wrong)
+        if (message != null)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(
-              l.xwNotYet,
-              key: const ValueKey('crossword-not-yet'),
-              textAlign: TextAlign.center,
-              textScaler: scaler,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                color: p.alert,
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                message,
+                key: const ValueKey('crossword-not-yet'),
+                textAlign: TextAlign.center,
+                textScaler: scaler,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  color: alarm ? p.alert : p.inkMuted,
+                ),
               ),
             ),
           ),
@@ -914,7 +1118,8 @@ class _CrosswordBoardState extends State<CrosswordBoard> {
   }
 }
 
-/// A small way aside at the top: the clues, a letter revealed.
+/// A small way aside at the top: the clues, a check, a reveal. Named,
+/// or, where the row is short, its icon alone.
 class _Aside extends StatelessWidget {
   const _Aside({
     super.key,
@@ -922,12 +1127,31 @@ class _Aside extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.semantics,
+    this.named = true,
   });
 
   final IconData icon;
   final String label;
   final String? semantics;
   final VoidCallback onTap;
+  final bool named;
+
+  static TextStyle _style(Color ink) =>
+      AppText.body(size: 14, weight: FontWeight.w600, color: ink);
+
+  /// How wide one is, with [label] or, when none, its icon alone.
+  static double widthOf(String? label, TextScaler scaler) {
+    if (label == null) return 16 + 20.0;
+    final TextPainter tp = TextPainter(
+      text: TextSpan(text: label, style: _style(const Color(0xFF000000))),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    final double w = 16 + 6 + tp.width + 24 + 1;
+    tp.dispose();
+    return w;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -942,7 +1166,10 @@ class _Aside extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 36),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            padding: EdgeInsets.symmetric(
+              horizontal: named ? 12 : 10,
+              vertical: 7,
+            ),
             decoration: BoxDecoration(
               color: p.ink.withValues(alpha: p.isDark ? 0.09 : 0.06),
               borderRadius: BorderRadius.circular(99),
@@ -951,17 +1178,16 @@ class _Aside extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(icon, size: 16, color: p.ink),
-                const SizedBox(width: 6),
-                Text(
-                  label,
-                  textScaler: MediaQuery.textScalerOf(context)
-                      .clamp(maxScaleFactor: 1.2),
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w600,
-                    color: p.ink,
+                if (named) ...[
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    textScaler: MediaQuery.textScalerOf(context)
+                        .clamp(maxScaleFactor: 1.2),
+                    style: _style(p.ink),
                   ),
-                ),
+                ],
               ],
             ),
           ),
@@ -1019,6 +1245,34 @@ class CrosswordGrid extends StatelessWidget {
       square,
     );
     final Color shown = legibleOn(accent.on(p), p.surface);
+    // A wrong letter marked: its square washed in the alert's coral, the
+    // letter in it, a small corner of it; the words it is in, fainter.
+    final Set<Square> marked = game.marked;
+    final Set<Square> offWords = {
+      for (final CrosswordEntry e in grid.entries)
+        if (e.cells.any(marked.contains)) ...e.cells,
+    };
+    Color ground(Square s) {
+      final Color base = s == at
+          ? here
+          : (entry?.covers(s.$1, s.$2) ?? false)
+          ? word
+          : square;
+      if (marked.contains(s)) {
+        return Color.alphaBlend(
+          p.alert.withValues(alpha: p.isDark ? 0.26 : 0.18),
+          base,
+        );
+      }
+      if (offWords.contains(s)) {
+        return Color.alphaBlend(
+          p.alert.withValues(alpha: p.isDark ? 0.09 : 0.06),
+          base,
+        );
+      }
+      return base;
+    }
+
     return SizedBox(
       key: const ValueKey('crossword-grid'),
       width: side * grid.cols,
@@ -1037,18 +1291,15 @@ class CrosswordGrid extends StatelessWidget {
                 number: grid.numberAt(s.$1, s.$2),
                 letter: game.filled[s],
                 revealed: game.revealed.contains(s),
-                ground: s == at
-                    ? here
-                    : (entry?.covers(s.$1, s.$2) ?? false)
-                    ? word
-                    : square,
+                marked: marked.contains(s),
+                ground: ground(s),
                 ink: p.ink,
                 shownInk: shown,
-                label: l.xwSquare(
-                  s.$1 + 1,
-                  s.$2 + 1,
-                  game.filled[s] ?? l.xwEmpty,
-                ),
+                offInk: p.alert,
+                label: [
+                  l.xwSquare(s.$1 + 1, s.$2 + 1, game.filled[s] ?? l.xwEmpty),
+                  if (marked.contains(s)) l.xwMarked,
+                ].join(', '),
                 onTap: onTap == null ? null : () => onTap!(s),
               ),
             ),
@@ -1065,9 +1316,11 @@ class _Cell extends StatelessWidget {
     required this.number,
     required this.letter,
     required this.revealed,
+    required this.marked,
     required this.ground,
     required this.ink,
     required this.shownInk,
+    required this.offInk,
     required this.label,
     this.onTap,
   });
@@ -1076,9 +1329,11 @@ class _Cell extends StatelessWidget {
   final int? number;
   final String? letter;
   final bool revealed;
+  final bool marked;
   final Color ground;
   final Color ink;
   final Color shownInk;
+  final Color offInk;
   final String label;
   final VoidCallback? onTap;
 
@@ -1101,6 +1356,19 @@ class _Cell extends StatelessWidget {
             ),
             child: Stack(
               children: [
+                if (marked)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: CustomPaint(
+                      key: const ValueKey('crossword-mark'),
+                      size: Size.square(side * 0.3),
+                      painter: _CornerPainter(
+                        colour: offInk,
+                        radius: side * 0.14,
+                      ),
+                    ),
+                  ),
                 if (number != null)
                   Positioned(
                     left: side * 0.08,
@@ -1127,13 +1395,156 @@ class _Cell extends StatelessWidget {
                           size: side * 0.56,
                           weight: FontWeight.w600,
                           height: 1,
-                          color: revealed ? shownInk : ink,
+                          color: marked
+                              ? offInk
+                              : revealed
+                              ? shownInk
+                              : ink,
                         ),
                       ),
                     ),
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A wrong letter's mark: the square's top right corner, filled, its
+/// curve the square's own.
+class _CornerPainter extends CustomPainter {
+  const _CornerPainter({required this.colour, required this.radius});
+
+  final Color colour;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double w = size.width, r = radius.clamp(0, w * 0.6).toDouble();
+    final Path corner = Path()
+      ..moveTo(0, 0)
+      ..lineTo(w - r, 0)
+      ..arcToPoint(Offset(w, r), radius: Radius.circular(r))
+      ..lineTo(w, w)
+      ..close();
+    canvas.drawPath(corner, Paint()..color = colour);
+  }
+
+  @override
+  bool shouldRepaint(_CornerPainter old) =>
+      old.colour != colour || old.radius != radius;
+}
+
+/// What a check or a reveal is for.
+enum _Scope { letter, word, grid }
+
+/// Check's or Reveal's choice: the square in hand, its word, or the whole
+/// grid, the last.
+class _HelpSheet extends StatelessWidget {
+  const _HelpSheet({required this.check});
+
+  final bool check;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Palette p = context.p;
+    final String kind = check ? 'check' : 'reveal';
+    final TextScaler scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: 1.4);
+    final List<(_Scope, IconData, String)> rows = [
+      (_Scope.letter, Icons.crop_square_rounded, l.xwThisLetter),
+      (_Scope.word, Icons.view_week_outlined, l.xwThisWord),
+      (_Scope.grid, Icons.grid_view_outlined, l.xwWholeGrid),
+    ];
+    return Container(
+      key: ValueKey('crossword-$kind-sheet'),
+      decoration: BoxDecoration(
+        color: p.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.only(top: 8, bottom: 16),
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: p.inkFaint,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              Text(
+                check ? l.xwCheck : l.xwReveal,
+                textScaler: scaler,
+                style: AppText.display(
+                  size: 22,
+                  weight: FontWeight.w600,
+                  spacing: -0.3,
+                  color: p.ink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                check ? l.xwCheckLine : l.xwRevealLine,
+                textScaler: scaler,
+                style: AppText.body(size: 14.5, height: 1.4, color: p.inkMuted),
+              ),
+              const SizedBox(height: 14),
+              for (final (int i, (_Scope, IconData, String) row)
+                  in rows.indexed) ...[
+                if (i > 0) const SizedBox(height: 8),
+                Semantics(
+                  button: true,
+                  child: Material(
+                    color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+                    borderRadius: BorderRadius.circular(16),
+                    child: InkWell(
+                      key: ValueKey('crossword-$kind-${row.$1.name}'),
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () => Navigator.of(context).pop(row.$1),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 52),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(row.$2, size: 20, color: p.ink),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  row.$3,
+                                  textScaler: scaler,
+                                  style: AppText.body(
+                                    size: 16,
+                                    weight: FontWeight.w600,
+                                    color: p.ink,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
         ),
       ),
@@ -1390,7 +1801,12 @@ class _ClueSheetState extends State<_ClueSheet> {
                                   style: AppText.display(
                                     size: 17,
                                     weight: FontWeight.w600,
-                                    color: e == widget.current ? tone : p.ink,
+                                    color:
+                                        e.cells.any(widget.game.marked.contains)
+                                        ? p.alert
+                                        : e == widget.current
+                                        ? tone
+                                        : p.ink,
                                   ),
                                 ),
                               ),

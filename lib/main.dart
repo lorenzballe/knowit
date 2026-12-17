@@ -503,6 +503,11 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// rising, so what the reader just did — the shelf coming up, a paywall
   /// closing — lands first.
   static const Duration _kReminderAskBeat = Duration(milliseconds: 1500);
+
+  /// On a later day the finished shelf has its own line to read first
+  /// ("Hold a card you like"): the sheet waits longer, so the two never
+  /// arrive together (the owner, 17 December 2026).
+  static const Duration _kReminderAskLaterBeat = Duration(milliseconds: 4500);
   Timer? _reminderAskTimer;
 
   /// The tip after the first finished day, that everything is in Profile
@@ -952,12 +957,17 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_reminderAskTimer?.isActive ?? false) return;
-    _reminderAskTimer = Timer(_kReminderAskBeat, () {
-      _reminderAskTimer = null;
-      if (!mounted || _askingForPush) return;
-      final String? reason = _reminderAskReason();
-      if (reason != null) _offerReminder(reason);
-    });
+    final bool laterDay =
+        _reminderAskReason() == 'day done' && _app.completedDates.length > 1;
+    _reminderAskTimer = Timer(
+      laterDay ? _kReminderAskLaterBeat : _kReminderAskBeat,
+      () {
+        _reminderAskTimer = null;
+        if (!mounted || _askingForPush) return;
+        final String? reason = _reminderAskReason();
+        if (reason != null) _offerReminder(reason);
+      },
+    );
   }
 
   /// Whether the tip pointing at Profile is due now: once ever, on Today,

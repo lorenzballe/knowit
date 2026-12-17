@@ -16,6 +16,7 @@
 library;
 
 import '../../../data/explore_mix.dart' show subjectKeyOf;
+import '../../../data/goals.dart';
 import '../../../data/pill_bank.dart';
 import '../../../data/pills_repository.dart' show dateKey;
 import '../../../data/topics.dart';
@@ -57,15 +58,19 @@ enum DailyGameKind { five, three }
 
 /// One of the day's games: which, on which day, for which subject.
 class DailyGame {
-  const DailyGame._(this.kind, this.day, this.subject);
+  const DailyGame._(this.kind, this.day, this.subject, [this._size]);
 
-  /// Today's five on [day].
-  factory DailyGame.five(String day) =>
-      DailyGame._(DailyGameKind.five, day, null);
+  /// Today's five on [day]; [size] cards where the remote slot says
+  /// another number (daily_slot.dart).
+  factory DailyGame.five(String day, {int? size}) =>
+      DailyGame._(DailyGameKind.five, day, null, size);
 
-  /// Today's three of [subject] (a key: `science`) on [day].
-  factory DailyGame.three(String day, String subject) =>
-      DailyGame._(DailyGameKind.three, day, subject);
+  /// Today's three of [subject] (a key: `science`) on [day]; [size] cards
+  /// where the remote slot says another number.
+  factory DailyGame.three(String day, String subject, {int? size}) =>
+      DailyGame._(DailyGameKind.three, day, subject, size);
+
+  final int? _size;
 
   final DailyGameKind kind;
 
@@ -76,7 +81,23 @@ class DailyGame {
   final String? subject;
 
   /// How many cards it asks.
-  int get size => kind == DailyGameKind.five ? 5 : 3;
+  int get size => _size ?? standardSize;
+
+  /// How many cards the game asks when nothing says otherwise, and the
+  /// only number the server counts (functions/src/daily.ts, SIZE).
+  int get standardSize => kind == DailyGameKind.five ? 5 : 3;
+
+  /// Whether the server can count a play of [cards]: as many as it counts
+  /// for the game, one a subject for the five, all of the subject for a
+  /// three. A slot of another number is played and scored on the phone
+  /// alone.
+  bool countable(List<Pill> cards) {
+    if (cards.length != standardSize) return false;
+    final Set<String> subjects = {for (final Pill p in cards) subjectKeyOf(p)};
+    return kind == DailyGameKind.five
+        ? subjects.length == cards.length
+        : subjects.length == 1 && subjects.first == subject;
+  }
 
   /// The most it can score: a hundred a card.
   int get max => size * 100;
@@ -167,6 +188,49 @@ abstract final class DailyDeal {
   static List<Pill> three(DateTime date, String subject, {List<Pill>? bank}) =>
       run(subject, date, 3, bank: bank);
 
+  /// Today's three of [subject] on [date] picked for one reader: from the
+  /// first cards round the subject's circle after the day's start (never
+  /// the five's card of it), the ones they have not read or answered
+  /// first, then those at the level their answers in the subject show,
+  /// then those of the areas they aim at; of two alike, the circle's order.
+  /// The same all day for the same reader, since the circle and the
+  /// reader's past are; three, or as many as the subject has.
+  static List<Pill> personal(
+    DateTime date,
+    String subject,
+    DailyReader reader, {
+    int count = 3,
+    List<Pill>? bank,
+  }) {
+    final List<Pill> run = DailyDeal.run(subject, date, 24, bank: bank);
+    if (run.length <= count) return run;
+    // The five's card of the subject, the fourth after the start, is left
+    // to the five.
+    final Pill fives = run[3];
+    final Difficulty level = reader.levelIn(subject, bank ?? PillBank.cards);
+    int score(Pill p) {
+      int s = 0;
+      if (!reader.seen.contains(p.id) && !reader.answered.containsKey(p.id)) {
+        s += 8;
+      }
+      final int off = (p.difficulty.index - level.index).abs();
+      s += 4 - 2 * off;
+      if (reader.aims.any((g) => (g.fitOf(p) ?? 3) < 2)) s += 2;
+      return s;
+    }
+
+    final List<(int, int, Pill)> ranked = [
+      for (final (int i, Pill p) in run.indexed)
+        if (!identical(p, fives)) (score(p), i, p),
+    ]..sort((a, b) => a.$1 != b.$1 ? b.$1 - a.$1 : a.$2 - b.$2);
+    final List<Pill> picked = [
+      for (final (_, _, Pill p) in ranked.take(count)) p,
+    ];
+    // Played in the circle's order, so the day reads as dealt.
+    picked.sort((a, b) => run.indexOf(a) - run.indexOf(b));
+    return picked;
+  }
+
   /// Today's five on [date]: five subjects in their turn, five a day round
   /// the subjects, and from each its fourth card of the day, never one of
   /// its own three. A subject with too few cards gives its turn to the next.
@@ -185,4 +249,41 @@ abstract final class DailyDeal {
 
   /// The day's key for [date] on the phone's calendar: `yyyy-mm-dd`.
   static String dayOf(DateTime date) => dateKey(date);
+}
+
+/// What a personal deal knows of the reader: what they read, what they
+/// answered, and the areas they aim at.
+class DailyReader {
+  const DailyReader({
+    this.seen = const {},
+    this.answered = const {},
+    this.aims = const [],
+  });
+
+  final Set<String> seen;
+
+  /// Each card answered, by id: what was said.
+  final Map<String, String> answered;
+  final List<Goal> aims;
+
+  /// The level [subject] is pitched at for the reader: easy until five of
+  /// its cards are answered, then by how many of them were right: hard from
+  /// three in four, medium from one in two.
+  Difficulty levelIn(String subject, List<Pill> bank) {
+    int n = 0;
+    int right = 0;
+    for (final MapEntry<String, String> a in answered.entries) {
+      final Pill? p = PillBank.byId(a.key);
+      if (p == null || subjectKeyOf(p) != subject) continue;
+      n++;
+      if (p.challenge.accepts(a.value)) right++;
+    }
+    if (n < 5) return Difficulty.easy;
+    final double share = right / n;
+    return share >= 0.75
+        ? Difficulty.hard
+        : share >= 0.5
+        ? Difficulty.medium
+        : Difficulty.easy;
+  }
 }

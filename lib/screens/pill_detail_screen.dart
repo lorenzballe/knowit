@@ -77,14 +77,22 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
   /// Which cards get opened again, from the shelves and the archive: the
   /// card's tags, whether the reader had kept or liked it, and whether it
   /// was reached by a swipe from the one before rather than opened.
-  void _opened(Pill pill, {required bool swiped}) =>
-      Analytics.capture('pill opened', {
-        ...widget.app.cardFacts(pill.id),
-        'saved': widget.app.savedIds.contains(pill.id),
-        'liked': widget.app.isLiked(pill.id),
-        'answered': widget.app.answers.containsKey(pill.id),
-        'swiped': swiped,
-      });
+  ///
+  /// The page shows the card's answer whether or not it was given, so a
+  /// card with a right answer never given is shown it here: read, and
+  /// closed to an answer for credit afterwards ([AppState.markRevealed]).
+  void _opened(Pill pill, {required bool swiped}) {
+    Analytics.capture('pill opened', {
+      ...widget.app.cardFacts(pill.id),
+      'saved': widget.app.savedIds.contains(pill.id),
+      'liked': widget.app.isLiked(pill.id),
+      'answered': widget.app.answers.containsKey(pill.id),
+      'swiped': swiped,
+    });
+    if (pill.isGraded && widget.app.answerFor(pill.id) == null) {
+      widget.app.markRevealed(pill.id);
+    }
+  }
 
   /// The card's colour, faint, over the page: its own dark tint at night,
   /// and on paper a wash of it over paper — the words on it are the

@@ -18,6 +18,7 @@ import '../balanced_text.dart';
 import '../card_edge.dart';
 import '../scaled_text.dart';
 import '../subject_icon.dart';
+import 'section_look.dart';
 
 /// A shelf: what it holds, why it exists, and the cards — and, where the
 /// shelf can be turned, the control that turns it, level with its name, or
@@ -46,14 +47,18 @@ class ShelfFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A section the document gives a colour (`style.accent`) is named in
+    // it, a little larger when the document makes the shelf larger.
+    final Color? accent = ShelfAccent.of(context);
+    final double scale = ShelfScale.of(context);
     final Widget name = Text(
       title,
       style: AppText.body(
-        size: 19,
+        size: 19 * (scale > 1 ? 1.1 : 1),
         weight: FontWeight.w700,
         height: 1.15,
         spacing: -0.45,
-        color: context.p.ink,
+        color: accent ?? context.p.ink,
       ),
     );
     return Column(

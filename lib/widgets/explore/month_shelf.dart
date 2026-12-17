@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/pill.dart';
 import '../subject_icon.dart';
 import 'parts.dart';
+import 'section_look.dart';
 import '../card_edge.dart';
 
 /// A month of one subject — artboard 131f's bento, with 132b's signature.
@@ -63,7 +64,7 @@ class MonthShelf extends StatelessWidget {
           );
         }
         return SizedBox(
-          width: 168,
+          width: 168 * ShelfScale.of(context),
           child: Column(
             children: [
               for (int k = 0; k < slot.length; k++) ...[
@@ -101,7 +102,7 @@ class _Lead extends StatelessWidget {
       pill: pill,
       onTap: onTap,
       child: Container(
-        width: 214,
+        width: 214 * ShelfScale.of(context),
         decoration: cardFace(context, pill.color, radius: 22),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -166,7 +167,7 @@ class _Small extends StatelessWidget {
       pill: pill,
       onTap: onTap,
       child: Container(
-        width: 168,
+        width: 168 * ShelfScale.of(context),
         padding: const EdgeInsets.all(13),
         decoration: cardFace(context, pill.color, radius: 19),
         child: Column(

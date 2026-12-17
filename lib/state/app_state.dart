@@ -40,6 +40,9 @@ import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
 import '../remote/remote.dart';
+import '../remote/remote_cards.dart';
+import '../remote/today_plan.dart';
+import '../data/video_cards.dart' show videoPills;
 import '../sync/place_finder.dart';
 import '../sync/reader_snapshot.dart';
 import '../sync/served.dart';
@@ -152,6 +155,7 @@ class AppState extends ChangeNotifier {
   static const _kName = 'knowit.name';
   static const _kPlus = 'knowit.plus';
   static const _kSeenIds = 'knowit.seenIds';
+  static const _kRevealedIds = 'knowit.revealedIds';
   static const _kDeckIds = 'knowit.todayDeckIds';
 
   /// Today's cards whole, as the server dealt them: a card the phone's own
@@ -166,6 +170,10 @@ class AppState extends ChangeNotifier {
   static const _kReadStarts = 'knowit.readStarts';
   static const _kSaidIds = 'knowit.saidIds';
   static const _kOwnIds = 'knowit.todayOwnIds';
+
+  /// How today's cards played by hand from the server are shown, kept with
+  /// the day they are for (lib/remote/today_plan.dart).
+  static const _kPresents = 'knowit.todayPresents';
   static const _kAnswers = 'knowit.answersJson';
   static const _kJudgements = 'knowit.judgements';
   static const _kReadingLog = 'knowit.readingLog';
@@ -257,6 +265,14 @@ class AppState extends ChangeNotifier {
 
   /// Every pill id already read, so later days open on something new.
   Set<String> seenIds = {};
+
+  /// Cards whose answer a game showed without the reader giving one — a
+  /// claim the time ran out on in Sixty seconds, two figures compared in
+  /// Which is bigger. The card's answer is known now, so an answer given
+  /// to it afterwards is not taken ([recordAnswer]) and the viewer opens
+  /// it on its back ([isRevealed]). A card answered is never here: its
+  /// answer already stands.
+  Set<String> revealedIds = {};
 
   /// Where the reader is in each book's summary (lib/data/book_summaries.dart):
   /// the part, how far into it, the parts read or heard. A book's page and
@@ -647,6 +663,88 @@ class AppState extends ChangeNotifier {
 
   bool get todayCompleted => todayIndex >= todaysDeck.length;
 
+  /// How the cards of today's deck that the server played by hand are
+  /// shown, by id (the `today` part, lib/remote/today_plan.dart): empty on
+  /// a day nobody played, which is most of them.
+  Map<String, TodayPresent> plannedToday = const {};
+
+  /// Whether today's deck was played by hand from the server.
+  bool plannedDay = false;
+
+  /// How each of today's cards is shown: under a cover that opens it on
+  /// the whole screen, or, missing here, as a card. A day nobody played by
+  /// hand shows a story as a story and a film as a film, as it always did.
+  Map<String, TodayPresent> get presentsToday =>
+      presentsOf(todaysDeck, plannedToday, isStory: isStoryCard);
+
+  /// Plays the day just dealt as the remote document says, when it says
+  /// anything of [today] for this reader: its cards, their order and how
+  /// each is shown. A card it names that this build has not got, or that
+  /// is not for this reader (about a place they do not live in), gives its
+  /// slot to the next card of their own deal.
+  void _playTodayByHand() {
+    plannedToday = const {};
+    plannedDay = false;
+    final TodayPlan? plan;
+    try {
+      plan = TodayPlan.of(Remote.config, today, _here, subjects: pickedTopics);
+    } catch (_) {
+      // Whatever the server said, the reader's own day stands.
+      return;
+    }
+    if (plan == null) return;
+    final String language = _strings.localeName;
+    final PlannedDay day = plan.apply(todaysDeck, (id) {
+      Pill? p = PillBank.byId(id);
+      if (p == null) {
+        for (final Pill v in videoPills(language)) {
+          if (v.id == id) p = v;
+        }
+      }
+      if (p == null || !reachesReader(p, place)) return null;
+      return p;
+    });
+    if (day.cards.isEmpty) return;
+    todaysDeck = day.cards;
+    plannedToday = day.presents;
+    plannedDay = true;
+    final Set<String> ids = {for (final Pill p in day.cards) p.id};
+    ownIdsToday = ownIdsToday.intersection(ids);
+  }
+
+  /// Keeps how today's cards are shown with the day, so a restart shows
+  /// them the same way whatever the server says meanwhile.
+  Future<void> _keepPresents() => _prefs.setString(
+    _kPresents,
+    jsonEncode({
+      'day': dateKey(today),
+      'planned': plannedDay,
+      'presents': {
+        for (final MapEntry<String, TodayPresent> e in plannedToday.entries)
+          e.key: e.value.toJson(),
+      },
+    }),
+  );
+
+  /// Today's presents back from the phone; nothing for another day's.
+  void _restorePresents() {
+    plannedToday = const {};
+    plannedDay = false;
+    final Object? kept = _decodeJson(_prefs.getString(_kPresents));
+    if (kept is! Map || kept['day'] != dateKey(today)) return;
+    final Object? presents = kept['presents'];
+    plannedDay = kept['planned'] == true;
+    if (presents is! Map) return;
+    final Set<String> ids = {for (final Pill p in todaysDeck) p.id};
+    plannedToday = {
+      for (final MapEntry<Object?, Object?> e in presents.entries)
+        if (ids.contains(e.key))
+          if (TodayPresent.fromJson(e.value, cardId: '${e.key}')
+              case final TodayPresent how)
+            '${e.key}': how,
+    };
+  }
+
   /// True once today's five have been finished, whether or not a second set
   /// was dealt after them.
   bool get dayClosed => lastCompletionDate == dateKey(today);
@@ -688,6 +786,9 @@ class AppState extends ChangeNotifier {
     // And the remote document: what the server last said about the app,
     // before anything reads a part of it.
     Remote.restore(_prefs);
+    // The cards the server published, laid over the bank before a card is
+    // dealt (lib/remote/remote_cards.dart).
+    RemoteCards.restore(_prefs);
     summaries.restore(_prefs);
     sharpen.restore(_prefs);
     today = _clock();
@@ -919,6 +1020,7 @@ class AppState extends ChangeNotifier {
     MusicSound.load(_prefs);
     DebugLooks.load(_prefs);
     seenIds = (_prefs.getStringList(_kSeenIds) ?? []).toSet();
+    revealedIds = (_prefs.getStringList(_kRevealedIds) ?? []).toSet();
     ownIdsToday = (_prefs.getStringList(_kOwnIds) ?? []).toSet();
     answers = _decodeAnswers(_prefs.getString(_kAnswers));
     pushAsked = _prefs.getBool(_kPushAsked) ?? false;
@@ -1006,6 +1108,7 @@ class AppState extends ChangeNotifier {
       // Restore the exact deck this day started with: recomputing it would
       // shuffle under the reader as their history grows.
       todaysDeck = _storedCards(storedDeck);
+      _restorePresents();
       todayIndex = _prefs.getInt(_kTodayIndex) ?? 0;
       reviewIdsToday = {
         for (final p in todaysDeck)
@@ -1463,6 +1566,8 @@ class AppState extends ChangeNotifier {
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';
     }
+    // A day the server plays by hand, its cards and how each is shown.
+    _playTodayByHand();
     reviewIdsToday = {
       for (final p in todaysDeck)
         if (dealtReviews.contains(p.id) || answers.containsKey(p.id)) p.id,
@@ -1480,6 +1585,7 @@ class AppState extends ChangeNotifier {
       jsonEncode([for (final p in todaysDeck) cardToJson(p)]),
     );
     await _prefs.setStringList(_kOwnIds, ownIdsToday.toList());
+    await _keepPresents();
     await _noteDealt(today, todaysDeck);
     msToDeal = dealing.elapsedMilliseconds;
     // A reader still in the first run has not reached their day, and it is
@@ -1503,6 +1609,10 @@ class AppState extends ChangeNotifier {
       // Who dealt it: the server, the server's copy on the phone, or the
       // phone itself. The whole claim of the server is this number.
       'dealt_by': dealtBy,
+      // Whether the server played the day by hand (the `today` part), and
+      // how many of its cards open on the whole screen.
+      'planned': plannedDay,
+      'covered': presentsToday.values.where((h) => h.covered).length,
       // And how long it took to arrive, waited for and written down.
       'ms_to_deal': msToDeal,
       // How much of the day is the reader's own, and how much of it is a
@@ -1752,6 +1862,27 @@ class AppState extends ChangeNotifier {
   /// again, and Explore's shelves for finding things stop offering it. A
   /// card met in Explore and handed back as a daily card months later is
   /// the one thing that would make Explore feel like a spoiler.
+  /// [pillId]'s answer was shown by a game without the reader giving one:
+  /// read, and closed to an answer for credit, as a card answered is,
+  /// until it comes back for review. Nothing for a card already answered.
+  Future<void> markRevealed(String pillId) async {
+    if (answers.containsKey(pillId)) {
+      await markReadElsewhere(pillId);
+      return;
+    }
+    if (revealedIds.add(pillId)) {
+      await _prefs.setStringList(_kRevealedIds, revealedIds.toList());
+      Analytics.capture('card revealed', cardFacts(pillId));
+      notifyListeners();
+    }
+    await markReadElsewhere(pillId);
+  }
+
+  /// Whether [pillId]'s answer was shown by a game, never given: the
+  /// viewer opens it on its back and takes no answer for it.
+  bool isRevealed(String pillId) =>
+      !answers.containsKey(pillId) && revealedIds.contains(pillId);
+
   Future<void> markReadElsewhere(String pillId) async {
     if (!seenIds.add(pillId)) return;
     await _prefs.setStringList(_kSeenIds, seenIds.toList());
@@ -2492,7 +2623,8 @@ class AppState extends ChangeNotifier {
   ///
   /// A card can be answered again only when it has come back for review —
   /// otherwise the first answer stands, so a score cannot be retaken by
-  /// reopening a card from the archive.
+  /// reopening a card from the archive. A card whose answer a game showed
+  /// before one was given ([markRevealed]) takes none.
   Future<void> recordAnswer(
     String pillId,
     String response, {
@@ -2501,6 +2633,9 @@ class AppState extends ChangeNotifier {
   }) async {
     final existing = answers[pillId];
     if (existing != null && !isDueForReview(pillId)) return;
+    // Its answer shown by a game before one was given: anything said now
+    // is said knowing it, and is not taken.
+    if (existing == null && revealedIds.contains(pillId)) return;
 
     final pill = pillById(pillId);
     final graded = pill?.isGraded ?? false;
@@ -3644,6 +3779,7 @@ class AppState extends ChangeNotifier {
     final Set<String> dealtReviews = reviews.map((p) => p.id).toSet();
     todaysDeck = deal.cards;
     ownIdsToday = deal.own;
+    _playTodayByHand();
     reviewIdsToday = {
       for (final p in todaysDeck)
         if (dealtReviews.contains(p.id) || answers.containsKey(p.id)) p.id,
@@ -3655,6 +3791,7 @@ class AppState extends ChangeNotifier {
       jsonEncode([for (final p in todaysDeck) cardToJson(p)]),
     );
     await _prefs.setStringList(_kOwnIds, ownIdsToday.toList());
+    await _keepPresents();
     await _noteDealt(today, todaysDeck);
     msToDeal = dealing.elapsedMilliseconds;
   }
@@ -4809,6 +4946,7 @@ class AppState extends ChangeNotifier {
     themeMode = ThemeMode.dark;
     MusicSound.load(_prefs);
     seenIds = {};
+    revealedIds = {};
     summaries.forget();
     sharpen.forget();
     pushAsked = false;

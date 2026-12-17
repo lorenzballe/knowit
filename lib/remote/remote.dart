@@ -22,6 +22,10 @@
 /// * `strings` — words that replace the build's own, by language;
 /// * `explore` — the shelves of Explore, their order, their sizes;
 /// * `looks` — how cards look, and which look goes on which card.
+/// * `today` — days of Today played by hand: their cards, and how each is
+///   shown (lib/remote/today_plan.dart).
+/// * `cards` — cards published from the server, new or in place of the
+///   bank's, their pages beside the bank (lib/remote/remote_cards.dart).
 ///
 /// A part an older build does not know is left alone, and a part it cannot
 /// read is its own code's to refuse, item by item: one bad shelf must not

@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import 'parts.dart';
+import 'section_look.dart';
 import '../card_edge.dart';
 import '../scenes/chart_numbers.dart';
 
@@ -218,7 +219,7 @@ class _ChartCardState extends State<_ChartCard>
       pill: p,
       onTap: widget.onOpen,
       child: Container(
-        width: 320,
+        width: 320 * ShelfScale.of(context),
         padding: const EdgeInsets.all(18),
         decoration: cardFace(context, p.color, radius: 22),
         child: AnimatedBuilder(
@@ -430,7 +431,7 @@ class _AskCardState extends State<_AskCard>
       pill: p,
       onTap: widget.onOpen,
       child: Container(
-        width: 320,
+        width: 320 * ShelfScale.of(context),
         height: _kAskHeight,
         padding: const EdgeInsets.all(18),
         decoration: cardFace(context, p.color, radius: 22),

@@ -1,0 +1,29 @@
+{
+  "id": "space-sunlight-eight-minutes",
+  "topic": "space",
+  "genre": "space.stars_and_light",
+  "strand": "space.stars_and_light.looking_back_in_time",
+  "kind": "page",
+  "difficulty": "medium",
+  "principle": "estimation",
+  "question": "How old is the sunlight touching your skin right now?",
+  "answer": "About 8 minutes and 20 seconds. Light crosses the 150 million kilometres from the Sun to Earth at almost 300,000 kilometres a second, so the Sun you see is the Sun of eight minutes ago.",
+  "move": "Every look at the sky is a look into the past.",
+  "ask": "What else do I see only as it was, not as it is?",
+  "why": "The same delay grows with distance: a star's light can be centuries old, so the sky is a picture of many different moments at once.",
+  "keywords": ["sunlight", "speed of light", "astronomical unit", "light travel time"],
+  "era": "timeless",
+  "region": "none",
+  "hook": "number",
+  "mood": "wonder",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "web": {
+    "kit": 2,
+    "touch": "taps",
+    "label": "The Sun on the left, the Earth on the right. The reader guesses how long sunlight takes to arrive: 8 seconds, 8 minutes or 8 hours. Then a ray of light crosses the gap while a clock counts to 8 minutes 20 seconds."
+  },
+  "source": "NASA Science, Sun: Facts, 2024",
+  "source_kind": "institution",
+  "reference": "https://science.nasa.gov/sun/facts/"
+}

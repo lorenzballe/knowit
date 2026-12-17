@@ -8711,7 +8711,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get xwReveal => 'Revelar';
 
   @override
-  String get xwRevealHint => 'Revelar uma letra';
+  String get xwRevealHint => 'Revelar uma letra, uma palavra ou a grade';
 
   @override
   String get xwDelete => 'Apagar';
@@ -8723,7 +8723,68 @@ class AppLocalizationsPt extends AppLocalizations {
   String get xwNext => 'Pista seguinte';
 
   @override
-  String get xwNotYet => 'Ainda não: uma ou duas letras estão erradas.';
+  String get xwCheck => 'Verificar';
+
+  @override
+  String get xwCheckHint => 'Verificar uma letra, uma palavra ou a grade';
+
+  @override
+  String get xwCheckLine =>
+      'As letras erradas são marcadas. As respostas continuam escondidas.';
+
+  @override
+  String get xwRevealLine => 'Cada letra revelada é contada.';
+
+  @override
+  String get xwThisLetter => 'Esta letra';
+
+  @override
+  String get xwThisWord => 'Esta palavra';
+
+  @override
+  String get xwWholeGrid => 'A grade inteira';
+
+  @override
+  String xwOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Quase: $count letras estão erradas.',
+      one: 'Quase: 1 letra está errada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letras estão erradas.',
+      one: '1 letra está errada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwCheckFine => 'Tudo certo até agora.';
+
+  @override
+  String get xwCheckEmpty => 'Ainda não há nada para verificar.';
+
+  @override
+  String xwChecked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count letras erradas foram apontadas.',
+      one: '1 letra errada foi apontada.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get xwMarked => 'marcada como errada';
 
   @override
   String xwSolved(String time) {
@@ -8842,6 +8903,24 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get storyCardPlay => 'Toque para ver';
+
+  @override
+  String get todayCoverFull => 'Ecrã inteiro';
+
+  @override
+  String get todayCoverStory => 'História';
+
+  @override
+  String get todayCoverStart => 'Começar';
+
+  @override
+  String get todayCoverPlay => 'Reproduzir';
+
+  @override
+  String get todayCoverHint => 'Abre em ecrã inteiro';
+
+  @override
+  String get todayFullContinue => 'Continuar';
 
   @override
   String get playerPlaying => 'A TOCAR';
@@ -9455,4 +9534,33 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Para ti';
+
+  @override
+  String get threePicked => 'Escolhidas para você hoje. Cerca de um minuto.';
+
+  @override
+  String get slotTitle => 'A escolha de hoje';
+
+  @override
+  String get slotSame => 'O mesmo para todos hoje.';
+
+  @override
+  String get slotPicked => 'Escolhidas para você hoje.';
+
+  @override
+  String get slotOpen => 'Abrir';
+
+  @override
+  String get slotWatch => 'Assistir';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n perguntas. Uma pontuação.',
+      one: 'Uma pergunta. Uma pontuação.',
+    );
+    return '$_temp0';
+  }
 }

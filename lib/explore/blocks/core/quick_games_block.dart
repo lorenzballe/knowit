@@ -40,6 +40,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../../data/daily_crossword.dart';
+import '../../../data/explore_mix.dart' show isTrueOrFalse;
 import '../../../data/dated_lines.dart';
 import '../../../data/news_paper.dart';
 import '../../../l10n/l10n.dart';
@@ -54,6 +55,7 @@ import '../../../widgets/explore/time_games.dart';
 import '../../explore_block.dart';
 import '../bets/answers.dart';
 import '../bets/bet_games.dart';
+import '../bets/bet_host.dart';
 import '../bets/bets_day.dart';
 import '../bets/bigger.dart';
 import '../bets/block.dart';
@@ -281,6 +283,10 @@ ChallengeGame? _sixty(ExploreHost host, ExploreSection inner, String title) {
     onFinished: host.app.noteSixtyRound,
     onOpen: _opener(host, inner),
     onShown: (pill) => host.seen(inner, pill),
+    // Each claim is its card's question: what is said of it is the card's
+    // answer, and a claim the time ran out on has its answer shown.
+    onCommit: host.commit,
+    onRevealed: (pill) => revealIn(host, inner, pill),
   );
 }
 
@@ -341,7 +347,12 @@ ChallengeGame? _inOrder(ExploreHost host, ExploreSection inner, String title) =>
         deal: deal,
         title: title,
         onOpen: _opener(host, inner),
-        onShown: (pill) => host.seen(inner, pill),
+        onShown: (pill) {
+          host.seen(inner, pill);
+          // A true-or-false card lends its claim only when it is true, and
+          // the game shows it as what happened: its answer is shown.
+          if (isTrueOrFalse(pill)) revealIn(host, inner, pill);
+        },
       ),
     );
 

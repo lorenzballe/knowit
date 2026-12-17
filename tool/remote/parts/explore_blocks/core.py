@@ -19,7 +19,7 @@ PHONE = 375
 ACROSS = PHONE - 40
 
 # What every section may carry, whatever its block.
-BASE = {"id", "block", "audience", "gap", "subjectPages", "replacedBy"}
+BASE = {"id", "block", "audience", "gap", "subjectPages", "replacedBy", "style"}
 WORDS = {"title", "subtitle"}
 
 
@@ -143,22 +143,42 @@ def bento_box(columns: int, ratio: float, span: tuple[int, int]) -> tuple[float,
 # ── The blocks ────────────────────────────────────────────────────────────
 
 
-def shelf(*own: str, words: bool = True, source: bool = False) -> Callable[[dict], list[str]]:
+def shelf(*own: str, words: bool = True, source: bool = False, sized: bool = False) -> Callable[[dict], list[str]]:
     """A shelf Explore always had: its own name and line can be the
-    section's, and it deals its own cards."""
-    allowed = set(own) | (WORDS if words else set())
+    section's, and it deals its own cards — unless it takes a `source`
+    (the themed rows), which picks them. A shelf the engine sizes takes a
+    `size`: s, m (the size it always had) or l."""
+    allowed = set(own) | (WORDS if words else set()) | ({"source"} if source else set()) | ({"size"} if sized else set())
 
     def check(section: dict) -> list[str]:
-        problems = _fields(section, allowed)
+        # A `source` it does not read is said below, in words of its own.
+        problems = _fields(section, allowed | {"source"})
         if "source" in section and not source:
             problems.append("deals its own cards and reads no `source`: use a carousel, grid or list for cards of your choosing")
+        if sized:
+            problems += _size(section, common.SHELF_SIZES)
         return problems
 
     return check
 
 
+def themed(*own: str, words: bool = True, source: bool = True) -> Callable[[dict], list[str]]:
+    """A themed row: its words, its size, and the cards a `source` picks."""
+    return shelf(*own, words=words, source=source, sized=True)
+
+
+def event(section: dict) -> list[str]:
+    problems = _fields(section, {"title", "subtitle", "kicker", "accent", "art"})
+    problems += _words(section, "title", required=True)
+    problems += _words(section, "kicker")
+    problems += [p.split(": ", 1)[1] for p in common.check_colour(section.get("accent"), "x", "accent")]
+    if "art" in section and section["art"] not in common.EVENT_ARTS:
+        problems.append(f"`art` is one of {', '.join(sorted(common.EVENT_ARTS))}")
+    return problems
+
+
 def true_false(section: dict) -> list[str]:
-    problems = shelf("spot")(section)
+    problems = themed("spot")(section)
     if "spot" in section and not isinstance(section["spot"], bool):
         problems.append("`spot` is true or false: whether the game of spotting the false one sits under the row")
     return problems
@@ -171,7 +191,7 @@ UNMASK_LOOKS = ("before-after", "in-place", "current")
 
 
 def unmask(section: dict) -> list[str]:
-    problems = shelf("look")(section)
+    problems = themed("look")(section)
     if "look" in section and section["look"] not in UNMASK_LOOKS:
         problems.append(
             "`look` is how the charts show their trick: "
@@ -187,7 +207,7 @@ NEWS_LOOKS = ("front", "lead", "pager", "row")
 
 
 def news_today(section: dict) -> list[str]:
-    problems = shelf("look")(section)
+    problems = shelf("look", sized=True)(section)
     if "look" in section and section["look"] not in NEWS_LOOKS:
         problems.append(
             "`look` is how the news is laid out: "
@@ -400,27 +420,27 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "asking": shelf("limit"),
     "mine": shelf(),
     "where-you-live": shelf(),
-    "month": shelf(),
-    "numbers": shelf(),
-    "debates": shelf(),
-    "sharpest": shelf(),
-    "origins": shelf(),
-    "stories": shelf(),
+    "month": shelf(sized=True),
+    "numbers": themed(),
+    "debates": themed(),
+    "sharpest": themed(),
+    "origins": themed(),
+    "stories": themed(),
     "true-false": true_false,
     "spot-false": shelf(words=False),
-    "came-back": shelf(),
-    "move-sampling": shelf(),
-    "move-compared": shelf(),
-    "work": shelf(),
+    "came-back": shelf(sized=True),
+    "move-sampling": shelf(sized=True),
+    "move-compared": shelf(sized=True),
+    "work": shelf(sized=True),
     "unmask": unmask,
-    "how-sure": shelf(words=False),
-    "what-if": shelf(),
-    "series": shelf(),
-    "sixty": shelf(),
+    "how-sure": themed(),
+    "what-if": themed(),
+    "series": themed(source=False),
+    "sixty": themed(),
     "mood": shelf(words=False),
-    "did-you-know": shelf(words=False),
-    "surprise": shelf(),
-    "practical": shelf(),
+    "did-you-know": themed(),
+    "surprise": themed(),
+    "practical": themed(),
     # Any cards, at any size.
     "carousel": carousel,
     "grid": grid,
@@ -495,4 +515,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # Cards that are short films (lib/data/video_cards.dart), opened to the
     # whole screen and played with a second tap: they are its own.
     "video-cards": shelf(),
+    # The banner of a special theme (lib/explore/explore_event.dart): its
+    # words, its colour and a little art of the app's own.
+    "event": event,
 }

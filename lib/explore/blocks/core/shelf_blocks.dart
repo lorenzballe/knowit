@@ -38,6 +38,7 @@ import '../../../widgets/motion.dart' show SmoothSize, SmoothSwitcher;
 import '../../../widgets/place_ask.dart';
 import '../../../widgets/signature_shelves.dart';
 import '../../explore_block.dart';
+import '../bets/bet_host.dart' show revealIn;
 import 'layout.dart';
 import 'shelves.dart';
 
@@ -92,6 +93,70 @@ void Function(List<Pill>, Pill) _opener(
 /// Says [pill] was shown on [section].
 ValueChanged<Pill> _shower(ExploreHost host, ExploreSection section) =>
     (pill) => host.seen(section, pill);
+
+bool _anyCard(Pill _) => true;
+
+/// The cards of a themed row: the day's deal ([dealt]), or what the
+/// section's `source` picks, filled from the deal where it picks too few
+/// (ExploreShelves.themed).
+List<Pill> _themed(
+  ExploreHost host,
+  ExploreSection section,
+  List<Pill> dealt, {
+  bool Function(Pill)? theme,
+  bool Function(Pill) form = _anyCard,
+  int least = kThemeMinimum,
+  int most = kThemeCards,
+}) => section.source == null
+    ? dealt
+    : ExploreShelves.of(host).themed(
+        section,
+        dealt,
+        theme: theme,
+        form: form,
+        least: least,
+        most: most,
+      );
+
+/// What a card must be for [theme]'s row to draw it at all, whoever picked
+/// it: a figure to set large for numbers, a side to pick for Pick a side, a
+/// claim for true or false, something to do for something to use, a story
+/// to tell for true stories.
+bool Function(Pill) themeForm(ShelfTheme theme) => switch (theme) {
+  ShelfTheme.numbers => (p) => shelfFigure(p) != null,
+  ShelfTheme.debates => (p) => p.challenge is TakeASide,
+  ShelfTheme.trueOrFalse => isTrueOrFalse,
+  ShelfTheme.practical => (p) => p.challenge is! TakeASide,
+  ShelfTheme.stories => (p) => p.answer.isNotEmpty,
+  _ => _anyCard,
+};
+
+/// The cards [theme] deals by itself, which a section's `query` narrows.
+bool Function(Pill) themeFits(ShelfTheme theme) => switch (theme) {
+  ShelfTheme.stories => tellsAStory,
+  _ => (p) => fitsTheme(theme, p) && themeForm(theme)(p),
+};
+
+/// [dealt], the mix's shelf for [theme], or the one [section]'s `source`
+/// makes: null when it holds fewer than [kThemeMinimum].
+ThemedShelf? _themedShelf(
+  ExploreHost host,
+  ExploreSection section,
+  ShelfTheme theme,
+  ThemedShelf? dealt,
+) {
+  if (section.source == null) return dealt;
+  final List<Pill> cards = _themed(
+    host,
+    section,
+    dealt?.pills ?? const [],
+    theme: themeFits(theme),
+    form: themeForm(theme),
+  );
+  return cards.length < kThemeMinimum
+      ? null
+      : ThemedShelf(theme, dealt?.variant ?? 0, cards);
+}
 
 // ── Two lines that are not shelves ──────────────────────────────────────
 
@@ -570,9 +635,12 @@ class SignatureBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    final ThemedShelf? t = theme == ShelfTheme.numbers
-        ? mix.numbers
-        : mix.debates;
+    final ThemedShelf? t = _themedShelf(
+      host,
+      section,
+      theme,
+      theme == ShelfTheme.numbers ? mix.numbers : mix.debates,
+    );
     if (t == null) return null;
     return ShelfFrame(
       key: ValueKey('signature-${t.theme.name}'),
@@ -617,12 +685,12 @@ class ThemeBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    final ThemedShelf? t = switch (theme) {
+    final ThemedShelf? t = _themedShelf(host, section, theme, switch (theme) {
       ShelfTheme.sharpest => mix.sharpest,
       ShelfTheme.origins => mix.origins,
       ShelfTheme.stories => mix.stories,
       _ => mix.practical,
-    };
+    });
     if (t == null) return null;
     final void Function(List<Pill>, Pill) open = _opener(host, section);
     final ValueChanged<Pill> shown = _shower(host, section);
@@ -673,15 +741,15 @@ Widget _spot(ExploreHost host, ExploreSection section, SpotTheFalse spot) =>
 
 /// How a pick in the game of spotting the false one is recorded, on its
 /// shelf or on its own screen: the pick is the one answer given; the reveal
-/// tells all four, so all four count as read and the day never deals one
-/// whose answer was shown.
+/// tells all four, so the other three are shown, never answered: read, and
+/// closed to an answer for credit afterwards.
 void Function(Pill, String) spotCommitter(
   ExploreHost host,
   SpotTheFalse spot,
 ) => (pill, response) async {
   await host.commit(pill, response);
   for (final Pill other in spot.cards) {
-    if (other.id != pill.id) await host.app.markReadElsewhere(other.id);
+    if (other.id != pill.id) await host.app.markRevealed(other.id);
   }
 };
 
@@ -707,7 +775,12 @@ class TrueFalseBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    final ThemedShelf? t = mix.trueFalse;
+    final ThemedShelf? t = _themedShelf(
+      host,
+      section,
+      ShelfTheme.trueOrFalse,
+      mix.trueFalse,
+    );
     if (t == null) return null;
     final bool withSpot = section.json['spot'] != false;
     return ShelfFrame(
@@ -870,6 +943,7 @@ class WorkBlock extends ExploreBlock with SectionLayout {
         answerOf: (p) => host.app.answerFor(p.id)?.response,
         onCommit: host.commit,
         onShown: _shower(host, section),
+        onRevealed: (p) => host.app.markRevealed(p.id),
       ),
     );
   }
@@ -892,7 +966,15 @@ class UnmaskBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    if (mix.unmask.isEmpty) return null;
+    final List<Pill> cards = _themed(
+      host,
+      section,
+      mix.unmask,
+      form: canUnmask,
+      least: 1,
+      most: 6,
+    );
+    if (cards.isEmpty) return null;
     final l = context.l10n;
     final UnmaskLook look = UnmaskLook.named(section.get<String>('look'));
     final bool first = look == UnmaskLook.current;
@@ -912,7 +994,7 @@ class UnmaskBlock extends ExploreBlock with SectionLayout {
       ),
       child: UnmaskRow(
         look: look,
-        pills: mix.unmask,
+        pills: cards,
         onOpen: _opener(host, section),
         onShown: _shower(host, section),
       ),
@@ -935,10 +1017,20 @@ class HowSureBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    if (mix.howSure.length < 3) return null;
+    final List<Pill> cards = _themed(
+      host,
+      section,
+      mix.howSure,
+      theme: asksHowSure,
+      least: 3,
+      most: 6,
+    );
+    if (cards.length < 3) return null;
     return HowSureShelf(
       key: const ValueKey('mix-how-sure'),
-      pills: mix.howSure,
+      title: section.title(host.language),
+      kicker: section.subtitle(host.language),
+      pills: cards,
       isRead: host.isRead,
       onOpen: _opener(host, section),
       onShown: _shower(host, section),
@@ -960,14 +1052,23 @@ class WhatIfBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    if (mix.whatIf.length < 3) return null;
+    final List<Pill> cards = _themed(
+      host,
+      section,
+      mix.whatIf,
+      theme: keepsWorking,
+      form: (p) => p.ask.isNotEmpty && p.challenge is! TakeASide,
+      least: 3,
+      most: 6,
+    );
+    if (cards.length < 3) return null;
     final l = context.l10n;
     return ShelfFrame(
       key: const ValueKey('mix-what-if'),
       title: _words(section, host, 'title', l.whatIfTrue),
       line: _words(section, host, 'subtitle', l.whatIfTrueLine),
       child: WhatIfRow(
-        pills: mix.whatIf,
+        pills: cards,
         isRead: host.isRead,
         onOpen: _opener(host, section),
         onShown: _shower(host, section),
@@ -1021,17 +1122,27 @@ class SixtyBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    if (mix.sixty.length != 8) return null;
+    final List<Pill> round = _themed(
+      host,
+      section,
+      mix.sixty,
+      form: isTrueOrFalse,
+      least: 8,
+      most: 8,
+    ).take(8).toList();
+    if (round.length != 8) return null;
     final l = context.l10n;
     return ShelfFrame(
       key: const ValueKey('mix-sixty'),
       title: _words(section, host, 'title', l.sixtyTitle),
       line: _words(section, host, 'subtitle', l.sixtyLine),
       child: SixtySeconds(
-        pills: mix.sixty,
+        pills: round,
         onOpen: _opener(host, section),
         onShown: _shower(host, section),
         onFinished: host.app.noteSixtyRound,
+        onCommit: host.commit,
+        onRevealed: (pill) => revealIn(host, section, pill),
       ),
     );
   }
@@ -1083,10 +1194,18 @@ class DidYouKnowBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    if (mix.didYouKnow.length < 4) return null;
+    final List<Pill> cards = _themed(
+      host,
+      section,
+      mix.didYouKnow,
+      form: isPlainRead,
+    );
+    if (cards.length < 4) return null;
     return DidYouKnow(
       key: const ValueKey('mix-did-you-know'),
-      pills: mix.didYouKnow,
+      title: section.title(host.language),
+      line: section.subtitle(host.language),
+      pills: cards,
       onOpen: _opener(host, section),
       onRead: (p) => host.app.markReadElsewhere(p.id),
       onShown: _shower(host, section),
@@ -1108,13 +1227,21 @@ class SurpriseBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreMix mix = ExploreShelves.of(host).mix;
-    if (mix.surprise.isEmpty) return null;
+    // A source narrows "one card from anywhere" to its own anywhere.
+    final List<Pill> pool = _themed(
+      host,
+      section,
+      mix.surprise,
+      least: 1,
+      most: 120,
+    );
+    if (pool.isEmpty) return null;
     final l = context.l10n;
     return ShelfFrame(
       key: const ValueKey('mix-surprise'),
       title: _words(section, host, 'title', l.notSureTitle),
       line: _words(section, host, 'subtitle', l.notSureLine),
-      child: SurpriseMe(pool: mix.surprise, onOpen: _opener(host, section)),
+      child: SurpriseMe(pool: pool, onOpen: _opener(host, section)),
     );
   }
 }

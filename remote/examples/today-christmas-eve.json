@@ -1,0 +1,33 @@
+{
+ "days": [
+  {
+   "date": "2026-12-24",
+   "name": "christmas-eve",
+   "audience": {"minDays": 3},
+   "cards": [
+    {"id": "video-eratosthenes", "present": "video"},
+    {"dealt": true},
+    {"id": "economics-corruption-2", "present": "story"},
+    {
+     "id": "cinema-foley-8",
+     "present": "full",
+     "cover": {
+      "kicker": {"en": "Up close", "it": "Da vicino"},
+      "button": {"en": "Open it", "it": "Aprila"}
+     }
+    },
+    {"dealt": true}
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "name": "christmas-history",
+   "subjects": ["history"],
+   "cards": [
+    {"id": "history-1848-3", "present": "story"},
+    {"dealt": true},
+    {"dealt": true}
+   ]
+  }
+ ]
+}

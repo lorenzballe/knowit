@@ -7,7 +7,9 @@
 The remote document is everything about the app that can change without a
 release: the update gate and the switches (`remote/app.json`), words that
 replace the build's own (`remote/strings/<language>.json`), the shelves of
-Explore (`remote/explore.json`) and how cards look (`remote/looks.json`).
+Explore (`remote/explore.json`), how cards look (`remote/looks.json`), days
+of Today played by hand (`remote/today.json`) and cards published from the
+server (`remote/cards/<id>/`, whose pages go to `web/cards/remote/`).
 Each is checked by its own part of `tool/remote/check.py` first; nothing is
 written while any of them fails.
 
@@ -32,7 +34,11 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 
 import check  # noqa: E402
+from parts import cards as cards_part  # noqa: E402
 
+# The pages of the cards published from the server (parts/cards.py), each
+# named in the document by the hash of what is in it.
+PAGES = cards_part.PUBLISHED
 EMBEDDED = ROOT / "lib" / "remote" / "embedded_config.dart"
 PUBLISHED = ROOT / "web" / "remote" / "config.json"
 VERSION = ROOT / "web" / "remote" / "version.json"
@@ -46,6 +52,8 @@ def build(parts: dict) -> dict:
     body = {"schema": SCHEMA}
     for name in check.PARTS:
         body[name] = parts.get(name)
+    # The cards go in without their pages, which are files of their own.
+    body["cards"] = cards_part.published(body.get("cards"))
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
     return {"schema": SCHEMA, "hash": digest, **{k: v for k, v in body.items() if k != "schema"}}
@@ -76,6 +84,37 @@ def read_embedded() -> str | None:
     return text[start + 5:end]
 
 
+def _bytes(content: str | bytes) -> bytes:
+    return content.encode("utf-8") if isinstance(content, str) else content
+
+
+def _published() -> dict[str, Path]:
+    if not PAGES.is_dir():
+        return {}
+    return {p.name: p for p in PAGES.iterdir() if p.is_file() and p.suffix in (".html", ".webp")}
+
+
+def pages_current(pages: dict[str, str | bytes]) -> bool:
+    """Whether web/cards/remote/ holds exactly these pages and pictures."""
+    there = _published()
+    if set(there) != set(pages):
+        return False
+    return all(there[n].read_bytes() == _bytes(c) for n, c in pages.items())
+
+
+def write_pages(pages: dict[str, str | bytes]) -> None:
+    """web/cards/remote/ as these files: new ones written, gone ones taken away."""
+    if pages:
+        PAGES.mkdir(parents=True, exist_ok=True)
+    for name, path in _published().items():
+        if name not in pages:
+            path.unlink()
+    for name, content in pages.items():
+        path = PAGES / name
+        if not path.exists() or path.read_bytes() != _bytes(content):
+            path.write_bytes(_bytes(content))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="only report whether the copies are current")
@@ -94,22 +133,26 @@ def main(argv: list[str] | None = None) -> int:
         print("the document holds ''' somewhere, which the Dart copy cannot carry")
         return 1
 
+    pages = cards_part.pages_of(parts.get("cards"))
+    pages_ok = pages_current(pages)
     embedded_ok = read_embedded() == text
     published_ok = PUBLISHED.exists() and PUBLISHED.read_text(encoding="utf-8") == text
     version_ok = VERSION.exists() and VERSION.read_text(encoding="utf-8") == version_note(doc)
     if args.check:
-        if embedded_ok and published_ok and version_ok:
+        if embedded_ok and published_ok and version_ok and pages_ok:
             print(f"remote document {doc['hash']}: both copies current")
             return 0
         print("stale:" + ("" if embedded_ok else " lib/remote/embedded_config.dart")
               + ("" if published_ok else " web/remote/config.json")
-              + ("" if version_ok else " web/remote/version.json"))
+              + ("" if version_ok else " web/remote/version.json")
+              + ("" if pages_ok else " web/cards/remote/"))
         print("run python3 tool/remote/bundle.py")
         return 1
 
-    if embedded_ok and published_ok and version_ok:
+    if embedded_ok and published_ok and version_ok and pages_ok:
         print(f"remote document {doc['hash']}: nothing to do")
         return 0
+    write_pages(pages)
     EMBEDDED.parent.mkdir(parents=True, exist_ok=True)
     PUBLISHED.parent.mkdir(parents=True, exist_ok=True)
     EMBEDDED.write_text(render_dart(text), encoding="utf-8")

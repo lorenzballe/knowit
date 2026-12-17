@@ -25,6 +25,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/book_summary.dart';
 import '../models/pill.dart';
 import 'card_json.dart';
+import 'card_layer.dart';
 import 'news_paper.dart';
 import 'embedded_bank.dart';
 
@@ -223,7 +224,60 @@ class PillBank {
   /// never fall below.
   static final BankBundle embedded = BankBundle.parse(kEmbeddedBank);
 
-  static BankBundle get _bundle => _current ??= embedded;
+  static BankBundle get _bundle {
+    _checkLayer();
+    return _current ??= embedded;
+  }
+
+  /// Where the cards laid over the bank come from: the ones the server
+  /// published since the build (lib/remote/remote_cards.dart sets it). Read
+  /// at every question; a different layer starts the lists again.
+  static CardLayer Function() layerSource = _noLayer;
+
+  static CardLayer _noLayer() => CardLayer.empty;
+
+  static CardLayer _layer = CardLayer.empty;
+
+  /// The cards laid over the bank now.
+  static CardLayer get layer {
+    _checkLayer();
+    return _layer;
+  }
+
+  static void _checkLayer() {
+    final CardLayer now = layerSource();
+    if (identical(now, _layer)) return;
+    _layer = now;
+    _index = null;
+    _dealable = null;
+    _local = null;
+    _live = null;
+  }
+
+  static BankBundle? _ownFrom;
+  static Map<String, Pill> _ownIndex = const {};
+
+  /// The bank's own card [id], as the bundle in use has it, whatever is laid
+  /// over it: what a card the server publishes in its place falls back on.
+  static Pill? ownCard(String id) {
+    final BankBundle bundle = _current ?? embedded;
+    if (!identical(bundle, _ownFrom)) {
+      _ownFrom = bundle;
+      _ownIndex = {for (final Pill p in bundle.cards) p.id: p};
+    }
+    return _ownIndex[id];
+  }
+
+  /// Whether the bank itself retired [id], whatever is laid over it.
+  static bool ownRetired(String id) =>
+      (_current ?? embedded).retired.contains(id);
+
+  /// [cards] with the server's rewrites in their places.
+  static Iterable<Pill> _laid(Iterable<Pill> cards) {
+    final Map<String, Pill> replaced = _layer.replaced;
+    if (replaced.isEmpty) return cards;
+    return cards.map((p) => replaced[p.id] ?? p);
+  }
 
   /// Every card the dealer may put on anybody's table today. A retired card
   /// stays in [byId] — a deck that was dealt yesterday still has to open —
@@ -237,39 +291,61 @@ class PillBank {
   /// idea of a book (Books in pills): a book is read whole, in its order,
   /// from its own row of Explore, which reads [live], not one idea at a time
   /// among the day's five.
-  static List<Pill> get cards => _dealable ??= List.unmodifiable(
-    _bundle.cards.where(
-      (p) =>
-          !_bundle.retired.contains(p.id) &&
-          !p.isAboutAPlace &&
-          !p.needsLaterKit &&
-          p.book == null,
-    ),
-  );
+  static List<Pill> get cards {
+    _checkLayer();
+    return _dealable ??= List.unmodifiable(
+      _laid([
+        ..._bundle.cards,
+        for (final String id in _layer.dealt) ?_layer.added[id],
+      ]).where(
+        (p) =>
+            !_bundle.retired.contains(p.id) &&
+            !p.isAboutAPlace &&
+            !p.needsLaterKit &&
+            p.book == null,
+      ),
+    );
+  }
 
   /// The cards about a place still dealt, to the readers who live there
   /// (lib/data/local_cards.dart).
-  static List<Pill> get placeCards => _local ??= List.unmodifiable(
-    _bundle.cards.where(
-      (p) =>
-          !_bundle.retired.contains(p.id) &&
-          p.isAboutAPlace &&
-          !p.needsLaterKit,
-    ),
-  );
+  static List<Pill> get placeCards {
+    _checkLayer();
+    return _local ??= List.unmodifiable(
+      _laid(_bundle.cards).where(
+        (p) =>
+            !_bundle.retired.contains(p.id) &&
+            p.isAboutAPlace &&
+            !p.needsLaterKit,
+      ),
+    );
+  }
 
   /// Whether the card [id] was taken out of the bank: kept so that what a
   /// reader already holds still opens, never dealt, and never opened from a
   /// link.
-  static bool isRetired(String id) => _bundle.retired.contains(id);
+  static bool isRetired(String id) =>
+      _bundle.retired.contains(id) ||
+      (_layer.kept.containsKey(id) &&
+          !_layer.added.containsKey(id) &&
+          !_byIdIndex().containsKey(id));
+
+  static Map<String, Pill> _byIdIndex() {
+    _checkLayer();
+    return _index ??= {for (final p in _bundle.cards) p.id: p};
+  }
 
   /// Every card still dealt to somebody, about a place or not, in the
   /// bank's order: for what a reader has already met — their saved cards,
   /// their journey, their answers — where a card about their home counts
   /// like any other.
-  static List<Pill> get live => _live ??= List.unmodifiable(
-    _bundle.cards.where((p) => !_bundle.retired.contains(p.id)),
-  );
+  static List<Pill> get live {
+    _checkLayer();
+    return _live ??= List.unmodifiable([
+      ..._laid(_bundle.cards).where((p) => !_bundle.retired.contains(p.id)),
+      ..._layer.added.values,
+    ]);
+  }
 
   /// The question of the day, by edition, as the bank froze it. Editions
   /// past the end of the calendar are dealt by the app itself.
@@ -289,10 +365,16 @@ class PillBank {
   static String get built => _bundle.built;
 
   /// A card by id, retired or not; or one of the morning's paper
-  /// (lib/data/news_paper.dart), while the paper holds it.
-  static Pill? byId(String id) =>
-      (_index ??= {for (final p in _bundle.cards) p.id: p})[id] ??
-      NewsPaper.byId(id);
+  /// (lib/data/news_paper.dart), while the paper holds it. A card the server published, new or in place of the bank's, answers
+  /// first (lib/remote/remote_cards.dart).
+  static Pill? byId(String id) {
+    final Map<String, Pill> index = _byIdIndex();
+    return _layer.replaced[id] ??
+        index[id] ??
+        _layer.added[id] ??
+        _layer.kept[id] ??
+        NewsPaper.byId(id);
+  }
 
   /// The bundle in use. The calendar keys its cache on this, so a swap
   /// re-deals the questions of the day from what the new bundle froze.

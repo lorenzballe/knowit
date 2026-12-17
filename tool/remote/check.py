@@ -31,12 +31,17 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 # The parts of the document, in the order the document lists them.
-PARTS = ("app", "strings", "explore", "looks")
+PARTS = ("app", "strings", "explore", "looks", "today", "cards")
 
 
 def load_part(name: str):
     """A part's sources, as one JSON value: `remote/<part>.json`, or for the
-    strings one object per language from `remote/strings/<language>.json`."""
+    strings one object per language from `remote/strings/<language>.json`,
+    or whatever the part's own `load()` reads (the cards, from
+    `remote/cards/<id>/`)."""
+    module = importlib.import_module(f"parts.{name}")
+    if hasattr(module, "load"):
+        return module.load()
     if name == "strings":
         out = {}
         for path in sorted((REMOTE / "strings").glob("*.json")):
@@ -64,8 +69,17 @@ def load_and_check() -> tuple[dict, list[str]]:
 
 
 def check_examples() -> list[str]:
-    """The problems with the examples, each under its file's name."""
+    """The problems with the examples, each under its file's name. An
+    example of a part read from a folder (`load()`) is a folder,
+    `remote/examples/<part>-<name>/`."""
     problems: list[str] = []
+    for path in sorted(p for p in EXAMPLES.iterdir() if p.is_dir()) if EXAMPLES.is_dir() else []:
+        part = path.name.split("-", 1)[0]
+        module = importlib.import_module(f"parts.{part}") if part in PARTS else None
+        if module is None or not hasattr(module, "load"):
+            problems.append(f"examples/{path.name}/: a folder is an example of a part read from folders ({', '.join(p for p in PARTS if hasattr(importlib.import_module(f'parts.{p}'), 'load'))})")
+            continue
+        problems.extend(f"examples/{path.name}/{p}" for p in module.check(module.load(path)))
     for path in sorted(EXAMPLES.glob("*.json")) if EXAMPLES.is_dir() else []:
         where = f"examples/{path.name}"
         part = path.stem.split("-", 1)[0]

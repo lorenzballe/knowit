@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- A card published from the server (remote/cards/, docs/REMOTE.md "cards").
+     The Sun on the left, drawn from a picture in assets/ (the bundler puts it inside the page as data),
+     the Earth on the right. The reader guesses how long its light takes to arrive; then a ray crosses
+     the gap while a clock counts to 8:20. -->
+<title>Eight minutes of light</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+#stage{display:flex;flex-direction:column;gap:1.4cqh;flex:1;min-height:0}
+#sky{position:relative;flex:1;min-height:0}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#clock{font:800 max(5cqh,26px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#clock small{font:700 max(1.7cqh,12px)/1.2 var(--body);opacity:.7;margin-left:1.6cqw;letter-spacing:0}
+#opts{display:flex;gap:2.4cqw}
+.opt{flex:1;font:700 max(2.1cqh,14px)/1.2 var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 9%,transparent);border:0;border-radius:1.8cqh;padding:1.6cqh 1.6cqw;cursor:pointer}
+.opt.on{background:var(--k);color:var(--c)}
+#why{display:flex;flex-direction:column;gap:.8cqh}
+#why .body{font:600 max(1.85cqh,13px)/1.32 var(--body);margin:0;overflow-wrap:break-word}
+.src{overflow-wrap:break-word}
+</style>
+<article class="card" id="card" data-topic="space" data-kind="Pick one · how sure">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag">FIRST LIGHT</span></div>
+    <h2 class="q">How old is the sunlight touching your skin right now?</h2>
+    <div class="stagebox" id="stage">
+      <div id="clock">0:00<small>on its way</small></div>
+      <div id="sky"><svg id="pic" role="img" aria-label="The Sun on the left and the Earth on the right, 150 million kilometres apart"></svg></div>
+      <div id="opts">
+        <button class="opt" data-i="0">8 seconds</button>
+        <button class="opt" data-i="1">8 minutes</button>
+        <button class="opt" data-i="2">8 hours</button>
+      </div>
+      <div id="why" class="gone"><p class="body">Light crosses the 150 million km from the Sun at almost 300,000 km a second. The Sun you see is the Sun of eight minutes ago.</p></div>
+    </div>
+    <div id="sure"></div>
+    <p class="say" id="say">Pick how long the light has been travelling.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Every look at the sky is a look into the past.</div>
+    <div class="foot"><span class="src">Source · NASA Science, Sun: Facts, 2024</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+const RIGHT = 1, SECONDS = 500;          // 499 s, as a clock shows it: 8:20
+const svg = Kit.$('pic');
+let G = null, pick = -1, done = false, t = 0;
+
+function clock(s) {
+  const m = Math.floor(s / 60), r = Math.floor(s % 60);
+  Kit.$('clock').innerHTML = `${m}:${String(r).padStart(2, '0')}<small>${s >= SECONDS ? 'arrived' : 'on its way'}</small>`;
+}
+
+function draw() {
+  svg.replaceChildren();
+  const {W, H, f} = Kit.fitSvg(svg);
+  if (!(W > 60 && H > 40)) { G = null; return; }
+  const sunR = Math.min(H * .4, W * .19), sx = sunR, cy = H / 2;
+  const er = Math.max(7, Math.min(H * .07, W * .03)), ex = W - er * 2.2;
+  Kit.mk('image', {href: 'assets/sun.svg', x: sx - sunR, y: cy - sunR, width: sunR * 2, height: sunR * 2}, svg);
+  const x0 = sx + sunR * .62, fs = Math.max(12, f * .8);
+  Kit.mk('line', {x1: x0, x2: ex - er * 1.6, y1: cy, y2: cy, stroke: 'currentColor', 'stroke-opacity': .28, 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round'}, svg);
+  const ray = Kit.mk('line', {x1: x0, x2: x0, y1: cy, y2: cy, stroke: '#ffd36b', 'stroke-width': Math.max(3, er * .5), 'stroke-linecap': 'round'}, svg);
+  const head = Kit.mk('circle', {cx: x0, cy, r: Math.max(4, er * .55), fill: '#fff6d6'}, svg);
+  Kit.mk('circle', {cx: ex, cy, r: er * 1.9, fill: '#bdefff', 'fill-opacity': .22}, svg);
+  Kit.mk('circle', {cx: ex, cy, r: er, fill: '#bdefff'}, svg);
+  const lab = Kit.mk('text', {x: ex, y: cy + er * 2 + fs * 1.1, 'text-anchor': 'end', fill: 'currentColor', style: `font:700 ${fs}px var(--body);opacity:.75`}, svg);
+  lab.textContent = 'Earth';
+  const km = Kit.mk('text', {x: (x0 + ex) / 2, y: cy - Math.max(er * 2, fs) - 4, 'text-anchor': 'middle', fill: 'currentColor', style: `font:700 ${fs}px var(--body);opacity:.75`}, svg);
+  km.textContent = '150 million km';
+  G = {x0, ex: ex - er * 1.1, ray, head};
+  paint();
+}
+
+function paint() {
+  if (!G) return;
+  const x = G.x0 + (G.ex - G.x0) * Math.min(1, t / SECONDS);
+  G.ray.setAttribute('x2', x); G.head.setAttribute('cx', x);
+  G.head.setAttribute('opacity', t > 0 && t < SECONDS ? 1 : 0);
+  clock(t);
+}
+
+function travel() {
+  if (Kit.calm) { t = SECONDS; paint(); return; }
+  const o = {t: 0};
+  gsap.to(o, {t: SECONDS, duration: 2.6, ease: 'power1.inOut', onUpdate: () => { t = o.t; paint(); }, onComplete: () => Kit.haptic('light')});
+}
+
+const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
+  if (done) return;
+  done = true;
+  const ok = pick === RIGHT, said = Kit.$('opts').children[pick].textContent;
+  Kit.answer({choice: said, correct: ok, sure: pct});
+  Kit.hide('opts'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
+  Kit.haptic(ok ? 'success' : 'light');
+  travel();
+});
+Kit.$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || pick >= 0) return;
+  pick = +b.dataset.i; b.classList.add('on'); Kit.haptic('selection'); sure.on();
+});
+new ResizeObserver(() => { if (G) draw(); }).observe(Kit.$('sky'));
+Kit.onShow.card = () => draw();
+Kit.onEnter.card = () => {
+  if (Kit.calm) return;
+  gsap.from('#pic image', {scale: .85, opacity: 0, transformOrigin: '50% 50%', duration: .7, ease: 'power3.out'});
+  gsap.from('.opt', {opacity: 0, y: 10, stagger: .07, duration: .4, delay: .25, ease: 'power3.out'});
+};
+Kit.play.card = async () => {
+  Kit.$('opts').children[RIGHT].click();
+  await new Promise(r => setTimeout(r, 100));
+  const v = Kit.$('sure').querySelector('[data-v="80"]'); if (v) v.click();
+  await new Promise(r => setTimeout(r, 3000));
+};
+Kit.single();
+</script>
+</html>

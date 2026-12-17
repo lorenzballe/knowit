@@ -102,8 +102,9 @@ class _Mind extends StatelessWidget {
       'when': 'before',
       'level': place,
     });
-    // The evidence is on the shelf now: the card has been read.
-    host.app.markReadElsewhere(pill.id);
+    // The evidence is on the shelf now: the card has been read, and its
+    // answer shown.
+    host.app.markRevealed(pill.id);
   }
 
   void _after(ScreensMemory memory, Pill pill, int before, int place) {

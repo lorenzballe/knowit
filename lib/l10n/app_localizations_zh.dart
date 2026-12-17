@@ -8202,7 +8202,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get xwReveal => '揭示';
 
   @override
-  String get xwRevealHint => '揭示一个字母';
+  String get xwRevealHint => '揭示一个字母、一个单词或整个网格';
 
   @override
   String get xwDelete => '删除';
@@ -8214,7 +8214,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get xwNext => '下一条提示';
 
   @override
-  String get xwNotYet => '还差一点：有一两个字母不对。';
+  String get xwCheck => '检查';
+
+  @override
+  String get xwCheckHint => '检查一个字母、一个单词或整个网格';
+
+  @override
+  String get xwCheckLine => '错误的字母会被标出，答案不会显示。';
+
+  @override
+  String get xwRevealLine => '每个揭示的字母都会计入。';
+
+  @override
+  String get xwThisLetter => '这个字母';
+
+  @override
+  String get xwThisWord => '这个单词';
+
+  @override
+  String get xwWholeGrid => '整个网格';
+
+  @override
+  String xwOff(int count) {
+    return '还差一点：有 $count 个字母不对。';
+  }
+
+  @override
+  String xwCheckOff(int count) {
+    return '有 $count 个字母不对。';
+  }
+
+  @override
+  String get xwCheckFine => '目前全部正确。';
+
+  @override
+  String get xwCheckEmpty => '还没有可检查的内容。';
+
+  @override
+  String xwChecked(int count) {
+    return '指出了 $count 个错误字母。';
+  }
+
+  @override
+  String get xwMarked => '标为错误';
 
   @override
   String xwSolved(String time) {
@@ -8321,6 +8363,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get storyCardPlay => '点按播放';
+
+  @override
+  String get todayCoverFull => '全屏';
+
+  @override
+  String get todayCoverStory => '故事';
+
+  @override
+  String get todayCoverStart => '开始';
+
+  @override
+  String get todayCoverPlay => '播放';
+
+  @override
+  String get todayCoverHint => '以全屏打开';
+
+  @override
+  String get todayFullContinue => '继续';
 
   @override
   String get playerPlaying => '正在播放';
@@ -8911,4 +8971,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryForYou => '为你推荐';
+
+  @override
+  String get threePicked => '今天为你挑选。大约一分钟。';
+
+  @override
+  String get slotTitle => '今日精选';
+
+  @override
+  String get slotSame => '今天每个人都一样。';
+
+  @override
+  String get slotPicked => '今天为你挑选。';
+
+  @override
+  String get slotOpen => '打开';
+
+  @override
+  String get slotWatch => '观看';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n道题，一个分数。',
+    );
+    return '$_temp0';
+  }
 }

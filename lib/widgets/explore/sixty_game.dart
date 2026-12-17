@@ -35,7 +35,9 @@ class SixtyChallenge extends ChallengeGame {
     required this.onFinished,
     required this.onOpen,
     this.onShown,
-  }) : round = SixtyRound(pills) {
+    void Function(Pill, String)? onCommit,
+    ValueChanged<Pill>? onRevealed,
+  }) : round = SixtyRound(pills, onCommit: onCommit, onRevealed: onRevealed) {
     round.restore();
   }
 

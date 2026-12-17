@@ -23,7 +23,8 @@ const List<Map<String, Object?>> kOwnExploreJson = [
   // shelves that rank, place and sharpen, and the feed.
   {'id': 'nothing', 'block': 'nothing-here'},
   {'id': 'offline', 'block': 'offline'},
-  // Today's three: the day's puzzle, the same three for everyone, scored
+  // Today's three: the day's puzzle, three of the subject's own picked for
+  // the reader, or what the remote slot plays that day (docs/explore/daily.md),
   // and set against today's other readers. It opens Explore.
   {'id': 'three', 'block': 'three', 'gap': 6},
   // What the reader started and left; none started, none drawn.

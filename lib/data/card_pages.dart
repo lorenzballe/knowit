@@ -56,10 +56,28 @@ class CardPages {
   final LinkedHashMap<String, String> _held = LinkedHashMap();
   final Map<String, Future<String>> _coming = {};
 
+  /// How long a page the server published in place of the bank's
+  /// ([WebFace.fallback]) is waited for before the bank's own is shown: it
+  /// keeps coming meanwhile, and is there the next time.
+  static Duration fallbackAfter = const Duration(seconds: 4);
+
   /// The page of [face]: the one inside it, the one in memory, the one kept
   /// on the phone, or the site's. Throws when none can be had: a page never
   /// met, on a phone with no signal. The card is then drawn natively.
+  ///
+  /// A face with a [WebFace.fallback] — a card the server published in place
+  /// of one of the bank's — shows the bank's page instead when its own
+  /// cannot be had, is not what its name promises, or is slower than
+  /// [fallbackAfter].
   Future<String> html(WebFace face) {
+    final WebFace? fallback = face.fallback;
+    if (fallback == null) return _html(face);
+    return _html(face)
+        .timeout(fallbackAfter)
+        .catchError((Object _) => _html(fallback));
+  }
+
+  Future<String> _html(WebFace face) {
     final String? inline = face.html;
     if (inline != null) return Future.value(inline);
     final String ref = face.page!;
@@ -79,6 +97,17 @@ class CardPages {
   /// without waiting for anything.
   bool inHand(WebFace face) =>
       face.html != null || _held.containsKey(face.page);
+
+  /// Whether the page of [face] is on the phone, in memory or kept, so it
+  /// opens without the network. Never throws.
+  Future<bool> kept(WebFace face) async {
+    if (inHand(face)) return true;
+    try {
+      return await store.read(face.page!) != null;
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Starts fetching the pages of [cards], the next few a reader will meet,
   /// so each is on the phone before its card is on top. Never throws.
@@ -107,6 +136,12 @@ class CardPages {
     final String? body = await fetch(Uri.parse(kCardsBase).resolve(ref));
     if (body == null || body.trim().isEmpty) {
       throw StateError('the site has no page $ref');
+    }
+    // A page the server published is shown only as it was checked
+    // (tool/remote/parts/cards.py): anything else under its name, the
+    // bank's page or the card drawn natively instead.
+    if (ref.startsWith('remote/') && !matches(ref, body)) {
+      throw StateError('the site\'s $ref is not the page its name promises');
     }
     _hold(ref, body);
     // A page is kept only when it is the one its name promises: a stale
