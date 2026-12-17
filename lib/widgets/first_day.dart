@@ -737,9 +737,9 @@ class _FirstDayScreenState extends State<FirstDayScreen>
                 maxLines: 1,
                 textAlign: TextAlign.center,
                 style: AppText.label(
-                  size: 11,
+                  size: 12,
                   weight: FontWeight.w700,
-                  spacing: 2.4,
+                  spacing: 2.2,
                   color: p.inkMuted,
                 ),
               ),
@@ -957,9 +957,11 @@ class _DayRing extends StatelessWidget {
           leadingDistribution: TextLeadingDistribution.even,
         );
     final TextStyle label = AppText.label(
-      size: size < 150 ? 8 : 9.5,
+      // Read, not glimpsed; the box round the ring's words shrinks them
+      // where a long language cannot keep this.
+      size: size < 150 ? 10.5 : 12,
       weight: FontWeight.w700,
-      spacing: size < 150 ? 1.2 : 1.5,
+      spacing: size < 150 ? 1.0 : 1.2,
       height: 1.2,
       color: p.inkMuted,
     );
@@ -1323,9 +1325,9 @@ class _Figure extends StatelessWidget {
           _caps(context, label),
           textAlign: TextAlign.center,
           style: AppText.label(
-            size: 10.5,
+            size: 12,
             weight: FontWeight.w700,
-            spacing: 1.6,
+            spacing: 1.3,
             height: 1.25,
             color: context.p.inkMuted,
           ),
@@ -1476,9 +1478,9 @@ class _Close extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: p.surfaceRaised,
+                  // Filled, no ring: the page's ink let down over it.
+                  color: p.ink.withValues(alpha: p.isDark ? 0.12 : 0.07),
                   shape: BoxShape.circle,
-                  border: Border.all(color: p.line),
                 ),
                 child: Icon(Icons.close_rounded, size: 18, color: p.inkMuted),
               ),

@@ -248,9 +248,9 @@ class _StreakMomentScreenState extends State<StreakMomentScreen>
                                   _caps(context, l.streakMomentEyebrow),
                                   textAlign: TextAlign.center,
                                   style: AppText.label(
-                                    size: 11.5,
+                                    size: 12,
                                     weight: FontWeight.w700,
-                                    spacing: 2.6,
+                                    spacing: 2.4,
                                     color: p.inkMuted,
                                   ),
                                 ),
