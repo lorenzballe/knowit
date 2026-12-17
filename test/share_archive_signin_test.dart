@@ -467,9 +467,9 @@ void main() {
       await _settle(tester);
       await _finishDay(tester);
 
-      // See again is no longer on the shelf (the share day that ships,
-      // B): Explore's "Your five from today" is where the five come back.
-      expect(find.byKey(const ValueKey('shelf-see-again')), findsNothing);
+      // See again is on the shelf again (the share day that ships, A), and
+      // Explore's "Your five from today" brings the five back too.
+      expect(find.byKey(const ValueKey('shelf-see-again')), findsOneWidget);
 
       final AppState app = tester
           .widget<TodayDoneView>(find.byType(TodayDoneView))

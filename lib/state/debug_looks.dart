@@ -321,9 +321,10 @@ abstract final class DebugLooks {
   static ShareDayPick get shareDayPicked =>
       debugToolsOn ? shareDay.value : shareDayShips;
 
-  /// Where the day is sent from that ships: a screen of its own after the
-  /// five (C), chosen on 29 November 2026.
-  static const ShareDayPick shareDayShips = ShareDayPick.b;
+  /// Where the day is sent from that ships: "See again" and the share mark
+  /// over the shelf (A). The owner wanted the five back on Today itself
+  /// (17 December 2026), not only in Explore.
+  static const ShareDayPick shareDayShips = ShareDayPick.a;
 
   /// The paywall as picked for this run: the one that ships, unless the
   /// tools are on and another was picked.
