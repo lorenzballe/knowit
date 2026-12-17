@@ -8940,4 +8940,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get libraryForYou => 'おすすめ';
+
+  @override
+  String get threePicked => '今日のあなたのためのセレクト。約1分。';
+
+  @override
+  String get slotTitle => '今日のピック';
+
+  @override
+  String get slotSame => '今日はみんな同じ。';
+
+  @override
+  String get slotPicked => '今日のあなたのためのセレクト。';
+
+  @override
+  String get slotOpen => '開く';
+
+  @override
+  String get slotWatch => '見る';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n問。スコアはひとつ。',
+    );
+    return '$_temp0';
+  }
 }

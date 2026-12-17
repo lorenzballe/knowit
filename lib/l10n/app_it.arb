@@ -2160,5 +2160,12 @@
   "renewCancelAndroid": "Si rinnova da solo. Disdici quando vuoi su Google Play.",
   "learnForShelf": "Da imparare: {skill}",
   "learnForLine": "Carte, libri e mini-corsi per ciò che vuoi imparare.",
-  "libraryForYou": "Per te"
+  "libraryForYou": "Per te",
+ "threePicked": "Scelte per te oggi. Circa un minuto.",
+ "slotTitle": "La scelta di oggi",
+ "slotSame": "Uguale per tutti, oggi.",
+ "slotPicked": "Scelte per te oggi.",
+ "slotOpen": "Apri",
+ "slotWatch": "Guarda",
+ "slotHead": "{n, plural, =1{Una domanda. Un punteggio.} other{{n} domande. Un punteggio.}}"
 }

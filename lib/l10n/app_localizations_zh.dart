@@ -8929,4 +8929,32 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get libraryForYou => '为你推荐';
+
+  @override
+  String get threePicked => '今天为你挑选。大约一分钟。';
+
+  @override
+  String get slotTitle => '今日精选';
+
+  @override
+  String get slotSame => '今天每个人都一样。';
+
+  @override
+  String get slotPicked => '今天为你挑选。';
+
+  @override
+  String get slotOpen => '打开';
+
+  @override
+  String get slotWatch => '观看';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n道题，一个分数。',
+    );
+    return '$_temp0';
+  }
 }

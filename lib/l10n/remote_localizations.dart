@@ -8969,4 +8969,26 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get libraryForYou =>
       _words.text('libraryForYou') ?? _base.libraryForYou;
+
+  @override
+  String get threePicked => _words.text('threePicked') ?? _base.threePicked;
+
+  @override
+  String get slotTitle => _words.text('slotTitle') ?? _base.slotTitle;
+
+  @override
+  String get slotSame => _words.text('slotSame') ?? _base.slotSame;
+
+  @override
+  String get slotPicked => _words.text('slotPicked') ?? _base.slotPicked;
+
+  @override
+  String get slotOpen => _words.text('slotOpen') ?? _base.slotOpen;
+
+  @override
+  String get slotWatch => _words.text('slotWatch') ?? _base.slotWatch;
+
+  @override
+  String slotHead(int n) =>
+      _words.format('slotHead', localeName, {'n': n}) ?? _base.slotHead(n);
 }

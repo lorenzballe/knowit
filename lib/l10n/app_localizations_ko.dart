@@ -8979,4 +8979,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get libraryForYou => '추천';
+
+  @override
+  String get threePicked => '오늘 당신을 위해 골랐어요. 1분 정도.';
+
+  @override
+  String get slotTitle => '오늘의 픽';
+
+  @override
+  String get slotSame => '오늘은 모두에게 같아요.';
+
+  @override
+  String get slotPicked => '오늘 당신을 위해 골랐어요.';
+
+  @override
+  String get slotOpen => '열기';
+
+  @override
+  String get slotWatch => '보기';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n문제. 점수는 하나.',
+    );
+    return '$_temp0';
+  }
 }

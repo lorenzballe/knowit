@@ -2160,5 +2160,12 @@
   "renewCancelAndroid": "Wordt automatisch verlengd. Altijd opzegbaar in Google Play.",
   "learnForShelf": "Om te leren: {skill}",
   "learnForLine": "Kaarten, boeken en minicursussen voor wat je wilt leren.",
-  "libraryForYou": "Voor jou"
+  "libraryForYou": "Voor jou",
+ "threePicked": "Vandaag voor jou gekozen. Ongeveer een minuut.",
+ "slotTitle": "Keuze van vandaag",
+ "slotSame": "Vandaag voor iedereen hetzelfde.",
+ "slotPicked": "Vandaag voor jou gekozen.",
+ "slotOpen": "Openen",
+ "slotWatch": "Bekijken",
+ "slotHead": "{n, plural, =1{Eén vraag. Eén score.} other{{n} vragen. Eén score.}}"
 }

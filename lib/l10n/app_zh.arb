@@ -2160,5 +2160,12 @@
   "renewCancelAndroid": "自动续订。可随时在 Google Play 中取消。",
   "learnForShelf": "想学的：{skill}",
   "learnForLine": "为你想学的内容准备的卡片、书和微课程。",
-  "libraryForYou": "为你推荐"
+  "libraryForYou": "为你推荐",
+ "threePicked": "今天为你挑选。大约一分钟。",
+ "slotTitle": "今日精选",
+ "slotSame": "今天每个人都一样。",
+ "slotPicked": "今天为你挑选。",
+ "slotOpen": "打开",
+ "slotWatch": "观看",
+ "slotHead": "{n, plural, other{{n}道题，一个分数。}}"
 }

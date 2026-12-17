@@ -13082,6 +13082,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For you'**
   String get libraryForYou;
+
+  /// Under the button of a subject's Today's three when its three were picked for this reader (no remote pick): replaces 'The same three for everyone today'.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked for you today. About a minute.'**
+  String get threePicked;
+
+  /// The small title of the top slot of a subject's page (or Explore) when it holds something other than three questions: one card, a story, a video, a link, or another number of questions. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s pick'**
+  String get slotTitle;
+
+  /// Under the button of the top slot when its cards are the same for everyone today, and they are not three (or five).
+  ///
+  /// In en, this message translates to:
+  /// **'The same for everyone today.'**
+  String get slotSame;
+
+  /// Under the button of the top slot when its cards were picked for this reader, and they are not three.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked for you today.'**
+  String get slotPicked;
+
+  /// The button on the top slot's cover that opens a card, or another part of the app. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get slotOpen;
+
+  /// The button on the top slot's cover that plays a video card. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get slotWatch;
+
+  /// Today's challenge before it is played, when the remote document sets another number of questions than five: the head on its card. n is the number of questions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One question. One score.} other{{n} questions. One score.}}'**
+  String slotHead(int n);
 }
 
 class _AppLocalizationsDelegate

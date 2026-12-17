@@ -2160,5 +2160,12 @@
   "renewCancelAndroid": "自動更新されます。Google Playからいつでも解約できます。",
   "learnForShelf": "学びたいこと：{skill}",
   "learnForLine": "学びたいことのためのカード、本、ミニコース。",
-  "libraryForYou": "おすすめ"
+  "libraryForYou": "おすすめ",
+ "threePicked": "今日のあなたのためのセレクト。約1分。",
+ "slotTitle": "今日のピック",
+ "slotSame": "今日はみんな同じ。",
+ "slotPicked": "今日のあなたのためのセレクト。",
+ "slotOpen": "開く",
+ "slotWatch": "見る",
+ "slotHead": "{n, plural, other{{n}問。スコアはひとつ。}}"
 }

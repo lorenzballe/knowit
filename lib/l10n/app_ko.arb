@@ -2160,5 +2160,12 @@
   "renewCancelAndroid": "자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요.",
   "learnForShelf": "배우고 싶은 것: {skill}",
   "learnForLine": "배우고 싶은 것을 위한 카드, 책, 미니 코스.",
-  "libraryForYou": "추천"
+  "libraryForYou": "추천",
+ "threePicked": "오늘 당신을 위해 골랐어요. 1분 정도.",
+ "slotTitle": "오늘의 픽",
+ "slotSame": "오늘은 모두에게 같아요.",
+ "slotPicked": "오늘 당신을 위해 골랐어요.",
+ "slotOpen": "열기",
+ "slotWatch": "보기",
+ "slotHead": "{n, plural, other{{n}문제. 점수는 하나.}}"
 }

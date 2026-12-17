@@ -10015,4 +10015,35 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Для тебя';
+
+  @override
+  String get threePicked => 'Подобраны для вас на сегодня. Около минуты.';
+
+  @override
+  String get slotTitle => 'Выбор дня';
+
+  @override
+  String get slotSame => 'Сегодня одно и то же для всех.';
+
+  @override
+  String get slotPicked => 'Подобраны для вас на сегодня.';
+
+  @override
+  String get slotOpen => 'Открыть';
+
+  @override
+  String get slotWatch => 'Смотреть';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n вопроса. Один счёт.',
+      many: '$n вопросов. Один счёт.',
+      few: '$n вопроса. Один счёт.',
+      one: 'Один вопрос. Один счёт.',
+    );
+    return '$_temp0';
+  }
 }

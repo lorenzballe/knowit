@@ -9235,4 +9235,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Sana özel';
+
+  @override
+  String get threePicked => 'Bugün senin için seçildi. Yaklaşık bir dakika.';
+
+  @override
+  String get slotTitle => 'Günün seçimi';
+
+  @override
+  String get slotSame => 'Bugün herkes için aynı.';
+
+  @override
+  String get slotPicked => 'Bugün senin için seçildi.';
+
+  @override
+  String get slotOpen => 'Aç';
+
+  @override
+  String get slotWatch => 'İzle';
+
+  @override
+  String slotHead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n soru. Tek skor.',
+      one: 'Bir soru. Tek skor.',
+    );
+    return '$_temp0';
+  }
 }
