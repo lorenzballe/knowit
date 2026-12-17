@@ -402,11 +402,12 @@ class ExploreScreenState extends State<ExploreScreen>
       _commit(pill, response, confidence: confidence);
 
   /// A card's answer shown on a shelf without being given — two figures
-  /// compared, a number closed in on — is read: the day must never deal it
-  /// with its answer already known.
+  /// compared, a number closed in on, a claim the time ran out on — is
+  /// read: the day must never deal it with its answer already known, and
+  /// an answer given to it later, knowing it, is not taken.
   @override
   void revealed(ExploreSection section, Pill pill) =>
-      widget.app.markReadElsewhere(pill.id);
+      widget.app.markRevealed(pill.id);
 
   @override
   Future<void> lean(Pill pill, int side, int confidence) =>

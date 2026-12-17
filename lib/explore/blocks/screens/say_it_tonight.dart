@@ -104,6 +104,16 @@ class _Say extends StatelessWidget {
     host.note(section, 'said', {'pill_id': pill.id});
   }
 
+  /// Opens [pill] among the lines. Every line shown here says its claim
+  /// is true, so the cards it opens among have their answer shown: read,
+  /// and closed to an answer for credit.
+  void _open(Pill pill) {
+    for (final Pill p in lines) {
+      host.app.markRevealed(p.id);
+    }
+    host.open(section, lines, pill);
+  }
+
   Widget _view(BuildContext context, ScreensMemory memory) {
     final l = context.l10n;
     final Palette p = context.p;
@@ -129,7 +139,7 @@ class _Say extends StatelessWidget {
                 pill: first,
                 size: size,
                 said: host.app.hasSaid(first.id),
-                onOpen: () => host.open(section, lines, first),
+                onOpen: () => _open(first),
                 onSaid: () => _said(memory, first),
                 onShare: () => showShareSheet(context, first),
               ),
@@ -149,7 +159,7 @@ class _Say extends StatelessWidget {
                     pill: row[i],
                     height: 212 + _grow(context),
                     said: host.app.hasSaid(row[i].id),
-                    onOpen: () => host.open(section, lines, row[i]),
+                    onOpen: () => _open(row[i]),
                     onSaid: () => _said(memory, row[i]),
                   );
                 },

@@ -38,6 +38,7 @@ import '../../../widgets/motion.dart' show SmoothSize, SmoothSwitcher;
 import '../../../widgets/place_ask.dart';
 import '../../../widgets/signature_shelves.dart';
 import '../../explore_block.dart';
+import '../bets/bet_host.dart' show revealIn;
 import 'layout.dart';
 import 'shelves.dart';
 
@@ -740,15 +741,15 @@ Widget _spot(ExploreHost host, ExploreSection section, SpotTheFalse spot) =>
 
 /// How a pick in the game of spotting the false one is recorded, on its
 /// shelf or on its own screen: the pick is the one answer given; the reveal
-/// tells all four, so all four count as read and the day never deals one
-/// whose answer was shown.
+/// tells all four, so the other three are shown, never answered: read, and
+/// closed to an answer for credit afterwards.
 void Function(Pill, String) spotCommitter(
   ExploreHost host,
   SpotTheFalse spot,
 ) => (pill, response) async {
   await host.commit(pill, response);
   for (final Pill other in spot.cards) {
-    if (other.id != pill.id) await host.app.markReadElsewhere(other.id);
+    if (other.id != pill.id) await host.app.markRevealed(other.id);
   }
 };
 
@@ -942,6 +943,7 @@ class WorkBlock extends ExploreBlock with SectionLayout {
         answerOf: (p) => host.app.answerFor(p.id)?.response,
         onCommit: host.commit,
         onShown: _shower(host, section),
+        onRevealed: (p) => host.app.markRevealed(p.id),
       ),
     );
   }
@@ -1139,6 +1141,8 @@ class SixtyBlock extends ExploreBlock with SectionLayout {
         onOpen: _opener(host, section),
         onShown: _shower(host, section),
         onFinished: host.app.noteSixtyRound,
+        onCommit: host.commit,
+        onRevealed: (pill) => revealIn(host, section, pill),
       ),
     );
   }
