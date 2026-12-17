@@ -705,6 +705,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'We lezen elke melding, en we verbeteren een kaart liever dan dat we haar verdedigen.';
 
   @override
+  String get howCoverCredit =>
+      'Boekomslagen via Open Library, © de betreffende uitgevers.';
+
+  @override
   String get signingIn => 'Inloggen…';
 
   @override

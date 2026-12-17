@@ -437,9 +437,23 @@ Future<void> openBook(
   );
 }
 
+/// The name of the set of covers the site publishes, as this build was
+/// made: the `version` of web/cards/covers/SOURCES.json. The document's
+/// own (`books.coversVersion`, [RemoteBooks.coversVersion]) wins, so a
+/// cover changed on the site reaches phones with the next document, no
+/// release needed (the document the build carries has it too); this is
+/// only for a phone with no document at all.
+const String kBookCoversVersion = '870ee133796a';
+
 /// Where a book's cover is published: beside the cards, by the book's id
-/// (`web/cards/covers/<id>.jpg`, the edition its `isbn` names).
-Uri bookCoverUrl(PillBook book) => CardThumb.urlOf('covers/${book.id}.jpg');
+/// (`web/cards/covers/<id>.jpg`, the publisher's cover of the edition its
+/// `isbn` names, from Open Library; each one's source is recorded in
+/// web/cards/covers/SOURCES.json), under the covers' version, so a phone
+/// that kept a cover fetches it again once it has changed.
+Uri bookCoverUrl(PillBook book) =>
+    CardThumb.urlOf(
+      'covers/${book.id}.jpg?v=${RemoteBooks.coversVersion ?? kBookCoversVersion}',
+    );
 
 /// The picture on [book]'s cover: the server's, when it publishes one and
 /// it is at hand (`remote/books/<id>/`, lib/remote/remote_books.dart), else

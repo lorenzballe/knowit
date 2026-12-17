@@ -2,7 +2,7 @@
  "id": "the-little-book-of-common-sense-investing",
  "override": true,
  "cover": {
-  "source": "Drawn for Astute from tool/books/covers (render.cjs, art.cjs): the app's own type and picture, nothing of the publisher's cover",
-  "credit": "Astute"
+  "source": "The publisher's cover, from Open Library: cover 15095436 (https://covers.openlibrary.org/b/id/15095436-L.jpg) of edition OL26941335M (https://openlibrary.org/books/OL26941335M)",
+  "credit": "Cover image via Open Library; © the publisher"
  }
 }
