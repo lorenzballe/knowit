@@ -11,8 +11,10 @@
   "invite": false,
   "journey.preview": true,
   "week.sunday": true,
-  "trial.reverse": {"on": true, "audience": {"rollout": 50}}
+  "trial.reverse": {"on": true, "audience": {"rollout": 50}},
+  "crowd.cards": true,
+  "crowd.daily": true
  },
- "tunables": {"review.streakDays": 3},
+ "tunables": {"review.streakDays": 3, "crowd.minAnswers": 30, "crowd.dailyMin": 5},
  "experiments": {"push.firstAsk": {"variants": ["firstDay"]}}
 }

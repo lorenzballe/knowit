@@ -22,7 +22,13 @@
   "week.sunday": {"default": false},
   "calibration.early": {"default": true},
   "firstRun.loves": {"default": true},
-  "parts.offer": {"default": true}
+  "parts.offer": {"default": true},
+  "crowd.cards": {"default": true},
+  "crowd.daily": {"default": true},
+  "crowd.picks": {"default": true},
+  "crowd.numbers": {"default": true},
+  "crowd.sides": {"default": true},
+  "crowd.few": {"default": true}
  },
  "tunables": {
   "push.askGapDays": {"type": "count", "default": 3, "min": 1, "max": 30},
@@ -36,7 +42,9 @@
   "place.lastAskDay": {"type": "count", "default": 7, "min": 2, "max": 30, "after": "place.firstAskDay"},
   "review.streakDays": {"type": "count", "default": 7, "min": 3, "max": 60},
   "explore.freeCards": {"type": "count", "default": 0, "min": 0, "max": 500},
-  "parts.offerDay": {"type": "count", "default": 3, "min": 2, "max": 30}
+  "parts.offerDay": {"type": "count", "default": 3, "min": 2, "max": 30},
+  "crowd.minAnswers": {"type": "count", "default": 30, "min": 10, "max": 100000},
+  "crowd.dailyMin": {"type": "count", "default": 5, "min": 3, "max": 100000}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

@@ -2154,5 +2154,21 @@
   "renewCancelAndroid": "Otomatik yenilenir. İstediğin zaman Google Play'den iptal et.",
   "learnForShelf": "Öğrenmek istediğin: {skill}",
   "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve mini kurslar.",
-  "libraryForYou": "Sana özel"
+  "libraryForYou": "Sana özel",
+  "crowdTitle": "Okurlar nasıl yanıtladı",
+  "crowdTodayTitle": "Bugünün oyuncuları nasıl yanıtladı",
+  "crowdSidesTitle": "Başkaları ne diyor",
+  "crowdRight": "%{pct} doğru bildi",
+  "crowdAnswers": "{n, plural, =1{1 yanıt} other{{count} yanıt}}",
+  "crowdPlayers": "{n, plural, =1{Bugün 1 oyuncu} other{Bugün {count} oyuncu}}",
+  "crowdFewSoFar": "{n, plural, =1{Şimdiye dek 1 okur yanıtladı.} other{Şimdiye dek {count} okur yanıtladı.}}",
+  "crowdPct": "%{pct}",
+  "crowdYou": "Sen",
+  "crowdRightAnswer": "Doğru yanıt",
+  "crowdAnswerMark": "Yanıt",
+  "crowdMedian": "Ortanca tahmin: {value}",
+  "crowdAverage": "Ortalama tahmin: {value}",
+  "crowdSameSide": "%{pct} senin tarafında",
+  "crowdTooLow": "Çok düşük",
+  "crowdTooHigh": "Çok yüksek"
 }

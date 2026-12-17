@@ -11,6 +11,7 @@ import '../state/debug_looks.dart';
 import '../sync/reports.dart';
 import '../theme.dart';
 import 'area_marks.dart' show goalIcon, goalName;
+import 'crowd_panel.dart';
 import 'deeper_sheet.dart';
 import 'diagram_view.dart';
 import 'motion.dart';
@@ -1760,6 +1761,11 @@ class CardReveal extends StatefulWidget {
   /// null on a card that is not one of the day's, which has none.
   final VoidCallback? onWhy;
 
+  /// How the other readers answered, once this reader has: a line under
+  /// the answer opens it in the answer's place (crowd_panel.dart). Null
+  /// when there is nothing to show.
+  final CrowdShown? crowd;
+
   const CardReveal({
     super.key,
     required this.pill,
@@ -1772,6 +1778,7 @@ class CardReveal extends StatefulWidget {
     this.cornerRoom = 0,
     this.scene,
     this.onWhy,
+    this.crowd,
   });
 
   /// The answer's band. At most a fifteenth of the measure — about forty
@@ -1795,7 +1802,7 @@ class CardReveal extends StatefulWidget {
 }
 
 /// What the back can show in the answer's place, one at a time.
-enum _Aside { none, scene, picture, working, simply, counter }
+enum _Aside { none, scene, picture, working, simply, counter, crowd }
 
 class _CardRevealState extends State<CardReveal> {
   @override
@@ -1837,6 +1844,7 @@ class _CardRevealState extends State<CardReveal> {
     if (f.tuckSteps) _Aside.working,
     if (widget.pill.hasSimply) _Aside.simply,
     if (widget.pill.hasCounterpoint) _Aside.counter,
+    if (widget.crowd != null) _Aside.crowd,
   ];
 
   void _open(_Aside aside) {
@@ -2033,6 +2041,24 @@ class _CardRevealState extends State<CardReveal> {
         ),
       );
     }
+    // How the other readers answered, in the answer's place: the reader's
+    // own line above it, so their answer stands beside everybody's.
+    final CrowdShown? crowd = widget.crowd;
+    if (aside == _Aside.crowd && crowd != null) {
+      out.add(
+        _Block(
+          CrowdPanel.heightFor(
+            crowd,
+            width,
+            l10n,
+            Localizations.localeOf(context).toString(),
+            m.height,
+            m.scaler,
+          ),
+          CrowdPanel(shown: crowd, ink: ink),
+        ),
+      );
+    }
     if (words) {
       // The trap belongs to the explanation, so it follows it straight
       // away, before anything the reader can choose to open.
@@ -2095,6 +2121,17 @@ class _CardRevealState extends State<CardReveal> {
           ),
         );
       }
+      if (crowd != null) {
+        gap(6);
+        out.add(
+          action(
+            crowd.title(l10n),
+            Icons.bar_chart_rounded,
+            () => _open(_Aside.crowd),
+            key: const ValueKey('crowd-toggle'),
+          ),
+        );
+      }
     } else {
       gap(visual ? 10 : 6);
       out.add(
@@ -2144,7 +2181,10 @@ class _CardRevealState extends State<CardReveal> {
       gap(8);
     }
     final keep = _Type.keep(ink, f.keep);
-    if (pill.showsMove) {
+    // With the crowd in the answer's place, the boxes the answer ends on
+    // wait for it: they are the answer's, and the crowd needs their room.
+    final bool boxes = aside != _Aside.crowd;
+    if (boxes && pill.showsMove) {
       out.add(
         _Block(
           _Panel.heightFor(
@@ -2166,7 +2206,7 @@ class _CardRevealState extends State<CardReveal> {
         ),
       );
     }
-    if (pill.showsAsk) {
+    if (boxes && pill.showsAsk) {
       if (pill.showsMove) gap(8);
       // Beside a box to keep, the question is the second voice, so it is
       // set as the panel body rather than in bold.

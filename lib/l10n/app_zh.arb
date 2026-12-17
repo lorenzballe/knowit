@@ -2154,5 +2154,21 @@
   "renewCancelAndroid": "自动续订。可随时在 Google Play 中取消。",
   "learnForShelf": "想学的：{skill}",
   "learnForLine": "为你想学的内容准备的卡片、书和微课程。",
-  "libraryForYou": "为你推荐"
+  "libraryForYou": "为你推荐",
+  "crowdTitle": "读者怎么答",
+  "crowdTodayTitle": "今天的玩家怎么答",
+  "crowdSidesTitle": "别人怎么说",
+  "crowdRight": "{pct}%答对了",
+  "crowdAnswers": "{n, plural, other{{count}个回答}}",
+  "crowdPlayers": "{n, plural, other{今天{count}位玩家}}",
+  "crowdFewSoFar": "{n, plural, other{目前有{count}位读者作答。}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "你",
+  "crowdRightAnswer": "正确答案",
+  "crowdAnswerMark": "答案",
+  "crowdMedian": "中位猜测：{value}",
+  "crowdAverage": "平均猜测：{value}",
+  "crowdSameSide": "{pct}%和你站同一边",
+  "crowdTooLow": "太低",
+  "crowdTooHigh": "太高"
 }

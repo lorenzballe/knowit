@@ -2154,5 +2154,21 @@
   "renewCancelAndroid": "자동으로 갱신됩니다. Google Play에서 언제든 해지할 수 있어요.",
   "learnForShelf": "배우고 싶은 것: {skill}",
   "learnForLine": "배우고 싶은 것을 위한 카드, 책, 미니 코스.",
-  "libraryForYou": "추천"
+  "libraryForYou": "추천",
+  "crowdTitle": "독자들의 답",
+  "crowdTodayTitle": "오늘 플레이어들의 답",
+  "crowdSidesTitle": "다른 사람들의 생각",
+  "crowdRight": "{pct}%가 맞혔어요",
+  "crowdAnswers": "{n, plural, other{답변 {count}개}}",
+  "crowdPlayers": "{n, plural, other{오늘 플레이어 {count}명}}",
+  "crowdFewSoFar": "{n, plural, other{지금까지 {count}명이 답했어요.}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "나",
+  "crowdRightAnswer": "정답",
+  "crowdAnswerMark": "정답",
+  "crowdMedian": "중앙값: {value}",
+  "crowdAverage": "평균: {value}",
+  "crowdSameSide": "{pct}%가 같은 편",
+  "crowdTooLow": "너무 낮음",
+  "crowdTooHigh": "너무 높음"
 }

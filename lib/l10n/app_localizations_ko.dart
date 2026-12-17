@@ -8961,4 +8961,83 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get libraryForYou => '추천';
+
+  @override
+  String get crowdTitle => '독자들의 답';
+
+  @override
+  String get crowdTodayTitle => '오늘 플레이어들의 답';
+
+  @override
+  String get crowdSidesTitle => '다른 사람들의 생각';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct%가 맞혔어요';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '답변 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '오늘 플레이어 $count명',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '지금까지 $count명이 답했어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => '나';
+
+  @override
+  String get crowdRightAnswer => '정답';
+
+  @override
+  String get crowdAnswerMark => '정답';
+
+  @override
+  String crowdMedian(String value) {
+    return '중앙값: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return '평균: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct%가 같은 편';
+  }
+
+  @override
+  String get crowdTooLow => '너무 낮음';
+
+  @override
+  String get crowdTooHigh => '너무 높음';
 }

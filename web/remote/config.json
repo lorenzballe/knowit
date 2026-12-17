@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "44c7ad8ab06aed76",
+ "hash": "c34f735ecdd3c236",
  "app": {
   "gate": null,
   "flags": {
@@ -19,10 +19,14 @@
     "audience": {
      "rollout": 50
     }
-   }
+   },
+   "crowd.cards": true,
+   "crowd.daily": true
   },
   "tunables": {
-   "review.streakDays": 3
+   "review.streakDays": 3,
+   "crowd.minAnswers": 30,
+   "crowd.dailyMin": 5
   },
   "experiments": {
    "push.firstAsk": {

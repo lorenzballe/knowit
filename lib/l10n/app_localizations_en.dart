@@ -9343,4 +9343,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get libraryForYou => 'For you';
+
+  @override
+  String get crowdTitle => 'How readers answered';
+
+  @override
+  String get crowdTodayTitle => 'How today\'s players answered';
+
+  @override
+  String get crowdSidesTitle => 'What others say';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct% got it right';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count players today',
+      one: '1 player today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count readers have answered so far.',
+      one: '1 reader has answered so far.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => 'You';
+
+  @override
+  String get crowdRightAnswer => 'Right answer';
+
+  @override
+  String get crowdAnswerMark => 'Answer';
+
+  @override
+  String crowdMedian(String value) {
+    return 'Middle guess: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return 'Average guess: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct% took your side';
+  }
+
+  @override
+  String get crowdTooLow => 'Too low';
+
+  @override
+  String get crowdTooHigh => 'Too high';
 }

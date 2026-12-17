@@ -2154,5 +2154,21 @@
   "renewCancelAndroid": "Se renueva sola. Cancela cuando quieras en Google Play.",
   "learnForShelf": "Para aprender: {skill}",
   "learnForLine": "Tarjetas, libros y minicursos para lo que quieres aprender.",
-  "libraryForYou": "Para ti"
+  "libraryForYou": "Para ti",
+  "crowdTitle": "Cómo respondieron los lectores",
+  "crowdTodayTitle": "Cómo respondieron los jugadores de hoy",
+  "crowdSidesTitle": "Qué dicen los demás",
+  "crowdRight": "El {pct} % acertó",
+  "crowdAnswers": "{n, plural, =1{1 respuesta} other{{count} respuestas}}",
+  "crowdPlayers": "{n, plural, =1{1 jugador hoy} other{{count} jugadores hoy}}",
+  "crowdFewSoFar": "{n, plural, =1{Por ahora ha respondido 1 lector.} other{Por ahora han respondido {count} lectores.}}",
+  "crowdPct": "{pct} %",
+  "crowdYou": "Tú",
+  "crowdRightAnswer": "Respuesta correcta",
+  "crowdAnswerMark": "Respuesta",
+  "crowdMedian": "Respuesta mediana: {value}",
+  "crowdAverage": "Respuesta media: {value}",
+  "crowdSameSide": "El {pct} % está de tu lado",
+  "crowdTooLow": "Muy bajo",
+  "crowdTooHigh": "Muy alto"
 }

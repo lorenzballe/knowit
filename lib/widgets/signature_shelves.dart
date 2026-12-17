@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show DragStartBehavior;
@@ -8,11 +9,13 @@ import '../data/themed_shelves.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../state/explore_play.dart';
+import '../sync/crowd.dart';
 import '../theme.dart';
 import 'explore/parts.dart' show upper;
 import 'scaled_text.dart';
 import 'subject_icon.dart';
 import 'card_edge.dart';
+import 'crowd_panel.dart';
 
 /// The cards of Explore's always-on shelves, one drawing per kind of shelf
 /// (design 132, "one signature per kind"): the figure itself for a number
@@ -453,7 +456,11 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
                   ),
                   if (positions.length >= 2)
                     AnimatedBuilder(
-                      animation: Listenable.merge([_settle, _nudge]),
+                      animation: Listenable.merge([
+                        _settle,
+                        _nudge,
+                        CardCrowd.instance,
+                      ]),
                       builder: (context, _) => Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -488,11 +495,24 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
     String side(int i) => _SideCard._short(positions[i.clamp(0, 1)]);
     String says(int i, int step) => l.leanSays(side(i), l.leanHow('$step'));
 
+    // Once a side stands, how many readers took the same one, where enough
+    // have said (lib/sync/crowd.dart): never before, so it cannot sway.
+    String withCrowd(String said, int i) {
+      unawaited(CardCrowd.instance.want(pill));
+      final CrowdShown? shown = CrowdShown.of(pill, '$i');
+      final double? same = shown == null || !shown.enough
+          ? null
+          : shown.stats.pickShare(i);
+      return same == null
+          ? said
+          : '$said\u00A0· ${l.crowdSameSide((same * 100).round())}';
+    }
+
     final String? text;
     if (_tapped case final int i) {
-      text = l.leanVerdict(l.leanTook(side(i)));
+      text = withCrowd(l.leanVerdict(l.leanTook(side(i))), i);
     } else if (_kept case (final int i, final int step)) {
-      text = l.leanVerdict(says(i, step));
+      text = withCrowd(l.leanVerdict(says(i, step)), i);
     } else if (_held case final double v when _step(v) > 0) {
       text = says(v < 0 ? 0 : 1, _step(v));
     } else {

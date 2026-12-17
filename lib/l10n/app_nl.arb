@@ -2154,5 +2154,21 @@
   "renewCancelAndroid": "Wordt automatisch verlengd. Altijd opzegbaar in Google Play.",
   "learnForShelf": "Om te leren: {skill}",
   "learnForLine": "Kaarten, boeken en minicursussen voor wat je wilt leren.",
-  "libraryForYou": "Voor jou"
+  "libraryForYou": "Voor jou",
+  "crowdTitle": "Zo antwoordden lezers",
+  "crowdTodayTitle": "Zo antwoordden de spelers van vandaag",
+  "crowdSidesTitle": "Wat anderen zeggen",
+  "crowdRight": "{pct}% had het goed",
+  "crowdAnswers": "{n, plural, =1{1 antwoord} other{{count} antwoorden}}",
+  "crowdPlayers": "{n, plural, =1{1 speler vandaag} other{{count} spelers vandaag}}",
+  "crowdFewSoFar": "{n, plural, =1{Tot nu toe heeft 1 lezer geantwoord.} other{Tot nu toe hebben {count} lezers geantwoord.}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "Jij",
+  "crowdRightAnswer": "Juiste antwoord",
+  "crowdAnswerMark": "Antwoord",
+  "crowdMedian": "Middelste gok: {value}",
+  "crowdAverage": "Gemiddelde gok: {value}",
+  "crowdSameSide": "{pct}% koos jouw kant",
+  "crowdTooLow": "Te laag",
+  "crowdTooHigh": "Te hoog"
 }

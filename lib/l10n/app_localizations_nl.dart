@@ -9403,4 +9403,86 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get libraryForYou => 'Voor jou';
+
+  @override
+  String get crowdTitle => 'Zo antwoordden lezers';
+
+  @override
+  String get crowdTodayTitle => 'Zo antwoordden de spelers van vandaag';
+
+  @override
+  String get crowdSidesTitle => 'Wat anderen zeggen';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct% had het goed';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count antwoorden',
+      one: '1 antwoord',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count spelers vandaag',
+      one: '1 speler vandaag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tot nu toe hebben $count lezers geantwoord.',
+      one: 'Tot nu toe heeft 1 lezer geantwoord.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => 'Jij';
+
+  @override
+  String get crowdRightAnswer => 'Juiste antwoord';
+
+  @override
+  String get crowdAnswerMark => 'Antwoord';
+
+  @override
+  String crowdMedian(String value) {
+    return 'Middelste gok: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return 'Gemiddelde gok: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct% koos jouw kant';
+  }
+
+  @override
+  String get crowdTooLow => 'Te laag';
+
+  @override
+  String get crowdTooHigh => 'Te hoog';
 }

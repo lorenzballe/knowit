@@ -2154,5 +2154,21 @@
   "renewCancelAndroid": "自動更新されます。Google Playからいつでも解約できます。",
   "learnForShelf": "学びたいこと：{skill}",
   "learnForLine": "学びたいことのためのカード、本、ミニコース。",
-  "libraryForYou": "おすすめ"
+  "libraryForYou": "おすすめ",
+  "crowdTitle": "読者の答え",
+  "crowdTodayTitle": "今日のプレイヤーの答え",
+  "crowdSidesTitle": "ほかの人の意見",
+  "crowdRight": "{pct}%が正解",
+  "crowdAnswers": "{n, plural, other{{count}件の回答}}",
+  "crowdPlayers": "{n, plural, other{今日のプレイヤー{count}人}}",
+  "crowdFewSoFar": "{n, plural, other{これまでに{count}人が回答しました。}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "あなた",
+  "crowdRightAnswer": "正解",
+  "crowdAnswerMark": "正解",
+  "crowdMedian": "中央値：{value}",
+  "crowdAverage": "平均：{value}",
+  "crowdSameSide": "{pct}%があなたと同じ側",
+  "crowdTooLow": "低すぎ",
+  "crowdTooHigh": "高すぎ"
 }

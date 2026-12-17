@@ -13046,6 +13046,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For you'**
   String get libraryForYou;
+
+  /// On the back of an answered card, and over the panel it opens: how all the readers who answered this card answered it. Counted anonymously.
+  ///
+  /// In en, this message translates to:
+  /// **'How readers answered'**
+  String get crowdTitle;
+
+  /// Over the same panel on a card of today's challenge: how everybody who played the same cards today answered this one.
+  ///
+  /// In en, this message translates to:
+  /// **'How today\'s players answered'**
+  String get crowdTodayTitle;
+
+  /// Over the same panel on a debate card (Pick a side), where nothing is right or wrong: which side the other readers took.
+  ///
+  /// In en, this message translates to:
+  /// **'What others say'**
+  String get crowdSidesTitle;
+
+  /// Large, at the top of the panel: the share of everybody who answered that got it right. pct is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% got it right'**
+  String crowdRight(int pct);
+
+  /// Under it: how many answered, all readers. count is n already formatted with the language's digit grouping ('12,000').
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 answer} other{{count} answers}}'**
+  String crowdAnswers(int n, String count);
+
+  /// Under it, on today's challenge: how many played today. count is n formatted with digit grouping.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 player today} other{{count} players today}}'**
+  String crowdPlayers(int n, String count);
+
+  /// Under 'Too few answers yet to compare', when too few have answered a card for the breakdown to mean anything: how many have so far. count is n formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 reader has answered so far.} other{{count} readers have answered so far.}}'**
+  String crowdFewSoFar(int n, String count);
+
+  /// A share in per cent, as the language writes one: '64%', '64 %'.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}%'**
+  String crowdPct(int pct);
+
+  /// Beside the reader's own option or guess among everybody's. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get crowdYou;
+
+  /// For screen readers, beside the option that is right.
+  ///
+  /// In en, this message translates to:
+  /// **'Right answer'**
+  String get crowdRightAnswer;
+
+  /// Under the column of the right answer in the chart of everybody's guesses. One short word.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get crowdAnswerMark;
+
+  /// Under the chart of everybody's numbers: the middle guess. value is a number with its unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle guess: {value}'**
+  String crowdMedian(String value);
+
+  /// Under the chart of everybody's guesses of a share: the average guess. value is a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average guess: {value}'**
+  String crowdAverage(String value);
+
+  /// Large, at the top of the panel on a debate: the share of readers who took the same side as the reader. pct is a whole number.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% took your side'**
+  String crowdSameSide(int pct);
+
+  /// Under the left end of the chart of guesses: guesses far below the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Too low'**
+  String get crowdTooLow;
+
+  /// Under the right end of the chart of guesses: guesses far above the answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Too high'**
+  String get crowdTooHigh;
 }
 
 class _AppLocalizationsDelegate
