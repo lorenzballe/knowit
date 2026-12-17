@@ -8615,6 +8615,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get playerPlaying => 'ÇALIYOR';
 
   @override
+  String get playerPreparing => 'HAZIRLANIYOR';
+
+  @override
+  String get playerPaused => 'DURAKLATILDI';
+
+  @override
+  String get playerContinueListening => 'DİNLEMEYE DEVAM ET';
+
+  @override
   String get playerPlayingFromQueue => 'SIRANDAN ÇALIYOR';
 
   @override

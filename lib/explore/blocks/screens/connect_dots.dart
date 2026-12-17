@@ -465,7 +465,7 @@ class _Constellation extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.body(
-                          size: 10.5,
+                          size: 12,
                           weight: FontWeight.w600,
                           height: 1.1,
                           color: p.ink.withValues(alpha: 0.72),
@@ -568,7 +568,7 @@ class _Meeting extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.label(
-                      size: 9,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 1.2,
                       color: ink,

@@ -289,7 +289,7 @@ class PathMore extends StatelessWidget {
                 .pathCardOf(kPathFree + 1, path.cards.length)
                 .toUpperCase(),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.2,
               color: ink.withValues(alpha: 0.72),
@@ -338,7 +338,7 @@ class PathMore extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 1.2,
               color: ink.withValues(alpha: 0.72),
@@ -492,7 +492,7 @@ class _PathTile extends StatelessWidget {
                       child: Text(
                         context.l10n.pathFree(kPathFree),
                         style: AppText.label(
-                          size: 9.5,
+                          size: 12,
                           weight: FontWeight.w700,
                           color: ink,
                         ),
@@ -531,7 +531,7 @@ class _PathTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.label(
-                  size: 9.5,
+                  size: 12,
                   weight: FontWeight.w700,
                   spacing: 1.1,
                   color: ink.withValues(alpha: 0.7),

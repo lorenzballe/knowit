@@ -739,10 +739,17 @@ class _SixtyClaim extends StatelessWidget {
           : null,
       child: Semantics(
         liveRegion: true,
-        child: SubjectWords(
-          text: claimOf(pill),
-          ink: pill.ink,
-          alignment: const Alignment(-1, -0.1),
+        // Set from the head down, the way a page is read, and larger than a
+        // card of the day sets its question: the card is the whole round,
+        // so the claim takes the room it has rather than floating in the
+        // middle of a band of colour.
+        child: LayoutBuilder(
+          builder: (context, box) => SubjectWords(
+            text: claimOf(pill),
+            ink: pill.ink,
+            max: (box.maxWidth * 0.118).clamp(28.0, 40.0),
+            alignment: Alignment.topLeft,
+          ),
         ),
       ),
     );

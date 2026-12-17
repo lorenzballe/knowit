@@ -641,7 +641,6 @@ class DeckEnd extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(34),
-        border: Border.all(color: p.line),
       ),
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
       child: Column(
@@ -663,7 +662,6 @@ class DeckEnd extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: pill.color,
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: p.line, width: 0),
                       ),
                     ),
                 ],
@@ -885,8 +883,8 @@ class DoneBadge extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: color.withValues(alpha: 0.16),
-        border: Border.all(color: color.withValues(alpha: 0.42), width: 1),
+        // Filled, no ring round it.
+        color: color.withValues(alpha: 0.2),
       ),
       alignment: Alignment.center,
       child: Icon(Icons.check_rounded, size: size * 0.66, color: color),

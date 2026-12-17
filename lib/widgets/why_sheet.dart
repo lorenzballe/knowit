@@ -316,9 +316,9 @@ class _MovePanel extends StatelessWidget {
           Text(
             l.whyTrains(moveName(l, move)).toUpperCase(),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
-              spacing: 1.1,
+              spacing: 1.0,
               color: ink.withValues(alpha: 0.62),
             ),
           ),
@@ -341,7 +341,7 @@ class _MovePanel extends StatelessWidget {
                   record,
                   key: const ValueKey('why-record'),
                   style: AppText.body(
-                    size: 13,
+                    size: 14,
                     weight: FontWeight.w500,
                     height: 1.3,
                     color: ink.withValues(alpha: 0.78),
@@ -361,8 +361,11 @@ class _MovePanel extends StatelessWidget {
                           margin: const EdgeInsets.only(left: 4),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: i < mastery.right ? ink : Colors.transparent,
-                            border: Border.all(color: ink, width: 1.5),
+                            // Filled either way, the missed ones faint: a
+                            // ring drawn round nothing read as an outline.
+                            color: i < mastery.right
+                                ? ink
+                                : ink.withValues(alpha: 0.22),
                           ),
                         ),
                     ],

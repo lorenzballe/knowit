@@ -470,7 +470,7 @@ class PlayedBox extends StatelessWidget {
                           Text(
                             stats[i].$2,
                             style: AppText.body(
-                              size: 10.5,
+                              size: 12,
                               weight: FontWeight.w500,
                               height: 1.3,
                               color: pal.ink.withValues(alpha: 0.5),

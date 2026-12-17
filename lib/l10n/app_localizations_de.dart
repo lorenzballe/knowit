@@ -8807,6 +8807,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get playerPlaying => 'WIRD ABGESPIELT';
 
   @override
+  String get playerPreparing => 'WIRD VORBEREITET';
+
+  @override
+  String get playerPaused => 'PAUSIERT';
+
+  @override
+  String get playerContinueListening => 'WEITERHÖREN';
+
+  @override
   String get playerPlayingFromQueue => 'AUS DEINER WARTESCHLANGE';
 
   @override

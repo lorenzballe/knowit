@@ -323,7 +323,7 @@ class WeekStrip extends StatelessWidget {
                 Text(
                   letters[day.weekday % 7],
                   style: AppText.label(
-                    size: 10,
+                    size: 12,
                     color: labelColor ?? context.p.inkFaint,
                   ),
                 ),
@@ -336,7 +336,7 @@ class WeekStrip extends StatelessWidget {
   }
 }
 
-/// White rounded card with a hairline border — the default surface on paper.
+/// White rounded card, a fill and no outline — the default surface on paper.
 class PaperCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -355,7 +355,6 @@ class PaperCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.p.surfaceRaised,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: context.p.line),
       ),
       child: child,
     );

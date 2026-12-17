@@ -1316,7 +1316,7 @@ class _Calibration extends StatelessWidget {
               _upperIn(context, context.l10n.earlyReadingTag),
               key: const ValueKey('calibration-early'),
               style: AppText.label(
-                size: 10.5,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.4,
                 color: context.p.inkMuted,
@@ -1344,7 +1344,7 @@ class _Calibration extends StatelessWidget {
                   )
                 : context.l10n.acrossNAnswersHowSure(app.calibratedAnswers),
             style: AppText.body(
-              size: 12.5,
+              size: 14,
               height: 1.4,
               color: context.p.inkMuted,
             ),
@@ -1355,7 +1355,7 @@ class _Calibration extends StatelessWidget {
           Text(
             context.l10n.perfectlyCalibratedLine,
             style: AppText.body(
-              size: 11.5,
+              size: 13,
               height: 1.4,
               color: context.p.inkFaint,
             ),
@@ -1555,7 +1555,7 @@ class _PlusCard extends StatelessWidget {
                 child: Text(
                   context.l10n.plusNameCaps,
                   style: AppText.label(
-                    size: 9.5,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.1,
                     color: context.p.onInverse,

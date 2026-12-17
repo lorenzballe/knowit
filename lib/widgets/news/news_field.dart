@@ -240,7 +240,6 @@ class NewsField extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radius),
-              border: Border.all(color: p.line),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -266,13 +265,7 @@ class NewsField extends StatelessWidget {
           ground: p.surfaceRaised,
           strength: p.isDark ? strength : strength * 0.6,
         ),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(radius),
-            border: Border.all(color: p.line),
-          ),
-          child: child,
-        ),
+        child: child,
       ),
     );
   }
@@ -280,7 +273,7 @@ class NewsField extends StatelessWidget {
 
 /// A desk's name in small capitals, after a dot in its colour.
 class NewsDeskTag extends StatelessWidget {
-  const NewsDeskTag({super.key, required this.desk, this.size = 11});
+  const NewsDeskTag({super.key, required this.desk, this.size = 12});
 
   final NewsDesk desk;
   final double size;
@@ -403,10 +396,7 @@ class NewsPlay extends StatelessWidget {
       child: Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          color: context.p.ink,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: context.p.ink, shape: BoxShape.circle),
         child: Icon(
           Icons.play_arrow_rounded,
           size: size * 0.62,
@@ -480,7 +470,7 @@ class NewsRowCard extends StatelessWidget {
                         child: Text(
                           context.l10n.newsLead.toUpperCase(),
                           style: AppText.label(
-                            size: 10,
+                            size: 12,
                             spacing: 1.1,
                             color: p.ink,
                           ),
@@ -497,7 +487,7 @@ class NewsRowCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.label(
-                    size: 10.5,
+                    size: 12,
                     spacing: 1.0,
                     color: p.inkMuted,
                   ),

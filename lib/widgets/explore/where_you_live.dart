@@ -27,6 +27,7 @@ class WhereYouLiveAsk extends StatelessWidget {
         key: const ValueKey('where-you-live-ask'),
         radius: 26,
         glowHeight: 220,
+        rim: false,
         glow: const [Color(0xFF00D451), Color(0xFF00A6FF), Color(0xFFFF2D5F)],
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
@@ -42,7 +43,7 @@ class WhereYouLiveAsk extends StatelessWidget {
                     child: Text(
                       l.whereYouLiveAsk,
                       style: AppText.body(
-                        size: 13.5,
+                        size: 14,
                         weight: FontWeight.w500,
                         height: 1.4,
                         color: p.inkMuted,

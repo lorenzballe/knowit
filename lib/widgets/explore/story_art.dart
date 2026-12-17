@@ -1022,7 +1022,7 @@ class _Draw {
             text: TextSpan(
               text: it.text,
               style: AppText.label(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w800,
                 color: k.paper,
                 spacing: 1,

@@ -8792,6 +8792,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get playerPlaying => 'SPEELT AF';
 
   @override
+  String get playerPreparing => 'WORDT VOORBEREID';
+
+  @override
+  String get playerPaused => 'GEPAUZEERD';
+
+  @override
+  String get playerContinueListening => 'VERDER LUISTEREN';
+
+  @override
   String get playerPlayingFromQueue => 'UIT JE WACHTRIJ';
 
   @override

@@ -171,7 +171,7 @@ class StepTile extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: AppText.label(
-                      size: 9,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 1.2,
                       height: 1,
@@ -483,22 +483,27 @@ class OtherSideTile extends StatelessWidget {
                         horizontal: 8,
                         vertical: 5,
                       ),
+                      // A stamp on a fill of the card's ink, never wider
+                      // than half the card: at the largest text a step
+                      // smaller rather than pushing the subject off.
+                      constraints: BoxConstraints(maxWidth: size.width * 0.5),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(7),
-                        border: Border.all(
-                          color: p.ink.withValues(alpha: 0.5),
-                          width: 2,
-                        ),
+                        color: p.ink.withValues(alpha: 0.14),
                       ),
-                      child: Text(
-                        upper(context, l.purposeYouSaid(mine)),
-                        maxLines: 1,
-                        style: AppText.label(
-                          size: 9,
-                          weight: FontWeight.w700,
-                          spacing: 1,
-                          height: 1,
-                          color: p.ink,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          upper(context, l.purposeYouSaid(mine)),
+                          maxLines: 1,
+                          style: AppText.label(
+                            size: 12,
+                            weight: FontWeight.w700,
+                            spacing: 1,
+                            height: 1,
+                            color: p.ink,
+                          ),
                         ),
                       ),
                     ),

@@ -327,7 +327,7 @@ class _Head extends StatelessWidget {
                                 )
                                 .toUpperCase(),
                             style: AppText.label(
-                              size: 11,
+                              size: 12,
                               weight: FontWeight.w700,
                               spacing: 1.1,
                               color: ink.withValues(alpha: 0.8),
@@ -470,7 +470,7 @@ class _Row extends StatelessWidget {
             child: Text(
               l.pathFreeTag.toUpperCase(),
               style: AppText.label(
-                size: 10,
+                size: 12,
                 weight: FontWeight.w800,
                 spacing: 0.6,
                 color: style.ink,
@@ -481,18 +481,15 @@ class _Row extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Material(
-        color: next ? p.surfaceRaised : Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: next
-              ? BorderSide(
-                  color: p.isDark
-                      ? style.color.withValues(alpha: 0.9)
-                      : p.ink.withValues(alpha: 0.8),
-                  width: 1.4,
-                )
-              : BorderSide.none,
-        ),
+        // The card to read next stands on a wash of its subject's colour,
+        // not inside a line.
+        color: next
+            ? Color.alphaBlend(
+                style.color.withValues(alpha: p.isDark ? 0.2 : 0.14),
+                p.surfaceRaised,
+              )
+            : Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: onTap,

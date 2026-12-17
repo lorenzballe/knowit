@@ -391,27 +391,46 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
     // The title, and the subject over it with a short rule.
     final String? title = spec.title;
     if (title != null) {
-      // A long word is set smaller rather than broken in two.
+      // A long word is set smaller rather than broken in two, down to a
+      // floor; one still too wide there breaks where its name allows (a
+      // hyphen of its own, or a soft hyphen: "Wirtschafts-nachrichten"),
+      // never at an arbitrary letter.
       double big = s * (tall ? 0.17 : 0.118);
+      TextStyle styleAt(double size) =>
+          AppText.display(size: size, weight: FontWeight.w600);
+      double widest(double size, {bool soft = false}) {
+        double most = 0;
+        for (final String w0 in title.split(' ')) {
+          // With [soft], a soft hyphen is a place it breaks, with a hyphen.
+          final String w = soft
+              ? w0.replaceAll('\u00AD', '-')
+              : w0.replaceAll('\u00AD', '');
+          for (final String part in w.split(RegExp('(?<=-)'))) {
+            final TextPainter m = TextPainter(
+              text: TextSpan(text: part, style: styleAt(size)),
+              textDirection: TextDirection.ltr,
+            )..layout();
+            most = math.max(most, m.width);
+          }
+        }
+        return most;
+      }
+
       if (tall) {
-        final String longest = title
-            .split(' ')
-            .fold('', (String m, String w) => w.length > m.length ? w : m);
-        for (int i = 0; i < 8; i++) {
-          final TextPainter w = TextPainter(
-            text: TextSpan(
-              text: longest,
-              style: AppText.display(size: big, weight: FontWeight.w600),
-            ),
-            textDirection: TextDirection.ltr,
-          )..layout();
-          if (w.width <= room) break;
-          big *= 0.92;
+        final double floor = big * 0.75;
+        while (big > floor && widest(big) > room) {
+          big = math.max(floor, big * 0.94);
+        }
+        // Past the floor only for a part between soft hyphens that is
+        // still too wide: smaller, never broken at a letter.
+        while (big > s * 0.085 && widest(big, soft: true) > room) {
+          big *= 0.95;
         }
       }
+      final String set = breakAtSoftHyphens(title, styleAt(big), room);
       final TextPainter t = TextPainter(
         text: TextSpan(
-          text: title,
+          text: set,
           style:
               AppText.display(
                 size: big,
@@ -437,11 +456,14 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
       t.paint(canvas, Offset(left, ty));
       final String? eyebrow = spec.eyebrow;
       if (eyebrow != null) {
-        final TextPainter e = TextPainter(
+        // Never under 12 points where a reader is meant to read it, unless
+        // a long one (an author's whole name) fits only smaller.
+        final double least = s * (tall ? 0.062 : 0.04);
+        TextPainter eyebrowAt(double size) => TextPainter(
           text: TextSpan(
             text: eyebrow.toUpperCase(),
             style: AppText.label(
-              size: s * (tall ? 0.062 : 0.04),
+              size: size,
               spacing: s * 0.008,
               weight: FontWeight.w700,
               color: Colors.white.withValues(alpha: 0.82),
@@ -451,6 +473,10 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
           maxLines: 1,
           ellipsis: '…',
         )..layout(maxWidth: room);
+        TextPainter e = eyebrowAt(math.max(small ? 0 : 12, least));
+        while (e.didExceedMaxLines && e.text!.style!.fontSize! > least) {
+          e = eyebrowAt(math.max(least, e.text!.style!.fontSize! * 0.94));
+        }
         final double ey = ty - e.height - s * (tall ? 0.05 : 0.025);
         e.paint(canvas, Offset(left, ey));
         if (tall) {
@@ -532,13 +558,6 @@ class ShelfCover extends StatelessWidget {
             ),
           ],
         ),
-        foregroundDecoration: BoxDecoration(
-          borderRadius: br,
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.12),
-            width: 0.5,
-          ),
-        ),
         child: ClipRRect(
           borderRadius: br,
           child: Stack(
@@ -587,7 +606,7 @@ class _CornerLabel extends StatelessWidget {
       overflow: TextOverflow.ellipsis,
       textScaler: TextScaler.noScaling,
       style: AppText.label(
-        size: strong ? 9 : 8.5,
+        size: 12,
         weight: strong ? FontWeight.w800 : FontWeight.w600,
         spacing: 0.1,
         height: 1.15,
@@ -595,14 +614,10 @@ class _CornerLabel extends StatelessWidget {
       ),
     );
     return Container(
-      padding: const EdgeInsets.fromLTRB(6, 3.5, 7, 3.5),
+      padding: const EdgeInsets.fromLTRB(7, 4.5, 8, 4.5),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.34),
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.22),
-          width: 0.6,
-        ),
+        color: Colors.black.withValues(alpha: 0.4),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -610,10 +625,10 @@ class _CornerLabel extends StatelessWidget {
         children: [
           if (icon != null) ...[
             Padding(
-              padding: const EdgeInsets.only(top: 0.5),
-              child: Icon(icon, size: 10, color: Colors.white),
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(icon, size: 12, color: Colors.white),
             ),
-            const SizedBox(width: 3),
+            const SizedBox(width: 4),
           ],
           Flexible(
             child: Column(
@@ -646,16 +661,9 @@ class CourseCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final BorderRadius br = BorderRadius.circular(radius ?? size * 0.12);
-    return Container(
+    return SizedBox(
       width: size,
       height: size,
-      foregroundDecoration: BoxDecoration(
-        borderRadius: br,
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.1),
-          width: 0.5,
-        ),
-      ),
       child: ClipRRect(
         borderRadius: br,
         child: RepaintBoundary(
@@ -678,4 +686,38 @@ class _CoverPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CoverPainter old) => old.spec != spec;
+}
+
+/// [text] as it is set in [room] at [style]: a word too wide for a line of
+/// its own breaks at its soft hyphens (U+00AD), each break shown with a
+/// hyphen, as late as the line allows; every other soft hyphen is dropped.
+String breakAtSoftHyphens(String text, TextStyle style, double room) {
+  if (!text.contains('\u00AD')) return text;
+  double width(String t) => (TextPainter(
+    text: TextSpan(text: t, style: style),
+    textDirection: TextDirection.ltr,
+  )..layout()).width;
+  final List<String> words = [];
+  for (final String word in text.split(' ')) {
+    final String whole = word.replaceAll('\u00AD', '');
+    if (!word.contains('\u00AD') || width(whole) <= room) {
+      words.add(whole);
+      continue;
+    }
+    final List<String> parts = word.split('\u00AD');
+    final List<String> lines = [];
+    String line = parts.first;
+    for (final String part in parts.skip(1)) {
+      if (width('$line$part-') <= room ||
+          (parts.last == part && width('$line$part') <= room)) {
+        line += part;
+      } else {
+        lines.add('$line-');
+        line = part;
+      }
+    }
+    lines.add(line);
+    words.add(lines.join('\n'));
+  }
+  return words.join(' ');
 }

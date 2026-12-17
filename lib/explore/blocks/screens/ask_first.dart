@@ -325,7 +325,6 @@ class _AskState extends State<_Ask> {
       decoration: BoxDecoration(
         color: p.ink.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: p.ink.withValues(alpha: 0.14)),
       ),
       child: Row(
         children: [

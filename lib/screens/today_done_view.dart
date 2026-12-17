@@ -476,9 +476,9 @@ class _TodayDoneViewState extends State<TodayDoneView>
       context.l10n.countWord('${deck.length}').toUpperCase(),
     );
     final TextStyle eyebrowStyle = AppText.label(
-      size: 10.5,
+      size: 12,
       weight: FontWeight.w700,
-      spacing: 1.6,
+      spacing: 1.4,
       color: ink.withValues(alpha: 0.4),
     );
     final Widget eyebrow = Text(
@@ -2366,13 +2366,16 @@ class _Aside extends StatelessWidget {
               text,
               key: const ValueKey('shelf-aside'),
               maxLines: 2,
-              minSize: 11,
+              minSize: 12,
               textAlign: centred ? TextAlign.center : TextAlign.start,
+              // Read, not glimpsed: at twelve and two fifths of the ink it
+              // was the faintest line on the screen and the one that says
+              // what to do.
               style: AppText.body(
-                size: 12,
+                size: 14,
                 weight: FontWeight.w500,
                 height: 1.25,
-                color: context.p.ink.withValues(alpha: 0.42),
+                color: context.p.ink.withValues(alpha: 0.56),
               ),
             ),
           );

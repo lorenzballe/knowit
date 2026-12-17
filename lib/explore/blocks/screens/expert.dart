@@ -378,7 +378,7 @@ class _ExpertShelf extends StatelessWidget {
                             child: Text(
                               upper(context, expert.kicker),
                               style: AppText.label(
-                                size: 9.5,
+                                size: 12,
                                 weight: FontWeight.w700,
                                 spacing: 1.3,
                                 height: 1.2,

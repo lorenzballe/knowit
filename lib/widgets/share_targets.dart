@@ -261,7 +261,11 @@ class _ShareTargetsState extends State<ShareTargets>
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    final Color plain = p.isDark ? const Color(0xFF2A2A30) : Colors.white;
+    // Filled, never ringed: on paper the page's ink let down over it, where
+    // a white disc needed a hairline to stand off the sheet.
+    final Color plain = p.isDark
+        ? const Color(0xFF2A2A30)
+        : Color.alphaBlend(p.ink.withValues(alpha: 0.07), p.surface);
     final bool insta = _has(ShareApp.instagram);
     final List<Widget> targets = [
       if (_has(ShareApp.whatsapp))
@@ -290,7 +294,7 @@ class _ShareTargetsState extends State<ShareTargets>
           mark: insta
               ? const BrandMark(BrandMarkKind.instagram, size: _kMark)
               : null,
-          fill: _Fill(plain, outline: p.line),
+          fill: _Fill(plain),
           icon: Icons.image_outlined,
           iconColor: insta ? Colors.white : p.ink,
           waiting: widget.busy,
@@ -312,7 +316,7 @@ class _ShareTargetsState extends State<ShareTargets>
       _Target(
         key: widget.copyKey ?? const ValueKey('share-target-copy'),
         label: _copied ? l.shareCopied : l.shareCopyLink,
-        fill: _Fill(_copied ? p.ink : plain, outline: _copied ? null : p.line),
+        fill: _Fill(_copied ? p.ink : plain),
         icon: _copied ? Icons.check_rounded : Icons.link_rounded,
         iconColor: _copied ? ShareSheetFrame.colorOf(context) : p.ink,
         onTap: _copy,
@@ -320,7 +324,7 @@ class _ShareTargetsState extends State<ShareTargets>
       _Target(
         key: widget.moreKey ?? const ValueKey('share-target-more'),
         label: l.more,
-        fill: _Fill(plain, outline: p.line),
+        fill: _Fill(plain),
         icon: Icons.more_horiz_rounded,
         iconColor: p.ink,
         onTap: () async {
@@ -370,9 +374,8 @@ class _ShareTargetsState extends State<ShareTargets>
 const double _kMark = 52;
 
 class _Fill {
-  const _Fill(this.color, {this.outline});
+  const _Fill(this.color);
   final Color color;
-  final Color? outline;
 }
 
 /// One target rising into its place, a moment after the one before it.
@@ -460,9 +463,6 @@ class _TargetState extends State<_Target> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: fill.color,
-              border: fill.outline == null
-                  ? null
-                  : Border.all(color: fill.outline!, width: 1),
             ),
             alignment: Alignment.center,
             child: widget.waiting

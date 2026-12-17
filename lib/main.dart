@@ -2657,7 +2657,6 @@ class _AstutoTabBar extends StatelessWidget {
           // A little less round than a pill: 26 on the bar and 16 on the lit
           // tab, the pair chosen on the tab-bar sheet (107b).
           borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: context.p.line),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(
@@ -2722,7 +2721,7 @@ class _AstutoTabBar extends StatelessWidget {
                               softWrap: false,
                               overflow: TextOverflow.ellipsis,
                               style: AppText.body(
-                                size: 10.5,
+                                size: 12,
                                 weight: on > 0.5
                                     ? FontWeight.w700
                                     : FontWeight.w500,

@@ -717,7 +717,7 @@ class _StoryPlayerState extends State<StoryPlayer>
             child: Text(
               upper(context, context.l10n.subjectOf(p.topic)),
               style: AppText.label(
-                size: 11,
+                size: 12,
                 spacing: 1.4,
                 color: p.ink.withValues(alpha: 0.72),
               ),
@@ -882,7 +882,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                     Text(
                       upper(context, l.barMoveCaps),
                       style: AppText.label(
-                        size: 11,
+                        size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.6,
                         color: p.ink.withValues(alpha: 0.66),
@@ -1366,7 +1366,7 @@ class _StagedBeat extends StatelessWidget {
   bool get _landed => stop == scene.outcomeAt;
 
   TextStyle _kicker() => AppText.label(
-    size: 11,
+    size: 12,
     weight: FontWeight.w700,
     spacing: 1.6,
     color: ink.withValues(alpha: 0.7),
@@ -1380,7 +1380,7 @@ class _StagedBeat extends StatelessWidget {
     color: ink.withValues(alpha: 0.82),
   );
   TextStyle _you() => AppText.label(
-    size: 10,
+    size: 12,
     weight: FontWeight.w800,
     spacing: 1.4,
     color: ground,

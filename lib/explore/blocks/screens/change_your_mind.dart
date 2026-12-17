@@ -276,7 +276,7 @@ class _Claim extends StatelessWidget {
             Text(
               upper(context, l.screensMindKnow),
               style: AppText.label(
-                size: 9,
+                size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.2,
                 color: sub,
@@ -368,7 +368,7 @@ class _Scale extends StatelessWidget {
         ? ink.withValues(alpha: 0.5)
         : ink.withValues(alpha: 0.7);
     final TextStyle ends = AppText.body(
-      size: 10,
+      size: 12,
       weight: FontWeight.w600,
       height: 1.2,
       color: sub,
@@ -387,7 +387,7 @@ class _Scale extends StatelessWidget {
                 child: Text(
                   upper(context, title),
                   style: AppText.label(
-                    size: 9,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.2,
                     height: 1.2,
@@ -402,7 +402,7 @@ class _Scale extends StatelessWidget {
                   said,
                   textAlign: TextAlign.end,
                   style: AppText.body(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w700,
                     height: 1.2,
                     color: ink,

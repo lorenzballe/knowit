@@ -2185,10 +2185,8 @@ class _RenewalTerms extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final TextStyle style = _smallPrintStyle(context).copyWith(
-      fontSize: 12,
-      color: context.p.ink.withValues(alpha: 0.55),
-    );
+    final TextStyle style = _smallPrintStyle(context)
+        .copyWith(fontSize: 12, color: context.p.ink.withValues(alpha: 0.55));
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
@@ -2863,7 +2861,7 @@ class _FeatureList extends StatelessWidget {
                         child: Text(
                           l.perkNew,
                           style: AppText.label(
-                            size: 9,
+                            size: 12,
                             weight: FontWeight.w800,
                             spacing: 1,
                             height: 1.1,
@@ -3196,7 +3194,7 @@ class _PlanTile extends StatelessWidget {
                       child: Text(
                         badge!,
                         style: AppText.label(
-                          size: 10,
+                          size: 12,
                           weight: FontWeight.w700,
                           spacing: 1.4,
                           height: 1,
@@ -3893,7 +3891,7 @@ class _PlanRow extends StatelessWidget {
                               child: Text(
                                 chip!,
                                 style: AppText.label(
-                                  size: 9.5,
+                                  size: 12,
                                   weight: FontWeight.w800,
                                   spacing: 0.8,
                                   height: 1,
@@ -4045,7 +4043,7 @@ class _Compare extends StatelessWidget {
     final p = context.p;
     final Color accent = _accent(p);
     final TextStyle head = AppText.label(
-      size: 11,
+      size: 12,
       weight: FontWeight.w800,
       spacing: 0.6,
       height: 1.2,

@@ -128,7 +128,7 @@ class SeriesRow extends StatelessWidget {
                   Text(
                     context.l10n.seriesMeta(s.cards.length, minutes),
                     style: AppText.body(
-                      size: 11.5,
+                      size: 12,
                       weight: FontWeight.w600,
                       height: 1,
                       color: ink.withValues(alpha: 0.5),
@@ -150,7 +150,7 @@ class SeriesRow extends StatelessWidget {
                           child: Text(
                             '${k + 1}',
                             style: AppText.body(
-                              size: 10,
+                              size: 12,
                               weight: FontWeight.w700,
                               height: 1,
                               color: s.cards[k].ink,

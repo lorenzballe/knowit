@@ -855,7 +855,7 @@ class _Half extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: AppText.body(
-              size: 11.5,
+              size: 12,
               weight: FontWeight.w600,
               height: 1,
               color: ink.withValues(alpha: 0.55),
@@ -887,7 +887,7 @@ class _Half extends StatelessWidget {
               Text(
                 sub!,
                 style: AppText.body(
-                  size: 11,
+                  size: 12,
                   weight: FontWeight.w500,
                   height: 1.3,
                   color: ink.withValues(alpha: 0.45),
@@ -1745,7 +1745,7 @@ class _PointsOffTile extends StatelessWidget {
                   l.journeyRungOrLess(rungName(context, top), sharp),
                 ),
                 style: AppText.body(
-                  size: 9.5,
+                  size: 12,
                   weight: FontWeight.w700,
                   height: 1,
                   spacing: 1.2,
@@ -1759,7 +1759,7 @@ class _PointsOffTile extends StatelessWidget {
             Text(
               l.journeyOffNotYet(toGo),
               style: AppText.body(
-                size: 11,
+                size: 14,
                 weight: FontWeight.w500,
                 height: 1.35,
                 color: ink.withValues(alpha: 0.45),
@@ -1997,7 +1997,7 @@ class _MissingTile extends StatelessWidget {
           Text(
             context.l10n.movesYouKeepMissing,
             style: AppText.body(
-              size: 11.5,
+              size: 13,
               weight: FontWeight.w600,
               height: 1,
               color: ink.withValues(alpha: 0.55),
@@ -2325,7 +2325,7 @@ class _MemoryTile extends StatelessWidget {
           Text(
             after,
             style: AppText.body(
-              size: 10.5,
+              size: 12,
               weight: FontWeight.w500,
               height: 1.3,
               color: ink.withValues(alpha: 0.5),
@@ -2593,7 +2593,7 @@ class _DaysTile extends StatelessWidget {
                 Text(
                   mostly,
                   style: AppText.body(
-                    size: 11.5,
+                    size: 12,
                     weight: FontWeight.w600,
                     height: 1,
                     color: ink.withValues(alpha: 0.5),

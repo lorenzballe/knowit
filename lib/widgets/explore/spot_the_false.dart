@@ -300,7 +300,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
                             'spot-${p.id}-${truth ? 'true' : 'false'}',
                           ),
                           style: AppText.label(
-                            size: 9.5,
+                            size: 12,
                             weight: FontWeight.w700,
                             spacing: 1.2,
                             height: 1.2,
@@ -316,7 +316,7 @@ class _SpotTheFalseBlockState extends State<SpotTheFalseBlock> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppText.label(
-                          size: 9,
+                          size: 12,
                           weight: FontWeight.w700,
                           spacing: 1.2,
                           height: 1.2,

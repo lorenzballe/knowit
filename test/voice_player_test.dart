@@ -416,6 +416,7 @@ void main() {
     await t.pumpWidget(
       MaterialApp(
         theme: buildAstutoTheme(Brightness.dark),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
         home: const Scaffold(body: ContinueListeningCard()),
       ),
     );

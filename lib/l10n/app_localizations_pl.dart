@@ -9416,6 +9416,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get playerPlaying => 'ODTWARZANIE';
 
   @override
+  String get playerPreparing => 'PRZYGOTOWYWANIE';
+
+  @override
+  String get playerPaused => 'WSTRZYMANO';
+
+  @override
+  String get playerContinueListening => 'SŁUCHAJ DALEJ';
+
+  @override
   String get playerPlayingFromQueue => 'Z TWOJEJ KOLEJKI';
 
   @override

@@ -310,7 +310,7 @@ class _DidYouKnowState extends State<DidYouKnow>
   ) {
     final l = context.l10n;
     final TextStyle foot = AppText.label(
-      size: 9,
+      size: 12,
       weight: FontWeight.w700,
       spacing: 1.2,
       color: subOn(p),

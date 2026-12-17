@@ -8371,6 +8371,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get playerPlaying => '재생 중';
 
   @override
+  String get playerPreparing => '준비 중';
+
+  @override
+  String get playerPaused => '일시정지됨';
+
+  @override
+  String get playerContinueListening => '이어 듣기';
+
+  @override
   String get playerPlayingFromQueue => '대기열에서 재생 중';
 
   @override

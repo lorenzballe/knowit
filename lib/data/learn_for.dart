@@ -126,3 +126,83 @@ List<CardBook> booksForSkill(Skill skill, List<CardBook> books) {
   ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
   return [for (final (_, _, CardBook b) in ranked) b];
 }
+
+/// The books the Books shelf leads with for a reader aiming at [aims]:
+/// the week's book ([weekly]) and the first [count] of the row under it,
+/// the ones a reader sees without scrolling it (books_block.dart orders
+/// the row the same way: the reader's areas first, [favouring]).
+Set<String> booksShelfLead(
+  List<CardBook> books,
+  String? weekly,
+  List<Goal> aims, {
+  int count = 4,
+}) => {
+  if (weekly != null && books.any((b) => b.id == weekly)) weekly,
+  for (final CardBook b in favouring([
+    for (final CardBook b in books)
+      if (b.id != weekly) b,
+  ], aims).take(count))
+    b.id,
+};
+
+/// The books [skill]'s shelf can draw on, of [books]: its own
+/// ([booksForSkill]), then the other books of its subjects, so a shelf
+/// whose closest books the page shows already still has some of its own.
+List<CardBook> booksNearSkill(Skill skill, List<CardBook> books) {
+  final List<CardBook> own = booksForSkill(skill, books);
+  final Set<String> ids = {for (final CardBook b in own) b.id};
+  return [
+    ...own,
+    for (final CardBook b in books)
+      if (!ids.contains(b.id) &&
+          skill.subjects.contains(topicKeyForName(b.first.topic)))
+        b,
+  ];
+}
+
+/// The books [skill]'s shelf shows on the reader's day, [limit] at most:
+/// the books near it ([booksNearSkill]) less the ones the page shows
+/// already — the Books shelf's lead, and the books of the day's skills
+/// whose shelves come before it ([skillsOfDay], in the order they are
+/// placed) — so one cover is never met twice a scroll apart. None when
+/// the page shows them all: the shelf keeps its cards and courses.
+List<CardBook> booksOfSkillShelf(Skill skill, AppState app, {int limit = 8}) {
+  final List<CardBook> all = booksOf(PillBank.live, today: app.today);
+  final Set<String> shown = booksShelfLead(
+    all,
+    bookOfTheWeek(PillBank.live, app.today),
+    app.aims,
+  );
+  List<CardBook> of(Skill s) => [
+    for (final CardBook b in booksNearSkill(s, all))
+      if (!shown.contains(b.id)) b,
+  ].take(limit).toList();
+  for (final Skill s in skillsOfDay(learnSkillsOf(app), app.today)) {
+    final List<CardBook> mine = of(s);
+    if (s == skill) return mine;
+    shown.addAll(mine.map((b) => b.id));
+  }
+  return of(skill);
+}
+
+/// The books Explore for every subject shows before the rows further down
+/// (Learn's books): the Books shelf's lead and the books of the day's
+/// shelves of what the reader wants to learn.
+Set<String> booksShownOnPage(AppState app) {
+  final List<CardBook> all = booksOf(PillBank.live, today: app.today);
+  return {
+    ...booksShelfLead(all, bookOfTheWeek(PillBank.live, app.today), app.aims),
+    for (final Skill s in skillsOfDay(learnSkillsOf(app), app.today))
+      for (final CardBook b in booksOfSkillShelf(s, app)) b.id,
+  };
+}
+
+/// [books] with the ones of [shown] moved after the others, each part in
+/// its order: a row that lists every book still has them all, but leads
+/// with covers the page has not shown yet.
+List<CardBook> shownLast(List<CardBook> books, Set<String> shown) => [
+  for (final CardBook b in books)
+    if (!shown.contains(b.id)) b,
+  for (final CardBook b in books)
+    if (shown.contains(b.id)) b,
+];

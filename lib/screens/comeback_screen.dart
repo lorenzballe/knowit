@@ -189,9 +189,9 @@ class _KeptLine extends StatelessWidget {
           child: Text(
             text,
             style: AppText.body(
-              size: 13.5,
+              size: 15,
               weight: FontWeight.w500,
-              height: 1.35,
+              height: 1.4,
               color: context.p.ink,
             ),
           ),

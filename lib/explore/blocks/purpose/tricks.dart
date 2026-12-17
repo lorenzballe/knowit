@@ -143,7 +143,7 @@ class HeadlineTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final Pill p = pill;
     final TextStyle label = AppText.label(
-      size: 9,
+      size: 12,
       weight: FontWeight.w700,
       spacing: 1.2,
       height: 1,
@@ -361,7 +361,7 @@ class FigureTile extends StatelessWidget {
               child: Text(
                 upper(context, context.l10n.purposeOutOfWhat),
                 style: AppText.label(
-                  size: 9,
+                  size: 12,
                   weight: FontWeight.w700,
                   spacing: 1.2,
                   height: 1,
@@ -814,7 +814,7 @@ class KeepBox extends StatelessWidget {
                 child: Text(
                   upper(context, context.l10n.barMoveCaps),
                   style: AppText.label(
-                    size: 9,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.2,
                     height: 1,
@@ -862,7 +862,7 @@ class KeepBox extends StatelessWidget {
                       child: Text(
                         '${i + 1}',
                         style: AppText.display(
-                          size: 11,
+                          size: 12,
                           weight: FontWeight.w600,
                           height: 1,
                           color: thinking.color,
