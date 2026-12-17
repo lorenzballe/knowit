@@ -114,6 +114,9 @@ jobs:
           # app the app hands it over; on the site it has to be there, for a
           # friend sent a card to play it in a browser (/c/<id>.html).
           cp -r docs/cards/kit _site/cards/pages/kit
+          # And the cards published from the server (remote/cards/, pages
+          # at /cards/remote/<id>.html), the same way.
+          if [ -d _site/cards/remote ]; then cp -r docs/cards/kit _site/cards/remote/kit; fi
           python3 tool/cards/challenge_pages.py _site
           # A public page for every card the app deals (/q/<id>): the
           # question, the answer and the why, the source, the card to play

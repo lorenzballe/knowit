@@ -40,6 +40,7 @@ import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
 import '../remote/remote.dart';
+import '../remote/remote_cards.dart';
 import '../remote/today_plan.dart';
 import '../data/video_cards.dart' show videoPills;
 import '../sync/place_finder.dart';
@@ -785,6 +786,9 @@ class AppState extends ChangeNotifier {
     // And the remote document: what the server last said about the app,
     // before anything reads a part of it.
     Remote.restore(_prefs);
+    // The cards the server published, laid over the bank before a card is
+    // dealt (lib/remote/remote_cards.dart).
+    RemoteCards.restore(_prefs);
     summaries.restore(_prefs);
     sharpen.restore(_prefs);
     today = _clock();

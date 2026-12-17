@@ -819,12 +819,15 @@ class ExploreShelves {
   }
 
   Set<String>? _live;
-  int _liveVersion = -1;
+  List<Pill>? _liveFrom;
 
+  // Kept while the bank's list is the same list: a newer bank, or a card
+  // the server published (lib/remote/remote_cards.dart), is a new one.
   Set<String> _liveIds() {
-    if (_live == null || _liveVersion != PillBank.version) {
-      _liveVersion = PillBank.version;
-      _live = {for (final Pill p in PillBank.live) p.id};
+    final List<Pill> live = PillBank.live;
+    if (_live == null || !identical(_liveFrom, live)) {
+      _liveFrom = live;
+      _live = {for (final Pill p in live) p.id};
     }
     return _live!;
   }

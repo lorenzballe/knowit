@@ -14,11 +14,13 @@ remote/                     the sources, reviewed like code
   explore.json              the shelves of Explore (null: the build's own)
   looks.json                how cards look (null: as built)
   today.json                days of Today played by hand (null: every day the reader's own)
+  cards/<id>/               cards published from the server: card.json, page.html, assets/
 tool/remote/check.py        every part checked by tool/remote/parts/<part>.py
 tool/remote/bundle.py       one document, written twice from the same bytes:
   lib/remote/embedded_config.dart   baked into the build (offline, first run)
   web/remote/config.json            published with the site, beside
   web/remote/version.json           a note naming it by hash
+  web/cards/remote/<id>.html        each server card's page, named in the document by its hash
 ```
 
 The deploy (`.github/workflows/deploy.yml`) checks the sources, refuses a stale
@@ -543,6 +545,141 @@ as such on Explore's panel; the challenge of the five is not offered on it.
 `flutter test tool/today_remote_shots.dart` (with `SHOTS`) photographs each
 cover and what it opens, on two phones, at night and on paper.
 
+### `cards` — new cards, and new versions of the bank's, from the server
+
+`remote/cards/<id>/`, one folder a card; no folder, and the part is null.
+A card here reaches every phone with the remote document — no release, no
+new bank — and is a card like any other wherever a card's id is used: a day
+of Today played by hand, a shelf of Explore (`{"ids": [...]}`), a subject's
+top slot, the reader's saved and liked cards, Go deeper, how sure and the
+three words, and its answer, recorded once by the app's own road. Read by
+`lib/remote/remote_cards.dart`, checked by `tool/remote/parts/cards.py`,
+with a worked example in `remote/examples/cards-first-light/`.
+
+```
+remote/cards/space-sunlight-eight-minutes/
+  card.json      the card: the bank's own fields (tool/cards/schema.json)
+  page.html      its face: a page made with the card kit, like the bank's
+  assets/        pictures and sounds the page shows (png, jpg, webp, gif, svg, mp3, m4a)
+  thumbs/        its pictures on the shelves, front and back — taken, never written
+```
+
+#### Publishing a card, step by step
+
+1. **Copy the example.** Copy `remote/examples/cards-first-light/space-sunlight-eight-minutes/`
+   into `remote/cards/`, and rename the folder to the new card's id:
+   lower-case words joined by hyphens, starting with its subject
+   (`history-first-printed-map`). The folder's name and `"id"` in
+   `card.json` are the same.
+2. **Write the card** in `card.json`: `topic` (the subject), `genre` and
+   `strand` (from `tool/cards/genres.py`), `kind` (`read` to tell, `page`
+   when the page asks and marks the answer), `question`, `answer`, `move`
+   (the line to keep), `ask` (the question to carry, shown on a cover),
+   `source`, three to six `keywords`, and `web` with `kit` (2), `touch`
+   (`taps`, or `drags` for a page with a slider or something to drag) and
+   `label` (what the page shows and asks, for a reader who cannot see it).
+   Everything else the bank's cards say (`why`, `views`, `reference`, …) a
+   server card can say too. Tags left out take the neutral word (`era`
+   timeless, `region` none, `hook` story, `mood` wonder, …).
+3. **Make the page** in `page.html`. Everything on the card is the page's:
+   words, layout, drawings, animations, games. Start from the example or
+   from any page of the bank (`tool/cards/bank/<subject>/<id>.html`); keep
+   its frame — `<article class="card" data-topic="…">`, the `.label`, the
+   question in `.q` word for word as in `card.json`, the `.keep`, the source
+   in `.foot`, `Kit.play.card = async () => {…}` (how to play it through)
+   and `Kit.single()` at the end. Link the kit as `kit/…` and nothing
+   else: the subject's colour, Fraunces and Figtree, the safe areas and the
+   rules against scrolling come from it. A picture goes in `assets/` and
+   the page names it `assets/<file>` — in an `src`, a `url(…)` or a string
+   in the script — and the bundler puts it inside the page.
+4. **Check and bundle**: `python3 tool/remote/check.py`, then
+   `python3 tool/remote/bundle.py`. The checker says, in a line each, what
+   is wrong; nothing is bundled while anything is. The bundler writes the
+   page to `web/cards/remote/<id>.html` and the card into the document,
+   naming the page by the hash of what is in it.
+5. **Take its pictures**: `python3 tool/remote/card_thumbs.py <id>` (needs
+   Node and Playwright, like `tool/cards/thumbs.cjs`) plays the page through
+   and keeps a picture of its front and of its back in `thumbs/`, with the
+   hash of the page they show. Explore shows a card by these; without them
+   it shows the card drawn from its words. Pictures of another version of
+   the page are refused by the checker: after every change to the page,
+   take them again (or delete `thumbs/`). Run `bundle.py` again after.
+   **Look at them** — `thumbs/front.webp` and `back.webp` are the card as a
+   phone shows it — and at the page itself on a small and a large phone,
+   in dark and light (`node tool/remote/card_shots.cjs web/cards/remote/<id>.html
+   remote/cards/<id>/card.json <folder> --size 375x667 --theme light`).
+6. **Say where it goes.** A new card is met where the server names it: a
+   day of `today.json` (`{"id": "<id>", "present": "full"}`), a shelf of
+   `explore.json` (`{"ids": ["<id>"]}`). With `"deal": true` in `card.json`
+   it is also dealt among the bank's cards, like any of them.
+7. **Commit and merge.** The deploy publishes the document and the page;
+   every phone takes the card at its next launch or return to the app.
+
+**Changing a card**: edit its folder and bundle again. The page gets a new
+hash, so no phone keeps the old one.
+
+**Replacing a card of the bank**: a folder named for the bank card's id,
+with `"override": true` in `card.json`. Everywhere the bank's card is, the
+new one is — the same id, so what readers saved, answered and liked stays
+theirs — once its page is on the phone; until then, and whenever the new
+page cannot be had within four seconds, the bank's own page is shown.
+
+**Taking a card down**: delete its folder and bundle. It is offered nowhere
+any more; a reader who saved it or has it in today's deck still opens it.
+
+#### What a server card may be
+
+Everything the kit can draw. What it may not do is the same as for the
+bank's pages, and the checker holds it: one card a page; the kit linked as
+`kit/…` and only the kit (its libraries in `kit/vendor/`: GSAP, D3, p5,
+three.js, Matter, Rough, Lottie, Rive, Tone); no `fetch`, no
+`XMLHttpRequest`, no frames, forms or embedded objects; no host named but
+`astutetheapp.com` (and the SVG namespace); pictures and sounds inside the
+page. On the phone the page runs offline behind a policy that shuts the
+network out entirely (`kPagePolicy`, lib/widgets/web/card_kit.dart) and
+speaks to the app only through the kit's bridge: `Kit.answer`,
+`Kit.react`, `Kit.sure`, `Kit.flip`, `Kit.done`, `Kit.haptic`, Go deeper.
+It is content, never a feature: no code of the app's is reached from it.
+
+| limit | |
+|---|---|
+| cards at once | 60 (more are passed over; retire old ones into the bank) |
+| `page.html` as written | 200 KB |
+| the page with its assets inside | 450 KB |
+| one asset | 150 KB |
+| `card.json` | 12 KB |
+| each picture in `thumbs/` | 200 KB |
+| question | the bank's: 3 to 40 words, and at most 200 characters |
+| answer | 60 words, 420 characters |
+| `web.kit` | at most the kit the apps carry (2); a phone with an older kit passes the card over |
+
+#### What the phone does
+
+- The document carries each card's words and the page's name,
+  `remote/<id>.html?v=<hash>`; the page is fetched from
+  `https://astutetheapp.com/cards/remote/` as soon as the document is in
+  hand, kept on the phone, and shown only when it is the page its hash
+  names (anything else under that name is refused).
+- A new card answers by id at once; while its page is on its way, or on a
+  phone that has never had it and no signal, it is drawn natively from its
+  words, as any card whose page will not come.
+- A card this build cannot read — a later kit, a subject it does not know,
+  a page named anywhere but `remote/` — is passed over, alone; the rest of
+  the part stands.
+- A card no longer published is kept on the phone (the last 200), so what a
+  reader has of it still opens; it is offered nowhere.
+- Its pictures, when it has them, are published beside its page
+  (`remote/<id>-front.webp`, `-back.webp`, named by the page's hash) and
+  show it on Explore's shelves like any card of the bank.
+- In Today's `full` mode the page is the whole screen, and answers, reacts
+  and ends there as on the deck.
+
+`tool/remote_card_shots.dart` photographs a card (the example, or the
+folder `CARD_FOLDER` names) in Today — the cover, the whole screen, the
+whole screen answered — and on two shelves of Explore, on two phones, at
+night and on paper. The page itself is photographed by a browser at the
+very size the app gives it, so the camera runs twice; its head says how.
+
 ### `looks` — how native cards look
 
 Reserved; null today.
@@ -697,7 +834,8 @@ build reads and the ones with the kit show as pages.
 
 ## Changing something
 
-1. Edit the sources under `remote/` (or the card in `tool/cards/bank/`).
+1. Edit the sources under `remote/` (a card from the server in
+   `remote/cards/<id>/`, or the bank's in `tool/cards/bank/`).
 2. `python3 tool/remote/check.py`, then `python3 tool/remote/bundle.py`.
 3. Render what changed on three phones and look at it.
 4. Commit, open the pull request, merge: the deploy publishes it, and phones
