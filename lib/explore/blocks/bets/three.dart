@@ -40,10 +40,12 @@ import '../../../screens/mix_screen.dart' show kMixSubjects;
 import '../core/books_block.dart' show openBookPage;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../sync/crowd.dart';
 import '../../../sync/daily_crowd.dart';
 import '../../../sync/served.dart';
 import '../../../theme.dart';
 import '../../../utils/share_link.dart';
+import '../../../widgets/crowd_panel.dart';
 import '../../../widgets/sheet_actions.dart';
 import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
@@ -82,8 +84,12 @@ int dailyPoints(Pill pill, String response) {
 }
 
 /// The fewest players the crowd is spoken of from: below them, a share of
-/// "today's players" would be a share of a handful.
+/// "today's players" would be a share of a handful. The build's own; the
+/// server moves it (`crowd.dailyMin`, [CrowdKnobs.dailyMin]).
 const int kThreeCrowdFloor = 5;
+
+/// The fewest players in force.
+int get threeCrowdFloor => CardCrowd.instance.least(CrowdScope.today);
 
 /// The kind of bet a card of the day's games is kept under in the day's
 /// bets (BetsDay): the card's answer, given in the game.
@@ -1678,6 +1684,9 @@ class _DailyResultState extends State<DailyResult> {
     // on an earlier day of the app's life or a moment ago: tried again,
     // once a run.
     sendDaily(widget.game, widget.cards);
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _share(DailyCrowd.countedWith(_key)),
+    );
   }
 
   void _listen() {
@@ -1686,6 +1695,7 @@ class _DailyResultState extends State<DailyResult> {
     _watch = DailyCrowd.store?.watch(_key).listen(
       (counts) {
         if (mounted && counts != null) setState(() => _read = counts);
+        _share(counts);
       },
       // A document the phone may not read yet: the counts the play came
       // back with stand, or the lines that say there are none.
@@ -1705,6 +1715,21 @@ class _DailyResultState extends State<DailyResult> {
 
   void _heard() {
     if (mounted) setState(() {});
+    _share(_read ?? DailyCrowd.countedWith(_key));
+  }
+
+  /// How today's players answered each card, handed to the cards
+  /// themselves (CardCrowd.putToday): read back after the result ("See the
+  /// why"), each card's back says how today's players answered it. Only
+  /// once enough have played, and the card enough answered; until then a
+  /// card says what every reader did, as it does anywhere.
+  void _share(DailyCounts? counts) {
+    if (counts == null || counts.players < threeCrowdFloor) return;
+    for (final Pill c in widget.cards) {
+      final DailyItemCounts? item = counts.items[c.id];
+      if (item == null || item.n < threeCrowdFloor) continue;
+      CardCrowd.instance.putToday(c.id, CrowdStats.fromDaily(item));
+    }
   }
 
   @override
@@ -2409,7 +2434,7 @@ class _Standing extends StatelessWidget {
   String? line(AppLocalizations l, {bool full = true}) {
     final ({int players, int beaten})? at = counts?.place(score);
     final int players = at?.players ?? 0;
-    if (at != null && players >= kThreeCrowdFloor) {
+    if (at != null && players >= threeCrowdFloor) {
       return at.beaten >= 50
           ? l.elided(l.dailyBetter(at.beaten, players))
           : l.dailyPlayers(players);
@@ -2456,7 +2481,7 @@ class _Standing extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        if (c != null && players >= kThreeCrowdFloor)
+        if (c != null && players >= threeCrowdFloor)
           _Spread(
             key: const ValueKey('three-spread'),
             scores: c.scores,
@@ -2651,9 +2676,10 @@ class _DailyRow extends StatelessWidget {
   /// questions already says once for all five.
   ({String text, double? share})? _crowd(AppLocalizations l) {
     final DailyItemCounts? today = counts?.items[pill.id];
+    if (!CardCrowd.instance.dailyOn) return null;
     if (today != null &&
-        (counts?.players ?? 0) >= kThreeCrowdFloor &&
-        today.n >= kThreeCrowdFloor) {
+        (counts?.players ?? 0) >= threeCrowdFloor &&
+        today.n >= threeCrowdFloor) {
       final double? guess = pill.challenge is PickOne ? null : today.meanGuess;
       if (guess != null) {
         return (text: l.dailyItemGuess(numbers.percent(guess)), share: null);
@@ -2673,11 +2699,33 @@ class _DailyRow extends StatelessWidget {
     return null;
   }
 
+  /// How today's players answered, drawn in full — which option each took,
+  /// where the guesses fell — once enough have played; null until then.
+  CrowdShown? _panel() {
+    final DailyItemCounts? today = counts?.items[pill.id];
+    if (today == null ||
+        !CardCrowd.instance.dailyOn ||
+        (counts?.players ?? 0) < threeCrowdFloor ||
+        today.n < threeCrowdFloor) {
+      return null;
+    }
+    final CrowdShown shown = CrowdShown(
+      pill: pill,
+      stats: CrowdStats.fromDaily(today),
+      response: bet.said,
+      least: threeCrowdFloor,
+    );
+    return shown.enough ? shown : null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final String said = _said(l);
-    final ({String text, double? share})? crowd = _crowd(l);
+    final CrowdShown? panel = _panel();
+    final ({String text, double? share})? crowd = panel == null
+        ? _crowd(l)
+        : null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Semantics(
@@ -2688,6 +2736,12 @@ class _DailyRow extends StatelessWidget {
           said,
           l.threePoints(points),
           ?crowd?.text,
+          if (panel != null)
+            CrowdPanel.describe(
+              panel,
+              l,
+              Localizations.localeOf(context).toString(),
+            ),
         ].join('. '),
         excludeSemantics: true,
         child: Material(
@@ -2763,6 +2817,15 @@ class _DailyRow extends StatelessWidget {
                       ),
                     ],
                   ),
+                  if (panel != null) ...[
+                    const SizedBox(height: 12),
+                    CrowdPanel(
+                      key: ValueKey('three-row-panel-${pill.id}'),
+                      shown: panel,
+                      ink: ink.ink,
+                      titled: false,
+                    ),
+                  ],
                   if (crowd != null) ...[
                     const SizedBox(height: 10),
                     if (crowd.share case final double share) ...[

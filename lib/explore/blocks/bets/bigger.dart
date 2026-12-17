@@ -274,7 +274,7 @@ class BiggerPair extends StatelessWidget {
       bigger: bigger,
       onTap: picked == null
           ? () => pick(j)
-          : () => host.open(shelf.section, [a.pill, b.pill], c.pill),
+          : () => host.review(shelf.section, [a.pill, b.pill], c.pill),
     );
 
     final Widget or = IgnorePointer(
@@ -451,27 +451,27 @@ class _Figure extends StatelessWidget {
                 SizedBox(
                   height: 16,
                   child: Row(
-                  children: [
-                    if (big && !page) ...[
-                      Icon(Icons.check_rounded, size: 14, color: ink),
-                      const SizedBox(width: 4),
-                    ],
-                    Flexible(
-                      child: Text(
-                        upper(context, tag),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.label(
-                          size: 9,
-                          weight: FontWeight.w700,
-                          spacing: 1.2,
-                          height: 1.2,
-                          color: big ? ink.withValues(alpha: 0.75) : sub,
+                    children: [
+                      if (big && !page) ...[
+                        Icon(Icons.check_rounded, size: 14, color: ink),
+                        const SizedBox(width: 4),
+                      ],
+                      Flexible(
+                        child: Text(
+                          upper(context, tag),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.label(
+                            size: 9,
+                            weight: FontWeight.w700,
+                            spacing: 1.2,
+                            height: 1.2,
+                            color: big ? ink.withValues(alpha: 0.75) : sub,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
                 ),
               ],
             ),

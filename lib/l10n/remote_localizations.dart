@@ -9058,4 +9058,72 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get archiveSearchEvery =>
       _words.text('archiveSearchEvery') ?? _base.archiveSearchEvery;
+
+  @override
+  String get crowdTitle => _words.text('crowdTitle') ?? _base.crowdTitle;
+
+  @override
+  String get crowdTodayTitle =>
+      _words.text('crowdTodayTitle') ?? _base.crowdTodayTitle;
+
+  @override
+  String get crowdSidesTitle =>
+      _words.text('crowdSidesTitle') ?? _base.crowdSidesTitle;
+
+  @override
+  String crowdRight(int pct) =>
+      _words.format('crowdRight', localeName, {'pct': pct}) ??
+      _base.crowdRight(pct);
+
+  @override
+  String crowdAnswers(int n, String count) =>
+      _words.format('crowdAnswers', localeName, {'n': n, 'count': count}) ??
+      _base.crowdAnswers(n, count);
+
+  @override
+  String crowdPlayers(int n, String count) =>
+      _words.format('crowdPlayers', localeName, {'n': n, 'count': count}) ??
+      _base.crowdPlayers(n, count);
+
+  @override
+  String crowdFewSoFar(int n, String count) =>
+      _words.format('crowdFewSoFar', localeName, {'n': n, 'count': count}) ??
+      _base.crowdFewSoFar(n, count);
+
+  @override
+  String crowdPct(int pct) =>
+      _words.format('crowdPct', localeName, {'pct': pct}) ??
+      _base.crowdPct(pct);
+
+  @override
+  String get crowdYou => _words.text('crowdYou') ?? _base.crowdYou;
+
+  @override
+  String get crowdRightAnswer =>
+      _words.text('crowdRightAnswer') ?? _base.crowdRightAnswer;
+
+  @override
+  String get crowdAnswerMark =>
+      _words.text('crowdAnswerMark') ?? _base.crowdAnswerMark;
+
+  @override
+  String crowdMedian(String value) =>
+      _words.format('crowdMedian', localeName, {'value': value}) ??
+      _base.crowdMedian(value);
+
+  @override
+  String crowdAverage(String value) =>
+      _words.format('crowdAverage', localeName, {'value': value}) ??
+      _base.crowdAverage(value);
+
+  @override
+  String crowdSameSide(int pct) =>
+      _words.format('crowdSameSide', localeName, {'pct': pct}) ??
+      _base.crowdSameSide(pct);
+
+  @override
+  String get crowdTooLow => _words.text('crowdTooLow') ?? _base.crowdTooLow;
+
+  @override
+  String get crowdTooHigh => _words.text('crowdTooHigh') ?? _base.crowdTooHigh;
 }

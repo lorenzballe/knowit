@@ -2186,5 +2186,21 @@
  "messageNotNow": "Nie teraz",
  "playerBack15": "15 sekund wstecz",
  "playerForward15": "15 sekund do przodu",
- "archiveSearchEvery": "Szukaj we wszystkich kartach"
+ "archiveSearchEvery": "Szukaj we wszystkich kartach",
+  "crowdTitle": "Jak odpowiadali czytelnicy",
+  "crowdTodayTitle": "Jak odpowiadali dzisiejsi gracze",
+  "crowdSidesTitle": "Co mówią inni",
+  "crowdRight": "{pct}% odpowiedziało dobrze",
+  "crowdAnswers": "{n, plural, =1{1 odpowiedź} few{{count} odpowiedzi} many{{count} odpowiedzi} other{{count} odpowiedzi}}",
+  "crowdPlayers": "{n, plural, =1{1 gracz dziś} few{{count} graczy dziś} many{{count} graczy dziś} other{{count} graczy dziś}}",
+  "crowdFewSoFar": "{n, plural, =1{Na razie odpowiedział 1 czytelnik.} few{Na razie odpowiedziało {count} czytelników.} many{Na razie odpowiedziało {count} czytelników.} other{Na razie odpowiedziało {count} czytelników.}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "Ty",
+  "crowdRightAnswer": "Dobra odpowiedź",
+  "crowdAnswerMark": "Odpowiedź",
+  "crowdMedian": "Środkowa odpowiedź: {value}",
+  "crowdAverage": "Średnia odpowiedź: {value}",
+  "crowdSameSide": "{pct}% jest po twojej stronie",
+  "crowdTooLow": "Za nisko",
+  "crowdTooHigh": "Za wysoko"
 }

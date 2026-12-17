@@ -9031,4 +9031,83 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get archiveSearchEvery => 'すべてのカードを検索';
+
+  @override
+  String get crowdTitle => '読者の答え';
+
+  @override
+  String get crowdTodayTitle => '今日のプレイヤーの答え';
+
+  @override
+  String get crowdSidesTitle => 'ほかの人の意見';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct%が正解';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count件の回答',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '今日のプレイヤー$count人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'これまでに$count人が回答しました。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => 'あなた';
+
+  @override
+  String get crowdRightAnswer => '正解';
+
+  @override
+  String get crowdAnswerMark => '正解';
+
+  @override
+  String crowdMedian(String value) {
+    return '中央値：$value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return '平均：$value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct%があなたと同じ側';
+  }
+
+  @override
+  String get crowdTooLow => '低すぎ';
+
+  @override
+  String get crowdTooHigh => '高すぎ';
 }

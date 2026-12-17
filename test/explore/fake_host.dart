@@ -59,6 +59,17 @@ class FakeExploreHost implements ExploreHost {
   void open(ExploreSection section, List<Pill> shelf, Pill pill) =>
       opened.add((section.id, pill.id));
 
+  /// The games' cards read back ([ExploreHost.review]): the section, every
+  /// card, in order, and the one opened.
+  final List<(String, List<String>, String)> reviewed = [];
+
+  /// Noted in [opened] too: a card read back is a card opened.
+  @override
+  void review(ExploreSection section, List<Pill> cards, Pill pill) {
+    reviewed.add((section.id, [for (final c in cards) c.id], pill.id));
+    opened.add((section.id, pill.id));
+  }
+
   @override
   void playStory(
     ExploreSection section,

@@ -124,8 +124,9 @@ double tileHeight(WidgetTester tester) =>
 void main() {
   group('one height', () {
     for (final String size in ['m', 'l']) {
-      testWidgets('a stake, laid and settled, never changes the tile ($size)',
-          (tester) async {
+      testWidgets('a stake, laid and settled, never changes the tile ($size)', (
+        tester,
+      ) async {
         final BetsTestHost host = await start(tester);
         await show(tester, host, [
           section('bets-stake', {
@@ -657,6 +658,8 @@ void main() {
       // Once picked, a figure opens its card.
       await tapKey(tester, 'bets-bigger-$otherShare');
       expect(host.opened, [('bets-bigger', otherShare)]);
+      // The pair read back, and nothing dealt after it.
+      expect(host.reviewed.single.$2, unorderedEquals([share, otherShare]));
     });
   });
 

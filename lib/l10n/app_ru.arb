@@ -2186,5 +2186,21 @@
  "messageNotNow": "Не сейчас",
  "playerBack15": "Назад на 15 секунд",
  "playerForward15": "Вперёд на 15 секунд",
- "archiveSearchEvery": "Искать по всем карточкам"
+ "archiveSearchEvery": "Искать по всем карточкам",
+  "crowdTitle": "Как ответили читатели",
+  "crowdTodayTitle": "Как ответили сегодняшние игроки",
+  "crowdSidesTitle": "Что говорят другие",
+  "crowdRight": "{pct}% ответили верно",
+  "crowdAnswers": "{n, plural, one{{count} ответ} few{{count} ответа} many{{count} ответов} other{{count} ответа}}",
+  "crowdPlayers": "{n, plural, one{{count} игрок сегодня} few{{count} игрока сегодня} many{{count} игроков сегодня} other{{count} игрока сегодня}}",
+  "crowdFewSoFar": "{n, plural, one{Пока ответил {count} читатель.} few{Пока ответили {count} читателя.} many{Пока ответили {count} читателей.} other{Пока ответили {count} читателя.}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "Вы",
+  "crowdRightAnswer": "Верный ответ",
+  "crowdAnswerMark": "Ответ",
+  "crowdMedian": "Средний ответ: {value}",
+  "crowdAverage": "Среднее: {value}",
+  "crowdSameSide": "{pct}% на вашей стороне",
+  "crowdTooLow": "Слишком мало",
+  "crowdTooHigh": "Слишком много"
 }

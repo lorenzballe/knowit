@@ -2186,5 +2186,21 @@
  "messageNotNow": "以后再说",
  "playerBack15": "后退15秒",
  "playerForward15": "前进15秒",
- "archiveSearchEvery": "搜索所有卡片"
+ "archiveSearchEvery": "搜索所有卡片",
+  "crowdTitle": "读者怎么答",
+  "crowdTodayTitle": "今天的玩家怎么答",
+  "crowdSidesTitle": "别人怎么说",
+  "crowdRight": "{pct}%答对了",
+  "crowdAnswers": "{n, plural, other{{count}个回答}}",
+  "crowdPlayers": "{n, plural, other{今天{count}位玩家}}",
+  "crowdFewSoFar": "{n, plural, other{目前有{count}位读者作答。}}",
+  "crowdPct": "{pct}%",
+  "crowdYou": "你",
+  "crowdRightAnswer": "正确答案",
+  "crowdAnswerMark": "答案",
+  "crowdMedian": "中位猜测：{value}",
+  "crowdAverage": "平均猜测：{value}",
+  "crowdSameSide": "{pct}%和你站同一边",
+  "crowdTooLow": "太低",
+  "crowdTooHigh": "太高"
 }

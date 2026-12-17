@@ -13,6 +13,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/widgets/reminder_ask.dart';
 
 int _docs = 0;
@@ -82,6 +83,14 @@ final List<Object> _declared = [
   AppState.kPartsOfferKnob,
   AppState.kPushFirstAskExperiment,
   AppState.kIntroLookExperiment,
+  CrowdKnobs.cards,
+  CrowdKnobs.daily,
+  CrowdKnobs.picks,
+  CrowdKnobs.numbers,
+  CrowdKnobs.sides,
+  CrowdKnobs.few,
+  CrowdKnobs.minAnswers,
+  CrowdKnobs.dailyMin,
 ];
 
 Map<String, Object?> _asListed(List<Object> knobs) {

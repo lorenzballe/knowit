@@ -229,6 +229,14 @@ The knobs this build reads:
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
 | `review.streakDays` | number | 7 | 3 to 60 | the days in a row that end in the rating prompt | `AppState.shouldAskForReview` |
 | `explore.freeCards` | number | 0 | 0 to 500 | the cards a reader on the free plan reads in a day beyond the day's five before Explore's endless flow ends on a calm card that names Astute+ (0: no end). A soft end: what is on the page stays open, and the shelves above it are as they were | `AppState.exploreCapped` (lib/explore/blocks/core/feed_cap.dart) |
+| `crowd.cards` | switch | on | — | how the other readers answered, on the back of a card once the reader has answered it and never before: a line under the answer ("How readers answered", "What others say" on a debate) opens it in the answer's place — the share who got it right, which option each took as filled bars with the reader's own and the right one picked out, where the numbers fell around the answer with the middle guess, the share who took the reader's side. Off: no line, no panel, and no "64% of readers got it right" beside the verdict. Counts from the scorecard (functions/src/scorecard.ts, crowdDetailOf: explore/crowd-{subject}, two days behind) | `CardCrowd.shows` (lib/sync/crowd.dart, lib/widgets/crowd_panel.dart) |
+| `crowd.daily` | switch | on | — | how today's players answered each card of the day's challenge (Today's five, a subject's three): the panel under each question on the result, and on the cards read back after it ("See the why"); off, the result keeps its score among today's players and says nothing card by card | `CardCrowd.dailyOn` (lib/explore/blocks/bets/three.dart) |
+| `crowd.picks` | switch | on | — | the crowd on cards with options to pick (both scopes) | `CardCrowd.shows` |
+| `crowd.numbers` | switch | on | — | the crowd on cards answered with a number or a share: the columns of guesses and the middle or average guess | `CardCrowd.shows` |
+| `crowd.sides` | switch | on | — | the crowd on debates (Pick a side): which side readers took, never right or wrong | `CardCrowd.shows` |
+| `crowd.few` | switch | on | — | on a card fewer than the line have answered, "Too few answers yet to compare" and how many so far, behind the same line; off, such a card shows nothing at all | `CardCrowd.saysFew` |
+| `crowd.minAnswers` | number | 30 | 10 to 100000 | the answers a card needs, every reader's, before its breakdown is shown; under it the card says it is too few. Never under 10: the server publishes nothing but the count under its own floor (`CROWD_FLOOR`) | `CardCrowd.least` |
+| `crowd.dailyMin` | number | 5 | 3 to 100000 | the players today the day's challenge needs before it sets the score among them and shows each card's breakdown | `threeCrowdFloor` (lib/explore/blocks/bets/three.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
 | `intro.look` | experiment | `deck` | `orbits`, `deck`, `twenty` | which of its three ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), or over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`); the scenes after the first are the same in all three. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
 
@@ -249,6 +257,10 @@ Changing them from the server:
   `"flags": {"invite": {"on": true, "audience": {"platforms": ["android"]}}}`;
 - the first-evening reminder for a fifth of readers, half and half:
   `"experiments": {"push.firstAsk": {"variants": ["cameBack", "firstDay"], "audience": {"rollout": 20}}}`;
+- the crowd on the cards only once a hundred readers have answered one, and never on debates:
+  `"flags": {"crowd.sides": false}, "tunables": {"crowd.minAnswers": 100}`;
+- the crowd off everywhere at once, the day's challenge included:
+  `"flags": {"crowd.cards": false, "crowd.daily": false}`;
 - the welcome opening on the mark in its orbits for everybody, instead of the deck:
   `"experiments": {"intro.look": {"variants": ["orbits"]}}`.
 

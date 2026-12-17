@@ -10165,4 +10165,92 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get archiveSearchEvery => 'Szukaj we wszystkich kartach';
+
+  @override
+  String get crowdTitle => 'Jak odpowiadali czytelnicy';
+
+  @override
+  String get crowdTodayTitle => 'Jak odpowiadali dzisiejsi gracze';
+
+  @override
+  String get crowdSidesTitle => 'Co mówią inni';
+
+  @override
+  String crowdRight(int pct) {
+    return '$pct% odpowiedziało dobrze';
+  }
+
+  @override
+  String crowdAnswers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count odpowiedzi',
+      many: '$count odpowiedzi',
+      few: '$count odpowiedzi',
+      one: '1 odpowiedź',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPlayers(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$count graczy dziś',
+      many: '$count graczy dziś',
+      few: '$count graczy dziś',
+      one: '1 gracz dziś',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdFewSoFar(int n, String count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Na razie odpowiedziało $count czytelników.',
+      many: 'Na razie odpowiedziało $count czytelników.',
+      few: 'Na razie odpowiedziało $count czytelników.',
+      one: 'Na razie odpowiedział 1 czytelnik.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String crowdPct(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String get crowdYou => 'Ty';
+
+  @override
+  String get crowdRightAnswer => 'Dobra odpowiedź';
+
+  @override
+  String get crowdAnswerMark => 'Odpowiedź';
+
+  @override
+  String crowdMedian(String value) {
+    return 'Środkowa odpowiedź: $value';
+  }
+
+  @override
+  String crowdAverage(String value) {
+    return 'Średnia odpowiedź: $value';
+  }
+
+  @override
+  String crowdSameSide(int pct) {
+    return '$pct% jest po twojej stronie';
+  }
+
+  @override
+  String get crowdTooLow => 'Za nisko';
+
+  @override
+  String get crowdTooHigh => 'Za wysoko';
 }

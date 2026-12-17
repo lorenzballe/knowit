@@ -380,6 +380,31 @@ class ExploreScreenState extends State<ExploreScreen>
     _open(shelf, pill);
   }
 
+  /// A game's cards read back from its result: those cards and no more,
+  /// counted out of how many, ending on the card that says they are done.
+  /// [open] deals on after a shelf's row (EndlessDeal), which is right for
+  /// a shelf and wrong here: "See the why" after the day's challenge used
+  /// to run on into Explore's endless cards instead of stopping at the
+  /// day's own.
+  @override
+  void review(ExploreSection section, List<Pill> cards, Pill pill) {
+    final List<Pill> deck = [
+      for (final Pill p in cards)
+        if (videoCardOf(p) == null) p,
+    ];
+    if (deck.isEmpty) return;
+    _sight.opened();
+    openDeckViewer(
+      context,
+      widget.app,
+      deck,
+      _subject ?? context.l10n.tabExplore,
+      initialIndex: math.max(0, deck.indexOf(pill)),
+      countsAsRead: true,
+      source: 'explore review',
+    );
+  }
+
   @override
   void openDue(ExploreSection section, List<Pill> shelf, Pill pill) =>
       _openDue(shelf, pill);

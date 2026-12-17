@@ -7,8 +7,8 @@ import { dealDay } from './deal.js';
 import { topList } from './explore.js';
 import { search } from './search.js';
 import {
-  Counted, MIN_ANSWERS, QUARANTINE_REPORTERS, Report, TALLY_FIELDS, addCounted, assess, daysToCount, decode, emptyTally,
-  encode, fit, keySuspect, notesOf, shardOf, standing, tallyDay, wilson, withheld,
+  CROWD_FLOOR, Counted, CrowdCard, MIN_ANSWERS, QUARANTINE_REPORTERS, Report, TALLY_FIELDS, addCounted, assess, daysToCount, decode, emptyTally,
+  crowdDetailOf, encode, fit, fitCrowd, keySuspect, notesOf, numBucket, shardOf, standing, tallyDay, wilson, withheld,
 } from './scorecard.js';
 
 const bank = Bank.bundled();
@@ -267,4 +267,63 @@ test('the crowd the phones read: counts only, and only on cards enough readers a
   assert.deepEqual(crowd['b-card'], [MIN_ANSWERS, 10]);
   // Nothing but the two counts travels: no reader, no day, no option picked.
   assert.ok(Object.values(crowd).every((v) => v.length === 2));
+});
+
+// ── How the crowd answers, card by card, for the card backs ─────────────
+
+test('a number answer is counted by tenths of a power of ten', () => {
+  assert.equal(numBucket(100), '20');
+  assert.equal(numBucket(126), '21');
+  assert.equal(numBucket(1000), '30');
+  assert.equal(numBucket(0), 'z');
+  assert.equal(numBucket(-100), 'n20');
+  assert.equal(numBucket(1e40), '190');
+  const day = tallyDay([ev('ans', 'maths-1', { ok: true, v: 31 })]);
+  assert.deepEqual(day.get('maths-1')?.nums, { '15': 1 });
+  // A review's number is not the first answer.
+  const again = tallyDay([ev('ans', 'maths-1', { ok: true, v: 31 }), ev('ans', 'maths-1', { rv: true, v: 900 }, 2000)]);
+  assert.deepEqual(again.get('maths-1')?.nums, { '15': 1 });
+});
+
+test('number places add up, and come back from what is stored', () => {
+  const a = tallyDay([ev('ans', 'maths-1', { ok: true, v: 31 })]).get('maths-1') as Counted;
+  const b = tallyDay([ev('ans', 'maths-1', { ok: false, v: 300 })]).get('maths-1') as Counted;
+  const c = tallyDay([ev('ans', 'maths-1', { ok: true, v: 32 })]).get('maths-1') as Counted;
+  const sum = addCounted(addCounted(a, b), c);
+  assert.deepEqual(sum.nums, { '15': 2, '25': 1 });
+  assert.deepEqual(decode(encode(sum), sum.picks, sum.nums).nums, { '15': 2, '25': 1 });
+  // A card stored before number places were kept has none.
+  assert.equal(decode(encode(sum), sum.picks).nums, undefined);
+});
+
+test('the breakdown goes out by subject, how many always, the rest from the floor', () => {
+  const totals = new Map<string, Counted>([
+    ['science-1', { ...crowd(40, (i) => ({ answers: 1, right: i < 26 ? 1 : 0 }), [26, 10, 4]) }],
+    ['science-2', { ...crowd(CROWD_FLOOR - 1, () => ({ answers: 1, right: 1 }), [CROWD_FLOOR - 1]) }],
+    ['maths-3', { ...crowd(12, () => ({ answers: 1, right: 0 })), nums: { '15': 7, '16': 3, '20': 2 } }],
+    ['history-4', crowd(5, () => ({ seen: 1 }))],
+  ]);
+  const out = crowdDetailOf(totals);
+  assert.deepEqual([...out.keys()].sort(), ['maths', 'science']);
+  assert.deepEqual(out.get('science')?.['science-1'], { n: 40, r: 26, p: [26, 10, 4] });
+  // Under the floor: how many, and nothing that could be one reader's answer.
+  assert.deepEqual(out.get('science')?.['science-2'], { n: CROWD_FLOOR - 1 });
+  assert.deepEqual(out.get('maths')?.['maths-3'], { n: 12, r: 0, v: { '15': 7, '16': 3, '20': 2 } });
+});
+
+test('a debate is counted by side, as a pick is', () => {
+  const day = tallyDay([ev('ans', 'philosophy-1', { a: 1 })]);
+  assert.deepEqual(day.get('philosophy-1')?.picks, [0, 1]);
+});
+
+test('a shard too big for a document drops the least answered cards\' number places first', () => {
+  const cards: Record<string, CrowdCard> = {};
+  for (let i = 0; i < 50; i++) cards[`maths-${i}`] = { n: 100 + i, r: 50, v: Object.fromEntries(Array.from({ length: 40 }, (_, k) => [String(k), k + 1])) };
+  const whole = JSON.stringify(cards).length;
+  const fitted = fitCrowd(cards, Math.round(whole * 0.6));
+  assert.ok(JSON.stringify(fitted).length <= Math.round(whole * 0.6));
+  assert.equal(Object.keys(fitted).length, 50);
+  assert.ok(fitted['maths-49'].v, 'the most answered keep theirs');
+  assert.equal(fitted['maths-0'].v, undefined);
+  assert.equal(fitCrowd(cards), cards);
 });

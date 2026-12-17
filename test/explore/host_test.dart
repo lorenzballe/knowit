@@ -327,6 +327,51 @@ void main() {
     expect(viewer.source, 'explore');
   });
 
+  testWidgets('a game\'s cards read back ("See the why") are those cards '
+      'alone, in the order played, counted out of how many, and end', (
+    tester,
+  ) async {
+    final List<Pill> cards = PillBank.cards
+        .where((p) => p.asksSomething)
+        .take(5)
+        .toList();
+    final AppState app = await readyApp();
+    _adopt({
+      'sections': [
+        {'id': 'words', 'block': 'text', 'text': 'Hello'},
+      ],
+    });
+    await _pumpScreen(tester, app);
+    final ExploreScreenState host = tester.state(find.byType(ExploreScreen));
+    final ExploreSection section = ExploreSection.fromJson({
+      'id': 'three',
+      'block': 'three',
+    });
+    host.review(section, cards, cards.first);
+    await tester.pumpAndSettle();
+    final DeckViewerScreen viewer = tester.widget(
+      find.byType(DeckViewerScreen),
+    );
+    expect([for (final p in viewer.deck) p.id], [for (final p in cards) p.id]);
+    expect(viewer.initialIndex, 0);
+    // Nothing dealt after them: the deck that never ends is Explore's
+    // shelves', never a game's.
+    expect(viewer.more, isNull);
+    expect(viewer.source, 'explore review');
+    expect(find.text('1/5'), findsOneWidget);
+
+    // From a card in the middle, the same five, open where it was tapped.
+    Navigator.of(tester.element(find.byType(DeckViewerScreen))).pop();
+    await tester.pumpAndSettle();
+    host.review(section, cards, cards[2]);
+    await tester.pumpAndSettle();
+    final DeckViewerScreen again = tester.widget(find.byType(DeckViewerScreen));
+    expect(again.deck, hasLength(5));
+    expect(again.initialIndex, 2);
+    expect(again.more, isNull);
+    expect(find.text('3/5'), findsOneWidget);
+  });
+
   testWidgets('a subject from a section narrows Explore as its chip does, '
       'the page back at its top, and the lit one again clears it', (
     tester,
