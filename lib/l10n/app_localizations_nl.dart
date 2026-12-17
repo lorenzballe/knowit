@@ -8789,6 +8789,24 @@ class AppLocalizationsNl extends AppLocalizations {
   String get storyCardPlay => 'Tik om af te spelen';
 
   @override
+  String get todayCoverFull => 'Volledig scherm';
+
+  @override
+  String get todayCoverStory => 'Verhaal';
+
+  @override
+  String get todayCoverStart => 'Starten';
+
+  @override
+  String get todayCoverPlay => 'Afspelen';
+
+  @override
+  String get todayCoverHint => 'Opent op volledig scherm';
+
+  @override
+  String get todayFullContinue => 'Verder';
+
+  @override
   String get playerPlaying => 'SPEELT AF';
 
   @override

@@ -1,0 +1,14 @@
+{
+ "days": [
+  {
+   "dates": ["2027-01-04", "2027-01-11"],
+   "cards": [
+    {"dealt": true},
+    {"dealt": true, "present": "full"},
+    {"dealt": true},
+    {"dealt": true, "present": "story"},
+    {"dealt": true}
+   ]
+  }
+ ]
+}

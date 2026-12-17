@@ -362,6 +362,7 @@ Future<void> openVideoCard(
   VideoCard card, {
   required String language,
   Object? heroTag,
+  VoidCallback? onFinished,
 }) {
   Analytics.capture('video card opened', {
     'card': card.id,
@@ -372,8 +373,12 @@ Future<void> openVideoCard(
       opaque: false,
       transitionDuration: const Duration(milliseconds: 420),
       reverseTransitionDuration: const Duration(milliseconds: 340),
-      pageBuilder: (_, _, _) =>
-          VideoCardScreen(card: card, language: language, heroTag: heroTag),
+      pageBuilder: (_, _, _) => VideoCardScreen(
+        card: card,
+        language: language,
+        heroTag: heroTag,
+        onFinished: onFinished,
+      ),
     ),
   );
 }
@@ -388,10 +393,15 @@ class VideoCardScreen extends StatefulWidget {
     required this.card,
     required this.language,
     this.heroTag,
+    this.onFinished,
   });
 
   final VideoCard card;
   final String language;
+
+  /// Told once, the first time the film plays to its end: a film dealt as
+  /// one of Today's cards is read then.
+  final VoidCallback? onFinished;
 
   /// The tile the film grows out of and goes back into: its own
   /// ([VideoCardTile]) when null, or the card laid among cards that
@@ -439,6 +449,9 @@ class _VideoCardScreenState extends State<VideoCardScreen>
 
   /// Whether its playing has been said, once a stint.
   bool _said = false;
+
+  /// Whether its end has been told to [VideoCardScreen.onFinished].
+  bool _finishedSaid = false;
 
   /// How far the film has run, 0 to 1, moving smoothly between what the
   /// player says.
@@ -589,6 +602,10 @@ class _VideoCardScreenState extends State<VideoCardScreen>
       if (ended) {
         _run.value = 1;
         Analytics.capture('video card finished', {'card': card.id});
+        if (!_finishedSaid) {
+          _finishedSaid = true;
+          widget.onFinished?.call();
+        }
       }
     } else {
       setState(() {});

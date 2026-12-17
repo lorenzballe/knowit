@@ -8289,6 +8289,30 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('storyCardPlay') ?? _base.storyCardPlay;
 
   @override
+  String get todayCoverFull =>
+      _words.text('todayCoverFull') ?? _base.todayCoverFull;
+
+  @override
+  String get todayCoverStory =>
+      _words.text('todayCoverStory') ?? _base.todayCoverStory;
+
+  @override
+  String get todayCoverStart =>
+      _words.text('todayCoverStart') ?? _base.todayCoverStart;
+
+  @override
+  String get todayCoverPlay =>
+      _words.text('todayCoverPlay') ?? _base.todayCoverPlay;
+
+  @override
+  String get todayCoverHint =>
+      _words.text('todayCoverHint') ?? _base.todayCoverHint;
+
+  @override
+  String get todayFullContinue =>
+      _words.text('todayFullContinue') ?? _base.todayFullContinue;
+
+  @override
   String get playerPlaying =>
       _words.text('playerPlaying') ?? _base.playerPlaying;
 

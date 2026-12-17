@@ -40,6 +40,8 @@ import '../models/reminder.dart';
 import '../models/trial.dart';
 import '../remote/knobs.dart';
 import '../remote/remote.dart';
+import '../remote/today_plan.dart';
+import '../data/video_cards.dart' show videoPills;
 import '../sync/place_finder.dart';
 import '../sync/reader_snapshot.dart';
 import '../sync/served.dart';
@@ -166,6 +168,10 @@ class AppState extends ChangeNotifier {
   static const _kReadStarts = 'knowit.readStarts';
   static const _kSaidIds = 'knowit.saidIds';
   static const _kOwnIds = 'knowit.todayOwnIds';
+
+  /// How today's cards played by hand from the server are shown, kept with
+  /// the day they are for (lib/remote/today_plan.dart).
+  static const _kPresents = 'knowit.todayPresents';
   static const _kAnswers = 'knowit.answersJson';
   static const _kJudgements = 'knowit.judgements';
   static const _kReadingLog = 'knowit.readingLog';
@@ -647,6 +653,88 @@ class AppState extends ChangeNotifier {
 
   bool get todayCompleted => todayIndex >= todaysDeck.length;
 
+  /// How the cards of today's deck that the server played by hand are
+  /// shown, by id (the `today` part, lib/remote/today_plan.dart): empty on
+  /// a day nobody played, which is most of them.
+  Map<String, TodayPresent> plannedToday = const {};
+
+  /// Whether today's deck was played by hand from the server.
+  bool plannedDay = false;
+
+  /// How each of today's cards is shown: under a cover that opens it on
+  /// the whole screen, or, missing here, as a card. A day nobody played by
+  /// hand shows a story as a story and a film as a film, as it always did.
+  Map<String, TodayPresent> get presentsToday =>
+      presentsOf(todaysDeck, plannedToday, isStory: isStoryCard);
+
+  /// Plays the day just dealt as the remote document says, when it says
+  /// anything of [today] for this reader: its cards, their order and how
+  /// each is shown. A card it names that this build has not got, or that
+  /// is not for this reader (about a place they do not live in), gives its
+  /// slot to the next card of their own deal.
+  void _playTodayByHand() {
+    plannedToday = const {};
+    plannedDay = false;
+    final TodayPlan? plan;
+    try {
+      plan = TodayPlan.of(Remote.config, today, _here, subjects: pickedTopics);
+    } catch (_) {
+      // Whatever the server said, the reader's own day stands.
+      return;
+    }
+    if (plan == null) return;
+    final String language = _strings.localeName;
+    final PlannedDay day = plan.apply(todaysDeck, (id) {
+      Pill? p = PillBank.byId(id);
+      if (p == null) {
+        for (final Pill v in videoPills(language)) {
+          if (v.id == id) p = v;
+        }
+      }
+      if (p == null || !reachesReader(p, place)) return null;
+      return p;
+    });
+    if (day.cards.isEmpty) return;
+    todaysDeck = day.cards;
+    plannedToday = day.presents;
+    plannedDay = true;
+    final Set<String> ids = {for (final Pill p in day.cards) p.id};
+    ownIdsToday = ownIdsToday.intersection(ids);
+  }
+
+  /// Keeps how today's cards are shown with the day, so a restart shows
+  /// them the same way whatever the server says meanwhile.
+  Future<void> _keepPresents() => _prefs.setString(
+    _kPresents,
+    jsonEncode({
+      'day': dateKey(today),
+      'planned': plannedDay,
+      'presents': {
+        for (final MapEntry<String, TodayPresent> e in plannedToday.entries)
+          e.key: e.value.toJson(),
+      },
+    }),
+  );
+
+  /// Today's presents back from the phone; nothing for another day's.
+  void _restorePresents() {
+    plannedToday = const {};
+    plannedDay = false;
+    final Object? kept = _decodeJson(_prefs.getString(_kPresents));
+    if (kept is! Map || kept['day'] != dateKey(today)) return;
+    final Object? presents = kept['presents'];
+    plannedDay = kept['planned'] == true;
+    if (presents is! Map) return;
+    final Set<String> ids = {for (final Pill p in todaysDeck) p.id};
+    plannedToday = {
+      for (final MapEntry<Object?, Object?> e in presents.entries)
+        if (ids.contains(e.key))
+          if (TodayPresent.fromJson(e.value, cardId: '${e.key}')
+              case final TodayPresent how)
+            '${e.key}': how,
+    };
+  }
+
   /// True once today's five have been finished, whether or not a second set
   /// was dealt after them.
   bool get dayClosed => lastCompletionDate == dateKey(today);
@@ -1006,6 +1094,7 @@ class AppState extends ChangeNotifier {
       // Restore the exact deck this day started with: recomputing it would
       // shuffle under the reader as their history grows.
       todaysDeck = _storedCards(storedDeck);
+      _restorePresents();
       todayIndex = _prefs.getInt(_kTodayIndex) ?? 0;
       reviewIdsToday = {
         for (final p in todaysDeck)
@@ -1463,6 +1552,8 @@ class AppState extends ChangeNotifier {
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';
     }
+    // A day the server plays by hand, its cards and how each is shown.
+    _playTodayByHand();
     reviewIdsToday = {
       for (final p in todaysDeck)
         if (dealtReviews.contains(p.id) || answers.containsKey(p.id)) p.id,
@@ -1480,6 +1571,7 @@ class AppState extends ChangeNotifier {
       jsonEncode([for (final p in todaysDeck) cardToJson(p)]),
     );
     await _prefs.setStringList(_kOwnIds, ownIdsToday.toList());
+    await _keepPresents();
     await _noteDealt(today, todaysDeck);
     msToDeal = dealing.elapsedMilliseconds;
     // A reader still in the first run has not reached their day, and it is
@@ -1503,6 +1595,10 @@ class AppState extends ChangeNotifier {
       // Who dealt it: the server, the server's copy on the phone, or the
       // phone itself. The whole claim of the server is this number.
       'dealt_by': dealtBy,
+      // Whether the server played the day by hand (the `today` part), and
+      // how many of its cards open on the whole screen.
+      'planned': plannedDay,
+      'covered': presentsToday.values.where((h) => h.covered).length,
       // And how long it took to arrive, waited for and written down.
       'ms_to_deal': msToDeal,
       // How much of the day is the reader's own, and how much of it is a
@@ -3644,6 +3740,7 @@ class AppState extends ChangeNotifier {
     final Set<String> dealtReviews = reviews.map((p) => p.id).toSet();
     todaysDeck = deal.cards;
     ownIdsToday = deal.own;
+    _playTodayByHand();
     reviewIdsToday = {
       for (final p in todaysDeck)
         if (dealtReviews.contains(p.id) || answers.containsKey(p.id)) p.id,
@@ -3655,6 +3752,7 @@ class AppState extends ChangeNotifier {
       jsonEncode([for (final p in todaysDeck) cardToJson(p)]),
     );
     await _prefs.setStringList(_kOwnIds, ownIdsToday.toList());
+    await _keepPresents();
     await _noteDealt(today, todaysDeck);
     msToDeal = dealing.elapsedMilliseconds;
   }

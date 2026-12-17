@@ -8844,6 +8844,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get storyCardPlay => 'Toque para ver';
 
   @override
+  String get todayCoverFull => 'Ecrã inteiro';
+
+  @override
+  String get todayCoverStory => 'História';
+
+  @override
+  String get todayCoverStart => 'Começar';
+
+  @override
+  String get todayCoverPlay => 'Reproduzir';
+
+  @override
+  String get todayCoverHint => 'Abre em ecrã inteiro';
+
+  @override
+  String get todayFullContinue => 'Continuar';
+
+  @override
   String get playerPlaying => 'A TOCAR';
 
   @override

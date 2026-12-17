@@ -8612,6 +8612,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String get storyCardPlay => 'Oynatmak için dokunun';
 
   @override
+  String get todayCoverFull => 'Tam ekran';
+
+  @override
+  String get todayCoverStory => 'Hikâye';
+
+  @override
+  String get todayCoverStart => 'Başla';
+
+  @override
+  String get todayCoverPlay => 'Oynat';
+
+  @override
+  String get todayCoverHint => 'Tam ekranda açılır';
+
+  @override
+  String get todayFullContinue => 'Devam';
+
+  @override
   String get playerPlaying => 'ÇALIYOR';
 
   @override

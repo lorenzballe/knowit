@@ -13,6 +13,7 @@ remote/                     the sources, reviewed like code
   strings/<language>.json   words that replace the build's own
   explore.json              the shelves of Explore (null: the build's own)
   looks.json                how cards look (null: as built)
+  today.json                days of Today played by hand (null: every day the reader's own)
 tool/remote/check.py        every part checked by tool/remote/parts/<part>.py
 tool/remote/bundle.py       one document, written twice from the same bytes:
   lib/remote/embedded_config.dart   baked into the build (offline, first run)
@@ -445,6 +446,88 @@ retired or is about a place; a query that finds nothing — and, for the core
 blocks, a box too small to set a question whole on a 375-point phone.
 `flutter test tool/explore_shots.dart` photographs today's Explore and the
 gallery on three phones, at night and on paper.
+
+### `today` — the day's cards, played by hand
+
+`remote/today.json`; null, or no day that names today, and the reader's day
+is their own deal, exactly as the build deals it. A day it names can say
+which cards Today holds, in what order, and how each is shown: as a card,
+or under a cover that opens on the whole screen. Read by
+`lib/remote/today_plan.dart`, checked by `tool/remote/parts/today.py`, with
+examples in `remote/examples/today-*.json`.
+
+```json
+{"days": [
+ {"date": "2026-12-24",
+  "audience": {"minDays": 3},
+  "cards": [
+   {"id": "video-eratosthenes", "present": "video"},
+   {"dealt": true},
+   {"id": "economics-corruption-2", "present": "story"},
+   {"id": "cinema-foley-8", "present": "full",
+    "cover": {"kicker": {"en": "Up close", "it": "Da vicino"},
+              "button": {"en": "Open it", "it": "Aprila"}}},
+   {"dealt": true}]}]}
+```
+
+A day:
+
+| key | |
+|---|---|
+| `date`, or `dates` | the day, or a list of days, on the phone's calendar |
+| `audience` | who gets it (the table above); left out, everybody |
+| `subjects` | only readers who keep at least one of these subjects on (`history`, `science`, … the bank's folders) |
+| `name` | a short name, for us |
+| `cards` | the day, 3 to 5 slots, in order |
+
+The first day in the list that names today and lets the reader in is theirs;
+put the narrower ones (an audience, subjects) first.
+
+A slot is a card of the bank by id (a string alone will do), a video card
+(`video-…`, lib/data/video_cards.dart), or `{"dealt": true}`: the next card
+of the reader's own deal, so a day can be part chosen, part theirs. Each can
+say how it is shown, `present`:
+
+| `present` | in the deck | on a tap |
+|---|---|---|
+| `card` (or none) | the card, as always | it turns over |
+| `full` | a cover: the subject's colour and mark, the kind, the card's line, a big Start | the card on the whole screen, answered and turned there, then Continue |
+| `story` | a cover (a story card keeps its own) | the card told a beat at a time, full screen (the story player) |
+| `video` | the film's first frame, Play | the film on the whole screen |
+
+A card opened from its cover comes back read, and the deck moves on, when it
+was read there: the back of a `full` card reached, a story played to its
+last screen, a film watched to its end. Closed before, it waits on the deck;
+it can always be thrown on like any card.
+
+`video` plays the card's own film when it is a video card; for any other
+card, the slot names one in `film`: a video card's id, or a film on the site,
+`{"file": "eratosthenes", "languages": ["en", "it"], "seconds": 52.7,
+"ground": "#ffb000", "posterAt": 4}`, played from
+`web/cards/video/<file>-<language>.mp4` (the checker looks for every
+language's file). With no film it is shown `full`. A dealt slot has no film
+of its own: name the card.
+
+`cover` changes the cover's words, by language (English for the rest):
+`title` in place of the card's line, `kicker` the chip above it, `button`
+the word under the round button.
+
+What the phone does with what it cannot use, a slot at a time: a card it
+has not got (newer than its bank, retired, or about a place the reader does
+not live in) gives its slot to the next dealt card, shown as a card; a mode
+it does not know is a card; fewer than 3 slots are filled from the deal,
+more than 5 cut; a card is never in the day twice; keys it does not know
+are passed over. A build from before this part never reads it.
+
+The day is played when it is dealt — at the first open of the day, from the
+document the phone holds then — and kept with the day: a document arriving
+later changes the next day, never the deck on the table. Publish a day the
+evening before at the latest. A day with fewer than five cards is counted
+as such on Explore's panel; the challenge of the five is not offered on it.
+`day started` says `planned` and how many cards were `covered`.
+
+`flutter test tool/today_remote_shots.dart` (with `SHOTS`) photographs each
+cover and what it opens, on two phones, at night and on paper.
 
 ### `looks` — how native cards look
 

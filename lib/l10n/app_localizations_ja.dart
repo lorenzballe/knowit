@@ -8330,6 +8330,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get storyCardPlay => 'タップして再生';
 
   @override
+  String get todayCoverFull => '全画面';
+
+  @override
+  String get todayCoverStory => 'ストーリー';
+
+  @override
+  String get todayCoverStart => 'はじめる';
+
+  @override
+  String get todayCoverPlay => '再生';
+
+  @override
+  String get todayCoverHint => '全画面で開きます';
+
+  @override
+  String get todayFullContinue => '続ける';
+
+  @override
   String get playerPlaying => '再生中';
 
   @override
