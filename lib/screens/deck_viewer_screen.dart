@@ -501,6 +501,11 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                       // and takes no answer: the answer is known. A deck
                       // answered only for the reader asks it all the same.
                       revealed: widget.records ? widget.app.isRevealed : null,
+                      // Turned over unanswered, a card has its answer
+                      // shown: it takes none for credit after.
+                      onPeek: widget.records && !widget.answering
+                          ? (pill) => widget.app.markRevealed(pill.id)
+                          : null,
                       home: widget.app.place,
                       onAdvance: _advance,
                       trailing: widget.end != null

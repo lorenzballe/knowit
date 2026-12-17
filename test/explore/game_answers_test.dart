@@ -25,7 +25,11 @@ import 'package:astuto/explore/blocks/core/shelves.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/explore/blocks/core/shelf_blocks.dart'
+    show spotCommitter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
+import 'package:astuto/screens/pill_detail_screen.dart';
+import 'package:astuto/widgets/explore/work_it_out.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/explore_play.dart';
 import 'package:astuto/theme.dart';
@@ -353,6 +357,116 @@ void main() {
       final PillCard front = tester.widget<PillCard>(face(card, back: false));
       expect(front.onAnswer, isNotNull);
     });
+
+    testWidgets('a card turned over unanswered has its answer shown: turned '
+        'back, it takes no answer, and none is kept', (tester) async {
+      final Pill card = _claim();
+      final AppState app = await view(tester, card, (_) async {});
+      await tester.tap(face(card, back: false));
+      await tester.pumpAndSettle();
+      expect(face(card, back: true), findsOneWidget);
+      expect(app.isRevealed(card.id), isTrue);
+      await tester.tap(face(card, back: true));
+      await tester.pumpAndSettle();
+      final PillCard front = tester.widget<PillCard>(face(card, back: false));
+      expect(front.onAnswer, isNull);
+      await app.recordAnswer(card.id, _right(card));
+      expect(app.answerFor(card.id), isNull);
+      expect(app.judgements, isEmpty);
+    });
+
+    testWidgets('a card answered here, then turned, is not revealed: its '
+        'answer stands', (tester) async {
+      final Pill card = _claim();
+      final AppState app = await view(
+        tester,
+        card,
+        (app) => app.recordAnswer(card.id, _right(card)),
+      );
+      await tester.tap(face(card, back: false));
+      await tester.pumpAndSettle();
+      expect(app.isRevealed(card.id), isFalse);
+      expect(app.judgements, hasLength(1));
+    });
+
+    testWidgets('a saved card opened on its page shows its answer: it is '
+        'closed to an answer for credit', (tester) async {
+      final Pill card = _claim();
+      SharedPreferences.setMockInitialValues({'knowit.onboarded': true});
+      final AppState app = AppState();
+      await app.init();
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAstutoTheme(Brightness.dark),
+          home: PillDetailScreen(pill: card, app: app),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(app.isRevealed(card.id), isTrue);
+      await app.recordAnswer(card.id, _right(card));
+      expect(app.judgements, isEmpty);
+    });
+  });
+
+  test('Spot the false one: the pick is the card\'s answer, the other three '
+      'are shown and closed', () async {
+    final AppState app = await readyApp();
+    final _Recording host = _Recording(app);
+    final List<Pill> claims = [for (int i = 0; i < 4; i++) _claim(i)];
+    final SpotTheFalse spot = SpotTheFalse(claims);
+    spotCommitter(host, spot)(
+      claims[0],
+      '${trueOrFalseIndex(claims[0], false)}',
+    );
+    await pumpEventQueue();
+    expect(app.answerFor(claims[0].id), isNotNull);
+    for (final Pill p in claims.skip(1)) {
+      expect(app.isRevealed(p.id), isTrue);
+      await app.recordAnswer(p.id, _right(p));
+      expect(app.answerFor(p.id), isNull);
+    }
+    expect(app.judgements, hasLength(1));
+  });
+
+  testWidgets('Work it out: a number a game showed closes its card; a game '
+      'not played leaves it open', (tester) async {
+    final AppState app = await readyApp();
+    final CoreHost host = CoreHost(app);
+    final WorkItOutDeal deal = ExploreShelves.of(host).mix.work;
+    final List<Pill> slid = [for (final c in deal.slide) c.pill];
+    expect(slid, isNotEmpty);
+    ExplorePlay.instance.put('slide:${slid.first.id}', {'v': 40, 'ck': true});
+    final List<String> shown = [];
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.dark),
+        home: Scaffold(
+          body: WorkItOut(
+            deal: deal,
+            isRead: (_) => false,
+            onOpen: (_, _) {},
+            answerOf: (_) => null,
+            onCommit: (_, _) {},
+            onRevealed: (p) {
+              shown.add(p.id);
+              app.markRevealed(p.id);
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(shown, [slid.first.id]);
+    expect(app.isRevealed(slid.first.id), isTrue);
+    await app.recordAnswer(slid.first.id, '40');
+    expect(app.answerFor(slid.first.id), isNull);
+    for (final Pill p in slid.skip(1)) {
+      expect(app.isRevealed(p.id), isFalse);
+    }
   });
 
   test('Which is bigger shows both figures: neither card is answered for '

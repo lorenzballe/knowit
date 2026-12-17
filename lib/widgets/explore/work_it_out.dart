@@ -33,6 +33,10 @@ const double kWorkCardHeight = 336;
 /// Every number is a card's own answer. A pick or a stake is the card
 /// answered, and is recorded as the card's answer like one given on Today;
 /// a guess on a slider or a range is a game with the card, kept for the day.
+/// Once such a game has shown the card's number — a slider checked, the
+/// closing in done, a pair picked, a range laid — the card's answer is
+/// known, and [onRevealed] says so: the card takes no answer for credit
+/// afterwards.
 class WorkItOut extends StatelessWidget {
   const WorkItOut({
     super.key,
@@ -42,9 +46,40 @@ class WorkItOut extends StatelessWidget {
     required this.answerOf,
     required this.onCommit,
     this.onShown,
+    this.onRevealed,
   });
 
   final WorkItOutDeal deal;
+
+  /// A card whose number a game on the row has shown, never answered.
+  final ValueChanged<Pill>? onRevealed;
+
+  /// The cards at [kind]'s place [i] whose number the day's play there has
+  /// shown: none until the game is done.
+  List<Pill> _shown(WorkKind kind, int i) {
+    final ExplorePlay play = ExplorePlay.instance;
+    Map kept(String key) => play[key] is Map ? play[key] as Map : const {};
+    return switch (kind) {
+      WorkKind.slide
+          when kept('slide:${deal.slide[i].pill.id}')['ck'] == true =>
+        [deal.slide[i].pill],
+      WorkKind.closer
+          when (play['closer:${deal.closer[i].pill.id}'] is String) &&
+              (play['closer:${deal.closer[i].pill.id}'] as String).length >=
+                  _CloserCard.steps =>
+        [deal.closer[i].pill],
+      WorkKind.bigger
+          when play['bigger:${deal.bigger[i].$1.pill.id}:'
+                  '${deal.bigger[i].$2.pill.id}']
+              is int =>
+        [deal.bigger[i].$1.pill, deal.bigger[i].$2.pill],
+      WorkKind.range
+          when kept('range:${deal.range[i].pill.id}')['lk'] == true =>
+        [deal.range[i].pill],
+      _ => const [],
+    };
+  }
+
   final bool Function(Pill) isRead;
   final void Function(List<Pill>, Pill) onOpen;
   final String? Function(Pill) answerOf;
@@ -79,6 +114,11 @@ class WorkItOut extends StatelessWidget {
           final (WorkKind kind, int i) = deal.row[at];
           for (final p in _at(kind, i)) {
             onShown?.call(p);
+          }
+          if (onRevealed != null) {
+            for (final p in _shown(kind, i)) {
+              onRevealed!(p);
+            }
           }
           return KeyedSubtree(
             key: ValueKey('work-${kind.name}-$i'),

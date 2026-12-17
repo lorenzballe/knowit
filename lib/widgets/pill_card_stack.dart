@@ -175,6 +175,12 @@ class PillCardStack extends StatefulWidget {
   /// card takes no answer here, and comes up on its back, its answer told.
   final bool Function(String id)? revealed;
 
+  /// A card with a right answer turned to its back, read back, without an
+  /// answer given: its answer is shown now, and the record is told so
+  /// ([AppState.markRevealed]), or turning it back would let it be
+  /// answered knowing.
+  final ValueChanged<Pill>? onPeek;
+
   /// Where the reader lives, so a card about a place can say on its front
   /// why it is here; null when they have not said.
   final Place? home;
@@ -221,6 +227,7 @@ class PillCardStack extends StatefulWidget {
     this.onStand,
     this.readBefore,
     this.revealed,
+    this.onPeek,
     this.home,
     this.swipeHint = false,
     this.onSwipeHint,
@@ -990,6 +997,13 @@ class _PillCardStackState extends State<PillCardStack>
     // The turn itself, for the reader's own trace: a card turned over is a
     // card read, and the dealer hears it. PostHog hears it once, with the
     // rest of how the card was read, when the card leaves (CardRead).
+    if (_flipped &&
+        !widget.answering &&
+        !_answeredHere &&
+        top.isGraded &&
+        widget.answerFor(top.id) == null) {
+      widget.onPeek?.call(top);
+    }
     if (_flipped) {
       final DateTime? upAt = _upAt;
       Trace.instance.note('card flipped', {
