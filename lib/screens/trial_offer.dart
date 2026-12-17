@@ -482,7 +482,6 @@ class _TrialDays extends StatelessWidget {
       decoration: BoxDecoration(
         color: p.surfaceRaised,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: p.ink.withValues(alpha: 0.09), width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

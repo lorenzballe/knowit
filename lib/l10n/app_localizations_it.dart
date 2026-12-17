@@ -8789,6 +8789,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get playerPlaying => 'IN RIPRODUZIONE';
 
   @override
+  String get playerPreparing => 'IN PREPARAZIONE';
+
+  @override
+  String get playerPaused => 'IN PAUSA';
+
+  @override
+  String get playerContinueListening => 'CONTINUA AD ASCOLTARE';
+
+  @override
   String get playerPlayingFromQueue => 'DALLA TUA CODA';
 
   @override

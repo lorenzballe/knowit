@@ -540,9 +540,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                             p.surface,
                           ),
                     borderRadius: BorderRadius.circular(28),
-                    border: Border.all(
-                      color: tone.vivid.withValues(alpha: 0.28),
-                    ),
                   ),
                   child: Column(
                     children: [

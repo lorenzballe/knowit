@@ -8847,6 +8847,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get playerPlaying => 'A TOCAR';
 
   @override
+  String get playerPreparing => 'A PREPARAR';
+
+  @override
+  String get playerPaused => 'EM PAUSA';
+
+  @override
+  String get playerContinueListening => 'CONTINUAR A OUVIR';
+
+  @override
   String get playerPlayingFromQueue => 'DA TUA FILA';
 
   @override

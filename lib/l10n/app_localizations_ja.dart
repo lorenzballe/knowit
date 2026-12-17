@@ -8333,6 +8333,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get playerPlaying => '再生中';
 
   @override
+  String get playerPreparing => '準備中';
+
+  @override
+  String get playerPaused => '一時停止中';
+
+  @override
+  String get playerContinueListening => '続きを聴く';
+
+  @override
   String get playerPlayingFromQueue => 'キューから再生中';
 
   @override

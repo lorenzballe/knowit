@@ -363,7 +363,7 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
             _offerCaps(context, l.firstOfferDays(n.days)),
             key: const ValueKey('first-offer-eyebrow'),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
               spacing: 2.4,
               color: p.inkMuted,
@@ -667,7 +667,7 @@ class _OfferFigureCell extends StatelessWidget {
         Text(
           _offerCaps(context, f.label),
           style: AppText.label(
-            size: 10.5,
+            size: 12,
             weight: FontWeight.w700,
             spacing: 1.6,
             height: 1.25,
@@ -715,7 +715,7 @@ class _OfferBestCard extends StatelessWidget {
         Text(
           _offerCaps(context, week ? l.firstWeekBest : l.firstMonthBest),
           style: AppText.label(
-            size: 10.5,
+            size: 12,
             weight: FontWeight.w700,
             spacing: 1.6,
             height: 1.25,

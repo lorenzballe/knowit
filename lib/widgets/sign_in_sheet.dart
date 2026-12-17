@@ -432,7 +432,7 @@ class _SignInSheetState extends State<SignInSheet>
                             detail,
                             key: const ValueKey('sign-in-detail'),
                             textAlign: TextAlign.center,
-                            style: AppText.body(size: 11.5, color: p.inkFaint),
+                            style: AppText.body(size: 13, color: p.inkFaint),
                           ),
                         ),
                       const SizedBox(height: 4),
@@ -499,12 +499,6 @@ class _ProviderButton extends StatelessWidget {
                   ? p.inverse
                   : p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
               borderRadius: BorderRadius.circular(27),
-              border: solid
-                  ? null
-                  : Border.all(
-                      color: p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
-                      width: 0.8,
-                    ),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,

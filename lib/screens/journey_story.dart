@@ -609,7 +609,7 @@ class _CoachState extends State<_Coach> {
                       child: Text(
                         none.detail!,
                         style: AppText.body(
-                          size: 11,
+                          size: 14,
                           color: ink.withValues(alpha: 0.45),
                         ),
                       ),
@@ -1173,7 +1173,7 @@ class _Chapter extends StatelessWidget {
                 child: Text(
                   '$n  ·  ${_upper(context, title)}',
                   style: AppText.body(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w800,
                     spacing: 1.4,
                     color: context.p.ink.withValues(alpha: 0.5),

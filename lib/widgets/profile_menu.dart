@@ -423,7 +423,8 @@ class ShelfRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: p.line),
+            // Filled, never outlined: a soft lift on paper, none at night.
+            boxShadow: cardLift(p),
           ),
           clipBehavior: Clip.antiAlias,
           child: LayoutBuilder(

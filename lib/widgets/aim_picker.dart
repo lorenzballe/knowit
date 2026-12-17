@@ -132,14 +132,15 @@ class AimSummary extends StatelessWidget {
           child: Ink(
             padding: const EdgeInsets.fromLTRB(13, 13, 10, 13),
             decoration: BoxDecoration(
-              color: p.surfaceRaised,
+              // Filled, never outlined: once there is an aim, a faint wash
+              // of its colour says so.
+              color: g == null
+                  ? p.surfaceRaised
+                  : Color.alphaBlend(
+                      tone.withValues(alpha: p.isDark ? 0.13 : 0.08),
+                      p.surfaceRaised,
+                    ),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: g == null
-                    ? p.line
-                    : tone.withValues(alpha: p.isDark ? 0.5 : 0.55),
-                width: g == null ? 1 : 1.2,
-              ),
             ),
             child: Row(
               children: [
@@ -149,7 +150,7 @@ class AimSummary extends StatelessWidget {
                         height: 38,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: p.lineStrong, width: 1.2),
+                          color: p.ink.withValues(alpha: p.isDark ? 0.1 : 0.06),
                         ),
                         alignment: Alignment.center,
                         child: Icon(Icons.add_rounded, size: 19, color: p.ink),
@@ -383,7 +384,7 @@ class AimHero extends StatelessWidget {
                 child: Text(
                   l.whyGoalRow.toUpperCase(),
                   style: AppText.label(
-                    size: 11,
+                    size: 12,
                     weight: FontWeight.w700,
                     spacing: 1.3,
                     color: on.withValues(alpha: 0.72),
@@ -513,7 +514,7 @@ class AimPlusLine extends StatelessWidget {
                   child: Text(
                     l.plusName,
                     style: AppText.label(
-                      size: 9.5,
+                      size: 12,
                       weight: FontWeight.w700,
                       spacing: 0.6,
                       color: p.link,
@@ -745,7 +746,6 @@ class AimRow extends StatelessWidget {
     final String name = goalName(l, goal);
     final String line = goalLine(l, goal);
     final Color tone = goalTone(goal, p);
-    final double edge = on ? 1.5 : 1;
     // The mark: the glyph in the area's colour, in a thin ring of it, drawn
     // whole on the row picked. A ring rather than a disc of the colour: six
     // discs down the page were six coloured tiles again, and a yellow laid
@@ -756,10 +756,7 @@ class AimRow extends StatelessWidget {
       height: _mark,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(
-          color: on ? tone : tone.withValues(alpha: p.isDark ? 0.6 : 0.5),
-          width: 1.2,
-        ),
+        color: tone.withValues(alpha: on ? 0.22 : (p.isDark ? 0.14 : 0.12)),
       ),
       alignment: Alignment.center,
       child: Icon(goalIcon(goal), size: 18, color: tone),
@@ -784,8 +781,8 @@ class AimRow extends StatelessWidget {
       height: _ring,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: on ? tone : Colors.transparent,
-        border: Border.all(color: on ? tone : p.lineStrong, width: 1.5),
+        // A disc, never a ring: faint until it is the one, then its colour.
+        color: on ? tone : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
       ),
       child: on
           ? Icon(Icons.check_rounded, size: 16, color: inkOn(tone))
@@ -802,7 +799,7 @@ class AimRow extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: _turn,
-          padding: EdgeInsets.all(_inset - edge),
+          padding: const EdgeInsets.all(_inset),
           decoration: BoxDecoration(
             // Picked, the row takes a wash of its colour, faint enough for
             // the words on it to stay the page's own.
@@ -813,10 +810,6 @@ class AimRow extends StatelessWidget {
                   )
                 : p.surfaceRaised,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: on ? tone.withValues(alpha: 0.85) : p.line,
-              width: edge,
-            ),
           ),
           child: stacked
               ? Column(
@@ -1034,8 +1027,8 @@ class AimTile extends StatelessWidget {
       height: 22,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: on ? tone : Colors.transparent,
-        border: Border.all(color: on ? tone : p.lineStrong, width: 1.5),
+        // A disc, never a ring: faint until it is the one, then its colour.
+        color: on ? tone : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
       ),
       child: on
           ? Icon(Icons.check_rounded, size: 15, color: inkOn(tone))

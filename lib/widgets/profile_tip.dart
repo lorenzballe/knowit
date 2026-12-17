@@ -275,12 +275,6 @@ class ProfileTip extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: sheet,
                         borderRadius: BorderRadius.circular(38),
-                        border: Border.all(
-                          color: p.isDark
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : Colors.black.withValues(alpha: 0.04),
-                          width: 0.8,
-                        ),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(
@@ -312,7 +306,7 @@ class ProfileTip extends StatelessWidget {
                               l.profileTipEyebrow.toUpperCase(),
                               textAlign: TextAlign.center,
                               style: AppText.label(
-                                size: 11.5,
+                                size: 12,
                                 spacing: 1.6,
                                 color: p.inkMuted,
                               ),

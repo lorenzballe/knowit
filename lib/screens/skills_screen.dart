@@ -440,7 +440,7 @@ class _TileState extends State<_Tile> {
       text,
       maxLines: 1,
       textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3),
-      style: AppText.label(size: 9, spacing: 0.9, color: widget.skill.onHues),
+      style: AppText.label(size: 12, spacing: 0.9, color: widget.skill.onHues),
     ),
   );
 

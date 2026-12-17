@@ -348,7 +348,9 @@ class VoicePlayerHost extends StatelessWidget {
                             ? const Offset(0, 0.6)
                             : Offset.zero,
                         duration: Duration(milliseconds: moves ? 520 : 0),
-                        curve: hidden ? Curves.easeInCubic : Curves.easeOutCubic,
+                        curve: hidden
+                            ? Curves.easeInCubic
+                            : Curves.easeOutCubic,
                         child: shown
                             ? MiniVoicePlayer(
                                 onOpen: () {
@@ -595,10 +597,6 @@ class StoryArt extends StatelessWidget {
               Color.lerp(storyTone(color), Colors.black, 0.08)!,
               Color.lerp(storyTone(color), Colors.black, 0.45)!,
             ],
-          ),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.14),
-            width: 0.6,
           ),
         ),
         child: Center(
@@ -861,7 +859,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                                     ? context.l10n.playerPlayingFromCourse
                                     : context.l10n.playerPlaying,
                                 style: AppText.label(
-                                  size: 9.5,
+                                  size: 12,
                                   spacing: 1.6,
                                   weight: FontWeight.w700,
                                   color: Colors.white.withValues(alpha: 0.55),
@@ -1268,12 +1266,12 @@ class _QueueView extends StatelessWidget {
                           const SizedBox(width: 7),
                           Text(
                             v.loading
-                                ? 'PREPARING'
+                                ? context.l10n.playerPreparing
                                 : v.playing
-                                ? 'NOW PLAYING'
-                                : 'PAUSED',
+                                ? context.l10n.summaryNowPlaying.toUpperCase()
+                                : context.l10n.playerPaused,
                             style: AppText.label(
-                              size: 10,
+                              size: 12,
                               spacing: 1.8,
                               weight: FontWeight.w700,
                               color: faint,
@@ -1719,7 +1717,7 @@ class _Labelled extends StatelessWidget {
             label,
             maxLines: 1,
             style: AppText.body(
-              size: 11.5,
+              size: 12,
               weight: FontWeight.w600,
               color: Colors.white.withValues(alpha: lit ? 0.95 : 0.55),
             ),
@@ -1918,10 +1916,6 @@ class SleepTimerSheet extends StatelessWidget {
               decoration: BoxDecoration(
                 color: on ? Colors.white : Colors.white.withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: on ? 0 : 0.08),
-                  width: 0.6,
-                ),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -2053,12 +2047,6 @@ class SleepTimerSheet extends StatelessWidget {
                             ? Colors.white
                             : Colors.white.withValues(alpha: 0.07),
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: Colors.white.withValues(
-                            alpha: v.sleepAtEnd ? 0 : 0.08,
-                          ),
-                          width: 0.6,
-                        ),
                       ),
                       child: Row(
                         children: [
@@ -2163,7 +2151,6 @@ class ContinueListeningCard extends StatelessWidget {
                   Color.lerp(p.surfaceRaised, c, 0.05)!,
                 ],
               ),
-              border: Border.all(color: c.withValues(alpha: 0.22), width: 0.8),
             ),
             child: Material(
               type: MaterialType.transparency,
@@ -2205,13 +2192,17 @@ class ContinueListeningCard extends StatelessWidget {
                                   color: c,
                                 ),
                                 const SizedBox(width: 5),
-                                Text(
-                                  'CONTINUE LISTENING',
-                                  style: AppText.label(
-                                    size: 10,
-                                    spacing: 1.3,
-                                    weight: FontWeight.w700,
-                                    color: c,
+                                Flexible(
+                                  child: Text(
+                                    context.l10n.playerContinueListening,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppText.label(
+                                      size: 12,
+                                      spacing: 1.1,
+                                      weight: FontWeight.w700,
+                                      color: c,
+                                    ),
                                   ),
                                 ),
                               ],

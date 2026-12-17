@@ -8293,6 +8293,17 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('playerPlaying') ?? _base.playerPlaying;
 
   @override
+  String get playerPreparing =>
+      _words.text('playerPreparing') ?? _base.playerPreparing;
+
+  @override
+  String get playerPaused => _words.text('playerPaused') ?? _base.playerPaused;
+
+  @override
+  String get playerContinueListening =>
+      _words.text('playerContinueListening') ?? _base.playerContinueListening;
+
+  @override
   String get playerPlayingFromQueue =>
       _words.text('playerPlayingFromQueue') ?? _base.playerPlayingFromQueue;
 

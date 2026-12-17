@@ -603,7 +603,6 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: .055),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.white.withValues(alpha: .06)),
           ),
           child: Column(
             children: [
@@ -646,7 +645,6 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: .07),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: Colors.white.withValues(alpha: .1)),
           ),
           child: Row(
             children: [

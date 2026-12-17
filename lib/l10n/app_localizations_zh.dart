@@ -8326,6 +8326,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get playerPlaying => '正在播放';
 
   @override
+  String get playerPreparing => '准备中';
+
+  @override
+  String get playerPaused => '已暂停';
+
+  @override
+  String get playerContinueListening => '继续收听';
+
+  @override
   String get playerPlayingFromQueue => '正在播放队列';
 
   @override

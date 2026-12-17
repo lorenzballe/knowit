@@ -226,7 +226,7 @@ class SkillsReading extends StatelessWidget {
               Text(
                 label.toUpperCase(),
                 style: AppText.label(
-                  size: 10.5,
+                  size: 12,
                   weight: FontWeight.w700,
                   spacing: 1.1,
                   color: p.inkMuted,
@@ -289,7 +289,7 @@ class SkillsReading extends StatelessWidget {
               Text(
                 l.readTitle.toUpperCase(),
                 style: AppText.label(
-                  size: 11,
+                  size: 12,
                   weight: FontWeight.w700,
                   spacing: 1.3,
                   color: p.ink.withValues(alpha: 0.7),
@@ -463,10 +463,8 @@ class SkillRow extends StatelessWidget {
       height: _ring,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: on ? tone : Colors.transparent,
-        border: on
-            ? null
-            : Border.all(color: p.ink.withValues(alpha: 0.2), width: 1.5),
+        // A disc, never a ring: faint until picked, then its colour.
+        color: on ? tone : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
       ),
       child: AnimatedSwitcher(
         duration: _turn,
