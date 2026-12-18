@@ -15,6 +15,7 @@ import 'package:astuto/data/goals.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/retention/retention_v2.dart';
 import 'package:astuto/retention/retention_v3.dart';
+import 'package:astuto/retention/retention_v4.dart';
 import 'package:astuto/retention/skill_screens.dart';
 import 'package:astuto/retention/skills_v2.dart';
 import 'package:astuto/retention/why_refined.dart';
@@ -56,16 +57,16 @@ void main() {
   }
 
   final Map<String, Widget> designs = {
-    '01-subject-path': const PathV3(),
+    '01-subject-path': const PathV4(),
     '02-card-level-chip': const CardLevelV2(),
-    '03-day-end-levels': const DayEndV3(),
-    '04-level-up': const LevelUpV3(),
+    '03-day-end-levels': const DayEndV4(),
+    '04-level-up': const LevelUpV4(),
     '05-improving': const ImprovingV3(),
     '06-weekly-goal': const WeeklyV3(),
-    '07-less-hint': const LessHintV3(),
-    '08-less-toast': const LessToastV3(),
-    '09-less-understood': const LessUnderstoodV3(),
-    '10-weekly-suggestion': const SuggestionV3(),
+    '07-less-hint': const LessHintV2(),
+    '08-less-toast': const LessToastV4(),
+    '09-less-understood': const UnderstoodV4(),
+    '10-weekly-suggestion': const SuggestionV4(),
     '11-skills-hub': const SkillsHubV2(),
     '12-skill-detail': const SkillDetailV2(),
     '14-usefulfor-after': const UsefulForRedesign(),

@@ -856,12 +856,10 @@ class _Card extends StatelessWidget {
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 30, offset: const Offset(0, 16))],
       ),
       child: Stack(children: [
-        Positioned(right: -40, top: 30, child: Icon(art, size: 260, color: ink.withValues(alpha: 0.1))),
-        Glow(const Alignment(-1, -1), Colors.white, radius: 1.2, alpha: 0.25),
         Padding(
           padding: const EdgeInsets.all(26),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(subject.toUpperCase(), style: AppText.label(size: 12, weight: FontWeight.w800, color: ink)),
+            Text(subject, style: AppText.body(size: 14, weight: FontWeight.w700, color: ink)),
             const Spacer(),
             Text(title, style: AppText.display(size: 32, height: 1.06, spacing: -0.6, color: ink)),
           ]),
@@ -879,7 +877,7 @@ class LessHintV2 extends StatelessWidget {
     final p = context.p;
     return Scene(
       children: [
-        Text('Oggi · 3 di 5', style: AppText.body(size: 14, weight: FontWeight.w600, color: p.inkMuted)),
+        Text('3 di 5', style: AppText.body(size: 14, weight: FontWeight.w600, color: p.inkMuted)),
         const SizedBox(height: 14),
         Expanded(
           child: Stack(clipBehavior: Clip.none, children: [

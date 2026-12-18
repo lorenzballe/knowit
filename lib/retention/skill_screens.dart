@@ -414,7 +414,7 @@ class UsefulForRedesign extends StatelessWidget {
                   stops: const [0, 0.45, 1],
                 ),
               ),
-              child: Chunky('Continua il percorso', color: hue),
+              child: const Chunky('Continua il percorso'),
             ),
           ),
         ],

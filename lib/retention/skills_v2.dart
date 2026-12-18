@@ -100,15 +100,21 @@ class _Tile extends StatelessWidget {
       decoration: BoxDecoration(color: p.surfaceRaised, borderRadius: BorderRadius.circular(24)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          fitRing(50, s.progress, d.$1.hues, 6, tone.withValues(alpha: 0.16),
-              child: Icon(d.$2, size: 22, color: tone)),
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(color: d.$1.colour, shape: BoxShape.circle, boxShadow: [BoxShadow(color: darker(d.$1.colour, 0.3), offset: const Offset(0, 4))]),
+            child: Icon(d.$2, size: 22, color: Colors.white),
+          ),
           const Spacer(),
           Text('${s.level}', style: AppText.display(size: 28, color: p.ink)),
         ]),
         const Spacer(),
         Text(d.$3, maxLines: 2, style: AppText.display(size: 18, height: 1.08, color: p.ink)),
         const SizedBox(height: 4),
-        Text(s.tier, style: AppText.body(size: 13, weight: FontWeight.w600, color: tone)),
+        Text('${s.tier}, ${s.left} al ${s.level + 1}', style: AppText.body(size: 13, color: p.inkMuted)),
+        const SizedBox(height: 8),
+        ClipRRect(borderRadius: BorderRadius.circular(3), child: LinearProgressIndicator(value: s.progress, minHeight: 5, color: tone, backgroundColor: tone.withValues(alpha: 0.16))),
       ]),
     );
   }
