@@ -9126,4 +9126,55 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get crowdTooHigh => _words.text('crowdTooHigh') ?? _base.crowdTooHigh;
+
+  @override
+  String subjLevelNode(int n) =>
+      _words.format('subjLevelNode', localeName, {'n': n}) ??
+      _base.subjLevelNode(n);
+
+  @override
+  String subjLevelToNext(int n, int next) =>
+      _words.format('subjLevelToNext', localeName, {'n': n, 'next': next}) ??
+      _base.subjLevelToNext(n, next);
+
+  @override
+  String subjLevelRead(String subject) =>
+      _words.format('subjLevelRead', localeName, {'subject': subject}) ??
+      _base.subjLevelRead(subject);
+
+  @override
+  String get subjLevelDone =>
+      _words.text('subjLevelDone') ?? _base.subjLevelDone;
+
+  @override
+  String subjLevelUpLine(String subject, int n) =>
+      _words.format('subjLevelUpLine', localeName, {
+        'subject': subject,
+        'n': n,
+      }) ??
+      _base.subjLevelUpLine(subject, n);
+
+  @override
+  String subjLevelUpTitle(String tier) =>
+      _words.format('subjLevelUpTitle', localeName, {'tier': tier}) ??
+      _base.subjLevelUpTitle(tier);
+
+  @override
+  String get subjLevelUpGo =>
+      _words.text('subjLevelUpGo') ?? _base.subjLevelUpGo;
+
+  @override
+  String get subjTier1 => _words.text('subjTier1') ?? _base.subjTier1;
+
+  @override
+  String get subjTier2 => _words.text('subjTier2') ?? _base.subjTier2;
+
+  @override
+  String get subjTier3 => _words.text('subjTier3') ?? _base.subjTier3;
+
+  @override
+  String get subjTier4 => _words.text('subjTier4') ?? _base.subjTier4;
+
+  @override
+  String get subjTier5 => _words.text('subjTier5') ?? _base.subjTier5;
 }

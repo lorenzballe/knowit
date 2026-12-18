@@ -2202,5 +2202,17 @@
   "crowdAverage": "Risposta media: {value}",
   "crowdSameSide": "Il {pct}% sta dalla tua parte",
   "crowdTooLow": "Troppo basso",
-  "crowdTooHigh": "Troppo alto"
+  "crowdTooHigh": "Troppo alto",
+  "subjLevelNode": "Livello {n}",
+  "subjLevelToNext": "{n} punti al livello {next}",
+  "subjLevelRead": "Leggi {subject}",
+  "subjLevelDone": "Fatto",
+  "subjLevelUpLine": "{subject}, livello {n}",
+  "subjLevelUpTitle": "Sei {tier}.",
+  "subjLevelUpGo": "Continua",
+  "subjTier1": "Curioso",
+  "subjTier2": "Appassionato",
+  "subjTier3": "Esperto",
+  "subjTier4": "Studioso",
+  "subjTier5": "Maestro"
 }

@@ -9612,4 +9612,50 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crowdTooHigh => 'Troppo alto';
+
+  @override
+  String subjLevelNode(int n) {
+    return 'Livello $n';
+  }
+
+  @override
+  String subjLevelToNext(int n, int next) {
+    return '$n punti al livello $next';
+  }
+
+  @override
+  String subjLevelRead(String subject) {
+    return 'Leggi $subject';
+  }
+
+  @override
+  String get subjLevelDone => 'Fatto';
+
+  @override
+  String subjLevelUpLine(String subject, int n) {
+    return '$subject, livello $n';
+  }
+
+  @override
+  String subjLevelUpTitle(String tier) {
+    return 'Sei $tier.';
+  }
+
+  @override
+  String get subjLevelUpGo => 'Continua';
+
+  @override
+  String get subjTier1 => 'Curioso';
+
+  @override
+  String get subjTier2 => 'Appassionato';
+
+  @override
+  String get subjTier3 => 'Esperto';
+
+  @override
+  String get subjTier4 => 'Studioso';
+
+  @override
+  String get subjTier5 => 'Maestro';
 }

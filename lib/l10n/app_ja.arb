@@ -2202,5 +2202,17 @@
   "crowdAverage": "平均：{value}",
   "crowdSameSide": "{pct}%があなたと同じ側",
   "crowdTooLow": "低すぎ",
-  "crowdTooHigh": "高すぎ"
+  "crowdTooHigh": "高すぎ",
+  "subjLevelNode": "Level {n}",
+  "subjLevelToNext": "{n} points to level {next}",
+  "subjLevelRead": "Read {subject}",
+  "subjLevelDone": "Done",
+  "subjLevelUpLine": "{subject}, level {n}",
+  "subjLevelUpTitle": "You're {tier}.",
+  "subjLevelUpGo": "Continue",
+  "subjTier1": "Curious",
+  "subjTier2": "Keen",
+  "subjTier3": "Expert",
+  "subjTier4": "Scholar",
+  "subjTier5": "Master"
 }

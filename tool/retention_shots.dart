@@ -13,8 +13,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/goals.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/data/topics.dart';
+import 'package:astuto/explore/blocks/core/subject_levels_block.dart' show subjectLevels;
+import 'package:astuto/retention/levels_live.dart';
 import 'package:astuto/retention/retention_v2.dart';
-import 'package:astuto/retention/retention_v3.dart';
 import 'package:astuto/retention/retention_v4.dart';
 import 'package:astuto/retention/retention_v5.dart';
 import 'package:astuto/retention/skill_screens.dart';
@@ -110,6 +113,24 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('$_out/15-why-before-$tag.png'),
       );
+    });
+
+    testWidgets('wired $tag', (tester) async {
+      phone(tester);
+      final AppState state = await readyApp();
+      for (final p in PillBank.cards.where((p) => p.topic == kTopics['history']!.name).take(40)) {
+        state.seenIds.add(p.id);
+      }
+      final lv = subjectLevels(state).first;
+      for (final (String k, Widget w) in [
+        ('w1-path', SubjectPathScreen(app: state, subject: 'history', onRead: () {})),
+        ('w2-level-up', LevelUpScreen(level: lv)),
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(app(w, dark));
+        await settle(tester);
+        await expectLater(find.byType(MaterialApp), matchesGoldenFile('$_out/$k-$tag.png'));
+      }
     });
   }
 }
