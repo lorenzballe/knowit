@@ -58,6 +58,7 @@ void main() {
       expect(find.byKey(ValueKey(k)), findsOneWidget);
     }
     expect(find.text('My list'), findsOneWidget);
+    expect(find.byKey(const ValueKey('library-reading')), findsNothing);
     // Books only: saved and liked cards live on Profile.
     expect(find.byKey(const ValueKey('library-saved-cards')), findsNothing);
     expect(find.byKey(const ValueKey('library-liked-cards')), findsNothing);
