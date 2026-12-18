@@ -815,10 +815,9 @@ packages:
   native_liquid_glass:
     dependency: "direct main"
     description:
-      name: native_liquid_glass
-      sha256: ed4d05da6229e53a4c414d30b03f2b0167429b4888bc3072deae434be30060f7
-      url: "https://pub.dev"
-    source: hosted
+      path: "packages/native_liquid_glass"
+      relative: true
+    source: path
     version: "0.3.2"
   objective_c:
     dependency: transitive
@@ -861,7 +860,7 @@ packages:
     source: hosted
     version: "1.9.1"
   path_parsing:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: path_parsing
       sha256: "883402936929eac138ee0a45da5b0f2c80f89913e6dc3bf77eb65b84b409c6ca"
