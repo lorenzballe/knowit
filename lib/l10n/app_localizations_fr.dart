@@ -9978,4 +9978,57 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get skillsHubTitle => 'Compétences';
+
+  @override
+  String get skillsHubLine => 'Pas ce que tu sais : ce que tu sais faire.';
+
+  @override
+  String get skillsHubTop => 'La plus entraînée';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '$n cette semaine';
+  }
+
+  @override
+  String get skillsHubPick => 'Choisis quoi entraîner';
+
+  @override
+  String get skillMoves => 'Ce qu\'elle entraîne';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cartes lues',
+      one: '1 carte lue',
+      zero: 'À découvrir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => 'Des livres pour l\'entraîner';
+
+  @override
+  String get skillBooksStart => 'Commence ici';
+
+  @override
+  String get skillTrain => 'S\'entraîner 5 minutes';
+
+  @override
+  String get areaCanDo => 'Ce que tu sauras faire';
+
+  @override
+  String get areaContinue => 'Continuer le parcours';
+
+  @override
+  String get areaStart => 'Commencer le parcours';
+
+  @override
+  String get areaStepDone => 'Fait';
 }

@@ -9419,4 +9419,54 @@ class RemoteLocalizations extends AppLocalizations {
         'subject': subject,
       }) ??
       _base.understoodCountOf(n, subject);
+
+  @override
+  String get skillsHubTitle =>
+      _words.text('skillsHubTitle') ?? _base.skillsHubTitle;
+
+  @override
+  String get skillsHubLine =>
+      _words.text('skillsHubLine') ?? _base.skillsHubLine;
+
+  @override
+  String get skillsHubTop => _words.text('skillsHubTop') ?? _base.skillsHubTop;
+
+  @override
+  String skillsHubWeek(String n) =>
+      _words.format('skillsHubWeek', localeName, {'n': n}) ??
+      _base.skillsHubWeek(n);
+
+  @override
+  String get skillsHubPick =>
+      _words.text('skillsHubPick') ?? _base.skillsHubPick;
+
+  @override
+  String get skillMoves => _words.text('skillMoves') ?? _base.skillMoves;
+
+  @override
+  String skillMoveRead(int n) =>
+      _words.format('skillMoveRead', localeName, {'n': n}) ??
+      _base.skillMoveRead(n);
+
+  @override
+  String get skillBooks => _words.text('skillBooks') ?? _base.skillBooks;
+
+  @override
+  String get skillBooksStart =>
+      _words.text('skillBooksStart') ?? _base.skillBooksStart;
+
+  @override
+  String get skillTrain => _words.text('skillTrain') ?? _base.skillTrain;
+
+  @override
+  String get areaCanDo => _words.text('areaCanDo') ?? _base.areaCanDo;
+
+  @override
+  String get areaContinue => _words.text('areaContinue') ?? _base.areaContinue;
+
+  @override
+  String get areaStart => _words.text('areaStart') ?? _base.areaStart;
+
+  @override
+  String get areaStepDone => _words.text('areaStepDone') ?? _base.areaStepDone;
 }

@@ -1,10 +1,11 @@
 {
  "schema": 1,
- "hash": "d66848c472de9d39",
+ "hash": "da370b83245d7208",
  "app": {
   "gate": null,
   "flags": {
    "trial.firstRun": true,
+   "trial.late": true,
    "offer.firstWeek": true,
    "offer.firstMonth": true,
    "cardAi": true,
@@ -25,6 +26,10 @@
   },
   "tunables": {
    "review.streakDays": 3,
+   "trial.offerDay": 7,
+   "trial.giftDay": 7,
+   "consent.offerDay": 2,
+   "parts.offerDay": 3,
    "crowd.minAnswers": 30,
    "crowd.dailyMin": 5
   },
@@ -1098,6 +1103,68 @@
  "cards": null,
  "books": {
   "coversVersion": "870ee133796a",
+  "skills": {
+   "critical": [
+    "the-demon-haunted-world",
+    "thinking-fast-and-slow",
+    "factfulness"
+   ],
+   "decisions": [
+    "thinking-in-bets",
+    "thinking-fast-and-slow",
+    "superforecasting"
+   ],
+   "money": [
+    "the-psychology-of-money",
+    "the-intelligent-investor",
+    "the-little-book-of-common-sense-investing"
+   ],
+   "numbers": [
+    "how-not-to-be-wrong",
+    "the-signal-and-the-noise",
+    "humble-pi"
+   ],
+   "talk": [
+    "because-internet",
+    "the-language-instinct",
+    "amusing-ourselves-to-death"
+   ],
+   "persuade": [
+    "influence",
+    "nudge",
+    "hit-makers"
+   ],
+   "people": [
+    "quiet",
+    "influence",
+    "stumbling-on-happiness"
+   ],
+   "fakes": [
+    "bad-science",
+    "the-demon-haunted-world",
+    "weapons-of-math-destruction"
+   ],
+   "science": [
+    "the-structure-of-scientific-revolutions",
+    "bad-science",
+    "the-double-helix"
+   ],
+   "focus": [
+    "deep-work",
+    "atomic-habits",
+    "the-shallows"
+   ],
+   "lead": [
+    "high-output-management",
+    "shoe-dog",
+    "zero-to-one"
+   ],
+   "culture": [
+    "the-story-of-art",
+    "a-short-history-of-nearly-everything",
+    "ways-of-seeing"
+   ]
+  },
   "books": [
    {
     "id": "rich-dad-poor-dad",

@@ -50,10 +50,34 @@ bool giftDue(AppState app, {Subscription? store, bool web = kIsWeb}) {
   final Subscription s = store ?? Subscription.instance;
   return !web &&
       app.reverseTrialOn &&
+      !app.trialLateOn &&
       !app.onboarded &&
       app.giftFrom == null &&
       !app.giftGiven &&
       !app.paidPlus &&
+      !s.isPlus &&
+      !(s.ready && s.everHeldPlus);
+}
+
+/// The gift held for later (`trial.late`, on as built): day one asks only
+/// for the reminder, and the gift is given instead at the end of the
+/// [AppState.kGiftDayKnob]th finished day (seven, as built), right after the
+/// five, on an evening nothing else full-screen rose.
+bool lateGiftDue(AppState app, {Subscription? store, bool web = kIsWeb}) {
+  final Subscription s = store ?? Subscription.instance;
+  return !web &&
+      app.reverseTrialOn &&
+      app.trialLateOn &&
+      app.onboarded &&
+      app.dayClosed &&
+      app.todayCompleted &&
+      app.completedDates.length >= AppState.kGiftDayKnob.value &&
+      app.giftFrom == null &&
+      !app.giftGiven &&
+      !app.paidPlus &&
+      !app.isPlus &&
+      !app.trialOfferedToday &&
+      !app.firstOfferRoseToday &&
       !s.isPlus &&
       !(s.ready && s.everHeldPlus);
 }

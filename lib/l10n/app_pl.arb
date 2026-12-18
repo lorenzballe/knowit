@@ -2268,5 +2268,19 @@
   "suggestMore": "Więcej: {genre}",
   "suggestNo": "Nie, dzięki",
   "suggestDone": "Od jutra więcej: {genre}",
-  "understoodCountOf": "{n, plural, one{1 karta: {subject}} few{{n} karty: {subject}} many{{n} kart: {subject}} other{{n} karty: {subject}}}"
+  "understoodCountOf": "{n, plural, one{1 karta: {subject}} few{{n} karty: {subject}} many{{n} kart: {subject}} other{{n} karty: {subject}}}",
+  "skillsHubTitle": "Umiejętności",
+  "skillsHubLine": "Nie to, co wiesz, ale co potrafisz.",
+  "skillsHubTop": "Najmocniejsza",
+  "skillsHubWeek": "{n} w tym tygodniu",
+  "skillsHubPick": "Wybierz, co trenujesz",
+  "skillMoves": "Co trenuje",
+  "skillMoveRead": "{n, plural, =0{Do odkrycia} =1{1 karta przeczytana} few{{n} karty przeczytane} other{{n} kart przeczytanych}}",
+  "skillBooks": "Książki do treningu",
+  "skillBooksStart": "Zacznij tutaj",
+  "skillTrain": "Trenuj 5 minut",
+  "areaCanDo": "Co będziesz umieć",
+  "areaContinue": "Kontynuuj ścieżkę",
+  "areaStart": "Zacznij ścieżkę",
+  "areaStepDone": "Gotowe"
 }

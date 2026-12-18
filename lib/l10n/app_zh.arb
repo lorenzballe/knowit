@@ -2268,5 +2268,19 @@
   "suggestMore": "多些{genre}",
   "suggestNo": "不用了",
   "suggestDone": "明天起多些{genre}",
-  "understoodCountOf": "{n, plural, other{{n}张{subject}}}"
+  "understoodCountOf": "{n, plural, other{{n}张{subject}}}",
+  "skillsHubTitle": "技能",
+  "skillsHubLine": "不是你知道什么，而是你会做什么。",
+  "skillsHubTop": "最强的技能",
+  "skillsHubWeek": "本周 {n}",
+  "skillsHubPick": "选择要训练的",
+  "skillMoves": "它训练什么",
+  "skillMoveRead": "{n, plural, =0{等待探索} other{已读 {n} 张}}",
+  "skillBooks": "训练它的书",
+  "skillBooksStart": "从这里开始",
+  "skillTrain": "训练 5 分钟",
+  "areaCanDo": "你将学会",
+  "areaContinue": "继续路线",
+  "areaStart": "开始路线",
+  "areaStepDone": "已完成"
 }

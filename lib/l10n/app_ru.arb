@@ -2268,5 +2268,19 @@
   "suggestMore": "Больше: {genre}",
   "suggestNo": "Нет, спасибо",
   "suggestDone": "С завтра больше: {genre}",
-  "understoodCountOf": "{n, plural, one{{n} карточка: {subject}} few{{n} карточки: {subject}} many{{n} карточек: {subject}} other{{n} карточки: {subject}}}"
+  "understoodCountOf": "{n, plural, one{{n} карточка: {subject}} few{{n} карточки: {subject}} many{{n} карточек: {subject}} other{{n} карточки: {subject}}}",
+  "skillsHubTitle": "Навыки",
+  "skillsHubLine": "Не что ты знаешь, а что умеешь.",
+  "skillsHubTop": "Самый сильный",
+  "skillsHubWeek": "{n} за неделю",
+  "skillsHubPick": "Выбери, что тренировать",
+  "skillMoves": "Что тренирует",
+  "skillMoveRead": "{n, plural, =0{Ещё впереди} =1{1 карточка прочитана} few{{n} карточки прочитаны} other{{n} карточек прочитано}}",
+  "skillBooks": "Книги для тренировки",
+  "skillBooksStart": "Начни здесь",
+  "skillTrain": "Тренировка 5 минут",
+  "areaCanDo": "Что ты сможешь",
+  "areaContinue": "Продолжить путь",
+  "areaStart": "Начать путь",
+  "areaStepDone": "Готово"
 }

@@ -2268,5 +2268,19 @@
   "suggestMore": "Mehr {genre}",
   "suggestNo": "Nein, danke",
   "suggestDone": "Ab morgen mehr {genre}",
-  "understoodCountOf": "{n, plural, one{1 Karte zu {subject}} other{{n} Karten zu {subject}}}"
+  "understoodCountOf": "{n, plural, one{1 Karte zu {subject}} other{{n} Karten zu {subject}}}",
+  "skillsHubTitle": "Fähigkeiten",
+  "skillsHubLine": "Nicht was du weißt, sondern was du kannst.",
+  "skillsHubTop": "Am stärksten",
+  "skillsHubWeek": "{n} diese Woche",
+  "skillsHubPick": "Wähle, was du trainierst",
+  "skillMoves": "Was sie trainiert",
+  "skillMoveRead": "{n, plural, =0{Noch zu entdecken} =1{1 Karte gelesen} other{{n} Karten gelesen}}",
+  "skillBooks": "Bücher zum Trainieren",
+  "skillBooksStart": "Hier anfangen",
+  "skillTrain": "5 Minuten trainieren",
+  "areaCanDo": "Was du danach kannst",
+  "areaContinue": "Pfad fortsetzen",
+  "areaStart": "Pfad starten",
+  "areaStepDone": "Fertig"
 }

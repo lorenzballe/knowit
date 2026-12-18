@@ -245,7 +245,10 @@ abstract final class RemoteBooks {
 
   /// Lays the server's books over the bank, from the document in use and
   /// what the phone kept. Called at start, after RemoteCards.restore.
-  static void restore(SharedPreferences prefs, {RemoteContext Function()? who}) {
+  static void restore(
+    SharedPreferences prefs, {
+    RemoteContext Function()? who,
+  }) {
     _prefs = prefs;
     if (who != null) RemoteBooks.who = who;
     _ready = {...?prefs.getStringList(_kReady)};
@@ -355,6 +358,24 @@ abstract final class RemoteBooks {
 
   /// The book [id] as the server publishes it for this reader, if it does.
   static RemoteBook? bookOf(String id) => _current().books[id];
+
+  /// The books the server chose for the skill [key]
+  /// (`remote/books/skills.json`), the one to start with first; null when
+  /// the document says nothing of it, and the build's own choice stands.
+  static List<String>? forSkill(String key) {
+    try {
+      final Object? part = Remote.config['books'];
+      final Object? skills = part is Map ? part['skills'] : null;
+      final Object? ids = skills is Map ? skills[key] : null;
+      if (ids is! List || ids.isEmpty) return null;
+      return [
+        for (final Object? id in ids.take(8))
+          if (id is String && id.isNotEmpty) id,
+      ];
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// The summary of a new book, once it is on the phone.
   static SummaryRef? summaryOf(String id) {
@@ -553,7 +574,8 @@ abstract final class RemoteBooks {
       coverRaw,
       kRemoteCoverBytes,
     );
-    if (cover != null && !const {'jpg', 'png', 'webp'}.contains(cover.extension)) {
+    if (cover != null &&
+        !const {'jpg', 'png', 'webp'}.contains(cover.extension)) {
       return null;
     }
     final RemoteBook base = RemoteBook(
@@ -659,8 +681,7 @@ abstract final class RemoteBooks {
     return null;
   }
 
-  static String _assetOf(String id, RemoteBookFile f) =>
-      f.extension == 'json'
+  static String _assetOf(String id, RemoteBookFile f) => f.extension == 'json'
       ? 'assets/books/summaries/$id.json'
       : 'assets/books/covers/$id.${f.extension}';
 
@@ -697,9 +718,12 @@ abstract final class RemoteBooks {
     _coming.add(f.file);
     unawaited(
       _fetch(f)
-          .then<void>((_) {}, onError: (Object _) {
-            _failedAt[f.file] = DateTime.now();
-          })
+          .then<void>(
+            (_) {},
+            onError: (Object _) {
+              _failedAt[f.file] = DateTime.now();
+            },
+          )
           .whenComplete(() => _coming.remove(f.file)),
     );
   }

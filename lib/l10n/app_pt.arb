@@ -2268,5 +2268,19 @@
   "suggestMore": "Mais {genre}",
   "suggestNo": "Não, obrigado",
   "suggestDone": "Mais {genre} a partir de amanhã",
-  "understoodCountOf": "{n, plural, one{1 cartão de {subject}} other{{n} cartões de {subject}}}"
+  "understoodCountOf": "{n, plural, one{1 cartão de {subject}} other{{n} cartões de {subject}}}",
+  "skillsHubTitle": "Habilidades",
+  "skillsHubLine": "Não o que você sabe: o que sabe fazer.",
+  "skillsHubTop": "A mais treinada",
+  "skillsHubWeek": "{n} esta semana",
+  "skillsHubPick": "Escolha o que treinar",
+  "skillMoves": "O que treina",
+  "skillMoveRead": "{n, plural, =0{A descobrir} =1{1 carta lida} other{{n} cartas lidas}}",
+  "skillBooks": "Livros para treiná-la",
+  "skillBooksStart": "Comece aqui",
+  "skillTrain": "Treine 5 minutos",
+  "areaCanDo": "O que você saberá fazer",
+  "areaContinue": "Continuar o caminho",
+  "areaStart": "Começar o caminho",
+  "areaStepDone": "Feito"
 }

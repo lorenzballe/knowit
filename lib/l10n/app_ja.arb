@@ -2268,5 +2268,19 @@
   "suggestMore": "{genre}を増やす",
   "suggestNo": "いいえ",
   "suggestDone": "明日から{genre}が増えます",
-  "understoodCountOf": "{n, plural, other{{subject} {n}枚}}"
+  "understoodCountOf": "{n, plural, other{{subject} {n}枚}}",
+  "skillsHubTitle": "スキル",
+  "skillsHubLine": "知っていることより、できること。",
+  "skillsHubTop": "いちばん鍛えたスキル",
+  "skillsHubWeek": "今週 {n}",
+  "skillsHubPick": "鍛えるものを選ぶ",
+  "skillMoves": "鍛えること",
+  "skillMoveRead": "{n, plural, =0{これから} other{{n}枚読んだ}}",
+  "skillBooks": "鍛えるための本",
+  "skillBooksStart": "ここから",
+  "skillTrain": "5分トレーニング",
+  "areaCanDo": "できるようになること",
+  "areaContinue": "コースを続ける",
+  "areaStart": "コースを始める",
+  "areaStepDone": "完了"
 }

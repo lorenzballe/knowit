@@ -25,6 +25,22 @@ Future<bool> showFirstOfferIfDue(BuildContext context, AppState app) async {
   try {
     final String? levelRose = await LevelMemory.roseOn();
     if (!context.mounted) return false;
+    // The gift held from day one comes first: it gives, it sells nothing.
+    if (lateGiftDue(app) && levelRose != dateKey(app.today)) {
+      if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+      if (!(ScreenPresence.maybeOf(context)?.showing ?? true)) return false;
+      final NavigatorState nav = Navigator.of(context, rootNavigator: true);
+      unawaited(
+        nav.push(
+          MaterialPageRoute<void>(
+            fullscreenDialog: true,
+            builder: (c) =>
+                GiftScreen(app: app, onDone: () => Navigator.of(c).maybePop()),
+          ),
+        ),
+      );
+      return true;
+    }
     final FirstOffer? due = firstOfferDue(
       app,
       levelRoseToday: levelRose == dateKey(app.today),

@@ -9933,4 +9933,57 @@ class AppLocalizationsNl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get skillsHubTitle => 'Vaardigheden';
+
+  @override
+  String get skillsHubLine => 'Niet wat je weet, maar wat je kunt.';
+
+  @override
+  String get skillsHubTop => 'Het sterkst';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '$n deze week';
+  }
+
+  @override
+  String get skillsHubPick => 'Kies wat je traint';
+
+  @override
+  String get skillMoves => 'Wat het traint';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kaarten gelezen',
+      one: '1 kaart gelezen',
+      zero: 'Nog te ontdekken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => 'Boeken om het te trainen';
+
+  @override
+  String get skillBooksStart => 'Begin hier';
+
+  @override
+  String get skillTrain => '5 minuten trainen';
+
+  @override
+  String get areaCanDo => 'Wat je straks kunt';
+
+  @override
+  String get areaContinue => 'Ga verder met het pad';
+
+  @override
+  String get areaStart => 'Begin het pad';
+
+  @override
+  String get areaStepDone => 'Klaar';
 }
