@@ -510,6 +510,9 @@ class Lead(BaseModel):
     # The URLs in the video's description.
     links: list[str] = []
     language: str = ""
+    # What the video's frames show that explains the claim (tool/leads), a
+    # hint for the scene; never a source.
+    visual: str = ""
 
     @field_validator("figures", mode="before")
     @classmethod

@@ -1,0 +1,150 @@
+name: Cards from videos
+
+# The watcher (tool/leads) reads the curated channels, keeps the videos that
+# beat their channel's median, listens and looks (with media on), and hands
+# leads to tool/cards/generate.py --leads. What survives the same gates as the
+# nightly cards arrives as a pull request. See docs/cards/CATENA.md.
+#
+# OFF by default: the schedule does nothing unless the repository variable
+# LEADS_NIGHTLY is "true". Secrets: YOUTUBE_API_KEY, ANTHROPIC_API_KEY
+# (OPENAI_API_KEY only with LEADS_ASR=openai, TYPESAFE_API_KEY for the last look).
+# Kill switches: variables LEADS_YOUTUBE / LEADS_INSTAGRAM / LEADS_TIKTOK = off.
+
+on:
+  schedule:
+    - cron: "41 1 * * *"
+  workflow_dispatch:
+    inputs:
+      max_videos:
+        description: Videos to read at most
+        default: "15"
+      media:
+        description: Download audio + low-res video, transcribe, extract frames (deleted after)
+        type: boolean
+        default: false
+      model:
+        description: Model for the filter and the cards
+        type: choice
+        options: [claude-haiku-5-5, claude-sonnet-5-5]
+        default: claude-haiku-5-5
+      fake:
+        description: Canned videos and model — no key, no cost, nothing to merge
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: cards
+  cancel-in-progress: false
+
+jobs:
+  leads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      FAKE: ${{ inputs.fake == true && '--fake' || '' }}
+      MODEL: ${{ inputs.model || 'claude-haiku-5-5' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Is there anything to do?
+        id: go
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ vars.LEADS_NIGHTLY }}" != "true" ]; then
+            echo "Cards from videos is off: set the repository variable LEADS_NIGHTLY to true." >> "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -z "$FAKE" ] && { [ -z "$KEY" ] || [ -z "$YT" ]; }; then
+            echo "Needs the ANTHROPIC_API_KEY and YOUTUBE_API_KEY secrets." >> "$GITHUB_STEP_SUMMARY"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
+      - name: Install
+        if: steps.go.outputs.run == 'true'
+        run: |
+          pip install -r tool/cards/requirements.txt
+          if [ "${{ inputs.media }}" = "true" ] || [ "${{ vars.LEADS_MEDIA }}" = "true" ]; then
+            pip install -r tool/leads/requirements.txt
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Watch, listen, look, filter
+        if: steps.go.outputs.run == 'true'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LEADS_ASR: ${{ vars.LEADS_ASR || 'captions-only' }}
+          LEADS_YOUTUBE: ${{ vars.LEADS_YOUTUBE }}
+          LEADS_INSTAGRAM: ${{ vars.LEADS_INSTAGRAM }}
+          LEADS_TIKTOK: ${{ vars.LEADS_TIKTOK }}
+        run: |
+          media=""
+          if [ "${{ inputs.media }}" = "true" ] || [ "${{ vars.LEADS_MEDIA }}" = "true" ]; then media="--media"; fi
+          python3 tool/leads/watch.py $FAKE $media --model "$MODEL" \
+            --max-videos "${{ inputs.max_videos || vars.LEADS_MAX_VIDEOS || '15' }}" \
+            --out leads.json --report leads-report.md
+
+      - name: Write the cards
+        if: steps.go.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python3 tool/cards/check.py
+          if [ "$(python3 -c 'import json;print(len(json.load(open("leads.json"))))')" = "0" ]; then
+            cp leads-report.md cards-report.md; echo "[]" > cards-outcomes.json; exit 0
+          fi
+          python3 tool/cards/generate.py --leads leads.json --batch --model "$MODEL" $FAKE \
+            --budget "${{ vars.LEADS_BUDGET || '5' }}" \
+            --outcomes cards-outcomes.json --report cards-report.md
+          { cat leads-report.md; echo; cat cards-report.md; } > r.md && mv r.md cards-report.md
+
+      - name: Send the doubtful ones to a person
+        if: steps.go.outputs.run == 'true'
+        run: python3 tool/quality/route.py --outcomes cards-outcomes.json --report cards-report.md --today "$(date -u +%F)"
+
+      - name: The last look
+        if: steps.go.outputs.run == 'true' && inputs.fake != true
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: python3 tool/quality/last_look.py --night cards-outcomes.json --report cards-report.md --today "$(date -u +%F)"
+
+      - name: Gate and bundle
+        if: steps.go.outputs.run == 'true'
+        run: |
+          python3 tool/cards/check.py
+          python3 tool/cards/bundle.py
+
+      - name: Open the pull request
+        if: steps.go.outputs.run == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: leads/${{ github.run_id }}
+          delete-branch: true
+          title: "${{ inputs.fake == true && 'Cards from videos: dry run, do not merge' || 'Cards from videos' }}"
+          body-path: cards-report.md
+          commit-message: |
+            Cards from videos, from the watcher and the generator
+
+            The gate and the critic passed these; a person has not yet.
+          add-paths: |
+            tool/leads/state.json
+            tool/cards/bank/**
+            tool/cards/review/**
+            tool/cards/editions.json
+            lib/data/embedded_bank.dart
+            web/cards/cards.json
+            web/cards/version.json
+            web/cards/v2/**
+            web/cards/pages/**
+          labels: "${{ inputs.fake == true && 'cards, dry-run' || 'cards, leads' }}"

@@ -1,0 +1,4 @@
+# Only for the watcher's media step (tool/leads/media.py). ffmpeg comes from the OS.
+yt-dlp==2025.10.22
+# Optional local transcription (LEADS_ASR=local):
+# faster-whisper==1.1.1

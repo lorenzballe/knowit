@@ -1,0 +1,104 @@
+{
+ "_note": "Editable. Per platform: enabled + accounts. Kill switch: env LEADS_<PLATFORM>=off. Media step: media=true.",
+ "youtube": {
+  "enabled": true,
+  "media": false,
+  "channels": [
+   {
+    "name": "Kurzgesagt – In a Nutshell",
+    "id": "UCsXVk37bltHxD1rDPwtNM8Q",
+    "language": "en"
+   },
+   {
+    "name": "Veritasium",
+    "id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+    "language": "en"
+   },
+   {
+    "name": "Vsauce",
+    "id": "UC6nSFpj9HTCZ5t-N3Rm3-HA",
+    "language": "en"
+   },
+   {
+    "name": "SciShow",
+    "id": "UCZYTClx2T1of7BRZ86-8fow",
+    "language": "en"
+   },
+   {
+    "name": "Real Engineering",
+    "id": "UCR1IuLEqb6UEA_zQ81kwXfg",
+    "language": "en"
+   },
+   {
+    "name": "Kings and Generals",
+    "id": "UCMmaBzfCCwZ2KqaBJjkj0fw",
+    "language": "en"
+   },
+   {
+    "name": "Oversimplified",
+    "id": "UCNIuvl7V8zACPpTmmNIqP2A",
+    "language": "en"
+   },
+   {
+    "name": "History Matters",
+    "id": "UC22BdTgxefuvUivrjesETjg",
+    "language": "en"
+   },
+   {
+    "name": "Economics Explained",
+    "id": "UCZ4AMrDcNrfy3X6nsU8-rPg",
+    "language": "en"
+   },
+   {
+    "name": "Wendover Productions",
+    "id": "UC9RM-iSvTu1uPJb8X5yp3EQ",
+    "language": "en"
+   },
+   {
+    "name": "Half as Interesting",
+    "id": "UCuCkxoKLYO_EQ2GeFtbM_bw",
+    "language": "en"
+   },
+   {
+    "name": "TED-Ed",
+    "id": "UCsooa4yRKGN_zEE8iknghZA",
+    "language": "en"
+   },
+   {
+    "name": "Psych2Go",
+    "id": "UCkJEpR7JmS36tajD34Gp4VA",
+    "language": "en"
+   },
+   {
+    "name": "CGP Grey",
+    "id": "UC2C_jShtL725hvbm1arSV9w",
+    "language": "en"
+   },
+   {
+    "name": "Geopop",
+    "id": "UCHCYOFnmTSSSsQRhg6KC3HQ",
+    "language": "it"
+   }
+  ]
+ },
+ "instagram": {
+  "enabled": false,
+  "media": false,
+  "channels": [
+   {
+    "name": "example_account",
+    "handle": "example"
+   }
+  ]
+ },
+ "tiktok": {
+  "enabled": false,
+  "media": false,
+  "channels": [
+   {
+    "name": "example_account",
+    "handle": "@example"
+   }
+  ]
+ }
+}
