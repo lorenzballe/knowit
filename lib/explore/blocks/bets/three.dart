@@ -517,39 +517,50 @@ class DailyCard extends StatelessWidget {
     if (game.kind == DailyGameKind.five) {
       return FiveInline(host: host, shelf: shelf, game: game, cards: cards);
     }
-    return AnimatedSwitcher(
-      duration: betMotion(context, 260),
-      switchInCurve: Curves.easeOutCubic,
-      transitionBuilder: (child, a) => FadeTransition(
-        opacity: a,
-        child: SlideTransition(
-          position: Tween(
-            begin: const Offset(0.06, 0),
-            end: Offset.zero,
-          ).animate(a),
-          child: child,
+    // One question gives way to the next as a calm cross-fade, held to the
+    // top, while the card's height eases to the new one: no sideways slide,
+    // no two cards of different heights jumping over each other.
+    return AnimatedSize(
+      duration: betMotion(context, 420),
+      curve: Curves.easeInOutCubic,
+      alignment: Alignment.topCenter,
+      child: AnimatedSwitcher(
+        duration: betMotion(context, 340),
+        switchInCurve: const Interval(0.35, 1, curve: Curves.easeOutCubic),
+        switchOutCurve: const Interval(0.5, 1, curve: Curves.easeInCubic),
+        layoutBuilder: (current, previous) => Stack(
+          alignment: Alignment.topCenter,
+          children: [...previous, ?current],
         ),
+        transitionBuilder: (child, a) => FadeTransition(
+          opacity: a,
+          child: ScaleTransition(
+            scale: Tween(begin: 0.985, end: 1.0).animate(a),
+            alignment: Alignment.topCenter,
+            child: child,
+          ),
+        ),
+        child: done
+            ? DailyResult(
+                key: const ValueKey('three-result'),
+                host: host,
+                shelf: shelf,
+                game: game,
+                cards: cards,
+                bets: [for (final Bet? b in bets) b!],
+              )
+            : _DailyStep(
+                key: ValueKey('three-step-$step'),
+                host: host,
+                shelf: shelf,
+                game: game,
+                cards: cards,
+                at: step,
+                bet: bets[step],
+                ink: BetInk.of(context, cards[step], BetTone.subject),
+                onNext: () => day.keepDraft(_atKey, step + 1),
+              ),
       ),
-      child: done
-          ? DailyResult(
-              key: const ValueKey('three-result'),
-              host: host,
-              shelf: shelf,
-              game: game,
-              cards: cards,
-              bets: [for (final Bet? b in bets) b!],
-            )
-          : _DailyStep(
-              key: ValueKey('three-step-$step'),
-              host: host,
-              shelf: shelf,
-              game: game,
-              cards: cards,
-              at: step,
-              bet: bets[step],
-              ink: BetInk.of(context, cards[step], BetTone.subject),
-              onNext: () => day.keepDraft(_atKey, step + 1),
-            ),
     );
   }
 }
