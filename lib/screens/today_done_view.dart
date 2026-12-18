@@ -1,7 +1,8 @@
+import '../retention/retention_live.dart' show RetentionEvening;
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-
 
 import '../l10n/l10n.dart';
 
@@ -316,6 +317,10 @@ class _TodayDoneViewState extends State<TodayDoneView>
   @override
   void initState() {
     super.initState();
+    // Retention screens left waiting by an earlier sitting this evening.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) RetentionEvening.resume(context, widget.app);
+    });
     // The developer tools' "no top row", where the day is sent from, the
     // hard cards ringed and What to learn's look show at once: this Today is
     // kept alive beside the profile they are switched on.
@@ -775,10 +780,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
         _rise = riseFor(
           MediaQueryData.fromView(View.of(context)).viewPadding.top,
         );
-        final double room = math.max(
-          0,
-          box.maxHeight - _airTop - _air + _rise,
-        );
+        final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
         final double width = math.min(
           box.maxWidth - _side * 2,
           room * _artWidth / _artHeight,

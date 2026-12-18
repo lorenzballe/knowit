@@ -30,6 +30,7 @@ class WebCardPoster extends StatelessWidget {
     required this.pill,
     this.fallback = false,
     this.chip,
+    this.level,
     this.note,
   });
 
@@ -39,6 +40,9 @@ class WebCardPoster extends StatelessWidget {
   /// The chip beside the subject (`AGAIN`, `FOR YOU`) and the line under
   /// the head, as the page draws them.
   final String? chip;
+
+  /// The reader's level in the card's subject, after its name.
+  final int? level;
   final String? note;
 
   @override
@@ -62,7 +66,14 @@ class WebCardPoster extends StatelessWidget {
                     const SizedBox(width: 9),
                     Flexible(
                       child: Text(
-                        context.l10n.subjectOf(pill.topic).toUpperCase(),
+                        [
+                          context.l10n.subjectOf(pill.topic).toUpperCase(),
+                          if (level case final int n)
+                            context.l10n.cardLevelChip(n),
+                        ].join('  ·  '),
+                        key: level == null
+                            ? null
+                            : const ValueKey('card-level'),
                         maxLines: 1,
                         style: AppText.label(
                           size: 13,

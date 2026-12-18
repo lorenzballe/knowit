@@ -117,17 +117,20 @@ void main() {
         await take(tester, '$k-$tag');
       }
 
-      await tester.pumpWidget(const SizedBox());
-      await tester.pumpWidget(app(JourneyScreen(app: state, onBack: () {}), dark));
-      await settle(tester);
-      await tester.dragUntilVisible(
-        find.byKey(const ValueKey('journey-week-goal')),
-        find.byType(Scrollable).first,
-        const Offset(0, -300),
-      );
-      await tester.drag(find.byType(Scrollable).first, const Offset(0, -120));
-      await settle(tester);
-      await take(tester, '5-journey-$tag');
+      for (final bool plus in [false, true]) {
+        final AppState who = plus ? await readyApp({..._prefs(), 'knowit.plus': true}, _clock) : state;
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(app(JourneyScreen(app: who, onBack: () {}), dark));
+        await settle(tester);
+        await tester.dragUntilVisible(
+          find.byKey(const ValueKey('journey-week-goal')),
+          find.byType(Scrollable).first,
+          const Offset(0, -300),
+        );
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -120));
+        await settle(tester);
+        await take(tester, '5-journey${plus ? '-plus' : ''}-$tag');
+      }
     });
   }
 }

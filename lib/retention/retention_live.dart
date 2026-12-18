@@ -1102,7 +1102,38 @@ abstract final class RetentionEvening {
         ),
       );
 
+  /// At most this many full-screen moments in a row.
+  static const int kMostInARow = 2;
+
+  static bool _claimed = false;
+  static bool _busy = false;
+
+  /// The evening's own chain has started in this sitting: [resume] leaves
+  /// it alone until the app is opened again.
+  static void claim() => _claimed = true;
+
+  /// On opening Today with the day closed, in a sitting that did not finish
+  /// it: whatever was left waiting earlier this evening.
+  static Future<void> resume(BuildContext context, AppState app) async {
+    if (_claimed || _busy || !app.dayClosed) return;
+    _claimed = true;
+    await run(context, app);
+  }
+
+  /// Shows what is due, in order, [kMostInARow] at most; anything past that
+  /// stays due for the next open.
   static Future<void> run(BuildContext context, AppState app) async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      await _run(context, app);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  static Future<void> _run(BuildContext context, AppState app) async {
+    int left = kMostInARow;
     if (!app.dayClosed) return;
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final RemoteContext at = _at(app);
@@ -1112,10 +1143,15 @@ abstract final class RetentionEvening {
       await prefs.setString(_kDayEnd, today);
       if (!context.mounted) return;
       await _push(context, DayEndScreen(app: app));
+      left--;
     }
-    if (!context.mounted) return;
-    await SeenLevels.showIfCrossed(context, app);
-    if (!context.mounted) return;
+    if (!context.mounted || left == 0) return;
+    if (await SeenLevels.crossed(app) != null) {
+      if (!context.mounted) return;
+      await SeenLevels.showIfCrossed(context, app);
+      left--;
+    }
+    if (!context.mounted || left == 0) return;
     if (RetentionKnobs.improving.on(at) &&
         !(prefs.getBool(_kImproving) ?? false)) {
       final Improvement? d = improvementOf(app);
@@ -1123,9 +1159,10 @@ abstract final class RetentionEvening {
         await prefs.setBool(_kImproving, true);
         if (!context.mounted) return;
         await _push(context, ImprovingScreen(app: app, data: d));
+        left--;
       }
     }
-    if (!context.mounted || !app.weekGoalOn) return;
+    if (!context.mounted || left == 0 || !app.weekGoalOn) return;
     final WeekGoal w = app.weekGoal;
     final String week = weekKeyOf(app.today);
     final String lastJolly = app.jollyDays.isEmpty ? '' : app.jollyDays.last;

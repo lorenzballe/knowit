@@ -413,6 +413,7 @@ class PillCard extends StatelessWidget {
             children: [
               WebCardFace(
                 pill: pill,
+                level: level,
                 page: page,
                 onMessage: onPageMessage,
                 chip: isReview

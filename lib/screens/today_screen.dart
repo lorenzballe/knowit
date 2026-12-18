@@ -319,6 +319,9 @@ class _TodayScreenState extends State<TodayScreen> {
   /// them or gives way to them, and whichever rises covers them.
   void _riseLevel() {
     _levelDue = false;
+    // The evening belongs to this sitting: what the retention screens
+    // leave waiting is shown on the next open.
+    RetentionEvening.claim();
     final bool moment = _momentDue;
     _momentDue = false;
     Future<void>.delayed(const Duration(milliseconds: 650), () async {
@@ -343,6 +346,8 @@ class _TodayScreenState extends State<TodayScreen> {
       }
       // The day's end in rings, a subject's level crossed, answering
       // better and the week (lib/retention/retention_live.dart).
+      // Only when nothing older rose: two moments in a row at most, and
+      // the rest waits for the next open the same evening.
       if (mounted) await RetentionEvening.run(context, widget.app);
     });
   }
