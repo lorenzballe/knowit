@@ -9145,4 +9145,87 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => '不感兴趣？';
+
+  @override
+  String lessHintBody(String subject) {
+    return '向下拖动。明天起，$subject卡片会更少。';
+  }
+
+  @override
+  String get lessHintOk => '知道了';
+
+  @override
+  String lessToast(String subject) {
+    return '减少$subject卡片';
+  }
+
+  @override
+  String get lessToastWhen => '明天起';
+
+  @override
+  String get understoodEyebrow => '明白了';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return '少些$less，多些$more。';
+  }
+
+  @override
+  String get understoodLine => '你的下一周，一张一张。';
+
+  @override
+  String get understoodBefore => '到目前为止';
+
+  @override
+  String get understoodAfter => '明天起';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject不会消失：偶尔还会出现。';
+  }
+
+  @override
+  String get understoodOk => '好的';
+
+  @override
+  String get understoodChange => '调整组合';
+
+  @override
+  String get suggestEyebrow => '本周';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '你读完了$n张关于$genre的卡片。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return '多些$genre';
+  }
+
+  @override
+  String get suggestNo => '不用了';
+
+  @override
+  String suggestDone(String genre) {
+    return '明天起多些$genre';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n张$subject',
+    );
+    return '$_temp0';
+  }
 }

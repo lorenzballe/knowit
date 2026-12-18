@@ -9658,4 +9658,89 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => '¿No te interesa?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Arrástrala hacia abajo. Desde mañana, menos tarjetas de $subject.';
+  }
+
+  @override
+  String get lessHintOk => 'Entendido';
+
+  @override
+  String lessToast(String subject) {
+    return 'Menos tarjetas de $subject';
+  }
+
+  @override
+  String get lessToastWhen => 'Desde mañana';
+
+  @override
+  String get understoodEyebrow => 'Entendido';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Menos $less, más $more.';
+  }
+
+  @override
+  String get understoodLine => 'Tu próxima semana, tarjeta a tarjeta.';
+
+  @override
+  String get understoodBefore => 'Hasta ahora';
+
+  @override
+  String get understoodAfter => 'Desde mañana';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject no desaparece: verás alguna de vez en cuando.';
+  }
+
+  @override
+  String get understoodOk => 'Vale';
+
+  @override
+  String get understoodChange => 'Cambiar la mezcla';
+
+  @override
+  String get suggestEyebrow => 'Esta semana';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Leíste hasta el final $n tarjetas sobre $genre.',
+      one: 'Leíste hasta el final una tarjeta sobre $genre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Más $genre';
+  }
+
+  @override
+  String get suggestNo => 'No, gracias';
+
+  @override
+  String suggestDone(String genre) {
+    return 'Más $genre desde mañana';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tarjetas de $subject',
+      one: '1 tarjeta de $subject',
+    );
+    return '$_temp0';
+  }
 }

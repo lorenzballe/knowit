@@ -9195,4 +9195,87 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => '관심 없나요?';
+
+  @override
+  String lessHintBody(String subject) {
+    return '아래로 끌어내리세요. 내일부터 $subject 카드가 줄어요.';
+  }
+
+  @override
+  String get lessHintOk => '알겠어요';
+
+  @override
+  String lessToast(String subject) {
+    return '$subject 카드 줄이기';
+  }
+
+  @override
+  String get lessToastWhen => '내일부터';
+
+  @override
+  String get understoodEyebrow => '알겠어요';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return '$less은 줄이고, $more은 늘려요.';
+  }
+
+  @override
+  String get understoodLine => '다음 주를 카드 한 장씩.';
+
+  @override
+  String get understoodBefore => '지금까지';
+
+  @override
+  String get understoodAfter => '내일부터';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject이 사라지진 않아요. 가끔은 보게 될 거예요.';
+  }
+
+  @override
+  String get understoodOk => '좋아요';
+
+  @override
+  String get understoodChange => '믹스 바꾸기';
+
+  @override
+  String get suggestEyebrow => '이번 주';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$genre 카드 $n장을 끝까지 읽었어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return '$genre 더 보기';
+  }
+
+  @override
+  String get suggestNo => '괜찮아요';
+
+  @override
+  String suggestDone(String genre) {
+    return '내일부터 $genre이 늘어요';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$subject $n장',
+    );
+    return '$_temp0';
+  }
 }

@@ -13406,6 +13406,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Master'**
   String get subjTier5;
+
+  /// Heading of the one-time hint over the card deck on the second day: a card can be dragged down.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for you?'**
+  String get lessHintTitle;
+
+  /// Line under it. {subject} is the shown card's subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag it down. From tomorrow, fewer {subject} cards.'**
+  String lessHintBody(String subject);
+
+  /// Button that closes the hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get lessHintOk;
+
+  /// Toast after a card is dragged down. {subject} is its subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer {subject} cards'**
+  String lessToast(String subject);
+
+  /// Small line under that toast: when it takes effect.
+  ///
+  /// In en, this message translates to:
+  /// **'From tomorrow'**
+  String get lessToastWhen;
+
+  /// Eyebrow of the screen after a few cards were dragged down.
+  ///
+  /// In en, this message translates to:
+  /// **'We got it'**
+  String get understoodEyebrow;
+
+  /// Title of that screen. {less} is the subject dealt less, {more} the one that gains most.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {less}, more {more}.'**
+  String understoodTitle(String less, String more);
+
+  /// Line under it, above a grid of next week's cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next week, card by card.'**
+  String get understoodLine;
+
+  /// Label over the grid of the mix before the change.
+  ///
+  /// In en, this message translates to:
+  /// **'Until now'**
+  String get understoodBefore;
+
+  /// Label over the grid of the mix after the change.
+  ///
+  /// In en, this message translates to:
+  /// **'From tomorrow'**
+  String get understoodAfter;
+
+  /// Reassurance: the subject is still dealt, rarely.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} won’t vanish: you’ll still see one now and then.'**
+  String understoodStays(String subject);
+
+  /// Button that keeps the change.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds good'**
+  String get understoodOk;
+
+  /// Link that opens the subject mix instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the mix'**
+  String get understoodChange;
+
+  /// Eyebrow of the weekly suggestion card on the finished day.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get suggestEyebrow;
+
+  /// Suggestion: how many cards of one theme were read to the end this week. {genre} is the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{You read one card on {genre} to the end.} other{You read {n} cards on {genre} to the end.}}'**
+  String suggestLine(int n, String genre);
+
+  /// Button: deal more of this theme.
+  ///
+  /// In en, this message translates to:
+  /// **'More {genre}'**
+  String suggestMore(String genre);
+
+  /// Button: dismiss the suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get suggestNo;
+
+  /// Short toast after accepting the suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'More {genre} from tomorrow'**
+  String suggestDone(String genre);
+
+  /// Over each grid on the we-got-it screen: how many cards of the cut subject in a week.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 {subject} card} other{{n} {subject} cards}}'**
+  String understoodCountOf(int n, String subject);
 }
 
 class _AppLocalizationsDelegate

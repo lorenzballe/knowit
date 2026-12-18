@@ -9679,4 +9679,89 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => 'Nicht dein Ding?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Zieh sie nach unten. Ab morgen weniger Karten zu $subject.';
+  }
+
+  @override
+  String get lessHintOk => 'Verstanden';
+
+  @override
+  String lessToast(String subject) {
+    return 'Weniger Karten zu $subject';
+  }
+
+  @override
+  String get lessToastWhen => 'Ab morgen';
+
+  @override
+  String get understoodEyebrow => 'Verstanden';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Weniger $less, mehr $more.';
+  }
+
+  @override
+  String get understoodLine => 'Deine nächste Woche, Karte für Karte.';
+
+  @override
+  String get understoodBefore => 'Bisher';
+
+  @override
+  String get understoodAfter => 'Ab morgen';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject verschwindet nicht: ab und zu kommt noch eine.';
+  }
+
+  @override
+  String get understoodOk => 'Passt';
+
+  @override
+  String get understoodChange => 'Mix ändern';
+
+  @override
+  String get suggestEyebrow => 'Diese Woche';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Du hast $n Karten zu $genre bis zum Ende gelesen.',
+      one: 'Du hast eine Karte zu $genre bis zum Ende gelesen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Mehr $genre';
+  }
+
+  @override
+  String get suggestNo => 'Nein, danke';
+
+  @override
+  String suggestDone(String genre) {
+    return 'Ab morgen mehr $genre';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten zu $subject',
+      one: '1 Karte zu $subject',
+    );
+    return '$_temp0';
+  }
 }

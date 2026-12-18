@@ -10263,4 +10263,93 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => 'Не интересно?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Смахните вниз. С завтрашнего дня меньше карточек про $subject.';
+  }
+
+  @override
+  String get lessHintOk => 'Понятно';
+
+  @override
+  String lessToast(String subject) {
+    return 'Меньше карточек про $subject';
+  }
+
+  @override
+  String get lessToastWhen => 'С завтра';
+
+  @override
+  String get understoodEyebrow => 'Мы поняли';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Меньше: $less, больше: $more.';
+  }
+
+  @override
+  String get understoodLine => 'Ваша следующая неделя, карточка за карточкой.';
+
+  @override
+  String get understoodBefore => 'До сих пор';
+
+  @override
+  String get understoodAfter => 'С завтра';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject не исчезнет: иногда будет попадаться.';
+  }
+
+  @override
+  String get understoodOk => 'Хорошо';
+
+  @override
+  String get understoodChange => 'Изменить микс';
+
+  @override
+  String get suggestEyebrow => 'На этой неделе';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Вы дочитали $n карточки про $genre.',
+      many: 'Вы дочитали $n карточек про $genre.',
+      few: 'Вы дочитали $n карточки про $genre.',
+      one: 'Вы дочитали $n карточку про $genre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Больше: $genre';
+  }
+
+  @override
+  String get suggestNo => 'Нет, спасибо';
+
+  @override
+  String suggestDone(String genre) {
+    return 'С завтра больше: $genre';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n карточки: $subject',
+      many: '$n карточек: $subject',
+      few: '$n карточки: $subject',
+      one: '$n карточка: $subject',
+    );
+    return '$_temp0';
+  }
 }

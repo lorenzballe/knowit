@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../retention/levels_live.dart' show SeenLevels;
+import '../widgets/less_more.dart' show WeeklySuggestion;
 
 import '../l10n/l10n.dart';
 
@@ -481,6 +482,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // What the shelf asks, when it asks anything: the question about
         // usage data, or Which parts, once. A card among the rest, never a
         // sheet over them (lib/widgets/shelf_ask.dart).
+        // Once a week at most: the theme read to the end most, and whether
+        // to deal more of it (lib/widgets/less_more.dart).
+        WeeklySuggestion(
+          app: app,
+          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+        ),
         ShelfAsk(app: app, padding: const EdgeInsets.fromLTRB(24, 14, 24, 0)),
         // And a message from the server, when one is due on the finished
         // day (lib/widgets/remote_message.dart): nothing otherwise.

@@ -9475,4 +9475,87 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => 'İlgini çekmedi mi?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Aşağı sürükle. Yarından itibaren daha az $subject kartı.';
+  }
+
+  @override
+  String get lessHintOk => 'Anladım';
+
+  @override
+  String lessToast(String subject) {
+    return 'Daha az $subject kartı';
+  }
+
+  @override
+  String get lessToastWhen => 'Yarından itibaren';
+
+  @override
+  String get understoodEyebrow => 'Anladık';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Daha az $less, daha çok $more.';
+  }
+
+  @override
+  String get understoodLine => 'Gelecek haftan, kart kart.';
+
+  @override
+  String get understoodBefore => 'Şimdiye kadar';
+
+  @override
+  String get understoodAfter => 'Yarından itibaren';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject kaybolmuyor: arada bir yine göreceksin.';
+  }
+
+  @override
+  String get understoodOk => 'Tamam';
+
+  @override
+  String get understoodChange => 'Karışımı değiştir';
+
+  @override
+  String get suggestEyebrow => 'Bu hafta';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$genre hakkında $n kartı sonuna kadar okudun.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Daha çok $genre';
+  }
+
+  @override
+  String get suggestNo => 'Hayır, teşekkürler';
+
+  @override
+  String suggestDone(String genre) {
+    return 'Yarından itibaren daha çok $genre';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n $subject kartı',
+    );
+    return '$_temp0';
+  }
 }

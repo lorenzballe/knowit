@@ -9156,4 +9156,87 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get lessHintTitle => '興味がない？';
+
+  @override
+  String lessHintBody(String subject) {
+    return '下にドラッグ。明日から$subjectのカードが減ります。';
+  }
+
+  @override
+  String get lessHintOk => 'わかった';
+
+  @override
+  String lessToast(String subject) {
+    return '$subjectのカードを減らします';
+  }
+
+  @override
+  String get lessToastWhen => '明日から';
+
+  @override
+  String get understoodEyebrow => '了解しました';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return '$lessを減らし、$moreを増やします。';
+  }
+
+  @override
+  String get understoodLine => '来週のカードを一枚ずつ。';
+
+  @override
+  String get understoodBefore => 'これまで';
+
+  @override
+  String get understoodAfter => '明日から';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subjectは消えません。ときどき出てきます。';
+  }
+
+  @override
+  String get understoodOk => 'それでいい';
+
+  @override
+  String get understoodChange => 'ミックスを変える';
+
+  @override
+  String get suggestEyebrow => '今週';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$genreのカードを$n枚、最後まで読みました。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return '$genreを増やす';
+  }
+
+  @override
+  String get suggestNo => 'いいえ';
+
+  @override
+  String suggestDone(String genre) {
+    return '明日から$genreが増えます';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$subject $n枚',
+    );
+    return '$_temp0';
+  }
 }

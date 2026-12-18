@@ -9658,4 +9658,89 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Maestro';
+
+  @override
+  String get lessHintTitle => 'Non ti interessa?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Trascinala giù. Da domani, meno carte di $subject.';
+  }
+
+  @override
+  String get lessHintOk => 'Ho capito';
+
+  @override
+  String lessToast(String subject) {
+    return 'Meno carte di $subject';
+  }
+
+  @override
+  String get lessToastWhen => 'Da domani';
+
+  @override
+  String get understoodEyebrow => 'Abbiamo capito';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Meno $less, più $more.';
+  }
+
+  @override
+  String get understoodLine => 'La tua prossima settimana, carta per carta.';
+
+  @override
+  String get understoodBefore => 'Finora';
+
+  @override
+  String get understoodAfter => 'Da domani';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject non sparisce: ne vedrai una ogni tanto.';
+  }
+
+  @override
+  String get understoodOk => 'Va bene';
+
+  @override
+  String get understoodChange => 'Cambia il mix';
+
+  @override
+  String get suggestEyebrow => 'Questa settimana';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Hai letto fino in fondo $n carte su $genre.',
+      one: 'Hai letto fino in fondo una carta su $genre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Più $genre';
+  }
+
+  @override
+  String get suggestNo => 'No, grazie';
+
+  @override
+  String suggestDone(String genre) {
+    return 'Più $genre da domani';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n carte di $subject',
+      one: '1 carta di $subject',
+    );
+    return '$_temp0';
+  }
 }

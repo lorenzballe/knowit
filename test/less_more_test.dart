@@ -1,0 +1,114 @@
+// Less of this, more of that: swipes down counted into "we got it", the
+// weekly suggestion from what was read to the end, and the first run's loves
+// as weights on the wheel (lib/state/less_more.dart, AppState).
+//
+//   flutter test test/less_more_test.dart
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/data/topics.dart';
+import 'package:astuto/models/pill.dart';
+import 'package:astuto/state/less_more.dart';
+import 'package:astuto/state/reading_log.dart';
+
+import 'explore/core_harness.dart';
+
+void main() {
+  List<Pill> of(String key, int n) => PillBank.cards
+      .where((p) => p.topic == kTopics[key]!.name)
+      .take(n)
+      .toList();
+
+  group('the counting', () {
+    test('the subject said most, a tie to the newest', () {
+      expect(mostSaid(['sport', 'art', 'sport']), 'sport');
+      expect(mostSaid(['sport', 'art']), 'art');
+      expect(mostSaid([]), isNull);
+    });
+
+    test('a week shares out every card, and a cut shows in it', () {
+      final w = {'sport': 1.0, 'history': 1.0, 'art': 1.0, 'thinking': 1.0};
+      final before = weekOf(w);
+      expect(before.values.fold(0, (a, b) => a + b), 35);
+      expect(before.containsKey('thinking'), isFalse);
+      final after = weekOf(cutTo(w, 'sport', 50));
+      expect(after['sport']!, lessThan(before['sport']!));
+      expect(mostGained(before, after, not: 'sport'), isNot('sport'));
+    });
+
+    test('loves seed the wheel; a cut never drops a subject off it', () {
+      final seeded = seededBy(
+        const {},
+        ['space'],
+        keys: ['space', 'art'],
+        pct: 50,
+      );
+      expect(seeded, {'space': 1.0, 'art': 0.5});
+      expect(cutTo({'art': 0.1}, 'art', 10)['art'], greaterThan(0.06));
+    });
+  });
+
+  group('swiped down', () {
+    test('three in, "we got it" is due; undo takes one back', () async {
+      final app = await readyApp();
+      final sport = of('sport', 3);
+      await app.dislike(sport[0].id);
+      await app.dislike(sport[1].id);
+      expect(app.understood, isNull);
+      await app.dislike(sport[2].id);
+      expect(app.understood?.less, 'sport');
+      await app.undislike(sport[2].id);
+      expect(app.understood, isNull);
+      expect(app.isDisliked(sport[2].id), isFalse);
+    });
+
+    test('kept, the cut is on the wheel and the count starts again', () async {
+      final app = await readyApp({
+        'knowit.topicWeights': '{"sport":1.0,"history":1.0,"art":0.6}',
+        'knowit.topics': ['sport', 'history', 'art', 'thinking'],
+      });
+      for (final p in of('sport', 3)) {
+        await app.dislike(p.id);
+      }
+      final plan = app.understood!;
+      expect(plan.after['sport']!, lessThan(plan.before['sport']!));
+      await app.answerUnderstood(keep: true);
+      expect(app.topicWeights['sport'], 0.5);
+      expect(app.lessSignals, isEmpty);
+      expect(app.understood, isNull);
+    });
+  });
+
+  group('the weekly suggestion', () {
+    test('the theme read to the end most, once a week; no is kept', () async {
+      final app = await readyApp();
+      final cards = of('history', 40);
+      final String genre = cards.first.genre;
+      final same = cards.where((p) => p.genre == genre).take(3).toList();
+      expect(same.length, 3);
+      final int now = app.today.millisecondsSinceEpoch ~/ 1000 + 3600;
+      app.readingLog = [
+        for (final p in same)
+          CardReadEntry(id: p.id, at: now, msFront: 3000, msBack: 9000),
+      ];
+      expect(app.weeklySuggestion?.genre, genre);
+      expect(app.weeklySuggestion?.n, 3);
+      await app.answerSuggestion(genre, yes: false);
+      expect(app.weeklySuggestion, isNull);
+    });
+
+    test('yes leans the theme', () async {
+      final app = await readyApp();
+      await app.answerSuggestion('history.ancient_rome', yes: true);
+      expect(app.taste['genre:history.ancient_rome'], greaterThan(0));
+    });
+  });
+
+  test('loves from an older build become weights once', () async {
+    final app = await readyApp({
+      'knowit.loved': ['space'],
+    });
+    expect(app.topicWeights['space'], 1.0);
+    expect(app.topicWeights['art'], 0.5);
+  });
+}
