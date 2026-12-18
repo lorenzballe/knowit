@@ -90,7 +90,7 @@ class BankBundle {
   /// subjects without an app update, and a phone a version behind keeps
   /// every card it can draw. Not when they are more than a quarter of the
   /// bundle, though: that is no bundle for this build, and is refused.
-  factory BankBundle.parse(String text) {
+  factory BankBundle.parse(String text, {DateTime? today}) {
     final Object? doc = jsonDecode(text);
     if (doc is! Map<String, Object?>) {
       throw const FormatException('a bundle is an object');
@@ -118,7 +118,11 @@ class BankBundle {
         throw FormatException('twice in the bundle', card.id);
       }
       cards.add(card);
-      if (raw['disabled'] == true) retired.add(card.id);
+      // A news card past its last day (`expires`) is retired like a
+      // disabled one: never dealt again, still opens where it is held.
+      if (raw['disabled'] == true || card.isExpiredOn(today ?? DateTime.now())) {
+        retired.add(card.id);
+      }
     }
     if (cards.isEmpty) throw const FormatException('a bundle holds cards');
     if (later.length * 4 > rawCards.length) {

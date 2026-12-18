@@ -359,7 +359,9 @@ The critic opens the reference and says whether it supports the claim; redoes
 every number; tries to defend each wrong option; looks for the textbook
 instance; checks the blacklist; reads the tags against the card and corrects
 one that is not true of it. It returns `reject`, `fix` or `pass` with one
-line of reason. A number it cannot verify is a `reject` — never the benefit
+line of reason, and a `score` from 1 to 5 for the card as it would be filed
+(1 barely worth keeping, 3 sound, 5 one a reader would tell someone about),
+which the card keeps. A number it cannot verify is a `reject` — never the benefit
 of the doubt.
 
 What passes the critic goes to the bank. Every question of the day also
@@ -406,6 +408,10 @@ never what would make it dealt more.
 - `builds_on`: up to three ids from the brief that a reader is better off
   having met first. Empty is the norm; a card that needs another card is
   usually a card that needs rewriting.
+- `skills`: up to three skills of the skills hub the card genuinely trains,
+  by id — `critical`, `decisions`, `money`, `numbers`, `talk`, `persuade`,
+  `people`, `fakes`, `science`, `focus`, `lead`, `culture`
+  (remote/books/skills.json). Usually one; none when none fits.
 - `figure`: the picture that would help, if one would — `dots` (a hundred
   of something, a few filled), `nested_circles` (a part inside a whole),
   `doubling` (a curve that runs away), `bars`, `timeline`, `map` — else
@@ -529,3 +535,17 @@ the free plan reads the first two ideas, and one book a week whole.
 
 `tool/cards/check.py` holds a book's cards to the same book and to parts
 1 to n with no gap, four to eight of them.
+
+## 24. Fields the code writes
+
+**Written by code, never by a model:**
+
+- `score`: the critic's score, 1 to 5 (§18).
+- `origin`: on a card from a video, where the idea came from — `platform`
+  (`youtube`, `instagram`, `tiktok`), `channel`, `video_id`, and `start_s`
+  / `end_s` in seconds when known. A pointer, never the source (§11).
+- `signal`: how strong the idea was — the video's views over its channel's
+  median, times the channels that made the same claim. The app breaks ties
+  with it when it orders a new reader's cards.
+- `expires`: on a news card (`shelf_life` `months`) only, the last day the
+  app shows it: 180 days after `written`. A person may move it.

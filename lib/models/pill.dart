@@ -443,6 +443,56 @@ class PillWatch {
   Map<String, Object?> toJson() => {'url': url, 'by': by};
 }
 
+/// Where a card's idea came from, on a card from a video (tool/leads): the
+/// platform, the channel, the video's own id, and the seconds the claim
+/// spans when known. A pointer, never the source: the card cites its page.
+@immutable
+class PillOrigin {
+  const PillOrigin({
+    required this.platform,
+    required this.channel,
+    required this.videoId,
+    this.startS,
+    this.endS,
+  });
+
+  static const platforms = ['youtube', 'instagram', 'tiktok'];
+
+  final String platform;
+  final String channel;
+  final String videoId;
+  final num? startS;
+  final num? endS;
+
+  /// Read from the bank's object; null for anything this build cannot read.
+  static PillOrigin? fromJson(Object? raw) {
+    if (raw is! Map) return null;
+    final Object? platform = raw['platform'];
+    final Object? channel = raw['channel'];
+    final Object? videoId = raw['video_id'];
+    if (platform is! String || !platforms.contains(platform)) return null;
+    if (channel is! String || videoId is! String || videoId.isEmpty) {
+      return null;
+    }
+    final Object? start = raw['start_s'], end = raw['end_s'];
+    return PillOrigin(
+      platform: platform,
+      channel: channel,
+      videoId: videoId,
+      startS: start is num && start >= 0 ? start : null,
+      endS: end is num && start is num && end > start ? end : null,
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'platform': platform,
+    'channel': channel,
+    'video_id': videoId,
+    if (startS != null) 'start_s': startS,
+    if (endS != null) 'end_s': endS,
+  };
+}
+
 /// Whether a card's done mark means anything where it shows: only where
 /// progress matters, a book's ideas (paths, series and courses keep their
 /// own count). An ordinary Explore card is not marked seen, the way a feed
@@ -912,6 +962,23 @@ class Pill {
   /// it went, and the reader's own.
   final bool reacts;
 
+  /// The skills of the skills hub the card trains, by id (at most three).
+  final List<String> skills;
+
+  /// Where the card's idea came from, on a card from a video.
+  final PillOrigin? origin;
+
+  /// A news card's last day, `YYYY-MM-DD`; empty on every other card. After
+  /// it the card is no longer dealt ([isExpiredOn]).
+  final String expires;
+
+  /// How strong the idea was when it was picked up (views over the channel's
+  /// median, times the channels that made it); null when unknown.
+  final double? signal;
+
+  /// The critic's score, 1 to 5, for the card as filed; null on older cards.
+  final int? score;
+
   const Pill({
     required this.id,
     required this.topic,
@@ -960,7 +1027,20 @@ class Pill {
     this.why = '',
     this.views = const [],
     this.book,
+    this.skills = const [],
+    this.origin,
+    this.expires = '',
+    this.signal,
+    this.score,
   });
+
+  /// Whether a news card's last day ([expires]) is before [day].
+  bool isExpiredOn(DateTime day) {
+    if (expires.isEmpty) return false;
+    final DateTime? last = DateTime.tryParse(expires);
+    if (last == null) return false;
+    return DateTime(day.year, day.month, day.day).isAfter(last);
+  }
 
   /// The same card drawn in other colours: [color] its ground, [ink] what is
   /// written and drawn on it, [tint] its colour laid on black. A hard card
@@ -1016,6 +1096,11 @@ class Pill {
         why: why,
         views: views,
         book: book,
+        skills: skills,
+        origin: origin,
+        expires: expires,
+        signal: signal,
+        score: score,
       );
 
   /// Whether the card carries its tags. Every card in the bank does; a card

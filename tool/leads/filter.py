@@ -29,7 +29,8 @@ Answer ONLY JSON:
 {"claims":[{"idea":"one paragraph, the claim as the video states it","figures":["..."],"visual":""}],
  "rejected":"short reason if no claims"}"""
 
-LEADS_KEYS = ("id", "video", "title", "channel", "idea", "figures", "links", "language", "visual")
+LEADS_KEYS = ("id", "video", "title", "channel", "idea", "figures", "links", "language", "visual",
+              "platform", "video_id", "views_ratio", "channels")
 
 
 def norm(s: str) -> str:
@@ -81,6 +82,12 @@ def to_lead(v: dict, claim: dict, n: int) -> dict:
         "figures": figures if isinstance(figures, list) else [str(figures)],
         "links": v.get("links", []), "language": v.get("language", ""),
         "visual": str(claim.get("visual") or "").strip(),
+        # Where the idea came from and how strong it was: the card keeps them
+        # as `origin` and `signal` (tool/cards/generate.py lead_origin,
+        # lead_signal). One channel until leads from several are merged.
+        "platform": v.get("platform", "youtube"), "video_id": str(v["id"]),
+        "views_ratio": float(v.get("score") or 0.0), "channels": 1,
+        **{k: claim[k] for k in ("start_s", "end_s") if isinstance(claim.get(k), (int, float))},
     }
 
 

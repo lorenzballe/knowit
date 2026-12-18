@@ -132,6 +132,11 @@ Map<String, Object?> cardToJson(Pill p) {
   if (p.reference.isNotEmpty) out['reference'] = p.reference;
   if (p.sourceKind.isNotEmpty) out['source_kind'] = p.sourceKind;
   if (p.watch != null) out['watch'] = p.watch!.toJson();
+  if (p.skills.isNotEmpty) out['skills'] = p.skills;
+  if (p.origin != null) out['origin'] = p.origin!.toJson();
+  if (p.signal != null) out['signal'] = p.signal;
+  if (p.score != null) out['score'] = p.score;
+  if (p.expires.isNotEmpty) out['expires'] = p.expires;
   return out;
 }
 
@@ -454,6 +459,20 @@ Pill cardFromJson(Map<String, Object?> raw) {
       final List<Object?> v when v.length == 2 && v.every((e) => e is String) =>
         v.cast<String>(),
       _ => const [],
+    },
+    skills: list('skills').take(3).toList(),
+    origin: PillOrigin.fromJson(raw['origin']),
+    expires: switch (raw['expires']) {
+      final String d when RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(d) => d,
+      _ => '',
+    },
+    signal: switch (raw['signal']) {
+      final num v when v.isFinite && v >= 0 => v.toDouble(),
+      _ => null,
+    },
+    score: switch (raw['score']) {
+      final num v when v >= 1 && v <= 5 => v.toInt(),
+      _ => null,
     },
   );
 }
