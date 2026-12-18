@@ -2214,5 +2214,19 @@
   "subjTier2": "Keen",
   "subjTier3": "Expert",
   "subjTier4": "Scholar",
-  "subjTier5": "Master"
+  "subjTier5": "Master",
+  "skillsHubTitle": "Umiejętności",
+  "skillsHubLine": "Nie to, co wiesz, ale co potrafisz.",
+  "skillsHubTop": "Najmocniejsza",
+  "skillsHubWeek": "{n} w tym tygodniu",
+  "skillsHubPick": "Wybierz, co trenujesz",
+  "skillMoves": "Co trenuje",
+  "skillMoveRead": "{n, plural, =0{Do odkrycia} =1{1 karta przeczytana} few{{n} karty przeczytane} other{{n} kart przeczytanych}}",
+  "skillBooks": "Książki do treningu",
+  "skillBooksStart": "Zacznij tutaj",
+  "skillTrain": "Trenuj 5 minut",
+  "areaCanDo": "Co będziesz umieć",
+  "areaContinue": "Kontynuuj ścieżkę",
+  "areaStart": "Zacznij ścieżkę",
+  "areaStepDone": "Gotowe"
 }

@@ -263,7 +263,9 @@ FirstOffer? firstOfferWindow(AppState app) {
     }
     return FirstOffer.month;
   }
-  if (read < kFirstWeekDays || read > kFirstWeekLastDays) return null;
+  final int first = AppState.kTrialDayKnob.value;
+  final int last = first + (kFirstWeekLastDays - kFirstWeekDays);
+  if (read < first || read > last) return null;
   if (!app.firstWeekOfferOn || app.firstWeekOfferedOn != null) return null;
   return FirstOffer.week;
 }

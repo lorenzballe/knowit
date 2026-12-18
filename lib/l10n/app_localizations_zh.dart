@@ -9145,4 +9145,56 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get skillsHubTitle => '技能';
+
+  @override
+  String get skillsHubLine => '不是你知道什么，而是你会做什么。';
+
+  @override
+  String get skillsHubTop => '最强的技能';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '本周 $n';
+  }
+
+  @override
+  String get skillsHubPick => '选择要训练的';
+
+  @override
+  String get skillMoves => '它训练什么';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已读 $n 张',
+      zero: '等待探索',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => '训练它的书';
+
+  @override
+  String get skillBooksStart => '从这里开始';
+
+  @override
+  String get skillTrain => '训练 5 分钟';
+
+  @override
+  String get areaCanDo => '你将学会';
+
+  @override
+  String get areaContinue => '继续路线';
+
+  @override
+  String get areaStart => '开始路线';
+
+  @override
+  String get areaStepDone => '已完成';
 }

@@ -9156,4 +9156,56 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get skillsHubTitle => 'スキル';
+
+  @override
+  String get skillsHubLine => '知っていることより、できること。';
+
+  @override
+  String get skillsHubTop => 'いちばん鍛えたスキル';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '今週 $n';
+  }
+
+  @override
+  String get skillsHubPick => '鍛えるものを選ぶ';
+
+  @override
+  String get skillMoves => '鍛えること';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n枚読んだ',
+      zero: 'これから',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => '鍛えるための本';
+
+  @override
+  String get skillBooksStart => 'ここから';
+
+  @override
+  String get skillTrain => '5分トレーニング';
+
+  @override
+  String get areaCanDo => 'できるようになること';
+
+  @override
+  String get areaContinue => 'コースを続ける';
+
+  @override
+  String get areaStart => 'コースを始める';
+
+  @override
+  String get areaStepDone => '完了';
 }

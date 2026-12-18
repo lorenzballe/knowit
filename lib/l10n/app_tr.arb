@@ -2214,5 +2214,19 @@
   "subjTier2": "Keen",
   "subjTier3": "Expert",
   "subjTier4": "Scholar",
-  "subjTier5": "Master"
+  "subjTier5": "Master",
+  "skillsHubTitle": "Beceriler",
+  "skillsHubLine": "Ne bildiğin değil, ne yapabildiğin.",
+  "skillsHubTop": "En güçlüsü",
+  "skillsHubWeek": "Bu hafta {n}",
+  "skillsHubPick": "Ne çalışacağını seç",
+  "skillMoves": "Neyi çalıştırır",
+  "skillMoveRead": "{n, plural, =0{Keşfedilecek} =1{1 kart okundu} other{{n} kart okundu}}",
+  "skillBooks": "Onu geliştiren kitaplar",
+  "skillBooksStart": "Buradan başla",
+  "skillTrain": "5 dakika çalış",
+  "areaCanDo": "Neler yapabileceksin",
+  "areaContinue": "Yola devam et",
+  "areaStart": "Yola başla",
+  "areaStepDone": "Tamam"
 }

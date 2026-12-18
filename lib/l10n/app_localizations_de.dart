@@ -9679,4 +9679,57 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get skillsHubTitle => 'Fähigkeiten';
+
+  @override
+  String get skillsHubLine => 'Nicht was du weißt, sondern was du kannst.';
+
+  @override
+  String get skillsHubTop => 'Am stärksten';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '$n diese Woche';
+  }
+
+  @override
+  String get skillsHubPick => 'Wähle, was du trainierst';
+
+  @override
+  String get skillMoves => 'Was sie trainiert';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten gelesen',
+      one: '1 Karte gelesen',
+      zero: 'Noch zu entdecken',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => 'Bücher zum Trainieren';
+
+  @override
+  String get skillBooksStart => 'Hier anfangen';
+
+  @override
+  String get skillTrain => '5 Minuten trainieren';
+
+  @override
+  String get areaCanDo => 'Was du danach kannst';
+
+  @override
+  String get areaContinue => 'Pfad fortsetzen';
+
+  @override
+  String get areaStart => 'Pfad starten';
+
+  @override
+  String get areaStepDone => 'Fertig';
 }

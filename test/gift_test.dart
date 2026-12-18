@@ -103,7 +103,11 @@ void _switch({bool reverse = true, bool firstRun = true}) => Remote.adopt(
       'schema': 1,
       'hash': 'gift-${_docs++}',
       'app': {
-        'flags': {'trial.reverse': reverse, 'trial.firstRun': firstRun},
+        'flags': {
+          'trial.reverse': reverse,
+          'trial.firstRun': firstRun,
+          'trial.late': false,
+        },
       },
       'strings': <String, Object?>{},
       'explore': null,

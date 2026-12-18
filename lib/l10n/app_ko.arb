@@ -2214,5 +2214,19 @@
   "subjTier2": "Keen",
   "subjTier3": "Expert",
   "subjTier4": "Scholar",
-  "subjTier5": "Master"
+  "subjTier5": "Master",
+  "skillsHubTitle": "스킬",
+  "skillsHubLine": "아는 것보다, 할 수 있는 것.",
+  "skillsHubTop": "가장 강한 스킬",
+  "skillsHubWeek": "이번 주 {n}",
+  "skillsHubPick": "훈련할 것 고르기",
+  "skillMoves": "훈련하는 것",
+  "skillMoveRead": "{n, plural, =0{아직 시작 전} other{{n}장 읽음}}",
+  "skillBooks": "훈련을 위한 책",
+  "skillBooksStart": "여기서 시작",
+  "skillTrain": "5분 훈련",
+  "areaCanDo": "할 수 있게 될 것",
+  "areaContinue": "경로 계속하기",
+  "areaStart": "경로 시작하기",
+  "areaStepDone": "완료"
 }

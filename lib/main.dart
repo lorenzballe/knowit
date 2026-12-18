@@ -566,6 +566,11 @@ class _AstutoRootState extends State<AstutoRoot> {
   bool _gated = false;
 
   _Stage _stage = _Stage.intro;
+
+  /// Whether the stage now coming in is the app after the first run's
+  /// dark steps: then the night under them turns slowly into the app's own
+  /// ground, and the day comes up through it, instead of a cut.
+  bool _handover = false;
   bool _stageResolved = false;
 
   /// The card the first run plays before its offer, while it does.
@@ -1292,7 +1297,14 @@ class _AstutoRootState extends State<AstutoRoot> {
     _stageClock
       ..reset()
       ..start();
-    setState(() => _stage = stage);
+    setState(() {
+      _handover =
+          stage == _Stage.shell &&
+          from != _Stage.shell &&
+          from != _Stage.comeback &&
+          from != _Stage.intro;
+      _stage = stage;
+    });
     // The sheets wait for the tabs: arriving on them, each is asked whether
     // this is its moment.
     _considerReminderAsk();
@@ -1653,10 +1665,33 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The page's own ground under the cross-fade: a step that hands over to
     // the next — the welcome after a sign-in, say — fades through paper or
     // night, never through the bare black of an empty window.
-    return ColoredBox(color: context.p.surface, child: _stageSwitcher());
+    final Color ground = context.p.surface;
+    if (_handover) {
+      // From the night of the first run's steps to the app's own ground,
+      // slowly: on paper, the dark gives way to the light.
+      final int ms = AppState.kHandoverKnob.value;
+      return TweenAnimationBuilder<Color?>(
+        tween: ColorTween(begin: const Color(0xFF000000), end: ground),
+        duration: Duration(milliseconds: ms),
+        curve: Curves.easeInOutCubic,
+        builder: (context, c, child) =>
+            ColoredBox(color: c ?? ground, child: child),
+        child: _stageSwitcher(),
+      );
+    }
+    return ColoredBox(color: ground, child: _stageSwitcher());
   }
 
   Widget _stageSwitcher() {
+    if (_handover) {
+      // The steps fade out first, the day comes in after them.
+      return AnimatedSwitcher(
+        duration: Duration(milliseconds: AppState.kHandoverKnob.value),
+        switchInCurve: const Interval(0.4, 1, curve: Curves.easeOutCubic),
+        switchOutCurve: const Interval(0.55, 1, curve: Curves.easeIn),
+        child: KeyedSubtree(key: ValueKey(_stage), child: _stageScreen()),
+      );
+    }
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 320),
       switchInCurve: Curves.easeOutCubic,

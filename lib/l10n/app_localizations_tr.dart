@@ -9475,4 +9475,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get skillsHubTitle => 'Beceriler';
+
+  @override
+  String get skillsHubLine => 'Ne bildiğin değil, ne yapabildiğin.';
+
+  @override
+  String get skillsHubTop => 'En güçlüsü';
+
+  @override
+  String skillsHubWeek(String n) {
+    return 'Bu hafta $n';
+  }
+
+  @override
+  String get skillsHubPick => 'Ne çalışacağını seç';
+
+  @override
+  String get skillMoves => 'Neyi çalıştırır';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kart okundu',
+      one: '1 kart okundu',
+      zero: 'Keşfedilecek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => 'Onu geliştiren kitaplar';
+
+  @override
+  String get skillBooksStart => 'Buradan başla';
+
+  @override
+  String get skillTrain => '5 dakika çalış';
+
+  @override
+  String get areaCanDo => 'Neler yapabileceksin';
+
+  @override
+  String get areaContinue => 'Yola devam et';
+
+  @override
+  String get areaStart => 'Yola başla';
+
+  @override
+  String get areaStepDone => 'Tamam';
 }

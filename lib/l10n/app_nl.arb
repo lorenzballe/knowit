@@ -2214,5 +2214,19 @@
   "subjTier2": "Keen",
   "subjTier3": "Expert",
   "subjTier4": "Scholar",
-  "subjTier5": "Master"
+  "subjTier5": "Master",
+  "skillsHubTitle": "Vaardigheden",
+  "skillsHubLine": "Niet wat je weet, maar wat je kunt.",
+  "skillsHubTop": "Het sterkst",
+  "skillsHubWeek": "{n} deze week",
+  "skillsHubPick": "Kies wat je traint",
+  "skillMoves": "Wat het traint",
+  "skillMoveRead": "{n, plural, =0{Nog te ontdekken} =1{1 kaart gelezen} other{{n} kaarten gelezen}}",
+  "skillBooks": "Boeken om het te trainen",
+  "skillBooksStart": "Begin hier",
+  "skillTrain": "5 minuten trainen",
+  "areaCanDo": "Wat je straks kunt",
+  "areaContinue": "Ga verder met het pad",
+  "areaStart": "Begin het pad",
+  "areaStepDone": "Klaar"
 }

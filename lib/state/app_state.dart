@@ -3386,7 +3386,59 @@ class AppState extends ChangeNotifier {
   bool get inviteOn => kInviteFlag.on(_here);
 
   /// Whether the first run plays a card and offers the trial after it.
-  bool get firstRunTrialOn => kFirstRunTrialFlag.on(_here);
+  bool get firstRunTrialOn =>
+      kFirstRunTrialFlag.on(_here) && !kTrialLateFlag.on(_here);
+
+  /// The full offer of Astute+ waits for the end of the first week
+  /// (`trial.late`): with it on, the first run's trial offer is not put on
+  /// day one, which asks only for the reminder, and the first week's page
+  /// ([kTrialDayKnob]) is where Astute+ is first offered whole. On as
+  /// built.
+  static const RemoteFlag kTrialLateFlag = RemoteFlag(
+    'trial.late',
+    fallback: true,
+  );
+
+  /// The finished day the first week's page comes on (`trial.offerDay`):
+  /// the seventh, as built.
+  static const RemoteNumber kTrialDayKnob = RemoteNumber(
+    'trial.offerDay',
+    fallback: 7,
+    min: 2,
+    max: 30,
+  );
+
+  /// The finished day the question about usage data first waits on the
+  /// shelf (`consent.offerDay`): the second, as built, a day apart from
+  /// Which parts ([kPartsOfferKnob]).
+  /// The skills' hub (`skills.hub`): Your journey's other skills and
+  /// Profile's training open it, each skill with its own page and the books
+  /// chosen for it (lib/screens/skills_hub_screen.dart). On as built; off,
+  /// they open What to learn, as before.
+  static const RemoteFlag kSkillsHubFlag = RemoteFlag(
+    'skills.hub',
+    fallback: true,
+  );
+
+  bool get skillsHubOn => kSkillsHubFlag.on(_here);
+
+  /// How long the end of the first run takes to turn from its dark steps
+  /// into the app's own ground (`onboarding.handoverMs`, lib/main.dart).
+  static const RemoteNumber kHandoverKnob = RemoteNumber(
+    'onboarding.handoverMs',
+    fallback: 1400,
+    min: 0,
+    max: 4000,
+  );
+
+  /// The finished day the question about usage data first waits on the
+  /// shelf (`consent.offerDay`).
+  static const RemoteNumber kConsentDayKnob = RemoteNumber(
+    'consent.offerDay',
+    fallback: 2,
+    min: 2,
+    max: 30,
+  );
 
   // ── The three loved, and Which parts later ────────────────────────────
 

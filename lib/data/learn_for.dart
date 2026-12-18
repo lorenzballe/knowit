@@ -11,6 +11,7 @@
 /// one before it again.
 library;
 
+import '../remote/remote_books.dart';
 import '../models/pill.dart';
 import '../state/app_state.dart';
 import 'book_areas.dart';
@@ -123,6 +124,12 @@ const Map<Skill, List<String>> kSkillBooks = {
   Skill.culture: ['the-story-of-art', 'a-short-history-of-nearly-everything'],
 };
 
+/// The books chosen for [skill], the one to start with first: the server's
+/// (`remote/books/skills.json`, RemoteBooks.forSkill), or the build's own
+/// ([kSkillBooks]).
+List<String> skillBookIds(Skill skill) =>
+    RemoteBooks.forSkill(skill.name) ?? kSkillBooks[skill] ?? const [];
+
 /// The books recommended for [skill], of [books]: its own first
 /// ([kSkillBooks]), then those of its area
 /// (kBookAreas), the ones the area is closest to first, and of two as
@@ -130,7 +137,7 @@ const Map<Skill, List<String>> kSkillBooks = {
 /// which is no area, the books of no area, the reading of culture.
 List<CardBook> booksForSkill(Skill skill, List<CardBook> books) {
   final Goal? area = Goal.of(skill.area);
-  final List<String> lead = kSkillBooks[skill] ?? const [];
+  final List<String> lead = skillBookIds(skill);
   int? rank(CardBook b) {
     final int led = lead.indexOf(b.id);
     if (led >= 0) return -lead.length + led;

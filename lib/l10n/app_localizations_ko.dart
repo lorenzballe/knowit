@@ -9195,4 +9195,56 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get skillsHubTitle => '스킬';
+
+  @override
+  String get skillsHubLine => '아는 것보다, 할 수 있는 것.';
+
+  @override
+  String get skillsHubTop => '가장 강한 스킬';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '이번 주 $n';
+  }
+
+  @override
+  String get skillsHubPick => '훈련할 것 고르기';
+
+  @override
+  String get skillMoves => '훈련하는 것';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n장 읽음',
+      zero: '아직 시작 전',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => '훈련을 위한 책';
+
+  @override
+  String get skillBooksStart => '여기서 시작';
+
+  @override
+  String get skillTrain => '5분 훈련';
+
+  @override
+  String get areaCanDo => '할 수 있게 될 것';
+
+  @override
+  String get areaContinue => '경로 계속하기';
+
+  @override
+  String get areaStart => '경로 시작하기';
+
+  @override
+  String get areaStepDone => '완료';
 }

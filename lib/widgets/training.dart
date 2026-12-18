@@ -23,6 +23,7 @@ import '../data/learn_reading.dart' show SkillTally, skillTallies;
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
+import '../screens/skills_hub_screen.dart' show openSkillsHub;
 import '../screens/skills_screen.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
@@ -44,7 +45,16 @@ List<Skill> pickedSkills(AppState app) => [
 ];
 
 /// Opens What to learn, where skills are picked and every level is shown.
+///
+/// From Your journey's other skills and from Profile, with the server's
+/// `skills.hub` on (as built), it opens the skills' hub instead, where each
+/// skill has its page and the picker is one tap away
+/// (lib/screens/skills_hub_screen.dart).
 void openSkills(BuildContext context, AppState app, {required String from}) {
+  if (from != 'journey' && app.skillsHubOn) {
+    openSkillsHub(context, app, from: from);
+    return;
+  }
   HapticFeedback.selectionClick();
   Analytics.capture('skills opened', {'from': from});
   Navigator.of(context)

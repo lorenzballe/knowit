@@ -10263,4 +10263,58 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Master';
+
+  @override
+  String get skillsHubTitle => 'Навыки';
+
+  @override
+  String get skillsHubLine => 'Не что ты знаешь, а что умеешь.';
+
+  @override
+  String get skillsHubTop => 'Самый сильный';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '$n за неделю';
+  }
+
+  @override
+  String get skillsHubPick => 'Выбери, что тренировать';
+
+  @override
+  String get skillMoves => 'Что тренирует';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n карточек прочитано',
+      few: '$n карточки прочитаны',
+      one: '1 карточка прочитана',
+      zero: 'Ещё впереди',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => 'Книги для тренировки';
+
+  @override
+  String get skillBooksStart => 'Начни здесь';
+
+  @override
+  String get skillTrain => 'Тренировка 5 минут';
+
+  @override
+  String get areaCanDo => 'Что ты сможешь';
+
+  @override
+  String get areaContinue => 'Продолжить путь';
+
+  @override
+  String get areaStart => 'Начать путь';
+
+  @override
+  String get areaStepDone => 'Готово';
 }

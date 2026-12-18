@@ -13406,6 +13406,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Master'**
   String get subjTier5;
+
+  /// Title of the Skills page.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get skillsHubTitle;
+
+  /// Line under the Skills page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Not what you know: what you can do.'**
+  String get skillsHubLine;
+
+  /// Eyebrow on the hero card of the skill with the highest score.
+  ///
+  /// In en, this message translates to:
+  /// **'Your strongest'**
+  String get skillsHubTop;
+
+  /// How far a skill's score moved this week; n is a signed number like +6.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} this week'**
+  String skillsHubWeek(String n);
+
+  /// Button on the Skills page that opens the picker of skills to train.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to train'**
+  String get skillsHubPick;
+
+  /// Heading on a skill's page over the reasoning moves it trains.
+  ///
+  /// In en, this message translates to:
+  /// **'What it trains'**
+  String get skillMoves;
+
+  /// Under a move on a skill's page: how many of its cards the reader has read.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Still to discover} =1{1 card read} other{{n} cards read}}'**
+  String skillMoveRead(int n);
+
+  /// Heading over the books chosen for a skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Books to train it'**
+  String get skillBooks;
+
+  /// Small tag on the first book chosen for a skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get skillBooksStart;
+
+  /// Button on a skill's page that opens five cards training it.
+  ///
+  /// In en, this message translates to:
+  /// **'Train for 5 minutes'**
+  String get skillTrain;
+
+  /// Heading on an area's page over what the reader will be able to do.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ll be able to do'**
+  String get areaCanDo;
+
+  /// Button at the foot of an area's page: continue its path.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the path'**
+  String get areaContinue;
+
+  /// Button at the foot of an area's page when no path is started.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the path'**
+  String get areaStart;
+
+  /// Caption of a finished step on an area's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get areaStepDone;
 }
 
 class _AppLocalizationsDelegate
