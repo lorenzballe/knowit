@@ -18,6 +18,7 @@ import '../../sync/voice_clip_client.dart' show VoiceAsk;
 import '../../data/news_paper.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
+import '../../data/topics.dart' show legibleOn;
 import '../../theme.dart';
 import '../top_edge.dart' show SoftTop;
 import '../ui.dart' show BackCircle;
@@ -525,13 +526,13 @@ class _DeskHead extends StatelessWidget {
                         style: AppText.body(
                           size: 14,
                           weight: FontWeight.w600,
-                          color: d.color,
+                          color: legibleOn(d.color, context.p.surface, min: 4.5),
                         ),
                       ),
                       Icon(
                         Icons.chevron_right_rounded,
                         size: 18,
-                        color: d.color,
+                        color: legibleOn(d.color, context.p.surface, min: 4.5),
                       ),
                     ],
                   ),

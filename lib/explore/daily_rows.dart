@@ -83,17 +83,29 @@ List<String> dailyBlocks(
   ThemeRules rules = ThemeRules.none,
 }) {
   final int count = rules.perDay ?? perDay;
+  // The turn is taken over the whole pool, before what the page places
+  // is left out: a pool that shrank by the day's skips would turn by a
+  // different length each day, and a row could come back the day after.
   final List<String> pool = [
     for (final String b in rules.order ?? kDailyPool)
-      if (kExploreBlocks.containsKey(b) && !skip.contains(b) && !rules.isOff(b))
-        b,
+      if (kExploreBlocks.containsKey(b) && !rules.isOff(b)) b,
   ];
   if (pool.isEmpty || count <= 0) return const [];
   // Turn the pool by the day, so consecutive days start at different rows.
   final int n = dayNumber(day);
   final int turn = (n * count) % pool.length;
   final List<String> turned = [...pool.skip(turn), ...pool.take(turn)];
-  return turned.take(count).toList();
+  // A row the page places already gives its place to one from past
+  // tomorrow's rows and short of yesterday's, so the two days either side
+  // still share nothing with this one.
+  final int spare = pool.length - count;
+  final List<String> fill = [
+    for (var i = 2 * count; i < spare; i++) turned[i],
+  ];
+  return [
+    ...turned.take(count),
+    ...fill,
+  ].where((b) => !skip.contains(b)).take(count).toList();
 }
 
 /// [sections] with the day's rows in: after the cover (or what to continue,

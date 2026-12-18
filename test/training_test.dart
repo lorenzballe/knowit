@@ -15,6 +15,7 @@ import 'package:astuto/data/skill_scores.dart';
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/screens/skills_hub_screen.dart';
 import 'package:astuto/screens/skills_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
@@ -312,7 +313,8 @@ void main() {
       await show(tester, (_) => ProfileTraining(app: app));
       await tester.tap(find.byKey(const ValueKey('profile-skills')));
       await tester.pumpAndSettle();
-      expect(find.byType(SkillsScreen), findsOneWidget);
+      // The skills' hub (`skills.hub`, on as built), What to learn a tap on.
+      expect(find.byType(SkillsHubScreen), findsOneWidget);
       expect(find.byType(SkillsSheet), findsNothing);
       expect(tester.takeException(), isNull);
     });

@@ -855,13 +855,12 @@ void main() {
         await app.turnDayIfDue();
       }
       expect(app.opensOn(now), isFalse);
-      // What three days of reading did to the lean is the reader's own; on
-      // top of it, a loved subject weighs kLoveLean times what it would.
-      double musicToEconomics() =>
-          app.leanedWeights['music']! / app.leanedWeights['economics']!;
-      final double loved = musicToEconomics();
-      await app.setLoved(const []);
-      expect(loved / musicToEconomics(), closeTo(kLoveLean, 1e-9));
+      // The loves are on the wheel itself: a loved subject weighs
+      // kLoveLean times one that is not, before any reading leans it.
+      expect(
+        app.topicWeights['music']! / app.topicWeights['economics']!,
+        closeTo(kLoveLean, 1e-9),
+      );
     });
 
     test('the first day is said once, when the reader reaches it', () async {

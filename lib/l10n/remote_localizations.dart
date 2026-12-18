@@ -9126,4 +9126,347 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get crowdTooHigh => _words.text('crowdTooHigh') ?? _base.crowdTooHigh;
+
+  @override
+  String subjLevelNode(int n) =>
+      _words.format('subjLevelNode', localeName, {'n': n}) ??
+      _base.subjLevelNode(n);
+
+  @override
+  String subjLevelToNext(int n, int next) =>
+      _words.format('subjLevelToNext', localeName, {'n': n, 'next': next}) ??
+      _base.subjLevelToNext(n, next);
+
+  @override
+  String subjLevelRead(String subject) =>
+      _words.format('subjLevelRead', localeName, {'subject': subject}) ??
+      _base.subjLevelRead(subject);
+
+  @override
+  String get subjLevelDone =>
+      _words.text('subjLevelDone') ?? _base.subjLevelDone;
+
+  @override
+  String subjLevelUpLine(String subject, int n) =>
+      _words.format('subjLevelUpLine', localeName, {
+        'subject': subject,
+        'n': n,
+      }) ??
+      _base.subjLevelUpLine(subject, n);
+
+  @override
+  String subjLevelUpTitle(String tier) =>
+      _words.format('subjLevelUpTitle', localeName, {'tier': tier}) ??
+      _base.subjLevelUpTitle(tier);
+
+  @override
+  String get subjLevelUpGo =>
+      _words.text('subjLevelUpGo') ?? _base.subjLevelUpGo;
+
+  @override
+  String get subjTier1 => _words.text('subjTier1') ?? _base.subjTier1;
+
+  @override
+  String get subjTier2 => _words.text('subjTier2') ?? _base.subjTier2;
+
+  @override
+  String get subjTier3 => _words.text('subjTier3') ?? _base.subjTier3;
+
+  @override
+  String get subjTier4 => _words.text('subjTier4') ?? _base.subjTier4;
+
+  @override
+  String get subjTier5 => _words.text('subjTier5') ?? _base.subjTier5;
+
+  @override
+  String cardLevelChip(int n) =>
+      _words.format('cardLevelChip', localeName, {'n': n}) ??
+      _base.cardLevelChip(n);
+
+  @override
+  String dayEndKicker(String day, int n) =>
+      _words.format('dayEndKicker', localeName, {'day': day, 'n': n}) ??
+      _base.dayEndKicker(day, n);
+
+  @override
+  String dayEndAll(String w, int n) =>
+      _words.format('dayEndAll', localeName, {'w': w, 'n': n}) ??
+      _base.dayEndAll(w, n);
+
+  @override
+  String dayEndSome(int read, int n) =>
+      _words.format('dayEndSome', localeName, {'read': read, 'n': n}) ??
+      _base.dayEndSome(read, n);
+
+  @override
+  String dayEndRowLevel(int n) =>
+      _words.format('dayEndRowLevel', localeName, {'n': n}) ??
+      _base.dayEndRowLevel(n);
+
+  @override
+  String dayEndNextLine(int n, String subject) =>
+      _words.format('dayEndNextLine', localeName, {
+        'n': n,
+        'subject': subject,
+      }) ??
+      _base.dayEndNextLine(n, subject);
+
+  @override
+  String dayEndNextTier(String tier) =>
+      _words.format('dayEndNextTier', localeName, {'tier': tier}) ??
+      _base.dayEndNextTier(tier);
+
+  @override
+  String dayEndNextLevel(int n) =>
+      _words.format('dayEndNextLevel', localeName, {'n': n}) ??
+      _base.dayEndNextLevel(n);
+
+  @override
+  String get dayEndGo => _words.text('dayEndGo') ?? _base.dayEndGo;
+
+  @override
+  String get improvingKickerFirst =>
+      _words.text('improvingKickerFirst') ?? _base.improvingKickerFirst;
+
+  @override
+  String get improvingKicker =>
+      _words.text('improvingKicker') ?? _base.improvingKicker;
+
+  @override
+  String improvingTitle(String subject) =>
+      _words.format('improvingTitle', localeName, {'subject': subject}) ??
+      _base.improvingTitle(subject);
+
+  @override
+  String get improvingTitleAll =>
+      _words.text('improvingTitleAll') ?? _base.improvingTitleAll;
+
+  @override
+  String get improvingOutOf =>
+      _words.text('improvingOutOf') ?? _base.improvingOutOf;
+
+  @override
+  String improvingDelta(int n, String day) =>
+      _words.format('improvingDelta', localeName, {'n': n, 'day': day}) ??
+      _base.improvingDelta(n, day);
+
+  @override
+  String get improvingCaption =>
+      _words.text('improvingCaption') ?? _base.improvingCaption;
+
+  @override
+  String get improvingToday =>
+      _words.text('improvingToday') ?? _base.improvingToday;
+
+  @override
+  String get improvingAlso =>
+      _words.text('improvingAlso') ?? _base.improvingAlso;
+
+  @override
+  String improvingRowOutOf(int n) =>
+      _words.format('improvingRowOutOf', localeName, {'n': n}) ??
+      _base.improvingRowOutOf(n);
+
+  @override
+  String get improvingGo => _words.text('improvingGo') ?? _base.improvingGo;
+
+  @override
+  String get weekGoalKicker =>
+      _words.text('weekGoalKicker') ?? _base.weekGoalKicker;
+
+  @override
+  String weekGoalTitle(String w) =>
+      _words.format('weekGoalTitle', localeName, {'w': w}) ??
+      _base.weekGoalTitle(w);
+
+  @override
+  String weekGoalNeed(int n) =>
+      _words.format('weekGoalNeed', localeName, {'n': n}) ??
+      _base.weekGoalNeed(n);
+
+  @override
+  String get weekGoalFull => _words.text('weekGoalFull') ?? _base.weekGoalFull;
+
+  @override
+  String get weekGoalMissed =>
+      _words.text('weekGoalMissed') ?? _base.weekGoalMissed;
+
+  @override
+  String get weekGoalToday =>
+      _words.text('weekGoalToday') ?? _base.weekGoalToday;
+
+  @override
+  String weekGoalRun(int n) =>
+      _words.format('weekGoalRun', localeName, {'n': n}) ??
+      _base.weekGoalRun(n);
+
+  @override
+  String get weekGoalRunNext =>
+      _words.text('weekGoalRunNext') ?? _base.weekGoalRunNext;
+
+  @override
+  String weekGoalJollies(int n) =>
+      _words.format('weekGoalJollies', localeName, {'n': n}) ??
+      _base.weekGoalJollies(n);
+
+  @override
+  String get weekGoalJollyHow =>
+      _words.text('weekGoalJollyHow') ?? _base.weekGoalJollyHow;
+
+  @override
+  String get weekGoalGo => _words.text('weekGoalGo') ?? _base.weekGoalGo;
+
+  @override
+  String weekGoalNudgeTitle(int n) =>
+      _words.format('weekGoalNudgeTitle', localeName, {'n': n}) ??
+      _base.weekGoalNudgeTitle(n);
+
+  @override
+  String get weekGoalNudgeBody =>
+      _words.text('weekGoalNudgeBody') ?? _base.weekGoalNudgeBody;
+
+  @override
+  String get journeyChapterWeekGoal =>
+      _words.text('journeyChapterWeekGoal') ?? _base.journeyChapterWeekGoal;
+
+  @override
+  String get journeyChapterLevels =>
+      _words.text('journeyChapterLevels') ?? _base.journeyChapterLevels;
+
+  @override
+  String get lessHintTitle =>
+      _words.text('lessHintTitle') ?? _base.lessHintTitle;
+
+  @override
+  String lessHintBody(String subject) =>
+      _words.format('lessHintBody', localeName, {'subject': subject}) ??
+      _base.lessHintBody(subject);
+
+  @override
+  String get lessHintOk => _words.text('lessHintOk') ?? _base.lessHintOk;
+
+  @override
+  String lessToast(String subject) =>
+      _words.format('lessToast', localeName, {'subject': subject}) ??
+      _base.lessToast(subject);
+
+  @override
+  String get lessToastWhen =>
+      _words.text('lessToastWhen') ?? _base.lessToastWhen;
+
+  @override
+  String get understoodEyebrow =>
+      _words.text('understoodEyebrow') ?? _base.understoodEyebrow;
+
+  @override
+  String understoodTitle(String less, String more) =>
+      _words.format('understoodTitle', localeName, {
+        'less': less,
+        'more': more,
+      }) ??
+      _base.understoodTitle(less, more);
+
+  @override
+  String get understoodLine =>
+      _words.text('understoodLine') ?? _base.understoodLine;
+
+  @override
+  String get understoodBefore =>
+      _words.text('understoodBefore') ?? _base.understoodBefore;
+
+  @override
+  String get understoodAfter =>
+      _words.text('understoodAfter') ?? _base.understoodAfter;
+
+  @override
+  String understoodStays(String subject) =>
+      _words.format('understoodStays', localeName, {'subject': subject}) ??
+      _base.understoodStays(subject);
+
+  @override
+  String get understoodOk => _words.text('understoodOk') ?? _base.understoodOk;
+
+  @override
+  String get understoodChange =>
+      _words.text('understoodChange') ?? _base.understoodChange;
+
+  @override
+  String get suggestEyebrow =>
+      _words.text('suggestEyebrow') ?? _base.suggestEyebrow;
+
+  @override
+  String suggestLine(int n, String genre) =>
+      _words.format('suggestLine', localeName, {'n': n, 'genre': genre}) ??
+      _base.suggestLine(n, genre);
+
+  @override
+  String suggestMore(String genre) =>
+      _words.format('suggestMore', localeName, {'genre': genre}) ??
+      _base.suggestMore(genre);
+
+  @override
+  String get suggestNo => _words.text('suggestNo') ?? _base.suggestNo;
+
+  @override
+  String suggestDone(String genre) =>
+      _words.format('suggestDone', localeName, {'genre': genre}) ??
+      _base.suggestDone(genre);
+
+  @override
+  String understoodCountOf(int n, String subject) =>
+      _words.format('understoodCountOf', localeName, {
+        'n': n,
+        'subject': subject,
+      }) ??
+      _base.understoodCountOf(n, subject);
+
+  @override
+  String get skillsHubTitle =>
+      _words.text('skillsHubTitle') ?? _base.skillsHubTitle;
+
+  @override
+  String get skillsHubLine =>
+      _words.text('skillsHubLine') ?? _base.skillsHubLine;
+
+  @override
+  String get skillsHubTop => _words.text('skillsHubTop') ?? _base.skillsHubTop;
+
+  @override
+  String skillsHubWeek(String n) =>
+      _words.format('skillsHubWeek', localeName, {'n': n}) ??
+      _base.skillsHubWeek(n);
+
+  @override
+  String get skillsHubPick =>
+      _words.text('skillsHubPick') ?? _base.skillsHubPick;
+
+  @override
+  String get skillMoves => _words.text('skillMoves') ?? _base.skillMoves;
+
+  @override
+  String skillMoveRead(int n) =>
+      _words.format('skillMoveRead', localeName, {'n': n}) ??
+      _base.skillMoveRead(n);
+
+  @override
+  String get skillBooks => _words.text('skillBooks') ?? _base.skillBooks;
+
+  @override
+  String get skillBooksStart =>
+      _words.text('skillBooksStart') ?? _base.skillBooksStart;
+
+  @override
+  String get skillTrain => _words.text('skillTrain') ?? _base.skillTrain;
+
+  @override
+  String get areaCanDo => _words.text('areaCanDo') ?? _base.areaCanDo;
+
+  @override
+  String get areaContinue => _words.text('areaContinue') ?? _base.areaContinue;
+
+  @override
+  String get areaStart => _words.text('areaStart') ?? _base.areaStart;
+
+  @override
+  String get areaStepDone => _words.text('areaStepDone') ?? _base.areaStepDone;
 }

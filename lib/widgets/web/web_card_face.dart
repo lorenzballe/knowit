@@ -87,7 +87,11 @@ class WebCardFace extends StatefulWidget {
     this.onMessage,
     this.chip,
     this.note,
+    this.level,
   });
+
+  /// The reader's level in the card's subject, after its name.
+  final int? level;
 
   final Pill pill;
 
@@ -169,6 +173,7 @@ class _WebCardFaceState extends State<WebCardFace> {
             pill: widget.pill,
             fallback: !live,
             chip: widget.chip,
+            level: widget.level,
             note: widget.note,
           ),
           if (live)

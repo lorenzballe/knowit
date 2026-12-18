@@ -14,6 +14,8 @@ import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
+import 'package:astuto/retention/retention_live.dart' show RetentionKnobs;
+import 'package:astuto/retention/weekly_goal.dart';
 import 'package:astuto/widgets/reminder_ask.dart';
 
 int _docs = 0;
@@ -54,6 +56,8 @@ final List<Object> _declared = [
   AppState.kReviewAskFlag,
   AppState.kFirstRunTrialFlag,
   AppState.kReverseTrialFlag,
+  AppState.kTrialLateFlag,
+  AppState.kSkillsHubFlag,
   AppState.kFirstWeekOfferFlag,
   AppState.kFirstMonthOfferFlag,
   AppState.kCardAiFlag,
@@ -81,6 +85,10 @@ final List<Object> _declared = [
   AppState.kReviewStreakKnob,
   AppState.kExploreFreeCardsKnob,
   AppState.kPartsOfferKnob,
+  AppState.kTrialDayKnob,
+  AppState.kConsentDayKnob,
+  AppState.kGiftDayKnob,
+  AppState.kHandoverKnob,
   AppState.kPushFirstAskExperiment,
   AppState.kIntroLookExperiment,
   CrowdKnobs.cards,
@@ -91,6 +99,25 @@ final List<Object> _declared = [
   CrowdKnobs.few,
   CrowdKnobs.minAnswers,
   CrowdKnobs.dailyMin,
+  RetentionKnobs.cardLevel,
+  RetentionKnobs.dayEnd,
+  RetentionKnobs.improving,
+  RetentionKnobs.improvingDays,
+  WeekGoalKnobs.on,
+  WeekGoalKnobs.nudge,
+  WeekGoalKnobs.days,
+  WeekGoalKnobs.jollyMax,
+  WeekGoalKnobs.nudgeHour,
+  AppState.kLessHintFlag,
+  AppState.kLessHintDay,
+  AppState.kUnderstoodFlag,
+  AppState.kUnderstoodAfter,
+  AppState.kLessCutPct,
+  AppState.kSuggestFlag,
+  AppState.kSuggestGapDays,
+  AppState.kSuggestMinFinished,
+  AppState.kSuggestLeanKnob,
+  AppState.kLovesSeedPct,
 ];
 
 Map<String, Object?> _asListed(List<Object> knobs) {

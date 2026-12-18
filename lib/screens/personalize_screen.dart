@@ -118,6 +118,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
       _page++;
     });
   }
+
   bool _forward = true;
   LearnWhy? _why;
   int? _minutes;
@@ -955,88 +956,119 @@ class _WhyCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: _ms(context, 360),
         curve: _spring,
-        padding: const EdgeInsets.fromLTRB(20, 18, 18, 20),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.lerp(s.color, Colors.white, 0.1)!,
-              s.color,
-              Color.lerp(s.color, Colors.black, 0.08)!,
-            ],
-            stops: const [0, 0.5, 1],
-          ),
+          borderRadius: BorderRadius.circular(26),
+          color: s.color,
           boxShadow: [
+            // The lip: hard, a shade deeper, pressed further when picked.
             BoxShadow(
-              color: picked
-                  ? s.color.withValues(alpha: 0.38)
-                  : Colors.black.withValues(alpha: context.dark ? 0.45 : 0.14),
-              blurRadius: picked ? 30 : 16,
-              spreadRadius: picked ? -8 : -4,
-              offset: Offset(0, picked ? 10 : 6),
+              color: Color.lerp(s.color, Colors.black, 0.22)!,
+              offset: Offset(0, picked ? 6 : 4),
             ),
+            if (picked)
+              BoxShadow(
+                color: s.color.withValues(alpha: 0.35),
+                blurRadius: 30,
+                offset: const Offset(0, 14),
+              ),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          // Given a share of the screen, the subject at the top and the
-          // reason at the foot, as on a real card.
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Stack(
           children: [
-            Row(
-              children: [
-                SubjectIcon(subject: s.name, size: 16, ink: ink),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    context.l10n.subjectName(subject).toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.label(
-                      size: 12,
-                      weight: FontWeight.w700,
-                      spacing: 1.4,
-                      color: ink.withValues(alpha: 0.72),
-                    ),
+            // Soft light from the top left: depth without a border.
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: const Alignment(-0.9, -1.2),
+                    radius: 1.3,
+                    colors: [
+                      Colors.white.withValues(alpha: 0.22),
+                      Colors.white.withValues(alpha: 0),
+                    ],
                   ),
                 ),
-                _Tick(picked: picked, ink: ink, ground: s.color),
-              ],
+              ),
             ),
-            const SizedBox(height: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  maxLines: 2,
-                  style: AppText.display(
-                    size: 27,
-                    weight: FontWeight.w600,
-                    height: 1.08,
-                    spacing: -0.6,
-                    color: ink,
-                  ),
+            // The subject's mark, large and faint in the corner.
+            Positioned(
+              right: -18,
+              bottom: -22,
+              child: ExcludeSemantics(
+                child: Opacity(
+                  opacity: 0.13,
+                  child: SubjectIcon(subject: s.name, size: 120, ink: ink),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  line,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 15,
-                    height: 1.35,
-                    color: ink.withValues(alpha: 0.74),
-                  ),
-                ),
-              ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 18, 20),
+              child: _whyBody(context, s, ink),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _whyBody(BuildContext context, TopicStyle s, Color ink) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      // Given a share of the screen, the subject at the top and the
+      // reason at the foot, as on a real card.
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          children: [
+            SubjectIcon(subject: s.name, size: 16, ink: ink),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                context.l10n.subjectName(subject).toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.label(
+                  size: 12,
+                  weight: FontWeight.w700,
+                  spacing: 1.4,
+                  color: ink.withValues(alpha: 0.72),
+                ),
+              ),
+            ),
+            _Tick(picked: picked, ink: ink, ground: s.color),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              maxLines: 2,
+              style: AppText.display(
+                size: 27,
+                weight: FontWeight.w600,
+                height: 1.08,
+                spacing: -0.6,
+                color: ink,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              line,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.body(
+                size: 15,
+                height: 1.35,
+                color: ink.withValues(alpha: 0.74),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -1054,16 +1086,12 @@ class _Tick extends StatelessWidget {
     return AnimatedContainer(
       duration: _ms(context, 240),
       curve: _spring,
-      width: 24,
-      height: 24,
-      padding: const EdgeInsets.all(6),
+      width: 26,
+      height: 26,
+      padding: const EdgeInsets.all(7),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: picked ? ink : Colors.transparent,
-        border: Border.all(
-          color: ink.withValues(alpha: picked ? 1 : 0.35),
-          width: 1.5,
-        ),
+        color: picked ? ink : ink.withValues(alpha: 0.14),
       ),
       child: AnimatedOpacity(
         opacity: picked ? 1 : 0,

@@ -117,7 +117,7 @@ void _switch({required bool on}) => Remote.adopt(
       'schema': 1,
       'hash': 'trial-first-run-${_docs++}',
       'app': {
-        'flags': {if (on) 'trial.firstRun': true},
+        'flags': {if (on) 'trial.firstRun': true, 'trial.late': false},
       },
       'strings': <String, Object?>{},
       'explore': null,

@@ -130,6 +130,10 @@ class PillCardStack extends StatefulWidget {
   /// card, nothing is said.
   final ScoreMove? Function(Pill pill)? moveOf;
 
+  /// The reader's level in a card's subject, for its subject line; null,
+  /// none shown.
+  final int? Function(Pill pill)? levelOf;
+
   /// True while a card is under the finger, so the chrome can step out of
   /// the way of the gesture.
   final ValueChanged<bool>? onMotion;
@@ -215,6 +219,7 @@ class PillCardStack extends StatefulWidget {
     this.skillOf,
     this.onSkill,
     this.moveOf,
+    this.levelOf,
     required this.isSaved,
     required this.onSave,
     required this.onShare,
@@ -1255,6 +1260,7 @@ class _PillCardStackState extends State<PillCardStack>
                       },
                 skill: skill,
                 onSkill: onSkill,
+                level: widget.levelOf?.call(pill),
                 // A deck read again gives every card its answer, the ones
                 // under the top too: a card answered before rises already
                 // marked "yours", instead of coming up bare and getting its

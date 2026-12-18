@@ -16,6 +16,7 @@ import 'package:astuto/explore/blocks/core/subject_levels_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/screens/area_screen.dart';
+import 'package:astuto/widgets/move_words.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
@@ -238,10 +239,7 @@ void main() {
       await pump(tester, AreaScreen(app: app, area: area));
       expect(tester.takeException(), isNull);
       expect(find.text(en.goalMoney), findsOneWidget);
-      expect(
-        find.text(en.areaPaths(paths.length).toUpperCase()),
-        findsOneWidget,
-      );
+      expect(find.text(en.areaPaths(paths.length)), findsOneWidget);
       final Finder first = find.byKey(
         ValueKey('area-path-${paths.first.genre.id}'),
       );
@@ -260,7 +258,10 @@ void main() {
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text(moves.first.$2.question), findsOneWidget);
+      // Said in the reader's language: the move's name, never a card's
+      // English question.
+      expect(find.text(moveName(en, moves.first.$1)), findsOneWidget);
+      expect(find.text(moves.first.$2.question), findsNothing);
     });
   });
 

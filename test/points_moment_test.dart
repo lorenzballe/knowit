@@ -25,6 +25,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/debug_flags.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
+import 'package:astuto/retention/retention_live.dart' show RetentionEvening;
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/profile_screen.dart';
@@ -204,6 +205,10 @@ ConfettiPainter _confetti(WidgetTester tester) =>
         as ConfettiPainter;
 
 void main() {
+  // A plain later evening: the day's end follows the points told, over
+  // the shelf watched here (test/retention/evening_yields_test.dart).
+  setUpAll(() => RetentionEvening.enabled = false);
+  tearDownAll(() => RetentionEvening.enabled = true);
   setUpAll(loadFonts);
 
   setUp(() {

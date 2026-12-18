@@ -1,7 +1,7 @@
 // The three subjects the reader loves: the first run's one question since
 // Your mix left it (lib/screens/loves_screen.dart), which can be skipped and
-// says where to change it; Profile, where it is changed (lib/widgets/
-// profile_loves.dart); the welcome's look, picked in the same Profile's
+// says where to change it (the picks seed the mix's weights, which Profile
+// changes); the welcome's look, picked in Profile's
 // developer tools; and the day dealt to a reader who never touched the mix,
 // which is every subject, the loves leading.
 //
@@ -23,11 +23,9 @@ import 'package:astuto/screens/intro_scenes.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/screens/mix_screen.dart';
-import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/theme.dart';
-import 'package:astuto/widgets/profile_loves.dart';
 
 Future<void> _settle(WidgetTester tester, [int frames = 10]) async {
   for (var i = 0; i < frames; i++) {
@@ -70,19 +68,6 @@ Map<String, Object> _finished({List<String> loved = const []}) {
     'knowit.seenIds': deck,
     'knowit.loved': loved,
   };
-}
-
-/// The profile's own list, under the tabs' page view.
-final Finder _profileList = find
-    .descendant(
-      of: find.byType(ProfileScreen),
-      matching: find.byType(Scrollable),
-    )
-    .first;
-
-Future<void> _scrollTo(WidgetTester tester, Finder target) async {
-  await tester.scrollUntilVisible(target, 300, scrollable: _profileList);
-  await _settle(tester);
 }
 
 void main() {
@@ -241,89 +226,6 @@ void main() {
     });
   });
 
-  group('changed in Profile', () {
-    testWidgets('none yet: the block says so, and opens the question to '
-        'answer it; saved, the three are on the profile', (tester) async {
-      SharedPreferences.setMockInitialValues(_finished());
-      await tester.pumpWidget(const AstutoApp());
-      await _settle(tester);
-      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
-      await _settle(tester);
-      final Finder block = find.byKey(const ValueKey('profile-loves'));
-      await _scrollTo(tester, block);
-      expect(find.text('SUBJECTS YOU LOVE'), findsOneWidget);
-      expect(
-        find.text('None yet. Pick up to three, and they come up more often.'),
-        findsOneWidget,
-      );
-
-      await tester.tap(block);
-      await _settle(tester);
-      expect(find.byType(LovesScreen), findsOneWidget);
-      // Not the first run's: a way back, its own line, Save, no Skip.
-      expect(find.byKey(const ValueKey('loves-back')), findsOneWidget);
-      expect(
-        find.text('Up to three. They come up more often in your five.'),
-        findsOneWidget,
-      );
-      expect(find.byKey(const ValueKey('loves-skip')), findsNothing);
-      expect(find.text('Save'), findsOneWidget);
-      for (final String key in const ['space', 'music']) {
-        await tester.tap(find.byKey(ValueKey('love-$key')));
-        await _settle(tester, 3);
-      }
-      await tester.tap(find.byKey(const ValueKey('loves-done')));
-      await _settle(tester);
-      expect(find.byType(LovesScreen), findsNothing);
-      expect(find.byKey(const ValueKey('profile-love-space')), findsOneWidget);
-      expect(find.byKey(const ValueKey('profile-love-music')), findsOneWidget);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList('knowit.loved'), ['space', 'music']);
-    });
-
-    testWidgets('the way back keeps what was loved', (tester) async {
-      SharedPreferences.setMockInitialValues(
-        _finished(loved: const ['history']),
-      );
-      await tester.pumpWidget(const AstutoApp());
-      await _settle(tester);
-      await tester.tap(find.byKey(const ValueKey('tab-Profile')));
-      await _settle(tester);
-      final Finder block = find.byKey(const ValueKey('profile-loves'));
-      await _scrollTo(tester, block);
-      expect(
-        find.byKey(const ValueKey('profile-love-history')),
-        findsOneWidget,
-      );
-      await tester.tap(block);
-      await _settle(tester);
-      expect(find.text('1 of 3'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('love-art')));
-      await _settle(tester, 3);
-      await tester.tap(find.byKey(const ValueKey('loves-back')));
-      await _settle(tester);
-      expect(find.byType(LovesScreen), findsNothing);
-      final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList('knowit.loved'), ['history']);
-    });
-
-    test('a subject the mix left out cannot be loved', () async {
-      SharedPreferences.setMockInitialValues({});
-      final AppState app = AppState();
-      await app.init();
-      // As the first run leaves it: no mix, every subject.
-      expect(ProfileLoves.offeredOf(app), {
-        for (final MixSubject s in kMixSubjects) s.key,
-      });
-      // A mix of two, set in the fine-tuning: those two.
-      await app.setTopicMix({'space': 1, 'history': 0.5});
-      expect(ProfileLoves.offeredOf(app), {'space', 'history'});
-      // A subject taken off Your topics, too.
-      await app.setTopics({'space', 'thinking'});
-      expect(ProfileLoves.offeredOf(app), {'space'});
-    });
-  });
-
   group('the welcome, picked in the developer tools', () {
     late bool tools;
 
@@ -370,8 +272,11 @@ void main() {
       await app.setLoved(const ['space', 'history', 'music']);
       await app.completeOnboarding();
 
-      // Nothing was set but the three: the mix is the build's, even.
-      expect(app.topicWeights, isEmpty);
+      // The three seed the wheel: full for them, half for every other
+      // subject, which the reader can see and move in Profile.
+      expect(app.topicWeights['space'], 1.0);
+      expect(app.topicWeights['sport'], 0.5);
+      expect(app.topicWeights.containsKey('thinking'), isFalse);
       expect(app.pickedTopics, kTopicOrder.toSet());
       expect(app.profile.loved, ['space', 'history', 'music']);
       expect(app.profile.claimed, {'space', 'history', 'music'});

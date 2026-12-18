@@ -9612,4 +9612,375 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get crowdTooHigh => 'Muy alto';
+
+  @override
+  String subjLevelNode(int n) {
+    return 'Level $n';
+  }
+
+  @override
+  String subjLevelToNext(int n, int next) {
+    return '$n points to level $next';
+  }
+
+  @override
+  String subjLevelRead(String subject) {
+    return 'Read $subject';
+  }
+
+  @override
+  String get subjLevelDone => 'Done';
+
+  @override
+  String subjLevelUpLine(String subject, int n) {
+    return '$subject, level $n';
+  }
+
+  @override
+  String subjLevelUpTitle(String tier) {
+    return 'You\'re $tier.';
+  }
+
+  @override
+  String get subjLevelUpGo => 'Continue';
+
+  @override
+  String get subjTier1 => 'Curious';
+
+  @override
+  String get subjTier2 => 'Keen';
+
+  @override
+  String get subjTier3 => 'Expert';
+
+  @override
+  String get subjTier4 => 'Scholar';
+
+  @override
+  String get subjTier5 => 'Master';
+
+  @override
+  String cardLevelChip(int n) {
+    return 'LV. $n';
+  }
+
+  @override
+  String dayEndKicker(String day, int n) {
+    return '$day · $n cards';
+  }
+
+  @override
+  String dayEndAll(String w, int n) {
+    String _temp0 = intl.Intl.selectLogic(w, {
+      'three': 'You read all three.',
+      'four': 'You read all four.',
+      'five': 'You read all five.',
+      'six': 'You read all six.',
+      'other': 'You read all $n.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String dayEndSome(int read, int n) {
+    return '$read of $n cards read.';
+  }
+
+  @override
+  String dayEndRowLevel(int n) {
+    return 'lv. $n';
+  }
+
+  @override
+  String dayEndNextLine(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more points in $subject',
+      one: 'One more point in $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayEndNextTier(String tier) {
+    return 'and you\'re $tier.';
+  }
+
+  @override
+  String dayEndNextLevel(int n) {
+    return 'and you reach level $n.';
+  }
+
+  @override
+  String get dayEndGo => 'See you tomorrow';
+
+  @override
+  String get improvingKickerFirst => 'Your first week';
+
+  @override
+  String get improvingKicker => 'These last days';
+
+  @override
+  String improvingTitle(String subject) {
+    return 'You\'re answering better in $subject.';
+  }
+
+  @override
+  String get improvingTitleAll => 'You\'re answering better.';
+
+  @override
+  String get improvingOutOf => 'out of 10';
+
+  @override
+  String improvingDelta(int n, String day) {
+    return '+$n since $day';
+  }
+
+  @override
+  String get improvingCaption => 'right answers, these last days';
+
+  @override
+  String get improvingToday => 'Today';
+
+  @override
+  String get improvingAlso => 'Here too';
+
+  @override
+  String improvingRowOutOf(int n) {
+    return '$n of 10';
+  }
+
+  @override
+  String get improvingGo => 'Continue';
+
+  @override
+  String get weekGoalKicker => 'This week';
+
+  @override
+  String weekGoalTitle(String w) {
+    String _temp0 = intl.Intl.selectLogic(w, {
+      'zero': 'No days yet.',
+      'one': 'One day of seven.',
+      'two': 'Two days of seven.',
+      'three': 'Three days of seven.',
+      'four': 'Four days of seven.',
+      'five': 'Five days of seven.',
+      'six': 'Six days of seven.',
+      'other': 'Seven days of seven.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekGoalNeed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n more days and the week is full.',
+      one: 'One more day and the week is full.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalFull => 'The week is full.';
+
+  @override
+  String get weekGoalMissed => 'This one won\'t fill now. Monday starts fresh.';
+
+  @override
+  String get weekGoalToday => 'today';
+
+  @override
+  String weekGoalRun(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n full weeks in a row',
+      one: 'One full week',
+      zero: 'No full week yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalRunNext => 'This one can be the next.';
+
+  @override
+  String weekGoalJollies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n jollies. ',
+      one: '1 jolly. ',
+      zero: 'No jollies. ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalJollyHow =>
+      'Each covers a missed day. You earn one every full week.';
+
+  @override
+  String get weekGoalGo => 'Continue';
+
+  @override
+  String weekGoalNudgeTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'From tomorrow, $n days to a full week',
+      one: 'One day to a full week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalNudgeBody => 'Tomorrow, five cards will do.';
+
+  @override
+  String get journeyChapterWeekGoal => 'The week\'s goal';
+
+  @override
+  String get journeyChapterLevels => 'Levels';
+
+  @override
+  String get lessHintTitle => '¿No te interesa?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Arrástrala hacia abajo. Desde mañana, menos tarjetas de $subject.';
+  }
+
+  @override
+  String get lessHintOk => 'Entendido';
+
+  @override
+  String lessToast(String subject) {
+    return 'Menos tarjetas de $subject';
+  }
+
+  @override
+  String get lessToastWhen => 'Desde mañana';
+
+  @override
+  String get understoodEyebrow => 'Entendido';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Menos $less, más $more.';
+  }
+
+  @override
+  String get understoodLine => 'Tu próxima semana, tarjeta a tarjeta.';
+
+  @override
+  String get understoodBefore => 'Hasta ahora';
+
+  @override
+  String get understoodAfter => 'Desde mañana';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject no desaparece: verás alguna de vez en cuando.';
+  }
+
+  @override
+  String get understoodOk => 'Vale';
+
+  @override
+  String get understoodChange => 'Cambiar la mezcla';
+
+  @override
+  String get suggestEyebrow => 'Esta semana';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Leíste hasta el final $n tarjetas sobre $genre.',
+      one: 'Leíste hasta el final una tarjeta sobre $genre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Más $genre';
+  }
+
+  @override
+  String get suggestNo => 'No, gracias';
+
+  @override
+  String suggestDone(String genre) {
+    return 'Más $genre desde mañana';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tarjetas de $subject',
+      one: '1 tarjeta de $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillsHubTitle => 'Habilidades';
+
+  @override
+  String get skillsHubLine => 'No lo que sabes: lo que sabes hacer.';
+
+  @override
+  String get skillsHubTop => 'La más entrenada';
+
+  @override
+  String skillsHubWeek(String n) {
+    return '$n esta semana';
+  }
+
+  @override
+  String get skillsHubPick => 'Elige qué entrenar';
+
+  @override
+  String get skillMoves => 'Qué entrena';
+
+  @override
+  String skillMoveRead(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tarjetas leídas',
+      one: '1 tarjeta leída',
+      zero: 'Por descubrir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillBooks => 'Libros para entrenarla';
+
+  @override
+  String get skillBooksStart => 'Empieza aquí';
+
+  @override
+  String get skillTrain => 'Entrena 5 minutos';
+
+  @override
+  String get areaCanDo => 'Lo que sabrás hacer';
+
+  @override
+  String get areaContinue => 'Sigue el camino';
+
+  @override
+  String get areaStart => 'Empieza el camino';
+
+  @override
+  String get areaStepDone => 'Hecho';
 }

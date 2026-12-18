@@ -44,7 +44,7 @@ class ConsentCard extends StatefulWidget {
       !Analytics.answered &&
       app.dayClosed &&
       !reminderFirst(app) &&
-      app.completedDates.length >= 2 &&
+      app.completedDates.length >= AppState.kConsentDayKnob.value &&
       !holdHintUp(app);
 
   /// Not on the first finished day, which already has its celebration and

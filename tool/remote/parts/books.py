@@ -311,6 +311,11 @@ def load(root: Path = SOURCES, covers: Path | None = None) -> dict | None:
     if version:
         out["coversVersion"] = version
     folders = sorted(p for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")) if root.is_dir() else []
+    skills = root / "skills.json"
+    if skills.is_file():
+        # The books chosen for each skill, the first to start with: shown on
+        # the skill's page (lib/screens/skills_hub_screen.dart).
+        out["skills"] = json.loads(skills.read_text(encoding="utf-8"))
     if folders:
         out["books"] = [load_book(f) for f in folders]
     elif out:
@@ -625,12 +630,40 @@ def check_site_covers(folder: Path = SITE_COVERS) -> list[str]:
     return problems
 
 
+SKILLS = ("critical", "decisions", "money", "numbers", "talk", "persuade",
+          "people", "fakes", "science", "focus", "lead", "culture")
+
+
+def check_skills(skills, books) -> list[str]:
+    """remote/books/skills.json: for each skill, the books chosen for it,
+    the one to start with first, each a book of the bank or one published
+    here."""
+    if skills is None:
+        return []
+    if not isinstance(skills, dict):
+        return ["skills.json: is one object, a skill's key to its books"]
+    known = set(bank_books()) | {b.get("id") for b in books or [] if isinstance(b, dict)}
+    problems = []
+    for key, ids in skills.items():
+        if key not in SKILLS:
+            problems.append(f"skills.json: {key!r} is not a skill ({', '.join(SKILLS)})")
+            continue
+        if not isinstance(ids, list) or not ids or len(ids) > 8 or len(set(map(str, ids))) != len(ids):
+            problems.append(f"skills.json: {key}: is a list of one to eight books, none twice")
+            continue
+        for bid in ids:
+            if bid not in known:
+                problems.append(f"skills.json: {key}: {bid!r} is no book of the bank nor of remote/books/")
+    return problems
+
+
 def check(doc) -> list[str]:
     if doc is None:
         return []
     if not isinstance(doc, dict):
         return ["is {\"books\": […]}, or nothing at all"]
-    problems = [f"{k!r} is not a key of books (books, coversVersion)" for k in doc if k not in ("books", "coversVersion")]
+    problems = [f"{k!r} is not a key of books (books, coversVersion, skills)" for k in doc if k not in ("books", "coversVersion", "skills")]
+    problems.extend(check_skills(doc.get("skills"), doc.get("books")))
     cv = doc.get("coversVersion")
     if cv is not None and (not isinstance(cv, str) or not COVERS_VERSION.match(cv)):
         problems.append("coversVersion: is the version of web/cards/covers/SOURCES.json, 12 hex digits (the bundler writes it)")

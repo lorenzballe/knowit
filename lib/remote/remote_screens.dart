@@ -118,7 +118,6 @@ abstract final class ProfileLayout {
     'plus',
     'appearance',
     'topics',
-    'loves',
     'takeaways',
     'learn',
     'calibration',

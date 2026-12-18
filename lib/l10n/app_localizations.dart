@@ -13334,6 +13334,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too high'**
   String get crowdTooHigh;
+
+  /// Subject path: a level's node.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String subjLevelNode(int n);
+
+  /// Subject path: how far to the next level. A card read is 1 point, a right answer 2 more.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points to level {next}'**
+  String subjLevelToNext(int n, int next);
+
+  /// Subject path: the button that narrows the cards to this subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Read {subject}'**
+  String subjLevelRead(String subject);
+
+  /// Subject path: under a level already passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get subjLevelDone;
+
+  /// Level-up moment: the line over the title.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}, level {n}'**
+  String subjLevelUpLine(String subject, int n);
+
+  /// Level-up moment: the title, with the tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {tier}.'**
+  String subjLevelUpTitle(String tier);
+
+  /// Level-up moment: the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get subjLevelUpGo;
+
+  /// Subject tier for levels 1-2.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious'**
+  String get subjTier1;
+
+  /// Subject tier for levels 3-4.
+  ///
+  /// In en, this message translates to:
+  /// **'Keen'**
+  String get subjTier2;
+
+  /// Subject tier for levels 5-6.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get subjTier3;
+
+  /// Subject tier for levels 7-8.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholar'**
+  String get subjTier4;
+
+  /// Subject tier for levels 9-10.
+  ///
+  /// In en, this message translates to:
+  /// **'Master'**
+  String get subjTier5;
+
+  /// On a card, after the subject name: the reader's level in that subject. Short, capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'LV. {n}'**
+  String cardLevelChip(int n);
+
+  /// Day-end recap: over the title, the weekday and the cards of the day.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {n} cards'**
+  String dayEndKicker(String day, int n);
+
+  /// Day-end recap title when every card of the day was read. w is the count as a word key: three, four, five, six, or other with n.
+  ///
+  /// In en, this message translates to:
+  /// **'{w, select, three{You read all three.} four{You read all four.} five{You read all five.} six{You read all six.} other{You read all {n}.}}'**
+  String dayEndAll(String w, int n);
+
+  /// Day-end recap title when not every card was read.
+  ///
+  /// In en, this message translates to:
+  /// **'{read} of {n} cards read.'**
+  String dayEndSome(int read, int n);
+
+  /// Day-end recap: a subject row, its level.
+  ///
+  /// In en, this message translates to:
+  /// **'lv. {n}'**
+  String dayEndRowLevel(int n);
+
+  /// Day-end recap: the next step, first line. A card read is 1 point, a right answer 2 more.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One more point in {subject}} other{{n} more points in {subject}}}'**
+  String dayEndNextLine(int n, String subject);
+
+  /// Day-end recap: the next step, second line, when the next level brings a new tier.
+  ///
+  /// In en, this message translates to:
+  /// **'and you\'re {tier}.'**
+  String dayEndNextTier(String tier);
+
+  /// Day-end recap: the next step, second line.
+  ///
+  /// In en, this message translates to:
+  /// **'and you reach level {n}.'**
+  String dayEndNextLevel(int n);
+
+  /// Day-end recap: the button.
+  ///
+  /// In en, this message translates to:
+  /// **'See you tomorrow'**
+  String get dayEndGo;
+
+  /// Improving page: eyebrow in the first weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first week'**
+  String get improvingKickerFirst;
+
+  /// Improving page: eyebrow later on.
+  ///
+  /// In en, this message translates to:
+  /// **'These last days'**
+  String get improvingKicker;
+
+  /// Improving page title.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re answering better in {subject}.'**
+  String improvingTitle(String subject);
+
+  /// Improving page title, across subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re answering better.'**
+  String get improvingTitleAll;
+
+  /// Improving page: after the big number.
+  ///
+  /// In en, this message translates to:
+  /// **'out of 10'**
+  String get improvingOutOf;
+
+  /// Improving page: the chip, how much better since the first day of the span (a weekday).
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} since {day}'**
+  String improvingDelta(int n, String day);
+
+  /// Improving page: under the big number.
+  ///
+  /// In en, this message translates to:
+  /// **'right answers, these last days'**
+  String get improvingCaption;
+
+  /// Improving page: under the last bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get improvingToday;
+
+  /// Improving page: over the other subjects that got better.
+  ///
+  /// In en, this message translates to:
+  /// **'Here too'**
+  String get improvingAlso;
+
+  /// Improving page: a subject row, its rate now.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 10'**
+  String improvingRowOutOf(int n);
+
+  /// Improving page: the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get improvingGo;
+
+  /// Weekly goal: eyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get weekGoalKicker;
+
+  /// Weekly goal title: days counted this week. w is the count as a word key, zero to seven.
+  ///
+  /// In en, this message translates to:
+  /// **'{w, select, zero{No days yet.} one{One day of seven.} two{Two days of seven.} three{Three days of seven.} four{Four days of seven.} five{Five days of seven.} six{Six days of seven.} other{Seven days of seven.}}'**
+  String weekGoalTitle(String w);
+
+  /// Weekly goal: days still needed.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One more day and the week is full.} other{{n} more days and the week is full.}}'**
+  String weekGoalNeed(int n);
+
+  /// Weekly goal: goal reached.
+  ///
+  /// In en, this message translates to:
+  /// **'The week is full.'**
+  String get weekGoalFull;
+
+  /// Weekly goal: no longer reachable.
+  ///
+  /// In en, this message translates to:
+  /// **'This one won\'t fill now. Monday starts fresh.'**
+  String get weekGoalMissed;
+
+  /// Weekly goal: in today's cell.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get weekGoalToday;
+
+  /// Weekly goal: full weeks in a row before this one.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No full week yet} =1{One full week} other{{n} full weeks in a row}}'**
+  String weekGoalRun(int n);
+
+  /// Weekly goal: under the run.
+  ///
+  /// In en, this message translates to:
+  /// **'This one can be the next.'**
+  String get weekGoalRunNext;
+
+  /// Weekly goal: jollies held, bold, followed by weekGoalJollyHow. Keep the trailing space.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No jollies. } =1{1 jolly. } other{{n} jollies. }}'**
+  String weekGoalJollies(int n);
+
+  /// Weekly goal: what a jolly is.
+  ///
+  /// In en, this message translates to:
+  /// **'Each covers a missed day. You earn one every full week.'**
+  String get weekGoalJollyHow;
+
+  /// Weekly goal page: the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get weekGoalGo;
+
+  /// Notification the evening before the week needs every day left.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One day to a full week} other{From tomorrow, {n} days to a full week}}'**
+  String weekGoalNudgeTitle(int n);
+
+  /// Notification body, with weekGoalNudgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow, five cards will do.'**
+  String get weekGoalNudgeBody;
+
+  /// Journey chapter title.
+  ///
+  /// In en, this message translates to:
+  /// **'The week\'s goal'**
+  String get journeyChapterWeekGoal;
+
+  /// Journey chapter title: the subjects' levels.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get journeyChapterLevels;
+
+  /// Heading of the one-time hint over the card deck on the second day: a card can be dragged down.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for you?'**
+  String get lessHintTitle;
+
+  /// Line under it. {subject} is the shown card's subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag it down. From tomorrow, fewer {subject} cards.'**
+  String lessHintBody(String subject);
+
+  /// Button that closes the hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get lessHintOk;
+
+  /// Toast after a card is dragged down. {subject} is its subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer {subject} cards'**
+  String lessToast(String subject);
+
+  /// Small line under that toast: when it takes effect.
+  ///
+  /// In en, this message translates to:
+  /// **'From tomorrow'**
+  String get lessToastWhen;
+
+  /// Eyebrow of the screen after a few cards were dragged down.
+  ///
+  /// In en, this message translates to:
+  /// **'We got it'**
+  String get understoodEyebrow;
+
+  /// Title of that screen. {less} is the subject dealt less, {more} the one that gains most.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {less}, more {more}.'**
+  String understoodTitle(String less, String more);
+
+  /// Line under it, above a grid of next week's cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next week, card by card.'**
+  String get understoodLine;
+
+  /// Label over the grid of the mix before the change.
+  ///
+  /// In en, this message translates to:
+  /// **'Until now'**
+  String get understoodBefore;
+
+  /// Label over the grid of the mix after the change.
+  ///
+  /// In en, this message translates to:
+  /// **'From tomorrow'**
+  String get understoodAfter;
+
+  /// Reassurance: the subject is still dealt, rarely.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} won’t vanish: you’ll still see one now and then.'**
+  String understoodStays(String subject);
+
+  /// Button that keeps the change.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds good'**
+  String get understoodOk;
+
+  /// Link that opens the subject mix instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the mix'**
+  String get understoodChange;
+
+  /// Eyebrow of the weekly suggestion card on the finished day.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get suggestEyebrow;
+
+  /// Suggestion: how many cards of one theme were read to the end this week. {genre} is the theme.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{You read one card on {genre} to the end.} other{You read {n} cards on {genre} to the end.}}'**
+  String suggestLine(int n, String genre);
+
+  /// Button: deal more of this theme.
+  ///
+  /// In en, this message translates to:
+  /// **'More {genre}'**
+  String suggestMore(String genre);
+
+  /// Button: dismiss the suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get suggestNo;
+
+  /// Short toast after accepting the suggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'More {genre} from tomorrow'**
+  String suggestDone(String genre);
+
+  /// Over each grid on the we-got-it screen: how many cards of the cut subject in a week.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 {subject} card} other{{n} {subject} cards}}'**
+  String understoodCountOf(int n, String subject);
+
+  /// Title of the Skills page.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get skillsHubTitle;
+
+  /// Line under the Skills page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Not what you know: what you can do.'**
+  String get skillsHubLine;
+
+  /// Eyebrow on the hero card of the skill with the highest score.
+  ///
+  /// In en, this message translates to:
+  /// **'Your strongest'**
+  String get skillsHubTop;
+
+  /// How far a skill's score moved this week; n is a signed number like +6.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} this week'**
+  String skillsHubWeek(String n);
+
+  /// Button on the Skills page that opens the picker of skills to train.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to train'**
+  String get skillsHubPick;
+
+  /// Heading on a skill's page over the reasoning moves it trains.
+  ///
+  /// In en, this message translates to:
+  /// **'What it trains'**
+  String get skillMoves;
+
+  /// Under a move on a skill's page: how many of its cards the reader has read.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Still to discover} =1{1 card read} other{{n} cards read}}'**
+  String skillMoveRead(int n);
+
+  /// Heading over the books chosen for a skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Books to train it'**
+  String get skillBooks;
+
+  /// Small tag on the first book chosen for a skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get skillBooksStart;
+
+  /// Button on a skill's page that opens five cards training it.
+  ///
+  /// In en, this message translates to:
+  /// **'Train for 5 minutes'**
+  String get skillTrain;
+
+  /// Heading on an area's page over what the reader will be able to do.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ll be able to do'**
+  String get areaCanDo;
+
+  /// Button at the foot of an area's page: continue its path.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the path'**
+  String get areaContinue;
+
+  /// Button at the foot of an area's page when no path is started.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the path'**
+  String get areaStart;
+
+  /// Caption of a finished step on an area's page.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get areaStepDone;
 }
 
 class _AppLocalizationsDelegate

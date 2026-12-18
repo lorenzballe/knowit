@@ -126,21 +126,6 @@ void main() {
             reason: 'the first glow sits under the line',
           );
         }
-        // Never into a neighbour: the glow is less than half the gap.
-        if (i == 1) {
-          final Rect loves = _rect(
-            tester,
-            find.byKey(const ValueKey('profile-loves')),
-          );
-          expect(lit.top, greaterThan(loves.bottom), reason: 'clear of loves');
-        }
-        if (i == 0) {
-          final Rect loves = _rect(
-            tester,
-            find.byKey(const ValueKey('profile-loves')),
-          );
-          expect(lit.bottom, lessThan(loves.top), reason: 'clear of loves');
-        }
         await shot('${i + 1}');
       }
       // Done: nothing lit, nothing over the page.

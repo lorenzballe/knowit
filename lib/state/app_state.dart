@@ -54,6 +54,7 @@ import '../sync/tally.dart';
 import '../sync/trace.dart';
 import '../utils/home_widget.dart';
 import '../utils/reminders.dart';
+import '../retention/weekly_goal.dart';
 import 'journey_record.dart';
 import 'debug_looks.dart';
 import 'music_sound.dart';
@@ -61,6 +62,7 @@ import 'personal_answers.dart';
 import 'progress.dart';
 import 'card_notes.dart';
 import 'reading_log.dart';
+import 'less_more.dart';
 import '../l10n/dates.dart';
 
 /// Which paid plan the paywall has selected. Purchases are not wired up.
@@ -104,6 +106,9 @@ class AppState extends ChangeNotifier {
   static const _kFreezes = 'knowit.freezes';
   static const _kFrozeOn = 'knowit.frozeOn';
   static const _kFrozeDays = 'knowit.frozeDays';
+  static const _kJollies = 'knowit.jollies';
+  static const _kJollyDays = 'knowit.jollyDays';
+  static const _kJollyWeeks = 'knowit.jollyWeeks';
   static const _kStreakTold = 'knowit.streakTold';
   static const _kCompletedDates = 'knowit.completedDates';
   static const _kSavedIds = 'knowit.savedIds';
@@ -150,6 +155,12 @@ class AppState extends ChangeNotifier {
   static const _kTopicLevels = 'knowit.topicLevels';
   static const _kGenresOff = 'knowit.genresOff';
   static const _kLoved = 'knowit.loved';
+  static const _kLovesSeeded = 'knowit.lovesSeeded';
+  static const _kLessHintSeen = 'knowit.lessHintSeen';
+  static const _kLessSignals = 'knowit.lessSignals';
+  static const _kSuggestOn = 'knowit.suggestOn';
+  static const _kSuggestSkip = 'knowit.suggestSkip';
+  static const _kGenresMore = 'knowit.genresMore';
   static const _kPartsOffer = 'knowit.partsOffer';
   static const _kStrandsOff = 'knowit.strandsOff';
   static const _kNotifications = 'knowit.notifications';
@@ -238,6 +249,12 @@ class AppState extends ChangeNotifier {
   /// How many days the freezes spent on [frozeOn] covered: one, or up to
   /// three on Astute+.
   int frozeDays = 1;
+
+  /// The week's goal's jollies (lib/retention/weekly_goal.dart): held now,
+  /// the days they covered, and the weeks that earned one.
+  int jollies = 0;
+  List<String> jollyDays = [];
+  List<String> jollyWeeks = [];
 
   /// The streaks whose moment has risen (lib/widgets/streak_moment.dart),
   /// each once on this phone.
@@ -483,6 +500,21 @@ class AppState extends ChangeNotifier {
   /// (lib/data/first_days.dart) and their own cards lean to them after
   /// ([leanedWeights]).
   List<String> lovedTopics = const [];
+
+  /// The swipe-down hint shown once, on the [kLessHintDay]th day.
+  bool lessHintSeen = false;
+
+  /// The cards thrown down since "we got it" last showed, oldest first.
+  List<String> lessSignals = [];
+
+  /// The day ([dateKey]) the weekly suggestion last showed, or ''.
+  String suggestOn = '';
+
+  /// The genres the weekly suggestion was answered "no thanks" for.
+  Set<String> suggestSkip = {};
+
+  /// The genres the reader asked more of from the weekly suggestion.
+  Set<String> genresMore = {};
   bool notificationsOn = true;
   String notifyTime = '08:30';
 
@@ -972,6 +1004,9 @@ class AppState extends ChangeNotifier {
     freezes = _prefs.getInt(_kFreezes) ?? 1;
     frozeOn = _prefs.getString(_kFrozeOn);
     frozeDays = _prefs.getInt(_kFrozeDays) ?? 1;
+    jollies = _prefs.getInt(_kJollies) ?? 0;
+    jollyDays = _prefs.getStringList(_kJollyDays) ?? [];
+    jollyWeeks = _prefs.getStringList(_kJollyWeeks) ?? [];
     streakTold = [
       for (final String n in _prefs.getStringList(_kStreakTold) ?? const [])
         ?int.tryParse(n),
@@ -1019,11 +1054,21 @@ class AppState extends ChangeNotifier {
     topicLevels = _decodeLevels(_prefs.getString(_kTopicLevels));
     genresOff = (_prefs.getStringList(_kGenresOff) ?? []).toSet();
     lovedTopics = _keptLoves(_prefs.getStringList(_kLoved) ?? const []);
+    lessHintSeen = _prefs.getBool(_kLessHintSeen) ?? false;
+    lessSignals = _prefs.getStringList(_kLessSignals) ?? [];
+    suggestOn = _prefs.getString(_kSuggestOn) ?? '';
+    suggestSkip = (_prefs.getStringList(_kSuggestSkip) ?? []).toSet();
+    genresMore = (_prefs.getStringList(_kGenresMore) ?? []).toSet();
     partsOffer = _prefs.getString(_kPartsOffer);
     strandsOff = (_prefs.getStringList(_kStrandsOff) ?? []).toSet();
     final storedTopics = _prefs.getStringList(_kTopics);
     if (storedTopics != null && storedTopics.isNotEmpty) {
       pickedTopics = storedTopics.toSet();
+    }
+    // Loves picked on a build that leaned to them at deal time become
+    // weights on the wheel once, where the reader can see and move them.
+    if (!(_prefs.getBool(_kLovesSeeded) ?? false)) {
+      await _seedLoves(lovedTopics);
     }
     notificationsOn = _prefs.getBool(_kNotifications) ?? true;
     notifyTime = _prefs.getString(_kNotifyHour) ?? '08:30';
@@ -1174,9 +1219,26 @@ class AppState extends ChangeNotifier {
   Future<void> _spendFreezeIfMissed() async {
     final missed = missedDays;
     if (missed < 1 || streak < 1) return;
-    if (freezes < missed) return;
+    // The week's jollies stand behind the freezes: together, or not at all.
+    final int jolly = weekGoalOn ? jollies : 0;
+    if (freezes + jolly < missed) return;
 
-    freezes -= missed;
+    final int fromJollies = math.max(0, missed - freezes);
+    freezes -= missed - fromJollies;
+    if (fromJollies > 0) {
+      jollies -= fromJollies;
+      // The last days of the gap are the ones the jollies covered.
+      jollyDays = [
+        ...jollyDays,
+        for (int i = fromJollies; i >= 1; i--) dateKey(dayShift(today, -i)),
+      ];
+      if (jollyDays.length > 30) {
+        jollyDays = jollyDays.sublist(jollyDays.length - 30);
+      }
+      await _prefs.setInt(_kJollies, jollies);
+      await _prefs.setStringList(_kJollyDays, jollyDays);
+      Analytics.capture('jolly spent', {'days': fromJollies, 'jollies': jollies});
+    }
     lastCompletionDate = dateKey(dayShift(today, -1));
     frozeOn = dateKey(today);
     frozeDays = missed;
@@ -2283,6 +2345,34 @@ class AppState extends ChangeNotifier {
       });
     }
     await _earnFreeze();
+    await _earnJolly();
+  }
+
+  /// Whether the week's goal and its jollies are on (`weekGoal`).
+  bool get weekGoalOn => WeekGoalKnobs.on.on(_here);
+
+  /// The week as the reader stands in it.
+  WeekGoal get weekGoal => WeekGoal(
+    today: today,
+    completed: completedDates,
+    jollyDays: jollyDays,
+    goal: WeekGoalKnobs.days.value,
+    jollies: jollies,
+  );
+
+  /// A full week earns one jolly, once, up to what can be held.
+  Future<void> _earnJolly() async {
+    if (!weekGoalOn) return;
+    final WeekGoal w = weekGoal;
+    final String week = weekKeyOf(today);
+    if (!w.full || jollyWeeks.contains(week)) return;
+    jollyWeeks = [...jollyWeeks, week];
+    if (jollyWeeks.length > 12) jollyWeeks = jollyWeeks.sublist(1);
+    await _prefs.setStringList(_kJollyWeeks, jollyWeeks);
+    if (jollies >= WeekGoalKnobs.jollyMax.value) return;
+    jollies++;
+    await _prefs.setInt(_kJollies, jollies);
+    Analytics.capture('jolly earned', {'jollies': jollies});
   }
 
   // ── Answers ───────────────────────────────────────────────────────────
@@ -2427,8 +2517,8 @@ class AppState extends ChangeNotifier {
     final List<Goal> aims = this.aims;
     final Set<String> aimed = {for (final Goal g in aims) ...g.topics};
     final Map<String, double> near = aimNudges(aims);
-    final List<String> loved = profile.loved;
-    if (aimed.isEmpty && loved.isEmpty) return leaned;
+    // The loves are on the wheel itself now ([_seedLoves]), not a lean.
+    if (aimed.isEmpty) return leaned;
     final base = leaned.isEmpty
         ? {for (final key in kTopicOrder) key: 1.0}
         : leaned;
@@ -2439,9 +2529,7 @@ class AppState extends ChangeNotifier {
     return {
       for (final e in base.entries)
         e.key:
-            (e.value *
-                    (aimed.contains(e.key) ? kGoalLean : (near[e.key] ?? 1)) *
-                    (loved.contains(e.key) ? kLoveLean : 1))
+            (e.value * (aimed.contains(e.key) ? kGoalLean : (near[e.key] ?? 1)))
                 .clamp(0.05, 3.0)
                 .toDouble(),
     };
@@ -2576,10 +2664,15 @@ class AppState extends ChangeNotifier {
     if (likedIds.isEmpty &&
         dislikedIds.isEmpty &&
         read.held.isEmpty &&
-        read.skipped.isEmpty) {
+        read.skipped.isEmpty &&
+        genresMore.isEmpty) {
       return const {};
     }
-    final lean = <String, double>{};
+    final lean = <String, double>{
+      // What the weekly suggestion was told yes to.
+      for (final String g in genresMore)
+        'genre:$g': kSuggestLeanKnob.value / 100,
+    };
     void nudge(Iterable<String> ids, double by) {
       for (final id in ids) {
         for (final trait in PillBank.byId(id)?.traits ?? const <String>[]) {
@@ -3247,6 +3340,8 @@ class AppState extends ChangeNotifier {
     if (dislikedIds.contains(pillId)) return;
     dislikedIds.insert(0, pillId);
     likedIds.remove(pillId);
+    lessSignals = [...lessSignals.where((id) => id != pillId), pillId];
+    unawaited(_prefs.setStringList(_kLessSignals, lessSignals));
     await _prefs.setStringList(_kDislikedIds, dislikedIds);
     await _prefs.setStringList(_kLikedIds, likedIds);
     Analytics.capture('pill disliked', {
@@ -3259,9 +3354,229 @@ class AppState extends ChangeNotifier {
   /// The undo behind "less like this".
   Future<void> undislike(String pillId) async {
     if (!dislikedIds.remove(pillId)) return;
+    if (lessSignals.remove(pillId)) {
+      unawaited(_prefs.setStringList(_kLessSignals, lessSignals));
+    }
     await _prefs.setStringList(_kDislikedIds, dislikedIds);
     Analytics.capture('pill dislike undone', cardFacts(pillId));
     notifyListeners();
+  }
+
+  // ── Less of this, more of that ────────────────────────────────────────
+
+  /// Whether the swipe-down hint may show at all (`less.hint`).
+  static const RemoteFlag kLessHintFlag = RemoteFlag(
+    'less.hint',
+    fallback: true,
+  );
+
+  /// The day of the install, counted from 1, the hint shows on or after
+  /// (`less.hintDay`): the second, when the deck is no longer new.
+  static const RemoteNumber kLessHintDay = RemoteNumber(
+    'less.hintDay',
+    fallback: 2,
+    min: 1,
+    max: 30,
+  );
+
+  /// Whether "we got it" follows enough swipes down (`less.understood`).
+  static const RemoteFlag kUnderstoodFlag = RemoteFlag(
+    'less.understood',
+    fallback: true,
+  );
+
+  /// How many swipes down bring "we got it" (`less.understoodAfter`).
+  static const RemoteNumber kUnderstoodAfter = RemoteNumber(
+    'less.understoodAfter',
+    fallback: 3,
+    min: 2,
+    max: 12,
+  );
+
+  /// What "we got it" leaves of the subject's weight, in percent
+  /// (`less.cutPct`).
+  static const RemoteNumber kLessCutPct = RemoteNumber(
+    'less.cutPct',
+    fallback: 50,
+    min: 10,
+    max: 90,
+  );
+
+  /// Whether the weekly suggestion shows (`suggest.weekly`).
+  static const RemoteFlag kSuggestFlag = RemoteFlag(
+    'suggest.weekly',
+    fallback: true,
+  );
+
+  /// Days between two suggestions (`suggest.gapDays`).
+  static const RemoteNumber kSuggestGapDays = RemoteNumber(
+    'suggest.gapDays',
+    fallback: 7,
+    min: 3,
+    max: 60,
+  );
+
+  /// Cards of one genre read to the end in the week before it is suggested
+  /// (`suggest.minFinished`).
+  static const RemoteNumber kSuggestMinFinished = RemoteNumber(
+    'suggest.minFinished',
+    fallback: 3,
+    min: 1,
+    max: 20,
+  );
+
+  /// How much a genre told yes to leans its cards, in hundredths of a taste
+  /// lean (`suggest.leanPct`): 30 is about four likes on the genre.
+  static const RemoteNumber kSuggestLeanKnob = RemoteNumber(
+    'suggest.leanPct',
+    fallback: 30,
+    min: 5,
+    max: 200,
+  );
+
+  /// What the first run's loves leave of every other subject on the wheel,
+  /// in percent (`loves.seedPct`): 50 is the old "twice as much".
+  static const RemoteNumber kLovesSeedPct = RemoteNumber(
+    'loves.seedPct',
+    fallback: 50,
+    min: 10,
+    max: 100,
+  );
+
+  /// Whether the swipe-down hint is due: once, from its day on.
+  bool get lessHintDue =>
+      onboarded &&
+      !lessHintSeen &&
+      daysSinceInstall + 1 >= kLessHintDay.value &&
+      kLessHintFlag.on(_here);
+
+  Future<void> markLessHintSeen() async {
+    if (lessHintSeen) return;
+    lessHintSeen = true;
+    await _prefs.setBool(_kLessHintSeen, true);
+    Analytics.capture('less hint seen', const {});
+    notifyListeners();
+  }
+
+  String? _subjectOf(String pillId) {
+    final String? name = PillBank.byId(pillId)?.topic;
+    for (final e in kTopics.entries) {
+      if (e.value.name == name) return e.key;
+    }
+    return null;
+  }
+
+  /// The subject a card is in, by topic key.
+  String? subjectOfCard(String pillId) => _subjectOf(pillId);
+
+  /// "We got it", when enough swipes down are in: the subject to deal less
+  /// of, the one that gains most, and the next week before and after.
+  ({String less, String more, Map<String, int> before, Map<String, int> after})?
+  get understood {
+    if (lessSignals.length < kUnderstoodAfter.value) return null;
+    if (!kUnderstoodFlag.on(_here)) return null;
+    final String? less = mostSaid([
+      for (final id in lessSignals) ?_subjectOf(id),
+    ]);
+    if (less == null) return null;
+    final Map<String, double> now = leanedWeights.isEmpty
+        ? {for (final k in pickedTopics) k: 1.0}
+        : leanedWeights;
+    final Map<String, int> before = weekOf(now);
+    final Map<String, int> after = weekOf(cutTo(now, less, kLessCutPct.value));
+    // Never none: it is dealt less, still now and then.
+    if ((after[less] ?? 0) == 0 && (before[less] ?? 0) > 0) {
+      final String top = after.entries
+          .reduce((a, b) => a.value >= b.value ? a : b)
+          .key;
+      after[less] = 1;
+      after[top] = after[top]! - 1;
+    }
+    final String? more = mostGained(before, after, not: less);
+    if (more == null || !before.containsKey(less)) return null;
+    return (less: less, more: more, before: before, after: after);
+  }
+
+  /// "We got it" answered: [keep] puts the cut on the wheel itself; either
+  /// way the count starts again.
+  Future<void> answerUnderstood({required bool keep}) async {
+    final String? less = understood?.less;
+    lessSignals = [];
+    await _prefs.setStringList(_kLessSignals, lessSignals);
+    if (keep && less != null) {
+      final Map<String, double> base = topicWeights.isEmpty
+          ? {
+              for (final k in pickedTopics)
+                if (k != 'thinking') k: 1.0,
+            }
+          : topicWeights;
+      if (base.containsKey(less)) {
+        await setTopicMix(cutTo(base, less, kLessCutPct.value));
+      }
+    }
+    Analytics.capture('less understood', {'subject': ?less, 'kept': keep});
+    notifyListeners();
+  }
+
+  /// This week's suggestion, when one is due: the genre most read to the
+  /// end in the last seven days, not suggested in [kSuggestGapDays], not
+  /// told no, not already asked for.
+  ({String genre, int n})? get weeklySuggestion {
+    if (!kSuggestFlag.on(_here)) return null;
+    final DateTime? last = _dateOf(suggestOn);
+    if (last != null &&
+        suggestOn != dateKey(today) &&
+        daysBetween(last, today) < kSuggestGapDays.value) {
+      return null;
+    }
+    final int since =
+        today.subtract(const Duration(days: 7)).millisecondsSinceEpoch ~/ 1000;
+    final pick = mostFinished(
+      readingLog,
+      sinceSec: since,
+      min: kSuggestMinFinished.value,
+      genreOf: (id) => PillBank.byId(id)?.genre,
+      skip: {...suggestSkip, ...genresMore, ...genresOff},
+    );
+    if (pick == null || genreById(pick.genre) == null) return null;
+    // Seen today: kept for the rest of the day, then the gap runs.
+    if (suggestOn != dateKey(today)) {
+      suggestOn = dateKey(today);
+      unawaited(_prefs.setString(_kSuggestOn, suggestOn));
+      Analytics.capture('suggestion shown', {'genre': pick.genre});
+    }
+    return pick;
+  }
+
+  /// The weekly suggestion answered: [yes] leans the genre ([taste]).
+  Future<void> answerSuggestion(String genre, {required bool yes}) async {
+    if (yes) {
+      genresMore = {...genresMore, genre};
+      await _prefs.setStringList(_kGenresMore, genresMore.toList());
+    } else {
+      suggestSkip = {...suggestSkip, genre};
+      await _prefs.setStringList(_kSuggestSkip, suggestSkip.toList());
+    }
+    Analytics.capture('suggestion answered', {'genre': genre, 'yes': yes});
+    notifyListeners();
+  }
+
+  /// The loves as weights on the wheel ([seededBy]), once per answer.
+  Future<void> _seedLoves(List<String> loved) async {
+    await _prefs.setBool(_kLovesSeeded, true);
+    if (loved.isEmpty) return;
+    final Map<String, double> seeded = seededBy(
+      topicWeights,
+      loved,
+      keys: [
+        for (final k in pickedTopics)
+          if (k != 'thinking') k,
+      ],
+      pct: kLovesSeedPct.value,
+    );
+    if (seeded.isEmpty) return;
+    topicWeights = seeded;
+    await _prefs.setString(_kTopicWeights, jsonEncode(topicWeights));
   }
 
   // ── Onboarding & settings ─────────────────────────────────────────────
@@ -3386,7 +3701,70 @@ class AppState extends ChangeNotifier {
   bool get inviteOn => kInviteFlag.on(_here);
 
   /// Whether the first run plays a card and offers the trial after it.
-  bool get firstRunTrialOn => kFirstRunTrialFlag.on(_here);
+  bool get firstRunTrialOn =>
+      kFirstRunTrialFlag.on(_here) && !kTrialLateFlag.on(_here);
+
+  /// The full offer of Astute+ waits for the end of the first week
+  /// (`trial.late`): with it on, the first run's trial offer is not put on
+  /// day one, which asks only for the reminder, and the first week's page
+  /// ([kTrialDayKnob]) is where Astute+ is first offered whole. On as
+  /// built.
+  static const RemoteFlag kTrialLateFlag = RemoteFlag(
+    'trial.late',
+    fallback: true,
+  );
+
+  bool get trialLateOn => kTrialLateFlag.on(_here);
+
+  /// The finished day the first week's page comes on (`trial.offerDay`):
+  /// the seventh, as built.
+  static const RemoteNumber kTrialDayKnob = RemoteNumber(
+    'trial.offerDay',
+    fallback: 7,
+    min: 2,
+    max: 30,
+  );
+
+  /// The finished day the new reader's gift is given on, with `trial.late`
+  /// on (`trial.giftDay`): the seventh, as built, as the full offer.
+  static const RemoteNumber kGiftDayKnob = RemoteNumber(
+    'trial.giftDay',
+    fallback: 7,
+    min: 2,
+    max: 30,
+  );
+
+  /// The finished day the question about usage data first waits on the
+  /// shelf (`consent.offerDay`): the second, as built, a day apart from
+  /// Which parts ([kPartsOfferKnob]).
+  /// The skills' hub (`skills.hub`): Your journey's other skills and
+  /// Profile's training open it, each skill with its own page and the books
+  /// chosen for it (lib/screens/skills_hub_screen.dart). On as built; off,
+  /// they open What to learn, as before.
+  static const RemoteFlag kSkillsHubFlag = RemoteFlag(
+    'skills.hub',
+    fallback: true,
+  );
+
+  bool get skillsHubOn => kSkillsHubFlag.on(_here);
+
+  /// How long the end of the first run takes to turn from its dark steps
+  /// into the app's own ground (`onboarding.handoverMs`, lib/main.dart).
+  static const RemoteNumber kHandoverKnob = RemoteNumber(
+    'onboarding.handoverMs',
+    fallback: 1400,
+    min: 0,
+    max: 4000,
+  );
+
+  /// The finished day the question about usage data first waits on the
+  /// shelf (`consent.offerDay`).
+  static const RemoteNumber kConsentDayKnob = RemoteNumber(
+    'consent.offerDay',
+    fallback: 2,
+    min: 2,
+    max: 30,
+  );
 
   // ── The three loved, and Which parts later ────────────────────────────
 
@@ -4116,6 +4494,8 @@ class AppState extends ChangeNotifier {
         plan.add(Reminder(id: i + 1, when: at, title: title, body: body));
       }
     }
+    final Reminder? week = weekGoalNudge(now: clock);
+    if (week != null) plan.add(week);
     final Reminder? warning = trialWarning(now: clock);
     if (warning != null) plan.add(warning);
     return plan;
@@ -4157,6 +4537,36 @@ class AppState extends ChangeNotifier {
   /// from the fortnight's, so re-planning replaces it rather than piling a
   /// second one up. "reminder opened" reports it as its slot.
   static const int kTrialWarningId = 100;
+
+  /// The slot of the week's evening-before reminder.
+  static const int kWeekGoalNudgeId = 101;
+
+  /// The evening before the last day the week can still be filled on, when
+  /// every day from then on is needed (lib/retention/weekly_goal.dart): one
+  /// reminder, at `weekGoal.nudgeHour`:30, with the nudge switched on.
+  Reminder? weekGoalNudge({DateTime? now}) {
+    if (!notificationsOn || !weekGoalOn || !WeekGoalKnobs.nudge.on(_here)) {
+      return null;
+    }
+    final WeekGoal w = weekGoal;
+    final DateTime? eve = w.nudgeEvening();
+    if (eve == null) return null;
+    final DateTime at = DateTime(
+      eve.year,
+      eve.month,
+      eve.day,
+      WeekGoalKnobs.nudgeHour.value,
+      30,
+    );
+    if (!at.isAfter(now ?? DateTime.now())) return null;
+    final l = _strings;
+    return Reminder(
+      id: kWeekGoalNudgeId,
+      when: at,
+      title: l.weekGoalNudgeTitle(w.needed),
+      body: l.weekGoalNudgeBody,
+    );
+  }
 
   /// How far ahead a warning is set when its own moment has passed and the
   /// trial has not ended: late, but still before the charge.
@@ -4696,6 +5106,9 @@ class AppState extends ChangeNotifier {
   /// else.
   RemoteContext get _here => remoteContext(_strings.localeName);
 
+  /// The reader as the server's knobs see them, for the screens outside.
+  RemoteContext get remoteHere => _here;
+
   Future<void> setName(String value) async {
     name = value.trim().isEmpty ? 'You' : value.trim();
     await _prefs.setString(_kName, name);
@@ -4788,6 +5201,7 @@ class AppState extends ChangeNotifier {
   }) async {
     lovedTopics = _keptLoves(keys);
     await _prefs.setStringList(_kLoved, lovedTopics);
+    await _seedLoves(lovedTopics);
     // How many, and which: the names decide what the bank writes next, as
     // the mix's do ('mix set').
     Analytics.capture('loves set', {
@@ -4981,6 +5395,9 @@ class AppState extends ChangeNotifier {
     freezes = 1;
     frozeOn = null;
     frozeDays = 1;
+    jollies = 0;
+    jollyDays = [];
+    jollyWeeks = [];
     streakTold = [];
     name = 'You';
     _paid = false;
@@ -5032,6 +5449,10 @@ class AppState extends ChangeNotifier {
     genresOff = {};
     strandsOff = {};
     lovedTopics = const [];
+    lessSignals = [];
+    suggestOn = '';
+    suggestSkip = {};
+    genresMore = {};
     partsOffer = null;
     deckHistory = {};
     // Whoever reads here next starts as a new reader does.
@@ -5548,6 +5969,7 @@ class AppState extends ChangeNotifier {
     genresOff: genresOff.toList(),
     strandsOff: strandsOff.toList(),
     lovedTopics: List<String>.from(lovedTopics),
+    lovesSeeded: _prefs.getBool(_kLovesSeeded) ?? false,
     pushTokens: List<String>.from(pushTokens),
     place: place,
     placeRemovedAt: placeRemovedAt,
@@ -5589,6 +6011,8 @@ class AppState extends ChangeNotifier {
     genresOff = s.genresOff.toSet();
     strandsOff = s.strandsOff.toSet();
     lovedTopics = _keptLoves(s.lovedTopics);
+    // A backup from before the loves were weights: they become weights now.
+    await _prefs.setBool(_kLovesSeeded, s.lovesSeeded);
     pushTokens = List<String>.from(s.pushTokens);
     place = s.place;
     placeRemovedAt = s.placeRemovedAt;
@@ -5633,6 +6057,8 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kTopicWeights, jsonEncode(topicWeights));
     await _prefs.setString(_kTopicLevels, jsonEncode(topicLevels));
     await _prefs.setStringList(_kLoved, lovedTopics);
+    if (!(_prefs.getBool(_kLovesSeeded) ?? false))
+      await _seedLoves(lovedTopics);
     await _prefs.setStringList(_kPushTokens, pushTokens);
     final Place? kept = place;
     final DateTime? removed = placeRemovedAt;

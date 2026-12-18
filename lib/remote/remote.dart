@@ -397,7 +397,10 @@ abstract final class Audience {
       case 'minBuild':
         return value is num && at.build >= value;
       case 'maxBuild':
-        return value is num && at.build <= value;
+        // A build that did not read (0, readBuildNumber) is not an old one:
+        // taking it for one dealt a new phone the rows kept for builds 54
+        // and older (Pick a side every day among them).
+        return value is num && at.build > 0 && at.build <= value;
       case 'languages':
         return value is List && value.contains(at.language);
       case 'plus':

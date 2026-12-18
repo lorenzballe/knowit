@@ -18,6 +18,7 @@ import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;
 import '../../../state/app_state.dart';
+import '../../../retention/levels_live.dart' show SubjectPathScreen;
 import '../../../theme.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
@@ -152,6 +153,16 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
           key: ValueKey('subject-level-${s.key}-${s.level}'),
           behavior: HitTestBehavior.opaque,
           onTap: () => host.openSubject(topic.name),
+          // Held, the subject's path of levels.
+          onLongPress: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => SubjectPathScreen(
+                app: host.app,
+                subject: s.key,
+                onRead: () => host.openSubject(topic.name),
+              ),
+            ),
+          ),
           child: Column(
             children: [
               LevelRing(
