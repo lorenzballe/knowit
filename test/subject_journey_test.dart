@@ -172,11 +172,29 @@ void main() {
         );
         await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
         await _settle(tester);
-        // Never first: the subject's shelves come before it.
-        expect(
-          find.byKey(const ValueKey('subject-journey-entry')).hitTestable(),
-          findsNothing,
+        // Never first: the subject's shelves come before it. On a day
+        // whose deal gives the subject few shelves it may already be in
+        // view, but always under a shelf of its own section.
+        final Finder entry = find.byKey(
+          const ValueKey('subject-journey-entry'),
+          skipOffstage: false,
         );
+        if (entry.evaluate().isNotEmpty) {
+          final Finder section = find.ancestor(
+            of: entry,
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w.key is ValueKey<String> &&
+                  (w.key! as ValueKey<String>).value.startsWith('section-'),
+            ),
+          );
+          expect(section, findsOneWidget);
+          expect(
+            tester.getTopLeft(entry).dy,
+            greaterThan(tester.getTopLeft(section).dy + 100),
+            reason: 'a shelf comes before the way into the journey',
+          );
+        }
         await tester.scrollUntilVisible(
           find.byKey(const ValueKey('subject-journey-entry')),
           300,

@@ -239,7 +239,9 @@ void main() {
     await tester.pump();
     expect(find.text('2  ·  PRACTISE'), findsOneWidget);
     expect(find.text('3  ·  THIS WEEK'), findsOneWidget);
-    expect(find.text('4  ·  YOUR COACH'), findsOneWidget);
+    // The week's goal follows the week (no card read yet, so no levels).
+    expect(find.text("4  ·  THE WEEK'S GOAL"), findsOneWidget);
+    expect(find.text('5  ·  YOUR COACH'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('journey-coach-ask')));
     // The coach's outline keeps turning, so the page never settles: the
     // answer is waited for a frame at a time.
@@ -293,12 +295,14 @@ void main() {
       '1  ·  YOUR TRAINING',
       '2  ·  PRACTISE',
       '3  ·  THIS WEEK',
-      '4  ·  WHAT YOU KNOW',
-      '5  ·  HOW YOU REASON',
-      '6  ·  YOUR HABITS',
-      if (stays) '7  ·  WHAT STAYS WITH YOU',
-      stays ? '8  ·  YOUR STORY' : '7  ·  YOUR STORY',
-      stays ? '9  ·  REVIEW THE WEEK' : '8  ·  REVIEW THE WEEK',
+      "4  ·  THE WEEK'S GOAL",
+      '5  ·  LEVELS',
+      '6  ·  WHAT YOU KNOW',
+      '7  ·  HOW YOU REASON',
+      '8  ·  YOUR HABITS',
+      if (stays) '9  ·  WHAT STAYS WITH YOU',
+      stays ? '10  ·  YOUR STORY' : '9  ·  YOUR STORY',
+      stays ? '11  ·  REVIEW THE WEEK' : '10  ·  REVIEW THE WEEK',
     ];
     double last = -1;
     for (final String c in chapters) {

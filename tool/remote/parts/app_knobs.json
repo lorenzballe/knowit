@@ -37,7 +37,10 @@
   "retention.dayEnd": {"default": true},
   "retention.improving": {"default": true},
   "weekGoal": {"default": true},
-  "weekGoal.nudge": {"default": true}
+  "weekGoal.nudge": {"default": true},
+  "less.hint": {"default": true},
+  "less.understood": {"default": true},
+  "suggest.weekly": {"default": true}
  },
  "tunables": {
   "push.askGapDays": {"type": "count", "default": 3, "min": 1, "max": 30},
@@ -61,7 +64,14 @@
   "retention.improvingDays": {"type": "count", "default": 7, "min": 3, "max": 60},
   "weekGoal.days": {"type": "count", "default": 5, "min": 1, "max": 7},
   "weekGoal.jollyMax": {"type": "count", "default": 2, "min": 0, "max": 5},
-  "weekGoal.nudgeHour": {"type": "count", "default": 20, "min": 17, "max": 22}
+  "weekGoal.nudgeHour": {"type": "count", "default": 20, "min": 17, "max": 22},
+  "less.hintDay": {"type": "count", "default": 2, "min": 1, "max": 30},
+  "less.understoodAfter": {"type": "count", "default": 3, "min": 2, "max": 12},
+  "less.cutPct": {"type": "count", "default": 50, "min": 10, "max": 90},
+  "suggest.gapDays": {"type": "count", "default": 7, "min": 3, "max": 60},
+  "suggest.minFinished": {"type": "count", "default": 3, "min": 1, "max": 20},
+  "suggest.leanPct": {"type": "count", "default": 30, "min": 5, "max": 200},
+  "loves.seedPct": {"type": "count", "default": 50, "min": 10, "max": 100}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

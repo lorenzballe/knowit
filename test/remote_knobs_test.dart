@@ -108,6 +108,16 @@ final List<Object> _declared = [
   WeekGoalKnobs.days,
   WeekGoalKnobs.jollyMax,
   WeekGoalKnobs.nudgeHour,
+  AppState.kLessHintFlag,
+  AppState.kLessHintDay,
+  AppState.kUnderstoodFlag,
+  AppState.kUnderstoodAfter,
+  AppState.kLessCutPct,
+  AppState.kSuggestFlag,
+  AppState.kSuggestGapDays,
+  AppState.kSuggestMinFinished,
+  AppState.kSuggestLeanKnob,
+  AppState.kLovesSeedPct,
 ];
 
 Map<String, Object?> _asListed(List<Object> knobs) {

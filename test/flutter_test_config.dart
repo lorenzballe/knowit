@@ -7,6 +7,7 @@ import 'package:flutter/painting.dart';
 import 'package:astuto/courses/course_catalog.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/retention/retention_live.dart';
 import 'package:astuto/widgets/launch_intro.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
@@ -36,6 +37,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // The opening from the launch screen plays once per run, three seconds a
   // test about the welcome would have to wait out: it is taken as played.
   LaunchIntro.played = true;
+  // The evening's retention screens (day's end, level, week) rise over the
+  // finished shelf; tests about the shelf watch the shelf.
+  RetentionEvening.enabled = false;
   PillBank.fetch = (url) async => null;
   Remote.fetch = (url) async => null;
   Remote.baseline = const RemoteConfig(

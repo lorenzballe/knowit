@@ -1105,6 +1105,11 @@ abstract final class RetentionEvening {
   /// At most this many full-screen moments in a row.
   static const int kMostInARow = 2;
 
+  /// Off under test (test/flutter_test_config.dart): a test about the
+  /// finished day's shelf watches the shelf, not these screens over it; a
+  /// test about them switches them back on.
+  static bool enabled = true;
+
   static bool _claimed = false;
   static bool _busy = false;
 
@@ -1123,7 +1128,7 @@ abstract final class RetentionEvening {
   /// Shows what is due, in order, [kMostInARow] at most; anything past that
   /// stays due for the next open.
   static Future<void> run(BuildContext context, AppState app) async {
-    if (_busy) return;
+    if (_busy || !enabled) return;
     _busy = true;
     try {
       await _run(context, app);
