@@ -4,6 +4,8 @@
 /// in here; nothing here reads the disk or the server.
 library;
 
+import 'dart:math' as math;
+
 import '../data/genres.dart';
 import '../data/topics.dart';
 import 'reading_log.dart';
@@ -126,8 +128,9 @@ Map<String, double> seededBy(
       : weights;
   return {
     for (final e in base.entries)
+      // Set, never multiplied: answering again gives the same wheel.
       e.key: loved.contains(e.key)
-          ? e.value
-          : (e.value * pct / 100).clamp(0.08, 1.0).toDouble(),
+          ? 1.0
+          : math.min(e.value, pct / 100).clamp(0.08, 1.0).toDouble(),
   };
 }

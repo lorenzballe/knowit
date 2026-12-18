@@ -5810,6 +5810,7 @@ class AppState extends ChangeNotifier {
     genresOff: genresOff.toList(),
     strandsOff: strandsOff.toList(),
     lovedTopics: List<String>.from(lovedTopics),
+    lovesSeeded: _prefs.getBool(_kLovesSeeded) ?? false,
     pushTokens: List<String>.from(pushTokens),
     place: place,
     placeRemovedAt: placeRemovedAt,
@@ -5851,6 +5852,8 @@ class AppState extends ChangeNotifier {
     genresOff = s.genresOff.toSet();
     strandsOff = s.strandsOff.toSet();
     lovedTopics = _keptLoves(s.lovedTopics);
+    // A backup from before the loves were weights: they become weights now.
+    await _prefs.setBool(_kLovesSeeded, s.lovesSeeded);
     pushTokens = List<String>.from(s.pushTokens);
     place = s.place;
     placeRemovedAt = s.placeRemovedAt;
@@ -5895,6 +5898,8 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kTopicWeights, jsonEncode(topicWeights));
     await _prefs.setString(_kTopicLevels, jsonEncode(topicLevels));
     await _prefs.setStringList(_kLoved, lovedTopics);
+    if (!(_prefs.getBool(_kLovesSeeded) ?? false))
+      await _seedLoves(lovedTopics);
     await _prefs.setStringList(_kPushTokens, pushTokens);
     final Place? kept = place;
     final DateTime? removed = placeRemovedAt;

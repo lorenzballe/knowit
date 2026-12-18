@@ -10,6 +10,7 @@ import 'package:astuto/data/topics.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/state/less_more.dart';
 import 'package:astuto/state/reading_log.dart';
+import 'package:astuto/sync/reader_snapshot.dart';
 
 import 'explore/core_harness.dart';
 
@@ -110,5 +111,26 @@ void main() {
     });
     expect(app.topicWeights['space'], 1.0);
     expect(app.topicWeights['art'], 0.5);
+  });
+
+  test('answering the loves again sets the same wheel', () async {
+    final app = await readyApp();
+    await app.setLoved(const ['space']);
+    final first = Map.of(app.topicWeights);
+    await app.setLoved(const ['space']);
+    expect(app.topicWeights, first);
+  });
+
+  test('an old backup\'s loves become weights on restore', () async {
+    final app = await readyApp();
+    final old = ReaderSnapshot.fromJson({
+      ...app.snapshot().toJson(),
+      'lovedTopics': ['space'],
+      'lovesSeeded': false,
+      'topicWeights': {'space': 1.0, 'art': 1.0},
+    });
+    await app.adopt(old);
+    expect(app.topicWeights['art'], 0.5);
+    expect(app.topicWeights['space'], 1.0);
   });
 }

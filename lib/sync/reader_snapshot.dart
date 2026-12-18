@@ -43,6 +43,7 @@ class ReaderSnapshot {
     this.genresOff = const [],
     this.strandsOff = const [],
     this.lovedTopics = const [],
+    this.lovesSeeded = false,
     this.pushTokens = const [],
     this.place,
     this.placeRemovedAt,
@@ -112,6 +113,10 @@ class ReaderSnapshot {
   /// the first run's question asked in the positive, part of the mix.
   final List<String> lovedTopics;
 
+  /// Whether [lovedTopics] are already in the mix's weights (data version
+  /// of the loves): a backup from an older build has them only as a lean.
+  final bool lovesSeeded;
+
   /// Where to send a notification, one entry per phone the reader uses.
   final List<String> pushTokens;
 
@@ -178,6 +183,7 @@ class ReaderSnapshot {
     'genresOff': genresOff,
     'strandsOff': strandsOff,
     'lovedTopics': lovedTopics,
+    'lovesSeeded': lovesSeeded,
     'pushTokens': pushTokens,
     'place': ?place?.toJson(),
     if (placeRemovedAt != null)
@@ -310,6 +316,7 @@ class ReaderSnapshot {
       genresOff: strings(raw['genresOff']),
       strandsOff: strings(raw['strandsOff']),
       lovedTopics: strings(raw['lovedTopics']),
+      lovesSeeded: raw['lovesSeeded'] == true,
       pushTokens: strings(raw['pushTokens']),
       place: Place.fromJson(raw['place']),
       placeRemovedAt: raw['placeRemovedAt'] is String
@@ -512,6 +519,11 @@ ReaderSnapshot mergeSnapshots(ReaderSnapshot local, ReaderSnapshot remote) {
     lovedTopics: localChoseMix || local.lovedTopics.isNotEmpty
         ? local.lovedTopics
         : remote.lovedTopics,
+    lovesSeeded: localChoseMix
+        ? local.lovesSeeded
+        : (local.lovedTopics.isNotEmpty
+              ? local.lovesSeeded
+              : remote.lovesSeeded),
     // A reader with two phones should be reachable on both.
     pushTokens: union(local.pushTokens, remote.pushTokens),
     place: home.place,
