@@ -30,7 +30,12 @@
   "crowd.picks": {"default": true},
   "crowd.numbers": {"default": true},
   "crowd.sides": {"default": true},
-  "crowd.few": {"default": true}
+  "crowd.few": {"default": true},
+  "retention.cardLevel": {"default": true},
+  "retention.dayEnd": {"default": true},
+  "retention.improving": {"default": true},
+  "weekGoal": {"default": true},
+  "weekGoal.nudge": {"default": true}
  },
  "tunables": {
   "push.askGapDays": {"type": "count", "default": 3, "min": 1, "max": 30},
@@ -46,7 +51,11 @@
   "explore.freeCards": {"type": "count", "default": 0, "min": 0, "max": 500},
   "parts.offerDay": {"type": "count", "default": 3, "min": 2, "max": 30},
   "crowd.minAnswers": {"type": "count", "default": 30, "min": 10, "max": 100000},
-  "crowd.dailyMin": {"type": "count", "default": 5, "min": 3, "max": 100000}
+  "crowd.dailyMin": {"type": "count", "default": 5, "min": 3, "max": 100000},
+  "retention.improvingDays": {"type": "count", "default": 7, "min": 3, "max": 60},
+  "weekGoal.days": {"type": "count", "default": 5, "min": 1, "max": 7},
+  "weekGoal.jollyMax": {"type": "count", "default": 2, "min": 0, "max": 5},
+  "weekGoal.nudgeHour": {"type": "count", "default": 20, "min": 17, "max": 22}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

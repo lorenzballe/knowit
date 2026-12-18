@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../retention/levels_live.dart' show SeenLevels;
 
 import '../l10n/l10n.dart';
 
@@ -317,10 +316,6 @@ class _TodayDoneViewState extends State<TodayDoneView>
   @override
   void initState() {
     super.initState();
-    // A level crossed with the day's cards: its moment, once.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) SeenLevels.showIfCrossed(context, widget.app);
-    });
     // The developer tools' "no top row", where the day is sent from, the
     // hard cards ringed and What to learn's look show at once: this Today is
     // kept alive beside the profile they are switched on.

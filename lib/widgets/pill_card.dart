@@ -102,6 +102,10 @@ class PillCard extends StatelessWidget {
   /// says so over the question, and asks it as it did the first time.
   final bool skipped;
 
+  /// The reader's level in the card's subject, after its name ("SCIENZA ·
+  /// LIV. 3", lib/retention/retention_live.dart); null, only the name.
+  final int? level;
+
   const PillCard({
     super.key,
     required this.pill,
@@ -120,6 +124,7 @@ class PillCard extends StatelessWidget {
     this.move,
     this.onRevisit,
     this.skipped = false,
+    this.level,
     this.saved = false,
     this.onSave,
     this.liked = false,
@@ -151,6 +156,7 @@ class PillCard extends StatelessWidget {
       move = of.move,
       onRevisit = of.onRevisit,
       skipped = of.skipped,
+      level = of.level,
       saved = of.saved,
       onSave = of.onSave,
       liked = of.liked,
@@ -477,6 +483,27 @@ class PillCard extends StatelessWidget {
                           color: _accent ?? pill.ink.withValues(alpha: 0.72),
                         ),
                       ),
+                      if (level case final int n) ...[
+                        Container(
+                          width: 3,
+                          height: 3,
+                          margin: const EdgeInsets.symmetric(horizontal: 8),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: (_accent ?? pill.ink).withValues(alpha: 0.5),
+                          ),
+                        ),
+                        Text(
+                          context.l10n.cardLevelChip(n),
+                          key: const ValueKey('card-level'),
+                          style: AppText.label(
+                            size: 13,
+                            spacing: 1.5,
+                            height: 1,
+                            color: _accent ?? pill.ink.withValues(alpha: 0.5),
+                          ),
+                        ),
+                      ],
                       if (_accent case final Color accent) ...[
                         const SizedBox(width: 9),
                         HardTag(accent: accent, ground: pill.color),

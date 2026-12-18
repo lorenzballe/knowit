@@ -26,6 +26,7 @@ import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart';
 import 'deck_viewer_screen.dart';
 import 'mix_screen.dart' show kMixSubjects;
+import '../retention/retention_live.dart' show SubjectLevelRows, WeekGoalPanel;
 import 'subject_home_screen.dart';
 import 'progress_text.dart';
 import 'week_screen.dart';
@@ -312,6 +313,26 @@ class _JourneyScreenState extends State<JourneyScreen> {
         veil: veil,
         child: _Headline(app: app),
       ),
+      // The week's goal and its jollies (lib/retention/weekly_goal.dart).
+      if (app.weekGoalOn) ...[
+        chapterGap,
+        _Chapter(
+          n: ++n,
+          title: l.journeyChapterWeekGoal,
+          veil: veil,
+          child: WeekGoalPanel(app: app),
+        ),
+      ],
+      // Each subject's level, a row each, its path a tap away.
+      if (read) ...[
+        chapterGap,
+        _Chapter(
+          n: ++n,
+          title: l.journeyChapterLevels,
+          veil: veil,
+          child: SubjectLevelRows(app: app),
+        ),
+      ],
       if (cardAiOn(app, language)) ...[
         chapterGap,
         _Chapter(

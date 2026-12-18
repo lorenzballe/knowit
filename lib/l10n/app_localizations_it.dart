@@ -9658,4 +9658,191 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get subjTier5 => 'Maestro';
+
+  @override
+  String cardLevelChip(int n) {
+    return 'LIV. $n';
+  }
+
+  @override
+  String dayEndKicker(String day, int n) {
+    return '$day · $n carte';
+  }
+
+  @override
+  String dayEndAll(String w, int n) {
+    String _temp0 = intl.Intl.selectLogic(w, {
+      'three': 'Hai letto tutte e tre.',
+      'four': 'Hai letto tutte e quattro.',
+      'five': 'Hai letto tutte e cinque.',
+      'six': 'Hai letto tutte e sei.',
+      'other': 'Hai letto tutte le $n carte.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String dayEndSome(int read, int n) {
+    return '$read carte lette su $n.';
+  }
+
+  @override
+  String dayEndRowLevel(int n) {
+    return 'liv. $n';
+  }
+
+  @override
+  String dayEndNextLine(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ancora $n punti di $subject',
+      one: 'Ancora un punto di $subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayEndNextTier(String tier) {
+    return 'e diventi $tier.';
+  }
+
+  @override
+  String dayEndNextLevel(int n) {
+    return 'e sali al livello $n.';
+  }
+
+  @override
+  String get dayEndGo => 'A domani';
+
+  @override
+  String get improvingKickerFirst => 'La tua prima settimana';
+
+  @override
+  String get improvingKicker => 'Gli ultimi giorni';
+
+  @override
+  String improvingTitle(String subject) {
+    return 'In $subject rispondi meglio.';
+  }
+
+  @override
+  String get improvingTitleAll => 'Rispondi meglio.';
+
+  @override
+  String get improvingOutOf => 'su 10';
+
+  @override
+  String improvingDelta(int n, String day) {
+    return '+$n da $day';
+  }
+
+  @override
+  String get improvingCaption => 'risposte giuste, negli ultimi giorni';
+
+  @override
+  String get improvingToday => 'Oggi';
+
+  @override
+  String get improvingAlso => 'Anche qui';
+
+  @override
+  String improvingRowOutOf(int n) {
+    return '$n su 10';
+  }
+
+  @override
+  String get improvingGo => 'Continua';
+
+  @override
+  String get weekGoalKicker => 'Questa settimana';
+
+  @override
+  String weekGoalTitle(String w) {
+    String _temp0 = intl.Intl.selectLogic(w, {
+      'zero': 'Nessun giorno, per ora.',
+      'one': 'Un giorno su sette.',
+      'two': 'Due giorni su sette.',
+      'three': 'Tre giorni su sette.',
+      'four': 'Quattro giorni su sette.',
+      'five': 'Cinque giorni su sette.',
+      'six': 'Sei giorni su sette.',
+      'other': 'Sette giorni su sette.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekGoalNeed(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Ancora $n giorni e la settimana è piena.',
+      one: 'Ancora un giorno e la settimana è piena.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalFull => 'La settimana è piena.';
+
+  @override
+  String get weekGoalMissed => 'Questa non si riempie più. Lunedì si riparte.';
+
+  @override
+  String get weekGoalToday => 'oggi';
+
+  @override
+  String weekGoalRun(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n settimane piene di fila',
+      one: 'Una settimana piena',
+      zero: 'Nessuna settimana piena, per ora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalRunNext => 'Questa può essere la prossima.';
+
+  @override
+  String weekGoalJollies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n jolly. ',
+      one: '1 jolly. ',
+      zero: 'Nessun jolly. ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalJollyHow =>
+      'Ognuno copre un giorno saltato. Ne guadagni uno a ogni settimana piena.';
+
+  @override
+  String get weekGoalGo => 'Continua';
+
+  @override
+  String weekGoalNudgeTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Da domani, $n giorni alla settimana piena',
+      one: 'Un giorno alla settimana piena',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekGoalNudgeBody => 'Domani bastano cinque carte.';
+
+  @override
+  String get journeyChapterWeekGoal => 'Obiettivo della settimana';
+
+  @override
+  String get journeyChapterLevels => 'Livelli';
 }

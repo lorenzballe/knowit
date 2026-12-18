@@ -40,6 +40,7 @@ import '../widgets/skill_score.dart' show todayMoveOf;
 import '../sync/invite.dart';
 import '../widgets/invite_sheet.dart' show showInviteWeekIfDue;
 import '../widgets/level_up.dart' show showLevelUpIfDue;
+import '../retention/retention_live.dart' show RetentionEvening, cardLevels;
 import '../widgets/streak_moment.dart' show showStreakMomentIfDue;
 import '../widgets/day_moment.dart' show showDayMomentIfDue;
 import '../widgets/first_day.dart';
@@ -337,8 +338,12 @@ class _TodayScreenState extends State<TodayScreen> {
       // its moment already.
       if (!mounted) return;
       if (await showStreakMomentIfDue(context, widget.app)) return;
-      if (!moment || !mounted) return;
-      await showDayMomentIfDue(context, widget.app);
+      if (moment && mounted && await showDayMomentIfDue(context, widget.app)) {
+        return;
+      }
+      // The day's end in rings, a subject's level crossed, answering
+      // better and the week (lib/retention/retention_live.dart).
+      if (mounted) await RetentionEvening.run(context, widget.app);
     });
   }
 
@@ -582,6 +587,8 @@ class _TodayScreenState extends State<TodayScreen> {
   Widget _reading(BuildContext context, {required Key key}) {
     final app = widget.app;
     final Map<String, CardWhy> whys = _whys(app);
+    // The reader's level in each subject, for the cards' subject lines.
+    final Map<String, int> levels = cardLevels(app);
     return Padding(
       key: key,
       // The sides come from the deck's own constant, so Today and the
@@ -755,6 +762,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 // its small mark beside the heart; a tap says what it means.
                 skillOf: (pill) => skillMarkOf(pill, markedSkills(app)),
                 // The score the answer moved, beside its verdict.
+                levelOf: (pill) => levels[pill.topic],
                 moveOf: (pill) => todayMoveOf(
                   app,
                   pill,

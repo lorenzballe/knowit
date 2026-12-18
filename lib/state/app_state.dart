@@ -54,6 +54,7 @@ import '../sync/tally.dart';
 import '../sync/trace.dart';
 import '../utils/home_widget.dart';
 import '../utils/reminders.dart';
+import '../retention/weekly_goal.dart';
 import 'journey_record.dart';
 import 'debug_looks.dart';
 import 'music_sound.dart';
@@ -104,6 +105,9 @@ class AppState extends ChangeNotifier {
   static const _kFreezes = 'knowit.freezes';
   static const _kFrozeOn = 'knowit.frozeOn';
   static const _kFrozeDays = 'knowit.frozeDays';
+  static const _kJollies = 'knowit.jollies';
+  static const _kJollyDays = 'knowit.jollyDays';
+  static const _kJollyWeeks = 'knowit.jollyWeeks';
   static const _kStreakTold = 'knowit.streakTold';
   static const _kCompletedDates = 'knowit.completedDates';
   static const _kSavedIds = 'knowit.savedIds';
@@ -238,6 +242,12 @@ class AppState extends ChangeNotifier {
   /// How many days the freezes spent on [frozeOn] covered: one, or up to
   /// three on Astute+.
   int frozeDays = 1;
+
+  /// The week's goal's jollies (lib/retention/weekly_goal.dart): held now,
+  /// the days they covered, and the weeks that earned one.
+  int jollies = 0;
+  List<String> jollyDays = [];
+  List<String> jollyWeeks = [];
 
   /// The streaks whose moment has risen (lib/widgets/streak_moment.dart),
   /// each once on this phone.
@@ -972,6 +982,9 @@ class AppState extends ChangeNotifier {
     freezes = _prefs.getInt(_kFreezes) ?? 1;
     frozeOn = _prefs.getString(_kFrozeOn);
     frozeDays = _prefs.getInt(_kFrozeDays) ?? 1;
+    jollies = _prefs.getInt(_kJollies) ?? 0;
+    jollyDays = _prefs.getStringList(_kJollyDays) ?? [];
+    jollyWeeks = _prefs.getStringList(_kJollyWeeks) ?? [];
     streakTold = [
       for (final String n in _prefs.getStringList(_kStreakTold) ?? const [])
         ?int.tryParse(n),
@@ -1174,9 +1187,26 @@ class AppState extends ChangeNotifier {
   Future<void> _spendFreezeIfMissed() async {
     final missed = missedDays;
     if (missed < 1 || streak < 1) return;
-    if (freezes < missed) return;
+    // The week's jollies stand behind the freezes: together, or not at all.
+    final int jolly = weekGoalOn ? jollies : 0;
+    if (freezes + jolly < missed) return;
 
-    freezes -= missed;
+    final int fromJollies = math.max(0, missed - freezes);
+    freezes -= missed - fromJollies;
+    if (fromJollies > 0) {
+      jollies -= fromJollies;
+      // The last days of the gap are the ones the jollies covered.
+      jollyDays = [
+        ...jollyDays,
+        for (int i = fromJollies; i >= 1; i--) dateKey(dayShift(today, -i)),
+      ];
+      if (jollyDays.length > 30) {
+        jollyDays = jollyDays.sublist(jollyDays.length - 30);
+      }
+      await _prefs.setInt(_kJollies, jollies);
+      await _prefs.setStringList(_kJollyDays, jollyDays);
+      Analytics.capture('jolly spent', {'days': fromJollies, 'jollies': jollies});
+    }
     lastCompletionDate = dateKey(dayShift(today, -1));
     frozeOn = dateKey(today);
     frozeDays = missed;
@@ -2283,6 +2313,34 @@ class AppState extends ChangeNotifier {
       });
     }
     await _earnFreeze();
+    await _earnJolly();
+  }
+
+  /// Whether the week's goal and its jollies are on (`weekGoal`).
+  bool get weekGoalOn => WeekGoalKnobs.on.on(_here);
+
+  /// The week as the reader stands in it.
+  WeekGoal get weekGoal => WeekGoal(
+    today: today,
+    completed: completedDates,
+    jollyDays: jollyDays,
+    goal: WeekGoalKnobs.days.value,
+    jollies: jollies,
+  );
+
+  /// A full week earns one jolly, once, up to what can be held.
+  Future<void> _earnJolly() async {
+    if (!weekGoalOn) return;
+    final WeekGoal w = weekGoal;
+    final String week = weekKeyOf(today);
+    if (!w.full || jollyWeeks.contains(week)) return;
+    jollyWeeks = [...jollyWeeks, week];
+    if (jollyWeeks.length > 12) jollyWeeks = jollyWeeks.sublist(1);
+    await _prefs.setStringList(_kJollyWeeks, jollyWeeks);
+    if (jollies >= WeekGoalKnobs.jollyMax.value) return;
+    jollies++;
+    await _prefs.setInt(_kJollies, jollies);
+    Analytics.capture('jolly earned', {'jollies': jollies});
   }
 
   // ── Answers ───────────────────────────────────────────────────────────
@@ -4116,6 +4174,8 @@ class AppState extends ChangeNotifier {
         plan.add(Reminder(id: i + 1, when: at, title: title, body: body));
       }
     }
+    final Reminder? week = weekGoalNudge(now: clock);
+    if (week != null) plan.add(week);
     final Reminder? warning = trialWarning(now: clock);
     if (warning != null) plan.add(warning);
     return plan;
@@ -4157,6 +4217,36 @@ class AppState extends ChangeNotifier {
   /// from the fortnight's, so re-planning replaces it rather than piling a
   /// second one up. "reminder opened" reports it as its slot.
   static const int kTrialWarningId = 100;
+
+  /// The slot of the week's evening-before reminder.
+  static const int kWeekGoalNudgeId = 101;
+
+  /// The evening before the last day the week can still be filled on, when
+  /// every day from then on is needed (lib/retention/weekly_goal.dart): one
+  /// reminder, at `weekGoal.nudgeHour`:30, with the nudge switched on.
+  Reminder? weekGoalNudge({DateTime? now}) {
+    if (!notificationsOn || !weekGoalOn || !WeekGoalKnobs.nudge.on(_here)) {
+      return null;
+    }
+    final WeekGoal w = weekGoal;
+    final DateTime? eve = w.nudgeEvening();
+    if (eve == null) return null;
+    final DateTime at = DateTime(
+      eve.year,
+      eve.month,
+      eve.day,
+      WeekGoalKnobs.nudgeHour.value,
+      30,
+    );
+    if (!at.isAfter(now ?? DateTime.now())) return null;
+    final l = _strings;
+    return Reminder(
+      id: kWeekGoalNudgeId,
+      when: at,
+      title: l.weekGoalNudgeTitle(w.needed),
+      body: l.weekGoalNudgeBody,
+    );
+  }
 
   /// How far ahead a warning is set when its own moment has passed and the
   /// trial has not ended: late, but still before the charge.
@@ -4696,6 +4786,9 @@ class AppState extends ChangeNotifier {
   /// else.
   RemoteContext get _here => remoteContext(_strings.localeName);
 
+  /// The reader as the server's knobs see them, for the screens outside.
+  RemoteContext get remoteHere => _here;
+
   Future<void> setName(String value) async {
     name = value.trim().isEmpty ? 'You' : value.trim();
     await _prefs.setString(_kName, name);
@@ -4981,6 +5074,9 @@ class AppState extends ChangeNotifier {
     freezes = 1;
     frozeOn = null;
     frozeDays = 1;
+    jollies = 0;
+    jollyDays = [];
+    jollyWeeks = [];
     streakTold = [];
     name = 'You';
     _paid = false;

@@ -9177,4 +9177,159 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get subjTier5 => _words.text('subjTier5') ?? _base.subjTier5;
+
+  @override
+  String cardLevelChip(int n) =>
+      _words.format('cardLevelChip', localeName, {'n': n}) ??
+      _base.cardLevelChip(n);
+
+  @override
+  String dayEndKicker(String day, int n) =>
+      _words.format('dayEndKicker', localeName, {'day': day, 'n': n}) ??
+      _base.dayEndKicker(day, n);
+
+  @override
+  String dayEndAll(String w, int n) =>
+      _words.format('dayEndAll', localeName, {'w': w, 'n': n}) ??
+      _base.dayEndAll(w, n);
+
+  @override
+  String dayEndSome(int read, int n) =>
+      _words.format('dayEndSome', localeName, {'read': read, 'n': n}) ??
+      _base.dayEndSome(read, n);
+
+  @override
+  String dayEndRowLevel(int n) =>
+      _words.format('dayEndRowLevel', localeName, {'n': n}) ??
+      _base.dayEndRowLevel(n);
+
+  @override
+  String dayEndNextLine(int n, String subject) =>
+      _words.format('dayEndNextLine', localeName, {
+        'n': n,
+        'subject': subject,
+      }) ??
+      _base.dayEndNextLine(n, subject);
+
+  @override
+  String dayEndNextTier(String tier) =>
+      _words.format('dayEndNextTier', localeName, {'tier': tier}) ??
+      _base.dayEndNextTier(tier);
+
+  @override
+  String dayEndNextLevel(int n) =>
+      _words.format('dayEndNextLevel', localeName, {'n': n}) ??
+      _base.dayEndNextLevel(n);
+
+  @override
+  String get dayEndGo => _words.text('dayEndGo') ?? _base.dayEndGo;
+
+  @override
+  String get improvingKickerFirst =>
+      _words.text('improvingKickerFirst') ?? _base.improvingKickerFirst;
+
+  @override
+  String get improvingKicker =>
+      _words.text('improvingKicker') ?? _base.improvingKicker;
+
+  @override
+  String improvingTitle(String subject) =>
+      _words.format('improvingTitle', localeName, {'subject': subject}) ??
+      _base.improvingTitle(subject);
+
+  @override
+  String get improvingTitleAll =>
+      _words.text('improvingTitleAll') ?? _base.improvingTitleAll;
+
+  @override
+  String get improvingOutOf =>
+      _words.text('improvingOutOf') ?? _base.improvingOutOf;
+
+  @override
+  String improvingDelta(int n, String day) =>
+      _words.format('improvingDelta', localeName, {'n': n, 'day': day}) ??
+      _base.improvingDelta(n, day);
+
+  @override
+  String get improvingCaption =>
+      _words.text('improvingCaption') ?? _base.improvingCaption;
+
+  @override
+  String get improvingToday =>
+      _words.text('improvingToday') ?? _base.improvingToday;
+
+  @override
+  String get improvingAlso =>
+      _words.text('improvingAlso') ?? _base.improvingAlso;
+
+  @override
+  String improvingRowOutOf(int n) =>
+      _words.format('improvingRowOutOf', localeName, {'n': n}) ??
+      _base.improvingRowOutOf(n);
+
+  @override
+  String get improvingGo => _words.text('improvingGo') ?? _base.improvingGo;
+
+  @override
+  String get weekGoalKicker =>
+      _words.text('weekGoalKicker') ?? _base.weekGoalKicker;
+
+  @override
+  String weekGoalTitle(String w) =>
+      _words.format('weekGoalTitle', localeName, {'w': w}) ??
+      _base.weekGoalTitle(w);
+
+  @override
+  String weekGoalNeed(int n) =>
+      _words.format('weekGoalNeed', localeName, {'n': n}) ??
+      _base.weekGoalNeed(n);
+
+  @override
+  String get weekGoalFull => _words.text('weekGoalFull') ?? _base.weekGoalFull;
+
+  @override
+  String get weekGoalMissed =>
+      _words.text('weekGoalMissed') ?? _base.weekGoalMissed;
+
+  @override
+  String get weekGoalToday =>
+      _words.text('weekGoalToday') ?? _base.weekGoalToday;
+
+  @override
+  String weekGoalRun(int n) =>
+      _words.format('weekGoalRun', localeName, {'n': n}) ??
+      _base.weekGoalRun(n);
+
+  @override
+  String get weekGoalRunNext =>
+      _words.text('weekGoalRunNext') ?? _base.weekGoalRunNext;
+
+  @override
+  String weekGoalJollies(int n) =>
+      _words.format('weekGoalJollies', localeName, {'n': n}) ??
+      _base.weekGoalJollies(n);
+
+  @override
+  String get weekGoalJollyHow =>
+      _words.text('weekGoalJollyHow') ?? _base.weekGoalJollyHow;
+
+  @override
+  String get weekGoalGo => _words.text('weekGoalGo') ?? _base.weekGoalGo;
+
+  @override
+  String weekGoalNudgeTitle(int n) =>
+      _words.format('weekGoalNudgeTitle', localeName, {'n': n}) ??
+      _base.weekGoalNudgeTitle(n);
+
+  @override
+  String get weekGoalNudgeBody =>
+      _words.text('weekGoalNudgeBody') ?? _base.weekGoalNudgeBody;
+
+  @override
+  String get journeyChapterWeekGoal =>
+      _words.text('journeyChapterWeekGoal') ?? _base.journeyChapterWeekGoal;
+
+  @override
+  String get journeyChapterLevels =>
+      _words.text('journeyChapterLevels') ?? _base.journeyChapterLevels;
 }
