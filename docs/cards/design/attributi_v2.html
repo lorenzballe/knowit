@@ -1,0 +1,161 @@
+<title>Attributi delle carte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--fg:#1d1b18;--mute:#5f5a52;--line:#e4dfd5;--a:#2f6bd8;--b:#1f9d6b;--c:#d9822b;--d:#c2407a;--e:#7b52c9;--f:#0f8a8a;--warn:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15140f;--card:#201e19;--fg:#efeae0;--mute:#a59f93;--line:#34312a;--a:#7aa6ff;--b:#4fd1a0;--c:#f0a65a;--d:#f07aae;--e:#b49bff;--f:#4fd6d6;--warn:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15140f;--card:#201e19;--fg:#efeae0;--mute:#a59f93;--line:#34312a;--a:#7aa6ff;--b:#4fd1a0;--c:#f0a65a;--d:#f07aae;--e:#b49bff;--f:#4fd6d6;--warn:#ff8a80;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Figtree,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:Fraunces,Georgia,serif;text-wrap:balance;margin:0}
+h1{font-size:34px}h2{font-size:22px}
+.lead{color:var(--mute);max-width:68ch;margin:6px 0 0}
+section{background:var(--card);border-radius:18px;padding:20px;border-left:5px solid var(--k)}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}
+.who{color:var(--mute);margin:4px 0 12px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+td,th{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+td:nth-child(2){font-variant-numeric:tabular-nums}
+.new{color:var(--k);font-weight:600;font-size:13px}
+ul{margin:8px 0 0;padding-left:20px}li{margin:4px 0}
+.note{color:var(--warn)}
+</style>
+<main>
+<header>
+<h1>Attributi delle carte</h1>
+<p class="lead">Ogni attributo è diviso per <b>momento</b>: chi lo assegna e quando. Così ogni passo della catena sa cosa deve riempire, e il futuro sistema dei suggerimenti sa su cosa ragionare. In fondo: le ridondanze tolte e i dati vivi che arrivano dalle persone.</p>
+<p class="lead"><b>Nessun campo descrittivo è obbligatorio.</b> Ognuno può valere “non si applica” (un problema di matematica non ha luogo né epoca), che è diverso da “non lo sappiamo”. Il sistema dei suggerimenti tratta i due casi in modo diverso: “non si applica” non conta né a favore né contro.</p>
+<p class="lead"><b>Attributi di formato.</b> Oltre a quelli comuni, ogni formato può avere attributi suoi (es. una mappa: zoom e punti; un ordinamento: quanti elementi). Quando Opus inventa un formato nuovo, crea anche i suoi attributi: entrano nel catalogo e restano per tutte le carte di quel formato.</p>
+<p class="lead"><b>Carte già fatte.</b> I campi vecchi restano. I campi nuovi restano vuoti: il catalogo segna la data in cui è nato ogni campo, quindi una carta scritta prima è “campo aggiunto dopo”, non “vuoto”. Niente riempimento a posteriori: quelle carte verranno rifatte con la catena nuova.</p>
+</header>
+
+<section style="--k:var(--a)">
+<div class="tag">Momento A · dalla fonte, prima di ogni IA</div>
+<h2>Origine e segnale</h2>
+<p class="who">Programma (passi 0–9). Gratis, oggettivo, mai inventato.</p>
+<div class="tw"><table><tr><th>Attributo</th><th>Dominio</th><th>A cosa serve</th></tr>
+<tr><td>origine</td><td>piattaforma, canale, video, secondi inizio–fine</td><td>Spegnere tutto un canale in un attimo; misurare la resa dei canali.</td></tr>
+<tr><td>segnale</td><td>numero ≥ 0 (volte sopra la mediana × canali)</td><td>Le idee più forti vanno ai nuovi utenti, nei giorni in cui decidono se restare.</td></tr>
+<tr><td>canali sullo stesso tema</td><td>1–n</td><td>Misura quanto il tema interessa in giro.</td></tr>
+<tr><td>data evento</td><td>data o vuoto</td><td>Per le notizie: da qui parte la scadenza.</td></tr>
+</table></div></section>
+
+<section style="--k:var(--b)">
+<div class="tag">Momento B · Haiku “Colloca”, prima di scrivere</div>
+<h2>Cosa è l’idea</h2>
+<p class="who">Haiku, sforzo basso, guarda solo l’idea. Questi attributi <b>guidano la scrittura</b>, quindi devono esserci prima.</p>
+<div class="tw"><table><tr><th>Attributo</th><th>Dominio</th><th>A cosa serve</th></tr>
+<tr><td>materia</td><td>materia principale (20 + Pensiero) + altre materie con peso 0–1</td><td>Il mix arcobaleno, i livelli di materia.</td></tr>
+<tr><td>filone</td><td>materia.filone.sottofilone (elenco che cresce)</td><td>Varietà dentro la materia, percorsi.</td></tr>
+<tr><td>concetti</td><td>elenco che cresce (fallacie, modelli mentali, concetti scientifici, economici…), ognuno con peso 0–1; si tiene se ≥ 0,3, nessun tetto fisso</td><td>“Ti è piaciuta la crescita esponenziale? Eccone un’altra.” Mai obbligatorio.</td></tr>
+<tr><td>abilità</td><td>abilità dell’app, ognuna con peso 0–1; si tiene se ≥ 0,3</td><td>Riempie la sezione abilità e “Utile per”.</td></tr>
+<tr><td>luogo</td><td>città, regione (es. Lombardia), Paese, continente, coordinate; o nessuno</td><td>Carte del posto dove vive chi legge.</td></tr>
+<tr><td>epoca</td><td>anno o secolo, oppure “senza tempo”</td><td>Un anno vero invece di 7 caselle: il sistema può fare “Novecento” o “anni ’60”.</td></tr>
+<tr><td>durata della verità</td><td>per sempre · anni · mesi · data di scadenza</td><td>Ricontrollo automatico; le notizie si spengono da sole.</td></tr>
+<tr><td>età minima e temi delicati</td><td>età 0/13/16/18 + elenco (morte, violenza, salute mentale, sesso, droghe…)</td><td>Sicurezza. Unisce i vecchi “per adulti”, “delicato”, “età minima”.</td></tr>
+<tr><td>consenso degli esperti</td><td>1 tutti d’accordo … 5 dibattito aperto</td><td>Decide se la carta mostra prospettive e quante.</td></tr>
+</table></div></section>
+
+<section style="--k:var(--d)">
+<div class="tag">Momento C · Opus scrive la carta</div>
+<h2>La carta stessa</h2>
+<p class="who">Opus, sforzo alto. Libertà totale sul formato.</p>
+<div class="tw"><table><tr><th>Attributo</th><th>Dominio</th><th>A cosa serve</th></tr>
+<tr><td>formato</td><td>libero, inventato ogni volta; poi etichettato in un catalogo che cresce</td><td>Varietà vera: niente due carte uguali di fila.</td></tr>
+<tr><td>interazione</td><td>elenco ampio ma chiuso: leggi, scegli, stima, numero esatto, trascina, ordina, disegna, scorri, decidi, dibattito…</td><td>L’app deve sapere come mostrarla e come correggerla.</td></tr>
+<tr><td>contenuto</td><td>domanda, risposta, mossa, trappola, aiuto, passaggi, opzioni…</td><td>Con i limiti di parole di oggi.</td></tr>
+<tr><td>approfondisci</td><td>spiegato semplice ≤ 50 parole, perché conta ≤ 60</td><td>Due livelli di lettura.</td></tr>
+<tr><td>prospettive</td><td>da 2 a 5, ognuna con etichetta (“economista”, “chi ci vive”…); solo se consenso ≥ 2</td><td>Sfumature, non bianco o nero. Unisce “obiezione” e “punti di vista”.</td></tr>
+<tr><td>visivo</td><td>un solo campo: scena animata, con il suggerimento dai fotogrammi</td><td>Unisce figura, diagramma e scena.</td></tr>
+<tr><td>fonte</td><td>fonte, riferimento, tipo di fonte, citazione ≤ 40 parole, altre fonti</td><td>Ogni carta è verificabile.</td></tr>
+<tr><td>libro</td><td>libro + parte 1–n</td><td>Libri a pillole.</td></tr>
+</table></div></section>
+
+<section style="--k:var(--c)">
+<div class="tag">Momento D · Haiku “Etichetta”, dopo aver visto la carta finita</div>
+<h2>Come si sente leggerla</h2>
+<p class="who">Haiku, sforzo medio, guarda la carta finita. Sono le misure su cui si fanno i suggerimenti: tutte <b>scale</b>, non caselle.</p>
+<div class="tw"><table><tr><th>Attributo</th><th>Dominio</th><th>A cosa serve</th></tr>
+<tr><td>difficoltà stimata</td><td>1–10</td><td>Punto di partenza; poi la sostituisce quella reale.</td></tr>
+<tr><td>conoscenza richiesta</td><td>1 nessuna … 5 da specialista</td><td>Diverso dalla difficoltà: una carta facile può richiedere di sapere cos’è un atomo.</td></tr>
+<tr><td>sorpresa</td><td>1–10</td><td>L’effetto “wow”. Le carte forti vanno nei momenti chiave.</td></tr>
+<tr><td>utilità pratica</td><td>1–10</td><td>Per chi vuole cose da usare domani.</td></tr>
+<tr><td>numeri</td><td>0 nessuno · 1 un dato · 2 confronto · 3 percentuali · 4 calcolo · 5 più passaggi</td><td>Chi ama i numeri e chi li evita.</td></tr>
+<tr><td>astrazione</td><td>1 concreta … 5 astratta</td><td>Alternare concreto e astratto stanca meno.</td></tr>
+<tr><td>gancio</td><td>falso mito, rompicapo, storia, numero, meccanismo, paradosso, pratico, origine, mistero, confronto</td><td>La struttura che attira.</td></tr>
+<tr><td>tono</td><td>meraviglia, giocoso, ironico, misterioso, drammatico, tenero, ispirante, provocatorio, nostalgico, pratico, sobrio, cupo</td><td>L’emozione. Per variare la giornata e imparare i gusti.</td></tr>
+<tr><td>intensità emotiva</td><td>1–5</td><td>Non due carte pesanti di fila; mai una cupa la sera tardi.</td></tr>
+<tr><td>stile di scrittura</td><td>narrativo, dettagliato, secco, dialogo, elenco, prima persona, domanda-risposta</td><td>La forma, separata dall’emozione.</td></tr>
+<tr><td>protagonista</td><td>persona, gruppo, animale, pianta, oggetto, luogo, idea, numero</td><td>C’è chi ama le storie di persone, chi quelle di cose.</td></tr>
+<tr><td>scala</td><td>1 microscopico … 10 cosmico</td><td>Dal batterio alla galassia.</td></tr>
+<tr><td>solidità delle prove</td><td>1 ipotesi … 5 certezza</td><td>Fiducia: l’app non vende come certo ciò che non lo è.</td></tr>
+<tr><td>interessi e lavori</td><td>da un elenco fisso (cucina, viaggi, finanza, medicina, sport…)</td><td>Collegare le carte a ciò che la persona ci ha detto di sé.</td></tr>
+<tr><td>stagione e date</td><td>mesi o giorni in cui è più attuale</td><td>Le carte sull’inverno a dicembre, sugli anniversari il giorno giusto.</td></tr>
+<tr><td>parole chiave</td><td>3–6</td><td>Doppioni, ricerca, carte collegate.</td></tr>
+<tr><td>carte da vedere prima</td><td>0–3 codici</td><td>Percorsi in ordine.</td></tr>
+</table></div></section>
+
+<section style="--k:var(--e)">
+<div class="tag">Momento E · giudici</div>
+<h2>Qualità</h2>
+<p class="who">Critico (Opus), controllo grafico, TypeSafe, programma.</p>
+<div class="tw"><table><tr><th>Attributo</th><th>Dominio</th><th>A cosa serve</th></tr>
+<tr><td>voto del critico</td><td>numero con la scala del critico</td><td>Le migliori davanti; trovare quelle da rifare.</td></tr>
+<tr><td>esito grafico + ultimo sguardo</td><td>passa / non passa, con motivo</td><td>Non esce niente di brutto.</td></tr>
+<tr><td>parole e secondi di lettura</td><td>calcolati dal programma</td><td>Mai chiesti al modello: si contano.</td></tr>
+<tr><td>date</td><td>scritta il, controllata il; disattivata sì/no</td><td>Manutenzione.</td></tr>
+</table></div></section>
+
+<section style="--k:var(--f)">
+<div class="tag">Momento F · dati vivi, dalle persone</div>
+<h2>Cosa fa la gente con la carta</h2>
+<p class="who">Aggiornati ogni notte, sommando tutte le persone. Sono i dati che valgono di più: con questi i suggerimenti diventano veri.</p>
+<div class="tw"><table><tr><th>Dato</th><th>Dominio</th><th>A cosa serve</th></tr>
+<tr><td>mostrata · finita</td><td>conteggi e % di chi arriva in fondo</td><td>Le carte che annoiano si vedono subito.</td></tr>
+<tr><td>risposte giuste</td><td>%</td><td>Diventa la <b>difficoltà reale</b>, che sostituisce quella stimata.</td></tr>
+<tr><td>quanto distingue</td><td>da 0 a 1</td><td>Chi è bravo la fa giusta e chi no la sbaglia: misura se la domanda è buona o ambigua.</td></tr>
+<tr><td>tempo sopra</td><td>mediana in secondi</td><td>Troppo lunga, troppo veloce, giusta.</td></tr>
+<tr><td>“quanto sei sicuro”</td><td>sicurezza media vs risposte giuste</td><td>Le carte dove tutti sono sicuri e sbagliano sono oro: sono i falsi miti più forti.</td></tr>
+<tr><td>reazioni</td><td>% nuovo per me · ho cambiato idea · lo sapevo</td><td>“Ho cambiato idea” è lo scopo dell’app: la metrica regina.</td></tr>
+<tr><td>approfondisci aperto</td><td>%</td><td>Curiosità vera.</td></tr>
+<tr><td>salvata · condivisa</td><td>%</td><td>Le carte da far vedere nello store e nei social.</td></tr>
+<tr><td>“meno così”</td><td>%</td><td>Carte che respingono.</td></tr>
+<tr><td>chiude l’app dopo</td><td>% che esce subito dopo questa carta</td><td>La carta che fa perdere le persone.</td></tr>
+<tr><td>torna il giorno dopo</td><td>% di chi l’ha vista e torna</td><td>Il segnale più forte per la permanenza.</td></tr>
+<tr><td>saltata in fretta</td><td>% girata o scartata in meno di 2 s</td><td>Non letta: diverso da “letta e non piaciuta”.</td></tr>
+<tr><td>tempo al primo gesto</td><td>mediana in secondi</td><td>Se nessuno capisce cosa toccare, il davanti è confuso.</td></tr>
+<tr><td>risposte per opzione</td><td>% per ogni scelta del quiz</td><td>Quale risposta sbagliata attira di più: rivela il falso mito vero.</td></tr>
+<tr><td>risposta cambiata</td><td>% che cambia idea prima di confermare</td><td>Domanda che fa davvero pensare.</td></tr>
+<tr><td>sicurezza vs giusto</td><td>scarto tra quanto sono sicuri e quanto azzeccano</td><td>Le carte che smontano una sicurezza falsa.</td></tr>
+<tr><td>riaperta</td><td>% che torna a rileggerla</td><td>Valore che dura.</td></tr>
+<tr><td>effetto sui nuovi</td><td>% di nuovi utenti (primi 3 giorni) che tornano dopo averla vista</td><td>Le carte da mettere nei primi giorni, i più decisivi.</td></tr>
+<tr><td>per gruppo di persone</td><td>tutti i dati sopra divisi per: nuovi/esperti, livello nella materia, interessi scelti, lingua</td><td>Una carta può essere ottima per gli esperti e pessima per chi inizia: allora si cambia a chi darla, non si butta.</td></tr>
+<tr><td>per contesto</td><td>dove e come è stata vista: Oggi (scelta per te) · carta extra · Esplora · materia aperta da sé · ricerca · sfida del giorno · abilità · libro · notifica · link condiviso · riaperta. Più: gratis o Astute+, ora del giorno, giorno di fila della persona</td><td>Il gesto vale diverso a seconda del contesto. Scelta da sé (Esplora, ricerca) = interesse alto: saltarla pesa molto. Data da noi (Oggi) = la persona non l’ha chiesta: saltarla pesa meno. Le carte si confrontano solo dentro lo stesso contesto, e le soglie di revisione guardano prima i contesti dove la carta era pensata per quella persona.</td></tr>
+<tr><td>per posizione</td><td>dati divisi per posto nella giornata (prima, a metà, ultima)</td><td>Le ultime carte rendono meno per stanchezza: si corregge, così nessuna carta paga la sua posizione.</td></tr>
+
+</table></div>
+<ul><li>Le carte nuove hanno pochi dati: per un po’ valgono le stime (momenti B–D), poi pesano sempre di più i dati veri.</li>
+<li>Per ogni persona servono gli stessi dati in versione singola (cosa ha visto, giusto/sbagliato, tempi, reazioni): è un modulo a parte, da progettare con i suggerimenti.</li></ul>
+</section>
+
+<section style="--k:var(--warn)">
+<div class="tag">Ridondanze tolte</div>
+<h2>Cosa si unisce e perché</h2>
+<ul>
+<li><b>Difficoltà + “livello” nei tratti</b> → una sola difficoltà 1–10, più quella reale dai dati.</li>
+<li><b>Figura + diagramma + scena</b> → un solo campo “visivo”.</li>
+<li><b>Obiezione + punti di vista + controversia</b> → prospettive (2–5) + consenso (1–5).</li>
+<li><b>Per adulti + argomento delicato + età minima</b> → età minima + temi delicati.</li>
+<li><b>Regione larga + luogo</b> → un solo luogo con città, regione, Paese, continente.</li>
+<li><b>Emozione + intensità</b> → tono + intensità 1–5.</li>
+<li><b>Persone + protagonista</b> → protagonista.</li>
+<li><b>Parole e secondi</b> → non più chiesti al modello, si contano.</li>
+<li><b>Tolti:</b> “chi l’ha scoperto” (sta nell’epoca), “diffusione”, “gesto” (è l’interazione), “bellezza”, “cura”, “chi l’ha fatta”, “etichettata” (sono dati di lavorazione: resta il voto del critico), “finale” e “mostra due riquadri” (si calcolano).</li>
+</ul>
+<p class="note">Le carte già fatte restano valide: l’app continua a leggere i campi vecchi, e una passata notturna le porta al modello nuovo.</p>
+</section>
+</main>
