@@ -9788,4 +9788,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journeyChapterLevels => 'Levels';
+
+  @override
+  String get lessHintTitle => 'Not for you?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Drag it down. From tomorrow, fewer $subject cards.';
+  }
+
+  @override
+  String get lessHintOk => 'Got it';
+
+  @override
+  String lessToast(String subject) {
+    return 'Fewer $subject cards';
+  }
+
+  @override
+  String get lessToastWhen => 'From tomorrow';
+
+  @override
+  String get understoodEyebrow => 'We got it';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Less $less, more $more.';
+  }
+
+  @override
+  String get understoodLine => 'Your next week, card by card.';
+
+  @override
+  String get understoodBefore => 'Until now';
+
+  @override
+  String get understoodAfter => 'From tomorrow';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject won’t vanish: you’ll still see one now and then.';
+  }
+
+  @override
+  String get understoodOk => 'Sounds good';
+
+  @override
+  String get understoodChange => 'Change the mix';
+
+  @override
+  String get suggestEyebrow => 'This week';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You read $n cards on $genre to the end.',
+      one: 'You read one card on $genre to the end.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'More $genre';
+  }
+
+  @override
+  String get suggestNo => 'No thanks';
+
+  @override
+  String suggestDone(String genre) {
+    return 'More $genre from tomorrow';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n $subject cards',
+      one: '1 $subject card',
+    );
+    return '$_temp0';
+  }
 }

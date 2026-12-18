@@ -10486,4 +10486,93 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get journeyChapterLevels => 'Levels';
+
+  @override
+  String get lessHintTitle => 'Nie dla ciebie?';
+
+  @override
+  String lessHintBody(String subject) {
+    return 'Przeciągnij w dół. Od jutra mniej kart z $subject.';
+  }
+
+  @override
+  String get lessHintOk => 'Rozumiem';
+
+  @override
+  String lessToast(String subject) {
+    return 'Mniej kart z $subject';
+  }
+
+  @override
+  String get lessToastWhen => 'Od jutra';
+
+  @override
+  String get understoodEyebrow => 'Zrozumiane';
+
+  @override
+  String understoodTitle(String less, String more) {
+    return 'Mniej: $less, więcej: $more.';
+  }
+
+  @override
+  String get understoodLine => 'Twój następny tydzień, karta po karcie.';
+
+  @override
+  String get understoodBefore => 'Dotąd';
+
+  @override
+  String get understoodAfter => 'Od jutra';
+
+  @override
+  String understoodStays(String subject) {
+    return '$subject nie znika: czasem jeszcze coś zobaczysz.';
+  }
+
+  @override
+  String get understoodOk => 'Pasuje';
+
+  @override
+  String get understoodChange => 'Zmień mieszankę';
+
+  @override
+  String get suggestEyebrow => 'W tym tygodniu';
+
+  @override
+  String suggestLine(int n, String genre) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Przeczytałeś do końca $n karty o $genre.',
+      many: 'Przeczytałeś do końca $n kart o $genre.',
+      few: 'Przeczytałeś do końca $n karty o $genre.',
+      one: 'Przeczytałeś do końca jedną kartę o $genre.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestMore(String genre) {
+    return 'Więcej: $genre';
+  }
+
+  @override
+  String get suggestNo => 'Nie, dzięki';
+
+  @override
+  String suggestDone(String genre) {
+    return 'Od jutra więcej: $genre';
+  }
+
+  @override
+  String understoodCountOf(int n, String subject) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n karty: $subject',
+      many: '$n kart: $subject',
+      few: '$n karty: $subject',
+      one: '1 karta: $subject',
+    );
+    return '$_temp0';
+  }
 }

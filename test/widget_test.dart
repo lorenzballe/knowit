@@ -510,14 +510,14 @@ void main() {
     expect(find.byType(PaywallScreen), findsNothing);
     expect(find.byType(PillCardStack), findsOneWidget);
 
-    // The answer is kept, and no mix was made up for the reader: they set
-    // none, so every subject is dealt evenly, the loves leading.
+    // The answer is kept, and seeds the wheel: the loves full, every other
+    // subject at half, for the reader to see and move in Profile.
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('knowit.onboarded'), isTrue);
     expect(prefs.getStringList('knowit.loved'), ['space', 'music']);
-    expect(prefs.getString('knowit.topicWeights'), isNull);
     final AppState app = tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
-    expect(app.topicWeights, isEmpty);
+    expect(app.topicWeights['space'], 1.0);
+    expect(app.topicWeights['sport'], 0.5);
     expect(app.pickedTopics, kTopicOrder.toSet());
     expect(app.profile.loved, ['space', 'music']);
   });
@@ -3310,7 +3310,8 @@ void main() {
 
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getStringList('knowit.dislikedIds'), [first.id]);
-      expect(find.text('Less like this'), findsOneWidget);
+      expect(find.byKey(const ValueKey('less-undo')), findsOneWidget);
+      expect(find.textContaining('cards'), findsWidgets);
       // The card still leaves: the throw is a throw, with one more meaning.
       expect(find.text(first.question), findsNothing);
 
@@ -3331,12 +3332,12 @@ void main() {
         1400,
       );
       await _settle(tester);
-      expect(find.text('Less like this'), findsOneWidget);
+      expect(find.byKey(const ValueKey('less-undo')), findsOneWidget);
       // A snack bar with an action stays until dismissed unless told to go
       // (Flutter's default): this one is gone after its four seconds.
       await tester.pump(const Duration(seconds: 5));
       await _settle(tester);
-      expect(find.text('Less like this'), findsNothing);
+      expect(find.byKey(const ValueKey('less-undo')), findsNothing);
     });
 
     testWidgets('a sideways throw is only a throw', (tester) async {
@@ -3348,7 +3349,7 @@ void main() {
 
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getStringList('knowit.dislikedIds') ?? [], isEmpty);
-      expect(find.text('Less like this'), findsNothing);
+      expect(find.byKey(const ValueKey('less-undo')), findsNothing);
     });
 
     testWidgets('the day ends by naming what opens tomorrow', (tester) async {

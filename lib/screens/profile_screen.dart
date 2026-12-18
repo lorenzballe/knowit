@@ -38,7 +38,6 @@ import '../utils/reminders.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/place_ask.dart';
-import '../widgets/profile_loves.dart';
 import '../widgets/profile_menu.dart';
 import '../widgets/profile_top.dart';
 import '../widgets/record_share_sheet.dart';
@@ -443,16 +442,6 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
-            ),
-            (
-              'loves',
-              <Widget>[
-                // The subjects the reader loves, under the subjects: the first
-                // run's one question, which the first run says is changed here
-                // (lib/widgets/profile_loves.dart).
-                const SizedBox(height: 22),
-                ProfileLoves(app: app),
               ],
             ),
             (

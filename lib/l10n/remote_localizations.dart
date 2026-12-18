@@ -9332,4 +9332,91 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get journeyChapterLevels =>
       _words.text('journeyChapterLevels') ?? _base.journeyChapterLevels;
+
+  @override
+  String get lessHintTitle =>
+      _words.text('lessHintTitle') ?? _base.lessHintTitle;
+
+  @override
+  String lessHintBody(String subject) =>
+      _words.format('lessHintBody', localeName, {'subject': subject}) ??
+      _base.lessHintBody(subject);
+
+  @override
+  String get lessHintOk => _words.text('lessHintOk') ?? _base.lessHintOk;
+
+  @override
+  String lessToast(String subject) =>
+      _words.format('lessToast', localeName, {'subject': subject}) ??
+      _base.lessToast(subject);
+
+  @override
+  String get lessToastWhen =>
+      _words.text('lessToastWhen') ?? _base.lessToastWhen;
+
+  @override
+  String get understoodEyebrow =>
+      _words.text('understoodEyebrow') ?? _base.understoodEyebrow;
+
+  @override
+  String understoodTitle(String less, String more) =>
+      _words.format('understoodTitle', localeName, {
+        'less': less,
+        'more': more,
+      }) ??
+      _base.understoodTitle(less, more);
+
+  @override
+  String get understoodLine =>
+      _words.text('understoodLine') ?? _base.understoodLine;
+
+  @override
+  String get understoodBefore =>
+      _words.text('understoodBefore') ?? _base.understoodBefore;
+
+  @override
+  String get understoodAfter =>
+      _words.text('understoodAfter') ?? _base.understoodAfter;
+
+  @override
+  String understoodStays(String subject) =>
+      _words.format('understoodStays', localeName, {'subject': subject}) ??
+      _base.understoodStays(subject);
+
+  @override
+  String get understoodOk => _words.text('understoodOk') ?? _base.understoodOk;
+
+  @override
+  String get understoodChange =>
+      _words.text('understoodChange') ?? _base.understoodChange;
+
+  @override
+  String get suggestEyebrow =>
+      _words.text('suggestEyebrow') ?? _base.suggestEyebrow;
+
+  @override
+  String suggestLine(int n, String genre) =>
+      _words.format('suggestLine', localeName, {'n': n, 'genre': genre}) ??
+      _base.suggestLine(n, genre);
+
+  @override
+  String suggestMore(String genre) =>
+      _words.format('suggestMore', localeName, {'genre': genre}) ??
+      _base.suggestMore(genre);
+
+  @override
+  String get suggestNo => _words.text('suggestNo') ?? _base.suggestNo;
+
+  @override
+  String suggestDone(String genre) =>
+      _words.format('suggestDone', localeName, {'genre': genre}) ??
+      _base.suggestDone(genre);
+
+  @override
+  String understoodCountOf(int n, String subject) =>
+      _words.format('understoodCountOf', localeName, {
+        'n': n,
+        'subject': subject,
+      }) ??
+      _base.understoodCountOf(n, subject);
 }
