@@ -1,0 +1,111 @@
+// Photographs the retention and skills designs in lib/retention/ (not wired
+// into the app yet), and the two screens they refine as they are today
+// (before): the area page "Utile per" and the onboarding's "Perché vuoi
+// imparare?". On a 402 by 874 phone, at night and on paper.
+//
+//   SHOTS=/some/folder LANG_SHOT=it flutter test tool/retention_shots.dart --update-goldens
+//
+// A camera, not a check: it lives outside test/ so CI never runs it.
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:astuto/data/goals.dart';
+import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/retention/retention_screens.dart';
+import 'package:astuto/retention/skill_screens.dart';
+import 'package:astuto/retention/why_refined.dart';
+import 'package:astuto/screens/area_screen.dart';
+import 'package:astuto/screens/personalize_screen.dart';
+import 'package:astuto/state/app_state.dart';
+import 'package:astuto/theme.dart';
+
+import '../test/explore/core_harness.dart';
+
+final String _out = Platform.environment['SHOTS'] ?? 'shots/retention';
+final Locale _locale = Locale(Platform.environment['LANG_SHOT'] ?? 'it');
+
+void main() {
+  setUpAll(loadFonts);
+
+  void phone(WidgetTester tester) {
+    final view = tester.view;
+    view.physicalSize = const Size(402, 874) * 3;
+    view.devicePixelRatio = 3;
+    view.padding = const FakeViewPadding(top: 62.0 * 3, bottom: 34.0 * 3);
+    view.viewPadding = view.padding;
+    addTearDown(view.reset);
+  }
+
+  Widget app(Widget home, bool dark) => MaterialApp(
+    locale: _locale,
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    theme: buildAstutoTheme(dark ? Brightness.dark : Brightness.light),
+    debugShowCheckedModeBanner: false,
+    home: home,
+  );
+
+  Future<void> settle(WidgetTester tester) async {
+    for (int i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 60));
+    }
+  }
+
+  final Map<String, Widget> designs = {
+    '01-subject-path': const SubjectPath(),
+    '02-card-level-chip': const CardWithLevel(),
+    '03-day-end-levels': const DayEndLevels(),
+    '04-level-up': const SubjectLevelUp(),
+    '05-improving': const ImprovingScreen(),
+    '06-weekly-goal': const WeeklyGoalScreen(),
+    '07-less-hint': const LessHint(),
+    '08-less-toast': const LessToast(),
+    '09-less-understood': const LessUnderstood(),
+    '10-weekly-suggestion': const WeeklySuggestion(),
+    '11-skills-hub': const SkillsHub(),
+    '12-skill-detail': const SkillDetail(),
+    '14-usefulfor-after': const UsefulForRedesign(),
+    '16-why-after': const WhyRefined(picked: -1),
+    '17-why-after-picked': const WhyRefined(),
+  };
+
+  for (final bool dark in [true, false]) {
+    final String tag = dark ? 'dark' : 'light';
+    testWidgets('designs $tag', (tester) async {
+      phone(tester);
+      for (final MapEntry<String, Widget> d in designs.entries) {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(app(d.value, dark));
+        await settle(tester);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('$_out/${d.key}-$tag.png'),
+        );
+      }
+    });
+
+    testWidgets('before $tag', (tester) async {
+      phone(tester);
+      final AppState state = await readyApp();
+      await tester.pumpWidget(
+        app(AreaScreen(app: state, area: Goal.decide), dark),
+      );
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('$_out/13-usefulfor-before-$tag.png'),
+      );
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        app(PersonalizeScreen(app: state, onDone: () {}), dark),
+      );
+      await settle(tester);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('$_out/15-why-before-$tag.png'),
+      );
+    });
+  }
+}
