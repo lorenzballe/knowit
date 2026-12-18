@@ -3399,10 +3399,21 @@ class AppState extends ChangeNotifier {
     fallback: true,
   );
 
+  bool get trialLateOn => kTrialLateFlag.on(_here);
+
   /// The finished day the first week's page comes on (`trial.offerDay`):
   /// the seventh, as built.
   static const RemoteNumber kTrialDayKnob = RemoteNumber(
     'trial.offerDay',
+    fallback: 7,
+    min: 2,
+    max: 30,
+  );
+
+  /// The finished day the new reader's gift is given on, with `trial.late`
+  /// on (`trial.giftDay`): the seventh, as built, as the full offer.
+  static const RemoteNumber kGiftDayKnob = RemoteNumber(
+    'trial.giftDay',
     fallback: 7,
     min: 2,
     max: 30,

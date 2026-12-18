@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "9b371871dc012fa9",
+ "hash": "da370b83245d7208",
  "app": {
   "gate": null,
   "flags": {
@@ -33,6 +33,7 @@ const String kEmbeddedRemote = r'''
   "tunables": {
    "review.streakDays": 3,
    "trial.offerDay": 7,
+   "trial.giftDay": 7,
    "consent.offerDay": 2,
    "parts.offerDay": 3,
    "crowd.minAnswers": 30,

@@ -263,8 +263,8 @@ class AreaScreen extends StatelessWidget {
               child: ChunkyButton(
                 key: const ValueKey('area-go'),
                 label: started ? l.areaContinue : l.areaStart,
-                fill: hue,
-                ink: inkOn(hue),
+                fill: p.inverse,
+                ink: p.onInverse,
                 height: 56,
                 onPressed: () =>
                     CardPathScreen.open(context, app, next!, from: 'area go'),

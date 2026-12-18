@@ -85,6 +85,7 @@ final List<Object> _declared = [
   AppState.kPartsOfferKnob,
   AppState.kTrialDayKnob,
   AppState.kConsentDayKnob,
+  AppState.kGiftDayKnob,
   AppState.kHandoverKnob,
   AppState.kPushFirstAskExperiment,
   AppState.kIntroLookExperiment,

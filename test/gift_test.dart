@@ -97,24 +97,25 @@ class _Store extends Subscription {
 int _docs = 0;
 
 /// The server's word on the two first-run switches.
-void _switch({bool reverse = true, bool firstRun = true}) => Remote.adopt(
-  RemoteConfig.parse(
-    jsonEncode({
-      'schema': 1,
-      'hash': 'gift-${_docs++}',
-      'app': {
-        'flags': {
-          'trial.reverse': reverse,
-          'trial.firstRun': firstRun,
-          'trial.late': false,
-        },
-      },
-      'strings': <String, Object?>{},
-      'explore': null,
-      'looks': null,
-    }),
-  ),
-);
+void _switch({bool reverse = true, bool firstRun = true, bool late = false}) =>
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'gift-${_docs++}',
+          'app': {
+            'flags': {
+              'trial.reverse': reverse,
+              'trial.firstRun': firstRun,
+              'trial.late': late,
+            },
+          },
+          'strings': <String, Object?>{},
+          'explore': null,
+          'looks': null,
+        }),
+      ),
+    );
 
 /// What the app said, kept.
 class _Said implements AnalyticsSink {
@@ -354,6 +355,22 @@ void main() {
   });
 
   group('who', () {
+    test('held for later (trial.late): never in the first run, nor on day one', () async {
+      _switch(late: true);
+      SharedPreferences.setMockInitialValues({});
+      AppState make() => AppState(
+        hasPermission: () async => false,
+        askPermission: () async => false,
+        arm: (_) async {},
+        disarm: () async {},
+        pushWidget: (_) async {},
+      );
+      final AppState app = make();
+      await app.init();
+      expect(giftDue(app, store: store, web: false), isFalse);
+      expect(lateGiftDue(app, store: store, web: false), isFalse);
+    });
+
     test('a new reader, once a phone, never on the web', () async {
       _switch();
       SharedPreferences.setMockInitialValues({});
