@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/main.dart';
+import 'package:astuto/retention/retention_live.dart' show RetentionEvening;
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/widgets/magic_card.dart';
@@ -14,6 +15,10 @@ import 'package:astuto/widgets/pill_card_stack.dart';
 /// day. It used to keep the deck "on the table" with no card on it, and
 /// the reader who had just paid looked at a blank page until tomorrow.
 void main() {
+  // A plain later evening: the day's end follows the points told, over
+  // the shelf watched here (test/retention/evening_yields_test.dart).
+  setUpAll(() => RetentionEvening.enabled = false);
+  tearDownAll(() => RetentionEvening.enabled = true);
   Future<void> settle(WidgetTester tester) async {
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(milliseconds: 100));

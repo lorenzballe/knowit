@@ -37,9 +37,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // The opening from the launch screen plays once per run, three seconds a
   // test about the welcome would have to wait out: it is taken as played.
   LaunchIntro.played = true;
-  // The evening's retention screens (day's end, level, week) rise over the
-  // finished shelf; tests about the shelf watch the shelf.
-  RetentionEvening.enabled = false;
+  // The evening's retention screens (day's end, level, week) stay on: they
+  // give way to every other evening moment (RetentionEvening.yields).
+  RetentionEvening.enabled = true;
   PillBank.fetch = (url) async => null;
   Remote.fetch = (url) async => null;
   Remote.baseline = const RemoteConfig(

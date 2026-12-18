@@ -18,7 +18,12 @@ import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../remote/knobs.dart';
 import '../remote/remote.dart';
+import '../screens/paywall_screen.dart' show trialOfferDue;
 import '../state/app_state.dart';
+import '../state/first_offers.dart' show firstOfferDue;
+import '../state/gift.dart' show lateGiftDue;
+import '../widgets/consent_card.dart' show ConsentCard;
+import '../widgets/first_day.dart' show isFirstDayDone;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
 import 'fx.dart' show fitRing;
@@ -1105,9 +1110,8 @@ abstract final class RetentionEvening {
   /// At most this many full-screen moments in a row.
   static const int kMostInARow = 2;
 
-  /// Off under test (test/flutter_test_config.dart): a test about the
-  /// finished day's shelf watches the shelf, not these screens over it; a
-  /// test about them switches them back on.
+  /// Switched off by the tests that watch the plain shelf for longer than
+  /// the evening waits (the points told, then the day's end over them).
   static bool enabled = true;
 
   static bool _claimed = false;
@@ -1116,6 +1120,13 @@ abstract final class RetentionEvening {
   /// The evening's own chain has started in this sitting: [resume] leaves
   /// it alone until the app is opened again.
   static void claim() => _claimed = true;
+
+  /// A new sitting, for tests that open the app more than once.
+  @visibleForTesting
+  static void resetForTest() {
+    _claimed = false;
+    _busy = false;
+  }
 
   /// On opening Today with the day closed, in a sitting that did not finish
   /// it: whatever was left waiting earlier this evening.
@@ -1137,9 +1148,26 @@ abstract final class RetentionEvening {
     }
   }
 
+  /// Whether another of the evening's moments has this evening: the
+  /// first finished day (its celebration and the reminder's question),
+  /// the reminder sheet, the usage-data card, the parts offer, the first
+  /// week's or month's page, the gift or the trial offer, the points or
+  /// the streak told, the place asked, or anything already over Today.
+  /// The retention screens then stay due for a later open.
+  static bool yields(BuildContext context, AppState app) {
+    if (app.completedDates.length <= 1 || isFirstDayDone(app)) return true;
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return true;
+    if (app.shouldAskForPush || ConsentCard.due(app)) return true;
+    if (app.partsOfferDue || app.shouldAskForPlace) return true;
+    if (app.streakMomentDue) return true;
+    if (app.trialOfferedToday || app.firstOfferRoseToday) return true;
+    if (lateGiftDue(app) || trialOfferDue(app)) return true;
+    return firstOfferDue(app) != null;
+  }
+
   static Future<void> _run(BuildContext context, AppState app) async {
     int left = kMostInARow;
-    if (!app.dayClosed) return;
+    if (!app.dayClosed || yields(context, app)) return;
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final RemoteContext at = _at(app);
     final String today = dateKey(app.today);

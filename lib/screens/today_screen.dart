@@ -349,6 +349,11 @@ class _TodayScreenState extends State<TodayScreen> {
       // better and the week (lib/retention/retention_live.dart).
       // Only when nothing older rose: two moments in a row at most, and
       // the rest waits for the next open the same evening.
+      // After the points told over the shelf have gone.
+      if (!RetentionEvening.enabled) return;
+      for (int i = 0; i < 40 && mounted && _points != null; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
       if (mounted) await RetentionEvening.run(context, widget.app);
     });
   }
