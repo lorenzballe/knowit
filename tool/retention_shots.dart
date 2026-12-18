@@ -13,8 +13,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/goals.dart';
 import 'package:astuto/l10n/app_localizations.dart';
-import 'package:astuto/retention/retention_screens.dart';
+import 'package:astuto/retention/retention_v2.dart';
 import 'package:astuto/retention/skill_screens.dart';
+import 'package:astuto/retention/skills_v2.dart';
 import 'package:astuto/retention/why_refined.dart';
 import 'package:astuto/screens/area_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart';
@@ -54,18 +55,18 @@ void main() {
   }
 
   final Map<String, Widget> designs = {
-    '01-subject-path': const SubjectPath(),
-    '02-card-level-chip': const CardWithLevel(),
-    '03-day-end-levels': const DayEndLevels(),
-    '04-level-up': const SubjectLevelUp(),
-    '05-improving': const ImprovingScreen(),
-    '06-weekly-goal': const WeeklyGoalScreen(),
-    '07-less-hint': const LessHint(),
-    '08-less-toast': const LessToast(),
-    '09-less-understood': const LessUnderstood(),
-    '10-weekly-suggestion': const WeeklySuggestion(),
-    '11-skills-hub': const SkillsHub(),
-    '12-skill-detail': const SkillDetail(),
+    '01-subject-path': const PathV2(),
+    '02-card-level-chip': const CardLevelV2(),
+    '03-day-end-levels': const DayEndV2(),
+    '04-level-up': const LevelUpV2(),
+    '05-improving': const ImprovingV2(),
+    '06-weekly-goal': const WeeklyV2(),
+    '07-less-hint': const LessHintV2(),
+    '08-less-toast': const LessToastV2(),
+    '09-less-understood': const LessUnderstoodV2(),
+    '10-weekly-suggestion': const SuggestionV2(),
+    '11-skills-hub': const SkillsHubV2(),
+    '12-skill-detail': const SkillDetailV2(),
     '14-usefulfor-after': const UsefulForRedesign(),
     '16-why-after': const WhyRefined(picked: -1),
     '17-why-after-picked': const WhyRefined(),

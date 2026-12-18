@@ -340,18 +340,18 @@ class UsefulForRedesign extends StatelessWidget {
           ),
           ListView(
             physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(20, top + 8, 20, 30),
+            padding: EdgeInsets.fromLTRB(20, top + 4, 20, 20),
             children: [
               backRow(context, ''),
               Center(
                 child: SizedBox(
                   width: 240,
-                  height: 150,
+                  height: 124,
                   child: CustomPaint(
                     painter: _Orbit(sk.hues, p.isDark),
                     child: Center(
                       child: SkillBadge(sk.hues, Icons.alt_route_rounded,
-                          size: 78),
+                          size: 70),
                     ),
                   ),
                 ),
@@ -369,9 +369,9 @@ class UsefulForRedesign extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: AppText.body(size: 16, height: 1.45, color: p.inkMuted),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 18),
               Pane(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -411,9 +411,9 @@ class UsefulForRedesign extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               Pane(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -425,9 +425,26 @@ class UsefulForRedesign extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
-              Chunky('Continua il percorso', color: hue),
+              const SizedBox(height: 110),
             ],
+          ),
+          // The way on stays put; the page passes under it into a fade.
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: EdgeInsets.fromLTRB(20, 34, 20, MediaQuery.paddingOf(context).bottom + 8),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [p.surface.withValues(alpha: 0), p.surface, p.surface],
+                  stops: const [0, 0.45, 1],
+                ),
+              ),
+              child: Chunky('Continua il percorso', color: hue),
+            ),
           ),
         ],
       ),
@@ -496,7 +513,7 @@ class _Step extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(top: 2, bottom: last ? 8 : 18),
+              padding: EdgeInsets.only(top: 2, bottom: last ? 8 : 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
