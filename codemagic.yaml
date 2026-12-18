@@ -65,6 +65,9 @@ workflows:
           # what the app writes down for it.
           WIDGET_BUNDLE_ID: "com.astuto.app.AstutWidget"
           APP_GROUP: "group.com.astuto.app"
+          # Fetch only the latest commit: the full history is over 1 GB
+          # and the build machine kept losing the connection mid-clone.
+          CM_CLONE_DEPTH: 1
           # RevenueCat's public SDK keys. They identify the app and grant
           # nothing, which is why they ship inside the binary — unlike the
           # secret key (sk_), which is for a server and must never be here.
