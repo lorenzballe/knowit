@@ -13334,6 +13334,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too high'**
   String get crowdTooHigh;
+
+  /// Subject path: a level's node.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {n}'**
+  String subjLevelNode(int n);
+
+  /// Subject path: how far to the next level. A card read is 1 point, a right answer 2 more.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} points to level {next}'**
+  String subjLevelToNext(int n, int next);
+
+  /// Subject path: the button that narrows the cards to this subject.
+  ///
+  /// In en, this message translates to:
+  /// **'Read {subject}'**
+  String subjLevelRead(String subject);
+
+  /// Subject path: under a level already passed.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get subjLevelDone;
+
+  /// Level-up moment: the line over the title.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject}, level {n}'**
+  String subjLevelUpLine(String subject, int n);
+
+  /// Level-up moment: the title, with the tier name.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {tier}.'**
+  String subjLevelUpTitle(String tier);
+
+  /// Level-up moment: the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get subjLevelUpGo;
+
+  /// Subject tier for levels 1-2.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious'**
+  String get subjTier1;
+
+  /// Subject tier for levels 3-4.
+  ///
+  /// In en, this message translates to:
+  /// **'Keen'**
+  String get subjTier2;
+
+  /// Subject tier for levels 5-6.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get subjTier3;
+
+  /// Subject tier for levels 7-8.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholar'**
+  String get subjTier4;
+
+  /// Subject tier for levels 9-10.
+  ///
+  /// In en, this message translates to:
+  /// **'Master'**
+  String get subjTier5;
 }
 
 class _AppLocalizationsDelegate

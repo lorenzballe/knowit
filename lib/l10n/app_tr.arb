@@ -2202,5 +2202,17 @@
   "crowdAverage": "Ortalama tahmin: {value}",
   "crowdSameSide": "%{pct} senin tarafında",
   "crowdTooLow": "Çok düşük",
-  "crowdTooHigh": "Çok yüksek"
+  "crowdTooHigh": "Çok yüksek",
+  "subjLevelNode": "Level {n}",
+  "subjLevelToNext": "{n} points to level {next}",
+  "subjLevelRead": "Read {subject}",
+  "subjLevelDone": "Done",
+  "subjLevelUpLine": "{subject}, level {n}",
+  "subjLevelUpTitle": "You're {tier}.",
+  "subjLevelUpGo": "Continue",
+  "subjTier1": "Curious",
+  "subjTier2": "Keen",
+  "subjTier3": "Expert",
+  "subjTier4": "Scholar",
+  "subjTier5": "Master"
 }
