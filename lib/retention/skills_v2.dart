@@ -30,7 +30,7 @@ class SkillsHubV2 extends StatelessWidget {
     return Scene(
       children: [
         const SizedBox(height: 10),
-        kicker('Il tuo viaggio', p.inkMuted),
+        Text('Il tuo viaggio', style: AppText.body(size: 15, weight: FontWeight.w600, color: p.inkMuted)),
         const SizedBox(height: 6),
         Text('Abilità', style: AppText.display(size: 44, height: 1, spacing: -1.2, color: p.ink)),
         const SizedBox(height: 6),
@@ -42,18 +42,16 @@ class SkillsHubV2 extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
-            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [mix(hues.first, Colors.white, 0.05), mix(hues.last, Colors.black, 0.15)]),
-            boxShadow: [BoxShadow(color: hues.last.withValues(alpha: 0.35), blurRadius: 30, offset: const Offset(0, 14))],
+            color: top.$1.colour,
+            
           ),
           child: Stack(children: [
-            Glow(const Alignment(1, 1), hues.last, radius: 1.0, alpha: 0.6),
-            Glow(const Alignment(-1, -1), Colors.white, radius: 1.1, alpha: 0.25),
             Padding(
               padding: const EdgeInsets.all(22),
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    kicker('La più allenata', Colors.white.withValues(alpha: 0.8)),
+                    Text('La più allenata', style: AppText.body(size: 14, weight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.85))),
                     const Spacer(),
                     Text(top.$3, style: AppText.display(size: 30, height: 1.02, spacing: -0.6, color: Colors.white)),
                     const SizedBox(height: 6),
@@ -160,35 +158,18 @@ class SkillDetailV2 extends StatelessWidget {
     ];
     return Scene(
       pad: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-      layers: [
-        Positioned(
-          left: 0,
-          right: 0,
-          top: 0,
-          height: 380,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [hues.first.withValues(alpha: p.isDark ? 0.45 : 0.35), hues.last.withValues(alpha: p.isDark ? 0.15 : 0.1), p.surface.withValues(alpha: 0)],
-              ),
-            ),
-          ),
-        ),
-      ],
       children: [
         Row(children: [roundBtn(context, Icons.arrow_back_ios_new_rounded), const Spacer(), roundBtn(context, Icons.ios_share_rounded)]),
         const SizedBox(height: 10),
         Center(
-          child: fitRing(150, s.progress, hues, 12, Colors.white.withValues(alpha: p.isDark ? 0.12 : 0.5),
+          child: fitRing(150, s.progress, [sk.colour, sk.colour], 10, p.line,
               child: Container(
                 width: 104,
                 height: 104,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: hues),
-                  boxShadow: [BoxShadow(color: darker(hues.last, 0.35), offset: const Offset(0, 7)), BoxShadow(color: hues.first.withValues(alpha: 0.5), blurRadius: 30)],
+                  color: sk.colour,
+                  boxShadow: [BoxShadow(color: darker(sk.colour, 0.3), offset: const Offset(0, 6))],
                 ),
                 child: const Icon(Icons.alt_route_rounded, size: 48, color: Colors.white),
               )),
@@ -196,7 +177,7 @@ class SkillDetailV2 extends StatelessWidget {
         const SizedBox(height: 14),
         Center(child: Text(s.name, style: AppText.display(size: 32, spacing: -0.8, color: p.ink))),
         const SizedBox(height: 4),
-        Center(child: Text('Livello ${s.level} · ${s.tier} · ${s.left} carte al ${s.level + 1}', style: AppText.body(size: 14, weight: FontWeight.w600, color: tone))),
+        Center(child: Text('Livello ${s.level}, ${s.tier.toLowerCase()}. Mancano ${s.left} carte al ${s.level + 1}.', style: AppText.body(size: 14, weight: FontWeight.w600, color: tone))),
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
@@ -211,8 +192,8 @@ class SkillDetailV2 extends StatelessWidget {
                     height: 34,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: steps[i].$2 == 0 ? null : LinearGradient(colors: hues),
-                      color: steps[i].$2 == 0 ? p.line : null,
+                      
+                      color: steps[i].$2 == 0 ? p.line : sk.colour,
                     ),
                     child: Icon(steps[i].$2 == 1 ? Icons.check_rounded : steps[i].$2 == 2 ? Icons.play_arrow_rounded : Icons.lock_rounded, size: 18, color: steps[i].$2 == 0 ? p.inkFaint : Colors.white),
                   ),
@@ -225,7 +206,7 @@ class SkillDetailV2 extends StatelessWidget {
         ),
         const SizedBox(height: 18),
         Row(children: [
-          kicker('I libri per questa abilità', p.inkMuted),
+          Text('Libri per allenarla', style: AppText.display(size: 20, color: p.ink)),
           const Spacer(),
           Text('Vedi tutti', style: AppText.body(size: 13, weight: FontWeight.w700, color: p.ink)),
         ]),
@@ -275,7 +256,7 @@ class _Book extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 margin: const EdgeInsets.only(bottom: 6),
                 decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6)),
-                child: Text('INIZIA QUI', style: AppText.label(size: 12, spacing: 0.5, weight: FontWeight.w800, color: hues.last)),
+                child: Text('Inizia qui', style: AppText.body(size: 12, weight: FontWeight.w800, color: hues.last)),
               ),
             Text(title, style: AppText.display(size: 15, height: 1.08, color: Colors.white)),
             const Spacer(),

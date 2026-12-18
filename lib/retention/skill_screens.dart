@@ -320,53 +320,24 @@ class UsefulForRedesign extends StatelessWidget {
       backgroundColor: p.surface,
       body: Stack(
         children: [
-          Positioned(
-            top: -180,
-            left: -120,
-            right: -120,
-            child: Container(
-              height: 560,
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  colors: [
-                    hue.withValues(alpha: p.isDark ? 0.40 : 0.28),
-                    sk.hues.last.withValues(alpha: p.isDark ? 0.10 : 0.06),
-                    p.surface.withValues(alpha: 0),
-                  ],
-                  stops: const [0, 0.55, 1],
-                ),
-              ),
-            ),
-          ),
           ListView(
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.fromLTRB(20, top + 4, 20, 20),
             children: [
               backRow(context, ''),
-              Center(
-                child: SizedBox(
-                  width: 240,
-                  height: 124,
-                  child: CustomPaint(
-                    painter: _Orbit(sk.hues, p.isDark),
-                    child: Center(
-                      child: SkillBadge(sk.hues, Icons.alt_route_rounded,
-                          size: 70),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Center(child: eyebrow(context, 'Utile per', tone)),
+              const SizedBox(height: 18),
+              Row(children: [
+                SkillBadge([hue, hue], Icons.alt_route_rounded, size: 56),
+                const SizedBox(width: 14),
+                Text('Utile per', style: AppText.body(size: 15, weight: FontWeight.w600, color: tone)),
+              ]),
               const SizedBox(height: 8),
               Text('Decidere meglio',
-                  textAlign: TextAlign.center,
                   style: AppText.display(
                       size: 38, height: 1.02, spacing: -0.8, color: p.ink)),
               const SizedBox(height: 10),
               Text(
                 'Scegliere quando conta: lavoro, soldi, salute. Senza farsi fregare dal proprio cervello.',
-                textAlign: TextAlign.center,
                 style: AppText.body(size: 16, height: 1.45, color: p.inkMuted),
               ),
               const SizedBox(height: 18),
@@ -375,7 +346,7 @@ class UsefulForRedesign extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    eyebrow(context, 'Alla fine saprai'),
+                    Text('Cosa saprai fare', style: AppText.display(size: 18, color: p.ink)),
                     const SizedBox(height: 12),
                     for (final t in const [
                       'Accorgerti quando un numero ti sta ancorando',
@@ -417,7 +388,7 @@ class UsefulForRedesign extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    eyebrow(context, 'Il percorso · 3 tappe'),
+                    Text('Tre tappe', style: AppText.display(size: 18, color: p.ink)),
                     const SizedBox(height: 14),
                     for (int i = 0; i < steps.length; i++)
                       _Step(steps[i].$1, steps[i].$2, hue,

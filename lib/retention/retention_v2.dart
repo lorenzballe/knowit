@@ -366,8 +366,6 @@ class CardLevelV2 extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 14),
-        Center(child: Text('Il livello vive accanto alla materia: mai sopra i simboli della carta.', textAlign: TextAlign.center, style: AppText.body(size: 13, color: p.inkMuted))),
       ],
     );
   }
