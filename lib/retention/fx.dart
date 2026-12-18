@@ -70,15 +70,9 @@ class FitRing extends CustomPainter {
       ).createShader(r);
     canvas.drawArc(r, 0, sweep, false, arc);
     canvas.drawCircle(Offset(c.dx + rad, c.dy), width / 2, Paint()..color = colors.first);
-    // The head: a disc with a shadow cast forward.
+    // The head: a plain disc; no cast shadow, which smudged the start cap
+    // on a ring that was nearly full.
     final Offset head = c + Offset(math.cos(sweep), math.sin(sweep)) * rad;
-    canvas.drawCircle(
-      head + Offset(math.cos(sweep + math.pi / 2), math.sin(sweep + math.pi / 2)) * 2,
-      width / 2,
-      Paint()
-        ..color = Colors.black.withValues(alpha: 0.35)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-    );
     canvas.drawCircle(head, width / 2, Paint()..color = colors.last);
     canvas.restore();
   }
