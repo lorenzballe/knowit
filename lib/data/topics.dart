@@ -54,13 +54,13 @@ Color inkOn(Color colour) =>
 /// On a dark ground the colour is returned as it is. On a light one the pale
 /// hues (yellow, lime, the near-white of Thinking) are walked towards black
 /// until they stand off the ground by at least 3:1, so a mark in that colour
-/// never fades into the cream.
-Color legibleOn(Color colour, Color ground) {
+/// never fades into the cream. Text set small asks [min] 4.5.
+Color legibleOn(Color colour, Color ground, {double min = 3.0}) {
   if (ground.computeLuminance() < 0.5) return colour;
   final double g = ground.computeLuminance();
   double contrast(Color c) => (g + 0.05) / (c.computeLuminance() + 0.05);
   Color c = colour;
-  for (double t = 0.08; contrast(c) < 3.0 && t <= 0.8; t += 0.08) {
+  for (double t = 0.08; contrast(c) < min && t <= 0.8; t += 0.08) {
     c = Color.lerp(colour, Colors.black, t)!;
   }
   return c;
