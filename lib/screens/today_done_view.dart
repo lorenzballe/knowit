@@ -220,9 +220,29 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// (the owner asked for the card a little higher, December 2026).
   static const double _airTop = 4;
 
-  /// How far the card's middle sits from the stage's: up, by half the
-  /// difference between the room above it and below.
-  static const double _lift = (_airTop - _air) / 2;
+  /// The card also rises into the slack under the status bar: on a phone
+  /// whose top inset is the notch's or the island's (47, 59, 62) there are
+  /// a good dozen points under it that nothing is drawn in, and on one
+  /// with a plain status bar (20) a few. The owner asked for the shelf
+  /// higher once more (December 2026): up to [_riseMost], always at least
+  /// [_riseLeast], never into the bar itself.
+  static const double _riseLeast = 6;
+  static const double _riseMost = 14;
+
+  /// The rise for a screen whose top inset is [top].
+  static double riseFor(double top) =>
+      (top - 34).clamp(_riseLeast, _riseMost).toDouble();
+
+  /// This screen's rise, as the last layout found it.
+  double _rise = _riseLeast;
+
+  /// The stage's height, as the last layout found it.
+  double _stageHeight = 0;
+
+  /// How far the card's middle sits from the stage's: its top [_airTop]
+  /// under the stage's, less the rise, whatever room is left under it (a
+  /// card held by the width leaves the slack below, not above).
+  double get _lift => _airTop - _rise + (_cardHeight - _stageHeight) / 2;
 
   /// What the card leaves at each side. The canvas gives it 39, which on a
   /// screen taller than the canvas leaves the card floating in the middle
@@ -749,7 +769,15 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // (Taking the drawn cards' pictures' taller proportion instead made
         // every card narrower and its words smaller on a phone short of
         // room, and the owner liked the shelf less: the shape stays.)
-        final double room = math.max(0, box.maxHeight - _airTop - _air);
+        // The phone's own inset: the Today page has taken it off its
+        // MediaQuery by here.
+        _rise = riseFor(
+          MediaQueryData.fromView(View.of(context)).viewPadding.top,
+        );
+        final double room = math.max(
+          0,
+          box.maxHeight - _airTop - _air + _rise,
+        );
         final double width = math.min(
           box.maxWidth - _side * 2,
           room * _artWidth / _artHeight,
@@ -758,6 +786,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
         _cardHeight = math.min(room, width * _artHeight / _artWidth * 1.25);
         _learnTags(deck);
         final Size stage = Size(box.maxWidth, box.maxHeight);
+        _stageHeight = box.maxHeight;
 
         // Painted furthest-from-the-front first, so the front card is on
         // top, and only what could actually be on screen.
