@@ -13,7 +13,6 @@ import '../widgets/profile_menu.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/sheet_actions.dart' show SheetTonal;
 import '../widgets/ui.dart' show BackCircle;
-import 'saved_screen.dart';
 import '../widgets/remote_message.dart';
 
 /// The reader's own shelves of books: the list kept to read later, the
@@ -103,35 +102,13 @@ class _Page extends StatelessWidget {
   }
 }
 
-/// The reader's library: their books and their cards, each shelf a row
-/// with how many it holds.
+/// The reader's library: their books only (the owner, 18 December 2026);
+/// saved and liked cards live on Profile. Each shelf a row with its count.
 class ReaderLibraryScreen extends StatelessWidget {
   const ReaderLibraryScreen({super.key, required this.app, this.onBackToToday});
 
   final AppState app;
   final VoidCallback? onBackToToday;
-
-  void _openCards(BuildContext context, Shelf shelf) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (routeContext) => Scaffold(
-          backgroundColor: context.p.surface,
-          body: SafeArea(
-            child: SavedScreen(
-              app: app,
-              shelf: shelf,
-              onBack: () => Navigator.of(routeContext).pop(),
-              onBackToToday:
-                  onBackToToday ??
-                  () => Navigator.of(
-                    routeContext,
-                  ).popUntil((route) => route.isFirst),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   void _openBooks(BuildContext context, BookShelf shelf) {
     Navigator.of(context).push(
@@ -173,25 +150,6 @@ class ReaderLibraryScreen extends StatelessWidget {
                   BookShelf.finished,
                   ProfileMarks.finished,
                   l.libraryFinished,
-                ),
-              ],
-            ),
-            ProfileHeader(l.yourCards, top: 30, bottom: 12),
-            ProfileBox(
-              children: [
-                ProfileRow(
-                  key: const ValueKey('library-saved-cards'),
-                  mark: ProfileMarks.bookmark,
-                  label: l.saved,
-                  value: n(app.savedIds.length),
-                  onTap: () => _openCards(context, Shelf.saved),
-                ),
-                ProfileRow(
-                  key: const ValueKey('library-liked-cards'),
-                  mark: ProfileMarks.heart,
-                  label: l.liked,
-                  value: n(app.likedIds.length),
-                  onTap: () => _openCards(context, Shelf.liked),
                 ),
               ],
             ),

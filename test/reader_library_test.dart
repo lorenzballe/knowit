@@ -54,19 +54,13 @@ void main() {
       'library-myList',
       'library-started',
       'library-finished',
-      'library-saved-cards',
-      'library-liked-cards',
     ]) {
       expect(find.byKey(ValueKey(k)), findsOneWidget);
     }
     expect(find.text('My list'), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('library-saved-cards')),
-        matching: find.text('2'),
-      ),
-      findsOneWidget,
-    );
+    // Books only: saved and liked cards live on Profile.
+    expect(find.byKey(const ValueKey('library-saved-cards')), findsNothing);
+    expect(find.byKey(const ValueKey('library-liked-cards')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('library-myList')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('library-grid')), findsOneWidget);
