@@ -44,32 +44,42 @@ void main() {
       final f = File('web/cards/covers/${url.pathSegments.last}');
       return MemoryImage(f.existsSync() ? f.readAsBytesSync() : Uint8List(0));
     });
-    tester.view.physicalSize = const Size(402, 874) * 3;
     tester.view.devicePixelRatio = 3;
     Future<void> shot(Widget home, String name) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: const Locale('en'),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          theme: buildAstutoTheme(Brightness.dark),
-          debugShowCheckedModeBanner: false,
-          home: home,
-        ),
-      );
-      for (final Element e in find.byType(Image).evaluate().toList()) {
-        await tester.runAsync(
-          () => precacheImage((e.widget as Image).image, e, onError: (_, _) {})
-              .timeout(const Duration(seconds: 10), onTimeout: () {}),
-        );
+      for (final (Size size, String sz) in [
+        (const Size(402, 874), ''),
+        (const Size(375, 667), '-small'),
+      ]) {
+        for (final Brightness br in Brightness.values) {
+          tester.view.physicalSize = size * 3;
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: Locale(Platform.environment['LANG_SHOT'] ?? 'en'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              theme: buildAstutoTheme(br),
+              debugShowCheckedModeBanner: false,
+              home: home,
+            ),
+          );
+          for (final Element e in find.byType(Image).evaluate().toList()) {
+            await tester.runAsync(
+              () => precacheImage(
+                (e.widget as Image).image,
+                e,
+                onError: (_, _) {},
+              ).timeout(const Duration(seconds: 10), onTimeout: () {}),
+            );
+          }
+          for (int f = 0; f < 8; f++) {
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('$out/$name$sz-${br.name}.png'),
+          );
+        }
       }
-      for (int f = 0; f < 8; f++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      await expectLater(
-        find.byType(MaterialApp),
-        matchesGoldenFile('$out/$name.png'),
-      );
     }
 
     final AppState empty = await readyApp();

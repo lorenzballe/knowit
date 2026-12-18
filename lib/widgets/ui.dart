@@ -220,7 +220,7 @@ class BackCircle extends StatelessWidget {
                       height: 38,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(color: context.p.line),
+                        color: context.p.ink.withValues(alpha: 0.07),
                       ),
                       alignment: Alignment.center,
                       child: arrow,
