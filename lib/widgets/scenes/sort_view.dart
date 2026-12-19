@@ -11,8 +11,9 @@ import '../../theme.dart';
 /// two piles.
 ///
 /// It fills the height it is given: the deck on top taking whatever is
-/// left, the two piles as trays at the foot. A slip is a little raised card
-/// of the card's own colour, ink-edged like the card itself. Thrown, it is
+/// left, the two piles as trays at the foot. A slip is a little raised card,
+/// a slab a shade off the card's colour standing on a darker edge like the
+/// card itself; nothing in the scene is drawn with an outline. Thrown, it is
 /// stamped with the reader's call, turns over to its dark side to say where
 /// it really belongs, and drops into the tray it was thrown at. When the
 /// last one is in, the trays rise into two columns, the wrong calls walk
@@ -300,7 +301,7 @@ class _SortSceneViewState extends State<SortSceneView>
   // ───────────────────────── the deck and the trays ─────────────────────────
 
   /// How tall the trays are, and the deck's room above them.
-  double _trayH(Size size) => (size.height * 0.16).clamp(50.0, 66.0);
+  double _trayH(Size size) => (size.height * 0.17).clamp(52.0, 72.0);
 
   List<Widget> _play(BuildContext context, Size size) {
     final ink = widget.ink;
@@ -353,6 +354,25 @@ class _SortSceneViewState extends State<SortSceneView>
           (toward > _throwAt ? 0.15 : 0);
     }
 
+    // Both pile names at one size: the largest at which each fits its tray
+    // beside its arrow and tally.
+    final roomFull = trays[SortSide.left]!.width - 14 * 2 - 22 - 28 - 16;
+    // A narrow tray drops its arrow before it shrinks its name: the slip
+    // carries the arrows too.
+    final arrows = roomFull >= 72;
+    final nameRoom = arrows ? roomFull : roomFull + 22 + 8;
+    var nameSize = 24.0;
+    for (final side in SortSide.values) {
+      final w = _measure(
+        _s.nameOf(side),
+        AppText.display(size: nameSize, weight: FontWeight.w800),
+        double.infinity,
+        1,
+      ).width;
+      if (w > nameRoom) nameSize = nameSize * nameRoom / w;
+    }
+    nameSize = nameSize.clamp(13.0, 24.0);
+
     final out = <Widget>[];
 
     // The slips under the top one, back to front, rising as it leaves.
@@ -388,6 +408,8 @@ class _SortSceneViewState extends State<SortSceneView>
               scale: 1 + bump,
               child: _Tray(
                 name: _s.nameOf(side),
+                nameSize: nameSize,
+                arrows: arrows,
                 side: side,
                 count: count,
                 lit: lit(side),
@@ -615,7 +637,33 @@ class _SortSceneViewState extends State<SortSceneView>
         : math.min(miniH + 8, (avail - miniH) / (most - 1));
     final pitch = pitchFor(mostTrue);
     final calledPitch = pitchFor(mostCalled);
-    final textSize = math.min(miniH * 0.42, calledPitch - 9).clamp(12.0, 26.0);
+    // One size for every slip in the piles: the largest at which each
+    // fits beside a wrong call's tab, on two lines where a slip is tall.
+    // Two lines when the longest needs them; a slip that fits on one
+    // keeps one, and its type stays the size of the rest.
+    const lines = 2;
+    var textSize = math
+        .min(math.min(miniH * 0.34, (miniH - 12) / 2.3), calledPitch - 9)
+        .clamp(12.0, 24.0);
+    final tab = textSize * 0.8 + 14;
+    bool fits(double size) => List.generate(n, (i) => i).every((i) {
+      final item = items[i];
+      final room = colW - 12 - 6 - (_calls[i] != item.pile ? tab : 0);
+      final st = AppText.display(size: size, weight: FontWeight.w700, height: 1.1);
+      final words = item.text.split(' ');
+      if (words.any((w) => _measure(w, st, double.infinity, 1).width > room)) {
+        return false;
+      }
+      final p = TextPainter(
+        text: TextSpan(text: item.text, style: st),
+        textDirection: TextDirection.ltr,
+        maxLines: lines,
+      )..layout(maxWidth: room);
+      return !p.didExceedMaxLines;
+    });
+    while (textSize > 12 && !fits(textSize)) {
+      textSize -= 0.5;
+    }
 
     double ease(double a, double b, [Curve c = Curves.easeOutCubic]) =>
         c.transform(((t - a) / (b - a)).clamp(0.0, 1.0));
@@ -667,20 +715,19 @@ class _SortSceneViewState extends State<SortSceneView>
                     ),
                     child: Center(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
-                        ),
+                        height: 44,
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(99),
-                          border: Border.all(color: ink, width: 2),
+                          color: ink,
                         ),
                         child: Text(
                           context.l10n.sceneTryAgain,
                           style: AppText.body(
-                            size: 13,
-                            weight: FontWeight.w700,
-                            color: ink,
+                            size: 15,
+                            weight: FontWeight.w800,
+                            color: ground,
                           ),
                         ),
                       ),
@@ -705,10 +752,7 @@ class _SortSceneViewState extends State<SortSceneView>
           height: headH,
           child: Opacity(
             opacity: headIn,
-            child: Container(
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: ink, width: 2.5)),
-              ),
+            child: Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -729,13 +773,22 @@ class _SortSceneViewState extends State<SortSceneView>
                   ),
                   Opacity(
                     opacity: countIn,
-                    child: Text(
-                      '${trueCount[side]}',
-                      style: AppText.display(
-                        size: 22,
-                        weight: FontWeight.w800,
-                        height: 1,
+                    child: Container(
+                      width: 30,
+                      height: 30,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
                         color: ink,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '${trueCount[side]}',
+                        style: AppText.display(
+                          size: 16,
+                          weight: FontWeight.w800,
+                          height: 1,
+                          color: ground,
+                        ),
                       ),
                     ),
                   ),
@@ -793,10 +846,11 @@ class _SortSceneViewState extends State<SortSceneView>
                   child: _Mini(
                     text: item.text,
                     textSize: textSize,
+                    lines: lines,
                     // Only a pile that overlaps needs its word at the top.
-                    centred: calledPitch >= miniH,
+                    centred: (t >= 0.84 ? pitch : calledPitch) >= miniH,
                     // Room for a second line: what the reader had said.
-                    said: wrong && miniH >= 56
+                    said: wrong && miniH >= textSize * (1.12 * lines + 0.32) + 24
                         ? '${context.l10n.sceneYou}: ${_s.nameOf(call).toUpperCase()}'
                         : null,
                     wrong: wrong,
@@ -835,11 +889,17 @@ class _Paper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = BorderRadius.circular(18);
+    final r = BorderRadius.circular(20);
+    // No rule round it: the slip is a slab a shade off the card, standing
+    // on a darker edge like the card itself.
+    final dark = ground == ink;
+    final face = dark
+        ? ink
+        : Color.alphaBlend(ink.withValues(alpha: 0.1), ground);
     return Container(
       decoration: BoxDecoration(
         borderRadius: r,
-        color: edge ?? ink,
+        color: edge ?? Color.alphaBlend(ink.withValues(alpha: 0.32), ground),
         boxShadow: shadow
             ? const [
                 BoxShadow(
@@ -852,11 +912,7 @@ class _Paper extends StatelessWidget {
       ),
       padding: const EdgeInsets.only(bottom: 5),
       child: Container(
-        decoration: BoxDecoration(
-          color: ground,
-          borderRadius: r,
-          border: Border.all(color: ink, width: 2),
-        ),
+        decoration: BoxDecoration(color: face, borderRadius: r),
         child: ClipRRect(borderRadius: r, child: child),
       ),
     );
@@ -874,7 +930,11 @@ class _Front extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final item = scene.items[index];
-    final small = AppText.label(size: 10.5, color: ink.withValues(alpha: 0.62));
+    final small = AppText.label(
+      size: 12,
+      weight: FontWeight.w700,
+      color: ink.withValues(alpha: 0.7),
+    );
     return LayoutBuilder(
       builder: (context, slip) {
         // A slip drawn small, on a card shown in a shelf rather than on the
@@ -886,6 +946,7 @@ class _Front extends StatelessWidget {
         final bool head = !h.isFinite || h >= 96 * scale;
         final bool hint = !h.isFinite || h >= 150 * scale;
         final bool roomy = head;
+        final strong = small.copyWith(fontWeight: FontWeight.w800, color: ink);
         return Padding(
           padding: EdgeInsets.fromLTRB(18, roomy ? 14 : 6, 18, roomy ? 12 : 6),
           child: Column(
@@ -921,8 +982,6 @@ class _Front extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Container(height: 1.5, color: ink.withValues(alpha: 0.2)),
               ],
               // The word and its note as one block in the middle of the slip,
               // the word as large as the room allows: a poster on a tall phone.
@@ -971,12 +1030,12 @@ class _Front extends StatelessWidget {
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    Text('← ', style: small.copyWith(letterSpacing: 0)),
+                    Text('← ', style: strong.copyWith(letterSpacing: 0)),
                     Text(
                       context.l10n.sceneSwipeHint.toUpperCase(),
-                      style: small,
+                      style: strong,
                     ),
-                    Text(' →', style: small.copyWith(letterSpacing: 0)),
+                    Text(' →', style: strong.copyWith(letterSpacing: 0)),
                   ],
                 ),
               ],
@@ -1010,8 +1069,9 @@ class _Back extends StatelessWidget {
     final item = scene.items[index];
     final right = call == item.pile;
     final small = AppText.label(
-      size: 10.5,
-      color: ground.withValues(alpha: 0.7),
+      size: 12,
+      weight: FontWeight.w700,
+      color: ground.withValues(alpha: 0.75),
     );
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 12, 14, 14),
@@ -1035,8 +1095,6 @@ class _Back extends StatelessWidget {
               _Mark(right: right, color: ground, size: 26),
             ],
           ),
-          const SizedBox(height: 6),
-          Container(height: 1.5, color: ground.withValues(alpha: 0.25)),
           Expanded(
             child: LayoutBuilder(
               // The wrong call is said in words only where there is room
@@ -1126,20 +1184,19 @@ class _Stamp extends StatelessWidget {
           child: Transform.scale(
             scale: scale,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                color: ground.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: ink, width: 3.5),
+                color: ink,
+                borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 text.toUpperCase(),
                 style: AppText.display(
-                  size: 24,
+                  size: 26,
                   weight: FontWeight.w900,
                   height: 1,
                   spacing: 1.2,
-                  color: ink,
+                  color: ground,
                 ),
               ),
             ),
@@ -1156,10 +1213,14 @@ class _Tray extends StatelessWidget {
   final SortSide side;
   final int count;
   final double lit;
+  final double nameSize;
+  final bool arrows;
   final Color ink;
   final Color ground;
   final VoidCallback onTap;
   const _Tray({
+    required this.nameSize,
+    required this.arrows,
     required this.name,
     required this.side,
     required this.count,
@@ -1173,14 +1234,18 @@ class _Tray extends StatelessWidget {
   Widget build(BuildContext context) {
     // The fill comes up with the drag; the type flips at once at half way,
     // so it is never a mid-tone on a mid-tone.
-    final fill = Color.lerp(ground, ink, lit)!;
+    final fill = Color.lerp(
+      Color.alphaBlend(ink.withValues(alpha: 0.12), ground),
+      ink,
+      lit,
+    )!;
     final fg = lit > 0.5 ? ground : ink;
     final left = side == SortSide.left;
     final arrow = Text(
       left ? '←' : '→',
       style: AppText.body(
-        size: 20,
-        weight: FontWeight.w700,
+        size: 22,
+        weight: FontWeight.w800,
         height: 1,
         color: fg,
       ),
@@ -1188,8 +1253,8 @@ class _Tray extends StatelessWidget {
     final label = Expanded(
       child: _FitText(
         text: name,
-        max: 21,
-        min: 13,
+        max: nameSize,
+        min: 12,
         align: left ? Alignment.centerLeft : Alignment.centerRight,
         style: (s) => AppText.display(
           size: s,
@@ -1200,13 +1265,23 @@ class _Tray extends StatelessWidget {
         ),
       ),
     );
-    final tally = Text(
-      '$count',
-      style: AppText.display(
-        size: 15,
-        weight: FontWeight.w800,
-        height: 1,
-        color: fg.withValues(alpha: 0.6),
+    // The tally in a small solid disc, the colours of the tray reversed.
+    final tally = Container(
+      width: 28,
+      height: 28,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: count == 0 ? fg.withValues(alpha: 0.14) : fg,
+        shape: BoxShape.circle,
+      ),
+      child: Text(
+        '$count',
+        style: AppText.display(
+          size: 15,
+          weight: FontWeight.w800,
+          height: 1,
+          color: count == 0 ? fg.withValues(alpha: 0.7) : fill,
+        ),
       ),
     );
     return Semantics(
@@ -1221,15 +1296,13 @@ class _Tray extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               color: fill,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: ink, width: 2),
+              borderRadius: BorderRadius.circular(18),
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             child: Row(
               children: left
                   ? [
-                      arrow,
-                      const SizedBox(width: 8),
+                      if (arrows) ...[arrow, const SizedBox(width: 8)],
                       label,
                       const SizedBox(width: 8),
                       tally,
@@ -1238,8 +1311,7 @@ class _Tray extends StatelessWidget {
                       tally,
                       const SizedBox(width: 8),
                       label,
-                      const SizedBox(width: 8),
-                      arrow,
+                      if (arrows) ...[const SizedBox(width: 8), arrow],
                     ],
             ),
           ),
@@ -1255,6 +1327,7 @@ class _Mini extends StatelessWidget {
   final String text;
   final String? said;
   final double textSize;
+  final int lines;
   final bool centred;
   final bool wrong;
   final double mark;
@@ -1263,6 +1336,7 @@ class _Mini extends StatelessWidget {
   const _Mini({
     required this.text,
     required this.textSize,
+    this.lines = 1,
     required this.wrong,
     this.said,
     this.centred = false,
@@ -1273,25 +1347,17 @@ class _Mini extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final r = BorderRadius.circular(10);
+    final r = BorderRadius.circular(14);
     return Container(
       decoration: BoxDecoration(
-        color: ink,
+        color: Color.alphaBlend(ink.withValues(alpha: 0.3), ground),
         borderRadius: r,
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x22000000),
-            blurRadius: 8,
-            offset: Offset(0, 4),
-          ),
-        ],
       ),
       padding: const EdgeInsets.only(bottom: 3),
       child: Container(
         decoration: BoxDecoration(
-          color: ground,
+          color: Color.alphaBlend(ink.withValues(alpha: 0.1), ground),
           borderRadius: r,
-          border: Border.all(color: ink, width: 1.5),
         ),
         child: ClipRRect(
           borderRadius: r,
@@ -1307,20 +1373,16 @@ class _Mini extends StatelessWidget {
                         ? MainAxisAlignment.center
                         : MainAxisAlignment.start,
                     children: [
-                      SizedBox(
-                        height: textSize * 1.2,
-                        child: _FitText(
-                          text: text,
-                          max: textSize,
-                          min: 10,
-                          align: Alignment.topLeft,
-                          style: (s) => AppText.display(
-                            size: s,
-                            weight: FontWeight.w700,
-                            height: 1.15,
-                            spacing: -0.2,
-                            color: ink,
-                          ),
+                      Text(
+                        text,
+                        maxLines: lines,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.display(
+                          size: textSize,
+                          weight: FontWeight.w700,
+                          height: 1.1,
+                          spacing: -0.2,
+                          color: ink,
                         ),
                       ),
                       if (said != null)
@@ -1333,8 +1395,9 @@ class _Mini extends StatelessWidget {
                             softWrap: false,
                             style:
                                 AppText.label(
-                                  size: 9.5,
-                                  color: ink.withValues(alpha: 0.7),
+                                  size: 12,
+                                  weight: FontWeight.w700,
+                                  color: ink.withValues(alpha: 0.75),
                                 ).copyWith(
                                   decoration: TextDecoration.lineThrough,
                                   decorationColor: ink.withValues(alpha: 0.7),
@@ -1347,7 +1410,7 @@ class _Mini extends StatelessWidget {
               ),
               if (wrong)
                 Container(
-                  width: (textSize + 12) * mark.clamp(0.0, 1.2),
+                  width: (textSize * 0.8 + 14) * mark.clamp(0.0, 1.2),
                   color: ink,
                   alignment: centred ? Alignment.center : Alignment.topCenter,
                   padding: EdgeInsets.only(top: centred ? 0 : textSize * 0.4),

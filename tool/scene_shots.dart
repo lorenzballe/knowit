@@ -143,10 +143,13 @@ void main() {
               final box = tester.getRect(scene);
               await tester.dragFrom(
                 Offset(box.center.dx, box.top + box.height * 0.35),
-                Offset(i.isEven ? -170 : 170, 0),
+                Offset(i % 3 == 0 ? 170 : -170, 0),
               );
-              await wait(14);
-              if (i == 1) await shoot('2-mid');
+              await wait(i == 1 ? 8 : 48);
+              if (i == 1) {
+                await shoot('2-mid');
+                await wait(40);
+              }
             }
           case StoryScene(:final scenes, :final options):
             final strip = tester.getTopLeft(find.byType(PillCard));
