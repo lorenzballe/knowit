@@ -12,17 +12,17 @@ import '../place_it.dart' show roughNumber;
 
 /// Plays a [CountScene]: bet the number.
 ///
-/// Top to bottom: the giant number with its spaced label, the field the
-/// dots fill, the key to the dots, the bets as a row of chips with a lane
-/// above them for the truth's marker, and the line that lands at the end.
-///
-/// Before the bet the number is a question mark and the field is a faint
-/// sheet of dot paper. A tap on a chip (or a slide along the row, lifted on
-/// one) places the bet. Then, in one movement, the number counts up, the
-/// dots fill the field from the bottom like a glass, and a TRUTH marker
-/// travels along the chips past the smaller bets to where the answer sits.
-/// The gap between it and the reader's chip is how far off they were; the
-/// note of their chip says so in words.
+/// Before the bet the scene is the bet: a big question mark over what is
+/// counted, then the options standing as tall steps, one per order of
+/// magnitude, each with its figure set big at the top. A soft lift runs
+/// along the steps twice on arrival (not with animations off) and a line
+/// at the foot says to tap one. A tap on a step (or a slide along the row,
+/// lifted on one) places the bet. Then, in one movement, the steps settle
+/// into a row of chips at the foot, the field opens above them, the number
+/// counts up, the dots fill the field from the bottom like a glass, and a
+/// TRUTH marker travels along the chips past the smaller bets to where the
+/// answer sits. The gap between it and the reader's chip is how far off
+/// they were; the note of their chip says so in words.
 ///
 /// Until the count has landed, taps anywhere in the scene stay in the
 /// scene: a stray tap must not turn the card over and spoil the bet.
@@ -42,7 +42,7 @@ class CountSceneView extends StatefulWidget {
 }
 
 class _CountSceneViewState extends State<CountSceneView>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   /// The reveal, in one controller: the count runs over the first 78%,
   /// the note settles in over the last part.
   late final AnimationController _run = AnimationController(
@@ -52,6 +52,14 @@ class _CountSceneViewState extends State<CountSceneView>
 
   static const _countEnd = 0.78;
   static const _noteStart = 0.8;
+
+  /// The idle hint: a soft lift runs along the steps, twice, so the bets
+  /// are seen to be the thing to touch. Off with animations off.
+  late final AnimationController _hint = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2600),
+  );
+  bool _hinted = false;
 
   /// The reader's bet, once placed.
   int? _bet;
@@ -74,7 +82,17 @@ class _CountSceneViewState extends State<CountSceneView>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_hinted && !MediaQuery.disableAnimationsOf(context)) {
+      _hinted = true;
+      _hint.repeat(count: 2);
+    }
+  }
+
+  @override
   void dispose() {
+    _hint.dispose();
     _run.dispose();
     super.dispose();
   }
@@ -101,6 +119,9 @@ class _CountSceneViewState extends State<CountSceneView>
   void _place(int i) {
     if (_bet != null) return;
     HapticFeedback.selectionClick();
+    _hint
+      ..stop()
+      ..value = 0;
     setState(() {
       _bet = i;
       _hover = null;
@@ -160,11 +181,12 @@ class _CountSceneViewState extends State<CountSceneView>
     final short = h < 300;
     final bet = _bet;
     final counting = bet != null;
+    final calm = MediaQuery.disableAnimationsOf(context);
 
     // The giant number is sized once, to its final width, so it never
     // jumps as digits arrive.
     final finalText = _fmt(s.answer);
-    final giantMax = short ? 44.0 : (h * 0.17).clamp(52.0, 84.0).toDouble();
+    final giantMax = short ? 46.0 : (h * 0.17).clamp(52.0, 84.0).toDouble();
     final giant = _fit(finalText, w, giantMax);
     final giantStyle = AppText.display(
       size: giant,
@@ -174,8 +196,15 @@ class _CountSceneViewState extends State<CountSceneView>
       color: ink,
     ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
-    final chipH = short ? 46.0 : 54.0;
+    // Before the bet the bets stand as tall steps, one per order of
+    // magnitude, and fill the scene; as the count starts they settle into a
+    // row of chips at the foot and the field opens above them.
+    final settle = counting
+        ? Curves.easeInOutCubic.transform((_run.value / 0.22).clamp(0.0, 1.0))
+        : 0.0;
+    final chipH = short ? 50.0 : 58.0;
     final noteH = short ? 38.0 : 42.0;
+    final keyH = (short ? 22.0 : 26.0) * settle;
     final noteT = ((_run.value - _noteStart) / (1 - _noteStart)).clamp(
       0.0,
       1.0,
@@ -198,21 +227,22 @@ class _CountSceneViewState extends State<CountSceneView>
                   maxLines: 1,
                   softWrap: false,
                   overflow: TextOverflow.visible,
+                  // The question mark is one glyph: it takes the full size.
                   style: counting
                       ? giantStyle
-                      : giantStyle.copyWith(color: ink.withValues(alpha: 0.3)),
+                      : giantStyle.copyWith(fontSize: giantMax * 1.1),
                 ),
-                SizedBox(height: short ? 5 : 8),
+                SizedBox(height: short ? 4 : 8),
                 Text(
                   s.unit.toUpperCase(),
                   maxLines: short ? 1 : 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.label(
-                    size: 10.5,
+                    size: 12,
                     weight: FontWeight.w800,
-                    spacing: 2.6,
-                    height: 1.35,
-                    color: ink.withValues(alpha: 0.72),
+                    spacing: 2,
+                    height: 1.3,
+                    color: ink.withValues(alpha: 0.78),
                   ),
                 ),
                 if (s.compare.isNotEmpty && h >= 400) ...[
@@ -224,9 +254,9 @@ class _CountSceneViewState extends State<CountSceneView>
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(
-                        size: 14,
+                        size: 15,
                         weight: FontWeight.w600,
-                        color: ink.withValues(alpha: 0.8),
+                        color: ink.withValues(alpha: 0.85),
                       ),
                     ),
                   ),
@@ -235,72 +265,108 @@ class _CountSceneViewState extends State<CountSceneView>
             ),
           ),
         ),
-        SizedBox(height: short ? 6 : 12),
-        // The field the dots fill.
-        Expanded(
-          child: Semantics(
-            image: true,
-            label: s.eachLabel,
-            child: ExcludeSemantics(
-              child: RepaintBoundary(
-                child: _Field(
-                  scene: s,
-                  shown: counting ? s.dots * _count : 0,
-                  paper: counting ? 1 - _count : 1,
-                  ink: ink,
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 6),
-        // The key to the dots.
-        ExcludeSemantics(
-          child: Row(
-            children: [
-              Container(
-                width: 7,
-                height: 7,
-                decoration: BoxDecoration(color: ink, shape: BoxShape.circle),
-              ),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(
-                  s.eachLabel.toUpperCase(),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: 10.5,
-                    weight: FontWeight.w700,
-                    color: ink.withValues(alpha: 0.65),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
         SizedBox(height: short ? 8 : 14),
-        // The lane for the truth's marker, then the bets.
-        _Bets(
-          scene: s,
-          ink: ink,
-          ground: ground,
-          chipHeight: chipH,
-          bet: bet,
-          hover: _hover,
-          landed: _landed,
-          calm: MediaQuery.disableAnimationsOf(context),
-          truth: counting ? s.stopOf(_value) : null,
-          guessLabel: context.l10n.sceneYourGuess.toUpperCase(),
-          truthLabel: context.l10n.sceneTruth,
-          hint: context.l10n.sceneTapToPick,
-          onTap: (dx, width) => _place(_chipAt(dx, width)),
-          onSlide: _slide,
-          onLift: () {
-            final i = _hover;
-            if (i != null) _place(i);
-          },
-          onPick: _place,
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, area) {
+              final avail = area.maxHeight;
+              final tall = math.max(chipH, avail - _Bets.lane);
+              final slabH = tall + (chipH - tall) * settle;
+              final fieldH = math.max(
+                0.0,
+                avail - _Bets.lane - slabH - keyH,
+              );
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // The field the dots fill.
+                  SizedBox(
+                    height: fieldH,
+                    child: fieldH < 1
+                        ? null
+                        : Semantics(
+                            image: true,
+                            label: s.eachLabel,
+                            child: ExcludeSemantics(
+                              child: RepaintBoundary(
+                                child: _Field(
+                                  scene: s,
+                                  shown: counting ? s.dots * _count : 0,
+                                  paper: 0,
+                                  ink: ink,
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
+                  // The key to the dots.
+                  SizedBox(
+                    height: keyH,
+                    child: keyH < 12
+                        ? null
+                        : Opacity(
+                            opacity: settle,
+                            child: ExcludeSemantics(
+                              child: Align(
+                                alignment: Alignment.bottomLeft,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 8,
+                                      height: 8,
+                                      decoration: BoxDecoration(
+                                        color: ink,
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        s.eachLabel.toUpperCase(),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: AppText.label(
+                                          size: 12,
+                                          weight: FontWeight.w800,
+                                          color: ink.withValues(alpha: 0.72),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
+                  // The lane for the truth's marker, then the bets.
+                  _Bets(
+                    scene: s,
+                    ink: ink,
+                    ground: ground,
+                    slabHeight: slabH,
+                    chipHeight: chipH,
+                    settle: settle,
+                    hint: _hint,
+                    bet: bet,
+                    hover: _hover,
+                    landed: _landed,
+                    calm: calm,
+                    truth: counting ? s.stopOf(_value) : null,
+                    guessLabel: context.l10n.sceneYourGuess.toUpperCase(),
+                    truthLabel: context.l10n.sceneTruth,
+                    tapHint: context.l10n.sceneTapToPick,
+                    onTap: (dx, width) => _place(_chipAt(dx, width)),
+                    onSlide: _slide,
+                    onLift: () {
+                      final i = _hover;
+                      if (i != null) _place(i);
+                    },
+                    onPick: _place,
+                  ),
+                ],
+              );
+            },
+          ),
         ),
         const SizedBox(height: 10),
         // The line that lands: how far off the bet was.
@@ -309,14 +375,34 @@ class _CountSceneViewState extends State<CountSceneView>
           child: Align(
             alignment: Alignment.topLeft,
             child: bet == null
-                ? Text(
-                    context.l10n.sceneTapToPick,
-                    maxLines: 1,
-                    style: AppText.body(
-                      size: 14,
-                      weight: FontWeight.w600,
-                      color: ink.withValues(alpha: 0.55),
-                    ),
+                ? Row(
+                    children: [
+                      ExcludeSemantics(
+                        child: AnimatedBuilder(
+                          animation: _hint,
+                          builder: (context, _) => Transform.translate(
+                            offset: Offset(0, -3 * _hintBump(0)),
+                            child: SizedBox.square(
+                              dimension: 18,
+                              child: CustomPaint(painter: _TapPainter(ink)),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Text(
+                          context.l10n.sceneTapToPick,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppText.body(
+                            size: 15,
+                            weight: FontWeight.w700,
+                            color: ink,
+                          ),
+                        ),
+                      ),
+                    ],
                   )
                 : Semantics(
                     liveRegion: noteT > 0,
@@ -332,10 +418,10 @@ class _CountSceneViewState extends State<CountSceneView>
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: AppText.body(
-                            size: 14,
+                            size: 15,
                             weight: FontWeight.w600,
-                            height: 1.35,
-                            color: ink.withValues(alpha: 0.92),
+                            height: 1.3,
+                            color: ink.withValues(alpha: 0.94),
                           ),
                         ),
                       ),
@@ -354,6 +440,10 @@ class _CountSceneViewState extends State<CountSceneView>
       child: column,
     );
   }
+
+  /// The idle hint's lift for step [i]: a soft bump that runs along the
+  /// steps from left to right, zero when the hint is at rest.
+  double _hintBump(int i) => _Bets.bump(_hint.value, i);
 
   /// The largest size up to [max] at which [text] fits [width] on one line.
   static double _fit(String text, double width, double max) {
@@ -387,15 +477,27 @@ class _CountSceneViewState extends State<CountSceneView>
   }
 }
 
-/// The bets as one row of chips, and the lane above them where the truth's
-/// marker travels. One recogniser for the row: a tap places a bet, a slide
-/// lights the chip under the finger and lifting places it. The row also
-/// keeps horizontal drags from swiping the deck away mid-bet.
+/// The bets as one row of slabs, and the lane above them where the truth's
+/// marker travels. Before the bet the slabs are tall steps, each as high as
+/// its order of magnitude, the figure set big at the top; once the bet is
+/// placed they settle into a row of chips. One recogniser for the row: a
+/// tap places a bet, a slide lights the slab under the finger and lifting
+/// places it. The row also keeps horizontal drags from swiping the deck
+/// away mid-bet.
 class _Bets extends StatelessWidget {
   final CountScene scene;
   final Color ink;
   final Color ground;
+
+  /// The tallest step's height now, from the full scene down to [chipHeight].
+  final double slabHeight;
   final double chipHeight;
+
+  /// 0 while the bets stand as steps, 1 once they are a row of chips.
+  final double settle;
+
+  /// The idle hint, running along the steps until the reader bets.
+  final Animation<double> hint;
   final int? bet;
   final int? hover;
   final bool landed;
@@ -407,7 +509,7 @@ class _Bets extends StatelessWidget {
   final double? truth;
   final String guessLabel;
   final String truthLabel;
-  final String hint;
+  final String tapHint;
   final void Function(double dx, double width) onTap;
   final void Function(Offset p, double width) onSlide;
   final VoidCallback onLift;
@@ -417,7 +519,10 @@ class _Bets extends StatelessWidget {
     required this.scene,
     required this.ink,
     required this.ground,
+    required this.slabHeight,
     required this.chipHeight,
+    required this.settle,
+    required this.hint,
     required this.bet,
     required this.hover,
     required this.landed,
@@ -425,15 +530,86 @@ class _Bets extends StatelessWidget {
     required this.truth,
     required this.guessLabel,
     required this.truthLabel,
-    required this.hint,
+    required this.tapHint,
     required this.onTap,
     required this.onSlide,
     required this.onLift,
     required this.onPick,
   });
 
-  static const _lane = 26.0;
+  static const lane = 28.0;
   static const _gap = 8.0;
+
+  /// A bump that travels along the steps once per hint cycle: 0 at rest,
+  /// up to 1 as it passes step [i].
+  static double bump(double t, int i) {
+    if (t <= 0 || t >= 1) return 0;
+    final centre = 0.15 + i * 0.16;
+    final d = (t - centre).abs() / 0.14;
+    if (d >= 1) return 0;
+    return 0.5 + 0.5 * math.cos(d * math.pi);
+  }
+
+  /// How tall each step stands, 0.5 to 1 of the tallest, by its order of
+  /// magnitude among the bets.
+  List<double> _steps() {
+    final logs = [
+      for (final o in scene.options)
+        math.log(math.max(o.value.abs(), 1e-9)) / math.ln10,
+    ];
+    final positive = [
+      for (var i = 0; i < logs.length; i++)
+        if (scene.options[i].value > 0) logs[i],
+    ];
+    if (positive.length < 2) return List.filled(logs.length, 1.0);
+    final lo = positive.reduce(math.min);
+    final hi = positive.reduce(math.max);
+    return [
+      for (var i = 0; i < logs.length; i++)
+        scene.options[i].value <= 0
+            ? 0.42
+            : hi - lo < 1e-9
+            ? 1.0
+            : 0.5 + 0.5 * (logs[i] - lo) / (hi - lo),
+    ];
+  }
+
+  /// The label split for setting: the figure big, the word beside it
+  /// small. The text reads as the label with its first space a line break.
+  static (String, String) _lines(String label) {
+    final i = label.indexOf(' ');
+    if (i < 0) return (label, '');
+    return (label.substring(0, i), label.substring(i + 1));
+  }
+
+  static bool _digits(String s) => s.contains(RegExp(r'\d'));
+
+  /// One size for every figure, the largest at which each fits its slab.
+  double _figureSize(double width, double max) {
+    var size = max;
+    for (final o in scene.options) {
+      final (a, b) = _lines(o.label);
+      for (final part in [a, b]) {
+        if (part.isEmpty) continue;
+        if (_digits(a) != _digits(b) && !_digits(part)) continue;
+        final tp = TextPainter(
+          text: TextSpan(
+            text: part,
+            style: AppText.display(
+              size: size,
+              weight: FontWeight.w800,
+              spacing: -size * 0.02,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+          maxLines: 1,
+        )..layout();
+        if (tp.width > width) size = size * width / tp.width * 0.98;
+        tp.dispose();
+      }
+    }
+    return size.clamp(13.0, max);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -442,6 +618,14 @@ class _Bets extends StatelessWidget {
       builder: (context, box) {
         final w = box.maxWidth;
         final step = w / n;
+        final slabW = step - _gap * (n - 1) / n;
+        final steps = _steps();
+        final tallFont = _figureSize(
+          slabW - 12,
+          math.min(34.0, slabHeight * 0.26),
+        );
+        final chipFont = math.min(tallFont, 19.0);
+        final font = tallFont + (chipFont - tallFont) * settle;
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
           excludeFromSemantics: true,
@@ -450,48 +634,56 @@ class _Bets extends StatelessWidget {
           onPanUpdate: (d) => onSlide(d.localPosition, w),
           onPanEnd: (_) => onLift(),
           child: SizedBox(
-            height: _lane + chipHeight,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                // The lane: an eyebrow before the bet, the marker after.
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: _lane,
-                  child: truth == null
-                      ? Align(
-                          alignment: Alignment.topLeft,
-                          child: Text(
-                            guessLabel,
-                            style: AppText.label(
-                              size: 10.5,
-                              weight: FontWeight.w800,
-                              color: ink.withValues(alpha: 0.65),
-                            ),
-                          ),
-                        )
-                      : ExcludeSemantics(
-                          child: CustomPaint(
-                            painter: _LanePainter(
-                              from: (bet! + 0.5) * step,
-                              to: (truth! + 0.5) * step,
-                              ink: ink,
-                            ),
-                          ),
-                        ),
-                ),
-                if (truth != null) _marker(context, (truth! + 0.5) * step, w),
-                for (var i = 0; i < n; i++)
+            height: lane + slabHeight,
+            child: AnimatedBuilder(
+              animation: hint,
+              builder: (context, _) => Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  // The lane: an eyebrow before the bet, the marker after.
                   Positioned(
-                    left: i * step + (i == 0 ? 0 : _gap / 2),
-                    width: step - (i == 0 || i == n - 1 ? _gap / 2 : _gap),
-                    top: _lane,
-                    height: chipHeight,
-                    child: _chip(i),
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    height: lane,
+                    child: truth == null
+                        ? Align(
+                            alignment: Alignment.topLeft,
+                            child: Text(
+                              guessLabel,
+                              style: AppText.label(
+                                size: 12,
+                                weight: FontWeight.w800,
+                                spacing: 2,
+                                color: ink.withValues(alpha: 0.72),
+                              ),
+                            ),
+                          )
+                        : ExcludeSemantics(
+                            child: CustomPaint(
+                              painter: _LanePainter(
+                                from: (bet! + 0.5) * step,
+                                to: (truth! + 0.5) * step,
+                                ink: ink,
+                              ),
+                            ),
+                          ),
                   ),
-              ],
+                  if (truth != null) _marker(context, (truth! + 0.5) * step, w),
+                  for (var i = 0; i < n; i++)
+                    () {
+                      final f = steps[i] + (1 - steps[i]) * settle;
+                      final hi = math.max(chipHeight, slabHeight * f);
+                      return Positioned(
+                        left: i * (slabW + _gap),
+                        width: slabW,
+                        top: lane + slabHeight - hi,
+                        height: hi,
+                        child: _chip(i, font, bump(hint.value, i)),
+                      );
+                    }(),
+                ],
+              ),
             ),
           ),
         );
@@ -502,9 +694,9 @@ class _Bets extends StatelessWidget {
   /// The TRUTH pill riding the lane, its point on the exact place.
   Widget _marker(BuildContext context, double x, double width) {
     final style = AppText.label(
-      size: 9.5,
+      size: 12,
       weight: FontWeight.w800,
-      spacing: 1.6,
+      spacing: 1.4,
       color: ground,
     );
     final tp = TextPainter(
@@ -512,7 +704,7 @@ class _Bets extends StatelessWidget {
       textDirection: TextDirection.ltr,
       maxLines: 1,
     )..layout();
-    final pillW = tp.width + 16;
+    final pillW = tp.width + 20;
     tp.dispose();
     final left = (x - pillW / 2)
         .clamp(0.0, math.max(0.0, width - pillW))
@@ -521,13 +713,13 @@ class _Bets extends StatelessWidget {
       left: left,
       top: 0,
       width: pillW,
-      height: 18,
+      height: 21,
       child: ExcludeSemantics(
         child: Container(
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink,
-            borderRadius: BorderRadius.circular(9),
+            borderRadius: BorderRadius.circular(11),
           ),
           child: Text(truthLabel, maxLines: 1, style: style),
         ),
@@ -535,60 +727,155 @@ class _Bets extends StatelessWidget {
     );
   }
 
-  Widget _chip(int i) {
+  Widget _chip(int i, double font, double lift) {
     final o = scene.options[i];
     final mine = bet == i;
     final lit = hover == i;
     final right = landed && i == scene.nearest;
     final faded = bet != null && !mine && !right;
     final fg = mine ? ground : ink.withValues(alpha: faded ? 0.5 : 1);
+    final fill = mine
+        ? ink
+        : ink.withValues(
+            alpha: lit
+                ? 0.26
+                : right
+                ? 0.24
+                : faded
+                ? 0.07
+                : 0.12 + 0.12 * lift,
+          );
+    final (a, b) = _lines(o.label);
+    final split = b.isNotEmpty && _digits(a) != _digits(b);
+    final small = math.max(12.0, math.min(14.0, font * 0.55));
+    TextStyle big(Color c) => AppText.display(
+      size: font,
+      weight: FontWeight.w800,
+      height: 1.05,
+      spacing: -font * 0.02,
+      color: c,
+    );
+    final smallStyle = AppText.body(
+      size: small,
+      weight: FontWeight.w700,
+      height: 1.25,
+      color: fg.withValues(alpha: mine ? 0.85 : fg.a * 0.78),
+    );
+    final text = Text.rich(
+      TextSpan(
+        children: [
+          if (!split)
+            TextSpan(text: b.isEmpty ? a : '$a\n$b', style: big(fg))
+          else if (_digits(a)) ...[
+            TextSpan(text: a, style: big(fg)),
+            TextSpan(text: '\n$b', style: smallStyle),
+          ] else ...[
+            TextSpan(text: '$a\n', style: smallStyle),
+            TextSpan(text: b, style: big(fg)),
+          ],
+        ],
+      ),
+      maxLines: 2,
+      textAlign: TextAlign.left,
+    );
+    // Tall, the figure sits at the top of its step; as a chip, centred.
+    final align = Alignment.lerp(
+      Alignment.topLeft,
+      Alignment.centerLeft,
+      settle,
+    )!;
     return Semantics(
       button: true,
       enabled: bet == null,
       selected: mine,
       label: o.label,
-      hint: bet == null ? hint : null,
+      hint: bet == null ? tapHint : null,
       onTap: bet == null ? () => onPick(i) : null,
       child: ExcludeSemantics(
         child: AnimatedContainer(
           duration: calm ? Duration.zero : const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: mine ? ink : ink.withValues(alpha: lit ? 0.16 : 0.0),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: mine
-                  ? ink
-                  : ink.withValues(alpha: right ? 1 : (faded ? 0.28 : 0.55)),
-              width: right && !mine ? 2.5 : 1.6,
-            ),
+          padding: EdgeInsets.fromLTRB(
+            7,
+            10 - 4 * settle,
+            4,
+            10 - 4 * settle,
           ),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: AnimatedDefaultTextStyle(
-              duration: calm
-                  ? Duration.zero
-                  : const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w800,
-                height: 1.15,
-                color: fg,
+          decoration: BoxDecoration(
+            color: fill,
+            borderRadius: BorderRadius.circular(18 - 2 * settle),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            clipBehavior: Clip.none,
+            children: [
+              Align(
+                alignment: align,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: text,
+                ),
               ),
-              child: Text(
-                o.label.replaceFirst(' ', '\n'),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-              ),
-            ),
+              if (right && !mine)
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  child: SizedBox.square(
+                    dimension: 14,
+                    child: CustomPaint(painter: _TickPainter(ink)),
+                  ),
+                ),
+            ],
           ),
         ),
       ),
     );
   }
+}
+
+/// A tick in the corner of the bet that held the truth.
+class _TickPainter extends CustomPainter {
+  final Color ink;
+  _TickPainter(this.ink);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.1, h * 0.55)
+        ..lineTo(w * 0.4, h * 0.85)
+        ..lineTo(w * 0.92, h * 0.18),
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_TickPainter old) => old.ink != ink;
+}
+
+/// A fingertip pressing: a filled dot with a ring round it, the sign that
+/// the thing beside it is for tapping.
+class _TapPainter extends CustomPainter {
+  final Color ink;
+  _TapPainter(this.ink);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    canvas.drawCircle(c, r, Paint()..color = ink.withValues(alpha: 0.22));
+    canvas.drawCircle(c, r * 0.42, Paint()..color = ink);
+  }
+
+  @override
+  bool shouldRepaint(_TapPainter old) => old.ink != ink;
 }
 
 /// A hairline from the reader's chip to the truth: the size of the miss.
@@ -611,8 +898,8 @@ class _LanePainter extends CustomPainter {
     canvas.drawLine(Offset(from, y), Offset(to, y), _line);
     // The marker's point, from the pill down to the chips.
     final caret = Path()
-      ..moveTo(to - 5, 17)
-      ..lineTo(to + 5, 17)
+      ..moveTo(to - 5, 20)
+      ..lineTo(to + 5, 20)
       ..lineTo(to, size.height + 1)
       ..close();
     canvas.drawPath(caret, _caret);
