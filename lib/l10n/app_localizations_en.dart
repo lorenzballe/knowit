@@ -3376,6 +3376,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneSwipeHint => 'Swipe or tap';
 
   @override
+  String get sceneCluesHint => 'Pick one now, or turn the next clue';
+
+  @override
+  String get sceneNextClue => 'Next clue';
+
+  @override
+  String get sceneTranslateHint => 'Tap a marked phrase';
+
+  @override
   String get sceneTapToPick => 'Tap your pick';
 
   @override

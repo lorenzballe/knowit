@@ -3398,6 +3398,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sceneSwipeHint => 'Glisse ou touche';
 
   @override
+  String get sceneCluesHint =>
+      'Choisis maintenant ou retourne l\'indice suivant';
+
+  @override
+  String get sceneNextClue => 'Indice suivant';
+
+  @override
+  String get sceneTranslateHint => 'Touche une expression surlignée';
+
+  @override
   String get sceneTapToPick => 'Touche ton choix';
 
   @override

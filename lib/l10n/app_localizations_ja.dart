@@ -3237,6 +3237,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sceneSwipeHint => 'スワイプかタップ';
 
   @override
+  String get sceneCluesHint => '今選ぶか、次の手がかりをめくる';
+
+  @override
+  String get sceneNextClue => '次の手がかり';
+
+  @override
+  String get sceneTranslateHint => '印のある言葉をタップ';
+
+  @override
   String get sceneTapToPick => '選んでタップ';
 
   @override

@@ -3393,6 +3393,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sceneSwipeHint => 'Desliza o toca';
 
   @override
+  String get sceneCluesHint => 'Elige ya o descubre la siguiente pista';
+
+  @override
+  String get sceneNextClue => 'Siguiente pista';
+
+  @override
+  String get sceneTranslateHint => 'Toca una frase marcada';
+
+  @override
   String get sceneTapToPick => 'Toca tu elección';
 
   @override

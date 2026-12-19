@@ -3234,6 +3234,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sceneSwipeHint => '滑动或点击';
 
   @override
+  String get sceneCluesHint => '现在就选，或翻开下一条线索';
+
+  @override
+  String get sceneNextClue => '下一条线索';
+
+  @override
+  String get sceneTranslateHint => '点一下标出的词句';
+
+  @override
   String get sceneTapToPick => '点选你的答案';
 
   @override
