@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/data/score.dart';
 import 'package:astuto/state/app_state.dart';
 
 /// What the app works out about a reader from what they did, never from
@@ -41,9 +42,12 @@ void main() {
         'knowit.dislikedIds': [thrown.id],
       });
       final taste = app.taste;
-      expect(taste['genre:${liked.genre}'], AppState.kTasteLean);
-      expect(taste['strand:${liked.strand}'], AppState.kTasteLean);
-      expect(taste['genre:${thrown.genre}'], -AppState.kTasteLean);
+      // One like: a liking of 4/6, believed one part in nine, at the
+      // genre's weight (lib/data/score.dart).
+      final double one = (4 / 6 * 2 - 1) * (1 / 9) * kTraitWeight['genre']!;
+      expect(taste['genre:${liked.genre}'], closeTo(one, 1e-9));
+      expect(taste['strand:${liked.strand}'], closeTo(one, 1e-9));
+      expect(taste['genre:${thrown.genre}'], closeTo(-one, 1e-9));
       expect(leanOf(liked, taste), greaterThan(1));
       expect(leanOf(thrown, taste), lessThan(1));
     });

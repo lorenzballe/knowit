@@ -10,6 +10,9 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/reading_log.dart';
 import 'package:astuto/sync/reader_snapshot.dart';
 
+/// Now, in seconds: a read this fresh counts whole.
+final int _now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
 CardReadEntry _read(
   String id, {
   int front = 3000,
@@ -18,9 +21,10 @@ CardReadEntry _read(
   int? pct,
   bool thrown = true,
   bool reread = false,
+  int at = 1,
 }) => CardReadEntry(
   id: id,
-  at: 1,
+  at: at,
   msFront: front,
   msBack: back,
   flips: flips,
@@ -147,7 +151,7 @@ void main() {
       final app = await _app({
         'knowit.exp.tasteVariant': 'implicit',
         'knowit.readingLog': ReadingLog.encode([
-          _read(card.id, back: 9000, flips: 1, pct: 100),
+          _read(card.id, back: 9000, flips: 1, pct: 100, at: _now),
         ]),
       });
       expect(app.tasteVariant, 'implicit');
@@ -159,22 +163,29 @@ void main() {
     test('and away from one it passed over', () async {
       final app = await _app({
         'knowit.exp.tasteVariant': 'implicit',
-        'knowit.readingLog': ReadingLog.encode([_read(card.id, front: 700)]),
+        'knowit.readingLog': ReadingLog.encode([
+          _read(card.id, front: 700, at: _now),
+        ]),
       });
       for (final String trait in card.traits) {
         expect(app.taste[trait], lessThan(0));
       }
     });
 
-    test('while the other side learns only from what is said', () async {
-      final app = await _app({
-        'knowit.exp.tasteVariant': 'explicit',
-        'knowit.readingLog': ReadingLog.encode([
-          _read(card.id, back: 9000, flips: 1, pct: 100),
-        ]),
-      });
-      expect(app.taste, isEmpty);
-    });
+    test(
+      'and the other side learns from them too, since the one dealer',
+      () async {
+        final app = await _app({
+          'knowit.exp.tasteVariant': 'explicit',
+          'knowit.readingLog': ReadingLog.encode([
+            _read(card.id, back: 9000, flips: 1, pct: 100, at: _now),
+          ]),
+        });
+        for (final String trait in card.traits) {
+          expect(app.taste[trait], greaterThan(0));
+        }
+      },
+    );
 
     test('a fresh install is drawn to one side and keeps it', () async {
       final app = await _app({});

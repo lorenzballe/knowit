@@ -1,4 +1,4 @@
-// The first run that opens on a card (`firstRun.contact`, on as built):
+// The first run that opens on a card (`firstRun.contact`, off as built):
 // the welcome, one real card, pairs of covers, the three loved lit on what
 // was tapped, what the app understood said back, and the day's five.
 //
@@ -114,6 +114,12 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
 
+    // The few questions, as they always were: passed over here.
+    expect(find.byType(PersonalizeScreen), findsOneWidget);
+    await _shot(tester, '3b-questions');
+    await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+    await _settle(tester);
+
     // Said back, and the reminder's time asked.
     expect(find.byType(FirstMirrorScreen), findsOneWidget);
     final AppState app = tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
@@ -148,6 +154,8 @@ void main() {
     await _settle(tester);
     expect(find.byType(LovesScreen), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('loves-done')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('personalize-skip')));
     await _settle(tester);
     expect(
       find.text("You're open to everything, so we start wide."),

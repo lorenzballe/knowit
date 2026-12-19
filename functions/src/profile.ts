@@ -233,6 +233,34 @@ export const LEAN = 0.15;
 export const TASTE_LEAN = 0.08;
 
 /** A subject's level from its last eight judgements, once there are four. */
+/** What each gesture kept in the backup is worth (lib/data/score.dart). */
+export const LIKED_POINTS = 2;
+export const SAVED_POINTS = 2;
+export const THROWN_POINTS = -2;
+
+/** How much each kind of trait moves the draw, the subject being 1. */
+export const TRAIT_WEIGHT: Record<string, number> = { genre: 0.6, strand: 0.6, hook: 0.5, mood: 0.5, era: 0.3, region: 0.3, numeracy: 0.3, abstraction: 0.3 };
+
+/**
+ * The points for and against one trait, and the gestures behind them. Its
+ * liking is (for + 2) / (for + against + 4), a half while nothing is known;
+ * it is believed n / (n + 8); the lean is the two together, from -1 to 1.
+ */
+export class Tally {
+  good = 0;
+  bad = 0;
+  n = 0;
+  add(points: number): void {
+    if (points >= 0) this.good += points;
+    else this.bad -= points;
+    this.n++;
+  }
+  get lean(): number {
+    const liking = (this.good + 2) / (this.good + this.bad + 4);
+    return (liking * 2 - 1) * (this.n / (this.n + 8));
+  }
+}
+
 export function measuredLevels(judgements: JudgementJson[], bank: Bank, start: Record<string, number>): Record<string, number> {
   const out = { ...start };
   const recent = new Map<string, boolean[]>();
@@ -366,19 +394,32 @@ export function buildProfile(snapshot: Snapshot, activity: Map<string, Event[]>,
   const genresOff = new Set(snapshot.genresOff ?? []);
   const strandsOff = new Set(snapshot.strandsOff ?? []);
   const reading = readOnboarding(weightsSaid, genresOff, strandsOff, snapshot.lovedTopics ?? []);
-  const liked = snapshot.likedIds ?? [];
-  const disliked = snapshot.dislikedIds ?? [];
-
-  // The mix, leaned by likes and throws (AppState.leanedWeights).
-  const lean: Record<string, number> = {};
-  const nudgeTopic = (ids: string[], by: number) => {
-    for (const id of ids) {
-      const card = bank.byId.get(id);
-      if (card) lean[card.topic] = (lean[card.topic] ?? 0) + by;
-    }
+  // What every gesture kept in the backup came to, card by card.
+  const points = new Map<string, number>();
+  const gesture = (ids: string[] | undefined, by: number) => {
+    for (const id of ids ?? []) points.set(id, (points.get(id) ?? 0) + by);
   };
-  nudgeTopic(liked, LEAN);
-  nudgeTopic(disliked, -LEAN);
+  gesture(snapshot.likedIds, LIKED_POINTS);
+  gesture(snapshot.savedIds, SAVED_POINTS);
+  gesture(snapshot.dislikedIds, THROWN_POINTS);
+
+  // The mix, leaned by each subject's liking as far as it is believed
+  // (AppState.leanedWeights).
+  const bySubject = new Map<string, Tally>();
+  const byTrait = new Map<string, Tally>();
+  const tallyIn = (into: Map<string, Tally>, key: string, pts: number) => {
+    let t = into.get(key);
+    if (!t) into.set(key, (t = new Tally()));
+    t.add(pts);
+  };
+  for (const [id, pts] of points) {
+    const card = bank.byId.get(id);
+    if (!card) continue;
+    tallyIn(bySubject, card.topic, pts);
+    for (const trait of traitsOf(card)) tallyIn(byTrait, trait, pts);
+  }
+  const lean: Record<string, number> = {};
+  for (const [k, t] of bySubject) lean[k] = t.lean;
   const base = Object.keys(weightsSaid).length === 0 ? Object.fromEntries(TOPICS.map((t) => [t, 1])) : weightsSaid;
   // And a subject the reader loves twice, unless the wheel already says so
   // (Snapshot.lovesSeeded).
@@ -391,15 +432,10 @@ export function buildProfile(snapshot: Snapshot, activity: Map<string, Event[]>,
   // The taste: the onboarding's hand-picked strands, what was held and
   // thrown down, and then the trace on top.
   const taste: Record<string, number> = { ...reading.lean };
-  const nudgeTraits = (ids: string[], by: number) => {
-    for (const id of ids) {
-      const card = bank.byId.get(id);
-      if (!card) continue;
-      for (const trait of traitsOf(card)) taste[trait] = (taste[trait] ?? 0) + by;
-    }
-  };
-  nudgeTraits(liked, TASTE_LEAN);
-  nudgeTraits(disliked, -TASTE_LEAN);
+  for (const [trait, t] of byTrait) {
+    const by = t.lean * (TRAIT_WEIGHT[trait.split(':')[0]] ?? 0.3);
+    if (by !== 0) taste[trait] = (taste[trait] ?? 0) + by;
+  }
   const traced = readTrace(activity, bank, now);
   for (const [k, v] of Object.entries(traced.taste)) taste[k] = (taste[k] ?? 0) + v;
 

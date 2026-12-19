@@ -292,7 +292,12 @@ class FirstMirrorScreen extends StatefulWidget {
     required this.loved,
     required this.onDone,
     required this.onFix,
+    this.askWhen = true,
   });
+
+  /// Whether the page asks when tomorrow's reminder should come: not when
+  /// the few questions before it already did.
+  final bool askWhen;
 
   /// The subjects loved, by topic key, in their order.
   final List<String> loved;
@@ -409,23 +414,27 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const SizedBox(height: 24),
-                        Text(
-                          l.firstMirrorWhen,
-                          style: AppText.display(
-                            size: 22,
-                            weight: FontWeight.w600,
-                            color: Colors.white,
+                        if (widget.askWhen) ...[
+                          Text(
+                            l.firstMirrorWhen,
+                            style: AppText.display(
+                              size: 22,
+                              weight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            for (var i = 0; i < times.length; i++) ...[
-                              if (i > 0) const SizedBox(width: 8),
-                              Expanded(child: _time(times[i].$1, times[i].$2)),
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              for (var i = 0; i < times.length; i++) ...[
+                                if (i > 0) const SizedBox(width: 8),
+                                Expanded(
+                                  child: _time(times[i].$1, times[i].$2),
+                                ),
+                              ],
                             ],
-                          ],
-                        ),
+                          ),
+                        ],
                         const SizedBox(height: 22),
                         FirstRunButton(
                           key: const ValueKey('first-mirror-done'),
