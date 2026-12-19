@@ -10609,4 +10609,35 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Готово';
+
+  @override
+  String get firstPairsTitle => 'Какую откроете?';
+
+  @override
+  String get firstPairsBody =>
+      'Коснитесь той, что притягивает. Четыре быстрых выбора.';
+
+  @override
+  String get firstPairsNeither => 'Ни одна';
+
+  @override
+  String get firstMirrorTitle => 'Вот что мы о вас поняли';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Вас притягивает: $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen => 'Вам интересно всё, поэтому начнём широко.';
+
+  @override
+  String get firstMirrorToday =>
+      'Ваши пять на сегодня собраны из этого. С каждым днём чтения они становятся ближе к вам.';
+
+  @override
+  String get firstMirrorWhen => 'Когда вам удобно завтра?';
+
+  @override
+  String get firstMirrorFix => 'Это не я. Исправить';
 }

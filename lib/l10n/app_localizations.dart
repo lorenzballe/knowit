@@ -13844,6 +13844,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get areaStepDone;
+
+  /// Title of the first run's page that shows two card covers to choose between.
+  ///
+  /// In en, this message translates to:
+  /// **'Which would you open?'**
+  String get firstPairsTitle;
+
+  /// Under firstPairsTitle: what to do, and that it is four picks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the one that pulls you. Four quick picks.'**
+  String get firstPairsBody;
+
+  /// Button under the two covers: neither appeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Neither'**
+  String get firstPairsNeither;
+
+  /// Title of the first run's last page, which says back what the app understood.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what we got about you'**
+  String get firstMirrorTitle;
+
+  /// On the mirror page: the subjects the reader picked, joined by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re drawn to {subjects}.'**
+  String firstMirrorLoves(String subjects);
+
+  /// On the mirror page when the reader picked no subject.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re open to everything, so we start wide.'**
+  String get firstMirrorOpen;
+
+  /// On the mirror page: today's five cards come from the picks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your five for today are built on that. They get closer to you every day you read.'**
+  String get firstMirrorToday;
+
+  /// On the mirror page, over three choices of time of day for tomorrow's reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'When suits you tomorrow?'**
+  String get firstMirrorWhen;
+
+  /// Text button on the mirror page: back to the subjects to change them.
+  ///
+  /// In en, this message translates to:
+  /// **'Not me. Change it'**
+  String get firstMirrorFix;
 }
 
 class _AppLocalizationsDelegate

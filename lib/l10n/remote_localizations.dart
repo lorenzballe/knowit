@@ -9488,4 +9488,41 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get areaStepDone => _words.text('areaStepDone') ?? _base.areaStepDone;
+
+  @override
+  String get firstPairsTitle =>
+      _words.text('firstPairsTitle') ?? _base.firstPairsTitle;
+
+  @override
+  String get firstPairsBody =>
+      _words.text('firstPairsBody') ?? _base.firstPairsBody;
+
+  @override
+  String get firstPairsNeither =>
+      _words.text('firstPairsNeither') ?? _base.firstPairsNeither;
+
+  @override
+  String get firstMirrorTitle =>
+      _words.text('firstMirrorTitle') ?? _base.firstMirrorTitle;
+
+  @override
+  String firstMirrorLoves(String subjects) =>
+      _words.format('firstMirrorLoves', localeName, {'subjects': subjects}) ??
+      _base.firstMirrorLoves(subjects);
+
+  @override
+  String get firstMirrorOpen =>
+      _words.text('firstMirrorOpen') ?? _base.firstMirrorOpen;
+
+  @override
+  String get firstMirrorToday =>
+      _words.text('firstMirrorToday') ?? _base.firstMirrorToday;
+
+  @override
+  String get firstMirrorWhen =>
+      _words.text('firstMirrorWhen') ?? _base.firstMirrorWhen;
+
+  @override
+  String get firstMirrorFix =>
+      _words.text('firstMirrorFix') ?? _base.firstMirrorFix;
 }

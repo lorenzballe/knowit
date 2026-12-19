@@ -10020,4 +10020,36 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Fertig';
+
+  @override
+  String get firstPairsTitle => 'Welche würdest du öffnen?';
+
+  @override
+  String get firstPairsBody =>
+      'Tippe auf die, die dich reizt. Vier schnelle Entscheidungen.';
+
+  @override
+  String get firstPairsNeither => 'Keine von beiden';
+
+  @override
+  String get firstMirrorTitle => 'Das haben wir über dich verstanden';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Dich zieht es zu: $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen =>
+      'Du bist für alles offen, also fangen wir breit an.';
+
+  @override
+  String get firstMirrorToday =>
+      'Deine fünf für heute bauen darauf auf. Mit jedem Lesetag passen sie besser zu dir.';
+
+  @override
+  String get firstMirrorWhen => 'Wann passt es dir morgen?';
+
+  @override
+  String get firstMirrorFix => 'Das bin ich nicht. Ändern';
 }

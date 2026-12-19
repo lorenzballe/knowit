@@ -9532,4 +9532,33 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get areaStepDone => '완료';
+
+  @override
+  String get firstPairsTitle => '어느 쪽을 열어 볼까요?';
+
+  @override
+  String get firstPairsBody => '끌리는 쪽을 누르세요. 네 번이면 됩니다.';
+
+  @override
+  String get firstPairsNeither => '둘 다 아니에요';
+
+  @override
+  String get firstMirrorTitle => '당신에 대해 알게 된 것';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return '끌리는 주제: $subjects';
+  }
+
+  @override
+  String get firstMirrorOpen => '무엇이든 좋다고 하셨으니 폭넓게 시작할게요.';
+
+  @override
+  String get firstMirrorToday => '오늘의 다섯 장은 여기서 출발합니다. 읽을수록 당신에게 가까워져요.';
+
+  @override
+  String get firstMirrorWhen => '내일은 언제가 좋을까요?';
+
+  @override
+  String get firstMirrorFix => '제가 아니에요. 고치기';
 }

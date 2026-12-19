@@ -2287,5 +2287,14 @@
   "areaCanDo": "Co będziesz umieć",
   "areaContinue": "Kontynuuj ścieżkę",
   "areaStart": "Zacznij ścieżkę",
-  "areaStepDone": "Gotowe"
+  "areaStepDone": "Gotowe",
+  "firstPairsTitle": "Którą otworzysz?",
+  "firstPairsBody": "Dotknij tej, która cię ciągnie. Cztery szybkie wybory.",
+  "firstPairsNeither": "Żadna z nich",
+  "firstMirrorTitle": "Oto, co o tobie wiemy",
+  "firstMirrorLoves": "Ciągnie cię do: {subjects}.",
+  "firstMirrorOpen": "Wszystko cię ciekawi, więc zaczynamy szeroko.",
+  "firstMirrorToday": "Twoja dzisiejsza piątka wychodzi od tego. Z każdym dniem czytania jest bliższa tobie.",
+  "firstMirrorWhen": "O jakiej porze jutro?",
+  "firstMirrorFix": "To nie ja. Zmień"
 }

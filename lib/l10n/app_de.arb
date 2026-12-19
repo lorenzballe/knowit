@@ -2287,5 +2287,14 @@
   "areaCanDo": "Was du danach kannst",
   "areaContinue": "Pfad fortsetzen",
   "areaStart": "Pfad starten",
-  "areaStepDone": "Fertig"
+  "areaStepDone": "Fertig",
+  "firstPairsTitle": "Welche würdest du öffnen?",
+  "firstPairsBody": "Tippe auf die, die dich reizt. Vier schnelle Entscheidungen.",
+  "firstPairsNeither": "Keine von beiden",
+  "firstMirrorTitle": "Das haben wir über dich verstanden",
+  "firstMirrorLoves": "Dich zieht es zu: {subjects}.",
+  "firstMirrorOpen": "Du bist für alles offen, also fangen wir breit an.",
+  "firstMirrorToday": "Deine fünf für heute bauen darauf auf. Mit jedem Lesetag passen sie besser zu dir.",
+  "firstMirrorWhen": "Wann passt es dir morgen?",
+  "firstMirrorFix": "Das bin ich nicht. Ändern"
 }

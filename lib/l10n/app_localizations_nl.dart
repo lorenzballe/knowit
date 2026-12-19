@@ -10001,4 +10001,36 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Klaar';
+
+  @override
+  String get firstPairsTitle => 'Welke zou je openen?';
+
+  @override
+  String get firstPairsBody =>
+      'Tik op de kaart die je trekt. Vier snelle keuzes.';
+
+  @override
+  String get firstPairsNeither => 'Geen van beide';
+
+  @override
+  String get firstMirrorTitle => 'Dit hebben we van je begrepen';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Je wordt getrokken door: $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen =>
+      'Je staat open voor alles, dus we beginnen breed.';
+
+  @override
+  String get firstMirrorToday =>
+      'Je vijf van vandaag zijn daarop gebouwd. Elke dag dat je leest passen ze beter bij je.';
+
+  @override
+  String get firstMirrorWhen => 'Wanneer komt het je morgen uit?';
+
+  @override
+  String get firstMirrorFix => 'Dat ben ik niet. Aanpassen';
 }

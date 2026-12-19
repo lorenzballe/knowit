@@ -2287,5 +2287,14 @@
   "areaCanDo": "你将学会",
   "areaContinue": "继续路线",
   "areaStart": "开始路线",
-  "areaStepDone": "已完成"
+  "areaStepDone": "已完成",
+  "firstPairsTitle": "你会打开哪一张？",
+  "firstPairsBody": "点你更想看的那张，一共四次。",
+  "firstPairsNeither": "都不想",
+  "firstMirrorTitle": "这是我们对你的了解",
+  "firstMirrorLoves": "你更喜欢：{subjects}",
+  "firstMirrorOpen": "你什么都愿意看，所以我们先从广的开始。",
+  "firstMirrorToday": "今天的五张就从这里出发。你每读一天，它们就更懂你。",
+  "firstMirrorWhen": "明天什么时候读？",
+  "firstMirrorFix": "不太对，改一下"
 }

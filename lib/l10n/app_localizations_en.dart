@@ -9941,4 +9941,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Done';
+
+  @override
+  String get firstPairsTitle => 'Which would you open?';
+
+  @override
+  String get firstPairsBody => 'Tap the one that pulls you. Four quick picks.';
+
+  @override
+  String get firstPairsNeither => 'Neither';
+
+  @override
+  String get firstMirrorTitle => 'Here\'s what we got about you';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'You\'re drawn to $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen => 'You\'re open to everything, so we start wide.';
+
+  @override
+  String get firstMirrorToday =>
+      'Your five for today are built on that. They get closer to you every day you read.';
+
+  @override
+  String get firstMirrorWhen => 'When suits you tomorrow?';
+
+  @override
+  String get firstMirrorFix => 'Not me. Change it';
 }

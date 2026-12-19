@@ -8,6 +8,7 @@ import 'package:astuto/courses/course_catalog.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/retention/retention_live.dart';
+import 'package:astuto/state/app_state.dart';
 import 'package:astuto/widgets/launch_intro.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
@@ -37,6 +38,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   // The opening from the launch screen plays once per run, three seconds a
   // test about the welcome would have to wait out: it is taken as played.
   LaunchIntro.played = true;
+  // The first run is walked as it was, its questions first, unless a test
+  // is about the one that opens on a card.
+  AppState.contactForced = false;
   // The evening's retention screens (day's end, level, week) stay on: they
   // give way to every other evening moment (RetentionEvening.yields).
   RetentionEvening.enabled = true;

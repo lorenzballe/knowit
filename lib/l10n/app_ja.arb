@@ -2287,5 +2287,14 @@
   "areaCanDo": "できるようになること",
   "areaContinue": "コースを続ける",
   "areaStart": "コースを始める",
-  "areaStepDone": "完了"
+  "areaStepDone": "完了",
+  "firstPairsTitle": "どちらを開きますか？",
+  "firstPairsBody": "気になるほうをタップ。4回だけです。",
+  "firstPairsNeither": "どちらでもない",
+  "firstMirrorTitle": "あなたについて分かったこと",
+  "firstMirrorLoves": "惹かれている分野：{subjects}",
+  "firstMirrorOpen": "何でも歓迎とのことなので、幅広く始めます。",
+  "firstMirrorToday": "今日の5枚はここから作りました。読むたびに、あなたに近づきます。",
+  "firstMirrorWhen": "明日はいつ読みますか？",
+  "firstMirrorFix": "違います。直す"
 }

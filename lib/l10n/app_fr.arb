@@ -2287,5 +2287,14 @@
   "areaCanDo": "Ce que tu sauras faire",
   "areaContinue": "Continuer le parcours",
   "areaStart": "Commencer le parcours",
-  "areaStepDone": "Fait"
+  "areaStepDone": "Fait",
+  "firstPairsTitle": "Laquelle ouvririez-vous ?",
+  "firstPairsBody": "Touchez celle qui vous attire. Quatre choix rapides.",
+  "firstPairsNeither": "Aucune des deux",
+  "firstMirrorTitle": "Voici ce que nous avons compris de vous",
+  "firstMirrorLoves": "Vous êtes attiré par : {subjects}.",
+  "firstMirrorOpen": "Vous êtes ouvert à tout, alors nous commençons large.",
+  "firstMirrorToday": "Vos cinq cartes du jour partent de là. Chaque jour de lecture, elles vous ressemblent davantage.",
+  "firstMirrorWhen": "À quel moment demain ?",
+  "firstMirrorFix": "Ce n'est pas moi. Corriger"
 }

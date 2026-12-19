@@ -2287,5 +2287,14 @@
   "areaCanDo": "Что ты сможешь",
   "areaContinue": "Продолжить путь",
   "areaStart": "Начать путь",
-  "areaStepDone": "Готово"
+  "areaStepDone": "Готово",
+  "firstPairsTitle": "Какую откроете?",
+  "firstPairsBody": "Коснитесь той, что притягивает. Четыре быстрых выбора.",
+  "firstPairsNeither": "Ни одна",
+  "firstMirrorTitle": "Вот что мы о вас поняли",
+  "firstMirrorLoves": "Вас притягивает: {subjects}.",
+  "firstMirrorOpen": "Вам интересно всё, поэтому начнём широко.",
+  "firstMirrorToday": "Ваши пять на сегодня собраны из этого. С каждым днём чтения они становятся ближе к вам.",
+  "firstMirrorWhen": "Когда вам удобно завтра?",
+  "firstMirrorFix": "Это не я. Исправить"
 }

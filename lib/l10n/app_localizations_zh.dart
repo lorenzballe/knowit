@@ -9482,4 +9482,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get areaStepDone => '已完成';
+
+  @override
+  String get firstPairsTitle => '你会打开哪一张？';
+
+  @override
+  String get firstPairsBody => '点你更想看的那张，一共四次。';
+
+  @override
+  String get firstPairsNeither => '都不想';
+
+  @override
+  String get firstMirrorTitle => '这是我们对你的了解';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return '你更喜欢：$subjects';
+  }
+
+  @override
+  String get firstMirrorOpen => '你什么都愿意看，所以我们先从广的开始。';
+
+  @override
+  String get firstMirrorToday => '今天的五张就从这里出发。你每读一天，它们就更懂你。';
+
+  @override
+  String get firstMirrorWhen => '明天什么时候读？';
+
+  @override
+  String get firstMirrorFix => '不太对，改一下';
 }
