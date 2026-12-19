@@ -784,7 +784,7 @@
   "sceneNextClue": "Indice suivant",
   "sceneTranslateHint": "Touche une expression surlignée",
   "sceneTrickHint": "Touche la partie qui trompe",
-  "sceneWhyHint": "Continue de toucher pour creuser jusqu'à la cause",
+  "sceneWhyHint": "Continue, jusqu'à la racine",
   "sceneTapToPick": "Touche ton choix",
   "sceneShowMe": "Montre-moi",
   "sceneYourGuess": "Ton idée",

@@ -3246,7 +3246,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sceneTrickHint => '点一下误导人的部分';
 
   @override
-  String get sceneWhyHint => '继续点，一路挖到根本原因';
+  String get sceneWhyHint => '一直点下去，直到根源';
 
   @override
   String get sceneTapToPick => '点选你的答案';

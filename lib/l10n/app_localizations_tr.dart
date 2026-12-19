@@ -3362,7 +3362,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sceneTrickHint => 'Yanıltan kısma dokun';
 
   @override
-  String get sceneWhyHint => 'Kök nedene inmek için dokunmaya devam et';
+  String get sceneWhyHint => 'Köke kadar dokunmaya devam et';
 
   @override
   String get sceneTapToPick => 'Seçimine dokun';

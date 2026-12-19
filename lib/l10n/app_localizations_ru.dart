@@ -3727,7 +3727,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sceneTrickHint => 'Нажмите на то, что обманывает';
 
   @override
-  String get sceneWhyHint => 'Нажимайте дальше, чтобы докопаться до причины';
+  String get sceneWhyHint => 'Нажимайте дальше, до самого корня';
 
   @override
   String get sceneTapToPick => 'Нажмите свой вариант';

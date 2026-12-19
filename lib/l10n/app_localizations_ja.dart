@@ -3249,7 +3249,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sceneTrickHint => 'だましている部分をタップ';
 
   @override
-  String get sceneWhyHint => 'タップを続けて根本の原因まで掘り下げる';
+  String get sceneWhyHint => 'タップを続けて根っこまで';
 
   @override
   String get sceneTapToPick => '選んでタップ';

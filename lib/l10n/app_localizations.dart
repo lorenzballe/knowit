@@ -4854,7 +4854,7 @@ abstract class AppLocalizations {
   /// Label inside an interactive card scene.
   ///
   /// In en, this message translates to:
-  /// **'Keep tapping to dig down to the root cause'**
+  /// **'Keep tapping, down to the root'**
   String get sceneWhyHint;
 
   /// Label inside an interactive card scene.

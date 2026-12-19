@@ -3399,8 +3399,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sceneTrickHint => 'Tik op het deel dat misleidt';
 
   @override
-  String get sceneWhyHint =>
-      'Blijf tikken om naar de diepste oorzaak te graven';
+  String get sceneWhyHint => 'Blijf tikken, tot de wortel';
 
   @override
   String get sceneTapToPick => 'Tik je keuze';

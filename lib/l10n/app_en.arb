@@ -3557,7 +3557,7 @@
  "@sceneTrickHint": {
   "description": "Label inside an interactive card scene."
  },
- "sceneWhyHint": "Keep tapping to dig down to the root cause",
+ "sceneWhyHint": "Keep tapping, down to the root",
  "@sceneWhyHint": {
   "description": "Label inside an interactive card scene."
  },
