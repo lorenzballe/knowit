@@ -153,7 +153,9 @@ abstract final class ProfileLayout {
 
   /// The ids the server hides, less what can never be hidden.
   static Set<String> hidden({RemoteContext? at}) => {
-    for (final String id in _strings(remoteLayout('profile', at: at)?['hidden']))
+    for (final String id in _strings(
+      remoteLayout('profile', at: at)?['hidden'],
+    ))
       if (!kept.contains(id)) id,
   };
 
@@ -274,10 +276,37 @@ abstract final class OnboardingRemote {
     return out.isEmpty ? pages : out;
   }
 
+  /// The opening's cards as the server lists them, each with its day (1 to
+  /// 3; 0 for the ones kept for a reader's own subjects), in its order:
+  /// `{"opening": {"1": [ids], "2": [ids], "3": [ids], "more": [ids]}}`.
+  /// Null when it lists none, and the build's own list stands
+  /// (lib/data/first_days.dart).
+  static List<(String, int)>? opening({RemoteContext? at}) {
+    final Object? raw = remoteLayout('onboarding', at: at)?['opening'];
+    if (raw is! Map) return null;
+    final List<(String, int)> out = [];
+    final Set<String> seen = {};
+    for (final (String key, int day) in const [
+      ('1', 1),
+      ('2', 2),
+      ('3', 3),
+      ('more', 0),
+    ]) {
+      for (final String id in _strings(raw[key])) {
+        if (seen.add(id)) out.add((id, day));
+      }
+    }
+    return out.isEmpty ? null : out;
+  }
+
   /// The step that follows [step] (null for the welcome), or null when the
   /// questions are over. [lovesOn] is the switch `firstRun.loves`, which a
   /// build without this part reads alone.
-  static String? next(String? step, {required bool lovesOn, RemoteContext? at}) {
+  static String? next(
+    String? step, {
+    required bool lovesOn,
+    RemoteContext? at,
+  }) {
     final List<String> asked = [
       for (final String s in stepsFor(at: at) ?? steps)
         if (s != 'loves' || lovesOn) s,
@@ -396,7 +425,8 @@ abstract final class NudgeRemote {
       if (!named) continue;
       final Object? audience = d['audience'];
       if (audience != null &&
-          (who == null || !Audience.allows(audience, who, salt: 'nudge:$day'))) {
+          (who == null ||
+              !Audience.allows(audience, who, salt: 'nudge:$day'))) {
         continue;
       }
       final String? title = remoteText(d['title'], language, max: 60);
@@ -427,7 +457,15 @@ abstract final class LooksRemote {
     'sharePicture': ['a', 'b', 'c'],
     'hardCards': ['today', 'ringed'],
     'firstDayEnd': ['celebration', 'asBefore'],
-    'learn': ['today', 'score', 'aim', 'profile', 'aimProfile', 'weekly', 'mix'],
+    'learn': [
+      'today',
+      'score',
+      'aim',
+      'profile',
+      'aimProfile',
+      'weekly',
+      'mix',
+    ],
   };
 
   /// The look named for [kind], or null for the build's.
@@ -439,7 +477,8 @@ abstract final class LooksRemote {
       final Object? audience = raw['audience'];
       final RemoteContext? who = at ?? _here();
       if (audience != null &&
-          (who == null || !Audience.allows(audience, who, salt: 'look:$kind'))) {
+          (who == null ||
+              !Audience.allows(audience, who, salt: 'look:$kind'))) {
         return null;
       }
       raw = raw['look'];

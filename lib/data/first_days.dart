@@ -41,6 +41,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import '../models/pill.dart';
+import '../remote/remote_screens.dart' show OnboardingRemote;
 import '../models/place.dart';
 import 'daily.dart';
 import 'drawn_ranks.dart';
@@ -303,6 +304,27 @@ const List<FirstCard> kFirstDays = [
   ),
 ];
 
+/// The opening this reader is dealt from: the server's list where it names
+/// one (`onboarding.opening`, docs/REMOTE.md) and this build has enough of
+/// its cards for three days of five, else [kFirstDays]. So a card of the
+/// first impression can be changed, added or put in another place without a
+/// build.
+List<FirstCard> get firstDays {
+  final List<(String, int)>? said;
+  try {
+    said = OnboardingRemote.opening();
+  } catch (_) {
+    return kFirstDays;
+  }
+  if (said == null) return kFirstDays;
+  final List<FirstCard> known = [
+    for (final (String id, int day) in said)
+      if (PillBank.byId(id) != null)
+        FirstCard(id, day: day, why: "The server's list."),
+  ];
+  return known.length < kOpeningDays * 5 ? kFirstDays : known;
+}
+
 /// The two of a pair, each way round.
 final Map<String, String> _twins = {
   for (final FirstCard c in kFirstDays)
@@ -348,8 +370,9 @@ List<Pill> openingFor(
       !strandsOff.contains(strand) &&
       !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
   final List<(int, Pill)> found = [];
-  for (var i = 0; i < kFirstDays.length; i++) {
-    final String id = kFirstDays[i].id;
+  final List<FirstCard> listed = firstDays;
+  for (var i = 0; i < listed.length; i++) {
+    final String id = listed[i].id;
     final Pill? p = PillBank.byId(id);
     if (p == null || !_showable(p, date)) continue;
     if (exclude.contains(id) || exclude.contains(_twins[id])) continue;

@@ -10,14 +10,48 @@ list asks none); `personalize` the pages of the few questions
 (OnboardingRemote.pages), at least one. The welcome is always first; the
 first card, the gift and the trial after the questions are the switches'
 (`trial.firstRun`, `trial.reverse`), and the three loved still need
-`firstRun.loves` on. Their words are strings (personalWhyTitle, …,
+`firstRun.loves` on. `opening` lists the cards of a new reader's first
+three days, by day, in place of the build's own (lib/data/first_days.dart):
+
+    {"opening": {"1": [five ids at least], "2": [...], "3": [...], "more": [...]}}
+
+each a card of the bank with a drawn page; `more` are the ones kept for a
+reader's own subjects. A build that lacks enough of them keeps its own list.
+Their words are strings (personalWhyTitle, …,
 lovesTitle) in remote/strings/. Layouts by audience as everywhere.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 from parts import kit
 
-KEYS = ("steps", "personalize")
+KEYS = ("steps", "personalize", "opening")
+DAYS = ("1", "2", "3", "more")
+BANK = Path(__file__).resolve().parents[2] / "cards" / "bank"
+
+
+def _opening(value, where: str) -> list[str]:
+    """The opening's cards by day: three days of five at least, each a card of the bank, none twice."""
+    if not isinstance(value, dict):
+        return [f"{where}: is a map of {kit.listed(DAYS)} to lists of card ids"]
+    problems = [f"{kit.at(where, k)}: is not one of {kit.listed(DAYS)}" for k in value if k not in DAYS]
+    known = {p.stem for p in BANK.glob("*/*.json")}
+    seen: set[str] = set()
+    for day in DAYS:
+        ids = value.get(day, [])
+        if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
+            problems.append(f"{kit.at(where, day)}: is a list of card ids")
+            continue
+        if day != "more" and len(ids) < 5:
+            problems.append(f"{kit.at(where, day)}: a day of the opening lists five cards at least")
+        for i in ids:
+            if i not in known:
+                problems.append(f"{kit.at(where, day)}: {i!r} is not a card of the bank")
+            if i in seen:
+                problems.append(f"{kit.at(where, day)}: {i!r} is listed twice")
+            seen.add(i)
+    return problems
 
 
 def _layout(layout: dict, where: str) -> list[str]:
@@ -26,6 +60,8 @@ def _layout(layout: dict, where: str) -> list[str]:
         problems += kit.name_list(layout["steps"], kit.at(where, "steps"), kit.screens("steps"))
     if "personalize" in layout:
         problems += kit.name_list(layout["personalize"], kit.at(where, "personalize"), kit.screens("pages"), empty_ok=False)
+    if "opening" in layout:
+        problems += _opening(layout["opening"], kit.at(where, "opening"))
     return problems
 
 

@@ -973,6 +973,15 @@ questions. The welcome is always first; the gift and the trial stay the
 switches' (`trial.firstRun`, `trial.reverse`), and `firstRun.loves` still
 switches the loves off.
 
+`opening` lists the cards of a new reader's first three days in place of the
+build's own hand-picked list (lib/data/first_days.dart), so a card of the
+first impression is changed, added or moved without a build:
+`{"opening": {"1": [ids], "2": [ids], "3": [ids], "more": [ids]}}`, five ids
+at least for each day, every one a card of the bank, none twice; `more` are
+the ones kept for a reader's own subjects. A build that knows fewer than
+fifteen of them keeps its own list. A single card is taken out by retiring
+it in the bank, with no list at all.
+
 #### `games` — the challenges
 
 `order` (game keys: `sixty`, `bets-bigger`, `bets-range`, `in-order`,
