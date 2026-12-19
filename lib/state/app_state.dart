@@ -28,6 +28,7 @@ import '../data/skills.dart';
 import '../data/news_paper.dart';
 import '../data/pill_bank.dart';
 import '../data/pills_repository.dart';
+import '../data/score.dart';
 import '../data/reader_profile.dart';
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
@@ -1626,7 +1627,7 @@ class AppState extends ChangeNotifier {
         ) &&
         served.cards.every((p) => reachesReader(p, place)) &&
         (isPlus || served.own.length < kPillsPerDay)) {
-      todaysDeck = served.cards;
+      todaysDeck = _inRoles(served.cards);
       ownIdsToday = served.own.intersection(
         todaysDeck.map((p) => p.id).toSet(),
       );
@@ -1640,7 +1641,7 @@ class AppState extends ChangeNotifier {
         reviews: reviews,
         own: ownCardsToday,
       );
-      todaysDeck = deal.cards;
+      todaysDeck = _inRoles(deal.cards);
       ownIdsToday = deal.own;
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';
@@ -2597,29 +2598,36 @@ class AppState extends ChangeNotifier {
     return _nudges[key] = Map.unmodifiable(out);
   }
 
-  /// The mix leaned by what the reader liked, threw down, held and skipped.
-  Map<String, double> get _leanedByReading {
+  /// What every gesture the phone keeps came to, card by card
+  /// (lib/data/score.dart): a like, a save, a throw down, and a card held
+  /// or passed over where the reads are learned from.
+  Map<String, double> get _gesturePoints {
     final read = _readSignals;
-    if (likedIds.isEmpty &&
-        dislikedIds.isEmpty &&
-        read.held.isEmpty &&
-        read.skipped.isEmpty) {
-      return topicWeights;
-    }
-    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
-    final byId = {for (final p in PillBank.live) p.id: p};
-    final lean = <String, double>{};
-    void nudge(Iterable<String> ids, double by) {
-      for (final id in ids) {
-        final String? key = keyOf[byId[id]?.topic];
-        if (key != null) lean[key] = (lean[key] ?? 0) + by;
+    final Map<String, double> out = {};
+    void add(Iterable<String> ids, double points) {
+      for (final String id in ids) {
+        out[id] = (out[id] ?? 0) + points;
       }
     }
 
-    nudge(likedIds, kLean);
-    nudge(dislikedIds, -kLean);
-    nudge(read.held, kReadLean);
-    nudge(read.skipped, -kReadLean);
+    add(likedIds, kLikedPoints);
+    add(savedIds, kSavedPoints);
+    add(dislikedIds, kThrownPoints);
+    add(read.held, kHeldPoints);
+    add(read.skipped, kSkippedPoints);
+    return out;
+  }
+
+  /// The mix leaned by what the reader liked, saved, threw down, held and
+  /// skipped: each subject by its liking, as far as it is believed.
+  Map<String, double> get _leanedByReading {
+    final Map<String, double> points = _gesturePoints;
+    if (points.isEmpty) return topicWeights;
+    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
+    final Map<String, double> lean = subjectLeans(
+      points,
+      (id) => keyOf[PillBank.byId(id)?.topic],
+    );
     final base = topicWeights.isEmpty
         ? {for (final key in kTopicOrder) key: 1.0}
         : topicWeights;
@@ -2663,32 +2671,17 @@ class AppState extends ChangeNotifier {
   /// same for the strand, the era, the hook, the mood and the rest. The
   /// dealer reads it through [leanOf]; nothing here ever leaves the phone.
   Map<String, double> get taste {
-    final read = _readSignals;
-    if (likedIds.isEmpty &&
-        dislikedIds.isEmpty &&
-        read.held.isEmpty &&
-        read.skipped.isEmpty &&
-        genresMore.isEmpty) {
-      return const {};
-    }
-    final lean = <String, double>{
-      // What the weekly suggestion was told yes to.
-      for (final String g in genresMore)
-        'genre:$g': kSuggestLeanKnob.value / 100,
-    };
-    void nudge(Iterable<String> ids, double by) {
-      for (final id in ids) {
-        for (final trait in PillBank.byId(id)?.traits ?? const <String>[]) {
-          lean[trait] = (lean[trait] ?? 0) + by;
-        }
-      }
-    }
-
-    nudge(likedIds, kTasteLean);
-    nudge(dislikedIds, -kTasteLean);
-    nudge(read.held, kReadTasteLean);
-    nudge(read.skipped, -kReadTasteLean);
-    return lean;
+    final Map<String, double> points = _gesturePoints;
+    if (points.isEmpty && genresMore.isEmpty) return const {};
+    return tasteFrom(
+      points,
+      PillBank.byId,
+      also: {
+        // What the weekly suggestion was told yes to.
+        for (final String g in genresMore)
+          'genre:$g': kSuggestLeanKnob.value / 100,
+      },
+    );
   }
 
   /// The reader's level in each subject as the day is dealt at it: measured
@@ -2992,6 +2985,19 @@ class AppState extends ChangeNotifier {
       reviews: _reviewsDue(tomorrow),
       own: ownCardsOn(tomorrow),
     ).cards;
+  }
+
+  /// The day's five in the order of a day (arrangeByRoles): what is most
+  /// the reader's by subject and by taste opens and nears the end, what
+  /// is least theirs sits in the middle.
+  List<Pill> _inRoles(List<Pill> cards) {
+    final Map<String, double> weights = leanedWeights;
+    final Map<String, double> lean = taste;
+    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
+    return arrangeByRoles(
+      cards,
+      (p) => (weights[keyOf[p.topic]] ?? 1) * leanOf(p, lean),
+    );
   }
 
   /// Tomorrow as the server dealt it, when the evening's ask came back.
