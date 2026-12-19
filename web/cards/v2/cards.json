@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612192306,
- "built": "2026-12-19T23:06:23Z",
+ "version": 202612192355,
+ "built": "2026-12-19T23:55:15Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -145195,12 +145195,12 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Three labeled parts around a female mosquito: the blood, the flower and her belly. The question asks what a female mosquito actually lives on. Tap each part to reveal the answer.",
-    "page": "pages/nature-mosquito-blood-eggs.html?v=04a79b167f45",
-    "bytes": 10592,
+    "label": "A female mosquito over two plates, a flower for nectar and a drop of blood. The question asks what she actually lives on. Tap one plate as a guess; the picture then shows nectar going to her as fuel and blood going to her belly to make eggs.",
+    "page": "pages/nature-mosquito-blood-eggs.html?v=1e435e624722",
+    "bytes": 10948,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=be26244e023d",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=be26244e023d"
+     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=3648e6c69387",
+     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=3648e6c69387"
     }
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
