@@ -1627,10 +1627,13 @@ class AppState extends ChangeNotifier {
         ) &&
         served.cards.every((p) => reachesReader(p, place)) &&
         (isPlus || served.own.length < kPillsPerDay)) {
-      todaysDeck = _inRoles(served.cards);
-      ownIdsToday = served.own.intersection(
-        todaysDeck.map((p) => p.id).toSet(),
+      todaysDeck = _lovedFirst(
+        _inRoles(_withLoves(served.cards, keep: served.reviews)),
       );
+      ownIdsToday = _ownAfterLoves(
+        served.own,
+        served.cards,
+      ).intersection(todaysDeck.map((p) => p.id).toSet());
       dealtReviews = served.reviews;
       dealtBy = served.fromCache ? 'server-cached' : 'server';
     } else {
@@ -1641,10 +1644,12 @@ class AppState extends ChangeNotifier {
         reviews: reviews,
         own: ownCardsToday,
       );
-      todaysDeck = dealtHere(today)
-          ? _lovedFirst(deal.cards)
-          : _inRoles(deal.cards);
-      ownIdsToday = deal.own;
+      final List<Pill> five = _withLoves(
+        deal.cards,
+        keep: {for (final p in reviews) p.id},
+      );
+      todaysDeck = _lovedFirst(dealtHere(today) ? five : _inRoles(five));
+      ownIdsToday = _ownAfterLoves(deal.own, deal.cards);
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';
     }
@@ -2976,11 +2981,96 @@ class AppState extends ChangeNotifier {
     ).cards;
   }
 
+  /// How many of a day's five are of the subjects the reader loves, at
+  /// the least: what a reader said outright is worth more than anything
+  /// read off their taps, so no day goes by without it.
+  static const int kLovedADay = 2;
+
+  /// [cards] with a card of a loved subject put in for one that came at
+  /// random, until the day holds [kLovedADay] of them (one a subject, as
+  /// far as the loves go round). The cards in [keep] — the reader's own, a
+  /// review — and a card about their place are never the ones to go, and
+  /// the card that comes in asks when the one that goes did, so the day
+  /// keeps its shape. As it came when nothing is loved, or nothing unread
+  /// of those subjects is left.
+  List<Pill> _withLoves(List<Pill> cards, {Set<String> keep = const {}}) {
+    if (lovedTopics.isEmpty || cards.length < kPillsPerDay) return cards;
+    final Map<String, String> keyOf = {
+      for (final e in kTopics.entries) e.value.name: e.key,
+    };
+    bool loved(Pill p) => lovedTopics.contains(keyOf[p.topic]);
+    final List<Pill> out = [...cards];
+    final int want = math.min(kLovedADay, lovedTopics.length);
+    bool strandOn(String strand) =>
+        !strandsOff.contains(strand) &&
+        !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
+    final bool early = dayNumberOf(today) < kShowcaseDays;
+    while (out.where(loved).length < want) {
+      // The loved subject the day has least of, the first picked first.
+      final Map<String, int> held = {for (final String k in lovedTopics) k: 0};
+      for (final Pill p in out.where(loved)) {
+        held[keyOf[p.topic]!] = held[keyOf[p.topic]!]! + 1;
+      }
+      final List<String> order = [...lovedTopics]
+        ..sort((a, b) => held[a]!.compareTo(held[b]!));
+      // The last card that came at random goes.
+      final int at = out.lastIndexWhere(
+        (p) => !loved(p) && !keep.contains(p.id) && !p.isAboutAPlace,
+      );
+      if (at < 0) break;
+      final Pill going = out[at];
+      final Set<String> taken = {...seenIds, ...out.map((p) => p.id)};
+      Pill? coming;
+      for (final String key in order) {
+        final String? name = kTopics[key]?.name;
+        final List<Pill> pool = [
+          for (final Pill p in PillBank.cards)
+            if (p.topic == name &&
+                !taken.contains(p.id) &&
+                dealableOn(p, today) &&
+                !p.isAboutAPlace &&
+                p.challenge is! TakeASide &&
+                (!early || (!p.mature && p.mood != 'dark')) &&
+                (p.strands.isEmpty || p.strands.any(strandOn)) &&
+                p.buildsOn.every(seenIds.contains))
+              p,
+        ];
+        if (pool.isEmpty) continue;
+        // One that asks as the card going did, and a drawn one before one
+        // of words alone; the same card for the same day, whatever else.
+        int rank(Pill p) =>
+            (p.asksSomething == going.asksSomething ? 2 : 0) +
+            (p.hasPage ? 1 : 0);
+        pool.sort((a, b) {
+          final int byRank = rank(b).compareTo(rank(a));
+          if (byRank != 0) return byRank;
+          return stableHash('${dateKey(today)}:${a.id}')
+              .compareTo(stableHash('${dateKey(today)}:${b.id}'));
+        });
+        coming = pool.first;
+        break;
+      }
+      if (coming == null) break;
+      out[at] = coming;
+    }
+    return out;
+  }
+
   /// A first week's day with a card of a subject the reader loves at its
   /// head, the subject picked first before the second: a reader who has
   /// just said what they love opens on it, not on whatever the day's
   /// arrangement happened to lead with. As it came when nothing is loved,
   /// or no card of the five is.
+  /// The day's own cards once [_withLoves] has been through it: those still
+  /// in the day, and the loved ones that came in.
+  Set<String> _ownAfterLoves(Set<String> own, List<Pill> dealt) {
+    final Set<String> before = {for (final p in dealt) p.id};
+    return {
+      for (final p in todaysDeck)
+        if (own.contains(p.id) || !before.contains(p.id)) p.id,
+    };
+  }
+
   List<Pill> _lovedFirst(List<Pill> cards) {
     if (cards.isEmpty || lovedTopics.isEmpty) return cards;
     for (final String key in lovedTopics) {
@@ -4235,8 +4325,8 @@ class AppState extends ChangeNotifier {
       own: ownCardsToday,
     );
     final Set<String> dealtReviews = reviews.map((p) => p.id).toSet();
-    todaysDeck = _lovedFirst(deal.cards);
-    ownIdsToday = deal.own;
+    todaysDeck = _lovedFirst(_withLoves(deal.cards));
+    ownIdsToday = _ownAfterLoves(deal.own, deal.cards);
     _playTodayByHand();
     reviewIdsToday = {
       for (final p in todaysDeck)
