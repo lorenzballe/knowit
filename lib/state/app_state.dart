@@ -2602,8 +2602,10 @@ class AppState extends ChangeNotifier {
   /// (lib/data/score.dart): a like, a save, a throw down, and a card held
   /// or passed over where the reads are learned from.
   Map<String, double> get _gesturePoints {
-    final read = _readSignals;
-    final Map<String, double> out = {};
+    final Map<String, double> out = readPoints(
+      readingLog,
+      today.millisecondsSinceEpoch ~/ 1000,
+    );
     void add(Iterable<String> ids, double points) {
       for (final String id in ids) {
         out[id] = (out[id] ?? 0) + points;
@@ -2613,8 +2615,6 @@ class AppState extends ChangeNotifier {
     add(likedIds, kLikedPoints);
     add(savedIds, kSavedPoints);
     add(dislikedIds, kThrownPoints);
-    add(read.held, kHeldPoints);
-    add(read.skipped, kSkippedPoints);
     return out;
   }
 
@@ -2647,19 +2647,6 @@ class AppState extends ChangeNotifier {
 
   /// How much more a subject of the reader's goal is dealt.
   static const double kGoalLean = 1.5;
-  static const double kReadTasteLean = kTasteLean / 3;
-
-  /// What the reads say, for an install that learns from them
-  /// ([tasteVariant]): the cards held and passed over, less those liked or
-  /// thrown down, which have said so already.
-  ({Set<String> held, Set<String> skipped}) get _readSignals {
-    if (tasteVariant != 'implicit') {
-      return (held: const <String>{}, skipped: const <String>{});
-    }
-    final s = ReadingLog.signals(readingLog);
-    final Set<String> said = {...likedIds, ...dislikedIds};
-    return (held: s.held.difference(said), skipped: s.skipped.difference(said));
-  }
 
   /// How much one like, or one throw, moves each of a card's traits. A card
   /// carries about eight, so a card sharing everything with a liked one

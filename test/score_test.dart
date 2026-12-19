@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/score.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/state/reading_log.dart';
 
 void main() {
   group('A tally', () {
@@ -90,5 +91,27 @@ void main() {
       final List<Pill> three = PillBank.cards.take(3).toList();
       expect(arrangeByRoles(three, (_) => 1), three);
     });
+  });
+
+  test('a read fades with its age, and a card read again counts most', () {
+    const int now = 1800000000;
+    CardReadEntry read(String id, int daysAgo, {bool reread = false}) =>
+        CardReadEntry(
+          id: id,
+          at: now - daysAgo * 86400,
+          msFront: 3000,
+          msBack: 9000,
+          flips: 1,
+          backPct: 100,
+          reread: reread,
+        );
+    final points = readPoints([
+      read('new', 0),
+      read('old', kHalfLifeDays),
+      read('again', 0, reread: true),
+    ], now);
+    expect(points['new'], kHeldPoints);
+    expect(points['old'], closeTo(kHeldPoints / 2, 1e-9));
+    expect(points['again'], kRereadPoints);
   });
 }

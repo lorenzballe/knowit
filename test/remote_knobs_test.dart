@@ -74,6 +74,7 @@ final List<Object> _declared = [
   AppState.kSundayWeekFlag,
   AppState.kEarlyReadingFlag,
   AppState.kLovesFlag,
+  AppState.kContactFlag,
   AppState.kPartsOfferFlag,
   AppState.kWidgetAskFlag,
   AppState.kComebackFlag,

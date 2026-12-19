@@ -12,7 +12,10 @@
 /// certain. The two together are the lean, from -1 to 1.
 library;
 
+import 'dart:math' as math;
+
 import '../models/pill.dart';
+import '../state/reading_log.dart';
 
 /// What each gesture is worth.
 const double kLikedPoints = 2;
@@ -20,6 +23,36 @@ const double kSavedPoints = 2;
 const double kHeldPoints = 1;
 const double kSkippedPoints = -1;
 const double kThrownPoints = -2;
+
+/// And what a read says without a word: gone back to, an answer changed
+/// before it was given, held to its end, passed over unread.
+const double kRereadPoints = 3;
+const double kChangedPoints = 2;
+
+/// A read counts half after this many days, a quarter after twice as many.
+const int kHalfLifeDays = 30;
+
+/// What the reads in [log] came to, card by card, each read fading with
+/// its age at [now] (seconds since the epoch): a card read again, an
+/// answer changed, a card held, a card passed over.
+Map<String, double> readPoints(List<CardReadEntry> log, int now) {
+  final Map<String, double> out = {};
+  for (final CardReadEntry e in log) {
+    double points = 0;
+    if (e.reread) {
+      points += kRereadPoints;
+    } else if (e.held) {
+      points += kHeldPoints;
+    } else if (e.skipped) {
+      points += kSkippedPoints;
+    }
+    if (e.changed > 0) points += kChangedPoints;
+    if (points == 0) continue;
+    final double days = math.max(0, now - e.at) / 86400;
+    out[e.id] = (out[e.id] ?? 0) + points * math.pow(0.5, days / kHalfLifeDays);
+  }
+  return out;
+}
 
 /// How much each kind of trait moves the draw, the subject being 1.
 const Map<String, double> kTraitWeight = {

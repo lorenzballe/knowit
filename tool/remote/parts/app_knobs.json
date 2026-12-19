@@ -24,6 +24,7 @@
   "week.sunday": {"default": false},
   "calibration.early": {"default": true},
   "firstRun.loves": {"default": true},
+  "firstRun.contact": {"default": false},
   "parts.offer": {"default": true},
   "widget.ask": {"default": true},
   "comeback": {"default": true},
