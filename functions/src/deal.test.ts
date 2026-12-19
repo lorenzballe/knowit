@@ -709,3 +709,14 @@ test('a tally leans a little on one gesture and never all the way on many', asyn
   both.add(THROWN_POINTS);
   assert.equal(both.lean, 0);
 });
+
+test('a card is worth one until readers have met it, then more or less by how they left it', async () => {
+  const { qualityOf, QUALITY_SWING } = await import('./scorecard.js');
+  assert.equal(qualityOf({ exposures: 0, kept: 0, thrown: 0 }), 1);
+  const loved = qualityOf({ exposures: 600, kept: 80, thrown: 2 });
+  const thrown = qualityOf({ exposures: 600, kept: 2, thrown: 80 });
+  assert.ok(loved > 1.3 && loved <= 1 + QUALITY_SWING);
+  assert.ok(thrown < 0.7 && thrown >= 1 - QUALITY_SWING);
+  // Few readers: barely believed.
+  assert.ok(Math.abs(qualityOf({ exposures: 3, kept: 3, thrown: 0 }) - 1) < 0.05);
+});

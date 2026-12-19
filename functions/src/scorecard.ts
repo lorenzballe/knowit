@@ -705,6 +705,49 @@ export function notesOf(reports: Report[], limit = MAX_DOC_CHARS): Record<string
   return out;
 }
 
+/** How far a card's standing with its readers may move its weight, either way. */
+export const QUALITY_SWING = 0.4;
+/** A card is believed half way once this many readers have met it. */
+export const QUALITY_HALF = 30;
+
+/**
+ * A card's weight on the draw, from how the readers who met it left it:
+ * kept (liked, saved, shared, told) against thrown down. A half while
+ * nothing is known, believed as the exposures add up, and never more than
+ * QUALITY_SWING either side of 1.
+ */
+export function qualityOf(c: Pick<PublicCard, 'exposures' | 'kept' | 'thrown'>): number {
+  const kept = Math.max(0, c.kept || 0);
+  const thrown = Math.max(0, c.thrown || 0);
+  const met = Math.max(0, c.exposures || 0);
+  const liking = (kept + 2) / (kept + thrown + 4);
+  return 1 + (liking * 2 - 1) * (met / (met + QUALITY_HALF)) * QUALITY_SWING;
+}
+
+let qualityBy: ReadonlyMap<string, number> = new Map();
+let qualityAt = 0;
+const QUALITY_FRESH_MS = 60 * 60 * 1000;
+
+/** Every counted card's weight, read at most every hour. Never throws: the last read stands. */
+export async function currentQuality(db: Firestore, nowMs = Date.now()): Promise<ReadonlyMap<string, number>> {
+  if (nowMs - qualityAt < QUALITY_FRESH_MS) return qualityBy;
+  qualityAt = nowMs;
+  try {
+    const [snap] = await db.getAll(db.collection('quality').doc('latest'), { fieldMask: ['cards'] });
+    const cards = snap.get('cards');
+    if (cards && typeof cards === 'object') {
+      const out = new Map<string, number>();
+      for (const [id, c] of Object.entries(cards as Record<string, PublicCard>)) {
+        if (c && typeof c === 'object') out.set(id, qualityOf(c));
+      }
+      qualityBy = out;
+    }
+  } catch {
+    // The last weights read stand.
+  }
+  return qualityBy;
+}
+
 let withheldIds: ReadonlySet<string> = new Set();
 let withheldAt = 0;
 const WITHHELD_FRESH_MS = 10 * 60 * 1000;

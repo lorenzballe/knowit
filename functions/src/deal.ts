@@ -113,6 +113,18 @@ export function fit(card: Card, level: number | undefined): number {
 export const RECENT_STRAND_WEIGHT = 0.5;
 
 /**
+ * How well each card does with the readers who met it (scorecard.ts,
+ * qualityOf): a weight on the draw, 1 for a card nobody has met yet. It is
+ * about the card and nothing about the reader, so the cards dealt at random
+ * take it too: at random among the cards that work.
+ */
+let quality: ReadonlyMap<string, number> = new Map();
+export function setQuality(by: ReadonlyMap<string, number>): void {
+  quality = by;
+}
+const worth = (c: Card): number => quality.get(c.id) ?? 1;
+
+/**
  * A card with a drawing — its face a page made with the card kit, to be
  * played — weighs this much more than one of words alone in its subject,
  * every day: those are the app at its best, and dealt as often as the
@@ -226,7 +238,7 @@ export function dealOwn(bank: Bank, profile: Profile, weights: Record<string, nu
     const drawing = drawnWeights(tier, o.day);
     const keyedCards = tier.map((c) => {
       const recent = c.strand && profile.recentStrands.has(c.strand) ? RECENT_STRAND_WEIGHT : 1;
-      const w = (weights[c.topic] ?? (Object.keys(weights).length === 0 ? 1 : 0)) * fit(c, profile.levels[c.topic]) * leanOf(c, profile.taste) * recent * drawing(c);
+      const w = (weights[c.topic] ?? (Object.keys(weights).length === 0 ? 1 : 0)) * fit(c, profile.levels[c.topic]) * leanOf(c, profile.taste) * recent * drawing(c) * worth(c);
       const weight = w <= 0 ? 1e-6 : w;
       const u = Math.max(1e-12, Math.min(1, next()));
       return { key: -Math.log(u) / weight, c };
@@ -414,7 +426,7 @@ export function dealRandom(bank: Bank, profile: Profile, o: RandomOptions): Card
   for (const c of pool) tierCards[tierOf(c)].push(c);
   const drawing = tierCards.map((cards) => drawnWeights(cards, o.day));
   for (const c of pool) {
-    const w = (even ? 1 : profile.mix[c.topic] ?? 0) * drawing[tierOf(c)](c);
+    const w = (even ? 1 : profile.mix[c.topic] ?? 0) * drawing[tierOf(c)](c) * worth(c);
     const u = Math.max(1e-12, Math.min(1, next()));
     tiers[tierOf(c)].push({ key: -Math.log(u) / (w <= 0 ? 1e-6 : w), c });
   }
