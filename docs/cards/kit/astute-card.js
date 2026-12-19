@@ -277,6 +277,14 @@ const Kit = (() => {
         if (!flip) { flip = document.createElement('span'); flip.className = 'kit-flip'; foot.prepend(flip); }
         flip.textContent = env().flip || tr('TAP TO FLIP');
       });
+      // A page of two faces whose foot is on its back alone said it on the back's picture and not on the front's
+      // (68 pages, December 2026): the front is given a foot of its own for the picture.
+      document.querySelectorAll('.card .face.front').forEach(face => {
+        if (face.querySelector('.foot')) return;
+        const foot = document.createElement('div'), flip = document.createElement('span');
+        foot.className = 'foot'; foot.style.marginTop = 'auto'; foot.style.flex = 'none'; flip.className = 'kit-flip'; flip.textContent = env().flip || tr('TAP TO FLIP');
+        foot.appendChild(flip); face.appendChild(foot);
+      });
       return;
     }
     const e = env(), style = e.foot || FOOT, lead = e.deeper || DEEPER;

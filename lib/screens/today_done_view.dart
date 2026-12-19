@@ -785,9 +785,13 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // room, and the owner liked the shelf less: the shape stays.)
         // The phone's own inset: the Today page has taken it off its
         // MediaQuery by here.
-        _rise = riseFor(
-          MediaQueryData.fromView(View.of(context)).viewPadding.top,
-        );
+        // Not on a day a line stands over the shelf (hold a card you like,
+        // the freeze, the gift ending): the card rose over its words.
+        _rise = widget.heading?.aside != null
+            ? 0
+            : riseFor(
+                MediaQueryData.fromView(View.of(context)).viewPadding.top,
+              );
         final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
         final double width = math.min(
           box.maxWidth - _side * 2,
