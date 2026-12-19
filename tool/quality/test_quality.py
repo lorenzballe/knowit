@@ -42,7 +42,7 @@ def draft_of(card: dict, **change) -> generate.Draft:
             values[name] = card[name]
         elif f.annotation in (str,):
             values[name] = ""
-        elif name in ("steps", "options", "sides", "also", "keywords", "builds_on", "views"):
+        elif name in ("steps", "options", "sides", "also", "keywords", "builds_on", "views", "skills"):
             values[name] = []
         elif name in ("correct", "numeracy"):
             values[name] = 0
@@ -324,9 +324,9 @@ class TheRecheck(unittest.TestCase):
             Verdict = generate.Verdict
             fixed = draft_of(cards[2], move=cards[2]["move"] + " Twice.")
             results = [
-                (held, generate.Result(Verdict(verdict="pass", reason="still true", fixed=None), None, None)),
-                (wrong, generate.Result(Verdict(verdict="reject", reason="the record fell in 2027", fixed=None), None, None)),
-                (outdated, generate.Result(Verdict(verdict="fix", reason="the figure moved", fixed=fixed), None, None)),
+                (held, generate.Result(Verdict(verdict="pass", score=3, reason="still true", fixed=None), None, None)),
+                (wrong, generate.Result(Verdict(verdict="reject", score=3, reason="the record fell in 2027", fixed=None), None, None)),
+                (outdated, generate.Result(Verdict(verdict="fix", score=3, reason="the figure moved", fixed=fixed), None, None)),
                 (silent, generate.Result(None, None, "the batch request expired")),
             ]
             done = recheck.apply(results, today=TODAY, bank_root=bank, review=rev)
@@ -375,11 +375,11 @@ class TheRecheck(unittest.TestCase):
                                answer=reworded["answer"] + " More.")
             results = [
                 (recheck.Due(cited, "its only source is a video", 4),
-                 generate.Result(Verdict(verdict="fix", reason="the study behind the video", fixed=better), None, None)),
+                 generate.Result(Verdict(verdict="fix", score=3, reason="the study behind the video", fixed=better), None, None)),
                 (recheck.Due(reworded, "its only source is a video", 4),
-                 generate.Result(Verdict(verdict="fix", reason="a figure was off", fixed=changed), None, None)),
+                 generate.Result(Verdict(verdict="fix", score=3, reason="a figure was off", fixed=changed), None, None)),
                 (recheck.Due(doubted, "its only source is a video", 4),
-                 generate.Result(Verdict(verdict="reject", reason="the claim is stated nowhere", fixed=None), None, None)),
+                 generate.Result(Verdict(verdict="reject", score=3, reason="the claim is stated nowhere", fixed=None), None, None)),
             ]
             done = recheck.apply(results, today=TODAY, bank_root=bank, review=rev, sources=True)
             self.assertEqual([r.verdict for r in done], ["source", "fix", "doubt"])
@@ -424,7 +424,7 @@ class TheGenerator(unittest.TestCase):
     def test_the_outcome_keeps_how_the_card_got_through(self):
         bank = check.load_bank()
         req = generate.for_strand(None, "thinking", kind="pickOne", difficulty="medium", principle="baseRate", principles=["baseRate"])
-        model = generate.Fake(verdicts=[generate.Verdict(verdict="fix", reason="one option was defensible", fixed=None)])
+        model = generate.Fake(verdicts=[generate.Verdict(verdict="fix", score=3, reason="one option was defensible", fixed=None)])
         with tempfile.TemporaryDirectory() as tmp:
             o = generate.run([req], model, bank, out=Path(tmp), today=TODAY, log=lambda *_: None)[0]
         self.assertEqual(o.status, "written")
