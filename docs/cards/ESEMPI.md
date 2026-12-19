@@ -90,3 +90,14 @@ Cosa vuol dire per chi disegna:
 2. **Il livello sono le carte rifatte di novembre 2026**, oltre al bradisismo: l'Etna, il ponte di Eshima, la diga di Hoover, la risonanza contata in "Terre", il popcorn al cinema, la cella di Guayaquil.
 3. **Ridisegnare non è riscrivere:** storia, fatti, domanda, risposta e fonte restano, salvo una parola dove il disegno la chiede. Ma se rifacendo il disegno si trova un fatto sbagliato, si corregge con le fonti (Guayaquil: i 79 morti del 23 febbraio 2021 erano in tre carceri, non tutti decapitati in uno).
 4. **Si rifanno tutte, a ondate, dalle peggiori.** Ogni ondata passa `card_check.cjs` su tre telefoni, poi le foto della carta si rifanno (`tool/cards/thumbs.cjs <id>…`) e il pacchetto si ricostruisce (`tool/cards/bundle.py`).
+
+## Lezione 7: l'idea regge, il disegno no (dicembre 2026)
+
+Il proprietario ha votato 70 carte disegnate, una per una (35 ridisegnate a novembre, 35 a caso): 17 "la amo", 46 "così così", 7 bocciate.
+
+- **Il difetto è il disegno, non l'idea.** Su 46 "così così", 27 dicono "idea buona, disegno debole"; solo 3 "disegno buono, idea debole". Le 7 bocciate: "disegno brutto" (6) e "sembra fatta da una macchina" (5). "Banale" una volta sola su 70.
+- **Ridisegnare a mano non ha alzato il livello.** Ridisegnate: 6 amate su 35. A caso: 11 su 35.
+- **Quelle amate lo sono per l'idea** ("idea forte", "mi ha sorpreso"), e sono soprattutto storia, pensiero, psicologia: storie e persone. Matematica, spazio, corpo umano, tecnologia: quasi tutte "così così", perché chiedono un disegno tecnico che non riesce.
+- **Poco chiara** 6 volte: quando il disegno deve spiegare un meccanismo astratto.
+
+Cosa vuol dire: scegliere le idee non è il collo di bottiglia; lo è il disegno inventato carta per carta. I voti, carta per carta, sono il metro dei giudici.

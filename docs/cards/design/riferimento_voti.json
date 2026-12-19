@@ -1,0 +1,387 @@
+{
+"economics-hormuz-pipeline-shortfall": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"economics-strait-traffic-collapse": {
+"v": "mid",
+"why": [
+"Disegno buono, idea debole"
+]
+},
+"food-vacuum-reactor": {
+"v": "mid",
+"why": []
+},
+"history-directors-light-sentence": {
+"v": "mid",
+"why": []
+},
+"history-elevator-fall-record": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"history-firing-squad-return": {
+"v": "mid",
+"why": []
+},
+"history-first-plastic-plant": {
+"v": "yes",
+"why": []
+},
+"history-franklin-cannon-shutters": {
+"v": "yes",
+"why": [
+"Idea forte"
+]
+},
+"history-greenland-compact": {
+"v": "yes",
+"why": [
+"Idea forte"
+]
+},
+"history-jack-foley-maps": {
+"v": "mid",
+"why": [
+"Disegno buono, idea debole"
+]
+},
+"history-kiev-cradle-rus": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"history-nagasaki-radiation-fade": {
+"v": "yes",
+"why": []
+},
+"history-pile-one-reactor": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole",
+"Poco chiara"
+]
+},
+"history-rag-paper-scroll": {
+"v": "yes",
+"why": [
+"Mi ha sorpreso"
+]
+},
+"human_body-humidity-traps-sweat": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"human_body-inherited-gene-switches": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"human_body-love-survival-mechanism": {
+"v": "mid",
+"why": []
+},
+"human_body-one-strong-beer": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"human_body-pfas-builds-up": {
+"v": "mid",
+"why": []
+},
+"life-death-penalty-homosexuality": {
+"v": "yes",
+"why": [
+"Idea forte"
+]
+},
+"life-giving-without-return": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"maths-collatz-peak": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole",
+"Disegno buono, idea debole",
+"Poco chiara"
+]
+},
+"maths-feigenbaum-ratio-ladder": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"maths-flattening-a-sphere": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"maths-true-but-unprovable": {
+"v": "mid",
+"why": [
+"Poco chiara"
+]
+},
+"maths-wyoming-mercator-pole": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"medicine-deadliest-drug-alcohol": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"medicine-dupont-safe-dose": {
+"v": "mid",
+"why": []
+},
+"medicine-isolated-island-illness": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"medicine-laser-tattoo-removal": {
+"v": "no",
+"why": [
+"Disegno brutto"
+]
+},
+"medicine-mescaline-dopamine-reward": {
+"v": "mid",
+"why": []
+},
+"nature-alps-trap-smog": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"nature-greenland-ice-thickness": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"nature-half-mountain-tsunami": {
+"v": "no",
+"why": [
+"Disegno brutto",
+"Banale"
+]
+},
+"nature-mosquito-deadly-year": {
+"v": "no",
+"why": [
+"Disegno brutto",
+"Sembra fatta da una macchina"
+]
+},
+"nature-oyster-water-filter": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"psychology-midas-touch": {
+"v": "yes",
+"why": [
+"Idea forte"
+]
+},
+"psychology-rumor-communicating-vessels": {
+"v": "mid",
+"why": []
+},
+"psychology-the-open-door": {
+"v": "yes",
+"why": [
+"Idea forte"
+]
+},
+"science-air-wrapped-drag": {
+"v": "no",
+"why": [
+"Disegno brutto",
+"Sembra fatta da una macchina"
+]
+},
+"science-chain-reaction": {
+"v": "no",
+"why": [
+"Sembra fatta da una macchina"
+]
+},
+"science-delayed-club-jolt": {
+"v": "mid",
+"why": []
+},
+"science-elevator-air-drag": {
+"v": "mid",
+"why": []
+},
+"science-flame-splits-field": {
+"v": "no",
+"why": [
+"Disegno brutto",
+"Sembra fatta da una macchina"
+]
+},
+"science-fully-developed-sea": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"science-glass-recycling-loop": {
+"v": "no",
+"why": [
+"Disegno brutto",
+"Sembra fatta da una macchina"
+]
+},
+"science-globe-spin-inertia": {
+"v": "yes",
+"why": []
+},
+"science-room-temperature-boiling": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"science-uranium-critical-mass": {
+"v": "yes",
+"why": []
+},
+"science-volcano-breathing": {
+"v": "mid",
+"why": []
+},
+"space-black-hole-sky": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"space-frozen-horizon-light": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"space-solar-day-spin": {
+"v": "mid",
+"why": []
+},
+"sport-ancient-2": {
+"v": "yes",
+"why": [
+"Mi ha sorpreso"
+]
+},
+"technology-backlash-pin-hole": {
+"v": "mid",
+"why": []
+},
+"technology-eshima-rigid-frame": {
+"v": "mid",
+"why": []
+},
+"technology-graphene-bionic-limbs": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"technology-material-fatigue": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"technology-quantum-fewer-steps": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"technology-tatara-steel-race": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"technology-towers-casualty-multiplier": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole",
+"Poco chiara"
+]
+},
+"technology-trieste-gasoline-float": {
+"v": "mid",
+"why": [
+"Idea buona, disegno debole"
+]
+},
+"technology-vine-robot-retraction": {
+"v": "yes",
+"why": []
+},
+"thinking-bell-or-tail": {
+"v": "yes",
+"why": []
+},
+"thinking-generous-tit-tat": {
+"v": "yes",
+"why": []
+},
+"thinking-hidden-popcorn": {
+"v": "mid",
+"why": [
+"Poco chiara"
+]
+},
+"thinking-random-end-cooperation": {
+"v": "yes",
+"why": [
+"Idea forte"
+]
+},
+"thinking-rotten-cake-no": {
+"v": "yes",
+"why": [
+"Utile davvero"
+]
+},
+"thinking-tester-probes-forgiveness": {
+"v": "mid",
+"why": [
+"Poco chiara"
+]
+},
+"weird_facts-bermuda-not-top-ten": {
+"v": "yes",
+"why": []
+}
+}
