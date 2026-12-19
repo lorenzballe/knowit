@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
-import 'dart:ui' show PointMode, lerpDouble;
+import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,7 +12,7 @@ import '../../theme.dart';
 /// Plays a [StoryScene]: what happens next?
 ///
 /// Top to bottom: a row of dashes, one per stop, that fills as the story
-/// goes on; a drawing on a halftone disc; the fact in small capitals; the
+/// goes on; a bold line drawing on a flat disc; the fact in small capitals; the
 /// line, big; a hint at the foot. A tap anywhere in the scene (or a swipe
 /// to the left) goes on; a swipe to the right goes back.
 ///
@@ -428,8 +428,8 @@ class _StorySceneViewState extends State<StorySceneView>
                   if (_at < s.askAt) ...[
                     const SizedBox(width: 8),
                     CustomPaint(
-                      size: const Size(18, 10),
-                      painter: _ArrowPainter(ink.withValues(alpha: 0.55)),
+                      size: const Size(22, 12),
+                      painter: _ArrowPainter(ink),
                     ),
                   ],
                 ],
@@ -684,12 +684,12 @@ class _StorySceneViewState extends State<StorySceneView>
             curve: Curves.easeOutCubic,
             padding: const EdgeInsets.symmetric(horizontal: 18),
             decoration: BoxDecoration(
-              color: mine ? ink : ink.withValues(alpha: pressed ? 0.14 : 0.0),
+              color: mine
+                  ? ink
+                  : ink.withValues(
+                      alpha: pressed ? 0.26 : (_pick == null ? 0.13 : 0.07),
+                    ),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: mine ? ink : ink.withValues(alpha: 0.5),
-                width: 1.6,
-              ),
             ),
             child: Row(
               children: [
@@ -703,25 +703,22 @@ class _StorySceneViewState extends State<StorySceneView>
                   ),
                 ),
                 const SizedBox(width: _Plan.optionGap),
-                // The pick is said by shape too: an empty ring, then a
-                // ring with a dot.
+                // The pick is said by shape too: a pale disc, then a disc
+                // with a dot in it.
                 Container(
-                  width: 18,
-                  height: 18,
+                  width: 20,
+                  height: 20,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: mine ? ground : ink.withValues(alpha: 0.5),
-                      width: 1.6,
-                    ),
+                    color: mine ? ground : ink.withValues(alpha: 0.2),
                   ),
                   alignment: Alignment.center,
                   child: mine
                       ? Container(
-                          width: 8,
-                          height: 8,
+                          width: 9,
+                          height: 9,
                           decoration: BoxDecoration(
-                            color: ground,
+                            color: ink,
                             shape: BoxShape.circle,
                           ),
                         )
@@ -742,23 +739,14 @@ class _StorySceneViewState extends State<StorySceneView>
     return Row(
       children: [
         Container(
-          height: _scaler.scale(18),
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          height: _scaler.scale(22),
+          padding: const EdgeInsets.symmetric(horizontal: 9),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: ink,
-            borderRadius: BorderRadius.circular(_scaler.scale(9)),
+            borderRadius: BorderRadius.circular(_scaler.scale(11)),
           ),
-          child: Text(
-            you,
-            textScaler: _scaler,
-            style: AppText.label(
-              size: 9.5,
-              weight: FontWeight.w800,
-              spacing: 1.6,
-              color: ground,
-            ),
-          ),
+          child: Text(you, textScaler: _scaler, style: _Plan.youStyle(ground)),
         ),
         const SizedBox(width: 10),
         Flexible(
@@ -777,7 +765,7 @@ class _StorySceneViewState extends State<StorySceneView>
         ),
         const SizedBox(width: 8),
         CustomPaint(
-          size: const Size(14, 14),
+          size: const Size(16, 16),
           painter: _MarkPainter(ink, right: right),
         ),
       ],
@@ -882,45 +870,50 @@ class _Plan {
   });
 
   static const stripH = 14.0;
-  static const verdictH = 20.0;
+  static const verdictH = 24.0;
   static const whyIndent = 14.0;
-  static const factH = 14.0;
+  static const factH = 15.0;
 
   static TextStyle factStyle(Color ink) => AppText.label(
-    size: 10.5,
+    size: 12,
     weight: FontWeight.w800,
-    spacing: 2.2,
+    spacing: 2,
     height: 1.2,
-    color: ink.withValues(alpha: 0.72),
+    color: ink.withValues(alpha: 0.78),
   );
 
   static TextStyle counterStyle(Color ink) => AppText.label(
-    size: 10.5,
+    size: 12,
     weight: FontWeight.w800,
-    spacing: 1.6,
+    spacing: 1.4,
     height: 1.2,
-    color: ink.withValues(alpha: 0.6),
+    color: ink.withValues(alpha: 0.75),
   );
 
   static TextStyle hintStyle(Color ink) => AppText.body(
-    size: 13,
-    weight: FontWeight.w600,
+    size: 15,
+    weight: FontWeight.w700,
     height: 1.3,
-    color: ink.withValues(alpha: 0.55),
+    color: ink,
   );
 
-  static TextStyle optionStyle(Color color) =>
-      AppText.body(size: 16, weight: FontWeight.w800, color: color);
+  static TextStyle optionStyle(Color color) => AppText.display(
+    size: 18,
+    weight: FontWeight.w700,
+    height: 1.15,
+    spacing: -0.2,
+    color: color,
+  );
 
   /// Between an outcome's words and its ring, so a label that only just
   /// fits never runs into the ring.
   static const double optionGap = 12;
 
   static TextStyle pickStyle(Color color) =>
-      AppText.body(size: 14, weight: FontWeight.w700, color: color);
+      AppText.body(size: 15, weight: FontWeight.w700, color: color);
 
   static TextStyle youStyle(Color color) => AppText.label(
-    size: 9.5,
+    size: 12,
     weight: FontWeight.w800,
     spacing: 1.6,
     color: color,
@@ -1011,8 +1004,8 @@ class _Plan {
     // It leans towards the words below it, so the two read as one block.
     Rect glyphIn(double top, double bottom) {
       final room = bottom - top;
-      final side = math.min(room, math.min(w * 0.58, 250.0));
-      if (side < 64) return Rect.zero;
+      final side = math.min(room, math.min(w * 0.66, 290.0));
+      if (side < 56) return Rect.zero;
       return Rect.fromLTWH(4, top + (room - side) * 0.85, side, side);
     }
 
@@ -1033,12 +1026,12 @@ class _Plan {
           textDirection: TextDirection.ltr,
           textScaler: scaler,
         )..layout();
-        final pillW = pill.width + 16;
+        final pillW = pill.width + 18;
         pill.dispose();
         verdictHeight = math.max(
           verdictH,
           math.max(
-            scaler.scale(18),
+            scaler.scale(22),
             tallest(
               s.options,
               base,
@@ -1082,15 +1075,42 @@ class _Plan {
         b.line,
         (z) => lineStyle(z, ink),
         w,
-        (bottom - stageTop - factRoom) * (outcome ? 0.8 : 0.62),
+        (bottom - stageTop - factRoom) * (outcome ? 0.66 : 0.62),
         scaler,
         min: 18,
         max: outcome ? display - 2 : display,
       );
       line = line.at(bottom - line.height);
-      final factTop = line.top - factRoom;
+      var factTop = line.top - factRoom;
+      var glyph = glyphIn(stageTop, factTop - (short ? 10 : 18));
+      if (glyph == Rect.zero && outcome) {
+        // No room above the outcome: its drawing stands beside the line
+        // instead, so the end of the story still shows the thing.
+        final side = math.min(w * 0.34, 116.0);
+        final narrow = _Lines.fit(
+          b.line,
+          (z) => lineStyle(z, ink),
+          w - side - 14,
+          (bottom - stageTop - factRoom) * 0.8,
+          scaler,
+          min: 18,
+          max: display - 2,
+        );
+        final top = bottom - narrow.height;
+        final gTop = top + (narrow.height - side) / 2;
+        if (gTop - factRoom >= stageTop || top - factRoom >= stageTop) {
+          line = narrow.at(top);
+          factTop = line.top - factRoom;
+          glyph = Rect.fromLTWH(
+            w - side,
+            math.max(factTop, gTop),
+            side,
+            side,
+          );
+        }
+      }
       return _Plan(
-        glyph: glyphIn(stageTop, factTop - (short ? 10 : 18)),
+        glyph: glyph,
         fact: b.fact.isEmpty
             ? null
             : (top: factTop, text: b.fact.toUpperCase()),
@@ -1107,12 +1127,12 @@ class _Plan {
     // The question, and the outcomes under it.
     final footer = driven ? null : h - hintH;
     final bottom = footer == null ? h : footer - (short ? 10 : 14);
-    final optH = short ? 44.0 : 50.0;
+    final optH = short ? 46.0 : 56.0;
     final gap = short ? 7.0 : 9.0;
     final n = s.options.length;
     // Each outcome on a line, or on two where the reader's text is so large
     // that one will not hold it: the button grows rather than cut it.
-    final inner = w - 2 * 18 - optionGap - 18 - 2 * 1.6;
+    final inner = w - 2 * 18 - optionGap - 20;
     final heights = [
       for (final o in s.options)
         math.max(
@@ -1544,8 +1564,6 @@ class _StoryPainter extends CustomPainter {
   final Paint _dots = Paint()..strokeCap = StrokeCap.round;
   final Path _path = Path();
 
-  static final Map<int, List<(double, Float32List)>> _halftones = {};
-
   @override
   void paint(Canvas canvas, Size size) {
     if (strip) _strip(canvas);
@@ -1574,11 +1592,11 @@ class _StoryPainter extends CustomPainter {
   }
 
   void _strip(Canvas canvas) {
-    const y = 6.0;
+    const y = 7.0;
     const gap = 6.0;
     final seg = (stripRight - gap * (stops - 1)) / stops;
     if (seg <= 2) return;
-    _dash.strokeWidth = 3;
+    _dash.strokeWidth = 5;
     for (var i = 0; i < stops; i++) {
       final x0 = i * (seg + gap);
       _dash.color = ink.withValues(alpha: 0.2);
@@ -1591,55 +1609,19 @@ class _StoryPainter extends CustomPainter {
     }
   }
 
-  /// A halftone disc: dots on a grid, large on one side and fading to
-  /// specks on the other, like a printed screen.
+  /// The disc: one flat round of the ink, light, behind the drawing and a
+  /// little to one side, the way a printed poster sets a sun behind a
+  /// figure.
   void _disc(Canvas canvas, Rect box, double angle, double alpha) {
     if (alpha <= 0) return;
     final side = box.width;
-    final r = side * 0.5;
+    final r = side * 0.46;
     var c =
-        box.center + Offset(math.cos(angle), math.sin(angle)) * (side * 0.3);
+        box.center + Offset(math.cos(angle), math.sin(angle)) * (side * 0.22);
     // It may lean out to the side, but not down into the words below.
-    c = Offset(c.dx, math.min(c.dy, box.bottom + side * 0.06 - r));
-    final key = r.round();
-    final sets = _halftones.putIfAbsent(key, () => _lay(key.toDouble()));
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    for (final (radius, pts) in sets) {
-      _dots
-        ..strokeWidth = radius * 2
-        ..color = ink.withValues(alpha: 0.2 * alpha);
-      canvas.drawRawPoints(PointMode.points, pts, _dots);
-    }
-    canvas.restore();
-  }
-
-  static List<(double, Float32List)> _lay(double r) {
-    final step = math.max(5.0, r / 9);
-    const bands = 5;
-    final buckets = List.generate(bands, (_) => <double>[]);
-    final n = (r / step).ceil();
-    for (var i = -n; i <= n; i++) {
-      for (var j = -n; j <= n; j++) {
-        final x = i * step + (j.isOdd ? step / 2 : 0);
-        final y = j * step * 0.87;
-        if (x * x + y * y > r * r) continue;
-        // Heavier towards the lower right.
-        final s = ((x + y) / (r * 1.42) + 1) / 2;
-        final b = (s * bands).floor().clamp(0, bands - 1);
-        buckets[b]
-          ..add(x)
-          ..add(y);
-      }
-    }
-    return [
-      for (var b = 0; b < bands; b++)
-        if (buckets[b].isNotEmpty)
-          (
-            step * (0.1 + 0.36 * (b + 1) / bands),
-            Float32List.fromList(buckets[b]),
-          ),
-    ];
+    c = Offset(c.dx, math.min(c.dy, box.bottom + side * 0.04 - r));
+    _dots.color = ink.withValues(alpha: 0.16 * alpha);
+    canvas.drawCircle(c, r, _dots);
   }
 
   /// The change between two drawings, as a pen would make it: the old
@@ -1649,7 +1631,7 @@ class _StoryPainter extends CustomPainter {
   /// partial drawings, never a tangle of points in flight.
   void _glyph(Canvas canvas, Rect a, Rect b, double m, bool had, bool has) {
     final box = Rect.lerp(a, b, m)!;
-    _stroke.strokeWidth = (box.width * 0.05).clamp(2.5, 9.0);
+    _stroke.strokeWidth = (box.width * 0.072).clamp(4.0, 14.0);
     if (fromGlyph != null && had && m < 1) {
       _pen(canvas, _Strokes.of(fromGlyph!), box, from: m / 0.6, to: 1);
     }
@@ -1728,7 +1710,7 @@ class _ArrowPainter extends CustomPainter {
   late final Paint _p = Paint()
     ..color = color
     ..style = PaintingStyle.stroke
-    ..strokeWidth = 1.8
+    ..strokeWidth = 2.4
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
 
