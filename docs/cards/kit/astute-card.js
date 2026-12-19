@@ -282,7 +282,7 @@ const Kit = (() => {
       document.querySelectorAll('.card .face.front').forEach(face => {
         if (face.querySelector('.foot')) return;
         const foot = document.createElement('div'), flip = document.createElement('span');
-        foot.className = 'foot'; flip.className = 'kit-flip'; flip.textContent = env().flip || tr('TAP TO FLIP');
+        foot.className = 'foot'; foot.style.marginTop = 'auto'; foot.style.flex = 'none'; flip.className = 'kit-flip'; flip.textContent = env().flip || tr('TAP TO FLIP');
         foot.appendChild(flip); face.appendChild(foot);
       });
       return;
