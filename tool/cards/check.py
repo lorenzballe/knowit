@@ -58,6 +58,24 @@ TAGS: dict[str, list[str]] = {
     if key in ("era", "region", "hook", "mood", "abstraction", "shelf_life", "figure", "language")
 }
 NUMERACY_MAX = 3
+
+# The skills of the skills hub a card can train (`skills`), by the ids
+# remote/books/skills.json and tool/remote/parts/books.py SKILLS use, with
+# the one line the tagger is shown for each.
+SKILLS: dict[str, str] = {
+    "critical": "telling a sound claim from a weak one",
+    "decisions": "deciding under uncertainty",
+    "money": "money, saving, investing",
+    "numbers": "reading numbers and statistics",
+    "talk": "language and how we speak",
+    "persuade": "persuasion and influence",
+    "people": "how people think and feel",
+    "fakes": "spotting fakes, bad science and misinformation",
+    "science": "how science finds things out",
+    "focus": "attention, habits, deep work",
+    "lead": "leading, building, managing",
+    "culture": "art, history and culture",
+}
 # Lowercase words in any alphabet, with the punctuation a term can carry:
 # "bodélé depression", "a/b tests", "carbon-14", "money's worth".
 KEYWORD = re.compile(r"^[^\W_][\w '\-/&.]*$")
@@ -74,8 +92,9 @@ KEY_ORDER = [
     "options", "correct", "value", "unit", "tolerance", "withinFactor", "sides",
     "answer", "move", "ask", "end", "both", "trap", "hint", "steps", "simply", "counterpoint",
     "why", "views", "sure", "reacts", "book",
-    *TAG_KEYS, "traits", "place", "builds_on", "figure", "diagram", "scene", "web",
-    "source", "source_kind", "reference", "watch", "quote", "written", "checked", "disabled",
+    *TAG_KEYS, "skills", "traits", "place", "builds_on", "figure", "diagram", "scene", "web",
+    "source", "source_kind", "reference", "watch", "quote", "origin", "signal", "score",
+    "written", "checked", "expires", "disabled",
 ]
 
 # A card about a place (`place` in schema.json) goes only to the readers who
@@ -269,6 +288,22 @@ def check_card(card: dict, *, strict: bool = False, schema: dict | None = None,
         problems.append("a page that calls Kit.react says reacts: true, and is made with kit 2")
     if card.get("reacts") is True and "Kit.react(" not in html:
         problems.append("reacts: true, but no page draws the words (Kit.react); a native card does not ask yet")
+    # A news card is hidden after its day (`expires`), and only a news card
+    # has one: an evergreen claim does not go off on a date.
+    expires = card.get("expires")
+    if expires is not None:
+        if card.get("shelf_life") != "months":
+            problems.append("expires is for a news card (shelf_life months) only")
+        elif isinstance(expires, str) and isinstance(card.get("written"), str) and expires <= card["written"]:
+            problems.append("expires is after the day the card was written")
+    skills = card.get("skills")
+    if isinstance(skills, list):
+        for k in skills:
+            if k not in SKILLS:
+                problems.append(f"skills: {k!r} is not a skill of the hub ({', '.join(SKILLS)})")
+    origin = card.get("origin")
+    if isinstance(origin, dict) and "end_s" in origin and origin.get("end_s", 0) <= origin.get("start_s", -1):
+        problems.append("origin.end_s comes after origin.start_s")
     # The box the back ends on: one, the stronger of the two for this card;
     # both only when the card truly needs them. Either way the question has
     # to be there to be shown.

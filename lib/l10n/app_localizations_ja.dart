@@ -3237,6 +3237,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sceneSwipeHint => 'スワイプかタップ';
 
   @override
+  String get sceneCluesHint => '今選ぶか、次の手がかりをめくる';
+
+  @override
+  String get sceneNextClue => '次の手がかり';
+
+  @override
+  String get sceneTranslateHint => '印のある言葉をタップ';
+
+  @override
+  String get sceneTrickHint => 'だましている部分をタップ';
+
+  @override
+  String get sceneWhyHint => 'タップを続けて根っこまで';
+
+  @override
   String get sceneTapToPick => '選んでタップ';
 
   @override
@@ -9478,4 +9493,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get areaStepDone => '完了';
+
+  @override
+  String get firstPairsTitle => 'どちらを開きますか？';
+
+  @override
+  String get firstPairsBody => '気になるほうをタップ。4回だけです。';
+
+  @override
+  String get firstPairsNeither => 'どちらでもない';
+
+  @override
+  String get firstMirrorTitle => 'あなたについて分かったこと';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return '惹かれている分野：$subjects';
+  }
+
+  @override
+  String get firstMirrorOpen => '何でも歓迎とのことなので、幅広く始めます。';
+
+  @override
+  String get firstMirrorToday => '今日の5枚はここから作りました。読むたびに、あなたに近づきます。';
+
+  @override
+  String get firstMirrorWhen => '明日はいつ読みますか？';
+
+  @override
+  String get firstMirrorFix => '違います。直す';
 }

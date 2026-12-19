@@ -780,6 +780,11 @@
   "sceneDrawHint": "손가락으로 예상을 그려 보세요",
   "sceneHoldHint": "길게 누르기",
   "sceneSwipeHint": "밀거나 누르기",
+  "sceneCluesHint": "지금 고르거나 다음 단서를 펼치세요",
+  "sceneNextClue": "다음 단서",
+  "sceneTranslateHint": "표시된 문구를 누르세요",
+  "sceneTrickHint": "속이는 부분을 누르세요",
+  "sceneWhyHint": "계속 눌러 뿌리까지",
   "sceneTapToPick": "골라서 누르기",
   "sceneShowMe": "보여 줘",
   "sceneYourGuess": "내 예상",
@@ -2282,5 +2287,14 @@
   "areaCanDo": "할 수 있게 될 것",
   "areaContinue": "경로 계속하기",
   "areaStart": "경로 시작하기",
-  "areaStepDone": "완료"
+  "areaStepDone": "완료",
+  "firstPairsTitle": "어느 쪽을 열어 볼까요?",
+  "firstPairsBody": "끌리는 쪽을 누르세요. 네 번이면 됩니다.",
+  "firstPairsNeither": "둘 다 아니에요",
+  "firstMirrorTitle": "당신에 대해 알게 된 것",
+  "firstMirrorLoves": "끌리는 주제: {subjects}",
+  "firstMirrorOpen": "무엇이든 좋다고 하셨으니 폭넓게 시작할게요.",
+  "firstMirrorToday": "오늘의 다섯 장은 여기서 출발합니다. 읽을수록 당신에게 가까워져요.",
+  "firstMirrorWhen": "내일은 언제가 좋을까요?",
+  "firstMirrorFix": "제가 아니에요. 고치기"
 }

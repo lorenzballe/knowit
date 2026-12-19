@@ -3398,6 +3398,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sceneSwipeHint => 'Glisse ou touche';
 
   @override
+  String get sceneCluesHint =>
+      'Choisis maintenant ou retourne l\'indice suivant';
+
+  @override
+  String get sceneNextClue => 'Indice suivant';
+
+  @override
+  String get sceneTranslateHint => 'Touche une expression surlignée';
+
+  @override
+  String get sceneTrickHint => 'Touche la partie qui trompe';
+
+  @override
+  String get sceneWhyHint => 'Continue, jusqu\'à la racine';
+
+  @override
   String get sceneTapToPick => 'Touche ton choix';
 
   @override
@@ -10031,4 +10047,36 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Fait';
+
+  @override
+  String get firstPairsTitle => 'Laquelle ouvririez-vous ?';
+
+  @override
+  String get firstPairsBody =>
+      'Touchez celle qui vous attire. Quatre choix rapides.';
+
+  @override
+  String get firstPairsNeither => 'Aucune des deux';
+
+  @override
+  String get firstMirrorTitle => 'Voici ce que nous avons compris de vous';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Vous êtes attiré par : $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen =>
+      'Vous êtes ouvert à tout, alors nous commençons large.';
+
+  @override
+  String get firstMirrorToday =>
+      'Vos cinq cartes du jour partent de là. Chaque jour de lecture, elles vous ressemblent davantage.';
+
+  @override
+  String get firstMirrorWhen => 'À quel moment demain ?';
+
+  @override
+  String get firstMirrorFix => 'Ce n\'est pas moi. Corriger';
 }

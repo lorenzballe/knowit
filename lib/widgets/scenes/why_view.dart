@@ -361,9 +361,9 @@ class _WhySceneViewState extends State<WhySceneView>
             child: Text(
               l.guessLabel,
               style: AppText.label(
-                size: 10.5,
+                size: 12,
                 weight: FontWeight.w800,
-                color: ink.withValues(alpha: 0.7),
+                color: ink.withValues(alpha: 0.78),
               ),
             ),
           ),
@@ -474,7 +474,7 @@ class _WhySceneViewState extends State<WhySceneView>
                 ),
                 Colors.white,
               ],
-              stops: [0, (22 / r.height).clamp(0.0, 1.0)],
+              stops: [0, (40 / r.height).clamp(0.0, 1.0)],
             ).createShader(r),
             child: Stack(
               clipBehavior: Clip.hardEdge,
@@ -487,6 +487,54 @@ class _WhySceneViewState extends State<WhySceneView>
                   ),
                 ),
                 ...texts,
+                // While there is digging to do, the foot of the section
+                // says how: keep tapping, down to the root.
+                if (active)
+                  Positioned(
+                    left: _WhyLayout.textLeft,
+                    right: 12,
+                    bottom: 12,
+                    child: IgnorePointer(
+                      child: Opacity(
+                        opacity: (_stage > 0 ? 0.75 : 1.0)
+                            .clamp(0.0, 1.0),
+                        // On a small tab of the card's own colour, so it reads
+                        // as a caption over the strata, not one of them.
+                        child: Align(
+                          alignment: Alignment.bottomLeft,
+                          child: Container(
+                            padding: const EdgeInsets.fromLTRB(8, 5, 11, 5),
+                            decoration: BoxDecoration(
+                              color: ground,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox.square(
+                                  dimension: 14,
+                                  child: CustomPaint(painter: _TapPainter(ink)),
+                                ),
+                                const SizedBox(width: 7),
+                                Flexible(
+                                  child: Text(
+                                    context.l10n.sceneWhyHint,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppText.body(
+                                      size: 13,
+                                      weight: FontWeight.w700,
+                                      color: ink,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -550,9 +598,8 @@ class _WhyLayout {
   final List<double> _textTops;
   final List<Rect> chips;
 
-  /// The lines of every layer still buried, as (top, width) bars: the
-  /// shape of the words before the words, so a stratum reads as holding
-  /// something.
+  /// The lines of every layer still buried, as (top, width) bars: where
+  /// the words will rise, so the painter can set a question mark there.
   final List<List<Rect>> ghosts;
   final double guessLabelY;
   final double verdictY;
@@ -828,7 +875,7 @@ double _figRowH(WhyStep st, double figFont, double width, TextScaler scaler) {
   final u = TextPainter(
     text: TextSpan(
       text: st.unit,
-      style: AppText.body(size: 13, weight: FontWeight.w600, height: 1.25),
+      style: AppText.body(size: 14, weight: FontWeight.w700, height: 1.25),
     ),
     textDirection: TextDirection.ltr,
     textScaler: scaler,
@@ -876,10 +923,10 @@ class _StepText extends StatelessWidget {
                 DecoratedBox(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: color, width: 1.8),
+                    color: color,
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(8.2, 4.2, 8.2, 4.2),
+                    padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
                     child: Text(
                       step.figure,
                       style:
@@ -888,7 +935,7 @@ class _StepText extends StatelessWidget {
                             weight: FontWeight.w800,
                             height: 1,
                             spacing: -0.4,
-                            color: color,
+                            color: ground,
                           ).copyWith(
                             fontFeatures: const [FontFeature.tabularFigures()],
                           ),
@@ -903,10 +950,10 @@ class _StepText extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.body(
-                        size: 13,
-                        weight: FontWeight.w600,
+                        size: 14,
+                        weight: FontWeight.w700,
                         height: 1.25,
-                        color: color.withValues(alpha: 0.78),
+                        color: color.withValues(alpha: 0.85),
                       ),
                     ),
                   ),
@@ -947,7 +994,7 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fill = Color.lerp(
-      Color.alphaBlend(ink.withValues(alpha: 0.06), ground),
+      Color.alphaBlend(ink.withValues(alpha: 0.14), ground),
       ink,
       solid,
     )!;
@@ -964,10 +1011,6 @@ class _Chip extends StatelessWidget {
             color: fill,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
-              side: BorderSide(
-                color: ink.withValues(alpha: 0.5 + 0.5 * solid),
-                width: 1.6,
-              ),
             ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
@@ -1034,10 +1077,10 @@ class _Verdict extends StatelessWidget {
         Text(
           label,
           style: AppText.label(
-            size: 10.5,
+            size: 12,
             weight: FontWeight.w800,
             height: 1.2,
-            color: color.withValues(alpha: 0.7),
+            color: color.withValues(alpha: 0.78),
           ),
         ),
         const SizedBox(height: 5),
@@ -1175,6 +1218,23 @@ class _AskButton extends StatelessWidget {
   );
 }
 
+/// A fingertip pressing: a dot in a pale ring.
+class _TapPainter extends CustomPainter {
+  final Color ink;
+  _TapPainter(this.ink);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    canvas.drawCircle(c, r, Paint()..color = ink.withValues(alpha: 0.24));
+    canvas.drawCircle(c, r * 0.44, Paint()..color = ink);
+  }
+
+  @override
+  bool shouldRepaint(_TapPainter old) => old.ink != ink;
+}
+
 class _ArrowPainter extends CustomPainter {
   final Color color;
   _ArrowPainter(this.color);
@@ -1280,9 +1340,9 @@ class _WhyPicture {
   );
 }
 
-/// The section: strata darkening with depth, the ground line hatched like
-/// earth in a drawing, depth ticks at the right edge, the tripod and its
-/// plumb line, the branches of the guess, and bedrock.
+/// The section: strata darkening with depth, each buried one holding a big
+/// question mark, a heavy ground line, the tripod and its plumb line, the
+/// branches of the guess, and bedrock.
 class _WhyPainter extends CustomPainter {
   final _WhyPicture p;
   _WhyPainter(this.p);
@@ -1350,7 +1410,7 @@ class _WhyPainter extends CustomPainter {
     }
     _line
       ..color = c
-      ..strokeWidth = 2.2;
+      ..strokeWidth = 3;
     canvas.drawPath(path, _line);
 
     // Passed nodes are rings; the weight hangs at the end.
@@ -1387,63 +1447,48 @@ class _WhyPainter extends CustomPainter {
       final top = l.bandTop[k];
       final bot = k < l.n ? l.bottom(k) : bottom;
       final depth = (k - 1) / math.max(1, l.n - 1);
-      _fill.color = ink.withValues(alpha: 0.035 + 0.16 * depth);
+      _fill.color = ink.withValues(alpha: 0.06 + 0.18 * depth);
       canvas.drawPath(_band(k, top, bot, w), _fill);
-      if (k > 1) {
-        final edge = Path()..moveTo(0, top + _wave(0, k, w));
-        for (var i = 1; i <= 24; i++) {
-          final x = w * i / 24;
-          edge.lineTo(x, top + _wave(x, k, w));
-        }
-        _line
-          ..color = ink.withValues(alpha: 0.13)
-          ..strokeWidth = 1;
-        canvas.drawPath(edge, _line);
-      }
     }
 
-    // Words still buried: soft bars the shape of their lines, which melt
-    // as the real words rise into the stratum.
+    // Causes still buried: a big question mark where each will rise,
+    // melting as the real words come up into the stratum.
     for (var k = 1; k < l.ghosts.length; k++) {
       final a = (k - p.uncovered).clamp(0.0, 1.0);
-      if (a <= 0) continue;
-      _fill.color = ink.withValues(alpha: 0.075 * a);
-      for (final r in l.ghosts[k]) {
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(r, Radius.circular(r.height / 2)),
-          _fill,
-        );
-      }
+      if (a <= 0 || l.ghosts[k].isEmpty) continue;
+      final first = l.ghosts[k].first;
+      final last = l.ghosts[k].last;
+      final h = (last.bottom - first.top).clamp(24.0, 64.0);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: '?',
+          style: AppText.display(
+            size: h,
+            weight: FontWeight.w800,
+            height: 1,
+            color: ink.withValues(alpha: 0.2 * a),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(first.left, first.top));
+      tp.dispose();
     }
 
-    // The ground line, broken where the hole goes down, hatched below.
+    // The ground line, heavy, broken where the hole goes down.
     final gy = l.groundY;
     const hx = _WhyLayout.railX;
     _line
       ..color = ink
-      ..strokeWidth = 2.4;
-    canvas.drawLine(Offset(0, gy), Offset(hx - 6, gy), _line);
-    canvas.drawLine(Offset(hx + 6, gy), Offset(w, gy), _line);
-    _line
-      ..color = ink.withValues(alpha: 0.3)
-      ..strokeWidth = 1.2;
-    for (var x = hx + 14.0; x < w + 6; x += 9) {
-      canvas.drawLine(Offset(x, gy + 2), Offset(x - 6, gy + 8), _line);
-    }
-    _line
-      ..color = ink
-      ..strokeWidth = 1.6;
-    canvas.drawLine(Offset(hx - 6, gy), Offset(hx - 6, gy + 8), _line);
-    canvas.drawLine(Offset(hx + 6, gy), Offset(hx + 6, gy + 8), _line);
-
-    // Depth ticks at the right edge, sliding past as the view sinks.
-    _ticks(canvas, w, gy, bottom, ink);
+      ..strokeWidth = 4;
+    canvas.drawLine(Offset(0, gy), Offset(hx - 7, gy), _line);
+    canvas.drawLine(Offset(hx + 7, gy), Offset(w, gy), _line);
 
     // The tripod over the hole, its pulley where the rope starts.
     final top = l.nodeY[0];
     _line
       ..color = ink
-      ..strokeWidth = 2;
+      ..strokeWidth = 3;
     canvas.drawLine(Offset(hx - 10, gy), Offset(hx, top), _line);
     canvas.drawLine(Offset(hx + 10, gy), Offset(hx, top), _line);
     _fill.color = ink;
@@ -1473,7 +1518,7 @@ class _WhyPainter extends CustomPainter {
           ..color = ink.withValues(
             alpha: (0.55 + 0.45 * emphasis).clamp(0.12, 1.0),
           )
-          ..strokeWidth = 1.6 + emphasis.clamp(0.0, 1.0) * 1.2;
+          ..strokeWidth = 2.6 + emphasis.clamp(0.0, 1.0) * 1.4;
         canvas.drawPath(m.extractPath(0, m.length * grow), _line);
         if (grow >= 1) {
           _fill.color = _line.color;
@@ -1497,23 +1542,10 @@ class _WhyPainter extends CustomPainter {
       );
       _fill.color = ink;
       canvas.drawRect(Rect.fromLTRB(0, rootTop - 4, w, bottom), _fill);
-      _ticks(canvas, w, rootTop, bottom, ground);
       _rope(canvas, ground, ink);
       canvas.restore();
     }
     canvas.restore();
-  }
-
-  void _ticks(Canvas canvas, double w, double from, double to, Color c) {
-    _line
-      ..color = c.withValues(alpha: 0.28)
-      ..strokeWidth = 1.2;
-    var i = 0;
-    for (var y = l.groundY + 16; y < to; y += 16, i++) {
-      if (y < from) continue;
-      final long = i % 4 == 3;
-      canvas.drawLine(Offset(w - (long ? 13 : 7), y), Offset(w - 3, y), _line);
-    }
   }
 
   @override

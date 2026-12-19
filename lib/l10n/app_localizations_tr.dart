@@ -3350,6 +3350,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sceneSwipeHint => 'Kaydır ya da dokun';
 
   @override
+  String get sceneCluesHint => 'Şimdi seç ya da sıradaki ipucunu aç';
+
+  @override
+  String get sceneNextClue => 'Sıradaki ipucu';
+
+  @override
+  String get sceneTranslateHint => 'İşaretli bir ifadeye dokun';
+
+  @override
+  String get sceneTrickHint => 'Yanıltan kısma dokun';
+
+  @override
+  String get sceneWhyHint => 'Köke kadar dokunmaya devam et';
+
+  @override
   String get sceneTapToPick => 'Seçimine dokun';
 
   @override
@@ -9798,4 +9813,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Tamam';
+
+  @override
+  String get firstPairsTitle => 'Hangisini açardın?';
+
+  @override
+  String get firstPairsBody => 'Seni çekene dokun. Dört hızlı seçim.';
+
+  @override
+  String get firstPairsNeither => 'İkisi de değil';
+
+  @override
+  String get firstMirrorTitle => 'Senin hakkında anladıklarımız';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Seni çekenler: $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen => 'Her şeye açıksın, o yüzden geniş başlıyoruz.';
+
+  @override
+  String get firstMirrorToday =>
+      'Bugünkü beşin buradan çıkıyor. Okuduğun her gün sana daha çok benziyor.';
+
+  @override
+  String get firstMirrorWhen => 'Yarın ne zaman uygun?';
+
+  @override
+  String get firstMirrorFix => 'Bu ben değilim. Düzelt';
 }

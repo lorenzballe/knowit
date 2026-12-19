@@ -780,6 +780,11 @@
   "sceneDrawHint": "Teken je gok met je vinger",
   "sceneHoldHint": "Ingedrukt houden",
   "sceneSwipeHint": "Veeg of tik",
+  "sceneCluesHint": "Kies nu, of draai de volgende aanwijzing om",
+  "sceneNextClue": "Volgende aanwijzing",
+  "sceneTranslateHint": "Tik op een gemarkeerde zin",
+  "sceneTrickHint": "Tik op het deel dat misleidt",
+  "sceneWhyHint": "Blijf tikken, tot de wortel",
   "sceneTapToPick": "Tik je keuze",
   "sceneShowMe": "Laat zien",
   "sceneYourGuess": "Jouw gok",
@@ -2282,5 +2287,14 @@
   "areaCanDo": "Wat je straks kunt",
   "areaContinue": "Ga verder met het pad",
   "areaStart": "Begin het pad",
-  "areaStepDone": "Klaar"
+  "areaStepDone": "Klaar",
+  "firstPairsTitle": "Welke zou je openen?",
+  "firstPairsBody": "Tik op de kaart die je trekt. Vier snelle keuzes.",
+  "firstPairsNeither": "Geen van beide",
+  "firstMirrorTitle": "Dit hebben we van je begrepen",
+  "firstMirrorLoves": "Je wordt getrokken door: {subjects}.",
+  "firstMirrorOpen": "Je staat open voor alles, dus we beginnen breed.",
+  "firstMirrorToday": "Je vijf van vandaag zijn daarop gebouwd. Elke dag dat je leest passen ze beter bij je.",
+  "firstMirrorWhen": "Wanneer komt het je morgen uit?",
+  "firstMirrorFix": "Dat ben ik niet. Aanpassen"
 }

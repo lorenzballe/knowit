@@ -169,6 +169,7 @@ class Described(BaseModel):
     mature: bool = Field(description="Sex, drugs, violence, gambling or death in detail.")
     builds_on: list[str] = Field(description="Ids from the brief a reader is better off having met first. Usually empty.")
     figure: Figure = Field(description="The picture that would help, or none.")
+    skills: list[str] = Field(description="Up to three of the skills hub's skills the card genuinely trains, by id: " + "; ".join(f"{k} ({v})" for k, v in check.SKILLS.items()) + ". Usually one; empty when none fits.")
 
 
 class Tags(Described):
@@ -212,6 +213,7 @@ class Draft(Described):
 
 class Verdict(BaseModel):
     verdict: Literal["pass", "fix", "reject"]
+    score: int = Field(description="1 to 5: how good the card is once any fix is made, by the rules: 1 barely worth keeping, 3 a sound card, 5 one a reader would tell someone about. Kept on the card.")
     reason: str = Field(description="One line: what is wrong, or what was checked and held.")
     fixed: Draft | None = Field(description="On fix only: the card with the correction made, nothing else changed.")
 
@@ -316,6 +318,9 @@ def described(tags: Described) -> dict:
         out["builds_on"] = [b.strip() for b in d["builds_on"] if b.strip()]
     if d["figure"] != "none":
         out["figure"] = d["figure"]
+    skills = [k for k in dict.fromkeys(s.strip() for s in d.get("skills") or []) if k in check.SKILLS][:3]
+    if skills:
+        out["skills"] = skills
     return out
 
 
@@ -350,6 +355,10 @@ class Request(BaseModel):
     lead: str = ""
     links: list[str] = []
     video: str = ""
+    # Where the lead came from, and how strong it was (tool/leads): written
+    # onto the card as `origin` and `signal`, never shown to a model.
+    origin: dict = {}
+    signal: float | None = None
 
     def __str__(self) -> str:
         if self.lead and not self.topic:
@@ -513,6 +522,16 @@ class Lead(BaseModel):
     # What the video's frames show that explains the claim (tool/leads), a
     # hint for the scene; never a source.
     visual: str = ""
+    # Where the claim is in the video, and how strong it was (tool/leads):
+    # the platform and the video's own id, the seconds the claim spans when
+    # known, its views against the channel's median, and how many channels
+    # made the same claim. The card keeps them as `origin` and `signal`.
+    platform: str = ""
+    video_id: str = ""
+    start_s: float | None = None
+    end_s: float | None = None
+    views_ratio: float | None = None
+    channels: int = 1
 
     @field_validator("figures", mode="before")
     @classmethod
@@ -548,7 +567,33 @@ def lead_fields(lead: Lead) -> dict:
         lines.append(f"figures, as the video gives them: {lead.figures}")
     links = [u.strip() for u in dict.fromkeys(lead.links)
              if sources.is_url(u) and not any(sources.is_under(sources.domain_of(u), b) for b in sources.blocked())]
-    return {"lead": "\n".join(lines), "links": links, "video": lead.video}
+    return {"lead": "\n".join(lines), "links": links, "video": lead.video,
+            "origin": lead_origin(lead), "signal": lead_signal(lead)}
+
+
+def lead_origin(lead: Lead) -> dict:
+    """Where the card's idea came from, as the card keeps it, or nothing
+    when the lead does not say which platform and video."""
+    if lead.platform not in ("youtube", "instagram", "tiktok") or not lead.video_id:
+        return {}
+    out = {"platform": lead.platform, "channel": lead.channel, "video_id": lead.video_id}
+    if lead.start_s is not None and lead.start_s >= 0:
+        out["start_s"] = _tidy(lead.start_s)
+        if lead.end_s is not None and lead.end_s > lead.start_s:
+            out["end_s"] = _tidy(lead.end_s)
+    return out
+
+
+def lead_signal(lead: Lead) -> float | None:
+    """How strong the idea was: its views against the channel's median,
+    times the channels that made it. None when the lead has no ratio."""
+    if lead.views_ratio is None or lead.views_ratio < 0:
+        return None
+    return round(lead.views_ratio * max(1, lead.channels), 3)
+
+
+# A news card (shelf_life months) is hidden after this many days.
+NEWS_DAYS = 180
 
 
 # --------------------------------------------------------------------------
@@ -1173,7 +1218,7 @@ class Fake:
         if shape is Draft:
             return Result(self.drafts.pop(0) if self.drafts else canned(asked), None, None)
         if shape is Verdict:
-            return Result(self.verdicts.pop(0) if self.verdicts else Verdict(verdict="pass", reason="canned", fixed=None), None, None)
+            return Result(self.verdicts.pop(0) if self.verdicts else Verdict(verdict="pass", score=3, reason="canned", fixed=None), None, None)
         if shape is Tags:
             return Result(self.tags.pop(0) if self.tags else canned_tags_for(asked), None, None)
         if shape is Placement:
@@ -1248,7 +1293,7 @@ def canned_tags(kind: str, keywords: list[str]) -> dict:
     return dict(
         keywords=keywords, era="timeless", region="none", hook="mechanism", mood="sober",
         numeracy=2 if kind in ("number", "estimate") else 0, abstraction="concrete",
-        shelf_life="evergreen", mature=False, builds_on=[], figure="none",
+        shelf_life="evergreen", mature=False, builds_on=[], figure="none", skills=[],
     )
 
 
@@ -1371,6 +1416,7 @@ class Job:
     verdict: str = ""
     critic_reason: str = ""
     fix_refused: bool = False
+    score: int | None = None
 
     @property
     def researched(self) -> bool:
@@ -1424,6 +1470,20 @@ def conform(card: dict, req: Request, find: Find | None = None, reading: Reading
     elif card["difficulty"] == "easy":
         card["difficulty"] = req.difficulty
     return card
+
+
+def stamp(card: dict, job: "Job", today: dt.date) -> None:
+    """What the code, not the model, writes onto a card as it is filed: the
+    critic's score, the lead it came from and how strong it was, and the
+    day a news card stops being dealt."""
+    if job.score is not None and 1 <= job.score <= 5:
+        card["score"] = job.score
+    if job.req.origin:
+        card["origin"] = dict(job.req.origin)
+    if job.req.signal is not None:
+        card["signal"] = job.req.signal
+    if card.get("shelf_life") == "months":
+        card["expires"] = (today + dt.timedelta(days=NEWS_DAYS)).isoformat()
 
 
 def next_id(topic: str, today: dt.date, taken: set[str]) -> str:
@@ -1576,6 +1636,7 @@ def run(requests: list[Request], model, bank: list[dict], *, out: Path, today: d
                 continue
             verdict = r.parsed
             j.verdict, j.critic_reason = verdict.verdict, verdict.reason
+            j.score = verdict.score
             log(f"· {j.req}\n  critic: {verdict.verdict} — {verdict.reason}")
             if verdict.verdict == "reject":
                 j.fail("rejected", "critic", verdict.reason)
@@ -1598,6 +1659,7 @@ def run(requests: list[Request], model, bank: list[dict], *, out: Path, today: d
             continue
         j.card["id"] = next_id(j.req.topic, today, taken)
         j.card["written"] = today.isoformat()
+        stamp(j.card, j, today)
         taken.add(j.card["id"])
         folder = out / j.req.topic
         folder.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,88 @@
+<title>Catena delle carte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A visual flowchart of the pipeline, version 3 after the critical review, that turns ideas from videos and books into Astute cards. Boxes joined by arrows show each step, the model or tool that runs it, effort, cost, time and what happens when it fails. Discard branches go to a side report. Like a data-flow diagram or process map.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0e0f12);--ink:light-dark(#16171a,#f1f0ec);--mut:light-dark(#5c5c62,#a3a3a9);--card:light-dark(#fff,#1a1b20);--line:light-dark(#c9c8c2,#3a3b42);
+--a:#2b7fff;--f:light-dark(#6b7280,#9aa1ad);--b:#00b37e;--c:#ff8a00;--d:#e5397a;--e:#7a5cff;--x:light-dark(#b3261e,#ff6b62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:28px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1100px;margin:0 auto}
+h1{font:600 clamp(30px,5vw,46px)/1.05 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 20px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:24px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--k)}
+.phase{margin:0 0 4px;font:600 13px Figtree;color:var(--k)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:center}
+.box{background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.06);border-left:6px solid var(--k)}
+.box h3{margin:0 0 2px;font:600 18px/1.2 Fraunces,Georgia,serif}
+.who{font-weight:600;font-size:14px;color:var(--k)}
+.box p{margin:6px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips b{font-weight:600;font-size:13px;background:color-mix(in srgb,var(--k) 14%,transparent);padding:3px 9px;border-radius:99px}
+.fail{font-size:13px;color:var(--x);display:flex;gap:8px;align-items:center}
+.fail::before{content:"↘";font-size:20px;line-height:1}
+.arrow{height:34px;display:flex;justify-content:flex-start;padding-left:40px}
+.arrow::before{content:"";width:3px;background:var(--line)}
+.arrow::after{content:"";border:8px solid transparent;border-top:10px solid var(--line);margin:28px 0 0 -9.5px;height:0}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}.split>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.split{grid-template-columns:1fr}}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.out{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sum{background:var(--card);border-radius:16px;padding:16px}
+.sum h3{margin:0 0 6px;font:600 18px Fraunces,Georgia,serif}
+.sum ul{margin:0;padding-left:18px}
+.big{font:600 34px/1 Fraunces,Georgia,serif}
+@media(max-width:700px){.row{grid-template-columns:1fr}.fail{padding-left:12px}.par,.out{grid-template-columns:1fr}}
+</style>
+<div class="band">
+<h1>Dalle idee alle carte</h1>
+<p class="lead">Versione 3, dopo la revisione critica. Meno passi per trovare le idee, più cura su scrittura e disegno, che è dove le carte venivano bocciate. Ogni riquadro è un passo, la freccia è il dato che passa al successivo. In rosso a destra cosa succede se un passo fallisce.</p>
+<div class="legend">
+<span style="--k:var(--f)">Prima di costruire</span><span style="--k:var(--a)">Programma (senza IA)</span><span style="--k:var(--b)">Lettura (modello forte)</span><span style="--k:var(--c)">Verità (Sonnet + web)</span><span style="--k:var(--d)">Creazione</span><span style="--k:var(--e)">Giudici e tu</span>
+</div>
+<div id="flow"></div>
+<div class="out">
+<div class="sum"><h3>Una notte tipo</h3><div class="big">5–10 carte</div><p>poche e buone: il limite non sono i soldi, è il tuo sì<br>carta finita 40–70 cent · carta approvata da te 1–3 € (stime, da misurare nella prova a mano)<br>a lotti a metà prezzo: una carta attraversa la catena in qualche notte, le idee generali non scadono; le notizie passano dirette</p></div>
+<div class="sum"><h3>Cosa è cambiato dalla versione 2</h3><ul><li><b>Via</b>: scarico dei video, fotogrammi, Whisper, agenda con il ritmo dei canali, curve a 2/7/30 giorni, sala d’attesa di 14 giorni, i tre passi con Haiku</li><li><b>Nuovo</b>: prova a mano prima di costruire, una sola lettura con il modello forte, libri ed elenco delle idee come fonti, formati provati, regia a quote, sguardo finale sulla carta finita</li><li><b>Resta</b>: verifica della verità, critico prima del disegno, giudice grafico in tutti i momenti, freni di spesa, la tua pagina di revisione</li></ul></div>
+<div class="sum"><h3>Attributi: adesso solo questi</h3><ul><li>origine · fonte e citazione · natura dell’idea (fatto, teoria, parere, misto)</li><li>materia e filone · formato · <b>sensazione</b> (nuovo) · temi delicati · scadenza</li><li>voti dei giudici · date · <b>stato</b> (nuovo: approvata da te, automatica, segnaposto) · <b>versione</b> (nuovo)</li><li>Tutti gli altri restano nel catalogo: si etichettano in una notte, per pochi euro, quando l’algoritmo dei suggerimenti li chiede</li><li>Elenchi chiusi (voci nuove approvate da te), scale a tre livelli, niente pesi</li></ul></div>
+<div class="sum"><h3>Più avanti, non ora</h3><ul><li>Instagram, TikTok e Whisper: quando YouTube rende</li><li>Fotogrammi dal video, unione di più video, canali proposti dal sistema: dopo le prime 200 carte approvate</li><li>Revisione automatica, gara tra versioni, divisioni per gruppo e contesto: da circa 1.000 persone al giorno</li><li>Uscita senza di te: dopo 100 carte “sicure” misurate</li></ul></div>
+<div class="sum"><h3>Contro i blocchi</h3><ul><li>ogni chiamata riprova 3 volte</li><li>un video o una carta che fallisce si salta</li><li>tetto di spesa per notte</li><li>memoria dei video già letti</li><li>modalità prova senza costi</li><li>ogni passo salva il suo risultato: si riparte da lì, mai pagare due volte</li></ul></div>
+<div class="sum"><h3>Decisioni prese</h3><ul><li>Il progetto su GitHub resta pubblico, per adesso</li><li>Al lancio restano tutte le 6.500 carte di oggi; le nuove approvate vanno davanti e le sostituiscono col tempo</li><li>20–30 formati provati più rare carte gioiello: sì, da scegliere insieme</li><li>I pareri: “un punto di vista”, senza nome del creatore</li><li><b>Ancora aperta</b>: quante carte al giorno vuoi rivedere (qui: 5–10, cioè 3–4 minuti tuoi al giorno)</li></ul></div>
+</div>
+</div>
+<script>
+{
+const S=[
+{k:'f',ph:'PRIMA DI COSTRUIRE · UNA VOLTA SOLA',t:'A · Le tue carte di riferimento',w:'Tu · una pagina sul telefono',p:'30 carte che ami e 30 che bocci, ognuna con il motivo. Diventano il metro di tutti i giudici: critico, sguardo finale, TypeSafe. Senza questo metro ogni soglia è inventata.',c:['0 €','~1 ora tua']},
+{k:'f',t:'B · Prova a mano',w:'Tre scrittori (Sonnet 5.5, Opus 5.5, Fable 5.2) · tu voti alla cieca',p:'20 idee portate fino alla carta finita, a mano, senza catena: 10 dai sottotitoli dei migliori video d’archivio, 10 da libri. Ogni idea scritta da tre modelli diversi. Tu voti senza sapere chi ha scritto. Dice dove si rompe davvero (idea, testo o disegno), quale scrittore usare e quanto costa una carta vera.',c:['20–40 €','2–3 giorni'],f:'Approvi meno di 1 carta su 4 → si sistemano scrittura e formati prima di automatizzare'},
+{k:'f',t:'C · Una notte di prova',w:'Programma su GitHub',p:'Solo per vedere se da lì i sottotitoli si scaricano davvero: YouTube a volte blocca i server di GitHub. Se blocca, la raccolta gira da un altro posto.',c:['0 €','1 notte'],f:'Bloccato → si sposta la raccolta, il resto non cambia'},
+{par:[
+{k:'a',t:'1a · Video',w:'Programma · solo YouTube per ora',p:'Controlla tutti i canali ogni giorno: è gratis, non serve un’agenda. Ogni video si giudica quando ha 30 giorni, contro i video vicini dello stesso canale: passa il miglior 20–30%. Prima di tutto l’archivio: i migliori video di sempre di ogni canale hanno già numeri definitivi e sono pronti subito. Notizie: flusso a parte, senza aspettare.',c:['0 €']},
+{k:'a',t:'1b · Libri',w:'Elenco approvato da te',p:'I grandi libri di saggistica: quattro–otto carte per libro, una idea ciascuna, con parole nostre e il libro come fonte. Portano le carte “questo sono io” e “non mi faccio fregare”, che i video danno poco.',c:['0 €']},
+{k:'a',t:'1c · Elenco delle idee',w:'Elenco approvato da te',p:'Le idee che una persona sveglia deve conoscere, materia per materia. Riempie i buchi della banca invece di aspettare che un video ne parli.',c:['0 €']}]},
+{k:'a',ph:'RACCOLTA',t:'2 · Sottotitoli',w:'Programma · solo testo',p:'Solo per i video: scarica i sottotitoli con il minutaggio di ogni riga. Nessun video, nessun audio, nessun fotogramma scaricato. Libri ed elenco saltano questo passo.',c:['0 €'],f:'Video senza sottotitoli → saltato'},
+{k:'b',ph:'LETTURA',t:'3 · Lettura forte',w:'Modello forte (lo sceglie la prova a mano) · una sola chiamata',p:'Sostituisce i tre passi con Haiku. Legge tutta la trascrizione con lo scopo dell’app davanti e dice quali idee valgono una carta. Indica solo i numeri delle righe: le frasi le copia il programma, così non può riscriverle. Nella stessa chiamata colloca ogni idea: natura (fatto, teoria, parere, misto), materia e filone, sensazione, temi delicati, scadenza. Per libri ed elenco fa la stessa cosa partendo dall’idea.',c:['pochi cent per video','da misurare'],f:'Nessuna idea da carta → il video si ferma qui, con il motivo'},
+{k:'a',t:'4 · Doppioni e carte vecchie',w:'Programma + modello (confronta l’idea, non le parole)',p:'Uguale a una carta approvata → scartata. Uguale a una carta vecchia (le 6.500 di oggi) → la sostituisce, non viene scartata. Stessa idea arrivata da un altro canale → si aggiunge alla carta che c’è e alza il suo segnale. Nessuna sala d’attesa.',c:['<1 cent'],f:'Doppione di una carta approvata → solo nel resoconto'},
+{k:'c',ph:'VERITÀ',t:'5 · Verifica',w:'Sonnet + ricerca web · sforzo alto',p:'Un ricercatore, non uno scrittore. FATTO: trova la pagina originale; il video non è mai la fonte. TEORIA: verifica che esista e quanto è accettata; la carta dirà che è una teoria. PARERE: presentato come “un punto di vista”, senza il nome del creatore; si controlla solo che i fatti dentro non siano falsi. Un programma che esiste già controlla che la citazione sia sulla pagina, parola per parola.',c:['3 ricerche + 4 pagine','~4–5 cent'],f:'Falso o senza fonte → la carta non nasce'},
+{k:'a',ph:'CREAZIONE',t:'6 · Regia a quote',w:'Programma (niente IA)',p:'Ogni chiamata al modello è isolata: non sa cosa ha scritto prima e ripete le sue ricette. Quindi formato, tono e leva (curiosità, sfida, mistero, umorismo, riconoscersi, previsione…) li assegna il programma, a quote, guardando le ultime carte: mai la stessa ricetta di fila. Il formato si sceglie tra i 20–30 provati e approvati da te. Se più idee chiedono un formato che manca, la catena te lo propone e si costruisce una volta sola.',c:['0 €'],f:'Nessun formato adatto → idea in attesa del formato nuovo'},
+{k:'d',t:'7 · Scrive la carta',w:'Lo scrittore che vince la prova a mano · sforzo alto · niente web',p:'Riceve frasi esatte, fonte verificata, formato e leva assegnati. Fa la regia: cosa va DAVANTI (apre un vuoto, senza svelare) e cosa va DIETRO (la ricompensa, il momento wow). Poi riempie il formato: è già costruito e provato sul telefono, quindi niente pagine inventate che si rompono. Domanda, risposta, spiegato semplice, perché conta. Parole nostre. Poche carte gioiello possono ancora avere una pagina libera.',c:['~10–20 cent']},
+{k:'a',t:'8 · Controllo + riparazione',w:'Programma, poi Sonnet una volta',p:'Lunghezze, campi, parole vietate. Nuovo: ogni numero e ogni nome scritto nella carta viene cercato nella fonte. Se ci sono errori, una sola riparazione.',c:['~3 cent'],f:'Ancora errori → scartata'},
+{k:'e',ph:'GIUDICI',t:'9 · Critico',w:'Modello forte · vede solo la carta',p:'Prima di montare. Giudica idea, testo e regia: il davanti svela già la risposta? il dietro ripaga? Voto 4–5 passa; 3 si riscrive una volta; 1–2 scartata con il motivo. Tarato sulle tue carte di riferimento e misurato con errori piantati apposta: sappiamo quanti ne trova.',c:['~5 cent'],f:'Sotto soglia dopo la riscrittura → scartata'},
+{k:'d',t:'10 · Monta nel formato',w:'Programma · disegno dove il formato lo prevede',p:'Il formato è un pezzo dell’app costruito bene una volta; la carta è solo il suo contenuto. Dove il formato ha un disegno, lo fa il modello forte, grande e stilizzato, dentro lo spazio previsto.',c:['0–20 cent']},
+{k:'e',t:'11 · Giudice grafico',w:'Programma · browser, 3 telefoni, chiaro e scuro',p:'Gioca la carta dall’inizio alla fine e fotografa ogni momento: davanti, metà animazione, fine, dopo ogni gesto, la carta che si gira, dietro, Approfondisci. Regole fisse: testo tagliato, sovrapposizioni, scritte sotto 12 pt, spazi vuoti, pulsanti sotto 44 pt o che non rispondono.',c:['0 €'],f:'Errori → torna al passo 7 una volta'},
+{k:'e',t:'12 · Sguardo finale',w:'Modello forte sulle foto · TypeSafe solo per due cose',p:'Nessuno guardava con gusto la carta finita. Il modello forte guarda le foto accanto a tre carte tue approvate dello stesso formato e dice se è a quel livello. TypeSafe fa solo ciò in cui è stato misurato bravo: frasi che sembrano scritte da una macchina e testo tagliato. Bellezza e verità non le giudica più lui.',c:['~3–5 cent'],f:'Sotto il livello → scartata o a te'},
+{k:'e',ph:'USCITA',t:'13 · La tua revisione',w:'Pagina sul telefono · un gesto per carta',p:'Scorri, sì o no, motivo con un tocco. All’inizio vedi tutto. Autonomia: il sistema pubblica da solo quando, tra le carte che avrebbe pubblicato, ne bocceresti al massimo una su venti, misurato su almeno 100 carte. Ogni carta porta il suo stato: approvata da te, automatica, vecchia (le 6.500 di oggi). L’app dà prima le approvate.',c:['0 €'],f:'Non approvata → scartata con il tuo motivo, diventa esempio'},
+{k:'a',t:'14 · Resoconto della notte',w:'Programma',p:'Idee entrate, scartate passo per passo e perché, carte uscite, costo per passo e per carta. Niente da cancellare: non si scarica più nessun video.',c:['0 €']},
+{k:'e',ph:'DOPO L’USCITA',t:'15 · Vita della carta',w:'Server · conti una volta al giorno (esistono già)',p:'Si conserva per sempre il registro grezzo di ogni gesto: persona, carta e versione, dove l’ha vista (Per te, Esplora, extra…), posizione, scelta a caso o dall’algoritmo. Le divisioni per gruppo e contesto si calcolano dopo, quando i numeri bastano: non si perde niente. Media della carta = mescola tra la media delle carte simili e i dati veri, che pesano visualizzazioni ÷ (visualizzazioni + 50); per i gesti rari (condivisa, ho cambiato idea) + 200. Per adesso le carte deboli le guardi tu in un elenco; soglie automatiche, gara tra versioni e revisione settimanale partono da circa 1.000 persone al giorno. Verità scaduta → passo 5; notizia scaduta → si spegne.',c:['~0 €'],f:'Pochi dati → pesa la media delle carte simili'},
+];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const box=s=>`<div class="box" style="--k:var(--${s.k})"><h3>${esc(s.t)}</h3><div class="who">${esc(s.w)}</div><p>${esc(s.p)}</p><div class="chips">${s.c.map(c=>`<b>${esc(c)}</b>`).join('')}</div></div>`;
+const fail=s=>s.f?`<div class="fail">${esc(s.f)}</div>`:'<div></div>';
+document.getElementById('flow').innerHTML=S.map((s,i)=>{
+ const two='<div class="split"><div><div class="arrow"></div><div class="arrow"></div></div><div></div></div>';const arrow=!i?'':(s.par||S[i-1].par)?two:'<div class="arrow"></div>';
+ if(s.par)return arrow+'<div class="phase" style="--k:var(--a)">FONTI · TRE INGRESSI</div>'+`<div class="row"><div class="par">${s.par.map(box).join('')}</div><div>${s.par.map(p=>fail(p)).join('<div style="height:10px"></div>')}</div></div>`;
+ return arrow+(s.ph?`<div class="phase" style="--k:var(--${s.k})">${s.ph}</div>`:'')+`<div class="row">${box(s)}${fail(s)}</div>`;
+}).join('');
+}
+</script>

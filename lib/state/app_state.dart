@@ -1237,7 +1237,10 @@ class AppState extends ChangeNotifier {
       }
       await _prefs.setInt(_kJollies, jollies);
       await _prefs.setStringList(_kJollyDays, jollyDays);
-      Analytics.capture('jolly spent', {'days': fromJollies, 'jollies': jollies});
+      Analytics.capture('jolly spent', {
+        'days': fromJollies,
+        'jollies': jollies,
+      });
     }
     lastCompletionDate = dateKey(dayShift(today, -1));
     frozeOn = dateKey(today);
@@ -3561,8 +3564,12 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The loves as weights on the wheel ([seededBy]), once per answer.
-  Future<void> _seedLoves(List<String> loved) async {
+  /// The loves as weights on the wheel ([seededBy]), once per answer;
+  /// [before] is the loves it was seeded for last, none the first time.
+  Future<void> _seedLoves(
+    List<String> loved, {
+    List<String> before = const [],
+  }) async {
     await _prefs.setBool(_kLovesSeeded, true);
     if (loved.isEmpty) return;
     final Map<String, double> seeded = seededBy(
@@ -3573,6 +3580,7 @@ class AppState extends ChangeNotifier {
           if (k != 'thinking') k,
       ],
       pct: kLovesSeedPct.value,
+      before: before,
     );
     if (seeded.isEmpty) return;
     topicWeights = seeded;
@@ -3779,6 +3787,39 @@ class AppState extends ChangeNotifier {
 
   /// Whether the first run asks for the three the reader loves.
   bool get lovesAsked => kLovesFlag.on(_here);
+
+  /// The first run that opens on a card (`firstRun.contact`): one real
+  /// card, then pairs of covers to choose between, the three loved, and
+  /// what the app understood said back (lib/screens/first_contact.dart).
+  /// On as built; off, the first run asks its questions first, as it did.
+  static const RemoteFlag kContactFlag = RemoteFlag(
+    'firstRun.contact',
+    fallback: true,
+  );
+
+  /// Set by a test that walks the first run one way or the other.
+  @visibleForTesting
+  static bool? contactForced;
+
+  bool get contactFirst => contactForced ?? kContactFlag.on(_here);
+
+  /// The covers the first run's pairs show: the opening's cards the reader
+  /// has not seen, one a subject, two to a pair.
+  List<Pill> firstPairs({int pairs = 4}) {
+    final Set<String> subjects = {};
+    final List<Pill> out = [];
+    for (final Pill p in openingFor(
+      today,
+      genresOff: genresOff,
+      strandsOff: strandsOff,
+      exclude: {...seenIds, ...answers.keys, ?_firstRunCardId},
+    )) {
+      if (!subjects.add(p.topic)) continue;
+      out.add(p);
+      if (out.length == pairs * 2) break;
+    }
+    return out.sublist(0, out.length - out.length % 2);
+  }
 
   /// The welcome's look (`intro.look`): which of its four ways a new
   /// reader's first screen opens on (lib/screens/intro_screen.dart,
@@ -5199,9 +5240,10 @@ class AppState extends ChangeNotifier {
     List<String> keys, {
     String by = 'start reading',
   }) async {
+    final List<String> before = lovedTopics;
     lovedTopics = _keptLoves(keys);
     await _prefs.setStringList(_kLoved, lovedTopics);
-    await _seedLoves(lovedTopics);
+    await _seedLoves(lovedTopics, before: before);
     // How many, and which: the names decide what the bank writes next, as
     // the mix's do ('mix set').
     Analytics.capture('loves set', {

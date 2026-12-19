@@ -131,6 +131,13 @@
       "enum": ["en", "it", "es", "fr", "de", "pt", "nl", "pl", "ru", "tr", "ja", "ko", "zh"],
       "description": "The language the card is written in."
     },
+    "skills": {
+      "type": "array",
+      "items": { "enum": ["critical", "decisions", "money", "numbers", "talk", "persuade", "people", "fakes", "science", "focus", "lead", "culture"] },
+      "maxItems": 3,
+      "uniqueItems": true,
+      "description": "Up to three skills of the skills hub the card trains, by the ids of remote/books/skills.json (check.py SKILLS). Written by the writer with the other tags (generate.py Described)."
+    },
     "builds_on": {
       "type": "array",
       "items": { "type": "string" },
@@ -177,6 +184,21 @@
       "enum": ["paper", "statistics", "primary_document", "institution", "reference_work", "book", "standard", "news_archive", "company", "arithmetic"],
       "description": "What kind of thing the reference is. arithmetic: no source but the reader, who can redo it. The plan spreads these so a strand is not all papers or all press pages."
     },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "channel", "video_id"],
+      "properties": {
+        "platform": { "enum": ["youtube", "instagram", "tiktok"] },
+        "channel": { "type": "string", "minLength": 1 },
+        "video_id": { "type": "string", "minLength": 1 },
+        "start_s": { "type": "number", "minimum": 0, "description": "Where in the video the claim starts, in seconds, when known." },
+        "end_s": { "type": "number", "minimum": 0, "description": "Where it ends; after start_s." }
+      },
+      "description": "Where the card's idea came from, on a card from a video: a pointer, never the source. Written by the leads pipeline (generate.py --leads), never by a model."
+    },
+    "signal": { "type": "number", "minimum": 0, "description": "How strong the idea was when it was picked up: the video's views over its channel's median, times the channels that made the same claim. Written by the leads pipeline; the app breaks ties with it." },
+    "score": { "type": "integer", "minimum": 1, "maximum": 5, "description": "The critic's score for the card as filed: 1 barely worth keeping, 3 sound, 5 one a reader would tell someone about. Written by generate.py from the critic's verdict." },
     "quote": {
       "type": "string",
       "description": "The passage of the reference, verbatim and at most forty words, that states the claim. Copied by the reader stage from the page it opened, and checked against the page by a program. The card's figures are in it."
@@ -194,6 +216,7 @@
       "description": "A video that tells the card's story at more length, offered under Go deeper as Watch more: its address and who made it, with where and when (Geopop (YouTube, 2018)). Never the source: the source is the paper, the agency or the book that states the claim."
     },
     "written": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The day the card was generated." },
+    "expires": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "News cards only (shelf_life months): the last day the app shows the card. Written by generate.py, 180 days after the card was written; a person may move it." },
     "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The day a person, or the monthly re-check, last confirmed the card against its source (tool/quality). Readers' reports from before it count as answered." },
     "traits": {
       "type": "object",

@@ -780,6 +780,11 @@
   "sceneDrawHint": "Desenha o teu palpite com o dedo",
   "sceneHoldHint": "Pressiona e segura",
   "sceneSwipeHint": "Desliza ou toca",
+  "sceneCluesHint": "Escolhe já ou vira a próxima pista",
+  "sceneNextClue": "Próxima pista",
+  "sceneTranslateHint": "Toca numa frase marcada",
+  "sceneTrickHint": "Toca na parte que engana",
+  "sceneWhyHint": "Continua a tocar, até à raiz",
   "sceneTapToPick": "Toca na tua escolha",
   "sceneShowMe": "Mostra-me",
   "sceneYourGuess": "O teu palpite",
@@ -2282,5 +2287,14 @@
   "areaCanDo": "O que você saberá fazer",
   "areaContinue": "Continuar o caminho",
   "areaStart": "Começar o caminho",
-  "areaStepDone": "Feito"
+  "areaStepDone": "Feito",
+  "firstPairsTitle": "Qual você abriria?",
+  "firstPairsBody": "Toque na que mais atrai você. Quatro escolhas rápidas.",
+  "firstPairsNeither": "Nenhuma das duas",
+  "firstMirrorTitle": "Veja o que entendemos sobre você",
+  "firstMirrorLoves": "Você se interessa por: {subjects}.",
+  "firstMirrorOpen": "Você está aberto a tudo, então começamos amplo.",
+  "firstMirrorToday": "Suas cinco de hoje partem daí. A cada dia de leitura, ficam mais parecidas com você.",
+  "firstMirrorWhen": "Que horas fica bom amanhã?",
+  "firstMirrorFix": "Não sou eu. Corrigir"
 }

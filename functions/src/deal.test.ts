@@ -7,7 +7,7 @@ import { buildProfile, readOnboarding, readTrace, weightsOn, dayNumberOf, Event,
 import { arrangeDay, commonOfEdition, dealDay, dealOwn, drawn, drawnWeights, explorerDay, ownCardsFor, questionOfEdition, DRAWN_WEIGHT, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_WEIGHT } from './deal.js';
 import { ALL_TIME_SEED, LIST_CARDS, LIST_READERS, Tallies, allTime, askingCards, buildGlobalExplore, buildPersonalExplore, pickedCards, topList, worthShowing } from './explore.js';
 import { search } from './search.js';
-import { SHELF_EVERY_MS, askableDate, datesToPrepare, hourFor } from './serve.js';
+import { ACTIVE_DAYS, KEEP_TRACE_DAYS, LAPSED_WINDOW_DAYS, SHELF_EVERY_MS, askableDate, datesToPrepare, dayDocument, hourFor, lapsedWindows } from './serve.js';
 
 const bank = Bank.bundled();
 const NOW = Date.UTC(2026, 9, 3, 9, 30);
@@ -121,6 +121,28 @@ test('the subjects a reader loves are claimed, start solid and are dealt twice a
   const none = profileOf({ topicWeights: even() });
   assert.equal(none.weights.music, none.weights.economics);
   assert.equal(none.shape, 'untold');
+});
+
+test('loves the phone already put on the wheel are not leaned twice', () => {
+  // The phone's seeded wheel: music at full, every other subject at half.
+  const seeded = { ...even(0.5), music: 1 };
+  const p = profileOf({ topicWeights: seeded, lovedTopics: ['music'], lovesSeeded: true });
+  assert.equal(p.weights.music / p.weights.economics, 2);
+  assert.ok(p.claimed.includes('music'));
+  // A backup from before the seeding still has its loves leaned here.
+  const old = profileOf({ topicWeights: even(), lovedTopics: ['music'] });
+  assert.equal(old.weights.music / old.weights.economics, 2);
+});
+
+test('the first days are sharpened by the shape read with the loves, as the phone has it', () => {
+  // An even mix with a love: the phone reads it as told (the love says
+  // something), so the first morning sharpens the mix, the love on top,
+  // rather than leaning to the hooks as for a reader who said nothing.
+  const p = profileOf({ topicWeights: even(), lovedTopics: ['music'] });
+  assert.notEqual(p.shape, 'untold');
+  const w = weightsOn(p, 0, p.weights);
+  assert.equal(w.music / w.economics, Math.pow(2, 3));
+  assert.equal(w.psychology, w.economics);
 });
 
 test('the trace moves the taste: what held the reader, what they threw on, what they never opened', () => {
@@ -635,4 +657,39 @@ test('a day is arranged with its drawn read first, then the easy before the hard
   const day = arrangeDay([plain, question, drawing]);
   assert.equal(day[0].id, drawing.id, 'opens on the drawing');
   assert.equal(day[2].id, plain.id);
+});
+
+test('the day written down says which card was the explorer', () => {
+  const p = profileOf({ topicWeights: even() });
+  let found = false;
+  for (let i = 0; i < 40 && !found; i++) {
+    const date = shiftDate(DAY, i);
+    const deal = dealDay(bank, p, date, 'r');
+    const doc = dayDocument(deal, bank, p, NOW);
+    assert.equal(doc.explorer, deal.explorer);
+    if (deal.explorer) {
+      found = true;
+      assert.ok((doc.own as string[]).includes(deal.explorer));
+    }
+  }
+  assert.ok(found, 'no explorer in forty days');
+});
+
+test('a reader who stopped coming is pruned twice: after the trace, and after the last day dealt', () => {
+  const D = 86_400_000;
+  const windows = lapsedWindows(NOW);
+  assert.equal(windows.length, 2);
+  const lapsedFor = (days: number) => windows.some((w) => NOW - days * D >= w.from && NOW - days * D < w.to);
+  // Still here, or the trace not yet all past: left to nightly.
+  assert.ok(!lapsedFor(ACTIVE_DAYS - 1));
+  assert.ok(!lapsedFor(KEEP_TRACE_DAYS));
+  // Every trace day older than the policy's three weeks by the first.
+  assert.ok(lapsedFor(KEEP_TRACE_DAYS + 1.5));
+  const [trace, days] = windows;
+  assert.ok(NOW - trace.to >= (KEEP_TRACE_DAYS + 1) * D);
+  // The last day dealt, up to a fortnight and a day after the reader was
+  // seen, past the month pruneReader keeps by the second.
+  assert.ok((NOW - days.to) / D - (ACTIVE_DAYS + 1) > 31);
+  // Each window two days wide, so one missed night is caught the next.
+  for (const w of windows) assert.equal(w.to - w.from, LAPSED_WINDOW_DAYS * D);
 });

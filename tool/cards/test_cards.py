@@ -765,7 +765,7 @@ class ThePlumbing(unittest.TestCase):
         bad = bad.model_copy(update={"move": "Short move."})
         good = generate.canned("topic: space\nkind: read\ndifficulty: easy\nprinciple: none")
         with tempfile.TemporaryDirectory() as tmp:
-            model = generate.Fake(drafts=[bad, good], verdicts=[generate.Verdict(verdict="reject", reason="made up", fixed=None)])
+            model = generate.Fake(drafts=[bad, good], verdicts=[generate.Verdict(verdict="reject", score=1, reason="made up", fixed=None)])
             outcomes = generate.run([req], model, bank, out=Path(tmp), today=TODAY, log=lambda *_: None)
             self.assertEqual(model.calls, ["scout", "read", "write", "repair", "critic"])
             self.assertEqual(outcomes[0].status, "rejected")
@@ -821,6 +821,30 @@ class ThePlumbing(unittest.TestCase):
         self.assertIn("nasa.gov (quote not machine-checked)", text)
         self.assertIn("*unsourced at the read*", text)
         self.assertIn("Not written (1)", text)
+
+
+class TheNewFields(unittest.TestCase):
+    """What the code writes onto a card (score, origin, signal, expires) and the skills the writer tags."""
+
+    def test_a_news_card_expires_and_only_a_news_card(self):
+        job = generate.Job(req=generate.Request(topic="space", kind="read", difficulty="easy", principle="none"), score=4)
+        card = {"shelf_life": "months"}
+        generate.stamp(card, job, dt.date(2026, 10, 24))
+        self.assertEqual(card, {"shelf_life": "months", "score": 4, "expires": "2027-04-22"})
+        card = {"shelf_life": "evergreen"}
+        generate.stamp(card, job, dt.date(2026, 10, 24))
+        self.assertNotIn("expires", card)
+
+    def test_skills_are_the_hub_s_and_at_most_three(self):
+        tags = generate.Tags(**{**generate.canned_tags("read", ["a", "b", "c"]), "skills": ["numbers", "astrology", "money", "numbers", "fakes", "people"]}, genre="", strand="")
+        self.assertEqual(generate.described(tags)["skills"], ["numbers", "money", "fakes"])
+
+    def test_the_gate_holds_the_new_fields(self):
+        card = check.public(json.loads(next((check.BANK / "space").glob("*.json")).read_text()))
+        self.assertTrue(any("news card" in p for p in check.check_card(dict(card, shelf_life="evergreen", expires="2027-01-01"))))
+        self.assertTrue(any("not a skill" in p for p in check.check_card(dict(card, skills=["astrology"]))))
+        self.assertEqual([p for p in check.check_card(dict(card, skills=["science"], score=5, signal=1.5,
+                                                            origin={"platform": "tiktok", "channel": "x", "video_id": "1"})) if "skill" in p or "origin" in p or "score" in p or "signal" in p], [])
 
 
 class TheLeads(unittest.TestCase):
@@ -911,7 +935,8 @@ class TheLeads(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             path = tmp / "leads.json"
-            path.write_text(json.dumps([lead(id="yt-a"), lead(id="yt-b", video="https://youtu.be/b"), lead(id="yt-c", links=[])]), encoding="utf-8")
+            path.write_text(json.dumps([lead(id="yt-a", platform="youtube", video_id="tides000001", start_s=61, end_s=95, views_ratio=2.5, channels=2),
+                                        lead(id="yt-b", video="https://youtu.be/b"), lead(id="yt-c", links=[])]), encoding="utf-8")
             with contextlib.redirect_stdout(io.StringIO()) as printed:
                 self.assertEqual(generate.main(["--leads", str(path), "--dry-run"]), 0)
             self.assertIn("placer system prompt", printed.getvalue())
@@ -933,6 +958,11 @@ class TheLeads(unittest.TestCase):
                 self.assertEqual(card["scene"]["type"], "count", "the canned scene, checked and filed")
                 self.assertTrue(card["quote"])
                 self.assertNotIn("youtu", card["reference"], "the video is never the source")
+                self.assertEqual(card["score"], 3, "the critic's score is kept")
+            stamped = [json.loads(f.read_text()) for f in files if "origin" in json.loads(f.read_text())]
+            self.assertEqual(len(stamped), 1, "only the lead that says where it came from carries an origin")
+            self.assertEqual(stamped[0]["origin"], {"platform": "youtube", "channel": "Sea Science", "video_id": "tides000001", "start_s": 61, "end_s": 95})
+            self.assertEqual(stamped[0]["signal"], 5.0, "views ratio times channels")
             report = (tmp / "report.md").read_text()
             self.assertIn("3 of 3 got a scene", report)
             self.assertIn("from [a video](https://youtu.be/b)", report)

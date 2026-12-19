@@ -3742,6 +3742,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sceneSwipeHint => 'Przesuń lub dotknij';
 
   @override
+  String get sceneCluesHint => 'Wybierz teraz albo odkryj kolejną wskazówkę';
+
+  @override
+  String get sceneNextClue => 'Kolejna wskazówka';
+
+  @override
+  String get sceneTranslateHint => 'Dotknij zaznaczonego zwrotu';
+
+  @override
+  String get sceneTrickHint => 'Dotknij części, która myli';
+
+  @override
+  String get sceneWhyHint => 'Dotykaj dalej, aż do korzenia';
+
+  @override
   String get sceneTapToPick => 'Dotknij swój wybór';
 
   @override
@@ -10629,4 +10644,35 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Gotowe';
+
+  @override
+  String get firstPairsTitle => 'Którą otworzysz?';
+
+  @override
+  String get firstPairsBody =>
+      'Dotknij tej, która cię ciągnie. Cztery szybkie wybory.';
+
+  @override
+  String get firstPairsNeither => 'Żadna z nich';
+
+  @override
+  String get firstMirrorTitle => 'Oto, co o tobie wiemy';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Ciągnie cię do: $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen => 'Wszystko cię ciekawi, więc zaczynamy szeroko.';
+
+  @override
+  String get firstMirrorToday =>
+      'Twoja dzisiejsza piątka wychodzi od tego. Z każdym dniem czytania jest bliższa tobie.';
+
+  @override
+  String get firstMirrorWhen => 'O jakiej porze jutro?';
+
+  @override
+  String get firstMirrorFix => 'To nie ja. Zmień';
 }

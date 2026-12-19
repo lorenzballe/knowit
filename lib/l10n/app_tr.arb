@@ -780,6 +780,11 @@
   "sceneDrawHint": "Tahminini parmağınla çiz",
   "sceneHoldHint": "Basılı tut",
   "sceneSwipeHint": "Kaydır ya da dokun",
+  "sceneCluesHint": "Şimdi seç ya da sıradaki ipucunu aç",
+  "sceneNextClue": "Sıradaki ipucu",
+  "sceneTranslateHint": "İşaretli bir ifadeye dokun",
+  "sceneTrickHint": "Yanıltan kısma dokun",
+  "sceneWhyHint": "Köke kadar dokunmaya devam et",
   "sceneTapToPick": "Seçimine dokun",
   "sceneShowMe": "Göster",
   "sceneYourGuess": "Tahminin",
@@ -2282,5 +2287,14 @@
   "areaCanDo": "Neler yapabileceksin",
   "areaContinue": "Yola devam et",
   "areaStart": "Yola başla",
-  "areaStepDone": "Tamam"
+  "areaStepDone": "Tamam",
+  "firstPairsTitle": "Hangisini açardın?",
+  "firstPairsBody": "Seni çekene dokun. Dört hızlı seçim.",
+  "firstPairsNeither": "İkisi de değil",
+  "firstMirrorTitle": "Senin hakkında anladıklarımız",
+  "firstMirrorLoves": "Seni çekenler: {subjects}.",
+  "firstMirrorOpen": "Her şeye açıksın, o yüzden geniş başlıyoruz.",
+  "firstMirrorToday": "Bugünkü beşin buradan çıkıyor. Okuduğun her gün sana daha çok benziyor.",
+  "firstMirrorWhen": "Yarın ne zaman uygun?",
+  "firstMirrorFix": "Bu ben değilim. Düzelt"
 }

@@ -3387,6 +3387,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sceneSwipeHint => 'Veeg of tik';
 
   @override
+  String get sceneCluesHint => 'Kies nu, of draai de volgende aanwijzing om';
+
+  @override
+  String get sceneNextClue => 'Volgende aanwijzing';
+
+  @override
+  String get sceneTranslateHint => 'Tik op een gemarkeerde zin';
+
+  @override
+  String get sceneTrickHint => 'Tik op het deel dat misleidt';
+
+  @override
+  String get sceneWhyHint => 'Blijf tikken, tot de wortel';
+
+  @override
   String get sceneTapToPick => 'Tik je keuze';
 
   @override
@@ -9986,4 +10001,36 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get areaStepDone => 'Klaar';
+
+  @override
+  String get firstPairsTitle => 'Welke zou je openen?';
+
+  @override
+  String get firstPairsBody =>
+      'Tik op de kaart die je trekt. Vier snelle keuzes.';
+
+  @override
+  String get firstPairsNeither => 'Geen van beide';
+
+  @override
+  String get firstMirrorTitle => 'Dit hebben we van je begrepen';
+
+  @override
+  String firstMirrorLoves(String subjects) {
+    return 'Je wordt getrokken door: $subjects.';
+  }
+
+  @override
+  String get firstMirrorOpen =>
+      'Je staat open voor alles, dus we beginnen breed.';
+
+  @override
+  String get firstMirrorToday =>
+      'Je vijf van vandaag zijn daarop gebouwd. Elke dag dat je leest passen ze beter bij je.';
+
+  @override
+  String get firstMirrorWhen => 'Wanneer komt het je morgen uit?';
+
+  @override
+  String get firstMirrorFix => 'Dat ben ik niet. Aanpassen';
 }

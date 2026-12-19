@@ -21,6 +21,7 @@ import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
+import 'data/reader_profile.dart' show kMostLoved;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
 import 'screens/comeback_screen.dart';
@@ -36,6 +37,7 @@ import 'screens/loves_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/first_card_screen.dart';
+import 'screens/first_contact.dart';
 import 'screens/paywall_screen.dart';
 import 'screens/today_screen.dart';
 import 'state/app_state.dart';
@@ -427,6 +429,8 @@ enum _Stage {
   personalize,
   loves,
   firstCard,
+  pairs,
+  mirror,
   gift,
   trialOffer,
   comeback,
@@ -440,6 +444,8 @@ enum _Stage {
     _Stage.personalize => 'onboarding personalize',
     _Stage.loves => 'onboarding loves',
     _Stage.firstCard => 'onboarding first card',
+    _Stage.pairs => 'onboarding pairs',
+    _Stage.mirror => 'onboarding mirror',
     _Stage.gift => 'onboarding gift',
     _Stage.trialOffer => 'onboarding trial',
     _Stage.comeback => 'comeback',
@@ -575,6 +581,16 @@ class _AstutoRootState extends State<AstutoRoot> {
 
   /// The card the first run plays before its offer, while it does.
   Pill? _firstRunCard;
+
+  /// True while the first run is the one that opens on a card
+  /// (`firstRun.contact`): the card, the pairs, the three loved, the
+  /// mirror.
+  bool _contact = false;
+
+  /// The covers the pairs show, and the subjects tapped on them, which the
+  /// three loved open lit on.
+  List<Pill> _pairCards = const [];
+  List<String> _guessed = const [];
 
   /// A home-screen widget's tap, waiting for the tabs. The splash, the
   /// first run and the come-back screen hold it; the shell takes it the
@@ -1554,7 +1570,39 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _afterIntro() async {
     await _app.passedIntro();
     if (!mounted) return;
+    if (_app.contactFirst) {
+      // A card in the hand before anything is asked.
+      _contact = true;
+      final Pill? card = _app.firstRunCard;
+      if (card == null) return _toPairs();
+      _firstRunCard = card;
+      _go(_Stage.firstCard);
+      return;
+    }
     await _askStep(null);
+  }
+
+  /// The pairs of covers, or the three loved at once when the opening has
+  /// too few cards left to make two pairs of.
+  void _toPairs() {
+    _pairCards = _app.firstPairs();
+    _go(_pairCards.length >= 4 ? _Stage.pairs : _Stage.loves);
+  }
+
+  /// The mirror answered: the reminder's time kept, when one was picked,
+  /// then the gift or the offer where one is due, and the day.
+  Future<void> _afterMirror(ReadWhen? when) async {
+    if (when != null) {
+      await PersonalAnswers.keep(
+        _app,
+        why: null,
+        minutes: null,
+        when: when,
+        goal: kDefaultStreakGoal,
+      );
+      if (!mounted) return;
+    }
+    _afterFirstCard(offers: true);
   }
 
   /// The first run's next question after [after] (null: after the
@@ -1580,6 +1628,10 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// The three loved answered, picked or skipped, and the first run on.
   Future<void> _lovesAnswered(List<String> loved, {required String by}) async {
     await _app.setLoved(loved, by: by);
+    if (_contact) {
+      if (mounted) _go(_Stage.mirror);
+      return;
+    }
     await _askStep('loves');
   }
 
@@ -1626,8 +1678,9 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// The first run's card, thrown on: the gift, or the offer, unless it
   /// stopped being due while the card was read — Astute+ turned out to be
   /// the reader's, say — and then the day's five.
-  void _afterFirstCard() {
+  void _afterFirstCard({bool offers = false}) {
     if (!mounted) return;
+    if (_contact && !offers) return _toPairs();
     if (giftDue(_app)) {
       _go(_Stage.gift);
     } else if (trialOfferDue(_app)) {
@@ -1754,7 +1807,9 @@ class _AstutoRootState extends State<AstutoRoot> {
 
       case _Stage.loves:
         return LovesScreen(
-          initial: _app.lovedTopics,
+          initial: _contact && _app.lovedTopics.isEmpty
+              ? _guessed
+              : _app.lovedTopics,
           onDone: (loved) => _lovesAnswered(loved, by: 'start reading'),
           onSkip: () => _lovesAnswered(const [], by: 'skip'),
         );
@@ -1769,6 +1824,22 @@ class _AstutoRootState extends State<AstutoRoot> {
           app: _app,
           card: card,
           onDone: _afterFirstCard,
+        );
+
+      case _Stage.pairs:
+        return FirstPairsScreen(
+          cards: _pairCards,
+          onDone: (picked) {
+            _guessed = picked.take(kMostLoved).toList();
+            _go(_Stage.loves);
+          },
+        );
+
+      case _Stage.mirror:
+        return FirstMirrorScreen(
+          loved: _app.lovedTopics,
+          onDone: _afterMirror,
+          onFix: () => _go(_Stage.loves),
         );
 
       // Or, behind `trial.reverse`, Astute+ given for two weeks: no card,

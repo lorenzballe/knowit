@@ -4,8 +4,6 @@
 /// in here; nothing here reads the disk or the server.
 library;
 
-import 'dart:math' as math;
-
 import '../data/genres.dart';
 import '../data/topics.dart';
 import 'reading_log.dart';
@@ -113,24 +111,33 @@ typedef GenreOf = String? Function(String cardId);
 }
 
 /// The first run's loves as weights: every other subject on the wheel at
-/// [pct] percent of where it was, the loved where they were. An empty wheel
-/// is every subject in [keys] at full. The ratio is what the old runtime
+/// [pct] percent of where it was, the loved at full. An empty wheel is
+/// every subject in [keys] at full. The ratio is what the old runtime
 /// "love lean" gave, now visible on the wheel and the reader's to move.
+/// Scaled, not capped, so what the wheel already said of the others (the
+/// first run's "why", lib/state/personal_answers.dart) is still told apart.
+///
+/// [before] is the loves the wheel was last seeded for. Answering again
+/// moves only what changed: a subject newly loved goes to full, one no
+/// longer loved to [pct] percent of where it was, and the rest stay where
+/// the reader left them, so the same answer twice gives the same wheel.
 Map<String, double> seededBy(
   Map<String, double> weights,
   List<String> loved, {
   required Iterable<String> keys,
   required int pct,
+  List<String> before = const [],
 }) {
   if (loved.isEmpty) return weights;
+  final bool first = before.isEmpty || weights.isEmpty;
   final Map<String, double> base = weights.isEmpty
       ? {for (final k in keys) k: 1.0}
       : weights;
+  double less(double v) => (v * pct / 100).clamp(0.08, 1.0).toDouble();
   return {
     for (final e in base.entries)
-      // Set, never multiplied: answering again gives the same wheel.
       e.key: loved.contains(e.key)
-          ? 1.0
-          : math.min(e.value, pct / 100).clamp(0.08, 1.0).toDouble(),
+          ? (first || !before.contains(e.key) ? 1.0 : e.value)
+          : (first || before.contains(e.key) ? less(e.value) : e.value),
   };
 }

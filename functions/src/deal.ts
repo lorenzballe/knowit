@@ -14,7 +14,7 @@
 
 import { Bank, Card, GRADED, asks, graded, isDebate, isSunday, editionOf, expiredOn, genreOf, strandsOf, traitsOf } from './bank.js';
 import { Place, PlaceFit, cardPlaceFromJson, fitRank, placeFit } from './place.js';
-import { Profile, dayNumberOf, reviewsDue, streakOn, weightsOn, readOnboarding } from './profile.js';
+import { Profile, dayNumberOf, reviewsDue, streakOn, weightsOn } from './profile.js';
 import { rng, seedOf, shuffle } from './rng.js';
 
 export const PILLS_PER_DAY = 5;
@@ -528,8 +528,9 @@ export function dealDay(bank: Bank, profile: Profile, date: string, uid: string)
   // The reader's own: the asking slots are theirs before they are chance's,
   // because a question at the reader's level trains and one at random only quizzes.
   const ownAsks = Math.min(Math.max(0, asking - localAsks), ownSlots);
-  const reading = readOnboarding(profile.weights, profile.genresOff, profile.strandsOff);
-  const weights = weightsOn(reading, day, profile.weights);
+  // Sharpened by the shape the onboarding was read as, loves and all (the
+  // phone's ReaderProfile.weightsOn, read from the mix as said).
+  const weights = weightsOn(profile, day, profile.weights);
   const { cards: rest, explorer } = dealOwn(bank, profile, weights, {
     seed: `${uid}:${date}`,
     date,

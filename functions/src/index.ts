@@ -10,7 +10,8 @@
 //   their local today — and from the late afternoon their tomorrow — dealt
 //   if not yet, Explore's shelf of their own refreshed once a day, and the
 //   trace older than the profile reads cleared. So a reader who never asks
-//   still finds the day waiting.
+//   still finds the day waiting. Once a day it also clears the same of the
+//   readers who stopped coming (serve.ts, pruneLapsed).
 // - `buildExplore` (every hour, at :05): Explore as everybody sees it, from
 //   the counts, written to explore/latest. Hourly for the crowd under the
 //   top list and today's shelf, which turn with the UTC day.
@@ -131,7 +132,7 @@ import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from 
 import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
 import { search as searchBank } from './search.js';
 import type { Presence } from './profile.js';
-import { ACTIVE_DAYS, askableDate, datesToPrepare, forgetReader, hourFor, pruneReader, readPlace, readReader, serveDay, serveExplore } from './serve.js';
+import { ACTIVE_DAYS, askableDate, datesToPrepare, forgetReader, hourFor, pruneLapsed, pruneReader, readPlace, readReader, serveDay, serveExplore } from './serve.js';
 import { currentWithheld, runScorecard, withheld } from './scorecard.js';
 
 initializeApp();
@@ -970,6 +971,9 @@ export const search = onCall({ enforceAppCheck: false }, async (request) => {
 
 // ── Every reader's day, ahead of them ────────────────────────────────────
 
+/** The UTC hour whose nightly also clears the lapsed readers: a quiet one. */
+const LAPSED_HOUR_UTC = 2;
+
 export const nightly = onSchedule({ schedule: 'every 60 minutes', timeoutSeconds: 540 }, async () => {
   const nowMs = Date.now();
   const bank = await dealingBank();
@@ -1024,7 +1028,18 @@ export const nightly = onSchedule({ schedule: 'every 60 minutes', timeoutSeconds
   } catch (error) {
     logger.warn('could not clear the address counts', { error: String(error) });
   }
-  logger.info('nightly', { readers: active.docs.length, dealt, shelves, idle, failed, cleared, bank: bank.version });
+  // Once a day, the readers who stopped coming: their trace goes too, as
+  // the privacy policy says (serve.ts, pruneLapsed).
+  let lapsed = { readers: 0, cleared: 0, full: false };
+  if (new Date(nowMs).getUTCHours() === LAPSED_HOUR_UTC) {
+    try {
+      lapsed = await pruneLapsed(db, nowMs);
+      if (lapsed.full) logger.warn('more lapsed readers than one night clears', lapsed);
+    } catch (error) {
+      logger.warn('could not clear the lapsed readers', { error: String(error) });
+    }
+  }
+  logger.info('nightly', { readers: active.docs.length, dealt, shelves, idle, failed, cleared, lapsed: lapsed.readers, lapsedCleared: lapsed.cleared, bank: bank.version });
 });
 
 // ── Explore, for everybody ───────────────────────────────────────────────

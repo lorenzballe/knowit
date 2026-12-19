@@ -780,6 +780,11 @@
   "sceneDrawHint": "Dessine ton idée du doigt",
   "sceneHoldHint": "Maintiens appuyé",
   "sceneSwipeHint": "Glisse ou touche",
+  "sceneCluesHint": "Choisis maintenant ou retourne l'indice suivant",
+  "sceneNextClue": "Indice suivant",
+  "sceneTranslateHint": "Touche une expression surlignée",
+  "sceneTrickHint": "Touche la partie qui trompe",
+  "sceneWhyHint": "Continue, jusqu'à la racine",
   "sceneTapToPick": "Touche ton choix",
   "sceneShowMe": "Montre-moi",
   "sceneYourGuess": "Ton idée",
@@ -2282,5 +2287,14 @@
   "areaCanDo": "Ce que tu sauras faire",
   "areaContinue": "Continuer le parcours",
   "areaStart": "Commencer le parcours",
-  "areaStepDone": "Fait"
+  "areaStepDone": "Fait",
+  "firstPairsTitle": "Laquelle ouvririez-vous ?",
+  "firstPairsBody": "Touchez celle qui vous attire. Quatre choix rapides.",
+  "firstPairsNeither": "Aucune des deux",
+  "firstMirrorTitle": "Voici ce que nous avons compris de vous",
+  "firstMirrorLoves": "Vous êtes attiré par : {subjects}.",
+  "firstMirrorOpen": "Vous êtes ouvert à tout, alors nous commençons large.",
+  "firstMirrorToday": "Vos cinq cartes du jour partent de là. Chaque jour de lecture, elles vous ressemblent davantage.",
+  "firstMirrorWhen": "À quel moment demain ?",
+  "firstMirrorFix": "Ce n'est pas moi. Corriger"
 }

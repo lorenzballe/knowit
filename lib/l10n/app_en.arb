@@ -3541,6 +3541,26 @@
  "@sceneSwipeHint": {
   "description": "Label inside an interactive card scene."
  },
+ "sceneCluesHint": "Pick one now, or turn the next clue",
+ "@sceneCluesHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneNextClue": "Next clue",
+ "@sceneNextClue": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneTranslateHint": "Tap a marked phrase",
+ "@sceneTranslateHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneTrickHint": "Tap the part that misleads",
+ "@sceneTrickHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneWhyHint": "Keep tapping, down to the root",
+ "@sceneWhyHint": {
+  "description": "Label inside an interactive card scene."
+ },
  "sceneTapToPick": "Tap your pick",
  "@sceneTapToPick": {
   "description": "Label inside an interactive card scene."
@@ -10151,5 +10171,23 @@
   "areaStart": "Start the path",
   "@areaStart": {"description": "Button at the foot of an area's page when no path is started."},
   "areaStepDone": "Done",
-  "@areaStepDone": {"description": "Caption of a finished step on an area's page."}
+  "@areaStepDone": {"description": "Caption of a finished step on an area's page."},
+  "firstPairsTitle": "Which would you open?",
+  "@firstPairsTitle": {"description": "Title of the first run's page that shows two card covers to choose between."},
+  "firstPairsBody": "Tap the one that pulls you. Four quick picks.",
+  "@firstPairsBody": {"description": "Under firstPairsTitle: what to do, and that it is four picks."},
+  "firstPairsNeither": "Neither",
+  "@firstPairsNeither": {"description": "Button under the two covers: neither appeals."},
+  "firstMirrorTitle": "Here's what we got about you",
+  "@firstMirrorTitle": {"description": "Title of the first run's last page, which says back what the app understood."},
+  "firstMirrorLoves": "You're drawn to {subjects}.",
+  "@firstMirrorLoves": {"description": "On the mirror page: the subjects the reader picked, joined by commas.", "placeholders": {"subjects": {"type": "String"}}},
+  "firstMirrorOpen": "You're open to everything, so we start wide.",
+  "@firstMirrorOpen": {"description": "On the mirror page when the reader picked no subject."},
+  "firstMirrorToday": "Your five for today are built on that. They get closer to you every day you read.",
+  "@firstMirrorToday": {"description": "On the mirror page: today's five cards come from the picks."},
+  "firstMirrorWhen": "When suits you tomorrow?",
+  "@firstMirrorWhen": {"description": "On the mirror page, over three choices of time of day for tomorrow's reminder."},
+  "firstMirrorFix": "Not me. Change it",
+  "@firstMirrorFix": {"description": "Text button on the mirror page: back to the subjects to change them."}
 }
