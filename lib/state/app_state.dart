@@ -1641,7 +1641,9 @@ class AppState extends ChangeNotifier {
         reviews: reviews,
         own: ownCardsToday,
       );
-      todaysDeck = opensOn(today) ? deal.cards : _inRoles(deal.cards);
+      todaysDeck = dealtHere(today)
+          ? _lovedFirst(deal.cards)
+          : _inRoles(deal.cards);
       ownIdsToday = deal.own;
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';
@@ -2974,6 +2976,24 @@ class AppState extends ChangeNotifier {
     ).cards;
   }
 
+  /// A first week's day with a card of a subject the reader loves at its
+  /// head, the subject picked first before the second: a reader who has
+  /// just said what they love opens on it, not on whatever the day's
+  /// arrangement happened to lead with. As it came when nothing is loved,
+  /// or no card of the five is.
+  List<Pill> _lovedFirst(List<Pill> cards) {
+    if (cards.isEmpty || lovedTopics.isEmpty) return cards;
+    for (final String key in lovedTopics) {
+      final String? name = kTopics[key]?.name;
+      final int at = cards.indexWhere((p) => p.topic == name);
+      if (at < 0) continue;
+      return at == 0
+          ? cards
+          : [cards[at], ...cards.take(at), ...cards.skip(at + 1)];
+    }
+    return cards;
+  }
+
   /// The day's five in the order of a day (arrangeByRoles): what is most
   /// the reader's by subject and by taste opens and nears the end, what
   /// is least theirs sits in the middle.
@@ -4215,7 +4235,7 @@ class AppState extends ChangeNotifier {
       own: ownCardsToday,
     );
     final Set<String> dealtReviews = reviews.map((p) => p.id).toSet();
-    todaysDeck = deal.cards;
+    todaysDeck = _lovedFirst(deal.cards);
     ownIdsToday = deal.own;
     _playTodayByHand();
     reviewIdsToday = {
