@@ -46,6 +46,13 @@ export interface Snapshot {
   strandsOff?: string[];
   /** The subjects the reader loves, in the order picked, at most three. */
   lovedTopics?: string[];
+  /**
+   * Whether the phone has put the loves on the wheel itself
+   * (AppState._seedLoves): then [topicWeights] already deals them twice,
+   * and leaning them again here would make it four times. A backup from a
+   * build before that has no such field, and its loves are leaned here.
+   */
+  lovesSeeded?: boolean;
   pickedTopics?: string[];
   completedDates?: string[];
   streak?: number;
@@ -207,7 +214,7 @@ export function readOnboarding(weights: Record<string, number>, genresOff: Set<s
 }
 
 /** The mix for the reader's [day]th day (0 the first): sharpened towards its top on the first three. */
-export function weightsOn(reading: Reading, day: number, weights: Record<string, number>): Record<string, number> {
+export function weightsOn(reading: Pick<Reading, 'shape'>, day: number, weights: Record<string, number>): Record<string, number> {
   if (day < 0 || day >= FOCUS.length) return weights;
   const power = FOCUS[day];
   if (reading.shape === 'untold') {
@@ -373,8 +380,9 @@ export function buildProfile(snapshot: Snapshot, activity: Map<string, Event[]>,
   nudgeTopic(liked, LEAN);
   nudgeTopic(disliked, -LEAN);
   const base = Object.keys(weightsSaid).length === 0 ? Object.fromEntries(TOPICS.map((t) => [t, 1])) : weightsSaid;
-  // And a subject the reader loves twice (AppState.leanedWeights).
-  const loves = lovesIn(snapshot.lovedTopics ?? [], weightsSaid);
+  // And a subject the reader loves twice, unless the wheel already says so
+  // (Snapshot.lovesSeeded).
+  const loves = snapshot.lovesSeeded === true ? [] : lovesIn(snapshot.lovedTopics ?? [], weightsSaid);
   const weights: Record<string, number> = {};
   for (const [k, v] of Object.entries(base)) {
     weights[k] = Math.max(0.05, Math.min(3, v * (1 + (lean[k] ?? 0)) * (loves.includes(k) ? LOVE_LEAN : 1)));

@@ -60,6 +60,9 @@ export function dayDocument(deal: Deal, bank: Bank, profile: Profile, nowMs: num
     cards: deal.cards,
     own: deal.own,
     reviews: deal.reviews,
+    // Which of the reader's own was dealt from a strand they had never met,
+    // so tomorrow's trace can be read for whether it took.
+    explorer: deal.explorer,
     local: deal.local,
     ownCount: deal.ownCount,
     day: deal.day,
@@ -174,6 +177,58 @@ export async function pruneReader(db: Firestore, uid: string, nowMs: number): Pr
   for (const d of docs) batch.delete(d.ref);
   await batch.commit();
   return docs.length;
+}
+
+/**
+ * The readers who stopped coming, cleared too ([pruneLapsed]): nightly
+ * prunes only the readers here in the last fortnight, so without this the
+ * trace of someone who left would outlive the three weeks the privacy
+ * policy promises. Each lapsed reader is pruned at two ages after they
+ * were last seen, each a two-day window so a missed night is caught the
+ * next: when their whole trace has passed [KEEP_TRACE_DAYS], and again
+ * when the last day dealt for them (dealt while they counted as here, up
+ * to [ACTIVE_DAYS] and a day after they were seen) is past the month
+ * [pruneReader] keeps. Ages in days, the window from the age on.
+ */
+export const LAPSED_AGES = [KEEP_TRACE_DAYS + 1, ACTIVE_DAYS + 1 + 31 + 1];
+export const LAPSED_WINDOW_DAYS = 2;
+/** At most this many readers in each window a night; the rest are logged, not lost silently. */
+export const LAPSED_BATCH = 400;
+
+/** The windows of `lastSeen`, `[from, to)` in ms, of the readers [pruneLapsed] clears at [nowMs]. */
+export function lapsedWindows(nowMs: number): Array<{ from: number; to: number }> {
+  return LAPSED_AGES.map((age) => ({
+    from: nowMs - (age + LAPSED_WINDOW_DAYS) * 86_400_000,
+    to: nowMs - age * 86_400_000,
+  }));
+}
+
+/**
+ * Prunes ([pruneReader], the same data and nothing more) the readers last
+ * seen in [lapsedWindows], a bounded batch of each. Returns how many
+ * readers were pruned, how many documents went, and whether a window had
+ * more readers than the batch.
+ */
+export async function pruneLapsed(db: Firestore, nowMs: number): Promise<{ readers: number; cleared: number; full: boolean }> {
+  let readers = 0, cleared = 0, full = false;
+  for (const w of lapsedWindows(nowMs)) {
+    const lapsed = await db.collection('presence')
+      .where('lastSeen', '>=', w.from)
+      .where('lastSeen', '<', w.to)
+      .select()
+      .limit(LAPSED_BATCH)
+      .get();
+    if (lapsed.docs.length >= LAPSED_BATCH) full = true;
+    const width = 8;
+    for (let i = 0; i < lapsed.docs.length; i += width) {
+      const counts = await Promise.all(
+        lapsed.docs.slice(i, i + width).map((d) => pruneReader(db, d.id, nowMs).catch(() => 0)),
+      );
+      for (const n of counts) cleared += n;
+      readers += counts.length;
+    }
+  }
+  return { readers, cleared, full };
 }
 
 /** Every trace, day, profile and shelf a reader had, when they last

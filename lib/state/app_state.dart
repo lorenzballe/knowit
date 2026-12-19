@@ -3561,8 +3561,12 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// The loves as weights on the wheel ([seededBy]), once per answer.
-  Future<void> _seedLoves(List<String> loved) async {
+  /// The loves as weights on the wheel ([seededBy]), once per answer;
+  /// [before] is the loves it was seeded for last, none the first time.
+  Future<void> _seedLoves(
+    List<String> loved, {
+    List<String> before = const [],
+  }) async {
     await _prefs.setBool(_kLovesSeeded, true);
     if (loved.isEmpty) return;
     final Map<String, double> seeded = seededBy(
@@ -3573,6 +3577,7 @@ class AppState extends ChangeNotifier {
           if (k != 'thinking') k,
       ],
       pct: kLovesSeedPct.value,
+      before: before,
     );
     if (seeded.isEmpty) return;
     topicWeights = seeded;
@@ -5199,9 +5204,10 @@ class AppState extends ChangeNotifier {
     List<String> keys, {
     String by = 'start reading',
   }) async {
+    final List<String> before = lovedTopics;
     lovedTopics = _keptLoves(keys);
     await _prefs.setStringList(_kLoved, lovedTopics);
-    await _seedLoves(lovedTopics);
+    await _seedLoves(lovedTopics, before: before);
     // How many, and which: the names decide what the bank writes next, as
     // the mix's do ('mix set').
     Analytics.capture('loves set', {

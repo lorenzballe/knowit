@@ -47,6 +47,38 @@ void main() {
       expect(seeded, {'space': 1.0, 'art': 0.5});
       expect(cutTo({'art': 0.1}, 'art', 10)['art'], greaterThan(0.06));
     });
+
+    test('loves keep what "why" leaned, and the same answer twice is the '
+        'same wheel', () {
+      // The first run's "why" leaned economics up before the loves.
+      final why = {'space': 1.0, 'economics': 1.6, 'art': 1.0, 'sport': 1.0};
+      final seeded = seededBy(why, ['space'], keys: why.keys, pct: 50);
+      expect(seeded['space'], 1.0);
+      expect(seeded['economics'], closeTo(0.8, 1e-9));
+      expect(seeded['art'], 0.5);
+      expect(seeded['economics']!, greaterThan(seeded['art']!));
+      // Answered again, the same: nothing halves twice.
+      final again = seededBy(
+        seeded,
+        ['space'],
+        keys: why.keys,
+        pct: 50,
+        before: ['space'],
+      );
+      expect(again, seeded);
+      // Another love instead: only the two that changed move.
+      final swapped = seededBy(
+        seeded,
+        ['art'],
+        keys: why.keys,
+        pct: 50,
+        before: ['space'],
+      );
+      expect(swapped['art'], 1.0);
+      expect(swapped['space'], 0.5);
+      expect(swapped['economics'], closeTo(0.8, 1e-9));
+      expect(swapped['sport'], 0.5);
+    });
   });
 
   group('swiped down', () {
