@@ -86,7 +86,11 @@ void main() {
 
       final AppState app = AppState();
       await app.init();
-      expect(app.todaysDeck.map((p) => p.id), day.cards.map((p) => p.id));
+      // The server's five, in the order of a day (lib/data/score.dart).
+      expect(
+        app.todaysDeck.map((p) => p.id).toSet(),
+        day.cards.map((p) => p.id).toSet(),
+      );
       expect(app.ownIdsToday, day.own);
       expect(app.dealtBy, 'server');
       expect(store.asked, 0, reason: 'the document was there');
@@ -95,7 +99,10 @@ void main() {
       store.refusing = true;
       final AppState again = AppState();
       await again.init();
-      expect(again.todaysDeck.map((p) => p.id), day.cards.map((p) => p.id));
+      expect(
+        again.todaysDeck.map((p) => p.id).toSet(),
+        day.cards.map((p) => p.id).toSet(),
+      );
     },
   );
 

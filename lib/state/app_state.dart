@@ -1641,7 +1641,7 @@ class AppState extends ChangeNotifier {
         reviews: reviews,
         own: ownCardsToday,
       );
-      todaysDeck = _inRoles(deal.cards);
+      todaysDeck = opensOn(today) ? deal.cards : _inRoles(deal.cards);
       ownIdsToday = deal.own;
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';

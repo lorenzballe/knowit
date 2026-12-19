@@ -346,7 +346,11 @@ void main() {
   group('the subjects a reader loves', () {
     /// A day of the opening for a reader who left the mix as it starts and
     /// loves [loved], as the app deals it.
-    Deal lovedDay(List<String> loved, {required int day, Set<String> read = const {}}) {
+    Deal lovedDay(
+      List<String> loved, {
+      required int day,
+      Set<String> read = const {},
+    }) {
       final ReaderProfile profile = ReaderProfile.read(
         weights: _everything,
         loved: loved,
@@ -407,9 +411,7 @@ void main() {
     test('the opening\'s own card of a subject loved comes before the '
         'dealer\'s', () {
       final Deal deal = lovedDay(const ['space'], day: 0);
-      final Set<String> opening = {
-        for (final c in kFirstDays) c.id,
-      };
+      final Set<String> opening = {for (final c in kFirstDays) c.id};
       final Pill space = deal.cards.firstWhere((p) => p.topic == 'Space');
       expect(opening, contains(space.id));
     });
@@ -703,8 +705,8 @@ void main() {
         // The rest of the first week, on the phone and mostly drawn.
         expect(app.dealtHere(now), isTrue, reason: 'the fourth day');
         expect(
-          _ids(app.todaysDeck),
-          _ids(_weekDay(c, day: kOpeningDays, read: read)!.cards),
+          _ids(app.todaysDeck).toSet(),
+          _ids(_weekDay(c, day: kOpeningDays, read: read)!.cards).toSet(),
         );
       },
     );
@@ -762,8 +764,9 @@ void main() {
       expect(app.firstDays, isFalse);
       expect(app.opensOn(_start), isFalse);
       final ReaderProfile untold = ReaderProfile.read(weights: const {});
+      // The same five, in the order of a day (lib/data/score.dart).
       expect(
-        _ids(app.todaysDeck),
+        _ids(app.todaysDeck).toSet(),
         _ids(
           dealDay(
             date: _start,
@@ -774,7 +777,7 @@ void main() {
             own: ownCardsFor(plus: false, streak: 0, sunday: isSunday(_start)),
             day: 0,
           ).cards,
-        ),
+        ).toSet(),
       );
     });
 
@@ -846,7 +849,11 @@ void main() {
         containsAll(const ['Music', 'Art', 'Cinema']),
       );
       // Kept, and backed up with the mix.
-      expect((await _launch(() => now)).lovedTopics, ['music', 'art', 'cinema']);
+      expect((await _launch(() => now)).lovedTopics, [
+        'music',
+        'art',
+        'cinema',
+      ]);
       expect(app.snapshot().lovedTopics, ['music', 'art', 'cinema']);
       // The days after the opening: the reader's own cards lean to them.
       for (var day = 0; day < kOpeningDays; day++) {

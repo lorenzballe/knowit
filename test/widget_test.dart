@@ -2094,16 +2094,20 @@ void main() {
     final app = AppState();
     await app.init();
 
+    // The same five, in the order of a day (lib/data/score.dart).
     expect(
-      app.todaysDeck.map((p) => p.id).toList(),
-      _todaysFive.map((p) => p.id).toList(),
+      app.todaysDeck.map((p) => p.id).toSet(),
+      _todaysFive.map((p) => p.id).toSet(),
     );
     expect(app.todaysDeck, hasLength(kPillsPerDay));
     expect(app.ownIdsToday, hasLength(_ownToday));
     // And the phone writes down what it was dealt, for the archive.
     final prefs = await SharedPreferences.getInstance();
     final noted = jsonDecode(prefs.getString('knowit.deckHistory')!) as Map;
-    expect(noted[dateKey(DateTime.now())], _todaysFive.map((p) => p.id));
+    expect(
+      (noted[dateKey(DateTime.now())] as List).toSet(),
+      _todaysFive.map((p) => p.id).toSet(),
+    );
   });
 
   test('a day never fills up with opinions', () {
@@ -2188,7 +2192,10 @@ void main() {
     // Four questions faintly stacked is three more than anybody asked for,
     // and a spoiler of the rest of the day. The one after next is drawn at
     // nothing until the top card starts to leave.
-    final List<Pill> deck = _todaysFive;
+    final List<Pill> deck = tester
+        .widget<AstutoRoot>(find.byType(AstutoRoot))
+        .app
+        .todaysDeck;
     double shownAt(int i) {
       final finder = find.ancestor(
         of: find.text(deck[i].question),
@@ -4439,8 +4446,8 @@ void main() {
       expect(lean['history'], lessThan(lean['science']!));
       // A day already dealt does not re-deal under the reader.
       expect(
-        app.todaysDeck.map((p) => p.id).toList(),
-        _todaysFive.map((p) => p.id).toList(),
+        app.todaysDeck.map((p) => p.id).toSet(),
+        _todaysFive.map((p) => p.id).toSet(),
       );
     });
 
