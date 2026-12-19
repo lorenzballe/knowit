@@ -1623,13 +1623,23 @@ class _AstutoRootState extends State<AstutoRoot> {
   }
 
   /// The few questions that change the app answered, the first run on.
-  Future<void> _afterPersonalize() => _askStep('personalize');
+  Future<void> _afterPersonalize() async {
+    if (_contact) {
+      if (mounted) _go(_Stage.mirror);
+      return;
+    }
+    await _askStep('personalize');
+  }
 
   /// The three loved answered, picked or skipped, and the first run on.
   Future<void> _lovesAnswered(List<String> loved, {required String by}) async {
     await _app.setLoved(loved, by: by);
     if (_contact) {
-      if (mounted) _go(_Stage.mirror);
+      // The few questions, where the server still asks them, then the
+      // mirror.
+      final bool asked = (OnboardingRemote.stepsFor() ?? OnboardingRemote.steps)
+          .contains('personalize');
+      if (mounted) _go(asked ? _Stage.personalize : _Stage.mirror);
       return;
     }
     await _askStep('loves');
@@ -1838,6 +1848,9 @@ class _AstutoRootState extends State<AstutoRoot> {
       case _Stage.mirror:
         return FirstMirrorScreen(
           loved: _app.lovedTopics,
+          // When was asked among the few questions, unless they were
+          // passed over.
+          askWhen: PersonalAnswers.current.when == null,
           onDone: _afterMirror,
           onFix: () => _go(_Stage.loves),
         );

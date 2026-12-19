@@ -693,3 +693,19 @@ test('a reader who stopped coming is pruned twice: after the trace, and after th
   // Each window two days wide, so one missed night is caught the next.
   for (const w of windows) assert.equal(w.to - w.from, LAPSED_WINDOW_DAYS * D);
 });
+
+test('a tally leans a little on one gesture and never all the way on many', async () => {
+  const { Tally, LIKED_POINTS, THROWN_POINTS } = await import('./profile.js');
+  const none = new Tally();
+  assert.equal(none.lean, 0);
+  const one = new Tally();
+  one.add(LIKED_POINTS);
+  assert.ok(one.lean > 0 && one.lean < 0.05);
+  const many = new Tally();
+  for (let i = 0; i < 40; i++) many.add(LIKED_POINTS);
+  assert.ok(many.lean > 0.75 && many.lean < 1);
+  const both = new Tally();
+  both.add(LIKED_POINTS);
+  both.add(THROWN_POINTS);
+  assert.equal(both.lean, 0);
+});

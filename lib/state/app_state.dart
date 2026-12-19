@@ -3797,10 +3797,11 @@ class AppState extends ChangeNotifier {
   /// The first run that opens on a card (`firstRun.contact`): one real
   /// card, then pairs of covers to choose between, the three loved, and
   /// what the app understood said back (lib/screens/first_contact.dart).
-  /// On as built; off, the first run asks its questions first, as it did.
+  /// Off as built: the first run asks its questions first, as it always
+  /// did, until the owner turns this on.
   static const RemoteFlag kContactFlag = RemoteFlag(
     'firstRun.contact',
-    fallback: true,
+    fallback: false,
   );
 
   /// Set by a test that walks the first run one way or the other.
