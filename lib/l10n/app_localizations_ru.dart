@@ -3714,6 +3714,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sceneSwipeHint => 'Смахните или нажмите';
 
   @override
+  String get sceneCluesHint =>
+      'Выберите сейчас или откройте следующую подсказку';
+
+  @override
+  String get sceneNextClue => 'Следующая подсказка';
+
+  @override
+  String get sceneTranslateHint => 'Нажмите на выделенную фразу';
+
+  @override
+  String get sceneTrickHint => 'Нажмите на то, что обманывает';
+
+  @override
+  String get sceneWhyHint => 'Нажимайте дальше, до самого корня';
+
+  @override
   String get sceneTapToPick => 'Нажмите свой вариант';
 
   @override

@@ -3742,6 +3742,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sceneSwipeHint => 'Przesuń lub dotknij';
 
   @override
+  String get sceneCluesHint => 'Wybierz teraz albo odkryj kolejną wskazówkę';
+
+  @override
+  String get sceneNextClue => 'Kolejna wskazówka';
+
+  @override
+  String get sceneTranslateHint => 'Dotknij zaznaczonego zwrotu';
+
+  @override
+  String get sceneTrickHint => 'Dotknij części, która myli';
+
+  @override
+  String get sceneWhyHint => 'Dotykaj dalej, aż do korzenia';
+
+  @override
   String get sceneTapToPick => 'Dotknij swój wybór';
 
   @override

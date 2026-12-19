@@ -3541,6 +3541,26 @@
  "@sceneSwipeHint": {
   "description": "Label inside an interactive card scene."
  },
+ "sceneCluesHint": "Pick one now, or turn the next clue",
+ "@sceneCluesHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneNextClue": "Next clue",
+ "@sceneNextClue": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneTranslateHint": "Tap a marked phrase",
+ "@sceneTranslateHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneTrickHint": "Tap the part that misleads",
+ "@sceneTrickHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneWhyHint": "Keep tapping, down to the root",
+ "@sceneWhyHint": {
+  "description": "Label inside an interactive card scene."
+ },
  "sceneTapToPick": "Tap your pick",
  "@sceneTapToPick": {
   "description": "Label inside an interactive card scene."

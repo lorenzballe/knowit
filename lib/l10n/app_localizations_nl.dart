@@ -3387,6 +3387,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sceneSwipeHint => 'Veeg of tik';
 
   @override
+  String get sceneCluesHint => 'Kies nu, of draai de volgende aanwijzing om';
+
+  @override
+  String get sceneNextClue => 'Volgende aanwijzing';
+
+  @override
+  String get sceneTranslateHint => 'Tik op een gemarkeerde zin';
+
+  @override
+  String get sceneTrickHint => 'Tik op het deel dat misleidt';
+
+  @override
+  String get sceneWhyHint => 'Blijf tikken, tot de wortel';
+
+  @override
   String get sceneTapToPick => 'Tik je keuze';
 
   @override

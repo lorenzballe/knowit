@@ -3350,6 +3350,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sceneSwipeHint => 'Kaydır ya da dokun';
 
   @override
+  String get sceneCluesHint => 'Şimdi seç ya da sıradaki ipucunu aç';
+
+  @override
+  String get sceneNextClue => 'Sıradaki ipucu';
+
+  @override
+  String get sceneTranslateHint => 'İşaretli bir ifadeye dokun';
+
+  @override
+  String get sceneTrickHint => 'Yanıltan kısma dokun';
+
+  @override
+  String get sceneWhyHint => 'Köke kadar dokunmaya devam et';
+
+  @override
   String get sceneTapToPick => 'Seçimine dokun';
 
   @override

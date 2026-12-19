@@ -10,10 +10,12 @@ import '../../theme.dart';
 
 /// Plays a [TranslateScene]: tap the jargon, read what it really says.
 ///
-/// The scene is one printed sheet laid on the card: a letterhead with a
-/// double rule, a heading, the jargon set in the serif of a contract, and a
-/// stub at the foot behind a perforation, like the tear-off end of a ticket.
-/// The marked phrases sit under a pale marker with a dotted rule beneath.
+/// The scene is one printed sheet laid on the card, a slab a shade off the
+/// card with no rule round it: a letterhead with a heavy rule, a heading,
+/// the jargon set in the serif of a contract, and a deeper stub at the foot
+/// with a notch bitten out of each side, like the tear-off end of a ticket.
+/// The marked phrases are set bold under a marker that brightens in turn,
+/// twice, on arrival; the stub's first line says what to tap.
 ///
 /// A tap on a phrase selects it the way an editor does — an outline with a
 /// round handle at each end, a highlight sweeping across — and then the
@@ -74,7 +76,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
   // which would outlive a disposed widget and hang a test.
   late final AnimationController _nudge = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1900),
+    duration: const Duration(milliseconds: 2200),
   );
 
   // Once the last phrase lands its note stays a while before the stub moves
@@ -113,7 +115,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
     _reader = MediaQuery.accessibleNavigationOf(context);
     if (!_started && !_calm) {
       _started = true;
-      _nudge.forward();
+      _nudge.repeat(count: 2);
     }
   }
 
@@ -248,7 +250,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
       TextStyle style;
       if (!plain[r.phrase] || (r.phrase == typing && t < _sweepEnd)) {
         text = p.text;
-        style = _printed(size, ink);
+        style = _printed(size, ink).copyWith(fontWeight: FontWeight.w700);
       } else {
         final typed = r.phrase == typing
             ? Curves.easeOut.transform(
@@ -318,7 +320,10 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
         final padX = big ? 20.0 : 16.0;
         final inner = box.maxWidth - padX * 2;
         final stub = _stubHeight(context, inner, big, box.maxHeight);
-        final paper = Color.lerp(widget.ground, widget.ink, 0.05)!;
+        final paper = Color.alphaBlend(
+          widget.ink.withValues(alpha: 0.1),
+          widget.ground,
+        );
         return Semantics(
           container: true,
           child: GestureDetector(
@@ -374,7 +379,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
 
   Widget _letterhead(bool big) {
     final ink = widget.ink;
-    final size = big ? 11.5 : 10.5;
+    final size = 12.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -386,12 +391,12 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
               child: Text(
                 _s.head.toUpperCase(),
                 maxLines: 1,
-                overflow: TextOverflow.fade,
+                overflow: TextOverflow.ellipsis,
                 softWrap: false,
                 style: AppText.label(
                   size: size,
                   weight: FontWeight.w800,
-                  spacing: 1.6,
+                  spacing: 0.9,
                   color: ink,
                 ),
               ),
@@ -401,19 +406,23 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
               Text(
                 _s.ref,
                 style: AppText.body(
-                  size: size + 0.5,
-                  weight: FontWeight.w600,
-                  color: ink.withValues(alpha: 0.62),
+                  size: size + 1,
+                  weight: FontWeight.w700,
+                  color: ink.withValues(alpha: 0.75),
                 ),
               ),
             ],
           ],
         ),
-        const SizedBox(height: 7),
-        // A letterhead's double rule: one heavy, one hairline under it.
-        Container(height: 2, color: ink),
-        const SizedBox(height: 2.5),
-        Container(height: 0.8, color: ink.withValues(alpha: 0.55)),
+        const SizedBox(height: 8),
+        // A letterhead's rule, heavy.
+        Container(
+          height: 3,
+          decoration: BoxDecoration(
+            color: ink,
+            borderRadius: BorderRadius.circular(2),
+          ),
+        ),
       ],
     );
   }
@@ -425,7 +434,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
         final room = Size(box.maxWidth, box.maxHeight - (big ? 18 : 12));
         if (_fittedFor != room) {
           _fittedFor = room;
-          _bodySize = _fit(room, big ? 26 : 21);
+          _bodySize = _fit(room, big ? 30 : 22);
         }
         return AnimatedBuilder(
           animation: Listenable.merge([_flip, _nudge]),
@@ -528,7 +537,7 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
       final pulse = _nudge.isAnimating ? math.sin(local * math.pi) : 0.0;
       double band;
       if (!_plain[i]) {
-        band = 0.13 + 0.2 * pulse;
+        band = 0.24 + 0.3 * pulse;
       } else if (p.isCatch) {
         band = 0.3 + 0.7 * _solidness(i, _typing, t);
       } else {
@@ -541,7 +550,6 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
           boxes: boxes,
           band: band,
           sweep: flipping && t < _sweepEnd ? t / _sweepEnd : 0,
-          dotted: !_plain[i] || (flipping && t < _sweepEnd),
           selected: _active == i,
           handles: _active == i
               ? (flipping
@@ -623,8 +631,9 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
     final ink = widget.ink;
     final n = _s.phrases.length;
     final small = AppText.label(
-      size: big ? 11 : 10.5,
-      color: ink.withValues(alpha: 0.62),
+      size: 12,
+      weight: FontWeight.w700,
+      color: ink.withValues(alpha: 0.72),
     );
     final strong = small.copyWith(color: ink, fontWeight: FontWeight.w800);
 
@@ -664,17 +673,23 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
           onTap: _again,
           child: Padding(
             padding: const EdgeInsets.only(left: 14),
-            child: Text(
-              l.sceneTryAgain,
-              style:
-                  AppText.body(
-                    size: big ? 14 : 13,
-                    weight: FontWeight.w700,
-                    color: ink,
-                  ).copyWith(
-                    decoration: TextDecoration.underline,
-                    decorationColor: ink.withValues(alpha: 0.5),
-                  ),
+            child: Container(
+              height: 18,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              decoration: BoxDecoration(
+                color: ink,
+                borderRadius: BorderRadius.circular(9),
+              ),
+              child: Text(
+                l.sceneTryAgain,
+                style: AppText.body(
+                  size: 12,
+                  height: 1,
+                  weight: FontWeight.w800,
+                  color: widget.ground,
+                ),
+              ),
             ),
           ),
         ),
@@ -704,13 +719,29 @@ class _TranslateSceneViewState extends State<TranslateSceneView>
       );
     } else {
       key = 'ask';
-      left = Text(
-        (_s.asksForGuess ? l.sceneTapToPick : l.sceneNOfM(0, n)).toUpperCase(),
-        style: strong,
+      // What to do, with a fingertip before it: tap a marked phrase (or,
+      // when the first tap is a guess, tap your pick).
+      left = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox.square(
+            dimension: 16,
+            child: CustomPaint(painter: _TranslateTapPainter(ink)),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              (_s.asksForGuess ? l.sceneTapToPick : l.sceneTranslateHint)
+                  .toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.fade,
+              softWrap: false,
+              style: strong,
+            ),
+          ),
+        ],
       );
-      right = _s.asksForGuess
-          ? Text(l.sceneNOfM(0, n).toUpperCase(), style: small)
-          : const SizedBox.shrink();
+      right = Text(l.sceneNOfM(0, n).toUpperCase(), style: small);
       main = Text(
         _s.ask,
         maxLines: 3,
@@ -776,8 +807,6 @@ class _TranslateMark {
   /// How far the selection has swept across the jargon, 0 to 1.
   final double sweep;
 
-  /// A dotted rule under jargon still to be translated.
-  final bool dotted;
 
   /// Under the editor's selection: an outline, and handles grown by [handles].
   final bool selected;
@@ -790,7 +819,6 @@ class _TranslateMark {
     required this.boxes,
     required this.band,
     required this.sweep,
-    required this.dotted,
     required this.selected,
     required this.handles,
     required this.caret,
@@ -892,15 +920,6 @@ class _TranslateBodyPainter extends CustomPainter {
     body.text.paint(canvas, Offset.zero);
 
     for (final m in body.marks) {
-      if (m.dotted) {
-        _fill.color = ink.withValues(alpha: 0.6);
-        for (final b in m.boxes) {
-          final y = b.bottom - 1.2;
-          for (var x = b.left + 2; x < b.right - 2; x += 4.5) {
-            canvas.drawCircle(Offset(x, y), 0.95, _fill);
-          }
-        }
-      }
       if (m.caret case final c?) {
         _fill.color = ink;
         canvas.drawRRect(
@@ -924,28 +943,21 @@ class _TranslateBodyPainter extends CustomPainter {
   /// and a round handle on a short stem at its start and at its end.
   void _selection(Canvas canvas, _TranslateMark m) {
     final ink = body.ink;
-    _line
-      ..color = ink
-      ..strokeWidth = 1.4;
-    for (final b in m.boxes) {
-      canvas.drawRect(b.inflate(1.5), _line);
-    }
+    _line.color = ink;
     final k = m.handles;
     if (k <= 0) return;
     final first = m.boxes.first.inflate(1.5);
     final last = m.boxes.last.inflate(1.5);
     void handle(Offset at, Offset stem) {
       final tip = at + stem * k;
-      _line.strokeWidth = 1.6;
+      _line.strokeWidth = 2.6;
       canvas.drawLine(at, tip, _line);
-      _fill.color = body.paper;
-      canvas.drawCircle(tip, 5 * k, _fill);
       _fill.color = ink;
-      canvas.drawCircle(tip, 3.8 * k, _fill);
+      canvas.drawCircle(tip, 5 * k, _fill);
     }
 
-    handle(first.topLeft, const Offset(-1.5, -1.5));
-    handle(last.bottomRight, const Offset(1.5, 1.5));
+    handle(first.topLeft, const Offset(0, -6));
+    handle(last.bottomRight, const Offset(0, 6));
   }
 
   @override
@@ -977,11 +989,10 @@ class _TranslatePaperPainter extends CustomPainter {
   });
 
   final Paint _fill = Paint();
-  final Paint _stroke = Paint()..style = PaintingStyle.stroke;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const r = Radius.circular(12);
+    const r = Radius.circular(16);
     final sheet = Rect.fromLTWH(0, 0, size.width, size.height - edge);
 
     // Shadow, then the ink edge under the sheet, then the sheet.
@@ -993,49 +1004,31 @@ class _TranslatePaperPainter extends CustomPainter {
       _fill,
     );
     _fill.maskFilter = null;
-    _fill.color = ink;
+    _fill.color = Color.alphaBlend(ink.withValues(alpha: 0.34), ground);
     canvas.drawRRect(
       RRect.fromRectAndRadius(sheet.shift(const Offset(0, edge)), r),
       _fill,
     );
     _fill.color = paper;
     canvas.drawRRect(RRect.fromRectAndRadius(sheet, r), _fill);
-    _stroke
-      ..color = ink
-      ..strokeWidth = 2;
-    canvas.drawRRect(RRect.fromRectAndRadius(sheet.deflate(1), r), _stroke);
 
-    // The perforation: a notch on each edge and a row of short dashes.
+    // The stub: a shade deeper than the sheet, from the perforation down.
     final y = sheet.bottom - stub;
+    canvas.save();
+    canvas.clipRRect(RRect.fromRectAndRadius(sheet, r));
+    _fill.color = Color.alphaBlend(ink.withValues(alpha: 0.08), paper);
+    canvas.drawRect(Rect.fromLTRB(sheet.left, y, sheet.right, sheet.bottom), _fill);
+    canvas.restore();
     const notch = 8.0;
     // Bitten out of the sheet only: the notch must not cover the shadow
     // that falls on the card beside it.
     canvas.save();
     canvas.clipRect(sheet);
     for (final x in [sheet.left, sheet.right]) {
-      final c = Offset(x, y);
       _fill.color = ground;
-      canvas.drawCircle(c, notch + 1, _fill);
-      canvas.drawArc(
-        Rect.fromCircle(center: c, radius: notch),
-        x == sheet.left ? -math.pi / 2 : math.pi / 2,
-        math.pi,
-        false,
-        _stroke,
-      );
+      canvas.drawCircle(Offset(x, y), notch, _fill);
     }
     canvas.restore();
-    _stroke
-      ..color = ink.withValues(alpha: 0.45)
-      ..strokeWidth = 1.5;
-    const dash = 5.0, gap = 4.0;
-    for (var x = notch + 6; x < size.width - notch - 6; x += dash + gap) {
-      canvas.drawLine(
-        Offset(x, y),
-        Offset(math.min(x + dash, size.width - notch - 6), y),
-        _stroke,
-      );
-    }
   }
 
   @override
@@ -1044,6 +1037,23 @@ class _TranslatePaperPainter extends CustomPainter {
       old.ground != ground ||
       old.paper != paper ||
       old.stub != stub;
+}
+
+/// A fingertip pressing: a dot in a pale ring.
+class _TranslateTapPainter extends CustomPainter {
+  final Color ink;
+  _TranslateTapPainter(this.ink);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2;
+    canvas.drawCircle(c, r, Paint()..color = ink.withValues(alpha: 0.22));
+    canvas.drawCircle(c, r * 0.42, Paint()..color = ink);
+  }
+
+  @override
+  bool shouldRepaint(_TranslateTapPainter old) => old.ink != ink;
 }
 
 /// A tick in a ring when the guess was right, a cross when it was not.

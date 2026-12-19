@@ -10,13 +10,15 @@ import '../../theme.dart';
 /// Plays a [CluesScene]: evidence cards laid on the table one by one, and a
 /// guess the reader may make whenever they dare.
 ///
-/// From the top: a points counter in station-clock tiles beside a meter of
-/// one segment per clue, which drains a segment each time a card is turned;
+/// From the top: what a right answer is worth now, in big figures, beside
+/// one line that says what to do (pick now, or turn the next clue) — a
+/// meter of one segment per clue once locked;
 /// the table, where each new card lands on top of the last and the older
 /// ones stay visible as edges, each with its number and short name (tap an
 /// edge to bring that card back to the front); the suspects as chips; and
-/// at the foot the face-down pile (tap it for the next clue) beside the
-/// lock-in button.
+/// at the foot the face-down pile, labelled "Next clue" with its count,
+/// beside "Tap your pick" pointing up at the suspects, which becomes the
+/// lock-in button once one is picked. Nothing is drawn with an outline.
 ///
 /// Once locked, the rest of the pile is dealt, each wrong suspect is struck
 /// through and stamped with the number of the clue that ruled it out, the
@@ -243,12 +245,16 @@ class _CluesSceneViewState extends State<CluesSceneView>
       builder: (context, box) {
         final h = box.maxHeight;
         final tight = h < 400;
-        final rows = (_s.options.length + 1) ~/ 2;
-        final headerH = tight ? 26.0 : 34.0;
-        final chipH = tight ? 36.0 : 46.0;
+        final rows = _oneRow(box.maxWidth, 48)
+            ? 1
+            : (_s.options.length + 1) ~/ 2;
+        final headerH = h < 320 ? 30.0 : (tight ? 34.0 : 40.0);
+        // Once locked the suspects are no longer buttons: they give the
+        // evidence some of their height back.
+        final chipH = _locked ? (tight ? 34.0 : 40.0) : (tight ? 44.0 : 48.0);
         final chipGap = tight ? 6.0 : 8.0;
-        final footerH = tight ? 50.0 : 54.0;
-        final gap = tight ? 8.0 : 14.0;
+        final footerH = h < 320 ? 48.0 : (tight ? 52.0 : 56.0);
+        final gap = h < 320 ? 6.0 : (tight ? 8.0 : 12.0);
         final chipsH = rows * chipH + (rows - 1) * chipGap;
         final tableH = math.max(0.0, h - headerH - chipsH - footerH - gap * 3);
 
@@ -310,16 +316,33 @@ class _CluesSceneViewState extends State<CluesSceneView>
             ),
             SizedBox(width: height * 0.4),
             Expanded(
-              child: SizedBox(
-                height: height * 0.36,
-                child: CustomPaint(
-                  painter: _CluesMeterPainter(
-                    segments: _n,
-                    filled: segs,
-                    ink: widget.ink,
-                  ),
-                ),
-              ),
+              // Before the lock: what to do, in one line beside what a
+              // right answer is worth now. After: the meter of what it kept.
+              child: _locked
+                  ? SizedBox(
+                      height: height * 0.36,
+                      child: CustomPaint(
+                        painter: _CluesMeterPainter(
+                          segments: _n,
+                          filled: segs,
+                          ink: widget.ink,
+                        ),
+                      ),
+                    )
+                  : Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        context.l10n.sceneCluesHint,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: height < 38 ? 13 : 14,
+                          weight: FontWeight.w700,
+                          height: 1.15,
+                          color: widget.ink,
+                        ),
+                      ),
+                    ),
             ),
           ],
         ),
@@ -344,9 +367,12 @@ class _CluesSceneViewState extends State<CluesSceneView>
     // card keeps one size for the whole game; on a short table they give
     // way first, down to a sliver.
     final minFront = math.max(56.0, height * 0.5);
-    final edge = _n > 1
+    var edge = _n > 1
         ? ((height - minFront) / (_n - 1)).clamp(6.0, rowH)
         : 0.0;
+    // An edge too thin for its name is a sliver, not a blank band: the
+    // front card takes the room.
+    if (edge < 18) edge = 7;
     // The front card takes whatever the edges behind it leave, so the first
     // clue is set large and each new card makes room for one more edge.
     final frontH = math.max(0.0, height - edge * behind.length);
@@ -371,7 +397,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
             : 0,
         rowH: rowH,
         // A sliver too thin for its name shows only the card's edge.
-        named: isFront || edge >= rowH * 0.8,
+        named: isFront || edge >= 18,
         turned: decisive,
         front: isFront,
         ink: ink,
@@ -426,15 +452,67 @@ class _CluesSceneViewState extends State<CluesSceneView>
     return Stack(clipBehavior: Clip.none, children: children);
   }
 
+  /// Whether every suspect fits on one row at a readable size, which
+  /// leaves the table a row's height more for the evidence.
+  bool _oneRow(double width, double chipH) {
+    final n = _s.options.length;
+    if (n > 3) return false;
+    final gap = 8.0;
+    final room = (width - gap * (n - 1)) / n - chipH * 0.64 - 4;
+    for (final o in _s.options) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: o,
+          style: AppText.display(
+            size: 15,
+            weight: FontWeight.w700,
+            spacing: -0.2,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout();
+      final w = tp.width;
+      tp.dispose();
+      if (w > room) return false;
+    }
+    return true;
+  }
+
   Widget _chips(double chipH, double gap) {
     final l10n = context.l10n;
     final opts = _s.options;
     return LayoutBuilder(
       builder: (context, box) {
-        final half = (box.maxWidth - gap) / 2;
+        final single = _oneRow(box.maxWidth, 48);
+        final half = single
+            ? (box.maxWidth - gap * (opts.length - 1)) / opts.length
+            : (box.maxWidth - gap) / 2;
+        // One size for every suspect: the largest at which each fits its
+        // chip on one line, with room for a tick.
+        var font = (chipH * 0.4).clamp(14.0, 18.0);
+        for (var o = 0; o < opts.length; o++) {
+          final full = !single && o == opts.length - 1 && opts.length.isOdd;
+          final room = (full ? box.maxWidth : half) - chipH * 0.64 - font - 8;
+          final tp = TextPainter(
+            text: TextSpan(
+              text: opts[o],
+              style: AppText.display(
+                size: font,
+                weight: FontWeight.w700,
+                spacing: -0.2,
+              ),
+            ),
+            textDirection: TextDirection.ltr,
+            maxLines: 1,
+          )..layout();
+          if (tp.width > room) font = font * room / tp.width;
+          tp.dispose();
+        }
+        font = font.clamp(12.0, 18.0);
         final chips = <Widget>[];
         for (var o = 0; o < opts.length; o++) {
-          final full = o == opts.length - 1 && opts.length.isOdd;
+          final full = !single && o == opts.length - 1 && opts.length.isOdd;
           final strike = _strike(o);
           final truth = _locked && o == _s.answer ? _span(0.62, 0.2) : 0.0;
           final out = _s.outBy(o);
@@ -447,6 +525,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
             outBy: out >= 0 ? out + 1 : null,
             you: _locked ? l10n.sceneYou : null,
             height: chipH,
+            font: font,
             ink: widget.ink,
             ground: widget.ground,
           );
@@ -496,7 +575,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
     return Row(
       children: [
         Expanded(
-          flex: 4,
+          flex: 5,
           child: Semantics(
             button: left > 0,
             enabled: left > 0,
@@ -513,20 +592,43 @@ class _CluesSceneViewState extends State<CluesSceneView>
                     ink: ink,
                     ground: ground,
                   ),
-                  child: Center(
-                    child: Transform.translate(
-                      offset: Offset(0, -breath),
-                      child: Text(
-                        left > 0
-                            ? l10n.sceneNOfM(_seen + 1, _n).toUpperCase()
-                            : l10n.sceneNOfM(_n, _n).toUpperCase(),
-                        maxLines: 1,
-                        style: AppText.label(
-                          size: 12,
-                          weight: FontWeight.w800,
-                          spacing: 1.4,
-                          color: left > 0 ? ground : ink.withValues(alpha: 0.4),
-                        ),
+                  // What the pile is for, in words, and which clue is next.
+                  child: Transform.translate(
+                    offset: Offset(0, -breath),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 0, 18, 0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (left > 0)
+                            Text(
+                              l10n.sceneNextClue,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.body(
+                                size: 15,
+                                weight: FontWeight.w800,
+                                height: 1.15,
+                                color: ground,
+                              ),
+                            ),
+                          Text(
+                            left > 0
+                                ? l10n.sceneNOfM(_seen + 1, _n).toUpperCase()
+                                : l10n.sceneNOfM(_n, _n).toUpperCase(),
+                            maxLines: 1,
+                            style: AppText.label(
+                              size: 12,
+                              weight: FontWeight.w800,
+                              spacing: 1.4,
+                              height: 1.2,
+                              color: left > 0
+                                  ? ground.withValues(alpha: 0.78)
+                                  : ink.withValues(alpha: 0.5),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -537,29 +639,32 @@ class _CluesSceneViewState extends State<CluesSceneView>
         ),
         const SizedBox(width: 10),
         Expanded(
-          flex: 6,
+          flex: 5,
           child: _pick == null
-              ? DecoratedBox(
-                  decoration: ShapeDecoration(
-                    shape: StadiumBorder(
-                      side: BorderSide(
-                        color: ink.withValues(alpha: 0.28),
-                        width: 1.5,
+              // Until a suspect is picked, the place of the lock says how
+              // to get it: a pointer up at the suspects, and the words.
+              ? Row(
+                  children: [
+                    SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CustomPaint(painter: _CluesUpPainter(ink)),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.sceneTapToPick,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 15,
+                          weight: FontWeight.w800,
+                          height: 1.15,
+                          color: ink,
+                        ),
                       ),
                     ),
-                  ),
-                  child: Center(
-                    child: Text(
-                      l10n.sceneTapToPick,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 13.5,
-                        weight: FontWeight.w600,
-                        color: ink.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ),
+                  ],
                 )
               : _CluesLockButton(
                   label: l10n.sceneLockIn,
@@ -594,23 +699,19 @@ class _CluesTiles extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 0; i < 3; i++) ...[
-          if (i > 0) SizedBox(width: height * 0.1),
-          Container(
-            width: height * 0.74,
+          SizedBox(
+            width: height * 0.62,
             height: height,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: i < lead ? ink.withValues(alpha: 0.22) : ink,
-              borderRadius: BorderRadius.circular(height * 0.18),
-            ),
-            child: Text(
-              digits[i],
-              style: AppText.display(
-                size: height * 0.72,
-                weight: FontWeight.w800,
-                height: 1,
-                color: ground,
-              ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+            child: Center(
+              child: Text(
+                digits[i],
+                style: AppText.display(
+                  size: height * 0.9,
+                  weight: FontWeight.w800,
+                  height: 1,
+                  color: i < lead ? ink.withValues(alpha: 0.28) : ink,
+                ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
             ),
           ),
         ],
@@ -688,25 +789,30 @@ class _CluesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final paper = Color.lerp(Color.lerp(ground, ink, 0.05)!, ink, turned)!;
+    // A slab a shade off the card, on a darker edge, with no rule round
+    // it; the front card a shade lighter than those under it.
+    final tint = front ? 0.13 : 0.2;
+    final paper = Color.lerp(
+      Color.alphaBlend(ink.withValues(alpha: tint), ground),
+      ink,
+      turned,
+    )!;
     final face = Color.lerp(ink, ground, turned)!;
     const pad = 14.0;
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: paper,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: ink, width: 1.6),
-        // A hard shadow, as of a card lying on a table under one lamp.
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: ink.withValues(alpha: front ? 0.85 : 0.5),
-            offset: const Offset(0, 3),
+            color: Color.alphaBlend(ink.withValues(alpha: 0.34), ground),
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12.4),
+        borderRadius: BorderRadius.circular(16),
         child: LayoutBuilder(
           builder: (context, box) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -735,10 +841,10 @@ class _CluesCard extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppText.body(
-                                  size: rowH * 0.44,
-                                  weight: FontWeight.w700,
+                                  size: math.max(12, rowH * 0.46),
+                                  weight: FontWeight.w800,
                                   height: 1,
-                                  color: face.withValues(alpha: 0.72),
+                                  color: face.withValues(alpha: 0.78),
                                 ),
                               ),
                             ),
@@ -762,8 +868,8 @@ class _CluesCard extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(pad, 0, pad, 12),
                     child: _CluesFit(
                       text: text,
-                      min: 11.5,
-                      max: 36,
+                      min: 13,
+                      max: 32,
                       style: (s) => AppText.display(
                         size: s,
                         weight: FontWeight.w600,
@@ -810,7 +916,9 @@ class _CluesFit extends StatelessWidget {
       text: TextSpan(text: text, style: st),
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: w);
-    return p.height <= h;
+    final fits = p.height <= h;
+    p.dispose();
+    return fits;
   }
 
   @override
@@ -835,7 +943,12 @@ class _CluesFit extends StatelessWidget {
         }
       }
       final st = style(size);
-      final lineH = (st.fontSize ?? size) * (st.height ?? 1.2);
+      final probe = TextPainter(
+        text: TextSpan(text: 'Ag', style: st),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final lineH = probe.height;
+      probe.dispose();
       final lines = math.max(1, (h / lineH).floor());
       return Align(
         alignment: Alignment.topLeft,
@@ -863,9 +976,11 @@ class _CluesChip extends StatelessWidget {
   final int? outBy;
   final String? you;
   final double height;
+  final double font;
   final Color ink;
   final Color ground;
   const _CluesChip({
+    required this.font,
     required this.label,
     required this.picked,
     required this.locked,
@@ -883,11 +998,14 @@ class _CluesChip extends StatelessWidget {
     // Before the lock, the pick is solid. After, solidity belongs to the
     // truth alone; the pick keeps a heavy outline and its tab.
     final solid = locked ? truth : (picked ? 1.0 : 0.0);
-    final fill = Color.lerp(ink.withValues(alpha: 0.0), ink, solid)!;
+    final fill = Color.lerp(
+      ink.withValues(alpha: locked ? 0.08 : 0.13),
+      ink,
+      solid,
+    )!;
     final face = Color.lerp(ink, ground, solid)!;
     final fade = 1 - strike * 0.6;
     final r = BorderRadius.circular(height * 0.32);
-    final font = (height * 0.4).clamp(14.0, 18.0);
 
     return Stack(
       clipBehavior: Clip.none,
@@ -899,10 +1017,6 @@ class _CluesChip extends StatelessWidget {
               decoration: BoxDecoration(
                 color: fill,
                 borderRadius: r,
-                border: Border.all(
-                  color: ink.withValues(alpha: picked ? 1 : 0.5),
-                  width: picked && locked ? 3 : 1.6,
-                ),
               ),
               padding: EdgeInsets.symmetric(horizontal: height * 0.32),
               child: Row(
@@ -964,16 +1078,15 @@ class _CluesChip extends StatelessWidget {
             left: height * 0.3,
             top: -8,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
               decoration: BoxDecoration(
                 color: truth > 0.5 ? ground : ink,
-                borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: ink, width: 1.4),
+                borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
                 you!,
                 style: AppText.label(
-                  size: 9.5,
+                  size: 12,
                   weight: FontWeight.w800,
                   height: 1.1,
                   color: truth > 0.5 ? ink : ground,
@@ -1006,7 +1119,6 @@ class _CluesStamp extends StatelessWidget {
     decoration: BoxDecoration(
       color: ink,
       borderRadius: BorderRadius.circular(size / 2),
-      border: Border.all(color: ground, width: 1.5),
     ),
     child: Row(
       mainAxisSize: MainAxisSize.min,
@@ -1100,8 +1212,8 @@ class _CluesStrikePainter extends CustomPainter {
 }
 
 /// The face-down pile: one card back per clue still to come, stacked a
-/// little offset, hatched like the back of a playing card. Empty, it is a
-/// dashed outline.
+/// little offset, solid ink, the ones under it a shade lighter. Empty, a
+/// faint slab where it was.
 class _CluesPilePainter extends CustomPainter {
   final int left;
   final double lift;
@@ -1116,7 +1228,7 @@ class _CluesPilePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = Radius.circular(size.height * 0.28);
+    final r = Radius.circular(math.min(18, size.height * 0.34));
     const step = 3.0;
     final depth = math.min(left, 4);
     final base = Rect.fromLTWH(
@@ -1126,47 +1238,23 @@ class _CluesPilePainter extends CustomPainter {
       size.height - step * math.max(0, depth - 1),
     );
     if (left == 0) {
-      final paint = Paint()
-        ..color = ink.withValues(alpha: 0.3)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4;
-      final path = Path()
-        ..addRRect(RRect.fromRectAndRadius(Offset.zero & size, r));
-      for (final m in path.computeMetrics()) {
-        for (var d = 0.0; d < m.length; d += 9) {
-          canvas.drawPath(m.extractPath(d, d + 4.5), paint);
-        }
-      }
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, r),
+        Paint()..color = ink.withValues(alpha: 0.08),
+      );
       return;
     }
     // From the bottom card up; the top one breathes with the nudge.
     for (var i = depth - 1; i >= 0; i--) {
       final dy = i == 0 ? -lift : 0.0;
       final rect = base.shift(Offset(step * i, -step * i / 2 + dy));
-      final rr = RRect.fromRectAndRadius(rect, r);
-      canvas.drawRRect(rr, Paint()..color = ink);
       canvas.drawRRect(
-        rr.deflate(0.8),
+        RRect.fromRectAndRadius(rect, r),
         Paint()
-          ..color = ground.withValues(alpha: 0.55)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2,
+          ..color = i == 0
+              ? ink
+              : Color.alphaBlend(ink.withValues(alpha: 0.55), ground),
       );
-      if (i == 0) {
-        canvas.save();
-        canvas.clipRRect(rr.deflate(4));
-        final hatch = Paint()
-          ..color = ground.withValues(alpha: 0.13)
-          ..strokeWidth = 1.2;
-        for (var x = rect.left - rect.height; x < rect.right; x += 7) {
-          canvas.drawLine(
-            Offset(x, rect.bottom),
-            Offset(x + rect.height, rect.top),
-            hatch,
-          );
-        }
-        canvas.restore();
-      }
     }
   }
 
@@ -1176,6 +1264,34 @@ class _CluesPilePainter extends CustomPainter {
       old.lift != lift ||
       old.ink != ink ||
       old.ground != ground;
+}
+
+/// A small arrow pointing up at the suspects.
+class _CluesUpPainter extends CustomPainter {
+  final Color color;
+  _CluesUpPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final p = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawLine(Offset(w / 2, h * 0.9), Offset(w / 2, h * 0.12), p);
+    canvas.drawPath(
+      Path()
+        ..moveTo(w * 0.18, h * 0.42)
+        ..lineTo(w / 2, h * 0.1)
+        ..lineTo(w * 0.82, h * 0.42),
+      p,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CluesUpPainter old) => old.color != color;
 }
 
 class _CluesLockButton extends StatelessWidget {
@@ -1209,9 +1325,9 @@ class _CluesLockButton extends StatelessWidget {
               child: Text(
                 label,
                 style: AppText.label(
-                  size: 13,
+                  size: 14,
                   weight: FontWeight.w800,
-                  spacing: 1.6,
+                  spacing: 1.4,
                   color: ground,
                 ),
               ),

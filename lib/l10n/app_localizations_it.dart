@@ -3393,6 +3393,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sceneSwipeHint => 'Scorri o tocca';
 
   @override
+  String get sceneCluesHint => 'Scegli ora, o gira il prossimo indizio';
+
+  @override
+  String get sceneNextClue => 'Prossimo indizio';
+
+  @override
+  String get sceneTranslateHint => 'Tocca una frase evidenziata';
+
+  @override
+  String get sceneTrickHint => 'Tocca la parte che inganna';
+
+  @override
+  String get sceneWhyHint => 'Continua a toccare, fino alla radice';
+
+  @override
   String get sceneTapToPick => 'Tocca la tua scelta';
 
   @override

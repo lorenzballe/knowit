@@ -14,7 +14,9 @@ import 'chart_numbers.dart';
 ///
 /// The chart sits on a clipping, a panel a shade darker than the card, with
 /// where it ran, its headline, what it measures, and the chart itself. When
-/// the card arrives each part the reader can tap is outlined once in turn,
+/// the card arrives each part the reader can tap lights up in turn, twice,
+/// and then rests as a soft slab, while the line under the clipping says
+/// to tap the part that misleads,
 /// so the chart is seen to be a set of pieces to question rather than a
 /// picture. A tap draws a selection box round that part, the way an editor
 /// marks a word. A wrong part shakes, stays faintly crossed, and the line
@@ -59,7 +61,7 @@ class _TrickSceneViewState extends State<TrickSceneView>
   /// wait; no Timer, which would outlive a disposed widget and hang a test.
   late final AnimationController _nudge = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2600),
+    duration: const Duration(milliseconds: 4200),
   );
   bool _started = false;
 
@@ -268,7 +270,7 @@ class _TrickSceneViewState extends State<TrickSceneView>
                       nudge: _nudge.value,
                       rest: _still || _tried.isNotEmpty
                           ? 1
-                          : ((_nudge.value - .78) / .22).clamp(0.0, 1.0),
+                          : (_nudge.value / .2).clamp(0.0, 1.0),
                       pop: _pop.value,
                       tried: List.unmodifiable(_tried),
                       last: _last,
@@ -364,10 +366,10 @@ class _TrickSceneViewState extends State<TrickSceneView>
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
-              size: 10,
-              weight: FontWeight.w700,
-              spacing: 1.6,
-              color: ink.withValues(alpha: 0.55),
+              size: 12,
+              weight: FontWeight.w800,
+              spacing: 1.2,
+              color: ink.withValues(alpha: 0.7),
             ),
           ),
         ),
@@ -565,27 +567,43 @@ class _TrickSceneViewState extends State<TrickSceneView>
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox.square(
-            dimension: 22,
-            child: CustomPaint(
-              painter: _TapMarkPainter(ink.withValues(alpha: 0.7)),
-            ),
+            dimension: 24,
+            child: CustomPaint(painter: _TapMarkPainter(ink)),
           ),
           const SizedBox(width: 10),
           Expanded(
-            // What there is to do, where the card says nothing of its own:
-            // find the trick, among the parts outlined on the clipping.
-            // "Tap your pick" offered a choice the reader could not see.
-            child: Text(
-              s.ask.isEmpty ? l10n.purposeSpotTrick : s.ask,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: AppText.display(
-                size: tight ? 18 : 21,
-                weight: FontWeight.w700,
-                height: 1.15,
-                spacing: -0.3,
-                color: ink,
-              ),
+            // What there is to find, and in one line under it how: tap the
+            // part of the chart that misleads, among the parts lit on the
+            // clipping.
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  s.ask.isEmpty ? l10n.purposeSpotTrick : s.ask,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.display(
+                    size: tight ? 18 : 21,
+                    weight: FontWeight.w700,
+                    height: 1.15,
+                    spacing: -0.3,
+                    color: ink,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  l10n.sceneTrickHint,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: tight ? 13 : 14,
+                    weight: FontWeight.w700,
+                    height: 1.2,
+                    color: ink.withValues(alpha: 0.85),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -753,14 +771,14 @@ class _TrickLayout {
   );
 
   TextStyle labelStyle(Color ink) => AppText.label(
-    size: 10.5,
-    weight: FontWeight.w700,
-    spacing: 1.3,
-    color: ink.withValues(alpha: 0.62),
+    size: 12,
+    weight: FontWeight.w800,
+    spacing: 1,
+    color: ink.withValues(alpha: 0.75),
   );
 
   static TextStyle tickStyle(Color ink) => AppText.label(
-    size: 10.5,
+    size: 12,
     weight: FontWeight.w700,
     spacing: 0.2,
     color: ink,
@@ -1352,20 +1370,29 @@ class _TrickChartPainter extends CustomPainter {
       ),
     );
     final xStyle = AppText.label(
-      size: 10.5,
+      size: 12,
       weight: FontWeight.w700,
       spacing: 0.3,
       height: 1.15,
       color: ink.withValues(alpha: 0.72),
     );
     if (bars) {
+      // Every name on one line at 12 points if they fit, else at 11; a
+      // name too long even then wraps rather than shrinking further.
+      bool oneLine(TextStyle st) => s.columns.every(
+        (c) => texts.get(c, st, layout.scaler).width <= slotW - 4,
+      );
+      final barStyle = oneLine(xStyle.copyWith(fontSize: 12)) ||
+              !oneLine(xStyle.copyWith(fontSize: 11))
+          ? xStyle.copyWith(fontSize: 12)
+          : xStyle.copyWith(fontSize: 11);
       for (var i = 0; i < s.count; i++) {
         final x = xOf(i.toDouble());
         if (x < plot.left - slotW || x > plot.right + slotW) continue;
         _text(
           canvas,
           s.columns[i],
-          xStyle,
+          barStyle,
           Offset(x - (slotW - 4) / 2, plot.bottom + 6),
           maxWidth: slotW - 4,
           maxLines: 2,
@@ -1559,7 +1586,7 @@ class _TrickChartPainter extends CustomPainter {
       color: ink,
     );
     final nameStyle = AppText.label(
-      size: 10,
+      size: 12,
       weight: FontWeight.w800,
       spacing: 1,
       color: ink.withValues(alpha: 0.8),
@@ -1807,26 +1834,29 @@ class _TrickBoxPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // At rest, the parts still to try, dashed and faint: what there is to
-    // choose from. A part tried is drawn crossed below instead.
+    // At rest, the parts still to try, each a soft slab: what there is
+    // to choose from. A part tried is drawn
+    // crossed below instead.
     if (!frame.solved && frame.rest > 0) {
       for (final r in scene.regions) {
         if (frame.tried.contains(r) || !layout.boxes.containsKey(r)) continue;
-        _dashed(canvas, _box(r), ink.withValues(alpha: 0.2 * frame.rest));
+        _part(canvas, _box(r), 0.09 * frame.rest);
       }
     }
-    // Arrival: each part outlined in turn, dashed and light.
+    // Arrival: each part lights up in turn, twice over.
     if (!frame.solved &&
         frame.tried.isEmpty &&
         frame.nudge > 0 &&
         frame.nudge < 1) {
       final parts = scene.regions;
+      final pass = (frame.nudge * 2) % 1;
       for (var k = 0; k < parts.length; k++) {
-        final start = .25 + k * (.55 / parts.length);
-        final t = ((frame.nudge - start) / .28).clamp(0.0, 1.0);
+        if (!layout.boxes.containsKey(parts[k])) continue;
+        final start = .1 + k * (.6 / parts.length);
+        final t = ((pass - start) / .3).clamp(0.0, 1.0);
         final a = math.sin(t * math.pi);
         if (a <= 0) continue;
-        _dashed(canvas, _box(parts[k]), ink.withValues(alpha: 0.42 * a));
+        _part(canvas, _box(parts[k]), 0.16 * a);
       }
     }
 
@@ -1842,7 +1872,7 @@ class _TrickBoxPainter extends CustomPainter {
         box = box.shift(Offset(shake, 0));
         alpha = lerpDouble(0.9, 0.5, p)!;
       }
-      _dashed(canvas, box, ink.withValues(alpha: alpha));
+      _part(canvas, box, 0.05 + 0.1 * alpha);
       _badge(canvas, box.topRight, false, alpha);
     }
 
@@ -1865,13 +1895,10 @@ class _TrickBoxPainter extends CustomPainter {
             : 1.0;
         final a = a0 * gone;
         if (a <= 0) continue;
-        final rr = RRect.fromRectAndRadius(box, const Radius.circular(9));
-        _fill.color = ink.withValues(alpha: 0.07 * a);
+        final rr = RRect.fromRectAndRadius(box, const Radius.circular(10));
+        _fill.color = ink.withValues(alpha: 0.2 * a);
         canvas.drawRRect(rr, _fill);
-        _stroke
-          ..color = ink.withValues(alpha: a)
-          ..strokeWidth = 2;
-        canvas.drawRRect(rr, _stroke);
+        _fill.color = ink.withValues(alpha: a);
         // Handles on two corners, as an editor marks a selection; an axis
         // keeps them on its outer side, clear of the columns' names.
         final corners = switch (r) {
@@ -1880,10 +1907,7 @@ class _TrickBoxPainter extends CustomPainter {
           _ => [box.topLeft, box.bottomRight],
         };
         for (final c in corners) {
-          _fill.color = ground;
-          canvas.drawCircle(c, 5.5, _fill);
-          _stroke.strokeWidth = 2;
-          canvas.drawCircle(c, 5.5, _stroke);
+          canvas.drawCircle(c, 6, _fill);
         }
         if (frame.found) {
           _badge(
@@ -1899,19 +1923,13 @@ class _TrickBoxPainter extends CustomPainter {
     }
   }
 
-  void _dashed(Canvas canvas, Rect r, Color color) {
-    _stroke
-      ..color = color
-      ..strokeWidth = 1.6;
-    final path = Path()
-      ..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(9)));
-    for (final metric in path.computeMetrics()) {
-      var d = 0.0;
-      while (d < metric.length) {
-        canvas.drawPath(metric.extractPath(d, d + 5), _stroke);
-        d += 9;
-      }
-    }
+  /// A part to tap: a soft slab of ink at [alpha], no rule round it.
+  void _part(Canvas canvas, Rect r, double alpha) {
+    _fill.color = ink.withValues(alpha: alpha.clamp(0.0, 1.0));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(r, const Radius.circular(10)),
+      _fill,
+    );
   }
 
   /// A tick or a cross in a disc, on the box's corner.
@@ -2020,17 +2038,14 @@ class _TapMarkPainter extends CustomPainter {
   final Color color;
   _TapMarkPainter(this.color);
 
-  late final Paint _stroke = Paint()
-    ..color = color
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = 2;
+  late final Paint _ring = Paint()..color = color.withValues(alpha: 0.24);
   late final Paint _fill = Paint()..color = color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    canvas.drawCircle(c, size.width / 2 - 1, _stroke);
-    canvas.drawCircle(c, size.width / 5, _fill);
+    canvas.drawCircle(c, size.width / 2, _ring);
+    canvas.drawCircle(c, size.width / 4.6, _fill);
   }
 
   @override
@@ -2057,13 +2072,13 @@ class _ShowMe extends StatelessWidget {
     onTap: onTap,
     child: ExcludeSemantics(
       child: Material(
-        color: Colors.transparent,
-        shape: StadiumBorder(side: BorderSide(color: ink, width: 2)),
+        color: ink,
+        shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          splashColor: ink.withValues(alpha: 0.12),
-          highlightColor: ink.withValues(alpha: 0.06),
+          splashColor: ground.withValues(alpha: 0.2),
+          highlightColor: ground.withValues(alpha: 0.1),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 44),
             child: Padding(
@@ -2076,7 +2091,7 @@ class _ShowMe extends StatelessWidget {
                   style: AppText.body(
                     size: 14,
                     weight: FontWeight.w800,
-                    color: ink,
+                    color: ground,
                   ),
                 ),
               ),

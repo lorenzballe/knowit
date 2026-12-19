@@ -3391,6 +3391,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sceneSwipeHint => 'Wischen oder tippen';
 
   @override
+  String get sceneCluesHint =>
+      'Jetzt wählen oder den nächsten Hinweis aufdecken';
+
+  @override
+  String get sceneNextClue => 'Nächster Hinweis';
+
+  @override
+  String get sceneTranslateHint => 'Tippe auf eine markierte Stelle';
+
+  @override
+  String get sceneTrickHint => 'Tippe auf den Teil, der täuscht';
+
+  @override
+  String get sceneWhyHint => 'Weiter tippen, bis zur Wurzel';
+
+  @override
   String get sceneTapToPick => 'Tippe deine Wahl';
 
   @override
