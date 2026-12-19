@@ -2728,6 +2728,34 @@ void main() {
     },
   );
 
+  testWidgets('the line over the shelf is clear of the card on a phone with '
+      'an island', (tester) async {
+    // The owner's iPhone, 20 December 2026: the card rose over "Hold a card
+    // you like" and cut it in half.
+    tester.view.padding = FakeViewPadding(
+      top: 59 * tester.view.devicePixelRatio,
+    );
+    addTearDown(tester.view.resetPadding);
+    SharedPreferences.setMockInitialValues(_installed());
+    await tester.pumpWidget(const AstutoApp());
+    await _settle(tester);
+    await _finishDay(tester);
+
+    final Rect aside = tester.getRect(find.text('Hold a card you like'));
+    final double card = tester
+        .widgetList(
+          find.byWidgetPredicate((w) {
+            final Key? k = w.key;
+            return k is ValueKey<String> &&
+                k.value.startsWith('shelf-face-') &&
+                k.value.endsWith('-front');
+          }),
+        )
+        .map((w) => tester.getRect(find.byWidget(w)).top)
+        .reduce((a, b) => a < b ? a : b);
+    expect(aside.bottom, lessThanOrEqualTo(card));
+  });
+
   testWidgets('finishing the day turns the tab into the shelf', (tester) async {
     // The row over the shelf, as the camera can still draw it: the
     // app ships without it, and this test is about the row itself.
