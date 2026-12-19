@@ -783,6 +783,8 @@
   "sceneCluesHint": "Elige ya o descubre la siguiente pista",
   "sceneNextClue": "Siguiente pista",
   "sceneTranslateHint": "Toca una frase marcada",
+  "sceneTrickHint": "Toca la parte que engaña",
+  "sceneWhyHint": "Sigue tocando para llegar a la causa de fondo",
   "sceneTapToPick": "Toca tu elección",
   "sceneShowMe": "Muéstramelo",
   "sceneYourGuess": "Tu apuesta",

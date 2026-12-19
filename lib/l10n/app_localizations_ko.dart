@@ -3258,6 +3258,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sceneTranslateHint => '표시된 문구를 누르세요';
 
   @override
+  String get sceneTrickHint => '속이는 부분을 누르세요';
+
+  @override
+  String get sceneWhyHint => '계속 눌러 근본 원인까지 파고드세요';
+
+  @override
   String get sceneTapToPick => '골라서 누르기';
 
   @override

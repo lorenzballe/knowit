@@ -783,6 +783,8 @@
   "sceneCluesHint": "Escolhe já ou vira a próxima pista",
   "sceneNextClue": "Próxima pista",
   "sceneTranslateHint": "Toca numa frase marcada",
+  "sceneTrickHint": "Toca na parte que engana",
+  "sceneWhyHint": "Continua a tocar para chegar à causa de fundo",
   "sceneTapToPick": "Toca na tua escolha",
   "sceneShowMe": "Mostra-me",
   "sceneYourGuess": "O teu palpite",

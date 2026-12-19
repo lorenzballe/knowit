@@ -783,6 +783,8 @@
   "sceneCluesHint": "Jetzt wählen oder den nächsten Hinweis aufdecken",
   "sceneNextClue": "Nächster Hinweis",
   "sceneTranslateHint": "Tippe auf eine markierte Stelle",
+  "sceneTrickHint": "Tippe auf den Teil, der täuscht",
+  "sceneWhyHint": "Tippe weiter, um bis zur Ursache zu graben",
   "sceneTapToPick": "Tippe deine Wahl",
   "sceneShowMe": "Zeig es mir",
   "sceneYourGuess": "Deine Vermutung",

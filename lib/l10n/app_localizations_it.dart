@@ -3402,6 +3402,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sceneTranslateHint => 'Tocca una frase evidenziata';
 
   @override
+  String get sceneTrickHint => 'Tocca la parte che inganna';
+
+  @override
+  String get sceneWhyHint => 'Continua a toccare per scavare fino alla causa';
+
+  @override
   String get sceneTapToPick => 'Tocca la tua scelta';
 
   @override

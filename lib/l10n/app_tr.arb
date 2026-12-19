@@ -783,6 +783,8 @@
   "sceneCluesHint": "Şimdi seç ya da sıradaki ipucunu aç",
   "sceneNextClue": "Sıradaki ipucu",
   "sceneTranslateHint": "İşaretli bir ifadeye dokun",
+  "sceneTrickHint": "Yanıltan kısma dokun",
+  "sceneWhyHint": "Kök nedene inmek için dokunmaya devam et",
   "sceneTapToPick": "Seçimine dokun",
   "sceneShowMe": "Göster",
   "sceneYourGuess": "Tahminin",

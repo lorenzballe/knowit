@@ -3228,6 +3228,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('sceneTranslateHint') ?? _base.sceneTranslateHint;
 
   @override
+  String get sceneTrickHint =>
+      _words.text('sceneTrickHint') ?? _base.sceneTrickHint;
+
+  @override
+  String get sceneWhyHint => _words.text('sceneWhyHint') ?? _base.sceneWhyHint;
+
+  @override
   String get sceneTapToPick =>
       _words.text('sceneTapToPick') ?? _base.sceneTapToPick;
 

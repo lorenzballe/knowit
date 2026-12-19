@@ -783,6 +783,8 @@
   "sceneCluesHint": "Scegli ora, o gira il prossimo indizio",
   "sceneNextClue": "Prossimo indizio",
   "sceneTranslateHint": "Tocca una frase evidenziata",
+  "sceneTrickHint": "Tocca la parte che inganna",
+  "sceneWhyHint": "Continua a toccare per scavare fino alla causa",
   "sceneTapToPick": "Tocca la tua scelta",
   "sceneShowMe": "Fammi vedere",
   "sceneYourGuess": "La tua ipotesi",

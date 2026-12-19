@@ -783,6 +783,8 @@
   "sceneCluesHint": "Выберите сейчас или откройте следующую подсказку",
   "sceneNextClue": "Следующая подсказка",
   "sceneTranslateHint": "Нажмите на выделенную фразу",
+  "sceneTrickHint": "Нажмите на то, что обманывает",
+  "sceneWhyHint": "Нажимайте дальше, чтобы докопаться до причины",
   "sceneTapToPick": "Нажмите свой вариант",
   "sceneShowMe": "Покажите",
   "sceneYourGuess": "Ваша догадка",

@@ -783,6 +783,8 @@
   "sceneCluesHint": "Kies nu, of draai de volgende aanwijzing om",
   "sceneNextClue": "Volgende aanwijzing",
   "sceneTranslateHint": "Tik op een gemarkeerde zin",
+  "sceneTrickHint": "Tik op het deel dat misleidt",
+  "sceneWhyHint": "Blijf tikken om naar de diepste oorzaak te graven",
   "sceneTapToPick": "Tik je keuze",
   "sceneShowMe": "Laat zien",
   "sceneYourGuess": "Jouw gok",

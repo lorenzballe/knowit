@@ -783,6 +783,8 @@
   "sceneCluesHint": "Wybierz teraz albo odkryj kolejną wskazówkę",
   "sceneNextClue": "Kolejna wskazówka",
   "sceneTranslateHint": "Dotknij zaznaczonego zwrotu",
+  "sceneTrickHint": "Dotknij części, która myli",
+  "sceneWhyHint": "Dotykaj dalej, by dokopać się do przyczyny",
   "sceneTapToPick": "Dotknij swój wybór",
   "sceneShowMe": "Pokaż",
   "sceneYourGuess": "Twój typ",

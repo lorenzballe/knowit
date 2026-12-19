@@ -3408,6 +3408,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sceneTranslateHint => 'Touche une expression surlignée';
 
   @override
+  String get sceneTrickHint => 'Touche la partie qui trompe';
+
+  @override
+  String get sceneWhyHint =>
+      'Continue de toucher pour creuser jusqu\'à la cause';
+
+  @override
   String get sceneTapToPick => 'Touche ton choix';
 
   @override

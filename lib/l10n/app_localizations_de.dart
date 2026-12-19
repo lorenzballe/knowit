@@ -3401,6 +3401,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sceneTranslateHint => 'Tippe auf eine markierte Stelle';
 
   @override
+  String get sceneTrickHint => 'Tippe auf den Teil, der täuscht';
+
+  @override
+  String get sceneWhyHint => 'Tippe weiter, um bis zur Ursache zu graben';
+
+  @override
   String get sceneTapToPick => 'Tippe deine Wahl';
 
   @override

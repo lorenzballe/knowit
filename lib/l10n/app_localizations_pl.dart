@@ -3751,6 +3751,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get sceneTranslateHint => 'Dotknij zaznaczonego zwrotu';
 
   @override
+  String get sceneTrickHint => 'Dotknij części, która myli';
+
+  @override
+  String get sceneWhyHint => 'Dotykaj dalej, by dokopać się do przyczyny';
+
+  @override
   String get sceneTapToPick => 'Dotknij swój wybór';
 
   @override

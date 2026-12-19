@@ -3385,6 +3385,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sceneTranslateHint => 'Tap a marked phrase';
 
   @override
+  String get sceneTrickHint => 'Tap the part that misleads';
+
+  @override
+  String get sceneWhyHint => 'Keep tapping to dig down to the root cause';
+
+  @override
   String get sceneTapToPick => 'Tap your pick';
 
   @override

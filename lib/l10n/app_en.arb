@@ -3553,6 +3553,14 @@
  "@sceneTranslateHint": {
   "description": "Label inside an interactive card scene."
  },
+ "sceneTrickHint": "Tap the part that misleads",
+ "@sceneTrickHint": {
+  "description": "Label inside an interactive card scene."
+ },
+ "sceneWhyHint": "Keep tapping to dig down to the root cause",
+ "@sceneWhyHint": {
+  "description": "Label inside an interactive card scene."
+ },
  "sceneTapToPick": "Tap your pick",
  "@sceneTapToPick": {
   "description": "Label inside an interactive card scene."

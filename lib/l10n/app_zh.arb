@@ -783,6 +783,8 @@
   "sceneCluesHint": "现在就选，或翻开下一条线索",
   "sceneNextClue": "下一条线索",
   "sceneTranslateHint": "点一下标出的词句",
+  "sceneTrickHint": "点一下误导人的部分",
+  "sceneWhyHint": "继续点，一路挖到根本原因",
   "sceneTapToPick": "点选你的答案",
   "sceneShowMe": "给我看",
   "sceneYourGuess": "你的猜测",

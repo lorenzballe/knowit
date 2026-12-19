@@ -783,6 +783,8 @@
   "sceneCluesHint": "今選ぶか、次の手がかりをめくる",
   "sceneNextClue": "次の手がかり",
   "sceneTranslateHint": "印のある言葉をタップ",
+  "sceneTrickHint": "だましている部分をタップ",
+  "sceneWhyHint": "タップを続けて根本の原因まで掘り下げる",
   "sceneTapToPick": "選んでタップ",
   "sceneShowMe": "見せて",
   "sceneYourGuess": "あなたの予想",
