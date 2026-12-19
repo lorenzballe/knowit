@@ -132,8 +132,9 @@ import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from 
 import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
 import { search as searchBank } from './search.js';
 import type { Presence } from './profile.js';
+import { setQuality } from './deal.js';
 import { ACTIVE_DAYS, askableDate, datesToPrepare, forgetReader, hourFor, pruneLapsed, pruneReader, readPlace, readReader, serveDay, serveExplore } from './serve.js';
-import { currentWithheld, runScorecard, withheld } from './scorecard.js';
+import { currentQuality, currentWithheld, runScorecard, withheld } from './scorecard.js';
 
 initializeApp();
 setGlobalOptions({ region: 'europe-west1', maxInstances: 20, memory: '512MiB' });
@@ -145,7 +146,8 @@ const db = getFirestore();
 let dealing: { bank: Bank; ids: ReadonlySet<string>; out: Bank } | null = null;
 
 async function dealingBank(): Promise<Bank> {
-  const [bank, ids] = await Promise.all([currentBank(), currentWithheld(db)]);
+  const [bank, ids, quality] = await Promise.all([currentBank(), currentWithheld(db), currentQuality(db)]);
+  setQuality(quality);
   if (!dealing || dealing.bank !== bank || dealing.ids !== ids) dealing = { bank, ids, out: withheld(bank, ids) };
   return dealing.out;
 }
