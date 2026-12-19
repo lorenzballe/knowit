@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612152014,
- "built": "2026-12-15T20:14:26Z",
+ "version": 202612192306,
+ "built": "2026-12-19T23:06:23Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -4940,8 +4940,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/art-florence-5.html?v=628a23b91063",
     "bytes": 25100,
     "thumbs": {
-     "front": "thumbs/art-florence-5-front.webp?v=42408afbdec5",
-     "back": "thumbs/art-florence-5-back.webp?v=42408afbdec5"
+     "front": "thumbs/art-florence-5-front.webp?v=591cb396e0ca",
+     "back": "thumbs/art-florence-5-back.webp?v=591cb396e0ca"
     }
    },
    "source": "King, Brunelleschi's Dome, 2000",
@@ -12805,15 +12805,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/cinema-cgi-7.html?v=a1ca75dc70ed",
     "bytes": 20523,
     "thumbs": {
-     "front": "thumbs/cinema-cgi-7-front.webp?v=69e044e4a36e",
-     "back": "thumbs/cinema-cgi-7-back.webp?v=69e044e4a36e",
+     "front": "thumbs/cinema-cgi-7-front.webp?v=fce76aa7862d",
+     "back": "thumbs/cinema-cgi-7-back.webp?v=fce76aa7862d",
      "ringed": {
-      "front": "thumbs/cinema-cgi-7-ringed-front.webp?v=06d3314dd095",
-      "back": "thumbs/cinema-cgi-7-ringed-back.webp?v=06d3314dd095"
+      "front": "thumbs/cinema-cgi-7-ringed-front.webp?v=e4744fbfb4d0",
+      "back": "thumbs/cinema-cgi-7-ringed-back.webp?v=e4744fbfb4d0"
      },
      "ringed_day": {
-      "front": "thumbs/cinema-cgi-7-ringed-day-front.webp?v=06d3314dd095",
-      "back": "thumbs/cinema-cgi-7-ringed-day-back.webp?v=06d3314dd095"
+      "front": "thumbs/cinema-cgi-7-ringed-day-front.webp?v=e4744fbfb4d0",
+      "back": "thumbs/cinema-cgi-7-ringed-day-back.webp?v=e4744fbfb4d0"
      }
     }
    },
@@ -23820,8 +23820,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-australia-geologist-pay.html?v=f2c540be4947",
     "bytes": 9307,
     "thumbs": {
-     "front": "thumbs/economics-australia-geologist-pay-front.webp?v=21d78798a300",
-     "back": "thumbs/economics-australia-geologist-pay-back.webp?v=21d78798a300"
+     "front": "thumbs/economics-australia-geologist-pay-front.webp?v=a0a6d24f8f32",
+     "back": "thumbs/economics-australia-geologist-pay-back.webp?v=a0a6d24f8f32"
     }
    },
    "source": "Geopop, “▶️QUANTO GUADAGNA UN GEOLOGO? STIPENDI IN ITALIA E ALL'ESTERO |GeologiaPOP🌍” (YouTube, 2018)",
@@ -27153,8 +27153,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-coltan-price-spike.html?v=19b74d09645f",
     "bytes": 21436,
     "thumbs": {
-     "front": "thumbs/economics-coltan-price-spike-front.webp?v=2bfd1e0426e6",
-     "back": "thumbs/economics-coltan-price-spike-back.webp?v=2bfd1e0426e6"
+     "front": "thumbs/economics-coltan-price-spike-front.webp?v=e53f203cba85",
+     "back": "thumbs/economics-coltan-price-spike-back.webp?v=e53f203cba85"
     }
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
@@ -27370,8 +27370,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-congo-miner-deaths.html?v=179938396cde",
     "bytes": 8260,
     "thumbs": {
-     "front": "thumbs/economics-congo-miner-deaths-front.webp?v=a5b3dd828221",
-     "back": "thumbs/economics-congo-miner-deaths-back.webp?v=a5b3dd828221"
+     "front": "thumbs/economics-congo-miner-deaths-front.webp?v=dcc85f1bb84b",
+     "back": "thumbs/economics-congo-miner-deaths-back.webp?v=dcc85f1bb84b"
     }
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
@@ -30217,8 +30217,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-flies-window.html?v=d848573bae1e",
     "bytes": 11013,
     "thumbs": {
-     "front": "thumbs/economics-flies-window-front.webp?v=1cdbde71098c",
-     "back": "thumbs/economics-flies-window-back.webp?v=1cdbde71098c"
+     "front": "thumbs/economics-flies-window-front.webp?v=c56282a27461",
+     "back": "thumbs/economics-flies-window-back.webp?v=c56282a27461"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -31755,8 +31755,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-gulf-idle-fleet.html?v=433f495883c0",
     "bytes": 19398,
     "thumbs": {
-     "front": "thumbs/economics-gulf-idle-fleet-front.webp?v=b4342b1be5ec",
-     "back": "thumbs/economics-gulf-idle-fleet-back.webp?v=b4342b1be5ec"
+     "front": "thumbs/economics-gulf-idle-fleet-front.webp?v=6d2ab3bb87f3",
+     "back": "thumbs/economics-gulf-idle-fleet-back.webp?v=6d2ab3bb87f3"
     }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
@@ -32088,8 +32088,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-hormuz-oil-cut.html?v=5c4fd467d9d5",
     "bytes": 7580,
     "thumbs": {
-     "front": "thumbs/economics-hormuz-oil-cut-front.webp?v=8bb43bf4fe38",
-     "back": "thumbs/economics-hormuz-oil-cut-back.webp?v=8bb43bf4fe38"
+     "front": "thumbs/economics-hormuz-oil-cut-front.webp?v=45e51637c9e5",
+     "back": "thumbs/economics-hormuz-oil-cut-back.webp?v=45e51637c9e5"
     }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
@@ -32131,8 +32131,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-hormuz-pipeline-shortfall.html?v=d447ec7f264d",
     "bytes": 10009,
     "thumbs": {
-     "front": "thumbs/economics-hormuz-pipeline-shortfall-front.webp?v=14494cf52e86",
-     "back": "thumbs/economics-hormuz-pipeline-shortfall-back.webp?v=14494cf52e86"
+     "front": "thumbs/economics-hormuz-pipeline-shortfall-front.webp?v=029db87f8847",
+     "back": "thumbs/economics-hormuz-pipeline-shortfall-back.webp?v=029db87f8847"
     }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
@@ -33882,15 +33882,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-iran-war-energy-bill.html?v=3c334143dcf6",
     "bytes": 7954,
     "thumbs": {
-     "front": "thumbs/economics-iran-war-energy-bill-front.webp?v=25e45d4383f9",
-     "back": "thumbs/economics-iran-war-energy-bill-back.webp?v=25e45d4383f9",
+     "front": "thumbs/economics-iran-war-energy-bill-front.webp?v=d35a8b62a023",
+     "back": "thumbs/economics-iran-war-energy-bill-back.webp?v=d35a8b62a023",
      "ringed": {
-      "front": "thumbs/economics-iran-war-energy-bill-ringed-front.webp?v=50ceb6c0a9b7",
-      "back": "thumbs/economics-iran-war-energy-bill-ringed-back.webp?v=50ceb6c0a9b7"
+      "front": "thumbs/economics-iran-war-energy-bill-ringed-front.webp?v=edd67416d88d",
+      "back": "thumbs/economics-iran-war-energy-bill-ringed-back.webp?v=edd67416d88d"
      },
      "ringed_day": {
-      "front": "thumbs/economics-iran-war-energy-bill-ringed-day-front.webp?v=50ceb6c0a9b7",
-      "back": "thumbs/economics-iran-war-energy-bill-ringed-day-back.webp?v=50ceb6c0a9b7"
+      "front": "thumbs/economics-iran-war-energy-bill-ringed-day-front.webp?v=edd67416d88d",
+      "back": "thumbs/economics-iran-war-energy-bill-ringed-day-back.webp?v=edd67416d88d"
      }
     }
    },
@@ -35014,8 +35014,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-oil-countdown.html?v=93afe068226f",
     "bytes": 16913,
     "thumbs": {
-     "front": "thumbs/economics-oil-countdown-front.webp?v=375c1c27b045",
-     "back": "thumbs/economics-oil-countdown-back.webp?v=375c1c27b045"
+     "front": "thumbs/economics-oil-countdown-front.webp?v=8c50e32fc203",
+     "back": "thumbs/economics-oil-countdown-back.webp?v=8c50e32fc203"
     }
    },
    "source": "Geopop, “INTORNO AL 2065. ECCO PERCHE'” (YouTube, 2019)",
@@ -35057,8 +35057,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-one-mine-share.html?v=d74e39d82379",
     "bytes": 8554,
     "thumbs": {
-     "front": "thumbs/economics-one-mine-share-front.webp?v=9e058c6ffa4d",
-     "back": "thumbs/economics-one-mine-share-back.webp?v=9e058c6ffa4d"
+     "front": "thumbs/economics-one-mine-share-front.webp?v=38c21b28d59d",
+     "back": "thumbs/economics-one-mine-share-back.webp?v=38c21b28d59d"
     }
    },
    "source": "Geopop, “Uranio: la risorsa chiave per la fissione nucleare tra estrazione e Paesi produttori più ricchi” (YouTube, 2021)",
@@ -35572,8 +35572,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-plastic-glass-weight.html?v=c5c92dd5cc68",
     "bytes": 9819,
     "thumbs": {
-     "front": "thumbs/economics-plastic-glass-weight-front.webp?v=2695facb3195",
-     "back": "thumbs/economics-plastic-glass-weight-back.webp?v=2695facb3195"
+     "front": "thumbs/economics-plastic-glass-weight-front.webp?v=c8826a03386a",
+     "back": "thumbs/economics-plastic-glass-weight-back.webp?v=c8826a03386a"
     }
    },
    "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
@@ -36773,8 +36773,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-resource-curse-flask.html?v=43e4f3b47980",
     "bytes": 24566,
     "thumbs": {
-     "front": "thumbs/economics-resource-curse-flask-front.webp?v=45f4b013b05f",
-     "back": "thumbs/economics-resource-curse-flask-back.webp?v=45f4b013b05f"
+     "front": "thumbs/economics-resource-curse-flask-front.webp?v=f25cd58ba95b",
+     "back": "thumbs/economics-resource-curse-flask-back.webp?v=f25cd58ba95b"
     }
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
@@ -36817,8 +36817,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-restart-clock.html?v=0fbbff0ebe4d",
     "bytes": 27815,
     "thumbs": {
-     "front": "thumbs/economics-restart-clock-front.webp?v=0e57d3b23a09",
-     "back": "thumbs/economics-restart-clock-back.webp?v=0e57d3b23a09"
+     "front": "thumbs/economics-restart-clock-front.webp?v=7380ebb40d04",
+     "back": "thumbs/economics-restart-clock-back.webp?v=7380ebb40d04"
     }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
@@ -37387,15 +37387,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-slot-payback.html?v=fb14fe3c7402",
     "bytes": 21883,
     "thumbs": {
-     "front": "thumbs/economics-slot-payback-front.webp?v=ef96b06e7e7b",
-     "back": "thumbs/economics-slot-payback-back.webp?v=ef96b06e7e7b",
+     "front": "thumbs/economics-slot-payback-front.webp?v=ffdd165b6eae",
+     "back": "thumbs/economics-slot-payback-back.webp?v=ffdd165b6eae",
      "ringed": {
-      "front": "thumbs/economics-slot-payback-ringed-front.webp?v=7cc5eee05d1d",
-      "back": "thumbs/economics-slot-payback-ringed-back.webp?v=7cc5eee05d1d"
+      "front": "thumbs/economics-slot-payback-ringed-front.webp?v=18f1fdcf6fab",
+      "back": "thumbs/economics-slot-payback-ringed-back.webp?v=18f1fdcf6fab"
      },
      "ringed_day": {
-      "front": "thumbs/economics-slot-payback-ringed-day-front.webp?v=7cc5eee05d1d",
-      "back": "thumbs/economics-slot-payback-ringed-day-back.webp?v=7cc5eee05d1d"
+      "front": "thumbs/economics-slot-payback-ringed-day-front.webp?v=18f1fdcf6fab",
+      "back": "thumbs/economics-slot-payback-ringed-day-back.webp?v=18f1fdcf6fab"
      }
     }
    },
@@ -37439,8 +37439,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-strait-traffic-collapse.html?v=649ee22b0086",
     "bytes": 7002,
     "thumbs": {
-     "front": "thumbs/economics-strait-traffic-collapse-front.webp?v=f41469c5ffdb",
-     "back": "thumbs/economics-strait-traffic-collapse-back.webp?v=f41469c5ffdb"
+     "front": "thumbs/economics-strait-traffic-collapse-front.webp?v=37a220c25ba4",
+     "back": "thumbs/economics-strait-traffic-collapse-back.webp?v=37a220c25ba4"
     }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
@@ -38273,8 +38273,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/economics-the-great-split.html?v=28b9680f3078",
     "bytes": 26600,
     "thumbs": {
-     "front": "thumbs/economics-the-great-split-front.webp?v=5cf7cee32e1c",
-     "back": "thumbs/economics-the-great-split-back.webp?v=5cf7cee32e1c"
+     "front": "thumbs/economics-the-great-split-front.webp?v=77c7ac87306e",
+     "back": "thumbs/economics-the-great-split-back.webp?v=77c7ac87306e"
     }
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
@@ -39419,8 +39419,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-acid-squeezes-protein.html?v=f9cb7c64d5b3",
     "bytes": 21414,
     "thumbs": {
-     "front": "thumbs/food-acid-squeezes-protein-front.webp?v=c2f30ab1b187",
-     "back": "thumbs/food-acid-squeezes-protein-back.webp?v=c2f30ab1b187"
+     "front": "thumbs/food-acid-squeezes-protein-front.webp?v=5e48b3748b84",
+     "back": "thumbs/food-acid-squeezes-protein-back.webp?v=5e48b3748b84"
     }
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
@@ -39462,8 +39462,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-apple-slow-breath.html?v=dfedfe5a436c",
     "bytes": 10067,
     "thumbs": {
-     "front": "thumbs/food-apple-slow-breath-front.webp?v=d232fbf956e4",
-     "back": "thumbs/food-apple-slow-breath-back.webp?v=d232fbf956e4"
+     "front": "thumbs/food-apple-slow-breath-front.webp?v=07038ea836d3",
+     "back": "thumbs/food-apple-slow-breath-back.webp?v=07038ea836d3"
     }
    },
    "source": "Geopop, “Perché le mele sono disponibili tutto l'anno? Il viaggio dalla raccolta alla conservazione” (YouTube, 2026)",
@@ -40787,8 +40787,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-cchbc-bottle-code.html?v=e2b7b73b111f",
     "bytes": 9939,
     "thumbs": {
-     "front": "thumbs/food-cchbc-bottle-code-front.webp?v=33fb491e9e3d",
-     "back": "thumbs/food-cchbc-bottle-code-back.webp?v=33fb491e9e3d"
+     "front": "thumbs/food-cchbc-bottle-code-front.webp?v=09c7233cc376",
+     "back": "thumbs/food-cchbc-bottle-code-back.webp?v=09c7233cc376"
     }
    },
    "source": "Geopop, “Controllate se la vostra prossima bottiglia di Coca-Cola ha la sigla CCHBC 70: ecco cosa significa” (YouTube, 2024)",
@@ -43636,8 +43636,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-estimated-weight-mark.html?v=dcac0fe58a0a",
     "bytes": 14915,
     "thumbs": {
-     "front": "thumbs/food-estimated-weight-mark-front.webp?v=3b8f439fa500",
-     "back": "thumbs/food-estimated-weight-mark-back.webp?v=3b8f439fa500"
+     "front": "thumbs/food-estimated-weight-mark-front.webp?v=388351f59bcd",
+     "back": "thumbs/food-estimated-weight-mark-back.webp?v=388351f59bcd"
     }
    },
    "source": "EU Directive 76/211/EEC, as amended in 2007",
@@ -43686,8 +43686,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-estimated-weight-tolerance.html?v=4b68128d7189",
     "bytes": 8643,
     "thumbs": {
-     "front": "thumbs/food-estimated-weight-tolerance-front.webp?v=6fba54350560",
-     "back": "thumbs/food-estimated-weight-tolerance-back.webp?v=6fba54350560"
+     "front": "thumbs/food-estimated-weight-tolerance-front.webp?v=7c39fd1e2d86",
+     "back": "thumbs/food-estimated-weight-tolerance-back.webp?v=7c39fd1e2d86"
     }
    },
    "source": "Geopop, “Avete mai notato questo simbolo di fianco al peso dei prodotti confezionati? #alimenti #scienze” (YouTube, 2024)",
@@ -46275,8 +46275,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-mine-apple-cells.html?v=2d4fb38e950b",
     "bytes": 8600,
     "thumbs": {
-     "front": "thumbs/food-mine-apple-cells-front.webp?v=951d947c0eed",
-     "back": "thumbs/food-mine-apple-cells-back.webp?v=951d947c0eed"
+     "front": "thumbs/food-mine-apple-cells-front.webp?v=2cb63d7ad0d1",
+     "back": "thumbs/food-mine-apple-cells-back.webp?v=2cb63d7ad0d1"
     }
    },
    "source": "Geopop, “Perché le mele sono disponibili tutto l'anno? Il viaggio dalla raccolta alla conservazione” (YouTube, 2026)",
@@ -46369,8 +46369,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-onion-tear-gas.html?v=5ce0861921f3",
     "bytes": 10997,
     "thumbs": {
-     "front": "thumbs/food-onion-tear-gas-front.webp?v=7c96a78e5223",
-     "back": "thumbs/food-onion-tear-gas-back.webp?v=7c96a78e5223"
+     "front": "thumbs/food-onion-tear-gas-front.webp?v=26aed4107edd",
+     "back": "thumbs/food-onion-tear-gas-back.webp?v=26aed4107edd"
     }
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
@@ -48507,8 +48507,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-resveratrol-wine-flood.html?v=b39b49cfe9e2",
     "bytes": 10564,
     "thumbs": {
-     "front": "thumbs/food-resveratrol-wine-flood-front.webp?v=8712c96e686b",
-     "back": "thumbs/food-resveratrol-wine-flood-back.webp?v=8712c96e686b"
+     "front": "thumbs/food-resveratrol-wine-flood-front.webp?v=59565176a8e4",
+     "back": "thumbs/food-resveratrol-wine-flood-back.webp?v=59565176a8e4"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -49736,8 +49736,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-shark-fin-soup.html?v=ff20af80e1af",
     "bytes": 10578,
     "thumbs": {
-     "front": "thumbs/food-shark-fin-soup-front.webp?v=45b1b966829b",
-     "back": "thumbs/food-shark-fin-soup-back.webp?v=45b1b966829b"
+     "front": "thumbs/food-shark-fin-soup-front.webp?v=0a29f699e540",
+     "back": "thumbs/food-shark-fin-soup-back.webp?v=0a29f699e540"
     }
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
@@ -49779,8 +49779,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-shark-mercury-climb.html?v=1027d141763d",
     "bytes": 14828,
     "thumbs": {
-     "front": "thumbs/food-shark-mercury-climb-front.webp?v=761e4474046b",
-     "back": "thumbs/food-shark-mercury-climb-back.webp?v=761e4474046b"
+     "front": "thumbs/food-shark-mercury-climb-front.webp?v=77588e2ca41e",
+     "back": "thumbs/food-shark-mercury-climb-back.webp?v=77588e2ca41e"
     }
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
@@ -51246,8 +51246,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/food-vacuum-reactor.html?v=5df7efa73048",
     "bytes": 12209,
     "thumbs": {
-     "front": "thumbs/food-vacuum-reactor-front.webp?v=a4cdb3f800b3",
-     "back": "thumbs/food-vacuum-reactor-back.webp?v=a4cdb3f800b3"
+     "front": "thumbs/food-vacuum-reactor-front.webp?v=a363613d6e44",
+     "back": "thumbs/food-vacuum-reactor-back.webp?v=a363613d6e44"
     }
    },
    "source": "Geopop, “Controllate se la vostra prossima bottiglia di Coca-Cola ha la sigla CCHBC 70: ecco cosa significa” (YouTube, 2024)",
@@ -52404,8 +52404,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-alcatraz-dummy-heads-4.html?v=1af0b44fd49b",
     "bytes": 10524,
     "thumbs": {
-     "front": "thumbs/history-alcatraz-dummy-heads-4-front.webp?v=ee0a801a3f4f",
-     "back": "thumbs/history-alcatraz-dummy-heads-4-back.webp?v=ee0a801a3f4f"
+     "front": "thumbs/history-alcatraz-dummy-heads-4-front.webp?v=c9c82ecd0a51",
+     "back": "thumbs/history-alcatraz-dummy-heads-4-back.webp?v=c9c82ecd0a51"
     }
    },
    "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
@@ -52448,8 +52448,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-alcatraz-spoon-wall.html?v=6ad62b87d4ea",
     "bytes": 10683,
     "thumbs": {
-     "front": "thumbs/history-alcatraz-spoon-wall-front.webp?v=0f9c8da84391",
-     "back": "thumbs/history-alcatraz-spoon-wall-back.webp?v=0f9c8da84391"
+     "front": "thumbs/history-alcatraz-spoon-wall-front.webp?v=b060d58fbc2c",
+     "back": "thumbs/history-alcatraz-spoon-wall-back.webp?v=b060d58fbc2c"
     }
    },
    "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
@@ -52492,8 +52492,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-alcatraz-vent-duct.html?v=76feb0660810",
     "bytes": 12313,
     "thumbs": {
-     "front": "thumbs/history-alcatraz-vent-duct-front.webp?v=fa651610548e",
-     "back": "thumbs/history-alcatraz-vent-duct-back.webp?v=fa651610548e"
+     "front": "thumbs/history-alcatraz-vent-duct-front.webp?v=a4a8125f7346",
+     "back": "thumbs/history-alcatraz-vent-duct-back.webp?v=a4a8125f7346"
     }
    },
    "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
@@ -52535,8 +52535,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-ashgabat-carrara-marble.html?v=fdaaef47e2a4",
     "bytes": 7837,
     "thumbs": {
-     "front": "thumbs/history-ashgabat-carrara-marble-front.webp?v=3025f9fc4584",
-     "back": "thumbs/history-ashgabat-carrara-marble-back.webp?v=3025f9fc4584"
+     "front": "thumbs/history-ashgabat-carrara-marble-front.webp?v=7bb8ecd1f8fd",
+     "back": "thumbs/history-ashgabat-carrara-marble-back.webp?v=7bb8ecd1f8fd"
     }
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
@@ -52578,8 +52578,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-ashgabat-star-symbol.html?v=e42aa430d0df",
     "bytes": 9773,
     "thumbs": {
-     "front": "thumbs/history-ashgabat-star-symbol-front.webp?v=36714f269a44",
-     "back": "thumbs/history-ashgabat-star-symbol-back.webp?v=36714f269a44"
+     "front": "thumbs/history-ashgabat-star-symbol-front.webp?v=af3c318c1128",
+     "back": "thumbs/history-ashgabat-star-symbol-back.webp?v=af3c318c1128"
     }
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
@@ -52621,8 +52621,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-atmosphere-fusion-fire.html?v=149e313b0703",
     "bytes": 10614,
     "thumbs": {
-     "front": "thumbs/history-atmosphere-fusion-fire-front.webp?v=de968065928b",
-     "back": "thumbs/history-atmosphere-fusion-fire-back.webp?v=de968065928b"
+     "front": "thumbs/history-atmosphere-fusion-fire-front.webp?v=4c1220a879ba",
+     "back": "thumbs/history-atmosphere-fusion-fire-back.webp?v=4c1220a879ba"
     }
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
@@ -52664,8 +52664,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-atomic-shadow.html?v=6e10e40a8cee",
     "bytes": 7147,
     "thumbs": {
-     "front": "thumbs/history-atomic-shadow-front.webp?v=98b576a184af",
-     "back": "thumbs/history-atomic-shadow-back.webp?v=98b576a184af"
+     "front": "thumbs/history-atomic-shadow-front.webp?v=75880296fd6c",
+     "back": "thumbs/history-atomic-shadow-back.webp?v=75880296fd6c"
     }
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
@@ -52707,8 +52707,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-baia-sunken-city.html?v=919c30f08f46",
     "bytes": 21970,
     "thumbs": {
-     "front": "thumbs/history-baia-sunken-city-front.webp?v=13c8ff02f9bb",
-     "back": "thumbs/history-baia-sunken-city-back.webp?v=13c8ff02f9bb"
+     "front": "thumbs/history-baia-sunken-city-front.webp?v=c8d8e725a19d",
+     "back": "thumbs/history-baia-sunken-city-back.webp?v=c8d8e725a19d"
     }
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
@@ -52750,8 +52750,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-bakelite-fossil-plastic.html?v=8106e4b62be3",
     "bytes": 13524,
     "thumbs": {
-     "front": "thumbs/history-bakelite-fossil-plastic-front.webp?v=2f17b5b6c0ad",
-     "back": "thumbs/history-bakelite-fossil-plastic-back.webp?v=2f17b5b6c0ad"
+     "front": "thumbs/history-bakelite-fossil-plastic-front.webp?v=dd2ae7541dfc",
+     "back": "thumbs/history-bakelite-fossil-plastic-back.webp?v=dd2ae7541dfc"
     }
    },
    "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
@@ -52793,8 +52793,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-beccaria-deterrence.html?v=02d8dc044622",
     "bytes": 6824,
     "thumbs": {
-     "front": "thumbs/history-beccaria-deterrence-front.webp?v=e430af15d149",
-     "back": "thumbs/history-beccaria-deterrence-back.webp?v=e430af15d149"
+     "front": "thumbs/history-beccaria-deterrence-front.webp?v=9a968a63dbd6",
+     "back": "thumbs/history-beccaria-deterrence-back.webp?v=9a968a63dbd6"
     }
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
@@ -52836,8 +52836,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-bermuda-triangle-name.html?v=4b065be79e91",
     "bytes": 8901,
     "thumbs": {
-     "front": "thumbs/history-bermuda-triangle-name-front.webp?v=01b3b8da6695",
-     "back": "thumbs/history-bermuda-triangle-name-back.webp?v=01b3b8da6695"
+     "front": "thumbs/history-bermuda-triangle-name-front.webp?v=665834585388",
+     "back": "thumbs/history-bermuda-triangle-name-back.webp?v=665834585388"
     }
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
@@ -52975,8 +52975,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-bombe-single-loop.html?v=799515f4b56d",
     "bytes": 7953,
     "thumbs": {
-     "front": "thumbs/history-bombe-single-loop-front.webp?v=2de6e19d356a",
-     "back": "thumbs/history-bombe-single-loop-back.webp?v=2de6e19d356a"
+     "front": "thumbs/history-bombe-single-loop-front.webp?v=89c0214d5fea",
+     "back": "thumbs/history-bombe-single-loop-back.webp?v=89c0214d5fea"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -53470,8 +53470,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-borgia-alberoni-occupations.html?v=9a18e14a8e49",
     "bytes": 10169,
     "thumbs": {
-     "front": "thumbs/history-borgia-alberoni-occupations-front.webp?v=886bf6349039",
-     "back": "thumbs/history-borgia-alberoni-occupations-back.webp?v=886bf6349039"
+     "front": "thumbs/history-borgia-alberoni-occupations-front.webp?v=3f3d7958ea7b",
+     "back": "thumbs/history-borgia-alberoni-occupations-back.webp?v=3f3d7958ea7b"
     }
    },
    "source": "Geopop, “Perché esiste la Repubblica di San Marino e come mai non è mai entrata a far parte dell'Italia?” (YouTube, 2023)",
@@ -53956,8 +53956,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-brothers-home-prisoners.html?v=56165642883b",
     "bytes": 6014,
     "thumbs": {
-     "front": "thumbs/history-brothers-home-prisoners-front.webp?v=264e9d2973fb",
-     "back": "thumbs/history-brothers-home-prisoners-back.webp?v=264e9d2973fb"
+     "front": "thumbs/history-brothers-home-prisoners-front.webp?v=4c87061cda46",
+     "back": "thumbs/history-brothers-home-prisoners-back.webp?v=4c87061cda46"
     }
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
@@ -53999,8 +53999,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-capaci-timing-error.html?v=6368a004bb84",
     "bytes": 10673,
     "thumbs": {
-     "front": "thumbs/history-capaci-timing-error-front.webp?v=0c72e3e38987",
-     "back": "thumbs/history-capaci-timing-error-back.webp?v=0c72e3e38987"
+     "front": "thumbs/history-capaci-timing-error-front.webp?v=e2ad409edc4a",
+     "back": "thumbs/history-capaci-timing-error-back.webp?v=e2ad409edc4a"
     }
    },
    "source": "Geopop, “La ricostruzione 3D dell’attentato a Giovanni Falcone – Le dinamiche tecniche della strage Capaci” (YouTube, 2025)",
@@ -54456,8 +54456,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-celluloid-fire.html?v=464968fc27a7",
     "bytes": 8789,
     "thumbs": {
-     "front": "thumbs/history-celluloid-fire-front.webp?v=214d7d6c9af9",
-     "back": "thumbs/history-celluloid-fire-back.webp?v=214d7d6c9af9"
+     "front": "thumbs/history-celluloid-fire-front.webp?v=26b792ceb82c",
+     "back": "thumbs/history-celluloid-fire-back.webp?v=26b792ceb82c"
     }
    },
    "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
@@ -54506,8 +54506,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-challenger-missing-flights.html?v=bf583eff86c4",
     "bytes": 11117,
     "thumbs": {
-     "front": "thumbs/history-challenger-missing-flights-front.webp?v=7a199b9d425d",
-     "back": "thumbs/history-challenger-missing-flights-back.webp?v=7a199b9d425d"
+     "front": "thumbs/history-challenger-missing-flights-front.webp?v=cefd92e83d91",
+     "back": "thumbs/history-challenger-missing-flights-back.webp?v=cefd92e83d91"
     }
    },
    "source": "Rogers Commission report, 1986",
@@ -54550,8 +54550,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-china-execution-count.html?v=b2025b432f33",
     "bytes": 8154,
     "thumbs": {
-     "front": "thumbs/history-china-execution-count-front.webp?v=049a13bab760",
-     "back": "thumbs/history-china-execution-count-back.webp?v=049a13bab760"
+     "front": "thumbs/history-china-execution-count-front.webp?v=712cfa32f680",
+     "back": "thumbs/history-china-execution-count-back.webp?v=712cfa32f680"
     }
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
@@ -54593,8 +54593,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-china-philippines-route.html?v=572cf93f5d34",
     "bytes": 7959,
     "thumbs": {
-     "front": "thumbs/history-china-philippines-route-front.webp?v=91bf2b50de34",
-     "back": "thumbs/history-china-philippines-route-back.webp?v=91bf2b50de34"
+     "front": "thumbs/history-china-philippines-route-front.webp?v=bd26b90f5485",
+     "back": "thumbs/history-china-philippines-route-back.webp?v=bd26b90f5485"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -55060,8 +55060,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-concordia-salvage-crew.html?v=4a8ba64d70aa",
     "bytes": 8233,
     "thumbs": {
-     "front": "thumbs/history-concordia-salvage-crew-front.webp?v=e7ed57757e09",
-     "back": "thumbs/history-concordia-salvage-crew-back.webp?v=e7ed57757e09"
+     "front": "thumbs/history-concordia-salvage-crew-front.webp?v=973c9054646f",
+     "back": "thumbs/history-concordia-salvage-crew-back.webp?v=973c9054646f"
     }
    },
    "source": "Geopop, “Costa Concordia, la ricostruzione del naufragio dal momento dell’impatto alla rimozione del relitto” (YouTube, 2022)",
@@ -55103,8 +55103,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-crimea-1954-gift.html?v=5429ed9ae49e",
     "bytes": 10762,
     "thumbs": {
-     "front": "thumbs/history-crimea-1954-gift-front.webp?v=58f4b16a91d6",
-     "back": "thumbs/history-crimea-1954-gift-back.webp?v=58f4b16a91d6"
+     "front": "thumbs/history-crimea-1954-gift-front.webp?v=501f7dcf75d1",
+     "back": "thumbs/history-crimea-1954-gift-back.webp?v=501f7dcf75d1"
     }
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
@@ -55539,8 +55539,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-dark-web-origin.html?v=41f69025bdaa",
     "bytes": 10118,
     "thumbs": {
-     "front": "thumbs/history-dark-web-origin-front.webp?v=a4802cf59613",
-     "back": "thumbs/history-dark-web-origin-back.webp?v=a4802cf59613"
+     "front": "thumbs/history-dark-web-origin-front.webp?v=06c628a2ace5",
+     "back": "thumbs/history-dark-web-origin-back.webp?v=06c628a2ace5"
     }
    },
    "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
@@ -55583,15 +55583,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-directors-light-sentence.html?v=d5daf092c787",
     "bytes": 25987,
     "thumbs": {
-     "front": "thumbs/history-directors-light-sentence-front.webp?v=4b2413d06e30",
-     "back": "thumbs/history-directors-light-sentence-back.webp?v=4b2413d06e30",
+     "front": "thumbs/history-directors-light-sentence-front.webp?v=1198c31e0e66",
+     "back": "thumbs/history-directors-light-sentence-back.webp?v=1198c31e0e66",
      "ringed": {
-      "front": "thumbs/history-directors-light-sentence-ringed-front.webp?v=19ae3e9938ce",
-      "back": "thumbs/history-directors-light-sentence-ringed-back.webp?v=19ae3e9938ce"
+      "front": "thumbs/history-directors-light-sentence-ringed-front.webp?v=b31a2dc953ce",
+      "back": "thumbs/history-directors-light-sentence-ringed-back.webp?v=b31a2dc953ce"
      },
      "ringed_day": {
-      "front": "thumbs/history-directors-light-sentence-ringed-day-front.webp?v=19ae3e9938ce",
-      "back": "thumbs/history-directors-light-sentence-ringed-day-back.webp?v=19ae3e9938ce"
+      "front": "thumbs/history-directors-light-sentence-ringed-day-front.webp?v=b31a2dc953ce",
+      "back": "thumbs/history-directors-light-sentence-ringed-day-back.webp?v=b31a2dc953ce"
      }
     }
    },
@@ -55634,8 +55634,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-disarm-in-steps.html?v=2a8f89d29f86",
     "bytes": 11227,
     "thumbs": {
-     "front": "thumbs/history-disarm-in-steps-front.webp?v=33b3ab73d6fb",
-     "back": "thumbs/history-disarm-in-steps-back.webp?v=33b3ab73d6fb"
+     "front": "thumbs/history-disarm-in-steps-front.webp?v=9e1ea49ff4b9",
+     "back": "thumbs/history-disarm-in-steps-back.webp?v=9e1ea49ff4b9"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -55677,8 +55677,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-dresden-twelve-bullets.html?v=b4f5aa7bb306",
     "bytes": 8511,
     "thumbs": {
-     "front": "thumbs/history-dresden-twelve-bullets-front.webp?v=dd4a734bbd39",
-     "back": "thumbs/history-dresden-twelve-bullets-back.webp?v=dd4a734bbd39"
+     "front": "thumbs/history-dresden-twelve-bullets-front.webp?v=881e5f230939",
+     "back": "thumbs/history-dresden-twelve-bullets-back.webp?v=881e5f230939"
     }
    },
    "source": "Geopop, “Perché Putin cammina come un pistolero? La vita di Vladimir tra risse, servizi segreti e politica” (YouTube, 2023)",
@@ -55720,8 +55720,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-ecuador-terrorist-label.html?v=6e2ecd854bc2",
     "bytes": 9100,
     "thumbs": {
-     "front": "thumbs/history-ecuador-terrorist-label-front.webp?v=c13f3b0990f1",
-     "back": "thumbs/history-ecuador-terrorist-label-back.webp?v=c13f3b0990f1"
+     "front": "thumbs/history-ecuador-terrorist-label-front.webp?v=e6d268df7d85",
+     "back": "thumbs/history-ecuador-terrorist-label-back.webp?v=e6d268df7d85"
     }
    },
    "source": "Geopop, “L'Ecuador sotto attacco dei narcos. Perché il Paese è in stato d'emergenza e cosa sta succedendo” (YouTube, 2024)",
@@ -55763,8 +55763,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-elephants-foot-dose.html?v=777826e26e86",
     "bytes": 21777,
     "thumbs": {
-     "front": "thumbs/history-elephants-foot-dose-front.webp?v=9767bbb4a39d",
-     "back": "thumbs/history-elephants-foot-dose-back.webp?v=9767bbb4a39d"
+     "front": "thumbs/history-elephants-foot-dose-front.webp?v=91d9bc66dd48",
+     "back": "thumbs/history-elephants-foot-dose-back.webp?v=91d9bc66dd48"
     }
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
@@ -55806,8 +55806,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-elevator-fall-record.html?v=65b8ff77d988",
     "bytes": 10248,
     "thumbs": {
-     "front": "thumbs/history-elevator-fall-record-front.webp?v=1e62f2d6588a",
-     "back": "thumbs/history-elevator-fall-record-back.webp?v=1e62f2d6588a"
+     "front": "thumbs/history-elevator-fall-record-front.webp?v=553fa4c0cfc5",
+     "back": "thumbs/history-elevator-fall-record-back.webp?v=553fa4c0cfc5"
     }
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
@@ -55850,8 +55850,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-ethyl-name-trick.html?v=04caf7e9ca8c",
     "bytes": 7993,
     "thumbs": {
-     "front": "thumbs/history-ethyl-name-trick-front.webp?v=70884a401eeb",
-     "back": "thumbs/history-ethyl-name-trick-back.webp?v=70884a401eeb"
+     "front": "thumbs/history-ethyl-name-trick-front.webp?v=9e22a1f2fcb2",
+     "back": "thumbs/history-ethyl-name-trick-back.webp?v=9e22a1f2fcb2"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -55893,8 +55893,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-fat-man-implosion.html?v=869895210ec9",
     "bytes": 8490,
     "thumbs": {
-     "front": "thumbs/history-fat-man-implosion-front.webp?v=4b806120fd9c",
-     "back": "thumbs/history-fat-man-implosion-back.webp?v=4b806120fd9c"
+     "front": "thumbs/history-fat-man-implosion-front.webp?v=a67764278a39",
+     "back": "thumbs/history-fat-man-implosion-back.webp?v=a67764278a39"
     }
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
@@ -55936,8 +55936,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-firing-squad-return.html?v=0ace1f7ec70c",
     "bytes": 44531,
     "thumbs": {
-     "front": "thumbs/history-firing-squad-return-front.webp?v=6e1d00519f2b",
-     "back": "thumbs/history-firing-squad-return-back.webp?v=6e1d00519f2b"
+     "front": "thumbs/history-firing-squad-return-front.webp?v=e314aa27cc6c",
+     "back": "thumbs/history-firing-squad-return-back.webp?v=e314aa27cc6c"
     }
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
@@ -55979,8 +55979,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-first-plastic-plant.html?v=f4ddf9372886",
     "bytes": 23920,
     "thumbs": {
-     "front": "thumbs/history-first-plastic-plant-front.webp?v=fb4f0b198793",
-     "back": "thumbs/history-first-plastic-plant-back.webp?v=fb4f0b198793"
+     "front": "thumbs/history-first-plastic-plant-front.webp?v=0fc2798b85d4",
+     "back": "thumbs/history-first-plastic-plant-back.webp?v=0fc2798b85d4"
     }
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
@@ -56920,15 +56920,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-franklin-cannon-shutters.html?v=e16c8febe815",
     "bytes": 10101,
     "thumbs": {
-     "front": "thumbs/history-franklin-cannon-shutters-front.webp?v=d43db09c60a1",
-     "back": "thumbs/history-franklin-cannon-shutters-back.webp?v=d43db09c60a1",
+     "front": "thumbs/history-franklin-cannon-shutters-front.webp?v=8d5a10b189ed",
+     "back": "thumbs/history-franklin-cannon-shutters-back.webp?v=8d5a10b189ed",
      "ringed": {
-      "front": "thumbs/history-franklin-cannon-shutters-ringed-front.webp?v=a60cd5fa2a80",
-      "back": "thumbs/history-franklin-cannon-shutters-ringed-back.webp?v=a60cd5fa2a80"
+      "front": "thumbs/history-franklin-cannon-shutters-ringed-front.webp?v=27137a7f535e",
+      "back": "thumbs/history-franklin-cannon-shutters-ringed-back.webp?v=27137a7f535e"
      },
      "ringed_day": {
-      "front": "thumbs/history-franklin-cannon-shutters-ringed-day-front.webp?v=a60cd5fa2a80",
-      "back": "thumbs/history-franklin-cannon-shutters-ringed-day-back.webp?v=a60cd5fa2a80"
+      "front": "thumbs/history-franklin-cannon-shutters-ringed-day-front.webp?v=27137a7f535e",
+      "back": "thumbs/history-franklin-cannon-shutters-ringed-day-back.webp?v=27137a7f535e"
      }
     }
    },
@@ -56971,8 +56971,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-gardening-mines-crib.html?v=2c200faeaa4a",
     "bytes": 10448,
     "thumbs": {
-     "front": "thumbs/history-gardening-mines-crib-front.webp?v=29303dd0fbbf",
-     "back": "thumbs/history-gardening-mines-crib-back.webp?v=29303dd0fbbf"
+     "front": "thumbs/history-gardening-mines-crib-front.webp?v=df72f7fcf0f3",
+     "back": "thumbs/history-gardening-mines-crib-back.webp?v=df72f7fcf0f3"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -57014,8 +57014,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-gaza-kept-controls.html?v=a897425f8213",
     "bytes": 20691,
     "thumbs": {
-     "front": "thumbs/history-gaza-kept-controls-front.webp?v=2853b67e7d4f",
-     "back": "thumbs/history-gaza-kept-controls-back.webp?v=2853b67e7d4f"
+     "front": "thumbs/history-gaza-kept-controls-front.webp?v=d3c617106f6e",
+     "back": "thumbs/history-gaza-kept-controls-back.webp?v=d3c617106f6e"
     }
    },
    "source": "Geopop, “Le ragioni storiche della questione israelo-palestinese. Perché si fanno la guerra? La spiegazione” (YouTube, 2023)",
@@ -57057,8 +57057,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-glass-that-fell.html?v=f65dd1218597",
     "bytes": 15038,
     "thumbs": {
-     "front": "thumbs/history-glass-that-fell-front.webp?v=c6834b1f4ae6",
-     "back": "thumbs/history-glass-that-fell-back.webp?v=c6834b1f4ae6"
+     "front": "thumbs/history-glass-that-fell-front.webp?v=9d9e1b8fc10a",
+     "back": "thumbs/history-glass-that-fell-back.webp?v=9d9e1b8fc10a"
     }
    },
    "source": "Veritasium, “The Most Radioactive Places on Earth” (YouTube, 2014)",
@@ -57100,8 +57100,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-gold-codes-card.html?v=99f28e4be7cd",
     "bytes": 26552,
     "thumbs": {
-     "front": "thumbs/history-gold-codes-card-front.webp?v=5789f1ea62c0",
-     "back": "thumbs/history-gold-codes-card-back.webp?v=5789f1ea62c0"
+     "front": "thumbs/history-gold-codes-card-front.webp?v=146380d961f5",
+     "back": "thumbs/history-gold-codes-card-back.webp?v=146380d961f5"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -57142,8 +57142,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-granite-five-millimetres-5.html?v=032e61253775",
     "bytes": 10787,
     "thumbs": {
-     "front": "thumbs/history-granite-five-millimetres-5-front.webp?v=f0c1a2004b62",
-     "back": "thumbs/history-granite-five-millimetres-5-back.webp?v=f0c1a2004b62"
+     "front": "thumbs/history-granite-five-millimetres-5-front.webp?v=0ccb581844c6",
+     "back": "thumbs/history-granite-five-millimetres-5-back.webp?v=0ccb581844c6"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -57184,8 +57184,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-great-power-war.html?v=51e29acd3860",
     "bytes": 21873,
     "thumbs": {
-     "front": "thumbs/history-great-power-war-front.webp?v=4d4de87466a6",
-     "back": "thumbs/history-great-power-war-back.webp?v=4d4de87466a6"
+     "front": "thumbs/history-great-power-war-front.webp?v=d28f39bf5228",
+     "back": "thumbs/history-great-power-war-back.webp?v=d28f39bf5228"
     }
    },
    "source": "Geopop, “Iran, USA, Israele: come siamo arrivati alla guerra e cosa può succedere adesso” (YouTube, 2026)",
@@ -57227,8 +57227,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-greenland-compact.html?v=9cf930e0a285",
     "bytes": 18228,
     "thumbs": {
-     "front": "thumbs/history-greenland-compact-front.webp?v=1c51aa17d544",
-     "back": "thumbs/history-greenland-compact-back.webp?v=1c51aa17d544"
+     "front": "thumbs/history-greenland-compact-front.webp?v=07531869fd61",
+     "back": "thumbs/history-greenland-compact-back.webp?v=07531869fd61"
     }
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
@@ -57269,8 +57269,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-guayaquil-prison-bars.html?v=b35c57620951",
     "bytes": 20098,
     "thumbs": {
-     "front": "thumbs/history-guayaquil-prison-bars-front.webp?v=4f0de06ca48b",
-     "back": "thumbs/history-guayaquil-prison-bars-back.webp?v=4f0de06ca48b"
+     "front": "thumbs/history-guayaquil-prison-bars-front.webp?v=2fd285c8b77d",
+     "back": "thumbs/history-guayaquil-prison-bars-back.webp?v=2fd285c8b77d"
     }
    },
    "source": "Geopop, “L'Ecuador sotto attacco dei narcos. Perché il Paese è in stato d'emergenza e cosa sta succedendo” (YouTube, 2024)",
@@ -57741,8 +57741,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-hitlers-unbreakable-machine.html?v=eb1177d68586",
     "bytes": 6475,
     "thumbs": {
-     "front": "thumbs/history-hitlers-unbreakable-machine-front.webp?v=7653779e70f0",
-     "back": "thumbs/history-hitlers-unbreakable-machine-back.webp?v=7653779e70f0"
+     "front": "thumbs/history-hitlers-unbreakable-machine-front.webp?v=1154c71cd642",
+     "back": "thumbs/history-hitlers-unbreakable-machine-back.webp?v=1154c71cd642"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -57784,8 +57784,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-hydrogen-wall.html?v=978adac93df0",
     "bytes": 13511,
     "thumbs": {
-     "front": "thumbs/history-hydrogen-wall-front.webp?v=1c2d98d1af46",
-     "back": "thumbs/history-hydrogen-wall-back.webp?v=1c2d98d1af46"
+     "front": "thumbs/history-hydrogen-wall-front.webp?v=300c5238af47",
+     "back": "thumbs/history-hydrogen-wall-back.webp?v=300c5238af47"
     }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
@@ -58853,8 +58853,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-iran-executions-2025.html?v=122b7120e8b0",
     "bytes": 6992,
     "thumbs": {
-     "front": "thumbs/history-iran-executions-2025-front.webp?v=e786e9980239",
-     "back": "thumbs/history-iran-executions-2025-back.webp?v=e786e9980239"
+     "front": "thumbs/history-iran-executions-2025-front.webp?v=b75ce35d22a5",
+     "back": "thumbs/history-iran-executions-2025-back.webp?v=b75ce35d22a5"
     }
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
@@ -58896,8 +58896,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-italy-nuclear-bases.html?v=1376e0703de1",
     "bytes": 34610,
     "thumbs": {
-     "front": "thumbs/history-italy-nuclear-bases-front.webp?v=465d7075a3ee",
-     "back": "thumbs/history-italy-nuclear-bases-back.webp?v=465d7075a3ee"
+     "front": "thumbs/history-italy-nuclear-bases-front.webp?v=16f4d30b2100",
+     "back": "thumbs/history-italy-nuclear-bases-back.webp?v=16f4d30b2100"
     }
    },
    "source": "Geopop, “Perché ci sono così tante basi USA e NATO in Italia? Ecco dove si trovano i 12.000 soldati americani” (YouTube, 2022)",
@@ -58939,15 +58939,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-ivy-mike-blocks.html?v=32bd491cb20d",
     "bytes": 15256,
     "thumbs": {
-     "front": "thumbs/history-ivy-mike-blocks-front.webp?v=0a3993469ddd",
-     "back": "thumbs/history-ivy-mike-blocks-back.webp?v=0a3993469ddd",
+     "front": "thumbs/history-ivy-mike-blocks-front.webp?v=6ffdb49ca794",
+     "back": "thumbs/history-ivy-mike-blocks-back.webp?v=6ffdb49ca794",
      "ringed": {
-      "front": "thumbs/history-ivy-mike-blocks-ringed-front.webp?v=e4d271513908",
-      "back": "thumbs/history-ivy-mike-blocks-ringed-back.webp?v=e4d271513908"
+      "front": "thumbs/history-ivy-mike-blocks-ringed-front.webp?v=1ad8738ecd3c",
+      "back": "thumbs/history-ivy-mike-blocks-ringed-back.webp?v=1ad8738ecd3c"
      },
      "ringed_day": {
-      "front": "thumbs/history-ivy-mike-blocks-ringed-day-front.webp?v=e4d271513908",
-      "back": "thumbs/history-ivy-mike-blocks-ringed-day-back.webp?v=e4d271513908"
+      "front": "thumbs/history-ivy-mike-blocks-ringed-day-front.webp?v=1ad8738ecd3c",
+      "back": "thumbs/history-ivy-mike-blocks-ringed-day-back.webp?v=1ad8738ecd3c"
      }
     }
    },
@@ -58990,8 +58990,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-jack-foley-maps.html?v=93bbfcb41a93",
     "bytes": 26076,
     "thumbs": {
-     "front": "thumbs/history-jack-foley-maps-front.webp?v=0833612a9a2e",
-     "back": "thumbs/history-jack-foley-maps-back.webp?v=0833612a9a2e"
+     "front": "thumbs/history-jack-foley-maps-front.webp?v=6bb2227c6230",
+     "back": "thumbs/history-jack-foley-maps-back.webp?v=6bb2227c6230"
     }
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
@@ -59033,8 +59033,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-kgb-pistolero-walk.html?v=5441aae0706d",
     "bytes": 10393,
     "thumbs": {
-     "front": "thumbs/history-kgb-pistolero-walk-front.webp?v=4673a4af10ff",
-     "back": "thumbs/history-kgb-pistolero-walk-back.webp?v=4673a4af10ff"
+     "front": "thumbs/history-kgb-pistolero-walk-front.webp?v=acfdcddf1ac0",
+     "back": "thumbs/history-kgb-pistolero-walk-back.webp?v=acfdcddf1ac0"
     }
    },
    "source": "Geopop, “Perché Putin cammina come un pistolero? La vita di Vladimir tra risse, servizi segreti e politica” (YouTube, 2023)",
@@ -59076,8 +59076,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-kiev-cradle-rus.html?v=10820f8dd0bb",
     "bytes": 38456,
     "thumbs": {
-     "front": "thumbs/history-kiev-cradle-rus-front.webp?v=7fa91f5fc7b8",
-     "back": "thumbs/history-kiev-cradle-rus-back.webp?v=7fa91f5fc7b8"
+     "front": "thumbs/history-kiev-cradle-rus-front.webp?v=1b9ffde70214",
+     "back": "thumbs/history-kiev-cradle-rus-back.webp?v=1b9ffde70214"
     }
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
@@ -59119,8 +59119,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-kilogram-prefix.html?v=6f6190c8643d",
     "bytes": 22487,
     "thumbs": {
-     "front": "thumbs/history-kilogram-prefix-front.webp?v=856ae5d806d4",
-     "back": "thumbs/history-kilogram-prefix-back.webp?v=856ae5d806d4"
+     "front": "thumbs/history-kilogram-prefix-front.webp?v=e0516b799672",
+     "back": "thumbs/history-kilogram-prefix-back.webp?v=e0516b799672"
     }
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
@@ -59163,8 +59163,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-korean-auschwitz.html?v=2c298abaa9bb",
     "bytes": 8125,
     "thumbs": {
-     "front": "thumbs/history-korean-auschwitz-front.webp?v=59d97e744014",
-     "back": "thumbs/history-korean-auschwitz-back.webp?v=59d97e744014"
+     "front": "thumbs/history-korean-auschwitz-front.webp?v=80d2c56f9b33",
+     "back": "thumbs/history-korean-auschwitz-back.webp?v=80d2c56f9b33"
     }
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
@@ -59207,15 +59207,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-leaded-iq-loss.html?v=4bb91eb6f5fb",
     "bytes": 23906,
     "thumbs": {
-     "front": "thumbs/history-leaded-iq-loss-front.webp?v=c0fffa27e75b",
-     "back": "thumbs/history-leaded-iq-loss-back.webp?v=c0fffa27e75b",
+     "front": "thumbs/history-leaded-iq-loss-front.webp?v=a9a4616bfd76",
+     "back": "thumbs/history-leaded-iq-loss-back.webp?v=a9a4616bfd76",
      "ringed": {
-      "front": "thumbs/history-leaded-iq-loss-ringed-front.webp?v=c97f1663ee9b",
-      "back": "thumbs/history-leaded-iq-loss-ringed-back.webp?v=c97f1663ee9b"
+      "front": "thumbs/history-leaded-iq-loss-ringed-front.webp?v=3a4917a549f0",
+      "back": "thumbs/history-leaded-iq-loss-ringed-back.webp?v=3a4917a549f0"
      },
      "ringed_day": {
-      "front": "thumbs/history-leaded-iq-loss-ringed-day-front.webp?v=c97f1663ee9b",
-      "back": "thumbs/history-leaded-iq-loss-ringed-day-back.webp?v=c97f1663ee9b"
+      "front": "thumbs/history-leaded-iq-loss-ringed-day-front.webp?v=3a4917a549f0",
+      "back": "thumbs/history-leaded-iq-loss-ringed-day-back.webp?v=3a4917a549f0"
      }
     }
    },
@@ -59258,8 +59258,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-little-boy-efficiency.html?v=fc23b48b9a1b",
     "bytes": 24901,
     "thumbs": {
-     "front": "thumbs/history-little-boy-efficiency-front.webp?v=8a8baffa934e",
-     "back": "thumbs/history-little-boy-efficiency-back.webp?v=8a8baffa934e"
+     "front": "thumbs/history-little-boy-efficiency-front.webp?v=7c9f71037044",
+     "back": "thumbs/history-little-boy-efficiency-back.webp?v=7c9f71037044"
     }
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
@@ -59300,8 +59300,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-llull-before-condorcet.html?v=1ac561d9fab1",
     "bytes": 26301,
     "thumbs": {
-     "front": "thumbs/history-llull-before-condorcet-front.webp?v=95a799b0c233",
-     "back": "thumbs/history-llull-before-condorcet-back.webp?v=95a799b0c233"
+     "front": "thumbs/history-llull-before-condorcet-front.webp?v=bcdc1ceef823",
+     "back": "thumbs/history-llull-before-condorcet-back.webp?v=bcdc1ceef823"
     }
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
@@ -60354,8 +60354,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-nagasaki-radiation-fade.html?v=75dd36cd25cf",
     "bytes": 16056,
     "thumbs": {
-     "front": "thumbs/history-nagasaki-radiation-fade-front.webp?v=95f7c650932e",
-     "back": "thumbs/history-nagasaki-radiation-fade-back.webp?v=95f7c650932e"
+     "front": "thumbs/history-nagasaki-radiation-fade-front.webp?v=22ab68e10656",
+     "back": "thumbs/history-nagasaki-radiation-fade-back.webp?v=22ab68e10656"
     }
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
@@ -60397,8 +60397,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-national-redoubt.html?v=91b8deb24fbe",
     "bytes": 21225,
     "thumbs": {
-     "front": "thumbs/history-national-redoubt-front.webp?v=62faeb5e28b8",
-     "back": "thumbs/history-national-redoubt-back.webp?v=62faeb5e28b8"
+     "front": "thumbs/history-national-redoubt-front.webp?v=f8f2ed9d47d3",
+     "back": "thumbs/history-national-redoubt-back.webp?v=f8f2ed9d47d3"
     }
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
@@ -60440,8 +60440,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-nato-nuclear-yes.html?v=856dd015af30",
     "bytes": 10439,
     "thumbs": {
-     "front": "thumbs/history-nato-nuclear-yes-front.webp?v=80a8f0427b40",
-     "back": "thumbs/history-nato-nuclear-yes-back.webp?v=80a8f0427b40"
+     "front": "thumbs/history-nato-nuclear-yes-front.webp?v=942851cd6784",
+     "back": "thumbs/history-nato-nuclear-yes-back.webp?v=942851cd6784"
     }
    },
    "source": "Geopop, “Perché ci sono così tante basi USA e NATO in Italia? Ecco dove si trovano i 12.000 soldati americani” (YouTube, 2022)",
@@ -60483,8 +60483,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-nato-shrinking-cushion.html?v=f81bc577b91b",
     "bytes": 20636,
     "thumbs": {
-     "front": "thumbs/history-nato-shrinking-cushion-front.webp?v=36dfaa806326",
-     "back": "thumbs/history-nato-shrinking-cushion-back.webp?v=36dfaa806326"
+     "front": "thumbs/history-nato-shrinking-cushion-front.webp?v=6ff539e5963f",
+     "back": "thumbs/history-nato-shrinking-cushion-back.webp?v=6ff539e5963f"
     }
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
@@ -60526,8 +60526,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-north-korea-classes.html?v=bacc47a32cc6",
     "bytes": 7422,
     "thumbs": {
-     "front": "thumbs/history-north-korea-classes-front.webp?v=8afbabba56ea",
-     "back": "thumbs/history-north-korea-classes-back.webp?v=8afbabba56ea"
+     "front": "thumbs/history-north-korea-classes-front.webp?v=4f17ca91a9aa",
+     "back": "thumbs/history-north-korea-classes-back.webp?v=4f17ca91a9aa"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -60569,8 +60569,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-north-korea-famine.html?v=da4459277d22",
     "bytes": 6434,
     "thumbs": {
-     "front": "thumbs/history-north-korea-famine-front.webp?v=bbd5e15d79a3",
-     "back": "thumbs/history-north-korea-famine-back.webp?v=bbd5e15d79a3"
+     "front": "thumbs/history-north-korea-famine-front.webp?v=6a63a4847d64",
+     "back": "thumbs/history-north-korea-famine-back.webp?v=6a63a4847d64"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -60612,8 +60612,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-norwegian-rocket-alarm.html?v=22cf4047dfe4",
     "bytes": 28614,
     "thumbs": {
-     "front": "thumbs/history-norwegian-rocket-alarm-front.webp?v=2802c6d3b8bc",
-     "back": "thumbs/history-norwegian-rocket-alarm-back.webp?v=2802c6d3b8bc"
+     "front": "thumbs/history-norwegian-rocket-alarm-front.webp?v=bcac3b3662f0",
+     "back": "thumbs/history-norwegian-rocket-alarm-back.webp?v=bcac3b3662f0"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -60655,8 +60655,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-nsa-gold-codes.html?v=dbee4ff3f324",
     "bytes": 14904,
     "thumbs": {
-     "front": "thumbs/history-nsa-gold-codes-front.webp?v=5babd2b68b8a",
-     "back": "thumbs/history-nsa-gold-codes-back.webp?v=5babd2b68b8a"
+     "front": "thumbs/history-nsa-gold-codes-front.webp?v=831d11d3efd8",
+     "back": "thumbs/history-nsa-gold-codes-back.webp?v=831d11d3efd8"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -61482,8 +61482,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-paradox-of-escalation.html?v=ce29cde250ca",
     "bytes": 15946,
     "thumbs": {
-     "front": "thumbs/history-paradox-of-escalation-front.webp?v=aafc46f03979",
-     "back": "thumbs/history-paradox-of-escalation-back.webp?v=aafc46f03979"
+     "front": "thumbs/history-paradox-of-escalation-front.webp?v=21c0131b32ba",
+     "back": "thumbs/history-paradox-of-escalation-back.webp?v=21c0131b32ba"
     }
    },
    "source": "Geopop, “Iran, USA, Israele: come siamo arrivati alla guerra e cosa può succedere adesso” (YouTube, 2026)",
@@ -61525,8 +61525,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pile-one-reactor.html?v=c060b936b292",
     "bytes": 10646,
     "thumbs": {
-     "front": "thumbs/history-pile-one-reactor-front.webp?v=48fe5008cafd",
-     "back": "thumbs/history-pile-one-reactor-back.webp?v=48fe5008cafd"
+     "front": "thumbs/history-pile-one-reactor-front.webp?v=d118fb3d94fe",
+     "back": "thumbs/history-pile-one-reactor-back.webp?v=d118fb3d94fe"
     }
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
@@ -61979,8 +61979,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pompeii-casts.html?v=63228790f924",
     "bytes": 7411,
     "thumbs": {
-     "front": "thumbs/history-pompeii-casts-front.webp?v=af9967a5ef62",
-     "back": "thumbs/history-pompeii-casts-back.webp?v=af9967a5ef62"
+     "front": "thumbs/history-pompeii-casts-front.webp?v=9b676a67927f",
+     "back": "thumbs/history-pompeii-casts-back.webp?v=9b676a67927f"
     }
    },
    "source": "Geopop, “\"Lo sapevate che i corpi di Pompei in realtà non sono “pietrificati”?” (YouTube, 2026)",
@@ -62023,8 +62023,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pompeii-fire-cloud.html?v=56828e9478e8",
     "bytes": 9986,
     "thumbs": {
-     "front": "thumbs/history-pompeii-fire-cloud-front.webp?v=618b78dad5ba",
-     "back": "thumbs/history-pompeii-fire-cloud-back.webp?v=618b78dad5ba"
+     "front": "thumbs/history-pompeii-fire-cloud-front.webp?v=7bd1316cf73e",
+     "back": "thumbs/history-pompeii-fire-cloud-back.webp?v=7bd1316cf73e"
     }
    },
    "source": "Geopop, “\"Lo sapevate che i corpi di Pompei in realtà non sono “pietrificati”?” (YouTube, 2026)",
@@ -62065,8 +62065,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pompeii-flow-density.html?v=01277ee9abe0",
     "bytes": 8777,
     "thumbs": {
-     "front": "thumbs/history-pompeii-flow-density-front.webp?v=42ac70bf1608",
-     "back": "thumbs/history-pompeii-flow-density-back.webp?v=42ac70bf1608"
+     "front": "thumbs/history-pompeii-flow-density-front.webp?v=a16814f41764",
+     "back": "thumbs/history-pompeii-flow-density-back.webp?v=a16814f41764"
     }
    },
    "source": "Geopop, “\"Lo sapevate che i corpi di Pompei in realtà non sono “pietrificati”?” (YouTube, 2026)",
@@ -62109,8 +62109,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pompeii-pyroclastic-flow.html?v=cd1135a746d1",
     "bytes": 8593,
     "thumbs": {
-     "front": "thumbs/history-pompeii-pyroclastic-flow-front.webp?v=c782c24a87ff",
-     "back": "thumbs/history-pompeii-pyroclastic-flow-back.webp?v=c782c24a87ff"
+     "front": "thumbs/history-pompeii-pyroclastic-flow-front.webp?v=9bd8b79877a0",
+     "back": "thumbs/history-pompeii-pyroclastic-flow-back.webp?v=9bd8b79877a0"
     }
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
@@ -62152,8 +62152,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-popular-mechanics-flaw.html?v=836a81327068",
     "bytes": 18713,
     "thumbs": {
-     "front": "thumbs/history-popular-mechanics-flaw-front.webp?v=3c36dddf29e2",
-     "back": "thumbs/history-popular-mechanics-flaw-back.webp?v=3c36dddf29e2"
+     "front": "thumbs/history-popular-mechanics-flaw-front.webp?v=b9c9c271ae2f",
+     "back": "thumbs/history-popular-mechanics-flaw-back.webp?v=b9c9c271ae2f"
     }
    },
    "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
@@ -62196,8 +62196,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-prison-forced-labour.html?v=54b27ee5884d",
     "bytes": 10484,
     "thumbs": {
-     "front": "thumbs/history-prison-forced-labour-front.webp?v=e0fd84b62f3a",
-     "back": "thumbs/history-prison-forced-labour-back.webp?v=e0fd84b62f3a"
+     "front": "thumbs/history-prison-forced-labour-front.webp?v=3e40e6090e99",
+     "back": "thumbs/history-prison-forced-labour-back.webp?v=3e40e6090e99"
     }
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
@@ -62239,8 +62239,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-putins-domestic-mirror.html?v=91ca143763d6",
     "bytes": 28399,
     "thumbs": {
-     "front": "thumbs/history-putins-domestic-mirror-front.webp?v=9135cb40c1ac",
-     "back": "thumbs/history-putins-domestic-mirror-back.webp?v=9135cb40c1ac"
+     "front": "thumbs/history-putins-domestic-mirror-front.webp?v=436c85b87563",
+     "back": "thumbs/history-putins-domestic-mirror-back.webp?v=436c85b87563"
     }
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
@@ -62281,8 +62281,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pyramid-sun-rays.html?v=790f0beffe3b",
     "bytes": 8699,
     "thumbs": {
-     "front": "thumbs/history-pyramid-sun-rays-front.webp?v=161114a2840a",
-     "back": "thumbs/history-pyramid-sun-rays-back.webp?v=161114a2840a"
+     "front": "thumbs/history-pyramid-sun-rays-front.webp?v=9062400481af",
+     "back": "thumbs/history-pyramid-sun-rays-back.webp?v=9062400481af"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -62325,8 +62325,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pyramid-top-third.html?v=588d48b016fe",
     "bytes": 8988,
     "thumbs": {
-     "front": "thumbs/history-pyramid-top-third-front.webp?v=5631c29b9302",
-     "back": "thumbs/history-pyramid-top-third-back.webp?v=5631c29b9302"
+     "front": "thumbs/history-pyramid-top-third-front.webp?v=45332e0374aa",
+     "back": "thumbs/history-pyramid-top-third-back.webp?v=45332e0374aa"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -62368,8 +62368,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-pyramid-worker-tombs.html?v=f1857fa0b046",
     "bytes": 11416,
     "thumbs": {
-     "front": "thumbs/history-pyramid-worker-tombs-front.webp?v=77e867f110c6",
-     "back": "thumbs/history-pyramid-worker-tombs-back.webp?v=77e867f110c6"
+     "front": "thumbs/history-pyramid-worker-tombs-front.webp?v=8a1b309413d5",
+     "back": "thumbs/history-pyramid-worker-tombs-back.webp?v=8a1b309413d5"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -62410,8 +62410,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-rag-paper-scroll.html?v=471ef1f70487",
     "bytes": 9476,
     "thumbs": {
-     "front": "thumbs/history-rag-paper-scroll-front.webp?v=6dad0fc2e131",
-     "back": "thumbs/history-rag-paper-scroll-back.webp?v=6dad0fc2e131"
+     "front": "thumbs/history-rag-paper-scroll-front.webp?v=036418614912",
+     "back": "thumbs/history-rag-paper-scroll-back.webp?v=036418614912"
     }
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
@@ -62994,8 +62994,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-russia-warhead-share.html?v=a50263040759",
     "bytes": 6278,
     "thumbs": {
-     "front": "thumbs/history-russia-warhead-share-front.webp?v=1987b6c05922",
-     "back": "thumbs/history-russia-warhead-share-back.webp?v=1987b6c05922"
+     "front": "thumbs/history-russia-warhead-share-front.webp?v=aa2601ffbed7",
+     "back": "thumbs/history-russia-warhead-share-back.webp?v=aa2601ffbed7"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -63037,8 +63037,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-san-marino-appeals.html?v=b7b7abd369c7",
     "bytes": 12568,
     "thumbs": {
-     "front": "thumbs/history-san-marino-appeals-front.webp?v=bb11044f0d0a",
-     "back": "thumbs/history-san-marino-appeals-back.webp?v=bb11044f0d0a"
+     "front": "thumbs/history-san-marino-appeals-front.webp?v=10b0b8b0d7d8",
+     "back": "thumbs/history-san-marino-appeals-back.webp?v=10b0b8b0d7d8"
     }
    },
    "source": "Geopop, “Perché esiste la Repubblica di San Marino e come mai non è mai entrata a far parte dell'Italia?” (YouTube, 2023)",
@@ -63079,8 +63079,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-san-marino-small.html?v=aa777139d5f2",
     "bytes": 9054,
     "thumbs": {
-     "front": "thumbs/history-san-marino-small-front.webp?v=15b5236b8b35",
-     "back": "thumbs/history-san-marino-small-back.webp?v=15b5236b8b35"
+     "front": "thumbs/history-san-marino-small-front.webp?v=0b8af90ea5a4",
+     "back": "thumbs/history-san-marino-small-back.webp?v=0b8af90ea5a4"
     }
    },
    "source": "Geopop, “Perché esiste la Repubblica di San Marino e come mai non è mai entrata a far parte dell'Italia?” (YouTube, 2023)",
@@ -63122,8 +63122,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-sand-to-sword.html?v=1eeda9fcd5dd",
     "bytes": 10976,
     "thumbs": {
-     "front": "thumbs/history-sand-to-sword-front.webp?v=fca6a49f0785",
-     "back": "thumbs/history-sand-to-sword-back.webp?v=fca6a49f0785"
+     "front": "thumbs/history-sand-to-sword-front.webp?v=d2d44a0029ec",
+     "back": "thumbs/history-sand-to-sword-back.webp?v=d2d44a0029ec"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -63165,8 +63165,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-senna-suspension-fragment.html?v=a623aacda11d",
     "bytes": 10490,
     "thumbs": {
-     "front": "thumbs/history-senna-suspension-fragment-front.webp?v=84ed4e9c2a1b",
-     "back": "thumbs/history-senna-suspension-fragment-back.webp?v=84ed4e9c2a1b"
+     "front": "thumbs/history-senna-suspension-fragment-front.webp?v=b4333895bedc",
+     "back": "thumbs/history-senna-suspension-fragment-back.webp?v=b4333895bedc"
     }
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
@@ -63209,8 +63209,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-senna-throttle-lift.html?v=6f02d15f239f",
     "bytes": 7921,
     "thumbs": {
-     "front": "thumbs/history-senna-throttle-lift-front.webp?v=93e7c5fd3e9c",
-     "back": "thumbs/history-senna-throttle-lift-back.webp?v=93e7c5fd3e9c"
+     "front": "thumbs/history-senna-throttle-lift-front.webp?v=6d12fe5642fa",
+     "back": "thumbs/history-senna-throttle-lift-back.webp?v=6d12fe5642fa"
     }
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
@@ -63253,8 +63253,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-shield-or-dove.html?v=2260f7111d0b",
     "bytes": 20745,
     "thumbs": {
-     "front": "thumbs/history-shield-or-dove-front.webp?v=4d393b983070",
-     "back": "thumbs/history-shield-or-dove-back.webp?v=4d393b983070"
+     "front": "thumbs/history-shield-or-dove-front.webp?v=a1ea29a8d038",
+     "back": "thumbs/history-shield-or-dove-back.webp?v=a1ea29a8d038"
     }
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
@@ -63295,8 +63295,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-silent-death-penalty.html?v=da3427a725c4",
     "bytes": 5894,
     "thumbs": {
-     "front": "thumbs/history-silent-death-penalty-front.webp?v=0cf1d2c6938d",
-     "back": "thumbs/history-silent-death-penalty-back.webp?v=0cf1d2c6938d"
+     "front": "thumbs/history-silent-death-penalty-front.webp?v=3c35ffcf7fcc",
+     "back": "thumbs/history-silent-death-penalty-back.webp?v=3c35ffcf7fcc"
     }
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
@@ -63338,8 +63338,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-silk-road-sentence.html?v=aeef67bbaeed",
     "bytes": 20192,
     "thumbs": {
-     "front": "thumbs/history-silk-road-sentence-front.webp?v=378f0885e28e",
-     "back": "thumbs/history-silk-road-sentence-back.webp?v=378f0885e28e"
+     "front": "thumbs/history-silk-road-sentence-front.webp?v=b61fb1d6d075",
+     "back": "thumbs/history-silk-road-sentence-back.webp?v=b61fb1d6d075"
     }
    },
    "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
@@ -63381,8 +63381,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-soviet-bomb-isotopes.html?v=61e57ca3d16a",
     "bytes": 8674,
     "thumbs": {
-     "front": "thumbs/history-soviet-bomb-isotopes-front.webp?v=edd8c9b054ae",
-     "back": "thumbs/history-soviet-bomb-isotopes-back.webp?v=edd8c9b054ae"
+     "front": "thumbs/history-soviet-bomb-isotopes-front.webp?v=51a0a575add9",
+     "back": "thumbs/history-soviet-bomb-isotopes-back.webp?v=51a0a575add9"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -63424,8 +63424,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-soviet-lifeline-cut.html?v=b2aa33979534",
     "bytes": 9240,
     "thumbs": {
-     "front": "thumbs/history-soviet-lifeline-cut-front.webp?v=a11d0f5d2b0d",
-     "back": "thumbs/history-soviet-lifeline-cut-back.webp?v=a11d0f5d2b0d"
+     "front": "thumbs/history-soviet-lifeline-cut-front.webp?v=3296871910e4",
+     "back": "thumbs/history-soviet-lifeline-cut-back.webp?v=3296871910e4"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -63467,8 +63467,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-sperm-whale-oil.html?v=01fcb4f853b5",
     "bytes": 7127,
     "thumbs": {
-     "front": "thumbs/history-sperm-whale-oil-front.webp?v=8d7c55787897",
-     "back": "thumbs/history-sperm-whale-oil-back.webp?v=8d7c55787897"
+     "front": "thumbs/history-sperm-whale-oil-front.webp?v=db37e18832a7",
+     "back": "thumbs/history-sperm-whale-oil-back.webp?v=db37e18832a7"
     }
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
@@ -63897,8 +63897,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-straight-ramp-waste.html?v=f3bc3b5c91ea",
     "bytes": 8671,
     "thumbs": {
-     "front": "thumbs/history-straight-ramp-waste-front.webp?v=f63e6a9c5fd0",
-     "back": "thumbs/history-straight-ramp-waste-back.webp?v=f63e6a9c5fd0"
+     "front": "thumbs/history-straight-ramp-waste-front.webp?v=6efbfa5ad331",
+     "back": "thumbs/history-straight-ramp-waste-back.webp?v=6efbfa5ad331"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -63942,8 +63942,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-swiss-axis-shells.html?v=8a6b3d21634e",
     "bytes": 11661,
     "thumbs": {
-     "front": "thumbs/history-swiss-axis-shells-front.webp?v=090a4ecff3ef",
-     "back": "thumbs/history-swiss-axis-shells-back.webp?v=090a4ecff3ef"
+     "front": "thumbs/history-swiss-axis-shells-front.webp?v=f7b9b9423984",
+     "back": "thumbs/history-swiss-axis-shells-back.webp?v=f7b9b9423984"
     }
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
@@ -63985,8 +63985,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-swiss-cushion-state.html?v=11ed179f4660",
     "bytes": 9097,
     "thumbs": {
-     "front": "thumbs/history-swiss-cushion-state-front.webp?v=a9f6c4f1d2ce",
-     "back": "thumbs/history-swiss-cushion-state-back.webp?v=a9f6c4f1d2ce"
+     "front": "thumbs/history-swiss-cushion-state-front.webp?v=0e31813f64a1",
+     "back": "thumbs/history-swiss-cushion-state-back.webp?v=0e31813f64a1"
     }
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
@@ -64028,8 +64028,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-swiss-nazi-gold.html?v=43bf39075901",
     "bytes": 8782,
     "thumbs": {
-     "front": "thumbs/history-swiss-nazi-gold-front.webp?v=2e13c91459e4",
-     "back": "thumbs/history-swiss-nazi-gold-back.webp?v=2e13c91459e4"
+     "front": "thumbs/history-swiss-nazi-gold-front.webp?v=bd9c83e0a98f",
+     "back": "thumbs/history-swiss-nazi-gold-back.webp?v=bd9c83e0a98f"
     }
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
@@ -64471,15 +64471,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-three-deadly-inventions.html?v=5a6531ab2689",
     "bytes": 21365,
     "thumbs": {
-     "front": "thumbs/history-three-deadly-inventions-front.webp?v=eb960e2a3e3b",
-     "back": "thumbs/history-three-deadly-inventions-back.webp?v=eb960e2a3e3b",
+     "front": "thumbs/history-three-deadly-inventions-front.webp?v=3df15120d7a7",
+     "back": "thumbs/history-three-deadly-inventions-back.webp?v=3df15120d7a7",
      "ringed": {
-      "front": "thumbs/history-three-deadly-inventions-ringed-front.webp?v=91aa70a1ba85",
-      "back": "thumbs/history-three-deadly-inventions-ringed-back.webp?v=91aa70a1ba85"
+      "front": "thumbs/history-three-deadly-inventions-ringed-front.webp?v=e1c7e22e8f68",
+      "back": "thumbs/history-three-deadly-inventions-ringed-back.webp?v=e1c7e22e8f68"
      },
      "ringed_day": {
-      "front": "thumbs/history-three-deadly-inventions-ringed-day-front.webp?v=91aa70a1ba85",
-      "back": "thumbs/history-three-deadly-inventions-ringed-day-back.webp?v=91aa70a1ba85"
+      "front": "thumbs/history-three-deadly-inventions-ringed-day-front.webp?v=e1c7e22e8f68",
+      "back": "thumbs/history-three-deadly-inventions-ringed-day-back.webp?v=e1c7e22e8f68"
      }
     }
    },
@@ -64521,8 +64521,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-titanic-lifeboat-shortfall.html?v=2473f5cb4433",
     "bytes": 7123,
     "thumbs": {
-     "front": "thumbs/history-titanic-lifeboat-shortfall-front.webp?v=28c27f8ff8f2",
-     "back": "thumbs/history-titanic-lifeboat-shortfall-back.webp?v=28c27f8ff8f2"
+     "front": "thumbs/history-titanic-lifeboat-shortfall-front.webp?v=67d7766b80fe",
+     "back": "thumbs/history-titanic-lifeboat-shortfall-back.webp?v=67d7766b80fe"
     }
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
@@ -64564,8 +64564,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-titanic-open-bulkheads.html?v=36fd2f9ce97d",
     "bytes": 8204,
     "thumbs": {
-     "front": "thumbs/history-titanic-open-bulkheads-front.webp?v=474352366f03",
-     "back": "thumbs/history-titanic-open-bulkheads-back.webp?v=474352366f03"
+     "front": "thumbs/history-titanic-open-bulkheads-front.webp?v=91ac0a42b9a8",
+     "back": "thumbs/history-titanic-open-bulkheads-back.webp?v=91ac0a42b9a8"
     }
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
@@ -64607,8 +64607,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-titanic-propeller-lever.html?v=b82cd8b6d69d",
     "bytes": 12236,
     "thumbs": {
-     "front": "thumbs/history-titanic-propeller-lever-front.webp?v=9203df5db574",
-     "back": "thumbs/history-titanic-propeller-lever-back.webp?v=9203df5db574"
+     "front": "thumbs/history-titanic-propeller-lever-front.webp?v=c6621731c71b",
+     "back": "thumbs/history-titanic-propeller-lever-back.webp?v=c6621731c71b"
     }
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
@@ -64651,8 +64651,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-towers-sway-30cm.html?v=5c3c09818fb5",
     "bytes": 8223,
     "thumbs": {
-     "front": "thumbs/history-towers-sway-30cm-front.webp?v=a687d48c1dbb",
-     "back": "thumbs/history-towers-sway-30cm-back.webp?v=a687d48c1dbb"
+     "front": "thumbs/history-towers-sway-30cm-front.webp?v=6e779b20bd31",
+     "back": "thumbs/history-towers-sway-30cm-back.webp?v=6e779b20bd31"
     }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
@@ -64695,8 +64695,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-trieste-window-crack.html?v=e02f0d8349b5",
     "bytes": 12120,
     "thumbs": {
-     "front": "thumbs/history-trieste-window-crack-front.webp?v=689b0b2b0ccd",
-     "back": "thumbs/history-trieste-window-crack-back.webp?v=689b0b2b0ccd"
+     "front": "thumbs/history-trieste-window-crack-front.webp?v=b81f4165b8da",
+     "back": "thumbs/history-trieste-window-crack-back.webp?v=b81f4165b8da"
     }
    },
    "source": "Geopop, “Scendere a 10.900 m di profondità nella Fossa delle Marianne: l’impresa del Batiscafo Trieste” (YouTube, 2024)",
@@ -64738,15 +64738,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-tsar-cloud-height.html?v=914c8c8b0022",
     "bytes": 18358,
     "thumbs": {
-     "front": "thumbs/history-tsar-cloud-height-front.webp?v=b6be2cc7b4a6",
-     "back": "thumbs/history-tsar-cloud-height-back.webp?v=b6be2cc7b4a6",
+     "front": "thumbs/history-tsar-cloud-height-front.webp?v=e91e0b21f935",
+     "back": "thumbs/history-tsar-cloud-height-back.webp?v=e91e0b21f935",
      "ringed": {
-      "front": "thumbs/history-tsar-cloud-height-ringed-front.webp?v=5e1770c370d5",
-      "back": "thumbs/history-tsar-cloud-height-ringed-back.webp?v=5e1770c370d5"
+      "front": "thumbs/history-tsar-cloud-height-ringed-front.webp?v=4ee4b8d8405f",
+      "back": "thumbs/history-tsar-cloud-height-ringed-back.webp?v=4ee4b8d8405f"
      },
      "ringed_day": {
-      "front": "thumbs/history-tsar-cloud-height-ringed-day-front.webp?v=5e1770c370d5",
-      "back": "thumbs/history-tsar-cloud-height-ringed-day-back.webp?v=5e1770c370d5"
+      "front": "thumbs/history-tsar-cloud-height-ringed-day-front.webp?v=4ee4b8d8405f",
+      "back": "thumbs/history-tsar-cloud-height-ringed-day-back.webp?v=4ee4b8d8405f"
      }
     }
    },
@@ -64789,8 +64789,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-turing-weather-crib.html?v=42d247a32772",
     "bytes": 17683,
     "thumbs": {
-     "front": "thumbs/history-turing-weather-crib-front.webp?v=be61d18f6b7a",
-     "back": "thumbs/history-turing-weather-crib-back.webp?v=be61d18f6b7a"
+     "front": "thumbs/history-turing-weather-crib-front.webp?v=35402dfe5685",
+     "back": "thumbs/history-turing-weather-crib-back.webp?v=35402dfe5685"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -64832,8 +64832,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-un-partition-scale.html?v=6b14ad06341e",
     "bytes": 18405,
     "thumbs": {
-     "front": "thumbs/history-un-partition-scale-front.webp?v=0ca2d78a9ed2",
-     "back": "thumbs/history-un-partition-scale-back.webp?v=0ca2d78a9ed2"
+     "front": "thumbs/history-un-partition-scale-front.webp?v=a31ebdeda3cd",
+     "back": "thumbs/history-un-partition-scale-back.webp?v=a31ebdeda3cd"
     }
    },
    "source": "Geopop, “Le ragioni storiche della questione israelo-palestinese. Perché si fanno la guerra? La spiegazione” (YouTube, 2023)",
@@ -64875,8 +64875,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-us-iran-axis.html?v=156bdb668fbb",
     "bytes": 8509,
     "thumbs": {
-     "front": "thumbs/history-us-iran-axis-front.webp?v=5b22717b769a",
-     "back": "thumbs/history-us-iran-axis-back.webp?v=5b22717b769a"
+     "front": "thumbs/history-us-iran-axis-front.webp?v=22663ce90e10",
+     "back": "thumbs/history-us-iran-axis-back.webp?v=22663ce90e10"
     }
    },
    "source": "Geopop, “Iran, USA, Israele: come siamo arrivati alla guerra e cosa può succedere adesso” (YouTube, 2026)",
@@ -64919,8 +64919,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-us-warhead-inventory.html?v=6cd6a485c8c2",
     "bytes": 7623,
     "thumbs": {
-     "front": "thumbs/history-us-warhead-inventory-front.webp?v=cd8e5a6b821e",
-     "back": "thumbs/history-us-warhead-inventory-back.webp?v=cd8e5a6b821e"
+     "front": "thumbs/history-us-warhead-inventory-front.webp?v=0541276993d8",
+     "back": "thumbs/history-us-warhead-inventory-back.webp?v=0541276993d8"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -64963,15 +64963,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-vajont-four-minutes.html?v=0e48c11c63ce",
     "bytes": 25211,
     "thumbs": {
-     "front": "thumbs/history-vajont-four-minutes-front.webp?v=72508b1ba2a6",
-     "back": "thumbs/history-vajont-four-minutes-back.webp?v=72508b1ba2a6",
+     "front": "thumbs/history-vajont-four-minutes-front.webp?v=20b372037f59",
+     "back": "thumbs/history-vajont-four-minutes-back.webp?v=20b372037f59",
      "ringed": {
-      "front": "thumbs/history-vajont-four-minutes-ringed-front.webp?v=8111c1881167",
-      "back": "thumbs/history-vajont-four-minutes-ringed-back.webp?v=8111c1881167"
+      "front": "thumbs/history-vajont-four-minutes-ringed-front.webp?v=66b988ddd7e1",
+      "back": "thumbs/history-vajont-four-minutes-ringed-back.webp?v=66b988ddd7e1"
      },
      "ringed_day": {
-      "front": "thumbs/history-vajont-four-minutes-ringed-day-front.webp?v=8111c1881167",
-      "back": "thumbs/history-vajont-four-minutes-ringed-day-back.webp?v=8111c1881167"
+      "front": "thumbs/history-vajont-four-minutes-ringed-day-front.webp?v=66b988ddd7e1",
+      "back": "thumbs/history-vajont-four-minutes-ringed-day-back.webp?v=66b988ddd7e1"
      }
     }
    },
@@ -65014,8 +65014,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-vajont-lake-710.html?v=0e3ad0dc3727",
     "bytes": 9148,
     "thumbs": {
-     "front": "thumbs/history-vajont-lake-710-front.webp?v=96ca6eb43e71",
-     "back": "thumbs/history-vajont-lake-710-back.webp?v=96ca6eb43e71"
+     "front": "thumbs/history-vajont-lake-710-front.webp?v=6ddc76f9925c",
+     "back": "thumbs/history-vajont-lake-710-back.webp?v=6ddc76f9925c"
     }
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
@@ -65057,8 +65057,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-vesuvius-first-film.html?v=70d42ef87c1f",
     "bytes": 11039,
     "thumbs": {
-     "front": "thumbs/history-vesuvius-first-film-front.webp?v=f3389105f730",
-     "back": "thumbs/history-vesuvius-first-film-back.webp?v=f3389105f730"
+     "front": "thumbs/history-vesuvius-first-film-front.webp?v=6ddd425e8e42",
+     "back": "thumbs/history-vesuvius-first-film-back.webp?v=6ddd425e8e42"
     }
    },
    "source": "Geopop, “Eruzione del Vesuvio del 1944: la ricostruzione dell'ultimo evento eruttivo” (YouTube, 2022)",
@@ -65101,8 +65101,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-walled-city-crowd.html?v=2934933cb690",
     "bytes": 17459,
     "thumbs": {
-     "front": "thumbs/history-walled-city-crowd-front.webp?v=9791137b2b14",
-     "back": "thumbs/history-walled-city-crowd-back.webp?v=9791137b2b14"
+     "front": "thumbs/history-walled-city-crowd-front.webp?v=196657bad188",
+     "back": "thumbs/history-walled-city-crowd-back.webp?v=196657bad188"
     }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
@@ -65145,8 +65145,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-weighing-the-air.html?v=885daa1536d8",
     "bytes": 16017,
     "thumbs": {
-     "front": "thumbs/history-weighing-the-air-front.webp?v=395599403bdb",
-     "back": "thumbs/history-weighing-the-air-back.webp?v=395599403bdb"
+     "front": "thumbs/history-weighing-the-air-front.webp?v=f0e400b359df",
+     "back": "thumbs/history-weighing-the-air-back.webp?v=f0e400b359df"
     }
    },
    "source": "Veritasium, “World's Longest Straw” (YouTube, 2012)",
@@ -65188,8 +65188,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-welchman-diagonal-board.html?v=afb68b1a3419",
     "bytes": 8743,
     "thumbs": {
-     "front": "thumbs/history-welchman-diagonal-board-front.webp?v=15be3f77eee3",
-     "back": "thumbs/history-welchman-diagonal-board-back.webp?v=15be3f77eee3"
+     "front": "thumbs/history-welchman-diagonal-board-front.webp?v=894c083c16ae",
+     "back": "thumbs/history-welchman-diagonal-board-back.webp?v=894c083c16ae"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -65231,8 +65231,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/history-wet-sand-sled.html?v=55cd0eac70c0",
     "bytes": 11167,
     "thumbs": {
-     "front": "thumbs/history-wet-sand-sled-front.webp?v=7fb633f6a930",
-     "back": "thumbs/history-wet-sand-sled-back.webp?v=7fb633f6a930"
+     "front": "thumbs/history-wet-sand-sled-front.webp?v=6a108bd021bf",
+     "back": "thumbs/history-wet-sand-sled-back.webp?v=6a108bd021bf"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -65425,8 +65425,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-acetaldehyde-liver.html?v=22851f2dd3f1",
     "bytes": 27772,
     "thumbs": {
-     "front": "thumbs/human_body-acetaldehyde-liver-front.webp?v=392f3512aeb8",
-     "back": "thumbs/human_body-acetaldehyde-liver-back.webp?v=392f3512aeb8"
+     "front": "thumbs/human_body-acetaldehyde-liver-front.webp?v=00e01de66d1e",
+     "back": "thumbs/human_body-acetaldehyde-liver-back.webp?v=00e01de66d1e"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -65580,8 +65580,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-alcohol-heat-loss.html?v=1cf1dd792533",
     "bytes": 11005,
     "thumbs": {
-     "front": "thumbs/human_body-alcohol-heat-loss-front.webp?v=bc3170fb7ace",
-     "back": "thumbs/human_body-alcohol-heat-loss-back.webp?v=bc3170fb7ace"
+     "front": "thumbs/human_body-alcohol-heat-loss-front.webp?v=61032a75b853",
+     "back": "thumbs/human_body-alcohol-heat-loss-back.webp?v=61032a75b853"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
@@ -65623,8 +65623,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-alcohol-neuron-apoptosis.html?v=7fc35c2c5f38",
     "bytes": 8285,
     "thumbs": {
-     "front": "thumbs/human_body-alcohol-neuron-apoptosis-front.webp?v=5bdf68ad0fd3",
-     "back": "thumbs/human_body-alcohol-neuron-apoptosis-back.webp?v=5bdf68ad0fd3"
+     "front": "thumbs/human_body-alcohol-neuron-apoptosis-front.webp?v=577fe197f796",
+     "back": "thumbs/human_body-alcohol-neuron-apoptosis-back.webp?v=577fe197f796"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
@@ -65667,8 +65667,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-alcohol-synapse.html?v=a8809974b578",
     "bytes": 15797,
     "thumbs": {
-     "front": "thumbs/human_body-alcohol-synapse-front.webp?v=7b7f8995c344",
-     "back": "thumbs/human_body-alcohol-synapse-back.webp?v=7b7f8995c344"
+     "front": "thumbs/human_body-alcohol-synapse-front.webp?v=f1b7dd906039",
+     "back": "thumbs/human_body-alcohol-synapse-back.webp?v=f1b7dd906039"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
@@ -65848,8 +65848,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-antiperspirant-pore-plug.html?v=e6dc609d0597",
     "bytes": 9248,
     "thumbs": {
-     "front": "thumbs/human_body-antiperspirant-pore-plug-front.webp?v=81d3e123d998",
-     "back": "thumbs/human_body-antiperspirant-pore-plug-back.webp?v=81d3e123d998"
+     "front": "thumbs/human_body-antiperspirant-pore-plug-front.webp?v=b955e9120093",
+     "back": "thumbs/human_body-antiperspirant-pore-plug-back.webp?v=b955e9120093"
     }
    },
    "source": "Geopop, “Deodorante o antitraspirante? Come funzionano i sali di alluminio e perché non dobbiamo preoccuparci” (YouTube, 2025)",
@@ -66420,8 +66420,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-blastocyst-membrane-shield.html?v=fb2a6bde93e2",
     "bytes": 8532,
     "thumbs": {
-     "front": "thumbs/human_body-blastocyst-membrane-shield-front.webp?v=da39e2d3f242",
-     "back": "thumbs/human_body-blastocyst-membrane-shield-back.webp?v=da39e2d3f242"
+     "front": "thumbs/human_body-blastocyst-membrane-shield-front.webp?v=177db77ec7d5",
+     "back": "thumbs/human_body-blastocyst-membrane-shield-back.webp?v=177db77ec7d5"
     }
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
@@ -67338,8 +67338,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-bone-powder-texture.html?v=93d7f016fe25",
     "bytes": 7594,
     "thumbs": {
-     "front": "thumbs/human_body-bone-powder-texture-front.webp?v=fef5cfdac471",
-     "back": "thumbs/human_body-bone-powder-texture-back.webp?v=fef5cfdac471"
+     "front": "thumbs/human_body-bone-powder-texture-front.webp?v=4c33e878e00a",
+     "back": "thumbs/human_body-bone-powder-texture-back.webp?v=4c33e878e00a"
     }
    },
    "source": "Geopop, “Come avviene la cremazione dal punto di vista tecnico” (YouTube, 2022)",
@@ -68939,8 +68939,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-caffeine-steals-seat.html?v=1bcb88b4f392",
     "bytes": 8476,
     "thumbs": {
-     "front": "thumbs/human_body-caffeine-steals-seat-front.webp?v=4413e381e0e7",
-     "back": "thumbs/human_body-caffeine-steals-seat-back.webp?v=4413e381e0e7"
+     "front": "thumbs/human_body-caffeine-steals-seat-front.webp?v=eebd0a47ca6b",
+     "back": "thumbs/human_body-caffeine-steals-seat-back.webp?v=eebd0a47ca6b"
     }
    },
    "source": "Geopop, “Ho bevuto 4 caffè tutti insieme: gli effetti della caffeina sul corpo umano e sul cervello” (YouTube, 2024)",
@@ -69707,8 +69707,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-coca-hunger-thirst.html?v=125d5bb762e4",
     "bytes": 8087,
     "thumbs": {
-     "front": "thumbs/human_body-coca-hunger-thirst-front.webp?v=e2c2724a83fa",
-     "back": "thumbs/human_body-coca-hunger-thirst-back.webp?v=e2c2724a83fa"
+     "front": "thumbs/human_body-coca-hunger-thirst-front.webp?v=00fa89a4a4fd",
+     "back": "thumbs/human_body-coca-hunger-thirst-back.webp?v=00fa89a4a4fd"
     }
    },
    "source": "Geopop, “Viaggio a Potosi, nella miniera d'argento boliviana: una realtá sconcertante” (YouTube, 2019)",
@@ -69750,8 +69750,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-collapse-outruns-brain.html?v=de36f16c96fb",
     "bytes": 8843,
     "thumbs": {
-     "front": "thumbs/human_body-collapse-outruns-brain-front.webp?v=0c559bf6d761",
-     "back": "thumbs/human_body-collapse-outruns-brain-back.webp?v=0c559bf6d761"
+     "front": "thumbs/human_body-collapse-outruns-brain-front.webp?v=1cf45299cdc7",
+     "back": "thumbs/human_body-collapse-outruns-brain-back.webp?v=1cf45299cdc7"
     }
    },
    "source": "Geopop, “Quanto tempo è durata l'implosione del Titan e perché si è verificata solo alla 5a immersione?” (YouTube, 2023)",
@@ -70428,8 +70428,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-dream-switch.html?v=259a01228872",
     "bytes": 21721,
     "thumbs": {
-     "front": "thumbs/human_body-dream-switch-front.webp?v=2cb67cbf4e2b",
-     "back": "thumbs/human_body-dream-switch-back.webp?v=2cb67cbf4e2b"
+     "front": "thumbs/human_body-dream-switch-front.webp?v=7dba831533ce",
+     "back": "thumbs/human_body-dream-switch-back.webp?v=7dba831533ce"
     }
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
@@ -70471,8 +70471,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-egg-breaks-spell.html?v=d21217a6880b",
     "bytes": 10203,
     "thumbs": {
-     "front": "thumbs/human_body-egg-breaks-spell-front.webp?v=8c7cfae33232",
-     "back": "thumbs/human_body-egg-breaks-spell-back.webp?v=8c7cfae33232"
+     "front": "thumbs/human_body-egg-breaks-spell-front.webp?v=82c46cc963dd",
+     "back": "thumbs/human_body-egg-breaks-spell-back.webp?v=82c46cc963dd"
     }
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
@@ -70514,8 +70514,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-egg-chemical-call.html?v=fdec4d2d16e7",
     "bytes": 11743,
     "thumbs": {
-     "front": "thumbs/human_body-egg-chemical-call-front.webp?v=d9e89b0beede",
-     "back": "thumbs/human_body-egg-chemical-call-back.webp?v=d9e89b0beede"
+     "front": "thumbs/human_body-egg-chemical-call-front.webp?v=8e15eef88997",
+     "back": "thumbs/human_body-egg-chemical-call-back.webp?v=8e15eef88997"
     }
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
@@ -70669,8 +70669,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-final-push-phase.html?v=8e4a62d7fbce",
     "bytes": 10133,
     "thumbs": {
-     "front": "thumbs/human_body-final-push-phase-front.webp?v=36053b111104",
-     "back": "thumbs/human_body-final-push-phase-back.webp?v=36053b111104"
+     "front": "thumbs/human_body-final-push-phase-front.webp?v=ad17078bdc07",
+     "back": "thumbs/human_body-final-push-phase-back.webp?v=ad17078bdc07"
     }
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
@@ -71198,8 +71198,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-forgotten-dreams.html?v=042120f5447f",
     "bytes": 10798,
     "thumbs": {
-     "front": "thumbs/human_body-forgotten-dreams-front.webp?v=5679fda5016c",
-     "back": "thumbs/human_body-forgotten-dreams-back.webp?v=5679fda5016c"
+     "front": "thumbs/human_body-forgotten-dreams-front.webp?v=e2ce59b8d64e",
+     "back": "thumbs/human_body-forgotten-dreams-back.webp?v=e2ce59b8d64e"
     }
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
@@ -71241,8 +71241,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-freedive-hardest-depth.html?v=24f6c8f46bef",
     "bytes": 10402,
     "thumbs": {
-     "front": "thumbs/human_body-freedive-hardest-depth-front.webp?v=337378cc3c17",
-     "back": "thumbs/human_body-freedive-hardest-depth-back.webp?v=337378cc3c17"
+     "front": "thumbs/human_body-freedive-hardest-depth-front.webp?v=d700d4a44caa",
+     "back": "thumbs/human_body-freedive-hardest-depth-back.webp?v=d700d4a44caa"
     }
    },
    "source": "Geopop, “Immergersi in apnea a 100 metri di profondità. Le tecniche del freediving con Antonio Mogavero” (YouTube, 2022)",
@@ -71284,8 +71284,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-freediving-burning-phase.html?v=37da6ab32ff5",
     "bytes": 12895,
     "thumbs": {
-     "front": "thumbs/human_body-freediving-burning-phase-front.webp?v=fd116eb5e84a",
-     "back": "thumbs/human_body-freediving-burning-phase-back.webp?v=fd116eb5e84a"
+     "front": "thumbs/human_body-freediving-burning-phase-front.webp?v=151d1192debb",
+     "back": "thumbs/human_body-freediving-burning-phase-back.webp?v=151d1192debb"
     }
    },
    "source": "Geopop, “Immergersi in apnea a 100 metri di profondità. Le tecniche del freediving con Antonio Mogavero” (YouTube, 2022)",
@@ -72095,8 +72095,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-habits-mark-genes.html?v=1893bc3244a7",
     "bytes": 26814,
     "thumbs": {
-     "front": "thumbs/human_body-habits-mark-genes-front.webp?v=e8de6adda42a",
-     "back": "thumbs/human_body-habits-mark-genes-back.webp?v=e8de6adda42a"
+     "front": "thumbs/human_body-habits-mark-genes-front.webp?v=613f744fc0f6",
+     "back": "thumbs/human_body-habits-mark-genes-back.webp?v=613f744fc0f6"
     }
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
@@ -72139,8 +72139,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-hangover-headache-dehydration.html?v=e7e890c7c09d",
     "bytes": 8409,
     "thumbs": {
-     "front": "thumbs/human_body-hangover-headache-dehydration-front.webp?v=1425559072e9",
-     "back": "thumbs/human_body-hangover-headache-dehydration-back.webp?v=1425559072e9"
+     "front": "thumbs/human_body-hangover-headache-dehydration-front.webp?v=65888b918c1b",
+     "back": "thumbs/human_body-hangover-headache-dehydration-back.webp?v=65888b918c1b"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
@@ -73222,8 +73222,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-highway-hypnosis.html?v=0ec664d77b6b",
     "bytes": 21264,
     "thumbs": {
-     "front": "thumbs/human_body-highway-hypnosis-front.webp?v=b5689e1d4d9e",
-     "back": "thumbs/human_body-highway-hypnosis-back.webp?v=b5689e1d4d9e"
+     "front": "thumbs/human_body-highway-hypnosis-front.webp?v=20960e58459b",
+     "back": "thumbs/human_body-highway-hypnosis-back.webp?v=20960e58459b"
     }
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
@@ -73265,8 +73265,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-humidity-traps-sweat.html?v=88a60baf57b0",
     "bytes": 9062,
     "thumbs": {
-     "front": "thumbs/human_body-humidity-traps-sweat-front.webp?v=cb13e933f097",
-     "back": "thumbs/human_body-humidity-traps-sweat-back.webp?v=cb13e933f097"
+     "front": "thumbs/human_body-humidity-traps-sweat-front.webp?v=36dd076f9d4b",
+     "back": "thumbs/human_body-humidity-traps-sweat-back.webp?v=36dd076f9d4b"
     }
    },
    "source": "Geopop, “Perché quando c'è più umidità sentiamo più caldo e cos'è la temperatura percepita?” (YouTube, 2026)",
@@ -73423,8 +73423,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-hyper-g-dizziness.html?v=9a047315505a",
     "bytes": 9318,
     "thumbs": {
-     "front": "thumbs/human_body-hyper-g-dizziness-front.webp?v=8cb085dd4a67",
-     "back": "thumbs/human_body-hyper-g-dizziness-back.webp?v=8cb085dd4a67"
+     "front": "thumbs/human_body-hyper-g-dizziness-front.webp?v=13cd6ea56c44",
+     "back": "thumbs/human_body-hyper-g-dizziness-back.webp?v=13cd6ea56c44"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -73466,8 +73466,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-hyper-g-head.html?v=f3ddd2f40b7c",
     "bytes": 29821,
     "thumbs": {
-     "front": "thumbs/human_body-hyper-g-head-front.webp?v=81bda125c237",
-     "back": "thumbs/human_body-hyper-g-head-back.webp?v=81bda125c237"
+     "front": "thumbs/human_body-hyper-g-head-front.webp?v=b71d5c7286f2",
+     "back": "thumbs/human_body-hyper-g-head-back.webp?v=b71d5c7286f2"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -73510,8 +73510,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-inherited-gene-switches.html?v=a72d7b86e309",
     "bytes": 21015,
     "thumbs": {
-     "front": "thumbs/human_body-inherited-gene-switches-front.webp?v=615603b795ae",
-     "back": "thumbs/human_body-inherited-gene-switches-back.webp?v=615603b795ae"
+     "front": "thumbs/human_body-inherited-gene-switches-front.webp?v=34b6bcd5229b",
+     "back": "thumbs/human_body-inherited-gene-switches-back.webp?v=34b6bcd5229b"
     }
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
@@ -73552,8 +73552,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-ink-meets-macrophages.html?v=764f549824a8",
     "bytes": 9672,
     "thumbs": {
-     "front": "thumbs/human_body-ink-meets-macrophages-front.webp?v=289bfa59a666",
-     "back": "thumbs/human_body-ink-meets-macrophages-back.webp?v=289bfa59a666"
+     "front": "thumbs/human_body-ink-meets-macrophages-front.webp?v=ede9f6c8eb4c",
+     "back": "thumbs/human_body-ink-meets-macrophages-back.webp?v=ede9f6c8eb4c"
     }
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
@@ -73594,8 +73594,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-lead-hardened-arteries.html?v=06621a253968",
     "bytes": 23797,
     "thumbs": {
-     "front": "thumbs/human_body-lead-hardened-arteries-front.webp?v=bc6b56f6622a",
-     "back": "thumbs/human_body-lead-hardened-arteries-back.webp?v=bc6b56f6622a"
+     "front": "thumbs/human_body-lead-hardened-arteries-front.webp?v=1d7f0b1399d1",
+     "back": "thumbs/human_body-lead-hardened-arteries-back.webp?v=1d7f0b1399d1"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -74917,8 +74917,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-love-chemistry.html?v=5c06c1338aaa",
     "bytes": 10631,
     "thumbs": {
-     "front": "thumbs/human_body-love-chemistry-front.webp?v=d67d3dd2174a",
-     "back": "thumbs/human_body-love-chemistry-back.webp?v=d67d3dd2174a"
+     "front": "thumbs/human_body-love-chemistry-front.webp?v=e89ecc36ce40",
+     "back": "thumbs/human_body-love-chemistry-back.webp?v=e89ecc36ce40"
     }
    },
    "source": "Geopop, “Cosa succede nel nostro cervello quando ci innamoriamo? La biochimica dell’amore” (YouTube, 2025)",
@@ -74961,8 +74961,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-love-survival-mechanism.html?v=a2030819bb91",
     "bytes": 19972,
     "thumbs": {
-     "front": "thumbs/human_body-love-survival-mechanism-front.webp?v=82a61d2dddea",
-     "back": "thumbs/human_body-love-survival-mechanism-back.webp?v=82a61d2dddea"
+     "front": "thumbs/human_body-love-survival-mechanism-front.webp?v=0a65a7e6ac19",
+     "back": "thumbs/human_body-love-survival-mechanism-back.webp?v=0a65a7e6ac19"
     }
    },
    "source": "Geopop, “Cosa succede nel nostro cervello quando ci innamoriamo? La biochimica dell’amore” (YouTube, 2025)",
@@ -75004,8 +75004,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-mescaline-serotonin-locks.html?v=97cd82bb10e1",
     "bytes": 8523,
     "thumbs": {
-     "front": "thumbs/human_body-mescaline-serotonin-locks-front.webp?v=a82bd82065b3",
-     "back": "thumbs/human_body-mescaline-serotonin-locks-back.webp?v=a82bd82065b3"
+     "front": "thumbs/human_body-mescaline-serotonin-locks-front.webp?v=372ca4643b4b",
+     "back": "thumbs/human_body-mescaline-serotonin-locks-back.webp?v=372ca4643b4b"
     }
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
@@ -75590,8 +75590,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-mosquito-dna-spots.html?v=e565d2602754",
     "bytes": 17604,
     "thumbs": {
-     "front": "thumbs/human_body-mosquito-dna-spots-front.webp?v=6ca160a6a526",
-     "back": "thumbs/human_body-mosquito-dna-spots-back.webp?v=6ca160a6a526"
+     "front": "thumbs/human_body-mosquito-dna-spots-front.webp?v=3e8b8a13df89",
+     "back": "thumbs/human_body-mosquito-dna-spots-back.webp?v=3e8b8a13df89"
     }
    },
    "source": "Veritasium, “Why Mosquitoes Bite Some People More Than Others” (YouTube, 2018)",
@@ -76242,8 +76242,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-one-beer-curve.html?v=c5c40a63009f",
     "bytes": 25286,
     "thumbs": {
-     "front": "thumbs/human_body-one-beer-curve-front.webp?v=104c802f5a23",
-     "back": "thumbs/human_body-one-beer-curve-back.webp?v=104c802f5a23"
+     "front": "thumbs/human_body-one-beer-curve-front.webp?v=2350a21f4341",
+     "back": "thumbs/human_body-one-beer-curve-back.webp?v=2350a21f4341"
     }
    },
    "source": "Geopop, “Abbiamo bevuto una birra da 8,6% e fatto l'alcol test con un etilometro professionale ogni 10 minuti” (YouTube, 2023)",
@@ -76286,8 +76286,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-one-strong-beer.html?v=e1a39cd7e4a1",
     "bytes": 9818,
     "thumbs": {
-     "front": "thumbs/human_body-one-strong-beer-front.webp?v=6965ee51392f",
-     "back": "thumbs/human_body-one-strong-beer-back.webp?v=6965ee51392f"
+     "front": "thumbs/human_body-one-strong-beer-front.webp?v=02997db407e6",
+     "back": "thumbs/human_body-one-strong-beer-back.webp?v=02997db407e6"
     }
    },
    "source": "Geopop, “Abbiamo bevuto una birra da 8,6% e fatto l'alcol test con un etilometro professionale ogni 10 minuti” (YouTube, 2023)",
@@ -76328,8 +76328,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-osmotic-pressure-cells.html?v=7dcfd3ddd99c",
     "bytes": 11875,
     "thumbs": {
-     "front": "thumbs/human_body-osmotic-pressure-cells-front.webp?v=4eb072580374",
-     "back": "thumbs/human_body-osmotic-pressure-cells-back.webp?v=4eb072580374"
+     "front": "thumbs/human_body-osmotic-pressure-cells-front.webp?v=48ed0f853ac6",
+     "back": "thumbs/human_body-osmotic-pressure-cells-back.webp?v=48ed0f853ac6"
     }
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
@@ -76489,8 +76489,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-pfas-builds-up.html?v=06e6cf83053a",
     "bytes": 14961,
     "thumbs": {
-     "front": "thumbs/human_body-pfas-builds-up-front.webp?v=d8a5c1fa8fff",
-     "back": "thumbs/human_body-pfas-builds-up-back.webp?v=d8a5c1fa8fff"
+     "front": "thumbs/human_body-pfas-builds-up-front.webp?v=c653cf9375f3",
+     "back": "thumbs/human_body-pfas-builds-up-back.webp?v=c653cf9375f3"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -76532,8 +76532,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-pfas-exit-routes.html?v=915a6302a3d0",
     "bytes": 8975,
     "thumbs": {
-     "front": "thumbs/human_body-pfas-exit-routes-front.webp?v=67a20c405585",
-     "back": "thumbs/human_body-pfas-exit-routes-back.webp?v=67a20c405585"
+     "front": "thumbs/human_body-pfas-exit-routes-front.webp?v=e3149377c05e",
+     "back": "thumbs/human_body-pfas-exit-routes-back.webp?v=e3149377c05e"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -76575,8 +76575,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-plastic-credit-card.html?v=4d343cba8ac5",
     "bytes": 8778,
     "thumbs": {
-     "front": "thumbs/human_body-plastic-credit-card-front.webp?v=c7de03a87475",
-     "back": "thumbs/human_body-plastic-credit-card-back.webp?v=c7de03a87475"
+     "front": "thumbs/human_body-plastic-credit-card-front.webp?v=17a8c53b5b7f",
+     "back": "thumbs/human_body-plastic-credit-card-back.webp?v=17a8c53b5b7f"
     }
    },
    "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
@@ -77257,8 +77257,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-radiation-breaks-dna.html?v=fdcf1d4f81e6",
     "bytes": 10673,
     "thumbs": {
-     "front": "thumbs/human_body-radiation-breaks-dna-front.webp?v=9534c6a93fdb",
-     "back": "thumbs/human_body-radiation-breaks-dna-back.webp?v=9534c6a93fdb"
+     "front": "thumbs/human_body-radiation-breaks-dna-front.webp?v=37ab19351bfa",
+     "back": "thumbs/human_body-radiation-breaks-dna-back.webp?v=37ab19351bfa"
     }
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
@@ -77300,8 +77300,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-radioactive-atom-inside.html?v=e2d97851cb62",
     "bytes": 10558,
     "thumbs": {
-     "front": "thumbs/human_body-radioactive-atom-inside-front.webp?v=8d5e95801c40",
-     "back": "thumbs/human_body-radioactive-atom-inside-back.webp?v=8d5e95801c40"
+     "front": "thumbs/human_body-radioactive-atom-inside-front.webp?v=24dac6314c00",
+     "back": "thumbs/human_body-radioactive-atom-inside-back.webp?v=24dac6314c00"
     }
    },
    "source": "Veritasium, “Radiation vs Radioactive Atoms” (YouTube, 2011)",
@@ -77455,8 +77455,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-salt-free-deodorant.html?v=6e77accddc2b",
     "bytes": 8293,
     "thumbs": {
-     "front": "thumbs/human_body-salt-free-deodorant-front.webp?v=89682bc3a340",
-     "back": "thumbs/human_body-salt-free-deodorant-back.webp?v=89682bc3a340"
+     "front": "thumbs/human_body-salt-free-deodorant-front.webp?v=815cc99e27ee",
+     "back": "thumbs/human_body-salt-free-deodorant-back.webp?v=815cc99e27ee"
     }
    },
    "source": "Geopop, “Deodorante o antitraspirante? Come funzionano i sali di alluminio e perché non dobbiamo preoccuparci” (YouTube, 2025)",
@@ -77498,8 +77498,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-salt-osmosis-cell.html?v=440d926be25c",
     "bytes": 9652,
     "thumbs": {
-     "front": "thumbs/human_body-salt-osmosis-cell-front.webp?v=16c6d32d96ba",
-     "back": "thumbs/human_body-salt-osmosis-cell-back.webp?v=16c6d32d96ba"
+     "front": "thumbs/human_body-salt-osmosis-cell-front.webp?v=5b05b2404970",
+     "back": "thumbs/human_body-salt-osmosis-cell-back.webp?v=5b05b2404970"
     }
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
@@ -77542,8 +77542,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-salt-sea-glass.html?v=1bd77c186dca",
     "bytes": 9134,
     "thumbs": {
-     "front": "thumbs/human_body-salt-sea-glass-front.webp?v=545e060d8ea7",
-     "back": "thumbs/human_body-salt-sea-glass-back.webp?v=545e060d8ea7"
+     "front": "thumbs/human_body-salt-sea-glass-front.webp?v=9e64fc0f1a89",
+     "back": "thumbs/human_body-salt-sea-glass-back.webp?v=9e64fc0f1a89"
     }
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
@@ -77585,8 +77585,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-sea-water-harm.html?v=f2056fbc2f87",
     "bytes": 9240,
     "thumbs": {
-     "front": "thumbs/human_body-sea-water-harm-front.webp?v=ca8d0df7c9bb",
-     "back": "thumbs/human_body-sea-water-harm-back.webp?v=ca8d0df7c9bb"
+     "front": "thumbs/human_body-sea-water-harm-front.webp?v=1ce7af9efe7c",
+     "back": "thumbs/human_body-sea-water-harm-back.webp?v=1ce7af9efe7c"
     }
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
@@ -78664,8 +78664,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-stripy-x-mosaic.html?v=a71861d8c3b0",
     "bytes": 9142,
     "thumbs": {
-     "front": "thumbs/human_body-stripy-x-mosaic-front.webp?v=050bcbaa9a22",
-     "back": "thumbs/human_body-stripy-x-mosaic-back.webp?v=050bcbaa9a22"
+     "front": "thumbs/human_body-stripy-x-mosaic-front.webp?v=94da381cf2c1",
+     "back": "thumbs/human_body-stripy-x-mosaic-back.webp?v=94da381cf2c1"
     }
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
@@ -79181,8 +79181,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-sweat-evaporation-heat.html?v=2cd269b189f8",
     "bytes": 24291,
     "thumbs": {
-     "front": "thumbs/human_body-sweat-evaporation-heat-front.webp?v=a647da98181c",
-     "back": "thumbs/human_body-sweat-evaporation-heat-back.webp?v=a647da98181c"
+     "front": "thumbs/human_body-sweat-evaporation-heat-front.webp?v=2638362d35e9",
+     "back": "thumbs/human_body-sweat-evaporation-heat-back.webp?v=2638362d35e9"
     }
    },
    "source": "Geopop, “Perché quando c'è più umidità sentiamo più caldo e cos'è la temperatura percepita?” (YouTube, 2026)",
@@ -79610,8 +79610,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-tattoo-ink-relay.html?v=db5f3c359f5a",
     "bytes": 9389,
     "thumbs": {
-     "front": "thumbs/human_body-tattoo-ink-relay-front.webp?v=9b2d6e5bfb38",
-     "back": "thumbs/human_body-tattoo-ink-relay-back.webp?v=9b2d6e5bfb38"
+     "front": "thumbs/human_body-tattoo-ink-relay-front.webp?v=f627208cb0fe",
+     "back": "thumbs/human_body-tattoo-ink-relay-back.webp?v=f627208cb0fe"
     }
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
@@ -80033,8 +80033,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-three-smoky-breaths.html?v=e3b30233ebfe",
     "bytes": 11545,
     "thumbs": {
-     "front": "thumbs/human_body-three-smoky-breaths-front.webp?v=2edf62596188",
-     "back": "thumbs/human_body-three-smoky-breaths-back.webp?v=2edf62596188"
+     "front": "thumbs/human_body-three-smoky-breaths-front.webp?v=64781170fe4a",
+     "back": "thumbs/human_body-three-smoky-breaths-back.webp?v=64781170fe4a"
     }
    },
    "source": "Geopop, “L’incendio di Crans-Montana: perché 40 persone non sono riuscite a salvarsi?” (YouTube, 2026)",
@@ -80076,8 +80076,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-thrown-from-car.html?v=55c62a20f149",
     "bytes": 11067,
     "thumbs": {
-     "front": "thumbs/human_body-thrown-from-car-front.webp?v=434eeea42652",
-     "back": "thumbs/human_body-thrown-from-car-back.webp?v=434eeea42652"
+     "front": "thumbs/human_body-thrown-from-car-front.webp?v=3e6674bc869a",
+     "back": "thumbs/human_body-thrown-from-car-back.webp?v=3e6674bc869a"
     }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
@@ -80118,8 +80118,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-uv-retina-damage.html?v=0a1b2f8a557e",
     "bytes": 11610,
     "thumbs": {
-     "front": "thumbs/human_body-uv-retina-damage-front.webp?v=03e50da1f5d3",
-     "back": "thumbs/human_body-uv-retina-damage-back.webp?v=03e50da1f5d3"
+     "front": "thumbs/human_body-uv-retina-damage-front.webp?v=1b6d234c25ce",
+     "back": "thumbs/human_body-uv-retina-damage-back.webp?v=1b6d234c25ce"
     }
    },
    "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
@@ -80161,8 +80161,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-water-only-marathon.html?v=839611390974",
     "bytes": 12685,
     "thumbs": {
-     "front": "thumbs/human_body-water-only-marathon-front.webp?v=511a692cc502",
-     "back": "thumbs/human_body-water-only-marathon-back.webp?v=511a692cc502"
+     "front": "thumbs/human_body-water-only-marathon-front.webp?v=1c0acff0db42",
+     "back": "thumbs/human_body-water-only-marathon-back.webp?v=1c0acff0db42"
     }
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
@@ -80204,8 +80204,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-water-overdose.html?v=c0d7a2b4a08e",
     "bytes": 11665,
     "thumbs": {
-     "front": "thumbs/human_body-water-overdose-front.webp?v=dc21c38f7950",
-     "back": "thumbs/human_body-water-overdose-back.webp?v=dc21c38f7950"
+     "front": "thumbs/human_body-water-overdose-front.webp?v=39f4babd59d6",
+     "back": "thumbs/human_body-water-overdose-back.webp?v=39f4babd59d6"
     }
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
@@ -80439,8 +80439,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/human_body-x-chromosome-silencing.html?v=605f5c1a3baa",
     "bytes": 10537,
     "thumbs": {
-     "front": "thumbs/human_body-x-chromosome-silencing-front.webp?v=573cf5a68cec",
-     "back": "thumbs/human_body-x-chromosome-silencing-back.webp?v=573cf5a68cec"
+     "front": "thumbs/human_body-x-chromosome-silencing-front.webp?v=c0d35305af72",
+     "back": "thumbs/human_body-x-chromosome-silencing-back.webp?v=c0d35305af72"
     }
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
@@ -87611,8 +87611,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/language-lost-scripts-3.html?v=190091bf289a",
     "bytes": 17698,
     "thumbs": {
-     "front": "thumbs/language-lost-scripts-3-front.webp?v=11df21811f16",
-     "back": "thumbs/language-lost-scripts-3-back.webp?v=11df21811f16"
+     "front": "thumbs/language-lost-scripts-3-front.webp?v=5021f58b0f04",
+     "back": "thumbs/language-lost-scripts-3-back.webp?v=5021f58b0f04"
     }
    },
    "source": "Chadwick, The Decipherment of Linear B, 1958",
@@ -90436,8 +90436,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-48-hour-shelter.html?v=06cda485e0e5",
     "bytes": 18231,
     "thumbs": {
-     "front": "thumbs/life-48-hour-shelter-front.webp?v=1eaa5f5f4941",
-     "back": "thumbs/life-48-hour-shelter-back.webp?v=1eaa5f5f4941"
+     "front": "thumbs/life-48-hour-shelter-front.webp?v=efeeaefa3439",
+     "back": "thumbs/life-48-hour-shelter-back.webp?v=efeeaefa3439"
     }
    },
    "source": "Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022)",
@@ -90810,8 +90810,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-assisted-evacuation-drill.html?v=3b0fa414f458",
     "bytes": 10313,
     "thumbs": {
-     "front": "thumbs/life-assisted-evacuation-drill-front.webp?v=ebf219e3d8e5",
-     "back": "thumbs/life-assisted-evacuation-drill-back.webp?v=ebf219e3d8e5"
+     "front": "thumbs/life-assisted-evacuation-drill-front.webp?v=e8a4ace19ee5",
+     "back": "thumbs/life-assisted-evacuation-drill-back.webp?v=e8a4ace19ee5"
     }
    },
    "source": "Geopop, “RISCHIO VULCANICO CAMPI FLEGREI: LA SIMULAZIONE D'EVACUAZIONE FUNZIONERA? Considerazioni e dubbi” (YouTube, 2019)",
@@ -91692,8 +91692,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-border-coin-flip.html?v=7edfd08d255c",
     "bytes": 24749,
     "thumbs": {
-     "front": "thumbs/life-border-coin-flip-front.webp?v=336110b62c4d",
-     "back": "thumbs/life-border-coin-flip-back.webp?v=336110b62c4d"
+     "front": "thumbs/life-border-coin-flip-front.webp?v=3be0a4a36b3e",
+     "back": "thumbs/life-border-coin-flip-back.webp?v=3be0a4a36b3e"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -92069,8 +92069,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-cage-home-ages.html?v=b8f4eeee259f",
     "bytes": 7180,
     "thumbs": {
-     "front": "thumbs/life-cage-home-ages-front.webp?v=ad6184253f40",
-     "back": "thumbs/life-cage-home-ages-back.webp?v=ad6184253f40"
+     "front": "thumbs/life-cage-home-ages-front.webp?v=603195215bcd",
+     "back": "thumbs/life-cage-home-ages-back.webp?v=603195215bcd"
     }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
@@ -92113,8 +92113,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-cage-home-size.html?v=7be9b5139bd8",
     "bytes": 7499,
     "thumbs": {
-     "front": "thumbs/life-cage-home-size-front.webp?v=b4feda62f07e",
-     "back": "thumbs/life-cage-home-size-back.webp?v=b4feda62f07e"
+     "front": "thumbs/life-cage-home-size-front.webp?v=95566e6313be",
+     "back": "thumbs/life-cage-home-size-back.webp?v=95566e6313be"
     }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
@@ -92155,8 +92155,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-carving-cage-homes.html?v=1a06f3148ba2",
     "bytes": 18583,
     "thumbs": {
-     "front": "thumbs/life-carving-cage-homes-front.webp?v=f700c87fea3b",
-     "back": "thumbs/life-carving-cage-homes-back.webp?v=f700c87fea3b"
+     "front": "thumbs/life-carving-cage-homes-front.webp?v=3530ba1f4648",
+     "back": "thumbs/life-carving-cage-homes-back.webp?v=3530ba1f4648"
     }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
@@ -92198,8 +92198,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-child-miners-potosi.html?v=9786b153687b",
     "bytes": 8788,
     "thumbs": {
-     "front": "thumbs/life-child-miners-potosi-front.webp?v=97155d070ef8",
-     "back": "thumbs/life-child-miners-potosi-back.webp?v=97155d070ef8"
+     "front": "thumbs/life-child-miners-potosi-front.webp?v=5f9d5f80019e",
+     "back": "thumbs/life-child-miners-potosi-back.webp?v=5f9d5f80019e"
     }
    },
    "source": "Geopop, “Viaggio a Potosi, nella miniera d'argento boliviana: una realtá sconcertante” (YouTube, 2019)",
@@ -93130,8 +93130,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-death-penalty-homosexuality.html?v=0248e7cdefa6",
     "bytes": 6083,
     "thumbs": {
-     "front": "thumbs/life-death-penalty-homosexuality-front.webp?v=8d5cc493f3da",
-     "back": "thumbs/life-death-penalty-homosexuality-back.webp?v=8d5cc493f3da"
+     "front": "thumbs/life-death-penalty-homosexuality-front.webp?v=c31b9f79c19c",
+     "back": "thumbs/life-death-penalty-homosexuality-back.webp?v=c31b9f79c19c"
     }
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
@@ -93395,8 +93395,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-ecuador-murder-rate.html?v=c6a120de4b41",
     "bytes": 15008,
     "thumbs": {
-     "front": "thumbs/life-ecuador-murder-rate-front.webp?v=7b7aae36fd6e",
-     "back": "thumbs/life-ecuador-murder-rate-back.webp?v=7b7aae36fd6e"
+     "front": "thumbs/life-ecuador-murder-rate-front.webp?v=6d543ceede95",
+     "back": "thumbs/life-ecuador-murder-rate-back.webp?v=6d543ceede95"
     }
    },
    "source": "Geopop, “L'Ecuador sotto attacco dei narcos. Perché il Paese è in stato d'emergenza e cosa sta succedendo” (YouTube, 2024)",
@@ -93972,8 +93972,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-fancy-car-crosswalk.html?v=f6e0a378d664",
     "bytes": 16218,
     "thumbs": {
-     "front": "thumbs/life-fancy-car-crosswalk-front.webp?v=60481c318bb8",
-     "back": "thumbs/life-fancy-car-crosswalk-back.webp?v=60481c318bb8"
+     "front": "thumbs/life-fancy-car-crosswalk-front.webp?v=ee9d1b6d8e70",
+     "back": "thumbs/life-fancy-car-crosswalk-back.webp?v=ee9d1b6d8e70"
     }
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
@@ -94460,8 +94460,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-giving-without-return.html?v=9747c2849ade",
     "bytes": 15380,
     "thumbs": {
-     "front": "thumbs/life-giving-without-return-front.webp?v=e817307092d8",
-     "back": "thumbs/life-giving-without-return-back.webp?v=e817307092d8"
+     "front": "thumbs/life-giving-without-return-front.webp?v=305547e8f348",
+     "back": "thumbs/life-giving-without-return-back.webp?v=305547e8f348"
     }
    },
    "source": "Diventare Strong, “Come Diventare Più STRONZI” (YouTube, 2022)",
@@ -94953,8 +94953,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-inch-of-pay.html?v=bf24d8d8d604",
     "bytes": 15657,
     "thumbs": {
-     "front": "thumbs/life-inch-of-pay-front.webp?v=45cb3b07613d",
-     "back": "thumbs/life-inch-of-pay-back.webp?v=45cb3b07613d"
+     "front": "thumbs/life-inch-of-pay-front.webp?v=eb610b02798e",
+     "back": "thumbs/life-inch-of-pay-back.webp?v=eb610b02798e"
     }
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
@@ -95108,8 +95108,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-jerks-dont-climb.html?v=dd5ed7ca4d7a",
     "bytes": 14504,
     "thumbs": {
-     "front": "thumbs/life-jerks-dont-climb-front.webp?v=2b22c124576f",
-     "back": "thumbs/life-jerks-dont-climb-back.webp?v=2b22c124576f"
+     "front": "thumbs/life-jerks-dont-climb-front.webp?v=d083a72fbbc9",
+     "back": "thumbs/life-jerks-dont-climb-back.webp?v=d083a72fbbc9"
     }
    },
    "source": "Anderson et al., PNAS, 2020",
@@ -96018,8 +96018,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-material-trap.html?v=c8d59b1d2a7e",
     "bytes": 9548,
     "thumbs": {
-     "front": "thumbs/life-material-trap-front.webp?v=95f5a60532a6",
-     "back": "thumbs/life-material-trap-back.webp?v=95f5a60532a6"
+     "front": "thumbs/life-material-trap-front.webp?v=f185d649ede8",
+     "back": "thumbs/life-material-trap-back.webp?v=f185d649ede8"
     }
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
@@ -96608,8 +96608,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-permanent-time-choice.html?v=94be380f34fe",
     "bytes": 17732,
     "thumbs": {
-     "front": "thumbs/life-permanent-time-choice-front.webp?v=6805dc6ea8ce",
-     "back": "thumbs/life-permanent-time-choice-back.webp?v=6805dc6ea8ce"
+     "front": "thumbs/life-permanent-time-choice-front.webp?v=7052aed70e8e",
+     "back": "thumbs/life-permanent-time-choice-back.webp?v=7052aed70e8e"
     }
    },
    "source": "Geopop, “Dall'ora legale all'ora solare: i pro e contro del cambio orario e perché si parla di abolizione” (YouTube, 2022)",
@@ -100334,8 +100334,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/life-who-taught-your-scale.html?v=efbf9f8b08f1",
     "bytes": 12491,
     "thumbs": {
-     "front": "thumbs/life-who-taught-your-scale-front.webp?v=6fd28e3c62e9",
-     "back": "thumbs/life-who-taught-your-scale-back.webp?v=6fd28e3c62e9"
+     "front": "thumbs/life-who-taught-your-scale-front.webp?v=2e5ac12cade4",
+     "back": "thumbs/life-who-taught-your-scale-back.webp?v=2e5ac12cade4"
     }
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
@@ -100634,8 +100634,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-all-nines-minus-one.html?v=755ec5a69827",
     "bytes": 7734,
     "thumbs": {
-     "front": "thumbs/maths-all-nines-minus-one-front.webp?v=c48c5abbbff0",
-     "back": "thumbs/maths-all-nines-minus-one-back.webp?v=c48c5abbbff0"
+     "front": "thumbs/maths-all-nines-minus-one-front.webp?v=e3e2efca13c9",
+     "back": "thumbs/maths-all-nines-minus-one-back.webp?v=e3e2efca13c9"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -101877,8 +101877,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-borda-spoiler-dial.html?v=181f57c70451",
     "bytes": 17565,
     "thumbs": {
-     "front": "thumbs/maths-borda-spoiler-dial-front.webp?v=00fd735045fd",
-     "back": "thumbs/maths-borda-spoiler-dial-back.webp?v=00fd735045fd"
+     "front": "thumbs/maths-borda-spoiler-dial-front.webp?v=30551173882a",
+     "back": "thumbs/maths-borda-spoiler-dial-back.webp?v=30551173882a"
     }
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
@@ -102113,15 +102113,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-coin-extra-turn.html?v=ba47294b6faf",
     "bytes": 8290,
     "thumbs": {
-     "front": "thumbs/maths-coin-extra-turn-front.webp?v=defacda088d4",
-     "back": "thumbs/maths-coin-extra-turn-back.webp?v=defacda088d4",
+     "front": "thumbs/maths-coin-extra-turn-front.webp?v=dac0c00a5fbc",
+     "back": "thumbs/maths-coin-extra-turn-back.webp?v=dac0c00a5fbc",
      "ringed": {
-      "front": "thumbs/maths-coin-extra-turn-ringed-front.webp?v=14d65cbba5c0",
-      "back": "thumbs/maths-coin-extra-turn-ringed-back.webp?v=14d65cbba5c0"
+      "front": "thumbs/maths-coin-extra-turn-ringed-front.webp?v=e8fa7f192b6f",
+      "back": "thumbs/maths-coin-extra-turn-ringed-back.webp?v=e8fa7f192b6f"
      },
      "ringed_day": {
-      "front": "thumbs/maths-coin-extra-turn-ringed-day-front.webp?v=14d65cbba5c0",
-      "back": "thumbs/maths-coin-extra-turn-ringed-day-back.webp?v=14d65cbba5c0"
+      "front": "thumbs/maths-coin-extra-turn-ringed-day-front.webp?v=e8fa7f192b6f",
+      "back": "thumbs/maths-coin-extra-turn-ringed-day-back.webp?v=e8fa7f192b6f"
      }
     }
    },
@@ -102165,15 +102165,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-coin-rotation-paradox.html?v=5bc30395166a",
     "bytes": 19144,
     "thumbs": {
-     "front": "thumbs/maths-coin-rotation-paradox-front.webp?v=c7b5cef87c30",
-     "back": "thumbs/maths-coin-rotation-paradox-back.webp?v=c7b5cef87c30",
+     "front": "thumbs/maths-coin-rotation-paradox-front.webp?v=db7f42d6c059",
+     "back": "thumbs/maths-coin-rotation-paradox-back.webp?v=db7f42d6c059",
      "ringed": {
-      "front": "thumbs/maths-coin-rotation-paradox-ringed-front.webp?v=fff29258f624",
-      "back": "thumbs/maths-coin-rotation-paradox-ringed-back.webp?v=fff29258f624"
+      "front": "thumbs/maths-coin-rotation-paradox-ringed-front.webp?v=1ab5ff4587d2",
+      "back": "thumbs/maths-coin-rotation-paradox-ringed-back.webp?v=1ab5ff4587d2"
      },
      "ringed_day": {
-      "front": "thumbs/maths-coin-rotation-paradox-ringed-day-front.webp?v=fff29258f624",
-      "back": "thumbs/maths-coin-rotation-paradox-ringed-day-back.webp?v=fff29258f624"
+      "front": "thumbs/maths-coin-rotation-paradox-ringed-day-front.webp?v=1ab5ff4587d2",
+      "back": "thumbs/maths-coin-rotation-paradox-ringed-day-back.webp?v=1ab5ff4587d2"
      }
     }
    },
@@ -102217,8 +102217,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-collatz-loop-length.html?v=7175e0e7f97e",
     "bytes": 13060,
     "thumbs": {
-     "front": "thumbs/maths-collatz-loop-length-front.webp?v=603b6010dc77",
-     "back": "thumbs/maths-collatz-loop-length-back.webp?v=603b6010dc77"
+     "front": "thumbs/maths-collatz-loop-length-front.webp?v=f396ad74bd9c",
+     "back": "thumbs/maths-collatz-loop-length-back.webp?v=f396ad74bd9c"
     }
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
@@ -102260,8 +102260,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-collatz-peak.html?v=2e91feee1ac8",
     "bytes": 19238,
     "thumbs": {
-     "front": "thumbs/maths-collatz-peak-front.webp?v=c05715b3d29d",
-     "back": "thumbs/maths-collatz-peak-back.webp?v=c05715b3d29d"
+     "front": "thumbs/maths-collatz-peak-front.webp?v=bc2b93bcab76",
+     "back": "thumbs/maths-collatz-peak-back.webp?v=bc2b93bcab76"
     }
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
@@ -102303,8 +102303,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-collatz-rival-loop.html?v=bf79b499a036",
     "bytes": 22989,
     "thumbs": {
-     "front": "thumbs/maths-collatz-rival-loop-front.webp?v=3898694a83f7",
-     "back": "thumbs/maths-collatz-rival-loop-back.webp?v=3898694a83f7"
+     "front": "thumbs/maths-collatz-rival-loop-front.webp?v=d1e3fb491cef",
+     "back": "thumbs/maths-collatz-rival-loop-back.webp?v=d1e3fb491cef"
     }
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
@@ -102781,8 +102781,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-duverger-two-parties.html?v=810104f40070",
     "bytes": 17317,
     "thumbs": {
-     "front": "thumbs/maths-duverger-two-parties-front.webp?v=ba27a4c6f914",
-     "back": "thumbs/maths-duverger-two-parties-back.webp?v=ba27a4c6f914"
+     "front": "thumbs/maths-duverger-two-parties-front.webp?v=22547bfea2b7",
+     "back": "thumbs/maths-duverger-two-parties-back.webp?v=22547bfea2b7"
     }
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
@@ -102824,8 +102824,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-feigenbaum-ratio-ladder.html?v=fb8591648745",
     "bytes": 23590,
     "thumbs": {
-     "front": "thumbs/maths-feigenbaum-ratio-ladder-front.webp?v=951d6d6ab8a2",
-     "back": "thumbs/maths-feigenbaum-ratio-ladder-back.webp?v=951d6d6ab8a2"
+     "front": "thumbs/maths-feigenbaum-ratio-ladder-front.webp?v=e20c57269753",
+     "back": "thumbs/maths-feigenbaum-ratio-ladder-back.webp?v=e20c57269753"
     }
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
@@ -102867,8 +102867,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-feigenbaum-universality.html?v=7947c345a9e3",
     "bytes": 6825,
     "thumbs": {
-     "front": "thumbs/maths-feigenbaum-universality-front.webp?v=6d78dce052e8",
-     "back": "thumbs/maths-feigenbaum-universality-back.webp?v=6d78dce052e8"
+     "front": "thumbs/maths-feigenbaum-universality-front.webp?v=b8d0d5ed865d",
+     "back": "thumbs/maths-feigenbaum-universality-back.webp?v=b8d0d5ed865d"
     }
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
@@ -102909,8 +102909,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-fermat-padic-numbers.html?v=0732a74ed7d7",
     "bytes": 19734,
     "thumbs": {
-     "front": "thumbs/maths-fermat-padic-numbers-front.webp?v=3570af41ffa7",
-     "back": "thumbs/maths-fermat-padic-numbers-back.webp?v=3570af41ffa7"
+     "front": "thumbs/maths-fermat-padic-numbers-front.webp?v=b377bb8da5f2",
+     "back": "thumbs/maths-fermat-padic-numbers-back.webp?v=b377bb8da5f2"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -103224,8 +103224,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-fibonacci-gaps.html?v=2261ca1bdd52",
     "bytes": 23385,
     "thumbs": {
-     "front": "thumbs/maths-fibonacci-gaps-front.webp?v=ab3ce8ad675a",
-     "back": "thumbs/maths-fibonacci-gaps-back.webp?v=ab3ce8ad675a"
+     "front": "thumbs/maths-fibonacci-gaps-front.webp?v=a815a56ce3b2",
+     "back": "thumbs/maths-fibonacci-gaps-back.webp?v=a815a56ce3b2"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -103267,8 +103267,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-flattening-a-sphere.html?v=835e852dcb38",
     "bytes": 9556,
     "thumbs": {
-     "front": "thumbs/maths-flattening-a-sphere-front.webp?v=278aacd305a1",
-     "back": "thumbs/maths-flattening-a-sphere-back.webp?v=278aacd305a1"
+     "front": "thumbs/maths-flattening-a-sphere-front.webp?v=55e7a5b03db6",
+     "back": "thumbs/maths-flattening-a-sphere-back.webp?v=55e7a5b03db6"
     }
    },
    "source": "Geopop, “L'inganno delle mappe: le vere dimensioni dei Paesi come Russia e USA non sono come crediamo” (YouTube, 2022)",
@@ -103557,8 +103557,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-hakens-knot-scanner.html?v=051bad6d9450",
     "bytes": 19276,
     "thumbs": {
-     "front": "thumbs/maths-hakens-knot-scanner-front.webp?v=e80b71a8109c",
-     "back": "thumbs/maths-hakens-knot-scanner-back.webp?v=e80b71a8109c"
+     "front": "thumbs/maths-hakens-knot-scanner-front.webp?v=cbcb4ea36719",
+     "back": "thumbs/maths-hakens-knot-scanner-back.webp?v=cbcb4ea36719"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -103600,8 +103600,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-halting-problem.html?v=cb7e0a0cab53",
     "bytes": 18073,
     "thumbs": {
-     "front": "thumbs/maths-halting-problem-front.webp?v=abe4177bd080",
-     "back": "thumbs/maths-halting-problem-back.webp?v=abe4177bd080"
+     "front": "thumbs/maths-halting-problem-front.webp?v=4d3c0c8b7b0d",
+     "back": "thumbs/maths-halting-problem-back.webp?v=4d3c0c8b7b0d"
     }
    },
    "source": "Veritasium, “Math's Fundamental Flaw” (YouTube, 2021)",
@@ -103643,8 +103643,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-hensel-lifting.html?v=0914d9af3127",
     "bytes": 8250,
     "thumbs": {
-     "front": "thumbs/maths-hensel-lifting-front.webp?v=ded0d1cbc58c",
-     "back": "thumbs/maths-hensel-lifting-back.webp?v=ded0d1cbc58c"
+     "front": "thumbs/maths-hensel-lifting-front.webp?v=c3683b814710",
+     "back": "thumbs/maths-hensel-lifting-back.webp?v=c3683b814710"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -103686,8 +103686,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-hundred-bets-safety.html?v=a63df29c4833",
     "bytes": 9220,
     "thumbs": {
-     "front": "thumbs/maths-hundred-bets-safety-front.webp?v=54d5b7db509e",
-     "back": "thumbs/maths-hundred-bets-safety-back.webp?v=54d5b7db509e"
+     "front": "thumbs/maths-hundred-bets-safety-front.webp?v=8309c4214f32",
+     "back": "thumbs/maths-hundred-bets-safety-back.webp?v=8309c4214f32"
     }
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
@@ -103729,8 +103729,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-hundred-good-bets.html?v=f76aaa5a491e",
     "bytes": 7250,
     "thumbs": {
-     "front": "thumbs/maths-hundred-good-bets-front.webp?v=408b70a368ce",
-     "back": "thumbs/maths-hundred-good-bets-back.webp?v=408b70a368ce"
+     "front": "thumbs/maths-hundred-good-bets-front.webp?v=e188161df184",
+     "back": "thumbs/maths-hundred-good-bets-back.webp?v=e188161df184"
     }
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
@@ -103771,15 +103771,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-kepler-proof-dial.html?v=31663e5cc03f",
     "bytes": 17912,
     "thumbs": {
-     "front": "thumbs/maths-kepler-proof-dial-front.webp?v=e185c4c55f04",
-     "back": "thumbs/maths-kepler-proof-dial-back.webp?v=e185c4c55f04",
+     "front": "thumbs/maths-kepler-proof-dial-front.webp?v=e6f6b90286f0",
+     "back": "thumbs/maths-kepler-proof-dial-back.webp?v=e6f6b90286f0",
      "ringed": {
-      "front": "thumbs/maths-kepler-proof-dial-ringed-front.webp?v=ac267263a113",
-      "back": "thumbs/maths-kepler-proof-dial-ringed-back.webp?v=ac267263a113"
+      "front": "thumbs/maths-kepler-proof-dial-ringed-front.webp?v=51416ce65be5",
+      "back": "thumbs/maths-kepler-proof-dial-ringed-back.webp?v=51416ce65be5"
      },
      "ringed_day": {
-      "front": "thumbs/maths-kepler-proof-dial-ringed-day-front.webp?v=ac267263a113",
-      "back": "thumbs/maths-kepler-proof-dial-ringed-day-back.webp?v=ac267263a113"
+      "front": "thumbs/maths-kepler-proof-dial-ringed-day-front.webp?v=51416ce65be5",
+      "back": "thumbs/maths-kepler-proof-dial-ringed-day-back.webp?v=51416ce65be5"
      }
     }
    },
@@ -103821,15 +103821,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-knot-equivalence.html?v=c390d284c963",
     "bytes": 17076,
     "thumbs": {
-     "front": "thumbs/maths-knot-equivalence-front.webp?v=6907b2006230",
-     "back": "thumbs/maths-knot-equivalence-back.webp?v=6907b2006230",
+     "front": "thumbs/maths-knot-equivalence-front.webp?v=724543f3db21",
+     "back": "thumbs/maths-knot-equivalence-back.webp?v=724543f3db21",
      "ringed": {
-      "front": "thumbs/maths-knot-equivalence-ringed-front.webp?v=7498e00258be",
-      "back": "thumbs/maths-knot-equivalence-ringed-back.webp?v=7498e00258be"
+      "front": "thumbs/maths-knot-equivalence-ringed-front.webp?v=a2f671a1d1db",
+      "back": "thumbs/maths-knot-equivalence-ringed-back.webp?v=a2f671a1d1db"
      },
      "ringed_day": {
-      "front": "thumbs/maths-knot-equivalence-ringed-day-front.webp?v=7498e00258be",
-      "back": "thumbs/maths-knot-equivalence-ringed-day-back.webp?v=7498e00258be"
+      "front": "thumbs/maths-knot-equivalence-ringed-day-front.webp?v=a2f671a1d1db",
+      "back": "thumbs/maths-knot-equivalence-ringed-day-back.webp?v=a2f671a1d1db"
      }
     }
    },
@@ -103872,8 +103872,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-knot-theory-renaissance.html?v=9309afee03f3",
     "bytes": 20455,
     "thumbs": {
-     "front": "thumbs/maths-knot-theory-renaissance-front.webp?v=204b05b114c2",
-     "back": "thumbs/maths-knot-theory-renaissance-back.webp?v=204b05b114c2"
+     "front": "thumbs/maths-knot-theory-renaissance-front.webp?v=78ddb2e20b75",
+     "back": "thumbs/maths-knot-theory-renaissance-back.webp?v=78ddb2e20b75"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -103914,8 +103914,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-knot-tricolorability.html?v=bb4ec3cc62db",
     "bytes": 8880,
     "thumbs": {
-     "front": "thumbs/maths-knot-tricolorability-front.webp?v=a4d69e4bda13",
-     "back": "thumbs/maths-knot-tricolorability-back.webp?v=a4d69e4bda13"
+     "front": "thumbs/maths-knot-tricolorability-front.webp?v=bba18bd001df",
+     "back": "thumbs/maths-knot-tricolorability-back.webp?v=bba18bd001df"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -104380,8 +104380,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-mandelbrot-bifurcation-slice.html?v=6bd7968dee50",
     "bytes": 12494,
     "thumbs": {
-     "front": "thumbs/maths-mandelbrot-bifurcation-slice-front.webp?v=87550e710895",
-     "back": "thumbs/maths-mandelbrot-bifurcation-slice-back.webp?v=87550e710895"
+     "front": "thumbs/maths-mandelbrot-bifurcation-slice-front.webp?v=981da1ad9db8",
+     "back": "thumbs/maths-mandelbrot-bifurcation-slice-back.webp?v=981da1ad9db8"
     }
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
@@ -104423,8 +104423,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-mercator-greenland.html?v=66a77755f790",
     "bytes": 7704,
     "thumbs": {
-     "front": "thumbs/maths-mercator-greenland-front.webp?v=7323431e9a4f",
-     "back": "thumbs/maths-mercator-greenland-back.webp?v=7323431e9a4f"
+     "front": "thumbs/maths-mercator-greenland-front.webp?v=93809225c020",
+     "back": "thumbs/maths-mercator-greenland-back.webp?v=93809225c020"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
@@ -104466,8 +104466,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-mercator-russia.html?v=c4d016895a2c",
     "bytes": 21906,
     "thumbs": {
-     "front": "thumbs/maths-mercator-russia-front.webp?v=829f2d4c70d4",
-     "back": "thumbs/maths-mercator-russia-back.webp?v=829f2d4c70d4"
+     "front": "thumbs/maths-mercator-russia-front.webp?v=ba9d0e4a9986",
+     "back": "thumbs/maths-mercator-russia-back.webp?v=ba9d0e4a9986"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
@@ -104509,8 +104509,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-mercator-stretch.html?v=b0333341b2de",
     "bytes": 8791,
     "thumbs": {
-     "front": "thumbs/maths-mercator-stretch-front.webp?v=7ac11bb4b2b9",
-     "back": "thumbs/maths-mercator-stretch-back.webp?v=7ac11bb4b2b9"
+     "front": "thumbs/maths-mercator-stretch-front.webp?v=3afe24f682cd",
+     "back": "thumbs/maths-mercator-stretch-back.webp?v=3afe24f682cd"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
@@ -104552,15 +104552,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-mersenne-glass-rack.html?v=c0e81a4ab6ee",
     "bytes": 13525,
     "thumbs": {
-     "front": "thumbs/maths-mersenne-glass-rack-front.webp?v=dc9e9bb1459c",
-     "back": "thumbs/maths-mersenne-glass-rack-back.webp?v=dc9e9bb1459c",
+     "front": "thumbs/maths-mersenne-glass-rack-front.webp?v=9bd8d8307ca4",
+     "back": "thumbs/maths-mersenne-glass-rack-back.webp?v=9bd8d8307ca4",
      "ringed": {
-      "front": "thumbs/maths-mersenne-glass-rack-ringed-front.webp?v=4e0300cfcb53",
-      "back": "thumbs/maths-mersenne-glass-rack-ringed-back.webp?v=4e0300cfcb53"
+      "front": "thumbs/maths-mersenne-glass-rack-ringed-front.webp?v=f8d55cc27619",
+      "back": "thumbs/maths-mersenne-glass-rack-ringed-back.webp?v=f8d55cc27619"
      },
      "ringed_day": {
-      "front": "thumbs/maths-mersenne-glass-rack-ringed-day-front.webp?v=4e0300cfcb53",
-      "back": "thumbs/maths-mersenne-glass-rack-ringed-day-back.webp?v=4e0300cfcb53"
+      "front": "thumbs/maths-mersenne-glass-rack-ringed-day-front.webp?v=f8d55cc27619",
+      "back": "thumbs/maths-mersenne-glass-rack-ringed-day-back.webp?v=f8d55cc27619"
      }
     }
    },
@@ -104981,8 +104981,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-odd-perfect-bound.html?v=4f6a9acd7afe",
     "bytes": 7651,
     "thumbs": {
-     "front": "thumbs/maths-odd-perfect-bound-front.webp?v=80821475ddd6",
-     "back": "thumbs/maths-odd-perfect-bound-back.webp?v=80821475ddd6"
+     "front": "thumbs/maths-odd-perfect-bound-front.webp?v=3f3f235a02b6",
+     "back": "thumbs/maths-odd-perfect-bound-back.webp?v=3f3f235a02b6"
     }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
@@ -105024,8 +105024,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-odd-perfect-numbers.html?v=1f8b847e1ecc",
     "bytes": 9582,
     "thumbs": {
-     "front": "thumbs/maths-odd-perfect-numbers-front.webp?v=134273469a09",
-     "back": "thumbs/maths-odd-perfect-numbers-back.webp?v=134273469a09"
+     "front": "thumbs/maths-odd-perfect-numbers-front.webp?v=244425fa750b",
+     "back": "thumbs/maths-odd-perfect-numbers-back.webp?v=244425fa750b"
     }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
@@ -105067,8 +105067,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-one-seventh-10adic.html?v=4f653221b30c",
     "bytes": 10211,
     "thumbs": {
-     "front": "thumbs/maths-one-seventh-10adic-front.webp?v=cbf36c97ff52",
-     "back": "thumbs/maths-one-seventh-10adic-back.webp?v=cbf36c97ff52"
+     "front": "thumbs/maths-one-seventh-10adic-front.webp?v=204fb35d5be8",
+     "back": "thumbs/maths-one-seventh-10adic-back.webp?v=204fb35d5be8"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -105111,8 +105111,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-padic-own-squares.html?v=cbd36f8969e9",
     "bytes": 8264,
     "thumbs": {
-     "front": "thumbs/maths-padic-own-squares-front.webp?v=935246d4e1dd",
-     "back": "thumbs/maths-padic-own-squares-back.webp?v=935246d4e1dd"
+     "front": "thumbs/maths-padic-own-squares-front.webp?v=91e754c0191a",
+     "back": "thumbs/maths-padic-own-squares-back.webp?v=91e754c0191a"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -105386,8 +105386,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-penrose-golden-ratio.html?v=ee30ccac5a34",
     "bytes": 8551,
     "thumbs": {
-     "front": "thumbs/maths-penrose-golden-ratio-front.webp?v=93fe86d9d28d",
-     "back": "thumbs/maths-penrose-golden-ratio-back.webp?v=93fe86d9d28d"
+     "front": "thumbs/maths-penrose-golden-ratio-front.webp?v=97366f7f69ac",
+     "back": "thumbs/maths-penrose-golden-ratio-back.webp?v=97366f7f69ac"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -105429,8 +105429,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-penrose-lookalikes.html?v=f6a1d220935f",
     "bytes": 19701,
     "thumbs": {
-     "front": "thumbs/maths-penrose-lookalikes-front.webp?v=e2d3d8cedb2b",
-     "back": "thumbs/maths-penrose-lookalikes-back.webp?v=e2d3d8cedb2b"
+     "front": "thumbs/maths-penrose-lookalikes-front.webp?v=34358e3dcc08",
+     "back": "thumbs/maths-penrose-lookalikes-back.webp?v=34358e3dcc08"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -105472,8 +105472,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-pentagons-never-tile.html?v=ec48651e9bc2",
     "bytes": 20946,
     "thumbs": {
-     "front": "thumbs/maths-pentagons-never-tile-front.webp?v=71f0825c8a9e",
-     "back": "thumbs/maths-pentagons-never-tile-back.webp?v=71f0825c8a9e"
+     "front": "thumbs/maths-pentagons-never-tile-front.webp?v=040b74dc70ae",
+     "back": "thumbs/maths-pentagons-never-tile-back.webp?v=040b74dc70ae"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -105723,8 +105723,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-perfect-tiling.html?v=0274005efdfe",
     "bytes": 20886,
     "thumbs": {
-     "front": "thumbs/maths-perfect-tiling-front.webp?v=cbc0309ffdbd",
-     "back": "thumbs/maths-perfect-tiling-back.webp?v=cbc0309ffdbd"
+     "front": "thumbs/maths-perfect-tiling-front.webp?v=9bc97e3a5e47",
+     "back": "thumbs/maths-perfect-tiling-back.webp?v=9bc97e3a5e47"
     }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
@@ -105766,8 +105766,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-perfect-triangle-cubes.html?v=ffd35a3ce00c",
     "bytes": 9747,
     "thumbs": {
-     "front": "thumbs/maths-perfect-triangle-cubes-front.webp?v=6879c44bb6da",
-     "back": "thumbs/maths-perfect-triangle-cubes-back.webp?v=6879c44bb6da"
+     "front": "thumbs/maths-perfect-triangle-cubes-front.webp?v=1e08a3884655",
+     "back": "thumbs/maths-perfect-triangle-cubes-back.webp?v=1e08a3884655"
     }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
@@ -105810,15 +105810,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-period-doubling-chaos.html?v=d19cbdcbc494",
     "bytes": 17975,
     "thumbs": {
-     "front": "thumbs/maths-period-doubling-chaos-front.webp?v=111e8990dd1f",
-     "back": "thumbs/maths-period-doubling-chaos-back.webp?v=111e8990dd1f",
+     "front": "thumbs/maths-period-doubling-chaos-front.webp?v=45b1b6a071b7",
+     "back": "thumbs/maths-period-doubling-chaos-back.webp?v=45b1b6a071b7",
      "ringed": {
-      "front": "thumbs/maths-period-doubling-chaos-ringed-front.webp?v=f75e8328ef57",
-      "back": "thumbs/maths-period-doubling-chaos-ringed-back.webp?v=f75e8328ef57"
+      "front": "thumbs/maths-period-doubling-chaos-ringed-front.webp?v=3a2c1ed15f6b",
+      "back": "thumbs/maths-period-doubling-chaos-ringed-back.webp?v=3a2c1ed15f6b"
      },
      "ringed_day": {
-      "front": "thumbs/maths-period-doubling-chaos-ringed-day-front.webp?v=f75e8328ef57",
-      "back": "thumbs/maths-period-doubling-chaos-ringed-day-back.webp?v=f75e8328ef57"
+      "front": "thumbs/maths-period-doubling-chaos-ringed-day-front.webp?v=3a2c1ed15f6b",
+      "back": "thumbs/maths-period-doubling-chaos-ringed-day-back.webp?v=3a2c1ed15f6b"
      }
     }
    },
@@ -105861,8 +105861,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-period-two-split.html?v=33178ca28fc8",
     "bytes": 8279,
     "thumbs": {
-     "front": "thumbs/maths-period-two-split-front.webp?v=18597defdcf6",
-     "back": "thumbs/maths-period-two-split-back.webp?v=18597defdcf6"
+     "front": "thumbs/maths-period-two-split-front.webp?v=69756f225f40",
+     "back": "thumbs/maths-period-two-split-back.webp?v=69756f225f40"
     }
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
@@ -105905,8 +105905,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-perko-pair-knots.html?v=49cd12c18baa",
     "bytes": 7028,
     "thumbs": {
-     "front": "thumbs/maths-perko-pair-knots-front.webp?v=dfe3bd833398",
-     "back": "thumbs/maths-perko-pair-knots-back.webp?v=dfe3bd833398"
+     "front": "thumbs/maths-perko-pair-knots-front.webp?v=9b2b2a1175c5",
+     "back": "thumbs/maths-perko-pair-knots-back.webp?v=9b2b2a1175c5"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -105948,8 +105948,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-pivotal-voter-dictator.html?v=e34efdd01d71",
     "bytes": 18455,
     "thumbs": {
-     "front": "thumbs/maths-pivotal-voter-dictator-front.webp?v=b130947be8c0",
-     "back": "thumbs/maths-pivotal-voter-dictator-back.webp?v=b130947be8c0"
+     "front": "thumbs/maths-pivotal-voter-dictator-front.webp?v=f6988903e0b3",
+     "back": "thumbs/maths-pivotal-voter-dictator-back.webp?v=f6988903e0b3"
     }
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
@@ -106248,15 +106248,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-pools-of-rock.html?v=eaa41198a699",
     "bytes": 6939,
     "thumbs": {
-     "front": "thumbs/maths-pools-of-rock-front.webp?v=3e87fbe4c227",
-     "back": "thumbs/maths-pools-of-rock-back.webp?v=3e87fbe4c227",
+     "front": "thumbs/maths-pools-of-rock-front.webp?v=f9c0196f6131",
+     "back": "thumbs/maths-pools-of-rock-back.webp?v=f9c0196f6131",
      "ringed": {
-      "front": "thumbs/maths-pools-of-rock-ringed-front.webp?v=e1a6916c6735",
-      "back": "thumbs/maths-pools-of-rock-ringed-back.webp?v=e1a6916c6735"
+      "front": "thumbs/maths-pools-of-rock-ringed-front.webp?v=0a4fa87f9b57",
+      "back": "thumbs/maths-pools-of-rock-ringed-back.webp?v=0a4fa87f9b57"
      },
      "ringed_day": {
-      "front": "thumbs/maths-pools-of-rock-ringed-day-front.webp?v=e1a6916c6735",
-      "back": "thumbs/maths-pools-of-rock-ringed-day-back.webp?v=e1a6916c6735"
+      "front": "thumbs/maths-pools-of-rock-ringed-day-front.webp?v=0a4fa87f9b57",
+      "back": "thumbs/maths-pools-of-rock-ringed-day-back.webp?v=0a4fa87f9b57"
      }
     }
    },
@@ -106553,8 +106553,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-question-seventeen.html?v=e63f24714eb0",
     "bytes": 19103,
     "thumbs": {
-     "front": "thumbs/maths-question-seventeen-front.webp?v=968f54f313d0",
-     "back": "thumbs/maths-question-seventeen-back.webp?v=968f54f313d0"
+     "front": "thumbs/maths-question-seventeen-front.webp?v=7a548a88932c",
+     "back": "thumbs/maths-question-seventeen-back.webp?v=7a548a88932c"
     }
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
@@ -106597,15 +106597,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-ranked-choice-paradox.html?v=c410c0b2474e",
     "bytes": 9126,
     "thumbs": {
-     "front": "thumbs/maths-ranked-choice-paradox-front.webp?v=6aa0b7a159d1",
-     "back": "thumbs/maths-ranked-choice-paradox-back.webp?v=6aa0b7a159d1",
+     "front": "thumbs/maths-ranked-choice-paradox-front.webp?v=4692ba97b2c4",
+     "back": "thumbs/maths-ranked-choice-paradox-back.webp?v=4692ba97b2c4",
      "ringed": {
-      "front": "thumbs/maths-ranked-choice-paradox-ringed-front.webp?v=c89c7f3aee30",
-      "back": "thumbs/maths-ranked-choice-paradox-ringed-back.webp?v=c89c7f3aee30"
+      "front": "thumbs/maths-ranked-choice-paradox-ringed-front.webp?v=b75b0d5f70a8",
+      "back": "thumbs/maths-ranked-choice-paradox-ringed-back.webp?v=b75b0d5f70a8"
      },
      "ringed_day": {
-      "front": "thumbs/maths-ranked-choice-paradox-ringed-day-front.webp?v=c89c7f3aee30",
-      "back": "thumbs/maths-ranked-choice-paradox-ringed-day-back.webp?v=c89c7f3aee30"
+      "front": "thumbs/maths-ranked-choice-paradox-ringed-day-front.webp?v=b75b0d5f70a8",
+      "back": "thumbs/maths-ranked-choice-paradox-ringed-day-back.webp?v=b75b0d5f70a8"
      }
     }
    },
@@ -106648,8 +106648,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-reidemeister-upper-bound.html?v=3bae36410ac5",
     "bytes": 31358,
     "thumbs": {
-     "front": "thumbs/maths-reidemeister-upper-bound-front.webp?v=0faf4770a0cf",
-     "back": "thumbs/maths-reidemeister-upper-bound-back.webp?v=0faf4770a0cf"
+     "front": "thumbs/maths-reidemeister-upper-bound-front.webp?v=672b1c0fc7b3",
+     "back": "thumbs/maths-reidemeister-upper-bound-back.webp?v=672b1c0fc7b3"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -106945,8 +106945,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-sandpile-any-size.html?v=0305c707b7f1",
     "bytes": 13403,
     "thumbs": {
-     "front": "thumbs/maths-sandpile-any-size-front.webp?v=246e7b78b111",
-     "back": "thumbs/maths-sandpile-any-size-back.webp?v=246e7b78b111"
+     "front": "thumbs/maths-sandpile-any-size-front.webp?v=1e27695abd2c",
+     "back": "thumbs/maths-sandpile-any-size-back.webp?v=1e27695abd2c"
     }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
@@ -107195,8 +107195,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-spoof-perfect-numbers.html?v=30ad52437048",
     "bytes": 9747,
     "thumbs": {
-     "front": "thumbs/maths-spoof-perfect-numbers-front.webp?v=71a59cfa5998",
-     "back": "thumbs/maths-spoof-perfect-numbers-back.webp?v=71a59cfa5998"
+     "front": "thumbs/maths-spoof-perfect-numbers-front.webp?v=24d8364d8eda",
+     "back": "thumbs/maths-spoof-perfect-numbers-back.webp?v=24d8364d8eda"
     }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
@@ -107238,8 +107238,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-st-petersburg.html?v=53fe93f34bd1",
     "bytes": 16114,
     "thumbs": {
-     "front": "thumbs/maths-st-petersburg-front.webp?v=3c30973b223f",
-     "back": "thumbs/maths-st-petersburg-back.webp?v=3c30973b223f"
+     "front": "thumbs/maths-st-petersburg-front.webp?v=4b20b39beb80",
+     "back": "thumbs/maths-st-petersburg-back.webp?v=4b20b39beb80"
     }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
@@ -107281,8 +107281,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-storm-jar-odds.html?v=d15834621361",
     "bytes": 15615,
     "thumbs": {
-     "front": "thumbs/maths-storm-jar-odds-front.webp?v=e76fffa757ee",
-     "back": "thumbs/maths-storm-jar-odds-back.webp?v=e76fffa757ee"
+     "front": "thumbs/maths-storm-jar-odds-front.webp?v=4e6c84a1293c",
+     "back": "thumbs/maths-storm-jar-odds-back.webp?v=4e6c84a1293c"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -107324,15 +107324,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-tao-arbitrarily-small.html?v=525f3e181b6a",
     "bytes": 14251,
     "thumbs": {
-     "front": "thumbs/maths-tao-arbitrarily-small-front.webp?v=1af542034518",
-     "back": "thumbs/maths-tao-arbitrarily-small-back.webp?v=1af542034518",
+     "front": "thumbs/maths-tao-arbitrarily-small-front.webp?v=1092b71e29a6",
+     "back": "thumbs/maths-tao-arbitrarily-small-back.webp?v=1092b71e29a6",
      "ringed": {
-      "front": "thumbs/maths-tao-arbitrarily-small-ringed-front.webp?v=471367acbff9",
-      "back": "thumbs/maths-tao-arbitrarily-small-ringed-back.webp?v=471367acbff9"
+      "front": "thumbs/maths-tao-arbitrarily-small-ringed-front.webp?v=17f024c7ddc6",
+      "back": "thumbs/maths-tao-arbitrarily-small-ringed-back.webp?v=17f024c7ddc6"
      },
      "ringed_day": {
-      "front": "thumbs/maths-tao-arbitrarily-small-ringed-day-front.webp?v=471367acbff9",
-      "back": "thumbs/maths-tao-arbitrarily-small-ringed-day-back.webp?v=471367acbff9"
+      "front": "thumbs/maths-tao-arbitrarily-small-ringed-day-front.webp?v=17f024c7ddc6",
+      "back": "thumbs/maths-tao-arbitrarily-small-ringed-day-back.webp?v=17f024c7ddc6"
      }
     }
    },
@@ -107375,8 +107375,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-ten-adic-third.html?v=ba84923e565b",
     "bytes": 5466,
     "thumbs": {
-     "front": "thumbs/maths-ten-adic-third-front.webp?v=1f1e45ddfd18",
-     "back": "thumbs/maths-ten-adic-third-back.webp?v=1f1e45ddfd18"
+     "front": "thumbs/maths-ten-adic-third-front.webp?v=3959450979c9",
+     "back": "thumbs/maths-ten-adic-third-back.webp?v=3959450979c9"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -107418,8 +107418,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-three-adic-squares.html?v=da0fbff8e630",
     "bytes": 8605,
     "thumbs": {
-     "front": "thumbs/maths-three-adic-squares-front.webp?v=0861e4bff92f",
-     "back": "thumbs/maths-three-adic-squares-back.webp?v=0861e4bff92f"
+     "front": "thumbs/maths-three-adic-squares-front.webp?v=2dac2601ec02",
+     "back": "thumbs/maths-three-adic-squares-back.webp?v=2dac2601ec02"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -107461,8 +107461,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-true-but-unprovable.html?v=ec0f85d9a6e4",
     "bytes": 17888,
     "thumbs": {
-     "front": "thumbs/maths-true-but-unprovable-front.webp?v=339828d31b7b",
-     "back": "thumbs/maths-true-but-unprovable-back.webp?v=339828d31b7b"
+     "front": "thumbs/maths-true-but-unprovable-front.webp?v=e24ed3d1926d",
+     "back": "thumbs/maths-true-but-unprovable-back.webp?v=e24ed3d1926d"
     }
    },
    "source": "Veritasium, “Math's Fundamental Flaw” (YouTube, 2021)",
@@ -107504,8 +107504,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-two-tiles-never.html?v=e546bd739e50",
     "bytes": 11662,
     "thumbs": {
-     "front": "thumbs/maths-two-tiles-never-front.webp?v=7c61bc07d705",
-     "back": "thumbs/maths-two-tiles-never-back.webp?v=7c61bc07d705"
+     "front": "thumbs/maths-two-tiles-never-front.webp?v=d5f2a4b78ede",
+     "back": "thumbs/maths-two-tiles-never-back.webp?v=d5f2a4b78ede"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -107547,8 +107547,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-uncountable-bus.html?v=9f6f56d14a3d",
     "bytes": 15043,
     "thumbs": {
-     "front": "thumbs/maths-uncountable-bus-front.webp?v=d52598b5c7fa",
-     "back": "thumbs/maths-uncountable-bus-back.webp?v=d52598b5c7fa"
+     "front": "thumbs/maths-uncountable-bus-front.webp?v=7839eaadbbc8",
+     "back": "thumbs/maths-uncountable-bus-back.webp?v=7839eaadbbc8"
     }
    },
    "source": "Veritasium, “How An Infinite Hotel Ran Out Of Room” (YouTube, 2021)",
@@ -107842,8 +107842,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-wang-never-repeats.html?v=2c9b913cddc9",
     "bytes": 10732,
     "thumbs": {
-     "front": "thumbs/maths-wang-never-repeats-front.webp?v=213ca0535d8c",
-     "back": "thumbs/maths-wang-never-repeats-back.webp?v=213ca0535d8c"
+     "front": "thumbs/maths-wang-never-repeats-front.webp?v=a5b0e48936b1",
+     "back": "thumbs/maths-wang-never-repeats-back.webp?v=a5b0e48936b1"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -107885,8 +107885,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-windows-of-order.html?v=71358c0c55c6",
     "bytes": 6715,
     "thumbs": {
-     "front": "thumbs/maths-windows-of-order-front.webp?v=59c64273ca17",
-     "back": "thumbs/maths-windows-of-order-back.webp?v=59c64273ca17"
+     "front": "thumbs/maths-windows-of-order-front.webp?v=1103a993fd41",
+     "back": "thumbs/maths-windows-of-order-back.webp?v=1103a993fd41"
     }
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
@@ -107927,8 +107927,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/maths-wyoming-mercator-pole.html?v=0a20ec402512",
     "bytes": 25018,
     "thumbs": {
-     "front": "thumbs/maths-wyoming-mercator-pole-front.webp?v=dd00a1c83738",
-     "back": "thumbs/maths-wyoming-mercator-pole-back.webp?v=dd00a1c83738"
+     "front": "thumbs/maths-wyoming-mercator-pole-front.webp?v=231d29a686b3",
+     "back": "thumbs/maths-wyoming-mercator-pole-back.webp?v=231d29a686b3"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
@@ -107970,8 +107970,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-alcohol-group-one.html?v=bf63f4418dea",
     "bytes": 16775,
     "thumbs": {
-     "front": "thumbs/medicine-alcohol-group-one-front.webp?v=360806004b29",
-     "back": "thumbs/medicine-alcohol-group-one-back.webp?v=360806004b29"
+     "front": "thumbs/medicine-alcohol-group-one-front.webp?v=05f6f052ae42",
+     "back": "thumbs/medicine-alcohol-group-one-back.webp?v=05f6f052ae42"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -108013,8 +108013,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-alcohol-iceberg.html?v=6e5bac66fada",
     "bytes": 21639,
     "thumbs": {
-     "front": "thumbs/medicine-alcohol-iceberg-front.webp?v=b5aabf8ca03a",
-     "back": "thumbs/medicine-alcohol-iceberg-back.webp?v=b5aabf8ca03a"
+     "front": "thumbs/medicine-alcohol-iceberg-front.webp?v=a54bb63c612d",
+     "back": "thumbs/medicine-alcohol-iceberg-back.webp?v=a54bb63c612d"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -108056,8 +108056,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-alcohol-one-in-twenty.html?v=be2c26b26263",
     "bytes": 5264,
     "thumbs": {
-     "front": "thumbs/medicine-alcohol-one-in-twenty-front.webp?v=c4ed15ff0739",
-     "back": "thumbs/medicine-alcohol-one-in-twenty-back.webp?v=c4ed15ff0739"
+     "front": "thumbs/medicine-alcohol-one-in-twenty-front.webp?v=de7efa163e89",
+     "back": "thumbs/medicine-alcohol-one-in-twenty-back.webp?v=de7efa163e89"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -110602,8 +110602,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-cigarette-filter-myth.html?v=88af7df72c6f",
     "bytes": 13202,
     "thumbs": {
-     "front": "thumbs/medicine-cigarette-filter-myth-front.webp?v=3dd8022f79af",
-     "back": "thumbs/medicine-cigarette-filter-myth-back.webp?v=3dd8022f79af"
+     "front": "thumbs/medicine-cigarette-filter-myth-front.webp?v=1b0e9787a361",
+     "back": "thumbs/medicine-cigarette-filter-myth-back.webp?v=1b0e9787a361"
     }
    },
    "source": "Geopop, “5 curiosità sulle sigarette che forse non sapevi” (YouTube, 2026)",
@@ -110791,8 +110791,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-codeine-breathing-brake.html?v=24bd10583a04",
     "bytes": 8593,
     "thumbs": {
-     "front": "thumbs/medicine-codeine-breathing-brake-front.webp?v=0fe020c3b418",
-     "back": "thumbs/medicine-codeine-breathing-brake-back.webp?v=0fe020c3b418"
+     "front": "thumbs/medicine-codeine-breathing-brake-front.webp?v=94e749632dc0",
+     "back": "thumbs/medicine-codeine-breathing-brake-back.webp?v=94e749632dc0"
     }
    },
    "source": "Geopop, “Lean, la droga viola che si fa dallo sciroppo per la tosse con la codeina: cosa fa la Purple Drank” (YouTube, 2024)",
@@ -110834,8 +110834,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-codeine-to-morphine.html?v=baae55a77d2a",
     "bytes": 11130,
     "thumbs": {
-     "front": "thumbs/medicine-codeine-to-morphine-front.webp?v=c83451594c21",
-     "back": "thumbs/medicine-codeine-to-morphine-back.webp?v=c83451594c21"
+     "front": "thumbs/medicine-codeine-to-morphine-front.webp?v=490f2b2beb2a",
+     "back": "thumbs/medicine-codeine-to-morphine-back.webp?v=490f2b2beb2a"
     }
    },
    "source": "Geopop, “Lean, la droga viola che si fa dallo sciroppo per la tosse con la codeina: cosa fa la Purple Drank” (YouTube, 2024)",
@@ -111375,8 +111375,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-deadliest-drug-alcohol.html?v=fe3fedda3476",
     "bytes": 5200,
     "thumbs": {
-     "front": "thumbs/medicine-deadliest-drug-alcohol-front.webp?v=2ff7fe791f32",
-     "back": "thumbs/medicine-deadliest-drug-alcohol-back.webp?v=2ff7fe791f32"
+     "front": "thumbs/medicine-deadliest-drug-alcohol-front.webp?v=0a7e8350a74d",
+     "back": "thumbs/medicine-deadliest-drug-alcohol-back.webp?v=0a7e8350a74d"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -111418,8 +111418,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-deodorant-cancer-link.html?v=a45233dbf0ed",
     "bytes": 8322,
     "thumbs": {
-     "front": "thumbs/medicine-deodorant-cancer-link-front.webp?v=6048e080c68f",
-     "back": "thumbs/medicine-deodorant-cancer-link-back.webp?v=6048e080c68f"
+     "front": "thumbs/medicine-deodorant-cancer-link-front.webp?v=534ba2422438",
+     "back": "thumbs/medicine-deodorant-cancer-link-back.webp?v=534ba2422438"
     }
    },
    "source": "Geopop, “Deodorante o antitraspirante? Come funzionano i sali di alluminio e perché non dobbiamo preoccuparci” (YouTube, 2025)",
@@ -111787,8 +111787,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-dose-makes-poison.html?v=620f9333bee6",
     "bytes": 8733,
     "thumbs": {
-     "front": "thumbs/medicine-dose-makes-poison-front.webp?v=68e6ee6b0e91",
-     "back": "thumbs/medicine-dose-makes-poison-back.webp?v=68e6ee6b0e91"
+     "front": "thumbs/medicine-dose-makes-poison-front.webp?v=5516176e8c14",
+     "back": "thumbs/medicine-dose-makes-poison-back.webp?v=5516176e8c14"
     }
    },
    "source": "Geopop, “Deodorante o antitraspirante? Come funzionano i sali di alluminio e perché non dobbiamo preoccuparci” (YouTube, 2025)",
@@ -112255,8 +112255,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-dupont-c8-dose.html?v=a4362199069b",
     "bytes": 17349,
     "thumbs": {
-     "front": "thumbs/medicine-dupont-c8-dose-front.webp?v=fabe96795630",
-     "back": "thumbs/medicine-dupont-c8-dose-back.webp?v=fabe96795630"
+     "front": "thumbs/medicine-dupont-c8-dose-front.webp?v=d99aaeb2e240",
+     "back": "thumbs/medicine-dupont-c8-dose-back.webp?v=d99aaeb2e240"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -112298,8 +112298,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-dupont-safe-dose.html?v=a63aad66762c",
     "bytes": 22474,
     "thumbs": {
-     "front": "thumbs/medicine-dupont-safe-dose-front.webp?v=4ac610420f21",
-     "back": "thumbs/medicine-dupont-safe-dose-back.webp?v=4ac610420f21"
+     "front": "thumbs/medicine-dupont-safe-dose-front.webp?v=104f932db137",
+     "back": "thumbs/medicine-dupont-safe-dose-back.webp?v=104f932db137"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -112342,8 +112342,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-eclipse-blind-spot.html?v=b8aea8ae4b03",
     "bytes": 23111,
     "thumbs": {
-     "front": "thumbs/medicine-eclipse-blind-spot-front.webp?v=d59469b1c1c3",
-     "back": "thumbs/medicine-eclipse-blind-spot-back.webp?v=d59469b1c1c3"
+     "front": "thumbs/medicine-eclipse-blind-spot-front.webp?v=79fdcd293427",
+     "back": "thumbs/medicine-eclipse-blind-spot-back.webp?v=79fdcd293427"
     }
    },
    "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
@@ -112611,8 +112611,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-femtosecond-laser-ring.html?v=0b7654f30acf",
     "bytes": 9299,
     "thumbs": {
-     "front": "thumbs/medicine-femtosecond-laser-ring-front.webp?v=2b870c005da8",
-     "back": "thumbs/medicine-femtosecond-laser-ring-back.webp?v=2b870c005da8"
+     "front": "thumbs/medicine-femtosecond-laser-ring-front.webp?v=3f27c79fcaef",
+     "back": "thumbs/medicine-femtosecond-laser-ring-back.webp?v=3f27c79fcaef"
     }
    },
    "source": "Geopop, “Intervento alla cataratta: vi spieghiamo cosa succede con delle animazioni 3D” (YouTube, 2026)",
@@ -112654,8 +112654,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-firefighters-blood-donation.html?v=73086fcb6059",
     "bytes": 21359,
     "thumbs": {
-     "front": "thumbs/medicine-firefighters-blood-donation-front.webp?v=e78e86f23f6a",
-     "back": "thumbs/medicine-firefighters-blood-donation-back.webp?v=e78e86f23f6a"
+     "front": "thumbs/medicine-firefighters-blood-donation-front.webp?v=dd02c2dfd9a4",
+     "back": "thumbs/medicine-firefighters-blood-donation-back.webp?v=dd02c2dfd9a4"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -112697,8 +112697,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-first-drop-risk.html?v=f081fb18f114",
     "bytes": 9395,
     "thumbs": {
-     "front": "thumbs/medicine-first-drop-risk-front.webp?v=50fdd6dc5a43",
-     "back": "thumbs/medicine-first-drop-risk-back.webp?v=50fdd6dc5a43"
+     "front": "thumbs/medicine-first-drop-risk-front.webp?v=83d4cd4a73e2",
+     "back": "thumbs/medicine-first-drop-risk-back.webp?v=83d4cd4a73e2"
     }
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
@@ -112740,8 +112740,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-flesh-eating-vibrio.html?v=43a43fa61563",
     "bytes": 11211,
     "thumbs": {
-     "front": "thumbs/medicine-flesh-eating-vibrio-front.webp?v=a5ec5bbaf72b",
-     "back": "thumbs/medicine-flesh-eating-vibrio-back.webp?v=a5ec5bbaf72b"
+     "front": "thumbs/medicine-flesh-eating-vibrio-front.webp?v=101101bd45d8",
+     "back": "thumbs/medicine-flesh-eating-vibrio-back.webp?v=101101bd45d8"
     }
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
@@ -113789,15 +113789,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-heart-period-doubling.html?v=dc1d45ab5cb4",
     "bytes": 8182,
     "thumbs": {
-     "front": "thumbs/medicine-heart-period-doubling-front.webp?v=73c9c56add1d",
-     "back": "thumbs/medicine-heart-period-doubling-back.webp?v=73c9c56add1d",
+     "front": "thumbs/medicine-heart-period-doubling-front.webp?v=c6c2720a40ca",
+     "back": "thumbs/medicine-heart-period-doubling-back.webp?v=c6c2720a40ca",
      "ringed": {
-      "front": "thumbs/medicine-heart-period-doubling-ringed-front.webp?v=4d6c3aea35c7",
-      "back": "thumbs/medicine-heart-period-doubling-ringed-back.webp?v=4d6c3aea35c7"
+      "front": "thumbs/medicine-heart-period-doubling-ringed-front.webp?v=27011ab9edee",
+      "back": "thumbs/medicine-heart-period-doubling-ringed-back.webp?v=27011ab9edee"
      },
      "ringed_day": {
-      "front": "thumbs/medicine-heart-period-doubling-ringed-day-front.webp?v=4d6c3aea35c7",
-      "back": "thumbs/medicine-heart-period-doubling-ringed-day-back.webp?v=4d6c3aea35c7"
+      "front": "thumbs/medicine-heart-period-doubling-ringed-day-front.webp?v=27011ab9edee",
+      "back": "thumbs/medicine-heart-period-doubling-ringed-day-back.webp?v=27011ab9edee"
      }
     }
    },
@@ -113840,8 +113840,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-heated-glycerol-aldehydes.html?v=34e436b28dfb",
     "bytes": 10987,
     "thumbs": {
-     "front": "thumbs/medicine-heated-glycerol-aldehydes-front.webp?v=d23c4a7f96be",
-     "back": "thumbs/medicine-heated-glycerol-aldehydes-back.webp?v=d23c4a7f96be"
+     "front": "thumbs/medicine-heated-glycerol-aldehydes-front.webp?v=42666d50b773",
+     "back": "thumbs/medicine-heated-glycerol-aldehydes-back.webp?v=42666d50b773"
     }
    },
    "source": "Geopop, “Apriamo una sigaretta con tabacco riscaldato in laboratorio” (YouTube, 2024)",
@@ -114141,8 +114141,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-hidden-opioid-dose.html?v=5ae11aa005ea",
     "bytes": 7882,
     "thumbs": {
-     "front": "thumbs/medicine-hidden-opioid-dose-front.webp?v=0c1fa615d709",
-     "back": "thumbs/medicine-hidden-opioid-dose-back.webp?v=0c1fa615d709"
+     "front": "thumbs/medicine-hidden-opioid-dose-front.webp?v=fba9bb76ad18",
+     "back": "thumbs/medicine-hidden-opioid-dose-back.webp?v=fba9bb76ad18"
     }
    },
    "source": "Geopop, “Cocaina rosa: cos'è, cosa contiene e quali sono i pericolosi effetti di questa nuova droga” (YouTube, 2024)",
@@ -114980,8 +114980,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-isolated-island-illness.html?v=3675fbc587bc",
     "bytes": 9297,
     "thumbs": {
-     "front": "thumbs/medicine-isolated-island-illness-front.webp?v=60fbb95aa44a",
-     "back": "thumbs/medicine-isolated-island-illness-back.webp?v=60fbb95aa44a"
+     "front": "thumbs/medicine-isolated-island-illness-front.webp?v=62cbc62998d8",
+     "back": "thumbs/medicine-isolated-island-illness-back.webp?v=62cbc62998d8"
     }
    },
    "source": "Geopop, “L'insediamento umano più isolato del mondo è su un'isola sperduta nell'Atlantico: Tristan da Cunha” (YouTube, 2023)",
@@ -115022,8 +115022,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-ketamine-mdma-clash.html?v=188f757a1daa",
     "bytes": 9181,
     "thumbs": {
-     "front": "thumbs/medicine-ketamine-mdma-clash-front.webp?v=3f2a95c02b78",
-     "back": "thumbs/medicine-ketamine-mdma-clash-back.webp?v=3f2a95c02b78"
+     "front": "thumbs/medicine-ketamine-mdma-clash-front.webp?v=9541e71e57c8",
+     "back": "thumbs/medicine-ketamine-mdma-clash-back.webp?v=9541e71e57c8"
     }
    },
    "source": "Geopop, “Cocaina rosa: cos'è, cosa contiene e quali sono i pericolosi effetti di questa nuova droga” (YouTube, 2024)",
@@ -115065,8 +115065,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-laser-eye-monitor.html?v=09191a413543",
     "bytes": 9823,
     "thumbs": {
-     "front": "thumbs/medicine-laser-eye-monitor-front.webp?v=7d9df7edce34",
-     "back": "thumbs/medicine-laser-eye-monitor-back.webp?v=7d9df7edce34"
+     "front": "thumbs/medicine-laser-eye-monitor-front.webp?v=b7603dbf0103",
+     "back": "thumbs/medicine-laser-eye-monitor-back.webp?v=b7603dbf0103"
     }
    },
    "source": "Geopop, “Intervento alla cataratta: vi spieghiamo cosa succede con delle animazioni 3D” (YouTube, 2026)",
@@ -115108,8 +115108,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-laser-tattoo-removal.html?v=e88abfbdc6f6",
     "bytes": 6973,
     "thumbs": {
-     "front": "thumbs/medicine-laser-tattoo-removal-front.webp?v=6146825e656b",
-     "back": "thumbs/medicine-laser-tattoo-removal-back.webp?v=6146825e656b"
+     "front": "thumbs/medicine-laser-tattoo-removal-front.webp?v=aa9ad9819133",
+     "back": "thumbs/medicine-laser-tattoo-removal-back.webp?v=aa9ad9819133"
     }
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
@@ -115151,8 +115151,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-lingering-flashbacks.html?v=bc8415d88afe",
     "bytes": 10594,
     "thumbs": {
-     "front": "thumbs/medicine-lingering-flashbacks-front.webp?v=66f4899bb93b",
-     "back": "thumbs/medicine-lingering-flashbacks-back.webp?v=66f4899bb93b"
+     "front": "thumbs/medicine-lingering-flashbacks-front.webp?v=11cc9b8a587d",
+     "back": "thumbs/medicine-lingering-flashbacks-back.webp?v=11cc9b8a587d"
     }
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
@@ -115194,8 +115194,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-mescaline-dopamine-reward.html?v=e75890915d2d",
     "bytes": 19661,
     "thumbs": {
-     "front": "thumbs/medicine-mescaline-dopamine-reward-front.webp?v=cb19baff9609",
-     "back": "thumbs/medicine-mescaline-dopamine-reward-back.webp?v=cb19baff9609"
+     "front": "thumbs/medicine-mescaline-dopamine-reward-front.webp?v=3c29cffe5692",
+     "back": "thumbs/medicine-mescaline-dopamine-reward-back.webp?v=3c29cffe5692"
     }
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
@@ -115290,8 +115290,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-mri-field-strength.html?v=a053f80604e7",
     "bytes": 21475,
     "thumbs": {
-     "front": "thumbs/medicine-mri-field-strength-front.webp?v=061b164e2f2f",
-     "back": "thumbs/medicine-mri-field-strength-back.webp?v=061b164e2f2f"
+     "front": "thumbs/medicine-mri-field-strength-front.webp?v=d838d4672215",
+     "back": "thumbs/medicine-mri-field-strength-back.webp?v=d838d4672215"
     }
    },
    "source": "Duke University, MRI Safety Tutorial",
@@ -116942,8 +116942,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-pink-cocaine-name.html?v=021f9e6e8392",
     "bytes": 18349,
     "thumbs": {
-     "front": "thumbs/medicine-pink-cocaine-name-front.webp?v=93f6aedb0174",
-     "back": "thumbs/medicine-pink-cocaine-name-back.webp?v=93f6aedb0174"
+     "front": "thumbs/medicine-pink-cocaine-name-front.webp?v=76fff9942ad3",
+     "back": "thumbs/medicine-pink-cocaine-name-back.webp?v=76fff9942ad3"
     }
    },
    "source": "Geopop, “Cocaina rosa: cos'è, cosa contiene e quali sono i pericolosi effetti di questa nuova droga” (YouTube, 2024)",
@@ -117540,8 +117540,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-popcorn-laser-effect.html?v=fc435a36ba45",
     "bytes": 10913,
     "thumbs": {
-     "front": "thumbs/medicine-popcorn-laser-effect-front.webp?v=4b54f31e58f2",
-     "back": "thumbs/medicine-popcorn-laser-effect-back.webp?v=4b54f31e58f2"
+     "front": "thumbs/medicine-popcorn-laser-effect-front.webp?v=1645f899cfe2",
+     "back": "thumbs/medicine-popcorn-laser-effect-back.webp?v=1645f899cfe2"
     }
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
@@ -117583,8 +117583,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-premium-lens-race.html?v=e7bfac187c27",
     "bytes": 10610,
     "thumbs": {
-     "front": "thumbs/medicine-premium-lens-race-front.webp?v=e8a202c34bae",
-     "back": "thumbs/medicine-premium-lens-race-back.webp?v=e8a202c34bae"
+     "front": "thumbs/medicine-premium-lens-race-front.webp?v=6c70fa8027fd",
+     "back": "thumbs/medicine-premium-lens-race-back.webp?v=6c70fa8027fd"
     }
    },
    "source": "Geopop, “Intervento alla cataratta: vi spieghiamo cosa succede con delle animazioni 3D” (YouTube, 2026)",
@@ -117767,8 +117767,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-proton-precession-cone.html?v=8d3bfef52834",
     "bytes": 9292,
     "thumbs": {
-     "front": "thumbs/medicine-proton-precession-cone-front.webp?v=aac4983a4591",
-     "back": "thumbs/medicine-proton-precession-cone-back.webp?v=aac4983a4591"
+     "front": "thumbs/medicine-proton-precession-cone-front.webp?v=d62d3214b4e1",
+     "back": "thumbs/medicine-proton-precession-cone-back.webp?v=d62d3214b4e1"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
@@ -117992,8 +117992,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-quit-smoking-combo.html?v=b5d8f1a39df2",
     "bytes": 7121,
     "thumbs": {
-     "front": "thumbs/medicine-quit-smoking-combo-front.webp?v=3c3655e7900e",
-     "back": "thumbs/medicine-quit-smoking-combo-back.webp?v=3c3655e7900e"
+     "front": "thumbs/medicine-quit-smoking-combo-front.webp?v=893483e08f5d",
+     "back": "thumbs/medicine-quit-smoking-combo-back.webp?v=893483e08f5d"
     }
    },
    "source": "Geopop, “Il 96% delle persone non riesce a smettere di fumare da solo: perché e quali sono i metodi migliori” (YouTube, 2026)",
@@ -118035,8 +118035,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-radiation-cancer.html?v=edbbff2ad60a",
     "bytes": 8886,
     "thumbs": {
-     "front": "thumbs/medicine-radiation-cancer-front.webp?v=a68f8bb139fa",
-     "back": "thumbs/medicine-radiation-cancer-back.webp?v=a68f8bb139fa"
+     "front": "thumbs/medicine-radiation-cancer-front.webp?v=b64407a83be5",
+     "back": "thumbs/medicine-radiation-cancer-back.webp?v=b64407a83be5"
     }
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
@@ -118602,8 +118602,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-resonance-radio-push.html?v=fd3a7f46b9cb",
     "bytes": 9311,
     "thumbs": {
-     "front": "thumbs/medicine-resonance-radio-push-front.webp?v=3f515d2580bc",
-     "back": "thumbs/medicine-resonance-radio-push-back.webp?v=3f515d2580bc"
+     "front": "thumbs/medicine-resonance-radio-push-front.webp?v=562ff85d5527",
+     "back": "thumbs/medicine-resonance-radio-push-back.webp?v=562ff85d5527"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
@@ -121189,8 +121189,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-soft-robot-throat.html?v=225d7ffa19c7",
     "bytes": 11646,
     "thumbs": {
-     "front": "thumbs/medicine-soft-robot-throat-front.webp?v=504610260f4f",
-     "back": "thumbs/medicine-soft-robot-throat-back.webp?v=504610260f4f"
+     "front": "thumbs/medicine-soft-robot-throat-front.webp?v=2d7dfcd1c02e",
+     "back": "thumbs/medicine-soft-robot-throat-back.webp?v=2d7dfcd1c02e"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -121663,8 +121663,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-tattoo-flu-boost.html?v=b00070a224ae",
     "bytes": 28897,
     "thumbs": {
-     "front": "thumbs/medicine-tattoo-flu-boost-front.webp?v=87e7c3db4e3b",
-     "back": "thumbs/medicine-tattoo-flu-boost-back.webp?v=87e7c3db4e3b"
+     "front": "thumbs/medicine-tattoo-flu-boost-front.webp?v=f3f830ae9b17",
+     "back": "thumbs/medicine-tattoo-flu-boost-back.webp?v=f3f830ae9b17"
     }
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
@@ -121706,15 +121706,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-tattoo-lymph-nodes.html?v=d4d00cdf1b0c",
     "bytes": 19846,
     "thumbs": {
-     "front": "thumbs/medicine-tattoo-lymph-nodes-front.webp?v=99f50fa36779",
-     "back": "thumbs/medicine-tattoo-lymph-nodes-back.webp?v=99f50fa36779",
+     "front": "thumbs/medicine-tattoo-lymph-nodes-front.webp?v=21da2b14cd06",
+     "back": "thumbs/medicine-tattoo-lymph-nodes-back.webp?v=21da2b14cd06",
      "ringed": {
-      "front": "thumbs/medicine-tattoo-lymph-nodes-ringed-front.webp?v=734e307c9610",
-      "back": "thumbs/medicine-tattoo-lymph-nodes-ringed-back.webp?v=734e307c9610"
+      "front": "thumbs/medicine-tattoo-lymph-nodes-ringed-front.webp?v=556015a510e5",
+      "back": "thumbs/medicine-tattoo-lymph-nodes-ringed-back.webp?v=556015a510e5"
      },
      "ringed_day": {
-      "front": "thumbs/medicine-tattoo-lymph-nodes-ringed-day-front.webp?v=734e307c9610",
-      "back": "thumbs/medicine-tattoo-lymph-nodes-ringed-day-back.webp?v=734e307c9610"
+      "front": "thumbs/medicine-tattoo-lymph-nodes-ringed-day-front.webp?v=556015a510e5",
+      "back": "thumbs/medicine-tattoo-lymph-nodes-ringed-day-back.webp?v=556015a510e5"
      }
     }
    },
@@ -122285,8 +122285,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-triple-dependency-window.html?v=ea58d4fe5c01",
     "bytes": 13434,
     "thumbs": {
-     "front": "thumbs/medicine-triple-dependency-window-front.webp?v=0f9faca1fa2d",
-     "back": "thumbs/medicine-triple-dependency-window-back.webp?v=0f9faca1fa2d"
+     "front": "thumbs/medicine-triple-dependency-window-front.webp?v=a371fbe6c486",
+     "back": "thumbs/medicine-triple-dependency-window-back.webp?v=a371fbe6c486"
     }
    },
    "source": "Geopop, “Il 96% delle persone non riesce a smettere di fumare da solo: perché e quali sono i metodi migliori” (YouTube, 2026)",
@@ -122327,8 +122327,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/medicine-water-kidney-stones.html?v=2916ca5c5a28",
     "bytes": 9625,
     "thumbs": {
-     "front": "thumbs/medicine-water-kidney-stones-front.webp?v=2775f674b2b1",
-     "back": "thumbs/medicine-water-kidney-stones-back.webp?v=2775f674b2b1"
+     "front": "thumbs/medicine-water-kidney-stones-front.webp?v=dda5932ab711",
+     "back": "thumbs/medicine-water-kidney-stones-back.webp?v=dda5932ab711"
     }
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
@@ -131115,8 +131115,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/music-piano-1.html?v=7dcd6524dfb4",
     "bytes": 16203,
     "thumbs": {
-     "front": "thumbs/music-piano-1-front.webp?v=4a29fe58b3e4",
-     "back": "thumbs/music-piano-1-back.webp?v=4a29fe58b3e4"
+     "front": "thumbs/music-piano-1-front.webp?v=0b0679792da0",
+     "back": "thumbs/music-piano-1-back.webp?v=0b0679792da0"
     }
    },
    "source": "Railsback, JASA, 1938",
@@ -134982,8 +134982,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-1976-impossible-heatwave.html?v=4b708d38616c",
     "bytes": 13641,
     "thumbs": {
-     "front": "thumbs/nature-1976-impossible-heatwave-front.webp?v=e70f35628747",
-     "back": "thumbs/nature-1976-impossible-heatwave-back.webp?v=e70f35628747"
+     "front": "thumbs/nature-1976-impossible-heatwave-front.webp?v=9dbf95910329",
+     "back": "thumbs/nature-1976-impossible-heatwave-back.webp?v=9dbf95910329"
     }
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
@@ -135194,8 +135194,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-adria-sea-floor.html?v=bab578b00aed",
     "bytes": 28514,
     "thumbs": {
-     "front": "thumbs/nature-adria-sea-floor-front.webp?v=435a488847bd",
-     "back": "thumbs/nature-adria-sea-floor-back.webp?v=435a488847bd"
+     "front": "thumbs/nature-adria-sea-floor-front.webp?v=f16c008b5381",
+     "back": "thumbs/nature-adria-sea-floor-back.webp?v=f16c008b5381"
     }
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
@@ -135237,8 +135237,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-adriatic-dry-floor.html?v=bcb7f7e52029",
     "bytes": 18538,
     "thumbs": {
-     "front": "thumbs/nature-adriatic-dry-floor-front.webp?v=e294181234f0",
-     "back": "thumbs/nature-adriatic-dry-floor-back.webp?v=e294181234f0"
+     "front": "thumbs/nature-adriatic-dry-floor-front.webp?v=9948787778db",
+     "back": "thumbs/nature-adriatic-dry-floor-back.webp?v=9948787778db"
     }
    },
    "source": "Geopop, “La Sicilia non era un'isola e Sardegna e Corsica si toccavano: l'ultima era glaciale in Italia” (YouTube, 2023)",
@@ -135280,8 +135280,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-alps-trap-smog.html?v=4f65809170b0",
     "bytes": 10289,
     "thumbs": {
-     "front": "thumbs/nature-alps-trap-smog-front.webp?v=298a267cb45e",
-     "back": "thumbs/nature-alps-trap-smog-back.webp?v=298a267cb45e"
+     "front": "thumbs/nature-alps-trap-smog-front.webp?v=c0c115d04c9d",
+     "back": "thumbs/nature-alps-trap-smog-back.webp?v=c0c115d04c9d"
     }
    },
    "source": "Geopop, “Roma è 7 volte Milano, ma meno inquinata: l'analisi del territorio e i numeri a confronto” (YouTube, 2023)",
@@ -136433,8 +136433,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-asteroid-tsunami-energy.html?v=d7cd93133d68",
     "bytes": 9819,
     "thumbs": {
-     "front": "thumbs/nature-asteroid-tsunami-energy-front.webp?v=c4517c76c8e0",
-     "back": "thumbs/nature-asteroid-tsunami-energy-back.webp?v=c4517c76c8e0"
+     "front": "thumbs/nature-asteroid-tsunami-energy-front.webp?v=96205b618825",
+     "back": "thumbs/nature-asteroid-tsunami-energy-back.webp?v=96205b618825"
     }
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
@@ -136587,8 +136587,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-bared-teeth.html?v=27734ae42cc5",
     "bytes": 21604,
     "thumbs": {
-     "front": "thumbs/nature-bared-teeth-front.webp?v=056fdc8f4910",
-     "back": "thumbs/nature-bared-teeth-back.webp?v=056fdc8f4910"
+     "front": "thumbs/nature-bared-teeth-front.webp?v=4a4ea74f1e8b",
+     "back": "thumbs/nature-bared-teeth-back.webp?v=4a4ea74f1e8b"
     }
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
@@ -136630,8 +136630,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-bay-funnel-tide.html?v=20ffb468bb04",
     "bytes": 7892,
     "thumbs": {
-     "front": "thumbs/nature-bay-funnel-tide-front.webp?v=be09ae0c5d62",
-     "back": "thumbs/nature-bay-funnel-tide-back.webp?v=be09ae0c5d62"
+     "front": "thumbs/nature-bay-funnel-tide-front.webp?v=89d1812dc356",
+     "back": "thumbs/nature-bay-funnel-tide-back.webp?v=89d1812dc356"
     }
    },
    "source": "Geopop, “Mont Saint-Michel: la magia delle maree di oltre 10 metri” (YouTube, 2018)",
@@ -137920,8 +137920,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-burning-plastic-waste.html?v=7f7685dccaa4",
     "bytes": 20366,
     "thumbs": {
-     "front": "thumbs/nature-burning-plastic-waste-front.webp?v=0a052c403f31",
-     "back": "thumbs/nature-burning-plastic-waste-back.webp?v=0a052c403f31"
+     "front": "thumbs/nature-burning-plastic-waste-front.webp?v=0cdef0084f84",
+     "back": "thumbs/nature-burning-plastic-waste-back.webp?v=0cdef0084f84"
     }
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
@@ -137962,8 +137962,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-campi-flegrei-uplift.html?v=f92a53cc2162",
     "bytes": 7243,
     "thumbs": {
-     "front": "thumbs/nature-campi-flegrei-uplift-front.webp?v=114329e36db2",
-     "back": "thumbs/nature-campi-flegrei-uplift-back.webp?v=114329e36db2"
+     "front": "thumbs/nature-campi-flegrei-uplift-front.webp?v=eb514f595390",
+     "back": "thumbs/nature-campi-flegrei-uplift-back.webp?v=eb514f595390"
     }
    },
    "source": "INGV Osservatorio Vesuviano (2026)",
@@ -138147,8 +138147,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-cave-rescue-time.html?v=d62274a7148c",
     "bytes": 11742,
     "thumbs": {
-     "front": "thumbs/nature-cave-rescue-time-front.webp?v=698ac9d6db71",
-     "back": "thumbs/nature-cave-rescue-time-back.webp?v=698ac9d6db71"
+     "front": "thumbs/nature-cave-rescue-time-front.webp?v=359c0d99fcb5",
+     "back": "thumbs/nature-cave-rescue-time-back.webp?v=359c0d99fcb5"
     }
    },
    "source": "Geopop, “SPELEOLOGIA: ME LA SONO FATTA UN PO' SOTTO, MA CHE AVVENTURA! 🎬” (YouTube, 2020)",
@@ -138348,8 +138348,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-clay-slide-plane.html?v=60efaa7af775",
     "bytes": 24626,
     "thumbs": {
-     "front": "thumbs/nature-clay-slide-plane-front.webp?v=e667f43efc2b",
-     "back": "thumbs/nature-clay-slide-plane-back.webp?v=e667f43efc2b"
+     "front": "thumbs/nature-clay-slide-plane-front.webp?v=76a056b92d51",
+     "back": "thumbs/nature-clay-slide-plane-back.webp?v=76a056b92d51"
     }
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
@@ -139056,8 +139056,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-co2-antarctic-ice.html?v=c4665c811c0a",
     "bytes": 9841,
     "thumbs": {
-     "front": "thumbs/nature-co2-antarctic-ice-front.webp?v=24c9af3c1e96",
-     "back": "thumbs/nature-co2-antarctic-ice-back.webp?v=24c9af3c1e96"
+     "front": "thumbs/nature-co2-antarctic-ice-front.webp?v=665d59acc3ec",
+     "back": "thumbs/nature-co2-antarctic-ice-back.webp?v=665d59acc3ec"
     }
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
@@ -139210,8 +139210,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-column-collapse-flows.html?v=ebf134fbbda3",
     "bytes": 10596,
     "thumbs": {
-     "front": "thumbs/nature-column-collapse-flows-front.webp?v=fb27426ff82f",
-     "back": "thumbs/nature-column-collapse-flows-back.webp?v=fb27426ff82f"
+     "front": "thumbs/nature-column-collapse-flows-front.webp?v=ce5e2e0656de",
+     "back": "thumbs/nature-column-collapse-flows-back.webp?v=ce5e2e0656de"
     }
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
@@ -139253,8 +139253,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-column-collapse-flows-2.html?v=853311193356",
     "bytes": 9063,
     "thumbs": {
-     "front": "thumbs/nature-column-collapse-flows-2-front.webp?v=3a45b8fd19b8",
-     "back": "thumbs/nature-column-collapse-flows-2-back.webp?v=3a45b8fd19b8"
+     "front": "thumbs/nature-column-collapse-flows-2-front.webp?v=25a22f7071fa",
+     "back": "thumbs/nature-column-collapse-flows-2-back.webp?v=25a22f7071fa"
     }
    },
    "source": "Geopop, “Terremoti Campi Flegrei, la futura eruzione 3D e i possibili scenari - mini documentario” (YouTube, 2024)",
@@ -140766,8 +140766,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-delta-salinity-dam.html?v=f55a30e789ed",
     "bytes": 9021,
     "thumbs": {
-     "front": "thumbs/nature-delta-salinity-dam-front.webp?v=719d92270001",
-     "back": "thumbs/nature-delta-salinity-dam-back.webp?v=719d92270001"
+     "front": "thumbs/nature-delta-salinity-dam-front.webp?v=677521904b76",
+     "back": "thumbs/nature-delta-salinity-dam-back.webp?v=677521904b76"
     }
    },
    "source": "Geopop, “Come è stata costruita la diga di Hoover” (YouTube, 2022)",
@@ -141616,8 +141616,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-eruption-cloud-speed.html?v=6edf10da181c",
     "bytes": 11205,
     "thumbs": {
-     "front": "thumbs/nature-eruption-cloud-speed-front.webp?v=c6249c916bfc",
-     "back": "thumbs/nature-eruption-cloud-speed-back.webp?v=c6249c916bfc"
+     "front": "thumbs/nature-eruption-cloud-speed-front.webp?v=6820a31deea2",
+     "back": "thumbs/nature-eruption-cloud-speed-back.webp?v=6820a31deea2"
     }
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
@@ -141659,8 +141659,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-etna-flank-collapse.html?v=debb765c8e06",
     "bytes": 10351,
     "thumbs": {
-     "front": "thumbs/nature-etna-flank-collapse-front.webp?v=bf1a5d5a765f",
-     "back": "thumbs/nature-etna-flank-collapse-back.webp?v=bf1a5d5a765f"
+     "front": "thumbs/nature-etna-flank-collapse-front.webp?v=62f958bc9a41",
+     "back": "thumbs/nature-etna-flank-collapse-back.webp?v=62f958bc9a41"
     }
    },
    "source": "Geopop, “▶️ETNA: \"POSSIBILE COLLASSO GRAVITATIVO E TSUNAMI\". VUOI CAPIRE COSA SUCCEDE?” (YouTube, 2018)",
@@ -141702,8 +141702,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-etna-new-peak.html?v=cf4c4fef3a8b",
     "bytes": 7776,
     "thumbs": {
-     "front": "thumbs/nature-etna-new-peak-front.webp?v=2e2e4911b136",
-     "back": "thumbs/nature-etna-new-peak-back.webp?v=2e2e4911b136"
+     "front": "thumbs/nature-etna-new-peak-front.webp?v=26ac5b35aa68",
+     "back": "thumbs/nature-etna-new-peak-back.webp?v=26ac5b35aa68"
     }
    },
    "source": "Geopop, “Davvero l’Etna è cresciuto di 31 metri in pochi mesi? #shorts” (YouTube, 2021)",
@@ -141745,15 +141745,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-europe-slab-swing.html?v=6da2634b93c2",
     "bytes": 22319,
     "thumbs": {
-     "front": "thumbs/nature-europe-slab-swing-front.webp?v=b3d6850dfbac",
-     "back": "thumbs/nature-europe-slab-swing-back.webp?v=b3d6850dfbac",
+     "front": "thumbs/nature-europe-slab-swing-front.webp?v=b0a7c93070a0",
+     "back": "thumbs/nature-europe-slab-swing-back.webp?v=b0a7c93070a0",
      "ringed": {
-      "front": "thumbs/nature-europe-slab-swing-ringed-front.webp?v=798c7bc20c17",
-      "back": "thumbs/nature-europe-slab-swing-ringed-back.webp?v=798c7bc20c17"
+      "front": "thumbs/nature-europe-slab-swing-ringed-front.webp?v=47c3f6529b2c",
+      "back": "thumbs/nature-europe-slab-swing-ringed-back.webp?v=47c3f6529b2c"
      },
      "ringed_day": {
-      "front": "thumbs/nature-europe-slab-swing-ringed-day-front.webp?v=798c7bc20c17",
-      "back": "thumbs/nature-europe-slab-swing-ringed-day-back.webp?v=798c7bc20c17"
+      "front": "thumbs/nature-europe-slab-swing-ringed-day-front.webp?v=47c3f6529b2c",
+      "back": "thumbs/nature-europe-slab-swing-ringed-day-back.webp?v=47c3f6529b2c"
      }
     }
    },
@@ -141796,8 +141796,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-everest-trench-flip.html?v=e62751d8caf7",
     "bytes": 8629,
     "thumbs": {
-     "front": "thumbs/nature-everest-trench-flip-front.webp?v=636012b74598",
-     "back": "thumbs/nature-everest-trench-flip-back.webp?v=636012b74598"
+     "front": "thumbs/nature-everest-trench-flip-front.webp?v=d525d2ba5be2",
+     "back": "thumbs/nature-everest-trench-flip-back.webp?v=d525d2ba5be2"
     }
    },
    "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
@@ -141839,8 +141839,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-everest-underwater.html?v=86050649f0c4",
     "bytes": 15964,
     "thumbs": {
-     "front": "thumbs/nature-everest-underwater-front.webp?v=2129efea6a72",
-     "back": "thumbs/nature-everest-underwater-back.webp?v=2129efea6a72"
+     "front": "thumbs/nature-everest-underwater-front.webp?v=f30d7bd3aa46",
+     "back": "thumbs/nature-everest-underwater-back.webp?v=f30d7bd3aa46"
     }
    },
    "source": "NOAA, Planet Postcard: The Mariana Trench",
@@ -142788,8 +142788,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-glacier-wave-amplifier.html?v=f31b5147f6c2",
     "bytes": 13380,
     "thumbs": {
-     "front": "thumbs/nature-glacier-wave-amplifier-front.webp?v=f10c6879ea51",
-     "back": "thumbs/nature-glacier-wave-amplifier-back.webp?v=f10c6879ea51"
+     "front": "thumbs/nature-glacier-wave-amplifier-front.webp?v=3b6e9bd643b2",
+     "back": "thumbs/nature-glacier-wave-amplifier-back.webp?v=3b6e9bd643b2"
     }
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
@@ -142831,8 +142831,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-glass-co2-savings.html?v=5f98643592ce",
     "bytes": 14337,
     "thumbs": {
-     "front": "thumbs/nature-glass-co2-savings-front.webp?v=9b17bee932c0",
-     "back": "thumbs/nature-glass-co2-savings-back.webp?v=9b17bee932c0"
+     "front": "thumbs/nature-glass-co2-savings-front.webp?v=9822770d82f4",
+     "back": "thumbs/nature-glass-co2-savings-back.webp?v=9822770d82f4"
     }
    },
    "source": "Geopop, “Il processo di riciclo del vetro” (YouTube, 2021)",
@@ -143105,8 +143105,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-greenland-ice-air.html?v=26a1dd32f4a3",
     "bytes": 9826,
     "thumbs": {
-     "front": "thumbs/nature-greenland-ice-air-front.webp?v=5afeec45dff7",
-     "back": "thumbs/nature-greenland-ice-air-back.webp?v=5afeec45dff7"
+     "front": "thumbs/nature-greenland-ice-air-front.webp?v=8c0fbf884a54",
+     "back": "thumbs/nature-greenland-ice-air-back.webp?v=8c0fbf884a54"
     }
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
@@ -143148,8 +143148,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-greenland-ice-thickness.html?v=44cfada21817",
     "bytes": 8467,
     "thumbs": {
-     "front": "thumbs/nature-greenland-ice-thickness-front.webp?v=8dfcb89c99ad",
-     "back": "thumbs/nature-greenland-ice-thickness-back.webp?v=8dfcb89c99ad"
+     "front": "thumbs/nature-greenland-ice-thickness-front.webp?v=fcd5372aea64",
+     "back": "thumbs/nature-greenland-ice-thickness-back.webp?v=fcd5372aea64"
     }
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
@@ -143191,8 +143191,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-gulf-stream-storms.html?v=beee6265a6cf",
     "bytes": 10110,
     "thumbs": {
-     "front": "thumbs/nature-gulf-stream-storms-front.webp?v=a0d584ccacab",
-     "back": "thumbs/nature-gulf-stream-storms-back.webp?v=a0d584ccacab"
+     "front": "thumbs/nature-gulf-stream-storms-front.webp?v=101b1177db29",
+     "back": "thumbs/nature-gulf-stream-storms-back.webp?v=101b1177db29"
     }
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
@@ -143234,8 +143234,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-gulf-stream-storms-2.html?v=dcb54576242d",
     "bytes": 10457,
     "thumbs": {
-     "front": "thumbs/nature-gulf-stream-storms-2-front.webp?v=184061d3c117",
-     "back": "thumbs/nature-gulf-stream-storms-2-back.webp?v=184061d3c117"
+     "front": "thumbs/nature-gulf-stream-storms-2-front.webp?v=79bd5cbcd06b",
+     "back": "thumbs/nature-gulf-stream-storms-2-back.webp?v=79bd5cbcd06b"
     }
    },
    "source": "Geopop, “Esiste davvero il triangolo delle Bermuda? In realtà il \"mistero\" ha una spiegazione scientifica” (YouTube, 2021)",
@@ -143277,8 +143277,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-half-mountain-tsunami.html?v=fca935e568e3",
     "bytes": 20951,
     "thumbs": {
-     "front": "thumbs/nature-half-mountain-tsunami-front.webp?v=7375c6e0dc2e",
-     "back": "thumbs/nature-half-mountain-tsunami-back.webp?v=7375c6e0dc2e"
+     "front": "thumbs/nature-half-mountain-tsunami-front.webp?v=c108145e2a5f",
+     "back": "thumbs/nature-half-mountain-tsunami-back.webp?v=c108145e2a5f"
     }
    },
    "source": "Urlaub et al., Science Advances, 2018",
@@ -143326,8 +143326,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-heatwave-only-beginning-2.html?v=ef53d9e11804",
     "bytes": 17612,
     "thumbs": {
-     "front": "thumbs/nature-heatwave-only-beginning-2-front.webp?v=28fbfba7b532",
-     "back": "thumbs/nature-heatwave-only-beginning-2-back.webp?v=28fbfba7b532"
+     "front": "thumbs/nature-heatwave-only-beginning-2-front.webp?v=67e0ee385e49",
+     "back": "thumbs/nature-heatwave-only-beginning-2-back.webp?v=67e0ee385e49"
     }
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
@@ -143369,8 +143369,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-hidden-shark-toll.html?v=591dfb3bfea1",
     "bytes": 6658,
     "thumbs": {
-     "front": "thumbs/nature-hidden-shark-toll-front.webp?v=471d309a8e10",
-     "back": "thumbs/nature-hidden-shark-toll-back.webp?v=471d309a8e10"
+     "front": "thumbs/nature-hidden-shark-toll-front.webp?v=fc4929fc52c3",
+     "back": "thumbs/nature-hidden-shark-toll-back.webp?v=fc4929fc52c3"
     }
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
@@ -143524,8 +143524,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-ice-age-italy.html?v=bfde84d95f2b",
     "bytes": 23178,
     "thumbs": {
-     "front": "thumbs/nature-ice-age-italy-front.webp?v=69224ad65dea",
-     "back": "thumbs/nature-ice-age-italy-back.webp?v=69224ad65dea"
+     "front": "thumbs/nature-ice-age-italy-front.webp?v=4bcadc4d3f7e",
+     "back": "thumbs/nature-ice-age-italy-back.webp?v=4bcadc4d3f7e"
     }
    },
    "source": "Geopop, “La Sicilia non era un'isola e Sardegna e Corsica si toccavano: l'ultima era glaciale in Italia” (YouTube, 2023)",
@@ -143796,8 +143796,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-la-luna-shale.html?v=fee94a06fd52",
     "bytes": 8688,
     "thumbs": {
-     "front": "thumbs/nature-la-luna-shale-front.webp?v=ee4db68b9a6f",
-     "back": "thumbs/nature-la-luna-shale-back.webp?v=ee4db68b9a6f"
+     "front": "thumbs/nature-la-luna-shale-front.webp?v=4c9f8d4035d0",
+     "back": "thumbs/nature-la-luna-shale-back.webp?v=4c9f8d4035d0"
     }
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
@@ -143839,8 +143839,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-landslide-speed-range.html?v=69fa17418336",
     "bytes": 9215,
     "thumbs": {
-     "front": "thumbs/nature-landslide-speed-range-front.webp?v=d88a76ce04ec",
-     "back": "thumbs/nature-landslide-speed-range-back.webp?v=d88a76ce04ec"
+     "front": "thumbs/nature-landslide-speed-range-front.webp?v=a655cdf4585c",
+     "back": "thumbs/nature-landslide-speed-range-back.webp?v=a655cdf4585c"
     }
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
@@ -143881,8 +143881,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-landslide-speed-water.html?v=aeeddab961bf",
     "bytes": 9698,
     "thumbs": {
-     "front": "thumbs/nature-landslide-speed-water-front.webp?v=8e837d38462f",
-     "back": "thumbs/nature-landslide-speed-water-back.webp?v=8e837d38462f"
+     "front": "thumbs/nature-landslide-speed-water-front.webp?v=e86b2fcfd5ad",
+     "back": "thumbs/nature-landslide-speed-water-back.webp?v=e86b2fcfd5ad"
     }
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
@@ -143924,8 +143924,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-landslide-volume-estimate.html?v=499e3d1d9e19",
     "bytes": 9014,
     "thumbs": {
-     "front": "thumbs/nature-landslide-volume-estimate-front.webp?v=83850fd35a6b",
-     "back": "thumbs/nature-landslide-volume-estimate-back.webp?v=83850fd35a6b"
+     "front": "thumbs/nature-landslide-volume-estimate-front.webp?v=93ddcd735941",
+     "back": "thumbs/nature-landslide-volume-estimate-back.webp?v=93ddcd735941"
     }
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
@@ -143967,8 +143967,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-leaking-fracking-tank.html?v=d6ff0f1af32e",
     "bytes": 9141,
     "thumbs": {
-     "front": "thumbs/nature-leaking-fracking-tank-front.webp?v=c467fd5c78ef",
-     "back": "thumbs/nature-leaking-fracking-tank-back.webp?v=c467fd5c78ef"
+     "front": "thumbs/nature-leaking-fracking-tank-front.webp?v=746bdf6ffda4",
+     "back": "thumbs/nature-leaking-fracking-tank-back.webp?v=746bdf6ffda4"
     }
    },
    "source": "Geopop, “IL FRACKING - La spiegazione geologica con parole semplici” (YouTube, 2018)",
@@ -144010,8 +144010,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-limestone-water-network.html?v=3831c13720b4",
     "bytes": 10302,
     "thumbs": {
-     "front": "thumbs/nature-limestone-water-network-front.webp?v=7b5ecb713291",
-     "back": "thumbs/nature-limestone-water-network-back.webp?v=7b5ecb713291"
+     "front": "thumbs/nature-limestone-water-network-front.webp?v=a0395a7506bd",
+     "back": "thumbs/nature-limestone-water-network-back.webp?v=a0395a7506bd"
     }
    },
    "source": "Geopop, “▶️IL VIAGGIO DELL' ACQUA: DALLE MONTAGNE AI RUBINETTI |GeoPOP🌍” (YouTube, 2019)",
@@ -144054,8 +144054,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-lituya-bay-wave.html?v=3210b09f4158",
     "bytes": 17471,
     "thumbs": {
-     "front": "thumbs/nature-lituya-bay-wave-front.webp?v=8da9ead206f8",
-     "back": "thumbs/nature-lituya-bay-wave-back.webp?v=8da9ead206f8"
+     "front": "thumbs/nature-lituya-bay-wave-front.webp?v=17e4969f159f",
+     "back": "thumbs/nature-lituya-bay-wave-back.webp?v=17e4969f159f"
     }
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
@@ -144096,8 +144096,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-longest-straw.html?v=21d7c9fd60e5",
     "bytes": 15284,
     "thumbs": {
-     "front": "thumbs/nature-longest-straw-front.webp?v=5f9d080d1e31",
-     "back": "thumbs/nature-longest-straw-back.webp?v=5f9d080d1e31"
+     "front": "thumbs/nature-longest-straw-front.webp?v=d44a2b0c195f",
+     "back": "thumbs/nature-longest-straw-back.webp?v=d44a2b0c195f"
     }
    },
    "source": "Koch et al., Nature, 2004; Guinness World Records, 2019",
@@ -144529,8 +144529,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-malaria-smell-trick.html?v=9aaf54c0c162",
     "bytes": 15747,
     "thumbs": {
-     "front": "thumbs/nature-malaria-smell-trick-front.webp?v=a0595d1cf237",
-     "back": "thumbs/nature-malaria-smell-trick-back.webp?v=a0595d1cf237"
+     "front": "thumbs/nature-malaria-smell-trick-front.webp?v=6c1533cc94fb",
+     "back": "thumbs/nature-malaria-smell-trick-back.webp?v=6c1533cc94fb"
     }
    },
    "source": "Veritasium, “Why Mosquitoes Bite Some People More Than Others” (YouTube, 2018)",
@@ -144572,8 +144572,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mariana-trench-depth.html?v=b14092f0e2d1",
     "bytes": 8778,
     "thumbs": {
-     "front": "thumbs/nature-mariana-trench-depth-front.webp?v=a466c2014e96",
-     "back": "thumbs/nature-mariana-trench-depth-back.webp?v=a466c2014e96"
+     "front": "thumbs/nature-mariana-trench-depth-front.webp?v=ceacd3b4ecb4",
+     "back": "thumbs/nature-mariana-trench-depth-back.webp?v=ceacd3b4ecb4"
     }
    },
    "source": "Geopop, “Quanto è profonda la fossa delle marianne?#shorts” (YouTube, 2021)",
@@ -144615,8 +144615,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-marsili-water-shield.html?v=e3600ce9f16c",
     "bytes": 11899,
     "thumbs": {
-     "front": "thumbs/nature-marsili-water-shield-front.webp?v=ee83ae0813eb",
-     "back": "thumbs/nature-marsili-water-shield-back.webp?v=ee83ae0813eb"
+     "front": "thumbs/nature-marsili-water-shield-front.webp?v=9c465ca6c4ec",
+     "back": "thumbs/nature-marsili-water-shield-back.webp?v=9c465ca6c4ec"
     }
    },
    "source": "Geopop, “Marsili: cosa accadrebbe in caso di eruzione del vulcano più grande d'Europa?” (YouTube, 2021)",
@@ -144659,8 +144659,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-marsili-wave-height.html?v=445cc9512a65",
     "bytes": 9502,
     "thumbs": {
-     "front": "thumbs/nature-marsili-wave-height-front.webp?v=3fff0e838b4c",
-     "back": "thumbs/nature-marsili-wave-height-back.webp?v=3fff0e838b4c"
+     "front": "thumbs/nature-marsili-wave-height-front.webp?v=e0912b8a2a94",
+     "back": "thumbs/nature-marsili-wave-height-back.webp?v=e0912b8a2a94"
     }
    },
    "source": "Geopop, “La futura eruzione sottomarina del Marsili e le cause del rischio tsunami - l'animazione realistica” (YouTube, 2023)",
@@ -144702,8 +144702,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mediterranean-plates.html?v=dc38e3dbe064",
     "bytes": 8682,
     "thumbs": {
-     "front": "thumbs/nature-mediterranean-plates-front.webp?v=344849535271",
-     "back": "thumbs/nature-mediterranean-plates-back.webp?v=344849535271"
+     "front": "thumbs/nature-mediterranean-plates-front.webp?v=ac3879fafef7",
+     "back": "thumbs/nature-mediterranean-plates-back.webp?v=ac3879fafef7"
     }
    },
    "source": "Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020)",
@@ -145162,8 +145162,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-milan-first-30.html?v=2be7e5bf48cc",
     "bytes": 7836,
     "thumbs": {
-     "front": "thumbs/nature-milan-first-30-front.webp?v=1921460cd845",
-     "back": "thumbs/nature-milan-first-30-back.webp?v=1921460cd845"
+     "front": "thumbs/nature-milan-first-30-front.webp?v=3a0e53df55bc",
+     "back": "thumbs/nature-milan-first-30-back.webp?v=3a0e53df55bc"
     }
    },
    "source": "Geopop, “Perché fa così tanto caldo? C'è una relazione con la crisi climatica?” (YouTube, 2026)",
@@ -145205,8 +145205,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mosquito-blood-eggs.html?v=04a79b167f45",
     "bytes": 10592,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=81b7a075e606",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=81b7a075e606"
+     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=be26244e023d",
+     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=be26244e023d"
     }
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
@@ -145248,8 +145248,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mosquito-deadly-year.html?v=a7920cf131d9",
     "bytes": 5424,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-deadly-year-front.webp?v=69bca1af1c21",
-     "back": "thumbs/nature-mosquito-deadly-year-back.webp?v=69bca1af1c21"
+     "front": "thumbs/nature-mosquito-deadly-year-front.webp?v=b37238febc9c",
+     "back": "thumbs/nature-mosquito-deadly-year-back.webp?v=b37238febc9c"
     }
    },
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
@@ -145292,8 +145292,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mosquito-ear-heat.html?v=a7320e6d9f7a",
     "bytes": 9047,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-ear-heat-front.webp?v=a6bcf46600c9",
-     "back": "thumbs/nature-mosquito-ear-heat-back.webp?v=a6bcf46600c9"
+     "front": "thumbs/nature-mosquito-ear-heat-front.webp?v=4d4247eaae97",
+     "back": "thumbs/nature-mosquito-ear-heat-back.webp?v=4d4247eaae97"
     }
    },
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
@@ -145335,8 +145335,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mosquito-six-needles.html?v=5b994c3ae612",
     "bytes": 8268,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-six-needles-front.webp?v=a9755c2cb9ba",
-     "back": "thumbs/nature-mosquito-six-needles-back.webp?v=a9755c2cb9ba"
+     "front": "thumbs/nature-mosquito-six-needles-front.webp?v=c56feeb13cd5",
+     "back": "thumbs/nature-mosquito-six-needles-back.webp?v=c56feeb13cd5"
     }
    },
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
@@ -145378,8 +145378,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mosquito-winter-basement.html?v=d17eb4987f12",
     "bytes": 11341,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-winter-basement-front.webp?v=aedf169a47db",
-     "back": "thumbs/nature-mosquito-winter-basement-back.webp?v=aedf169a47db"
+     "front": "thumbs/nature-mosquito-winter-basement-front.webp?v=8864d525fa03",
+     "back": "thumbs/nature-mosquito-winter-basement-back.webp?v=8864d525fa03"
     }
    },
    "source": "Geopop, “Dove vanno le #zanzare d’inverno? Saperlo, può aiutarci a ridurne la proliferazione” (YouTube, 2026)",
@@ -145421,8 +145421,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-mosquito-winter-eggs.html?v=23a9a2f1d2d7",
     "bytes": 12060,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-winter-eggs-front.webp?v=1281165c4fc9",
-     "back": "thumbs/nature-mosquito-winter-eggs-back.webp?v=1281165c4fc9"
+     "front": "thumbs/nature-mosquito-winter-eggs-front.webp?v=f79dae9670c8",
+     "back": "thumbs/nature-mosquito-winter-eggs-back.webp?v=f79dae9670c8"
     }
    },
    "source": "Geopop, “Dove vanno le #zanzare d’inverno? Saperlo, può aiutarci a ridurne la proliferazione” (YouTube, 2026)",
@@ -145581,8 +145581,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-nacre-two-components.html?v=102248da9f25",
     "bytes": 23326,
     "thumbs": {
-     "front": "thumbs/nature-nacre-two-components-front.webp?v=c8d10679e1bf",
-     "back": "thumbs/nature-nacre-two-components-back.webp?v=c8d10679e1bf"
+     "front": "thumbs/nature-nacre-two-components-front.webp?v=48dfce46d600",
+     "back": "thumbs/nature-nacre-two-components-back.webp?v=48dfce46d600"
     }
    },
    "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
@@ -145927,8 +145927,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-nazare-canyon-wave.html?v=73511612067b",
     "bytes": 7149,
     "thumbs": {
-     "front": "thumbs/nature-nazare-canyon-wave-front.webp?v=610d39b424d4",
-     "back": "thumbs/nature-nazare-canyon-wave-back.webp?v=610d39b424d4"
+     "front": "thumbs/nature-nazare-canyon-wave-front.webp?v=fc6d7ff35636",
+     "back": "thumbs/nature-nazare-canyon-wave-back.webp?v=fc6d7ff35636"
     }
    },
    "source": "Geopop, “Perché le onde più alte del mondo si formano proprio a Nazarè in Portogallo? E come si creano?” (YouTube, 2023)",
@@ -146364,8 +146364,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-obsidian-natural-glass.html?v=e41e6bee95b2",
     "bytes": 9756,
     "thumbs": {
-     "front": "thumbs/nature-obsidian-natural-glass-front.webp?v=826d8ec9a94d",
-     "back": "thumbs/nature-obsidian-natural-glass-back.webp?v=826d8ec9a94d"
+     "front": "thumbs/nature-obsidian-natural-glass-front.webp?v=e324b3004071",
+     "back": "thumbs/nature-obsidian-natural-glass-back.webp?v=e324b3004071"
     }
    },
    "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
@@ -146406,8 +146406,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-ocean-salt-cube.html?v=27439f71dfcd",
     "bytes": 10035,
     "thumbs": {
-     "front": "thumbs/nature-ocean-salt-cube-front.webp?v=bad855f54e29",
-     "back": "thumbs/nature-ocean-salt-cube-back.webp?v=bad855f54e29"
+     "front": "thumbs/nature-ocean-salt-cube-front.webp?v=85cbc9ae83ed",
+     "back": "thumbs/nature-ocean-salt-cube-back.webp?v=85cbc9ae83ed"
     }
    },
    "source": "Geopop, “Perché il sodio esplode a contatto con l’acqua? La reazione chimica spiegata con un esperimento” (YouTube, 2025)",
@@ -146643,8 +146643,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-oyster-water-filter.html?v=b00d12aecb99",
     "bytes": 10041,
     "thumbs": {
-     "front": "thumbs/nature-oyster-water-filter-front.webp?v=d1a41553891d",
-     "back": "thumbs/nature-oyster-water-filter-back.webp?v=d1a41553891d"
+     "front": "thumbs/nature-oyster-water-filter-front.webp?v=d5db9a7af0d8",
+     "back": "thumbs/nature-oyster-water-filter-back.webp?v=d5db9a7af0d8"
     }
    },
    "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
@@ -146686,8 +146686,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-pearl-defence.html?v=a38958ea70d4",
     "bytes": 8829,
     "thumbs": {
-     "front": "thumbs/nature-pearl-defence-front.webp?v=6bd88d532a50",
-     "back": "thumbs/nature-pearl-defence-back.webp?v=6bd88d532a50"
+     "front": "thumbs/nature-pearl-defence-front.webp?v=5c683c48050d",
+     "back": "thumbs/nature-pearl-defence-back.webp?v=5c683c48050d"
     }
    },
    "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
@@ -146729,8 +146729,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-permafrost-thaw-line.html?v=bc3103411e83",
     "bytes": 20943,
     "thumbs": {
-     "front": "thumbs/nature-permafrost-thaw-line-front.webp?v=8fc37ebbb55e",
-     "back": "thumbs/nature-permafrost-thaw-line-back.webp?v=8fc37ebbb55e"
+     "front": "thumbs/nature-permafrost-thaw-line-front.webp?v=4a90ed7b5173",
+     "back": "thumbs/nature-permafrost-thaw-line-back.webp?v=4a90ed7b5173"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -146931,8 +146931,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-pfas-everywhere-rain.html?v=205841d08440",
     "bytes": 10196,
     "thumbs": {
-     "front": "thumbs/nature-pfas-everywhere-rain-front.webp?v=574a6c0fd1cb",
-     "back": "thumbs/nature-pfas-everywhere-rain-back.webp?v=574a6c0fd1cb"
+     "front": "thumbs/nature-pfas-everywhere-rain-front.webp?v=184a059b4e8b",
+     "back": "thumbs/nature-pfas-everywhere-rain-back.webp?v=184a059b4e8b"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -147202,8 +147202,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-plastic-comes-back.html?v=45255c817b8d",
     "bytes": 10071,
     "thumbs": {
-     "front": "thumbs/nature-plastic-comes-back-front.webp?v=ce9101db32c2",
-     "back": "thumbs/nature-plastic-comes-back-back.webp?v=ce9101db32c2"
+     "front": "thumbs/nature-plastic-comes-back-front.webp?v=4bb8cdc820b1",
+     "back": "thumbs/nature-plastic-comes-back-back.webp?v=4bb8cdc820b1"
     }
    },
    "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
@@ -147244,8 +147244,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-plastic-patch-france.html?v=bf03fe060dd7",
     "bytes": 18752,
     "thumbs": {
-     "front": "thumbs/nature-plastic-patch-france-front.webp?v=5021248b810e",
-     "back": "thumbs/nature-plastic-patch-france-back.webp?v=5021248b810e"
+     "front": "thumbs/nature-plastic-patch-france-front.webp?v=f31610c8d0a3",
+     "back": "thumbs/nature-plastic-patch-france-back.webp?v=f31610c8d0a3"
     }
    },
    "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
@@ -147287,8 +147287,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-po-valley-basin.html?v=8ffb21e171fa",
     "bytes": 8790,
     "thumbs": {
-     "front": "thumbs/nature-po-valley-basin-front.webp?v=2bfd6b90f775",
-     "back": "thumbs/nature-po-valley-basin-back.webp?v=2bfd6b90f775"
+     "front": "thumbs/nature-po-valley-basin-front.webp?v=63f419ec7590",
+     "back": "thumbs/nature-po-valley-basin-back.webp?v=63f419ec7590"
     }
    },
    "source": "Geopop, “Roma è 7 volte Milano, ma meno inquinata: l'analisi del territorio e i numeri a confronto” (YouTube, 2023)",
@@ -147331,8 +147331,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-prevention-before-damage.html?v=22014a421217",
     "bytes": 10747,
     "thumbs": {
-     "front": "thumbs/nature-prevention-before-damage-front.webp?v=121430e652b3",
-     "back": "thumbs/nature-prevention-before-damage-back.webp?v=121430e652b3"
+     "front": "thumbs/nature-prevention-before-damage-front.webp?v=87a3dce091c4",
+     "back": "thumbs/nature-prevention-before-damage-back.webp?v=87a3dce091c4"
     }
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
@@ -148275,8 +148275,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-red-forest-chernobyl.html?v=a64779e282eb",
     "bytes": 6868,
     "thumbs": {
-     "front": "thumbs/nature-red-forest-chernobyl-front.webp?v=450d4e270f03",
-     "back": "thumbs/nature-red-forest-chernobyl-back.webp?v=450d4e270f03"
+     "front": "thumbs/nature-red-forest-chernobyl-front.webp?v=05446a3f157d",
+     "back": "thumbs/nature-red-forest-chernobyl-back.webp?v=05446a3f157d"
     }
    },
    "source": "Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015)",
@@ -148317,8 +148317,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-red-sea-algae.html?v=60febac84aa5",
     "bytes": 8797,
     "thumbs": {
-     "front": "thumbs/nature-red-sea-algae-front.webp?v=1d680bae91de",
-     "back": "thumbs/nature-red-sea-algae-back.webp?v=1d680bae91de"
+     "front": "thumbs/nature-red-sea-algae-front.webp?v=882d735fc5e4",
+     "back": "thumbs/nature-red-sea-algae-back.webp?v=882d735fc5e4"
     }
    },
    "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
@@ -148972,8 +148972,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-sea-level-drop.html?v=027209771f24",
     "bytes": 8387,
     "thumbs": {
-     "front": "thumbs/nature-sea-level-drop-front.webp?v=d3f266992f1a",
-     "back": "thumbs/nature-sea-level-drop-back.webp?v=d3f266992f1a"
+     "front": "thumbs/nature-sea-level-drop-front.webp?v=39f6f8005dd2",
+     "back": "thumbs/nature-sea-level-drop-back.webp?v=39f6f8005dd2"
     }
    },
    "source": "Geopop, “LE ERE GLACIALI - VI SPIEGO COME, QUANDO E PERCHÉ AVVENGONO” (YouTube, 2020)",
@@ -149156,8 +149156,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-sharks-food-chain.html?v=8a235cd4917d",
     "bytes": 13112,
     "thumbs": {
-     "front": "thumbs/nature-sharks-food-chain-front.webp?v=3b381fe5d163",
-     "back": "thumbs/nature-sharks-food-chain-back.webp?v=3b381fe5d163"
+     "front": "thumbs/nature-sharks-food-chain-front.webp?v=2a9b6a52b6cf",
+     "back": "thumbs/nature-sharks-food-chain-back.webp?v=2a9b6a52b6cf"
     }
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
@@ -149199,8 +149199,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-sharks-overfishing-toll.html?v=99313b8804fa",
     "bytes": 8073,
     "thumbs": {
-     "front": "thumbs/nature-sharks-overfishing-toll-front.webp?v=b730dc26e6a3",
-     "back": "thumbs/nature-sharks-overfishing-toll-back.webp?v=b730dc26e6a3"
+     "front": "thumbs/nature-sharks-overfishing-toll-front.webp?v=0bacaac83a88",
+     "back": "thumbs/nature-sharks-overfishing-toll-back.webp?v=0bacaac83a88"
     }
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
@@ -149242,8 +149242,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-siberian-anticyclone-trap.html?v=c47523bba6bc",
     "bytes": 8856,
     "thumbs": {
-     "front": "thumbs/nature-siberian-anticyclone-trap-front.webp?v=b72764bffe66",
-     "back": "thumbs/nature-siberian-anticyclone-trap-back.webp?v=b72764bffe66"
+     "front": "thumbs/nature-siberian-anticyclone-trap-front.webp?v=aa3befc0b43c",
+     "back": "thumbs/nature-siberian-anticyclone-trap-back.webp?v=aa3befc0b43c"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -149286,8 +149286,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-smallest-eruption-volume.html?v=b5cae8800201",
     "bytes": 8982,
     "thumbs": {
-     "front": "thumbs/nature-smallest-eruption-volume-front.webp?v=8b3bfe57ab95",
-     "back": "thumbs/nature-smallest-eruption-volume-back.webp?v=8b3bfe57ab95"
+     "front": "thumbs/nature-smallest-eruption-volume-front.webp?v=0fd4c136e146",
+     "back": "thumbs/nature-smallest-eruption-volume-back.webp?v=0fd4c136e146"
     }
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-1” (YouTube, 2019)",
@@ -149329,8 +149329,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-spider-alarm-line.html?v=601927c6836e",
     "bytes": 12100,
     "thumbs": {
-     "front": "thumbs/nature-spider-alarm-line-front.webp?v=da358371381f",
-     "back": "thumbs/nature-spider-alarm-line-back.webp?v=da358371381f"
+     "front": "thumbs/nature-spider-alarm-line-front.webp?v=28b952e7c413",
+     "back": "thumbs/nature-spider-alarm-line-back.webp?v=28b952e7c413"
     }
    },
    "source": "Geopop, “Ragnatele in 3D: ecco come fanno i ragni a crearle così geometriche, letali e resistenti” (YouTube, 2022)",
@@ -149372,8 +149372,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-spider-empty-shell.html?v=09efaaf308f4",
     "bytes": 8297,
     "thumbs": {
-     "front": "thumbs/nature-spider-empty-shell-front.webp?v=ae47d2223cf4",
-     "back": "thumbs/nature-spider-empty-shell-back.webp?v=ae47d2223cf4"
+     "front": "thumbs/nature-spider-empty-shell-front.webp?v=08f14873b12f",
+     "back": "thumbs/nature-spider-empty-shell-back.webp?v=08f14873b12f"
     }
    },
    "source": "Geopop, “Ragnatele in 3D: ecco come fanno i ragni a crearle così geometriche, letali e resistenti” (YouTube, 2022)",
@@ -149415,8 +149415,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-spider-rock-gift.html?v=e31b0296b271",
     "bytes": 10105,
     "thumbs": {
-     "front": "thumbs/nature-spider-rock-gift-front.webp?v=1b7f781b340c",
-     "back": "thumbs/nature-spider-rock-gift-back.webp?v=1b7f781b340c"
+     "front": "thumbs/nature-spider-rock-gift-front.webp?v=a34b751de71f",
+     "back": "thumbs/nature-spider-rock-gift-back.webp?v=a34b751de71f"
     }
    },
    "source": "Geopop, “Ragnatele in 3D: ecco come fanno i ragni a crearle così geometriche, letali e resistenti” (YouTube, 2022)",
@@ -149458,8 +149458,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-spineless-peyote-defense.html?v=5a0058a4f32e",
     "bytes": 15480,
     "thumbs": {
-     "front": "thumbs/nature-spineless-peyote-defense-front.webp?v=49c73c67d6c9",
-     "back": "thumbs/nature-spineless-peyote-defense-back.webp?v=49c73c67d6c9"
+     "front": "thumbs/nature-spineless-peyote-defense-front.webp?v=1976fcb75d33",
+     "back": "thumbs/nature-spineless-peyote-defense-back.webp?v=1976fcb75d33"
     }
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
@@ -149944,8 +149944,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-super-caldera-violence.html?v=c3dfd7221bdd",
     "bytes": 9000,
     "thumbs": {
-     "front": "thumbs/nature-super-caldera-violence-front.webp?v=e74f830a3e05",
-     "back": "thumbs/nature-super-caldera-violence-back.webp?v=e74f830a3e05"
+     "front": "thumbs/nature-super-caldera-violence-front.webp?v=5c83551264b7",
+     "back": "thumbs/nature-super-caldera-violence-back.webp?v=5c83551264b7"
     }
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
@@ -149987,8 +149987,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-supercooled-bottle.html?v=4354ed3e7f7c",
     "bytes": 13479,
     "thumbs": {
-     "front": "thumbs/nature-supercooled-bottle-front.webp?v=270508932c1b",
-     "back": "thumbs/nature-supercooled-bottle-back.webp?v=270508932c1b"
+     "front": "thumbs/nature-supercooled-bottle-front.webp?v=2635728546ad",
+     "back": "thumbs/nature-supercooled-bottle-back.webp?v=2635728546ad"
     }
    },
    "source": "Veritasium, “Supercooled Water - Explained!” (YouTube, 2011)",
@@ -150142,8 +150142,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-ten-am-rule.html?v=77a2d064b4aa",
     "bytes": 16205,
     "thumbs": {
-     "front": "thumbs/nature-ten-am-rule-front.webp?v=aab89d805a42",
-     "back": "thumbs/nature-ten-am-rule-back.webp?v=aab89d805a42"
+     "front": "thumbs/nature-ten-am-rule-front.webp?v=4b227382d344",
+     "back": "thumbs/nature-ten-am-rule-back.webp?v=4b227382d344"
     }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
@@ -150185,8 +150185,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-thermal-inversion-lid.html?v=3d2194139c6c",
     "bytes": 8601,
     "thumbs": {
-     "front": "thumbs/nature-thermal-inversion-lid-front.webp?v=e588335485ee",
-     "back": "thumbs/nature-thermal-inversion-lid-back.webp?v=e588335485ee"
+     "front": "thumbs/nature-thermal-inversion-lid-front.webp?v=8bd4e8437158",
+     "back": "thumbs/nature-thermal-inversion-lid-back.webp?v=8bd4e8437158"
     }
    },
    "source": "Geopop, “Roma è 7 volte Milano, ma meno inquinata: l'analisi del territorio e i numeri a confronto” (YouTube, 2023)",
@@ -150340,8 +150340,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-tree-pressure-climb.html?v=6f3a41649a5e",
     "bytes": 9163,
     "thumbs": {
-     "front": "thumbs/nature-tree-pressure-climb-front.webp?v=b74ef73f21c8",
-     "back": "thumbs/nature-tree-pressure-climb-back.webp?v=b74ef73f21c8"
+     "front": "thumbs/nature-tree-pressure-climb-front.webp?v=8414e5eb1bc4",
+     "back": "thumbs/nature-tree-pressure-climb-back.webp?v=8414e5eb1bc4"
     }
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
@@ -150382,8 +150382,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-tree-water-tension.html?v=2f3b26402ee4",
     "bytes": 10454,
     "thumbs": {
-     "front": "thumbs/nature-tree-water-tension-front.webp?v=eb43a654c32f",
-     "back": "thumbs/nature-tree-water-tension-back.webp?v=eb43a654c32f"
+     "front": "thumbs/nature-tree-water-tension-front.webp?v=6f7b19383315",
+     "back": "thumbs/nature-tree-water-tension-back.webp?v=6f7b19383315"
     }
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
@@ -150426,8 +150426,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-trees-from-air.html?v=ccb93e69dedd",
     "bytes": 20498,
     "thumbs": {
-     "front": "thumbs/nature-trees-from-air-front.webp?v=0914cff62270",
-     "back": "thumbs/nature-trees-from-air-back.webp?v=0914cff62270"
+     "front": "thumbs/nature-trees-from-air-front.webp?v=3e83292180cc",
+     "back": "thumbs/nature-trees-from-air-back.webp?v=3e83292180cc"
     }
    },
    "source": "Veritasium, “Where Do Trees Get Their Mass?” (YouTube, 2012)",
@@ -150469,8 +150469,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-trench-volcano-food.html?v=2329a6623b1b",
     "bytes": 8648,
     "thumbs": {
-     "front": "thumbs/nature-trench-volcano-food-front.webp?v=fdd7af0d3f09",
-     "back": "thumbs/nature-trench-volcano-food-back.webp?v=fdd7af0d3f09"
+     "front": "thumbs/nature-trench-volcano-food-front.webp?v=43b6bbd16630",
+     "back": "thumbs/nature-trench-volcano-food-back.webp?v=43b6bbd16630"
     }
    },
    "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
@@ -150512,8 +150512,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-tristan-hot-spot.html?v=772b43746548",
     "bytes": 10295,
     "thumbs": {
-     "front": "thumbs/nature-tristan-hot-spot-front.webp?v=eda91c071d91",
-     "back": "thumbs/nature-tristan-hot-spot-back.webp?v=eda91c071d91"
+     "front": "thumbs/nature-tristan-hot-spot-front.webp?v=4bc372f05354",
+     "back": "thumbs/nature-tristan-hot-spot-back.webp?v=4bc372f05354"
     }
    },
    "source": "Geopop, “L'insediamento umano più isolato del mondo è su un'isola sperduta nell'Atlantico: Tristan da Cunha” (YouTube, 2023)",
@@ -150555,8 +150555,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-tsunami-no-wall.html?v=f633c7dca5d1",
     "bytes": 10022,
     "thumbs": {
-     "front": "thumbs/nature-tsunami-no-wall-front.webp?v=a2d2027a3ed1",
-     "back": "thumbs/nature-tsunami-no-wall-back.webp?v=a2d2027a3ed1"
+     "front": "thumbs/nature-tsunami-no-wall-front.webp?v=18831268a2d7",
+     "back": "thumbs/nature-tsunami-no-wall-back.webp?v=18831268a2d7"
     }
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
@@ -150598,8 +150598,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-tsunami-sea-retreat.html?v=ad059ec41c4a",
     "bytes": 10747,
     "thumbs": {
-     "front": "thumbs/nature-tsunami-sea-retreat-front.webp?v=0909ab7485de",
-     "back": "thumbs/nature-tsunami-sea-retreat-back.webp?v=0909ab7485de"
+     "front": "thumbs/nature-tsunami-sea-retreat-front.webp?v=592f2203ec52",
+     "back": "thumbs/nature-tsunami-sea-retreat-back.webp?v=592f2203ec52"
     }
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
@@ -150641,8 +150641,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-tsunami-slows-down.html?v=f7a5c7e4ea55",
     "bytes": 18240,
     "thumbs": {
-     "front": "thumbs/nature-tsunami-slows-down-front.webp?v=56040dc8e99f",
-     "back": "thumbs/nature-tsunami-slows-down-back.webp?v=56040dc8e99f"
+     "front": "thumbs/nature-tsunami-slows-down-front.webp?v=aaa7544c72bb",
+     "back": "thumbs/nature-tsunami-slows-down-back.webp?v=aaa7544c72bb"
     }
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
@@ -150684,8 +150684,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-twin-landslide-tsunami.html?v=3bc8c4a8d898",
     "bytes": 10856,
     "thumbs": {
-     "front": "thumbs/nature-twin-landslide-tsunami-front.webp?v=b255c880f558",
-     "back": "thumbs/nature-twin-landslide-tsunami-back.webp?v=b255c880f558"
+     "front": "thumbs/nature-twin-landslide-tsunami-front.webp?v=4818c3ec81ad",
+     "back": "thumbs/nature-twin-landslide-tsunami-back.webp?v=4818c3ec81ad"
     }
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
@@ -150902,8 +150902,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-venice-flood-causes.html?v=f988196e882b",
     "bytes": 7970,
     "thumbs": {
-     "front": "thumbs/nature-venice-flood-causes-front.webp?v=58678663fe23",
-     "back": "thumbs/nature-venice-flood-causes-back.webp?v=58678663fe23"
+     "front": "thumbs/nature-venice-flood-causes-front.webp?v=c7d275689838",
+     "back": "thumbs/nature-venice-flood-causes-back.webp?v=c7d275689838"
     }
    },
    "source": "Geopop, “ACQUA ALTA VENEZIA:  L'ANALISI SCIENTIFICA DELLE CAUSE” (YouTube, 2019)",
@@ -150945,8 +150945,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-venice-high-water.html?v=baf387673d06",
     "bytes": 10038,
     "thumbs": {
-     "front": "thumbs/nature-venice-high-water-front.webp?v=9419286eb2b0",
-     "back": "thumbs/nature-venice-high-water-back.webp?v=9419286eb2b0"
+     "front": "thumbs/nature-venice-high-water-front.webp?v=4919401cd1e9",
+     "back": "thumbs/nature-venice-high-water-back.webp?v=4919401cd1e9"
     }
    },
    "source": "Geopop, “ACQUA ALTA VENEZIA:  L'ANALISI SCIENTIFICA DELLE CAUSE” (YouTube, 2019)",
@@ -150987,8 +150987,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-vesuvius-1631-shape.html?v=4f14023f40cb",
     "bytes": 7456,
     "thumbs": {
-     "front": "thumbs/nature-vesuvius-1631-shape-front.webp?v=7f5212f4be51",
-     "back": "thumbs/nature-vesuvius-1631-shape-back.webp?v=7f5212f4be51"
+     "front": "thumbs/nature-vesuvius-1631-shape-front.webp?v=6dd535d87900",
+     "back": "thumbs/nature-vesuvius-1631-shape-back.webp?v=6dd535d87900"
     }
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
@@ -151030,8 +151030,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-vesuvius-ash-volume.html?v=fc60f9b9e3f8",
     "bytes": 19024,
     "thumbs": {
-     "front": "thumbs/nature-vesuvius-ash-volume-front.webp?v=d080a73f4804",
-     "back": "thumbs/nature-vesuvius-ash-volume-back.webp?v=d080a73f4804"
+     "front": "thumbs/nature-vesuvius-ash-volume-front.webp?v=6a44f0ed9a6e",
+     "back": "thumbs/nature-vesuvius-ash-volume-back.webp?v=6a44f0ed9a6e"
     }
    },
    "source": "Geopop, “Eruzione del Vesuvio del 1944: la ricostruzione dell'ultimo evento eruttivo” (YouTube, 2022)",
@@ -151072,8 +151072,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-vesuvius-inside-somma.html?v=94628e6a6132",
     "bytes": 8827,
     "thumbs": {
-     "front": "thumbs/nature-vesuvius-inside-somma-front.webp?v=20b28522fb40",
-     "back": "thumbs/nature-vesuvius-inside-somma-back.webp?v=20b28522fb40"
+     "front": "thumbs/nature-vesuvius-inside-somma-front.webp?v=e8194e3eb07c",
+     "back": "thumbs/nature-vesuvius-inside-somma-back.webp?v=e8194e3eb07c"
     }
    },
    "source": "Geopop, “VESUVIO - Prima era molto più grande! Uno dei miei primissimi video” (YouTube, 2021)",
@@ -151115,8 +151115,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-vesuvius-one-eruption.html?v=3577e5d8027c",
     "bytes": 9084,
     "thumbs": {
-     "front": "thumbs/nature-vesuvius-one-eruption-front.webp?v=ee981668c4f4",
-     "back": "thumbs/nature-vesuvius-one-eruption-back.webp?v=ee981668c4f4"
+     "front": "thumbs/nature-vesuvius-one-eruption-front.webp?v=6b3bb5edc3f4",
+     "back": "thumbs/nature-vesuvius-one-eruption-back.webp?v=6b3bb5edc3f4"
     }
    },
    "source": "Geopop, “Eruzione del Vesuvio del 1944: la ricostruzione dell'ultimo evento eruttivo” (YouTube, 2022)",
@@ -151158,8 +151158,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-vesuvius-warning-signs.html?v=86a79201885a",
     "bytes": 22367,
     "thumbs": {
-     "front": "thumbs/nature-vesuvius-warning-signs-front.webp?v=1a5a442f7bf0",
-     "back": "thumbs/nature-vesuvius-warning-signs-back.webp?v=1a5a442f7bf0"
+     "front": "thumbs/nature-vesuvius-warning-signs-front.webp?v=c2d1df69290c",
+     "back": "thumbs/nature-vesuvius-warning-signs-back.webp?v=c2d1df69290c"
     }
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
@@ -151201,8 +151201,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-water-carves-caves.html?v=084a9cbbf1f6",
     "bytes": 9923,
     "thumbs": {
-     "front": "thumbs/nature-water-carves-caves-front.webp?v=d8b6ba0a2fe6",
-     "back": "thumbs/nature-water-carves-caves-back.webp?v=d8b6ba0a2fe6"
+     "front": "thumbs/nature-water-carves-caves-front.webp?v=eeb9ceb696ed",
+     "back": "thumbs/nature-water-carves-caves-back.webp?v=eeb9ceb696ed"
     }
    },
    "source": "Geopop, “SPELEOLOGIA: ME LA SONO FATTA UN PO' SOTTO, MA CHE AVVENTURA! 🎬” (YouTube, 2020)",
@@ -151753,8 +151753,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-xylem-no-bubbles.html?v=765d20d150d3",
     "bytes": 10238,
     "thumbs": {
-     "front": "thumbs/nature-xylem-no-bubbles-front.webp?v=a75de42d2f53",
-     "back": "thumbs/nature-xylem-no-bubbles-back.webp?v=a75de42d2f53"
+     "front": "thumbs/nature-xylem-no-bubbles-front.webp?v=8b3a423d4b9f",
+     "back": "thumbs/nature-xylem-no-bubbles-back.webp?v=8b3a423d4b9f"
     }
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
@@ -151796,8 +151796,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-yakutsk-heat-spikes.html?v=1b5fa5963baf",
     "bytes": 21721,
     "thumbs": {
-     "front": "thumbs/nature-yakutsk-heat-spikes-front.webp?v=988dca82b97c",
-     "back": "thumbs/nature-yakutsk-heat-spikes-back.webp?v=988dca82b97c"
+     "front": "thumbs/nature-yakutsk-heat-spikes-front.webp?v=533714683a8b",
+     "back": "thumbs/nature-yakutsk-heat-spikes-back.webp?v=533714683a8b"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -151840,15 +151840,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/nature-yakutsk-record-cold.html?v=d10374ba8a9d",
     "bytes": 12816,
     "thumbs": {
-     "front": "thumbs/nature-yakutsk-record-cold-front.webp?v=ec394371756a",
-     "back": "thumbs/nature-yakutsk-record-cold-back.webp?v=ec394371756a",
+     "front": "thumbs/nature-yakutsk-record-cold-front.webp?v=0215ce63bd63",
+     "back": "thumbs/nature-yakutsk-record-cold-back.webp?v=0215ce63bd63",
      "ringed": {
-      "front": "thumbs/nature-yakutsk-record-cold-ringed-front.webp?v=f67d46509ab6",
-      "back": "thumbs/nature-yakutsk-record-cold-ringed-back.webp?v=f67d46509ab6"
+      "front": "thumbs/nature-yakutsk-record-cold-ringed-front.webp?v=19eecc543d6f",
+      "back": "thumbs/nature-yakutsk-record-cold-ringed-back.webp?v=19eecc543d6f"
      },
      "ringed_day": {
-      "front": "thumbs/nature-yakutsk-record-cold-ringed-day-front.webp?v=f67d46509ab6",
-      "back": "thumbs/nature-yakutsk-record-cold-ringed-day-back.webp?v=f67d46509ab6"
+      "front": "thumbs/nature-yakutsk-record-cold-ringed-day-front.webp?v=19eecc543d6f",
+      "back": "thumbs/nature-yakutsk-record-cold-ringed-day-back.webp?v=19eecc543d6f"
      }
     }
    },
@@ -163382,8 +163382,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/philosophy-zeno-4.html?v=998954d5212e",
     "bytes": 12466,
     "thumbs": {
-     "front": "thumbs/philosophy-zeno-4-front.webp?v=2586e83d37d9",
-     "back": "thumbs/philosophy-zeno-4-back.webp?v=2586e83d37d9"
+     "front": "thumbs/philosophy-zeno-4-front.webp?v=0e93f40577cd",
+     "back": "thumbs/philosophy-zeno-4-back.webp?v=0e93f40577cd"
     }
    },
    "source": "Itano et al., Physical Review A, 1990",
@@ -166098,8 +166098,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/pop_culture-denim-6.html?v=102a5d4d16ce",
     "bytes": 16945,
     "thumbs": {
-     "front": "thumbs/pop_culture-denim-6-front.webp?v=1cc3b69480c4",
-     "back": "thumbs/pop_culture-denim-6-back.webp?v=1cc3b69480c4"
+     "front": "thumbs/pop_culture-denim-6-front.webp?v=c3a1eb2f5871",
+     "back": "thumbs/pop_culture-denim-6-back.webp?v=c3a1eb2f5871"
     }
    },
    "source": "Balfour-Paul, Indigo, British Museum Press",
@@ -175485,8 +175485,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-bamboccia-disillusa.html?v=9af4f2ff77df",
     "bytes": 17899,
     "thumbs": {
-     "front": "thumbs/psychology-bamboccia-disillusa-front.webp?v=70208ebef158",
-     "back": "thumbs/psychology-bamboccia-disillusa-back.webp?v=70208ebef158"
+     "front": "thumbs/psychology-bamboccia-disillusa-front.webp?v=7e77da051c30",
+     "back": "thumbs/psychology-bamboccia-disillusa-back.webp?v=7e77da051c30"
     }
    },
    "source": "Diventare Strong, “SEDURRE un UOMO per una RELAZIONE. 12 ERRORI Madornali.” (YouTube, 2023)",
@@ -177221,8 +177221,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-confidence-trap.html?v=5b2de683cbbd",
     "bytes": 8834,
     "thumbs": {
-     "front": "thumbs/psychology-confidence-trap-front.webp?v=c9b8cabc0b22",
-     "back": "thumbs/psychology-confidence-trap-back.webp?v=c9b8cabc0b22"
+     "front": "thumbs/psychology-confidence-trap-front.webp?v=f0f4a3b6f157",
+     "back": "thumbs/psychology-confidence-trap-back.webp?v=f0f4a3b6f157"
     }
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
@@ -177647,8 +177647,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-conflict-two-addresses.html?v=6aabb60fbfac",
     "bytes": 18840,
     "thumbs": {
-     "front": "thumbs/psychology-conflict-two-addresses-front.webp?v=5f02a3fa6c80",
-     "back": "thumbs/psychology-conflict-two-addresses-back.webp?v=5f02a3fa6c80"
+     "front": "thumbs/psychology-conflict-two-addresses-front.webp?v=d3e4fee2f2ff",
+     "back": "thumbs/psychology-conflict-two-addresses-back.webp?v=d3e4fee2f2ff"
     }
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
@@ -178730,8 +178730,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-dream-logic-filter.html?v=3d1205038a0a",
     "bytes": 8544,
     "thumbs": {
-     "front": "thumbs/psychology-dream-logic-filter-front.webp?v=de786b94b234",
-     "back": "thumbs/psychology-dream-logic-filter-back.webp?v=de786b94b234"
+     "front": "thumbs/psychology-dream-logic-filter-front.webp?v=3b319bc60f58",
+     "back": "thumbs/psychology-dream-logic-filter-back.webp?v=3b319bc60f58"
     }
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
@@ -178773,8 +178773,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-e-on-forehead.html?v=13c33fb0cef1",
     "bytes": 12901,
     "thumbs": {
-     "front": "thumbs/psychology-e-on-forehead-front.webp?v=a16cab0e2401",
-     "back": "thumbs/psychology-e-on-forehead-back.webp?v=a16cab0e2401"
+     "front": "thumbs/psychology-e-on-forehead-front.webp?v=a1df49ee6a27",
+     "back": "thumbs/psychology-e-on-forehead-back.webp?v=a1df49ee6a27"
     }
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
@@ -178817,8 +178817,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-effort-means-learning.html?v=4cef9da87e16",
     "bytes": 19726,
     "thumbs": {
-     "front": "thumbs/psychology-effort-means-learning-front.webp?v=8461cdf5dd83",
-     "back": "thumbs/psychology-effort-means-learning-back.webp?v=8461cdf5dd83"
+     "front": "thumbs/psychology-effort-means-learning-front.webp?v=2910a72e989f",
+     "back": "thumbs/psychology-effort-means-learning-back.webp?v=2910a72e989f"
     }
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
@@ -181953,8 +181953,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-gaze-limit.html?v=a5195b920aa7",
     "bytes": 18306,
     "thumbs": {
-     "front": "thumbs/psychology-gaze-limit-front.webp?v=b43927935db2",
-     "back": "thumbs/psychology-gaze-limit-back.webp?v=b43927935db2"
+     "front": "thumbs/psychology-gaze-limit-front.webp?v=2f118054a152",
+     "back": "thumbs/psychology-gaze-limit-back.webp?v=2f118054a152"
     }
    },
    "source": "Diventare Strong, “Come Avere Uno Sguardo Penetrante Incisivo e Intrigante” (YouTube, 2016)",
@@ -181996,8 +181996,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-gentle-slope-frame.html?v=16bb859babe3",
     "bytes": 13608,
     "thumbs": {
-     "front": "thumbs/psychology-gentle-slope-frame-front.webp?v=ef031908176a",
-     "back": "thumbs/psychology-gentle-slope-frame-back.webp?v=ef031908176a"
+     "front": "thumbs/psychology-gentle-slope-frame-front.webp?v=d348f21857d7",
+     "back": "thumbs/psychology-gentle-slope-frame-back.webp?v=d348f21857d7"
     }
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
@@ -182261,8 +182261,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-gravity-hill.html?v=fd5949b6d5e3",
     "bytes": 23576,
     "thumbs": {
-     "front": "thumbs/psychology-gravity-hill-front.webp?v=cda4a6883bbc",
-     "back": "thumbs/psychology-gravity-hill-back.webp?v=cda4a6883bbc"
+     "front": "thumbs/psychology-gravity-hill-front.webp?v=eca269007797",
+     "back": "thumbs/psychology-gravity-hill-back.webp?v=eca269007797"
     }
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
@@ -184109,8 +184109,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-lead-crime-echo.html?v=5dee993236ce",
     "bytes": 10268,
     "thumbs": {
-     "front": "thumbs/psychology-lead-crime-echo-front.webp?v=94f72fbba1cd",
-     "back": "thumbs/psychology-lead-crime-echo-back.webp?v=94f72fbba1cd"
+     "front": "thumbs/psychology-lead-crime-echo-front.webp?v=9afbec615195",
+     "back": "thumbs/psychology-lead-crime-echo-back.webp?v=9afbec615195"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -184152,8 +184152,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-loss-weighs-double.html?v=c8d77f0f3d89",
     "bytes": 8059,
     "thumbs": {
-     "front": "thumbs/psychology-loss-weighs-double-front.webp?v=d1e73b21826d",
-     "back": "thumbs/psychology-loss-weighs-double-back.webp?v=d1e73b21826d"
+     "front": "thumbs/psychology-loss-weighs-double-front.webp?v=adef8178ecf2",
+     "back": "thumbs/psychology-loss-weighs-double-back.webp?v=adef8178ecf2"
     }
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
@@ -184196,8 +184196,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-lottery-versus-love.html?v=3e0b38ab451a",
     "bytes": 16594,
     "thumbs": {
-     "front": "thumbs/psychology-lottery-versus-love-front.webp?v=7223d60d9d8e",
-     "back": "thumbs/psychology-lottery-versus-love-back.webp?v=7223d60d9d8e"
+     "front": "thumbs/psychology-lottery-versus-love-front.webp?v=708d4bcc3085",
+     "back": "thumbs/psychology-lottery-versus-love-back.webp?v=708d4bcc3085"
     }
    },
    "source": "Diventare Strong, “Sei MENO Intelligente di Quanto Pensi: 7 Segni” (YouTube, 2024)",
@@ -184350,8 +184350,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-midas-touch.html?v=b6034cf845a0",
     "bytes": 19449,
     "thumbs": {
-     "front": "thumbs/psychology-midas-touch-front.webp?v=6293025803ed",
-     "back": "thumbs/psychology-midas-touch-back.webp?v=6293025803ed"
+     "front": "thumbs/psychology-midas-touch-front.webp?v=6209d9b0bcfc",
+     "back": "thumbs/psychology-midas-touch-back.webp?v=6209d9b0bcfc"
     }
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
@@ -184392,8 +184392,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-misconception-memory.html?v=6c5557c97c45",
     "bytes": 20727,
     "thumbs": {
-     "front": "thumbs/psychology-misconception-memory-front.webp?v=7bfcbe7ee7d0",
-     "back": "thumbs/psychology-misconception-memory-back.webp?v=7bfcbe7ee7d0"
+     "front": "thumbs/psychology-misconception-memory-front.webp?v=ed3b1bf0eac3",
+     "back": "thumbs/psychology-misconception-memory-back.webp?v=ed3b1bf0eac3"
     }
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
@@ -185454,8 +185454,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-niche-expertise-respect.html?v=cb1ff978802e",
     "bytes": 9151,
     "thumbs": {
-     "front": "thumbs/psychology-niche-expertise-respect-front.webp?v=86c34d71b091",
-     "back": "thumbs/psychology-niche-expertise-respect-back.webp?v=86c34d71b091"
+     "front": "thumbs/psychology-niche-expertise-respect-front.webp?v=0981381a220c",
+     "back": "thumbs/psychology-niche-expertise-respect-back.webp?v=0981381a220c"
     }
    },
    "source": "Diventare Strong, “FATTI RISPETTARE! 7 Trucchi Psicologici Scientifici” (YouTube, 2021)",
@@ -185497,8 +185497,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-once-in-a-while.html?v=69c2aa512d34",
     "bytes": 12702,
     "thumbs": {
-     "front": "thumbs/psychology-once-in-a-while-front.webp?v=af07ef76fb6f",
-     "back": "thumbs/psychology-once-in-a-while-back.webp?v=af07ef76fb6f"
+     "front": "thumbs/psychology-once-in-a-while-front.webp?v=e8f20cfa6542",
+     "back": "thumbs/psychology-once-in-a-while-back.webp?v=e8f20cfa6542"
     }
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
@@ -186137,8 +186137,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-psychogenic-polydipsia.html?v=073200ddb59b",
     "bytes": 12409,
     "thumbs": {
-     "front": "thumbs/psychology-psychogenic-polydipsia-front.webp?v=af47b5797f92",
-     "back": "thumbs/psychology-psychogenic-polydipsia-back.webp?v=af47b5797f92"
+     "front": "thumbs/psychology-psychogenic-polydipsia-front.webp?v=2bbd530e06dd",
+     "back": "thumbs/psychology-psychogenic-polydipsia-back.webp?v=2bbd530e06dd"
     }
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
@@ -186180,8 +186180,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-pupil-pick.html?v=e3c59501b056",
     "bytes": 14752,
     "thumbs": {
-     "front": "thumbs/psychology-pupil-pick-front.webp?v=d62ad644c4c4",
-     "back": "thumbs/psychology-pupil-pick-back.webp?v=d62ad644c4c4"
+     "front": "thumbs/psychology-pupil-pick-front.webp?v=85bd31e09ad2",
+     "back": "thumbs/psychology-pupil-pick-back.webp?v=85bd31e09ad2"
     }
    },
    "source": "Diventare Strong, “Come Capire Se Piaci Dal Suo Sguardo E Da Cosa Ti Guarda” (YouTube, 2016)",
@@ -186224,8 +186224,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-rage-steel-balloon.html?v=dc0a8f83ae86",
     "bytes": 15564,
     "thumbs": {
-     "front": "thumbs/psychology-rage-steel-balloon-front.webp?v=82e46a3e3f52",
-     "back": "thumbs/psychology-rage-steel-balloon-back.webp?v=82e46a3e3f52"
+     "front": "thumbs/psychology-rage-steel-balloon-front.webp?v=98d265c0417d",
+     "back": "thumbs/psychology-rage-steel-balloon-back.webp?v=98d265c0417d"
     }
    },
    "source": "Diventare Strong, “7 Errori Che Ti Fanno Apparire INSICURO e Come Risolvere In Dettaglio” (YouTube, 2026)",
@@ -186818,8 +186818,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-room-you-hear.html?v=c0aaae69d26a",
     "bytes": 18942,
     "thumbs": {
-     "front": "thumbs/psychology-room-you-hear-front.webp?v=cc89dece001c",
-     "back": "thumbs/psychology-room-you-hear-back.webp?v=cc89dece001c"
+     "front": "thumbs/psychology-room-you-hear-front.webp?v=1a1add912d64",
+     "back": "thumbs/psychology-room-you-hear-back.webp?v=1a1add912d64"
     }
    },
    "source": "Veritasium, “Testing if 60 minutes of silence drives you crazy” (YouTube, 2014)",
@@ -186862,8 +186862,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-rumor-communicating-vessels.html?v=d0cc240fc454",
     "bytes": 19422,
     "thumbs": {
-     "front": "thumbs/psychology-rumor-communicating-vessels-front.webp?v=9a15dd61e63b",
-     "back": "thumbs/psychology-rumor-communicating-vessels-back.webp?v=9a15dd61e63b"
+     "front": "thumbs/psychology-rumor-communicating-vessels-front.webp?v=46045aa2ec89",
+     "back": "thumbs/psychology-rumor-communicating-vessels-back.webp?v=46045aa2ec89"
     }
    },
    "source": "Diventare Strong, “Come Gestire Chi Parla Male Di Te Alle Spalle” (YouTube, 2016)",
@@ -187044,8 +187044,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-second-knock.html?v=144fc7366c24",
     "bytes": 10985,
     "thumbs": {
-     "front": "thumbs/psychology-second-knock-front.webp?v=ee7f99c28ec1",
-     "back": "thumbs/psychology-second-knock-back.webp?v=ee7f99c28ec1"
+     "front": "thumbs/psychology-second-knock-front.webp?v=802456d5bffd",
+     "back": "thumbs/psychology-second-knock-back.webp?v=802456d5bffd"
     }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
@@ -187240,8 +187240,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-seven-percent.html?v=94874dc79d78",
     "bytes": 17278,
     "thumbs": {
-     "front": "thumbs/psychology-seven-percent-front.webp?v=d1614468b6c4",
-     "back": "thumbs/psychology-seven-percent-back.webp?v=d1614468b6c4"
+     "front": "thumbs/psychology-seven-percent-front.webp?v=73b7fffa9348",
+     "back": "thumbs/psychology-seven-percent-back.webp?v=73b7fffa9348"
     }
    },
    "source": "Diventare Strong, “5 Segnali che PIACI ad una Persona (linguaggio del corpo)” (YouTube, 2023)",
@@ -187782,8 +187782,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-slot-reward-loop.html?v=6e1c7ed6b3ae",
     "bytes": 30685,
     "thumbs": {
-     "front": "thumbs/psychology-slot-reward-loop-front.webp?v=14f7555d9ccb",
-     "back": "thumbs/psychology-slot-reward-loop-back.webp?v=14f7555d9ccb"
+     "front": "thumbs/psychology-slot-reward-loop-front.webp?v=2c438427e6ba",
+     "back": "thumbs/psychology-slot-reward-loop-back.webp?v=2c438427e6ba"
     }
    },
    "source": "Geopop, “Slot machine, la tecnologia che c'è dietro e i meccanismi che ci spingono a continuare a giocare” (YouTube, 2024)",
@@ -187959,8 +187959,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-spinning-tube.html?v=29df30011f4a",
     "bytes": 10926,
     "thumbs": {
-     "front": "thumbs/psychology-spinning-tube-front.webp?v=ac18c5edf2f2",
-     "back": "thumbs/psychology-spinning-tube-back.webp?v=ac18c5edf2f2"
+     "front": "thumbs/psychology-spinning-tube-front.webp?v=7504d97654fb",
+     "back": "thumbs/psychology-spinning-tube-back.webp?v=7504d97654fb"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
@@ -188002,8 +188002,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-spinning-tube-trick-1.html?v=030bfc65bb85",
     "bytes": 10871,
     "thumbs": {
-     "front": "thumbs/psychology-spinning-tube-trick-1-front.webp?v=b60fe987c319",
-     "back": "thumbs/psychology-spinning-tube-trick-1-back.webp?v=b60fe987c319"
+     "front": "thumbs/psychology-spinning-tube-trick-1-front.webp?v=867f3dda657c",
+     "back": "thumbs/psychology-spinning-tube-trick-1-back.webp?v=867f3dda657c"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
@@ -188046,8 +188046,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-spinning-tube-trick-3.html?v=c7e12dc8dcac",
     "bytes": 12291,
     "thumbs": {
-     "front": "thumbs/psychology-spinning-tube-trick-3-front.webp?v=fd5f7f85057a",
-     "back": "thumbs/psychology-spinning-tube-trick-3-back.webp?v=fd5f7f85057a"
+     "front": "thumbs/psychology-spinning-tube-trick-3-front.webp?v=1a7bb7442e77",
+     "back": "thumbs/psychology-spinning-tube-trick-3-back.webp?v=1a7bb7442e77"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
@@ -188090,8 +188090,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-spotlight.html?v=cf5740f17cb3",
     "bytes": 14036,
     "thumbs": {
-     "front": "thumbs/psychology-spotlight-front.webp?v=9d98bfe8b7fd",
-     "back": "thumbs/psychology-spotlight-back.webp?v=9d98bfe8b7fd"
+     "front": "thumbs/psychology-spotlight-front.webp?v=0fd198a882c1",
+     "back": "thumbs/psychology-spotlight-back.webp?v=0fd198a882c1"
     }
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
@@ -188134,8 +188134,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-status-leverage.html?v=5c8e4492ac28",
     "bytes": 21799,
     "thumbs": {
-     "front": "thumbs/psychology-status-leverage-front.webp?v=06641c4ca410",
-     "back": "thumbs/psychology-status-leverage-back.webp?v=06641c4ca410"
+     "front": "thumbs/psychology-status-leverage-front.webp?v=b1659a4e8f80",
+     "back": "thumbs/psychology-status-leverage-back.webp?v=b1659a4e8f80"
     }
    },
    "source": "Diventare Strong, “Come Fregarsene Di Tutto E Di Tutti (giudizio degli altri, resistere, durare)” (YouTube, 2016)",
@@ -188288,8 +188288,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-stranger-distance.html?v=8b14ecd28aac",
     "bytes": 16899,
     "thumbs": {
-     "front": "thumbs/psychology-stranger-distance-front.webp?v=901504479286",
-     "back": "thumbs/psychology-stranger-distance-back.webp?v=901504479286"
+     "front": "thumbs/psychology-stranger-distance-front.webp?v=318273578ef8",
+     "back": "thumbs/psychology-stranger-distance-back.webp?v=318273578ef8"
     }
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
@@ -189089,8 +189089,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-stroop-other-way.html?v=cc17e39517af",
     "bytes": 9596,
     "thumbs": {
-     "front": "thumbs/psychology-stroop-other-way-front.webp?v=d0a32db61ad8",
-     "back": "thumbs/psychology-stroop-other-way-back.webp?v=d0a32db61ad8"
+     "front": "thumbs/psychology-stroop-other-way-front.webp?v=5da8a93a2f4b",
+     "back": "thumbs/psychology-stroop-other-way-back.webp?v=5da8a93a2f4b"
     }
    },
    "source": "J. R. Stroop, Journal of Experimental Psychology, 1935",
@@ -189579,8 +189579,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-the-lucky-trap.html?v=353fee6e4432",
     "bytes": 20396,
     "thumbs": {
-     "front": "thumbs/psychology-the-lucky-trap-front.webp?v=8b87babe68ed",
-     "back": "thumbs/psychology-the-lucky-trap-back.webp?v=8b87babe68ed"
+     "front": "thumbs/psychology-the-lucky-trap-front.webp?v=2272cb985c9e",
+     "back": "thumbs/psychology-the-lucky-trap-back.webp?v=2272cb985c9e"
     }
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
@@ -189623,8 +189623,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-the-open-door.html?v=d000ba43aa34",
     "bytes": 13417,
     "thumbs": {
-     "front": "thumbs/psychology-the-open-door-front.webp?v=f65bf8d5f7b5",
-     "back": "thumbs/psychology-the-open-door-back.webp?v=f65bf8d5f7b5"
+     "front": "thumbs/psychology-the-open-door-front.webp?v=af8d24eaebf4",
+     "back": "thumbs/psychology-the-open-door-back.webp?v=af8d24eaebf4"
     }
    },
    "source": "Diventare Strong, “Esci alla Scoperto: Basta PAURA di Mostrarti!” (YouTube, 2024)",
@@ -189903,8 +189903,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/psychology-who-holds-wheel.html?v=e97de7f78b01",
     "bytes": 19724,
     "thumbs": {
-     "front": "thumbs/psychology-who-holds-wheel-front.webp?v=56378f9055b9",
-     "back": "thumbs/psychology-who-holds-wheel-back.webp?v=56378f9055b9"
+     "front": "thumbs/psychology-who-holds-wheel-front.webp?v=00170f12654f",
+     "back": "thumbs/psychology-who-holds-wheel-back.webp?v=00170f12654f"
     }
    },
    "source": "Diventare Strong, “Come Trattare Gli Altri Per Apparire Più Cazzuti Determinati Valorosi” (YouTube, 2017)",
@@ -191480,8 +191480,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-adiabatic-compression.html?v=67044c0d81a2",
     "bytes": 22631,
     "thumbs": {
-     "front": "thumbs/science-adiabatic-compression-front.webp?v=716965f132b8",
-     "back": "thumbs/science-adiabatic-compression-back.webp?v=716965f132b8"
+     "front": "thumbs/science-adiabatic-compression-front.webp?v=9416705dfba4",
+     "back": "thumbs/science-adiabatic-compression-back.webp?v=9416705dfba4"
     }
    },
    "source": "Veritasium, “Fire Syringe” (YouTube, 2011)",
@@ -191523,8 +191523,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-adriatic-flexural-basin.html?v=535f8c694daf",
     "bytes": 7853,
     "thumbs": {
-     "front": "thumbs/science-adriatic-flexural-basin-front.webp?v=352d6439f662",
-     "back": "thumbs/science-adriatic-flexural-basin-back.webp?v=352d6439f662"
+     "front": "thumbs/science-adriatic-flexural-basin-front.webp?v=72bb8e14f2d1",
+     "back": "thumbs/science-adriatic-flexural-basin-back.webp?v=72bb8e14f2d1"
     }
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
@@ -191566,8 +191566,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-aharonov-bohm.html?v=2abd7ef1fee7",
     "bytes": 15784,
     "thumbs": {
-     "front": "thumbs/science-aharonov-bohm-front.webp?v=4a2fc2480188",
-     "back": "thumbs/science-aharonov-bohm-back.webp?v=4a2fc2480188"
+     "front": "thumbs/science-aharonov-bohm-front.webp?v=5ac840e5fbc4",
+     "back": "thumbs/science-aharonov-bohm-back.webp?v=5ac840e5fbc4"
     }
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
@@ -191609,8 +191609,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-air-off-bacteria.html?v=b2bd077a7856",
     "bytes": 11749,
     "thumbs": {
-     "front": "thumbs/science-air-off-bacteria-front.webp?v=ec2bde50e71c",
-     "back": "thumbs/science-air-off-bacteria-back.webp?v=ec2bde50e71c"
+     "front": "thumbs/science-air-off-bacteria-front.webp?v=cd3e2178ea46",
+     "back": "thumbs/science-air-off-bacteria-back.webp?v=cd3e2178ea46"
     }
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
@@ -191652,8 +191652,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-air-torpedo-sphere.html?v=edd40de8c748",
     "bytes": 14726,
     "thumbs": {
-     "front": "thumbs/science-air-torpedo-sphere-front.webp?v=772e1b3c6544",
-     "back": "thumbs/science-air-torpedo-sphere-back.webp?v=772e1b3c6544"
+     "front": "thumbs/science-air-torpedo-sphere-front.webp?v=dcb10b0090a2",
+     "back": "thumbs/science-air-torpedo-sphere-back.webp?v=dcb10b0090a2"
     }
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
@@ -191695,8 +191695,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-air-wrapped-drag.html?v=119123aba94e",
     "bytes": 14621,
     "thumbs": {
-     "front": "thumbs/science-air-wrapped-drag-front.webp?v=104c5b6b23a6",
-     "back": "thumbs/science-air-wrapped-drag-back.webp?v=104c5b6b23a6"
+     "front": "thumbs/science-air-wrapped-drag-front.webp?v=7dc80769e47a",
+     "back": "thumbs/science-air-wrapped-drag-back.webp?v=7dc80769e47a"
     }
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
@@ -191738,8 +191738,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-aluminium-ice-melt.html?v=fb27c76df24b",
     "bytes": 8740,
     "thumbs": {
-     "front": "thumbs/science-aluminium-ice-melt-front.webp?v=11deb71d03a4",
-     "back": "thumbs/science-aluminium-ice-melt-back.webp?v=11deb71d03a4"
+     "front": "thumbs/science-aluminium-ice-melt-front.webp?v=51213a4c9ecb",
+     "back": "thumbs/science-aluminium-ice-melt-back.webp?v=51213a4c9ecb"
     }
    },
    "source": "Veritasium, “Misconceptions About Temperature” (YouTube, 2012)",
@@ -191781,8 +191781,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-antarctica-ancient-craton.html?v=27aa4cf7f1e4",
     "bytes": 9493,
     "thumbs": {
-     "front": "thumbs/science-antarctica-ancient-craton-front.webp?v=8748e5406f63",
-     "back": "thumbs/science-antarctica-ancient-craton-back.webp?v=8748e5406f63"
+     "front": "thumbs/science-antarctica-ancient-craton-front.webp?v=20ab2c91b361",
+     "back": "thumbs/science-antarctica-ancient-craton-back.webp?v=20ab2c91b361"
     }
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
@@ -191824,8 +191824,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-antarctica-co2-2100.html?v=04d9d6f5b3d8",
     "bytes": 8114,
     "thumbs": {
-     "front": "thumbs/science-antarctica-co2-2100-front.webp?v=73db7f78abab",
-     "back": "thumbs/science-antarctica-co2-2100-back.webp?v=73db7f78abab"
+     "front": "thumbs/science-antarctica-co2-2100-front.webp?v=b0d9866a9b5f",
+     "back": "thumbs/science-antarctica-co2-2100-back.webp?v=b0d9866a9b5f"
     }
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
@@ -191867,8 +191867,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-anthropocene-boundary-layer.html?v=3b975be582b7",
     "bytes": 12770,
     "thumbs": {
-     "front": "thumbs/science-anthropocene-boundary-layer-front.webp?v=a7d49715d053",
-     "back": "thumbs/science-anthropocene-boundary-layer-back.webp?v=a7d49715d053"
+     "front": "thumbs/science-anthropocene-boundary-layer-front.webp?v=c4c83a94bad8",
+     "back": "thumbs/science-anthropocene-boundary-layer-back.webp?v=c4c83a94bad8"
     }
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
@@ -191910,8 +191910,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-apparent-dip.html?v=3d7957b7b65f",
     "bytes": 8601,
     "thumbs": {
-     "front": "thumbs/science-apparent-dip-front.webp?v=5156ffb1fd04",
-     "back": "thumbs/science-apparent-dip-back.webp?v=5156ffb1fd04"
+     "front": "thumbs/science-apparent-dip-front.webp?v=8d13040224d0",
+     "back": "thumbs/science-apparent-dip-back.webp?v=8d13040224d0"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -191953,8 +191953,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-arlington-teflon-blast.html?v=ac6c2cdca63d",
     "bytes": 19397,
     "thumbs": {
-     "front": "thumbs/science-arlington-teflon-blast-front.webp?v=8756dfefd4f2",
-     "back": "thumbs/science-arlington-teflon-blast-back.webp?v=8756dfefd4f2"
+     "front": "thumbs/science-arlington-teflon-blast-front.webp?v=4fe32dab6af7",
+     "back": "thumbs/science-arlington-teflon-blast-back.webp?v=4fe32dab6af7"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -191995,8 +191995,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-artesian-well-pressure.html?v=1c5f1086d10f",
     "bytes": 11850,
     "thumbs": {
-     "front": "thumbs/science-artesian-well-pressure-front.webp?v=b6a0b6dcf054",
-     "back": "thumbs/science-artesian-well-pressure-back.webp?v=b6a0b6dcf054"
+     "front": "thumbs/science-artesian-well-pressure-front.webp?v=a690fcb53a9d",
+     "back": "thumbs/science-artesian-well-pressure-back.webp?v=a690fcb53a9d"
     }
    },
    "source": "Geopop, “Ricostruzione 3D inedita dell'incidente di Vermicino: come hanno estratto il corpo di Alfredino” (YouTube, 2026)",
@@ -192037,8 +192037,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-aseismic-fault-creep.html?v=45040f9c7b32",
     "bytes": 11203,
     "thumbs": {
-     "front": "thumbs/science-aseismic-fault-creep-front.webp?v=d2b66ee928a8",
-     "back": "thumbs/science-aseismic-fault-creep-back.webp?v=d2b66ee928a8"
+     "front": "thumbs/science-aseismic-fault-creep-front.webp?v=fef593f9aaaa",
+     "back": "thumbs/science-aseismic-fault-creep-back.webp?v=fef593f9aaaa"
     }
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
@@ -192229,8 +192229,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-backward-spin-x.html?v=af7e5b65ff52",
     "bytes": 8664,
     "thumbs": {
-     "front": "thumbs/science-backward-spin-x-front.webp?v=b36c78a15bed",
-     "back": "thumbs/science-backward-spin-x-back.webp?v=b36c78a15bed"
+     "front": "thumbs/science-backward-spin-x-front.webp?v=384e7e5982f3",
+     "back": "thumbs/science-backward-spin-x-back.webp?v=384e7e5982f3"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
@@ -192272,8 +192272,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bank-floor-rubbish.html?v=98ab4bb42a27",
     "bytes": 10588,
     "thumbs": {
-     "front": "thumbs/science-bank-floor-rubbish-front.webp?v=05a88565941f",
-     "back": "thumbs/science-bank-floor-rubbish-back.webp?v=05a88565941f"
+     "front": "thumbs/science-bank-floor-rubbish-front.webp?v=03390b41fb7c",
+     "back": "thumbs/science-bank-floor-rubbish-back.webp?v=03390b41fb7c"
     }
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
@@ -192465,8 +192465,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-belt-friction-equation.html?v=4a3ae71eb51f",
     "bytes": 8701,
     "thumbs": {
-     "front": "thumbs/science-belt-friction-equation-front.webp?v=2a475718aa4f",
-     "back": "thumbs/science-belt-friction-equation-back.webp?v=2a475718aa4f"
+     "front": "thumbs/science-belt-friction-equation-front.webp?v=8f628a626da1",
+     "back": "thumbs/science-belt-friction-equation-back.webp?v=8f628a626da1"
     }
    },
    "source": "Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)",
@@ -192508,8 +192508,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bermuda-gas-myth.html?v=0ef2996ff6c6",
     "bytes": 22805,
     "thumbs": {
-     "front": "thumbs/science-bermuda-gas-myth-front.webp?v=6db9be257889",
-     "back": "thumbs/science-bermuda-gas-myth-back.webp?v=6db9be257889"
+     "front": "thumbs/science-bermuda-gas-myth-front.webp?v=463f2a0cb2d7",
+     "back": "thumbs/science-bermuda-gas-myth-back.webp?v=463f2a0cb2d7"
     }
    },
    "source": "W. Dillon, US Geological Survey, 2006",
@@ -192557,8 +192557,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-big-globe-spin.html?v=9a457cfb4bff",
     "bytes": 9128,
     "thumbs": {
-     "front": "thumbs/science-big-globe-spin-front.webp?v=c697e7717141",
-     "back": "thumbs/science-big-globe-spin-back.webp?v=c697e7717141"
+     "front": "thumbs/science-big-globe-spin-front.webp?v=9beffab5bc89",
+     "back": "thumbs/science-big-globe-spin-back.webp?v=9beffab5bc89"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -192716,8 +192716,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bio-not-biodegradable.html?v=985f97a0ce8a",
     "bytes": 21989,
     "thumbs": {
-     "front": "thumbs/science-bio-not-biodegradable-front.webp?v=563bc9062e8e",
-     "back": "thumbs/science-bio-not-biodegradable-back.webp?v=563bc9062e8e"
+     "front": "thumbs/science-bio-not-biodegradable-front.webp?v=26cbdf2d430d",
+     "back": "thumbs/science-bio-not-biodegradable-back.webp?v=26cbdf2d430d"
     }
    },
    "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
@@ -192758,8 +192758,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-blue-aerogel.html?v=85443e5d68e7",
     "bytes": 17380,
     "thumbs": {
-     "front": "thumbs/science-blue-aerogel-front.webp?v=13b8af1ec58f",
-     "back": "thumbs/science-blue-aerogel-back.webp?v=13b8af1ec58f"
+     "front": "thumbs/science-blue-aerogel-front.webp?v=0d470c5d8981",
+     "back": "thumbs/science-blue-aerogel-back.webp?v=0d470c5d8981"
     }
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
@@ -192801,8 +192801,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-boiling-point-pressure.html?v=d3f31bad7592",
     "bytes": 14620,
     "thumbs": {
-     "front": "thumbs/science-boiling-point-pressure-front.webp?v=62740449f507",
-     "back": "thumbs/science-boiling-point-pressure-back.webp?v=62740449f507"
+     "front": "thumbs/science-boiling-point-pressure-front.webp?v=5c809d737b03",
+     "back": "thumbs/science-boiling-point-pressure-back.webp?v=5c809d737b03"
     }
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
@@ -192896,8 +192896,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bomb-layer.html?v=4d87f71df7a7",
     "bytes": 10457,
     "thumbs": {
-     "front": "thumbs/science-bomb-layer-front.webp?v=856baf82e2ce",
-     "back": "thumbs/science-bomb-layer-back.webp?v=856baf82e2ce"
+     "front": "thumbs/science-bomb-layer-front.webp?v=b8a14aaa08e5",
+     "back": "thumbs/science-bomb-layer-back.webp?v=b8a14aaa08e5"
     }
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
@@ -193383,8 +193383,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bouncing-egg-bubbles.html?v=8e969bcc457a",
     "bytes": 18575,
     "thumbs": {
-     "front": "thumbs/science-bouncing-egg-bubbles-front.webp?v=a6e3f4849a9b",
-     "back": "thumbs/science-bouncing-egg-bubbles-back.webp?v=a6e3f4849a9b"
+     "front": "thumbs/science-bouncing-egg-bubbles-front.webp?v=8a569a560eec",
+     "back": "thumbs/science-bouncing-egg-bubbles-back.webp?v=8a569a560eec"
     }
    },
    "source": "Geopop, “L'uovo che rimbalza!” (YouTube, 2023)",
@@ -193426,8 +193426,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bradyseism-breathing-ground.html?v=a665e47ba283",
     "bytes": 17327,
     "thumbs": {
-     "front": "thumbs/science-bradyseism-breathing-ground-front.webp?v=691cf6508001",
-     "back": "thumbs/science-bradyseism-breathing-ground-back.webp?v=691cf6508001"
+     "front": "thumbs/science-bradyseism-breathing-ground-front.webp?v=7addac6d25fe",
+     "back": "thumbs/science-bradyseism-breathing-ground-back.webp?v=7addac6d25fe"
     }
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
@@ -193469,8 +193469,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-branches-human-summary.html?v=6f61855985f5",
     "bytes": 7850,
     "thumbs": {
-     "front": "thumbs/science-branches-human-summary-front.webp?v=65b9c5558a9f",
-     "back": "thumbs/science-branches-human-summary-back.webp?v=65b9c5558a9f"
+     "front": "thumbs/science-branches-human-summary-front.webp?v=8b18e43d7d16",
+     "back": "thumbs/science-branches-human-summary-back.webp?v=8b18e43d7d16"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -193513,8 +193513,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-branching-body-decays.html?v=df44b0ee94d1",
     "bytes": 16661,
     "thumbs": {
-     "front": "thumbs/science-branching-body-decays-front.webp?v=43245c5bfc4e",
-     "back": "thumbs/science-branching-body-decays-back.webp?v=43245c5bfc4e"
+     "front": "thumbs/science-branching-body-decays-front.webp?v=00487726c9e8",
+     "back": "thumbs/science-branching-body-decays-back.webp?v=00487726c9e8"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -193556,8 +193556,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-branching-energy-slices.html?v=1b25ec2601f9",
     "bytes": 6256,
     "thumbs": {
-     "front": "thumbs/science-branching-energy-slices-front.webp?v=6d83a3747c6a",
-     "back": "thumbs/science-branching-energy-slices-back.webp?v=6d83a3747c6a"
+     "front": "thumbs/science-branching-energy-slices-front.webp?v=574483d2f0b7",
+     "back": "thumbs/science-branching-energy-slices-back.webp?v=574483d2f0b7"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -193599,8 +193599,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bubbles-feed-bacteria.html?v=bf4c1a086595",
     "bytes": 10607,
     "thumbs": {
-     "front": "thumbs/science-bubbles-feed-bacteria-front.webp?v=f991074f7e0a",
-     "back": "thumbs/science-bubbles-feed-bacteria-back.webp?v=f991074f7e0a"
+     "front": "thumbs/science-bubbles-feed-bacteria-front.webp?v=fd14e900d8b5",
+     "back": "thumbs/science-bubbles-feed-bacteria-back.webp?v=fd14e900d8b5"
     }
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
@@ -193642,8 +193642,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-bunny-suit-cleanroom.html?v=86c7e66bf5e2",
     "bytes": 12441,
     "thumbs": {
-     "front": "thumbs/science-bunny-suit-cleanroom-front.webp?v=f3c8188e2fbf",
-     "back": "thumbs/science-bunny-suit-cleanroom-back.webp?v=f3c8188e2fbf"
+     "front": "thumbs/science-bunny-suit-cleanroom-front.webp?v=64cb044b1e7a",
+     "back": "thumbs/science-bunny-suit-cleanroom-back.webp?v=64cb044b1e7a"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -193686,8 +193686,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-burning-plastic-energy.html?v=e23a0b7bf776",
     "bytes": 9371,
     "thumbs": {
-     "front": "thumbs/science-burning-plastic-energy-front.webp?v=ef296987f82d",
-     "back": "thumbs/science-burning-plastic-energy-back.webp?v=ef296987f82d"
+     "front": "thumbs/science-burning-plastic-energy-front.webp?v=9032d97f7cb2",
+     "back": "thumbs/science-burning-plastic-energy-back.webp?v=9032d97f7cb2"
     }
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
@@ -193729,8 +193729,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-campi-flegrei-cycles.html?v=76969e760911",
     "bytes": 16963,
     "thumbs": {
-     "front": "thumbs/science-campi-flegrei-cycles-front.webp?v=0cac3ee61fcc",
-     "back": "thumbs/science-campi-flegrei-cycles-back.webp?v=0cac3ee61fcc"
+     "front": "thumbs/science-campi-flegrei-cycles-front.webp?v=77474125c3f7",
+     "back": "thumbs/science-campi-flegrei-cycles-back.webp?v=77474125c3f7"
     }
    },
    "source": "Geopop, “▶️ALLARME CAMPI FLEGREI? ANALISI ARTICOLO SCIENTIFICO- ScienceAdvances (Nov-2018) -GeologiaPOP” (YouTube, 2018)",
@@ -193772,8 +193772,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-canadair-foam-surfactant.html?v=6730670ca294",
     "bytes": 10136,
     "thumbs": {
-     "front": "thumbs/science-canadair-foam-surfactant-front.webp?v=bcf114f6c9d8",
-     "back": "thumbs/science-canadair-foam-surfactant-back.webp?v=bcf114f6c9d8"
+     "front": "thumbs/science-canadair-foam-surfactant-front.webp?v=c37b3c0fba28",
+     "back": "thumbs/science-canadair-foam-surfactant-back.webp?v=c37b3c0fba28"
     }
    },
    "source": "Geopop, “Come funziona il Canadair e quando interviene nelle missioni antincendio?” (YouTube, 2022)",
@@ -193814,8 +193814,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-caps-bottles-sorting.html?v=1a874108b668",
     "bytes": 10832,
     "thumbs": {
-     "front": "thumbs/science-caps-bottles-sorting-front.webp?v=60fe0c10ad95",
-     "back": "thumbs/science-caps-bottles-sorting-back.webp?v=60fe0c10ad95"
+     "front": "thumbs/science-caps-bottles-sorting-front.webp?v=320c6ba74b0b",
+     "back": "thumbs/science-caps-bottles-sorting-back.webp?v=320c6ba74b0b"
     }
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
@@ -193857,8 +193857,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-carbon-filter-pores.html?v=6282b8292f21",
     "bytes": 13782,
     "thumbs": {
-     "front": "thumbs/science-carbon-filter-pores-front.webp?v=26ab42805365",
-     "back": "thumbs/science-carbon-filter-pores-back.webp?v=26ab42805365"
+     "front": "thumbs/science-carbon-filter-pores-front.webp?v=57ff70232967",
+     "back": "thumbs/science-carbon-filter-pores-back.webp?v=57ff70232967"
     }
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
@@ -193900,8 +193900,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-carbon-in-steel.html?v=c4db2e21d47e",
     "bytes": 14056,
     "thumbs": {
-     "front": "thumbs/science-carbon-in-steel-front.webp?v=dd7f2cc74ecb",
-     "back": "thumbs/science-carbon-in-steel-back.webp?v=dd7f2cc74ecb"
+     "front": "thumbs/science-carbon-in-steel-front.webp?v=691a0e9ca4aa",
+     "back": "thumbs/science-carbon-in-steel-back.webp?v=691a0e9ca4aa"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -193942,8 +193942,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cat-already-decided.html?v=8ad9643d1110",
     "bytes": 22285,
     "thumbs": {
-     "front": "thumbs/science-cat-already-decided-front.webp?v=12d080067243",
-     "back": "thumbs/science-cat-already-decided-back.webp?v=12d080067243"
+     "front": "thumbs/science-cat-already-decided-front.webp?v=d27e49448882",
+     "back": "thumbs/science-cat-already-decided-back.webp?v=d27e49448882"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -193986,15 +193986,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cerberus-heat-dome.html?v=f5b922fc2d7b",
     "bytes": 8384,
     "thumbs": {
-     "front": "thumbs/science-cerberus-heat-dome-front.webp?v=23c31b8eb91c",
-     "back": "thumbs/science-cerberus-heat-dome-back.webp?v=23c31b8eb91c",
+     "front": "thumbs/science-cerberus-heat-dome-front.webp?v=3ec3244a32f8",
+     "back": "thumbs/science-cerberus-heat-dome-back.webp?v=3ec3244a32f8",
      "ringed": {
-      "front": "thumbs/science-cerberus-heat-dome-ringed-front.webp?v=938be72f50e2",
-      "back": "thumbs/science-cerberus-heat-dome-ringed-back.webp?v=938be72f50e2"
+      "front": "thumbs/science-cerberus-heat-dome-ringed-front.webp?v=4c18e9c2b4d0",
+      "back": "thumbs/science-cerberus-heat-dome-ringed-back.webp?v=4c18e9c2b4d0"
      },
      "ringed_day": {
-      "front": "thumbs/science-cerberus-heat-dome-ringed-day-front.webp?v=938be72f50e2",
-      "back": "thumbs/science-cerberus-heat-dome-ringed-day-back.webp?v=938be72f50e2"
+      "front": "thumbs/science-cerberus-heat-dome-ringed-day-front.webp?v=4c18e9c2b4d0",
+      "back": "thumbs/science-cerberus-heat-dome-ringed-day-back.webp?v=4c18e9c2b4d0"
      }
     }
    },
@@ -194037,8 +194037,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cfc-ozone-hole.html?v=4c799ef8f40e",
     "bytes": 19472,
     "thumbs": {
-     "front": "thumbs/science-cfc-ozone-hole-front.webp?v=7e1ff7715368",
-     "back": "thumbs/science-cfc-ozone-hole-back.webp?v=7e1ff7715368"
+     "front": "thumbs/science-cfc-ozone-hole-front.webp?v=3ecfdf118999",
+     "back": "thumbs/science-cfc-ozone-hole-back.webp?v=3ecfdf118999"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -194080,8 +194080,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-chain-reaction.html?v=354676b11a1c",
     "bytes": 21262,
     "thumbs": {
-     "front": "thumbs/science-chain-reaction-front.webp?v=8e4379a22d45",
-     "back": "thumbs/science-chain-reaction-back.webp?v=8e4379a22d45"
+     "front": "thumbs/science-chain-reaction-front.webp?v=71a5aa093170",
+     "back": "thumbs/science-chain-reaction-back.webp?v=71a5aa093170"
     }
    },
    "source": "Veritasium, “Why Einstein Thought Nuclear Weapons Were Impossible” (YouTube, 2018)",
@@ -194123,8 +194123,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-channel-tunnel-chalk.html?v=e67a928b0f95",
     "bytes": 13231,
     "thumbs": {
-     "front": "thumbs/science-channel-tunnel-chalk-front.webp?v=097f7b879016",
-     "back": "thumbs/science-channel-tunnel-chalk-back.webp?v=097f7b879016"
+     "front": "thumbs/science-channel-tunnel-chalk-front.webp?v=618bf84b3470",
+     "back": "thumbs/science-channel-tunnel-chalk-back.webp?v=618bf84b3470"
     }
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
@@ -194166,8 +194166,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-chernobyl-lingering-cesium.html?v=dfd77eb7bce9",
     "bytes": 10296,
     "thumbs": {
-     "front": "thumbs/science-chernobyl-lingering-cesium-front.webp?v=33907f60ff0e",
-     "back": "thumbs/science-chernobyl-lingering-cesium-back.webp?v=33907f60ff0e"
+     "front": "thumbs/science-chernobyl-lingering-cesium-front.webp?v=7d15b1890842",
+     "back": "thumbs/science-chernobyl-lingering-cesium-back.webp?v=7d15b1890842"
     }
    },
    "source": "Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015)",
@@ -194208,8 +194208,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-chernobyl-reactor-lid.html?v=6b7ec765c4f8",
     "bytes": 17982,
     "thumbs": {
-     "front": "thumbs/science-chernobyl-reactor-lid-front.webp?v=0ccbe1d2b099",
-     "back": "thumbs/science-chernobyl-reactor-lid-back.webp?v=0ccbe1d2b099"
+     "front": "thumbs/science-chernobyl-reactor-lid-front.webp?v=3fd54f2d01ca",
+     "back": "thumbs/science-chernobyl-reactor-lid-back.webp?v=3fd54f2d01ca"
     }
    },
    "source": "Geopop, “Ricostruzione del disastro di Chernobyl, come e perché si è arrivati all'esplosione del reattore 4” (YouTube, 2023)",
@@ -194251,8 +194251,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-chernobyl-steam-blast.html?v=3db948f20711",
     "bytes": 16891,
     "thumbs": {
-     "front": "thumbs/science-chernobyl-steam-blast-front.webp?v=76f9f9fb2d3c",
-     "back": "thumbs/science-chernobyl-steam-blast-back.webp?v=76f9f9fb2d3c"
+     "front": "thumbs/science-chernobyl-steam-blast-front.webp?v=f9c24be26dc2",
+     "back": "thumbs/science-chernobyl-steam-blast-back.webp?v=f9c24be26dc2"
     }
    },
    "source": "Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015)",
@@ -194536,8 +194536,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-chimborazo-highest.html?v=089aaa1a3ef9",
     "bytes": 10473,
     "thumbs": {
-     "front": "thumbs/science-chimborazo-highest-front.webp?v=176ee36c801c",
-     "back": "thumbs/science-chimborazo-highest-back.webp?v=176ee36c801c"
+     "front": "thumbs/science-chimborazo-highest-front.webp?v=0448627bef12",
+     "back": "thumbs/science-chimborazo-highest-back.webp?v=0448627bef12"
     }
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
@@ -195349,8 +195349,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cold-deodorant-spray.html?v=d466df9dd337",
     "bytes": 8395,
     "thumbs": {
-     "front": "thumbs/science-cold-deodorant-spray-front.webp?v=91b92ce19eaa",
-     "back": "thumbs/science-cold-deodorant-spray-back.webp?v=91b92ce19eaa"
+     "front": "thumbs/science-cold-deodorant-spray-front.webp?v=6f845373243c",
+     "back": "thumbs/science-cold-deodorant-spray-back.webp?v=6f845373243c"
     }
    },
    "source": "Geopop, “Deodorante o antitraspirante? Come funzionano i sali di alluminio e perché non dobbiamo preoccuparci” (YouTube, 2025)",
@@ -195392,15 +195392,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cold-laminar-flow-6.html?v=d023e92f63f4",
     "bytes": 18228,
     "thumbs": {
-     "front": "thumbs/science-cold-laminar-flow-6-front.webp?v=34ee8f1665ee",
-     "back": "thumbs/science-cold-laminar-flow-6-back.webp?v=34ee8f1665ee",
+     "front": "thumbs/science-cold-laminar-flow-6-front.webp?v=15f0ef02f583",
+     "back": "thumbs/science-cold-laminar-flow-6-back.webp?v=15f0ef02f583",
      "ringed": {
-      "front": "thumbs/science-cold-laminar-flow-6-ringed-front.webp?v=8720aebf794d",
-      "back": "thumbs/science-cold-laminar-flow-6-ringed-back.webp?v=8720aebf794d"
+      "front": "thumbs/science-cold-laminar-flow-6-ringed-front.webp?v=8abb41b877fc",
+      "back": "thumbs/science-cold-laminar-flow-6-ringed-back.webp?v=8abb41b877fc"
      },
      "ringed_day": {
-      "front": "thumbs/science-cold-laminar-flow-6-ringed-day-front.webp?v=8720aebf794d",
-      "back": "thumbs/science-cold-laminar-flow-6-ringed-day-back.webp?v=8720aebf794d"
+      "front": "thumbs/science-cold-laminar-flow-6-ringed-day-front.webp?v=8abb41b877fc",
+      "back": "thumbs/science-cold-laminar-flow-6-ringed-day-back.webp?v=8abb41b877fc"
      }
     }
    },
@@ -195594,8 +195594,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cold-to-hot.html?v=1291bd581024",
     "bytes": 24122,
     "thumbs": {
-     "front": "thumbs/science-cold-to-hot-front.webp?v=1aa50e4664b0",
-     "back": "thumbs/science-cold-to-hot-back.webp?v=1aa50e4664b0"
+     "front": "thumbs/science-cold-to-hot-front.webp?v=d4c7d64a2fa5",
+     "back": "thumbs/science-cold-to-hot-back.webp?v=d4c7d64a2fa5"
     }
    },
    "source": "Veritasium, “The Most Misunderstood Concept in Physics” (YouTube, 2023)",
@@ -196172,8 +196172,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-corium-steam-blast.html?v=915f660f9b0e",
     "bytes": 10084,
     "thumbs": {
-     "front": "thumbs/science-corium-steam-blast-front.webp?v=ad7062e0e004",
-     "back": "thumbs/science-corium-steam-blast-back.webp?v=ad7062e0e004"
+     "front": "thumbs/science-corium-steam-blast-front.webp?v=5c2997f5492c",
+     "back": "thumbs/science-corium-steam-blast-back.webp?v=5c2997f5492c"
     }
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
@@ -196521,8 +196521,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-cosmic-rays-planes.html?v=507ccee771cb",
     "bytes": 9557,
     "thumbs": {
-     "front": "thumbs/science-cosmic-rays-planes-front.webp?v=47c6e140653e",
-     "back": "thumbs/science-cosmic-rays-planes-back.webp?v=47c6e140653e"
+     "front": "thumbs/science-cosmic-rays-planes-front.webp?v=108b0127a126",
+     "back": "thumbs/science-cosmic-rays-planes-back.webp?v=108b0127a126"
     }
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
@@ -196565,8 +196565,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-count-the-ball.html?v=fb3e71ff6a62",
     "bytes": 16895,
     "thumbs": {
-     "front": "thumbs/science-count-the-ball-front.webp?v=3c3bbcd6498d",
-     "back": "thumbs/science-count-the-ball-back.webp?v=3c3bbcd6498d"
+     "front": "thumbs/science-count-the-ball-front.webp?v=d863878f447d",
+     "back": "thumbs/science-count-the-ball-back.webp?v=d863878f447d"
     }
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
@@ -196608,8 +196608,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-darvaza-gas-blowout.html?v=5833083da060",
     "bytes": 12728,
     "thumbs": {
-     "front": "thumbs/science-darvaza-gas-blowout-front.webp?v=75eaad23ec1f",
-     "back": "thumbs/science-darvaza-gas-blowout-back.webp?v=75eaad23ec1f"
+     "front": "thumbs/science-darvaza-gas-blowout-front.webp?v=03944f7c5d44",
+     "back": "thumbs/science-darvaza-gas-blowout-back.webp?v=03944f7c5d44"
     }
    },
    "source": "Geopop, “La \"Porta dell'Inferno\", come si è formata e perché dopo 50 anni brucia nel deserto in Turkmenistan?” (YouTube, 2021)",
@@ -196651,8 +196651,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-decoherence-branching.html?v=9612870e4807",
     "bytes": 8051,
     "thumbs": {
-     "front": "thumbs/science-decoherence-branching-front.webp?v=fbd26d069ed1",
-     "back": "thumbs/science-decoherence-branching-back.webp?v=fbd26d069ed1"
+     "front": "thumbs/science-decoherence-branching-front.webp?v=3162f22cd8df",
+     "back": "thumbs/science-decoherence-branching-back.webp?v=3162f22cd8df"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -196694,8 +196694,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-deet-plugs-pores.html?v=0f2d904a2f7b",
     "bytes": 10306,
     "thumbs": {
-     "front": "thumbs/science-deet-plugs-pores-front.webp?v=505ab6475153",
-     "back": "thumbs/science-deet-plugs-pores-back.webp?v=505ab6475153"
+     "front": "thumbs/science-deet-plugs-pores-front.webp?v=dd2ea742e38b",
+     "back": "thumbs/science-deet-plugs-pores-back.webp?v=dd2ea742e38b"
     }
    },
    "source": "Geopop, “Quali antizanzare funzionano meglio? Zampironi, spray: analizziamoli dal punto di vista chimico” (YouTube, 2024)",
@@ -196737,8 +196737,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-delayed-club-jolt.html?v=d31c3a424903",
     "bytes": 10174,
     "thumbs": {
-     "front": "thumbs/science-delayed-club-jolt-front.webp?v=6ac9ee690193",
-     "back": "thumbs/science-delayed-club-jolt-back.webp?v=6ac9ee690193"
+     "front": "thumbs/science-delayed-club-jolt-front.webp?v=db11c510e1ec",
+     "back": "thumbs/science-delayed-club-jolt-back.webp?v=db11c510e1ec"
     }
    },
    "source": "Veritasium, “Slinky Drop Answer” (YouTube, 2011)",
@@ -196780,8 +196780,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-diamond-fog-test.html?v=7a34e304555f",
     "bytes": 8988,
     "thumbs": {
-     "front": "thumbs/science-diamond-fog-test-front.webp?v=2c38cfe2a536",
-     "back": "thumbs/science-diamond-fog-test-back.webp?v=2c38cfe2a536"
+     "front": "thumbs/science-diamond-fog-test-front.webp?v=9882411e455c",
+     "back": "thumbs/science-diamond-fog-test-back.webp?v=9882411e455c"
     }
    },
    "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
@@ -196822,8 +196822,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-diamond-sandpaper-test.html?v=d81ab4f6db3b",
     "bytes": 11587,
     "thumbs": {
-     "front": "thumbs/science-diamond-sandpaper-test-front.webp?v=d60f34c2196b",
-     "back": "thumbs/science-diamond-sandpaper-test-back.webp?v=d60f34c2196b"
+     "front": "thumbs/science-diamond-sandpaper-test-front.webp?v=c4bce31f391b",
+     "back": "thumbs/science-diamond-sandpaper-test-back.webp?v=c4bce31f391b"
     }
    },
    "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
@@ -196865,8 +196865,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-dilute-fukushima-water.html?v=afdd39d672cf",
     "bytes": 17778,
     "thumbs": {
-     "front": "thumbs/science-dilute-fukushima-water-front.webp?v=9176297bb2d8",
-     "back": "thumbs/science-dilute-fukushima-water-back.webp?v=9176297bb2d8"
+     "front": "thumbs/science-dilute-fukushima-water-front.webp?v=535fd7087e02",
+     "back": "thumbs/science-dilute-fukushima-water-back.webp?v=535fd7087e02"
     }
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
@@ -196907,8 +196907,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-dna-spooled-tight.html?v=61cd705321d0",
     "bytes": 19255,
     "thumbs": {
-     "front": "thumbs/science-dna-spooled-tight-front.webp?v=07b06fa54e40",
-     "back": "thumbs/science-dna-spooled-tight-back.webp?v=07b06fa54e40"
+     "front": "thumbs/science-dna-spooled-tight-front.webp?v=9b9e7da17fca",
+     "back": "thumbs/science-dna-spooled-tight-back.webp?v=9b9e7da17fca"
     }
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
@@ -196950,8 +196950,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-doubled-gem-facets.html?v=da7dc9ef1bc5",
     "bytes": 8367,
     "thumbs": {
-     "front": "thumbs/science-doubled-gem-facets-front.webp?v=54f71ac54396",
-     "back": "thumbs/science-doubled-gem-facets-back.webp?v=54f71ac54396"
+     "front": "thumbs/science-doubled-gem-facets-front.webp?v=214c8ac32242",
+     "back": "thumbs/science-doubled-gem-facets-back.webp?v=214c8ac32242"
     }
    },
    "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
@@ -196993,8 +196993,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-dry-a-jelly.html?v=ea173a826370",
     "bytes": 21286,
     "thumbs": {
-     "front": "thumbs/science-dry-a-jelly-front.webp?v=a2619b0ee2e4",
-     "back": "thumbs/science-dry-a-jelly-back.webp?v=a2619b0ee2e4"
+     "front": "thumbs/science-dry-a-jelly-front.webp?v=4dff1601305c",
+     "back": "thumbs/science-dry-a-jelly-back.webp?v=4dff1601305c"
     }
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
@@ -197036,8 +197036,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-dry-ice-frost.html?v=d888fc32db62",
     "bytes": 12737,
     "thumbs": {
-     "front": "thumbs/science-dry-ice-frost-front.webp?v=0f318157cff0",
-     "back": "thumbs/science-dry-ice-frost-back.webp?v=0f318157cff0"
+     "front": "thumbs/science-dry-ice-frost-front.webp?v=2467d8256100",
+     "back": "thumbs/science-dry-ice-frost-back.webp?v=2467d8256100"
     }
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
@@ -197079,8 +197079,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-earth-stops-wind.html?v=a5773c1d6989",
     "bytes": 9031,
     "thumbs": {
-     "front": "thumbs/science-earth-stops-wind-front.webp?v=b03553db281d",
-     "back": "thumbs/science-earth-stops-wind-back.webp?v=b03553db281d"
+     "front": "thumbs/science-earth-stops-wind-front.webp?v=221ea1e9475d",
+     "back": "thumbs/science-earth-stops-wind-back.webp?v=221ea1e9475d"
     }
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
@@ -197121,8 +197121,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-einstein-synchronization.html?v=293d8cdfa8e4",
     "bytes": 6845,
     "thumbs": {
-     "front": "thumbs/science-einstein-synchronization-front.webp?v=6cc190676e74",
-     "back": "thumbs/science-einstein-synchronization-back.webp?v=6cc190676e74"
+     "front": "thumbs/science-einstein-synchronization-front.webp?v=2491babe2b6f",
+     "back": "thumbs/science-einstein-synchronization-back.webp?v=2491babe2b6f"
     }
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
@@ -197164,8 +197164,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-elevator-air-drag.html?v=1c0af96a441b",
     "bytes": 9237,
     "thumbs": {
-     "front": "thumbs/science-elevator-air-drag-front.webp?v=3650ce00f20d",
-     "back": "thumbs/science-elevator-air-drag-back.webp?v=3650ce00f20d"
+     "front": "thumbs/science-elevator-air-drag-front.webp?v=0feeaea7ef9c",
+     "back": "thumbs/science-elevator-air-drag-back.webp?v=0feeaea7ef9c"
     }
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
@@ -197459,8 +197459,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-energy-glass.html?v=abd05635ef4c",
     "bytes": 25147,
     "thumbs": {
-     "front": "thumbs/science-energy-glass-front.webp?v=d06a66eb586e",
-     "back": "thumbs/science-energy-glass-back.webp?v=d06a66eb586e"
+     "front": "thumbs/science-energy-glass-front.webp?v=d0751c80480a",
+     "back": "thumbs/science-energy-glass-back.webp?v=d0751c80480a"
     }
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
@@ -197501,8 +197501,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-eruption-cloud-heat.html?v=d39298c39f7e",
     "bytes": 6464,
     "thumbs": {
-     "front": "thumbs/science-eruption-cloud-heat-front.webp?v=2513b852156d",
-     "back": "thumbs/science-eruption-cloud-heat-back.webp?v=2513b852156d"
+     "front": "thumbs/science-eruption-cloud-heat-front.webp?v=00bb4a5f5a03",
+     "back": "thumbs/science-eruption-cloud-heat-back.webp?v=00bb4a5f5a03"
     }
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
@@ -197543,8 +197543,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-eruption-forecast-odds.html?v=8a8b66d8bfcd",
     "bytes": 7324,
     "thumbs": {
-     "front": "thumbs/science-eruption-forecast-odds-front.webp?v=a9acf42cbcad",
-     "back": "thumbs/science-eruption-forecast-odds-back.webp?v=a9acf42cbcad"
+     "front": "thumbs/science-eruption-forecast-odds-front.webp?v=13600132dd31",
+     "back": "thumbs/science-eruption-forecast-odds-back.webp?v=13600132dd31"
     }
    },
    "source": "Geopop, “Terremoti Campi Flegrei, la futura eruzione 3D e i possibili scenari - mini documentario” (YouTube, 2024)",
@@ -197711,8 +197711,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-evacuation-drill-chaos.html?v=7e34dd3a59d8",
     "bytes": 11069,
     "thumbs": {
-     "front": "thumbs/science-evacuation-drill-chaos-front.webp?v=a68017b49e25",
-     "back": "thumbs/science-evacuation-drill-chaos-back.webp?v=a68017b49e25"
+     "front": "thumbs/science-evacuation-drill-chaos-front.webp?v=0cd6e96def68",
+     "back": "thumbs/science-evacuation-drill-chaos-back.webp?v=0cd6e96def68"
     }
    },
    "source": "Geopop, “RISCHIO VULCANICO CAMPI FLEGREI: LA SIMULAZIONE D'EVACUAZIONE FUNZIONERA? Considerazioni e dubbi” (YouTube, 2019)",
@@ -198229,8 +198229,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-extinguisher-charges.html?v=d3c52bff6730",
     "bytes": 26057,
     "thumbs": {
-     "front": "thumbs/science-extinguisher-charges-front.webp?v=3d498e7f98d7",
-     "back": "thumbs/science-extinguisher-charges-back.webp?v=3d498e7f98d7"
+     "front": "thumbs/science-extinguisher-charges-front.webp?v=d75193757660",
+     "back": "thumbs/science-extinguisher-charges-back.webp?v=d75193757660"
     }
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
@@ -198272,8 +198272,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-falling-elevator-flat.html?v=162683759590",
     "bytes": 9535,
     "thumbs": {
-     "front": "thumbs/science-falling-elevator-flat-front.webp?v=19e2f9a3ea24",
-     "back": "thumbs/science-falling-elevator-flat-back.webp?v=19e2f9a3ea24"
+     "front": "thumbs/science-falling-elevator-flat-front.webp?v=a53c40d6a704",
+     "back": "thumbs/science-falling-elevator-flat-back.webp?v=a53c40d6a704"
     }
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
@@ -198314,8 +198314,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-falling-slinky-centre.html?v=ee7bdfc16d80",
     "bytes": 9107,
     "thumbs": {
-     "front": "thumbs/science-falling-slinky-centre-front.webp?v=7612fc3410a0",
-     "back": "thumbs/science-falling-slinky-centre-back.webp?v=7612fc3410a0"
+     "front": "thumbs/science-falling-slinky-centre-front.webp?v=de8a7afa033c",
+     "back": "thumbs/science-falling-slinky-centre-back.webp?v=de8a7afa033c"
     }
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
@@ -198357,8 +198357,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fallout-layer.html?v=919f0f8b5dd9",
     "bytes": 19768,
     "thumbs": {
-     "front": "thumbs/science-fallout-layer-front.webp?v=4ba21292e73c",
-     "back": "thumbs/science-fallout-layer-back.webp?v=4ba21292e73c"
+     "front": "thumbs/science-fallout-layer-front.webp?v=da9502f46ca2",
+     "back": "thumbs/science-fallout-layer-back.webp?v=da9502f46ca2"
     }
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
@@ -198400,8 +198400,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fallout-two-weeks.html?v=af75db593af6",
     "bytes": 17815,
     "thumbs": {
-     "front": "thumbs/science-fallout-two-weeks-front.webp?v=5c33c0a92589",
-     "back": "thumbs/science-fallout-two-weeks-back.webp?v=5c33c0a92589"
+     "front": "thumbs/science-fallout-two-weeks-front.webp?v=a72cadfc6159",
+     "back": "thumbs/science-fallout-two-weeks-back.webp?v=a72cadfc6159"
     }
    },
    "source": "Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022)",
@@ -198443,8 +198443,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fault-breaks-layer.html?v=c5aeda0aa911",
     "bytes": 28768,
     "thumbs": {
-     "front": "thumbs/science-fault-breaks-layer-front.webp?v=6926b382a466",
-     "back": "thumbs/science-fault-breaks-layer-back.webp?v=6926b382a466"
+     "front": "thumbs/science-fault-breaks-layer-front.webp?v=32951de502ed",
+     "back": "thumbs/science-fault-breaks-layer-back.webp?v=32951de502ed"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -198486,8 +198486,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-feeling-cold-flow.html?v=33069deba745",
     "bytes": 8936,
     "thumbs": {
-     "front": "thumbs/science-feeling-cold-flow-front.webp?v=0867f13454bf",
-     "back": "thumbs/science-feeling-cold-flow-back.webp?v=0867f13454bf"
+     "front": "thumbs/science-feeling-cold-flow-front.webp?v=0cb63941e9a6",
+     "back": "thumbs/science-feeling-cold-flow-back.webp?v=0cb63941e9a6"
     }
    },
    "source": "Veritasium, “Misconceptions About Temperature” (YouTube, 2012)",
@@ -198529,8 +198529,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-feeling-heat-flow.html?v=054186fd599d",
     "bytes": 9483,
     "thumbs": {
-     "front": "thumbs/science-feeling-heat-flow-front.webp?v=bdd5060fb1bc",
-     "back": "thumbs/science-feeling-heat-flow-back.webp?v=bdd5060fb1bc"
+     "front": "thumbs/science-feeling-heat-flow-front.webp?v=81c36ddfc64e",
+     "back": "thumbs/science-feeling-heat-flow-back.webp?v=81c36ddfc64e"
     }
    },
    "source": "Veritasium, “Misconceptions About Temperature” (YouTube, 2012)",
@@ -198572,8 +198572,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-field-light-speed.html?v=61830eb78064",
     "bytes": 10666,
     "thumbs": {
-     "front": "thumbs/science-field-light-speed-front.webp?v=fd6b0fc9d998",
-     "back": "thumbs/science-field-light-speed-back.webp?v=fd6b0fc9d998"
+     "front": "thumbs/science-field-light-speed-front.webp?v=b23e329fd8c3",
+     "back": "thumbs/science-field-light-speed-back.webp?v=b23e329fd8c3"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -199097,8 +199097,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flame-gravity-meter.html?v=3bab381af4a4",
     "bytes": 10936,
     "thumbs": {
-     "front": "thumbs/science-flame-gravity-meter-front.webp?v=72ba1d823089",
-     "back": "thumbs/science-flame-gravity-meter-back.webp?v=72ba1d823089"
+     "front": "thumbs/science-flame-gravity-meter-front.webp?v=bd5d22b14f28",
+     "back": "thumbs/science-flame-gravity-meter-back.webp?v=bd5d22b14f28"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -199140,15 +199140,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flame-not-plasma.html?v=3ac526ef7c93",
     "bytes": 10471,
     "thumbs": {
-     "front": "thumbs/science-flame-not-plasma-front.webp?v=e5b709001e9c",
-     "back": "thumbs/science-flame-not-plasma-back.webp?v=e5b709001e9c",
+     "front": "thumbs/science-flame-not-plasma-front.webp?v=eb4ed73efd48",
+     "back": "thumbs/science-flame-not-plasma-back.webp?v=eb4ed73efd48",
      "ringed": {
-      "front": "thumbs/science-flame-not-plasma-ringed-front.webp?v=341bbb04934c",
-      "back": "thumbs/science-flame-not-plasma-ringed-back.webp?v=341bbb04934c"
+      "front": "thumbs/science-flame-not-plasma-ringed-front.webp?v=e73f699f64c2",
+      "back": "thumbs/science-flame-not-plasma-ringed-back.webp?v=e73f699f64c2"
      },
      "ringed_day": {
-      "front": "thumbs/science-flame-not-plasma-ringed-day-front.webp?v=341bbb04934c",
-      "back": "thumbs/science-flame-not-plasma-ringed-day-back.webp?v=341bbb04934c"
+      "front": "thumbs/science-flame-not-plasma-ringed-day-front.webp?v=e73f699f64c2",
+      "back": "thumbs/science-flame-not-plasma-ringed-day-back.webp?v=e73f699f64c2"
      }
     }
    },
@@ -199191,8 +199191,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flame-shape-gravity.html?v=a7da43bd3af0",
     "bytes": 9165,
     "thumbs": {
-     "front": "thumbs/science-flame-shape-gravity-front.webp?v=c93438cc19a8",
-     "back": "thumbs/science-flame-shape-gravity-back.webp?v=c93438cc19a8"
+     "front": "thumbs/science-flame-shape-gravity-front.webp?v=3498db30cce8",
+     "back": "thumbs/science-flame-shape-gravity-back.webp?v=3498db30cce8"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -199234,8 +199234,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flame-spark-gap.html?v=a01a7b064bca",
     "bytes": 10010,
     "thumbs": {
-     "front": "thumbs/science-flame-spark-gap-front.webp?v=9a6743f3be1c",
-     "back": "thumbs/science-flame-spark-gap-back.webp?v=9a6743f3be1c"
+     "front": "thumbs/science-flame-spark-gap-front.webp?v=76eecffd7367",
+     "back": "thumbs/science-flame-spark-gap-back.webp?v=76eecffd7367"
     }
    },
    "source": "Veritasium, “What's In A Candle Flame?” (YouTube, 2012)",
@@ -199276,8 +199276,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flame-splits-field.html?v=14aef0ece245",
     "bytes": 10662,
     "thumbs": {
-     "front": "thumbs/science-flame-splits-field-front.webp?v=37c78e2e6b10",
-     "back": "thumbs/science-flame-splits-field-back.webp?v=37c78e2e6b10"
+     "front": "thumbs/science-flame-splits-field-front.webp?v=993f7b9b9e70",
+     "back": "thumbs/science-flame-splits-field-back.webp?v=993f7b9b9e70"
     }
    },
    "source": "Veritasium, “What's In A Candle Flame?” (YouTube, 2012)",
@@ -199318,8 +199318,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flames-standing-wave.html?v=ad4515951219",
     "bytes": 13648,
     "thumbs": {
-     "front": "thumbs/science-flames-standing-wave-front.webp?v=fe86117281ab",
-     "back": "thumbs/science-flames-standing-wave-back.webp?v=fe86117281ab"
+     "front": "thumbs/science-flames-standing-wave-front.webp?v=bd5b4d8feeff",
+     "back": "thumbs/science-flames-standing-wave-back.webp?v=bd5b4d8feeff"
     }
    },
    "source": "Veritasium, “Musical Fire Table!” (YouTube, 2014)",
@@ -199362,8 +199362,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flashover-temperature.html?v=7b93b36e0875",
     "bytes": 10581,
     "thumbs": {
-     "front": "thumbs/science-flashover-temperature-front.webp?v=a5262fc28989",
-     "back": "thumbs/science-flashover-temperature-back.webp?v=a5262fc28989"
+     "front": "thumbs/science-flashover-temperature-front.webp?v=bcb5bc1996b3",
+     "back": "thumbs/science-flashover-temperature-back.webp?v=bcb5bc1996b3"
     }
    },
    "source": "Geopop, “L’incendio di Crans-Montana: perché 40 persone non sono riuscite a salvarsi?” (YouTube, 2026)",
@@ -199405,8 +199405,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-flashover-ten-seconds.html?v=4d94daf288d6",
     "bytes": 10406,
     "thumbs": {
-     "front": "thumbs/science-flashover-ten-seconds-front.webp?v=1aaee25d27bd",
-     "back": "thumbs/science-flashover-ten-seconds-back.webp?v=1aaee25d27bd"
+     "front": "thumbs/science-flashover-ten-seconds-front.webp?v=5464720aea4a",
+     "back": "thumbs/science-flashover-ten-seconds-back.webp?v=5464720aea4a"
     }
    },
    "source": "Geopop, “L’incendio di Crans-Montana: perché 40 persone non sono riuscite a salvarsi?” (YouTube, 2026)",
@@ -199448,8 +199448,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-foam-fire-water.html?v=2821eb14dff8",
     "bytes": 9455,
     "thumbs": {
-     "front": "thumbs/science-foam-fire-water-front.webp?v=9ba9ceb62b80",
-     "back": "thumbs/science-foam-fire-water-back.webp?v=9ba9ceb62b80"
+     "front": "thumbs/science-foam-fire-water-front.webp?v=a1ba35313adc",
+     "back": "thumbs/science-foam-fire-water-back.webp?v=a1ba35313adc"
     }
    },
    "source": "Geopop, “Come funziona il Canadair e quando interviene nelle missioni antincendio?” (YouTube, 2022)",
@@ -199491,8 +199491,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-foraminifera-clay-line.html?v=420af3dd3d78",
     "bytes": 14697,
     "thumbs": {
-     "front": "thumbs/science-foraminifera-clay-line-front.webp?v=99099d7e3cd4",
-     "back": "thumbs/science-foraminifera-clay-line-back.webp?v=99099d7e3cd4"
+     "front": "thumbs/science-foraminifera-clay-line-front.webp?v=22d6c3e05682",
+     "back": "thumbs/science-foraminifera-clay-line-back.webp?v=22d6c3e05682"
     }
    },
    "source": "Geopop, “L’estinzione dei dinosauri fu causata da un asteroide più grande del monte Everest: cosa accadde” (YouTube, 2024)",
@@ -199533,15 +199533,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fourth-power-glow.html?v=437da98a7f5d",
     "bytes": 21251,
     "thumbs": {
-     "front": "thumbs/science-fourth-power-glow-front.webp?v=e3d59ec41b1b",
-     "back": "thumbs/science-fourth-power-glow-back.webp?v=e3d59ec41b1b",
+     "front": "thumbs/science-fourth-power-glow-front.webp?v=240da0806680",
+     "back": "thumbs/science-fourth-power-glow-back.webp?v=240da0806680",
      "ringed": {
-      "front": "thumbs/science-fourth-power-glow-ringed-front.webp?v=fbee1b2b3d08",
-      "back": "thumbs/science-fourth-power-glow-ringed-back.webp?v=fbee1b2b3d08"
+      "front": "thumbs/science-fourth-power-glow-ringed-front.webp?v=db5d1df222df",
+      "back": "thumbs/science-fourth-power-glow-ringed-back.webp?v=db5d1df222df"
      },
      "ringed_day": {
-      "front": "thumbs/science-fourth-power-glow-ringed-day-front.webp?v=fbee1b2b3d08",
-      "back": "thumbs/science-fourth-power-glow-ringed-day-back.webp?v=fbee1b2b3d08"
+      "front": "thumbs/science-fourth-power-glow-ringed-day-front.webp?v=db5d1df222df",
+      "back": "thumbs/science-fourth-power-glow-ringed-day-back.webp?v=db5d1df222df"
      }
     }
    },
@@ -199590,8 +199590,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fractures-reach-aquifer.html?v=50acd2b3c07d",
     "bytes": 11197,
     "thumbs": {
-     "front": "thumbs/science-fractures-reach-aquifer-front.webp?v=6852ccb6cb56",
-     "back": "thumbs/science-fractures-reach-aquifer-back.webp?v=6852ccb6cb56"
+     "front": "thumbs/science-fractures-reach-aquifer-front.webp?v=8f8730bb6522",
+     "back": "thumbs/science-fractures-reach-aquifer-back.webp?v=8f8730bb6522"
     }
    },
    "source": "Geopop, “IL FRACKING - La spiegazione geologica con parole semplici” (YouTube, 2018)",
@@ -199633,8 +199633,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-frozen-compass.html?v=128704e42feb",
     "bytes": 15318,
     "thumbs": {
-     "front": "thumbs/science-frozen-compass-front.webp?v=854c292a1255",
-     "back": "thumbs/science-frozen-compass-back.webp?v=854c292a1255"
+     "front": "thumbs/science-frozen-compass-front.webp?v=67055ed382c1",
+     "back": "thumbs/science-frozen-compass-back.webp?v=67055ed382c1"
     }
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
@@ -199676,8 +199676,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fukushima-hydrogen-blast.html?v=7ba9acb9514b",
     "bytes": 15407,
     "thumbs": {
-     "front": "thumbs/science-fukushima-hydrogen-blast-front.webp?v=e20b9f929a59",
-     "back": "thumbs/science-fukushima-hydrogen-blast-back.webp?v=e20b9f929a59"
+     "front": "thumbs/science-fukushima-hydrogen-blast-front.webp?v=c8ffaabf76c9",
+     "back": "thumbs/science-fukushima-hydrogen-blast-back.webp?v=c8ffaabf76c9"
     }
    },
    "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
@@ -199719,8 +199719,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fukushima-tritium-filter.html?v=d07b4de091be",
     "bytes": 14908,
     "thumbs": {
-     "front": "thumbs/science-fukushima-tritium-filter-front.webp?v=e0f8de448d21",
-     "back": "thumbs/science-fukushima-tritium-filter-back.webp?v=e0f8de448d21"
+     "front": "thumbs/science-fukushima-tritium-filter-front.webp?v=1f337172cf49",
+     "back": "thumbs/science-fukushima-tritium-filter-back.webp?v=1f337172cf49"
     }
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
@@ -199762,8 +199762,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fukushima-tritium-grams.html?v=2250623292bf",
     "bytes": 7441,
     "thumbs": {
-     "front": "thumbs/science-fukushima-tritium-grams-front.webp?v=8cf517548720",
-     "back": "thumbs/science-fukushima-tritium-grams-back.webp?v=8cf517548720"
+     "front": "thumbs/science-fukushima-tritium-grams-front.webp?v=cee18b679bda",
+     "back": "thumbs/science-fukushima-tritium-grams-back.webp?v=cee18b679bda"
     }
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
@@ -199804,8 +199804,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fully-developed-sea.html?v=4e2434909ec8",
     "bytes": 17825,
     "thumbs": {
-     "front": "thumbs/science-fully-developed-sea-front.webp?v=31c87226990a",
-     "back": "thumbs/science-fully-developed-sea-back.webp?v=31c87226990a"
+     "front": "thumbs/science-fully-developed-sea-front.webp?v=649bcbd7c3b8",
+     "back": "thumbs/science-fully-developed-sea-back.webp?v=649bcbd7c3b8"
     }
    },
    "source": "Veritasium, “Inside The Navy's Indoor Ocean” (YouTube, 2022)",
@@ -199847,8 +199847,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-fusion-fuel-grams.html?v=52dea8ac86fb",
     "bytes": 10900,
     "thumbs": {
-     "front": "thumbs/science-fusion-fuel-grams-front.webp?v=609950d04f78",
-     "back": "thumbs/science-fusion-fuel-grams-back.webp?v=609950d04f78"
+     "front": "thumbs/science-fusion-fuel-grams-front.webp?v=c291ccce0ddf",
+     "back": "thumbs/science-fusion-fuel-grams-back.webp?v=c291ccce0ddf"
     }
    },
    "source": "Geopop, “Fusione nucleare: quando terminerà il progetto ITER e avremo i primi reattori a energia pulita?” (YouTube, 2021)",
@@ -199890,8 +199890,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-gap-colour.html?v=7670f7e172dd",
     "bytes": 16510,
     "thumbs": {
-     "front": "thumbs/science-gap-colour-front.webp?v=8bbfe023327e",
-     "back": "thumbs/science-gap-colour-back.webp?v=8bbfe023327e"
+     "front": "thumbs/science-gap-colour-front.webp?v=35ad3d2629f5",
+     "back": "thumbs/science-gap-colour-back.webp?v=35ad3d2629f5"
     }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
@@ -199932,8 +199932,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-gibraltar-mega-cascade.html?v=5cb55cbce202",
     "bytes": 9287,
     "thumbs": {
-     "front": "thumbs/science-gibraltar-mega-cascade-front.webp?v=0879e955ab39",
-     "back": "thumbs/science-gibraltar-mega-cascade-back.webp?v=0879e955ab39"
+     "front": "thumbs/science-gibraltar-mega-cascade-front.webp?v=deb47483aa61",
+     "back": "thumbs/science-gibraltar-mega-cascade-back.webp?v=deb47483aa61"
     }
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
@@ -200347,8 +200347,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-glass-fused-rock.html?v=63cfdcb3d194",
     "bytes": 10257,
     "thumbs": {
-     "front": "thumbs/science-glass-fused-rock-front.webp?v=7ca2038170e9",
-     "back": "thumbs/science-glass-fused-rock-back.webp?v=7ca2038170e9"
+     "front": "thumbs/science-glass-fused-rock-front.webp?v=0ceb43a1c5e3",
+     "back": "thumbs/science-glass-fused-rock-back.webp?v=0ceb43a1c5e3"
     }
    },
    "source": "Geopop, “▶️LAVA vs ACQUA : LE IMMAGINI DELLA REAZIONE |GeoPOP🌍” (YouTube, 2018)",
@@ -200390,8 +200390,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-glass-pass-window.html?v=fd8a739558ee",
     "bytes": 9638,
     "thumbs": {
-     "front": "thumbs/science-glass-pass-window-front.webp?v=0bed499fe7f7",
-     "back": "thumbs/science-glass-pass-window-back.webp?v=0bed499fe7f7"
+     "front": "thumbs/science-glass-pass-window-front.webp?v=08305dcb35ec",
+     "back": "thumbs/science-glass-pass-window-back.webp?v=08305dcb35ec"
     }
    },
    "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
@@ -200434,8 +200434,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-glass-recycling-loop.html?v=44468dfb72dd",
     "bytes": 12625,
     "thumbs": {
-     "front": "thumbs/science-glass-recycling-loop-front.webp?v=2f974145ff8f",
-     "back": "thumbs/science-glass-recycling-loop-back.webp?v=2f974145ff8f"
+     "front": "thumbs/science-glass-recycling-loop-front.webp?v=66b96ae10bfb",
+     "back": "thumbs/science-glass-recycling-loop-back.webp?v=66b96ae10bfb"
     }
    },
    "source": "Geopop, “Il processo di riciclo del vetro” (YouTube, 2021)",
@@ -200476,8 +200476,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-glass-shatters-voice.html?v=071cbc71dc3d",
     "bytes": 10588,
     "thumbs": {
-     "front": "thumbs/science-glass-shatters-voice-front.webp?v=77114ef0184d",
-     "back": "thumbs/science-glass-shatters-voice-back.webp?v=77114ef0184d"
+     "front": "thumbs/science-glass-shatters-voice-front.webp?v=654f236b2774",
+     "back": "thumbs/science-glass-shatters-voice-back.webp?v=654f236b2774"
     }
    },
    "source": "Geopop, “Si può rompere un calice di vetro solo con la voce?” (YouTube, 2026)",
@@ -200519,8 +200519,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-globe-inertia-tons.html?v=ed4e81b45079",
     "bytes": 9622,
     "thumbs": {
-     "front": "thumbs/science-globe-inertia-tons-front.webp?v=13be5b3d8605",
-     "back": "thumbs/science-globe-inertia-tons-back.webp?v=13be5b3d8605"
+     "front": "thumbs/science-globe-inertia-tons-front.webp?v=734f2a1f8685",
+     "back": "thumbs/science-globe-inertia-tons-back.webp?v=734f2a1f8685"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -200563,8 +200563,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-globe-spin-inertia.html?v=1a7a4a9492e6",
     "bytes": 8431,
     "thumbs": {
-     "front": "thumbs/science-globe-spin-inertia-front.webp?v=c7d873254e15",
-     "back": "thumbs/science-globe-spin-inertia-back.webp?v=c7d873254e15"
+     "front": "thumbs/science-globe-spin-inertia-front.webp?v=7442cbad5949",
+     "back": "thumbs/science-globe-spin-inertia-back.webp?v=7442cbad5949"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -200607,8 +200607,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-globe-water-film.html?v=f9a74d03ce07",
     "bytes": 10257,
     "thumbs": {
-     "front": "thumbs/science-globe-water-film-front.webp?v=bfadbaa47e48",
-     "back": "thumbs/science-globe-water-film-back.webp?v=bfadbaa47e48"
+     "front": "thumbs/science-globe-water-film-front.webp?v=65ac0ec8c591",
+     "back": "thumbs/science-globe-water-film-back.webp?v=65ac0ec8c591"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -200650,8 +200650,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-granite-near-diamond.html?v=85f661e683df",
     "bytes": 20435,
     "thumbs": {
-     "front": "thumbs/science-granite-near-diamond-front.webp?v=093329378731",
-     "back": "thumbs/science-granite-near-diamond-back.webp?v=093329378731"
+     "front": "thumbs/science-granite-near-diamond-front.webp?v=ad4ab8449929",
+     "back": "thumbs/science-granite-near-diamond-back.webp?v=ad4ab8449929"
     }
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
@@ -200692,8 +200692,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-grape-contact-point.html?v=2564c65bd7a6",
     "bytes": 8383,
     "thumbs": {
-     "front": "thumbs/science-grape-contact-point-front.webp?v=ef9cc740cd4f",
-     "back": "thumbs/science-grape-contact-point-back.webp?v=ef9cc740cd4f"
+     "front": "thumbs/science-grape-contact-point-front.webp?v=f32276fe56ad",
+     "back": "thumbs/science-grape-contact-point-back.webp?v=f32276fe56ad"
     }
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
@@ -200735,8 +200735,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-grape-microwave-trap.html?v=dd1bb250b6cf",
     "bytes": 17921,
     "thumbs": {
-     "front": "thumbs/science-grape-microwave-trap-front.webp?v=410325abaa33",
-     "back": "thumbs/science-grape-microwave-trap-back.webp?v=410325abaa33"
+     "front": "thumbs/science-grape-microwave-trap-front.webp?v=7e9393b0344b",
+     "back": "thumbs/science-grape-microwave-trap-back.webp?v=7e9393b0344b"
     }
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
@@ -200778,8 +200778,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-grape-plasma.html?v=493f9c3cf41a",
     "bytes": 19081,
     "thumbs": {
-     "front": "thumbs/science-grape-plasma-front.webp?v=20386fecc77c",
-     "back": "thumbs/science-grape-plasma-back.webp?v=20386fecc77c"
+     "front": "thumbs/science-grape-plasma-front.webp?v=b1ce7e2592fe",
+     "back": "thumbs/science-grape-plasma-back.webp?v=b1ce7e2592fe"
     }
    },
    "source": "Veritasium, “Make Plasma With Grapes In The Microwave!” (YouTube, 2011)",
@@ -200822,8 +200822,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-grape-plasma-ions.html?v=d808de6b5425",
     "bytes": 12071,
     "thumbs": {
-     "front": "thumbs/science-grape-plasma-ions-front.webp?v=04ce12e28dc8",
-     "back": "thumbs/science-grape-plasma-ions-back.webp?v=04ce12e28dc8"
+     "front": "thumbs/science-grape-plasma-ions-front.webp?v=45ae663ca82a",
+     "back": "thumbs/science-grape-plasma-ions-back.webp?v=45ae663ca82a"
     }
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
@@ -200864,8 +200864,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-graphene-helium-seal.html?v=c6179a1be54e",
     "bytes": 19836,
     "thumbs": {
-     "front": "thumbs/science-graphene-helium-seal-front.webp?v=cc42a87f829d",
-     "back": "thumbs/science-graphene-helium-seal-back.webp?v=cc42a87f829d"
+     "front": "thumbs/science-graphene-helium-seal-front.webp?v=9aab758ff490",
+     "back": "thumbs/science-graphene-helium-seal-back.webp?v=9aab758ff490"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -200907,8 +200907,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-graphene-one-atom.html?v=ab8a3b16d1b0",
     "bytes": 7965,
     "thumbs": {
-     "front": "thumbs/science-graphene-one-atom-front.webp?v=c2cfc097f8cd",
-     "back": "thumbs/science-graphene-one-atom-back.webp?v=c2cfc097f8cd"
+     "front": "thumbs/science-graphene-one-atom-front.webp?v=c8cc81680cfa",
+     "back": "thumbs/science-graphene-one-atom-back.webp?v=c8cc81680cfa"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -200950,8 +200950,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-graphene-relativistic-electrons.html?v=2e5f7ee33bec",
     "bytes": 12070,
     "thumbs": {
-     "front": "thumbs/science-graphene-relativistic-electrons-front.webp?v=cb9c54984b3b",
-     "back": "thumbs/science-graphene-relativistic-electrons-back.webp?v=cb9c54984b3b"
+     "front": "thumbs/science-graphene-relativistic-electrons-front.webp?v=77c0df954d75",
+     "back": "thumbs/science-graphene-relativistic-electrons-back.webp?v=77c0df954d75"
     }
    },
    "source": "Veritasium, “How To Make Graphene” (YouTube, 2011)",
@@ -200991,8 +200991,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-graphene-sticky-tape.html?v=f176c4ccbdb0",
     "bytes": 23032,
     "thumbs": {
-     "front": "thumbs/science-graphene-sticky-tape-front.webp?v=94264e54d8d4",
-     "back": "thumbs/science-graphene-sticky-tape-back.webp?v=94264e54d8d4"
+     "front": "thumbs/science-graphene-sticky-tape-front.webp?v=46111ff602d9",
+     "back": "thumbs/science-graphene-sticky-tape-back.webp?v=46111ff602d9"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -201032,8 +201032,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-graphene-vs-steel.html?v=3838fc2d414c",
     "bytes": 9924,
     "thumbs": {
-     "front": "thumbs/science-graphene-vs-steel-front.webp?v=6c1d9f78f83a",
-     "back": "thumbs/science-graphene-vs-steel-back.webp?v=6c1d9f78f83a"
+     "front": "thumbs/science-graphene-vs-steel-front.webp?v=b8a9425772b8",
+     "back": "thumbs/science-graphene-vs-steel-back.webp?v=b8a9425772b8"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -201075,15 +201075,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-gravel-third-friction.html?v=a8d8ac85858a",
     "bytes": 19559,
     "thumbs": {
-     "front": "thumbs/science-gravel-third-friction-front.webp?v=4002d19cfa0f",
-     "back": "thumbs/science-gravel-third-friction-back.webp?v=4002d19cfa0f",
+     "front": "thumbs/science-gravel-third-friction-front.webp?v=884c6a6dde55",
+     "back": "thumbs/science-gravel-third-friction-back.webp?v=884c6a6dde55",
      "ringed": {
-      "front": "thumbs/science-gravel-third-friction-ringed-front.webp?v=a118e4633c50",
-      "back": "thumbs/science-gravel-third-friction-ringed-back.webp?v=a118e4633c50"
+      "front": "thumbs/science-gravel-third-friction-ringed-front.webp?v=c0a170d90993",
+      "back": "thumbs/science-gravel-third-friction-ringed-back.webp?v=c0a170d90993"
      },
      "ringed_day": {
-      "front": "thumbs/science-gravel-third-friction-ringed-day-front.webp?v=a118e4633c50",
-      "back": "thumbs/science-gravel-third-friction-ringed-day-back.webp?v=a118e4633c50"
+      "front": "thumbs/science-gravel-third-friction-ringed-day-front.webp?v=c0a170d90993",
+      "back": "thumbs/science-gravel-third-friction-ringed-day-back.webp?v=c0a170d90993"
      }
     }
    },
@@ -201588,8 +201588,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-greenland-craton-ores.html?v=58639da637db",
     "bytes": 11329,
     "thumbs": {
-     "front": "thumbs/science-greenland-craton-ores-front.webp?v=220d78caf0e8",
-     "back": "thumbs/science-greenland-craton-ores-back.webp?v=220d78caf0e8"
+     "front": "thumbs/science-greenland-craton-ores-front.webp?v=e44d26d58ed8",
+     "back": "thumbs/science-greenland-craton-ores-back.webp?v=e44d26d58ed8"
     }
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
@@ -201631,8 +201631,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-half-life-clock.html?v=e2f4cadafbdc",
     "bytes": 7856,
     "thumbs": {
-     "front": "thumbs/science-half-life-clock-front.webp?v=7b9985728674",
-     "back": "thumbs/science-half-life-clock-back.webp?v=7b9985728674"
+     "front": "thumbs/science-half-life-clock-front.webp?v=4eac30afeced",
+     "back": "thumbs/science-half-life-clock-back.webp?v=4eac30afeced"
     }
    },
    "source": "Geopop, “▶️ LE ERE GEOLOGICHE: COME DIAVOLO LE ABBIAMO RICOSTRUITE? |GeologiaPOP” (YouTube, 2018)",
@@ -201675,8 +201675,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-hanging-wheel-precession.html?v=46e57ac67476",
     "bytes": 16689,
     "thumbs": {
-     "front": "thumbs/science-hanging-wheel-precession-front.webp?v=b8b162e13171",
-     "back": "thumbs/science-hanging-wheel-precession-back.webp?v=b8b162e13171"
+     "front": "thumbs/science-hanging-wheel-precession-front.webp?v=70772428ec12",
+     "back": "thumbs/science-hanging-wheel-precession-back.webp?v=70772428ec12"
     }
    },
    "source": "Veritasium, “Gyroscopic Precession” (YouTube, 2012)",
@@ -201862,8 +201862,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-heat-feeds-extremes.html?v=f3f84c18ffd4",
     "bytes": 6837,
     "thumbs": {
-     "front": "thumbs/science-heat-feeds-extremes-front.webp?v=7c4213505371",
-     "back": "thumbs/science-heat-feeds-extremes-back.webp?v=7c4213505371"
+     "front": "thumbs/science-heat-feeds-extremes-front.webp?v=ecc1b59db314",
+     "back": "thumbs/science-heat-feeds-extremes-back.webp?v=ecc1b59db314"
     }
    },
    "source": "Geopop, “Perché fa così tanto caldo? C'è una relazione con la crisi climatica?” (YouTube, 2026)",
@@ -201905,8 +201905,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-heat-of-a-drag.html?v=414690d3b7dd",
     "bytes": 20622,
     "thumbs": {
-     "front": "thumbs/science-heat-of-a-drag-front.webp?v=d08a30f220ed",
-     "back": "thumbs/science-heat-of-a-drag-back.webp?v=d08a30f220ed"
+     "front": "thumbs/science-heat-of-a-drag-front.webp?v=5b7dd4d5e5ea",
+     "back": "thumbs/science-heat-of-a-drag-back.webp?v=5b7dd4d5e5ea"
     }
    },
    "source": "Geopop, “5 curiosità sulle sigarette che forse non sapevi” (YouTube, 2026)",
@@ -201948,8 +201948,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-heat-runaway-loop.html?v=f94b36bbe86f",
     "bytes": 11085,
     "thumbs": {
-     "front": "thumbs/science-heat-runaway-loop-front.webp?v=c1ab90dc2226",
-     "back": "thumbs/science-heat-runaway-loop-back.webp?v=c1ab90dc2226"
+     "front": "thumbs/science-heat-runaway-loop-front.webp?v=aacb06f3a95b",
+     "back": "thumbs/science-heat-runaway-loop-back.webp?v=aacb06f3a95b"
     }
    },
    "source": "Geopop, “L’incendio di Crans-Montana: perché 40 persone non sono riuscite a salvarsi?” (YouTube, 2026)",
@@ -201992,15 +201992,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-heatwave-without-emissions.html?v=e93e58c7ca89",
     "bytes": 22254,
     "thumbs": {
-     "front": "thumbs/science-heatwave-without-emissions-front.webp?v=b9a4d2f3a643",
-     "back": "thumbs/science-heatwave-without-emissions-back.webp?v=b9a4d2f3a643",
+     "front": "thumbs/science-heatwave-without-emissions-front.webp?v=f280865bd76b",
+     "back": "thumbs/science-heatwave-without-emissions-back.webp?v=f280865bd76b",
      "ringed": {
-      "front": "thumbs/science-heatwave-without-emissions-ringed-front.webp?v=f52508613e6d",
-      "back": "thumbs/science-heatwave-without-emissions-ringed-back.webp?v=f52508613e6d"
+      "front": "thumbs/science-heatwave-without-emissions-ringed-front.webp?v=b456fe7473ff",
+      "back": "thumbs/science-heatwave-without-emissions-ringed-back.webp?v=b456fe7473ff"
      },
      "ringed_day": {
-      "front": "thumbs/science-heatwave-without-emissions-ringed-day-front.webp?v=f52508613e6d",
-      "back": "thumbs/science-heatwave-without-emissions-ringed-day-back.webp?v=f52508613e6d"
+      "front": "thumbs/science-heatwave-without-emissions-ringed-day-front.webp?v=b456fe7473ff",
+      "back": "thumbs/science-heatwave-without-emissions-ringed-day-back.webp?v=b456fe7473ff"
      }
     }
    },
@@ -202043,8 +202043,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-hotter-than-sun.html?v=b14ac79799b7",
     "bytes": 17600,
     "thumbs": {
-     "front": "thumbs/science-hotter-than-sun-front.webp?v=2162df45ced6",
-     "back": "thumbs/science-hotter-than-sun-back.webp?v=2162df45ced6"
+     "front": "thumbs/science-hotter-than-sun-front.webp?v=91bb667bb0b9",
+     "back": "thumbs/science-hotter-than-sun-back.webp?v=91bb667bb0b9"
     }
    },
    "source": "Geopop, “Bomba Zar in 3D: ecco come funziona l’arma atomica più potente mai realizzata” (YouTube, 2024)",
@@ -202203,8 +202203,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-hydrophobic-sphere-race.html?v=4debe703727d",
     "bytes": 9611,
     "thumbs": {
-     "front": "thumbs/science-hydrophobic-sphere-race-front.webp?v=f59ea0316698",
-     "back": "thumbs/science-hydrophobic-sphere-race-back.webp?v=f59ea0316698"
+     "front": "thumbs/science-hydrophobic-sphere-race-front.webp?v=af729c340f09",
+     "back": "thumbs/science-hydrophobic-sphere-race-back.webp?v=af729c340f09"
     }
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
@@ -202246,8 +202246,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-hypergravity-flame.html?v=b043178d9904",
     "bytes": 8788,
     "thumbs": {
-     "front": "thumbs/science-hypergravity-flame-front.webp?v=d204c2e7d368",
-     "back": "thumbs/science-hypergravity-flame-back.webp?v=d204c2e7d368"
+     "front": "thumbs/science-hypergravity-flame-front.webp?v=737b43886cbb",
+     "back": "thumbs/science-hypergravity-flame-back.webp?v=737b43886cbb"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -202289,8 +202289,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-ice-hexagon-holes.html?v=1b428093d044",
     "bytes": 10910,
     "thumbs": {
-     "front": "thumbs/science-ice-hexagon-holes-front.webp?v=48f83531ea8e",
-     "back": "thumbs/science-ice-hexagon-holes-back.webp?v=48f83531ea8e"
+     "front": "thumbs/science-ice-hexagon-holes-front.webp?v=2d16bd95d5c4",
+     "back": "thumbs/science-ice-hexagon-holes-back.webp?v=2d16bd95d5c4"
     }
    },
    "source": "Geopop, “QUAL É LA DIFFERENZA TRA EVAPORAZIONE ED EBOLLIZIONE?” (YouTube, 2018)",
@@ -202332,8 +202332,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-ice-lifts-gibraltar.html?v=c9c045b5cf25",
     "bytes": 9947,
     "thumbs": {
-     "front": "thumbs/science-ice-lifts-gibraltar-front.webp?v=7a243222aee6",
-     "back": "thumbs/science-ice-lifts-gibraltar-back.webp?v=7a243222aee6"
+     "front": "thumbs/science-ice-lifts-gibraltar-front.webp?v=accc1c2f93c9",
+     "back": "thumbs/science-ice-lifts-gibraltar-back.webp?v=accc1c2f93c9"
     }
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
@@ -202375,15 +202375,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-ice-regelation-wire.html?v=e15e3637fe48",
     "bytes": 7914,
     "thumbs": {
-     "front": "thumbs/science-ice-regelation-wire-front.webp?v=ef6c8509cf86",
-     "back": "thumbs/science-ice-regelation-wire-back.webp?v=ef6c8509cf86",
+     "front": "thumbs/science-ice-regelation-wire-front.webp?v=998466564155",
+     "back": "thumbs/science-ice-regelation-wire-back.webp?v=998466564155",
      "ringed": {
-      "front": "thumbs/science-ice-regelation-wire-ringed-front.webp?v=301de7de6f2c",
-      "back": "thumbs/science-ice-regelation-wire-ringed-back.webp?v=301de7de6f2c"
+      "front": "thumbs/science-ice-regelation-wire-ringed-front.webp?v=8666263d0ee1",
+      "back": "thumbs/science-ice-regelation-wire-ringed-back.webp?v=8666263d0ee1"
      },
      "ringed_day": {
-      "front": "thumbs/science-ice-regelation-wire-ringed-day-front.webp?v=301de7de6f2c",
-      "back": "thumbs/science-ice-regelation-wire-ringed-day-back.webp?v=301de7de6f2c"
+      "front": "thumbs/science-ice-regelation-wire-ringed-day-front.webp?v=8666263d0ee1",
+      "back": "thumbs/science-ice-regelation-wire-ringed-day-back.webp?v=8666263d0ee1"
      }
     }
    },
@@ -202426,15 +202426,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-impact-vs-sumatra.html?v=6cd959c1a077",
     "bytes": 19368,
     "thumbs": {
-     "front": "thumbs/science-impact-vs-sumatra-front.webp?v=e250005af6fa",
-     "back": "thumbs/science-impact-vs-sumatra-back.webp?v=e250005af6fa",
+     "front": "thumbs/science-impact-vs-sumatra-front.webp?v=373013d57a32",
+     "back": "thumbs/science-impact-vs-sumatra-back.webp?v=373013d57a32",
      "ringed": {
-      "front": "thumbs/science-impact-vs-sumatra-ringed-front.webp?v=d64736ec3a2e",
-      "back": "thumbs/science-impact-vs-sumatra-ringed-back.webp?v=d64736ec3a2e"
+      "front": "thumbs/science-impact-vs-sumatra-ringed-front.webp?v=3bcfe7a40608",
+      "back": "thumbs/science-impact-vs-sumatra-ringed-back.webp?v=3bcfe7a40608"
      },
      "ringed_day": {
-      "front": "thumbs/science-impact-vs-sumatra-ringed-day-front.webp?v=d64736ec3a2e",
-      "back": "thumbs/science-impact-vs-sumatra-ringed-day-back.webp?v=d64736ec3a2e"
+      "front": "thumbs/science-impact-vs-sumatra-ringed-day-front.webp?v=3bcfe7a40608",
+      "back": "thumbs/science-impact-vs-sumatra-ringed-day-back.webp?v=3bcfe7a40608"
      }
     }
    },
@@ -202477,8 +202477,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-india-hits-eurasia.html?v=5622a0a95674",
     "bytes": 7110,
     "thumbs": {
-     "front": "thumbs/science-india-hits-eurasia-front.webp?v=5154a843b076",
-     "back": "thumbs/science-india-hits-eurasia-back.webp?v=5154a843b076"
+     "front": "thumbs/science-india-hits-eurasia-front.webp?v=c9b4e13d6f55",
+     "back": "thumbs/science-india-hits-eurasia-back.webp?v=c9b4e13d6f55"
     }
    },
    "source": "Geopop, “Vi mostro cosa è sepolto sotto lo Stretto di Messina - la geologia tra Calabria e Sicilia” (YouTube, 2025)",
@@ -202520,8 +202520,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-indium-traps.html?v=96f42275ebff",
     "bytes": 20788,
     "thumbs": {
-     "front": "thumbs/science-indium-traps-front.webp?v=b0b4d262a0db",
-     "back": "thumbs/science-indium-traps-back.webp?v=b0b4d262a0db"
+     "front": "thumbs/science-indium-traps-front.webp?v=7970c9db697c",
+     "back": "thumbs/science-indium-traps-back.webp?v=7970c9db697c"
     }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
@@ -202563,8 +202563,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-inertia-car-push.html?v=4c6f66e12508",
     "bytes": 12337,
     "thumbs": {
-     "front": "thumbs/science-inertia-car-push-front.webp?v=ea7493bb17b5",
-     "back": "thumbs/science-inertia-car-push-back.webp?v=ea7493bb17b5"
+     "front": "thumbs/science-inertia-car-push-front.webp?v=82a06a8d3dc6",
+     "back": "thumbs/science-inertia-car-push-back.webp?v=82a06a8d3dc6"
     }
    },
    "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
@@ -203775,8 +203775,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-iridium-gubbio-clay.html?v=6b0d56d0d45e",
     "bytes": 32413,
     "thumbs": {
-     "front": "thumbs/science-iridium-gubbio-clay-front.webp?v=796ed8f81611",
-     "back": "thumbs/science-iridium-gubbio-clay-back.webp?v=796ed8f81611"
+     "front": "thumbs/science-iridium-gubbio-clay-front.webp?v=96a38d7d4633",
+     "back": "thumbs/science-iridium-gubbio-clay-back.webp?v=96a38d7d4633"
     }
    },
    "source": "Geopop, “L’estinzione dei dinosauri fu causata da un asteroide più grande del monte Everest: cosa accadde” (YouTube, 2024)",
@@ -203818,8 +203818,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-iron-sand-concentration.html?v=abd03f56feda",
     "bytes": 9342,
     "thumbs": {
-     "front": "thumbs/science-iron-sand-concentration-front.webp?v=c54ccf411951",
-     "back": "thumbs/science-iron-sand-concentration-back.webp?v=c54ccf411951"
+     "front": "thumbs/science-iron-sand-concentration-front.webp?v=c4a14e804625",
+     "back": "thumbs/science-iron-sand-concentration-back.webp?v=c4a14e804625"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -203862,15 +203862,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-iter-cold-magnets.html?v=77f50865a2e6",
     "bytes": 9468,
     "thumbs": {
-     "front": "thumbs/science-iter-cold-magnets-front.webp?v=cd4d81a2d622",
-     "back": "thumbs/science-iter-cold-magnets-back.webp?v=cd4d81a2d622",
+     "front": "thumbs/science-iter-cold-magnets-front.webp?v=61d8eb674bb0",
+     "back": "thumbs/science-iter-cold-magnets-back.webp?v=61d8eb674bb0",
      "ringed": {
-      "front": "thumbs/science-iter-cold-magnets-ringed-front.webp?v=9fefbb69e173",
-      "back": "thumbs/science-iter-cold-magnets-ringed-back.webp?v=9fefbb69e173"
+      "front": "thumbs/science-iter-cold-magnets-ringed-front.webp?v=9b6c3880e918",
+      "back": "thumbs/science-iter-cold-magnets-ringed-back.webp?v=9b6c3880e918"
      },
      "ringed_day": {
-      "front": "thumbs/science-iter-cold-magnets-ringed-day-front.webp?v=9fefbb69e173",
-      "back": "thumbs/science-iter-cold-magnets-ringed-day-back.webp?v=9fefbb69e173"
+      "front": "thumbs/science-iter-cold-magnets-ringed-day-front.webp?v=9b6c3880e918",
+      "back": "thumbs/science-iter-cold-magnets-ringed-day-back.webp?v=9b6c3880e918"
      }
     }
    },
@@ -203913,8 +203913,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-iter-hot-cold.html?v=00b9e3fdb93c",
     "bytes": 10469,
     "thumbs": {
-     "front": "thumbs/science-iter-hot-cold-front.webp?v=25f734a1295f",
-     "back": "thumbs/science-iter-hot-cold-back.webp?v=25f734a1295f"
+     "front": "thumbs/science-iter-hot-cold-front.webp?v=15052a6c1428",
+     "back": "thumbs/science-iter-hot-cold-back.webp?v=15052a6c1428"
     }
    },
    "source": "Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019)",
@@ -203956,8 +203956,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-kelvin-vortex-atoms.html?v=ed12d65adc88",
     "bytes": 11798,
     "thumbs": {
-     "front": "thumbs/science-kelvin-vortex-atoms-front.webp?v=88331eb47c4e",
-     "back": "thumbs/science-kelvin-vortex-atoms-back.webp?v=88331eb47c4e"
+     "front": "thumbs/science-kelvin-vortex-atoms-front.webp?v=15c8bb0c2764",
+     "back": "thumbs/science-kelvin-vortex-atoms-back.webp?v=15c8bb0c2764"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -203999,8 +203999,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-kepler-water-units.html?v=086b6b2a2712",
     "bytes": 22251,
     "thumbs": {
-     "front": "thumbs/science-kepler-water-units-front.webp?v=a39bf7ee94cb",
-     "back": "thumbs/science-kepler-water-units-back.webp?v=a39bf7ee94cb"
+     "front": "thumbs/science-kepler-water-units-front.webp?v=197b5ce78816",
+     "back": "thumbs/science-kepler-water-units-back.webp?v=197b5ce78816"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -204209,8 +204209,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-knotted-molecule.html?v=c4b9d0376868",
     "bytes": 12875,
     "thumbs": {
-     "front": "thumbs/science-knotted-molecule-front.webp?v=b61b21caf5e8",
-     "back": "thumbs/science-knotted-molecule-back.webp?v=b61b21caf5e8"
+     "front": "thumbs/science-knotted-molecule-front.webp?v=3888358d96a9",
+     "back": "thumbs/science-knotted-molecule-back.webp?v=3888358d96a9"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -204252,8 +204252,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-kola-coring.html?v=37b6bef822a1",
     "bytes": 10435,
     "thumbs": {
-     "front": "thumbs/science-kola-coring-front.webp?v=f294810d0070",
-     "back": "thumbs/science-kola-coring-back.webp?v=f294810d0070"
+     "front": "thumbs/science-kola-coring-front.webp?v=f212ba65fe37",
+     "back": "thumbs/science-kola-coring-back.webp?v=f212ba65fe37"
     }
    },
    "source": "Geopop, “Il buco più profondo della Terra, il racconto scientifico del pozzo Kola in Russia con animazioni 3D” (YouTube, 2023)",
@@ -204294,8 +204294,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-kola-rock-cores.html?v=011b977891e9",
     "bytes": 16739,
     "thumbs": {
-     "front": "thumbs/science-kola-rock-cores-front.webp?v=c47102242c05",
-     "back": "thumbs/science-kola-rock-cores-back.webp?v=c47102242c05"
+     "front": "thumbs/science-kola-rock-cores-front.webp?v=a980114a2935",
+     "back": "thumbs/science-kola-rock-cores-back.webp?v=a980114a2935"
     }
    },
    "source": "Geopop, “Il buco più profondo della Terra, il racconto scientifico del pozzo Kola in Russia con animazioni 3D” (YouTube, 2023)",
@@ -204337,8 +204337,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-landslide-depth-volume.html?v=80280d2f757c",
     "bytes": 6665,
     "thumbs": {
-     "front": "thumbs/science-landslide-depth-volume-front.webp?v=662a91560c15",
-     "back": "thumbs/science-landslide-depth-volume-back.webp?v=662a91560c15"
+     "front": "thumbs/science-landslide-depth-volume-front.webp?v=2ecfb0a5adf7",
+     "back": "thumbs/science-landslide-depth-volume-back.webp?v=2ecfb0a5adf7"
     }
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
@@ -204760,8 +204760,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-layers-in-step.html?v=73a30e416df7",
     "bytes": 18364,
     "thumbs": {
-     "front": "thumbs/science-layers-in-step-front.webp?v=9252dd0bc8b8",
-     "back": "thumbs/science-layers-in-step-back.webp?v=9252dd0bc8b8"
+     "front": "thumbs/science-layers-in-step-front.webp?v=74dcef03514f",
+     "back": "thumbs/science-layers-in-step-back.webp?v=74dcef03514f"
     }
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
@@ -204803,8 +204803,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-leidenfrost-vapor-cushion.html?v=601cfc0625b8",
     "bytes": 8517,
     "thumbs": {
-     "front": "thumbs/science-leidenfrost-vapor-cushion-front.webp?v=2a2658e773c7",
-     "back": "thumbs/science-leidenfrost-vapor-cushion-back.webp?v=2a2658e773c7"
+     "front": "thumbs/science-leidenfrost-vapor-cushion-front.webp?v=ebf3f5e2b9b6",
+     "back": "thumbs/science-leidenfrost-vapor-cushion-back.webp?v=ebf3f5e2b9b6"
     }
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
@@ -204845,8 +204845,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-lifting-a-car.html?v=e393acd12f98",
     "bytes": 9067,
     "thumbs": {
-     "front": "thumbs/science-lifting-a-car-front.webp?v=a50777a56233",
-     "back": "thumbs/science-lifting-a-car-back.webp?v=a50777a56233"
+     "front": "thumbs/science-lifting-a-car-front.webp?v=39260232d07b",
+     "back": "thumbs/science-lifting-a-car-back.webp?v=39260232d07b"
     }
    },
    "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
@@ -204889,15 +204889,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-light-energy-flow.html?v=4a1ab79aa7e8",
     "bytes": 10803,
     "thumbs": {
-     "front": "thumbs/science-light-energy-flow-front.webp?v=126ae329e4c6",
-     "back": "thumbs/science-light-energy-flow-back.webp?v=126ae329e4c6",
+     "front": "thumbs/science-light-energy-flow-front.webp?v=2d080e8c0fba",
+     "back": "thumbs/science-light-energy-flow-back.webp?v=2d080e8c0fba",
      "ringed": {
-      "front": "thumbs/science-light-energy-flow-ringed-front.webp?v=20718ea527d2",
-      "back": "thumbs/science-light-energy-flow-ringed-back.webp?v=20718ea527d2"
+      "front": "thumbs/science-light-energy-flow-ringed-front.webp?v=6c05f574dc90",
+      "back": "thumbs/science-light-energy-flow-ringed-back.webp?v=6c05f574dc90"
      },
      "ringed_day": {
-      "front": "thumbs/science-light-energy-flow-ringed-day-front.webp?v=20718ea527d2",
-      "back": "thumbs/science-light-energy-flow-ringed-day-back.webp?v=20718ea527d2"
+      "front": "thumbs/science-light-energy-flow-ringed-day-front.webp?v=6c05f574dc90",
+      "back": "thumbs/science-light-energy-flow-ringed-day-back.webp?v=6c05f574dc90"
      }
     }
    },
@@ -204939,8 +204939,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-light-fields-in-phase.html?v=61c86f5be55e",
     "bytes": 7978,
     "thumbs": {
-     "front": "thumbs/science-light-fields-in-phase-front.webp?v=64a6be203160",
-     "back": "thumbs/science-light-fields-in-phase-back.webp?v=64a6be203160"
+     "front": "thumbs/science-light-fields-in-phase-front.webp?v=30efed429416",
+     "back": "thumbs/science-light-fields-in-phase-back.webp?v=30efed429416"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -204982,8 +204982,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-liquid-gas-ships.html?v=72527935b979",
     "bytes": 9456,
     "thumbs": {
-     "front": "thumbs/science-liquid-gas-ships-front.webp?v=d0e3345449b5",
-     "back": "thumbs/science-liquid-gas-ships-back.webp?v=d0e3345449b5"
+     "front": "thumbs/science-liquid-gas-ships-front.webp?v=3217845f646c",
+     "back": "thumbs/science-liquid-gas-ships-back.webp?v=3217845f646c"
     }
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
@@ -205025,15 +205025,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-little-boy-waste.html?v=7f010b97e21f",
     "bytes": 18441,
     "thumbs": {
-     "front": "thumbs/science-little-boy-waste-front.webp?v=c183d507db76",
-     "back": "thumbs/science-little-boy-waste-back.webp?v=c183d507db76",
+     "front": "thumbs/science-little-boy-waste-front.webp?v=697909ea0223",
+     "back": "thumbs/science-little-boy-waste-back.webp?v=697909ea0223",
      "ringed": {
-      "front": "thumbs/science-little-boy-waste-ringed-front.webp?v=d483f3fb9406",
-      "back": "thumbs/science-little-boy-waste-ringed-back.webp?v=d483f3fb9406"
+      "front": "thumbs/science-little-boy-waste-ringed-front.webp?v=11f92b2d0ebc",
+      "back": "thumbs/science-little-boy-waste-ringed-back.webp?v=11f92b2d0ebc"
      },
      "ringed_day": {
-      "front": "thumbs/science-little-boy-waste-ringed-day-front.webp?v=d483f3fb9406",
-      "back": "thumbs/science-little-boy-waste-ringed-day-back.webp?v=d483f3fb9406"
+      "front": "thumbs/science-little-boy-waste-ringed-day-front.webp?v=11f92b2d0ebc",
+      "back": "thumbs/science-little-boy-waste-ringed-day-back.webp?v=11f92b2d0ebc"
      }
     }
    },
@@ -205077,8 +205077,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-lowside-vs-highside.html?v=50036040af5b",
     "bytes": 10699,
     "thumbs": {
-     "front": "thumbs/science-lowside-vs-highside-front.webp?v=0f3a3e8cd0f0",
-     "back": "thumbs/science-lowside-vs-highside-back.webp?v=0f3a3e8cd0f0"
+     "front": "thumbs/science-lowside-vs-highside-front.webp?v=ec79f3f4053c",
+     "back": "thumbs/science-lowside-vs-highside-back.webp?v=ec79f3f4053c"
     }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
@@ -205120,8 +205120,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-magnet-fake-diamonds.html?v=b530e5271b9f",
     "bytes": 7611,
     "thumbs": {
-     "front": "thumbs/science-magnet-fake-diamonds-front.webp?v=1affdf1a3656",
-     "back": "thumbs/science-magnet-fake-diamonds-back.webp?v=1affdf1a3656"
+     "front": "thumbs/science-magnet-fake-diamonds-front.webp?v=8e882d6ee466",
+     "back": "thumbs/science-magnet-fake-diamonds-back.webp?v=8e882d6ee466"
     }
    },
    "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
@@ -205162,8 +205162,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-magnetic-plasma-cage.html?v=0e5457752646",
     "bytes": 9793,
     "thumbs": {
-     "front": "thumbs/science-magnetic-plasma-cage-front.webp?v=2e39f1322ca0",
-     "back": "thumbs/science-magnetic-plasma-cage-back.webp?v=2e39f1322ca0"
+     "front": "thumbs/science-magnetic-plasma-cage-front.webp?v=662ffb274769",
+     "back": "thumbs/science-magnetic-plasma-cage-back.webp?v=662ffb274769"
     }
    },
    "source": "Geopop, “Fusione nucleare: quando terminerà il progetto ITER e avremo i primi reattori a energia pulita?” (YouTube, 2021)",
@@ -205205,8 +205205,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-magnetic-seafloor-stripes.html?v=c639cf82daa4",
     "bytes": 16910,
     "thumbs": {
-     "front": "thumbs/science-magnetic-seafloor-stripes-front.webp?v=e291941c0b71",
-     "back": "thumbs/science-magnetic-seafloor-stripes-back.webp?v=e291941c0b71"
+     "front": "thumbs/science-magnetic-seafloor-stripes-front.webp?v=d07f373f6a32",
+     "back": "thumbs/science-magnetic-seafloor-stripes-back.webp?v=d07f373f6a32"
     }
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
@@ -205248,8 +205248,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-magnetic-stripes.html?v=3182ddf68ada",
     "bytes": 22703,
     "thumbs": {
-     "front": "thumbs/science-magnetic-stripes-front.webp?v=c6d28ccbebd5",
-     "back": "thumbs/science-magnetic-stripes-back.webp?v=c6d28ccbebd5"
+     "front": "thumbs/science-magnetic-stripes-front.webp?v=f78d63f93eaa",
+     "back": "thumbs/science-magnetic-stripes-back.webp?v=f78d63f93eaa"
     }
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
@@ -205291,8 +205291,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-many-worlds-dice.html?v=452b5536bbf6",
     "bytes": 17385,
     "thumbs": {
-     "front": "thumbs/science-many-worlds-dice-front.webp?v=9702d9025f7b",
-     "back": "thumbs/science-many-worlds-dice-back.webp?v=9702d9025f7b"
+     "front": "thumbs/science-many-worlds-dice-front.webp?v=c334ceb24128",
+     "back": "thumbs/science-many-worlds-dice-back.webp?v=c334ceb24128"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -205334,8 +205334,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-many-worlds-flow.html?v=651b048973c0",
     "bytes": 14102,
     "thumbs": {
-     "front": "thumbs/science-many-worlds-flow-front.webp?v=ae88dc01437a",
-     "back": "thumbs/science-many-worlds-flow-back.webp?v=ae88dc01437a"
+     "front": "thumbs/science-many-worlds-flow-front.webp?v=a1ec32bc284f",
+     "back": "thumbs/science-many-worlds-flow-back.webp?v=a1ec32bc284f"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -205377,8 +205377,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-martensite-needles.html?v=5ab0eab06384",
     "bytes": 12835,
     "thumbs": {
-     "front": "thumbs/science-martensite-needles-front.webp?v=b1d0e17bae17",
-     "back": "thumbs/science-martensite-needles-back.webp?v=b1d0e17bae17"
+     "front": "thumbs/science-martensite-needles-front.webp?v=ed9c4d0a093e",
+     "back": "thumbs/science-martensite-needles-back.webp?v=ed9c4d0a093e"
     }
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
@@ -205421,8 +205421,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-mass-cancels-falling.html?v=bb089330692f",
     "bytes": 7331,
     "thumbs": {
-     "front": "thumbs/science-mass-cancels-falling-front.webp?v=f33af9734d1d",
-     "back": "thumbs/science-mass-cancels-falling-back.webp?v=f33af9734d1d"
+     "front": "thumbs/science-mass-cancels-falling-front.webp?v=bce361dc54cd",
+     "back": "thumbs/science-mass-cancels-falling-back.webp?v=bce361dc54cd"
     }
    },
    "source": "Veritasium, “Misconceptions About Falling Objects” (YouTube, 2011)",
@@ -205465,8 +205465,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-maxwell-light-wave.html?v=900423f20916",
     "bytes": 8634,
     "thumbs": {
-     "front": "thumbs/science-maxwell-light-wave-front.webp?v=0017bcea69af",
-     "back": "thumbs/science-maxwell-light-wave-back.webp?v=0017bcea69af"
+     "front": "thumbs/science-maxwell-light-wave-front.webp?v=66c87457fb20",
+     "back": "thumbs/science-maxwell-light-wave-back.webp?v=66c87457fb20"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -205508,8 +205508,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-mediterranean-refill-speed.html?v=cb82f212240c",
     "bytes": 9351,
     "thumbs": {
-     "front": "thumbs/science-mediterranean-refill-speed-front.webp?v=93431cdb739f",
-     "back": "thumbs/science-mediterranean-refill-speed-back.webp?v=93431cdb739f"
+     "front": "thumbs/science-mediterranean-refill-speed-front.webp?v=7e82004ebd85",
+     "back": "thumbs/science-mediterranean-refill-speed-back.webp?v=7e82004ebd85"
     }
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
@@ -205550,8 +205550,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-mediterranean-salt-layer.html?v=53d7ec54b28c",
     "bytes": 7707,
     "thumbs": {
-     "front": "thumbs/science-mediterranean-salt-layer-front.webp?v=ed930e98ea70",
-     "back": "thumbs/science-mediterranean-salt-layer-back.webp?v=ed930e98ea70"
+     "front": "thumbs/science-mediterranean-salt-layer-front.webp?v=fa345455fb19",
+     "back": "thumbs/science-mediterranean-salt-layer-back.webp?v=fa345455fb19"
     }
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
@@ -205593,8 +205593,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-mercury-period-doubling.html?v=dd2f23b36dfa",
     "bytes": 9674,
     "thumbs": {
-     "front": "thumbs/science-mercury-period-doubling-front.webp?v=86eaf864341e",
-     "back": "thumbs/science-mercury-period-doubling-back.webp?v=86eaf864341e"
+     "front": "thumbs/science-mercury-period-doubling-front.webp?v=a7519d73981c",
+     "back": "thumbs/science-mercury-period-doubling-back.webp?v=a7519d73981c"
     }
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
@@ -205636,8 +205636,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-metals-boil-thermite.html?v=fffcd73a9764",
     "bytes": 11584,
     "thumbs": {
-     "front": "thumbs/science-metals-boil-thermite-front.webp?v=34a21c61de48",
-     "back": "thumbs/science-metals-boil-thermite-back.webp?v=34a21c61de48"
+     "front": "thumbs/science-metals-boil-thermite-front.webp?v=3ae2e77b4830",
+     "back": "thumbs/science-metals-boil-thermite-back.webp?v=3ae2e77b4830"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -205848,8 +205848,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-moon-water-land.html?v=08f4663626f6",
     "bytes": 9673,
     "thumbs": {
-     "front": "thumbs/science-moon-water-land-front.webp?v=3730e19a964a",
-     "back": "thumbs/science-moon-water-land-back.webp?v=3730e19a964a"
+     "front": "thumbs/science-moon-water-land-front.webp?v=1ea9b87c9096",
+     "back": "thumbs/science-moon-water-land-back.webp?v=1ea9b87c9096"
     }
    },
    "source": "Geopop, “Mont Saint-Michel: la magia delle maree di oltre 10 metri” (YouTube, 2018)",
@@ -205891,8 +205891,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-motogp-braking-zone.html?v=f6063fcde528",
     "bytes": 14738,
     "thumbs": {
-     "front": "thumbs/science-motogp-braking-zone-front.webp?v=caa679e80afd",
-     "back": "thumbs/science-motogp-braking-zone-back.webp?v=caa679e80afd"
+     "front": "thumbs/science-motogp-braking-zone-front.webp?v=c255237d9a90",
+     "back": "thumbs/science-motogp-braking-zone-back.webp?v=c255237d9a90"
     }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
@@ -205934,8 +205934,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-neutron-slips-in.html?v=a3dc1a507bd0",
     "bytes": 9353,
     "thumbs": {
-     "front": "thumbs/science-neutron-slips-in-front.webp?v=220393e762b1",
-     "back": "thumbs/science-neutron-slips-in-back.webp?v=220393e762b1"
+     "front": "thumbs/science-neutron-slips-in-front.webp?v=40d60c42c7cf",
+     "back": "thumbs/science-neutron-slips-in-back.webp?v=40d60c42c7cf"
     }
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
@@ -205976,15 +205976,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-ocean-salt-mass.html?v=3962423fdbee",
     "bytes": 6937,
     "thumbs": {
-     "front": "thumbs/science-ocean-salt-mass-front.webp?v=af75b2be8ff8",
-     "back": "thumbs/science-ocean-salt-mass-back.webp?v=af75b2be8ff8",
+     "front": "thumbs/science-ocean-salt-mass-front.webp?v=38d0d20b5835",
+     "back": "thumbs/science-ocean-salt-mass-back.webp?v=38d0d20b5835",
      "ringed": {
-      "front": "thumbs/science-ocean-salt-mass-ringed-front.webp?v=07399bdfd2b2",
-      "back": "thumbs/science-ocean-salt-mass-ringed-back.webp?v=07399bdfd2b2"
+      "front": "thumbs/science-ocean-salt-mass-ringed-front.webp?v=1fdb9e269250",
+      "back": "thumbs/science-ocean-salt-mass-ringed-back.webp?v=1fdb9e269250"
      },
      "ringed_day": {
-      "front": "thumbs/science-ocean-salt-mass-ringed-day-front.webp?v=07399bdfd2b2",
-      "back": "thumbs/science-ocean-salt-mass-ringed-day-back.webp?v=07399bdfd2b2"
+      "front": "thumbs/science-ocean-salt-mass-ringed-day-front.webp?v=1fdb9e269250",
+      "back": "thumbs/science-ocean-salt-mass-ringed-day-back.webp?v=1fdb9e269250"
      }
     }
    },
@@ -206027,8 +206027,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-one-shared-wavefunction.html?v=7fb6bd9beff5",
     "bytes": 11421,
     "thumbs": {
-     "front": "thumbs/science-one-shared-wavefunction-front.webp?v=1162fca02844",
-     "back": "thumbs/science-one-shared-wavefunction-back.webp?v=1162fca02844"
+     "front": "thumbs/science-one-shared-wavefunction-front.webp?v=855825fb886a",
+     "back": "thumbs/science-one-shared-wavefunction-back.webp?v=855825fb886a"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -206069,8 +206069,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-one-way-light.html?v=bccb5c494a30",
     "bytes": 21830,
     "thumbs": {
-     "front": "thumbs/science-one-way-light-front.webp?v=b26400103eb6",
-     "back": "thumbs/science-one-way-light-back.webp?v=b26400103eb6"
+     "front": "thumbs/science-one-way-light-front.webp?v=fef8909fea59",
+     "back": "thumbs/science-one-way-light-back.webp?v=fef8909fea59"
     }
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
@@ -206112,8 +206112,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-opposite-lens-errors.html?v=8510b3b299d8",
     "bytes": 13072,
     "thumbs": {
-     "front": "thumbs/science-opposite-lens-errors-front.webp?v=d95d76027a65",
-     "back": "thumbs/science-opposite-lens-errors-back.webp?v=d95d76027a65"
+     "front": "thumbs/science-opposite-lens-errors-front.webp?v=e9a8fcb977bc",
+     "back": "thumbs/science-opposite-lens-errors-back.webp?v=e9a8fcb977bc"
     }
    },
    "source": "Veritasium, “Can You Keep Zooming In Infinitely?” (YouTube, 2025)",
@@ -206297,8 +206297,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-pacific-background-radiation.html?v=d490ae248133",
     "bytes": 23265,
     "thumbs": {
-     "front": "thumbs/science-pacific-background-radiation-front.webp?v=0b204a4ddaa1",
-     "back": "thumbs/science-pacific-background-radiation-back.webp?v=0b204a4ddaa1"
+     "front": "thumbs/science-pacific-background-radiation-front.webp?v=9bb12ad0ce4f",
+     "back": "thumbs/science-pacific-background-radiation-back.webp?v=9bb12ad0ce4f"
     }
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
@@ -206339,8 +206339,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-paper-plastic-cycles.html?v=5acd91352a3c",
     "bytes": 10498,
     "thumbs": {
-     "front": "thumbs/science-paper-plastic-cycles-front.webp?v=d45223bbbbc3",
-     "back": "thumbs/science-paper-plastic-cycles-back.webp?v=d45223bbbbc3"
+     "front": "thumbs/science-paper-plastic-cycles-front.webp?v=a10f87ded18e",
+     "back": "thumbs/science-paper-plastic-cycles-back.webp?v=a10f87ded18e"
     }
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
@@ -206382,8 +206382,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-patterson-clean-lab.html?v=872a1152dc4f",
     "bytes": 11432,
     "thumbs": {
-     "front": "thumbs/science-patterson-clean-lab-front.webp?v=6583d6d70d7b",
-     "back": "thumbs/science-patterson-clean-lab-back.webp?v=6583d6d70d7b"
+     "front": "thumbs/science-patterson-clean-lab-front.webp?v=1080ea09d758",
+     "back": "thumbs/science-patterson-clean-lab-back.webp?v=1080ea09d758"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -206573,8 +206573,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-phone-microwaves-dna.html?v=47ca1adf2ac8",
     "bytes": 8080,
     "thumbs": {
-     "front": "thumbs/science-phone-microwaves-dna-front.webp?v=90ad350707ae",
-     "back": "thumbs/science-phone-microwaves-dna-back.webp?v=90ad350707ae"
+     "front": "thumbs/science-phone-microwaves-dna-front.webp?v=cb4e0d4a63b0",
+     "back": "thumbs/science-phone-microwaves-dna-back.webp?v=cb4e0d4a63b0"
     }
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
@@ -206616,8 +206616,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-piccard-white-mud.html?v=71955759a58b",
     "bytes": 7810,
     "thumbs": {
-     "front": "thumbs/science-piccard-white-mud-front.webp?v=f4e55fb7fb14",
-     "back": "thumbs/science-piccard-white-mud-back.webp?v=f4e55fb7fb14"
+     "front": "thumbs/science-piccard-white-mud-front.webp?v=e7c6bbf5829a",
+     "back": "thumbs/science-piccard-white-mud-back.webp?v=e7c6bbf5829a"
     }
    },
    "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
@@ -207070,8 +207070,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-pinhole-sun-image.html?v=6a1680b7aa68",
     "bytes": 8819,
     "thumbs": {
-     "front": "thumbs/science-pinhole-sun-image-front.webp?v=65f406f9cd4f",
-     "back": "thumbs/science-pinhole-sun-image-back.webp?v=65f406f9cd4f"
+     "front": "thumbs/science-pinhole-sun-image-front.webp?v=3d0fce9011c2",
+     "back": "thumbs/science-pinhole-sun-image-back.webp?v=3d0fce9011c2"
     }
    },
    "source": "Veritasium, “Can You Solve This Shadow Illusion?” (YouTube, 2011)",
@@ -207113,8 +207113,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-piranha-solution.html?v=a4256e62e6d5",
     "bytes": 8212,
     "thumbs": {
-     "front": "thumbs/science-piranha-solution-front.webp?v=fcaee78cc647",
-     "back": "thumbs/science-piranha-solution-back.webp?v=fcaee78cc647"
+     "front": "thumbs/science-piranha-solution-front.webp?v=1dc034f9faf7",
+     "back": "thumbs/science-piranha-solution-back.webp?v=1dc034f9faf7"
     }
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
@@ -207156,8 +207156,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-plastic-sediment-layer.html?v=53712cd7177e",
     "bytes": 17502,
     "thumbs": {
-     "front": "thumbs/science-plastic-sediment-layer-front.webp?v=c0c62f50b43f",
-     "back": "thumbs/science-plastic-sediment-layer-back.webp?v=c0c62f50b43f"
+     "front": "thumbs/science-plastic-sediment-layer-front.webp?v=560f10c2cca9",
+     "back": "thumbs/science-plastic-sediment-layer-back.webp?v=560f10c2cca9"
     }
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
@@ -207572,8 +207572,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-poles-closer-center.html?v=bcfa064ec719",
     "bytes": 8781,
     "thumbs": {
-     "front": "thumbs/science-poles-closer-center-front.webp?v=9d1175064d9e",
-     "back": "thumbs/science-poles-closer-center-back.webp?v=9d1175064d9e"
+     "front": "thumbs/science-poles-closer-center-front.webp?v=a9a3617b7b45",
+     "back": "thumbs/science-poles-closer-center-back.webp?v=a9a3617b7b45"
     }
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
@@ -207615,8 +207615,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-pollen-climate-diary.html?v=060b776ca68f",
     "bytes": 12238,
     "thumbs": {
-     "front": "thumbs/science-pollen-climate-diary-front.webp?v=5a6595c59684",
-     "back": "thumbs/science-pollen-climate-diary-back.webp?v=5a6595c59684"
+     "front": "thumbs/science-pollen-climate-diary-front.webp?v=843d787977a1",
+     "back": "thumbs/science-pollen-climate-diary-back.webp?v=843d787977a1"
     }
    },
    "source": "Geopop, “La Sicilia non era un'isola e Sardegna e Corsica si toccavano: l'ultima era glaciale in Italia” (YouTube, 2023)",
@@ -207658,8 +207658,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-poynting-vector-arrow.html?v=67b2f9aa06ed",
     "bytes": 9878,
     "thumbs": {
-     "front": "thumbs/science-poynting-vector-arrow-front.webp?v=87e6bf7c6875",
-     "back": "thumbs/science-poynting-vector-arrow-back.webp?v=87e6bf7c6875"
+     "front": "thumbs/science-poynting-vector-arrow-front.webp?v=586add00e194",
+     "back": "thumbs/science-poynting-vector-arrow-back.webp?v=586add00e194"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -207701,8 +207701,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-pressure-at-depth.html?v=e00c125af095",
     "bytes": 18841,
     "thumbs": {
-     "front": "thumbs/science-pressure-at-depth-front.webp?v=be71c2ff4670",
-     "back": "thumbs/science-pressure-at-depth-back.webp?v=be71c2ff4670"
+     "front": "thumbs/science-pressure-at-depth-front.webp?v=4a0d29de78b4",
+     "back": "thumbs/science-pressure-at-depth-back.webp?v=4a0d29de78b4"
     }
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
@@ -207743,8 +207743,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-pressure-in-tons.html?v=8dcc62e8c327",
     "bytes": 14577,
     "thumbs": {
-     "front": "thumbs/science-pressure-in-tons-front.webp?v=6121b41b21c2",
-     "back": "thumbs/science-pressure-in-tons-back.webp?v=6121b41b21c2"
+     "front": "thumbs/science-pressure-in-tons-front.webp?v=db912fc73f3a",
+     "back": "thumbs/science-pressure-in-tons-back.webp?v=db912fc73f3a"
     }
    },
    "source": "Geopop, “Com'è avvenuta l'implosione del sottomarino Titan? La spiegazione tecnica con immagini inedite in 3D” (YouTube, 2023)",
@@ -207787,8 +207787,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-pressure-melts-ice.html?v=4931fcfa2a90",
     "bytes": 10215,
     "thumbs": {
-     "front": "thumbs/science-pressure-melts-ice-front.webp?v=a0440a5968c6",
-     "back": "thumbs/science-pressure-melts-ice-back.webp?v=a0440a5968c6"
+     "front": "thumbs/science-pressure-melts-ice-front.webp?v=816c42ced21e",
+     "back": "thumbs/science-pressure-melts-ice-back.webp?v=816c42ced21e"
     }
    },
    "source": "Veritasium, “Does Pressure Melt Ice?” (YouTube, 2011)",
@@ -208880,8 +208880,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-push-harder-spin.html?v=1222ef1b107b",
     "bytes": 19339,
     "thumbs": {
-     "front": "thumbs/science-push-harder-spin-front.webp?v=87f38ec10dcd",
-     "back": "thumbs/science-push-harder-spin-back.webp?v=87f38ec10dcd"
+     "front": "thumbs/science-push-harder-spin-front.webp?v=d20e47381131",
+     "back": "thumbs/science-push-harder-spin-back.webp?v=d20e47381131"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -208923,8 +208923,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-push-spins-globe.html?v=13bd728fea48",
     "bytes": 9493,
     "thumbs": {
-     "front": "thumbs/science-push-spins-globe-front.webp?v=664efb56f623",
-     "back": "thumbs/science-push-spins-globe-back.webp?v=664efb56f623"
+     "front": "thumbs/science-push-spins-globe-front.webp?v=719079096f9e",
+     "back": "thumbs/science-push-spins-globe-back.webp?v=719079096f9e"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -208965,8 +208965,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-quakes-rising-ground.html?v=675709f34542",
     "bytes": 15332,
     "thumbs": {
-     "front": "thumbs/science-quakes-rising-ground-front.webp?v=480d97835731",
-     "back": "thumbs/science-quakes-rising-ground-back.webp?v=480d97835731"
+     "front": "thumbs/science-quakes-rising-ground-front.webp?v=c2120200f069",
+     "back": "thumbs/science-quakes-rising-ground-back.webp?v=c2120200f069"
     }
    },
    "source": "Geopop, “Terremoti Campi Flegrei, la futura eruzione 3D e i possibili scenari - mini documentario” (YouTube, 2024)",
@@ -209509,8 +209509,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-quantum-superposition.html?v=dde84d372cd9",
     "bytes": 11704,
     "thumbs": {
-     "front": "thumbs/science-quantum-superposition-front.webp?v=f3a5d273f4d5",
-     "back": "thumbs/science-quantum-superposition-back.webp?v=f3a5d273f4d5"
+     "front": "thumbs/science-quantum-superposition-front.webp?v=6588dcf8d9c5",
+     "back": "thumbs/science-quantum-superposition-back.webp?v=6588dcf8d9c5"
     }
    },
    "source": "Veritasium, “How Does a Quantum Computer Work?” (YouTube, 2013)",
@@ -209552,8 +209552,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-quasi-crystal-icosahedrons.html?v=ffc38ac83157",
     "bytes": 17885,
     "thumbs": {
-     "front": "thumbs/science-quasi-crystal-icosahedrons-front.webp?v=ac5814b1711c",
-     "back": "thumbs/science-quasi-crystal-icosahedrons-back.webp?v=ac5814b1711c"
+     "front": "thumbs/science-quasi-crystal-icosahedrons-front.webp?v=e9c1225e0cbc",
+     "back": "thumbs/science-quasi-crystal-icosahedrons-back.webp?v=e9c1225e0cbc"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -209595,8 +209595,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-radiation-inside-out.html?v=e84f18745b66",
     "bytes": 13886,
     "thumbs": {
-     "front": "thumbs/science-radiation-inside-out-front.webp?v=dd4cb7015e8e",
-     "back": "thumbs/science-radiation-inside-out-back.webp?v=dd4cb7015e8e"
+     "front": "thumbs/science-radiation-inside-out-front.webp?v=3f392faa7d3b",
+     "back": "thumbs/science-radiation-inside-out-back.webp?v=3f392faa7d3b"
     }
    },
    "source": "Veritasium, “Radiation vs Radioactive Atoms” (YouTube, 2011)",
@@ -209638,8 +209638,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rail-heat-growth.html?v=f84414de93b5",
     "bytes": 10022,
     "thumbs": {
-     "front": "thumbs/science-rail-heat-growth-front.webp?v=28cdc91542f0",
-     "back": "thumbs/science-rail-heat-growth-back.webp?v=28cdc91542f0"
+     "front": "thumbs/science-rail-heat-growth-front.webp?v=ffff0a0de9cc",
+     "back": "thumbs/science-rail-heat-growth-back.webp?v=ffff0a0de9cc"
     }
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
@@ -210052,8 +210052,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rally-pendulum-effect.html?v=7f5fde9aa9ed",
     "bytes": 8865,
     "thumbs": {
-     "front": "thumbs/science-rally-pendulum-effect-front.webp?v=684a3c74fe2a",
-     "back": "thumbs/science-rally-pendulum-effect-back.webp?v=684a3c74fe2a"
+     "front": "thumbs/science-rally-pendulum-effect-front.webp?v=fd0572aec02b",
+     "back": "thumbs/science-rally-pendulum-effect-back.webp?v=fd0572aec02b"
     }
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
@@ -210095,8 +210095,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rally-thousandth-second.html?v=e6da5b47cbde",
     "bytes": 8211,
     "thumbs": {
-     "front": "thumbs/science-rally-thousandth-second-front.webp?v=2d3c0cc7cd8e",
-     "back": "thumbs/science-rally-thousandth-second-back.webp?v=2d3c0cc7cd8e"
+     "front": "thumbs/science-rally-thousandth-second-front.webp?v=287af33c5951",
+     "back": "thumbs/science-rally-thousandth-second-back.webp?v=287af33c5951"
     }
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
@@ -210138,8 +210138,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rally-wheel-spin.html?v=ff31c2f3ee35",
     "bytes": 10130,
     "thumbs": {
-     "front": "thumbs/science-rally-wheel-spin-front.webp?v=1e6c2dfea148",
-     "back": "thumbs/science-rally-wheel-spin-back.webp?v=1e6c2dfea148"
+     "front": "thumbs/science-rally-wheel-spin-front.webp?v=5acf0521e7f1",
+     "back": "thumbs/science-rally-wheel-spin-back.webp?v=5acf0521e7f1"
     }
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
@@ -211065,8 +211065,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-reynolds-goes-up.html?v=957c98221b0b",
     "bytes": 13324,
     "thumbs": {
-     "front": "thumbs/science-reynolds-goes-up-front.webp?v=9f327953f08a",
-     "back": "thumbs/science-reynolds-goes-up-back.webp?v=9f327953f08a"
+     "front": "thumbs/science-reynolds-goes-up-front.webp?v=0031c6d9e5c5",
+     "back": "thumbs/science-reynolds-goes-up-back.webp?v=0031c6d9e5c5"
     }
    },
    "source": "Geopop, “FLUSSO LAMINARE STAZIONARIO - Ecco la spiegazione scientifica e l'esperimento in casa” (YouTube, 2019)",
@@ -211108,8 +211108,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rift-to-ocean.html?v=9838f5e644a1",
     "bytes": 31657,
     "thumbs": {
-     "front": "thumbs/science-rift-to-ocean-front.webp?v=1ce641f2a154",
-     "back": "thumbs/science-rift-to-ocean-back.webp?v=1ce641f2a154"
+     "front": "thumbs/science-rift-to-ocean-front.webp?v=2eb87668f048",
+     "back": "thumbs/science-rift-to-ocean-back.webp?v=2eb87668f048"
     }
    },
    "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
@@ -211298,8 +211298,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rock-atom-clocks.html?v=3c9c7f0c46ff",
     "bytes": 11229,
     "thumbs": {
-     "front": "thumbs/science-rock-atom-clocks-front.webp?v=be758bfd4717",
-     "back": "thumbs/science-rock-atom-clocks-back.webp?v=be758bfd4717"
+     "front": "thumbs/science-rock-atom-clocks-front.webp?v=17a22c4c6d4d",
+     "back": "thumbs/science-rock-atom-clocks-back.webp?v=17a22c4c6d4d"
     }
    },
    "source": "Geopop, “▶️ LE ERE GEOLOGICHE: COME DIAVOLO LE ABBIAMO RICOSTRUITE? |GeologiaPOP” (YouTube, 2018)",
@@ -211341,8 +211341,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-rock-restoration.html?v=56d88ee40291",
     "bytes": 20931,
     "thumbs": {
-     "front": "thumbs/science-rock-restoration-front.webp?v=73eed7bc234d",
-     "back": "thumbs/science-rock-restoration-back.webp?v=73eed7bc234d"
+     "front": "thumbs/science-rock-restoration-front.webp?v=7d002d80f246",
+     "back": "thumbs/science-rock-restoration-back.webp?v=7d002d80f246"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -211384,8 +211384,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-room-temperature-boiling.html?v=641c7945acd0",
     "bytes": 9355,
     "thumbs": {
-     "front": "thumbs/science-room-temperature-boiling-front.webp?v=e0a348ca59c7",
-     "back": "thumbs/science-room-temperature-boiling-back.webp?v=e0a348ca59c7"
+     "front": "thumbs/science-room-temperature-boiling-front.webp?v=2785b3ab47e1",
+     "back": "thumbs/science-room-temperature-boiling-back.webp?v=2785b3ab47e1"
     }
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
@@ -211928,8 +211928,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-s-waves-vanish.html?v=448fe4543747",
     "bytes": 9324,
     "thumbs": {
-     "front": "thumbs/science-s-waves-vanish-front.webp?v=9441fc789ade",
-     "back": "thumbs/science-s-waves-vanish-back.webp?v=9441fc789ade"
+     "front": "thumbs/science-s-waves-vanish-front.webp?v=02b9e643e5b8",
+     "back": "thumbs/science-s-waves-vanish-back.webp?v=02b9e643e5b8"
     }
    },
    "source": "Geopop, “LA STRUTTURA INTERNA DELLA TERRA” (YouTube, 2018)",
@@ -211971,8 +211971,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-salt-rusts-cables.html?v=555c31c1895c",
     "bytes": 13647,
     "thumbs": {
-     "front": "thumbs/science-salt-rusts-cables-front.webp?v=1c63bf4379b6",
-     "back": "thumbs/science-salt-rusts-cables-back.webp?v=1c63bf4379b6"
+     "front": "thumbs/science-salt-rusts-cables-front.webp?v=9de09541a167",
+     "back": "thumbs/science-salt-rusts-cables-back.webp?v=9de09541a167"
     }
    },
    "source": "Geopop, “Il crollo del Ponte Morandi a Genova, l'inedita ricostruzione video in 3D al momento del collasso” (YouTube, 2022)",
@@ -212264,8 +212264,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-sardinia-corsica-door.html?v=5ad92ad40db2",
     "bytes": 9830,
     "thumbs": {
-     "front": "thumbs/science-sardinia-corsica-door-front.webp?v=450414f9c800",
-     "back": "thumbs/science-sardinia-corsica-door-back.webp?v=450414f9c800"
+     "front": "thumbs/science-sardinia-corsica-door-front.webp?v=a273131efce7",
+     "back": "thumbs/science-sardinia-corsica-door-back.webp?v=a273131efce7"
     }
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
@@ -212307,8 +212307,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-sardinia-stable-block.html?v=1ef696cf9445",
     "bytes": 10351,
     "thumbs": {
-     "front": "thumbs/science-sardinia-stable-block-front.webp?v=bf5049f8524a",
-     "back": "thumbs/science-sardinia-stable-block-back.webp?v=bf5049f8524a"
+     "front": "thumbs/science-sardinia-stable-block-front.webp?v=2e0b93ca9fd6",
+     "back": "thumbs/science-sardinia-stable-block-back.webp?v=2e0b93ca9fd6"
     }
    },
    "source": "Geopop, “PERCHÉ CI SONO POCHISSIMI TERREMOTI IN SARDEGNA? Geologia POP” (YouTube, 2020)",
@@ -212349,8 +212349,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-scherzer-round-lens.html?v=03ce242c1515",
     "bytes": 19354,
     "thumbs": {
-     "front": "thumbs/science-scherzer-round-lens-front.webp?v=69d2a9385c8f",
-     "back": "thumbs/science-scherzer-round-lens-back.webp?v=69d2a9385c8f"
+     "front": "thumbs/science-scherzer-round-lens-front.webp?v=ca951677d4c2",
+     "back": "thumbs/science-scherzer-round-lens-back.webp?v=ca951677d4c2"
     }
    },
    "source": "Veritasium, “Can You Keep Zooming In Infinitely?” (YouTube, 2025)",
@@ -212392,8 +212392,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-scotch-tape-graphene.html?v=9b426218d68e",
     "bytes": 6936,
     "thumbs": {
-     "front": "thumbs/science-scotch-tape-graphene-front.webp?v=074b02d6edfb",
-     "back": "thumbs/science-scotch-tape-graphene-back.webp?v=074b02d6edfb"
+     "front": "thumbs/science-scotch-tape-graphene-front.webp?v=6400f5d02006",
+     "back": "thumbs/science-scotch-tape-graphene-back.webp?v=6400f5d02006"
     }
    },
    "source": "Veritasium, “How To Make Graphene” (YouTube, 2011)",
@@ -212435,8 +212435,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-seismic-aseismic-faults.html?v=b6823c590cd8",
     "bytes": 11307,
     "thumbs": {
-     "front": "thumbs/science-seismic-aseismic-faults-front.webp?v=e5408277db3b",
-     "back": "thumbs/science-seismic-aseismic-faults-back.webp?v=e5408277db3b"
+     "front": "thumbs/science-seismic-aseismic-faults-front.webp?v=24d9ddad7fb5",
+     "back": "thumbs/science-seismic-aseismic-faults-back.webp?v=24d9ddad7fb5"
     }
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
@@ -212478,8 +212478,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-seismic-chalk-map.html?v=562f07fa2ea6",
     "bytes": 10147,
     "thumbs": {
-     "front": "thumbs/science-seismic-chalk-map-front.webp?v=49dd28d105ad",
-     "back": "thumbs/science-seismic-chalk-map-back.webp?v=49dd28d105ad"
+     "front": "thumbs/science-seismic-chalk-map-front.webp?v=5151c3610886",
+     "back": "thumbs/science-seismic-chalk-map-back.webp?v=5151c3610886"
     }
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
@@ -212522,8 +212522,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-seismic-time-axis.html?v=399467a26d65",
     "bytes": 9316,
     "thumbs": {
-     "front": "thumbs/science-seismic-time-axis-front.webp?v=63acd46961b5",
-     "back": "thumbs/science-seismic-time-axis-back.webp?v=63acd46961b5"
+     "front": "thumbs/science-seismic-time-axis-front.webp?v=dae4b08c6954",
+     "back": "thumbs/science-seismic-time-axis-back.webp?v=dae4b08c6954"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -212565,8 +212565,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-shade-ball-raft.html?v=b438d4561a8d",
     "bytes": 11704,
     "thumbs": {
-     "front": "thumbs/science-shade-ball-raft-front.webp?v=dd205bf50d1e",
-     "back": "thumbs/science-shade-ball-raft-back.webp?v=dd205bf50d1e"
+     "front": "thumbs/science-shade-ball-raft-front.webp?v=8bdcb2cd4c4b",
+     "back": "thumbs/science-shade-ball-raft-back.webp?v=8bdcb2cd4c4b"
     }
    },
    "source": "Veritasium, “Can You Swim in Shade Balls?” (YouTube, 2019)",
@@ -212608,8 +212608,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-shade-balls.html?v=99138befcd86",
     "bytes": 21937,
     "thumbs": {
-     "front": "thumbs/science-shade-balls-front.webp?v=a56af7960df6",
-     "back": "thumbs/science-shade-balls-back.webp?v=a56af7960df6"
+     "front": "thumbs/science-shade-balls-front.webp?v=46a48f2b6ec5",
+     "back": "thumbs/science-shade-balls-back.webp?v=46a48f2b6ec5"
     }
    },
    "source": "Veritasium, “Why Are 96,000,000 Black Balls on This Reservoir?” (YouTube, 2019)",
@@ -212651,8 +212651,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-shared-volcanic-rock.html?v=efbdbd40e6eb",
     "bytes": 11485,
     "thumbs": {
-     "front": "thumbs/science-shared-volcanic-rock-front.webp?v=c4dcc586974d",
-     "back": "thumbs/science-shared-volcanic-rock-back.webp?v=c4dcc586974d"
+     "front": "thumbs/science-shared-volcanic-rock-front.webp?v=8ad1cc9dcd48",
+     "back": "thumbs/science-shared-volcanic-rock-back.webp?v=8ad1cc9dcd48"
     }
    },
    "source": "Geopop, “PERCHÉ CI SONO POCHISSIMI TERREMOTI IN SARDEGNA? Geologia POP” (YouTube, 2020)",
@@ -212694,8 +212694,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-sketch-before-measuring.html?v=8f9c4182f3c7",
     "bytes": 18893,
     "thumbs": {
-     "front": "thumbs/science-sketch-before-measuring-front.webp?v=ef1b77f061d5",
-     "back": "thumbs/science-sketch-before-measuring-back.webp?v=ef1b77f061d5"
+     "front": "thumbs/science-sketch-before-measuring-front.webp?v=255183e11f77",
+     "back": "thumbs/science-sketch-before-measuring-back.webp?v=255183e11f77"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -212737,15 +212737,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-slinky-bottom-waits.html?v=b9233fffc8a1",
     "bytes": 8913,
     "thumbs": {
-     "front": "thumbs/science-slinky-bottom-waits-front.webp?v=18030c3e0f3f",
-     "back": "thumbs/science-slinky-bottom-waits-back.webp?v=18030c3e0f3f",
+     "front": "thumbs/science-slinky-bottom-waits-front.webp?v=4762e281114c",
+     "back": "thumbs/science-slinky-bottom-waits-back.webp?v=4762e281114c",
      "ringed": {
-      "front": "thumbs/science-slinky-bottom-waits-ringed-front.webp?v=ee2adf6faf27",
-      "back": "thumbs/science-slinky-bottom-waits-ringed-back.webp?v=ee2adf6faf27"
+      "front": "thumbs/science-slinky-bottom-waits-ringed-front.webp?v=19181cb11d4b",
+      "back": "thumbs/science-slinky-bottom-waits-ringed-back.webp?v=19181cb11d4b"
      },
      "ringed_day": {
-      "front": "thumbs/science-slinky-bottom-waits-ringed-day-front.webp?v=ee2adf6faf27",
-      "back": "thumbs/science-slinky-bottom-waits-ringed-day-back.webp?v=ee2adf6faf27"
+      "front": "thumbs/science-slinky-bottom-waits-ringed-day-front.webp?v=19181cb11d4b",
+      "back": "thumbs/science-slinky-bottom-waits-ringed-day-back.webp?v=19181cb11d4b"
      }
     }
    },
@@ -212787,8 +212787,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-slinky-breathing-mode.html?v=b22f5ff335b1",
     "bytes": 6414,
     "thumbs": {
-     "front": "thumbs/science-slinky-breathing-mode-front.webp?v=5275f59b4589",
-     "back": "thumbs/science-slinky-breathing-mode-back.webp?v=5275f59b4589"
+     "front": "thumbs/science-slinky-breathing-mode-front.webp?v=073fe6fc24d6",
+     "back": "thumbs/science-slinky-breathing-mode-back.webp?v=073fe6fc24d6"
     }
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
@@ -212830,8 +212830,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-slinky-compression-wave.html?v=3bce7388bf28",
     "bytes": 7152,
     "thumbs": {
-     "front": "thumbs/science-slinky-compression-wave-front.webp?v=cd2741e398a5",
-     "back": "thumbs/science-slinky-compression-wave-back.webp?v=cd2741e398a5"
+     "front": "thumbs/science-slinky-compression-wave-front.webp?v=239af1e3e683",
+     "back": "thumbs/science-slinky-compression-wave-back.webp?v=239af1e3e683"
     }
    },
    "source": "Veritasium, “Slinky Drop Answer” (YouTube, 2011)",
@@ -212874,15 +212874,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-slinky-tennis-ball.html?v=59f2929dab79",
     "bytes": 8131,
     "thumbs": {
-     "front": "thumbs/science-slinky-tennis-ball-front.webp?v=9d40fe1d0fb6",
-     "back": "thumbs/science-slinky-tennis-ball-back.webp?v=9d40fe1d0fb6",
+     "front": "thumbs/science-slinky-tennis-ball-front.webp?v=d02be4a57a6a",
+     "back": "thumbs/science-slinky-tennis-ball-back.webp?v=d02be4a57a6a",
      "ringed": {
-      "front": "thumbs/science-slinky-tennis-ball-ringed-front.webp?v=e9e5a95b8fe2",
-      "back": "thumbs/science-slinky-tennis-ball-ringed-back.webp?v=e9e5a95b8fe2"
+      "front": "thumbs/science-slinky-tennis-ball-ringed-front.webp?v=4f9f3a7cb9f8",
+      "back": "thumbs/science-slinky-tennis-ball-ringed-back.webp?v=4f9f3a7cb9f8"
      },
      "ringed_day": {
-      "front": "thumbs/science-slinky-tennis-ball-ringed-day-front.webp?v=e9e5a95b8fe2",
-      "back": "thumbs/science-slinky-tennis-ball-ringed-day-back.webp?v=e9e5a95b8fe2"
+      "front": "thumbs/science-slinky-tennis-ball-ringed-day-front.webp?v=4f9f3a7cb9f8",
+      "back": "thumbs/science-slinky-tennis-ball-ringed-day-back.webp?v=4f9f3a7cb9f8"
      }
     }
    },
@@ -212925,8 +212925,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-slinky-twist-first.html?v=3124906ec947",
     "bytes": 7745,
     "thumbs": {
-     "front": "thumbs/science-slinky-twist-first-front.webp?v=c403dc120751",
-     "back": "thumbs/science-slinky-twist-first-back.webp?v=c403dc120751"
+     "front": "thumbs/science-slinky-twist-first-front.webp?v=5682bd4eea6b",
+     "back": "thumbs/science-slinky-twist-first-back.webp?v=5682bd4eea6b"
     }
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
@@ -212968,8 +212968,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-sludge-cannibalism.html?v=18db26d9dbcd",
     "bytes": 19348,
     "thumbs": {
-     "front": "thumbs/science-sludge-cannibalism-front.webp?v=6738a7fb4c65",
-     "back": "thumbs/science-sludge-cannibalism-back.webp?v=6738a7fb4c65"
+     "front": "thumbs/science-sludge-cannibalism-front.webp?v=5618579cbf70",
+     "back": "thumbs/science-sludge-cannibalism-back.webp?v=5618579cbf70"
     }
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
@@ -213011,8 +213011,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-snow-flips-friction.html?v=96a1fecb5f81",
     "bytes": 19541,
     "thumbs": {
-     "front": "thumbs/science-snow-flips-friction-front.webp?v=e97e4d23fa51",
-     "back": "thumbs/science-snow-flips-friction-back.webp?v=e97e4d23fa51"
+     "front": "thumbs/science-snow-flips-friction-front.webp?v=5b80b25d76a6",
+     "back": "thumbs/science-snow-flips-friction-back.webp?v=5b80b25d76a6"
     }
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
@@ -213054,8 +213054,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-solid-inner-core.html?v=4bcd6976bc72",
     "bytes": 9837,
     "thumbs": {
-     "front": "thumbs/science-solid-inner-core-front.webp?v=11eadccdee21",
-     "back": "thumbs/science-solid-inner-core-back.webp?v=11eadccdee21"
+     "front": "thumbs/science-solid-inner-core-front.webp?v=54ed2570447b",
+     "back": "thumbs/science-solid-inner-core-back.webp?v=54ed2570447b"
     }
    },
    "source": "Geopop, “LA STRUTTURA INTERNA DELLA TERRA” (YouTube, 2018)",
@@ -213096,8 +213096,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-solid-nitrogen-bath.html?v=5c04bd23d8bc",
     "bytes": 9336,
     "thumbs": {
-     "front": "thumbs/science-solid-nitrogen-bath-front.webp?v=535fff2fb238",
-     "back": "thumbs/science-solid-nitrogen-bath-back.webp?v=535fff2fb238"
+     "front": "thumbs/science-solid-nitrogen-bath-front.webp?v=2d0030a991d5",
+     "back": "thumbs/science-solid-nitrogen-bath-back.webp?v=2d0030a991d5"
     }
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
@@ -213139,8 +213139,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-spinning-proton-magnets.html?v=b96417e873ce",
     "bytes": 9409,
     "thumbs": {
-     "front": "thumbs/science-spinning-proton-magnets-front.webp?v=a1f59842752d",
-     "back": "thumbs/science-spinning-proton-magnets-back.webp?v=a1f59842752d"
+     "front": "thumbs/science-spinning-proton-magnets-front.webp?v=2ac531cb0322",
+     "back": "thumbs/science-spinning-proton-magnets-back.webp?v=2ac531cb0322"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
@@ -213183,15 +213183,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-spinning-slinky-zerog.html?v=bfa6b044e2ca",
     "bytes": 9311,
     "thumbs": {
-     "front": "thumbs/science-spinning-slinky-zerog-front.webp?v=50296f8004cf",
-     "back": "thumbs/science-spinning-slinky-zerog-back.webp?v=50296f8004cf",
+     "front": "thumbs/science-spinning-slinky-zerog-front.webp?v=666c58fd2941",
+     "back": "thumbs/science-spinning-slinky-zerog-back.webp?v=666c58fd2941",
      "ringed": {
-      "front": "thumbs/science-spinning-slinky-zerog-ringed-front.webp?v=15b51625ba16",
-      "back": "thumbs/science-spinning-slinky-zerog-ringed-back.webp?v=15b51625ba16"
+      "front": "thumbs/science-spinning-slinky-zerog-ringed-front.webp?v=f7045dade125",
+      "back": "thumbs/science-spinning-slinky-zerog-ringed-back.webp?v=f7045dade125"
      },
      "ringed_day": {
-      "front": "thumbs/science-spinning-slinky-zerog-ringed-day-front.webp?v=15b51625ba16",
-      "back": "thumbs/science-spinning-slinky-zerog-ringed-day-back.webp?v=15b51625ba16"
+      "front": "thumbs/science-spinning-slinky-zerog-ringed-day-front.webp?v=f7045dade125",
+      "back": "thumbs/science-spinning-slinky-zerog-ringed-day-back.webp?v=f7045dade125"
      }
     }
    },
@@ -213233,8 +213233,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-spinning-tube-speed.html?v=50b8786fe9f4",
     "bytes": 9270,
     "thumbs": {
-     "front": "thumbs/science-spinning-tube-speed-front.webp?v=73ae34f40301",
-     "back": "thumbs/science-spinning-tube-speed-back.webp?v=73ae34f40301"
+     "front": "thumbs/science-spinning-tube-speed-front.webp?v=c1a46ab1aeb0",
+     "back": "thumbs/science-spinning-tube-speed-back.webp?v=c1a46ab1aeb0"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
@@ -213276,8 +213276,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-spinning-wheel.html?v=8c406f1305e3",
     "bytes": 22589,
     "thumbs": {
-     "front": "thumbs/science-spinning-wheel-front.webp?v=4432f4a6ac80",
-     "back": "thumbs/science-spinning-wheel-back.webp?v=4432f4a6ac80"
+     "front": "thumbs/science-spinning-wheel-front.webp?v=809b0066d4d4",
+     "back": "thumbs/science-spinning-wheel-back.webp?v=809b0066d4d4"
     }
    },
    "source": "Veritasium, “Anti-Gravity Wheel?” (YouTube, 2014)",
@@ -213319,8 +213319,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-spinning-x-slowdown.html?v=f7bbdbac1bb9",
     "bytes": 14328,
     "thumbs": {
-     "front": "thumbs/science-spinning-x-slowdown-front.webp?v=6cf6f0a16bd3",
-     "back": "thumbs/science-spinning-x-slowdown-back.webp?v=6cf6f0a16bd3"
+     "front": "thumbs/science-spinning-x-slowdown-front.webp?v=5f2fe4403e30",
+     "back": "thumbs/science-spinning-x-slowdown-back.webp?v=5f2fe4403e30"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
@@ -213362,15 +213362,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-squeezed-plutonium.html?v=af60187f8e23",
     "bytes": 11262,
     "thumbs": {
-     "front": "thumbs/science-squeezed-plutonium-front.webp?v=801bf31fa159",
-     "back": "thumbs/science-squeezed-plutonium-back.webp?v=801bf31fa159",
+     "front": "thumbs/science-squeezed-plutonium-front.webp?v=baa640692b05",
+     "back": "thumbs/science-squeezed-plutonium-back.webp?v=baa640692b05",
      "ringed": {
-      "front": "thumbs/science-squeezed-plutonium-ringed-front.webp?v=184cba85ef02",
-      "back": "thumbs/science-squeezed-plutonium-ringed-back.webp?v=184cba85ef02"
+      "front": "thumbs/science-squeezed-plutonium-ringed-front.webp?v=10aa794f7fbe",
+      "back": "thumbs/science-squeezed-plutonium-ringed-back.webp?v=10aa794f7fbe"
      },
      "ringed_day": {
-      "front": "thumbs/science-squeezed-plutonium-ringed-day-front.webp?v=184cba85ef02",
-      "back": "thumbs/science-squeezed-plutonium-ringed-day-back.webp?v=184cba85ef02"
+      "front": "thumbs/science-squeezed-plutonium-ringed-day-front.webp?v=10aa794f7fbe",
+      "back": "thumbs/science-squeezed-plutonium-ringed-day-back.webp?v=10aa794f7fbe"
      }
     }
    },
@@ -213413,8 +213413,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-steam-feeds-power.html?v=9c951e516b6e",
     "bytes": 26093,
     "thumbs": {
-     "front": "thumbs/science-steam-feeds-power-front.webp?v=d6ce35cfa651",
-     "back": "thumbs/science-steam-feeds-power-back.webp?v=d6ce35cfa651"
+     "front": "thumbs/science-steam-feeds-power-front.webp?v=fe3ad25ef466",
+     "back": "thumbs/science-steam-feeds-power-back.webp?v=fe3ad25ef466"
     }
    },
    "source": "Geopop, “Ricostruzione del disastro di Chernobyl, come e perché si è arrivati all'esplosione del reattore 4” (YouTube, 2023)",
@@ -213846,8 +213846,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-steel-bar-signal.html?v=29670b067b77",
     "bytes": 17070,
     "thumbs": {
-     "front": "thumbs/science-steel-bar-signal-front.webp?v=ce6f9ebf7e06",
-     "back": "thumbs/science-steel-bar-signal-back.webp?v=ce6f9ebf7e06"
+     "front": "thumbs/science-steel-bar-signal-front.webp?v=4f45514b1eff",
+     "back": "thumbs/science-steel-bar-signal-back.webp?v=4f45514b1eff"
     }
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
@@ -213889,8 +213889,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-steel-heat-capacity.html?v=511ada98e343",
     "bytes": 10555,
     "thumbs": {
-     "front": "thumbs/science-steel-heat-capacity-front.webp?v=c4aa79eed23e",
-     "back": "thumbs/science-steel-heat-capacity-back.webp?v=c4aa79eed23e"
+     "front": "thumbs/science-steel-heat-capacity-front.webp?v=d8b6db829995",
+     "back": "thumbs/science-steel-heat-capacity-back.webp?v=d8b6db829995"
     }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
@@ -213932,8 +213932,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-stratovolcano-explosivity.html?v=e4ba9b430f95",
     "bytes": 12949,
     "thumbs": {
-     "front": "thumbs/science-stratovolcano-explosivity-front.webp?v=8f9ac8180a08",
-     "back": "thumbs/science-stratovolcano-explosivity-back.webp?v=8f9ac8180a08"
+     "front": "thumbs/science-stratovolcano-explosivity-front.webp?v=cd9b43df7c81",
+     "back": "thumbs/science-stratovolcano-explosivity-back.webp?v=cd9b43df7c81"
     }
    },
    "source": "Geopop, “Vulcani: i tipi di vulcani, come si formano” (YouTube, 2021)",
@@ -213975,8 +213975,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-sulfur-brittle-steel.html?v=40b77f8090c6",
     "bytes": 10588,
     "thumbs": {
-     "front": "thumbs/science-sulfur-brittle-steel-front.webp?v=65b6f9d981af",
-     "back": "thumbs/science-sulfur-brittle-steel-back.webp?v=65b6f9d981af"
+     "front": "thumbs/science-sulfur-brittle-steel-front.webp?v=cef3d6870e15",
+     "back": "thumbs/science-sulfur-brittle-steel-back.webp?v=cef3d6870e15"
     }
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
@@ -214018,8 +214018,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-superacids-hammett-scale.html?v=de5417ebc5be",
     "bytes": 8233,
     "thumbs": {
-     "front": "thumbs/science-superacids-hammett-scale-front.webp?v=8b3f51e5e284",
-     "back": "thumbs/science-superacids-hammett-scale-back.webp?v=8b3f51e5e284"
+     "front": "thumbs/science-superacids-hammett-scale-front.webp?v=e90374f09f3f",
+     "back": "thumbs/science-superacids-hammett-scale-back.webp?v=e90374f09f3f"
     }
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
@@ -214061,8 +214061,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-supersaturation-crystals.html?v=302b3cfa0e05",
     "bytes": 8708,
     "thumbs": {
-     "front": "thumbs/science-supersaturation-crystals-front.webp?v=7ef0d8bd413a",
-     "back": "thumbs/science-supersaturation-crystals-back.webp?v=7ef0d8bd413a"
+     "front": "thumbs/science-supersaturation-crystals-front.webp?v=732ae50b23c2",
+     "back": "thumbs/science-supersaturation-crystals-back.webp?v=732ae50b23c2"
     }
    },
    "source": "Geopop, “Come creare i cristalli fatti in casa? Esperimento facile” (YouTube, 2018)",
@@ -214103,8 +214103,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-swell-travels-far.html?v=3c96d581936c",
     "bytes": 8303,
     "thumbs": {
-     "front": "thumbs/science-swell-travels-far-front.webp?v=99d132fb44bf",
-     "back": "thumbs/science-swell-travels-far-back.webp?v=99d132fb44bf"
+     "front": "thumbs/science-swell-travels-far-front.webp?v=e1ad6b88cee2",
+     "back": "thumbs/science-swell-travels-far-back.webp?v=e1ad6b88cee2"
     }
    },
    "source": "Veritasium, “Inside The Navy's Indoor Ocean” (YouTube, 2022)",
@@ -214145,8 +214145,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tatara-heat.html?v=ecb7f3690593",
     "bytes": 9954,
     "thumbs": {
-     "front": "thumbs/science-tatara-heat-front.webp?v=a337eefe434a",
-     "back": "thumbs/science-tatara-heat-back.webp?v=a337eefe434a"
+     "front": "thumbs/science-tatara-heat-front.webp?v=1e043407d14e",
+     "back": "thumbs/science-tatara-heat-back.webp?v=1e043407d14e"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -214187,8 +214187,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-teflon-chain-reaction.html?v=117c1c50bcce",
     "bytes": 20682,
     "thumbs": {
-     "front": "thumbs/science-teflon-chain-reaction-front.webp?v=f2a93b465f22",
-     "back": "thumbs/science-teflon-chain-reaction-back.webp?v=f2a93b465f22"
+     "front": "thumbs/science-teflon-chain-reaction-front.webp?v=4609f548d596",
+     "back": "thumbs/science-teflon-chain-reaction-back.webp?v=4609f548d596"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -214229,8 +214229,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-teflon-mechanical-grip.html?v=1cc9f304de2a",
     "bytes": 10227,
     "thumbs": {
-     "front": "thumbs/science-teflon-mechanical-grip-front.webp?v=6a6df95d74e5",
-     "back": "thumbs/science-teflon-mechanical-grip-back.webp?v=6a6df95d74e5"
+     "front": "thumbs/science-teflon-mechanical-grip-front.webp?v=fa7318dca870",
+     "back": "thumbs/science-teflon-mechanical-grip-back.webp?v=fa7318dca870"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -214272,15 +214272,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-teflon-vs-pfoa.html?v=0fc5e8706477",
     "bytes": 19698,
     "thumbs": {
-     "front": "thumbs/science-teflon-vs-pfoa-front.webp?v=b95aee655484",
-     "back": "thumbs/science-teflon-vs-pfoa-back.webp?v=b95aee655484",
+     "front": "thumbs/science-teflon-vs-pfoa-front.webp?v=8fe4cf37e60a",
+     "back": "thumbs/science-teflon-vs-pfoa-back.webp?v=8fe4cf37e60a",
      "ringed": {
-      "front": "thumbs/science-teflon-vs-pfoa-ringed-front.webp?v=2cf10d733444",
-      "back": "thumbs/science-teflon-vs-pfoa-ringed-back.webp?v=2cf10d733444"
+      "front": "thumbs/science-teflon-vs-pfoa-ringed-front.webp?v=885c1db2aed6",
+      "back": "thumbs/science-teflon-vs-pfoa-ringed-back.webp?v=885c1db2aed6"
      },
      "ringed_day": {
-      "front": "thumbs/science-teflon-vs-pfoa-ringed-day-front.webp?v=2cf10d733444",
-      "back": "thumbs/science-teflon-vs-pfoa-ringed-day-back.webp?v=2cf10d733444"
+      "front": "thumbs/science-teflon-vs-pfoa-ringed-day-front.webp?v=885c1db2aed6",
+      "back": "thumbs/science-teflon-vs-pfoa-ringed-day-back.webp?v=885c1db2aed6"
      }
     }
    },
@@ -214323,8 +214323,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-telephoto-steep-bridge.html?v=57d5306d7bb9",
     "bytes": 24765,
     "thumbs": {
-     "front": "thumbs/science-telephoto-steep-bridge-front.webp?v=012d009e3cea",
-     "back": "thumbs/science-telephoto-steep-bridge-back.webp?v=012d009e3cea"
+     "front": "thumbs/science-telephoto-steep-bridge-front.webp?v=5580b2ae24ce",
+     "back": "thumbs/science-telephoto-steep-bridge-back.webp?v=5580b2ae24ce"
     }
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
@@ -214366,8 +214366,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-template-horizon.html?v=5d4d0dbbe9ff",
     "bytes": 17091,
     "thumbs": {
-     "front": "thumbs/science-template-horizon-front.webp?v=4f1ea161bf9d",
-     "back": "thumbs/science-template-horizon-back.webp?v=4f1ea161bf9d"
+     "front": "thumbs/science-template-horizon-front.webp?v=96637b91bb37",
+     "back": "thumbs/science-template-horizon-back.webp?v=96637b91bb37"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -214469,8 +214469,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tethys-ocean-wedge.html?v=c0407becfc7f",
     "bytes": 8072,
     "thumbs": {
-     "front": "thumbs/science-tethys-ocean-wedge-front.webp?v=2cffed9e3c2f",
-     "back": "thumbs/science-tethys-ocean-wedge-back.webp?v=2cffed9e3c2f"
+     "front": "thumbs/science-tethys-ocean-wedge-front.webp?v=27102c802e9a",
+     "back": "thumbs/science-tethys-ocean-wedge-back.webp?v=27102c802e9a"
     }
    },
    "source": "Geopop, “Vi mostro cosa è sepolto sotto lo Stretto di Messina - la geologia tra Calabria e Sicilia” (YouTube, 2025)",
@@ -214627,8 +214627,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thermite-control.html?v=710f4870d6a6",
     "bytes": 23187,
     "thumbs": {
-     "front": "thumbs/science-thermite-control-front.webp?v=1d63253d2c4a",
-     "back": "thumbs/science-thermite-control-back.webp?v=1d63253d2c4a"
+     "front": "thumbs/science-thermite-control-front.webp?v=de6b8803cae4",
+     "back": "thumbs/science-thermite-control-back.webp?v=de6b8803cae4"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -214670,8 +214670,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thermite-density-separation.html?v=701cd84d6748",
     "bytes": 9255,
     "thumbs": {
-     "front": "thumbs/science-thermite-density-separation-front.webp?v=5099ba308b8e",
-     "back": "thumbs/science-thermite-density-separation-back.webp?v=5099ba308b8e"
+     "front": "thumbs/science-thermite-density-separation-front.webp?v=4f61b0dd6dd3",
+     "back": "thumbs/science-thermite-density-separation-back.webp?v=4f61b0dd6dd3"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -214713,8 +214713,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thermite-oxide-seal.html?v=d030da4742e1",
     "bytes": 11664,
     "thumbs": {
-     "front": "thumbs/science-thermite-oxide-seal-front.webp?v=2e06661c6f06",
-     "back": "thumbs/science-thermite-oxide-seal-back.webp?v=2e06661c6f06"
+     "front": "thumbs/science-thermite-oxide-seal-front.webp?v=0a1c6acf0731",
+     "back": "thumbs/science-thermite-oxide-seal-back.webp?v=0a1c6acf0731"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -214757,15 +214757,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thermite-pulsing.html?v=cec9cf07a0e8",
     "bytes": 12986,
     "thumbs": {
-     "front": "thumbs/science-thermite-pulsing-front.webp?v=757c2d59c56b",
-     "back": "thumbs/science-thermite-pulsing-back.webp?v=757c2d59c56b",
+     "front": "thumbs/science-thermite-pulsing-front.webp?v=1281771f7819",
+     "back": "thumbs/science-thermite-pulsing-back.webp?v=1281771f7819",
      "ringed": {
-      "front": "thumbs/science-thermite-pulsing-ringed-front.webp?v=80eecaedf7b9",
-      "back": "thumbs/science-thermite-pulsing-ringed-back.webp?v=80eecaedf7b9"
+      "front": "thumbs/science-thermite-pulsing-ringed-front.webp?v=fc936919bbef",
+      "back": "thumbs/science-thermite-pulsing-ringed-back.webp?v=fc936919bbef"
      },
      "ringed_day": {
-      "front": "thumbs/science-thermite-pulsing-ringed-day-front.webp?v=80eecaedf7b9",
-      "back": "thumbs/science-thermite-pulsing-ringed-day-back.webp?v=80eecaedf7b9"
+      "front": "thumbs/science-thermite-pulsing-ringed-day-front.webp?v=fc936919bbef",
+      "back": "thumbs/science-thermite-pulsing-ringed-day-back.webp?v=fc936919bbef"
      }
     }
    },
@@ -214807,8 +214807,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thermite-steel-damper.html?v=98395f0c6097",
     "bytes": 18253,
     "thumbs": {
-     "front": "thumbs/science-thermite-steel-damper-front.webp?v=5dd8ac674a8a",
-     "back": "thumbs/science-thermite-steel-damper-back.webp?v=5dd8ac674a8a"
+     "front": "thumbs/science-thermite-steel-damper-front.webp?v=19563e1143e2",
+     "back": "thumbs/science-thermite-steel-damper-back.webp?v=19563e1143e2"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -214850,8 +214850,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thermite-tap-time.html?v=610057ead0f3",
     "bytes": 11007,
     "thumbs": {
-     "front": "thumbs/science-thermite-tap-time-front.webp?v=ebd715427822",
-     "back": "thumbs/science-thermite-tap-time-back.webp?v=ebd715427822"
+     "front": "thumbs/science-thermite-tap-time-front.webp?v=05740d4a376c",
+     "back": "thumbs/science-thermite-tap-time-back.webp?v=05740d4a376c"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -214894,8 +214894,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-thin-air-same-heat.html?v=b27f5a4cf388",
     "bytes": 15671,
     "thumbs": {
-     "front": "thumbs/science-thin-air-same-heat-front.webp?v=fea3ac83a084",
-     "back": "thumbs/science-thin-air-same-heat-back.webp?v=fea3ac83a084"
+     "front": "thumbs/science-thin-air-same-heat-front.webp?v=df37fb3cec22",
+     "back": "thumbs/science-thin-air-same-heat-back.webp?v=df37fb3cec22"
     }
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
@@ -214936,8 +214936,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tiny-earth-wobble.html?v=226780dd8d0c",
     "bytes": 13925,
     "thumbs": {
-     "front": "thumbs/science-tiny-earth-wobble-front.webp?v=c8fdcb3225aa",
-     "back": "thumbs/science-tiny-earth-wobble-back.webp?v=c8fdcb3225aa"
+     "front": "thumbs/science-tiny-earth-wobble-front.webp?v=08090936e5f7",
+     "back": "thumbs/science-tiny-earth-wobble-back.webp?v=08090936e5f7"
     }
    },
    "source": "Veritasium, “Best Film on Newton's Third Law. Ever.” (YouTube, 2011)",
@@ -214979,8 +214979,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-titan-implosion-speed.html?v=e361dd359eeb",
     "bytes": 5732,
     "thumbs": {
-     "front": "thumbs/science-titan-implosion-speed-front.webp?v=0690932d6a4a",
-     "back": "thumbs/science-titan-implosion-speed-back.webp?v=0690932d6a4a"
+     "front": "thumbs/science-titan-implosion-speed-front.webp?v=bafbcbcc0dc9",
+     "back": "thumbs/science-titan-implosion-speed-back.webp?v=bafbcbcc0dc9"
     }
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
@@ -215214,8 +215214,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-toothpaste-eggshell-bases.html?v=c17e562e4281",
     "bytes": 8599,
     "thumbs": {
-     "front": "thumbs/science-toothpaste-eggshell-bases-front.webp?v=bdf092083ade",
-     "back": "thumbs/science-toothpaste-eggshell-bases-back.webp?v=bdf092083ade"
+     "front": "thumbs/science-toothpaste-eggshell-bases-front.webp?v=c66378f85c90",
+     "back": "thumbs/science-toothpaste-eggshell-bases-back.webp?v=c66378f85c90"
     }
    },
    "source": "Geopop, “È vero o no che il dentifricio può corrodere il guscio d’uovo? #esperimenti #chemistry #science” (YouTube, 2024)",
@@ -215258,8 +215258,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-transtensional-fault.html?v=883c7e36e747",
     "bytes": 9904,
     "thumbs": {
-     "front": "thumbs/science-transtensional-fault-front.webp?v=d9428c1d8789",
-     "back": "thumbs/science-transtensional-fault-back.webp?v=d9428c1d8789"
+     "front": "thumbs/science-transtensional-fault-front.webp?v=74bd58c76c7d",
+     "back": "thumbs/science-transtensional-fault-back.webp?v=74bd58c76c7d"
     }
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
@@ -215302,8 +215302,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-truck-car-forces.html?v=7eb4c5060f17",
     "bytes": 11307,
     "thumbs": {
-     "front": "thumbs/science-truck-car-forces-front.webp?v=86d2d841685c",
-     "back": "thumbs/science-truck-car-forces-back.webp?v=86d2d841685c"
+     "front": "thumbs/science-truck-car-forces-front.webp?v=b72174f07d51",
+     "back": "thumbs/science-truck-car-forces-back.webp?v=b72174f07d51"
     }
    },
    "source": "Veritasium, “Three Incorrect Laws of Motion” (YouTube, 2011)",
@@ -215346,8 +215346,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-truck-squeezes-water.html?v=6120123cb19a",
     "bytes": 9234,
     "thumbs": {
-     "front": "thumbs/science-truck-squeezes-water-front.webp?v=5d561533c516",
-     "back": "thumbs/science-truck-squeezes-water-back.webp?v=5d561533c516"
+     "front": "thumbs/science-truck-squeezes-water-front.webp?v=a4e1f6e064fe",
+     "back": "thumbs/science-truck-squeezes-water-back.webp?v=a4e1f6e064fe"
     }
    },
    "source": "Geopop, “La \"scienza\" delle buche stradali” (YouTube, 2019)",
@@ -215389,8 +215389,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tsar-bomba-stages.html?v=6c132b512c7a",
     "bytes": 8249,
     "thumbs": {
-     "front": "thumbs/science-tsar-bomba-stages-front.webp?v=bf9c6dd6cde3",
-     "back": "thumbs/science-tsar-bomba-stages-back.webp?v=bf9c6dd6cde3"
+     "front": "thumbs/science-tsar-bomba-stages-front.webp?v=6180a7efe85e",
+     "back": "thumbs/science-tsar-bomba-stages-back.webp?v=6180a7efe85e"
     }
    },
    "source": "Geopop, “Bomba Zar in 3D: ecco come funziona l’arma atomica più potente mai realizzata” (YouTube, 2024)",
@@ -215433,8 +215433,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tunnel-core-samples.html?v=a827f894a3fa",
     "bytes": 15503,
     "thumbs": {
-     "front": "thumbs/science-tunnel-core-samples-front.webp?v=78ee04d03bc7",
-     "back": "thumbs/science-tunnel-core-samples-back.webp?v=78ee04d03bc7"
+     "front": "thumbs/science-tunnel-core-samples-front.webp?v=c38ed3f33839",
+     "back": "thumbs/science-tunnel-core-samples-back.webp?v=c38ed3f33839"
     }
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
@@ -215476,8 +215476,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tunnel-fault-step.html?v=23d5795c19c4",
     "bytes": 10038,
     "thumbs": {
-     "front": "thumbs/science-tunnel-fault-step-front.webp?v=819084abcce9",
-     "back": "thumbs/science-tunnel-fault-step-back.webp?v=819084abcce9"
+     "front": "thumbs/science-tunnel-fault-step-front.webp?v=a1b9e35e4c3b",
+     "back": "thumbs/science-tunnel-fault-step-back.webp?v=a1b9e35e4c3b"
     }
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
@@ -215520,8 +215520,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tunnel-or-bridge.html?v=64a3fbfd2fce",
     "bytes": 11190,
     "thumbs": {
-     "front": "thumbs/science-tunnel-or-bridge-front.webp?v=d53ad758ae21",
-     "back": "thumbs/science-tunnel-or-bridge-back.webp?v=d53ad758ae21"
+     "front": "thumbs/science-tunnel-or-bridge-front.webp?v=7e91ced48ed6",
+     "back": "thumbs/science-tunnel-or-bridge-back.webp?v=7e91ced48ed6"
     }
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
@@ -215563,8 +215563,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tunnel-smoke-drift.html?v=06cba8d526f8",
     "bytes": 12866,
     "thumbs": {
-     "front": "thumbs/science-tunnel-smoke-drift-front.webp?v=de1015328c83",
-     "back": "thumbs/science-tunnel-smoke-drift-back.webp?v=de1015328c83"
+     "front": "thumbs/science-tunnel-smoke-drift-front.webp?v=f7ca9b1030ac",
+     "back": "thumbs/science-tunnel-smoke-drift-back.webp?v=f7ca9b1030ac"
     }
    },
    "source": "Geopop, “Dove portano le uscite di emergenza delle gallerie autostradali? Quelle con le luci verdi” (YouTube, 2025)",
@@ -215606,8 +215606,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-two-slit-fringes.html?v=76844437b452",
     "bytes": 18580,
     "thumbs": {
-     "front": "thumbs/science-two-slit-fringes-front.webp?v=f16c891c0418",
-     "back": "thumbs/science-two-slit-fringes-back.webp?v=f16c891c0418"
+     "front": "thumbs/science-two-slit-fringes-front.webp?v=751f7fe635e3",
+     "back": "thumbs/science-two-slit-fringes-back.webp?v=751f7fe635e3"
     }
    },
    "source": "Veritasium, “The Original Double Slit Experiment” (YouTube, 2013)",
@@ -215649,8 +215649,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-two-spheres-focus.html?v=b031d00aa66a",
     "bytes": 27619,
     "thumbs": {
-     "front": "thumbs/science-two-spheres-focus-front.webp?v=182374d25d39",
-     "back": "thumbs/science-two-spheres-focus-back.webp?v=182374d25d39"
+     "front": "thumbs/science-two-spheres-focus-front.webp?v=ebaddc9661d3",
+     "back": "thumbs/science-two-spheres-focus-back.webp?v=ebaddc9661d3"
     }
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
@@ -215692,8 +215692,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-tyres-stir-cesium.html?v=d47410a5a172",
     "bytes": 11621,
     "thumbs": {
-     "front": "thumbs/science-tyres-stir-cesium-front.webp?v=7560e4bc04c9",
-     "back": "thumbs/science-tyres-stir-cesium-back.webp?v=7560e4bc04c9"
+     "front": "thumbs/science-tyres-stir-cesium-front.webp?v=8171f04da6e9",
+     "back": "thumbs/science-tyres-stir-cesium-back.webp?v=8171f04da6e9"
     }
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
@@ -215734,8 +215734,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-ultrasound-repellents.html?v=240f555d3f76",
     "bytes": 11771,
     "thumbs": {
-     "front": "thumbs/science-ultrasound-repellents-front.webp?v=f43eaa1c788d",
-     "back": "thumbs/science-ultrasound-repellents-back.webp?v=f43eaa1c788d"
+     "front": "thumbs/science-ultrasound-repellents-front.webp?v=89a9bc960a59",
+     "back": "thumbs/science-ultrasound-repellents-back.webp?v=89a9bc960a59"
     }
    },
    "source": "Geopop, “Quali antizanzare funzionano meglio? Zampironi, spray: analizziamoli dal punto di vista chimico” (YouTube, 2024)",
@@ -215777,8 +215777,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-underground-crystal-cavities.html?v=6ba93199810b",
     "bytes": 9588,
     "thumbs": {
-     "front": "thumbs/science-underground-crystal-cavities-front.webp?v=fc8d4a7f9c5b",
-     "back": "thumbs/science-underground-crystal-cavities-back.webp?v=fc8d4a7f9c5b"
+     "front": "thumbs/science-underground-crystal-cavities-front.webp?v=8a291d417e29",
+     "back": "thumbs/science-underground-crystal-cavities-back.webp?v=8a291d417e29"
     }
    },
    "source": "Geopop, “Come creare i cristalli fatti in casa? Esperimento facile” (YouTube, 2018)",
@@ -215821,8 +215821,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-uranium-critical-mass.html?v=247ad0cef316",
     "bytes": 15088,
     "thumbs": {
-     "front": "thumbs/science-uranium-critical-mass-front.webp?v=d24fee18770d",
-     "back": "thumbs/science-uranium-critical-mass-back.webp?v=d24fee18770d"
+     "front": "thumbs/science-uranium-critical-mass-front.webp?v=897ce732a677",
+     "back": "thumbs/science-uranium-critical-mass-back.webp?v=897ce732a677"
     }
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
@@ -215864,8 +215864,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-urchin-neutron-initiator.html?v=56e194bd2244",
     "bytes": 10845,
     "thumbs": {
-     "front": "thumbs/science-urchin-neutron-initiator-front.webp?v=8e27ff6db839",
-     "back": "thumbs/science-urchin-neutron-initiator-back.webp?v=8e27ff6db839"
+     "front": "thumbs/science-urchin-neutron-initiator-front.webp?v=c3f37aceb6c9",
+     "back": "thumbs/science-urchin-neutron-initiator-back.webp?v=c3f37aceb6c9"
     }
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
@@ -215907,8 +215907,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-vajont-wet-clay.html?v=5c4e81159400",
     "bytes": 25631,
     "thumbs": {
-     "front": "thumbs/science-vajont-wet-clay-front.webp?v=2cc49daa368f",
-     "back": "thumbs/science-vajont-wet-clay-back.webp?v=2cc49daa368f"
+     "front": "thumbs/science-vajont-wet-clay-front.webp?v=c754c1199ac5",
+     "back": "thumbs/science-vajont-wet-clay-back.webp?v=c754c1199ac5"
     }
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
@@ -215950,8 +215950,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-vapor-lava-bubbles.html?v=2d787db16d1e",
     "bytes": 19516,
     "thumbs": {
-     "front": "thumbs/science-vapor-lava-bubbles-front.webp?v=f3d4ce7ec838",
-     "back": "thumbs/science-vapor-lava-bubbles-back.webp?v=f3d4ce7ec838"
+     "front": "thumbs/science-vapor-lava-bubbles-front.webp?v=578f2783c748",
+     "back": "thumbs/science-vapor-lava-bubbles-back.webp?v=578f2783c748"
     }
    },
    "source": "Geopop, “▶️LAVA vs ACQUA : LE IMMAGINI DELLA REAZIONE |GeoPOP🌍” (YouTube, 2018)",
@@ -215993,8 +215993,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-venezuela-buried-folds.html?v=0d7601564c5f",
     "bytes": 10807,
     "thumbs": {
-     "front": "thumbs/science-venezuela-buried-folds-front.webp?v=05b525fb889e",
-     "back": "thumbs/science-venezuela-buried-folds-back.webp?v=05b525fb889e"
+     "front": "thumbs/science-venezuela-buried-folds-front.webp?v=f2e9e3e7052b",
+     "back": "thumbs/science-venezuela-buried-folds-back.webp?v=f2e9e3e7052b"
     }
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
@@ -216036,8 +216036,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-vertical-faults-mistake.html?v=91d6a008b445",
     "bytes": 9762,
     "thumbs": {
-     "front": "thumbs/science-vertical-faults-mistake-front.webp?v=afa51baa6646",
-     "back": "thumbs/science-vertical-faults-mistake-back.webp?v=afa51baa6646"
+     "front": "thumbs/science-vertical-faults-mistake-front.webp?v=905753f96058",
+     "back": "thumbs/science-vertical-faults-mistake-back.webp?v=905753f96058"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -216079,8 +216079,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-vibration-chain.html?v=71a0a3c4e227",
     "bytes": 10916,
     "thumbs": {
-     "front": "thumbs/science-vibration-chain-front.webp?v=2227aee2c7f9",
-     "back": "thumbs/science-vibration-chain-back.webp?v=2227aee2c7f9"
+     "front": "thumbs/science-vibration-chain-front.webp?v=c303ad410769",
+     "back": "thumbs/science-vibration-chain-back.webp?v=c303ad410769"
     }
    },
    "source": "Geopop, “Si può rompere un calice di vetro solo con la voce?” (YouTube, 2026)",
@@ -216122,8 +216122,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-vinegar-eats-eggshell.html?v=fc987043625c",
     "bytes": 23891,
     "thumbs": {
-     "front": "thumbs/science-vinegar-eats-eggshell-front.webp?v=d62e709d11ee",
-     "back": "thumbs/science-vinegar-eats-eggshell-back.webp?v=d62e709d11ee"
+     "front": "thumbs/science-vinegar-eats-eggshell-front.webp?v=caf2e66cd3a7",
+     "back": "thumbs/science-vinegar-eats-eggshell-back.webp?v=caf2e66cd3a7"
     }
    },
    "source": "Geopop, “L'uovo che rimbalza!” (YouTube, 2023)",
@@ -216165,8 +216165,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-viscous-laminar-flow.html?v=3dc138f6809d",
     "bytes": 6736,
     "thumbs": {
-     "front": "thumbs/science-viscous-laminar-flow-front.webp?v=850ac819c6aa",
-     "back": "thumbs/science-viscous-laminar-flow-back.webp?v=850ac819c6aa"
+     "front": "thumbs/science-viscous-laminar-flow-front.webp?v=ed8c027829cd",
+     "back": "thumbs/science-viscous-laminar-flow-back.webp?v=ed8c027829cd"
     }
    },
    "source": "Geopop, “FLUSSO LAMINARE STAZIONARIO - Ecco la spiegazione scientifica e l'esperimento in casa” (YouTube, 2019)",
@@ -216209,8 +216209,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-volcano-breathing.html?v=50c048e21f6b",
     "bytes": 30016,
     "thumbs": {
-     "front": "thumbs/science-volcano-breathing-front.webp?v=2283eedb876f",
-     "back": "thumbs/science-volcano-breathing-back.webp?v=2283eedb876f"
+     "front": "thumbs/science-volcano-breathing-front.webp?v=cd2e43326332",
+     "back": "thumbs/science-volcano-breathing-back.webp?v=cd2e43326332"
     }
    },
    "source": "INGV Osservatorio Vesuviano, 2026; Battaglia et al., 2006",
@@ -216253,8 +216253,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-volcano-depth-tsunami.html?v=e3ad3df0cb21",
     "bytes": 19928,
     "thumbs": {
-     "front": "thumbs/science-volcano-depth-tsunami-front.webp?v=5a78472ddcdc",
-     "back": "thumbs/science-volcano-depth-tsunami-back.webp?v=5a78472ddcdc"
+     "front": "thumbs/science-volcano-depth-tsunami-front.webp?v=67a82a66bd10",
+     "back": "thumbs/science-volcano-depth-tsunami-back.webp?v=67a82a66bd10"
     }
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
@@ -216296,8 +216296,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-water-meets-lava.html?v=0c8f0c09921c",
     "bytes": 9496,
     "thumbs": {
-     "front": "thumbs/science-water-meets-lava-front.webp?v=51f9a7b522bd",
-     "back": "thumbs/science-water-meets-lava-back.webp?v=51f9a7b522bd"
+     "front": "thumbs/science-water-meets-lava-front.webp?v=51b599734a37",
+     "back": "thumbs/science-water-meets-lava-back.webp?v=51b599734a37"
     }
    },
    "source": "Geopop, “▶️LAVA vs ACQUA : LE IMMAGINI DELLA REAZIONE |GeoPOP🌍” (YouTube, 2018)",
@@ -216339,8 +216339,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-wave-base-depth.html?v=b46072951bb1",
     "bytes": 9205,
     "thumbs": {
-     "front": "thumbs/science-wave-base-depth-front.webp?v=d3d1fa62bdb8",
-     "back": "thumbs/science-wave-base-depth-back.webp?v=d3d1fa62bdb8"
+     "front": "thumbs/science-wave-base-depth-front.webp?v=d34a5f90e01e",
+     "back": "thumbs/science-wave-base-depth-back.webp?v=d34a5f90e01e"
     }
    },
    "source": "Veritasium, “Inside The Navy's Indoor Ocean” (YouTube, 2022)",
@@ -216382,8 +216382,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-wave-energy-depth.html?v=6d4cbf48f93a",
     "bytes": 10673,
     "thumbs": {
-     "front": "thumbs/science-wave-energy-depth-front.webp?v=74f3134dc751",
-     "back": "thumbs/science-wave-energy-depth-back.webp?v=74f3134dc751"
+     "front": "thumbs/science-wave-energy-depth-front.webp?v=53244ba40213",
+     "back": "thumbs/science-wave-energy-depth-back.webp?v=53244ba40213"
     }
    },
    "source": "Geopop, “Perché le onde più alte del mondo si formano proprio a Nazarè in Portogallo? E come si creano?” (YouTube, 2023)",
@@ -216424,8 +216424,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-weather-attribution-method.html?v=59b2edc4d689",
     "bytes": 8268,
     "thumbs": {
-     "front": "thumbs/science-weather-attribution-method-front.webp?v=4727b9d0999e",
-     "back": "thumbs/science-weather-attribution-method-back.webp?v=4727b9d0999e"
+     "front": "thumbs/science-weather-attribution-method-front.webp?v=1caef217c920",
+     "back": "thumbs/science-weather-attribution-method-back.webp?v=1caef217c920"
     }
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
@@ -216467,8 +216467,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-weight-is-a-pull.html?v=2ed0acb0db59",
     "bytes": 24573,
     "thumbs": {
-     "front": "thumbs/science-weight-is-a-pull-front.webp?v=9c1a8087bccd",
-     "back": "thumbs/science-weight-is-a-pull-back.webp?v=9c1a8087bccd"
+     "front": "thumbs/science-weight-is-a-pull-front.webp?v=d763715f1663",
+     "back": "thumbs/science-weight-is-a-pull-back.webp?v=d763715f1663"
     }
    },
    "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
@@ -216510,8 +216510,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-well-to-time.html?v=7623c5a5918c",
     "bytes": 8146,
     "thumbs": {
-     "front": "thumbs/science-well-to-time-front.webp?v=7ff99ea0e6fe",
-     "back": "thumbs/science-well-to-time-back.webp?v=7ff99ea0e6fe"
+     "front": "thumbs/science-well-to-time-front.webp?v=f895ef3b7122",
+     "back": "thumbs/science-well-to-time-back.webp?v=f895ef3b7122"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -216665,8 +216665,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-why-drill-kola.html?v=df25d06ad5ec",
     "bytes": 8903,
     "thumbs": {
-     "front": "thumbs/science-why-drill-kola-front.webp?v=157333a3a45e",
-     "back": "thumbs/science-why-drill-kola-back.webp?v=157333a3a45e"
+     "front": "thumbs/science-why-drill-kola-front.webp?v=a2ace1624980",
+     "back": "thumbs/science-why-drill-kola-back.webp?v=a2ace1624980"
     }
    },
    "source": "Geopop, “Il buco più profondo della Terra, il racconto scientifico del pozzo Kola in Russia con animazioni 3D” (YouTube, 2023)",
@@ -217244,8 +217244,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-wire-through-ice.html?v=3c149193da43",
     "bytes": 7923,
     "thumbs": {
-     "front": "thumbs/science-wire-through-ice-front.webp?v=d446a62844cd",
-     "back": "thumbs/science-wire-through-ice-back.webp?v=d446a62844cd"
+     "front": "thumbs/science-wire-through-ice-front.webp?v=69bffd8400e9",
+     "back": "thumbs/science-wire-through-ice-back.webp?v=69bffd8400e9"
     }
    },
    "source": "Veritasium, “Does Pressure Melt Ice?” (YouTube, 2011)",
@@ -217286,8 +217286,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-xenon-blind-control.html?v=bae86ea89084",
     "bytes": 6439,
     "thumbs": {
-     "front": "thumbs/science-xenon-blind-control-front.webp?v=8deb06e9fec6",
-     "back": "thumbs/science-xenon-blind-control-back.webp?v=8deb06e9fec6"
+     "front": "thumbs/science-xenon-blind-control-front.webp?v=be7c79198172",
+     "back": "thumbs/science-xenon-blind-control-back.webp?v=be7c79198172"
     }
    },
    "source": "Geopop, “Ricostruzione del disastro di Chernobyl, come e perché si è arrivati all'esplosione del reattore 4” (YouTube, 2023)",
@@ -217328,8 +217328,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-yoyo-string-binding.html?v=9ef8c108db66",
     "bytes": 10213,
     "thumbs": {
-     "front": "thumbs/science-yoyo-string-binding-front.webp?v=0c2c412b8751",
-     "back": "thumbs/science-yoyo-string-binding-back.webp?v=0c2c412b8751"
+     "front": "thumbs/science-yoyo-string-binding-front.webp?v=7c976e09a058",
+     "back": "thumbs/science-yoyo-string-binding-back.webp?v=7c976e09a058"
     }
    },
    "source": "Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)",
@@ -217371,8 +217371,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-zero-g-smoke.html?v=cb042a2364e6",
     "bytes": 19990,
     "thumbs": {
-     "front": "thumbs/science-zero-g-smoke-front.webp?v=420769a89086",
-     "back": "thumbs/science-zero-g-smoke-back.webp?v=420769a89086"
+     "front": "thumbs/science-zero-g-smoke-front.webp?v=0ef4a4595e9b",
+     "back": "thumbs/science-zero-g-smoke-back.webp?v=0ef4a4595e9b"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -217414,8 +217414,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/science-zero-g-thrust.html?v=5e8b8ed1c4e9",
     "bytes": 9116,
     "thumbs": {
-     "front": "thumbs/science-zero-g-thrust-front.webp?v=2228f0489a85",
-     "back": "thumbs/science-zero-g-thrust-back.webp?v=2228f0489a85"
+     "front": "thumbs/science-zero-g-thrust-front.webp?v=b99fa7c91c51",
+     "back": "thumbs/science-zero-g-thrust-back.webp?v=b99fa7c91c51"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -217696,8 +217696,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-aerogel-comet-catch.html?v=73f4372ce823",
     "bytes": 29776,
     "thumbs": {
-     "front": "thumbs/space-aerogel-comet-catch-front.webp?v=a50bc5622e35",
-     "back": "thumbs/space-aerogel-comet-catch-back.webp?v=a50bc5622e35"
+     "front": "thumbs/space-aerogel-comet-catch-front.webp?v=551fb7856f44",
+     "back": "thumbs/space-aerogel-comet-catch-back.webp?v=551fb7856f44"
     }
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
@@ -217738,8 +217738,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-apollo13-tank-fire.html?v=c66ae1262b5a",
     "bytes": 34447,
     "thumbs": {
-     "front": "thumbs/space-apollo13-tank-fire-front.webp?v=0ed29487bfda",
-     "back": "thumbs/space-apollo13-tank-fire-back.webp?v=0ed29487bfda"
+     "front": "thumbs/space-apollo13-tank-fire-front.webp?v=888556800dbe",
+     "back": "thumbs/space-apollo13-tank-fire-back.webp?v=888556800dbe"
     }
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
@@ -217780,8 +217780,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-apollo-slingshot.html?v=99d6eea89079",
     "bytes": 11007,
     "thumbs": {
-     "front": "thumbs/space-apollo-slingshot-front.webp?v=ef054295fd45",
-     "back": "thumbs/space-apollo-slingshot-back.webp?v=ef054295fd45"
+     "front": "thumbs/space-apollo-slingshot-front.webp?v=a909651885f5",
+     "back": "thumbs/space-apollo-slingshot-back.webp?v=a909651885f5"
     }
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
@@ -218417,8 +218417,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-black-hole-sky.html?v=b587db895469",
     "bytes": 7692,
     "thumbs": {
-     "front": "thumbs/space-black-hole-sky-front.webp?v=eea8ba9c4cbe",
-     "back": "thumbs/space-black-hole-sky-back.webp?v=eea8ba9c4cbe"
+     "front": "thumbs/space-black-hole-sky-front.webp?v=05c6db5df9e6",
+     "back": "thumbs/space-black-hole-sky-back.webp?v=05c6db5df9e6"
     }
    },
    "source": "Geopop, “Cosa succederebbe se la terra entrasse in un buco nero?” (YouTube, 2025)",
@@ -218513,8 +218513,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-bones-in-orbit.html?v=38cf76281d61",
     "bytes": 16591,
     "thumbs": {
-     "front": "thumbs/space-bones-in-orbit-front.webp?v=1e3d96e30505",
-     "back": "thumbs/space-bones-in-orbit-back.webp?v=1e3d96e30505"
+     "front": "thumbs/space-bones-in-orbit-front.webp?v=03d974cf5828",
+     "back": "thumbs/space-bones-in-orbit-back.webp?v=03d974cf5828"
     }
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
@@ -219393,8 +219393,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-corona-outshone.html?v=53e31c39e662",
     "bytes": 19276,
     "thumbs": {
-     "front": "thumbs/space-corona-outshone-front.webp?v=a64b74be95fe",
-     "back": "thumbs/space-corona-outshone-back.webp?v=a64b74be95fe"
+     "front": "thumbs/space-corona-outshone-front.webp?v=70f6bb280406",
+     "back": "thumbs/space-corona-outshone-back.webp?v=70f6bb280406"
     }
    },
    "source": "Veritasium, “What it’s like to watch a Total Solar Eclipse” (YouTube, 2017)",
@@ -220901,8 +220901,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-dzhanibekov-flip.html?v=6849d8e2d61f",
     "bytes": 9244,
     "thumbs": {
-     "front": "thumbs/space-dzhanibekov-flip-front.webp?v=fefbb303a9c4",
-     "back": "thumbs/space-dzhanibekov-flip-back.webp?v=fefbb303a9c4"
+     "front": "thumbs/space-dzhanibekov-flip-front.webp?v=ddf607edae59",
+     "back": "thumbs/space-dzhanibekov-flip-back.webp?v=ddf607edae59"
     }
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
@@ -221052,8 +221052,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-earth-spaghettified.html?v=f25989a4ac05",
     "bytes": 19267,
     "thumbs": {
-     "front": "thumbs/space-earth-spaghettified-front.webp?v=31afaa32cec9",
-     "back": "thumbs/space-earth-spaghettified-back.webp?v=31afaa32cec9"
+     "front": "thumbs/space-earth-spaghettified-front.webp?v=d0809033cf05",
+     "back": "thumbs/space-earth-spaghettified-back.webp?v=d0809033cf05"
     }
    },
    "source": "Geopop, “Cosa succederebbe se la terra entrasse in un buco nero?” (YouTube, 2025)",
@@ -221095,8 +221095,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-elastic-resistance.html?v=67ae1189c97e",
     "bytes": 10276,
     "thumbs": {
-     "front": "thumbs/space-elastic-resistance-front.webp?v=c707d97f5309",
-     "back": "thumbs/space-elastic-resistance-back.webp?v=c707d97f5309"
+     "front": "thumbs/space-elastic-resistance-front.webp?v=39835efbacc9",
+     "back": "thumbs/space-elastic-resistance-back.webp?v=39835efbacc9"
     }
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
@@ -221138,15 +221138,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-entropy-then-now.html?v=1392994aae8a",
     "bytes": 13063,
     "thumbs": {
-     "front": "thumbs/space-entropy-then-now-front.webp?v=f3b9da3fca17",
-     "back": "thumbs/space-entropy-then-now-back.webp?v=f3b9da3fca17",
+     "front": "thumbs/space-entropy-then-now-front.webp?v=26c232b9a66f",
+     "back": "thumbs/space-entropy-then-now-back.webp?v=26c232b9a66f",
      "ringed": {
-      "front": "thumbs/space-entropy-then-now-ringed-front.webp?v=129473170198",
-      "back": "thumbs/space-entropy-then-now-ringed-back.webp?v=129473170198"
+      "front": "thumbs/space-entropy-then-now-ringed-front.webp?v=04f79db00f84",
+      "back": "thumbs/space-entropy-then-now-ringed-back.webp?v=04f79db00f84"
      },
      "ringed_day": {
-      "front": "thumbs/space-entropy-then-now-ringed-day-front.webp?v=129473170198",
-      "back": "thumbs/space-entropy-then-now-ringed-day-back.webp?v=129473170198"
+      "front": "thumbs/space-entropy-then-now-ringed-day-front.webp?v=04f79db00f84",
+      "back": "thumbs/space-entropy-then-now-ringed-day-back.webp?v=04f79db00f84"
      }
     }
    },
@@ -222451,8 +222451,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-filter-adapter.html?v=0786af07c32c",
     "bytes": 22082,
     "thumbs": {
-     "front": "thumbs/space-filter-adapter-front.webp?v=f97abf4f4672",
-     "back": "thumbs/space-filter-adapter-back.webp?v=f97abf4f4672"
+     "front": "thumbs/space-filter-adapter-front.webp?v=a5caff11f6fe",
+     "back": "thumbs/space-filter-adapter-back.webp?v=a5caff11f6fe"
     }
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
@@ -222495,8 +222495,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-flash-then-silence.html?v=0ce294fd10b8",
     "bytes": 19448,
     "thumbs": {
-     "front": "thumbs/space-flash-then-silence-front.webp?v=f136542ea580",
-     "back": "thumbs/space-flash-then-silence-back.webp?v=f136542ea580"
+     "front": "thumbs/space-flash-then-silence-front.webp?v=6f377de50319",
+     "back": "thumbs/space-flash-then-silence-back.webp?v=6f377de50319"
     }
    },
    "source": "Veritasium, “These are the asteroids to worry about” (YouTube, 2020)",
@@ -222539,8 +222539,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-flat-earth-challenge.html?v=7eef11d0a766",
     "bytes": 12091,
     "thumbs": {
-     "front": "thumbs/space-flat-earth-challenge-front.webp?v=69493e25a240",
-     "back": "thumbs/space-flat-earth-challenge-back.webp?v=69493e25a240"
+     "front": "thumbs/space-flat-earth-challenge-front.webp?v=c4c1b64ea204",
+     "back": "thumbs/space-flat-earth-challenge-back.webp?v=c4c1b64ea204"
     }
    },
    "source": "Geopop, “▶️TERRA PIATTA, IENE, TERRAPIATTISTI: MESSAGGIO A ELON MUSK |GeologiaPOP🌍” (YouTube, 2018)",
@@ -222582,8 +222582,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-four-copies.html?v=e951171a197d",
     "bytes": 19044,
     "thumbs": {
-     "front": "thumbs/space-four-copies-front.webp?v=b4a161e711ba",
-     "back": "thumbs/space-four-copies-back.webp?v=b4a161e711ba"
+     "front": "thumbs/space-four-copies-front.webp?v=060723be9ff7",
+     "back": "thumbs/space-four-copies-back.webp?v=060723be9ff7"
     }
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
@@ -222625,8 +222625,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-frozen-horizon-light.html?v=50905693d8c3",
     "bytes": 17456,
     "thumbs": {
-     "front": "thumbs/space-frozen-horizon-light-front.webp?v=819495315e24",
-     "back": "thumbs/space-frozen-horizon-light-back.webp?v=819495315e24"
+     "front": "thumbs/space-frozen-horizon-light-front.webp?v=fd12ea6f4c56",
+     "back": "thumbs/space-frozen-horizon-light-back.webp?v=fd12ea6f4c56"
     }
    },
    "source": "Veritasium, “White holes and wormholes are probably real. Here's why.” (YouTube, 2024)",
@@ -222668,8 +222668,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-frozen-horizon-light-2.html?v=855f267c4c94",
     "bytes": 18002,
     "thumbs": {
-     "front": "thumbs/space-frozen-horizon-light-2-front.webp?v=0b8907f8cd81",
-     "back": "thumbs/space-frozen-horizon-light-2-back.webp?v=0b8907f8cd81"
+     "front": "thumbs/space-frozen-horizon-light-2-front.webp?v=a3363f964caf",
+     "back": "thumbs/space-frozen-horizon-light-2-back.webp?v=a3363f964caf"
     }
    },
    "source": "Veritasium, “White holes and wormholes are probably real. Here's why.” (YouTube, 2024)",
@@ -223323,8 +223323,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-gps-relativity-clocks.html?v=24ffc9163662",
     "bytes": 12517,
     "thumbs": {
-     "front": "thumbs/space-gps-relativity-clocks-front.webp?v=33d35a84cb07",
-     "back": "thumbs/space-gps-relativity-clocks-back.webp?v=33d35a84cb07"
+     "front": "thumbs/space-gps-relativity-clocks-front.webp?v=46c0669a3c1a",
+     "back": "thumbs/space-gps-relativity-clocks-back.webp?v=46c0669a3c1a"
     }
    },
    "source": "Geopop, “Sai come funziona il GPS? FIGO! NON LO SAPEVO!” (YouTube, 2021)",
@@ -223366,8 +223366,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-graphene-space-elevator.html?v=ffc12d074011",
     "bytes": 10344,
     "thumbs": {
-     "front": "thumbs/space-graphene-space-elevator-front.webp?v=64fffe669a52",
-     "back": "thumbs/space-graphene-space-elevator-back.webp?v=64fffe669a52"
+     "front": "thumbs/space-graphene-space-elevator-front.webp?v=614fa6bf57a5",
+     "back": "thumbs/space-graphene-space-elevator-back.webp?v=614fa6bf57a5"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -223409,8 +223409,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-gravity-curved-spacetime.html?v=fba8c769dc22",
     "bytes": 8777,
     "thumbs": {
-     "front": "thumbs/space-gravity-curved-spacetime-front.webp?v=fe25b9401709",
-     "back": "thumbs/space-gravity-curved-spacetime-back.webp?v=fe25b9401709"
+     "front": "thumbs/space-gravity-curved-spacetime-front.webp?v=d0cebe8f1cfb",
+     "back": "thumbs/space-gravity-curved-spacetime-back.webp?v=d0cebe8f1cfb"
     }
    },
    "source": "Geopop, “Cosa succederebbe se la terra entrasse in un buco nero?” (YouTube, 2025)",
@@ -223452,8 +223452,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-gravity-delay.html?v=818d8d3baf9d",
     "bytes": 9347,
     "thumbs": {
-     "front": "thumbs/space-gravity-delay-front.webp?v=dae4c7b0113e",
-     "back": "thumbs/space-gravity-delay-back.webp?v=dae4c7b0113e"
+     "front": "thumbs/space-gravity-delay-front.webp?v=36f0844e83df",
+     "back": "thumbs/space-gravity-delay-back.webp?v=36f0844e83df"
     }
    },
    "source": "Geopop, “Come potremmo sopravvivere se il Sole scomparisse: gli scenari di una Terra senza luce” (YouTube, 2025)",
@@ -223897,8 +223897,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-heat-death-clock.html?v=f99f012d93f7",
     "bytes": 13192,
     "thumbs": {
-     "front": "thumbs/space-heat-death-clock-front.webp?v=f51e8e7da01c",
-     "back": "thumbs/space-heat-death-clock-back.webp?v=f51e8e7da01c"
+     "front": "thumbs/space-heat-death-clock-front.webp?v=e57a6ba90a64",
+     "back": "thumbs/space-heat-death-clock-back.webp?v=e57a6ba90a64"
     }
    },
    "source": "Veritasium, “The Most Misunderstood Concept in Physics” (YouTube, 2023)",
@@ -223940,8 +223940,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-hundred-billion-galaxies.html?v=2d32b05cb894",
     "bytes": 27515,
     "thumbs": {
-     "front": "thumbs/space-hundred-billion-galaxies-front.webp?v=c70663b39b8b",
-     "back": "thumbs/space-hundred-billion-galaxies-back.webp?v=c70663b39b8b"
+     "front": "thumbs/space-hundred-billion-galaxies-front.webp?v=c4b05f05e52b",
+     "back": "thumbs/space-hundred-billion-galaxies-back.webp?v=c4b05f05e52b"
     }
    },
    "source": "Veritasium, “How Far Away is the Moon? (The Scale of the Universe)” (YouTube, 2011)",
@@ -223983,8 +223983,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-lagrange-hilltops.html?v=44fcc72142c0",
     "bytes": 15590,
     "thumbs": {
-     "front": "thumbs/space-lagrange-hilltops-front.webp?v=33aa120063b3",
-     "back": "thumbs/space-lagrange-hilltops-back.webp?v=33aa120063b3"
+     "front": "thumbs/space-lagrange-hilltops-front.webp?v=3a637d2b4b41",
+     "back": "thumbs/space-lagrange-hilltops-back.webp?v=3a637d2b4b41"
     }
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
@@ -226706,8 +226706,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-moon-flag-wave.html?v=eb042e2082ae",
     "bytes": 11349,
     "thumbs": {
-     "front": "thumbs/space-moon-flag-wave-front.webp?v=15c2d676a10d",
-     "back": "thumbs/space-moon-flag-wave-back.webp?v=15c2d676a10d"
+     "front": "thumbs/space-moon-flag-wave-front.webp?v=cc131692feb2",
+     "back": "thumbs/space-moon-flag-wave-back.webp?v=cc131692feb2"
     }
    },
    "source": "Geopop, “L’uomo è mai stato sulla Luna? Sì, ecco cosa dice la scienza in merito alle teorie negazioniste” (YouTube, 2024)",
@@ -227140,8 +227140,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-nearest-day.html?v=c8b5b5a6ccd2",
     "bytes": 14670,
     "thumbs": {
-     "front": "thumbs/space-nearest-day-front.webp?v=7cc5fbcb6de4",
-     "back": "thumbs/space-nearest-day-back.webp?v=7cc5fbcb6de4"
+     "front": "thumbs/space-nearest-day-front.webp?v=f340de07aad6",
+     "back": "thumbs/space-nearest-day-back.webp?v=f340de07aad6"
     }
    },
    "source": "NASA Earth fact sheet; U.S. Naval Observatory",
@@ -227184,8 +227184,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-no-water-phases.html?v=f2f8d99fae43",
     "bytes": 12518,
     "thumbs": {
-     "front": "thumbs/space-no-water-phases-front.webp?v=9865edd2086a",
-     "back": "thumbs/space-no-water-phases-back.webp?v=9865edd2086a"
+     "front": "thumbs/space-no-water-phases-front.webp?v=fc8670ed7f97",
+     "back": "thumbs/space-no-water-phases-back.webp?v=fc8670ed7f97"
     }
    },
    "source": "Geopop, “Cosa si mangia su Artemis II, la navicella spaziale che sta facendo il giro attorno alla luna?” (YouTube, 2026)",
@@ -227344,8 +227344,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-penrose-two-universes.html?v=42986c6121e0",
     "bytes": 14804,
     "thumbs": {
-     "front": "thumbs/space-penrose-two-universes-front.webp?v=8c1d2e8182e5",
-     "back": "thumbs/space-penrose-two-universes-back.webp?v=8c1d2e8182e5"
+     "front": "thumbs/space-penrose-two-universes-front.webp?v=168b0e2a107e",
+     "back": "thumbs/space-penrose-two-universes-back.webp?v=168b0e2a107e"
     }
    },
    "source": "Veritasium, “White holes and wormholes are probably real. Here's why.” (YouTube, 2024)",
@@ -227775,8 +227775,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-quake-shortened-day.html?v=605b4646dd3d",
     "bytes": 13524,
     "thumbs": {
-     "front": "thumbs/space-quake-shortened-day-front.webp?v=83b1c5ecd939",
-     "back": "thumbs/space-quake-shortened-day-back.webp?v=83b1c5ecd939"
+     "front": "thumbs/space-quake-shortened-day-front.webp?v=2d3f946d872c",
+     "back": "thumbs/space-quake-shortened-day-back.webp?v=2d3f946d872c"
     }
    },
    "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
@@ -227818,8 +227818,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-red-moon-eclipse.html?v=87bc51c3748d",
     "bytes": 14020,
     "thumbs": {
-     "front": "thumbs/space-red-moon-eclipse-front.webp?v=68592e0470e2",
-     "back": "thumbs/space-red-moon-eclipse-back.webp?v=68592e0470e2"
+     "front": "thumbs/space-red-moon-eclipse-front.webp?v=fcd9daf1040e",
+     "back": "thumbs/space-red-moon-eclipse-back.webp?v=fcd9daf1040e"
     }
    },
    "source": "Geopop, “Eclissi lunare: la spiegazione semplice per capire come avviene” (YouTube, 2018)",
@@ -228392,8 +228392,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-sidereal-extra-spin.html?v=b7166816425e",
     "bytes": 23321,
     "thumbs": {
-     "front": "thumbs/space-sidereal-extra-spin-front.webp?v=befa236f7fe6",
-     "back": "thumbs/space-sidereal-extra-spin-back.webp?v=befa236f7fe6"
+     "front": "thumbs/space-sidereal-extra-spin-front.webp?v=2708bb9fb3fd",
+     "back": "thumbs/space-sidereal-extra-spin-back.webp?v=2708bb9fb3fd"
     }
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
@@ -228746,8 +228746,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-solar-day-spin.html?v=8c16af185baf",
     "bytes": 16422,
     "thumbs": {
-     "front": "thumbs/space-solar-day-spin-front.webp?v=f3084fdb2d90",
-     "back": "thumbs/space-solar-day-spin-back.webp?v=f3084fdb2d90"
+     "front": "thumbs/space-solar-day-spin-front.webp?v=075835bed50d",
+     "back": "thumbs/space-solar-day-spin-back.webp?v=075835bed50d"
     }
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
@@ -228911,8 +228911,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-spice-stuffy-nose.html?v=8afc5d101dc4",
     "bytes": 12505,
     "thumbs": {
-     "front": "thumbs/space-spice-stuffy-nose-front.webp?v=308f8f320edd",
-     "back": "thumbs/space-spice-stuffy-nose-back.webp?v=308f8f320edd"
+     "front": "thumbs/space-spice-stuffy-nose-front.webp?v=9549f6825564",
+     "back": "thumbs/space-spice-stuffy-nose-back.webp?v=9549f6825564"
     }
    },
    "source": "Geopop, “Cosa si mangia su Artemis II, la navicella spaziale che sta facendo il giro attorno alla luna?” (YouTube, 2026)",
@@ -228954,8 +228954,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-spin-magnetic-shield.html?v=fc933cfb9b0e",
     "bytes": 11201,
     "thumbs": {
-     "front": "thumbs/space-spin-magnetic-shield-front.webp?v=8a43d8be9e6c",
-     "back": "thumbs/space-spin-magnetic-shield-back.webp?v=8a43d8be9e6c"
+     "front": "thumbs/space-spin-magnetic-shield-front.webp?v=e209eb475757",
+     "back": "thumbs/space-spin-magnetic-shield-back.webp?v=e209eb475757"
     }
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
@@ -229616,8 +229616,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-sunward-blind-spot.html?v=6363965a238a",
     "bytes": 16648,
     "thumbs": {
-     "front": "thumbs/space-sunward-blind-spot-front.webp?v=c21fc19d0fc2",
-     "back": "thumbs/space-sunward-blind-spot-back.webp?v=c21fc19d0fc2"
+     "front": "thumbs/space-sunward-blind-spot-front.webp?v=2c73450d8249",
+     "back": "thumbs/space-sunward-blind-spot-back.webp?v=2c73450d8249"
     }
    },
    "source": "Veritasium, “These are the asteroids to worry about” (YouTube, 2020)",
@@ -230920,8 +230920,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/space-van-allen-donut.html?v=5bfe044d7d8a",
     "bytes": 10850,
     "thumbs": {
-     "front": "thumbs/space-van-allen-donut-front.webp?v=abfbbc0ce199",
-     "back": "thumbs/space-van-allen-donut-back.webp?v=abfbbc0ce199"
+     "front": "thumbs/space-van-allen-donut-front.webp?v=95da355281a0",
+     "back": "thumbs/space-van-allen-donut-back.webp?v=95da355281a0"
     }
    },
    "source": "Geopop, “L’uomo è mai stato sulla Luna? Sì, ecco cosa dice la scienza in merito alle teorie negazioniste” (YouTube, 2024)",
@@ -232373,8 +232373,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/sport-ancient-2.html?v=a94469c1c34f",
     "bytes": 19393,
     "thumbs": {
-     "front": "thumbs/sport-ancient-2-front.webp?v=a22a8a9cd569",
-     "back": "thumbs/sport-ancient-2-back.webp?v=a22a8a9cd569"
+     "front": "thumbs/sport-ancient-2-front.webp?v=30a87f5e1223",
+     "back": "thumbs/sport-ancient-2-back.webp?v=30a87f5e1223"
     }
    },
    "source": "Minetti & Ardigò, Nature, 2002",
@@ -244426,8 +244426,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-archimedes-bridge-buoyancy.html?v=4755484c1727",
     "bytes": 9462,
     "thumbs": {
-     "front": "thumbs/technology-archimedes-bridge-buoyancy-front.webp?v=3d624e96c866",
-     "back": "thumbs/technology-archimedes-bridge-buoyancy-back.webp?v=3d624e96c866"
+     "front": "thumbs/technology-archimedes-bridge-buoyancy-front.webp?v=b22e036ad691",
+     "back": "thumbs/technology-archimedes-bridge-buoyancy-back.webp?v=b22e036ad691"
     }
    },
    "source": "Geopop, “Ponte sullo Stretto di Messina: il progetto costruttivo ufficiale e le altre alternative” (YouTube, 2021)",
@@ -244469,8 +244469,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-asbestos-stays-onsite.html?v=80e07dd4fb2f",
     "bytes": 12421,
     "thumbs": {
-     "front": "thumbs/technology-asbestos-stays-onsite-front.webp?v=fd09aa5280aa",
-     "back": "thumbs/technology-asbestos-stays-onsite-back.webp?v=fd09aa5280aa"
+     "front": "thumbs/technology-asbestos-stays-onsite-front.webp?v=660e69f26647",
+     "back": "thumbs/technology-asbestos-stays-onsite-back.webp?v=660e69f26647"
     }
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
@@ -244511,8 +244511,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-backlash-pin-hole.html?v=67830b60122b",
     "bytes": 24133,
     "thumbs": {
-     "front": "thumbs/technology-backlash-pin-hole-front.webp?v=3acb573310f3",
-     "back": "thumbs/technology-backlash-pin-hole-back.webp?v=3acb573310f3"
+     "front": "thumbs/technology-backlash-pin-hole-front.webp?v=9911d534ad5c",
+     "back": "thumbs/technology-backlash-pin-hole-back.webp?v=9911d534ad5c"
     }
    },
    "source": "L. L. Howell, Compliant Mechanisms, Wiley, 2001, chapter 1",
@@ -244560,8 +244560,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-ballast-drains-water.html?v=d7b1452d1d25",
     "bytes": 43683,
     "thumbs": {
-     "front": "thumbs/technology-ballast-drains-water-front.webp?v=46155c1daf72",
-     "back": "thumbs/technology-ballast-drains-water-back.webp?v=46155c1daf72"
+     "front": "thumbs/technology-ballast-drains-water-front.webp?v=47549e06bd4c",
+     "back": "thumbs/technology-ballast-drains-water-back.webp?v=47549e06bd4c"
     }
    },
    "source": "Geopop, “A cosa servono le pietre sui binari?” (YouTube, 2021)",
@@ -244680,8 +244680,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-bending-solid-titanium.html?v=a50bbcd6701b",
     "bytes": 9960,
     "thumbs": {
-     "front": "thumbs/technology-bending-solid-titanium-front.webp?v=80e5231705cf",
-     "back": "thumbs/technology-bending-solid-titanium-back.webp?v=80e5231705cf"
+     "front": "thumbs/technology-bending-solid-titanium-front.webp?v=a39e96ae09e6",
+     "back": "thumbs/technology-bending-solid-titanium-back.webp?v=a39e96ae09e6"
     }
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
@@ -245452,8 +245452,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-brenner-freight-time.html?v=a37ffadc6141",
     "bytes": 9852,
     "thumbs": {
-     "front": "thumbs/technology-brenner-freight-time-front.webp?v=bb1e4aad3bc6",
-     "back": "thumbs/technology-brenner-freight-time-back.webp?v=bb1e4aad3bc6"
+     "front": "thumbs/technology-brenner-freight-time-front.webp?v=fbf7c3adf985",
+     "back": "thumbs/technology-brenner-freight-time-back.webp?v=fbf7c3adf985"
     }
    },
    "source": "Geopop, “Siamo letteralmente entrati dentro le Alpi per mostrarvi gli scavi delle gallerie del Brennero” (YouTube, 2025)",
@@ -245494,8 +245494,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-bridge-quake-test.html?v=3d8531629fcf",
     "bytes": 11294,
     "thumbs": {
-     "front": "thumbs/technology-bridge-quake-test-front.webp?v=3fc687ec1347",
-     "back": "thumbs/technology-bridge-quake-test-back.webp?v=3fc687ec1347"
+     "front": "thumbs/technology-bridge-quake-test-front.webp?v=29f643638a0f",
+     "back": "thumbs/technology-bridge-quake-test-back.webp?v=29f643638a0f"
     }
    },
    "source": "Geopop, “Ponte sullo Stretto di Messina: il progetto costruttivo ufficiale e le altre alternative” (YouTube, 2021)",
@@ -245537,8 +245537,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-bullet-splitting-sword.html?v=f894ab046d5d",
     "bytes": 9155,
     "thumbs": {
-     "front": "thumbs/technology-bullet-splitting-sword-front.webp?v=60fd81bd94c1",
-     "back": "thumbs/technology-bullet-splitting-sword-back.webp?v=60fd81bd94c1"
+     "front": "thumbs/technology-bullet-splitting-sword-front.webp?v=162caf381f80",
+     "back": "thumbs/technology-bullet-splitting-sword-back.webp?v=162caf381f80"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -245580,8 +245580,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-cable-steel-weight.html?v=8a8cda01562f",
     "bytes": 8295,
     "thumbs": {
-     "front": "thumbs/technology-cable-steel-weight-front.webp?v=cd3dd87f9313",
-     "back": "thumbs/technology-cable-steel-weight-back.webp?v=cd3dd87f9313"
+     "front": "thumbs/technology-cable-steel-weight-front.webp?v=567713b425af",
+     "back": "thumbs/technology-cable-steel-weight-back.webp?v=567713b425af"
     }
    },
    "source": "Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023)",
@@ -246011,8 +246011,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-carbon-fibre-buckling.html?v=1a2d74d1b457",
     "bytes": 7166,
     "thumbs": {
-     "front": "thumbs/technology-carbon-fibre-buckling-front.webp?v=56ba353da07a",
-     "back": "thumbs/technology-carbon-fibre-buckling-back.webp?v=56ba353da07a"
+     "front": "thumbs/technology-carbon-fibre-buckling-front.webp?v=f8152607ab8b",
+     "back": "thumbs/technology-carbon-fibre-buckling-back.webp?v=f8152607ab8b"
     }
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
@@ -246054,8 +246054,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-carrier-catapult-launch.html?v=225f9b68ee9f",
     "bytes": 12722,
     "thumbs": {
-     "front": "thumbs/technology-carrier-catapult-launch-front.webp?v=abcd994ee127",
-     "back": "thumbs/technology-carrier-catapult-launch-back.webp?v=abcd994ee127"
+     "front": "thumbs/technology-carrier-catapult-launch-front.webp?v=8954331ae53e",
+     "back": "thumbs/technology-carrier-catapult-launch-back.webp?v=8954331ae53e"
     }
    },
    "source": "Geopop, “Sulle portaerei come funziona la fase di decollo? Con le… catapulte! #geopop #aerei #airplane” (YouTube, 2023)",
@@ -246097,8 +246097,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-centrifugal-clutch.html?v=78b854e2af0a",
     "bytes": 9445,
     "thumbs": {
-     "front": "thumbs/technology-centrifugal-clutch-front.webp?v=16700356e9e3",
-     "back": "thumbs/technology-centrifugal-clutch-back.webp?v=16700356e9e3"
+     "front": "thumbs/technology-centrifugal-clutch-front.webp?v=ad4e72f1b244",
+     "back": "thumbs/technology-centrifugal-clutch-back.webp?v=ad4e72f1b244"
     }
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
@@ -246140,8 +246140,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-channel-tunnel-length.html?v=0435db26746c",
     "bytes": 9080,
     "thumbs": {
-     "front": "thumbs/technology-channel-tunnel-length-front.webp?v=358da2f395b8",
-     "back": "thumbs/technology-channel-tunnel-length-back.webp?v=358da2f395b8"
+     "front": "thumbs/technology-channel-tunnel-length-front.webp?v=d7f7199ffbbc",
+     "back": "thumbs/technology-channel-tunnel-length-back.webp?v=d7f7199ffbbc"
     }
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
@@ -247213,8 +247213,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-chernobyl-arch-slide.html?v=36af1b4c4888",
     "bytes": 12769,
     "thumbs": {
-     "front": "thumbs/technology-chernobyl-arch-slide-front.webp?v=98f97d51894b",
-     "back": "thumbs/technology-chernobyl-arch-slide-back.webp?v=98f97d51894b"
+     "front": "thumbs/technology-chernobyl-arch-slide-front.webp?v=fdcac10bb520",
+     "back": "thumbs/technology-chernobyl-arch-slide-back.webp?v=fdcac10bb520"
     }
    },
    "source": "Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015)",
@@ -247705,8 +247705,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-closed-loop-geothermal.html?v=3bea0931dbe4",
     "bytes": 9578,
     "thumbs": {
-     "front": "thumbs/technology-closed-loop-geothermal-front.webp?v=a2444d94b4e3",
-     "back": "thumbs/technology-closed-loop-geothermal-back.webp?v=a2444d94b4e3"
+     "front": "thumbs/technology-closed-loop-geothermal-front.webp?v=f954c4ee2009",
+     "back": "thumbs/technology-closed-loop-geothermal-back.webp?v=f954c4ee2009"
     }
    },
    "source": "Geopop, “RISPARMIARE SULLE BOLLETTE SFRUTTANDO IL CALORE DELLA TERRA - Impianti Geotermici” (YouTube, 2020)",
@@ -247748,8 +247748,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-core-fire-temperature.html?v=e2ad4e784042",
     "bytes": 13545,
     "thumbs": {
-     "front": "thumbs/technology-core-fire-temperature-front.webp?v=7c8bef40f5c5",
-     "back": "thumbs/technology-core-fire-temperature-back.webp?v=7c8bef40f5c5"
+     "front": "thumbs/technology-core-fire-temperature-front.webp?v=d697f6e07649",
+     "back": "thumbs/technology-core-fire-temperature-back.webp?v=d697f6e07649"
     }
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
@@ -247791,8 +247791,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-corner-wind-braces.html?v=fe606e5451e8",
     "bytes": 11920,
     "thumbs": {
-     "front": "thumbs/technology-corner-wind-braces-front.webp?v=203a2af45576",
-     "back": "thumbs/technology-corner-wind-braces-back.webp?v=203a2af45576"
+     "front": "thumbs/technology-corner-wind-braces-front.webp?v=5762c459dd7c",
+     "back": "thumbs/technology-corner-wind-braces-back.webp?v=5762c459dd7c"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -247835,8 +247835,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-damper-mass-fraction.html?v=f078c0d4adcd",
     "bytes": 9399,
     "thumbs": {
-     "front": "thumbs/technology-damper-mass-fraction-front.webp?v=2033e976e201",
-     "back": "thumbs/technology-damper-mass-fraction-back.webp?v=2033e976e201"
+     "front": "thumbs/technology-damper-mass-fraction-front.webp?v=a4bc913bdf2d",
+     "back": "thumbs/technology-damper-mass-fraction-back.webp?v=a4bc913bdf2d"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -247879,8 +247879,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-damper-saves-millions.html?v=773c59f376b0",
     "bytes": 8767,
     "thumbs": {
-     "front": "thumbs/technology-damper-saves-millions-front.webp?v=b23a7b92a79a",
-     "back": "thumbs/technology-damper-saves-millions-back.webp?v=b23a7b92a79a"
+     "front": "thumbs/technology-damper-saves-millions-front.webp?v=073e37362633",
+     "back": "thumbs/technology-damper-saves-millions-back.webp?v=073e37362633"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -248487,8 +248487,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-deep-alpine-tunnel.html?v=6aea0432d9d8",
     "bytes": 7625,
     "thumbs": {
-     "front": "thumbs/technology-deep-alpine-tunnel-front.webp?v=c57fbbdaee87",
-     "back": "thumbs/technology-deep-alpine-tunnel-back.webp?v=c57fbbdaee87"
+     "front": "thumbs/technology-deep-alpine-tunnel-front.webp?v=a6936ff7381c",
+     "back": "thumbs/technology-deep-alpine-tunnel-back.webp?v=a6936ff7381c"
     }
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
@@ -248530,8 +248530,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-diagonal-turn-explosion.html?v=83e5664a1b72",
     "bytes": 15375,
     "thumbs": {
-     "front": "thumbs/technology-diagonal-turn-explosion-front.webp?v=3ec03b9a9fb4",
-     "back": "thumbs/technology-diagonal-turn-explosion-back.webp?v=3ec03b9a9fb4"
+     "front": "thumbs/technology-diagonal-turn-explosion-front.webp?v=681db7dcadd3",
+     "back": "thumbs/technology-diagonal-turn-explosion-back.webp?v=681db7dcadd3"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -249001,8 +249001,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-dry-plastic-fizz.html?v=c4bb9b37c3de",
     "bytes": 7736,
     "thumbs": {
-     "front": "thumbs/technology-dry-plastic-fizz-front.webp?v=82e52791416e",
-     "back": "thumbs/technology-dry-plastic-fizz-back.webp?v=82e52791416e"
+     "front": "thumbs/technology-dry-plastic-fizz-front.webp?v=0be2ffd91201",
+     "back": "thumbs/technology-dry-plastic-fizz-back.webp?v=0be2ffd91201"
     }
    },
    "source": "Geopop, “Controllate se la vostra prossima bottiglia di Coca-Cola ha la sigla CCHBC 70: ecco cosa significa” (YouTube, 2024)",
@@ -249045,8 +249045,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-engines-freeze-yakutsk.html?v=3520a9d90747",
     "bytes": 10598,
     "thumbs": {
-     "front": "thumbs/technology-engines-freeze-yakutsk-front.webp?v=b4f403b2bf28",
-     "back": "thumbs/technology-engines-freeze-yakutsk-back.webp?v=b4f403b2bf28"
+     "front": "thumbs/technology-engines-freeze-yakutsk-front.webp?v=a67468e0701f",
+     "back": "thumbs/technology-engines-freeze-yakutsk-back.webp?v=a67468e0701f"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -249087,8 +249087,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-eshima-rigid-frame.html?v=2d0b72109ec1",
     "bytes": 16639,
     "thumbs": {
-     "front": "thumbs/technology-eshima-rigid-frame-front.webp?v=dcb9eef6f871",
-     "back": "thumbs/technology-eshima-rigid-frame-back.webp?v=dcb9eef6f871"
+     "front": "thumbs/technology-eshima-rigid-frame-front.webp?v=d49c182a6c1f",
+     "back": "thumbs/technology-eshima-rigid-frame-back.webp?v=d49c182a6c1f"
     }
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
@@ -249130,8 +249130,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-eshima-steep-ramp.html?v=a7e78c4c4202",
     "bytes": 8099,
     "thumbs": {
-     "front": "thumbs/technology-eshima-steep-ramp-front.webp?v=c9f2b84ca7cc",
-     "back": "thumbs/technology-eshima-steep-ramp-back.webp?v=c9f2b84ca7cc"
+     "front": "thumbs/technology-eshima-steep-ramp-front.webp?v=8d18f366d30d",
+     "back": "thumbs/technology-eshima-steep-ramp-back.webp?v=8d18f366d30d"
     }
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
@@ -249173,8 +249173,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-evolved-footpaths.html?v=9698980a7055",
     "bytes": 16449,
     "thumbs": {
-     "front": "thumbs/technology-evolved-footpaths-front.webp?v=6510f8b1b5f6",
-     "back": "thumbs/technology-evolved-footpaths-back.webp?v=6510f8b1b5f6"
+     "front": "thumbs/technology-evolved-footpaths-front.webp?v=102507e20665",
+     "back": "thumbs/technology-evolved-footpaths-back.webp?v=102507e20665"
     }
    },
    "source": "Veritasium, “34 Years Of Strandbeest Evolution” (YouTube, 2024)",
@@ -249890,8 +249890,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-fastest-not-shortest.html?v=2aa42ac9173f",
     "bytes": 21909,
     "thumbs": {
-     "front": "thumbs/technology-fastest-not-shortest-front.webp?v=f3b888898d77",
-     "back": "thumbs/technology-fastest-not-shortest-back.webp?v=f3b888898d77"
+     "front": "thumbs/technology-fastest-not-shortest-front.webp?v=8283c7515248",
+     "back": "thumbs/technology-fastest-not-shortest-back.webp?v=8283c7515248"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -249933,8 +249933,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-fire-contains-methane.html?v=2af5db4ed7db",
     "bytes": 22703,
     "thumbs": {
-     "front": "thumbs/technology-fire-contains-methane-front.webp?v=ed95ccc2dd9d",
-     "back": "thumbs/technology-fire-contains-methane-back.webp?v=ed95ccc2dd9d"
+     "front": "thumbs/technology-fire-contains-methane-front.webp?v=d34b6965875d",
+     "back": "thumbs/technology-fire-contains-methane-back.webp?v=d34b6965875d"
     }
    },
    "source": "Geopop, “La \"Porta dell'Inferno\", come si è formata e perché dopo 50 anni brucia nel deserto in Turkmenistan?” (YouTube, 2021)",
@@ -249976,15 +249976,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-five-times-downforce.html?v=5a7e8e8044ce",
     "bytes": 17322,
     "thumbs": {
-     "front": "thumbs/technology-five-times-downforce-front.webp?v=281b7f3971dd",
-     "back": "thumbs/technology-five-times-downforce-back.webp?v=281b7f3971dd",
+     "front": "thumbs/technology-five-times-downforce-front.webp?v=4f4fff7637ce",
+     "back": "thumbs/technology-five-times-downforce-back.webp?v=4f4fff7637ce",
      "ringed": {
-      "front": "thumbs/technology-five-times-downforce-ringed-front.webp?v=81bd8b3431f5",
-      "back": "thumbs/technology-five-times-downforce-ringed-back.webp?v=81bd8b3431f5"
+      "front": "thumbs/technology-five-times-downforce-ringed-front.webp?v=c5fe62507bcf",
+      "back": "thumbs/technology-five-times-downforce-ringed-back.webp?v=c5fe62507bcf"
      },
      "ringed_day": {
-      "front": "thumbs/technology-five-times-downforce-ringed-day-front.webp?v=81bd8b3431f5",
-      "back": "thumbs/technology-five-times-downforce-ringed-day-back.webp?v=81bd8b3431f5"
+      "front": "thumbs/technology-five-times-downforce-ringed-day-front.webp?v=c5fe62507bcf",
+      "back": "thumbs/technology-five-times-downforce-ringed-day-back.webp?v=c5fe62507bcf"
      }
     }
    },
@@ -250027,8 +250027,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-flip-pivoting-fixtures.html?v=7a108ee8cc83",
     "bytes": 8791,
     "thumbs": {
-     "front": "thumbs/technology-flip-pivoting-fixtures-front.webp?v=5588fccbee73",
-     "back": "thumbs/technology-flip-pivoting-fixtures-back.webp?v=5588fccbee73"
+     "front": "thumbs/technology-flip-pivoting-fixtures-front.webp?v=55d8f1622cab",
+     "back": "thumbs/technology-flip-pivoting-fixtures-back.webp?v=55d8f1622cab"
     }
    },
    "source": "Geopop, “Come funziona la manovra della FLIP, la \"nave\" che si immergeva in verticale sul mare” (YouTube, 2024)",
@@ -250069,8 +250069,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-flip-vertical-stability.html?v=664630f94f60",
     "bytes": 8741,
     "thumbs": {
-     "front": "thumbs/technology-flip-vertical-stability-front.webp?v=2647a38d9ff6",
-     "back": "thumbs/technology-flip-vertical-stability-back.webp?v=2647a38d9ff6"
+     "front": "thumbs/technology-flip-vertical-stability-front.webp?v=3494ba7e0ef9",
+     "back": "thumbs/technology-flip-vertical-stability-back.webp?v=3494ba7e0ef9"
     }
    },
    "source": "Geopop, “Come funziona la manovra della FLIP, la \"nave\" che si immergeva in verticale sul mare” (YouTube, 2024)",
@@ -250112,8 +250112,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-folding-the-steel.html?v=dc24274cb934",
     "bytes": 22415,
     "thumbs": {
-     "front": "thumbs/technology-folding-the-steel-front.webp?v=dfe44837bd65",
-     "back": "thumbs/technology-folding-the-steel-back.webp?v=dfe44837bd65"
+     "front": "thumbs/technology-folding-the-steel-front.webp?v=7b76fbb3cd14",
+     "back": "thumbs/technology-folding-the-steel-back.webp?v=7b76fbb3cd14"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -250155,8 +250155,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-fukushima-sea-wall.html?v=86c7695af231",
     "bytes": 8787,
     "thumbs": {
-     "front": "thumbs/technology-fukushima-sea-wall-front.webp?v=b4b13b451599",
-     "back": "thumbs/technology-fukushima-sea-wall-back.webp?v=b4b13b451599"
+     "front": "thumbs/technology-fukushima-sea-wall-front.webp?v=b57ffc0c25ed",
+     "back": "thumbs/technology-fukushima-sea-wall-back.webp?v=b57ffc0c25ed"
     }
    },
    "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
@@ -250198,8 +250198,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-google-googol-name.html?v=9503d74c92e6",
     "bytes": 7133,
     "thumbs": {
-     "front": "thumbs/technology-google-googol-name-front.webp?v=7b663dff9121",
-     "back": "thumbs/technology-google-googol-name-back.webp?v=7b663dff9121"
+     "front": "thumbs/technology-google-googol-name-front.webp?v=a84d67a2be18",
+     "back": "thumbs/technology-google-googol-name-back.webp?v=a84d67a2be18"
     }
    },
    "source": "Geopop, “Ma perché #google si chiama così? #scienza #science #geopop #tech #informatica” (YouTube, 2024)",
@@ -250240,8 +250240,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-gps-light-rose.html?v=145ad80e54b5",
     "bytes": 19370,
     "thumbs": {
-     "front": "thumbs/technology-gps-light-rose-front.webp?v=edb9f3087377",
-     "back": "thumbs/technology-gps-light-rose-back.webp?v=edb9f3087377"
+     "front": "thumbs/technology-gps-light-rose-front.webp?v=7ef7945d3688",
+     "back": "thumbs/technology-gps-light-rose-back.webp?v=7ef7945d3688"
     }
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
@@ -250283,8 +250283,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-graphene-bionic-limbs.html?v=a2724d94a3d4",
     "bytes": 14123,
     "thumbs": {
-     "front": "thumbs/technology-graphene-bionic-limbs-front.webp?v=e7301e61c442",
-     "back": "thumbs/technology-graphene-bionic-limbs-back.webp?v=e7301e61c442"
+     "front": "thumbs/technology-graphene-bionic-limbs-front.webp?v=95c3e1814feb",
+     "back": "thumbs/technology-graphene-bionic-limbs-back.webp?v=95c3e1814feb"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -250326,8 +250326,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-graphene-desalination.html?v=5d0d39a98ccd",
     "bytes": 9311,
     "thumbs": {
-     "front": "thumbs/technology-graphene-desalination-front.webp?v=c6a9d1f5f8ca",
-     "back": "thumbs/technology-graphene-desalination-back.webp?v=c6a9d1f5f8ca"
+     "front": "thumbs/technology-graphene-desalination-front.webp?v=dc6fd70108eb",
+     "back": "thumbs/technology-graphene-desalination-back.webp?v=dc6fd70108eb"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -250368,8 +250368,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-graphene-fast-charge.html?v=6012f1f60070",
     "bytes": 15726,
     "thumbs": {
-     "front": "thumbs/technology-graphene-fast-charge-front.webp?v=71568a04fd02",
-     "back": "thumbs/technology-graphene-fast-charge-back.webp?v=71568a04fd02"
+     "front": "thumbs/technology-graphene-fast-charge-front.webp?v=6748ea7dde48",
+     "back": "thumbs/technology-graphene-fast-charge-back.webp?v=6748ea7dde48"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -250411,8 +250411,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-graphene-flagship-billion.html?v=f9422f61e3e7",
     "bytes": 6268,
     "thumbs": {
-     "front": "thumbs/technology-graphene-flagship-billion-front.webp?v=8f2b79689841",
-     "back": "thumbs/technology-graphene-flagship-billion-back.webp?v=8f2b79689841"
+     "front": "thumbs/technology-graphene-flagship-billion-front.webp?v=bf478d8ac6a9",
+     "back": "thumbs/technology-graphene-flagship-billion-back.webp?v=bf478d8ac6a9"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -250454,8 +250454,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-graphene-plastic-century.html?v=ee188c00b490",
     "bytes": 18972,
     "thumbs": {
-     "front": "thumbs/technology-graphene-plastic-century-front.webp?v=0566383bc755",
-     "back": "thumbs/technology-graphene-plastic-century-back.webp?v=0566383bc755"
+     "front": "thumbs/technology-graphene-plastic-century-front.webp?v=51735e51e303",
+     "back": "thumbs/technology-graphene-plastic-century-back.webp?v=51735e51e303"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -250498,15 +250498,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-gripper-costs-cents.html?v=9a54e6d17e85",
     "bytes": 8727,
     "thumbs": {
-     "front": "thumbs/technology-gripper-costs-cents-front.webp?v=2d57d98281da",
-     "back": "thumbs/technology-gripper-costs-cents-back.webp?v=2d57d98281da",
+     "front": "thumbs/technology-gripper-costs-cents-front.webp?v=6ca3a6a9ef37",
+     "back": "thumbs/technology-gripper-costs-cents-back.webp?v=6ca3a6a9ef37",
      "ringed": {
-      "front": "thumbs/technology-gripper-costs-cents-ringed-front.webp?v=c9f4e61faf02",
-      "back": "thumbs/technology-gripper-costs-cents-ringed-back.webp?v=c9f4e61faf02"
+      "front": "thumbs/technology-gripper-costs-cents-ringed-front.webp?v=26f2af7a8f30",
+      "back": "thumbs/technology-gripper-costs-cents-ringed-back.webp?v=26f2af7a8f30"
      },
      "ringed_day": {
-      "front": "thumbs/technology-gripper-costs-cents-ringed-day-front.webp?v=c9f4e61faf02",
-      "back": "thumbs/technology-gripper-costs-cents-ringed-day-back.webp?v=c9f4e61faf02"
+      "front": "thumbs/technology-gripper-costs-cents-ringed-day-front.webp?v=26f2af7a8f30",
+      "back": "thumbs/technology-gripper-costs-cents-ringed-day-back.webp?v=26f2af7a8f30"
      }
     }
    },
@@ -250549,8 +250549,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-heat-pump-savings.html?v=141d2172a1df",
     "bytes": 9703,
     "thumbs": {
-     "front": "thumbs/technology-heat-pump-savings-front.webp?v=0d27184939e8",
-     "back": "thumbs/technology-heat-pump-savings-back.webp?v=0d27184939e8"
+     "front": "thumbs/technology-heat-pump-savings-front.webp?v=3e11a770760c",
+     "back": "thumbs/technology-heat-pump-savings-back.webp?v=3e11a770760c"
     }
    },
    "source": "Geopop, “RISPARMIARE SULLE BOLLETTE SFRUTTANDO IL CALORE DELLA TERRA - Impianti Geotermici” (YouTube, 2020)",
@@ -250591,8 +250591,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-hoover-dam-blocks.html?v=3292a38a1b37",
     "bytes": 18119,
     "thumbs": {
-     "front": "thumbs/technology-hoover-dam-blocks-front.webp?v=19525c512590",
-     "back": "thumbs/technology-hoover-dam-blocks-back.webp?v=19525c512590"
+     "front": "thumbs/technology-hoover-dam-blocks-front.webp?v=76746e169a2c",
+     "back": "thumbs/technology-hoover-dam-blocks-back.webp?v=76746e169a2c"
     }
    },
    "source": "US Bureau of Reclamation, “Hoover Dam: Concrete”",
@@ -250640,8 +250640,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-human-hair-mechanism.html?v=a4bd8d504a93",
     "bytes": 9164,
     "thumbs": {
-     "front": "thumbs/technology-human-hair-mechanism-front.webp?v=bc68a99e5e96",
-     "back": "thumbs/technology-human-hair-mechanism-back.webp?v=bc68a99e5e96"
+     "front": "thumbs/technology-human-hair-mechanism-front.webp?v=6f17f70c2395",
+     "back": "thumbs/technology-human-hair-mechanism-back.webp?v=6f17f70c2395"
     }
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
@@ -250683,8 +250683,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-hydrogen-plugs-holes.html?v=50826b7e247b",
     "bytes": 26559,
     "thumbs": {
-     "front": "thumbs/technology-hydrogen-plugs-holes-front.webp?v=94bf537a4bad",
-     "back": "thumbs/technology-hydrogen-plugs-holes-back.webp?v=94bf537a4bad"
+     "front": "thumbs/technology-hydrogen-plugs-holes-front.webp?v=d1235e203878",
+     "back": "thumbs/technology-hydrogen-plugs-holes-back.webp?v=d1235e203878"
     }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
@@ -250726,8 +250726,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-induction-cassette-press.html?v=e931a118266e",
     "bytes": 8807,
     "thumbs": {
-     "front": "thumbs/technology-induction-cassette-press-front.webp?v=463b9c0a7521",
-     "back": "thumbs/technology-induction-cassette-press-back.webp?v=463b9c0a7521"
+     "front": "thumbs/technology-induction-cassette-press-front.webp?v=83675c54a1b8",
+     "back": "thumbs/technology-induction-cassette-press-back.webp?v=83675c54a1b8"
     }
    },
    "source": "Geopop, “Consuma più un piano a induzione o un piano a gas? Abbiamo fatto un test per scoprirlo” (YouTube, 2025)",
@@ -250769,8 +250769,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-induction-foil-stick.html?v=89b5eec6abef",
     "bytes": 20470,
     "thumbs": {
-     "front": "thumbs/technology-induction-foil-stick-front.webp?v=9c442c319b1f",
-     "back": "thumbs/technology-induction-foil-stick-back.webp?v=9c442c319b1f"
+     "front": "thumbs/technology-induction-foil-stick-front.webp?v=efba097a3ad0",
+     "back": "thumbs/technology-induction-foil-stick-back.webp?v=efba097a3ad0"
     }
    },
    "source": "Geopop, “Apriamo una sigaretta con tabacco riscaldato in laboratorio” (YouTube, 2024)",
@@ -250811,8 +250811,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-induction-it-control.html?v=37e1b16b7b23",
     "bytes": 13749,
     "thumbs": {
-     "front": "thumbs/technology-induction-it-control-front.webp?v=e70ecfca6a3b",
-     "back": "thumbs/technology-induction-it-control-back.webp?v=e70ecfca6a3b"
+     "front": "thumbs/technology-induction-it-control-front.webp?v=c57e42ab2055",
+     "back": "thumbs/technology-induction-it-control-back.webp?v=c57e42ab2055"
     }
    },
    "source": "Geopop, “Consuma più un piano a induzione o un piano a gas? Abbiamo fatto un test per scoprirlo” (YouTube, 2025)",
@@ -250854,8 +250854,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-induction-magnetic-field.html?v=11f299c6f3ab",
     "bytes": 13131,
     "thumbs": {
-     "front": "thumbs/technology-induction-magnetic-field-front.webp?v=b759493d9aa1",
-     "back": "thumbs/technology-induction-magnetic-field-back.webp?v=b759493d9aa1"
+     "front": "thumbs/technology-induction-magnetic-field-front.webp?v=7e83b588e403",
+     "back": "thumbs/technology-induction-magnetic-field-back.webp?v=7e83b588e403"
     }
    },
    "source": "Geopop, “Consuma più un piano a induzione o un piano a gas? Abbiamo fatto un test per scoprirlo” (YouTube, 2025)",
@@ -250897,8 +250897,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-iron-armor-capacitance.html?v=d389c0711266",
     "bytes": 8175,
     "thumbs": {
-     "front": "thumbs/technology-iron-armor-capacitance-front.webp?v=6e6ee2a24aa4",
-     "back": "thumbs/technology-iron-armor-capacitance-back.webp?v=6e6ee2a24aa4"
+     "front": "thumbs/technology-iron-armor-capacitance-front.webp?v=51bb5f0af236",
+     "back": "thumbs/technology-iron-armor-capacitance-back.webp?v=51bb5f0af236"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -250940,8 +250940,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-italy-free-route.html?v=b747f866c5d4",
     "bytes": 9009,
     "thumbs": {
-     "front": "thumbs/technology-italy-free-route-front.webp?v=8ce6d9dd70d5",
-     "back": "thumbs/technology-italy-free-route-back.webp?v=8ce6d9dd70d5"
+     "front": "thumbs/technology-italy-free-route-front.webp?v=a3d5f638ebdd",
+     "back": "thumbs/technology-italy-free-route-back.webp?v=a3d5f638ebdd"
     }
    },
    "source": "Geopop, “Dentro una Torre di controllo, come si gestisce il traffico aereo in Italia” (YouTube, 2025)",
@@ -250983,8 +250983,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-iter-eiffel-weight.html?v=f8916edda55d",
     "bytes": 7674,
     "thumbs": {
-     "front": "thumbs/technology-iter-eiffel-weight-front.webp?v=8357147c1bbc",
-     "back": "thumbs/technology-iter-eiffel-weight-back.webp?v=8357147c1bbc"
+     "front": "thumbs/technology-iter-eiffel-weight-front.webp?v=a2851ef1363b",
+     "back": "thumbs/technology-iter-eiffel-weight-back.webp?v=a2851ef1363b"
     }
    },
    "source": "Geopop, “Fusione nucleare: quando terminerà il progetto ITER e avremo i primi reattori a energia pulita?” (YouTube, 2021)",
@@ -251992,8 +251992,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-load-redistribution-towers.html?v=0931e9d01e1e",
     "bytes": 9635,
     "thumbs": {
-     "front": "thumbs/technology-load-redistribution-towers-front.webp?v=138b984a1c42",
-     "back": "thumbs/technology-load-redistribution-towers-back.webp?v=138b984a1c42"
+     "front": "thumbs/technology-load-redistribution-towers-front.webp?v=174d3fd1aeac",
+     "back": "thumbs/technology-load-redistribution-towers-back.webp?v=174d3fd1aeac"
     }
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
@@ -252035,8 +252035,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-louvre-blind-spots.html?v=ec77abf371a7",
     "bytes": 7725,
     "thumbs": {
-     "front": "thumbs/technology-louvre-blind-spots-front.webp?v=d3446f25a2bb",
-     "back": "thumbs/technology-louvre-blind-spots-back.webp?v=d3446f25a2bb"
+     "front": "thumbs/technology-louvre-blind-spots-front.webp?v=07a419c0ae86",
+     "back": "thumbs/technology-louvre-blind-spots-back.webp?v=07a419c0ae86"
     }
    },
    "source": "Geopop, “Furto di gioielli in pieno giorno al Louvre, com'è stato possibile? L’inedita ricostruzione 3D” (YouTube, 2025)",
@@ -252077,8 +252077,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-low-pressure-lifting.html?v=ab8c1ca0e38e",
     "bytes": 6951,
     "thumbs": {
-     "front": "thumbs/technology-low-pressure-lifting-front.webp?v=42df2175f77a",
-     "back": "thumbs/technology-low-pressure-lifting-back.webp?v=42df2175f77a"
+     "front": "thumbs/technology-low-pressure-lifting-front.webp?v=81754bda452a",
+     "back": "thumbs/technology-low-pressure-lifting-back.webp?v=81754bda452a"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -252498,8 +252498,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-material-fatigue.html?v=60ce31a881b2",
     "bytes": 23657,
     "thumbs": {
-     "front": "thumbs/technology-material-fatigue-front.webp?v=a739321c1cce",
-     "back": "thumbs/technology-material-fatigue-back.webp?v=a739321c1cce"
+     "front": "thumbs/technology-material-fatigue-front.webp?v=aae47a96c54e",
+     "back": "thumbs/technology-material-fatigue-back.webp?v=aae47a96c54e"
     }
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
@@ -252540,8 +252540,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-messina-record-span.html?v=9e99a759aaa8",
     "bytes": 17850,
     "thumbs": {
-     "front": "thumbs/technology-messina-record-span-front.webp?v=5b882307c92e",
-     "back": "thumbs/technology-messina-record-span-back.webp?v=5b882307c92e"
+     "front": "thumbs/technology-messina-record-span-front.webp?v=d3024537c707",
+     "back": "thumbs/technology-messina-record-span-back.webp?v=d3024537c707"
     }
    },
    "source": "Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020)",
@@ -252583,8 +252583,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-micromouse-diagonal-blinders.html?v=d5731e3078ca",
     "bytes": 11390,
     "thumbs": {
-     "front": "thumbs/technology-micromouse-diagonal-blinders-front.webp?v=5fbd186e7d25",
-     "back": "thumbs/technology-micromouse-diagonal-blinders-back.webp?v=5fbd186e7d25"
+     "front": "thumbs/technology-micromouse-diagonal-blinders-front.webp?v=ed7e130a59bf",
+     "back": "thumbs/technology-micromouse-diagonal-blinders-back.webp?v=ed7e130a59bf"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -252626,8 +252626,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-micromouse-diagonal-cut-15.html?v=5994c3f79972",
     "bytes": 29386,
     "thumbs": {
-     "front": "thumbs/technology-micromouse-diagonal-cut-15-front.webp?v=2af032d846c6",
-     "back": "thumbs/technology-micromouse-diagonal-cut-15-back.webp?v=2af032d846c6"
+     "front": "thumbs/technology-micromouse-diagonal-cut-15-front.webp?v=8af3bca7cdd2",
+     "back": "thumbs/technology-micromouse-diagonal-cut-15-back.webp?v=8af3bca7cdd2"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -252670,8 +252670,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-micromouse-diagonals-16.html?v=3fa001dd0ca6",
     "bytes": 9631,
     "thumbs": {
-     "front": "thumbs/technology-micromouse-diagonals-16-front.webp?v=11ea0cd4e225",
-     "back": "thumbs/technology-micromouse-diagonals-16-back.webp?v=11ea0cd4e225"
+     "front": "thumbs/technology-micromouse-diagonals-16-front.webp?v=700b6a0e33db",
+     "back": "thumbs/technology-micromouse-diagonals-16-back.webp?v=700b6a0e33db"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -252713,8 +252713,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-micromouse-fan-grip.html?v=e2ada282ae8d",
     "bytes": 30916,
     "thumbs": {
-     "front": "thumbs/technology-micromouse-fan-grip-front.webp?v=3d0b51907cfe",
-     "back": "thumbs/technology-micromouse-fan-grip-back.webp?v=3d0b51907cfe"
+     "front": "thumbs/technology-micromouse-fan-grip-front.webp?v=d007caeefc0e",
+     "back": "thumbs/technology-micromouse-fan-grip-back.webp?v=d007caeefc0e"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -252756,8 +252756,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-micromouse-navigation-speed.html?v=cc975c067b76",
     "bytes": 13161,
     "thumbs": {
-     "front": "thumbs/technology-micromouse-navigation-speed-front.webp?v=d91e7c8125b9",
-     "back": "thumbs/technology-micromouse-navigation-speed-back.webp?v=d91e7c8125b9"
+     "front": "thumbs/technology-micromouse-navigation-speed-front.webp?v=0cd73bfbed98",
+     "back": "thumbs/technology-micromouse-navigation-speed-back.webp?v=0cd73bfbed98"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -252799,8 +252799,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-milk-carton-layers.html?v=70f4d901b51b",
     "bytes": 13696,
     "thumbs": {
-     "front": "thumbs/technology-milk-carton-layers-front.webp?v=91287a85593f",
-     "back": "thumbs/technology-milk-carton-layers-back.webp?v=91287a85593f"
+     "front": "thumbs/technology-milk-carton-layers-front.webp?v=ad549c83c37f",
+     "back": "thumbs/technology-milk-carton-layers-back.webp?v=ad549c83c37f"
     }
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
@@ -252843,8 +252843,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-morandi-rusted-cables.html?v=4abe008fd5f1",
     "bytes": 6820,
     "thumbs": {
-     "front": "thumbs/technology-morandi-rusted-cables-front.webp?v=53c2158b12a4",
-     "back": "thumbs/technology-morandi-rusted-cables-back.webp?v=53c2158b12a4"
+     "front": "thumbs/technology-morandi-rusted-cables-front.webp?v=c8dc67f2c5f0",
+     "back": "thumbs/technology-morandi-rusted-cables-back.webp?v=c8dc67f2c5f0"
     }
    },
    "source": "Geopop, “Il crollo del Ponte Morandi a Genova, l'inedita ricostruzione video in 3D al momento del collasso” (YouTube, 2022)",
@@ -252885,8 +252885,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-motogp-braking-distance.html?v=2409016ad31e",
     "bytes": 9295,
     "thumbs": {
-     "front": "thumbs/technology-motogp-braking-distance-front.webp?v=7207d0b4e3db",
-     "back": "thumbs/technology-motogp-braking-distance-back.webp?v=7207d0b4e3db"
+     "front": "thumbs/technology-motogp-braking-distance-front.webp?v=4169e35992fa",
+     "back": "thumbs/technology-motogp-braking-distance-back.webp?v=4169e35992fa"
     }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
@@ -252928,8 +252928,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-motogp-power-weight.html?v=4bc341d3804d",
     "bytes": 18963,
     "thumbs": {
-     "front": "thumbs/technology-motogp-power-weight-front.webp?v=623d7b340504",
-     "back": "thumbs/technology-motogp-power-weight-back.webp?v=623d7b340504"
+     "front": "thumbs/technology-motogp-power-weight-front.webp?v=4a36f8d304fc",
+     "back": "thumbs/technology-motogp-power-weight-back.webp?v=4a36f8d304fc"
     }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
@@ -252971,8 +252971,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-neutral-temperature-welding.html?v=f959b095d0a8",
     "bytes": 10009,
     "thumbs": {
-     "front": "thumbs/technology-neutral-temperature-welding-front.webp?v=92175dc49781",
-     "back": "thumbs/technology-neutral-temperature-welding-back.webp?v=92175dc49781"
+     "front": "thumbs/technology-neutral-temperature-welding-front.webp?v=ddc63eef176d",
+     "back": "thumbs/technology-neutral-temperature-welding-back.webp?v=ddc63eef176d"
     }
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
@@ -253014,8 +253014,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-night-weld-ranking.html?v=9e3c4a0f42dc",
     "bytes": 13845,
     "thumbs": {
-     "front": "thumbs/technology-night-weld-ranking-front.webp?v=733797a0af92",
-     "back": "thumbs/technology-night-weld-ranking-back.webp?v=733797a0af92"
+     "front": "thumbs/technology-night-weld-ranking-front.webp?v=f380b7977ebe",
+     "back": "thumbs/technology-night-weld-ranking-back.webp?v=f380b7977ebe"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -253056,8 +253056,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-night-yard-rovers.html?v=f8eec2719494",
     "bytes": 9069,
     "thumbs": {
-     "front": "thumbs/technology-night-yard-rovers-front.webp?v=cb44479c4738",
-     "back": "thumbs/technology-night-yard-rovers-back.webp?v=cb44479c4738"
+     "front": "thumbs/technology-night-yard-rovers-front.webp?v=ca1f17916a14",
+     "back": "thumbs/technology-night-yard-rovers-back.webp?v=ca1f17916a14"
     }
    },
    "source": "Geopop, “In uno dei cantieri più grandi d’Europa per assistere alla costruzione di una nave di più 300 m” (YouTube, 2024)",
@@ -253098,8 +253098,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-no-continuous-wire.html?v=87c2c9ba3fb9",
     "bytes": 8318,
     "thumbs": {
-     "front": "thumbs/technology-no-continuous-wire-front.webp?v=8996f6413c24",
-     "back": "thumbs/technology-no-continuous-wire-back.webp?v=8996f6413c24"
+     "front": "thumbs/technology-no-continuous-wire-front.webp?v=1c4edb4ec419",
+     "back": "thumbs/technology-no-continuous-wire-back.webp?v=1c4edb4ec419"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -253142,8 +253142,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-nordic-ground-heat.html?v=2871d9ea48ae",
     "bytes": 6762,
     "thumbs": {
-     "front": "thumbs/technology-nordic-ground-heat-front.webp?v=299ff929af79",
-     "back": "thumbs/technology-nordic-ground-heat-back.webp?v=299ff929af79"
+     "front": "thumbs/technology-nordic-ground-heat-front.webp?v=1b9b04a97622",
+     "back": "thumbs/technology-nordic-ground-heat-back.webp?v=1b9b04a97622"
     }
    },
    "source": "Geopop, “RISPARMIARE SULLE BOLLETTE SFRUTTANDO IL CALORE DELLA TERRA - Impianti Geotermici” (YouTube, 2020)",
@@ -253185,8 +253185,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-not-a-flamethrower-2.html?v=ec452fc2c66b",
     "bytes": 10566,
     "thumbs": {
-     "front": "thumbs/technology-not-a-flamethrower-2-front.webp?v=0d9f97e2d37e",
-     "back": "thumbs/technology-not-a-flamethrower-2-back.webp?v=0d9f97e2d37e"
+     "front": "thumbs/technology-not-a-flamethrower-2-front.webp?v=75beabf1b88a",
+     "back": "thumbs/technology-not-a-flamethrower-2-back.webp?v=75beabf1b88a"
     }
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
@@ -253228,8 +253228,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-octane-knock-resistance.html?v=4cfa4d5e858c",
     "bytes": 13394,
     "thumbs": {
-     "front": "thumbs/technology-octane-knock-resistance-front.webp?v=90800508571a",
-     "back": "thumbs/technology-octane-knock-resistance-back.webp?v=90800508571a"
+     "front": "thumbs/technology-octane-knock-resistance-front.webp?v=5b73cab21f18",
+     "back": "thumbs/technology-octane-knock-resistance-back.webp?v=5b73cab21f18"
     }
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
@@ -253270,8 +253270,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-old-solar-train.html?v=6bcfbbbb927e",
     "bytes": 10467,
     "thumbs": {
-     "front": "thumbs/technology-old-solar-train-front.webp?v=a7a0a2271493",
-     "back": "thumbs/technology-old-solar-train-back.webp?v=a7a0a2271493"
+     "front": "thumbs/technology-old-solar-train-front.webp?v=88d996e1c7f6",
+     "back": "thumbs/technology-old-solar-train-back.webp?v=88d996e1c7f6"
     }
    },
    "source": "Geopop, “Il primo treno solare” (YouTube, 2026)",
@@ -253684,8 +253684,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-one-hammer-tunnel.html?v=084b7f51a8ed",
     "bytes": 10689,
     "thumbs": {
-     "front": "thumbs/technology-one-hammer-tunnel-front.webp?v=df639ba23ff6",
-     "back": "thumbs/technology-one-hammer-tunnel-back.webp?v=df639ba23ff6"
+     "front": "thumbs/technology-one-hammer-tunnel-front.webp?v=8cf5e62a9eef",
+     "back": "thumbs/technology-one-hammer-tunnel-back.webp?v=8cf5e62a9eef"
     }
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
@@ -253727,8 +253727,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-onion-hops-anonymity.html?v=f3377a869120",
     "bytes": 12962,
     "thumbs": {
-     "front": "thumbs/technology-onion-hops-anonymity-front.webp?v=0d6d060f923b",
-     "back": "thumbs/technology-onion-hops-anonymity-back.webp?v=0d6d060f923b"
+     "front": "thumbs/technology-onion-hops-anonymity-front.webp?v=dde2a0098f4d",
+     "back": "thumbs/technology-onion-hops-anonymity-back.webp?v=dde2a0098f4d"
     }
    },
    "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
@@ -253770,8 +253770,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-parbuckling-winch-cables.html?v=cc54b32664fd",
     "bytes": 9200,
     "thumbs": {
-     "front": "thumbs/technology-parbuckling-winch-cables-front.webp?v=9f6687b898ce",
-     "back": "thumbs/technology-parbuckling-winch-cables-back.webp?v=9f6687b898ce"
+     "front": "thumbs/technology-parbuckling-winch-cables-front.webp?v=73839d306490",
+     "back": "thumbs/technology-parbuckling-winch-cables-back.webp?v=73839d306490"
     }
    },
    "source": "Geopop, “Costa Concordia, la ricostruzione del naufragio dal momento dell’impatto alla rimozione del relitto” (YouTube, 2022)",
@@ -253890,8 +253890,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-pier-magnitude-seven.html?v=9c086f2e7742",
     "bytes": 8040,
     "thumbs": {
-     "front": "thumbs/technology-pier-magnitude-seven-front.webp?v=dbebbe195cd2",
-     "back": "thumbs/technology-pier-magnitude-seven-back.webp?v=dbebbe195cd2"
+     "front": "thumbs/technology-pier-magnitude-seven-front.webp?v=1441851ff774",
+     "back": "thumbs/technology-pier-magnitude-seven-back.webp?v=1441851ff774"
     }
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
@@ -253934,8 +253934,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-predictable-safing.html?v=dc522cd08931",
     "bytes": 9803,
     "thumbs": {
-     "front": "thumbs/technology-predictable-safing-front.webp?v=a937f43e8f93",
-     "back": "thumbs/technology-predictable-safing-back.webp?v=a937f43e8f93"
+     "front": "thumbs/technology-predictable-safing-front.webp?v=a0d5b771163a",
+     "back": "thumbs/technology-predictable-safing-back.webp?v=a0d5b771163a"
     }
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
@@ -253977,8 +253977,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-printed-micro-machines.html?v=085b19075ba8",
     "bytes": 9534,
     "thumbs": {
-     "front": "thumbs/technology-printed-micro-machines-front.webp?v=4734447e70f9",
-     "back": "thumbs/technology-printed-micro-machines-back.webp?v=4734447e70f9"
+     "front": "thumbs/technology-printed-micro-machines-front.webp?v=f11f1496e2e6",
+     "back": "thumbs/technology-printed-micro-machines-back.webp?v=f11f1496e2e6"
     }
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
@@ -254020,8 +254020,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-punctured-vine-robot.html?v=e41d7a172715",
     "bytes": 10292,
     "thumbs": {
-     "front": "thumbs/technology-punctured-vine-robot-front.webp?v=bc2783372e74",
-     "back": "thumbs/technology-punctured-vine-robot-back.webp?v=bc2783372e74"
+     "front": "thumbs/technology-punctured-vine-robot-front.webp?v=6e1bd1b6baee",
+     "back": "thumbs/technology-punctured-vine-robot-back.webp?v=6e1bd1b6baee"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -254063,8 +254063,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-quake-prevention-pays.html?v=e66ee6ae94b5",
     "bytes": 8706,
     "thumbs": {
-     "front": "thumbs/technology-quake-prevention-pays-front.webp?v=d2bacd42f010",
-     "back": "thumbs/technology-quake-prevention-pays-back.webp?v=d2bacd42f010"
+     "front": "thumbs/technology-quake-prevention-pays-front.webp?v=d5b302c63528",
+     "back": "thumbs/technology-quake-prevention-pays-back.webp?v=d5b302c63528"
     }
    },
    "source": "Geopop, “Terremoti in Giappone - come prevenire i disastri del rischio sismico con l'ingegneria” (YouTube, 2021)",
@@ -254104,8 +254104,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-quantum-fewer-steps.html?v=d928ef1f1a71",
     "bytes": 19201,
     "thumbs": {
-     "front": "thumbs/technology-quantum-fewer-steps-front.webp?v=3dcb91a0d5c5",
-     "back": "thumbs/technology-quantum-fewer-steps-back.webp?v=3dcb91a0d5c5"
+     "front": "thumbs/technology-quantum-fewer-steps-front.webp?v=3d167963093f",
+     "back": "thumbs/technology-quantum-fewer-steps-back.webp?v=3d167963093f"
     }
    },
    "source": "Veritasium, “How Does a Quantum Computer Work?” (YouTube, 2013)",
@@ -254147,8 +254147,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rail-expansion-gaps.html?v=38023437849c",
     "bytes": 7487,
     "thumbs": {
-     "front": "thumbs/technology-rail-expansion-gaps-front.webp?v=b3be5fb1cbc0",
-     "back": "thumbs/technology-rail-expansion-gaps-back.webp?v=b3be5fb1cbc0"
+     "front": "thumbs/technology-rail-expansion-gaps-front.webp?v=d3469278d3c0",
+     "back": "thumbs/technology-rail-expansion-gaps-back.webp?v=d3469278d3c0"
     }
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
@@ -254190,8 +254190,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rail-neutral-temperature.html?v=3d02a57c0cb1",
     "bytes": 9322,
     "thumbs": {
-     "front": "thumbs/technology-rail-neutral-temperature-front.webp?v=f23f638b0f2a",
-     "back": "thumbs/technology-rail-neutral-temperature-back.webp?v=f23f638b0f2a"
+     "front": "thumbs/technology-rail-neutral-temperature-front.webp?v=c239a0df053a",
+     "back": "thumbs/technology-rail-neutral-temperature-back.webp?v=c239a0df053a"
     }
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
@@ -254233,8 +254233,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rainy-summer-hydro.html?v=ecbe57839b22",
     "bytes": 8378,
     "thumbs": {
-     "front": "thumbs/technology-rainy-summer-hydro-front.webp?v=d329f58bba05",
-     "back": "thumbs/technology-rainy-summer-hydro-back.webp?v=d329f58bba05"
+     "front": "thumbs/technology-rainy-summer-hydro-front.webp?v=d2157a4a8c13",
+     "back": "thumbs/technology-rainy-summer-hydro-back.webp?v=d2157a4a8c13"
     }
    },
    "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
@@ -254276,8 +254276,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rally-jump-throttle.html?v=5bb5b7c8dfe0",
     "bytes": 12441,
     "thumbs": {
-     "front": "thumbs/technology-rally-jump-throttle-front.webp?v=bede2957d6e4",
-     "back": "thumbs/technology-rally-jump-throttle-back.webp?v=bede2957d6e4"
+     "front": "thumbs/technology-rally-jump-throttle-front.webp?v=6d961d4b14d1",
+     "back": "thumbs/technology-rally-jump-throttle-back.webp?v=6d961d4b14d1"
     }
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
@@ -254707,8 +254707,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rbmk-crane-dome.html?v=7355b314e6c5",
     "bytes": 9940,
     "thumbs": {
-     "front": "thumbs/technology-rbmk-crane-dome-front.webp?v=404a2081663a",
-     "back": "thumbs/technology-rbmk-crane-dome-back.webp?v=404a2081663a"
+     "front": "thumbs/technology-rbmk-crane-dome-front.webp?v=d10c3d12a7cd",
+     "back": "thumbs/technology-rbmk-crane-dome-back.webp?v=d10c3d12a7cd"
     }
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
@@ -255615,8 +255615,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-relay-maze-brain.html?v=204469e67c27",
     "bytes": 9788,
     "thumbs": {
-     "front": "thumbs/technology-relay-maze-brain-front.webp?v=7281c731fce3",
-     "back": "thumbs/technology-relay-maze-brain-back.webp?v=7281c731fce3"
+     "front": "thumbs/technology-relay-maze-brain-front.webp?v=f1b94f71751a",
+     "back": "thumbs/technology-relay-maze-brain-back.webp?v=f1b94f71751a"
     }
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
@@ -255658,8 +255658,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rich-get-linked.html?v=a7cce74c0298",
     "bytes": 16536,
     "thumbs": {
-     "front": "thumbs/technology-rich-get-linked-front.webp?v=65fa131c54e7",
-     "back": "thumbs/technology-rich-get-linked-back.webp?v=65fa131c54e7"
+     "front": "thumbs/technology-rich-get-linked-front.webp?v=cee53bd916db",
+     "back": "thumbs/technology-rich-get-linked-back.webp?v=cee53bd916db"
     }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
@@ -255701,8 +255701,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-rotor-sail.html?v=2cf383de2c77",
     "bytes": 20084,
     "thumbs": {
-     "front": "thumbs/technology-rotor-sail-front.webp?v=20d818717b8f",
-     "back": "thumbs/technology-rotor-sail-back.webp?v=20d818717b8f"
+     "front": "thumbs/technology-rotor-sail-front.webp?v=e2f51d0a37df",
+     "back": "thumbs/technology-rotor-sail-back.webp?v=e2f51d0a37df"
     }
    },
    "source": "Veritasium, “Backspin Basketball Flies Off Dam” (YouTube, 2015)",
@@ -255905,8 +255905,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-secretly-blue.html?v=1c03ac262a6a",
     "bytes": 18866,
     "thumbs": {
-     "front": "thumbs/technology-secretly-blue-front.webp?v=f99e2684f29b",
-     "back": "thumbs/technology-secretly-blue-back.webp?v=f99e2684f29b"
+     "front": "thumbs/technology-secretly-blue-front.webp?v=3928d7255b00",
+     "back": "thumbs/technology-secretly-blue-back.webp?v=3928d7255b00"
     }
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
@@ -255948,8 +255948,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-sewer-spoil-removal.html?v=d22193f442ac",
     "bytes": 9436,
     "thumbs": {
-     "front": "thumbs/technology-sewer-spoil-removal-front.webp?v=2fb4c2fd383f",
-     "back": "thumbs/technology-sewer-spoil-removal-back.webp?v=2fb4c2fd383f"
+     "front": "thumbs/technology-sewer-spoil-removal-front.webp?v=f781ef29e37d",
+     "back": "thumbs/technology-sewer-spoil-removal-back.webp?v=f781ef29e37d"
     }
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
@@ -255991,8 +255991,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-sky-airspace-blocks.html?v=bded945b826a",
     "bytes": 7894,
     "thumbs": {
-     "front": "thumbs/technology-sky-airspace-blocks-front.webp?v=64ab58f49519",
-     "back": "thumbs/technology-sky-airspace-blocks-back.webp?v=64ab58f49519"
+     "front": "thumbs/technology-sky-airspace-blocks-front.webp?v=feaabe586b1c",
+     "back": "thumbs/technology-sky-airspace-blocks-back.webp?v=feaabe586b1c"
     }
    },
    "source": "Geopop, “Dentro la cabina dal decollo all’atterraggio - tutto quello che non si vede di un volo di linea” (YouTube, 2025)",
@@ -256034,8 +256034,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-sludge-to-biogas.html?v=cafce118521e",
     "bytes": 22936,
     "thumbs": {
-     "front": "thumbs/technology-sludge-to-biogas-front.webp?v=fa4823b99e4f",
-     "back": "thumbs/technology-sludge-to-biogas-back.webp?v=fa4823b99e4f"
+     "front": "thumbs/technology-sludge-to-biogas-front.webp?v=a3aeb0eb7a5d",
+     "back": "thumbs/technology-sludge-to-biogas-back.webp?v=a3aeb0eb7a5d"
     }
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
@@ -256077,8 +256077,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-smart-road-link.html?v=4b991756bfa8",
     "bytes": 9850,
     "thumbs": {
-     "front": "thumbs/technology-smart-road-link-front.webp?v=2245a4bb0d1f",
-     "back": "thumbs/technology-smart-road-link-back.webp?v=2245a4bb0d1f"
+     "front": "thumbs/technology-smart-road-link-front.webp?v=cc3fa1b50e06",
+     "back": "thumbs/technology-smart-road-link-back.webp?v=cc3fa1b50e06"
     }
    },
    "source": "Geopop, “i motivi dei tempi biblici della Salerno - Reggio Calabria? Sono anche geologici! #shorts” (YouTube, 2022)",
@@ -256119,8 +256119,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-solar-depot-grid.html?v=9e07b7c6ca39",
     "bytes": 21138,
     "thumbs": {
-     "front": "thumbs/technology-solar-depot-grid-front.webp?v=2335ac98cdc4",
-     "back": "thumbs/technology-solar-depot-grid-back.webp?v=2335ac98cdc4"
+     "front": "thumbs/technology-solar-depot-grid-front.webp?v=dfd953538145",
+     "back": "thumbs/technology-solar-depot-grid-back.webp?v=dfd953538145"
     }
    },
    "source": "Geopop, “Il primo treno solare” (YouTube, 2026)",
@@ -256161,8 +256161,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-solar-oil-eroi.html?v=283341c70562",
     "bytes": 5608,
     "thumbs": {
-     "front": "thumbs/technology-solar-oil-eroi-front.webp?v=49337b4e1d4b",
-     "back": "thumbs/technology-solar-oil-eroi-back.webp?v=49337b4e1d4b"
+     "front": "thumbs/technology-solar-oil-eroi-front.webp?v=efdf5dc8850a",
+     "back": "thumbs/technology-solar-oil-eroi-back.webp?v=efdf5dc8850a"
     }
    },
    "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
@@ -256204,8 +256204,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-solar-train-drivetrain.html?v=035a5cfc0ef8",
     "bytes": 12568,
     "thumbs": {
-     "front": "thumbs/technology-solar-train-drivetrain-front.webp?v=364f0c0daa9b",
-     "back": "thumbs/technology-solar-train-drivetrain-back.webp?v=364f0c0daa9b"
+     "front": "thumbs/technology-solar-train-drivetrain-front.webp?v=29209cc644d9",
+     "back": "thumbs/technology-solar-train-drivetrain-back.webp?v=29209cc644d9"
     }
    },
    "source": "Geopop, “Il primo treno solare” (YouTube, 2026)",
@@ -256247,8 +256247,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-stacked-solar-cell.html?v=71c6ff652b81",
     "bytes": 18424,
     "thumbs": {
-     "front": "thumbs/technology-stacked-solar-cell-front.webp?v=679e9e15a033",
-     "back": "thumbs/technology-stacked-solar-cell-back.webp?v=679e9e15a033"
+     "front": "thumbs/technology-stacked-solar-cell-front.webp?v=78caa72ef9dc",
+     "back": "thumbs/technology-stacked-solar-cell-back.webp?v=78caa72ef9dc"
     }
    },
    "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
@@ -256291,8 +256291,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-static-load-floors.html?v=2be399678585",
     "bytes": 7766,
     "thumbs": {
-     "front": "thumbs/technology-static-load-floors-front.webp?v=f1f07609f798",
-     "back": "thumbs/technology-static-load-floors-back.webp?v=f1f07609f798"
+     "front": "thumbs/technology-static-load-floors-front.webp?v=188e9a63ca43",
+     "back": "thumbs/technology-static-load-floors-back.webp?v=188e9a63ca43"
     }
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
@@ -256334,8 +256334,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-steam-heavy-oil.html?v=7c87908d3ac3",
     "bytes": 15407,
     "thumbs": {
-     "front": "thumbs/technology-steam-heavy-oil-front.webp?v=0083844a4565",
-     "back": "thumbs/technology-steam-heavy-oil-back.webp?v=0083844a4565"
+     "front": "thumbs/technology-steam-heavy-oil-front.webp?v=ee54cf057812",
+     "back": "thumbs/technology-steam-heavy-oil-back.webp?v=ee54cf057812"
     }
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
@@ -256377,8 +256377,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-steel-at-1000.html?v=96b4375160ab",
     "bytes": 8888,
     "thumbs": {
-     "front": "thumbs/technology-steel-at-1000-front.webp?v=f1316152ac22",
-     "back": "thumbs/technology-steel-at-1000-back.webp?v=f1316152ac22"
+     "front": "thumbs/technology-steel-at-1000-front.webp?v=772c1b57b8c7",
+     "back": "thumbs/technology-steel-at-1000-back.webp?v=772c1b57b8c7"
     }
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
@@ -256420,8 +256420,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-steel-softens-first.html?v=a9492f362fe1",
     "bytes": 11076,
     "thumbs": {
-     "front": "thumbs/technology-steel-softens-first-front.webp?v=8add294853cf",
-     "back": "thumbs/technology-steel-softens-first-back.webp?v=8add294853cf"
+     "front": "thumbs/technology-steel-softens-first-front.webp?v=fafdfeb0ce75",
+     "back": "thumbs/technology-steel-softens-first-back.webp?v=fafdfeb0ce75"
     }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
@@ -256462,8 +256462,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-swaying-tower-stress.html?v=01b91b099f36",
     "bytes": 8087,
     "thumbs": {
-     "front": "thumbs/technology-swaying-tower-stress-front.webp?v=9666ef3e85a0",
-     "back": "thumbs/technology-swaying-tower-stress-back.webp?v=9666ef3e85a0"
+     "front": "thumbs/technology-swaying-tower-stress-front.webp?v=764e3ded97fd",
+     "back": "thumbs/technology-swaying-tower-stress-back.webp?v=764e3ded97fd"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -256505,8 +256505,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tail-pull-retract.html?v=8fb023002570",
     "bytes": 18779,
     "thumbs": {
-     "front": "thumbs/technology-tail-pull-retract-front.webp?v=3d1ea1dcb5b6",
-     "back": "thumbs/technology-tail-pull-retract-back.webp?v=3d1ea1dcb5b6"
+     "front": "thumbs/technology-tail-pull-retract-front.webp?v=8d41b3e9808a",
+     "back": "thumbs/technology-tail-pull-retract-back.webp?v=8d41b3e9808a"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -256548,8 +256548,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tape-growing-robot.html?v=55225759a313",
     "bytes": 16357,
     "thumbs": {
-     "front": "thumbs/technology-tape-growing-robot-front.webp?v=bc846a16677e",
-     "back": "thumbs/technology-tape-growing-robot-back.webp?v=bc846a16677e"
+     "front": "thumbs/technology-tape-growing-robot-front.webp?v=7860ace124cf",
+     "back": "thumbs/technology-tape-growing-robot-back.webp?v=7860ace124cf"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -256591,8 +256591,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tatara-mass-balance.html?v=6752e1133a56",
     "bytes": 15973,
     "thumbs": {
-     "front": "thumbs/technology-tatara-mass-balance-front.webp?v=ce8305ef82a1",
-     "back": "thumbs/technology-tatara-mass-balance-back.webp?v=ce8305ef82a1"
+     "front": "thumbs/technology-tatara-mass-balance-front.webp?v=066730671f16",
+     "back": "thumbs/technology-tatara-mass-balance-back.webp?v=066730671f16"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -256635,8 +256635,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tatara-steel-race.html?v=382b80c14361",
     "bytes": 22765,
     "thumbs": {
-     "front": "thumbs/technology-tatara-steel-race-front.webp?v=a3fa51a31e82",
-     "back": "thumbs/technology-tatara-steel-race-back.webp?v=a3fa51a31e82"
+     "front": "thumbs/technology-tatara-steel-race-front.webp?v=ca780122e939",
+     "back": "thumbs/technology-tatara-steel-race-back.webp?v=ca780122e939"
     }
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
@@ -257118,8 +257118,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tempered-glass-squeeze.html?v=8bcc00f1c798",
     "bytes": 18759,
     "thumbs": {
-     "front": "thumbs/technology-tempered-glass-squeeze-front.webp?v=5a1874640f7d",
-     "back": "thumbs/technology-tempered-glass-squeeze-back.webp?v=5a1874640f7d"
+     "front": "thumbs/technology-tempered-glass-squeeze-front.webp?v=1f110c274cf2",
+     "back": "thumbs/technology-tempered-glass-squeeze-back.webp?v=1f110c274cf2"
     }
    },
    "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
@@ -257161,8 +257161,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-the-weak-weld.html?v=b191637010ee",
     "bytes": 13707,
     "thumbs": {
-     "front": "thumbs/technology-the-weak-weld-front.webp?v=a8c10f95ff20",
-     "back": "thumbs/technology-the-weak-weld-back.webp?v=a8c10f95ff20"
+     "front": "thumbs/technology-the-weak-weld-front.webp?v=cd6bbef695cb",
+     "back": "thumbs/technology-the-weak-weld-back.webp?v=cd6bbef695cb"
     }
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
@@ -257204,8 +257204,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-thermite-curie-wipe.html?v=3821b4316d88",
     "bytes": 12240,
     "thumbs": {
-     "front": "thumbs/technology-thermite-curie-wipe-front.webp?v=20077c6b0f69",
-     "back": "thumbs/technology-thermite-curie-wipe-back.webp?v=20077c6b0f69"
+     "front": "thumbs/technology-thermite-curie-wipe-front.webp?v=ca1713e5ec29",
+     "back": "thumbs/technology-thermite-curie-wipe-back.webp?v=ca1713e5ec29"
     }
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
@@ -257246,8 +257246,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-thermite-rail-welds.html?v=4ba0496da4fd",
     "bytes": 8087,
     "thumbs": {
-     "front": "thumbs/technology-thermite-rail-welds-front.webp?v=02dd992669a3",
-     "back": "thumbs/technology-thermite-rail-welds-back.webp?v=02dd992669a3"
+     "front": "thumbs/technology-thermite-rail-welds-front.webp?v=60490da91989",
+     "back": "thumbs/technology-thermite-rail-welds-back.webp?v=60490da91989"
     }
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
@@ -257289,8 +257289,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-third-impact-load.html?v=dbb5362fe750",
     "bytes": 10826,
     "thumbs": {
-     "front": "thumbs/technology-third-impact-load-front.webp?v=95fd12ea4b23",
-     "back": "thumbs/technology-third-impact-load-back.webp?v=95fd12ea4b23"
+     "front": "thumbs/technology-third-impact-load-front.webp?v=256aa8527e7a",
+     "back": "thumbs/technology-third-impact-load-back.webp?v=256aa8527e7a"
     }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
@@ -257332,8 +257332,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tin-pancake.html?v=98e16b182ed4",
     "bytes": 25538,
     "thumbs": {
-     "front": "thumbs/technology-tin-pancake-front.webp?v=e542e29e20b4",
-     "back": "thumbs/technology-tin-pancake-back.webp?v=e542e29e20b4"
+     "front": "thumbs/technology-tin-pancake-front.webp?v=b7d94421c303",
+     "back": "thumbs/technology-tin-pancake-back.webp?v=b7d94421c303"
     }
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
@@ -257376,8 +257376,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-titan-hull-shape.html?v=859af947553a",
     "bytes": 9354,
     "thumbs": {
-     "front": "thumbs/technology-titan-hull-shape-front.webp?v=74636425b03a",
-     "back": "thumbs/technology-titan-hull-shape-back.webp?v=74636425b03a"
+     "front": "thumbs/technology-titan-hull-shape-front.webp?v=4a0e0ef7d4b7",
+     "back": "thumbs/technology-titan-hull-shape-back.webp?v=4a0e0ef7d4b7"
     }
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
@@ -257819,8 +257819,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-touch-field-change.html?v=f0b4ab0ef512",
     "bytes": 10154,
     "thumbs": {
-     "front": "thumbs/technology-touch-field-change-front.webp?v=1fd2747adf43",
-     "back": "thumbs/technology-touch-field-change-back.webp?v=1fd2747adf43"
+     "front": "thumbs/technology-touch-field-change-front.webp?v=cefbe37e37d5",
+     "back": "thumbs/technology-touch-field-change-back.webp?v=cefbe37e37d5"
     }
    },
    "source": "Geopop, “Sai come funziona uno schermo touch screen? FIGO! NON LO SAPEVO” (YouTube, 2021)",
@@ -257862,8 +257862,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-touch-screen-conductor.html?v=77cbde8e7bad",
     "bytes": 11002,
     "thumbs": {
-     "front": "thumbs/technology-touch-screen-conductor-front.webp?v=6ad822326392",
-     "back": "thumbs/technology-touch-screen-conductor-back.webp?v=6ad822326392"
+     "front": "thumbs/technology-touch-screen-conductor-front.webp?v=f9f31eb6a9b8",
+     "back": "thumbs/technology-touch-screen-conductor-back.webp?v=f9f31eb6a9b8"
     }
    },
    "source": "Geopop, “Sai come funziona uno schermo touch screen? FIGO! NON LO SAPEVO” (YouTube, 2021)",
@@ -257904,8 +257904,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tower-leg-sections.html?v=b249a6c36866",
     "bytes": 19796,
     "thumbs": {
-     "front": "thumbs/technology-tower-leg-sections-front.webp?v=edce6806364f",
-     "back": "thumbs/technology-tower-leg-sections-back.webp?v=edce6806364f"
+     "front": "thumbs/technology-tower-leg-sections-front.webp?v=227a46d13c43",
+     "back": "thumbs/technology-tower-leg-sections-back.webp?v=227a46d13c43"
     }
    },
    "source": "Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023)",
@@ -257947,8 +257947,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-towers-casualty-multiplier.html?v=3160f42c95c3",
     "bytes": 14044,
     "thumbs": {
-     "front": "thumbs/technology-towers-casualty-multiplier-front.webp?v=ff3970e0f730",
-     "back": "thumbs/technology-towers-casualty-multiplier-back.webp?v=ff3970e0f730"
+     "front": "thumbs/technology-towers-casualty-multiplier-front.webp?v=0b1364036cce",
+     "back": "thumbs/technology-towers-casualty-multiplier-back.webp?v=0b1364036cce"
     }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
@@ -257989,8 +257989,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-traction-control-slip.html?v=9e3f0a5d89b3",
     "bytes": 10689,
     "thumbs": {
-     "front": "thumbs/technology-traction-control-slip-front.webp?v=4c0ca0ccbf7d",
-     "back": "thumbs/technology-traction-control-slip-back.webp?v=4c0ca0ccbf7d"
+     "front": "thumbs/technology-traction-control-slip-front.webp?v=89df85e0d296",
+     "back": "thumbs/technology-traction-control-slip-back.webp?v=89df85e0d296"
     }
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
@@ -258548,8 +258548,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-trieste-gasoline-float.html?v=67fc7f135fff",
     "bytes": 10031,
     "thumbs": {
-     "front": "thumbs/technology-trieste-gasoline-float-front.webp?v=71460a15d306",
-     "back": "thumbs/technology-trieste-gasoline-float-back.webp?v=71460a15d306"
+     "front": "thumbs/technology-trieste-gasoline-float-front.webp?v=74921fd68062",
+     "back": "thumbs/technology-trieste-gasoline-float-back.webp?v=74921fd68062"
     }
    },
    "source": "Geopop, “Scendere a 10.900 m di profondità nella Fossa delle Marianne: l’impresa del Batiscafo Trieste” (YouTube, 2024)",
@@ -258591,8 +258591,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-trucks-to-rail.html?v=e62391d81c3f",
     "bytes": 10971,
     "thumbs": {
-     "front": "thumbs/technology-trucks-to-rail-front.webp?v=c566438aedcc",
-     "back": "thumbs/technology-trucks-to-rail-back.webp?v=c566438aedcc"
+     "front": "thumbs/technology-trucks-to-rail-front.webp?v=c58428ca7e4e",
+     "back": "thumbs/technology-trucks-to-rail-back.webp?v=c58428ca7e4e"
     }
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
@@ -258633,8 +258633,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tunnel-foam-mix.html?v=87c2b716da70",
     "bytes": 10912,
     "thumbs": {
-     "front": "thumbs/technology-tunnel-foam-mix-front.webp?v=4009497cf3f2",
-     "back": "thumbs/technology-tunnel-foam-mix-back.webp?v=4009497cf3f2"
+     "front": "thumbs/technology-tunnel-foam-mix-front.webp?v=56f5d9caf71b",
+     "back": "thumbs/technology-tunnel-foam-mix-back.webp?v=56f5d9caf71b"
     }
    },
    "source": "Geopop, “Dove portano le uscite di emergenza delle gallerie autostradali? Quelle con le luci verdi” (YouTube, 2025)",
@@ -258677,15 +258677,15 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tunnel-ground-freezing.html?v=8009b99326c7",
     "bytes": 10269,
     "thumbs": {
-     "front": "thumbs/technology-tunnel-ground-freezing-front.webp?v=fbd383547907",
-     "back": "thumbs/technology-tunnel-ground-freezing-back.webp?v=fbd383547907",
+     "front": "thumbs/technology-tunnel-ground-freezing-front.webp?v=ddfba091e6c1",
+     "back": "thumbs/technology-tunnel-ground-freezing-back.webp?v=ddfba091e6c1",
      "ringed": {
-      "front": "thumbs/technology-tunnel-ground-freezing-ringed-front.webp?v=558c36c19a85",
-      "back": "thumbs/technology-tunnel-ground-freezing-ringed-back.webp?v=558c36c19a85"
+      "front": "thumbs/technology-tunnel-ground-freezing-ringed-front.webp?v=c947d3c31256",
+      "back": "thumbs/technology-tunnel-ground-freezing-ringed-back.webp?v=c947d3c31256"
      },
      "ringed_day": {
-      "front": "thumbs/technology-tunnel-ground-freezing-ringed-day-front.webp?v=558c36c19a85",
-      "back": "thumbs/technology-tunnel-ground-freezing-ringed-day-back.webp?v=558c36c19a85"
+      "front": "thumbs/technology-tunnel-ground-freezing-ringed-day-front.webp?v=c947d3c31256",
+      "back": "thumbs/technology-tunnel-ground-freezing-ringed-day-back.webp?v=c947d3c31256"
      }
     }
    },
@@ -258728,8 +258728,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tunnel-pressure-barrier-5.html?v=7da3867bc630",
     "bytes": 11945,
     "thumbs": {
-     "front": "thumbs/technology-tunnel-pressure-barrier-5-front.webp?v=eef69767a898",
-     "back": "thumbs/technology-tunnel-pressure-barrier-5-back.webp?v=eef69767a898"
+     "front": "thumbs/technology-tunnel-pressure-barrier-5-front.webp?v=e3bc104b8d21",
+     "back": "thumbs/technology-tunnel-pressure-barrier-5-back.webp?v=e3bc104b8d21"
     }
    },
    "source": "Geopop, “Dove portano le uscite di emergenza delle gallerie autostradali? Quelle con le luci verdi” (YouTube, 2025)",
@@ -258771,8 +258771,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-tunnel-water-table.html?v=d154d80ff825",
     "bytes": 9669,
     "thumbs": {
-     "front": "thumbs/technology-tunnel-water-table-front.webp?v=9b53106f236b",
-     "back": "thumbs/technology-tunnel-water-table-back.webp?v=9b53106f236b"
+     "front": "thumbs/technology-tunnel-water-table-front.webp?v=e918744adcdc",
+     "back": "thumbs/technology-tunnel-water-table-back.webp?v=e918744adcdc"
     }
    },
    "source": "Geopop, “Alta Velocità Napoli-Bari: siamo andati a vedere come la stanno scavando attraverso gli Appennini” (YouTube, 2024)",
@@ -258814,8 +258814,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-twin-tunnel-links.html?v=2b2f5642d141",
     "bytes": 15235,
     "thumbs": {
-     "front": "thumbs/technology-twin-tunnel-links-front.webp?v=58e3c4ca9efc",
-     "back": "thumbs/technology-twin-tunnel-links-back.webp?v=58e3c4ca9efc"
+     "front": "thumbs/technology-twin-tunnel-links-front.webp?v=2a93934bb338",
+     "back": "thumbs/technology-twin-tunnel-links-back.webp?v=2a93934bb338"
     }
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
@@ -259225,8 +259225,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-undersea-cable-blur.html?v=159d5ec16772",
     "bytes": 16186,
     "thumbs": {
-     "front": "thumbs/technology-undersea-cable-blur-front.webp?v=c3f5442dcb72",
-     "back": "thumbs/technology-undersea-cable-blur-back.webp?v=c3f5442dcb72"
+     "front": "thumbs/technology-undersea-cable-blur-front.webp?v=ab7d868aec00",
+     "back": "thumbs/technology-undersea-cable-blur-back.webp?v=ab7d868aec00"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -259268,8 +259268,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-upside-down-blocks.html?v=aeae6982e361",
     "bytes": 12177,
     "thumbs": {
-     "front": "thumbs/technology-upside-down-blocks-front.webp?v=df23b7347539",
-     "back": "thumbs/technology-upside-down-blocks-back.webp?v=df23b7347539"
+     "front": "thumbs/technology-upside-down-blocks-front.webp?v=6dbbe027b6e9",
+     "back": "thumbs/technology-upside-down-blocks-back.webp?v=6dbbe027b6e9"
     }
    },
    "source": "Geopop, “In uno dei cantieri più grandi d’Europa per assistere alla costruzione di una nave di più 300 m” (YouTube, 2024)",
@@ -259311,8 +259311,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-v1-decision-speed-1.html?v=8d4716f7cb9c",
     "bytes": 24240,
     "thumbs": {
-     "front": "thumbs/technology-v1-decision-speed-1-front.webp?v=e536d2e4d593",
-     "back": "thumbs/technology-v1-decision-speed-1-back.webp?v=e536d2e4d593"
+     "front": "thumbs/technology-v1-decision-speed-1-front.webp?v=5679636b898f",
+     "back": "thumbs/technology-v1-decision-speed-1-back.webp?v=5679636b898f"
     }
    },
    "source": "Geopop, “Dentro la cabina dal decollo all’atterraggio - tutto quello che non si vede di un volo di linea” (YouTube, 2025)",
@@ -259354,8 +259354,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-vine-robot-camera.html?v=665f4d59133a",
     "bytes": 9362,
     "thumbs": {
-     "front": "thumbs/technology-vine-robot-camera-front.webp?v=80e40344f479",
-     "back": "thumbs/technology-vine-robot-camera-back.webp?v=80e40344f479"
+     "front": "thumbs/technology-vine-robot-camera-front.webp?v=488a3eb36d92",
+     "back": "thumbs/technology-vine-robot-camera-back.webp?v=488a3eb36d92"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -259397,8 +259397,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-vine-robot-retraction.html?v=51d2428542f7",
     "bytes": 9667,
     "thumbs": {
-     "front": "thumbs/technology-vine-robot-retraction-front.webp?v=8300c066e078",
-     "back": "thumbs/technology-vine-robot-retraction-back.webp?v=8300c066e078"
+     "front": "thumbs/technology-vine-robot-retraction-front.webp?v=9d3ef6a617ef",
+     "back": "thumbs/technology-vine-robot-retraction-back.webp?v=9d3ef6a617ef"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -259440,8 +259440,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-vine-robot-sand.html?v=dc4481297771",
     "bytes": 10358,
     "thumbs": {
-     "front": "thumbs/technology-vine-robot-sand-front.webp?v=ab26680bbf71",
-     "back": "thumbs/technology-vine-robot-sand-back.webp?v=ab26680bbf71"
+     "front": "thumbs/technology-vine-robot-sand-front.webp?v=06a6ef9c6022",
+     "back": "thumbs/technology-vine-robot-sand-back.webp?v=06a6ef9c6022"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -259483,8 +259483,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-vinyl-stereo-groove.html?v=67b30d049b68",
     "bytes": 10253,
     "thumbs": {
-     "front": "thumbs/technology-vinyl-stereo-groove-front.webp?v=8672291c8f37",
-     "back": "thumbs/technology-vinyl-stereo-groove-back.webp?v=8672291c8f37"
+     "front": "thumbs/technology-vinyl-stereo-groove-front.webp?v=86e5374fc5a7",
+     "back": "thumbs/technology-vinyl-stereo-groove-back.webp?v=86e5374fc5a7"
     }
    },
    "source": "Geopop, “Come è fatto un vinile e come funziona? Figo! Non lo sapevo” (YouTube, 2021)",
@@ -259527,8 +259527,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-weakest-floor-thirty.html?v=76e277c05115",
     "bytes": 7660,
     "thumbs": {
-     "front": "thumbs/technology-weakest-floor-thirty-front.webp?v=fe7aecb4f6e4",
-     "back": "thumbs/technology-weakest-floor-thirty-back.webp?v=fe7aecb4f6e4"
+     "front": "thumbs/technology-weakest-floor-thirty-front.webp?v=74d2502aa41d",
+     "back": "thumbs/technology-weakest-floor-thirty-back.webp?v=74d2502aa41d"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -259570,8 +259570,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-xm42-flamethrower.html?v=5ac07089582a",
     "bytes": 14813,
     "thumbs": {
-     "front": "thumbs/technology-xm42-flamethrower-front.webp?v=c270da70d538",
-     "back": "thumbs/technology-xm42-flamethrower-back.webp?v=c270da70d538"
+     "front": "thumbs/technology-xm42-flamethrower-front.webp?v=ccf6c476e888",
+     "back": "thumbs/technology-xm42-flamethrower-back.webp?v=ccf6c476e888"
     }
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
@@ -259613,8 +259613,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-yakutsk-stilt-houses.html?v=949686de56e6",
     "bytes": 9888,
     "thumbs": {
-     "front": "thumbs/technology-yakutsk-stilt-houses-front.webp?v=dcf0ce9340a6",
-     "back": "thumbs/technology-yakutsk-stilt-houses-back.webp?v=dcf0ce9340a6"
+     "front": "thumbs/technology-yakutsk-stilt-houses-front.webp?v=3c63d75abae2",
+     "back": "thumbs/technology-yakutsk-stilt-houses-back.webp?v=3c63d75abae2"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -259656,8 +259656,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/technology-yellow-button-anomaly.html?v=34b7a2dda7da",
     "bytes": 24340,
     "thumbs": {
-     "front": "thumbs/technology-yellow-button-anomaly-front.webp?v=c00650496bea",
-     "back": "thumbs/technology-yellow-button-anomaly-back.webp?v=c00650496bea"
+     "front": "thumbs/technology-yellow-button-anomaly-front.webp?v=1c789bc9c2db",
+     "back": "thumbs/technology-yellow-button-anomaly-back.webp?v=1c789bc9c2db"
     }
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
@@ -260562,8 +260562,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-airport-tells.html?v=2fd8c36d3190",
     "bytes": 12594,
     "thumbs": {
-     "front": "thumbs/thinking-airport-tells-front.webp?v=a1743e6f4dd4",
-     "back": "thumbs/thinking-airport-tells-back.webp?v=a1743e6f4dd4"
+     "front": "thumbs/thinking-airport-tells-front.webp?v=eb9a3e05c8b5",
+     "back": "thumbs/thinking-airport-tells-back.webp?v=eb9a3e05c8b5"
     }
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
@@ -260676,8 +260676,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-because.html?v=dc96d8df596a",
     "bytes": 10807,
     "thumbs": {
-     "front": "thumbs/thinking-because-front.webp?v=e166750b21a1",
-     "back": "thumbs/thinking-because-back.webp?v=e166750b21a1"
+     "front": "thumbs/thinking-because-front.webp?v=237acc143213",
+     "back": "thumbs/thinking-because-back.webp?v=237acc143213"
     }
    },
    "source": "Diventare Strong, “Come Farsi Valere: 5 Comandamenti. Nelle Relazioni Sentimentali, rapporti personali e con gli amici” (YouTube, 2020)",
@@ -260717,8 +260717,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-bell-or-tail.html?v=c5884bae9078",
     "bytes": 13143,
     "thumbs": {
-     "front": "thumbs/thinking-bell-or-tail-front.webp?v=0b36086b6925",
-     "back": "thumbs/thinking-bell-or-tail-back.webp?v=0b36086b6925"
+     "front": "thumbs/thinking-bell-or-tail-front.webp?v=2665e6efccf2",
+     "back": "thumbs/thinking-bell-or-tail-back.webp?v=2665e6efccf2"
     }
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
@@ -260758,8 +260758,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-bermuda-per-ship.html?v=92932216b416",
     "bytes": 19903,
     "thumbs": {
-     "front": "thumbs/thinking-bermuda-per-ship-front.webp?v=4252b961e1db",
-     "back": "thumbs/thinking-bermuda-per-ship-back.webp?v=4252b961e1db"
+     "front": "thumbs/thinking-bermuda-per-ship-front.webp?v=f4de7c0ffd83",
+     "back": "thumbs/thinking-bermuda-per-ship-back.webp?v=f4de7c0ffd83"
     }
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
@@ -262340,8 +262340,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-confusion-helps-memory.html?v=37211f96a556",
     "bytes": 15246,
     "thumbs": {
-     "front": "thumbs/thinking-confusion-helps-memory-front.webp?v=a9cdccf61e3b",
-     "back": "thumbs/thinking-confusion-helps-memory-back.webp?v=a9cdccf61e3b"
+     "front": "thumbs/thinking-confusion-helps-memory-front.webp?v=216f7a41ce68",
+     "back": "thumbs/thinking-confusion-helps-memory-back.webp?v=216f7a41ce68"
     }
    },
    "source": "Veritasium, “The Science of Thinking” (YouTube, 2017)",
@@ -262382,8 +262382,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-cool-down.html?v=02d1bc9c7a92",
     "bytes": 13542,
     "thumbs": {
-     "front": "thumbs/thinking-cool-down-front.webp?v=c1ac11c1af07",
-     "back": "thumbs/thinking-cool-down-back.webp?v=c1ac11c1af07"
+     "front": "thumbs/thinking-cool-down-front.webp?v=c5576ea45d96",
+     "back": "thumbs/thinking-cool-down-back.webp?v=c5576ea45d96"
     }
    },
    "source": "Diventare Strong, “Ti OFFEDONO? Rispondi così agli STRONZI” (YouTube, 2020)",
@@ -262762,8 +262762,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-easiest-to-fool.html?v=5ce02c5a0a0b",
     "bytes": 9251,
     "thumbs": {
-     "front": "thumbs/thinking-easiest-to-fool-front.webp?v=4e5b19001f53",
-     "back": "thumbs/thinking-easiest-to-fool-back.webp?v=4e5b19001f53"
+     "front": "thumbs/thinking-easiest-to-fool-front.webp?v=e31e27103f29",
+     "back": "thumbs/thinking-easiest-to-fool-back.webp?v=e31e27103f29"
     }
    },
    "source": "Veritasium, “Why Do You Make People Look Stupid?” (YouTube, 2012)",
@@ -262803,8 +262803,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-effort-body-signs.html?v=d4c075021e3f",
     "bytes": 9898,
     "thumbs": {
-     "front": "thumbs/thinking-effort-body-signs-front.webp?v=eec1356b8941",
-     "back": "thumbs/thinking-effort-body-signs-back.webp?v=eec1356b8941"
+     "front": "thumbs/thinking-effort-body-signs-front.webp?v=8e7d578e8b58",
+     "back": "thumbs/thinking-effort-body-signs-back.webp?v=8e7d578e8b58"
     }
    },
    "source": "Veritasium, “The Science of Thinking” (YouTube, 2017)",
@@ -262844,8 +262844,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-eyes-dont-tell.html?v=b57169100e6c",
     "bytes": 20527,
     "thumbs": {
-     "front": "thumbs/thinking-eyes-dont-tell-front.webp?v=f51949e4029c",
-     "back": "thumbs/thinking-eyes-dont-tell-back.webp?v=f51949e4029c"
+     "front": "thumbs/thinking-eyes-dont-tell-front.webp?v=79be451b3149",
+     "back": "thumbs/thinking-eyes-dont-tell-back.webp?v=79be451b3149"
     }
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
@@ -263071,8 +263071,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-fukushima-radiation-toll.html?v=d614b037d1d1",
     "bytes": 17321,
     "thumbs": {
-     "front": "thumbs/thinking-fukushima-radiation-toll-front.webp?v=7a2dd8905bc9",
-     "back": "thumbs/thinking-fukushima-radiation-toll-back.webp?v=7a2dd8905bc9"
+     "front": "thumbs/thinking-fukushima-radiation-toll-front.webp?v=aad44d35d37b",
+     "back": "thumbs/thinking-fukushima-radiation-toll-back.webp?v=aad44d35d37b"
     }
    },
    "source": "E. Meixler, TIME, 6 September 2018",
@@ -263193,8 +263193,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-generous-tit-tat.html?v=e762458ff988",
     "bytes": 11290,
     "thumbs": {
-     "front": "thumbs/thinking-generous-tit-tat-front.webp?v=b47d48c1bd09",
-     "back": "thumbs/thinking-generous-tit-tat-back.webp?v=b47d48c1bd09"
+     "front": "thumbs/thinking-generous-tit-tat-front.webp?v=28ee6ac8fe45",
+     "back": "thumbs/thinking-generous-tit-tat-back.webp?v=28ee6ac8fe45"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -264154,8 +264154,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-hidden-popcorn.html?v=b548e35d7b69",
     "bytes": 24253,
     "thumbs": {
-     "front": "thumbs/thinking-hidden-popcorn-front.webp?v=d0d810fdb0a6",
-     "back": "thumbs/thinking-hidden-popcorn-back.webp?v=d0d810fdb0a6"
+     "front": "thumbs/thinking-hidden-popcorn-front.webp?v=c4caa936d028",
+     "back": "thumbs/thinking-hidden-popcorn-back.webp?v=c4caa936d028"
     }
    },
    "source": "Karremans et al., 2006; Stroebe, Scientific American",
@@ -264197,8 +264197,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-hypnosis-recall.html?v=1e7bdce709dd",
     "bytes": 13857,
     "thumbs": {
-     "front": "thumbs/thinking-hypnosis-recall-front.webp?v=f07032a72608",
-     "back": "thumbs/thinking-hypnosis-recall-back.webp?v=f07032a72608"
+     "front": "thumbs/thinking-hypnosis-recall-front.webp?v=53776871ae0e",
+     "back": "thumbs/thinking-hypnosis-recall-back.webp?v=53776871ae0e"
     }
    },
    "source": "Diventare Strong, “Persuasione Ipnotica. \"Comandi Nascosti\". Convincere Persuadere E Influenzare: Linguaggio Ipnotico” (YouTube, 2017)",
@@ -264276,8 +264276,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-inaction-sure-failure.html?v=5e049a914887",
     "bytes": 14501,
     "thumbs": {
-     "front": "thumbs/thinking-inaction-sure-failure-front.webp?v=fc309c48db71",
-     "back": "thumbs/thinking-inaction-sure-failure-back.webp?v=fc309c48db71"
+     "front": "thumbs/thinking-inaction-sure-failure-front.webp?v=435fc6e19ed1",
+     "back": "thumbs/thinking-inaction-sure-failure-back.webp?v=435fc6e19ed1"
     }
    },
    "source": "Diventare Strong, “Come Eliminare Blocchi Emotivi E Mentali” (YouTube, 2017)",
@@ -264353,8 +264353,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-known-last-round.html?v=0ecd43c9d8ff",
     "bytes": 6248,
     "thumbs": {
-     "front": "thumbs/thinking-known-last-round-front.webp?v=c90d37bba674",
-     "back": "thumbs/thinking-known-last-round-back.webp?v=c90d37bba674"
+     "front": "thumbs/thinking-known-last-round-front.webp?v=e0468167a9f8",
+     "back": "thumbs/thinking-known-last-round-back.webp?v=e0468167a9f8"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -264844,8 +264844,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-nice-strategies-win.html?v=d0fbed60be8b",
     "bytes": 8778,
     "thumbs": {
-     "front": "thumbs/thinking-nice-strategies-win-front.webp?v=ca9b0dad81e6",
-     "back": "thumbs/thinking-nice-strategies-win-back.webp?v=ca9b0dad81e6"
+     "front": "thumbs/thinking-nice-strategies-win-front.webp?v=da5a373ca312",
+     "back": "thumbs/thinking-nice-strategies-win-back.webp?v=da5a373ca312"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -264885,8 +264885,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-noisy-tit-for-tat.html?v=049d3e4615e2",
     "bytes": 9281,
     "thumbs": {
-     "front": "thumbs/thinking-noisy-tit-for-tat-front.webp?v=42a8b5c342b3",
-     "back": "thumbs/thinking-noisy-tit-for-tat-back.webp?v=42a8b5c342b3"
+     "front": "thumbs/thinking-noisy-tit-for-tat-front.webp?v=1f4b4f9d1072",
+     "back": "thumbs/thinking-noisy-tit-for-tat-back.webp?v=1f4b4f9d1072"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -264927,8 +264927,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-one-word.html?v=3b6ec89f07c3",
     "bytes": 20610,
     "thumbs": {
-     "front": "thumbs/thinking-one-word-front.webp?v=33d88f41edb0",
-     "back": "thumbs/thinking-one-word-back.webp?v=33d88f41edb0"
+     "front": "thumbs/thinking-one-word-front.webp?v=fdf9c02227bb",
+     "back": "thumbs/thinking-one-word-back.webp?v=fdf9c02227bb"
     }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
@@ -265005,8 +265005,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-power-of-no.html?v=7d0abfdf61e4",
     "bytes": 9798,
     "thumbs": {
-     "front": "thumbs/thinking-power-of-no-front.webp?v=3fe5cd34e0b5",
-     "back": "thumbs/thinking-power-of-no-back.webp?v=3fe5cd34e0b5"
+     "front": "thumbs/thinking-power-of-no-front.webp?v=1cf7530e4f05",
+     "back": "thumbs/thinking-power-of-no-back.webp?v=1cf7530e4f05"
     }
    },
    "source": "Veritasium, “The Most Common Cognitive Bias” (YouTube, 2014)",
@@ -265083,8 +265083,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-random-end-cooperation.html?v=852910394e40",
     "bytes": 12155,
     "thumbs": {
-     "front": "thumbs/thinking-random-end-cooperation-front.webp?v=4cc9dfeabb0a",
-     "back": "thumbs/thinking-random-end-cooperation-back.webp?v=4cc9dfeabb0a"
+     "front": "thumbs/thinking-random-end-cooperation-front.webp?v=3e71fcee6d3c",
+     "back": "thumbs/thinking-random-end-cooperation-back.webp?v=3e71fcee6d3c"
     }
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
@@ -265125,8 +265125,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-rotten-cake-no.html?v=a62cae72b4b5",
     "bytes": 18910,
     "thumbs": {
-     "front": "thumbs/thinking-rotten-cake-no-front.webp?v=4cb055f5e794",
-     "back": "thumbs/thinking-rotten-cake-no-back.webp?v=4cb055f5e794"
+     "front": "thumbs/thinking-rotten-cake-no-front.webp?v=cc9ae9b837dc",
+     "back": "thumbs/thinking-rotten-cake-no-back.webp?v=cc9ae9b837dc"
     }
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
@@ -265239,8 +265239,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-tester-probes-forgiveness.html?v=dfd432db33dc",
     "bytes": 20615,
     "thumbs": {
-     "front": "thumbs/thinking-tester-probes-forgiveness-front.webp?v=a964dd1dd750",
-     "back": "thumbs/thinking-tester-probes-forgiveness-back.webp?v=a964dd1dd750"
+     "front": "thumbs/thinking-tester-probes-forgiveness-front.webp?v=0a4d16444813",
+     "back": "thumbs/thinking-tester-probes-forgiveness-back.webp?v=0a4d16444813"
     }
    },
    "source": "Veritasium, “What Game Theory Reveals About Life, The Universe, and Everything” (YouTube, 2023)",
@@ -265281,8 +265281,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-the-blame-trap.html?v=18533e7e3dd0",
     "bytes": 14151,
     "thumbs": {
-     "front": "thumbs/thinking-the-blame-trap-front.webp?v=dc72a5dd6086",
-     "back": "thumbs/thinking-the-blame-trap-back.webp?v=dc72a5dd6086"
+     "front": "thumbs/thinking-the-blame-trap-front.webp?v=9712643e7dc0",
+     "back": "thumbs/thinking-the-blame-trap-back.webp?v=9712643e7dc0"
     }
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
@@ -265323,8 +265323,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-three-letters.html?v=8331a8ca6be2",
     "bytes": 11474,
     "thumbs": {
-     "front": "thumbs/thinking-three-letters-front.webp?v=7fa4a415258d",
-     "back": "thumbs/thinking-three-letters-back.webp?v=7fa4a415258d"
+     "front": "thumbs/thinking-three-letters-front.webp?v=7c547549bf87",
+     "back": "thumbs/thinking-three-letters-back.webp?v=7c547549bf87"
     }
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
@@ -265364,8 +265364,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-two-four-seven.html?v=b2e1d9f39a06",
     "bytes": 22120,
     "thumbs": {
-     "front": "thumbs/thinking-two-four-seven-front.webp?v=92d3601d9f82",
-     "back": "thumbs/thinking-two-four-seven-back.webp?v=92d3601d9f82"
+     "front": "thumbs/thinking-two-four-seven-front.webp?v=12ec3a3783e0",
+     "back": "thumbs/thinking-two-four-seven-back.webp?v=12ec3a3783e0"
     }
    },
    "source": "Veritasium, “The Most Common Cognitive Bias” (YouTube, 2014)",
@@ -265477,8 +265477,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-vicious-cycle.html?v=ebe235a4f5a8",
     "bytes": 14969,
     "thumbs": {
-     "front": "thumbs/thinking-vicious-cycle-front.webp?v=d173a9d987ef",
-     "back": "thumbs/thinking-vicious-cycle-back.webp?v=d173a9d987ef"
+     "front": "thumbs/thinking-vicious-cycle-front.webp?v=147325f91186",
+     "back": "thumbs/thinking-vicious-cycle-back.webp?v=147325f91186"
     }
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
@@ -265555,8 +265555,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/thinking-weight-of-disproof.html?v=29b400b167b0",
     "bytes": 10779,
     "thumbs": {
-     "front": "thumbs/thinking-weight-of-disproof-front.webp?v=c75fefc52245",
-     "back": "thumbs/thinking-weight-of-disproof-back.webp?v=c75fefc52245"
+     "front": "thumbs/thinking-weight-of-disproof-front.webp?v=1fe341e1c37e",
+     "back": "thumbs/thinking-weight-of-disproof-back.webp?v=1fe341e1c37e"
     }
    },
    "source": "Veritasium, “The Most Common Cognitive Bias” (YouTube, 2014)",
@@ -267266,8 +267266,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-air-holds-you-up.html?v=389353881661",
     "bytes": 14862,
     "thumbs": {
-     "front": "thumbs/weird_facts-air-holds-you-up-front.webp?v=6cc95671acbf",
-     "back": "thumbs/weird_facts-air-holds-you-up-back.webp?v=6cc95671acbf"
+     "front": "thumbs/weird_facts-air-holds-you-up-front.webp?v=c0c11cc689a5",
+     "back": "thumbs/weird_facts-air-holds-you-up-back.webp?v=c0c11cc689a5"
     }
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
@@ -267721,8 +267721,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-bermuda-not-top-ten.html?v=d7a4e2735a1e",
     "bytes": 16583,
     "thumbs": {
-     "front": "thumbs/weird_facts-bermuda-not-top-ten-front.webp?v=abd560de7e74",
-     "back": "thumbs/weird_facts-bermuda-not-top-ten-back.webp?v=abd560de7e74"
+     "front": "thumbs/weird_facts-bermuda-not-top-ten-front.webp?v=7803c4588fb8",
+     "back": "thumbs/weird_facts-bermuda-not-top-ten-back.webp?v=7803c4588fb8"
     }
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
@@ -268215,8 +268215,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-chainsaw-frozen-meat.html?v=cee81a4480a8",
     "bytes": 14128,
     "thumbs": {
-     "front": "thumbs/weird_facts-chainsaw-frozen-meat-front.webp?v=afaeddb3c1a8",
-     "back": "thumbs/weird_facts-chainsaw-frozen-meat-back.webp?v=afaeddb3c1a8"
+     "front": "thumbs/weird_facts-chainsaw-frozen-meat-front.webp?v=3c9ab67e0417",
+     "back": "thumbs/weird_facts-chainsaw-frozen-meat-back.webp?v=3c9ab67e0417"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -268257,8 +268257,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-covered-ferris-wheel.html?v=cd7c112a213b",
     "bytes": 10176,
     "thumbs": {
-     "front": "thumbs/weird_facts-covered-ferris-wheel-front.webp?v=5208ac8e90bc",
-     "back": "thumbs/weird_facts-covered-ferris-wheel-back.webp?v=5208ac8e90bc"
+     "front": "thumbs/weird_facts-covered-ferris-wheel-front.webp?v=4f1eb0a8ddd9",
+     "back": "thumbs/weird_facts-covered-ferris-wheel-back.webp?v=4f1eb0a8ddd9"
     }
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
@@ -271408,8 +271408,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-marble-football-fields.html?v=973ef3d4e526",
     "bytes": 21614,
     "thumbs": {
-     "front": "thumbs/weird_facts-marble-football-fields-front.webp?v=a80451fc4cad",
-     "back": "thumbs/weird_facts-marble-football-fields-back.webp?v=a80451fc4cad"
+     "front": "thumbs/weird_facts-marble-football-fields-front.webp?v=b3e3ac26e56d",
+     "back": "thumbs/weird_facts-marble-football-fields-back.webp?v=b3e3ac26e56d"
     }
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
@@ -271831,8 +271831,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-not-a-flamethrower.html?v=a4d65f103665",
     "bytes": 18344,
     "thumbs": {
-     "front": "thumbs/weird_facts-not-a-flamethrower-front.webp?v=59f497d9a2d9",
-     "back": "thumbs/weird_facts-not-a-flamethrower-back.webp?v=59f497d9a2d9"
+     "front": "thumbs/weird_facts-not-a-flamethrower-front.webp?v=6d6866b688d3",
+     "back": "thumbs/weird_facts-not-a-flamethrower-back.webp?v=6d6866b688d3"
     }
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
@@ -273227,8 +273227,8 @@ const String kEmbeddedBank = r'''
     "page": "pages/weird_facts-skin-of-aerogel.html?v=a184f3c3dd70",
     "bytes": 13306,
     "thumbs": {
-     "front": "thumbs/weird_facts-skin-of-aerogel-front.webp?v=62779b9c6b27",
-     "back": "thumbs/weird_facts-skin-of-aerogel-back.webp?v=62779b9c6b27"
+     "front": "thumbs/weird_facts-skin-of-aerogel-front.webp?v=81c064a102ce",
+     "back": "thumbs/weird_facts-skin-of-aerogel-back.webp?v=81c064a102ce"
     }
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
@@ -276132,7 +276132,11 @@ const String kEmbeddedBank = r'''
   "503": "thinking-z35",
   "504": "thinking-book-factfulness-4",
   "505": "thinking-z26",
-  "506": "thinking-h12"
+  "506": "thinking-h12",
+  "507": "thinking-z36",
+  "508": "thinking-9",
+  "509": "thinking-x1",
+  "510": "thinking-h2"
  },
  "commons": {
   "1": [
@@ -281194,6 +281198,46 @@ const String kEmbeddedBank = r'''
    "economics-hormuz-pipeline-shortfall",
    "food-book-salt-fat-acid-heat-1",
    "history-wet-sand-sled"
+  ],
+  "507": [
+   "science-leidenfrost-vapor-cushion",
+   "nature-what-one-person-can-do-2",
+   "history-granite-five-millimetres-5",
+   "maths-hundred-good-bets",
+   "weird_facts-skin-of-aerogel",
+   "life-memory-tricks-2",
+   "medicine-screening-3",
+   "economics-bank-runs-1"
+  ],
+  "508": [
+   "maths-mercator-stretch",
+   "science-graphene-vs-steel",
+   "technology-diagonal-turn-explosion",
+   "nature-adaptation-1",
+   "psychology-reading-faces-1",
+   "human_body-balance-7",
+   "space-book-a-brief-history-of-time-3",
+   "food-food-safety-1"
+  ],
+  "509": [
+   "human_body-sun-and-skin-1",
+   "technology-thermite-rail-welds",
+   "science-opposite-lens-errors",
+   "history-llull-before-condorcet",
+   "art-symbols-3",
+   "food-fast-food-2",
+   "thinking-book-superforecasting-3",
+   "language-emoji-1"
+  ],
+  "510": [
+   "science-two-slit-fringes",
+   "cinema-book-in-the-blink-of-an-eye-1",
+   "human_body-book-gut-1",
+   "space-the-end-of-everything-1",
+   "thinking-book-range-1",
+   "psychology-blind-spots-2",
+   "nature-bared-teeth",
+   "philosophy-book-justice-5"
   ]
  },
  "summaries": {
