@@ -212,6 +212,14 @@ The knobs this build reads:
 | `firstRun.loves` | switch | on | — | the first run's one question, asked in the positive: after the welcome, up to three subjects the reader loves, or none (Skip); their first three days open on a card of each, and their own cards lean to them after (twice as much); off, the first run goes from the welcome to the day. Your mix is no longer asked in the first run: it is in Profile's fine-tuning | `AppState.lovesAsked` (lib/main.dart) |
 | `firstRun.contact` | switch | off | — | the first run that opens on a card: after the welcome one real card, then four pairs of covers to choose between, the three loved lit on the subjects tapped, the few questions, and a last page that says back what was understood; off, the first run asks its questions first, as it always did | `AppState.contactFirst` (lib/main.dart) |
 | `parts.offer` | switch | on | — | Which parts, offered once on the finished day's shelf from the `parts.offerDay`th finished day, to a reader who has not chosen any parts already: the question the first run no longer asks | `AppState.partsOfferDue` (lib/widgets/parts_offer.dart) |
+| `retention.cardLevel` | switch | on | — | the subject and level line ("SCIENCE · LV. 3") on the cards of the day | `lib/retention/retention_live.dart` |
+| `retention.dayEnd` | switch | on | — | the day's end in rings, once each finished day | `lib/retention/retention_live.dart` |
+| `retention.improving` | switch | on | — | "You're answering better", said once, when the answers say so | `lib/retention/retention_live.dart` |
+| `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
+| `weekGoal.nudge` | switch | on | — | the evening-before reminder, when the week still needs the next day | `lib/retention/weekly_goal.dart` |
+| `less.hint` | switch | on | — | whether the swipe-down hint ("Not interested?") may show at all | `lib/state/app_state.dart` |
+| `less.understood` | switch | on | — | whether "we got it" follows enough swipes down on one subject | `lib/state/app_state.dart` |
+| `suggest.weekly` | switch | on | — | whether the weekly suggestion (more of the theme read to the end most) shows on the finished day | `lib/state/app_state.dart` |
 | `trial.late` | switch | on | — | the full offer of Astute+ waits for the first week's page: day one asks only for the reminder: neither the first run's trial offer nor the gift is put; the gift comes on `trial.giftDay` | `AppState.firstRunTrialOn` |
 | `skills.hub` | switch | on | — | Your journey's other skills and Profile's training open the skills' hub, each skill with its page and its books (`remote/books/skills.json`) | `AppState.skillsHubOn` (lib/widgets/training.dart) |
 | `journey.preview` | switch | off | — | Your journey for a reader on the free plan: their own journey, worked out from their answers, behind a soft blur, one figure of it in the clear each week (blind spot, strong point, how sure against how right, cards remembered, the next that can be said when one cannot yet), and the way to Astute+ under it; off, its doors open the plans as they always did | `AppState.journeyPreviewOn` (lib/screens/journey_preview.dart) |
@@ -230,6 +238,17 @@ The knobs this build reads:
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
+| `retention.improvingDays` | number | 7 | 3 to 60 | days with answers before "you're answering better" can be said | `lib/retention/retention_live.dart` |
+| `weekGoal.days` | number | 5 | 1 to 7 | days of seven that make a full week | `lib/retention/weekly_goal.dart` |
+| `weekGoal.jollyMax` | number | 2 | 0 to 5 | jollies held at most | `lib/retention/weekly_goal.dart` |
+| `weekGoal.nudgeHour` | number | 20 | 17 to 22 | the reminder's hour, the evening before (20 is 20:30) | `lib/retention/weekly_goal.dart` |
+| `less.hintDay` | number | 2 | 1 to 30 | the day of the install, counted from 1, the swipe-down hint shows on or after | `lib/state/app_state.dart` |
+| `less.understoodAfter` | number | 3 | 2 to 12 | how many swipes down bring "we got it" | `lib/state/app_state.dart` |
+| `less.cutPct` | number | 50 | 10 to 90 | what "we got it" leaves of the subject's weight, in percent | `lib/state/app_state.dart` |
+| `suggest.gapDays` | number | 7 | 3 to 60 | days between two weekly suggestions | `lib/state/app_state.dart` |
+| `suggest.minFinished` | number | 3 | 1 to 20 | cards of one genre read to the end in the week before it is suggested | `lib/state/app_state.dart` |
+| `suggest.leanPct` | number | 30 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (30 is about four likes) | `lib/state/app_state.dart` |
+| `loves.seedPct` | number | 50 | 10 to 100 | what the first run's loves leave of every other subject on the wheel, in percent (50 is twice as much for the loved) | `lib/state/app_state.dart` |
 | `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |
