@@ -1206,6 +1206,7 @@ class _CardFace extends StatelessWidget {
               skill: CardTags.read(pill.id) ? skill : null,
               subject: pill.topic,
               tag: CardTags.of(pill.id),
+              hard: ring != null,
               ink: mark,
               onSave: onSave,
               onShare: onShare,
@@ -1416,6 +1417,7 @@ class _PictureControls extends StatelessWidget {
     this.skill,
     this.subject,
     this.tag,
+    this.hard = false,
     required this.ink,
     required this.onSave,
     required this.onShare,
@@ -1430,6 +1432,9 @@ class _PictureControls extends StatelessWidget {
   /// of its head: the heart stands just before it, where the page puts it.
   final bool liked;
   final String? tag;
+
+  /// Whether the picture is a hard card's, ringed, with HARD in its head.
+  final bool hard;
 
   /// The skill in focus the card trains, if any, its mark before the heart,
   /// once the page has been read for its [tag]; and the card's subject,
@@ -1465,6 +1470,7 @@ class _PictureControls extends StatelessWidget {
                   middle: middle,
                   subject: lookupAppLocalizations(const Locale('en'))
                       .subjectOf(subject ?? ''),
+                  extra: hard ? 9 + 52 : 0,
                 ))
               Positioned(
                 top: (CardTags.headMiddle - SkillMark.size / 2) * k,
@@ -1477,11 +1483,24 @@ class _PictureControls extends StatelessWidget {
                 ),
               ),
             if (liked)
-              Positioned(
-                top: (CardTags.headMiddle - LikedMark.size / 2) * k,
-                right: side + CardTags.heartRight(tag) * k,
-                child: LikedMark(ink: ink, scale: k),
-              ),
+              if (CardTags.heartFits(
+                width: 366,
+                subject: lookupAppLocalizations(const Locale('en'))
+                    .subjectOf(subject ?? ''),
+                tag: tag,
+                hard: hard,
+              ))
+                Positioned(
+                  top: (CardTags.headMiddle - LikedMark.size / 2) * k,
+                  right: side + CardTags.heartRight(tag) * k,
+                  child: LikedMark(ink: ink, scale: k),
+                )
+              else
+                Positioned(
+                  bottom: foot + CardTags.footBottom * k,
+                  right: side + CardTags.footRight * k,
+                  child: LikedMark(ink: ink, scale: k),
+                ),
             Positioned(
               right: side + 17 * k,
               bottom: foot + 15 * k,

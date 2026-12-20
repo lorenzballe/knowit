@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/card_pages.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import 'skill_mark.dart';
 
 /// A liked card's mark: a heart in the card's ink, in the card's head on the
 /// right, at the height of its subject — before the number a card on the
@@ -128,6 +129,30 @@ abstract final class CardTags {
     painter.dispose();
     return margin + width + 20 + 8;
   }
+
+  /// Whether a drawn card's head, [width] across in the page's points, has
+  /// room for the heart before its [tag], after the subject's name, the
+  /// [chip] and, on a [hard] card ringed, HARD. Where it has none the heart
+  /// stands at the card's foot, beside its save and share
+  /// ([footRight], [footBottom]), never on the head's words.
+  static bool heartFits({
+    required double width,
+    required String subject,
+    String? tag,
+    String? chip,
+    bool hard = false,
+  }) => SkillMark.fits(
+    width: width,
+    middle: heartRight(tag) + LikedMark.size / 2,
+    subject: subject,
+    chip: chip,
+    extra: hard ? 9 + 52 : 0,
+  );
+
+  /// Where the heart stands at a card's foot: in from the right past the
+  /// pair of 44, 17 in and 4 apart, and up from the foot at their middle.
+  static const double footRight = 17 + 44 + 4 + 44 + 8;
+  static const double footBottom = 15 + (44 - LikedMark.size) / 2;
 
   /// The page's side margin, and the middle of its head, from the top.
   static const double margin = 28;
