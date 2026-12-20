@@ -96,8 +96,19 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    // The hub is where one chooses: no other screen, a tile picks.
     await tester.tap(find.byKey(const ValueKey('skills-hub-pick')));
     await tester.pumpAndSettle();
-    expect(find.byType(SkillsScreen), findsOneWidget);
+    expect(find.byType(SkillsScreen), findsNothing);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('skills-tile-money')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SkillScreen), findsNothing);
+    expect(app!.skills, contains('money'));
+    await tester.tap(find.byKey(const ValueKey('skills-tile-money')));
+    await tester.pumpAndSettle();
+    expect(app.skills, isNot(contains('money')));
+    expect(tester.takeException(), isNull);
   });
 }

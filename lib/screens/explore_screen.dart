@@ -33,7 +33,7 @@ import '../sync/tally.dart';
 import '../sync/trace.dart';
 import '../theme.dart';
 import '../widgets/explore/explore_engine.dart';
-import '../widgets/explore/first_shelves.dart' show CardRow;
+import '../widgets/explore/first_shelves.dart' show CardRow, ShelfFrame;
 import '../widgets/explore/search_start.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/explore/section_page.dart';
@@ -377,7 +377,7 @@ class ExploreScreenState extends State<ExploreScreen>
       _playFilm(film, pill, from: videoHeroTag(film, section.id));
       return;
     }
-    _open(shelf, pill);
+    _open(shelf, pill, title: section.title(language));
   }
 
   /// A game's cards read back from its result: those cards and no more,
@@ -398,7 +398,10 @@ class ExploreScreenState extends State<ExploreScreen>
       context,
       widget.app,
       deck,
-      _subject ?? context.l10n.tabExplore,
+      section.title(language) ??
+          ShelfFrame.touched ??
+          _subject ??
+          context.l10n.tabExplore,
       initialIndex: math.max(0, deck.indexOf(pill)),
       countsAsRead: true,
       source: 'explore review',
@@ -1009,7 +1012,10 @@ class ExploreScreenState extends State<ExploreScreen>
     openVideoCard(context, film, language: language, heroTag: from);
   }
 
-  void _open(List<Pill> shelf, Pill pill) {
+  /// [title] is the shelf's own name where it has one, said over the cards
+  /// so the reader knows which shelf they are in (owner, 20 December 2026:
+  /// every shelf opened under "Explore").
+  void _open(List<Pill> shelf, Pill pill, {String? title}) {
     final VideoCard? film = videoCardOf(pill);
     if (film != null) {
       _playFilm(film, pill);
@@ -1027,7 +1033,7 @@ class ExploreScreenState extends State<ExploreScreen>
       context,
       widget.app,
       cards,
-      _subject ?? context.l10n.tabExplore,
+      title ?? ShelfFrame.touched ?? _subject ?? context.l10n.tabExplore,
       initialIndex: cards.indexOf(pill),
       // Nothing here was dealt: a card read here is read.
       countsAsRead: true,

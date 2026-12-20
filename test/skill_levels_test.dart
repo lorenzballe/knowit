@@ -13,6 +13,7 @@ import 'package:astuto/data/skill_scores.dart';
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/l10n/l10n.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/screens/skills_hub_screen.dart';
 import 'package:astuto/screens/skills_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
@@ -247,7 +248,8 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('skill-mark-open')));
     await tester.pumpAndSettle();
-    expect(find.byType(SkillsScreen), findsOneWidget);
+    expect(find.byType(SkillsHubScreen), findsOneWidget);
+    expect(find.byType(SkillsScreen), findsNothing);
     expect(find.byKey(const ValueKey('skill-mark-sheet')), findsNothing);
     expect(tester.takeException(), isNull);
   });

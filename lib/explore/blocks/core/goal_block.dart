@@ -38,6 +38,15 @@ class GoalBlock extends ExploreBlock with SectionLayout {
   ) {
     if (host.subject != null) return null;
     final AppState app = host.app;
+    // A reader who has said what they want to learn has "To learn: …" for
+    // it (learn_for_block.dart), named as they named it. The area that
+    // skill belongs to, under a name they never picked ("Useful for:
+    // People" for one who picked Persuasion), read as a second shelf of
+    // the same thing with cards beside the point (owner, 20 December
+    // 2026). The document brings it back with `"withSkills": true`.
+    if (app.skills.isNotEmpty && section.json['withSkills'] != true) {
+      return null;
+    }
     final l = context.l10n;
     final Goal area = Goal.ofDayAmong(app.aims, app.today);
     // Held for the day: a card read and come back from stays in its place.

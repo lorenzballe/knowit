@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/knobs.dart';
 import '../../../theme.dart';
 import '../../../widgets/balanced_text.dart';
 import '../../../widgets/card_edge.dart';
@@ -883,6 +884,7 @@ class BetButton extends StatelessWidget {
     required this.onTap,
     this.height = 36,
     this.expand = false,
+    this.quiet = false,
   });
 
   final String label;
@@ -890,6 +892,21 @@ class BetButton extends StatelessWidget {
   final VoidCallback? onTap;
   final double height;
   final bool expand;
+
+  /// Not yet to be pressed ("Pick one first"): a veil of the ink with its
+  /// words half said, where the full button at less than half its strength
+  /// turned to mud on a bright tile (owner, 20 December 2026).
+  final bool quiet;
+
+  /// Whether the answers of the day's challenge carry their letters (A, B,
+  /// C) in a round mark (`three.letters`, 1 or 0): off as it ships, a mark
+  /// of a quiz the rest of the app does not have.
+  static const RemoteNumber kLetters = RemoteNumber(
+    'three.letters',
+    fallback: 0,
+    min: 0,
+    max: 1,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -900,8 +917,8 @@ class BetButton extends StatelessWidget {
     );
     return FlatButton(
       label: label,
-      background: ink.ink,
-      foreground: ink.onInk,
+      background: quiet ? ink.ink.withValues(alpha: 0.1) : ink.ink,
+      foreground: quiet ? ink.ink.withValues(alpha: 0.55) : ink.onInk,
       height: h,
       expand: expand,
       padding: const EdgeInsets.symmetric(horizontal: 18),

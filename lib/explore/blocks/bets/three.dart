@@ -777,16 +777,14 @@ class _DailyStep extends StatelessWidget {
     List<Widget> openFoot() {
       final bool ready = share != null || chosen != null;
       return [
-        Opacity(
-          opacity: ready ? 1 : 0.45,
-          child: BetButton(
-            key: ValueKey('three-lock-${pill.id}'),
-            label: ready ? l.betsLockIn : l.betsPickFirst,
-            ink: ink,
-            height: 48,
-            expand: true,
-            onTap: ready ? lockIn : null,
-          ),
+        BetButton(
+          key: ValueKey('three-lock-${pill.id}'),
+          label: ready ? l.betsLockIn : l.betsPickFirst,
+          ink: ink,
+          height: 48,
+          expand: true,
+          quiet: !ready,
+          onTap: ready ? lockIn : null,
         ),
         if (!bare) const SizedBox(height: 8),
         if (!bare)
@@ -1166,16 +1164,14 @@ class _DailyStep extends StatelessWidget {
                     onTap: onNext,
                   )
                 else
-                  Opacity(
-                    opacity: ready ? 1 : 0.45,
-                    child: BetButton(
-                      key: ValueKey('three-lock-${pill.id}'),
-                      label: ready ? l.betsLockIn : l.betsPickFirst,
-                      ink: ink,
-                      height: 50,
-                      expand: true,
-                      onTap: ready ? lockIn : null,
-                    ),
+                  BetButton(
+                    key: ValueKey('three-lock-${pill.id}'),
+                    label: ready ? l.betsLockIn : l.betsPickFirst,
+                    ink: ink,
+                    height: 50,
+                    expand: true,
+                    quiet: !ready,
+                    onTap: ready ? lockIn : null,
                   ),
               ],
             ),
@@ -1272,11 +1268,15 @@ class _PickGame extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final PickOne pick = pill.challenge as PickOne;
+    final bool letters = big && BetButton.kLetters.value == 1;
     Widget option(int i) => _Option(
       key: ValueKey('three-option-${pill.id}-$i'),
       label: pick.options[i],
       ink: ink,
-      letter: big ? String.fromCharCode(65 + i) : null,
+      big: big,
+      // Two short words side by side stand in the middle of their halves.
+      centred: !letters,
+      letter: letters ? String.fromCharCode(65 + i) : null,
       height: tile,
       state: !laid
           ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
@@ -1332,7 +1332,8 @@ class _PickGame extends StatelessWidget {
             key: ValueKey('three-option-${pill.id}-$i'),
             label: pick.options[i],
             ink: ink,
-            letter: big ? String.fromCharCode(65 + i) : null,
+            big: big,
+            letter: letters ? String.fromCharCode(65 + i) : null,
             height: tile,
             state: !laid
                 ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
@@ -1371,11 +1372,20 @@ class _Option extends StatelessWidget {
     this.onTap,
     this.letter,
     this.height,
+    this.big = false,
+    this.centred = false,
   });
 
   final String label;
   final BetInk ink;
   final _OptionState state;
+
+  /// On the challenge's own page: a taller target, larger words.
+  final bool big;
+
+  /// The words in the middle of the option, the tick's room kept either
+  /// side: two short answers side by side.
+  final bool centred;
 
   /// A fixed height, the words fitted inside it; null grows with them.
   final double? height;
@@ -1417,12 +1427,14 @@ class _Option extends StatelessWidget {
             height: height,
             constraints: height != null
                 ? null
-                : BoxConstraints(minHeight: letter == null ? 48 : 60),
+                : BoxConstraints(minHeight: big ? 60 : 48),
             padding: height != null
                 ? const EdgeInsets.fromLTRB(12, 3, 14, 3)
-                : letter == null
-                ? const EdgeInsets.fromLTRB(16, 12, 14, 12)
-                : const EdgeInsets.fromLTRB(12, 12, 16, 12),
+                : letter != null
+                ? const EdgeInsets.fromLTRB(12, 12, 16, 12)
+                : big
+                ? const EdgeInsets.fromLTRB(18, 12, 14, 12)
+                : const EdgeInsets.fromLTRB(16, 12, 14, 12),
             decoration: BoxDecoration(
               color: lit
                   ? ink.ink
@@ -1430,10 +1442,13 @@ class _Option extends StatelessWidget {
                   // The wrong pick is a deeper fill, never a line.
                   ? ink.ink.withValues(alpha: 0.16)
                   : ink.fill,
-              borderRadius: BorderRadius.circular(letter == null ? 14 : 18),
+              borderRadius: BorderRadius.circular(big ? 18 : 14),
             ),
             child: Row(
               children: [
+                // As much room as the tick's, so the words stand in the
+                // option's own middle.
+                if (centred) const SizedBox(width: 30),
                 if (letter case final String mark) ...[
                   AnimatedContainer(
                     duration: motion,
@@ -1464,6 +1479,7 @@ class _Option extends StatelessWidget {
                           max: 17,
                           min: 12,
                           lines: 2,
+                          align: centred ? TextAlign.center : TextAlign.start,
                           style: (size) => AppText.body(
                             size: size,
                             weight: FontWeight.w600,
@@ -1473,8 +1489,9 @@ class _Option extends StatelessWidget {
                         )
                       : Text(
                           label,
+                          textAlign: centred ? TextAlign.center : null,
                           style: AppText.body(
-                            size: letter == null ? 15 : 17,
+                            size: big ? 17 : 15,
                             weight: FontWeight.w600,
                             height: 1.3,
                             color: fg,

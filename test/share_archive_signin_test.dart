@@ -190,6 +190,10 @@ Future<void> _openProfileRow(WidgetTester tester, String label) async {
 /// cannot do, and a wrong answer not told what everybody else did when
 /// nothing counted it.
 void main() {
+  // "See again" is the server's to show (done.seeAgain, off as it ships):
+  // these look at it where it is on.
+  setUp(() => TodayDoneView.seeAgainForShots = true);
+  tearDown(() => TodayDoneView.seeAgainForShots = null);
   // A real handset rather than the 800 by 600 default.
   setUp(() {
     final view =
