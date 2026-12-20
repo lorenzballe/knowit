@@ -222,7 +222,11 @@ void main() {
   group('the card', () {
     testWidgets('says the day\'s one thing, large, and what Astute+ would have '
         'done under it, then the door', (tester) async {
-      final AppState app = await _on(1, prefs: {});
+      final AppState app = await _on(
+        1,
+        // Not the reader's first day, when the card only makes its offer.
+        prefs: {'knowit.installedOn': '2020-01-01'},
+      );
       var opened = 0;
       await tester.pumpWidget(
         MaterialApp(
