@@ -23,7 +23,13 @@ class FlipCard extends StatefulWidget {
     // gesture is a tap: the answer should arrive with it, not after it.
     this.duration = const Duration(milliseconds: 300),
     this.onTurned,
+    this.warm = false,
   });
+
+  /// Whether the face out of sight is kept built behind the one shown, so
+  /// its picture is fetched and decoded before the tap that turns the card
+  /// (the finished day's shelf: a back that came up grey, then late).
+  final bool warm;
 
   @override
   State<FlipCard> createState() => _FlipCardState();
@@ -92,12 +98,20 @@ class _FlipCardState extends State<FlipCard>
               )
             : widget.front;
 
-        return Transform(
+        final Widget turned = Transform(
           alignment: Alignment.center,
           transform: Matrix4.identity()
             ..setEntry(3, 2, 0.0012) // perspective
             ..rotateY(t * math.pi),
           child: face,
+        );
+        if (!widget.warm) return turned;
+        return Stack(
+          fit: StackFit.passthrough,
+          children: [
+            Offstage(child: showingBack ? widget.front : widget.back),
+            turned,
+          ],
         );
       },
     );

@@ -78,6 +78,7 @@
   "done.riseOverHint": {"type": "count", "default": 12, "min": 0, "max": 30},
   "done.sideBand": {"type": "count", "default": 4, "min": 0, "max": 30},
   "done.riseMs": {"type": "count", "default": 260, "min": 0, "max": 1200},
+  "done.warmBack": {"type": "count", "default": 1, "min": 0, "max": 1},
   "three.letters": {"type": "count", "default": 0, "min": 0, "max": 1},
   "three.explain": {"type": "count", "default": 0, "min": 0, "max": 1},
   "game.endColour": {"type": "count", "default": 1, "min": 0, "max": 1},

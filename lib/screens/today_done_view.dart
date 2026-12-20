@@ -127,6 +127,16 @@ const DoneHead kDoneHead = DoneHead.none;
 class TodayDoneView extends StatefulWidget {
   /// The most the card rises, from the server (`done.rise`): how high, and
   /// so how tall, the finished day's cards stand, moved without a build.
+  /// Whether a finished day's card keeps its back ready behind its front
+  /// (1) so it is there the moment the card turns, or builds it only as it
+  /// turns (0), as before.
+  static const RemoteNumber kWarmBack = RemoteNumber(
+    'done.warmBack',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
   static const RemoteNumber kRiseMost = RemoteNumber(
     'done.rise',
     fallback: 18,
@@ -1002,7 +1012,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
       ink: shown.ink,
       ground: shown.color,
       onToggle: () => app.toggleLiked(pill.id),
-      child: FlipCard(showBack: _flipped, front: face(false), back: face(true)),
+      child: FlipCard(
+        showBack: _flipped,
+        warm: TodayDoneView.kWarmBack.value == 1,
+        front: face(false),
+        back: face(true),
+      ),
     );
   }
 
