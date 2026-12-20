@@ -280,7 +280,9 @@ void main() {
       );
       await tester.tap(find.byKey(const ValueKey('training-change')));
       await tester.pumpAndSettle();
-      expect(find.byType(SkillsScreen), findsOneWidget);
+      // The hub, ready to choose: the old list no longer opens.
+      expect(find.byType(SkillsHubScreen), findsOneWidget);
+      expect(find.byType(SkillsScreen), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -325,7 +327,9 @@ void main() {
       await show(tester, (_) => TrainingChapter(app: app));
       await tester.tap(find.byKey(const ValueKey('training-pick')));
       await tester.pumpAndSettle();
-      expect(find.byType(SkillsScreen), findsOneWidget);
+      // The hub, ready to choose: the old list no longer opens.
+      expect(find.byType(SkillsHubScreen), findsOneWidget);
+      expect(find.byType(SkillsScreen), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

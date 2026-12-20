@@ -100,11 +100,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('skills-hub-pick')));
     await tester.pumpAndSettle();
     expect(find.byType(SkillsScreen), findsNothing);
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('skills-tile-money')),
-      -300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('skills-tile-money')));
     await tester.pumpAndSettle();
     expect(find.byType(SkillScreen), findsNothing);

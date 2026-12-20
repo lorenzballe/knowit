@@ -56,7 +56,8 @@ void main() {
       ),
       findsNothing,
     );
-    expect(find.byKey(const ValueKey('learn-all')), findsNothing);
+    // Every mini-course is still one tap away (owner, 20 December 2026).
+    expect(find.byKey(const ValueKey('learn-all')), findsOneWidget);
   });
 
   testWidgets('once a course is published, Learn leads to the courses', (
@@ -69,7 +70,6 @@ void main() {
     await pumpSections(tester, CoreHost(app), [
       ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
     ]);
-    expect(find.byKey(const ValueKey('learn-all')), findsNothing);
     CourseCatalog.adopt(fixture);
     await pumpSections(tester, CoreHost(app), [
       ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
