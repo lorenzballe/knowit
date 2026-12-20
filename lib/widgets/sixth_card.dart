@@ -25,7 +25,13 @@ class SixthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final SixthLine? said = sixthLineOf(app);
+    // On the reader's first day the card only makes its offer: what the
+    // day lacked ("three will come at random") is no word to follow the
+    // first day's celebration with (owner, 20 December 2026).
+    final SixthLine? said =
+        app.installedOn.isNotEmpty && app.daysSinceInstall == 0
+        ? null
+        : sixthLineOf(app);
     if (said != null) {
       final String kept = said.keptAs(app.today);
       if (app.sixthSaid != kept) {

@@ -111,7 +111,9 @@ void openSkillsHub(BuildContext context, AppState app, {required String from}) {
       .push(MaterialPageRoute<void>(builder: (_) => SkillsHubScreen(app: app)));
 }
 
-/// The skill's mark on its two hues, with a lip: the hub's and the page's.
+/// The skill's mark in its own colour on a faint disc of it: the hub's and
+/// the page's. Flat, at the weight the subjects' marks are drawn, so a skill
+/// and a subject read as one hand (owner, 20 December 2026).
 class SkillDisc extends StatelessWidget {
   const SkillDisc({super.key, required this.skill, required this.size});
 
@@ -119,29 +121,22 @@ class SkillDisc extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: skill.hues,
+  Widget build(BuildContext context) {
+    final Color tone = skill.mark(context.p.isDark);
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: tone.withValues(alpha: context.p.isDark ? 0.16 : 0.12),
       ),
-      boxShadow: [
-        BoxShadow(
-          color: Color.lerp(skill.hues.last, Colors.black, 0.3)!,
-          offset: Offset(0, size * 0.08),
-        ),
-      ],
-    ),
-    child: CustomPaint(
-      size: Size.square(size * 0.5),
-      painter: SkillGlyph(skill, skill.onHues),
-    ),
-  );
+      child: CustomPaint(
+        size: Size.square(size * 0.56),
+        painter: SkillGlyph(skill, tone, weight: 1.75),
+      ),
+    );
+  }
 }
 
 class SkillsHubScreen extends StatelessWidget {
@@ -170,93 +165,104 @@ class SkillsHubScreen extends StatelessWidget {
               for (final SkillStanding s in all)
                 if (s != hero) s,
             ];
-            return ListView(
-              padding: EdgeInsets.fromLTRB(
-                20,
-                top + 8,
-                20,
-                MediaQuery.paddingOf(context).bottom + 28,
-              ),
+            return Stack(
               children: [
-                SizedBox(
-                  height: 44,
-                  child: Row(
-                    children: [
-                      BackCircle(
-                        onPressed: () => Navigator.of(context).maybePop(),
+                ListView(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    top + 8,
+                    20,
+                    MediaQuery.paddingOf(context).bottom + 28,
+                  ),
+                  children: [
+                    // The room of the back button, which is pinned over the
+                    // page ([_pinnedBack]) and not laid in the list: on the
+                    // phone the system's glass ring, scrolled with a list, stood
+                    // lower than its place and lay on the title (owner, 20
+                    // December 2026).
+                    const SizedBox(height: 44 + 18),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        l.skillsHubTitle,
+                        style: AppText.display(
+                          size: 40,
+                          weight: FontWeight.w600,
+                          height: 1.02,
+                          spacing: -1.1,
+                          color: p.ink,
+                        ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l.skillsHubTitle,
-                    style: AppText.display(
-                      size: 40,
-                      weight: FontWeight.w600,
-                      height: 1.02,
-                      spacing: -1.1,
-                      color: p.ink,
                     ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  l.skillsHubLine,
-                  style: AppText.body(size: 16, height: 1.4, color: p.inkMuted),
-                ),
-                const SizedBox(height: 22),
-                _Hero(
-                  key: ValueKey('skills-hero-${hero.skill.name}'),
-                  s: hero,
-                  onTap: () => SkillScreen.open(
-                    context,
-                    app,
-                    hero.skill,
-                    from: 'hub hero',
-                  ),
-                ),
-                const SizedBox(height: 12),
-                LayoutBuilder(
-                  builder: (context, box) {
-                    const double gap = 12;
-                    final double w = (box.maxWidth - gap) / 2;
-                    return Wrap(
-                      spacing: gap,
-                      runSpacing: gap,
-                      children: [
-                        for (final SkillStanding s in rest)
-                          SizedBox(
-                            width: w,
-                            child: _Tile(
-                              key: ValueKey('skills-tile-${s.skill.name}'),
-                              s: s,
-                              picked: app.skills.contains(s.skill.name),
-                              onTap: () => SkillScreen.open(
-                                context,
-                                app,
-                                s.skill,
-                                from: 'hub tile',
+                    const SizedBox(height: 6),
+                    Text(
+                      l.skillsHubLine,
+                      style: AppText.body(
+                        size: 16,
+                        height: 1.4,
+                        color: p.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    _Hero(
+                      key: ValueKey('skills-hero-${hero.skill.name}'),
+                      s: hero,
+                      onTap: () => SkillScreen.open(
+                        context,
+                        app,
+                        hero.skill,
+                        from: 'hub hero',
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    LayoutBuilder(
+                      builder: (context, box) {
+                        const double gap = 12;
+                        final double w = (box.maxWidth - gap) / 2;
+                        return Wrap(
+                          spacing: gap,
+                          runSpacing: gap,
+                          children: [
+                            for (final SkillStanding s in rest)
+                              SizedBox(
+                                width: w,
+                                child: _Tile(
+                                  key: ValueKey('skills-tile-${s.skill.name}'),
+                                  s: s,
+                                  picked: app.skills.contains(s.skill.name),
+                                  onTap: () => SkillScreen.open(
+                                    context,
+                                    app,
+                                    s.skill,
+                                    from: 'hub tile',
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: 22),
-                ChunkyButton(
-                  key: const ValueKey('skills-hub-pick'),
-                  label: l.skillsHubPick,
-                  fill: p.inverse,
-                  ink: p.onInverse,
-                  height: 54,
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => SkillsScreen(app: app),
+                          ],
+                        );
+                      },
                     ),
+                    const SizedBox(height: 22),
+                    ChunkyButton(
+                      key: const ValueKey('skills-hub-pick'),
+                      label: l.skillsHubPick,
+                      fill: p.inverse,
+                      ink: p.onInverse,
+                      height: 54,
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SkillsScreen(app: app),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Positioned(
+                  left: 20,
+                  top: top + 8,
+                  child: BackCircle(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    floating: true,
                   ),
                 ),
               ],
