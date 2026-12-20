@@ -43,6 +43,7 @@ import '../widgets/learn_looks.dart' show markedSkills;
 import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
+import '../remote/knobs.dart';
 import '../widgets/remote_message.dart';
 
 /// The Today tab once the five are done, from artboard 66a.
@@ -229,19 +230,33 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// a good dozen points under it that nothing is drawn in, and on one
   /// with a plain status bar (20) a few. The owner asked for the shelf
   /// higher once more (December 2026), and again on the 20th, for a taller
-  /// card: up to [_riseMost], always at least [_riseLeast], never into the
+  /// card: up to [kRiseMost], always at least [_riseLeast], never into the
   /// bar itself, and a few points clear of the island (which ends 48 down
   /// on a phone whose inset is 59).
   static const double _riseLeast = 6;
-  static const double _riseMost = 18;
+
+  /// The most the card rises, from the server (`done.rise`): how high, and
+  /// so how tall, the finished day's cards stand, moved without a build.
+  static const RemoteNumber kRiseMost = RemoteNumber(
+    'done.rise',
+    fallback: 18,
+    min: 0,
+    max: 40,
+  );
+
+  /// How much of the faded hint's empty room the card rises over as well,
+  /// in the first days (`done.riseOverHint`).
+  static const RemoteNumber kRiseOverHint = RemoteNumber(
+    'done.riseOverHint',
+    fallback: 12,
+    min: 0,
+    max: 30,
+  );
 
   /// The rise for a screen whose top inset is [top].
-  static double riseFor(double top) =>
-      (top - 34).clamp(_riseLeast, _riseMost).toDouble();
-
-  /// How much of the faded aside's room the card rises over: most of its
-  /// one line (14 points at 1.25), keeping the card 8 clear of the island.
-  static const double _asideRoom = 12;
+  static double riseFor(double top) => (top - 34)
+      .clamp(math.min(_riseLeast, kRiseMost.value), kRiseMost.value)
+      .toDouble();
 
   /// Whether the aside was faded when the shelf opened.
   late final bool _quietAtStart = widget.asideQuiet;
@@ -808,7 +823,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
         _rise = widget.heading?.aside == null
             ? rise
             : _quietAtStart
-            ? rise + _asideRoom
+            ? rise + kRiseOverHint.value
             : 0;
         final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
         final double width = math.min(

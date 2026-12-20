@@ -72,7 +72,9 @@
   "suggest.gapDays": {"type": "count", "default": 7, "min": 3, "max": 60},
   "suggest.minFinished": {"type": "count", "default": 3, "min": 1, "max": 20},
   "suggest.leanPct": {"type": "count", "default": 30, "min": 5, "max": 200},
-  "loves.seedPct": {"type": "count", "default": 50, "min": 10, "max": 100}
+  "loves.seedPct": {"type": "count", "default": 50, "min": 10, "max": 100},
+  "done.rise": {"type": "count", "default": 18, "min": 0, "max": 40},
+  "done.riseOverHint": {"type": "count", "default": 12, "min": 0, "max": 30}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},
