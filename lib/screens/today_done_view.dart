@@ -125,6 +125,24 @@ enum DoneHead {
 const DoneHead kDoneHead = DoneHead.none;
 
 class TodayDoneView extends StatefulWidget {
+  /// The most the card rises, from the server (`done.rise`): how high, and
+  /// so how tall, the finished day's cards stand, moved without a build.
+  static const RemoteNumber kRiseMost = RemoteNumber(
+    'done.rise',
+    fallback: 18,
+    min: 0,
+    max: 40,
+  );
+
+  /// How much of the faded hint's empty room the card rises over as well,
+  /// in the first days (`done.riseOverHint`).
+  static const RemoteNumber kRiseOverHint = RemoteNumber(
+    'done.riseOverHint',
+    fallback: 12,
+    min: 0,
+    max: 30,
+  );
+
   final AppState app;
 
   /// The card at the front, and where a new pick goes.
@@ -230,32 +248,17 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// a good dozen points under it that nothing is drawn in, and on one
   /// with a plain status bar (20) a few. The owner asked for the shelf
   /// higher once more (December 2026), and again on the 20th, for a taller
-  /// card: up to [kRiseMost], always at least [_riseLeast], never into the
+  /// card: up to [TodayDoneView.kRiseMost], always at least [_riseLeast], never into the
   /// bar itself, and a few points clear of the island (which ends 48 down
   /// on a phone whose inset is 59).
   static const double _riseLeast = 6;
 
-  /// The most the card rises, from the server (`done.rise`): how high, and
-  /// so how tall, the finished day's cards stand, moved without a build.
-  static const RemoteNumber kRiseMost = RemoteNumber(
-    'done.rise',
-    fallback: 18,
-    min: 0,
-    max: 40,
-  );
-
-  /// How much of the faded hint's empty room the card rises over as well,
-  /// in the first days (`done.riseOverHint`).
-  static const RemoteNumber kRiseOverHint = RemoteNumber(
-    'done.riseOverHint',
-    fallback: 12,
-    min: 0,
-    max: 30,
-  );
-
   /// The rise for a screen whose top inset is [top].
   static double riseFor(double top) => (top - 34)
-      .clamp(math.min(_riseLeast, kRiseMost.value), kRiseMost.value)
+      .clamp(
+        math.min(_riseLeast, TodayDoneView.kRiseMost.value),
+        TodayDoneView.kRiseMost.value,
+      )
       .toDouble();
 
   /// Whether the aside was faded when the shelf opened.
@@ -823,7 +826,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
         _rise = widget.heading?.aside == null
             ? rise
             : _quietAtStart
-            ? rise + kRiseOverHint.value
+            ? rise + TodayDoneView.kRiseOverHint.value
             : 0;
         final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
         final double width = math.min(
