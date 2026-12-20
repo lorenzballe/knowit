@@ -249,6 +249,8 @@ The knobs this build reads:
 | `suggest.minFinished` | number | 3 | 1 to 20 | cards of one genre read to the end in the week before it is suggested | `lib/state/app_state.dart` |
 | `suggest.leanPct` | number | 30 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (30 is about four likes) | `lib/state/app_state.dart` |
 | `loves.seedPct` | number | 50 | 10 to 100 | what the first run's loves leave of every other subject on the wheel, in percent (50 is twice as much for the loved) | `lib/state/app_state.dart` |
+| `done.rise` | number | 18 | 0 to 40 | the most the finished day's cards rise under the status bar, in points: higher is a taller card (on a phone with an island past about 20 it meets the island) | `lib/screens/today_done_view.dart` |
+| `done.riseOverHint` | number | 12 | 0 to 30 | how much more they rise in the first days, over the faded "hold a card" line's empty room | `lib/screens/today_done_view.dart` |
 | `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |

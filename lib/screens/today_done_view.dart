@@ -43,6 +43,7 @@ import '../widgets/learn_looks.dart' show markedSkills;
 import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
+import '../remote/knobs.dart';
 import '../widgets/remote_message.dart';
 
 /// The Today tab once the five are done, from artboard 66a.
@@ -124,6 +125,24 @@ enum DoneHead {
 const DoneHead kDoneHead = DoneHead.none;
 
 class TodayDoneView extends StatefulWidget {
+  /// The most the card rises, from the server (`done.rise`): how high, and
+  /// so how tall, the finished day's cards stand, moved without a build.
+  static const RemoteNumber kRiseMost = RemoteNumber(
+    'done.rise',
+    fallback: 18,
+    min: 0,
+    max: 40,
+  );
+
+  /// How much of the faded hint's empty room the card rises over as well,
+  /// in the first days (`done.riseOverHint`).
+  static const RemoteNumber kRiseOverHint = RemoteNumber(
+    'done.riseOverHint',
+    fallback: 12,
+    min: 0,
+    max: 30,
+  );
+
   final AppState app;
 
   /// The card at the front, and where a new pick goes.
@@ -229,15 +248,21 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// a good dozen points under it that nothing is drawn in, and on one
   /// with a plain status bar (20) a few. The owner asked for the shelf
   /// higher once more (December 2026), and again on the 20th, for a taller
-  /// card: up to [_riseMost], always at least [_riseLeast], never into the
+  /// card: up to [TodayDoneView.kRiseMost], always at least [_riseLeast], never into the
   /// bar itself, and a few points clear of the island (which ends 48 down
   /// on a phone whose inset is 59).
   static const double _riseLeast = 6;
-  static const double _riseMost = 18;
 
   /// The rise for a screen whose top inset is [top].
-  static double riseFor(double top) =>
-      (top - 34).clamp(_riseLeast, _riseMost).toDouble();
+  static double riseFor(double top) => (top - 34)
+      .clamp(
+        math.min(_riseLeast, TodayDoneView.kRiseMost.value),
+        TodayDoneView.kRiseMost.value,
+      )
+      .toDouble();
+
+  /// Whether the aside was faded when the shelf opened.
+  late final bool _quietAtStart = widget.asideQuiet;
 
   /// This screen's rise, as the last layout found it.
   double _rise = _riseLeast;
@@ -789,11 +814,20 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // MediaQuery by here.
         // Not on a day a line stands over the shelf (hold a card you like,
         // the freeze, the gift ending): the card rose over its words.
-        _rise = widget.heading?.aside != null
-            ? 0
-            : riseFor(
-                MediaQueryData.fromView(View.of(context)).viewPadding.top,
-              );
+        // Where that line is there but faded (the hint, a card liked
+        // already) its room is empty: the card rises over it too, as on a
+        // day without the line, and stands that much taller (owner, 20
+        // December 2026: in the first days the cards had not risen at all).
+        // Only when it was faded as the shelf opened, so the card never
+        // jumps under the hold that fades it.
+        final double rise = riseFor(
+          MediaQueryData.fromView(View.of(context)).viewPadding.top,
+        );
+        _rise = widget.heading?.aside == null
+            ? rise
+            : _quietAtStart
+            ? rise + TodayDoneView.kRiseOverHint.value
+            : 0;
         final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
         final double width = math.min(
           box.maxWidth - _side * 2,

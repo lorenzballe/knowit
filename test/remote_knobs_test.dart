@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
@@ -50,6 +51,8 @@ RemoteContext _at({
 /// added to the code is added here and to tool/remote/parts/app_knobs.json,
 /// or the tests below say which is missing.
 final List<Object> _declared = [
+  TodayDoneView.kRiseMost,
+  TodayDoneView.kRiseOverHint,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,
