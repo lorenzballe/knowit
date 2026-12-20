@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/data/first_days.dart';
 import 'package:astuto/data/pills_repository.dart' show dateKey;
 import 'package:astuto/explore/blocks/core/quick_games_block.dart';
 import 'package:astuto/explore/explore_block.dart';
@@ -93,20 +94,23 @@ void main() {
       expect(ProfileLayout.order(), ['more']);
     });
 
-    test('arranging: named first, the rest as built, hidden gone, kept kept',
-        () {
-      final List<(String, String)> built = [
-        for (final s in ['a', 'b', 'c', 'd']) (s, s),
-      ];
-      expect(
-        arrangeRemote(built, order: ['c', 'zz', 'a', 'c'], hidden: {'b'}),
-        ['c', 'a', 'd'],
-      );
-      expect(
-        arrangeRemote(built, hidden: {'a', 'b'}, keep: {'a'}),
-        ['a', 'c', 'd'],
-      );
-    });
+    test(
+      'arranging: named first, the rest as built, hidden gone, kept kept',
+      () {
+        final List<(String, String)> built = [
+          for (final s in ['a', 'b', 'c', 'd']) (s, s),
+        ];
+        expect(
+          arrangeRemote(built, order: ['c', 'zz', 'a', 'c'], hidden: {'b'}),
+          ['c', 'a', 'd'],
+        );
+        expect(arrangeRemote(built, hidden: {'a', 'b'}, keep: {'a'}), [
+          'a',
+          'c',
+          'd',
+        ]);
+      },
+    );
   });
 
   group('Profile', () {
@@ -237,6 +241,44 @@ void main() {
       expect(OnboardingRemote.pagesFor(), OnboardingRemote.pages);
     });
 
+    test('the opening is the build\'s until the server lists one', () {
+      expect(OnboardingRemote.opening(), isNull);
+      expect(firstDays, same(kFirstDays));
+      // Too few this build knows, and its own list stands.
+      _take({
+        'onboarding': {
+          'opening': {
+            '1': ['no-such-card', kFirstDays.first.id],
+          },
+        },
+      });
+      expect(OnboardingRemote.opening(), hasLength(2));
+      expect(firstDays, same(kFirstDays));
+      // Fifteen it knows, in the server's order and on the server's days.
+      final List<String> ids = [for (final c in kFirstDays.reversed) c.id];
+      _take({
+        'onboarding': {
+          'opening': {
+            '1': ids.sublist(0, 5),
+            '2': ids.sublist(5, 10),
+            '3': [...ids.sublist(10, 15), ids.first],
+            'more': ids.sublist(15, 17),
+          },
+        },
+      });
+      expect([for (final c in firstDays) c.id], ids.sublist(0, 17));
+      expect(
+        [for (final c in firstDays) c.day],
+        [
+          ...List.filled(5, 1),
+          ...List.filled(5, 2),
+          ...List.filled(5, 3),
+          0,
+          0,
+        ],
+      );
+    });
+
     testWidgets('the few questions ask the server\'s pages, in its order', (
       tester,
     ) async {
@@ -266,7 +308,10 @@ void main() {
       for (int f = 0; f < 15; f++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.byKey(const ValueKey('personal-when-evening')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('personal-when-evening')),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('personal-why-work')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('personal-when-evening')));
       for (int f = 0; f < 15; f++) {
@@ -321,7 +366,12 @@ void main() {
       Remote.who = () => _at(days: 3);
       expect(keys(section()), ['crossword', 'sixty', 'bets-bigger']);
       Remote.who = () => _at(days: 12);
-      expect(keys(section()), ['crossword', 'sixty', 'bets-bigger', 'in-order']);
+      expect(keys(section()), [
+        'crossword',
+        'sixty',
+        'bets-bigger',
+        'in-order',
+      ]);
       // A section's own games keep its order, less those switched off.
       expect(
         keys(
@@ -333,7 +383,10 @@ void main() {
       );
       final QuickGame sixty = kQuickGames.firstWhere((g) => g.key == 'sixty');
       expect(sixty.title(AppLocalizationsIt()), 'Un minuto');
-      expect(sixty.skill(AppLocalizationsEn()), AppLocalizationsEn().sixtySkill);
+      expect(
+        sixty.skill(AppLocalizationsEn()),
+        AppLocalizationsEn().sixtySkill,
+      );
       final QuickGame bigger = kQuickGames.firstWhere(
         (g) => g.key == 'bets-bigger',
       );
@@ -393,49 +446,51 @@ void main() {
       expect(NudgeRemote.on('freeze'), isTrue);
     });
 
-    test('the fortnight says the server\'s day, and the trial\'s warning stays',
-        () async {
-      SharedPreferences.setMockInitialValues({
-        'knowit.onboarded': true,
-        'knowit.notificationsOn': true,
-      });
-      final List<List<Reminder>> armed = [];
-      final AppState app = AppState(
-        hasPermission: () async => true,
-        askPermission: () async => true,
-        arm: (plan) async => armed.add(plan),
-        disarm: () async {},
-        pushWidget: (_) async {},
-      );
-      await app.init();
-      final DateTime tomorrow = DateTime(
-        app.today.year,
-        app.today.month,
-        app.today.day + 1,
-      );
-      final List<Reminder> before = app.reminderPlan();
-      _take({
-        'notifications': {
-          'days': [
-            {
-              'date': dateKey(tomorrow),
-              'title': {'en': 'From the server'},
-            },
-          ],
-        },
-      });
-      final List<Reminder> after = app.reminderPlan();
-      Reminder on(List<Reminder> plan) => plan.firstWhere(
-        (r) =>
-            r.when.year == tomorrow.year &&
-            r.when.month == tomorrow.month &&
-            r.when.day == tomorrow.day,
-      );
-      expect(on(before).title, isNot('From the server'));
-      expect(on(after).title, 'From the server');
-      // With no body, the day's question, as the build's own nudge.
-      expect(on(after).body, on(before).body);
-    });
+    test(
+      'the fortnight says the server\'s day, and the trial\'s warning stays',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'knowit.onboarded': true,
+          'knowit.notificationsOn': true,
+        });
+        final List<List<Reminder>> armed = [];
+        final AppState app = AppState(
+          hasPermission: () async => true,
+          askPermission: () async => true,
+          arm: (plan) async => armed.add(plan),
+          disarm: () async {},
+          pushWidget: (_) async {},
+        );
+        await app.init();
+        final DateTime tomorrow = DateTime(
+          app.today.year,
+          app.today.month,
+          app.today.day + 1,
+        );
+        final List<Reminder> before = app.reminderPlan();
+        _take({
+          'notifications': {
+            'days': [
+              {
+                'date': dateKey(tomorrow),
+                'title': {'en': 'From the server'},
+              },
+            ],
+          },
+        });
+        final List<Reminder> after = app.reminderPlan();
+        Reminder on(List<Reminder> plan) => plan.firstWhere(
+          (r) =>
+              r.when.year == tomorrow.year &&
+              r.when.month == tomorrow.month &&
+              r.when.day == tomorrow.day,
+        );
+        expect(on(before).title, isNot('From the server'));
+        expect(on(after).title, 'From the server');
+        // With no body, the day's question, as the build's own nudge.
+        expect(on(after).body, on(before).body);
+      },
+    );
   });
 
   group('looks', () {
