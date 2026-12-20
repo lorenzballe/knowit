@@ -640,22 +640,24 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 // The reader's library: the books on their list, begun and read
                 // whole, and the two card shelves, each with how many it holds.
-                ProfileBox(
-                  children: [
-                    ProfileRow(
-                      key: const ValueKey('profile-library'),
-                      mark: ProfileMarks.book,
-                      label: context.l10n.libraryTitle,
-                      value: context.l10n.libraryProfileValue(
-                        app.bookListIds.length,
-                      ),
-                      onTap: () => openReaderLibrary(
-                        context,
-                        app,
-                        onBackToToday: () => _backToToday(context),
-                      ),
-                    ),
-                  ],
+                // A tile like the two shelves under it, not a row of the
+                // list: it stood smaller than Saved and Liked, and plainer
+                // (owner, 20 December 2026).
+                ShelfRow(
+                  key: const ValueKey('profile-library'),
+                  mark: ProfileMarks.book,
+                  title: context.l10n.libraryTitle,
+                  hint: context.l10n.libraryProfileValue(
+                    app.bookListIds.length,
+                  ),
+                  // Amber, the lamp a book is read by.
+                  tint: kSpectrum[17],
+                  ids: const [],
+                  onTap: () => openReaderLibrary(
+                    context,
+                    app,
+                    onBackToToday: () => _backToToday(context),
+                  ),
                 ),
               ],
             ),

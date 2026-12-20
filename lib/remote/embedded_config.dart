@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "a61f3e7c50c729df",
+ "hash": "b1084b2338f83e46",
  "app": {
   "gate": null,
   "flags": {
@@ -490,19 +490,19 @@ const String kEmbeddedRemote = r'''
     "id": "books",
     "block": "books",
     "title": {
-     "en": "Books in pills",
-     "it": "Libri in pillole",
-     "de": "Bücher in Häppchen",
-     "es": "Libros en píldoras",
-     "fr": "Livres en pilules",
-     "ja": "本をひとくちで",
-     "ko": "한입 책",
-     "nl": "Boeken in hapjes",
-     "pl": "Książki w pigułce",
-     "pt": "Livros em pílulas",
-     "ru": "Книги в двух словах",
-     "tr": "Kapsül kitaplar",
-     "zh": "一口读书"
+     "en": "Books",
+     "it": "Libri",
+     "de": "Bücher",
+     "es": "Libros",
+     "fr": "Livres",
+     "ja": "本",
+     "ko": "책",
+     "nl": "Boeken",
+     "pl": "Książki",
+     "pt": "Livros",
+     "ru": "Книги",
+     "tr": "Kitaplar",
+     "zh": "书籍"
     },
     "subtitle": {
      "en": "The big ideas of bestsellers, five cards a book, a few minutes in all.",

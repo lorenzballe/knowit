@@ -220,6 +220,10 @@ bool _whole(WidgetTester tester, Finder finder) {
 }
 
 void main() {
+  // "See again" is the server's to show (done.seeAgain, off as it ships):
+  // these look at it where it is on.
+  setUp(() => TodayDoneView.seeAgainForShots = true);
+  tearDown(() => TodayDoneView.seeAgainForShots = null);
   setUpAll(_loadRealFonts);
 
   late bool tools;

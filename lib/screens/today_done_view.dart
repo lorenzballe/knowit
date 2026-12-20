@@ -191,8 +191,21 @@ class TodayDoneView extends StatefulWidget {
   /// at the end of the row and the day as a card after the five.
   static ShareDayPick get share => DebugLooks.shareDayPicked;
 
-  /// Whether "See again" stands over the shelf.
+  /// Whether "See again" stands over the shelf, where the server says so
+  /// ([kSeeAgain]).
   static bool get seeAgainOn => share == ShareDayPick.a;
+
+  /// Set by a test or a camera that looks at "See again" itself, whatever
+  /// the server says.
+  static bool? seeAgainForShots;
+
+  /// "See again" beside the day's dots (`done.seeAgain`): off as it ships,
+  /// the owner having asked it gone (20 December 2026); the five are read
+  /// again from the shelf itself.
+  static const RemoteFlag kSeeAgain = RemoteFlag(
+    'done.seeAgain',
+    fallback: false,
+  );
 
   /// Whether the share's mark stands over the shelf.
   static bool get shareMarkOn => share != ShareDayPick.d;
@@ -579,7 +592,10 @@ class _TodayDoneViewState extends State<TodayDoneView>
     // the day is a card of its own on the shelf (D), it is sent from there
     // alone, and the end of the row is empty.
     final bool marked = TodayDoneView.shareMarkOn;
-    final bool again = TodayDoneView.seeAgainOn;
+    final bool again =
+        TodayDoneView.seeAgainOn &&
+        (TodayDoneView.seeAgainForShots ??
+            TodayDoneView.kSeeAgain.on(widget.app.remoteHere));
     final Widget share = !marked
         ? const SizedBox(width: _ShareDayButton.width)
         : app.dayClosed
@@ -753,7 +769,10 @@ class _TodayDoneViewState extends State<TodayDoneView>
     );
     if (head != DoneHead.none) return dots;
     // Where the day is a card of its own (D), nothing stands at either end.
-    final bool again = TodayDoneView.seeAgainOn;
+    final bool again =
+        TodayDoneView.seeAgainOn &&
+        (TodayDoneView.seeAgainForShots ??
+            TodayDoneView.kSeeAgain.on(widget.app.remoteHere));
     if (!TodayDoneView.shareMarkOn) return dots;
     final AppState app = widget.app;
     return Padding(

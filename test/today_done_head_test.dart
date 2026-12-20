@@ -105,6 +105,10 @@ bool _worded(WidgetTester tester, Locale locale) => find
     .isNotEmpty;
 
 void main() {
+  // "See again" is the server's to show (done.seeAgain, off as it ships):
+  // these look at it where it is on.
+  setUp(() => TodayDoneView.seeAgainForShots = true);
+  tearDown(() => TodayDoneView.seeAgainForShots = null);
   setUpAll(_loadRealFonts);
 
   tearDown(() {

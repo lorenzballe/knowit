@@ -115,6 +115,7 @@ final List<Object> _declared = [
   WeekGoalKnobs.jollyMax,
   WeekGoalKnobs.nudgeHour,
   AppState.kLessHintFlag,
+  TodayDoneView.kSeeAgain,
   AppState.kLessHintDay,
   AppState.kUnderstoodFlag,
   AppState.kUnderstoodAfter,

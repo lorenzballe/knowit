@@ -45,8 +45,30 @@ class ShelfFrame extends StatelessWidget {
   /// The control level with the name, or what the shelf keeps count of.
   final Widget? trailing;
 
+  /// The name of the shelf a finger was last put on, and when: what the
+  /// cards opened from it a moment later are read under, so the reader
+  /// knows which shelf they are in (owner, 20 December 2026: every shelf
+  /// opened under "Explore").
+  static String? _touched;
+  static DateTime _touchedAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// That name, where the finger was put down within the last few seconds.
+  static String? get touched =>
+      DateTime.now().difference(_touchedAt) < const Duration(seconds: 3)
+      ? _touched
+      : null;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Listener(
+    behavior: HitTestBehavior.translucent,
+    onPointerDown: (_) {
+      _touched = title;
+      _touchedAt = DateTime.now();
+    },
+    child: _frame(context),
+  );
+
+  Widget _frame(BuildContext context) {
     // A section the document gives a colour (`style.accent`) is named in
     // it, a little larger when the document makes the shelf larger.
     final Color? accent = ShelfAccent.of(context);

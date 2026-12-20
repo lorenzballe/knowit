@@ -107,18 +107,23 @@ class BooksBlock extends ExploreBlock with SectionLayout {
         b.cards.where((p) => app.seenIds.contains(p.id)).length;
     const double width = _BookTile.rowWidth;
     final String? title = section.title(host.language);
+    final bool library = section.json['library'] == true;
     // Every book at once, on a page of its own: the library.
     final Widget links = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // The reader's own shelves: their list, begun, finished.
-        ShelfLink(
-          key: const ValueKey('books-my-library'),
-          label: context.l10n.libraryTitle,
-          onTap: () => openReaderLibrary(context, app, from: 'explore'),
-        ),
+        // The reader's own shelves (their list, begun, finished) are the
+        // profile's: here only where the document asks for the link
+        // (`"library": true`), the owner having asked it gone from Explore
+        // (20 December 2026).
+        if (library)
+          ShelfLink(
+            key: const ValueKey('books-my-library'),
+            label: context.l10n.libraryTitle,
+            onTap: () => openReaderLibrary(context, app, from: 'explore'),
+          ),
         if (books.length > 3) ...[
-          const SizedBox(width: 14),
+          if (library) const SizedBox(width: 14),
           ShelfLink(
             key: const ValueKey('books-see-all'),
             label: context.l10n.booksSeeAll,
@@ -132,7 +137,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
     final bool beside =
         title == null ||
         _headFits(context, title, [
-          context.l10n.libraryTitle,
+          if (library) context.l10n.libraryTitle,
           if (books.length > 3) context.l10n.booksSeeAll,
         ]);
     return SectionFrame(
@@ -450,10 +455,9 @@ const String kBookCoversVersion = '870ee133796a';
 /// `isbn` names, from Open Library; each one's source is recorded in
 /// web/cards/covers/SOURCES.json), under the covers' version, so a phone
 /// that kept a cover fetches it again once it has changed.
-Uri bookCoverUrl(PillBook book) =>
-    CardThumb.urlOf(
-      'covers/${book.id}.jpg?v=${RemoteBooks.coversVersion ?? kBookCoversVersion}',
-    );
+Uri bookCoverUrl(PillBook book) => CardThumb.urlOf(
+  'covers/${book.id}.jpg?v=${RemoteBooks.coversVersion ?? kBookCoversVersion}',
+);
 
 /// The picture on [book]'s cover: the server's, when it publishes one and
 /// it is at hand (`remote/books/<id>/`, lib/remote/remote_books.dart), else
