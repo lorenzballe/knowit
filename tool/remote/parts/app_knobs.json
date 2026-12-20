@@ -79,6 +79,7 @@
   "done.sideBand": {"type": "count", "default": 4, "min": 0, "max": 30},
   "done.riseMs": {"type": "count", "default": 260, "min": 0, "max": 1200},
   "three.letters": {"type": "count", "default": 0, "min": 0, "max": 1},
+  "three.explain": {"type": "count", "default": 0, "min": 0, "max": 1},
   "game.endColour": {"type": "count", "default": 1, "min": 0, "max": 1},
   "game.confettiFrom": {"type": "count", "default": 60, "min": 0, "max": 101},
   "news.pictures": {"type": "count", "default": 1, "min": 0, "max": 1},
