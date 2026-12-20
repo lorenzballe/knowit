@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/screens/today_done_view.dart';
@@ -61,6 +62,9 @@ final List<Object> _declared = [
   TodayDoneView.kSideBandMost,
   TodayDoneView.kRiseMs,
   TodayDoneView.kWarmBack,
+  InsideBlock.kCount,
+  InsideBlock.kWidth,
+  InsideBlock.kHeight,
   BetButton.kLetters,
   BetButton.kExplain,
   ChallengeScreen.kEndColour,

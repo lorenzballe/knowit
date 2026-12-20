@@ -15,6 +15,7 @@ import 'core/feed_block.dart';
 import 'core/focus_block.dart';
 import 'core/founders_block.dart';
 import 'core/goal_block.dart';
+import 'core/inside_block.dart';
 import 'core/learn_block.dart';
 import 'core/learn_for_block.dart';
 import 'core/like_saved_block.dart';
@@ -51,6 +52,7 @@ const List<ExploreBlock> blocks = [
   NewsBlock(),
   LineOfDayBlock(),
   GoalBlock(),
+  InsideBlock(),
   FocusBlock(),
   VideoCardsBlock(),
   CoursesBlock(),
