@@ -16,6 +16,8 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/retention_live.dart' show RetentionKnobs;
+import 'package:astuto/widgets/explore/challenge_screen.dart'
+    show ChallengeScreen;
 import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
 import 'package:astuto/retention/weekly_goal.dart';
 import 'package:astuto/widgets/reminder_ask.dart';
@@ -57,6 +59,8 @@ final List<Object> _declared = [
   TodayDoneView.kSideBandMost,
   TodayDoneView.kRiseMs,
   BetButton.kLetters,
+  ChallengeScreen.kEndColour,
+  ChallengeScreen.kConfettiFrom,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,
