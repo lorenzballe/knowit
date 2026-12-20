@@ -1347,7 +1347,7 @@ bool _holdHintQuiet(AppState app) =>
     !app.streakWasFrozen &&
     app.giftDaysLeft == null &&
     app.completedDates.length <= 3 &&
-    app.likedIds.isNotEmpty;
+    app.heldOnce;
 
 /// A short note floating on frosted glass, with its one action: the bar the
 /// cards' "Less like this" is said in.

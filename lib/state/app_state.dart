@@ -115,6 +115,7 @@ class AppState extends ChangeNotifier {
   static const _kSavedIds = 'knowit.savedIds';
   static const _kBookListIds = 'knowit.bookListIds';
   static const _kLikedIds = 'knowit.likedIds';
+  static const _kHeldOnce = 'knowit.heldOnce';
   static const _kDislikedIds = 'knowit.dislikedIds';
   static const _kFriendCodes = 'knowit.friendCodes';
   static const _kTodayDate = 'knowit.todayDate';
@@ -273,6 +274,11 @@ class AppState extends ChangeNotifier {
   /// reader liked is what the app deals more of, where it deals anything
   /// of its own — and a shelf of its own on the profile.
   List<String> likedIds = [];
+
+  /// Whether the reader has ever held a card to like it: from the first
+  /// heart on, the line that teaches the gesture is not said again, the
+  /// heart taken back or not (owner, 20 December 2026).
+  bool heldOnce = false;
 
   /// Cards thrown down: less of this. Quiet, and only a lean on the deal.
   List<String> dislikedIds = [];
@@ -1016,6 +1022,7 @@ class AppState extends ChangeNotifier {
     savedIds = _prefs.getStringList(_kSavedIds) ?? [];
     bookListIds = _prefs.getStringList(_kBookListIds) ?? [];
     likedIds = _prefs.getStringList(_kLikedIds) ?? [];
+    heldOnce = (_prefs.getBool(_kHeldOnce) ?? false) || likedIds.isNotEmpty;
     dislikedIds = _prefs.getStringList(_kDislikedIds) ?? [];
     friendCodes = _prefs.getStringList(_kFriendCodes) ?? [];
     pillsRead = _prefs.getInt(_kPillsRead) ?? 0;
@@ -3394,6 +3401,10 @@ class AppState extends ChangeNotifier {
       likedIds.remove(pillId);
     } else {
       likedIds.insert(0, pillId);
+      if (!heldOnce) {
+        heldOnce = true;
+        await _prefs.setBool(_kHeldOnce, true);
+      }
       unawaited(Tallies.instance.held(pillId));
       dislikedIds.remove(pillId);
       await _prefs.setStringList(_kDislikedIds, dislikedIds);
