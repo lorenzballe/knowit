@@ -60,6 +60,7 @@ import '../bets/bet_games.dart';
 import '../bets/bet_host.dart';
 import '../bets/bets_day.dart';
 import '../bets/bigger.dart';
+import '../bets/closer.dart' show CloserBlock;
 import '../bets/block.dart';
 import '../bets/deal.dart';
 import '../bets/range.dart';
@@ -116,6 +117,9 @@ class QuickGame {
     'sixty' => l.sixtyTitle,
     'bets-range' => l.betsRangeTitle,
     'in-order' => l.inOrderTitle,
+    'what-year' => l.whatYearTitle,
+    'before-after' => l.beforeAfterTitle,
+    'bets-closer' => l.betsCloserTitle,
     'crossword' => l.xwTile,
     _ => l.betsBiggerTitle,
   };
@@ -128,6 +132,9 @@ class QuickGame {
     'sixty' => l.sixtySkill,
     'bets-range' => l.rangeSkill,
     'in-order' => l.inOrderSkill,
+    'what-year' => l.whatYearSkill,
+    'before-after' => l.beforeAfterSkill,
+    'bets-closer' => l.closerSkill,
     'crossword' => l.xwSkill,
     _ => l.biggerSkill,
   };
@@ -140,6 +147,9 @@ class QuickGame {
     'sixty' => l.sixtyAsks,
     'bets-range' => l.rangeAsks,
     'in-order' => l.inOrderAsks,
+    'what-year' => l.whatYearAsks,
+    'before-after' => l.beforeAfterAsks,
+    'bets-closer' => l.closerAsks,
     'crossword' => l.xwAsks,
     _ => l.biggerAsks,
   };
@@ -159,11 +169,15 @@ class QuickGame {
     if (time == null) return null;
     final TimeDeal deal = ExploreShelves.of(host).time;
     void none(List<Pill> _, Pill _) {}
-    final TimeChallenge played = InOrderChallenge(
-      deal: deal,
-      onOpen: none,
-      title: '',
-    );
+    final TimeChallenge played = switch (time) {
+      TimeGame.year => WhatYearChallenge(deal: deal, onOpen: none, title: ''),
+      TimeGame.chain => BeforeAfterChallenge(
+        deal: deal,
+        onOpen: none,
+        title: '',
+      ),
+      _ => InOrderChallenge(deal: deal, onOpen: none, title: ''),
+    };
     final String? today = played.playable && played.over ? played.tally : null;
     played.dispose();
     return today == null ? null : (label: l.challengeToday, value: today);
@@ -201,6 +215,8 @@ class QuickGame {
 
 TimeGame? _timeOf(String key) => switch (key) {
   'in-order' => TimeGame.order,
+  'what-year' => TimeGame.year,
+  'before-after' => TimeGame.chain,
   _ => null,
 };
 
@@ -263,6 +279,40 @@ const List<QuickGame> kQuickGames = [
     ),
     mark: ChallengeMark.crossword,
     play: _crossword,
+  ),
+  // Three more, so the row is two of four (owner, 20 December 2026): each
+  // a skill of its own, dating, sequence and estimation.
+  QuickGame(
+    key: 'what-year',
+    tone: ChallengeTone(
+      Color(0xFF8A5A12),
+      Color(0xFFEBC27A),
+      Color(0xFFFFB020),
+    ),
+    mark: ChallengeMark.year,
+    play: _whatYear,
+  ),
+  QuickGame(
+    key: 'before-after',
+    tone: ChallengeTone(
+      Color(0xFF1F4F8F),
+      Color(0xFF9CC2F2),
+      Color(0xFF3D8BFF),
+    ),
+    mark: ChallengeMark.chain,
+    play: _beforeAfter,
+  ),
+  QuickGame(
+    key: 'bets-closer',
+    block: CloserBlock(),
+    tone: ChallengeTone(
+      Color(0xFF0F5F66),
+      Color(0xFF86D3DA),
+      Color(0xFF12C8D6),
+    ),
+    mark: ChallengeMark.closer,
+    extra: {'size': 'l'},
+    play: _closer,
   ),
 ];
 
@@ -375,6 +425,47 @@ ChallengeGame? _inOrder(ExploreHost host, ExploreSection inner, String title) =>
           if (isTrueOrFalse(pill)) revealIn(host, inner, pill);
         },
       ),
+    );
+
+ChallengeGame? _whatYear(
+  ExploreHost host,
+  ExploreSection inner,
+  String title,
+) => _time(
+  host,
+  inner,
+  TimeGame.year,
+  (deal) => WhatYearChallenge(
+    deal: deal,
+    title: title,
+    onOpen: _opener(host, inner),
+    onShown: (pill) => host.seen(inner, pill),
+  ),
+);
+
+ChallengeGame? _beforeAfter(
+  ExploreHost host,
+  ExploreSection inner,
+  String title,
+) => _time(
+  host,
+  inner,
+  TimeGame.chain,
+  (deal) => BeforeAfterChallenge(
+    deal: deal,
+    title: title,
+    onOpen: _opener(host, inner),
+    onShown: (pill) => host.seen(inner, pill),
+  ),
+);
+
+ChallengeGame? _closer(ExploreHost host, ExploreSection inner, String title) =>
+    _bets(
+      host,
+      inner,
+      const CloserBlock(),
+      (shelf, cards) =>
+          CloserChallenge(host: host, shelf: shelf, cards: cards, title: title),
     );
 
 /// The cards the server picked for the game [key] today

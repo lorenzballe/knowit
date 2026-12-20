@@ -331,6 +331,7 @@ class _StoryState extends State<_Story> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        NewsStoryPicture(pill: pill),
         NewsEyebrow(pill: pill, size: 12, outlets: true),
         const SizedBox(height: 14),
         Text(

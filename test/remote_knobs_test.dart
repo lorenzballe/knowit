@@ -16,6 +16,8 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/retention_live.dart' show RetentionKnobs;
+import 'package:astuto/widgets/news/news_field.dart'
+    show NewsField, NewsStoryPicture;
 import 'package:astuto/widgets/explore/challenge_screen.dart'
     show ChallengeScreen;
 import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
@@ -61,6 +63,10 @@ final List<Object> _declared = [
   BetButton.kLetters,
   ChallengeScreen.kEndColour,
   ChallengeScreen.kConfettiFrom,
+  NewsField.kPictures,
+  NewsField.kScrim,
+  NewsField.kLift,
+  NewsStoryPicture.kHeight,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,
