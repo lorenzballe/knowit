@@ -77,7 +77,8 @@
   "done.rise": {"type": "count", "default": 18, "min": 0, "max": 40},
   "done.riseOverHint": {"type": "count", "default": 12, "min": 0, "max": 30},
   "done.sideBand": {"type": "count", "default": 4, "min": 0, "max": 30},
-  "done.riseMs": {"type": "count", "default": 260, "min": 0, "max": 1200}
+  "done.riseMs": {"type": "count", "default": 260, "min": 0, "max": 1200},
+  "three.letters": {"type": "count", "default": 0, "min": 0, "max": 1}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

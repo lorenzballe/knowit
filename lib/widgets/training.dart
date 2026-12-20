@@ -51,8 +51,9 @@ List<Skill> pickedSkills(AppState app) => [
 /// skill has its page and the picker is one tap away
 /// (lib/screens/skills_hub_screen.dart).
 void openSkills(BuildContext context, AppState app, {required String from}) {
-  if (from != 'journey' && app.skillsHubOn) {
-    openSkillsHub(context, app, from: from);
+  if (app.skillsHubOn) {
+    // Asked what to focus on, the hub opens ready to choose.
+    openSkillsHub(context, app, from: from, choosing: from == 'journey');
     return;
   }
   HapticFeedback.selectionClick();

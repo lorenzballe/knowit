@@ -12,6 +12,7 @@ import '../analytics.dart';
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
+import '../screens/skills_hub_screen.dart' show openSkillsHub;
 import '../screens/skills_screen.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
@@ -322,6 +323,15 @@ class SkillMarkSheet extends StatelessWidget {
               onPressed: () {
                 final NavigatorState nav = Navigator.of(context);
                 nav.pop();
+                if (app.skillsHubOn) {
+                  openSkillsHub(
+                    nav.context,
+                    app,
+                    from: 'skill mark',
+                    choosing: true,
+                  );
+                  return;
+                }
                 nav.push(
                   MaterialPageRoute<void>(
                     builder: (_) => SkillsScreen(app: app),

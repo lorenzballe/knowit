@@ -38,7 +38,6 @@ import '../widgets/skill_score.dart';
 import '../widgets/training.dart' show pickedSkills;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'deck_viewer_screen.dart';
-import 'skills_screen.dart';
 
 /// A skill as the reader stands in it: its score, the level the score has
 /// reached, and how far the next one is.
@@ -104,11 +103,19 @@ List<SkillStanding> skillStandings(AppState app) {
 }
 
 /// Opens the skills' hub.
-void openSkillsHub(BuildContext context, AppState app, {required String from}) {
+void openSkillsHub(
+  BuildContext context,
+  AppState app, {
+  required String from,
+  bool choosing = false,
+}) {
   HapticFeedback.selectionClick();
-  Analytics.capture('skills hub opened', {'from': from});
-  Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => SkillsHubScreen(app: app)));
+  Analytics.capture('skills hub opened', {'from': from, 'choosing': choosing});
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => SkillsHubScreen(app: app, choosing: choosing),
+    ),
+  );
 }
 
 /// The skill's mark in its own colour on a faint disc of it: the hub's and
@@ -139,10 +146,45 @@ class SkillDisc extends StatelessWidget {
   }
 }
 
-class SkillsHubScreen extends StatelessWidget {
-  const SkillsHubScreen({super.key, required this.app});
+class SkillsHubScreen extends StatefulWidget {
+  const SkillsHubScreen({super.key, required this.app, this.choosing = false});
 
   final AppState app;
+
+  /// Opened to choose: wherever the reader is asked what to focus on, this
+  /// screen answers, and the old list is gone (owner, 20 December 2026).
+  final bool choosing;
+
+  @override
+  State<SkillsHubScreen> createState() => _SkillsHubScreenState();
+}
+
+class _SkillsHubScreenState extends State<SkillsHubScreen> {
+  late bool _choosing = widget.choosing;
+  late final List<String> _before = List.of(widget.app.skills);
+
+  AppState get app => widget.app;
+
+  @override
+  void dispose() {
+    final List<String> now = app.skills;
+    if (now.join(',') != _before.join(',')) {
+      Analytics.capture('skills saved', {
+        'skills': now.join(','),
+        'count': now.length,
+        'added': now.where((k) => !_before.contains(k)).length,
+        'removed': _before.where((k) => !now.contains(k)).length,
+      });
+    }
+    super.dispose();
+  }
+
+  void _toggle(Skill s) {
+    HapticFeedback.selectionClick();
+    final List<String> next = List.of(app.skills);
+    if (!next.remove(s.name)) next.add(s.name);
+    app.setSkills(next);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -165,6 +207,22 @@ class SkillsHubScreen extends StatelessWidget {
               for (final SkillStanding s in all)
                 if (s != hero) s,
             ];
+            final Widget pick = ChunkyButton(
+              key: const ValueKey('skills-hub-pick'),
+              label: _choosing ? l.skillsDone : l.skillsHubPick,
+              fill: p.inverse,
+              ink: p.onInverse,
+              height: 54,
+              onPressed: () {
+                HapticFeedback.selectionClick();
+                // Opened to choose, Done goes back to who asked.
+                if (_choosing && widget.choosing) {
+                  Navigator.of(context).maybePop();
+                  return;
+                }
+                setState(() => _choosing = !_choosing);
+              },
+            );
             return Stack(
               children: [
                 ListView(
@@ -172,7 +230,8 @@ class SkillsHubScreen extends StatelessWidget {
                     20,
                     top + 8,
                     20,
-                    MediaQuery.paddingOf(context).bottom + 28,
+                    MediaQuery.paddingOf(context).bottom +
+                        (_choosing ? 28 + 54 + 12 : 28),
                   ),
                   children: [
                     // The room of the back button, which is pinned over the
@@ -196,7 +255,7 @@ class SkillsHubScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      l.skillsHubLine,
+                      _choosing ? l.skillsLine : l.skillsHubLine,
                       style: AppText.body(
                         size: 16,
                         height: 1.4,
@@ -207,12 +266,16 @@ class SkillsHubScreen extends StatelessWidget {
                     _Hero(
                       key: ValueKey('skills-hero-${hero.skill.name}'),
                       s: hero,
-                      onTap: () => SkillScreen.open(
-                        context,
-                        app,
-                        hero.skill,
-                        from: 'hub hero',
-                      ),
+                      choosing: _choosing,
+                      picked: app.skills.contains(hero.skill.name),
+                      onTap: () => _choosing
+                          ? _toggle(hero.skill)
+                          : SkillScreen.open(
+                              context,
+                              app,
+                              hero.skill,
+                              from: 'hub hero',
+                            ),
                     ),
                     const SizedBox(height: 12),
                     LayoutBuilder(
@@ -230,33 +293,32 @@ class SkillsHubScreen extends StatelessWidget {
                                   key: ValueKey('skills-tile-${s.skill.name}'),
                                   s: s,
                                   picked: app.skills.contains(s.skill.name),
-                                  onTap: () => SkillScreen.open(
-                                    context,
-                                    app,
-                                    s.skill,
-                                    from: 'hub tile',
-                                  ),
+                                  choosing: _choosing,
+                                  onTap: () => _choosing
+                                      ? _toggle(s.skill)
+                                      : SkillScreen.open(
+                                          context,
+                                          app,
+                                          s.skill,
+                                          from: 'hub tile',
+                                        ),
                                 ),
                               ),
                           ],
                         );
                       },
                     ),
-                    const SizedBox(height: 22),
-                    ChunkyButton(
-                      key: const ValueKey('skills-hub-pick'),
-                      label: l.skillsHubPick,
-                      fill: p.inverse,
-                      ink: p.onInverse,
-                      height: 54,
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => SkillsScreen(app: app),
-                        ),
-                      ),
-                    ),
+                    if (!_choosing) ...[const SizedBox(height: 22), pick],
                   ],
                 ),
+                // While choosing, Done stays under the thumb.
+                if (_choosing)
+                  Positioned(
+                    left: 20,
+                    right: 20,
+                    bottom: MediaQuery.paddingOf(context).bottom + 12,
+                    child: pick,
+                  ),
                 Positioned(
                   left: 20,
                   top: top + 8,
@@ -276,9 +338,17 @@ class SkillsHubScreen extends StatelessWidget {
 
 /// The skill trained most, lit in its hues.
 class _Hero extends StatelessWidget {
-  const _Hero({super.key, required this.s, required this.onTap});
+  const _Hero({
+    super.key,
+    required this.s,
+    required this.onTap,
+    this.choosing = false,
+    this.picked = false,
+  });
 
   final SkillStanding s;
+  final bool choosing;
+  final bool picked;
   final VoidCallback onTap;
 
   @override
@@ -338,6 +408,12 @@ class _Hero extends StatelessWidget {
                   ),
                 ),
               ),
+              if (choosing)
+                Positioned(
+                  right: 16,
+                  top: 16,
+                  child: _Pick(on: picked, tone: ink, check: sk.hues.last),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(22, 20, 20, 20),
                 child: Row(
@@ -425,10 +501,12 @@ class _Tile extends StatelessWidget {
     required this.s,
     required this.picked,
     required this.onTap,
+    this.choosing = false,
   });
 
   final SkillStanding s;
   final bool picked;
+  final bool choosing;
   final VoidCallback onTap;
 
   @override
@@ -457,14 +535,17 @@ class _Tile extends StatelessWidget {
                 children: [
                   SkillDisc(skill: s.skill, size: 42),
                   const Spacer(),
-                  Text(
-                    scoreNumber(context, s.score.now),
-                    style: AppText.display(
-                      size: 24,
-                      weight: FontWeight.w600,
-                      color: p.ink,
+                  if (choosing)
+                    _Pick(on: picked, tone: tone, check: p.surfaceRaised)
+                  else
+                    Text(
+                      scoreNumber(context, s.score.now),
+                      style: AppText.display(
+                        size: 24,
+                        weight: FontWeight.w600,
+                        color: p.ink,
+                      ),
                     ),
-                  ),
                 ],
               ),
               const Spacer(),
@@ -504,6 +585,31 @@ class _Tile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Chosen or not, while the reader chooses: a full disc with a tick, or a
+/// faint empty one. Filled, never outlined.
+class _Pick extends StatelessWidget {
+  const _Pick({required this.on, required this.tone, required this.check});
+
+  final bool on;
+  final Color tone;
+  final Color check;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 160),
+      width: 30,
+      height: 30,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: on ? tone : tone.withValues(alpha: 0.16),
+      ),
+      child: on ? Icon(Icons.check_rounded, size: 19, color: check) : null,
     );
   }
 }

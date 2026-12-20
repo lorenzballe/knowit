@@ -33,6 +33,9 @@ import '../../../l10n/l10n.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
+import '../../../analytics.dart';
+import '../../../widgets/quick_return.dart' show BackHeaderPage;
+import '../../../widgets/ui.dart' show BackCircle;
 import '../../explore_block.dart';
 import 'books_block.dart' show BookCover, openBookPage, openLibrary;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
@@ -173,12 +176,20 @@ class LearnBlock extends ExploreBlock with SectionLayout {
       line: section.subtitle(host.language) ?? l.learnLine,
       // The way to every course, as the books' row has to the library; none
       // while there is no course to go to.
-      trailing: courses.isEmpty
+      // Always a way to all of it (owner, 20 December 2026: a Learn of
+      // mini-courses alone had none): the courses where there are any, or
+      // every mini-course on a page of their own.
+      trailing: courses.isEmpty && minis.isEmpty
           ? null
           : ShelfLink(
               key: const ValueKey('learn-all'),
               label: l.learnSeeAll,
               onTap: () {
+                if (courses.isEmpty) {
+                  host.note(section, 'mini-courses opened', const {});
+                  openMiniCourses(context, app, subject: host.subject);
+                  return;
+                }
                 host.note(section, 'courses opened', const {});
                 openCourses(context, subject: key);
               },
@@ -684,4 +695,124 @@ class LearnBookCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Every mini-course on a page of its own, two across: what Learn's "See
+/// all" opens where there is no course to go to.
+void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => MiniCoursesScreen(app: app, subject: subject),
+    ),
+  );
+}
+
+class MiniCoursesScreen extends StatelessWidget {
+  const MiniCoursesScreen({super.key, required this.app, this.subject});
+
+  final AppState app;
+  final String? subject;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Scaffold(
+      backgroundColor: p.surface,
+      body: ListenableBuilder(
+        listenable: app,
+        builder: (context, _) {
+          final List<CardPath> minis = pathsOf(
+            PillBank.live,
+            today: app.today,
+            subject: subject,
+            limit: 400,
+            read: app.seenIds,
+          );
+          return LayoutBuilder(
+            builder: (context, box) {
+              const double side = 20, gap = 14;
+              final int across = box.maxWidth >= 600 ? 4 : 2;
+              final double width =
+                  (box.maxWidth - side * 2 - gap * (across - 1)) / across;
+              final double k = width / MiniCourseTile.width;
+              final double height = MiniCourseTile.heightFor(context) * k;
+              final int rows = (minis.length + across - 1) ~/ across;
+              return BackHeaderPage(
+                header: Row(
+                  children: [
+                    BackCircle(onPressed: () => Navigator.of(context).pop()),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          context.l10n.learnMiniTitle,
+                          style: AppText.body(
+                            size: 17,
+                            weight: FontWeight.w700,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 56),
+                  ],
+                ),
+                builder: (context, top) => ListView.builder(
+                  key: const ValueKey('mini-courses-all'),
+                  padding: EdgeInsets.fromLTRB(
+                    side,
+                    top + 12,
+                    side,
+                    MediaQuery.paddingOf(context).bottom + 24,
+                  ),
+                  itemCount: rows,
+                  itemBuilder: (context, r) => Padding(
+                    padding: const EdgeInsets.only(bottom: 18),
+                    child: Row(
+                      children: [
+                        for (int c = 0; c < across; c++) ...[
+                          if (c > 0) const SizedBox(width: gap),
+                          SizedBox(
+                            width: width,
+                            height: height,
+                            child: r * across + c >= minis.length
+                                ? null
+                                : FittedBox(
+                                    alignment: Alignment.topLeft,
+                                    child: SizedBox(
+                                      width: MiniCourseTile.width,
+                                      height: MiniCourseTile.heightFor(context),
+                                      child: _mini(
+                                        context,
+                                        minis[r * across + c],
+                                      ),
+                                    ),
+                                  ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _mini(BuildContext context, CardPath path) => MiniCourseTile(
+    path: path,
+    read: path.cards.where((c) => app.seenIds.contains(c.id)).length,
+    locked: !app.isPlus,
+    onTap: () {
+      Analytics.capture('mini-course opened', {
+        'genre': path.genre.id,
+        'level': path.part,
+        'from': 'learn all',
+      });
+      CardPathScreen.open(context, app, path, from: 'learn all');
+    },
+  );
 }

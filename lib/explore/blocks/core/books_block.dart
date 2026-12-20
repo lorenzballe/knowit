@@ -32,6 +32,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
+import '../../../data/skill_levels.dart';
+import '../../../data/skills.dart';
 import '../../../books/book_player_view.dart'
     show bookAudioOffered, bookHeard, bookPlayerRoom;
 import '../../../courses/cover.dart' show CoverSpec, paintCover;
@@ -1611,6 +1613,14 @@ class LibraryScreen extends StatefulWidget {
 /// reader's own areas, "For you".
 const String _kForYou = '\u0000for-you';
 
+/// And what a chip of one of the reader's own skills narrows it to: the
+/// books that train it (owner, 20 December 2026).
+const String _kSkill = '\u0000skill:';
+
+/// Whether [book] trains [skill]: a third of its cards or more do.
+bool bookTrains(CardBook book, Skill skill) =>
+    book.cards.where(skill.trains).length * 3 >= book.cards.length;
+
 class _LibraryScreenState extends State<LibraryScreen> {
   /// The subject the shelf is narrowed to ([_kForYou] for the reader's
   /// own), or none for every book.
@@ -1642,14 +1652,27 @@ class _LibraryScreenState extends State<LibraryScreen> {
           final List<String> subjects = <String>{
             for (final CardBook b in every) b.first.topic,
           }.toList();
+          // The skills the reader picked that have a book to show.
+          final List<Skill> skills = [
+            for (final String k in app.skills)
+              if (Skill.of(k) case final Skill s)
+                if (every.any((b) => bookTrains(b, s))) s,
+          ];
           final String? only =
-              subjects.contains(_subject) || (forYou && _subject == _kForYou)
+              subjects.contains(_subject) ||
+                  (forYou && _subject == _kForYou) ||
+                  skills.any((s) => _subject == '$_kSkill${s.name}')
               ? _subject
+              : null;
+          final Skill? skill = only != null && only.startsWith(_kSkill)
+              ? Skill.of(only.substring(_kSkill.length))
               : null;
           final List<CardBook> books = [
             for (final CardBook b in every)
               if (only == null ||
-                  (only == _kForYou
+                  (skill != null
+                      ? bookTrains(b, skill)
+                      : only == _kForYou
                       ? isBookFor(b, app.aims)
                       : b.first.topic == only))
                 b,
@@ -1693,6 +1716,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   itemBuilder: (context, at) => at == 0
                       ? _SubjectChips(
                           subjects: subjects,
+                          skills: skills,
                           forYou: forYou,
                           picked: only,
                           onPick: (s) => setState(() => _subject = s),
@@ -1766,9 +1790,13 @@ class _SubjectChips extends StatelessWidget {
     required this.picked,
     required this.onPick,
     this.forYou = false,
+    this.skills = const [],
   });
 
   final List<String> subjects;
+
+  /// The reader's own skills that have books, before the subjects.
+  final List<Skill> skills;
 
   /// Whether "For you" leads them: the books of the reader's own areas.
   final bool forYou;
@@ -1786,7 +1814,13 @@ class _SubjectChips extends StatelessWidget {
       return null;
     }
 
-    Widget chip(String key, String label, bool on, VoidCallback tap) => Padding(
+    Widget chip(
+      String key,
+      String label,
+      bool on,
+      VoidCallback tap, {
+      Skill? skill,
+    }) => Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: Semantics(
         button: true,
@@ -1809,7 +1843,19 @@ class _SubjectChips extends StatelessWidget {
                 // The subject's own mark in its colour beside its name, as
                 // Explore's row has it (the owner, 16 December); legible on
                 // the chip whether it is lit or not.
-                if (colourOf(key) case final Color colour) ...[
+                if (skill != null) ...[
+                  SizedBox.square(
+                    dimension: 15,
+                    child: CustomPaint(
+                      painter: SkillGlyph(
+                        skill,
+                        legibleOn(skill.mark(p.isDark), on ? p.ink : p.surface),
+                        weight: 1.75,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ] else if (colourOf(key) case final Color colour) ...[
                   SubjectIcon(
                     subject: key,
                     size: 15,
@@ -1850,6 +1896,14 @@ class _SubjectChips extends StatelessWidget {
                   l.libraryForYou,
                   picked == _kForYou,
                   () => onPick(_kForYou),
+                ),
+              for (final Skill s in skills)
+                chip(
+                  'skill-${s.name}',
+                  l.skillName(s.name),
+                  picked == '$_kSkill${s.name}',
+                  () => onPick('$_kSkill${s.name}'),
+                  skill: s,
                 ),
               for (final String s in subjects)
                 chip(s, l.subjectOf(s), picked == s, () => onPick(s)),
