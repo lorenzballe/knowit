@@ -233,7 +233,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// bar itself, and a few points clear of the island (which ends 48 down
   /// on a phone whose inset is 59).
   static const double _riseLeast = 6;
-  static const double _riseMost = 22;
+  static const double _riseMost = 18;
 
   /// The rise for a screen whose top inset is [top].
   static double riseFor(double top) =>
