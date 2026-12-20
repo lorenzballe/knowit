@@ -3,6 +3,7 @@
 // takes it back), "we got it" after a few, and the weekly suggestion under
 // the finished day. The counting is AppState's (lib/state/less_more.dart);
 // the looks are the approved round five (lib/retention/retention_v5.dart).
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -395,65 +396,92 @@ class UnderstoodScreen extends StatelessWidget {
   final Map<String, int> before;
   final Map<String, int> after;
 
-  /// The week as a row of subjects, the largest first, the one cut last so
-  /// its few cards close the grid.
-  List<String> _cards(Map<String, int> week) {
-    final keys = week.keys.toList()
-      ..sort((a, b) {
-        if (a == less) return 1;
-        if (b == less) return -1;
-        return week[b]!.compareTo(week[a]!);
-      });
-    return [
-      for (final k in keys)
-        for (int i = 0; i < week[k]!; i++) k,
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
     final String lessName = _subjectName(context, less);
     final String moreName = _subjectName(context, more);
-    Widget grid(Map<String, int> week) => LayoutBuilder(
-      builder: (_, box) {
-        const double gap = 4;
-        final double w = (box.maxWidth - 9 * gap) / 10;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final k in _cards(week))
-              Container(
-                width: w,
-                height: w * 1.18,
-                decoration: BoxDecoration(
-                  color: subjectColour(k),
-                  borderRadius: BorderRadius.circular(6),
-                ),
+    // The two subjects that change, each with its week before and after as
+    // a row of cards: the whole week as thirty-five squares hid the one
+    // that moved among the thirty-four that did not, and ran off the foot
+    // of the page (owner, 21 December 2026).
+    Widget week(String subject, int cards, int most, String text) => Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 108,
+            child: Text(
+              text,
+              style: AppText.body(
+                size: 14,
+                weight: FontWeight.w600,
+                color: p.inkMuted,
               ),
-          ],
-        );
-      },
-    );
-    Widget label(String text, String figure) => Row(
-      children: [
-        Text(
-          text,
-          style: AppText.body(
-            size: 14,
-            weight: FontWeight.w600,
-            color: p.inkMuted,
+            ),
           ),
-        ),
-        const Spacer(),
-        Text(
-          figure,
-          style: AppText.body(size: 14, weight: FontWeight.w700, color: p.ink),
-        ),
-      ],
+          Expanded(
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (int i = 0; i < most; i++)
+                  Container(
+                    width: 26,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: i < cards
+                          ? subjectColour(subject)
+                          : p.ink.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Text('$cards', style: AppText.display(size: 22, color: p.ink)),
+        ],
+      ),
     );
+    Widget change(String subject, String name) {
+      final int was = before[subject] ?? 0;
+      final int will = after[subject] ?? 0;
+      final int most = math.max(was, will);
+      return Container(
+        key: ValueKey('understood-$subject'),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+        decoration: BoxDecoration(
+          color: p.ink.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                SubjectTile(subject: subject, size: 26),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    name,
+                    style: AppText.body(
+                      size: 17,
+                      weight: FontWeight.w700,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            week(subject, was, most, l.understoodBefore),
+            week(subject, will, most, l.understoodAfter),
+          ],
+        ),
+      );
+    }
+
     final Color lessTone = legibleOn(subjectColour(less), p.surface);
     return Scaffold(
       backgroundColor: p.surface,
@@ -506,19 +534,9 @@ class UnderstoodScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      label(
-                        l.understoodBefore,
-                        l.understoodCountOf(before[less] ?? 0, lessName),
-                      ),
-                      const SizedBox(height: 10),
-                      grid(before),
-                      const SizedBox(height: 22),
-                      label(
-                        l.understoodAfter,
-                        l.understoodCountOf(after[less] ?? 0, lessName),
-                      ),
-                      const SizedBox(height: 10),
-                      grid(after),
+                      change(less, lessName),
+                      const SizedBox(height: 12),
+                      change(more, moreName),
                       const SizedBox(height: 16),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
