@@ -28,7 +28,8 @@ class SixthCard extends StatelessWidget {
     // On the reader's first day the card only makes its offer: what the
     // day lacked ("three will come at random") is no word to follow the
     // first day's celebration with (owner, 20 December 2026).
-    final SixthLine? said = app.installedOn != null && app.daysSinceInstall == 0
+    final SixthLine? said =
+        app.installedOn.isNotEmpty && app.daysSinceInstall == 0
         ? null
         : sixthLineOf(app);
     if (said != null) {

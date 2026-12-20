@@ -2887,7 +2887,13 @@ void main() {
     testWidgets(
       'one card more waits under the fifth, comes up, and is thrown',
       (tester) async {
-        SharedPreferences.setMockInitialValues(_installed());
+        SharedPreferences.setMockInitialValues({
+          // Not the reader's first day, when the card only makes its offer.
+          'knowit.installedOn': dateKey(
+            DateTime.now().subtract(const Duration(days: 3)),
+          ),
+          ..._installed(),
+        });
         await tester.pumpWidget(const AstutoApp());
         await _settle(tester);
 
@@ -3105,7 +3111,13 @@ void main() {
 
     testWidgets('the shelf ends on the card that offers the rest of the day, '
         'on a day it was not dealt after the five', (tester) async {
-      SharedPreferences.setMockInitialValues(_finishedWithoutTheSixth());
+      SharedPreferences.setMockInitialValues({
+        // Not the reader's first day, when the card only makes its offer.
+        'knowit.installedOn': dateKey(
+          DateTime.now().subtract(const Duration(days: 3)),
+        ),
+        ..._finishedWithoutTheSixth(),
+      });
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       expect(find.byKey(const ValueKey('shelf-magic')), findsNothing);
