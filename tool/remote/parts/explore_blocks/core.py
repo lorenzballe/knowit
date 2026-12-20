@@ -483,10 +483,11 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "paths": shelf("limit"),
     # Learn: mini-courses (the paths, renamed), courses and books, a row
     # each, each with how long it takes. `limit` is the mini-courses'.
-    "learn": shelf("limit"),
+    # `books: false` leaves the books to the Books shelf.
+    "learn": shelf("limit", "books"),
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
-    "books": shelf(),
+    "books": shelf("library"),
     # What founders read: the people who built the companies everyone
     # knows, each opening the books they recommended in public
     # (lib/data/founders.dart); on a subject's page, that subject's books
@@ -503,7 +504,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # One sentence worth keeping a day, checked where it was written
     # (lib/data/day_lines.dart): it picks its own.
     "line-of-day": shelf(),
-    "goal": shelf(),
+    "goal": shelf("withSkills"),
     # The week's skill, in What to learn's look E the developer tools try
     # (lib/widgets/learn_looks.dart): cards that train it. Works out its
     # own; in every other look, no section.

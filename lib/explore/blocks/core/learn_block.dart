@@ -83,10 +83,15 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     ];
     // On the page for every subject, the covers the Books shelf and the
     // shelves of what the reader wants to learn showed higher up come last.
-    final List<CardBook> books = shownLast(
-      summarised.isEmpty ? allBooks : summarised,
-      host.subject == null ? booksShownOnPage(app) : const {},
-    ).take(10).toList();
+    // The document can leave the books to the Books shelf (`"books":
+    // false`): on one page the same covers under three names read as
+    // filler (owner, 20 December 2026).
+    final List<CardBook> books = section.json['books'] == false
+        ? const []
+        : shownLast(
+            summarised.isEmpty ? allBooks : summarised,
+            host.subject == null ? booksShownOnPage(app) : const {},
+          ).take(10).toList();
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
     if (minis.isEmpty && courses.isEmpty && books.isEmpty) return null;
