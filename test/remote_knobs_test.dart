@@ -53,6 +53,7 @@ RemoteContext _at({
 final List<Object> _declared = [
   TodayDoneView.kRiseMost,
   TodayDoneView.kRiseOverHint,
+  TodayDoneView.kSideBandMost,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,

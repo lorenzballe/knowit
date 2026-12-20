@@ -134,6 +134,17 @@ class TodayDoneView extends StatefulWidget {
     max: 40,
   );
 
+  /// The widest band of ground, in points, the deck's picture may leave
+  /// either side of itself on a risen card before the shelf's own picture,
+  /// which fills the card from side to side, is shown instead
+  /// (`done.sideBand`).
+  static const RemoteNumber kSideBandMost = RemoteNumber(
+    'done.sideBand',
+    fallback: 4,
+    min: 0,
+    max: 30,
+  );
+
   /// How much of the faded hint's empty room the card rises over as well,
   /// in the first days (`done.riseOverHint`).
   static const RemoteNumber kRiseOverHint = RemoteNumber(
@@ -261,9 +272,6 @@ class _TodayDoneViewState extends State<TodayDoneView>
       )
       .toDouble();
 
-  /// Whether the aside was faded when the shelf opened.
-  late final bool _quietAtStart = widget.asideQuiet;
-
   /// This screen's rise, as the last layout found it.
   double _rise = _riseLeast;
 
@@ -343,9 +351,21 @@ class _TodayDoneViewState extends State<TodayDoneView>
 
   double get _step => _cardWidth - 2;
 
+  /// Whether the faded hint's room has been given to the card ([_shelf]).
+  bool? _given;
+
+  late final AppLifecycleListener _back = AppLifecycleListener(
+    onResume: () {
+      if (mounted && _given != widget.asideQuiet) {
+        setState(() => _given = widget.asideQuiet);
+      }
+    },
+  );
+
   @override
   void initState() {
     super.initState();
+    _back;
     // Retention screens left waiting by an earlier sitting this evening.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) RetentionEvening.resume(context, widget.app);
@@ -367,6 +387,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
   void didUpdateWidget(covariant TodayDoneView old) {
     super.didUpdateWidget(old);
     if (old.at == widget.at) return;
+    _given = widget.asideQuiet;
     if (widget.at == _pendingAt) {
       _pendingAt = null;
       return;
@@ -380,6 +401,7 @@ class _TodayDoneViewState extends State<TodayDoneView>
 
   @override
   void dispose() {
+    _back.dispose();
     DebugLooks.noTopRow.removeListener(_looksChanged);
     DebugLooks.shareDay.removeListener(_looksChanged);
     DebugLooks.learn.removeListener(_looksChanged);
@@ -797,126 +819,141 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// neighbours a step to either side, smaller and half faded, and the
   /// edges of the shelf dissolving into the ground.
   Widget _shelf(BuildContext context, List<Pill> deck, int at) {
-    return LayoutBuilder(
-      builder: (context, box) {
-        // The card grows into its room rather than holding the canvas's
-        // 324 by 452 and leaving the rest as black — the room is what sits
-        // between the line above it and the dots below, and a card that
-        // leaves a third of it empty puts those two lines a long way
-        // apart. Everything printed on the card scales with its width, so
-        // a wider card is the same card, bigger; the extra height beyond
-        // the canvas's proportion is air inside the card, and is capped
-        // before the card turns into a column.
-        // (Taking the drawn cards' pictures' taller proportion instead made
-        // every card narrower and its words smaller on a phone short of
-        // room, and the owner liked the shelf less: the shape stays.)
-        // The phone's own inset: the Today page has taken it off its
-        // MediaQuery by here.
-        // Not on a day a line stands over the shelf (hold a card you like,
-        // the freeze, the gift ending): the card rose over its words.
-        // Where that line is there but faded (the hint, a card liked
-        // already) its room is empty: the card rises over it too, as on a
-        // day without the line, and stands that much taller (owner, 20
-        // December 2026: in the first days the cards had not risen at all).
-        // Only when it was faded as the shelf opened, so the card never
-        // jumps under the hold that fades it.
-        final double rise = riseFor(
-          MediaQueryData.fromView(View.of(context)).viewPadding.top,
-        );
-        _rise = widget.heading?.aside == null
-            ? rise
-            : _quietAtStart
-            ? rise + TodayDoneView.kRiseOverHint.value
-            : 0;
-        final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
-        final double width = math.min(
-          box.maxWidth - _side * 2,
-          room * _artWidth / _artHeight,
-        );
-        _cardWidth = width;
-        _cardHeight = math.min(room, width * _artHeight / _artWidth * 1.25);
-        _learnTags(deck);
-        final Size stage = Size(box.maxWidth, box.maxHeight);
-        _stageHeight = box.maxHeight;
+    // How far the faded hint has given its room to the card: all of it once
+    // a card is liked, none while the hint is read. Never under the hold
+    // itself, which must move nothing: it is settled as the shelf opens, and
+    // again as the reader moves to another card or comes back to the app,
+    // the card growing in a beat while the shelf is moving anyway (settled
+    // once only, it stayed low all day after a like; owner, 20 December
+    // 2026).
+    _given ??= widget.asideQuiet;
+    final bool given = widget.heading?.aside != null && _given!;
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(end: given ? 1 : 0),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 260),
+      curve: Curves.easeOut,
+      builder: (context, quiet, _) => LayoutBuilder(
+        builder: (context, box) {
+          // The card grows into its room rather than holding the canvas's
+          // 324 by 452 and leaving the rest as black — the room is what sits
+          // between the line above it and the dots below, and a card that
+          // leaves a third of it empty puts those two lines a long way
+          // apart. Everything printed on the card scales with its width, so
+          // a wider card is the same card, bigger; the extra height beyond
+          // the canvas's proportion is air inside the card, and is capped
+          // before the card turns into a column.
+          // (Taking the drawn cards' pictures' taller proportion instead made
+          // every card narrower and its words smaller on a phone short of
+          // room, and the owner liked the shelf less: the shape stays.)
+          // The phone's own inset: the Today page has taken it off its
+          // MediaQuery by here.
+          // Not on a day a line stands over the shelf (hold a card you like,
+          // the freeze, the gift ending): the card rose over its words.
+          // Where that line is there but faded (the hint, a card liked
+          // already) its room is empty: the card rises over it too, as on a
+          // day without the line, and stands that much taller (owner, 20
+          // December 2026: in the first days the cards had not risen at all).
+          final double rise = riseFor(
+            MediaQueryData.fromView(View.of(context)).viewPadding.top,
+          );
+          _rise = widget.heading?.aside == null
+              ? rise
+              : (rise + TodayDoneView.kRiseOverHint.value) * quiet;
+          final double room = math.max(
+            0,
+            box.maxHeight - _airTop - _air + _rise,
+          );
+          final double width = math.min(
+            box.maxWidth - _side * 2,
+            room * _artWidth / _artHeight,
+          );
+          _cardWidth = width;
+          _cardHeight = math.min(room, width * _artHeight / _artWidth * 1.25);
+          _learnTags(deck);
+          final Size stage = Size(box.maxWidth, box.maxHeight);
+          _stageHeight = box.maxHeight;
 
-        // Painted furthest-from-the-front first, so the front card is on
-        // top, and only what could actually be on screen.
-        final order = List<int>.generate(_count(deck), (k) => k)
-          ..sort((a, b) => (b - at).abs().compareTo((a - at).abs()));
-        final layers = <Widget>[];
-        for (final k in order) {
-          final double x = (k - at) * _step + _dx;
-          if (x.abs() > stage.width / 2 + _cardWidth / 2) continue;
-          final double dist = math.min(x.abs() / _step, 1);
-          final bool front = k == at;
-          // Keyed by its place on the shelf, and wrapped the same way at
-          // the front as to the side: a card that changes place in the
-          // paint order, or comes to the front, is the same card carried
-          // over, not a new one built in its place. Built anew, the card
-          // after the fifth started its rim's turn over mid-swipe.
-          layers.add(
-            Transform.translate(
-              key: ValueKey('shelf-layer-$k'),
-              offset: Offset(x, _lift),
-              child: Transform.scale(
-                scale: 1 - dist * 0.07,
-                // Quieter to the side, as the deck's next card is: drawn
-                // toward the page rather than faded into a window onto it.
-                child: CardDim(
-                  amount: dist * 0.5,
-                  ground: context.p.surface,
-                  // The day's cards, and its own card, at the shelf's
-                  // scale; the offer after them at the deck's.
-                  radius: k < deck.length || _isDayCard(deck, k)
-                      ? 34 * _cardWidth / _artWidth
-                      : 34,
-                  child: ExcludeSemantics(
-                    excluding: !front,
-                    child: IgnorePointer(
-                      ignoring: !front,
-                      child: k < deck.length
-                          ? _card(k, deck[k], glow: 1 - dist, front: front)
-                          : _isDayCard(deck, k)
-                          ? DayCard(
-                              app: widget.app,
-                              width: _cardWidth,
-                              height: _cardHeight,
-                            )
-                          : _sixth(context),
+          // Painted furthest-from-the-front first, so the front card is on
+          // top, and only what could actually be on screen.
+          final order = List<int>.generate(_count(deck), (k) => k)
+            ..sort((a, b) => (b - at).abs().compareTo((a - at).abs()));
+          final layers = <Widget>[];
+          for (final k in order) {
+            final double x = (k - at) * _step + _dx;
+            if (x.abs() > stage.width / 2 + _cardWidth / 2) continue;
+            final double dist = math.min(x.abs() / _step, 1);
+            final bool front = k == at;
+            // Keyed by its place on the shelf, and wrapped the same way at
+            // the front as to the side: a card that changes place in the
+            // paint order, or comes to the front, is the same card carried
+            // over, not a new one built in its place. Built anew, the card
+            // after the fifth started its rim's turn over mid-swipe.
+            layers.add(
+              Transform.translate(
+                key: ValueKey('shelf-layer-$k'),
+                offset: Offset(x, _lift),
+                child: Transform.scale(
+                  scale: 1 - dist * 0.07,
+                  // Quieter to the side, as the deck's next card is: drawn
+                  // toward the page rather than faded into a window onto it.
+                  child: CardDim(
+                    amount: dist * 0.5,
+                    ground: context.p.surface,
+                    // The day's cards, and its own card, at the shelf's
+                    // scale; the offer after them at the deck's.
+                    radius: k < deck.length || _isDayCard(deck, k)
+                        ? 34 * _cardWidth / _artWidth
+                        : 34,
+                    child: ExcludeSemantics(
+                      excluding: !front,
+                      child: IgnorePointer(
+                        ignoring: !front,
+                        child: k < deck.length
+                            ? _card(k, deck[k], glow: 1 - dist, front: front)
+                            : _isDayCard(deck, k)
+                            ? DayCard(
+                                app: widget.app,
+                                width: _cardWidth,
+                                height: _cardHeight,
+                              )
+                            : _sixth(context),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapUp: (d) => _onTapUp(d, stage),
+            onHorizontalDragStart: _onDragStart,
+            onHorizontalDragUpdate: _onDragUpdate,
+            onHorizontalDragEnd: _onDragEnd,
+            child: SizedBox.fromSize(
+              size: stage,
+              child: OverflowBox(
+                maxWidth: stage.width,
+                maxHeight: stage.height + _bleed * 2,
+                child: _Fade(
+                  child: SizedBox(
+                    width: stage.width,
+                    height: stage.height + _bleed * 2,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      alignment: Alignment.center,
+                      children: layers,
                     ),
                   ),
                 ),
               ),
             ),
           );
-        }
-
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTapUp: (d) => _onTapUp(d, stage),
-          onHorizontalDragStart: _onDragStart,
-          onHorizontalDragUpdate: _onDragUpdate,
-          onHorizontalDragEnd: _onDragEnd,
-          child: SizedBox.fromSize(
-            size: stage,
-            child: OverflowBox(
-              maxWidth: stage.width,
-              maxHeight: stage.height + _bleed * 2,
-              child: _Fade(
-                child: SizedBox(
-                  width: stage.width,
-                  height: stage.height + _bleed * 2,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    alignment: Alignment.center,
-                    children: layers,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
+        },
+      ),
     );
   }
 
@@ -1179,8 +1216,13 @@ class _CardFace extends StatelessWidget {
       // the one taken at the shelf's own proportion, which fills the card
       // from side to side as every card does; on a card the room has made
       // taller, the one taken at the deck's.
+      // The deck's only where it would stand all but flush with the card's
+      // sides: a band of ground either side of it reads as the card's
+      // content pulled in from its edges (the owner's phone, the same card
+      // low and risen side by side).
       final bool atShelf =
-          width / height > (WebThumbs.shelfAspect + WebThumbs.aspect) / 2;
+          (width - height * WebThumbs.aspect) / 2 >
+          TodayDoneView.kSideBandMost.value;
       final Color mark = pill.web?.ground == null ? ink : inkOn(ground);
       return Container(
         key: const ValueKey('shelf-picture'),
