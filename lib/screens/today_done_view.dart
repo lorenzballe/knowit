@@ -239,6 +239,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
   static double riseFor(double top) =>
       (top - 34).clamp(_riseLeast, _riseMost).toDouble();
 
+  /// The room one line of the shelf's aside takes (14 points at 1.25).
+  static const double _asideRoom = 17;
+
+  /// Whether the aside was faded when the shelf opened.
+  late final bool _quietAtStart = widget.asideQuiet;
+
   /// This screen's rise, as the last layout found it.
   double _rise = _riseLeast;
 
@@ -789,11 +795,20 @@ class _TodayDoneViewState extends State<TodayDoneView>
         // MediaQuery by here.
         // Not on a day a line stands over the shelf (hold a card you like,
         // the freeze, the gift ending): the card rose over its words.
-        _rise = widget.heading?.aside != null
-            ? 0
-            : riseFor(
-                MediaQueryData.fromView(View.of(context)).viewPadding.top,
-              );
+        // Where that line is there but faded (the hint, a card liked
+        // already) its room is empty: the card rises over it too, as on a
+        // day without the line, and stands that much taller (owner, 20
+        // December 2026: in the first days the cards had not risen at all).
+        // Only when it was faded as the shelf opened, so the card never
+        // jumps under the hold that fades it.
+        final double rise = riseFor(
+          MediaQueryData.fromView(View.of(context)).viewPadding.top,
+        );
+        _rise = widget.heading?.aside == null
+            ? rise
+            : _quietAtStart
+            ? rise + _asideRoom
+            : 0;
         final double room = math.max(0, box.maxHeight - _airTop - _air + _rise);
         final double width = math.min(
           box.maxWidth - _side * 2,
