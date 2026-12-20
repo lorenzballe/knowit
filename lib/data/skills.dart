@@ -114,10 +114,13 @@ enum Skill {
 /// sparkle, nothing thicker than the rest. The colour is said by what holds
 /// it (the edge of its row, its badge), so the mark itself stays plain.
 class SkillGlyph extends CustomPainter {
-  const SkillGlyph(this.skill, this.colour);
+  const SkillGlyph(this.skill, this.colour, {this.weight = 1.35});
 
   final Skill skill;
   final Color colour;
+
+  /// The line's weight on the 22-unit grid.
+  final double weight;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -126,7 +129,7 @@ class SkillGlyph extends CustomPainter {
     final Paint line = Paint()
       ..color = colour
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.35
+      ..strokeWidth = weight
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final Paint fill = Paint()..color = colour;
