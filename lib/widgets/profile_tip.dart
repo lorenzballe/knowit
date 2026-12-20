@@ -533,16 +533,17 @@ class _SkillRow extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(9),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: s.hues,
+              // The skill's colour, faint, laid on the row's ground so the
+              // marks that overlap still cover one another.
+              color: Color.alphaBlend(
+                s.mark(context.p.isDark).withValues(alpha: 0.18),
+                ground,
               ),
             ),
             child: Center(
               child: CustomPaint(
                 size: const Size.square(16),
-                painter: SkillGlyph(s, s.onHues),
+                painter: SkillGlyph(s, s.mark(context.p.isDark), weight: 1.75),
               ),
             ),
           ),
