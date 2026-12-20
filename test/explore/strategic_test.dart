@@ -181,7 +181,9 @@ void main() {
   group('challenges (quick games)', () {
     testWidgets('the four games first, two by two, Sixty seconds with the '
         'record to set; the section called Challenges when it says nothing; '
-        'a tap on another game opens it on a screen of its own', (tester) async {
+        'a tap on another game opens it on a screen of its own', (
+      tester,
+    ) async {
       final CoreHost host = CoreHost(await readyApp());
       await pumpSections(tester, host, [_section('quick-games')]);
       expect(find.text('Challenges'), findsOneWidget);
@@ -291,7 +293,10 @@ void main() {
       // grid.
       expect(find.byKey(const ValueKey('challenge-in-order')), findsOneWidget);
       expect(find.byKey(const ValueKey('challenge-crossword')), findsOneWidget);
-      expect(find.byType(ChallengeTile), findsNWidgets(3));
+      // The first page of four: What year? beside them, Before or after?
+      // on the next.
+      expect(find.byKey(const ValueKey('challenge-what-year')), findsOneWidget);
+      expect(find.byType(ChallengeTile), findsNWidgets(4));
       await pumpSections(tester, host, [
         _section('quick-games', {
           'title': 'Challenges',

@@ -364,13 +364,23 @@ void main() {
         },
       });
       Remote.who = () => _at(days: 3);
-      expect(keys(section()), ['crossword', 'sixty', 'bets-bigger']);
+      expect(keys(section()), [
+        'crossword',
+        'sixty',
+        'bets-bigger',
+        'what-year',
+        'before-after',
+        'bets-closer',
+      ]);
       Remote.who = () => _at(days: 12);
       expect(keys(section()), [
         'crossword',
         'sixty',
         'bets-bigger',
         'in-order',
+        'what-year',
+        'before-after',
+        'bets-closer',
       ]);
       // A section's own games keep its order, less those switched off.
       expect(
