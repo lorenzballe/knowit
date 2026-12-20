@@ -60,6 +60,7 @@ final List<Object> _declared = [
   TodayDoneView.kRiseOverHint,
   TodayDoneView.kSideBandMost,
   TodayDoneView.kRiseMs,
+  TodayDoneView.kWarmBack,
   BetButton.kLetters,
   BetButton.kExplain,
   ChallengeScreen.kEndColour,
