@@ -145,6 +145,15 @@ class TodayDoneView extends StatefulWidget {
     max: 30,
   );
 
+  /// How long the card takes to rise once the first heart lands, in
+  /// milliseconds (`done.riseMs`).
+  static const RemoteNumber kRiseMs = RemoteNumber(
+    'done.riseMs',
+    fallback: 260,
+    min: 0,
+    max: 1200,
+  );
+
   /// How much of the faded hint's empty room the card rises over as well,
   /// in the first days (`done.riseOverHint`).
   static const RemoteNumber kRiseOverHint = RemoteNumber(
@@ -351,21 +360,9 @@ class _TodayDoneViewState extends State<TodayDoneView>
 
   double get _step => _cardWidth - 2;
 
-  /// Whether the faded hint's room has been given to the card ([_shelf]).
-  bool? _given;
-
-  late final AppLifecycleListener _back = AppLifecycleListener(
-    onResume: () {
-      if (mounted && _given != widget.asideQuiet) {
-        setState(() => _given = widget.asideQuiet);
-      }
-    },
-  );
-
   @override
   void initState() {
     super.initState();
-    _back;
     // Retention screens left waiting by an earlier sitting this evening.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) RetentionEvening.resume(context, widget.app);
@@ -387,7 +384,6 @@ class _TodayDoneViewState extends State<TodayDoneView>
   void didUpdateWidget(covariant TodayDoneView old) {
     super.didUpdateWidget(old);
     if (old.at == widget.at) return;
-    _given = widget.asideQuiet;
     if (widget.at == _pendingAt) {
       _pendingAt = null;
       return;
@@ -401,7 +397,6 @@ class _TodayDoneViewState extends State<TodayDoneView>
 
   @override
   void dispose() {
-    _back.dispose();
     DebugLooks.noTopRow.removeListener(_looksChanged);
     DebugLooks.shareDay.removeListener(_looksChanged);
     DebugLooks.learn.removeListener(_looksChanged);
@@ -819,20 +814,17 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// neighbours a step to either side, smaller and half faded, and the
   /// edges of the shelf dissolving into the ground.
   Widget _shelf(BuildContext context, List<Pill> deck, int at) {
-    // How far the faded hint has given its room to the card: all of it once
-    // a card is liked, none while the hint is read. Never under the hold
-    // itself, which must move nothing: it is settled as the shelf opens, and
-    // again as the reader moves to another card or comes back to the app,
-    // the card growing in a beat while the shelf is moving anyway (settled
-    // once only, it stayed low all day after a like; owner, 20 December
-    // 2026).
-    _given ??= widget.asideQuiet;
-    final bool given = widget.heading?.aside != null && _given!;
+    // How far the faded hint has given its room to the card: all of it from
+    // the first heart on, in a glide the moment the heart lands, as the
+    // owner asked (20 December 2026: settled later, at the next swipe, the
+    // card "stayed low"). The hint is never said again after it
+    // (AppState.heldOnce), so the card does not come back down.
+    final bool given = widget.heading?.aside != null && widget.asideQuiet;
     return TweenAnimationBuilder<double>(
       tween: Tween<double>(end: given ? 1 : 0),
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
-          : const Duration(milliseconds: 260),
+          : Duration(milliseconds: TodayDoneView.kRiseMs.value),
       curve: Curves.easeOut,
       builder: (context, quiet, _) => LayoutBuilder(
         builder: (context, box) {

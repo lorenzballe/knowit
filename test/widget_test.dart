@@ -3256,14 +3256,19 @@ void main() {
       // The whole card is the button.
       final card = find.byType(HoldToKeep).first;
       // Where the card and its question stand, and how the question breaks
-      // into lines: liking it must move none of them.
+      // into lines: the first heart lets the card rise into the hint's
+      // room (owner, 20 December 2026), its sides and lines as they were.
       final Finder question = find.text(_todaysFive.first.question).first;
       final Rect cardBefore = tester.getRect(card);
       final Rect questionBefore = tester.getRect(question);
       final List<double> linesBefore = _lineWidths(tester, question);
       await _hold(tester, card);
-      expect(tester.getRect(card), cardBefore);
-      expect(tester.getRect(question), questionBefore);
+      await tester.pump(const Duration(milliseconds: 400));
+      final Rect cardRisen = tester.getRect(card);
+      expect(cardRisen.top, lessThan(cardBefore.top));
+      expect(cardRisen.left, cardBefore.left);
+      expect(cardRisen.right, cardBefore.right);
+      expect(tester.getRect(question).left, questionBefore.left);
       expect(_lineWidths(tester, question), linesBefore);
       // The card says it itself, with a heart in its corner; the line that
       // taught the gesture has gone, and no count takes its place.
@@ -3287,7 +3292,7 @@ void main() {
       // once (owner, 20 December 2026).
       await _hold(tester, card);
       expect(_hintShown(tester), isFalse);
-      expect(tester.getRect(card), cardBefore);
+      expect(tester.getRect(card), cardRisen);
       expect(_lineWidths(tester, question), linesBefore);
       expect(find.byKey(const ValueKey('liked-heart')), findsNothing);
       expect(prefs.getStringList('knowit.likedIds'), isEmpty);

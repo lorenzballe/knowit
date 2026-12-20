@@ -54,6 +54,7 @@ final List<Object> _declared = [
   TodayDoneView.kRiseMost,
   TodayDoneView.kRiseOverHint,
   TodayDoneView.kSideBandMost,
+  TodayDoneView.kRiseMs,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,
