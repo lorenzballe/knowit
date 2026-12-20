@@ -239,8 +239,9 @@ class _TodayDoneViewState extends State<TodayDoneView>
   static double riseFor(double top) =>
       (top - 34).clamp(_riseLeast, _riseMost).toDouble();
 
-  /// The room one line of the shelf's aside takes (14 points at 1.25).
-  static const double _asideRoom = 17;
+  /// How much of the faded aside's room the card rises over: most of its
+  /// one line (14 points at 1.25), keeping the card 8 clear of the island.
+  static const double _asideRoom = 12;
 
   /// Whether the aside was faded when the shelf opened.
   late final bool _quietAtStart = widget.asideQuiet;
