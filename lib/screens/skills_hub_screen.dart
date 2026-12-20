@@ -111,7 +111,9 @@ void openSkillsHub(BuildContext context, AppState app, {required String from}) {
       .push(MaterialPageRoute<void>(builder: (_) => SkillsHubScreen(app: app)));
 }
 
-/// The skill's mark on its two hues, with a lip: the hub's and the page's.
+/// The skill's mark in its own colour on a faint disc of it: the hub's and
+/// the page's. Flat, at the weight the subjects' marks are drawn, so a skill
+/// and a subject read as one hand (owner, 20 December 2026).
 class SkillDisc extends StatelessWidget {
   const SkillDisc({super.key, required this.skill, required this.size});
 
@@ -119,29 +121,22 @@ class SkillDisc extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    alignment: Alignment.center,
-    decoration: BoxDecoration(
-      shape: BoxShape.circle,
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: skill.hues,
+  Widget build(BuildContext context) {
+    final Color tone = skill.mark(context.p.isDark);
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: tone.withValues(alpha: context.p.isDark ? 0.16 : 0.12),
       ),
-      boxShadow: [
-        BoxShadow(
-          color: Color.lerp(skill.hues.last, Colors.black, 0.3)!,
-          offset: Offset(0, size * 0.08),
-        ),
-      ],
-    ),
-    child: CustomPaint(
-      size: Size.square(size * 0.5),
-      painter: SkillGlyph(skill, skill.onHues),
-    ),
-  );
+      child: CustomPaint(
+        size: Size.square(size * 0.56),
+        painter: SkillGlyph(skill, tone, weight: 1.75),
+      ),
+    );
+  }
 }
 
 class SkillsHubScreen extends StatelessWidget {
