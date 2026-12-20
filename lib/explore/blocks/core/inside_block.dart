@@ -1,0 +1,269 @@
+import 'package:flutter/material.dart';
+
+import '../../../analytics.dart';
+import '../../../data/genre_names.dart';
+import '../../../data/genres.dart';
+import '../../../data/pill_bank.dart';
+import '../../../data/topics.dart';
+import '../../../l10n/l10n.dart';
+import '../../../models/pill.dart';
+import '../../../remote/knobs.dart';
+import '../../../screens/card_path_screen.dart';
+import '../../../screens/deck_viewer_screen.dart';
+import '../../../state/app_state.dart';
+import '../../../theme.dart';
+import '../../../widgets/explore/first_shelves.dart';
+import '../../../widgets/subject_icon.dart';
+import '../../explore_block.dart';
+import 'layout.dart';
+import 'paths_block.dart' show CardPath, currentPart, partsOf;
+
+/// What is inside the reader's subjects: the themes a subject is made of
+/// (Physics, Chemistry at home, Light and colour: lib/data/genres.dart), a
+/// tile each in the subject's colour, opening the theme where the reader
+/// left it (owner, 20 December 2026: the larger sub-subjects, on Explore).
+///
+/// On all of Explore, the themes of the subjects in the reader's mix, a
+/// subject at a time so no colour runs twice, those with most left to read
+/// first, turned a place each day; narrowed to a subject, every theme of
+/// it. A theme the reader turned off (Which parts) is left out.
+class InsideBlock extends ExploreBlock with SectionLayout {
+  const InsideBlock();
+
+  /// How many themes the shelf shows on all of Explore.
+  static const RemoteNumber kCount = RemoteNumber(
+    'inside.count',
+    fallback: 10,
+    min: 3,
+    max: 24,
+  );
+
+  /// A tile's width and height, in points.
+  static const RemoteNumber kWidth = RemoteNumber(
+    'inside.tileWidth',
+    fallback: 150,
+    min: 110,
+    max: 240,
+  );
+  static const RemoteNumber kHeight = RemoteNumber(
+    'inside.tileHeight',
+    fallback: 104,
+    min: 80,
+    max: 200,
+  );
+
+  @override
+  String get name => 'inside';
+
+  /// The themes to show for [app], narrowed to [subject] or for the whole
+  /// mix, each with its subject's key and its cards.
+  static List<({String topic, Genre genre, List<Pill> cards, int read})> pick(
+    AppState app,
+    String? subject,
+    List<Pill> bank,
+    int limit,
+  ) {
+    final Map<String, List<Pill>> byGenre = {};
+    for (final Pill p in bank) {
+      if (p.genre.isEmpty) continue;
+      byGenre.putIfAbsent(p.genre, () => []).add(p);
+    }
+    List<({String topic, Genre genre, List<Pill> cards, int read})> of(
+      String key,
+    ) => [
+      for (final Genre g in kGenres[key] ?? const <Genre>[])
+        if (!app.genresOff.contains(g.id))
+          if (byGenre[g.id] case final List<Pill> cards when cards.isNotEmpty)
+            (
+              topic: key,
+              genre: g,
+              cards: cards,
+              read: cards.where((p) => app.seenIds.contains(p.id)).length,
+            ),
+    ];
+    if (subject != null) return of(subject);
+    // A subject at a time, each subject's themes with most left first.
+    final List<String> keys = [
+      for (final String k in kTopics.keys)
+        if (app.pickedTopics.contains(k)) k,
+    ];
+    if (keys.isEmpty) return const [];
+    final int day = app.today.difference(DateTime(2026)).inDays;
+    final int turn = day % keys.length;
+    final List<List<({String topic, Genre genre, List<Pill> cards, int read})>>
+    rows = [
+      for (int i = 0; i < keys.length; i++)
+        of(keys[(i + turn) % keys.length])..sort(
+          (a, b) =>
+              (b.cards.length - b.read).compareTo(a.cards.length - a.read),
+        ),
+    ];
+    final List<({String topic, Genre genre, List<Pill> cards, int read})> out =
+        [];
+    for (int depth = 0; out.length < limit; depth++) {
+      bool any = false;
+      for (final row in rows) {
+        if (depth >= row.length) continue;
+        any = true;
+        out.add(row[depth]);
+        if (out.length >= limit) break;
+      }
+      if (!any) break;
+    }
+    return out;
+  }
+
+  @override
+  Widget? build(
+    BuildContext context,
+    ExploreHost host,
+    ExploreSection section,
+  ) {
+    final AppState app = host.app;
+    final themes = pick(
+      app,
+      host.subject,
+      PillBank.live,
+      section.limit ?? kCount.value,
+    );
+    if (themes.length < 2) return null;
+    final l = context.l10n;
+    final double w = kWidth.value.toDouble();
+    final double h = kHeight.value.toDouble();
+    return ShelfFrame(
+      // Narrowed to a subject, the shelf is named after it, as on the
+      // subject's own page; the section's name is for all of Explore.
+      title: host.subject == null
+          ? section.title(host.language) ?? 'Inside your subjects'
+          : l.subjectInside(l.subjectOf(kTopics[host.subject]!.name)),
+      line:
+          section.subtitle(host.language) ??
+          'Pick a theme and go deep, a few cards at a time.',
+      child: SizedBox(
+        height: h,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          itemCount: themes.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          itemBuilder: (context, i) {
+            final t = themes[i];
+            final TopicStyle style = kTopics[t.topic]!;
+            final String name = l.themeOf(t.genre);
+            final int left = t.cards.length - t.read;
+            return Semantics(
+              button: true,
+              label: name,
+              child: GestureDetector(
+                key: ValueKey('inside-${t.genre.id}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  Analytics.capture('inside theme opened', {
+                    'theme': t.genre.id,
+                    'subject': host.subject ?? 'all',
+                  });
+                  final List<CardPath> parts = partsOf(
+                    t.genre,
+                    t.topic,
+                    PillBank.live,
+                  );
+                  if (parts.isNotEmpty) {
+                    CardPathScreen.open(
+                      context,
+                      app,
+                      currentPart(parts, app.seenIds),
+                      from: 'inside',
+                    );
+                    return;
+                  }
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => DeckViewerScreen(
+                        app: app,
+                        deck: [
+                          ...t.cards.where((c) => !app.seenIds.contains(c.id)),
+                          ...t.cards.where((c) => app.seenIds.contains(c.id)),
+                        ],
+                        title: name,
+                        initialIndex: 0,
+                        countsAsRead: true,
+                        source: 'inside theme',
+                      ),
+                    ),
+                  );
+                },
+                child: Container(
+                  width: w,
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(22),
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color.lerp(style.color, Colors.white, 0.10)!,
+                        Color.lerp(style.color, Colors.black, 0.14)!,
+                      ],
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          SubjectIcon(
+                            subject: t.topic,
+                            size: 16,
+                            ink: style.ink,
+                          ),
+                          // On all of Explore the tile says whose theme it
+                          // is; narrowed to a subject, the shelf has said.
+                          if (host.subject == null) ...[
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                l.subjectOf(style.name).toUpperCase(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.body(
+                                  size: 12,
+                                  weight: FontWeight.w700,
+                                  spacing: 0.9,
+                                  color: style.ink.withValues(alpha: 0.8),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const Spacer(),
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.display(
+                          size: 17,
+                          height: 1.08,
+                          color: style.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l.nCards(left == 0 ? t.cards.length : left),
+                        style: AppText.body(
+                          size: 12,
+                          weight: FontWeight.w600,
+                          color: style.ink.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
