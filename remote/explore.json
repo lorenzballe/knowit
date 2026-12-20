@@ -49,6 +49,25 @@
       }
     },
     {
+      "id": "loved-top",
+      "block": "loved",
+      "gap": 20,
+      "_": "The subjects the reader chose at the start, straight under the day's challenge and their own five: Explore speaks of what they asked for before anything else.",
+      "audience": {
+        "any": [
+          {
+            "minBuild": 55
+          },
+          {
+            "platforms": [
+              "web",
+              "android"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "news-today",
       "block": "news-today",
       "title": {

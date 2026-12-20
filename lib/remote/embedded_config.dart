@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "da370b83245d7208",
+ "hash": "a61f3e7c50c729df",
  "app": {
   "gate": null,
   "flags": {
@@ -96,6 +96,25 @@ const String kEmbeddedRemote = r'''
      "ja": "続きから",
      "ko": "이어서",
      "zh": "继续"
+    }
+   },
+   {
+    "id": "loved-top",
+    "block": "loved",
+    "gap": 20,
+    "_": "The subjects the reader chose at the start, straight under the day's challenge and their own five: Explore speaks of what they asked for before anything else.",
+    "audience": {
+     "any": [
+      {
+       "minBuild": 55
+      },
+      {
+       "platforms": [
+        "web",
+        "android"
+       ]
+      }
+     ]
     }
    },
    {
