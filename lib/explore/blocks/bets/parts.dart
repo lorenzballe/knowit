@@ -908,6 +908,15 @@ class BetButton extends StatelessWidget {
     max: 1,
   );
 
+  /// The why under an answer of the day's challenge (1), or not (0): it is
+  /// told at the end, card by card, where it has the room.
+  static const RemoteNumber kExplain = RemoteNumber(
+    'three.explain',
+    fallback: 0,
+    min: 0,
+    max: 1,
+  );
+
   @override
   Widget build(BuildContext context) {
     // Taller at a large text size, never cut: the label is the button.

@@ -748,20 +748,22 @@ class _DailyStep extends StatelessWidget {
               color: ink.ink,
             ),
           ),
-        // Why, at a size that is read, not a small print.
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            firstLines(pill.answer, max: null),
-            key: ValueKey('three-explained-${pill.id}'),
-            style: AppText.body(
-              size: 14.5,
-              weight: FontWeight.w500,
-              height: 1.42,
-              color: ink.ink.withValues(alpha: 0.8),
+        // Why, at a size that is read, not a small print; only where the
+        // document asks for it (`three.explain`): the why is the end's.
+        if (BetButton.kExplain.value == 1)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              firstLines(pill.answer, max: null),
+              key: ValueKey('three-explained-${pill.id}'),
+              style: AppText.body(
+                size: 14.5,
+                weight: FontWeight.w500,
+                height: 1.42,
+                color: ink.ink.withValues(alpha: 0.8),
+              ),
             ),
           ),
-        ),
         const SizedBox(height: 18),
         BetButton(
           key: const ValueKey('three-next'),
@@ -1029,22 +1031,28 @@ class _DailyStep extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Expanded(
-                  child: FitText(
-                    firstLines(pill.answer, max: null),
-                    // As large as the room under the verdict holds.
-                    max: 19,
-                    min: 14,
-                    floor: 14,
-                    lines: 14,
-                    style: (size) => AppText.body(
-                      size: size,
-                      weight: FontWeight.w500,
-                      height: 1.38,
-                      color: ink.ink.withValues(alpha: 0.78),
+                // The why waits for the end, where "See the why" tells
+                // each card in full: under an answer it was cut short by
+                // the card's room (owner, 20 December 2026).
+                if (BetButton.kExplain.value != 1)
+                  const Spacer()
+                else
+                  Expanded(
+                    child: FitText(
+                      firstLines(pill.answer, max: null),
+                      // As large as the room under the verdict holds.
+                      max: 19,
+                      min: 14,
+                      floor: 14,
+                      lines: 14,
+                      style: (size) => AppText.body(
+                        size: size,
+                        weight: FontWeight.w500,
+                        height: 1.38,
+                        color: ink.ink.withValues(alpha: 0.78),
+                      ),
                     ),
                   ),
-                ),
               ],
             );
           }
