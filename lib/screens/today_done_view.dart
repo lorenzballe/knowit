@@ -228,10 +228,12 @@ class _TodayDoneViewState extends State<TodayDoneView>
   /// whose top inset is the notch's or the island's (47, 59, 62) there are
   /// a good dozen points under it that nothing is drawn in, and on one
   /// with a plain status bar (20) a few. The owner asked for the shelf
-  /// higher once more (December 2026): up to [_riseMost], always at least
-  /// [_riseLeast], never into the bar itself.
+  /// higher once more (December 2026), and again on the 20th, for a taller
+  /// card: up to [_riseMost], always at least [_riseLeast], never into the
+  /// bar itself, and a few points clear of the island (which ends 48 down
+  /// on a phone whose inset is 59).
   static const double _riseLeast = 6;
-  static const double _riseMost = 14;
+  static const double _riseMost = 22;
 
   /// The rise for a screen whose top inset is [top].
   static double riseFor(double top) =>
