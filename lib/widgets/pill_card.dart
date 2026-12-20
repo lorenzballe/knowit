@@ -170,6 +170,20 @@ class PillCard extends StatelessWidget {
   /// The ring's colour, on a hard card drawn ringed; null on every other.
   final Color? _accent;
 
+  /// Whether a drawn card's head has room for the heart: the page is 366
+  /// across wherever it is shown, and names its subject in English.
+  bool _heartUp(BuildContext context) => CardTags.heartFits(
+    width: 366,
+    subject: lookupAppLocalizations(const Locale('en')).subjectOf(pill.topic),
+    tag: CardTags.of(pill.id),
+    chip: isReview
+        ? context.l10n.againChip
+        : isOwn
+        ? context.l10n.forYouChip
+        : null,
+    hard: _accent != null,
+  );
+
   /// Whether the save and share on the card can be pressed, and read out:
   /// not on a card waiting under the one being read. They are drawn there
   /// all the same, so a card rises with them already on it rather than
@@ -427,8 +441,13 @@ class PillCard extends StatelessWidget {
               // before the tag it prints there.
               if (liked)
                 Positioned(
-                  top: CardTags.headMiddle - LikedMark.size / 2,
-                  right: CardTags.heartRight(CardTags.of(pill.id)),
+                  top: _heartUp(context)
+                      ? CardTags.headMiddle - LikedMark.size / 2
+                      : null,
+                  bottom: _heartUp(context) ? null : CardTags.footBottom,
+                  right: _heartUp(context)
+                      ? CardTags.heartRight(CardTags.of(pill.id))
+                      : CardTags.footRight,
                   child: IgnorePointer(
                     child: LikedMark(
                       ink: pill.web?.ground == null
