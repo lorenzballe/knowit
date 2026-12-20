@@ -62,6 +62,7 @@ final List<Object> _declared = [
   TodayDoneView.kSideBandMost,
   TodayDoneView.kRiseMs,
   TodayDoneView.kWarmBack,
+  TodayDoneView.kTallMost,
   InsideBlock.kCount,
   InsideBlock.kWidth,
   InsideBlock.kHeight,

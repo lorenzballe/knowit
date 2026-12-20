@@ -137,6 +137,17 @@ class TodayDoneView extends StatefulWidget {
     max: 1,
   );
 
+  /// How tall a finished day's card may stand over the shape its picture
+  /// was taken at, in hundredths: 100 is that shape exactly, every card
+  /// filled by its picture to the foot; 125 is a quarter taller where the
+  /// phone has the room, with empty ground under a drawn card's picture.
+  static const RemoteNumber kTallMost = RemoteNumber(
+    'done.tallMost',
+    fallback: 100,
+    min: 100,
+    max: 125,
+  );
+
   static const RemoteNumber kRiseMost = RemoteNumber(
     'done.rise',
     fallback: 18,
@@ -891,7 +902,19 @@ class _TodayDoneViewState extends State<TodayDoneView>
             room * _artWidth / _artHeight,
           );
           _cardWidth = width;
-          _cardHeight = math.min(room, width * _artHeight / _artWidth * 1.25);
+          // No taller than the drawn cards' picture unless the document says
+          // so: a card taller than its picture kept the picture's own "tap
+          // to flip" above an empty foot, while a card in words had it at
+          // the foot, and the day's five read as two kinds of card (owner,
+          // 21 December 2026).
+          _cardHeight = math.min(
+            room,
+            width *
+                _artHeight /
+                _artWidth *
+                TodayDoneView.kTallMost.value /
+                100,
+          );
           _learnTags(deck);
           final Size stage = Size(box.maxWidth, box.maxHeight);
           _stageHeight = box.maxHeight;
@@ -1227,8 +1250,12 @@ class _CardFace extends StatelessWidget {
 
     final Palette p = context.p;
     final CardSide side = back ? CardSide.back : CardSide.front;
+    // The foot row stands where a drawn card's page has it: a row of 44,
+    // 15 up from the foot, on a page 366 across, so "tap to flip" is level
+    // with the save and share on every card.
+    final double k = width / 366;
     final Widget words = Padding(
-      padding: EdgeInsets.all(28 * s),
+      padding: EdgeInsets.fromLTRB(28 * s, 28 * s, 28 * s, 15 * k),
       child: _words(context, s, ink: ink, sub: sub, soft: soft),
     );
     // A free card with its picture is shown by it, whole: the card as the
@@ -1484,7 +1511,7 @@ class _CardFace extends StatelessWidget {
         // The save and share are laid over the card where the deck puts
         // them ([_PictureControls]); this row keeps their room.
         SizedBox(
-          height: 42 * s,
+          height: 44 * width / 366,
           child: Row(
             children: [
               Expanded(
