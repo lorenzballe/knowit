@@ -35,6 +35,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 
 import { BudgetSpent, costOf, withinBudget, worstCost, type Ledger, type Usage } from './budget.js';
+import { fetchWiki, findPicture, type NewsPicture } from './newsPicture.js';
 
 /** The model for every step. */
 export const NEWS_MODEL = 'claude-haiku-5-5';
@@ -431,6 +432,7 @@ The fields:
 - points: three or four points a reader should know, the most important first, each one plain sentence of at most 120 characters: who, what, how much, when, what next. None repeats the headline or the summary.
 - sides: only when the story is contested, when people or countries disagree about what it means or what to do: the two main sides, each with who holds it (at most 28 characters, such as "Washington", "The EU", "His opponents") and their view in their own terms, fairly, at most 150 characters. Never a side the articles do not report. Otherwise an empty list.
 - simply (at most 220 characters): the story explained simply, for someone who knows nothing of it: two or three short sentences in everyday words, no names they would need to look up.
+- pictured: the one thing a photograph of which would show this story at a glance, as the exact title of its English Wikipedia article: the person at its centre ("Christine Lagarde"), the place ("Strait of Hormuz"), the building or institution ("European Central Bank"). Only something the articles name and the story is about; never a guess, never a general idea ("Inflation"). An empty string when nothing fits.
 - context: how we got here, the earlier steps the articles give that led to today, oldest first, two to four of them, or an empty list when the articles give none. Each has when (at most 12 characters, as the articles date it: "2018", "Apr 2025") and text (at most 110 characters, one sentence). Never a step or a date the articles do not give.
 - question (6 to 25 words): the question the story raises, the one a curious reader asks; it heads the why. Not a yes-or-no question.
 - answer (30 to 55 words): the answer, plain and concrete: the reasoning behind the news, with the one number that matters if the articles give one.
@@ -471,6 +473,7 @@ export const CARD_SCHEMA = {
       },
     },
     simply: { type: 'string' },
+    pictured: { type: 'string' },
     context: {
       type: 'array',
       items: {
@@ -519,6 +522,7 @@ export const CARD_SCHEMA = {
     'points',
     'sides',
     'simply',
+    'pictured',
     'context',
     'question',
     'answer',
@@ -710,6 +714,9 @@ export interface NewsCard {
     simply?: string;
     /** How we got here, oldest first; none when the articles give none. */
     context?: NewsStep[];
+    /** Its photograph, when one the paper may show was found
+     * (newsPicture.ts); a build before pictures ignores it. */
+    picture?: NewsPicture;
     /** The reports it was made from, the editor's order, SOURCES at most. */
     sources: NewsSource[];
     /** Its place in the day's paper, from 1, the front page first. */
@@ -975,6 +982,16 @@ export function askModel(client: Anthropic, budget?: { ledger: Ledger; day: stri
   };
 }
 
+/** What the writer said a photograph should show: a Wikipedia title, or ''. */
+export function picturedOf(text: string): string {
+  try {
+    const v = (JSON.parse(text) as Record<string, unknown>).pictured;
+    return typeof v === 'string' ? v.trim().slice(0, 120) : '';
+  } catch {
+    return '';
+  }
+}
+
 export interface Paper {
   cards: NewsCard[];
   cost: number;
@@ -988,7 +1005,13 @@ export interface Paper {
 /** A morning's paper: the papers read, the stories picked, written, checked,
  * and numbered in the editor's order. Once the AI's budget is spent no
  * more is asked, and nothing unchecked is kept. */
-export async function makePaper(ask: Ask, get: FetchText, nowMs: number, date: string): Promise<Paper> {
+export async function makePaper(
+  ask: Ask,
+  get: FetchText,
+  nowMs: number,
+  date: string,
+  wiki: FetchText = fetchWiki,
+): Promise<Paper> {
   const log: string[] = [];
   let cost = 0;
   let spent = false;
@@ -1005,6 +1028,8 @@ export async function makePaper(ask: Ask, get: FetchText, nowMs: number, date: s
   const stories = picked.text ? readPicks(picked.text, items) : [];
   log.push(`${stories.length} stories picked, ${stories.filter((s) => s.world).length} for the front page`);
 
+  // What each story's photograph should show, by the card's id.
+  const pictured = new Map<string, string>();
   // The stories are written side by side: a morning has minutes, not hours.
   const written = await Promise.all(
     stories.map(async (story): Promise<NewsCard | null> => {
@@ -1030,6 +1055,7 @@ export async function makePaper(ask: Ask, get: FetchText, nowMs: number, date: s
           return null;
         }
         const card = draft.text ? toCard(draft.text, story, articles, date) : null;
+        if (card && draft.text) pictured.set(card.id, picturedOf(draft.text));
         if (!card) {
           problems = ['the story did not come back as asked'];
           continue;
@@ -1066,5 +1092,16 @@ export async function makePaper(ask: Ask, get: FetchText, nowMs: number, date: s
   cards.forEach((card, i) => {
     card.scene.rank = i + 1;
   });
+  // A photograph for each story that named one, only one the paper may
+  // show (newsPicture.ts); a story without stands on its drawn field.
+  await Promise.all(
+    cards.map(async (card) => {
+      const title = pictured.get(card.id) ?? '';
+      if (!title) return;
+      const picture = await findPicture(wiki, title);
+      if (picture) card.scene.picture = picture;
+      log.push(`"${card.scene.headline}": ${picture ? `pictured (${title}, ${picture.licence})` : `no free picture of ${title}`}`);
+    }),
+  );
   return { cards, cost, log, spent };
 }
