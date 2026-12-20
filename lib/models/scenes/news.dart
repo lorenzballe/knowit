@@ -133,6 +133,47 @@ class NewsSource {
   const NewsSource(this.outlet, this.title, this.link);
 }
 
+/// A story's photograph: only one the paper may show, so never without
+/// who made it and under what licence (Wikimedia Commons, a public body's
+/// own). The server finds it (functions/src/news.ts); a story without one
+/// stands on its desk's drawn field.
+class NewsPicture {
+  final Uri url;
+
+  /// Who made it, as the licence asks to be named.
+  final String credit;
+
+  /// The licence's short name: "CC BY-SA 4.0", "Public domain".
+  final String licence;
+
+  /// The picture's own page, where the licence is stated; or null.
+  final Uri? page;
+  const NewsPicture(this.url, this.credit, this.licence, this.page);
+
+  /// "Jane Doe · CC BY 4.0": the line under the picture.
+  String get line => licence.isEmpty ? credit : '$credit · $licence';
+
+  /// The picture [raw] names, or null: an https address and a credit, or
+  /// nothing is shown.
+  static NewsPicture? parse(Object? raw) {
+    if (raw is! Map) return null;
+    final Object? at = raw['url'];
+    final Object? by = raw['credit'];
+    if (at is! String || by is! String || by.trim().isEmpty) return null;
+    final Uri? url = Uri.tryParse(at);
+    if (url == null || !url.isScheme('https') || url.host.isEmpty) return null;
+    final Object? lic = raw['licence'];
+    final Object? pg = raw['page'];
+    final Uri? page = pg is String ? Uri.tryParse(pg) : null;
+    return NewsPicture(
+      url,
+      by.trim(),
+      lic is String ? lic.trim() : '',
+      page != null && page.isScheme('https') ? page : null,
+    );
+  }
+}
+
 /// A piece of news, explained in three taps.
 class NewsScene extends Scene {
   final String headline;
@@ -183,6 +224,9 @@ class NewsScene extends Scene {
   /// When its newest report came out, or null.
   final DateTime? at;
 
+  /// Its photograph, when the paper found one it may show.
+  final NewsPicture? picture;
+
   const NewsScene(
     super.raw, {
     required this.headline,
@@ -201,6 +245,7 @@ class NewsScene extends Scene {
     this.rank = 0,
     this.world = false,
     this.at,
+    this.picture,
   });
 
   /// Every outlet that carries the story, each once: the ones the paper
@@ -339,6 +384,7 @@ class NewsScene extends Scene {
                 NewsSource(text(s['outlet']), text(s['title']), link),
       ],
       simply: text(raw['simply']),
+      picture: NewsPicture.parse(raw['picture']),
       context: [
         if (raw['context'] case final List list)
           for (final Object? s in list)

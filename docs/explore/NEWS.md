@@ -26,6 +26,16 @@ The flow prototyped in `tool/news_flow_shots.dart`
   reads as before: no timeline, and Explain simply shows the answer behind
   the news. Writer output cap 2,000 to 2,400 tokens: under a cent a day more.
 
+- **Photographs (20 December 2026, the owner's ask)**: a story may carry
+  `scene.picture` (`url` https, `credit`, `licence`, `page`); the card
+  stands on it, light words on a dark foot in both themes, and the story's
+  page shows it at its head with the credit under it. Without a credit no
+  picture is shown; without a picture, or if it does not load, the drawn
+  field stands as before. Only pictures the paper may show: Wikimedia
+  Commons and public bodies' own, never an outlet's. Knobs:
+  `news.pictures`, `news.pictureScrim`, `news.pictureLift`,
+  `news.storyPicture`. The server does not send pictures yet.
+
 Not built from the proposal below: the map, the region bar of outlets.
 
 ## The proposal (November 2026)

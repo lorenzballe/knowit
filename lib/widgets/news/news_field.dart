@@ -18,6 +18,7 @@ import '../../data/news_paper.dart';
 import '../../data/topics.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
+import '../../remote/knobs.dart';
 import '../../theme.dart';
 import '../hand_glass.dart' show LiquidGlass;
 import 'news_parts.dart';
@@ -206,8 +207,14 @@ class NewsFieldPainter extends CustomPainter {
       old.strength != strength;
 }
 
-/// [child] on [pill]'s colour field, in rounded corners.
-class NewsField extends StatelessWidget {
+/// How a picture's address becomes a picture: the network's, and in a
+/// photograph of the app a file's.
+typedef NewsPhoto = ImageProvider Function(Uri url);
+
+/// [child] on [pill]'s colour field, in rounded corners; over its
+/// photograph when the story has one (owner, 20 December 2026: pictures
+/// as the news apps have them, only those the paper may show).
+class NewsField extends StatefulWidget {
   const NewsField({
     super.key,
     required this.pill,
@@ -222,51 +229,234 @@ class NewsField extends StatelessWidget {
   final double radius;
   final double strength;
 
-  /// The story's photograph, when it has one: laid under a scrim so the
-  /// words stay legible. Without it the desk's drawn field stands in.
+  /// The story's photograph, when the caller has it already; else the one
+  /// its scene names ([NewsScene.picture]).
   final ImageProvider? image;
+
+  /// Photographs on the stories (1) or the drawn fields alone (0).
+  static const RemoteNumber kPictures = RemoteNumber(
+    'news.pictures',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
+  /// How dark the foot of a photograph goes under the words, in hundredths.
+  static const RemoteNumber kScrim = RemoteNumber(
+    'news.pictureScrim',
+    fallback: 94,
+    min: 60,
+    max: 100,
+  );
+
+  /// How much taller a row of stories stands when one of them has a
+  /// photograph, in points: room for the picture over the words.
+  static const RemoteNumber kLift = RemoteNumber(
+    'news.pictureLift',
+    fallback: 56,
+    min: 0,
+    max: 160,
+  );
+
+  /// The picture at an address; a camera swaps it for a file's.
+  static NewsPhoto photo = _network;
+  static ImageProvider _network(Uri url) => NetworkImage(url.toString());
+
+  /// [pill]'s photograph, or null: none named, or switched off.
+  static ImageProvider? photoOf(Pill pill) {
+    if (kPictures.value != 1) return null;
+    final Scene? s = pill.scene;
+    final NewsPicture? pic = s is NewsScene ? s.picture : null;
+    return pic == null ? null : photo(pic.url);
+  }
+
+  @override
+  State<NewsField> createState() => _NewsFieldState();
+}
+
+class _NewsFieldState extends State<NewsField> {
+  ImageProvider? _shot;
+  ImageStream? _stream;
+  late final ImageStreamListener _listener = ImageStreamListener(
+    (_, _) {
+      if (mounted && !_loaded) setState(() => _loaded = true);
+    },
+    onError: (_, _) {
+      if (mounted && _loaded) setState(() => _loaded = false);
+    },
+  );
+
+  /// The photograph is here to be painted: until then, and for good if it
+  /// never comes, the story stands on its drawn field as it always did.
+  bool _loaded = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(NewsField old) {
+    super.didUpdateWidget(old);
+    _resolve();
+  }
+
+  void _resolve() {
+    final ImageProvider? shot = widget.image ?? NewsField.photoOf(widget.pill);
+    if (shot == _shot && (_stream != null || shot == null)) return;
+    _stream?.removeListener(_listener);
+    _shot = shot;
+    _loaded = false;
+    _stream = shot?.resolve(createLocalImageConfiguration(context));
+    _stream?.addListener(_listener);
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    final ImageProvider? photo = image;
-    if (photo != null) {
+    final Pill pill = widget.pill;
+    final double radius = widget.radius;
+    final Color desk = NewsDesk.of(context, pill).color;
+    final ImageProvider? shot = _loaded ? _shot : null;
+    if (shot == null) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(radius),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: p.surfaceRaised,
-            image: DecorationImage(image: photo, fit: BoxFit.cover),
+        child: CustomPaint(
+          painter: NewsFieldPainter(
+            color: desk,
+            motif: newsMotif(pill),
+            ground: p.surfaceRaised,
+            strength: p.isDark ? widget.strength : widget.strength * 0.6,
           ),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(radius),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: const [0, 0.35, 1],
-                colors: [
-                  p.surface.withValues(alpha: 0.15),
-                  p.surface.withValues(alpha: 0.35),
-                  p.surface.withValues(alpha: 0.95),
-                ],
-              ),
-            ),
-            child: child,
-          ),
+          child: widget.child,
         ),
       );
     }
+    // On a photograph the words are the night's, whatever the hour: light
+    // on a foot of near black tinted with the desk's colour, which the
+    // picture fades into from its middle down.
+    final ThemeData night = buildAstutoTheme(Brightness.dark);
+    final Palette dark = night.extension<Palette>() ?? p;
+    final Color ground = Color.alphaBlend(
+      desk.withValues(alpha: 0.2),
+      dark.surfaceRaised,
+    );
+    final double foot = NewsField.kScrim.value / 100;
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
-      child: CustomPaint(
-        painter: NewsFieldPainter(
-          color: NewsDesk.of(context, pill).color,
-          motif: newsMotif(pill),
-          ground: p.surfaceRaised,
-          strength: p.isDark ? strength : strength * 0.6,
-        ),
-        child: child,
+      child: Stack(
+        fit: StackFit.passthrough,
+        children: [
+          Positioned.fill(
+            child: Image(
+              image: shot,
+              fit: BoxFit.cover,
+              // The picture keeps to the card's upper half, where the
+              // words leave it room.
+              alignment: const Alignment(0, -1),
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) => ColoredBox(color: ground),
+            ),
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0, 0.16, 0.46, 1],
+                  colors: [
+                    ground.withValues(alpha: 0.5),
+                    ground.withValues(alpha: 0),
+                    ground.withValues(alpha: foot * 0.92),
+                    ground.withValues(alpha: foot),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Theme(data: night, child: widget.child),
+        ],
+      ),
+    );
+  }
+}
+
+/// The story's photograph at the head of its page, with who made it and
+/// under what licence beneath it: a picture is never shown uncredited.
+/// Nothing when the story has none, or it does not load.
+class NewsStoryPicture extends StatefulWidget {
+  const NewsStoryPicture({super.key, required this.pill});
+
+  final Pill pill;
+
+  /// How tall the picture stands on the story's page, in points.
+  static const RemoteNumber kHeight = RemoteNumber(
+    'news.storyPicture',
+    fallback: 210,
+    min: 120,
+    max: 360,
+  );
+
+  @override
+  State<NewsStoryPicture> createState() => _NewsStoryPictureState();
+}
+
+class _NewsStoryPictureState extends State<NewsStoryPicture> {
+  bool _failed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Scene? s = widget.pill.scene;
+    final NewsPicture? pic = s is NewsScene ? s.picture : null;
+    final ImageProvider? shot = NewsField.photoOf(widget.pill);
+    if (pic == null || shot == null || _failed) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: SizedBox(
+              height: NewsStoryPicture.kHeight.value.toDouble(),
+              child: Image(
+                key: ValueKey('news-picture-${widget.pill.id}'),
+                image: shot,
+                fit: BoxFit.cover,
+                alignment: const Alignment(0, -0.4),
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) setState(() => _failed = true);
+                  });
+                  return const SizedBox.shrink();
+                },
+                frameBuilder: (_, picture, frame, sync) => AnimatedOpacity(
+                  opacity: frame == null && !sync ? 0 : 1,
+                  duration: const Duration(milliseconds: 220),
+                  child: picture,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            pic.line,
+            key: ValueKey('news-credit-${widget.pill.id}'),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.body(size: 12, color: p.inkMuted),
+          ),
+        ],
       ),
     );
   }
@@ -434,7 +624,6 @@ class NewsRowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final NewsScene s = pill.scene! as NewsScene;
     final NewsDesk desk = NewsDesk.of(context, pill);
     final String? ago = newsAgo(context, s);
@@ -451,86 +640,95 @@ class NewsRowCard extends StatelessWidget {
         child: NewsField(
           pill: pill,
           image: image,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+          // Read under the field: on a photograph the words are the
+          // night's ([NewsField]).
+          child: Builder(
+            builder: (context) {
+              final Palette p = context.p;
+              return Padding(
+                padding: const EdgeInsets.fromLTRB(18, 16, 14, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (lead) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 7,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: p.ink.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          context.l10n.newsLead.toUpperCase(),
-                          style: AppText.label(
-                            size: 12,
-                            spacing: 1.1,
-                            color: p.ink,
+                    Row(
+                      children: [
+                        if (lead) ...[
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: p.ink.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              context.l10n.newsLead.toUpperCase(),
+                              style: AppText.label(
+                                size: 12,
+                                spacing: 1.1,
+                                color: p.ink,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                    Flexible(child: NewsDeskTag(desk: desk)),
-                  ],
-                ),
-                const Spacer(),
-                Text(
-                  meta,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: 12,
-                    spacing: 1.0,
-                    color: p.inkMuted,
-                  ),
-                ),
-                const SizedBox(height: 7),
-                Text(
-                  s.headline,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.display(
-                    size: title,
-                    weight: FontWeight.w600,
-                    height: 1.14,
-                    spacing: -0.3,
-                    // Full contrast, read or not: a headline on a card is
-                    // never greyed (a read one used to fall to inkMuted,
-                    // which read as a dimmed, disabled card).
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        s.summary.isNotEmpty ? s.summary : s.panels.first.text,
-                        maxLines: lead ? 2 : 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.body(
-                          size: 13.5,
-                          height: 1.35,
-                          color: p.inkMuted,
-                        ),
+                          const SizedBox(width: 8),
+                        ],
+                        Flexible(child: NewsDeskTag(desk: desk)),
+                      ],
+                    ),
+                    const Spacer(),
+                    Text(
+                      meta,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.label(
+                        size: 12,
+                        spacing: 1.0,
+                        color: p.inkMuted,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    NewsPlay(pill: pill),
+                    const SizedBox(height: 7),
+                    Text(
+                      s.headline,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.display(
+                        size: title,
+                        weight: FontWeight.w600,
+                        height: 1.14,
+                        spacing: -0.3,
+                        // Full contrast, read or not: a headline on a card is
+                        // never greyed (a read one used to fall to inkMuted,
+                        // which read as a dimmed, disabled card).
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            s.summary.isNotEmpty
+                                ? s.summary
+                                : s.panels.first.text,
+                            maxLines: lead ? 2 : 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.body(
+                              size: 13.5,
+                              height: 1.35,
+                              color: p.inkMuted,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        NewsPlay(pill: pill),
+                      ],
+                    ),
                   ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),
@@ -621,7 +819,11 @@ class _NewsCarouselState extends State<NewsCarousel> {
     final int count = widget.stories.length;
     // The document sizes the row (`size`: s, m, l): the cards as much taller.
     final double scale = ShelfScale.of(context);
-    final double height = widget.height * scale;
+    final bool pictured = widget.stories.any(
+      (Pill s) => NewsField.photoOf(s) != null,
+    );
+    final double height =
+        (widget.height + (pictured ? NewsField.kLift.value : 0)) * scale;
     if (count == 1) {
       // One story: the card full width between the gutters, as the other
       // blocks' cards stand, nothing to swipe to and no dots.

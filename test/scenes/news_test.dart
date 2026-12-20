@@ -211,6 +211,24 @@ Map<String, Object?> _bankCard(String id, {Map<String, Object?>? scene}) => {
 };
 
 void main() {
+  test('the photograph of a story is shown only with an https address and a '
+      'credit', () {
+    expect(NewsPicture.parse(null), isNull);
+    expect(NewsPicture.parse({'url': 'https://x.test/a.jpg'}), isNull);
+    expect(
+      NewsPicture.parse({'url': 'http://x.test/a.jpg', 'credit': 'A'}),
+      isNull,
+    );
+    final NewsPicture? p = NewsPicture.parse({
+      'url': 'https://upload.wikimedia.org/a.jpg',
+      'credit': ' Jane Doe ',
+      'licence': 'CC BY-SA 4.0',
+      'page': 'https://commons.wikimedia.org/wiki/File:A.jpg',
+    });
+    expect(p!.line, 'Jane Doe · CC BY-SA 4.0');
+    expect(p.page!.host, 'commons.wikimedia.org');
+  });
+
   group('parse', () {
     test('reads every field', () {
       final s = _parse(_eggs());
@@ -265,10 +283,7 @@ void main() {
       // Three taps: two panels need a past case; with three panels a past
       // case is dropped, not the story.
       bad({..._eggs(), 'panels': panels.take(2).toList()});
-      expect(
-        _parse({..._eggs(), 'then': _rice()['then']}).then,
-        isNull,
-      );
+      expect(_parse({..._eggs(), 'then': _rice()['then']}).then, isNull);
       bad({
         ..._eggs(),
         'panels': [

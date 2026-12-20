@@ -257,6 +257,10 @@ The knobs this build reads:
 | `three.letters` | number | 0 | 0 to 1 | 1: the answers of the day's challenge on its own page carry their letters (A, B, C) in a round mark; 0: the words alone | `BetButton.kLetters` (lib/explore/blocks/bets/parts.dart) |
 | `game.endColour` | number | 1 | 0 to 1 | 1: the report at the end of a game stands on a card of the challenge's own colour; 0: the quiet grey panel | `ChallengeScreen.kEndColour` (lib/widgets/explore/challenge_screen.dart) |
 | `game.confettiFrom` | number | 60 | 0 to 101 | The share of a round got right, in hundredths, from which the end of a game throws confetti; 101: never | `ChallengeScreen.kConfettiFrom` (lib/widgets/explore/challenge_screen.dart) |
+| `news.pictures` | number | 1 | 0 to 1 | 1: a story with a photograph the paper may show stands on it; 0: the drawn fields alone | `NewsField.kPictures` (lib/widgets/news/news_field.dart) |
+| `news.pictureScrim` | number | 94 | 60 to 100 | How solid the foot of a story's photograph goes under its words, in hundredths | `NewsField.kScrim` (lib/widgets/news/news_field.dart) |
+| `news.pictureLift` | number | 56 | 0 to 160 | How much taller the row of stories stands when one has a photograph, in points | `NewsField.kLift` (lib/widgets/news/news_field.dart) |
+| `news.storyPicture` | number | 210 | 120 to 360 | The height of the photograph at the head of a story's page, in points | `NewsStoryPicture.kHeight` (lib/widgets/news/news_field.dart) |
 | `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |
