@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "b1084b2338f83e46",
+ "hash": "78303570b977eeb1",
  "app": {
   "gate": null,
   "flags": {
@@ -523,6 +523,12 @@ const String kEmbeddedRemote = r'''
    {
     "id": "founders",
     "block": "founders",
+    "audience": {
+     "weekdays": [
+      2,
+      5
+     ]
+    },
     "title": {
      "en": "What founders read",
      "it": "Cosa leggono i fondatori",
@@ -599,6 +605,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "learn",
     "block": "learn",
+    "books": false,
     "title": {
      "en": "Learn",
      "it": "Impara",

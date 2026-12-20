@@ -473,6 +473,7 @@
     {
       "id": "founders",
       "block": "founders",
+      "audience": {"weekdays": [2, 5]},
       "title": {
         "en": "What founders read",
         "it": "Cosa leggono i fondatori",
@@ -549,6 +550,7 @@
     {
       "id": "learn",
       "block": "learn",
+      "books": false,
       "title": {
         "en": "Learn",
         "it": "Impara",

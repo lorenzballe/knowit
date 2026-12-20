@@ -34,6 +34,7 @@ import 'package:flutter/services.dart';
 import '../../books/player_room.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
+import '../../remote/knobs.dart';
 import '../../theme.dart';
 import 'challenge_kit.dart';
 import 'challenge_marks.dart';
@@ -229,6 +230,25 @@ class ChallengeScreen extends StatefulWidget {
   /// The challenge after this one, offered at the end.
   final ChallengeLook? next;
   final VoidCallback? onNext;
+
+  /// The report's card in the challenge's own colour (1) or the quiet grey
+  /// panel it was (0). The owner asked for the end of a game to be
+  /// colourful (20 December 2026); the document can take it back.
+  static const RemoteNumber kEndColour = RemoteNumber(
+    'game.endColour',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
+  /// The share of the round got right, in hundredths, from which the end
+  /// throws confetti; 101 never does.
+  static const RemoteNumber kConfettiFrom = RemoteNumber(
+    'game.confettiFrom',
+    fallback: 60,
+    min: 0,
+    max: 101,
+  );
 
   @override
   State<ChallengeScreen> createState() => _ChallengeScreenState();
@@ -871,8 +891,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     // A quiet glass panel on the page, not a slab of colour: the page's
     // ink, the challenge's tone kept to its mark.
     final Palette pal = kit.palette;
+    final bool bright = ChallengeScreen.kEndColour.value == 1;
     final Color face = pal.ink.withValues(alpha: pal.isDark ? 0.07 : 0.045);
-    final Color ink = pal.ink;
+    final Color ink = bright ? tone.ink : pal.ink;
+    final HSLColor hue = HSLColor.fromColor(tone.vivid);
     final int? stars = gameStars(out.score, of);
     // The score, large, on a card of the challenge's own colour standing
     // on its ledge: the stars the round earned over it, the skill it
@@ -882,8 +904,34 @@ class _ChallengeScreenState extends State<ChallengeScreen>
       key: ValueKey('$_id-scorecard'),
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),
       decoration: BoxDecoration(
-        color: face,
+        color: bright ? null : face,
+        // The challenge's own colour, lit from its top corner and deeper
+        // at its foot, standing on a ledge of it: a prize, not a form.
+        gradient: bright
+            ? LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  hue
+                      .withLightness((hue.lightness + 0.07).clamp(0.0, 1.0))
+                      .toColor(),
+                  tone.vivid,
+                  hue
+                      .withHue((hue.hue + 18) % 360)
+                      .withLightness((hue.lightness - 0.08).clamp(0.0, 1.0))
+                      .toColor(),
+                ],
+              )
+            : null,
         borderRadius: BorderRadius.circular(28),
+        boxShadow: bright
+            ? [
+                BoxShadow(
+                  color: Color.lerp(tone.vivid, Colors.black, 0.3)!,
+                  offset: const Offset(0, 5),
+                ),
+              ]
+            : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -892,7 +940,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
             children: [
               ChallengeMarkView(
                 mark: widget.look.mark,
-                colour: tone.on(pal),
+                colour: bright ? ink : tone.on(pal),
                 size: 15,
               ),
               const SizedBox(width: 7),
@@ -1082,8 +1130,28 @@ class _ChallengeScreenState extends State<ChallengeScreen>
         _Arrive(calm: kit.calm, child: card),
       ],
     );
+    final bool party =
+        !kit.calm &&
+        ratio != null &&
+        ratio * 100 >= ChallengeScreen.kConfettiFrom.value;
     return Stack(
       children: [
+        if (party)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: ConfettiBurst(
+                key: ValueKey('$_id-confetti'),
+                colours: [
+                  tone.vivid,
+                  tone.on(pal),
+                  pal.ink,
+                  hue.withHue((hue.hue + 40) % 360).toColor(),
+                  hue.withHue((hue.hue + 320) % 360).toColor(),
+                ],
+                count: ratio >= 1 ? 120 : 70,
+              ),
+            ),
+          ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
