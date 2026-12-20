@@ -3283,8 +3283,10 @@ void main() {
       // And nothing was bookmarked by it.
       expect(prefs.getStringList('knowit.savedIds') ?? [], isEmpty);
 
+      // The heart taken back, the line stays unsaid: it taught the gesture
+      // once (owner, 20 December 2026).
       await _hold(tester, card);
-      expect(_hintShown(tester), isTrue);
+      expect(_hintShown(tester), isFalse);
       expect(tester.getRect(card), cardBefore);
       expect(_lineWidths(tester, question), linesBefore);
       expect(find.byKey(const ValueKey('liked-heart')), findsNothing);

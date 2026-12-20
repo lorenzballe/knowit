@@ -53,7 +53,7 @@ class ConsentCard extends StatefulWidget {
   /// is said while nothing is liked in the first three finished days, as in
   /// today_screen.dart.
   static bool holdHintUp(AppState app) =>
-      app.likedIds.isEmpty && app.completedDates.length <= 3;
+      !app.heldOnce && app.completedDates.length <= 3;
 
   /// Whether the reminder's question is still to come this evening: the
   /// sheet rises over the shelf, and the card waits for it to be answered.
