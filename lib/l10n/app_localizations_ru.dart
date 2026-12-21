@@ -10599,6 +10599,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get skillBooksStart => 'Начни здесь';
 
   @override
+  String get skillTodayDone => 'Тренировка на сегодня готова.';
+
+  @override
+  String get skillTodayMore => 'Тренироваться дальше';
+
+  @override
+  String get skillMoveNew => 'Ещё не пробовали';
+
+  @override
   String get skillTrain => 'Тренировка 5 минут';
 
   @override

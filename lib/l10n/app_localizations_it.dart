@@ -9988,6 +9988,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get skillBooksStart => 'Inizia qui';
 
   @override
+  String get skillTodayDone => 'L\'allenamento di oggi è fatto.';
+
+  @override
+  String get skillTodayMore => 'Continua ad allenarti';
+
+  @override
+  String get skillMoveNew => 'Ancora da provare';
+
+  @override
   String get skillTrain => 'Allena 5 minuti';
 
   @override

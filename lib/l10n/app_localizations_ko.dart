@@ -9522,6 +9522,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get skillBooksStart => '여기서 시작';
 
   @override
+  String get skillTodayDone => '오늘의 훈련을 마쳤어요.';
+
+  @override
+  String get skillTodayMore => '계속 훈련하기';
+
+  @override
+  String get skillMoveNew => '아직 안 해봤어요';
+
+  @override
   String get skillTrain => '5분 훈련';
 
   @override

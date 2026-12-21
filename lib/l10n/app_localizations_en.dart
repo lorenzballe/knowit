@@ -9931,6 +9931,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skillBooksStart => 'Start here';
 
   @override
+  String get skillTodayDone => 'Today\'s training is done.';
+
+  @override
+  String get skillTodayMore => 'Keep training';
+
+  @override
+  String get skillMoveNew => 'Not tried yet';
+
+  @override
   String get skillTrain => 'Train for 5 minutes';
 
   @override

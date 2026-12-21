@@ -272,6 +272,15 @@ The knobs this build reads:
 | `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
 | `books.coverLock` | number | 0 | 0 to 1 | 1: a book not paid for shows a lock on its cover; 0: no lock there (its first ideas are free; the lock stays inside) | `LibraryScreen.kCoverLock` (lib/explore/blocks/core/books_block.dart) |
 | `explore.seeAllCards` | number | 60 | 0 to 200 | the most cards the page behind See all on a shelf of cards holds; 0 takes See all off those shelves | `CardsSeeAll.kMost` (lib/explore/blocks/core/cards_see_all.dart) |
+| `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
+| `skills.moveRound` | number | 12 | 3 to 50 | how many cards make one round of a move: the bar on its tile fills towards the next round | `SkillScreen.kMoveRound` (lib/screens/skills_hub_screen.dart) |
+| `skills.pageBooks` | number | 1 | 0 to 5 | how many books a skill's page shows before See all; 0 shows none | `SkillScreen.kPageBooks` (lib/screens/skills_hub_screen.dart) |
+| `skills.pageCourses` | number | 1 | 0 to 5 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
+| `skills.atToday` | number | 1 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |
+| `skills.atMoves` | number | 2 | 0 to 9 | where What it trains stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtMoves` (lib/screens/skills_hub_screen.dart) |
+| `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
+| `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
+| `skills.atCards` | number | 5 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageCards` | number | 20 | 0 to 40 | how many of a skill's cards its page shows in a row before See all; 0 shows no row | `SkillScreen.kPageCards` (lib/screens/skills_hub_screen.dart) |
 | `books.grouped` | number | 1 | 0 to 1 | 1: All the books has the subjects alone as chips and lays the books in groups (For you, each chosen skill, More); 0: one grid, with For you and the skills as chips | `LibraryScreen.kGrouped` (lib/explore/blocks/core/books_block.dart) |
 | `done.warmBack` | number | 1 | 0 to 1 | 1: a finished day's card keeps its back ready behind the front, so it is there the moment the card turns; 0: the back is built only as it turns, as before | `TodayDoneView.kWarmBack` (lib/screens/today_done_view.dart) |

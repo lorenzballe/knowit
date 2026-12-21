@@ -1,12 +1,10 @@
 /// Skills as a way to grow, beside the subjects: what the reader can do,
 /// not only what they know (the owner's design, lib/retention/skills_v2.dart).
 ///
-/// The hub shows the skill trained most as a lit card, its level and how
-/// far the next one is, and every other skill as a tile: the ones picked
-/// first. One skill's page says what it trains — its reasoning moves, each
-/// with how many of its cards the reader has read — the books chosen for it
-/// (`remote/books/skills.json`, editable from the server) and five minutes
-/// of its cards.
+/// One skill's page: the step the reader stands on, the few cards of the
+/// day, its reasoning moves, a book chosen for it
+/// (`remote/books/skills.json`, editable from the server), a course, and
+/// all its cards.
 ///
 /// Levels are the Astute score's own (lib/data/levels.dart), worked out from
 /// each skill's score: the same names, the same steps, so a skill's level
@@ -15,6 +13,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -22,23 +21,27 @@ import '../analytics.dart';
 import '../courses/course_progress.dart';
 import '../courses/courses.dart';
 import '../courses/courses_screen.dart' show openCourse;
+import '../courses/cover.dart' show CoverSpec, ShelfCover;
+import '../courses/theme_course.dart' show miniCourseCover;
 import '../data/books.dart';
+import '../data/genre_names.dart';
 import '../data/learn_for.dart';
 import '../data/levels.dart';
 import '../data/pill_bank.dart';
 import '../data/skill_levels.dart';
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
+import '../data/themed_shelves.dart' show shelfHash;
 import '../explore/blocks/core/books_block.dart'
-    show BookCover, openBookPage, openLibrary;
+    show BookCover, bookTitleOf, openBookPage, openLibrary;
+import '../explore/blocks/core/held.dart';
 import '../explore/blocks/core/learn_block.dart'
-    show LearnCourseCard, LearnRow, MiniCourseTile, learnShelf, openMiniCourses;
+    show LearnRow, learnShelf, openMiniCourses;
 import '../explore/blocks/core/learn_for_block.dart'
     show coursesForSkill, pathsForSkill;
 import '../explore/blocks/core/paths_block.dart' show CardPath;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
-import '../retention/fx.dart' show fitRing;
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -157,7 +160,12 @@ List<BoxShadow> cardShadow(Palette p) => p.isDark
 
 // ------------------------------------------------------------ one skill
 
-class SkillScreen extends StatelessWidget {
+/// One skill's page, in the order a reader needs it (owner, 21 December
+/// 2026): what it is and the step they stand on, the one thing to do today,
+/// what it trains — each move a tile with a question of its own — a book and
+/// a course to go deeper, and all its cards last. Where each part stands,
+/// and how much it shows, is the server's to change.
+class SkillScreen extends StatefulWidget {
   const SkillScreen({super.key, required this.app, required this.skill});
 
   final AppState app;
@@ -187,9 +195,110 @@ class SkillScreen extends StatelessWidget {
     max: 40,
   );
 
-  /// The cards that train the skill, the unread first, those that train it
-  /// most closely before the rest, in the day's own order.
-  List<Pill> _cards() {
+  /// How many cards the day's training holds.
+  static const RemoteNumber kDayCards = RemoteNumber(
+    'skills.dayCards',
+    fallback: 5,
+    min: 2,
+    max: 10,
+  );
+
+  /// How many cards make one round of a move: its bar fills towards the
+  /// next round, not towards the hundreds the bank holds.
+  static const RemoteNumber kMoveRound = RemoteNumber(
+    'skills.moveRound',
+    fallback: 12,
+    min: 3,
+    max: 50,
+  );
+
+  /// How many books and courses are shown before See all.
+  static const RemoteNumber kPageBooks = RemoteNumber(
+    'skills.pageBooks',
+    fallback: 1,
+    min: 0,
+    max: 5,
+  );
+  static const RemoteNumber kPageCourses = RemoteNumber(
+    'skills.pageCourses',
+    fallback: 1,
+    min: 0,
+    max: 5,
+  );
+
+  /// Where each part stands on the page, the lowest first; 0 leaves it out.
+  static const RemoteNumber kAtToday = RemoteNumber(
+    'skills.atToday',
+    fallback: 1,
+    min: 0,
+    max: 9,
+  );
+  static const RemoteNumber kAtMoves = RemoteNumber(
+    'skills.atMoves',
+    fallback: 2,
+    min: 0,
+    max: 9,
+  );
+  static const RemoteNumber kAtBooks = RemoteNumber(
+    'skills.atBooks',
+    fallback: 3,
+    min: 0,
+    max: 9,
+  );
+  static const RemoteNumber kAtCourses = RemoteNumber(
+    'skills.atCourses',
+    fallback: 4,
+    min: 0,
+    max: 9,
+  );
+  static const RemoteNumber kAtCards = RemoteNumber(
+    'skills.atCards',
+    fallback: 5,
+    min: 0,
+    max: 9,
+  );
+
+  @override
+  State<SkillScreen> createState() => _SkillScreenState();
+}
+
+/// One of the skill's moves as its tile shows it.
+class _Move {
+  const _Move(this.move, this.cards, this.read);
+
+  final Principle move;
+
+  /// Its cards, the unread first, in the day's order.
+  final List<Pill> cards;
+  final int read;
+
+  /// Where the bar is going: the end of the round the reader is in.
+  int get goal {
+    final int round = SkillScreen.kMoveRound.value;
+    return math.min(cards.length, (read ~/ round + 1) * round);
+  }
+}
+
+class _SkillScreenState extends State<SkillScreen> {
+  AppState get app => widget.app;
+  Skill get skill => widget.skill;
+
+  /// The cards that train the skill, in the order the page opened with: one
+  /// read stays in its place, marked.
+  late final List<Pill> _cards = _cardsNow();
+
+  int _readWhen = -1;
+  List<_Move> _movesKept = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    CourseProgress.instance.load();
+  }
+
+  /// The unread first, those that train it most closely before the rest, in
+  /// the day's own order.
+  List<Pill> _cardsNow() {
     final List<Pill> fresh = learnForCards(
       skill,
       app.today,
@@ -197,7 +306,7 @@ class SkillScreen extends StatelessWidget {
       count: 1 << 20,
     );
     final Set<String> unread = {for (final Pill p in fresh) p.id};
-    // First the ones on the very moves the page names under them.
+    // First the ones on the very moves the page names.
     bool move(Pill p) =>
         p.principle.isReal && skill.moves.contains(p.principle);
     return [
@@ -213,15 +322,80 @@ class SkillScreen extends StatelessWidget {
     ];
   }
 
+  /// The day's training: the same cards all day, so what is read of them
+  /// counts up to the end.
+  List<Pill> get _today => held(
+    app,
+    'skill-day:${skill.name}',
+    () => _cards
+        .where((p) => !app.seenIds.contains(p.id))
+        .take(SkillScreen.kDayCards.value)
+        .toList(),
+  );
+
+  List<_Move> get _moves {
+    if (_readWhen == app.seenIds.length) return _movesKept;
+    _readWhen = app.seenIds.length;
+    final int day = app.today.difference(DateTime(2026)).inDays;
+    return _movesKept = [
+      for (final Principle m in skill.moves.where((m) => m.isReal).take(4))
+        if (_moveOf(m, day) case final _Move move when move.cards.length > 2)
+          move,
+    ];
+  }
+
+  _Move _moveOf(Principle m, int day) {
+    final List<Pill> all = [
+      for (final Pill c in PillBank.live)
+        if (c.principle == m && c.book == null && c.place == null) c,
+    ];
+    final Map<String, int> rank = {
+      for (final Pill c in all) c.id: shelfHash('$day:${c.id}'),
+    };
+    all.sort((a, b) => rank[a.id]!.compareTo(rank[b.id]!));
+    final List<Pill> unread = [
+      for (final Pill c in all)
+        if (!app.seenIds.contains(c.id)) c,
+    ];
+    // The tile asks the first one: a question short enough to be read whole.
+    final int short = unread.indexWhere((c) => c.question.length <= 90);
+    if (short > 0) unread.insert(0, unread.removeAt(short));
+    return _Move(m, [
+      ...unread,
+      for (final Pill c in all)
+        if (app.seenIds.contains(c.id)) c,
+    ], all.length - unread.length);
+  }
+
+  void _push(Widget page) =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+
+  void _train(List<Pill> deck, int at) {
+    Analytics.capture('skill trained', {'skill': skill.name});
+    _push(
+      DeckViewerScreen(
+        app: app,
+        deck: deck,
+        title: context.l10n.skillName(skill.name),
+        initialIndex: at,
+        countsAsRead: true,
+        source: 'skill',
+      ),
+    );
+  }
+
   Widget _head(BuildContext context, String name, {Widget? end}) => Row(
     children: [
       Expanded(
-        child: Text(
-          name,
-          style: AppText.display(
-            size: 20,
-            weight: FontWeight.w600,
-            color: context.p.ink,
+        child: Semantics(
+          header: true,
+          child: Text(
+            name,
+            style: AppText.display(
+              size: 20,
+              weight: FontWeight.w600,
+              color: context.p.ink,
+            ),
           ),
         ),
       ),
@@ -229,315 +403,649 @@ class SkillScreen extends StatelessWidget {
     ],
   );
 
+  // ── The parts ─────────────────────────────────────────────────────────
+
+  List<Widget> _todayPart(BuildContext context) {
+    final List<Pill> deck = _today;
+    if (deck.isEmpty) return const [];
+    final int next = deck.indexWhere((p) => !app.seenIds.contains(p.id));
+    // The day's are done: the next ones, for who wants to go on.
+    final List<Pill> more = next >= 0
+        ? const []
+        : _cards
+              .where((p) => !app.seenIds.contains(p.id))
+              .take(SkillScreen.kDayCards.value)
+              .toList();
+    return [
+      _TodayCard(
+        skill: skill,
+        read: deck.where((p) => app.seenIds.contains(p.id)).length,
+        of: deck.length,
+        question: next >= 0 ? deck[next].question : null,
+        onGo: next >= 0
+            ? () => _train(deck, next)
+            : more.isEmpty
+            ? null
+            : () => _train(more, 0),
+      ),
+    ];
+  }
+
+  List<Widget> _movesPart(BuildContext context) {
+    final l = context.l10n;
+    final List<_Move> moves = _moves;
+    if (moves.isEmpty) return const [];
+    return [
+      _head(context, l.skillMoves),
+      const SizedBox(height: 14),
+      _Bleed(
+        LearnRow(
+          height: _MoveTile.heightFor(context),
+          count: moves.length,
+          gap: 10,
+          builder: (context, i) {
+            final _Move m = moves[i];
+            return _MoveTile(
+              key: ValueKey('skill-move-${m.move.name}'),
+              move: m,
+              skill: skill,
+              onTap: () => _push(
+                PillListScreen(
+                  app: app,
+                  title: moveName(l, m.move),
+                  line: moveLine(l, m.move),
+                  pills: m.cards,
+                  source: 'move cards',
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _booksPart(BuildContext context) {
+    final l = context.l10n;
+    final List<CardBook> books = booksForSkill(
+      skill,
+      booksOf(PillBank.live, today: app.today),
+    ).take(SkillScreen.kPageBooks.value).toList();
+    if (books.isEmpty) return const [];
+    return [
+      _head(
+        context,
+        l.skillBooks,
+        end: ShelfLink(
+          key: const ValueKey('skill-books-all'),
+          label: l.booksSeeAll,
+          onTap: () => openLibrary(context, app),
+        ),
+      ),
+      for (final (int i, CardBook b) in books.indexed) ...[
+        SizedBox(height: i == 0 ? 14 : 10),
+        _DeeperPanel(
+          key: ValueKey('skill-book-${b.id}'),
+          cover: BookCover(book: b, width: 84),
+          kicker: i == 0 ? l.skillBooksStart : null,
+          tone: skill.mark(context.p.isDark),
+          title: bookTitleOf(b.id),
+          line: b.book.author,
+          onTap: () => openBookPage(context, app, b, from: 'skill'),
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _coursesPart(BuildContext context) {
+    final l = context.l10n;
+    final List<Object> learn = learnShelf(
+      pathsForSkill(skill, today: app.today, read: app.seenIds),
+      coursesForSkill(skill),
+    ).take(SkillScreen.kPageCourses.value).toList();
+    if (learn.isEmpty) return const [];
+    return [
+      _head(
+        context,
+        l.learnMiniTitle,
+        end: ShelfLink(
+          key: const ValueKey('skill-courses-all'),
+          label: l.learnSeeAll,
+          onTap: () => openMiniCourses(context, app),
+        ),
+      ),
+      for (final (int i, Object o) in learn.indexed) ...[
+        SizedBox(height: i == 0 ? 14 : 10),
+        if (o is Course)
+          _DeeperPanel(
+            key: ValueKey('skill-course-${o.id}'),
+            cover: ShelfCover(spec: CoverSpec.of(o), width: 84),
+            kicker: l.coverCourseLabel,
+            tone: skill.mark(context.p.isDark),
+            title: o.title,
+            line: l.learnCourseDuration(o.lessons.length, o.minutes),
+            onTap: () => openCourse(context, o),
+          )
+        else if (o is CardPath)
+          _DeeperPanel(
+            key: ValueKey('skill-path-${o.genre.id}'),
+            cover: ShelfCover(spec: miniCourseCover(context, o), width: 84),
+            kicker: l.learnMiniKicker,
+            tone: skill.mark(context.p.isDark),
+            title: l.themeOf(o.genre),
+            line: l.learnMiniDuration,
+            onTap: () => CardPathScreen.open(context, app, o, from: 'skill'),
+          ),
+      ],
+    ];
+  }
+
+  List<Widget> _cardsPart(BuildContext context) {
+    final l = context.l10n;
+    if (_cards.isEmpty || SkillScreen.kPageCards.value <= 0) return const [];
+    return [
+      _head(
+        context,
+        l.skillCards,
+        end: ShelfLink(
+          key: const ValueKey('skill-cards-all'),
+          label: l.learnSeeAll,
+          onTap: () => _push(
+            PillListScreen(
+              app: app,
+              title: l.skillName(skill.name),
+              line: l.skillLine(skill.name),
+              pills: _cards,
+              source: 'skill cards',
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 14),
+      _Bleed(
+        TileRow(
+          key: const ValueKey('skill-cards'),
+          size: TileSize.m,
+          // Not the day's own again: those are on the card at the top.
+          pills: _cards
+              .where((p) => !_today.contains(p))
+              .take(SkillScreen.kPageCards.value)
+              .toList(),
+          isRead: (c) => app.seenIds.contains(c.id),
+          onOpen: (shelf, c) => openDeckViewer(
+            context,
+            app,
+            shelf,
+            l.skillName(skill.name),
+            initialIndex: shelf.indexOf(c),
+            countsAsRead: true,
+            source: 'skill',
+          ),
+        ),
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = context.p;
     final l = context.l10n;
-    final double top = MediaQuery.paddingOf(context).top;
-    final SkillStanding s = SkillStanding(skill, scoreBookOf(app).of(skill));
-    final Color tone = skill.mark(p.isDark);
-    final List<Principle> moves = [
-      for (final Principle m in skill.moves)
-        if (m.isReal) m,
-    ].take(4).toList();
-    int readOf(Principle m) => [
-      for (final Pill c in PillBank.live)
-        if (c.principle == m && app.seenIds.contains(c.id)) c,
-    ].length;
-    final List<CardBook> books = booksForSkill(
-      skill,
-      booksOf(PillBank.live, today: app.today),
-    ).take(3).toList();
-    final List<Pill> cards = _cards();
-    final List<Pill> deck = cards.take(5).toList();
-    final List<Object> learn = learnShelf(
-      pathsForSkill(skill, today: app.today, read: app.seenIds),
-      coursesForSkill(skill),
-    );
-    CourseProgress.instance.load();
+    final EdgeInsets safe = MediaQuery.paddingOf(context);
     return ScreenView(
       name: 'skill',
       child: Scaffold(
         backgroundColor: p.surface,
-        body: Stack(
-          children: [
-            ListView(
-              padding: EdgeInsets.fromLTRB(0, top + 8, 0, 130),
+        body: ListenableBuilder(
+          listenable: app,
+          builder: (context, _) {
+            final SkillStanding s = SkillStanding(
+              skill,
+              scoreBookOf(app).of(skill),
+            );
+            final List<(int, List<Widget> Function(BuildContext))> parts = [
+              (SkillScreen.kAtToday.value, _todayPart),
+              (SkillScreen.kAtMoves.value, _movesPart),
+              (SkillScreen.kAtBooks.value, _booksPart),
+              (SkillScreen.kAtCourses.value, _coursesPart),
+              (SkillScreen.kAtCards.value, _cardsPart),
+            ].where((e) => e.$1 > 0).toList();
+            mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
+            return ListView(
+              padding: EdgeInsets.fromLTRB(
+                0,
+                safe.top + 8,
+                0,
+                safe.bottom + 40,
+              ),
               children: _inset([
-                SizedBox(
-                  height: 44,
-                  child: Row(
-                    children: [
-                      BackCircle(
-                        onPressed: () => Navigator.of(context).maybePop(),
-                      ),
-                    ],
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: BackCircle(
+                    onPressed: () => Navigator.of(context).maybePop(),
                   ),
                 ),
-                const SizedBox(height: 6),
-                Center(
-                  child: fitRing(
-                    150,
-                    s.progress,
-                    skill.hues,
-                    10,
-                    p.ink.withValues(alpha: p.isDark ? 0.1 : 0.07),
-                    child: SkillDisc(skill: skill, size: 104),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    l.skillName(skill.name),
-                    textAlign: TextAlign.center,
-                    style: AppText.display(
-                      size: 32,
-                      weight: FontWeight.w600,
-                      height: 1.05,
-                      spacing: -0.8,
-                      color: p.ink,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  '${s.name(context)} · ${s.toNext(context)}',
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w600,
-                    color: tone,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l.skillLine(skill.name),
-                  textAlign: TextAlign.center,
-                  style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
-                ),
-                if (cards.isNotEmpty && kPageCards.value > 0) ...[
-                  const SizedBox(height: 26),
-                  _head(
-                    context,
-                    l.skillCards,
-                    end: ShelfLink(
-                      key: const ValueKey('skill-cards-all'),
-                      label: l.learnSeeAll,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => PillListScreen(
-                            app: app,
-                            title: l.skillName(skill.name),
-                            line: l.skillLine(skill.name),
-                            pills: cards,
-                            source: 'skill cards',
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  _Bleed(
-                    TileRow(
-                      key: const ValueKey('skill-cards'),
-                      size: TileSize.m,
-                      pills: cards.take(kPageCards.value.toInt()).toList(),
-                      isRead: (c) => app.seenIds.contains(c.id),
-                      onOpen: (shelf, c) => openDeckViewer(
-                        context,
-                        app,
-                        shelf,
-                        l.skillName(skill.name),
-                        initialIndex: shelf.indexOf(c),
-                        countsAsRead: true,
-                        source: 'skill',
-                      ),
-                    ),
-                  ),
-                ],
-                if (moves.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  Text(
-                    l.skillMoves,
-                    style: AppText.display(
-                      size: 20,
-                      weight: FontWeight.w600,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                    decoration: BoxDecoration(
-                      color: p.surfaceRaised,
-                      borderRadius: BorderRadius.circular(22),
-                      boxShadow: cardShadow(p),
-                    ),
-                    child: Column(
-                      children: [
-                        for (final Principle m in moves)
-                          _MoveRow(
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => PillListScreen(
-                                  app: app,
-                                  title: moveName(l, m),
-                                  line: moveLine(l, m),
-                                  pills: [
-                                    for (final Pill c in PillBank.live)
-                                      if (c.principle == m &&
-                                          c.book == null &&
-                                          c.place == null)
-                                        c,
-                                  ],
-                                  source: 'move cards',
-                                ),
-                              ),
-                            ),
-                            name: moveName(l, m),
-                            line: moveLine(l, m),
-                            read: readOf(m),
-                            skill: skill,
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-                if (books.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      Expanded(
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    SkillDisc(skill: skill, size: 56),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Semantics(
+                        header: true,
                         child: Text(
-                          l.skillBooks,
+                          l.skillName(skill.name),
                           style: AppText.display(
-                            size: 20,
+                            size: 28,
                             weight: FontWeight.w600,
+                            height: 1.08,
+                            spacing: -0.6,
                             color: p.ink,
                           ),
                         ),
                       ),
-                      ShelfLink(
-                        key: const ValueKey('skill-books-all'),
-                        label: l.booksSeeAll,
-                        onTap: () => openLibrary(context, app),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  LayoutBuilder(
-                    builder: (context, box) {
-                      const double gap = 14;
-                      final double w = (box.maxWidth - gap * 2) / 3;
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final (int i, CardBook b) in books.indexed) ...[
-                            if (i > 0) const SizedBox(width: gap),
-                            _Book(
-                              key: ValueKey('skill-book-${b.id}'),
-                              book: b,
-                              width: w,
-                              first: i == 0,
-                              onTap: () =>
-                                  openBookPage(context, app, b, from: 'skill'),
-                            ),
-                          ],
-                        ],
-                      );
-                    },
-                  ),
-                ],
-                if (learn.isNotEmpty) ...[
-                  const SizedBox(height: 28),
-                  _head(
-                    context,
-                    l.learnMiniTitle,
-                    end: ShelfLink(
-                      key: const ValueKey('skill-courses-all'),
-                      label: l.learnSeeAll,
-                      onTap: () => openMiniCourses(context, app),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  _Bleed(
-                    LearnRow(
-                      height: MiniCourseTile.heightFor(context),
-                      count: learn.length,
-                      builder: (context, i) => switch (learn[i]) {
-                        final Course c => LearnCourseCard(
-                          course: c,
-                          onTap: () => openCourse(context, c),
-                        ),
-                        final Object o => MiniCourseTile(
-                          path: o as CardPath,
-                          read: o.cards
-                              .where((c) => app.seenIds.contains(c.id))
-                              .length,
-                          locked: !app.isPlus,
-                          onTap: () => CardPathScreen.open(
-                            context,
-                            app,
-                            o,
-                            from: 'skill',
-                          ),
-                        ),
-                      },
-                    ),
-                  ),
-                ],
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  l.skillLine(skill.name),
+                  style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
+                ),
+                const SizedBox(height: 22),
+                _LevelSteps(standing: s),
+                for (final (_, part) in parts)
+                  if (part(context) case final List<Widget> shown
+                      when shown.isNotEmpty) ...[
+                    const SizedBox(height: 30),
+                    ...shown,
+                  ],
               ]),
-            ),
-            if (deck.isNotEmpty)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    30,
-                    20,
-                    MediaQuery.paddingOf(context).bottom + 10,
-                  ),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        p.surface.withValues(alpha: 0),
-                        p.surface,
-                        p.surface,
-                      ],
-                      stops: const [0, 0.42, 1],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// The levels as a flight of steps, each higher than the last: the ones
+/// climbed filled, the one being climbed filling, and under them where the
+/// reader stands and what the next asks.
+class _LevelSteps extends StatelessWidget {
+  const _LevelSteps({required this.standing});
+
+  final SkillStanding standing;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final Color tone = standing.skill.mark(p.isDark);
+    final bool none = standing.answersLeft > 0;
+    double fill(int i) => none
+        ? (i == 0 ? standing.progress : 0)
+        : i <= standing.level
+        ? 1
+        : i == standing.level + 1
+        ? standing.progress
+        : 0;
+    return Column(
+      key: const ValueKey('skill-steps'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ExcludeSemantics(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              for (int i = 0; i < kScoreLevels.length; i++) ...[
+                if (i > 0) const SizedBox(width: 5),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: SizedBox(
+                      height: 12.0 + i * 5,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          ColoredBox(
+                            color: p.ink.withValues(
+                              alpha: p.isDark ? 0.13 : 0.08,
+                            ),
+                          ),
+                          FractionallySizedBox(
+                            alignment: AlignmentDirectional.centerStart,
+                            widthFactor: fill(i).clamp(0.0, 1.0).toDouble(),
+                            child: ColoredBox(color: tone),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  child: ChunkyButton(
-                    key: const ValueKey('skill-train'),
-                    label: l.skillTrain,
-                    fill: skill.hues.first,
-                    ink: skill.onHues,
-                    height: 56,
-                    onPressed: () {
-                      Analytics.capture('skill trained', {'skill': skill.name});
-                      Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => DeckViewerScreen(
-                            app: app,
-                            deck: deck,
-                            title: l.skillName(skill.name),
-                            initialIndex: 0,
-                            countsAsRead: true,
-                            source: 'skill',
-                          ),
-                        ),
-                      );
-                    },
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text.rich(
+          TextSpan(
+            children: [
+              if (!none)
+                TextSpan(
+                  text: '${standing.name(context)} · ',
+                  style: TextStyle(color: tone, fontWeight: FontWeight.w700),
+                ),
+              TextSpan(text: standing.toNext(context)),
+            ],
+          ),
+          style: AppText.body(
+            size: 13.5,
+            weight: FontWeight.w600,
+            color: p.inkMuted,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The one thing to do today: the next question of the day's few, how many
+/// are done, and the button that starts them.
+class _TodayCard extends StatelessWidget {
+  const _TodayCard({
+    required this.skill,
+    required this.read,
+    required this.of,
+    required this.question,
+    required this.onGo,
+  });
+
+  final Skill skill;
+  final int read;
+  final int of;
+
+  /// The next one's; null once the day's are all read.
+  final String? question;
+
+  /// Null when the skill has no card left to read.
+  final VoidCallback? onGo;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Color ink = skill.onHues;
+    final Color fill = skill.hues.first;
+    return Container(
+      key: const ValueKey('skill-today'),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(fill, Colors.white, 0.1)!,
+            fill,
+            Color.lerp(fill, skill.hues.last, 0.7)!,
+          ],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l.todayLabel,
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w700,
+                    color: ink,
                   ),
                 ),
               ),
+              Text(
+                l.threeStep(read, of),
+                style: AppText.body(
+                  size: 13.5,
+                  weight: FontWeight.w600,
+                  color: ink.withValues(alpha: 0.75),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (int i = 0; i < of; i++) ...[
+                if (i > 0) const SizedBox(width: 5),
+                Expanded(
+                  child: Container(
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: ink.withValues(alpha: i < read ? 1 : 0.22),
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
+            question ?? l.skillTodayDone,
+            maxLines: 5,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.display(
+              size: 23,
+              weight: FontWeight.w600,
+              height: 1.2,
+              spacing: -0.4,
+              color: ink,
+            ),
+          ),
+          if (onGo != null) ...[
+            const SizedBox(height: 22),
+            ChunkyButton(
+              key: const ValueKey('skill-train'),
+              label: question == null
+                  ? l.skillTodayMore
+                  : read > 0
+                  ? l.pathContinue
+                  : l.skillTrain,
+              fill: ink,
+              // Its own colour deepened (or lit), so the words read.
+              ink: Color.lerp(
+                fill,
+                ink.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+                0.55,
+              )!,
+              height: 54,
+              onPressed: onGo,
+            ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A move as a tile: its name, a question it answers, and how far the
+/// reader is through this round of it.
+class _MoveTile extends StatelessWidget {
+  const _MoveTile({
+    super.key,
+    required this.move,
+    required this.skill,
+    required this.onTap,
+  });
+
+  final _Move move;
+  final Skill skill;
+  final VoidCallback onTap;
+
+  static double heightFor(BuildContext context) =>
+      122 + MediaQuery.textScalerOf(context).scale(82);
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final l = context.l10n;
+    final Color tone = skill.mark(p.isDark);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          width: 236,
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 15),
+          decoration: BoxDecoration(
+            color: Color.alphaBlend(
+              tone.withValues(alpha: p.isDark ? 0.13 : 0.1),
+              p.surfaceRaised,
+            ),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                moveName(l, move.move),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w700,
+                  color: tone,
+                ),
+              ),
+              const SizedBox(height: 9),
+              Expanded(
+                child: Text(
+                  move.cards.first.question,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.display(
+                    size: 17,
+                    weight: FontWeight.w600,
+                    height: 1.22,
+                    spacing: -0.2,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                move.read == 0
+                    ? l.skillMoveNew
+                    : l.threeStep(move.read, move.goal),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.body(
+                  size: 12.5,
+                  weight: FontWeight.w600,
+                  color: p.inkMuted,
+                ),
+              ),
+              const SizedBox(height: 7),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: LinearProgressIndicator(
+                  value: move.read / move.goal,
+                  minHeight: 5,
+                  color: tone,
+                  backgroundColor: p.ink.withValues(
+                    alpha: p.isDark ? 0.14 : 0.09,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A book or a course to go deeper with: its cover, and what it is beside.
+class _DeeperPanel extends StatelessWidget {
+  const _DeeperPanel({
+    super.key,
+    required this.cover,
+    required this.kicker,
+    required this.tone,
+    required this.title,
+    required this.line,
+    required this.onTap,
+  });
+
+  final Widget cover;
+  final String? kicker;
+  final Color tone;
+  final String title;
+  final String line;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: p.surfaceRaised,
+            borderRadius: BorderRadius.circular(22),
+            boxShadow: cardShadow(p),
+          ),
+          child: Row(
+            children: [
+              ExcludeSemantics(child: IgnorePointer(child: cover)),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (kicker case final String kicker) ...[
+                      Text(
+                        kicker,
+                        style: AppText.body(
+                          size: 12.5,
+                          weight: FontWeight.w700,
+                          color: tone,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                    ],
+                    Text(
+                      title,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.display(
+                        size: 19,
+                        weight: FontWeight.w600,
+                        height: 1.15,
+                        spacing: -0.3,
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      line,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(size: 13.5, color: p.inkMuted),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
+            ],
+          ),
         ),
       ),
     );
@@ -564,150 +1072,3 @@ List<Widget> _inset(List<Widget> all) => [
             child: w,
           ),
 ];
-
-class _MoveRow extends StatelessWidget {
-  const _MoveRow({
-    required this.onTap,
-    required this.name,
-    required this.line,
-    required this.read,
-    required this.skill,
-  });
-
-  final String name;
-  final String line;
-  final int read;
-  final Skill skill;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final l = context.l10n;
-    final bool met = read > 0;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: 34,
-              height: 34,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: met
-                    ? skill.hues.first
-                    : p.ink.withValues(alpha: p.isDark ? 0.08 : 0.06),
-              ),
-              child: Icon(
-                met ? Icons.check_rounded : Icons.north_east_rounded,
-                size: 18,
-                color: met ? skill.onHues : p.inkMuted,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w700,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    line,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.body(
-                      size: 13.5,
-                      height: 1.35,
-                      color: p.inkMuted,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    l.skillMoveRead(read),
-                    style: AppText.body(
-                      size: 12,
-                      weight: FontWeight.w600,
-                      color: met ? skill.mark(p.isDark) : p.inkFaint,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Book extends StatelessWidget {
-  const _Book({
-    super.key,
-    required this.book,
-    required this.width,
-    required this.first,
-    required this.onTap,
-  });
-
-  final CardBook book;
-  final double width;
-  final bool first;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: SizedBox(
-        width: width,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                BookCover(book: book, width: width),
-                if (first)
-                  Positioned(
-                    left: 6,
-                    top: 6,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: Text(
-                        context.l10n.skillBooksStart,
-                        style: AppText.body(
-                          size: 12,
-                          weight: FontWeight.w800,
-                          color: const Color(0xFF15130F),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

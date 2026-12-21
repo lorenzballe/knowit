@@ -10043,6 +10043,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get skillBooksStart => 'Comece aqui';
 
   @override
+  String get skillTodayDone => 'O treino de hoje está feito.';
+
+  @override
+  String get skillTodayMore => 'Continuar a treinar';
+
+  @override
+  String get skillMoveNew => 'Ainda por experimentar';
+
+  @override
   String get skillTrain => 'Treine 5 minutos';
 
   @override

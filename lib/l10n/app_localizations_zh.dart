@@ -9472,6 +9472,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get skillBooksStart => '从这里开始';
 
   @override
+  String get skillTodayDone => '今天的训练已完成。';
+
+  @override
+  String get skillTodayMore => '继续训练';
+
+  @override
+  String get skillMoveNew => '还没试过';
+
+  @override
   String get skillTrain => '训练 5 分钟';
 
   @override

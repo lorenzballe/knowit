@@ -543,21 +543,19 @@ class _TodayScreenState extends State<TodayScreen> {
   /// card the reader has not yet read, never over the first morning's.
   Widget _withLessHint(AppState app, Widget deck) {
     final int at = app.todayIndex;
-    if (!app.lessHintDue || app.pillsRead == 0 || at >= app.todaysDeck.length) {
-      return deck;
-    }
-    final String? subject = app.subjectOfCard(app.todaysDeck[at].id);
-    if (subject == null) return deck;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        deck,
-        LessHint(
-          key: const ValueKey('less-hint'),
-          subject: subject,
-          onDone: app.markLessHintSeen,
-        ),
-      ],
+    final String? subject =
+        !app.lessHintDue || app.pillsRead == 0 || at >= app.todaysDeck.length
+        ? null
+        : app.subjectOfCard(app.todaysDeck[at].id);
+    return LessHintOver(
+      hint: subject == null
+          ? null
+          : LessHint(
+              key: const ValueKey('less-hint'),
+              subject: subject,
+              onDone: app.markLessHintSeen,
+            ),
+      child: deck,
     );
   }
 
