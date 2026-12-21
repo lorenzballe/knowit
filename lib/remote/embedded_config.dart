@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "da8aa4f66f37adc8",
+ "hash": "00e0832c2e36c675",
  "app": {
   "gate": null,
   "flags": {
@@ -188,6 +188,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "inside",
     "block": "inside",
+    "subjectPages": false,
     "title": {
      "en": "Inside your subjects",
      "it": "Dentro le tue materie",
