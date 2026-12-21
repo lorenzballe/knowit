@@ -7,7 +7,7 @@
   "difficulty": "hard",
   "principle": "reflection",
   "question": "Steel made a little hotter radiates how much more heat?",
-  "answer": "Radiated power grows with the fourth power of absolute temperature, counted from absolute zero. The hot rail stands only a little further from zero, but that small step is multiplied by itself four times. Slight increases in temperature result in huge increases in power.",
+  "answer": "Radiated power grows with the fourth power of absolute temperature, counted from absolute zero. The hot rail stands only a little further from zero, but that small step is multiplied by itself four times.",
   "move": "Before trusting that a small step changes little, find the true zero and the exponent.",
   "keywords": [
     "steel",
