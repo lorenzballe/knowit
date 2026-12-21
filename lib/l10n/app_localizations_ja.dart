@@ -9483,6 +9483,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get skillBooksStart => 'ここから';
 
   @override
+  String get skillTodayDone => '今日のトレーニングは完了です。';
+
+  @override
+  String get skillTodayMore => '続けてトレーニング';
+
+  @override
+  String get skillMoveNew => 'まだ試していません';
+
+  @override
   String get skillTrain => '5分トレーニング';
 
   @override

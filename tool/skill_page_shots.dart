@@ -205,9 +205,15 @@ void main() {
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'numbers');
-    await tester.tap(find.byKey(const ValueKey('skill-cards-all')));
+    // Part way: two of the day's read, and a few of each move.
+    for (final p
+        in PillBank.live
+            .where((p) => p.principle.isReal && p.book == null)
+            .take(40)) {
+      await tester.runAsync(() => app.markRevealed(p.id));
+    }
     await _settle(tester, 12);
-    await _take(tester, 'numbers-cards');
+    await _take(tester, 'numbers-later');
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     await to('learn-for-focus');

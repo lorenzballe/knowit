@@ -9803,6 +9803,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get skillBooksStart => 'Buradan başla';
 
   @override
+  String get skillTodayDone => 'Bugünün çalışması tamam.';
+
+  @override
+  String get skillTodayMore => 'Çalışmaya devam et';
+
+  @override
+  String get skillMoveNew => 'Henüz denenmedi';
+
+  @override
   String get skillTrain => '5 dakika çalış';
 
   @override

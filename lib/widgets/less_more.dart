@@ -3,6 +3,7 @@
 // takes it back), "we got it" after a few, and the weekly suggestion under
 // the finished day. The counting is AppState's (lib/state/less_more.dart);
 // the looks are the approved round five (lib/retention/retention_v5.dart).
+import 'dart:async' show Timer;
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
@@ -55,6 +56,69 @@ class SubjectTile extends StatelessWidget {
 }
 
 // ── The hint, once ──────────────────────────────────────────────────────
+
+/// The deck with the hint over it while [hint] is there. The hint leaves the
+/// moment a finger lands on the card and comes back if the card is let go
+/// of untried: its veil stands still, and a card dragged under it showed
+/// where the veil ended (owner, 22 December 2026). The deck keeps its place
+/// in the tree with or without a hint, so a card on its way down is not
+/// built again as the hint goes.
+class LessHintOver extends StatefulWidget {
+  const LessHintOver({super.key, required this.hint, required this.child});
+
+  final Widget? hint;
+  final Widget child;
+
+  @override
+  State<LessHintOver> createState() => _LessHintOverState();
+}
+
+class _LessHintOverState extends State<LessHintOver> {
+  bool _held = false;
+  Timer? _back;
+
+  void _hold(bool held) {
+    _back?.cancel();
+    if (held) {
+      if (widget.hint != null && !_held) setState(() => _held = true);
+      return;
+    }
+    if (!_held) return;
+    // Once the card has sprung back to its place.
+    _back = Timer(const Duration(milliseconds: 520), () {
+      if (mounted) setState(() => _held = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _back?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    clipBehavior: Clip.none,
+    children: [
+      Listener(
+        onPointerDown: (_) => _hold(true),
+        onPointerUp: (_) => _hold(false),
+        onPointerCancel: (_) => _hold(false),
+        child: widget.child,
+      ),
+      if (widget.hint case final Widget hint)
+        IgnorePointer(
+          ignoring: _held,
+          child: AnimatedOpacity(
+            opacity: _held ? 0 : 1,
+            duration: Duration(milliseconds: _held ? 110 : 260),
+            child: hint,
+          ),
+        ),
+    ],
+  );
+}
 
 /// Laid over the deck on the hint's day: the gesture drawn, a fingertip
 /// travelling down the card and its trail, and two lines under it. It lets

@@ -13821,6 +13821,24 @@ abstract class AppLocalizations {
   /// **'Start here'**
   String get skillBooksStart;
 
+  /// On a skill page's card of the day, once its cards are all read.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s training is done.'**
+  String get skillTodayDone;
+
+  /// Button on a skill page's card of the day once done: opens more cards of the skill.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep training'**
+  String get skillTodayMore;
+
+  /// On a reasoning move's tile on a skill page, when the reader has read none of its cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tried yet'**
+  String get skillMoveNew;
+
   /// Button on a skill's page that opens five cards training it.
   ///
   /// In en, this message translates to:

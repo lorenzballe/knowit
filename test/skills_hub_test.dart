@@ -94,25 +94,30 @@ void main() {
       from: 'test',
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('skill-cards')), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('skill-books-all')),
-      200,
-      scrollable: find
-          .descendant(
-            of: find.byType(SkillScreen),
-            matching: find.byWidgetPredicate(
-              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-            ),
-          )
-          .first,
-    );
-    await tester.pumpAndSettle();
-    expect(
-      find.byKey(const ValueKey('skill-book-the-psychology-of-money')),
-      findsOneWidget,
-    );
+    // What to do today stands at the top, then the moves, a book, all the
+    // cards last.
+    expect(find.byKey(const ValueKey('skill-steps')), findsOneWidget);
     expect(find.byKey(const ValueKey('skill-train')), findsOneWidget);
+    expect(find.text('0 of 5'), findsOneWidget);
+    final Finder page = find
+        .descendant(
+          of: find.byType(SkillScreen),
+          matching: find.byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          ),
+        )
+        .first;
+    for (final String key in [
+      'skill-book-the-psychology-of-money',
+      'skill-courses-all',
+      'skill-cards',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.byKey(ValueKey(key)),
+        200,
+        scrollable: page,
+      );
+    }
     expect(tester.takeException(), isNull);
   });
 

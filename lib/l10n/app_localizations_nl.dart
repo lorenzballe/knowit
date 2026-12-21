@@ -9991,6 +9991,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get skillBooksStart => 'Begin hier';
 
   @override
+  String get skillTodayDone => 'De training van vandaag is klaar.';
+
+  @override
+  String get skillTodayMore => 'Verder trainen';
+
+  @override
+  String get skillMoveNew => 'Nog niet geprobeerd';
+
+  @override
   String get skillTrain => '5 minuten trainen';
 
   @override
