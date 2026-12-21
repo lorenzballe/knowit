@@ -13,7 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/goals.dart';
 import 'package:astuto/data/pill_bank.dart';
-import 'package:astuto/explore/blocks/core/goal_block.dart' show withAimShelf;
+import 'package:astuto/explore/blocks/core/goal_block.dart'
+    show GoalBlock, withAimShelf;
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/screens/area_screen.dart' show AreaScreen;
@@ -33,6 +34,8 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
+  setUp(() => GoalBlock.shownForTests = true);
+  tearDown(() => GoalBlock.shownForTests = null);
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadFonts);
   setUp(PillBank.reset);

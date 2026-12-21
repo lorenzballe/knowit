@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "5a50dae41aefbd2e",
+ "hash": "916425c9c3d95f84",
  "app": {
   "gate": null,
   "flags": {
@@ -52,7 +52,10 @@ const String kEmbeddedRemote = r'''
   "daily": true,
   "dailyThemes": true,
   "themes": {
-   "_": "Per themed row (stories, debates, did-you-know, origins, true-false, practical, sharpest, what-if, series, unmask, how-sure, sixty, surprise, numbers): title, subtitle, source (ids and/or query), size (s, m, l), style (accent, tint), off, and dates [{from, until, ...}] for some days only. Given to the row wherever it stands, the document's own or the day's rota. Empty: every row as the app has it. docs/explore/core.md, \"Themed rows from the server\"."
+   "_": "Per themed row (stories, debates, did-you-know, origins, true-false, practical, sharpest, what-if, series, unmask, how-sure, sixty, surprise, numbers): title, subtitle, source (ids and/or query), size (s, m, l), style (accent, tint), off, and dates [{from, until, ...}] for some days only. Given to the row wherever it stands, the document's own or the day's rota. Empty: every row as the app has it. docs/explore/core.md, \"Themed rows from the server\".",
+   "unmask": {
+    "off": true
+   }
   },
   "rota": {
    "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day."

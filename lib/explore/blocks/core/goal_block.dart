@@ -4,6 +4,7 @@ import '../../../analytics.dart';
 import '../../../data/goals.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/knobs.dart';
 import '../../../state/app_state.dart';
 import '../../../state/debug_looks.dart';
 import '../../../widgets/area_marks.dart';
@@ -27,6 +28,17 @@ import 'held.dart';
 class GoalBlock extends ExploreBlock with SectionLayout {
   const GoalBlock();
 
+  /// "Useful for: …" on Explore (`explore.usefulFor`): off as it ships, the
+  /// owner having found it out of place until its paths are made richer
+  /// (21 December 2026); the document brings it back.
+  static const RemoteFlag kShown = RemoteFlag(
+    'explore.usefulFor',
+    fallback: false,
+  );
+
+  /// A test's own answer, over the document's.
+  static bool? shownForTests;
+
   @override
   String get name => 'goal';
 
@@ -37,6 +49,7 @@ class GoalBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     if (host.subject != null) return null;
+    if (!(shownForTests ?? kShown.on(host.app.remoteHere))) return null;
     final AppState app = host.app;
     // A reader who has said what they want to learn has "To learn: …" for
     // it (learn_for_block.dart), named as they named it. The area that

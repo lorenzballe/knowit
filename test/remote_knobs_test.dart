@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -138,6 +139,7 @@ final List<Object> _declared = [
   WeekGoalKnobs.nudgeHour,
   AppState.kLessHintFlag,
   TodayDoneView.kSeeAgain,
+  GoalBlock.kShown,
   AppState.kLessHintDay,
   AppState.kUnderstoodFlag,
   AppState.kUnderstoodAfter,

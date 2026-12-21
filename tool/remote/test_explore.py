@@ -385,9 +385,13 @@ class ThemesTest(unittest.TestCase):
         self.assertTrue(one(got, "`perDay` is a whole number from 0 to 6"))
         self.assertTrue(one(got, "`speed` is not read"))
 
-    def test_the_live_document_has_the_structure_and_says_nothing_yet(self):
+    def test_the_live_document_has_the_structure_and_one_row_off(self):
         live = json.loads((ROOT / "remote" / "explore.json").read_text(encoding="utf-8"))
-        self.assertEqual([k for k in live["themes"] if not k.startswith("_")], [])
+        # Charts that mislead is off (owner, 21 December 2026).
+        self.assertEqual(
+            {k: v for k, v in live["themes"].items() if not k.startswith("_")},
+            {"unmask": {"off": True}},
+        )
         self.assertEqual([k for k in live["rota"] if not k.startswith("_")], [])
         self.assertEqual(live["events"], [])
 
