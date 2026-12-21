@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612211738,
- "built": "2026-12-21T17:38:53Z",
+ "version": 202612211805,
+ "built": "2026-12-21T18:05:06Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -36764,11 +36764,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A draggable timeline titled 'The resource curse', asking why the DR Congo is poor despite its gold and cobalt. It shows riches taken through exploitation and conflict, with the wealth flowing out past the people.",
-    "page": "pages/economics-resource-curse-flask.html?v=43e4f3b47980",
-    "bytes": 24566,
+    "page": "pages/economics-resource-curse-flask.html?v=1c5277659670",
+    "bytes": 24621,
     "thumbs": {
-     "front": "thumbs/economics-resource-curse-flask-front.webp?v=f25cd58ba95b",
-     "back": "thumbs/economics-resource-curse-flask-back.webp?v=f25cd58ba95b"
+     "front": "thumbs/economics-resource-curse-flask-front.webp?v=d5631c1cf6c8",
+     "back": "thumbs/economics-resource-curse-flask-back.webp?v=d5631c1cf6c8"
     }
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
@@ -60560,11 +60560,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Question asking who makes the secret Gold Codes a US president needs to order a nuclear launch. The reader taps who they think writes them, then rates how sure they are.",
-    "page": "pages/history-nsa-gold-codes.html?v=dbee4ff3f324",
-    "bytes": 14904,
+    "page": "pages/history-nsa-gold-codes.html?v=d8249c16996b",
+    "bytes": 14959,
     "thumbs": {
-     "front": "thumbs/history-nsa-gold-codes-front.webp?v=831d11d3efd8",
-     "back": "thumbs/history-nsa-gold-codes-back.webp?v=831d11d3efd8"
+     "front": "thumbs/history-nsa-gold-codes-front.webp?v=8708656ebe80",
+     "back": "thumbs/history-nsa-gold-codes-back.webp?v=8708656ebe80"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -64643,18 +64643,18 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page: a draggable mushroom cloud asks the reader to guess how high the Tsar Bomba's cloud rose, then rate their confidence. The reveal shows the cloud at 64 km high and 40 km wide, beside a scaled Everest silhouette.",
-    "page": "pages/history-tsar-cloud-height.html?v=914c8c8b0022",
-    "bytes": 18358,
+    "page": "pages/history-tsar-cloud-height.html?v=dec0062ed831",
+    "bytes": 18413,
     "thumbs": {
-     "front": "thumbs/history-tsar-cloud-height-front.webp?v=e91e0b21f935",
-     "back": "thumbs/history-tsar-cloud-height-back.webp?v=e91e0b21f935",
+     "front": "thumbs/history-tsar-cloud-height-front.webp?v=c5039cb9641a",
+     "back": "thumbs/history-tsar-cloud-height-back.webp?v=c5039cb9641a",
      "ringed": {
-      "front": "thumbs/history-tsar-cloud-height-ringed-front.webp?v=4ee4b8d8405f",
-      "back": "thumbs/history-tsar-cloud-height-ringed-back.webp?v=4ee4b8d8405f"
+      "front": "thumbs/history-tsar-cloud-height-ringed-front.webp?v=4f6f4801c937",
+      "back": "thumbs/history-tsar-cloud-height-ringed-back.webp?v=4f6f4801c937"
      },
      "ringed_day": {
-      "front": "thumbs/history-tsar-cloud-height-ringed-day-front.webp?v=4ee4b8d8405f",
-      "back": "thumbs/history-tsar-cloud-height-ringed-day-back.webp?v=4ee4b8d8405f"
+      "front": "thumbs/history-tsar-cloud-height-ringed-day-front.webp?v=4f6f4801c937",
+      "back": "thumbs/history-tsar-cloud-height-ringed-day-back.webp?v=4f6f4801c937"
      }
     }
    },
@@ -73083,11 +73083,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Page titled Road or Rail. A road tunnel is drawn across the page; the reader drags it from left to right to drive on into the night, then is told to put it on rails. The question asks what physiological phenomenon discourages building a road tunnel under the Channel.",
-    "page": "pages/human_body-highway-hypnosis.html?v=0ec664d77b6b",
-    "bytes": 21264,
+    "page": "pages/human_body-highway-hypnosis.html?v=bd0dfbe4a70b",
+    "bytes": 21319,
     "thumbs": {
-     "front": "thumbs/human_body-highway-hypnosis-front.webp?v=20960e58459b",
-     "back": "thumbs/human_body-highway-hypnosis-back.webp?v=20960e58459b"
+     "front": "thumbs/human_body-highway-hypnosis-front.webp?v=70e8e366396d",
+     "back": "thumbs/human_body-highway-hypnosis-back.webp?v=70e8e366396d"
     }
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
@@ -90297,11 +90297,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive dial titled Wait it out. After surviving a blast in a shelter, the reader drags to the hour they would open the door. The card explains that fallout radiation peaks in the first 48 hours, so waiting at least that long, or until the all-clear, is the move.",
-    "page": "pages/life-48-hour-shelter.html?v=06cda485e0e5",
-    "bytes": 18231,
+    "page": "pages/life-48-hour-shelter.html?v=805f3a25d9a8",
+    "bytes": 18286,
     "thumbs": {
-     "front": "thumbs/life-48-hour-shelter-front.webp?v=efeeaefa3439",
-     "back": "thumbs/life-48-hour-shelter-back.webp?v=efeeaefa3439"
+     "front": "thumbs/life-48-hour-shelter-front.webp?v=eda4eb13d2d9",
+     "back": "thumbs/life-48-hour-shelter-back.webp?v=eda4eb13d2d9"
     }
    },
    "source": "Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022)",
@@ -112029,11 +112029,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "The page asks how little of the chemical C8 made rat livers grow abnormally. It contrasts a 570 mg/kg dose that kills a rat with 1.5 mg/kg, which DuPont's 1961 internal tests found harmful.",
-    "page": "pages/medicine-dupont-c8-dose.html?v=a4362199069b",
-    "bytes": 17349,
+    "page": "pages/medicine-dupont-c8-dose.html?v=d9a7cfeb8dd4",
+    "bytes": 17404,
     "thumbs": {
-     "front": "thumbs/medicine-dupont-c8-dose-front.webp?v=d99aaeb2e240",
-     "back": "thumbs/medicine-dupont-c8-dose-back.webp?v=d99aaeb2e240"
+     "front": "thumbs/medicine-dupont-c8-dose-front.webp?v=903ce2c1a9dd",
+     "back": "thumbs/medicine-dupont-c8-dose-back.webp?v=903ce2c1a9dd"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -112514,11 +112514,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Four outcomes of Vibrio vulnificus infection are listed: ulcers, necrosis, amputation, death. A hold button lets the reader watch the bacterium feed. The reveal says it lives in sea water and is extremely rare but very dangerous.",
-    "page": "pages/medicine-flesh-eating-vibrio.html?v=43a43fa61563",
-    "bytes": 11211,
+    "page": "pages/medicine-flesh-eating-vibrio.html?v=544022bff1ec",
+    "bytes": 11266,
     "thumbs": {
-     "front": "thumbs/medicine-flesh-eating-vibrio-front.webp?v=101101bd45d8",
-     "back": "thumbs/medicine-flesh-eating-vibrio-back.webp?v=101101bd45d8"
+     "front": "thumbs/medicine-flesh-eating-vibrio-front.webp?v=d893fc625a97",
+     "back": "thumbs/medicine-flesh-eating-vibrio-back.webp?v=d893fc625a97"
     }
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
@@ -177293,11 +177293,11 @@
     "touch": "drags",
     "label": "A draggable slider from one view to the other, with a jagged conflict line between two sides. It asks whether saying no hurts less than quietly putting up with it, and which of two costs you could undo in a year: the hard talk or the quiet yes.",
     "graded": false,
-    "page": "pages/psychology-conflict-two-addresses.html?v=6aabb60fbfac",
-    "bytes": 18840,
+    "page": "pages/psychology-conflict-two-addresses.html?v=880324eb3a91",
+    "bytes": 18895,
     "thumbs": {
-     "front": "thumbs/psychology-conflict-two-addresses-front.webp?v=d3e4fee2f2ff",
-     "back": "thumbs/psychology-conflict-two-addresses-back.webp?v=d3e4fee2f2ff"
+     "front": "thumbs/psychology-conflict-two-addresses-front.webp?v=8057f3958054",
+     "back": "thumbs/psychology-conflict-two-addresses-back.webp?v=8057f3958054"
     }
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
@@ -181642,11 +181642,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A road with a gentle middle stretch between two steep stretches. Drag the orange dot to show which way the middle slopes, then say how sure you are. The dot must be moved first to unlock the answer.",
-    "page": "pages/psychology-gentle-slope-frame.html?v=16bb859babe3",
-    "bytes": 13608,
+    "page": "pages/psychology-gentle-slope-frame.html?v=03a83cca52a1",
+    "bytes": 13663,
     "thumbs": {
-     "front": "thumbs/psychology-gentle-slope-frame-front.webp?v=d348f21857d7",
-     "back": "thumbs/psychology-gentle-slope-frame-back.webp?v=d348f21857d7"
+     "front": "thumbs/psychology-gentle-slope-frame-front.webp?v=e772087baf60",
+     "back": "thumbs/psychology-gentle-slope-frame-back.webp?v=e772087baf60"
     }
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
@@ -191254,11 +191254,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A falling ball wrapped in air, with the question of which shape the water feels. The reader taps one of the offered shapes to show the air shape that really forms as the ball falls.",
-    "page": "pages/science-air-torpedo-sphere.html?v=edd40de8c748",
-    "bytes": 14726,
+    "page": "pages/science-air-torpedo-sphere.html?v=a0ccd84cbfb1",
+    "bytes": 14781,
     "thumbs": {
-     "front": "thumbs/science-air-torpedo-sphere-front.webp?v=dcb10b0090a2",
-     "back": "thumbs/science-air-torpedo-sphere-back.webp?v=dcb10b0090a2"
+     "front": "thumbs/science-air-torpedo-sphere-front.webp?v=559cd4d8bae2",
+     "back": "thumbs/science-air-torpedo-sphere-back.webp?v=559cd4d8bae2"
     }
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
@@ -191555,11 +191555,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Seen from above, one solid cylinder of TFE turns into Teflon, making heat. Tap where that heat ends up.",
-    "page": "pages/science-arlington-teflon-blast.html?v=ac6c2cdca63d",
-    "bytes": 19397,
+    "page": "pages/science-arlington-teflon-blast.html?v=c03261638b26",
+    "bytes": 19452,
     "thumbs": {
-     "front": "thumbs/science-arlington-teflon-blast-front.webp?v=4fe32dab6af7",
-     "back": "thumbs/science-arlington-teflon-blast-back.webp?v=4fe32dab6af7"
+     "front": "thumbs/science-arlington-teflon-blast-front.webp?v=725b8ef6d2f8",
+     "back": "thumbs/science-arlington-teflon-blast-back.webp?v=725b8ef6d2f8"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -192498,11 +192498,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A world map shows a thin, bright radioactive ash layer spread everywhere after the 1950s nuclear tests. The page asks why some geologists mark the Anthropocene's beginning around 1950 to 1960, with three choices to pick from.",
-    "page": "pages/science-bomb-layer.html?v=4d87f71df7a7",
-    "bytes": 10457,
+    "page": "pages/science-bomb-layer.html?v=efafd9bd0f40",
+    "bytes": 10512,
     "thumbs": {
-     "front": "thumbs/science-bomb-layer-front.webp?v=b8a14aaa08e5",
-     "back": "thumbs/science-bomb-layer-back.webp?v=b8a14aaa08e5"
+     "front": "thumbs/science-bomb-layer-front.webp?v=87c21a547116",
+     "back": "thumbs/science-bomb-layer-back.webp?v=87c21a547116"
     }
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
@@ -196509,11 +196509,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Puzzle asking how DNA fits into a chromosome without tangling. The reader taps two steps, from thread to chromosome, in order, then rates how sure they are. The steps are wrapping DNA around histone proteins, then folding the nucleosomes again and again.",
-    "page": "pages/science-dna-spooled-tight.html?v=61cd705321d0",
-    "bytes": 19255,
+    "page": "pages/science-dna-spooled-tight.html?v=7e28539bd206",
+    "bytes": 19310,
     "thumbs": {
-     "front": "thumbs/science-dna-spooled-tight-front.webp?v=9b9e7da17fca",
-     "back": "thumbs/science-dna-spooled-tight-back.webp?v=9b9e7da17fca"
+     "front": "thumbs/science-dna-spooled-tight-front.webp?v=2208e6649484",
+     "back": "thumbs/science-dna-spooled-tight-back.webp?v=2208e6649484"
     }
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
@@ -199235,11 +199235,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A magnified grain of old rock with an arrow showing its magnetic direction. The reader drags the arrow to where the rock's magnet points today, after Earth's magnetic field has flipped.",
-    "page": "pages/science-frozen-compass.html?v=128704e42feb",
-    "bytes": 15318,
+    "page": "pages/science-frozen-compass.html?v=a2a911bec8d1",
+    "bytes": 15373,
     "thumbs": {
-     "front": "thumbs/science-frozen-compass-front.webp?v=67055ed382c1",
-     "back": "thumbs/science-frozen-compass-back.webp?v=67055ed382c1"
+     "front": "thumbs/science-frozen-compass-front.webp?v=8b1e9c3ecea0",
+     "back": "thumbs/science-frozen-compass-back.webp?v=8b1e9c3ecea0"
     }
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
@@ -200634,18 +200634,18 @@
     "kit": 1,
     "touch": "taps",
     "label": "Multiple-choice card asking why a rally driver lets the car slide into corners on gravel. Three reasons are offered, and the reader picks one and rates how sure they are.",
-    "page": "pages/science-gravel-third-friction.html?v=a8d8ac85858a",
-    "bytes": 19559,
+    "page": "pages/science-gravel-third-friction.html?v=2121464d97ef",
+    "bytes": 19614,
     "thumbs": {
-     "front": "thumbs/science-gravel-third-friction-front.webp?v=884c6a6dde55",
-     "back": "thumbs/science-gravel-third-friction-back.webp?v=884c6a6dde55",
+     "front": "thumbs/science-gravel-third-friction-front.webp?v=af278c87f8d8",
+     "back": "thumbs/science-gravel-third-friction-back.webp?v=af278c87f8d8",
      "ringed": {
-      "front": "thumbs/science-gravel-third-friction-ringed-front.webp?v=c0a170d90993",
-      "back": "thumbs/science-gravel-third-friction-ringed-back.webp?v=c0a170d90993"
+      "front": "thumbs/science-gravel-third-friction-ringed-front.webp?v=bd7f651bd091",
+      "back": "thumbs/science-gravel-third-friction-ringed-back.webp?v=bd7f651bd091"
      },
      "ringed_day": {
-      "front": "thumbs/science-gravel-third-friction-ringed-day-front.webp?v=c0a170d90993",
-      "back": "thumbs/science-gravel-third-friction-ringed-day-back.webp?v=c0a170d90993"
+      "front": "thumbs/science-gravel-third-friction-ringed-day-front.webp?v=bd7f651bd091",
+      "back": "thumbs/science-gravel-third-friction-ringed-day-back.webp?v=bd7f651bd091"
      }
     }
    },
@@ -204455,18 +204455,18 @@
     "kit": 1,
     "touch": "drags",
     "label": "A grid of 64 squares, each 1 kg of uranium-235, that the reader drags across to estimate how many kg split. Below it are confidence buttons from 50% to 90% and a Reveal button.",
-    "page": "pages/science-little-boy-waste.html?v=7f010b97e21f",
-    "bytes": 18441,
+    "page": "pages/science-little-boy-waste.html?v=85ccd21a5fb6",
+    "bytes": 18496,
     "thumbs": {
-     "front": "thumbs/science-little-boy-waste-front.webp?v=697909ea0223",
-     "back": "thumbs/science-little-boy-waste-back.webp?v=697909ea0223",
+     "front": "thumbs/science-little-boy-waste-front.webp?v=934bfa7feaa9",
+     "back": "thumbs/science-little-boy-waste-back.webp?v=934bfa7feaa9",
      "ringed": {
-      "front": "thumbs/science-little-boy-waste-ringed-front.webp?v=11f92b2d0ebc",
-      "back": "thumbs/science-little-boy-waste-ringed-back.webp?v=11f92b2d0ebc"
+      "front": "thumbs/science-little-boy-waste-ringed-front.webp?v=6c6c10914c70",
+      "back": "thumbs/science-little-boy-waste-ringed-back.webp?v=6c6c10914c70"
      },
      "ringed_day": {
-      "front": "thumbs/science-little-boy-waste-ringed-day-front.webp?v=11f92b2d0ebc",
-      "back": "thumbs/science-little-boy-waste-ringed-day-back.webp?v=11f92b2d0ebc"
+      "front": "thumbs/science-little-boy-waste-ringed-day-front.webp?v=6c6c10914c70",
+      "back": "thumbs/science-little-boy-waste-ringed-day-back.webp?v=6c6c10914c70"
      }
     }
    },
@@ -210324,11 +210324,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A time-lapse illustration of a continent breaking apart, with sea water flooding the gap between the halves. A brass dial lets the reader run time forward through millions of years.",
-    "page": "pages/science-rift-to-ocean.html?v=9838f5e644a1",
-    "bytes": 31657,
+    "page": "pages/science-rift-to-ocean.html?v=41b96593c032",
+    "bytes": 31712,
     "thumbs": {
-     "front": "thumbs/science-rift-to-ocean-front.webp?v=2eb87668f048",
-     "back": "thumbs/science-rift-to-ocean-back.webp?v=2eb87668f048"
+     "front": "thumbs/science-rift-to-ocean-front.webp?v=e3de7ea14346",
+     "back": "thumbs/science-rift-to-ocean-back.webp?v=e3de7ea14346"
     }
    },
    "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
@@ -211867,11 +211867,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Ordering task: 'Building a geological section from a map: what do you do first?' Four steps to tap in order: draw the ground's profile along the section; do the precise measurements; sketch faults and folds by hand with no measures; project faults and fold axes onto the section. An undo button is available.",
-    "page": "pages/science-sketch-before-measuring.html?v=8f9c4182f3c7",
-    "bytes": 18893,
+    "page": "pages/science-sketch-before-measuring.html?v=4c4f4f0b4664",
+    "bytes": 18948,
     "thumbs": {
-     "front": "thumbs/science-sketch-before-measuring-front.webp?v=255183e11f77",
-     "back": "thumbs/science-sketch-before-measuring-back.webp?v=255183e11f77"
+     "front": "thumbs/science-sketch-before-measuring-front.webp?v=9b5eb16fa2ef",
+     "back": "thumbs/science-sketch-before-measuring-back.webp?v=9b5eb16fa2ef"
     }
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
@@ -212227,11 +212227,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Cross-section of Earth with a P-wave from an earthquake waiting at the surface. A tap sends it one layer deeper, where its speed drops in the liquid outer core and jumps back up at about 5,100 km. Asks how we know the inner core is solid.",
-    "page": "pages/science-solid-inner-core.html?v=4bcd6976bc72",
-    "bytes": 9837,
+    "page": "pages/science-solid-inner-core.html?v=b97ab04c8de2",
+    "bytes": 9892,
     "thumbs": {
-     "front": "thumbs/science-solid-inner-core-front.webp?v=54ed2570447b",
-     "back": "thumbs/science-solid-inner-core-back.webp?v=54ed2570447b"
+     "front": "thumbs/science-solid-inner-core-front.webp?v=d6daca6194e5",
+     "back": "thumbs/science-solid-inner-core-back.webp?v=d6daca6194e5"
     }
    },
    "source": "Geopop, “LA STRUTTURA INTERNA DELLA TERRA” (YouTube, 2018)",
@@ -213445,18 +213445,18 @@
     "kit": 1,
     "touch": "taps",
     "label": "A tappable size comparison: a long Teflon chain, too big to enter the blood, beside a short processing aid like PFOA, 5 to 10 carbons long. The reader taps to grow the processing aid to the length they think it is.",
-    "page": "pages/science-teflon-vs-pfoa.html?v=0fc5e8706477",
-    "bytes": 19698,
+    "page": "pages/science-teflon-vs-pfoa.html?v=56944d9fa479",
+    "bytes": 19753,
     "thumbs": {
-     "front": "thumbs/science-teflon-vs-pfoa-front.webp?v=8fe4cf37e60a",
-     "back": "thumbs/science-teflon-vs-pfoa-back.webp?v=8fe4cf37e60a",
+     "front": "thumbs/science-teflon-vs-pfoa-front.webp?v=459af86489e7",
+     "back": "thumbs/science-teflon-vs-pfoa-back.webp?v=459af86489e7",
      "ringed": {
-      "front": "thumbs/science-teflon-vs-pfoa-ringed-front.webp?v=885c1db2aed6",
-      "back": "thumbs/science-teflon-vs-pfoa-ringed-back.webp?v=885c1db2aed6"
+      "front": "thumbs/science-teflon-vs-pfoa-ringed-front.webp?v=6883a434c86e",
+      "back": "thumbs/science-teflon-vs-pfoa-ringed-back.webp?v=6883a434c86e"
      },
      "ringed_day": {
-      "front": "thumbs/science-teflon-vs-pfoa-ringed-day-front.webp?v=885c1db2aed6",
-      "back": "thumbs/science-teflon-vs-pfoa-ringed-day-back.webp?v=885c1db2aed6"
+      "front": "thumbs/science-teflon-vs-pfoa-ringed-day-front.webp?v=6883a434c86e",
+      "back": "thumbs/science-teflon-vs-pfoa-ringed-day-back.webp?v=6883a434c86e"
      }
     }
    },
@@ -255334,11 +255334,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Pick-one quiz asking how the robot pulls back. Options: it slides back out the way it went in, it goes back inside itself, it folds up like an accordion, or it is in a tight space. A draggable picture shows before, after and in-between states.",
-    "page": "pages/technology-tail-pull-retract.html?v=8fb023002570",
-    "bytes": 18779,
+    "page": "pages/technology-tail-pull-retract.html?v=14970f37f840",
+    "bytes": 18834,
     "thumbs": {
-     "front": "thumbs/technology-tail-pull-retract-front.webp?v=8d41b3e9808a",
-     "back": "thumbs/technology-tail-pull-retract-back.webp?v=8d41b3e9808a"
+     "front": "thumbs/technology-tail-pull-retract-front.webp?v=018d11fdaedb",
+     "back": "thumbs/technology-tail-pull-retract-back.webp?v=018d11fdaedb"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -255377,11 +255377,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A floor with sticky tape across it. Drag the tape into the middle, then pick which gets across: the car, the robot, or neither. Only the robot gets across.",
-    "page": "pages/technology-tape-growing-robot.html?v=55225759a313",
-    "bytes": 16357,
+    "page": "pages/technology-tape-growing-robot.html?v=e19aa6ea2a0e",
+    "bytes": 16412,
     "thumbs": {
-     "front": "thumbs/technology-tape-growing-robot-front.webp?v=7860ace124cf",
-     "back": "thumbs/technology-tape-growing-robot-back.webp?v=7860ace124cf"
+     "front": "thumbs/technology-tape-growing-robot-front.webp?v=51a4a75cef8f",
+     "back": "thumbs/technology-tape-growing-robot-back.webp?v=51a4a75cef8f"
     }
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
@@ -258054,11 +258054,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page asking the reader to draw what comes out of a long undersea cable when a crisp dot-dash-dot signal enters it. The choices are a short cable or a long cable. The reveal shows the pulse came out lengthened and distorted.",
-    "page": "pages/technology-undersea-cable-blur.html?v=159d5ec16772",
-    "bytes": 16186,
+    "page": "pages/technology-undersea-cable-blur.html?v=452712c97695",
+    "bytes": 16241,
     "thumbs": {
-     "front": "thumbs/technology-undersea-cable-blur-front.webp?v=ab7d868aec00",
-     "back": "thumbs/technology-undersea-cable-blur-back.webp?v=ab7d868aec00"
+     "front": "thumbs/technology-undersea-cable-blur-front.webp?v=f1149f3e115b",
+     "back": "thumbs/technology-undersea-cable-blur-back.webp?v=f1149f3e115b"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -258399,11 +258399,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Multiple-choice card asking why the XM42 flamethrower can be bought in U.S. gun stores. Four options: its tank is too small for a weapon, it counts as a non-lethal hobby device, it is sold only with a federal permit, or the law files it as a hobby tool. The reader picks one.",
-    "page": "pages/technology-xm42-flamethrower.html?v=5ac07089582a",
-    "bytes": 14813,
+    "page": "pages/technology-xm42-flamethrower.html?v=67fe358daa59",
+    "bytes": 14868,
     "thumbs": {
-     "front": "thumbs/technology-xm42-flamethrower-front.webp?v=ccf6c476e888",
-     "back": "thumbs/technology-xm42-flamethrower-back.webp?v=ccf6c476e888"
+     "front": "thumbs/technology-xm42-flamethrower-front.webp?v=dda8afe9108e",
+     "back": "thumbs/technology-xm42-flamethrower-back.webp?v=dda8afe9108e"
     }
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
@@ -264110,11 +264110,11 @@
     "touch": "drags",
     "label": "A point-of-view slider asks whether blaming others for your problems hands away your power. Drag a dot to where you stand, then rate how sure you are. The page ends with the question: whoever is at fault, what is the next move only I can make?",
     "graded": false,
-    "page": "pages/thinking-the-blame-trap.html?v=18533e7e3dd0",
-    "bytes": 14151,
+    "page": "pages/thinking-the-blame-trap.html?v=3ba2954a912c",
+    "bytes": 14206,
     "thumbs": {
-     "front": "thumbs/thinking-the-blame-trap-front.webp?v=9712643e7dc0",
-     "back": "thumbs/thinking-the-blame-trap-back.webp?v=9712643e7dc0"
+     "front": "thumbs/thinking-the-blame-trap-front.webp?v=c56f6c094ae8",
+     "back": "thumbs/thinking-the-blame-trap-back.webp?v=c56f6c094ae8"
     }
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
