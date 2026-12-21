@@ -18,6 +18,6 @@
  },
  "tunables": {"review.streakDays": 3, "trial.offerDay": 7, "trial.giftDay": 7, "consent.offerDay": 2, "parts.offerDay": 3, "crowd.minAnswers": 30, "crowd.dailyMin": 5,
     "done.tallMost": 125,
-    "done.fillMost": 100},
+    "done.fillMost": 112},
  "experiments": {"push.firstAsk": {"variants": ["firstDay"]}}
 }
