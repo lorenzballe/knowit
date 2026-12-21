@@ -55,6 +55,7 @@
     {
       "id": "inside",
       "block": "inside",
+      "subjectPages": false,
       "title": {
         "en": "Inside your subjects",
         "it": "Dentro le tue materie",
