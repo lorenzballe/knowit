@@ -25,6 +25,7 @@ import 'package:astuto/explore/blocks/core/learn_for_block.dart';
 import 'package:astuto/explore/daily_rows.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/personal_answers.dart';
 
@@ -441,6 +442,19 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('See all'), findsAtLeastNWidgets(2));
+      // The shelf's mark and its name open the skill's page.
+      for (final Finder at in [
+        find.byKey(const ValueKey('skill-shelf-mark-persuade')),
+        find.text('To learn: Persuasion'),
+      ]) {
+        await tester.tap(at);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.byType(SkillScreen), findsOneWidget);
+        Navigator.of(tester.element(find.byType(SkillScreen))).pop();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 600));
+      }
       // A skill the reader did not pick has no shelf.
       expect(
         LearnForBlock.skillOf(

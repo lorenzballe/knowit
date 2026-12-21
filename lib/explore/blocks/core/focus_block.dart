@@ -5,6 +5,7 @@ import '../../../data/learn_reading.dart';
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../screens/skills_hub_screen.dart' show SkillScreen;
 import '../../../state/app_state.dart';
 import '../../../state/debug_looks.dart';
 import '../../../widgets/explore/card_tiles.dart';
@@ -57,6 +58,7 @@ class FocusBlock extends ExploreBlock with SectionLayout {
       line: l.focusShelfLine,
       // The mark its cards carry, in the skill's colour: what the shelf is
       // of, at a glance.
+      onTitle: () => SkillScreen.open(context, app, skill, from: 'shelf'),
       trailing: SkillShelfEnd(
         key: const ValueKey('focus-shelf-mark'),
         app: app,
