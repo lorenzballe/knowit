@@ -277,6 +277,8 @@ The knobs this build reads:
 | `inside.count` | number | 10 | 3 to 24 | how many themes the "Inside your subjects" shelf shows on all of Explore | `InsideBlock.kCount` (lib/explore/blocks/core/inside_block.dart) |
 | `inside.tileWidth` | number | 150 | 110 to 240 | a theme tile's width on that shelf, in points | `InsideBlock.kWidth` |
 | `inside.turn` | number | 26 | 0 to 60 | how far a theme tile's colour may turn from its subject's own, in degrees of hue, so tiles differ from one another; 0: all in the subject's plain colour | `InsideBlock.kTurn` |
+| `themeDay.count` | number | 8 | 3 to 14 | how many cards the theme of the day's row holds on a subject's page | `ThemeDayBlock.kCount` |
+| `themeDay.size` | number | 3 | 1 to 4 | the size of its tiles: 1 smallest, 4 largest | `ThemeDayBlock.kSize` |
 | `inside.tileHeight` | number | 104 | 80 to 200 | a theme tile's height on that shelf, in points | `InsideBlock.kHeight` |
 | `news.pictures` | number | 1 | 0 to 1 | 1: a story with a photograph the paper may show stands on it; 0: the drawn fields alone | `NewsField.kPictures` (lib/widgets/news/news_field.dart) |
 | `news.pictureScrim` | number | 94 | 60 to 100 | How solid the foot of a story's photograph goes under its words, in hundredths | `NewsField.kScrim` (lib/widgets/news/news_field.dart) |

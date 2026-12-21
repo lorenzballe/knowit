@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "30656119997f6504",
+ "hash": "da8aa4f66f37adc8",
  "app": {
   "gate": null,
   "flags": {
@@ -217,6 +217,14 @@ const String kEmbeddedRemote = r'''
      "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
      "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
      "zh": "选一个主题，每次几张卡片，深入下去。"
+    }
+   },
+   {
+    "id": "theme-day",
+    "block": "theme-day",
+    "subtitle": {
+     "en": "Today's theme. A new one tomorrow.",
+     "it": "Il tema di oggi. Domani uno nuovo."
     }
    },
    {
