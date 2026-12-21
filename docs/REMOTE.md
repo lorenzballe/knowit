@@ -220,6 +220,7 @@ The knobs this build reads:
 | `less.hint` | switch | on | — | whether the swipe-down hint ("Not interested?") may show at all | `lib/state/app_state.dart` |
 | `explore.usefulFor` | switch | off | — | the "Useful for: …" shelf on Explore, for a reader who has chosen no skill; off, Explore has no such shelf | `GoalBlock.kShown` (lib/explore/blocks/core/goal_block.dart) |
 | `done.seeAgain` | switch | off | — | "See again" at the start of the row under the finished day's cards; off, the row keeps the dots and the share's mark | `TodayDoneView.kSeeAgain` (lib/screens/today_done_view.dart) |
+| `deck.count` | switch | off | — | the count of cards at the head of a deck opened from Explore | `DeckViewerScreen.kCount` (lib/screens/deck_viewer_screen.dart) |
 | `less.understood` | switch | on | — | whether "we got it" follows enough swipes down on one subject | `lib/state/app_state.dart` |
 | `suggest.weekly` | switch | on | — | whether the weekly suggestion (more of the theme read to the end most) shows on the finished day | `lib/state/app_state.dart` |
 | `trial.late` | switch | on | — | the full offer of Astute+ waits for the first week's page: day one asks only for the reminder: neither the first run's trial offer nor the gift is put; the gift comes on `trial.giftDay` | `AppState.firstRunTrialOn` |
@@ -255,7 +256,7 @@ The knobs this build reads:
 | `done.riseOverHint` | number | 12 | 0 to 30 | how much more they rise in the first days, over the faded "hold a card" line's empty room | `lib/screens/today_done_view.dart` |
 | `done.fillMost` | number | 112 | 100 to 125 | on the finished day, how far a drawn card's picture may grow (hundredths) to fill a card taller than it; 100: its own size, with empty ground at the card's foot | `lib/screens/today_done_view.dart` |
 | `done.wordsAlign` | number | 1 | 0 to 1 | 1: a finished day's card in words is set as a drawn card is (the page's margins, a smaller answer, the line to keep in a "what to keep" box); 0: as before | `lib/screens/today_done_view.dart` |
-| `done.wordsMargin` | number | 24 | 18 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
+| `done.wordsMargin` | number | 14 | 10 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
 | `done.wordsAnswer` | number | 145 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
 | `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
 | `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |
@@ -264,6 +265,7 @@ The knobs this build reads:
 | `done.tallMost` | number | 125 | 100 to 125 | how tall a finished day's card may stand over the shape its picture was taken at, in hundredths: 100, every card is filled by its picture and "tap to flip" is level with save and share on all of them; 125, a quarter taller where the phone has room, with empty ground under a drawn card's picture | `TodayDoneView.kTallMost` (lib/screens/today_done_view.dart) |
 | `done.flipLift` | number | 22 | 0 to 40 | how far "tap to flip" on a finished day's card in words stands over the middle of save and share, in points on a card 366 across: 22 is level with the same words in a drawn card's picture; 0, level with the middle of save and share | `TodayDoneView.kFlipLift` (lib/screens/today_done_view.dart) |
 | `done.wordsPlain` | number | 1 | 0 to 1 | 1: a finished day's card in words has no thin rule across its middle and no number at its head, like a drawn card; 0: both as before | `TodayDoneView.kWordsPlain` (lib/screens/today_done_view.dart) |
+| `done.wordsQuestion` | number | 21 | 16 to 34 | the largest a finished day's words card sets its question, near a drawn card's headline | `TodayDoneView.kWordsQuestion` |
 | `skills.look` | number | 2 | 1 to 2 | 2: the Skills page shows the skills the reader trains as lit cards and the rest as one list, a score only where there are answers; 1: one lit card and a grid of tiles | `SkillsHubScreen.kLook` (lib/screens/skills_hub_screen.dart) |
 | `learn.coverLock` | number | 0 | 0 to 1 | 1: a mini-course not paid for shows a lock under its cover; 0: no lock there (its first cards are free; the lock stays inside, on the cards it shuts) | `MiniCourseTile.kCoverLock` (lib/explore/blocks/core/learn_block.dart) |
 | `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
