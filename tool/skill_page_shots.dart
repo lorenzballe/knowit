@@ -202,6 +202,11 @@ void main() {
     final AppState app = tester
         .widget<ExploreScreen>(find.byType(ExploreScreen))
         .app;
+    SkillsPage.open(c, app, from: 'x');
+    await _settle(tester, 12);
+    await _take(tester, 'all');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'numbers');

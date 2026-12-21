@@ -279,13 +279,50 @@ class _Move {
   }
 }
 
+/// The cards that train [skill]: the unread first, those that train it most
+/// closely before the rest, in the day's own order.
+List<Pill> _skillCards(AppState app, Skill skill) {
+  final List<Pill> fresh = learnForCards(
+    skill,
+    app.today,
+    app.seenIds,
+    count: 1 << 20,
+  );
+  final Set<String> unread = {for (final Pill p in fresh) p.id};
+  // First the ones on the very moves the page names.
+  bool move(Pill p) => p.principle.isReal && skill.moves.contains(p.principle);
+  return [
+    ...fresh.where(move),
+    ...fresh.where((p) => !move(p)),
+    for (final Pill p in PillBank.live)
+      if (p.book == null &&
+          p.place == null &&
+          app.seenIds.contains(p.id) &&
+          !unread.contains(p.id) &&
+          skill.trains(p))
+        p,
+  ];
+}
+
+/// The day's training of [skill]: the same cards all day, on its own page
+/// and on the page of them all, so what is read of them counts up to the
+/// end.
+List<Pill> _dayCards(AppState app, Skill skill, [List<Pill>? cards]) => held(
+  app,
+  'skill-day:${skill.name}',
+  () => (cards ?? _skillCards(app, skill))
+      .where((p) => !app.seenIds.contains(p.id))
+      .take(SkillScreen.kDayCards.value)
+      .toList(),
+);
+
 class _SkillScreenState extends State<SkillScreen> {
   AppState get app => widget.app;
   Skill get skill => widget.skill;
 
   /// The cards that train the skill, in the order the page opened with: one
   /// read stays in its place, marked.
-  late final List<Pill> _cards = _cardsNow();
+  late final List<Pill> _cards = _skillCards(app, skill);
 
   int _readWhen = -1;
   List<_Move> _movesKept = const [];
@@ -296,42 +333,7 @@ class _SkillScreenState extends State<SkillScreen> {
     CourseProgress.instance.load();
   }
 
-  /// The unread first, those that train it most closely before the rest, in
-  /// the day's own order.
-  List<Pill> _cardsNow() {
-    final List<Pill> fresh = learnForCards(
-      skill,
-      app.today,
-      app.seenIds,
-      count: 1 << 20,
-    );
-    final Set<String> unread = {for (final Pill p in fresh) p.id};
-    // First the ones on the very moves the page names.
-    bool move(Pill p) =>
-        p.principle.isReal && skill.moves.contains(p.principle);
-    return [
-      ...fresh.where(move),
-      ...fresh.where((p) => !move(p)),
-      for (final Pill p in PillBank.live)
-        if (p.book == null &&
-            p.place == null &&
-            app.seenIds.contains(p.id) &&
-            !unread.contains(p.id) &&
-            skill.trains(p))
-          p,
-    ];
-  }
-
-  /// The day's training: the same cards all day, so what is read of them
-  /// counts up to the end.
-  List<Pill> get _today => held(
-    app,
-    'skill-day:${skill.name}',
-    () => _cards
-        .where((p) => !app.seenIds.contains(p.id))
-        .take(SkillScreen.kDayCards.value)
-        .toList(),
-  );
+  List<Pill> get _today => _dayCards(app, skill, _cards);
 
   List<_Move> get _moves {
     if (_readWhen == app.seenIds.length) return _movesKept;
@@ -757,9 +759,13 @@ class _TodayCard extends StatelessWidget {
     required this.of,
     required this.question,
     required this.onGo,
+    this.named = false,
   });
 
   final Skill skill;
+
+  /// Whether it says whose training it is, on the page of every skill.
+  final bool named;
   final int read;
   final int of;
 
@@ -796,7 +802,9 @@ class _TodayCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  l.todayLabel,
+                  named
+                      ? '${l.todayLabel} · ${l.skillName(skill.name)}'
+                      : l.todayLabel,
                   style: AppText.body(
                     size: 14,
                     weight: FontWeight.w700,
@@ -1072,3 +1080,362 @@ List<Widget> _inset(List<Widget> all) => [
             child: w,
           ),
 ];
+
+// ------------------------------------------------------------ every skill
+
+/// Every skill on one page, reached from Explore: the day's training, one
+/// of the reader's own skills a day; the ones they want to learn, each with
+/// the step it stands on; and the others, a tile each. Every tap leads to a
+/// skill's page: nothing is picked here, that is the profile's (owner, 22
+/// December 2026).
+class SkillsPage extends StatelessWidget {
+  const SkillsPage({super.key, required this.app});
+
+  final AppState app;
+
+  /// Whether Explore's row of skills leads here.
+  static const RemoteFlag kOn = RemoteFlag('skills.all', fallback: true);
+
+  /// Where each part stands, the lowest first; 0 leaves it out.
+  static const RemoteNumber kAtToday = RemoteNumber(
+    'skills.allToday',
+    fallback: 1,
+    min: 0,
+    max: 9,
+  );
+  static const RemoteNumber kAtMine = RemoteNumber(
+    'skills.allMine',
+    fallback: 2,
+    min: 0,
+    max: 9,
+  );
+  static const RemoteNumber kAtOthers = RemoteNumber(
+    'skills.allOthers',
+    fallback: 3,
+    min: 0,
+    max: 9,
+  );
+
+  static Future<void> open(
+    BuildContext context,
+    AppState app, {
+    required String from,
+  }) {
+    HapticFeedback.selectionClick();
+    Analytics.capture('skills page opened', {'from': from});
+    return Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => SkillsPage(app: app)));
+  }
+
+  /// The skill trained today: the reader's own in turn, a day each, or all
+  /// of them when none is picked.
+  Skill get _ofToday {
+    final List<Skill> own = pickedSkills(app);
+    final List<Skill> from = own.isEmpty ? Skill.values : own;
+    return from[app.today.difference(DateTime(2026)).inDays.abs() %
+        from.length];
+  }
+
+  void _open(BuildContext context, Skill s) =>
+      SkillScreen.open(context, app, s, from: 'skills');
+
+  List<Widget> _today(BuildContext context) {
+    final Skill skill = _ofToday;
+    final List<Pill> day = _dayCards(app, skill);
+    if (day.isEmpty) return const [];
+    final int read = day.where((c) => app.seenIds.contains(c.id)).length;
+    final int next = day.indexWhere((c) => !app.seenIds.contains(c.id));
+    return [
+      _TodayCard(
+        skill: skill,
+        named: true,
+        read: read,
+        of: day.length,
+        question: next < 0 ? null : day[next].question,
+        // Read through, its own page is where to go on.
+        onGo: next < 0
+            ? () => _open(context, skill)
+            : () {
+                Analytics.capture('skill trained', {'skill': skill.name});
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => DeckViewerScreen(
+                      app: app,
+                      deck: day,
+                      title: context.l10n.skillName(skill.name),
+                      initialIndex: next,
+                      countsAsRead: true,
+                      source: 'skill',
+                    ),
+                  ),
+                );
+              },
+      ),
+    ];
+  }
+
+  Widget _title(BuildContext context, String words) => Semantics(
+    header: true,
+    child: Text(
+      words,
+      style: AppText.body(
+        size: 20,
+        weight: FontWeight.w700,
+        spacing: -0.4,
+        color: context.p.ink,
+      ),
+    ),
+  );
+
+  List<Widget> _mine(BuildContext context, List<SkillStanding> all) {
+    final List<Skill> own = pickedSkills(app);
+    final List<SkillStanding> mine = [
+      for (final SkillStanding s in all)
+        if (own.contains(s.skill)) s,
+    ];
+    if (mine.isEmpty) return const [];
+    return [
+      _title(context, context.l10n.skillsRowTitle),
+      const SizedBox(height: 14),
+      for (final (int i, SkillStanding s) in mine.indexed) ...[
+        if (i > 0) const SizedBox(height: 10),
+        _MySkill(standing: s, onTap: () => _open(context, s.skill)),
+      ],
+    ];
+  }
+
+  List<Widget> _others(BuildContext context) {
+    final List<Skill> own = pickedSkills(app);
+    final List<Skill> rest = [
+      for (final Skill s in Skill.values)
+        if (!own.contains(s)) s,
+    ];
+    if (rest.isEmpty) return const [];
+    return [
+      if (own.isNotEmpty) ...[
+        _title(context, context.l10n.trainingOthers),
+        const SizedBox(height: 14),
+      ],
+      for (int i = 0; i < rest.length; i += 2) ...[
+        if (i > 0) const SizedBox(height: 10),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _SkillTile(
+                  skill: rest[i],
+                  onTap: () => _open(context, rest[i]),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: i + 1 < rest.length
+                    ? _SkillTile(
+                        skill: rest[i + 1],
+                        onTap: () => _open(context, rest[i + 1]),
+                      )
+                    : const SizedBox(),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final l = context.l10n;
+    final EdgeInsets safe = MediaQuery.paddingOf(context);
+    return ScreenView(
+      name: 'skills',
+      child: Scaffold(
+        backgroundColor: p.surface,
+        body: ListenableBuilder(
+          listenable: app,
+          builder: (context, _) {
+            final List<SkillStanding> all = skillStandings(app);
+            final List<(int, List<Widget> Function())> parts = [
+              (kAtToday.value, () => _today(context)),
+              (kAtMine.value, () => _mine(context, all)),
+              (kAtOthers.value, () => _others(context)),
+            ].where((e) => e.$1 > 0).toList();
+            mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
+            return ListView(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                safe.top + 8,
+                20,
+                safe.bottom + 40,
+              ),
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: BackCircle(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l.skillsHubTitle,
+                    style: AppText.display(
+                      size: 36,
+                      weight: FontWeight.w600,
+                      height: 1.05,
+                      spacing: -1,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l.skillsHubLine,
+                  style: AppText.body(size: 16, height: 1.4, color: p.inkMuted),
+                ),
+                for (final (int i, (_, part)) in parts.indexed)
+                  if (part() case final List<Widget> shown
+                      when shown.isNotEmpty) ...[
+                    SizedBox(height: i == 0 ? 24 : 34),
+                    ...shown,
+                  ],
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+/// A ground lit in the skill's colour, faint enough to read words on.
+BoxDecoration _lit(BuildContext context, Skill skill) {
+  final p = context.p;
+  final Color tone = skill.mark(p.isDark);
+  return BoxDecoration(
+    borderRadius: BorderRadius.circular(24),
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        Color.alphaBlend(
+          tone.withValues(alpha: p.isDark ? 0.30 : 0.22),
+          p.surface,
+        ),
+        Color.alphaBlend(
+          tone.withValues(alpha: p.isDark ? 0.10 : 0.08),
+          p.surface,
+        ),
+      ],
+    ),
+  );
+}
+
+/// One of the reader's own skills: its mark and name, and the steps of its
+/// levels with what the next one asks.
+class _MySkill extends StatelessWidget {
+  const _MySkill({required this.standing, required this.onTap});
+
+  final SkillStanding standing;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final Skill skill = standing.skill;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey('skills-mine-${skill.name}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
+          decoration: _lit(context, skill),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  SkillDisc(skill: skill, size: 42),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      context.l10n.skillName(skill.name),
+                      style: AppText.display(
+                        size: 21,
+                        weight: FontWeight.w600,
+                        height: 1.15,
+                        spacing: -0.4,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    size: 22,
+                    color: p.inkMuted,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              _LevelSteps(standing: standing),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Any other skill: its mark, its name and what it is for.
+class _SkillTile extends StatelessWidget {
+  const _SkillTile({required this.skill, required this.onTap});
+
+  final Skill skill;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final l = context.l10n;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey('skills-other-${skill.name}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 16, 14, 18),
+          decoration: _lit(context, skill),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SkillDisc(skill: skill, size: 42),
+              const SizedBox(height: 16),
+              Text(
+                l.skillName(skill.name),
+                style: AppText.display(
+                  size: 18.5,
+                  weight: FontWeight.w600,
+                  height: 1.15,
+                  spacing: -0.3,
+                  color: p.ink,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l.skillLine(skill.name),
+                style: AppText.body(size: 13, height: 1.35, color: p.inkMuted),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
