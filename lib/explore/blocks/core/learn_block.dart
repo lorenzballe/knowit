@@ -30,6 +30,7 @@ import '../../../data/pill_bank.dart';
 import '../../../models/book_summary.dart' show SummaryRef;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
+import '../../../remote/knobs.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
@@ -37,7 +38,8 @@ import '../../../analytics.dart';
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../explore_block.dart';
-import 'books_block.dart' show BookCover, openBookPage, openLibrary;
+import 'books_block.dart'
+    show BookCover, SubjectChips, openBookPage, openLibrary;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
 import 'paths_block.dart';
@@ -190,7 +192,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
               key: const ValueKey('learn-all'),
               label: l.learnSeeAll,
               onTap: () {
-                if (courses.isEmpty) {
+                if (courses.isEmpty || MiniCoursesScreen.kMerged.value == 1) {
                   host.note(section, 'mini-courses opened', const {});
                   openMiniCourses(context, app, subject: host.subject);
                   return;
@@ -435,6 +437,17 @@ class MiniCourseTile extends StatelessWidget {
   final bool locked;
   final VoidCallback onTap;
 
+  /// Whether a mini-course not paid for carries a lock under its cover
+  /// (1) or not (0). Its first cards are free whoever reads, and a shelf of
+  /// locks reads as a row of shut doors (owner, 21 December 2026): the
+  /// lock stays inside, on the cards it does shut.
+  static const RemoteNumber kCoverLock = RemoteNumber(
+    'learn.coverLock',
+    fallback: 0,
+    min: 0,
+    max: 1,
+  );
+
   static const double width = 138;
   static const double aspect = 1.3;
   static const double coverHeight = width * aspect;
@@ -518,7 +531,7 @@ class MiniCourseTile extends StatelessWidget {
                   ),
                   if (course)
                     Icon(Icons.school_rounded, size: 14, color: p.inkMuted),
-                  if (locked) ...[
+                  if (locked && kCoverLock.value == 1) ...[
                     const SizedBox(width: 4),
                     Icon(Icons.lock_rounded, size: 13, color: p.inkMuted),
                   ],
@@ -712,27 +725,77 @@ void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
   );
 }
 
-class MiniCoursesScreen extends StatelessWidget {
+class MiniCoursesScreen extends StatefulWidget {
   const MiniCoursesScreen({super.key, required this.app, this.subject});
 
   final AppState app;
   final String? subject;
 
+  /// Whether this page holds the courses too (1), under the subjects' row
+  /// and over the mini-courses, and Learn's "See all" always leads here;
+  /// 0: the mini-courses alone, the courses on their own page (owner, 21
+  /// December 2026: one place for both).
+  static const RemoteNumber kMerged = RemoteNumber(
+    'learn.merged',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
+  @override
+  State<MiniCoursesScreen> createState() => _MiniCoursesScreenState();
+}
+
+class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
+  /// The subject the page is narrowed to by its chips, by name.
+  String? _picked;
+
+  AppState get app => widget.app;
+
+  Widget _label(BuildContext context, String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 12, top: 4),
+    child: Text(text, style: AppText.display(size: 22, color: context.p.ink)),
+  );
+
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    final bool merged = MiniCoursesScreen.kMerged.value == 1;
     return Scaffold(
       backgroundColor: p.surface,
       body: ListenableBuilder(
-        listenable: app,
+        listenable: Listenable.merge([app, CourseProgress.instance]),
         builder: (context, _) {
-          final List<CardPath> minis = pathsOf(
+          final List<CardPath> every = pathsOf(
             PillBank.live,
             today: app.today,
-            subject: subject,
+            subject: widget.subject,
             limit: 400,
             read: app.seenIds,
           );
+          // The subjects there is something of, in the app's own order.
+          final List<String> subjects = widget.subject != null || !merged
+              ? const []
+              : [
+                  for (final MapEntry<String, TopicStyle> t in kTopics.entries)
+                    if (every.any((m) => m.topicKey == t.key) ||
+                        coursesOf(t.key).isNotEmpty)
+                      t.value.name,
+                ];
+          final String? only = subjects.contains(_picked) ? _picked : null;
+          final String? name = widget.subject ?? only;
+          final String? key = name == null
+              ? null
+              : (topicKeyForName(name) ?? name);
+          final List<CardPath> minis = [
+            for (final CardPath m in every)
+              if (only == null || m.topicKey == key) m,
+          ];
+          final List<Course> courses = !merged
+              ? const []
+              : key == null
+              ? kCourses
+              : coursesOf(key);
           return LayoutBuilder(
             builder: (context, box) {
               const double side = 20, gap = 14;
@@ -742,6 +805,28 @@ class MiniCoursesScreen extends StatelessWidget {
               final double k = width / MiniCourseTile.width;
               final double height = MiniCourseTile.heightFor(context) * k;
               final int rows = (minis.length + across - 1) ~/ across;
+              final List<Widget> head = [
+                if (subjects.length > 1)
+                  SubjectChips(
+                    subjects: subjects,
+                    picked: only,
+                    onPick: (s) => setState(() => _picked = s),
+                  ),
+                if (courses.isNotEmpty) ...[
+                  _label(context, context.l10n.learnCoursesTitle),
+                  for (final Course c in courses)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: CourseTile(
+                        course: c,
+                        onTap: () => openCourse(context, c),
+                      ),
+                    ),
+                  const SizedBox(height: 14),
+                  if (minis.isNotEmpty)
+                    _label(context, context.l10n.learnMiniTitle),
+                ],
+              ];
               return BackHeaderPage(
                 header: Row(
                   children: [
@@ -750,7 +835,9 @@ class MiniCoursesScreen extends StatelessWidget {
                     Expanded(
                       child: Center(
                         child: Text(
-                          context.l10n.learnMiniTitle,
+                          merged
+                              ? context.l10n.learnTitle
+                              : context.l10n.learnMiniTitle,
                           style: AppText.body(
                             size: 17,
                             weight: FontWeight.w700,
@@ -770,34 +857,40 @@ class MiniCoursesScreen extends StatelessWidget {
                     side,
                     MediaQuery.paddingOf(context).bottom + 24,
                   ),
-                  itemCount: rows,
-                  itemBuilder: (context, r) => Padding(
-                    padding: const EdgeInsets.only(bottom: 18),
-                    child: Row(
-                      children: [
-                        for (int c = 0; c < across; c++) ...[
-                          if (c > 0) const SizedBox(width: gap),
-                          SizedBox(
-                            width: width,
-                            height: height,
-                            child: r * across + c >= minis.length
-                                ? null
-                                : FittedBox(
-                                    alignment: Alignment.topLeft,
-                                    child: SizedBox(
-                                      width: MiniCourseTile.width,
-                                      height: MiniCourseTile.heightFor(context),
-                                      child: _mini(
-                                        context,
-                                        minis[r * across + c],
+                  itemCount: rows + head.length,
+                  itemBuilder: (context, at) {
+                    if (at < head.length) return head[at];
+                    final int r = at - head.length;
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 18),
+                      child: Row(
+                        children: [
+                          for (int c = 0; c < across; c++) ...[
+                            if (c > 0) const SizedBox(width: gap),
+                            SizedBox(
+                              width: width,
+                              height: height,
+                              child: r * across + c >= minis.length
+                                  ? null
+                                  : FittedBox(
+                                      alignment: Alignment.topLeft,
+                                      child: SizedBox(
+                                        width: MiniCourseTile.width,
+                                        height: MiniCourseTile.heightFor(
+                                          context,
+                                        ),
+                                        child: _mini(
+                                          context,
+                                          minis[r * across + c],
+                                        ),
                                       ),
                                     ),
-                                  ),
-                          ),
+                            ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  },
                 ),
               );
             },
