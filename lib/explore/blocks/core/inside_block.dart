@@ -12,6 +12,7 @@ import '../../../screens/card_path_screen.dart';
 import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
+import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/first_shelves.dart';
 import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
@@ -311,6 +312,91 @@ class InsideBlock extends ExploreBlock with SectionLayout {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+/// A subject's theme of the day (owner, 21 December 2026): one more row on
+/// a subject's page, named after one of its themes and holding that theme's
+/// cards, the next theme tomorrow. The cards not yet read come first.
+class ThemeDayBlock extends ExploreBlock with SectionLayout {
+  const ThemeDayBlock();
+
+  /// How many cards the row holds.
+  static const RemoteNumber kCount = RemoteNumber(
+    'themeDay.count',
+    fallback: 8,
+    min: 3,
+    max: 14,
+  );
+
+  /// The step of its tiles: 1 xs, 2 s, 3 m, 4 l.
+  static const RemoteNumber kSize = RemoteNumber(
+    'themeDay.size',
+    fallback: 3,
+    min: 1,
+    max: 4,
+  );
+
+  @override
+  String get name => 'theme-day';
+
+  /// The theme [day] falls on, of [themes] in their own order.
+  static T turnOf<T>(List<T> themes, int day) => themes[day % themes.length];
+
+  @override
+  Widget? build(
+    BuildContext context,
+    ExploreHost host,
+    ExploreSection section,
+  ) {
+    if (host.subject == null) return null;
+    final AppState app = host.app;
+    final String? subject = kTopics.containsKey(host.subject)
+        ? host.subject
+        : topicKeyForName(host.subject!);
+    if (subject == null) return null;
+    final themes = InsideBlock.pick(app, subject, PillBank.live, 99);
+    if (themes.isEmpty) return null;
+    final int day = app.today.difference(DateTime(2026)).inDays;
+    final t = turnOf(themes, day);
+    final List<Pill> cards = [
+      ...t.cards.where((c) => !app.seenIds.contains(c.id)),
+      ...t.cards.where((c) => app.seenIds.contains(c.id)),
+    ].take(section.limit ?? kCount.value).toList();
+    if (cards.length < 3) return null;
+    final l = context.l10n;
+    final String name = l.themeOf(t.genre);
+    return ShelfFrame(
+      title: name,
+      line: section.subtitle(host.language) ?? "Today's theme",
+      trailing: ShelfLink(
+        key: ValueKey('theme-day-all-${t.genre.id}'),
+        label: l.learnSeeAll,
+        onTap: () {
+          host.note(section, 'theme of the day opened', {'theme': t.genre.id});
+          final List<CardPath> parts = partsOf(t.genre, t.topic, PillBank.live);
+          if (parts.isEmpty) return;
+          CardPathScreen.open(
+            context,
+            app,
+            currentPart(parts, app.seenIds),
+            from: 'theme-day',
+          );
+        },
+      ),
+      child: TileRow(
+        size: const [
+          TileSize.xs,
+          TileSize.s,
+          TileSize.m,
+          TileSize.l,
+        ][kSize.value - 1],
+        pills: cards,
+        isRead: host.isRead,
+        onOpen: (shelf, pill) => host.open(section, shelf, pill),
+        onShown: (pill) => host.seen(section, pill),
       ),
     );
   }

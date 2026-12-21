@@ -87,6 +87,14 @@
       }
     },
     {
+      "id": "theme-day",
+      "block": "theme-day",
+      "subtitle": {
+        "en": "Today's theme. A new one tomorrow.",
+        "it": "Il tema di oggi. Domani uno nuovo."
+      }
+    },
+    {
       "id": "learn",
       "block": "learn",
       "books": false,

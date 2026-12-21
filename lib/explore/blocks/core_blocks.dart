@@ -53,6 +53,7 @@ const List<ExploreBlock> blocks = [
   LineOfDayBlock(),
   GoalBlock(),
   InsideBlock(),
+  ThemeDayBlock(),
   FocusBlock(),
   VideoCardsBlock(),
   CoursesBlock(),
