@@ -24,6 +24,7 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../widgets/play_wait.dart';
 import '../courses/listen_controls.dart';
 import '../courses/mini_dock.dart';
 import '../courses/voice_player_view.dart'
@@ -872,23 +873,7 @@ class _Foot extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 20),
-          child: waiting
-              ? Text(
-                  player.phase == BookPlayerPhase.preparing
-                      ? l.listenPreparing
-                      : l.bookAudioWaiting,
-                  key: const ValueKey('book-player-waiting'),
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 13,
-                    weight: FontWeight.w500,
-                    color: p.ink.withValues(alpha: 0.5),
-                  ),
-                )
-              : null,
-        ),
+        const SizedBox(height: 20),
         const SizedBox(height: 6),
         Center(
           child: Padding(
@@ -909,36 +894,50 @@ class _Foot extends StatelessWidget {
                 const SizedBox(width: 28),
                 _Control(
                   key: const ValueKey('book-player-play'),
-                  label: player.playing ? l.videoPause : l.videoPlay,
+                  label: waiting
+                      ? l.listenPreparing
+                      : player.playing
+                      ? l.videoPause
+                      : l.videoPlay,
                   size: 72,
                   filled: true,
+                  dims: false,
                   onTap: waiting ? null : player.toggle,
-                  child: AnimatedSwitcher(
-                    duration: Duration(
-                      milliseconds: MediaQuery.disableAnimationsOf(context)
-                          ? 0
-                          : 180,
-                    ),
-                    transitionBuilder: (c, a) =>
-                        ScaleTransition(scale: a, child: c),
-                    child: Padding(
-                      key: ValueKey(player.playing),
-                      padding: EdgeInsets.only(left: player.playing ? 0 : 4),
-                      child: Icon(
-                        player.playing
-                            ? CupertinoIcons.pause_fill
-                            : CupertinoIcons.play_fill,
-                        size: 52,
-                        color: Colors.white,
-                        shadows: [
-                          Shadow(
-                            color: Colors.black.withValues(alpha: 0.25),
-                            blurRadius: 14,
+                  child: waiting
+                      ? const PlayWait(
+                          key: ValueKey('book-player-waiting'),
+                          size: 66,
+                          color: Colors.white,
+                        )
+                      : AnimatedSwitcher(
+                          duration: Duration(
+                            milliseconds:
+                                MediaQuery.disableAnimationsOf(context)
+                                ? 0
+                                : 180,
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
+                          transitionBuilder: (c, a) =>
+                              ScaleTransition(scale: a, child: c),
+                          child: Padding(
+                            key: ValueKey(player.playing),
+                            padding: EdgeInsets.only(
+                              left: player.playing ? 0 : 4,
+                            ),
+                            child: Icon(
+                              player.playing
+                                  ? CupertinoIcons.pause_fill
+                                  : CupertinoIcons.play_fill,
+                              size: 52,
+                              color: Colors.white,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black.withValues(alpha: 0.25),
+                                  blurRadius: 14,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                 ),
                 const SizedBox(width: 28),
                 _Control(
@@ -1209,6 +1208,7 @@ class _Control extends StatelessWidget {
     required this.child,
     this.size = 56,
     this.filled = false,
+    this.dims = true,
   });
 
   final String label;
@@ -1216,6 +1216,9 @@ class _Control extends StatelessWidget {
   final Widget child;
   final double size;
   final bool filled;
+
+  /// Whether it fades while it cannot be pressed.
+  final bool dims;
 
   @override
   Widget build(BuildContext context) {
@@ -1228,7 +1231,7 @@ class _Control extends StatelessWidget {
         onTap: onTap,
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 160),
-          opacity: off ? 0.35 : 1,
+          opacity: off && dims ? 0.35 : 1,
           child: Container(
             width: size,
             height: size,

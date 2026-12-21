@@ -71,7 +71,7 @@ final List<Object> _declared = [
   TodayDoneView.kRiseMs,
   TodayDoneView.kWarmBack,
   TodayDoneView.kTallMost,
-  TodayDoneView.kFlipLift,
+  TodayDoneView.kFlipHeight,
   TodayDoneView.kFillMost,
   CardPathScreen.kLook,
   CardPathScreen.kStep,

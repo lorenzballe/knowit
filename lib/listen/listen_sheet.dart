@@ -15,6 +15,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../widgets/play_wait.dart';
 import '../data/pills_repository.dart' show dateKey, kPillsPerDay;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
@@ -515,23 +516,7 @@ class _Foot extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          height: 22,
-          child: waiting
-              ? Text(
-                  session.phase == ListenPhase.preparing
-                      ? l.listenPreparing
-                      : l.listenWaiting,
-                  key: const ValueKey('listen-waiting'),
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 13,
-                    weight: FontWeight.w500,
-                    color: p.ink.withValues(alpha: 0.5),
-                  ),
-                )
-              : null,
-        ),
+        const SizedBox(height: 22),
         const SizedBox(height: 6),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -544,7 +529,12 @@ class _Foot extends StatelessWidget {
               icon: session.playing
                   ? Icons.pause_rounded
                   : Icons.play_arrow_rounded,
-              label: session.playing ? l.videoPause : l.videoPlay,
+              label: waiting
+                  ? l.listenPreparing
+                  : session.playing
+                  ? l.videoPause
+                  : l.videoPlay,
+              waiting: waiting,
               size: 66,
               filled: true,
               onTap: waiting ? null : session.toggle,
@@ -746,7 +736,11 @@ class _Round extends StatelessWidget {
     required this.size,
     required this.onTap,
     this.filled = false,
+    this.waiting = false,
   });
+
+  /// Whether the voice is on its way: play, with the ring turning round it.
+  final bool waiting;
 
   final IconData icon;
   final String label;
@@ -776,12 +770,19 @@ class _Round extends StatelessWidget {
               },
         child: AnimatedOpacity(
           duration: const Duration(milliseconds: 160),
-          opacity: off ? 0.35 : 1,
+          opacity: off && !waiting ? 0.35 : 1,
           child: Container(
             width: size,
             height: size,
             decoration: BoxDecoration(color: ground, shape: BoxShape.circle),
-            child: Icon(icon, size: size * 0.46, color: ink),
+            alignment: Alignment.center,
+            child: waiting
+                ? PlayWait(
+                    key: const ValueKey('listen-waiting'),
+                    size: size * 0.72,
+                    color: ink,
+                  )
+                : Icon(icon, size: size * 0.46, color: ink),
           ),
         ),
       ),
