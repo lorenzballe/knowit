@@ -143,9 +143,19 @@ class TodayDoneView extends StatefulWidget {
   /// phone has the room, with empty ground under a drawn card's picture.
   static const RemoteNumber kTallMost = RemoteNumber(
     'done.tallMost',
-    fallback: 100,
+    fallback: 125,
     min: 100,
     max: 125,
+  );
+
+  /// How far "tap to flip" on a card in words stands over the foot of its
+  /// row's middle, in points on a page 366 across: 22 sets it level with the words a
+  /// drawn card carries in its picture.
+  static const RemoteNumber kFlipLift = RemoteNumber(
+    'done.flipLift',
+    fallback: 22,
+    min: 0,
+    max: 40,
   );
 
   static const RemoteNumber kRiseMost = RemoteNumber(
@@ -1515,15 +1525,21 @@ class _CardFace extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  context.l10n.tapToFlip,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: 10 * s,
-                    weight: FontWeight.w600,
-                    spacing: 1.1,
-                    color: sub,
+                child: Transform.translate(
+                  offset: Offset(
+                    0,
+                    -TodayDoneView.kFlipLift.value * width / 366,
+                  ),
+                  child: Text(
+                    context.l10n.tapToFlip,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.label(
+                      size: 10 * s,
+                      weight: FontWeight.w600,
+                      spacing: 1.1,
+                      color: sub,
+                    ),
                   ),
                 ),
               ),
