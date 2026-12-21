@@ -25,6 +25,7 @@ import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../widgets/play_wait.dart';
 import '../books/book_player.dart' show BookPlayer;
 import '../books/player_room.dart';
 import '../theme.dart';
@@ -960,13 +961,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                           child: _PlayDisc(
                             size: 78,
                             child: v.loading
-                                ? const SizedBox.square(
-                                    dimension: 30,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.6,
-                                      color: ink,
-                                    ),
-                                  )
+                                ? const PlayWait(size: 66, color: ink)
                                 : AnimatedSwitcher(
                                     duration: const Duration(milliseconds: 180),
                                     transitionBuilder: (c, a) =>
@@ -1203,13 +1198,11 @@ class _ArtView extends StatelessWidget {
               ),
               const SizedBox(height: 5),
               Text(
-                v.loading
-                    ? 'Preparing the voice…'
-                    : storyLine ??
-                          (course == null
-                              ? context.l10n.listenEntryShort
-                              : 'Lesson $index of ${course.lessons.length}'
-                                    ' · ${course.subject.name}'),
+                storyLine ??
+                    (course == null
+                        ? context.l10n.listenEntryShort
+                        : 'Lesson $index of ${course.lessons.length}'
+                              ' · ${course.subject.name}'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(
@@ -1265,9 +1258,7 @@ class _QueueView extends StatelessWidget {
                           _Bars(on: v.playing, color: v.cover.color),
                           const SizedBox(width: 7),
                           Text(
-                            v.loading
-                                ? context.l10n.playerPreparing
-                                : v.playing
+                            v.playing || v.loading
                                 ? context.l10n.summaryNowPlaying.toUpperCase()
                                 : context.l10n.playerPaused,
                             style: AppText.label(

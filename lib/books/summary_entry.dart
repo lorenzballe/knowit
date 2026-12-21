@@ -15,6 +15,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../widgets/play_wait.dart';
 import '../data/book_summaries.dart';
 import '../data/books.dart';
 import '../l10n/l10n.dart';
@@ -136,13 +137,18 @@ class SummaryBlock extends StatelessWidget {
                 : mine!.playing
                 ? l.summaryPause
                 : l.summaryResume,
-            leading: Icon(
-              !_going(mine)
-                  ? Icons.headphones_rounded
-                  : mine!.playing
-                  ? Icons.pause_rounded
-                  : Icons.play_arrow_rounded,
-            ),
+            leading:
+                mine != null &&
+                    (mine.phase == BookPlayerPhase.preparing ||
+                        mine.phase == BookPlayerPhase.waiting)
+                ? PlayWait(size: 22, color: p.ink)
+                : Icon(
+                    !_going(mine)
+                        ? Icons.headphones_rounded
+                        : mine!.playing
+                        ? Icons.pause_rounded
+                        : Icons.play_arrow_rounded,
+                  ),
             onTap: () => _listen(context, summary, mine, place, whole),
           ),
         ],

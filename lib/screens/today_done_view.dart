@@ -148,15 +148,41 @@ class TodayDoneView extends StatefulWidget {
     max: 125,
   );
 
-  /// How far "tap to flip" on a card in words stands over the foot of its
-  /// row's middle, in points on a page 366 across: 22 sets it level with the words a
-  /// drawn card carries in its picture.
-  static const RemoteNumber kFlipLift = RemoteNumber(
-    'done.flipLift',
-    fallback: 22,
-    min: 0,
-    max: 40,
+  /// How far the middle of "tap to flip" stands over the card's foot, on
+  /// every card, in points on a card 366 across (the owner's choice of
+  /// height, 21 December 2026).
+  static const RemoteNumber kFlipHeight = RemoteNumber(
+    'done.flipHeight',
+    fallback: 61,
+    min: 37,
+    max: 90,
   );
+
+  /// Where a drawn card's picture prints its own "tap to flip": its middle
+  /// this far over the picture's foot, on a picture 366 across.
+  static const double _printedFlip = 45;
+
+  /// Whether a card [width] by [height] shows the picture taken at the
+  /// shelf's proportion, rather than the deck's taller one.
+  static bool atShelf(double width, double height) =>
+      (width - height * WebThumbs.aspect) / 2 > kSideBandMost.value;
+
+  /// The middle of the picture's own "tap to flip" over the foot of a card
+  /// [width] by [height], and the picture's scale.
+  static (double, double) printedFlip(double width, double height) {
+    final bool shelf = atShelf(width, height);
+    final double aspect = shelf ? WebThumbs.shelfAspect : WebThumbs.aspect;
+    final double tall = math.min(height, width / aspect);
+    final double k = tall * aspect / 366;
+    final double fill = fillFor(width, height);
+    return (height - (tall - _printedFlip * k) * fill, k * fill);
+  }
+
+  /// The middle of "tap to flip" over the foot of a card [width] by
+  /// [height], the same on a drawn card and one in words: never higher than
+  /// a picture prints it, where its drawing begins.
+  static double flipMiddle(double width, double height) =>
+      math.min(kFlipHeight.value * width / 366, printedFlip(width, height).$1);
 
   /// 1: a finished day's card in words drops the thin rule across its
   /// middle and the number at its head, so its head and its body read like
@@ -164,9 +190,9 @@ class TodayDoneView extends StatefulWidget {
   /// How far a drawn card's picture may grow to fill a card taller than
   /// it, in hundredths: 100 leaves it at its size with empty ground under
   /// it; 112 lets it grow by up to an eighth, from the top, its side
-  /// margins trimmed by the card's edge (`done.fillMost`).
+  /// margins trimmed by the card's edge (`done.pictureFill`).
   static const RemoteNumber kFillMost = RemoteNumber(
-    'done.fillMost',
+    'done.pictureFill',
     fallback: 100,
     min: 100,
     max: 125,
@@ -175,9 +201,7 @@ class TodayDoneView extends StatefulWidget {
   /// How much the shelf's picture grows on a card [width] by [height]: 1
   /// where the deck's taller picture is shown or the card is no taller.
   static double fillFor(double width, double height) {
-    if ((width - height * WebThumbs.aspect) / 2 <= kSideBandMost.value) {
-      return 1;
-    }
+    if (!atShelf(width, height)) return 1;
     return (height * WebThumbs.shelfAspect / width).clamp(
       1.0,
       math.max(1.0, kFillMost.value / 100),
@@ -1370,9 +1394,7 @@ class _CardFace extends StatelessWidget {
       // sides: a band of ground either side of it reads as the card's
       // content pulled in from its edges (the owner's phone, the same card
       // low and risen side by side).
-      final bool atShelf =
-          (width - height * WebThumbs.aspect) / 2 >
-          TodayDoneView.kSideBandMost.value;
+      final bool atShelf = TodayDoneView.atShelf(width, height);
       final Color mark = pill.web?.ground == null ? ink : inkOn(ground);
       // Grown to fill a taller card once it has come: the spare room was an
       // empty band at the card's foot (the owner's phone, a hard card).
@@ -1448,18 +1470,35 @@ class _CardFace extends StatelessWidget {
                       ],
                     ),
                   ),
-                  foreground: _PictureControls(
-                    aspect: atShelf ? WebThumbs.shelfAspect : WebThumbs.aspect,
-                    saved: saved,
-                    liked: liked,
-                    skill: CardTags.read(pill.id) ? skill : null,
-                    subject: pill.topic,
-                    tag: CardTags.of(pill.id),
-                    hard: ring != null,
-                    ink: mark,
-                    trim: trim,
-                    onSave: onSave,
-                    onShare: onShare,
+                  foreground: Stack(
+                    children: [
+                      _DrawnFlip(
+                        width: width,
+                        edge: ring == null ? 0 : HardRing.width * s,
+                        height: height,
+                        fill: fill,
+                        ground: ground,
+                        ink: mark,
+                        scale: s,
+                      ),
+                      Positioned.fill(
+                        child: _PictureControls(
+                          aspect: atShelf
+                              ? WebThumbs.shelfAspect
+                              : WebThumbs.aspect,
+                          saved: saved,
+                          liked: liked,
+                          skill: CardTags.read(pill.id) ? skill : null,
+                          subject: pill.topic,
+                          tag: CardTags.of(pill.id),
+                          hard: ring != null,
+                          ink: mark,
+                          trim: trim,
+                          onSave: onSave,
+                          onShare: onShare,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -1639,40 +1678,13 @@ class _CardFace extends StatelessWidget {
             children: [
               Expanded(
                 child: Transform.translate(
-                  // Level with a drawn card's own "tap to flip", which
-                  // is part of its picture: the picture stands at the
-                  // card's head, so on a card taller than it the words
-                  // sit that much higher above the foot (the owner's
-                  // phone, 21 December 2026: a drawn card's and a card
-                  // in words' a finger apart).
+                  // At the height it has on a drawn card ([_DrawnFlip]).
                   offset: Offset(
                     0,
-                    -TodayDoneView.kFlipLift.value *
-                            width /
-                            366 *
-                            TodayDoneView.fillFor(width, height) -
-                        ((width - height * WebThumbs.aspect) / 2 >
-                                TodayDoneView.kSideBandMost.value
-                            ? math.max(
-                                0.0,
-                                height -
-                                    TodayDoneView.fillFor(width, height) *
-                                        width /
-                                        WebThumbs.shelfAspect,
-                              )
-                            : 0.0),
+                    (15 + 22) * width / 366 -
+                        TodayDoneView.flipMiddle(width, height),
                   ),
-                  child: Text(
-                    context.l10n.tapToFlip,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.label(
-                      size: 10 * s,
-                      weight: FontWeight.w600,
-                      spacing: 1.1,
-                      color: sub,
-                    ),
-                  ),
+                  child: _FlipWords(scale: s, ink: sub),
                 ),
               ),
               SizedBox(width: width * (109 / 366) - 28 * s + 8 * s),
@@ -1688,6 +1700,86 @@ class _CardFace extends StatelessWidget {
 /// them on the same card: in the corner the page keeps empty for them, at
 /// the deck's measures scaled to the picture, so they sit on its ground and
 /// never on its words.
+/// "Tap to flip" at a finished day's card's foot.
+class _FlipWords extends StatelessWidget {
+  const _FlipWords({required this.scale, required this.ink});
+
+  final double scale;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    context.l10n.tapToFlip,
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+    style: AppText.label(
+      size: 10 * scale,
+      weight: FontWeight.w600,
+      spacing: 1.1,
+      color: ink,
+    ),
+  );
+}
+
+/// A drawn card's "tap to flip": the one printed in its picture covered with
+/// the card's ground, and the app's own words set where a card in words has
+/// them, so every card's stands at one height and in one size.
+class _DrawnFlip extends StatelessWidget {
+  const _DrawnFlip({
+    required this.width,
+    required this.height,
+    required this.fill,
+    required this.ground,
+    required this.ink,
+    required this.scale,
+    this.edge = 0,
+  });
+
+  /// A hard card's ring, which its picture stands inside.
+  final double edge;
+
+  final double width;
+  final double height;
+  final double fill;
+  final Color ground;
+  final Color ink;
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    final (double printed, double k) = TodayDoneView.printedFlip(width, height);
+    final double middle = TodayDoneView.flipMiddle(width, height);
+    // This is drawn inside the picture's own scale, which [fill] undoes.
+    return Positioned.fill(
+      child: Stack(
+        children: [
+          Positioned(
+            left: 16 * k / fill,
+            bottom: (printed - 10 * k) / fill,
+            width: 240 * k / fill,
+            height: 20 * k / fill,
+            child: ColoredBox(color: ground),
+          ),
+          Positioned(
+            left: TodayDoneView.kWordsMargin.value * scale / fill,
+            bottom: (middle - edge - 15 * scale) / fill,
+            height: 30 * scale / fill,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: _FlipWords(
+                scale: scale / fill,
+                ink: ink.withValues(
+                  alpha: ink.computeLuminance() < 0.5 ? 0.6 : 0.66,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _PictureControls extends StatelessWidget {
   const _PictureControls({
     required this.aspect,

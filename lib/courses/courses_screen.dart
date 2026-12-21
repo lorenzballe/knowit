@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../widgets/play_wait.dart';
 import '../l10n/l10n.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import '../data/topics.dart' show inkOn, legibleOn;
@@ -1664,11 +1665,16 @@ class LessonAudio extends StatelessWidget {
                         color: course.color,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(
-                        on ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                        size: 38,
-                        color: Colors.black,
-                      ),
+                      alignment: Alignment.center,
+                      child: mine && v.loading
+                          ? const PlayWait(size: 50, color: Colors.black)
+                          : Icon(
+                              on
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                              size: 38,
+                              color: Colors.black,
+                            ),
                     ),
                   ),
                   const SizedBox(width: 6),

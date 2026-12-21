@@ -12,6 +12,7 @@ import 'package:flutter/physics.dart' show SpringDescription, SpringSimulation;
 import 'package:flutter/rendering.dart' show CustomSemanticsAction;
 import 'package:flutter/services.dart';
 
+import '../widgets/play_wait.dart';
 import '../books/player_room.dart' show BookPlayerRoom;
 import '../l10n/l10n.dart';
 import '../theme.dart';
@@ -213,10 +214,7 @@ class MiniDockCapsule extends StatelessWidget {
           label: playing ? l.summaryPause : l.videoPlay,
           onTap: onToggle,
           child: loading
-              ? SizedBox.square(
-                  dimension: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: ink),
-                )
+              ? PlayWait(size: 30, color: ink)
               : Icon(
                   playing
                       ? CupertinoIcons.pause_fill
