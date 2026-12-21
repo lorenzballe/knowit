@@ -507,7 +507,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "goal": shelf("withSkills"),
     # The themes inside the reader's subjects, a tile each
     # (lib/explore/blocks/core/inside_block.dart).
-    "inside": shelf("limit"),
+    "inside": shelf("limit", "everywhere"),
     # The week's skill, in What to learn's look E the developer tools try
     # (lib/widgets/learn_looks.dart): cards that train it. Works out its
     # own; in every other look, no section.

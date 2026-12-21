@@ -160,6 +160,12 @@ class InsideBlock extends ExploreBlock with SectionLayout {
     ExploreHost host,
     ExploreSection section,
   ) {
+    // A subject's own page only (owner, 21 December 2026): on all of
+    // Explore it was one more shelf. The document's `"everywhere": true`
+    // brings it back there.
+    if (host.subject == null && section.json['everywhere'] != true) {
+      return null;
+    }
     final AppState app = host.app;
     final themes = pick(
       app,

@@ -13,6 +13,14 @@ void main() {
     await pumpSections(tester, CoreHost(app), [
       ExploreSection.fromJson({'id': 'inside', 'block': 'inside'}),
     ]);
+    expect(find.text('Inside your subjects'), findsNothing);
+    await pumpSections(tester, CoreHost(app), [
+      ExploreSection.fromJson({
+        'id': 'inside',
+        'block': 'inside',
+        'everywhere': true,
+      }),
+    ]);
     expect(tester.takeException(), isNull);
     expect(find.text('Inside your subjects'), findsOneWidget);
     expect(
