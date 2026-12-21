@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "bb4b48c58e7c22c2",
+ "hash": "29670c86a3c21c3c",
  "app": {
   "gate": null,
   "flags": {
@@ -33,7 +33,7 @@
    "crowd.minAnswers": 30,
    "crowd.dailyMin": 5,
    "done.tallMost": 125,
-   "done.fillMost": 100
+   "done.fillMost": 112
   },
   "experiments": {
    "push.firstAsk": {
