@@ -45,6 +45,47 @@ class InsideBlock extends ExploreBlock with SectionLayout {
     min: 110,
     max: 240,
   );
+
+  /// How far a tile's colour may turn from its subject's own, in degrees
+  /// of hue either way, so the themes of one subject do not all look the
+  /// same. 0: every tile in the subject's plain colour.
+  static const RemoteNumber kTurn = RemoteNumber(
+    'inside.turn',
+    fallback: 26,
+    min: 0,
+    max: 60,
+  );
+
+  /// A theme's own shade of its subject's colour: the hue turned a little,
+  /// and the light falling from a corner of its own, both fixed by the
+  /// theme's name so a tile looks the same every day.
+  static LinearGradient _shade(Color base, String id) {
+    int h = 7;
+    for (final int c in id.codeUnits) {
+      h = (h * 31 + c) & 0x7fffffff;
+    }
+    final double turn = ((h % 201) / 100 - 1) * kTurn.value;
+    final HSLColor hsl = HSLColor.fromColor(base);
+    final HSLColor a = hsl
+        .withHue((hsl.hue + turn + 360) % 360)
+        .withLightness((hsl.lightness + 0.07).clamp(0.0, 0.62));
+    final HSLColor b = hsl
+        .withHue((hsl.hue - turn * 0.6 + 360) % 360)
+        .withLightness((hsl.lightness - 0.12).clamp(0.16, 1.0));
+    const List<(Alignment, Alignment)> ways = [
+      (Alignment.topLeft, Alignment.bottomRight),
+      (Alignment.topRight, Alignment.bottomLeft),
+      (Alignment.topCenter, Alignment.bottomCenter),
+      (Alignment.bottomLeft, Alignment.topRight),
+    ];
+    final (Alignment from, Alignment to) = ways[(h ~/ 211) % ways.length];
+    return LinearGradient(
+      begin: from,
+      end: to,
+      colors: [a.toColor(), b.toColor()],
+    );
+  }
+
   static const RemoteNumber kHeight = RemoteNumber(
     'inside.tileHeight',
     fallback: 104,
@@ -197,14 +238,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(22),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color.lerp(style.color, Colors.white, 0.10)!,
-                        Color.lerp(style.color, Colors.black, 0.14)!,
-                      ],
-                    ),
+                    gradient: _shade(style.color, t.genre.id),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

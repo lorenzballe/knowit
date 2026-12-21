@@ -143,9 +143,29 @@ class TodayDoneView extends StatefulWidget {
   /// phone has the room, with empty ground under a drawn card's picture.
   static const RemoteNumber kTallMost = RemoteNumber(
     'done.tallMost',
-    fallback: 100,
+    fallback: 125,
     min: 100,
     max: 125,
+  );
+
+  /// How far "tap to flip" on a card in words stands over the foot of its
+  /// row's middle, in points on a page 366 across: 22 sets it level with the words a
+  /// drawn card carries in its picture.
+  static const RemoteNumber kFlipLift = RemoteNumber(
+    'done.flipLift',
+    fallback: 22,
+    min: 0,
+    max: 40,
+  );
+
+  /// 1: a finished day's card in words drops the thin rule across its
+  /// middle and the number at its head, so its head and its body read like
+  /// a drawn card's; 0: the rule and the number as before.
+  static const RemoteNumber kWordsPlain = RemoteNumber(
+    'done.wordsPlain',
+    fallback: 1,
+    min: 0,
+    max: 1,
   );
 
   static const RemoteNumber kRiseMost = RemoteNumber(
@@ -1491,14 +1511,15 @@ class _CardFace extends StatelessWidget {
               LikedMark(ink: ink, scale: s),
               SizedBox(width: 8 * s),
             ],
-            Text(
-              number.toString().padLeft(2, '0'),
-              style: AppText.label(
-                size: 9.5 * s,
-                weight: FontWeight.w700,
-                color: sub,
+            if (TodayDoneView.kWordsPlain.value != 1)
+              Text(
+                number.toString().padLeft(2, '0'),
+                style: AppText.label(
+                  size: 9.5 * s,
+                  weight: FontWeight.w700,
+                  color: sub,
+                ),
               ),
-            ),
           ],
         ),
         SizedBox(height: 22 * s),
@@ -1515,15 +1536,21 @@ class _CardFace extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  context.l10n.tapToFlip,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.label(
-                    size: 10 * s,
-                    weight: FontWeight.w600,
-                    spacing: 1.1,
-                    color: sub,
+                child: Transform.translate(
+                  offset: Offset(
+                    0,
+                    -TodayDoneView.kFlipLift.value * width / 366,
+                  ),
+                  child: Text(
+                    context.l10n.tapToFlip,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.label(
+                      size: 10 * s,
+                      weight: FontWeight.w600,
+                      spacing: 1.1,
+                      color: sub,
+                    ),
                   ),
                 ),
               ),
@@ -1754,9 +1781,13 @@ class _Front extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: _question(size),
                 ),
-                SizedBox(height: 18 * s),
-                Container(height: 1, color: pill.ink.withValues(alpha: 0.2)),
-                SizedBox(height: 18 * s),
+                if (TodayDoneView.kWordsPlain.value == 1)
+                  SizedBox(height: 20 * s)
+                else ...[
+                  SizedBox(height: 18 * s),
+                  Container(height: 1, color: pill.ink.withValues(alpha: 0.2)),
+                  SizedBox(height: 18 * s),
+                ],
                 Text(
                   pill.barMove,
                   maxLines: 3,
@@ -1922,9 +1953,13 @@ class _Back extends StatelessWidget {
             Text(pill.question, style: _questionStyle(s)),
             SizedBox(height: 16 * s),
             Text(pill.answer, style: _answerStyle(s)),
-            SizedBox(height: 16 * s),
-            Container(height: 1, color: pill.ink.withValues(alpha: 0.2)),
-            SizedBox(height: 16 * s),
+            if (TodayDoneView.kWordsPlain.value == 1)
+              SizedBox(height: 18 * s)
+            else ...[
+              SizedBox(height: 16 * s),
+              Container(height: 1, color: pill.ink.withValues(alpha: 0.2)),
+              SizedBox(height: 16 * s),
+            ],
             Text(pill.barMove, style: _lineStyle(s)),
           ],
         );
