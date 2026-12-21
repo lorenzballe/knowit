@@ -86,6 +86,7 @@
 // Explore or the day's games' counts: what the server dealt is what the
 // server dealt, and what it counted is what it judged.
 
+import { fetchWiki, subjectPicture } from './newsPicture.js';
 import Anthropic from '@anthropic-ai/sdk';
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
@@ -509,6 +510,16 @@ async function latestNews(): Promise<{ date: string | null; cards: unknown[] }> 
       cards.push(fitSteps(card));
     }
   }
+  // Every story is shown by a photograph: one with none of its own takes
+  // its subject's (owner, 21 December 2026).
+  await Promise.all(
+    cards.map(async (card) => {
+      const c = card as { topic?: unknown; scene?: { picture?: unknown } };
+      if (!c?.scene || typeof c.scene !== 'object' || c.scene.picture) return;
+      const picture = await subjectPicture(fetchWiki, typeof c.topic === 'string' ? c.topic : 'world');
+      if (picture) c.scene.picture = picture;
+    }),
+  );
   newsHeld = { at: nowMs, value: { date, cards } };
   return newsHeld.value;
 }

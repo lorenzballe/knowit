@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { findPicture, licenceAllowed, plainCredit } from './newsPicture.js';
+import { findPicture, licenceAllowed, plainCredit, subjectPicture, SUBJECT_PICTURES } from './newsPicture.js';
 
 const wiki = (name: string | null) =>
   JSON.stringify({ query: { pages: { '1': name ? { pageimage: name } : {} } } });
@@ -74,4 +74,11 @@ test('no picture when in doubt', async () => {
     }, 'T'),
     null,
   );
+});
+
+test('a subject has a picture of its own, and an unknown one the world\'s', async () => {
+  const p = await subjectPicture(get(wiki('X.jpg'), commons()), 'economics');
+  assert.ok(p && p.credit && p.licence);
+  assert.ok(await subjectPicture(get(wiki('X.jpg'), commons()), 'no-such-subject'));
+  for (const titles of Object.values(SUBJECT_PICTURES)) assert.ok(titles.length >= 2);
 });
