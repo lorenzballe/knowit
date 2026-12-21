@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{flex:1;min-height:0;display:flex;flex-direction:column}
+#stage{flex:1;min-height:142px;display:flex;flex-direction:column}
 #sky{width:100%;height:100%;display:block;overflow:hidden}
 #ctl{display:flex;justify-content:flex-start}
 #act{font:700 max(2.2cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 5cqw;cursor:pointer;max-width:70cqw}
@@ -23,7 +23,7 @@
     <p class="say" id="say">Tap to chill the frozen land five times. Watch the air.</p>
     <div id="why" class="gone">
       <p class="big">The Siberian anticyclone</p>
-      <p class="body">Freezing ground makes the air above it cold, dry and heavy: a high-pressure zone where the weather changes very slowly. Yakutsk sits on a valley floor ringed by mountains, so that dense air sinks in and stays trapped.</p>
+      <p class="body">Frozen ground makes the air above it cold, dry and heavy: a high-pressure zone that barely shifts. In Yakutsk’s mountain-ringed valley, that air sinks in and stays.</p>
     </div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Cold air is heavy: under high pressure in a valley, it settles and stays.</div>
     <div class="foot"><span class="src">Source · Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022).</span></div>
@@ -74,12 +74,14 @@ function draw(){
   city.textContent = 'Yakutsk';
   // high pressure
   const hi = mk('g', {opacity: 0});
-  const hT = mk('text', Object.assign(tStyle(Math.max(26, f * 2.6), 800), {x: W / 2, y: H * .15, 'font-family': 'var(--display)'}), hi);
+  // Set by the size of their own letters, not only the picture's height, so in a short picture nothing crosses.
+  const hs = Math.max(26, f * 2.6), ss = Math.max(12, f * .75), yH = Math.max(H * .15, hs * .8), yS = yH + Math.max(16, f * 1.25);
+  const hT = mk('text', Object.assign(tStyle(hs, 800), {x: W / 2, y: yH, 'font-family': 'var(--display)'}), hi);
   hT.textContent = 'H';
-  const hS = mk('text', Object.assign(tStyle(Math.max(12, f * .75), 700), {x: W / 2, y: H * .15 + Math.max(16, f * 1.25), 'letter-spacing': '.08em'}), hi);
+  const hS = mk('text', Object.assign(tStyle(ss, 700), {x: W / 2, y: yS, 'letter-spacing': '.08em'}), hi);
   hS.textContent = 'HIGH PRESSURE · HEAVY AIR';
-  [.2, .8].forEach(s => {
-    const x = W * s, y0 = H * .08, y1 = H * .28, a = H * .025;
+  [.3, .7].forEach(s => {
+    const x = W * s, y0 = yH - hs * .74, y1 = yH - 1, a = Math.max(4, H * .025);
     mk('path', {d: `M${x} ${y0} L${x} ${y1} M${x - a * .7} ${y1 - a} L${x} ${y1} L${x + a * .7} ${y1 - a}`, stroke: '#0a4fa8', 'stroke-width': Math.max(2, H * .007), fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, hi);
   });
   const poolLbl = mk('text', Object.assign(tStyle(Math.max(12, f * .85), 800), {x: W / 2, y: lerp(poolTop, floorY, .38), opacity: 0, stroke: '#00D451', 'stroke-width': 4, 'paint-order': 'stroke'}));
@@ -87,10 +89,10 @@ function draw(){
   const windG = mk('g', {opacity: windDone ? 1 : 0});
   const winds = [];
   for (let i = 0; i < 6; i++){
-    const y = H * (.27 + .022 * i * (i % 2 ? 1 : .6)), len = W * (.18 + .06 * (i % 3));
+    const y = Math.max(H * .27, yS + ss * .5) + H * .022 * i * (i % 2 ? 1 : .6), len = W * (.18 + .06 * (i % 3));
     winds.push(mk('path', {d: `M0 ${y} q${len / 2} ${-H * .015} ${len} 0`, stroke: '#10100c', 'stroke-width': Math.max(2, H * .005), fill: 'none', 'stroke-linecap': 'round', opacity: .8}, windG));
   }
-  const windLbl = mk('text', Object.assign(tStyle(Math.max(12, f * .8), 700), {x: W / 2, y: H * .37, stroke: '#00D451', 'stroke-width': 4, 'paint-order': 'stroke'}), windG);
+  const windLbl = mk('text', Object.assign(tStyle(Math.max(12, f * .8), 700), {x: W / 2, y: Math.max(H * .37, yS + ss * 1.3), stroke: '#00D451', 'stroke-width': 4, 'paint-order': 'stroke'}), windG);
   windLbl.textContent = 'wind skims the peaks';
   const r = Math.max(2.5, Math.min(W, H) * .011);
   const circles = P.map(() => mk('circle', {r, cx: 0, cy: 0}, dots));

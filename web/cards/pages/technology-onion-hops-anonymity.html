@@ -9,7 +9,7 @@
 #pic{position:absolute;inset:0;width:100%;height:100%;touch-action:none;overflow:visible}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display)}
-#why .body{font:500 max(1.8cqh,12px)/1.3 var(--body);overflow-wrap:break-word}
+#why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);overflow-wrap:break-word}
 #pk{cursor:grab}
 #pk:active{cursor:grabbing}
 </style>
@@ -21,7 +21,7 @@
     <p class="say" id="say">Drag your wrapped message onto relay 1, then try to trace it back.</p>
     <div id="why" class="gone">
       <p class="big">The trail breaks at every hop.</p>
-      <p class="body">Darknet traffic hops through several relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last relay, so ordinary IP tracing never reaches you.</p>
+      <p class="body">Darknet traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last one, so IP tracing never reaches you.</p>
     </div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Many encrypted hops, each knowing only its neighbours: nobody sees the whole path.</div>
     <div class="foot"><span class="src">Source · Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022).</span></div>
@@ -113,7 +113,9 @@ function draw(){
   const qm = Kit.mk('text', {x: N[0].x + bw/2 + 8, y: N[0].y, 'dominant-baseline': 'central',
     style: `font:700 ${fs}px var(--body);fill:${RED};opacity:0`}, svg);
   qm.textContent = 'trace lost: ?';
-  const stop = Kit.mk('text', {x: (N[3].x + N[2].x)/2, y: (N[3].y + N[2].y)/2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+  // The stop mark sits on the 2→3 link when the notes leave it room, and beside relay 3 when they do not.
+  const tightQ = H * .2 < fs * 3.4;
+  const stop = Kit.mk('text', {x: tightQ ? N[3].x + mw/2 + Math.max(12, r*.8) : (N[3].x + N[2].x)/2, y: tightQ ? N[3].y : (N[3].y + N[2].y)/2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
     style: `font:900 ${Math.max(18, r*1.1)}px var(--display);fill:${RED};paint-order:stroke;stroke:var(--c);stroke-width:5px;opacity:0`}, svg);
   stop.textContent = '?';
   // where to drop it on relay 1

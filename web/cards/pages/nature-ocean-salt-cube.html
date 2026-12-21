@@ -21,7 +21,7 @@
     <h2 class="q">If all the oceans' salt were one cube, how big would it be?</h2>
     <div class="stagebox" id="stage"><svg id="map" aria-label="Map of Sicily with a draggable block of salt"></svg></div>
     <p class="say" id="say">Drag the salt block onto Sicily and watch it rise.</p>
-    <div id="why" class="gone"><p class="big">265 km on each side</p><p class="body">Pile up every grain of salt dissolved in the seas and you get a cube about as wide as all of Sicily. Standing beside Etna, you would look up at a wall of salt.</p></div>
+    <div id="why" class="gone"><p class="big">265 km on each side</p><p class="body">Pile up all the salt dissolved in the seas and you get a cube about as wide as Sicily. Standing beside Etna, you would look up at a wall of salt.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The oceans hold an island-sized cube of salt: about 265 km a side.</div>
     <div class="foot"><span class="src">Source · Geopop, “Perché il sodio esplode a contatto con l’acqua? La reazione chimica spiegata con un esperimento” (YouTube, 2025)</span></div>
   </div>
@@ -60,7 +60,7 @@ function build() {
   E.etna = Kit.mk('g', {}, svg);
   Kit.mk('path', {d: `M${ex - f * .5},${ey} L${ex},${ey - f * .7} L${ex + f * .5},${ey} Z`, fill: k}, E.etna);
   // its name to the west of the cone, on the land, clear of the coast
-  const et = Kit.mk('text', {x: ex - f * .7, y: ey, 'text-anchor': 'end', fill: k, class: 'lbl', 'font-size': Math.max(10, f * .75)}, E.etna); et.textContent = 'Etna';
+  const et = Kit.mk('text', {x: ex - f * .7, y: ey, 'text-anchor': 'end', fill: k, class: 'lbl', 'font-size': Math.max(10, f * .75)}, E.etna); et.textContent = 'Etna'; E.et = et;
   E.ghost = Kit.mk('polygon', {points: pts([[TX, TN], [TX + SIDE, TN], [TX + SIDE, TN + SIDE], [TX, TN + SIDE]]), fill: 'none', stroke: k, 'stroke-width': Math.max(1.5, f * .12), 'stroke-dasharray': `${f * .5} ${f * .4}`, opacity: st.placed ? 0 : .7}, svg);
   E.cube = Kit.mk('g', {id: 'cube'}, svg);
   const sw2 = Math.max(1.5, f * .13);
@@ -68,6 +68,13 @@ function build() {
   E.east = Kit.mk('polygon', {fill: '#dfe7ee', 'fill-opacity': .9, stroke: k, 'stroke-width': sw2, 'stroke-linejoin': 'round'}, E.cube);
   E.top = Kit.mk('polygon', {fill: '#f6f9fc', 'fill-opacity': .92, stroke: k, 'stroke-width': sw2, 'stroke-linejoin': 'round'}, E.cube);
   E.name = Kit.mk('text', {'text-anchor': 'middle', fill: '#1a1a1a', class: 'lbl', 'font-size': Math.max(10, f * .85), 'pointer-events': 'none'}, E.cube); E.name.textContent = 'ALL OCEAN SALT';
+  // On a small cube the name goes on two lines, so it stays inside the face it is written on.
+  let nw = f * 8; try { nw = E.name.getComputedTextLength() || nw; } catch (e) {}
+  E.lines = null;
+  if (nw > SIDE * s - f * .8) {
+    E.name.textContent = '';
+    E.lines = ['ALL OCEAN', 'SALT'].map((w, i) => { const t = Kit.mk('tspan', {dy: i ? '1.15em' : '-.55em'}, E.name); t.textContent = w; return t; });
+  }
   E.dimB = Kit.mk('text', {'text-anchor': 'middle', fill: k, class: 'lbl', 'font-size': Math.max(10.5, f * 1.05)}, svg);
   E.dimV = Kit.mk('text', {'text-anchor': 'middle', fill: k, class: 'lbl', 'font-size': Math.max(10.5, f * 1.05)}, svg);
   E.cube.addEventListener('pointerdown', down);
@@ -84,6 +91,10 @@ function render() {
   const a = P(x + SIDE / 2, n + SIDE / 2, z), b = P(x + SIDE / 2, n, z / 2);
   E.name.setAttribute('x', a[0] + (b[0] - a[0]) * t);
   E.name.setAttribute('y', a[1] + (b[1] - a[1]) * t + f * .3);
+  if (E.lines) E.lines.forEach(l => l.setAttribute('x', a[0] + (b[0] - a[0]) * t));
+  // The island's names give way as the salt rises over them: seen through it they would cross its own.
+  const seen = st.placed ? Math.max(0, 1 - z / 60) : 1;
+  E.sic.setAttribute('opacity', seen); E.et.setAttribute('opacity', seen);
   const on = st.placed && z > 30;
   const [bx, by] = P(x + SIDE / 2, n, 0);
   E.dimB.setAttribute('x', bx); E.dimB.setAttribute('y', by + f * 1.4);

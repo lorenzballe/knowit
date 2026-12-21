@@ -35,7 +35,7 @@
 #go:disabled{opacity:.35;cursor:default}
 .answered .q{font-size:max(2.5cqh,15px)}
 /* The smallest phone at the end: everything stays, set a little tighter. */
-@container (max-height:500px){
+@container (max-height:520px){
   .answered .in{gap:1.5cqh}
   .answered .keep{padding:1.3cqh 4.5cqw}
   .answered .keep b{display:inline;margin:0 1.6cqw 0 0}
@@ -69,7 +69,7 @@
     <p class="say" id="say">Watch the crash. Then the clip goes away and you answer from memory, like a witness.</p>
     <button class="btn" id="go">Answer from memory</button>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Memory is rebuilt, not replayed. A question’s words can slip in.</div>
-    <div class="foot"><span class="src">Source · Loftus &amp; Palmer, J. Verbal Learn. Verbal Behav., 1974</span></div>
+    <div class="foot"><span class="src">Source · Loftus &amp; Palmer, 1974</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -213,7 +213,7 @@
     // A short box (the smallest phone) gets one line under each group instead of two.
     const tight = H < 190, head = 19, gap = tight ? 7 : Math.max(10, H * .05);
     // Top: the speed bars, about half the height, never closer than 15 a row.
-    const topH = Math.max(head + 5 * 15, (H - gap) * .5), rowH = (topH - head) / 5, barH = Math.max(7, Math.min(15, rowH * .55));
+    const topH = Math.max(head + 5 * (H < 170 ? 13 : 15), (H - gap) * .5), rowH = (topH - head) / 5, barH = Math.max(7, Math.min(15, rowH * .55));
     T(0, 11, 'MEAN SPEED GUESSED, BY VERB (MPH)', {'font-weight': 800, 'letter-spacing': '.06em', opacity: .6});
     // Room after the longest bar for its value and, on the reader's verb, their own guess.
     const top = Math.max(50, Math.ceil((speed || 0) / 10) * 10), lab = 70, x0 = lab, x1 = W - 60, sx = v => x0 + (x1 - x0) * v / top;

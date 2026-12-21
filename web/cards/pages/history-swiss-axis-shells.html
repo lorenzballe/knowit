@@ -6,12 +6,14 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;justify-content:center;gap:1.2cqh;flex:1;min-height:0}
-#pic{flex:1;min-height:0;width:100%;display:block;touch-action:manipulation}
+#pic{flex:1;min-height:132px;width:100%;display:block;touch-action:manipulation}
 #pic .dest{cursor:pointer}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .big{font:800 max(2.8cqh,17px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.85cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* once answered the question steps back, so the factory and its buyers keep their room */
+.card:has(#why:not(.gone)) .q{font-size:max(2.7cqh,15px)}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Pick one · how sure">
   <div class="in">
@@ -20,8 +22,7 @@
     <div class="stagebox" id="stage">
       <svg id="pic" aria-label="A Swiss factory and three possible buyers"></svg>
       <div id="why" class="gone">
-        <p class="big">Mostly Germany and Italy.</p>
-        <p class="body">Swiss industry exported munitions and arms above all to the Axis, and the central bank bought Reich gold without asking where it came from, though part was taken from occupied countries and Holocaust victims. A useful neutral was worth more to Hitler than an invaded one.</p>
+        <p class="body"><b>Mostly Germany and Italy.</b> And the Swiss central bank bought Reich gold, part of it taken from occupied countries and Holocaust victims.</p>
       </div>
     </div>
     <div id="sure"></div>

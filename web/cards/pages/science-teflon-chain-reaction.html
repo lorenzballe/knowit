@@ -17,7 +17,7 @@
 .lbl{font-family:var(--body)}
 .say{overflow-wrap:anywhere}
 .answered .q{font-size:max(2.3cqh,15px)}
-.answered .say{font-size:max(2.05cqh,14px)}
+.answered .say{font-size:max(2.05cqh,13.5px)}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Turn the dial · chain reaction">
   <div class="in">
@@ -77,9 +77,10 @@
     svg.innerHTML = '';
     const f = Kit.fitSvg(svg); W = f.W; H = f.H;
     fs = Math.max(12, Math.min(14, f.f || 13));
-    const CH = Math.min(Math.max(H * .34, fs * 8.2), fs * 11.5);
+    const tight = H < fs * 16;
+    const CH = tight ? fs * 6.9 : Math.min(Math.max(H * .34, fs * 8.2), fs * 11.5);
     top = fs * 2.2; bot = H - CH - fs * .4; FH = bot - top;
-    rh = FH / ROWS; d = Math.min(W / (2 * COLS + 1.6), rh / 2.3);
+    rh = FH / ROWS; d = Math.max(2, Math.min(W / (2 * COLS + 1.6), rh / 2.3));
     gap = d * .13; sw = Math.max(1.6, d * .1);
     x0 = W / 2 - (COLS - 1) * d; y0 = top + rh / 2;
     const ctl = bot + fs * 1.1;
@@ -138,7 +139,7 @@
     if (touched || Kit.calm) R.ring.setAttribute('opacity', 0);
 
     // The trade-off chart
-    const c0 = W * .58, c1 = W * .97, base = H - fs * 1.75, ctop = ctl + fs * 3;
+    const c0 = W * .58, c1 = W * .97, base = H - fs * 1.75, ctop = ctl + fs * (tight ? 2.5 : 3);
     R.base = base;
     R.y = d3.scaleLinear([0, N], [base, ctop]);
     R.xb = d3.scaleBand(['gas', 'chain'], [c0, c1]).padding(.3);
@@ -290,7 +291,7 @@
   function finish() {
     if (phase === 'done') return;
     phase = 'done'; Kit.haptic('success'); updateChart(Kit.calm ? 0 : 500);
-    say.innerHTML = 'High pressure broke one double bond. Each freed carbon grabbed the next TFE molecule, over and over, until all the gas was locked in long <b>polytetrafluoroethylene</b> chains: a slippery white powder.';
+    say.innerHTML = 'High pressure broke one double bond. Each freed carbon grabbed the next molecule until the gas was all <b>PTFE</b> chains: a white powder.';
     Kit.show('keep'); card.classList.add('answered');
     hdrText = 'PTFE powder';
     if (R.hdr) {

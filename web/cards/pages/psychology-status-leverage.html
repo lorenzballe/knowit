@@ -17,6 +17,7 @@
 .turn.over>.back{visibility:visible}
 .turn.over>.front{visibility:hidden}
 .kit-calm .turn,.kit-calm .turn>.face{transition:none}
+.back .keep{margin-top:4px}
 .stagebox{flex:1 1 auto;min-height:0;display:flex}
 #stage{margin-bottom:14px}
 .stagebox svg{flex:1;min-width:0;width:100%;height:100%;display:block;overflow:visible}
@@ -193,7 +194,7 @@ const Turn = {
   function writeMine() {
     const where = t < .34 ? 'close' : t > .66 ? 'far' : 'in the middle';
     const reply = t < .34 ? "Ask what he's actually offering." : t > .66 ? 'Watch the strings anyway.' : 'The card is blank. The strings are not.';
-    mine.innerHTML = `<b>You stood ${where}, ${myPct}% sure.</b> ${reply}`;
+    mine.innerHTML = `<b>You stood ${where}${myPct == null ? '' : `, ${myPct}% sure`}.</b> ${reply}`;
   }
 
   const sure = Kit.sure(sureEl, 'How firmly do you hold it?', pct => {

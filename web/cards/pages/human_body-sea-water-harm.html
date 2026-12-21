@@ -6,12 +6,12 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh;flex:1;min-height:0}
-#fig{flex:1;min-height:0;width:100%;display:block}
+#fig{flex:1;min-height:124px;width:100%;display:block}
 #row{display:flex;align-items:center;gap:3.5cqw}
 #drink{font:700 max(2.1cqh,14px)/1.1 var(--body);background:var(--k);color:var(--c);border:0;border-radius:99px;padding:1.5cqh 5cqw;cursor:pointer;flex:none}
 #step{font:600 max(1.9cqh,13px)/1.25 var(--body);margin:0;color:var(--k);overflow-wrap:anywhere}
 #why{display:flex;flex-direction:column;gap:1cqh}
-#why .big{margin:0}
+#why .big{margin:0;font-size:max(3cqh,18px);line-height:1.1}
 #why .body{margin:0;font:500 max(1.9cqh,13px)/1.3 var(--body)}
 .bg{fill:color-mix(in srgb,var(--k) 7%,transparent)}
 .bo{fill:none;stroke:var(--k);stroke-linejoin:round}
@@ -115,9 +115,12 @@ function draw() {
   G.wave = Kit.mk('path', {class: 'wave', 'stroke-width': Math.max(1.5, s * .006), d: wavePath(L.y)}, sg);
   const bo = Kit.mk('g', {class: 'bo', 'stroke-width': Math.max(2, s * .01)}, svg); shapes(bo, cx, top, s);
   G.eg = Kit.mk('g', {}, svg); eyes();
+  // the three names on the left keep a line each, however small the body is drawn
+  const gapL = Math.max(.14 * s, fs * 1.18), LY = {4: top + .1 * s - Math.max(0, gapL - .14 * s), 3: 0, 2: 0};
+  LY[3] = LY[4] + gapL; LY[2] = LY[3] + gapL;
   G.mks = MK.map((m, i) => {
     const g = Kit.mk('g', {}, svg);
-    const px = cx + m.x * s, py = top + m.y * s, lx = cx + m.side * .25 * s, ly = top + m.ly * s;
+    const px = cx + m.x * s, py = top + m.y * s, lx = cx + m.side * .25 * s, ly = i in LY ? LY[i] : top + m.ly * s;
     Kit.mk('path', {class: 'ln', d: `M${px} ${py}L${lx - m.side * 4} ${ly}`, 'stroke-width': 1.5}, g);
     const ring = Kit.mk('circle', {class: 'ring', cx: px, cy: py, r: s * .022, 'stroke-width': 2}, g);
     Kit.mk('circle', {class: 'mk', cx: px, cy: py, r: s * .018, 'stroke-width': 2}, g);

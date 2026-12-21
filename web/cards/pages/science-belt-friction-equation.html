@@ -10,6 +10,7 @@
 #formula small{font:600 max(1.5cqh,12px)/1.2 var(--body);color:var(--muted);display:block;margin-top:.4cqh}
 #formula sup{font-size:.7em}
 #svgbox{flex:1;min-height:0;position:relative}
+.card.done #svgbox{min-height:84px}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #read{display:flex;gap:3cqw;flex-shrink:0}
 .rb{flex:1;min-width:0;border-radius:1.6cqh;padding:.9cqh 3cqw;background:color-mix(in srgb,var(--k) 8%,transparent)}
@@ -24,7 +25,7 @@
 .say{overflow-wrap:anywhere}
 .card.done #formula small{display:none}
 .card.done #stage{gap:.6cqh}
-.card.done .rb{padding:.5cqh 3cqw;display:flex;align-items:baseline;justify-content:space-between;gap:2cqw;flex-wrap:wrap}
+.card.done .rb{padding:.5cqh 3cqw;display:flex;align-items:baseline;justify-content:space-between;gap:2cqw;flex-wrap:nowrap}
 .card.done .rb .n{font-size:max(2.2cqh,15px)}
 .card.done #turns{height:max(3cqh,24px)}
 </style>
@@ -36,13 +37,13 @@
       <div id="formula">T<sub>ship</sub> = T<sub>you</sub> · e<sup>μθ</sup><small>the belt friction equation · θ = angle wrapped (μ = 0.3 here)</small></div>
       <div id="svgbox"><svg id="svg"></svg></div>
       <div id="read">
-        <div class="rb"><span class="l">Ship pulls with</span><span class="n" id="nShip">10,000</span></div>
-        <div class="rb you"><span class="l">You hold it with</span><span class="n" id="nYou">10,000</span></div>
+        <div class="rb"><span class="l">Ship pulls</span><span class="n" id="nShip">10,000</span></div>
+        <div class="rb you"><span class="l">You hold</span><span class="n" id="nYou">10,000</span></div>
       </div>
       <div id="ctl"><span id="tl">0.0 turns</span><input data-drag id="turns" type="range" min="0" max="4" step="0.01" value="0" aria-label="Turns of rope around the bollard"></div>
     </div>
     <p class="say" id="say">Slide to wrap the rope more turns around the bollard.</p>
-    <div id="why" class="gone"><p class="body">Friction grips along every bit of rope touching the post, and each extra turn multiplies the grip again. So the hold grows exponentially with the angle wrapped: that's how a few turns on a yo-yo's axle let the string pull it back.</p></div>
+    <div id="why" class="gone"><p class="body">Friction grips along every bit of rope touching the post, and each extra turn multiplies the grip. So the hold grows exponentially with the angle wrapped.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Wrap angle multiplies grip: a few turns of rope can hold a ship.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)</span></div>
   </div>

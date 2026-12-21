@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{flex:1;min-height:0;display:flex;position:relative}
+#stage{flex:1;min-height:128px;display:flex;position:relative}
 #th{width:100%;height:100%;display:block;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(2cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
@@ -112,16 +112,18 @@ function draw() {
   E.knob.style.cssText = 'fill:var(--c);stroke:var(--k)';
 
   // labels on the right
-  const rx = W * 0.56;
-  E.lab1 = Kit.mk('text', {x: cx + tw / 2 + r * 0.5, y: yOf(550) + f * 0.6, 'font-size': Math.max(f * 1.7, 18), fill: HOT, opacity: 0, 'font-weight': 800}, svg);
+  // the answer beside its band, your guess under it: each given its own lines, whatever the height
+  const rx = W * 0.56, lx = cx + tw / 2 + Math.max(r * 0.9, 12), big = Math.max(f * 1.7, 18), vs = Math.max(f * 2.4, 28);
+  let y1 = yOf(550) + f * 0.6, y2 = y1 + Math.max(f * 1.5, 18);
+  let ry = S.rev ? Math.max(yOf(250), y2 + fs + 9) : yOf(250), vy = ry + Math.max(f * 2.6, 34);
+  const up = Math.max(0, vy - (H - 4)); y1 = Math.max(y1 - up, big); y2 -= up; ry -= up; vy -= up;
+  E.lab1 = Kit.mk('text', {x: lx, y: y1, 'font-size': big, fill: HOT, opacity: 0, 'font-weight': 800}, svg);
   E.lab1.style.fontFamily = 'var(--display)'; E.lab1.textContent = '500–600°C';
-  E.lab2 = Kit.mk('text', {x: cx + tw / 2 + r * 0.5, y: yOf(550) + f * 0.6 + Math.max(f * 1.5, 18), 'font-size': fs, opacity: 0, 'font-weight': 700}, svg);
+  E.lab2 = Kit.mk('text', {x: lx, y: y2, 'font-size': fs, opacity: 0, 'font-weight': 700}, svg);
   E.lab2.style.cssText = 'fill:var(--k);font-family:var(--body)'; E.lab2.textContent = 'the burning cloud';
-
-  const ry = yOf(250);
-  const cap = Kit.mk('text', {x: rx, y: ry, 'font-size': fs, 'font-weight': 700, 'letter-spacing': '.08em'}, svg);
+  const cap = Kit.mk('text', {x: S.rev ? lx : rx, y: ry, 'font-size': fs, 'font-weight': 700, 'letter-spacing': '.08em'}, svg);
   cap.style.cssText = 'fill:var(--k);font-family:var(--body);opacity:.65'; cap.textContent = 'YOUR GUESS';
-  E.val = Kit.mk('text', {x: rx, y: ry + Math.max(f * 2.6, 34), 'font-size': Math.max(f * 2.4, 28), 'font-weight': 800}, svg);
+  E.val = Kit.mk('text', {x: S.rev ? lx : rx, y: vy, 'font-size': vs, 'font-weight': 800}, svg);
   E.val.style.cssText = 'fill:var(--k);font-family:var(--display)';
 
   update();
