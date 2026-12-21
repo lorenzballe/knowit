@@ -82,6 +82,7 @@
   "done.tallMost": {"type": "count", "default": 125, "min": 100, "max": 125},
   "done.flipLift": {"type": "count", "default": 22, "min": 0, "max": 40},
   "done.wordsPlain": {"type": "count", "default": 1, "min": 0, "max": 1},
+  "skills.look": {"type": "count", "default": 2, "min": 1, "max": 2},
   "learn.coverLock": {"type": "count", "default": 0, "min": 0, "max": 1},
   "learn.merged": {"type": "count", "default": 1, "min": 0, "max": 1},
   "books.coverLock": {"type": "count", "default": 0, "min": 0, "max": 1},
