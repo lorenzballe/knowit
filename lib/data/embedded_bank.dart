@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612192355,
- "built": "2026-12-19T23:55:15Z",
+ "version": 202612211528,
+ "built": "2026-12-21T15:28:18Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -49745,49 +49745,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "food-shark-mercury-climb",
-   "topic": "food",
-   "genre": "food.fermentation",
-   "strand": "food.fermentation.food_safety",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "A mollusc, two fish, a shark. Where does the most mercury end up?",
-   "answer": "The shark. Mercury builds up along a food chain, so the biggest fish ends up holding the most. In high doses it can harm development, above all in children and in pregnancy. It is still fish, with benefits too.",
-   "move": "What builds up along a food chain ends up at the top.",
-   "keywords": [
-    "shark",
-    "mercury",
-    "methylmercury",
-    "food chain",
-    "pregnancy"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "mechanism",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A food chain picture showing a mollusc, two fish and a shark. The question asks where the most mercury ends up. Drag across the picture to pick an animal.",
-    "page": "pages/food-shark-mercury-climb.html?v=1027d141763d",
-    "bytes": 14828,
-    "thumbs": {
-     "front": "thumbs/food-shark-mercury-climb-front.webp?v=77588e2ca41e",
-     "back": "thumbs/food-shark-mercury-climb-back.webp?v=77588e2ca41e"
-    }
-   },
-   "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=Q2DWcy6skUs&t=810s",
-   "written": "2026-11-07"
-  },
-  {
    "id": "food-sourdough-1",
    "topic": "food",
    "genre": "food.bread_and_baking",
@@ -52368,49 +52325,6 @@ const String kEmbeddedBank = r'''
    "source_kind": "book",
    "reference": "Chase, Chartism: A New History, Manchester University Press, 2007, https://openlibrary.org/works/OL5091694W",
    "written": "2026-09-27"
-  },
-  {
-   "id": "history-alcatraz-dummy-heads-4",
-   "topic": "history",
-   "genre": "history.everyday_life",
-   "strand": "history.everyday_life.work",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How did they fool the guards for 6 months?",
-   "answer": "The prisoners made a fake head from soap, toilet paper, and the cement dust from their digging, then painted it pink with the paint kit. They placed it under the sheets in the dark. A guard's quick flashlight check saw what looked like a sleeping man, so the deception held for six months.",
-   "move": "A fake only has to survive the look it will actually get.",
-   "keywords": [
-    "alcatraz",
-    "prison escape",
-    "dummy head",
-    "night guard",
-    "flashlight"
-   ],
-   "era": "twentieth",
-   "region": "americas",
-   "hook": "mechanism",
-   "mood": "playful",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A dark bed with a sleeping shape under the sheets. Hold to shine a flashlight on the bed; release to move on. Asks: can a quick night check tell the sleeper from a fake head?",
-    "page": "pages/history-alcatraz-dummy-heads-4.html?v=1af0b44fd49b",
-    "bytes": 10524,
-    "thumbs": {
-     "front": "thumbs/history-alcatraz-dummy-heads-4-front.webp?v=c9c82ecd0a51",
-     "back": "thumbs/history-alcatraz-dummy-heads-4-back.webp?v=c9c82ecd0a51"
-    }
-   },
-   "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=Q8GEU8YQSiE&t=381s",
-   "written": "2026-11-03"
   },
   {
    "id": "history-alcatraz-spoon-wall",
@@ -69670,50 +69584,6 @@ const String kEmbeddedBank = r'''
    "source_kind": "book",
    "reference": "West & Luks, West's Respiratory Physiology: The Essentials, 10th edition, Wolters Kluwer, 2016, https://openlibrary.org/works/OL20724145W",
    "written": "2026-09-27"
-  },
-  {
-   "id": "human_body-coca-hunger-thirst",
-   "topic": "human_body",
-   "genre": "human_body.gut",
-   "strand": "human_body.gut.hunger_signals",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "Chewing coca leaves, how many hours do Potosí miners go without food or water?",
-   "answer": "In the Potosí silver mine, miners chew coca leaves to avoid eating and drinking, because the leaves make hunger and thirst go away. So they work 12 to 14 hour shifts on nothing. Coca doesn't feed the miners; it silences their hunger and thirst.",
-   "move": "Coca doesn't feed the miners; it silences their hunger and thirst.",
-   "keywords": [
-    "coca leaves",
-    "potosi",
-    "silver mine",
-    "miners",
-    "bolivia"
-   ],
-   "era": "recent",
-   "region": "americas",
-   "hook": "mechanism",
-   "mood": "sober",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Astute free card, titled Tap to count. It asks how many hours Potosí miners go without food or water while chewing coca leaves. A clock to tap, one tap per hour, with an inner ring for your guess and an outer ring for the miners.",
-    "graded": false,
-    "page": "pages/human_body-coca-hunger-thirst.html?v=125d5bb762e4",
-    "bytes": 8087,
-    "thumbs": {
-     "front": "thumbs/human_body-coca-hunger-thirst-front.webp?v=00fa89a4a4fd",
-     "back": "thumbs/human_body-coca-hunger-thirst-back.webp?v=00fa89a4a4fd"
-    }
-   },
-   "source": "Geopop, “Viaggio a Potosi, nella miniera d'argento boliviana: una realtá sconcertante” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=88cWsU7e7js&t=612s",
-   "written": "2026-11-03"
   },
   {
    "id": "human_body-collapse-outruns-brain",
@@ -94425,50 +94295,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-10-03"
   },
   {
-   "id": "life-giving-without-return",
-   "topic": "life",
-   "genre": "life.people",
-   "strand": "life.people.trust",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "One view: giving to people who give nothing back is foolish. Agree?",
-   "answer": "Both are right, about different people. For the view: giving again and again to someone who never returns anything costs you and teaches them to take. Against it: most trust starts with a gift nobody has repaid yet, and judging only the first round makes every act of generosity look like a bad deal.",
-   "move": "When I call a gift wasted, am I judging the person, or only the first round?",
-   "keywords": [
-    "generosity",
-    "trust",
-    "reciprocity",
-    "gift",
-    "giving"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "paradox",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "abstract",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A poll-style page titled 'Generous or foolish?' shows the view that giving to people who give nothing back is foolish. Readers Agree or Disagree, or slide a marker toward their side on whether the giver on the right is a fool.",
-    "graded": false,
-    "page": "pages/life-giving-without-return.html?v=9747c2849ade",
-    "bytes": 15380,
-    "thumbs": {
-     "front": "thumbs/life-giving-without-return-front.webp?v=305547e8f348",
-     "back": "thumbs/life-giving-without-return-back.webp?v=305547e8f348"
-    }
-   },
-   "source": "Diventare Strong, “Come Diventare Più STRONZI” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=2E4iMFRAhD4&t=1283s",
-   "written": "2026-11-07"
-  },
-  {
    "id": "life-good-enough-1",
    "topic": "life",
    "genre": "life.decisions",
@@ -107934,49 +107760,6 @@ const String kEmbeddedBank = r'''
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=cKRRHQStYH0&t=55s",
    "written": "2026-11-03"
-  },
-  {
-   "id": "medicine-alcohol-group-one",
-   "topic": "medicine",
-   "genre": "medicine.public_health",
-   "strand": "medicine.public_health.prevention",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "How sure is the cancer agency that alcohol causes cancer?",
-   "answer": "The agency puts alcohol in Group 1, carcinogenic to humans, alongside cigarette smoke: the evidence that it causes cancer is sufficient. So drinking raises the risk of some cancers.",
-   "move": "A ranking of evidence tells you how sure we are, not how much it hurts.",
-   "keywords": [
-    "alcohol",
-    "cancer",
-    "cigarette smoke",
-    "iarc",
-    "carcinogens"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "misconception",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A page asks where the cancer agency IARC places alcohol. A wine glass is dragged along a ranked scale of evidence groups, then revealed as Group 1, carcinogenic to humans, alongside cigarette smoke.",
-    "page": "pages/medicine-alcohol-group-one.html?v=bf63f4418dea",
-    "bytes": 16775,
-    "thumbs": {
-     "front": "thumbs/medicine-alcohol-group-one-front.webp?v=05f6f052ae42",
-     "back": "thumbs/medicine-alcohol-group-one-back.webp?v=05f6f052ae42"
-    }
-   },
-   "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=EE4KyY3lTGg&t=205s",
-   "written": "2026-11-08"
   },
   {
    "id": "medicine-alcohol-iceberg",
@@ -146897,49 +146680,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-10-03"
   },
   {
-   "id": "nature-pfas-everywhere-rain",
-   "topic": "nature",
-   "genre": "nature.weather",
-   "strand": "nature.weather.clouds",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What does 'planetary saturation' mean for PFAS?",
-   "answer": "PFAS leak into soil and groundwater, then spread through the whole water cycle. Because of this, there is no clean rain left. Rain anywhere, even on the remote Tibetan Plateau, carries unsafe levels of at least four PFAS species.",
-   "move": "Planetary saturation: PFAS are in the rain everywhere, not just near factories.",
-   "keywords": [
-    "pfas",
-    "rain",
-    "groundwater",
-    "tibetan plateau",
-    "water cycle"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "mechanism",
-   "mood": "dark",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Global map with rain clouds labeled with PFAS counts. Drag the cloud over a place and let it rain. The page asks what 'planetary saturation' means for PFAS.",
-    "page": "pages/nature-pfas-everywhere-rain.html?v=205841d08440",
-    "bytes": 10196,
-    "thumbs": {
-     "front": "thumbs/nature-pfas-everywhere-rain-front.webp?v=184a059b4e8b",
-     "back": "thumbs/nature-pfas-everywhere-rain-back.webp?v=184a059b4e8b"
-    }
-   },
-   "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=2610s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "nature-planting-trees-claims-1",
    "topic": "nature",
    "genre": "nature.trees_and_forests",
@@ -149381,49 +149121,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "nature-spider-rock-gift",
-   "topic": "nature",
-   "genre": "nature.evolution",
-   "strand": "nature.evolution.natural_selection",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What does a male Pisaura mirabilis do if it has no prey?",
-   "answer": "Males court females with a gift of prey wrapped in silk. If a male finds nothing edible, he balls silk around a small bit of rock or earth and offers that instead.",
-   "move": "No prey? A silk-wrapped stone still gets offered as a gift.",
-   "keywords": [
-    "pisaura mirabilis",
-    "spider",
-    "courtship",
-    "silk",
-    "gift"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "story",
-   "mood": "playful",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Card titled The rock gift, asking what a male Pisaura mirabilis spider does if it has no prey. Shows a male spider holding a silk-wrapped rock to offer a female. Tap the male, his gift and the female.",
-    "page": "pages/nature-spider-rock-gift.html?v=e31b0296b271",
-    "bytes": 10105,
-    "thumbs": {
-     "front": "thumbs/nature-spider-rock-gift-front.webp?v=a34b751de71f",
-     "back": "thumbs/nature-spider-rock-gift-back.webp?v=a34b751de71f"
-    }
-   },
-   "source": "Geopop, “Ragnatele in 3D: ecco come fanno i ragni a crearle così geometriche, letali e resistenti” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=_Uch42IMwbM&t=172s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "nature-spineless-peyote-defense",
    "topic": "nature",
    "genre": "nature.evolution",
@@ -149909,48 +149606,6 @@ const String kEmbeddedBank = r'''
    "reference": "Pugh, Tides, Surges and Mean Sea-Level, John Wiley & Sons, 1987",
    "written": "2026-09-27",
    "disabled": true
-  },
-  {
-   "id": "nature-super-caldera-violence",
-   "topic": "nature",
-   "genre": "nature.systems_thinking",
-   "strand": "nature.systems_thinking.chain_reactions",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why can a flat caldera out-blast the tallest explosive volcano?",
-   "answer": "A super caldera barely shows on the surface, so its power stays hidden. A huge magma chamber sits beneath it. When it erupts, the ground above collapses into the emptying chamber and everything blows out at once, releasing energy orders of magnitude beyond an ultra-plinian eruption.",
-   "move": "Violence is set by the chamber below, not the mountain above.",
-   "keywords": [
-    "caldera",
-    "magma chamber",
-    "super caldera",
-    "ultra-plinian eruption"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "paradox",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Two eruption options: the tall explosive volcano or the flat caldera. The question asks which to erupt first and why the flat caldera can out-blast the taller mountain.",
-    "page": "pages/nature-super-caldera-violence.html?v=c3dfd7221bdd",
-    "bytes": 9000,
-    "thumbs": {
-     "front": "thumbs/nature-super-caldera-violence-front.webp?v=5c83551264b7",
-     "back": "thumbs/nature-super-caldera-violence-back.webp?v=5c83551264b7"
-    }
-   },
-   "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=7GaeRnYefws&t=227s",
-   "written": "2026-11-03"
   },
   {
    "id": "nature-supercooled-bottle",
@@ -186189,50 +185844,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "psychology-rage-steel-balloon",
-   "topic": "psychology",
-   "genre": "psychology.emotions",
-   "strand": "psychology.emotions.anger",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "One view: does raging at someone reveal weakness, not strength?",
-   "answer": "Rage can hide a void or carry a cause. Supporters say people who can win with skill or reasons rarely explode, so rage fills a gap, like a steel balloon: hard outside, empty inside. Opponents say anger at a real wrong can be fair. The tell isn't volume but having no other lever.",
-   "move": "The tell isn't the volume, it's having no other lever.",
-   "keywords": [
-    "rage",
-    "anger",
-    "insecurity",
-    "raised_voice",
-    "steel_balloon"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "misconception",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A point-of-view card asking whether raging at someone reveals weakness rather than strength. The reader drags a dot to show where they stand on the view, with arguments for and against shown beside it. It closes by asking: the last time I raised my voice, was it a choice, or the only lever I had left?",
-    "graded": false,
-    "page": "pages/psychology-rage-steel-balloon.html?v=dc0a8f83ae86",
-    "bytes": 15564,
-    "thumbs": {
-     "front": "thumbs/psychology-rage-steel-balloon-front.webp?v=98d265c0417d",
-     "back": "thumbs/psychology-rage-steel-balloon-back.webp?v=98d265c0417d"
-    }
-   },
-   "source": "Diventare Strong, “7 Errori Che Ti Fanno Apparire INSICURO e Come Risolvere In Dettaglio” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=SAcaFzEQx0w",
-   "written": "2026-11-07"
-  },
-  {
    "id": "psychology-reading-faces-1",
    "topic": "psychology",
    "genre": "psychology.other_people",
@@ -200744,49 +200355,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "science-grape-plasma",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why does a grape in a microwave produce plasma?",
-   "answer": "A grape in a microwave produces plasma because the microwave's electric field pours energy into the water vapor inside the grape and rips electrons off its molecules. Those free electrons make the gas conduct electricity, and a gas that conducts this way is plasma.",
-   "move": "Plasma is a gas energized until its electrons are ripped free.",
-   "keywords": [
-    "grape",
-    "microwave",
-    "plasma",
-    "electron",
-    "veritasium"
-   ],
-   "era": "recent",
-   "region": "none",
-   "hook": "puzzle",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Interactive page titled PULL APART asking why a grape in a microwave produces plasma. A glow covers the grape, and the reader drags up to pull the glow apart layer by layer to reveal the explanation.",
-    "page": "pages/science-grape-plasma.html?v=493f9c3cf41a",
-    "bytes": 19081,
-    "thumbs": {
-     "front": "thumbs/science-grape-plasma-front.webp?v=b1ce7e2592fe",
-     "back": "thumbs/science-grape-plasma-back.webp?v=b1ce7e2592fe"
-    }
-   },
-   "source": "Veritasium, “Make Plasma With Grapes In The Microwave!” (YouTube, 2011)",
-   "reference": "https://www.youtube.com/watch?v=RwTjsRt0Fzo",
-   "written": "2026-11-03"
-  },
-  {
    "id": "science-grape-plasma-ions",
    "topic": "science",
    "genre": "science.physics",
@@ -202255,49 +201823,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "science-ice-hexagon-holes",
-   "topic": "science",
-   "genre": "science.cold_and_heat",
-   "strand": "science.cold_and_heat.why_ice_floats",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why is ice less dense than liquid water?",
-   "answer": "When water freezes, its molecules lock into hexagons with an oxygen atom at each of the six corners. Inside each hexagon there is empty space where no other molecule fits. Same molecules, more room: so ice is less dense.",
-   "move": "Ice is light for its size because its hexagons are full of empty space.",
-   "keywords": [
-    "ice",
-    "liquid water",
-    "hexagon",
-    "oxygen",
-    "density"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Animated water molecules locking into a hexagonal ice lattice, with an empty gap inside each hexagon. The heading asks: why is ice less dense than liquid water? A tap on the water freezes it.",
-    "page": "pages/science-ice-hexagon-holes.html?v=1b428093d044",
-    "bytes": 10910,
-    "thumbs": {
-     "front": "thumbs/science-ice-hexagon-holes-front.webp?v=2d16bd95d5c4",
-     "back": "thumbs/science-ice-hexagon-holes-back.webp?v=2d16bd95d5c4"
-    }
-   },
-   "source": "Geopop, “QUAL É LA DIFFERENZA TRA EVAPORAZIONE ED EBOLLIZIONE?” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=hONNm8Bzc-Y&t=69s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "science-ice-lifts-gibraltar",
    "topic": "science",
    "genre": "science.physics",
@@ -202443,49 +201968,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "science-india-hits-eurasia",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What collision built the Himalaya, and why is it the tallest chain?",
-   "answer": "India moved north at a remarkable speed and crashed head-on into Eurasia. The crust at the impact had nowhere to go but up, so it crumpled and piled into the Himalaya, the tallest chain on Earth.",
-   "move": "The Himalaya is the scar of India smashing violently into Eurasia.",
-   "keywords": [
-    "himalaya",
-    "india",
-    "eurasia",
-    "tectonics",
-    "collision"
-   ],
-   "era": "timeless",
-   "region": "asia",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Animated cross-section of the crust: drag India north into Eurasia and watch the rock crumple and rise into the Himalaya. Asks what collision built the Himalaya and why it is the tallest chain.",
-    "page": "pages/science-india-hits-eurasia.html?v=5622a0a95674",
-    "bytes": 7110,
-    "thumbs": {
-     "front": "thumbs/science-india-hits-eurasia-front.webp?v=c9b4e13d6f55",
-     "back": "thumbs/science-india-hits-eurasia-back.webp?v=c9b4e13d6f55"
-    }
-   },
-   "source": "Geopop, “Vi mostro cosa è sepolto sotto lo Stretto di Messina - la geologia tra Calabria e Sicilia” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=zDIbAY7Br5k&t=308s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "science-indium-traps",
    "topic": "science",
    "genre": "science.physics",
@@ -202526,49 +202008,6 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-inertia-car-push",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.why_things_fall",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why is a parked car so hard to push on a level road?",
-   "answer": "A car has a lot of inertia: it resists any change in its motion, so getting it rolling takes a big force. On a level road you are not lifting it, because the road holds its weight. Swapping it for a cart gives the same push, but the car barely creeps.",
-   "move": "Weight makes a thing hard to lift; inertia makes it hard to push.",
-   "keywords": [
-    "inertia",
-    "car",
-    "mass",
-    "weight",
-    "level road"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "puzzle",
-   "mood": "playful",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A card asking why a parked car is so hard to push on a level road. It has a HOLD TO PUSH control and a note that swapping the car for a cart gives the same push, but the car barely creeps.",
-    "page": "pages/science-inertia-car-push.html?v=4c6f66e12508",
-    "bytes": 12337,
-    "thumbs": {
-     "front": "thumbs/science-inertia-car-push-front.webp?v=82a06a8d3dc6",
-     "back": "thumbs/science-inertia-car-push-back.webp?v=82a06a8d3dc6"
-    }
-   },
-   "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
-   "reference": "https://www.youtube.com/watch?v=_Z0X0yE8Ioc&t=158s",
    "written": "2026-11-03"
   },
   {
@@ -205086,91 +204525,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "science-magnet-fake-diamonds",
-   "topic": "science",
-   "genre": "science.materials",
-   "strand": "science.materials.steel",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why can a magnet catch some fake diamonds but not real ones?",
-   "answer": "Many lab-made diamonds are produced by HPHT, a high-pressure, high-temperature process that uses added metals. Those metals make the stone magnetic, so it jumps to a magnet. A real diamond stays put.",
-   "move": "A diamond that jumps to a magnet was likely made in a lab.",
-   "keywords": [
-    "diamonds",
-    "magnets",
-    "lab_diamonds",
-    "hpht",
-    "gemstones"
-   ],
-   "era": "recent",
-   "region": "none",
-   "hook": "practical",
-   "mood": "practical",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Five diamond images on screen. The reader drags a magnet across them and sees which ones jump to it. The question asks why a magnet catches some fake diamonds but not real ones.",
-    "page": "pages/science-magnet-fake-diamonds.html?v=b530e5271b9f",
-    "bytes": 7611,
-    "thumbs": {
-     "front": "thumbs/science-magnet-fake-diamonds-front.webp?v=8e882d6ee466",
-     "back": "thumbs/science-magnet-fake-diamonds-back.webp?v=8e882d6ee466"
-    }
-   },
-   "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=5RAJM6Yi5wc",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-magnetic-plasma-cage",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How is plasma held without touching any wall?",
-   "answer": "Plasma at millions of degrees would wreck any material it touched, so nothing solid holds it. Instead, a complex system of magnetic fields keeps it isolated from the walls and under control.",
-   "move": "In a fusion reactor, the real wall is made of magnetic fields.",
-   "keywords": [
-    "nuclear fusion",
-    "plasma",
-    "magnetic fields",
-    "fusion reactor"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "mixed",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "A ring-shaped reactor view with a button to release hot plasma into the ring and a switch to turn on the magnets. It asks how plasma is held without touching any wall, and invites you to watch the wall as the plasma is released.",
-    "page": "pages/science-magnetic-plasma-cage.html?v=0e5457752646",
-    "bytes": 9793,
-    "thumbs": {
-     "front": "thumbs/science-magnetic-plasma-cage-front.webp?v=662ffb274769",
-     "back": "thumbs/science-magnetic-plasma-cage-back.webp?v=662ffb274769"
-    }
-   },
-   "source": "Geopop, “Fusione nucleare: quando terminerà il progetto ITER e avremo i primi reattori a energia pulita?” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=MFSwkFK7_ws&t=199s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "science-magnetic-seafloor-stripes",
    "topic": "science",
    "genre": "science.how_science_knows",
@@ -205427,50 +204781,6 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Misconceptions About Falling Objects” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=_mCC-68LyZM&t=169s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-maxwell-light-wave",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "What did Maxwell discover light is actually made of?",
-   "answer": "In the 1860s and 70s, Maxwell realised that light is an electric field and a magnetic field oscillating together. The two fields stand at right angles to each other and travel forward as one electromagnetic wave.",
-   "move": "Light is electric and magnetic fields waving together, at right angles, moving forward.",
-   "keywords": [
-    "maxwell",
-    "light",
-    "electromagnetic wave",
-    "electric field",
-    "magnetic field"
-   ],
-   "era": "nineteenth",
-   "region": "europe",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A wave of light's electric field is shown in the top strip. The reader is asked to draw the magnetic field in the lower strip. The two fields stand at right angles and travel forward together as one wave.",
-    "graded": false,
-    "page": "pages/science-maxwell-light-wave.html?v=900423f20916",
-    "bytes": 8634,
-    "thumbs": {
-     "front": "thumbs/science-maxwell-light-wave-front.webp?v=66c87457fb20",
-     "back": "thumbs/science-maxwell-light-wave-back.webp?v=66c87457fb20"
-    }
-   },
-   "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=194s",
    "written": "2026-11-03"
   },
   {
@@ -205813,48 +205123,6 @@ const String kEmbeddedBank = r'''
    "source_kind": "institution",
    "reference": "https://emergency.cdc.gov/agent/chlorine/basics/facts.asp",
    "written": "2026-09-26"
-  },
-  {
-   "id": "science-moon-water-land",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.gravity",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why does the Moon affect water more than land?",
-   "answer": "The Moon pulls on the whole Earth, but liquid particles can flow, so the sea piles up into a bulge. Solid ground is locked together and barely moves. That is why tides show up in the sea.",
-   "move": "Water can flow, so it piles up under the Moon; rock can't.",
-   "keywords": [
-    "moon",
-    "tides",
-    "sea",
-    "earth"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Two side-by-side views of Earth under the Moon's pull: water bulging up toward the Moon, and solid ground that barely moves. Asks why the Moon affects water more than land.",
-    "page": "pages/science-moon-water-land.html?v=08f4663626f6",
-    "bytes": 9673,
-    "thumbs": {
-     "front": "thumbs/science-moon-water-land-front.webp?v=1ea9b87c9096",
-     "back": "thumbs/science-moon-water-land-back.webp?v=1ea9b87c9096"
-    }
-   },
-   "source": "Geopop, “Mont Saint-Michel: la magia delle maree di oltre 10 metri” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=jlAFmfMFSDE&t=82s",
-   "written": "2026-11-03"
   },
   {
    "id": "science-motogp-braking-zone",
@@ -207578,49 +206846,6 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OSECBud3lD4&t=267s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-pollen-climate-diary",
-   "topic": "science",
-   "genre": "science.how_science_knows",
-   "strand": "science.how_science_knows.experiments",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why is pollen a reliable indicator of past environments?",
-   "answer": "Pollen grains are produced in huge numbers and spread widely. Some survive intact for millions of years, preserved in old mud. Because they come from the plants that grew nearby, they keep a record of the vegetation that once existed.",
-   "move": "Old mud is a diary of plants, written in pollen.",
-   "keywords": [
-    "pollen",
-    "plants",
-    "mud",
-    "vegetation",
-    "climate"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A timeline you drag to follow a grain of pollen through deep time, under the question: why is pollen a reliable indicator of past environments? Dragging moves the grain along the timeline.",
-    "page": "pages/science-pollen-climate-diary.html?v=060b776ca68f",
-    "bytes": 12238,
-    "thumbs": {
-     "front": "thumbs/science-pollen-climate-diary-front.webp?v=843d787977a1",
-     "back": "thumbs/science-pollen-climate-diary-back.webp?v=843d787977a1"
-    }
-   },
-   "source": "Geopop, “La Sicilia non era un'isola e Sardegna e Corsica si toccavano: l'ultima era glaciale in Italia” (YouTube, 2023)",
-   "reference": "https://www.youtube.com/watch?v=JM-n3IqZRCo&t=218s",
    "written": "2026-11-03"
   },
   {
@@ -211262,49 +210487,6 @@ const String kEmbeddedBank = r'''
    "source_kind": "institution",
    "reference": "https://www.usgs.gov/special-topics/water-science-school/science/100-year-flood",
    "written": "2026-09-26"
-  },
-  {
-   "id": "science-rock-atom-clocks",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.quantum",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How can a rock tell us how old it is?",
-   "answer": "Rocks hold unstable atoms that slowly turn into stable ones. Compare how many have turned with how many are left, and you know how much time has passed. Some atoms take millions of years, others thousands, minutes or a fraction of a second.",
-   "move": "Unstable vs stable atoms in a rock: a clock that started when it formed.",
-   "keywords": [
-    "rocks",
-    "radioactive decay",
-    "isotopes",
-    "geology",
-    "earth's age"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Rock clocks: drag a time slider until a fresh rock's mix of unstable and stable atoms matches a found rock's mix. The matching time shows how old the found rock is.",
-    "page": "pages/science-rock-atom-clocks.html?v=3c9c7f0c46ff",
-    "bytes": 11229,
-    "thumbs": {
-     "front": "thumbs/science-rock-atom-clocks-front.webp?v=17a22c4c6d4d",
-     "back": "thumbs/science-rock-atom-clocks-back.webp?v=17a22c4c6d4d"
-    }
-   },
-   "source": "Geopop, “▶️ LE ERE GEOLOGICHE: COME DIAVOLO LE ABBIAMO RICOSTRUITE? |GeologiaPOP” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=VOvkzSDR2Tg&t=107s",
-   "written": "2026-11-03"
   },
   {
    "id": "science-rock-restoration",
@@ -216042,49 +215224,6 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=4103s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-vibration-chain",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How does your voice's energy reach a wine glass?",
-   "answer": "Your vocal cords vibrate and shake the air. The air then shakes the glass. The glass shakes most when you sing its own note.",
-   "move": "Sound is a vibration handed on: from cords, to air, to glass.",
-   "keywords": [
-    "vocal cords",
-    "wine glass",
-    "sound waves",
-    "air",
-    "resonance"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A row of three icons, vocal cords, air, and a wine glass, joined by arrows, under the question: how does a voice's energy reach a wine glass? A low-to-high scale sits above the diagram.",
-    "page": "pages/science-vibration-chain.html?v=71a0a3c4e227",
-    "bytes": 10916,
-    "thumbs": {
-     "front": "thumbs/science-vibration-chain-front.webp?v=c303ad410769",
-     "back": "thumbs/science-vibration-chain-back.webp?v=c303ad410769"
-    }
-   },
-   "source": "Geopop, “Si può rompere un calice di vetro solo con la voce?” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=w7MQKNWAlpA",
    "written": "2026-11-03"
   },
   {
@@ -222504,50 +221643,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "space-flat-earth-challenge",
-   "topic": "space",
-   "genre": "space.space_and_life_on_earth",
-   "strand": "space.space_and_life_on_earth.earth_from_above",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "How to prove Earth is round to a Flat Earth believer?",
-   "answer": "The joke plan: build a big, comfortable ship with sofas, hot chocolate and Wi-Fi, and invite flat-Earth believers aboard. Once in orbit, they see the ball for themselves, since the curve is too huge to notice from the ground. Then they are sent straight on to Mars, where, the joke goes, it is flat too.",
-   "move": "Earth looks flat only because you stand so close to it.",
-   "keywords": [
-    "flat earth",
-    "elon musk",
-    "orbit",
-    "mars",
-    "geopop"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "misconception",
-   "mood": "playful",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "A cartoon spaceship with Wi-Fi and hot chocolate flies past a flat Earth and a flat Mars. The question asks how to prove Earth is round to a flat-Earth believer. Four plan steps are shown to tap in the order you would do them.",
-    "graded": false,
-    "page": "pages/space-flat-earth-challenge.html?v=7eef11d0a766",
-    "bytes": 12091,
-    "thumbs": {
-     "front": "thumbs/space-flat-earth-challenge-front.webp?v=c4c1b64ea204",
-     "back": "thumbs/space-flat-earth-challenge-back.webp?v=c4c1b64ea204"
-    }
-   },
-   "source": "Geopop, “▶️TERRA PIATTA, IENE, TERRAPIATTISTI: MESSAGGIO A ELON MUSK |GeologiaPOP🌍” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=Y9H-52XGLhg&t=60s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "space-four-copies",
    "topic": "space",
    "genre": "space.think_at_scale",
@@ -223372,49 +222467,6 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=225s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "space-gravity-curved-spacetime",
-   "topic": "space",
-   "genre": "space.black_holes",
-   "strand": "space.black_holes.event_horizons",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What is a black hole's gravity, really?",
-   "answer": "A black hole's gravity is not a force but curved spacetime. Enormous mass packed into enormous density bends spacetime so much that light follows the curve. Bend it enough and no path leads back out, which is why the hole is black.",
-   "move": "Gravity is not a force: it is curved spacetime.",
-   "keywords": [
-    "black hole",
-    "spacetime",
-    "gravity",
-    "light",
-    "density"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A grid drawn as warped spacetime, with a light path. Drag right to pack more mass into less space and watch the light bend until no path leads back out. Asks what a black hole's gravity really is.",
-    "page": "pages/space-gravity-curved-spacetime.html?v=fba8c769dc22",
-    "bytes": 8777,
-    "thumbs": {
-     "front": "thumbs/space-gravity-curved-spacetime-front.webp?v=d0cebe8f1cfb",
-     "back": "thumbs/space-gravity-curved-spacetime-back.webp?v=d0cebe8f1cfb"
-    }
-   },
-   "source": "Geopop, “Cosa succederebbe se la terra entrasse in un buco nero?” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=DZJ1sHAvsu8&t=139s",
    "written": "2026-11-03"
   },
   {
@@ -250949,49 +250001,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "technology-iter-eiffel-weight",
-   "topic": "technology",
-   "genre": "technology.where_things_come_from",
-   "strand": "technology.where_things_come_from.factories",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "How many Eiffel Towers does the ITER fusion machine weigh?",
-   "answer": "The ITER tokamak weighs about 23,000 tonnes, and the Eiffel Tower weighs about 8,000. Stacking the tower nearly three times gets you to one machine, so the answer is almost 3 towers.",
-   "move": "ITER ≈ 23,000 t: nearly three Eiffel Towers in one machine.",
-   "keywords": [
-    "iter",
-    "tokamak",
-    "eiffel_tower",
-    "fusion_energy"
-   ],
-   "era": "recent",
-   "region": "europe",
-   "hook": "number",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Multiple-choice quiz asking how many Eiffel Towers the ITER fusion machine weighs, with four options: about 1, about 3, about 10, and almost 3 towers. The reader picks one, then rates how sure they are.",
-    "graded": false,
-    "page": "pages/technology-iter-eiffel-weight.html?v=f8916edda55d",
-    "bytes": 7674,
-    "thumbs": {
-     "front": "thumbs/technology-iter-eiffel-weight-front.webp?v=a2851ef1363b",
-     "back": "thumbs/technology-iter-eiffel-weight-back.webp?v=a2851ef1363b"
-    }
-   },
-   "source": "Geopop, “Fusione nucleare: quando terminerà il progetto ITER e avremo i primi reattori a energia pulita?” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=MFSwkFK7_ws&t=288s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "technology-kids-and-screens-1",
    "topic": "technology",
    "genre": "technology.tech_and_society",
@@ -252894,49 +251903,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "technology-motogp-power-weight",
-   "topic": "technology",
-   "genre": "technology.batteries",
-   "strand": "technology.batteries.electric_cars",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "estimation",
-   "question": "What power would a 1,300 kg car need to accelerate like a MotoGP bike?",
-   "answer": "Drag power bricks onto a 1,300 kg car until it pulls like a MotoGP bike. Rossi reckons about 2,000 hp, later saying more or less 1,800 hp. His 168 kg is dry weight; with fluids he counts about 175 kg, which lowers the car's figure.",
-   "move": "Halving the weight does what doubling the engine does: compare power per kilo, never power alone.",
-   "keywords": [
-    "motogp",
-    "horsepower",
-    "motorcycle",
-    "acceleration",
-    "power-to-weight"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "number",
-   "mood": "wonder",
-   "numeracy": 2,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A MotoGP bike and a heavy 1,300 kg car side by side. Drag 100 hp power bricks onto the car until it pulls like the bike. How much power does the car need?",
-    "page": "pages/technology-motogp-power-weight.html?v=4bc341d3804d",
-    "bytes": 18963,
-    "thumbs": {
-     "front": "thumbs/technology-motogp-power-weight-front.webp?v=4a36f8d304fc",
-     "back": "thumbs/technology-motogp-power-weight-back.webp?v=4a36f8d304fc"
-    }
-   },
-   "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=96s",
-   "written": "2026-11-08"
-  },
-  {
    "id": "technology-neutral-temperature-welding",
    "topic": "technology",
    "genre": "technology.where_things_come_from",
@@ -254673,49 +253639,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-09-27"
   },
   {
-   "id": "technology-rbmk-crane-dome",
-   "topic": "technology",
-   "genre": "technology.old_machines",
-   "strand": "technology.old_machines.lessons_from_failures",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why did Chernobyl's reactor have no strong containment dome over it?",
-   "answer": "The RBMK was also built to make military plutonium. Pulling out the fuel where plutonium formed, without stopping the reactor, needed a huge crane above the core. A dome big enough to cover that crane would have been enormous and far too costly, so it was left out.",
-   "move": "Refuelling non-stop for plutonium meant a giant crane, and no dome to cover it.",
-   "keywords": [
-    "chernobyl",
-    "rbmk_reactor",
-    "plutonium",
-    "containment_dome",
-    "refuelling"
-   ],
-   "era": "twentieth",
-   "region": "europe",
-   "hook": "mechanism",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Card asking why Chernobyl's reactor had no strong containment dome. Two choices: Stop to refuel, or Refuel while running. A slider lets the reader slide right to let the reactor swap fuel without stopping.",
-    "page": "pages/technology-rbmk-crane-dome.html?v=7355b314e6c5",
-    "bytes": 9940,
-    "thumbs": {
-     "front": "thumbs/technology-rbmk-crane-dome-front.webp?v=d10c3d12a7cd",
-     "back": "thumbs/technology-rbmk-crane-dome-back.webp?v=d10c3d12a7cd"
-    }
-   },
-   "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=ksyOBogBKvc&t=933s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "technology-recycling-1",
    "topic": "technology",
    "genre": "technology.batteries",
@@ -256086,48 +255009,6 @@ const String kEmbeddedBank = r'''
    "written": "2026-11-03"
   },
   {
-   "id": "technology-solar-depot-grid",
-   "topic": "technology",
-   "genre": "technology.batteries",
-   "strand": "technology.batteries.charging",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "What two jobs does the depot's 30 kW solar system do?",
-   "answer": "The depot's 30 kW solar system charges the train, then sells the rest. With its storage batteries it quickly recharges the whole convoy. What the train can't take is sold to the local grid, so the depot works as a small power plant.",
-   "move": "Panels with one user waste what that user can't take. A second buyer, the grid, puts the rest to work.",
-   "keywords": [
-    "solar-depot",
-    "solar-roof",
-    "storage-batteries",
-    "local-grid"
-   ],
-   "era": "recent",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "practical",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Depot roof with solar panels and arrows showing energy flowing to a train and to the grid. It asks what two jobs the 30 kW system does; drag the sun across the day to watch the train charge.",
-    "page": "pages/technology-solar-depot-grid.html?v=9e07b7c6ca39",
-    "bytes": 21138,
-    "thumbs": {
-     "front": "thumbs/technology-solar-depot-grid-front.webp?v=dfd953538145",
-     "back": "thumbs/technology-solar-depot-grid-back.webp?v=dfd953538145"
-    }
-   },
-   "source": "Geopop, “Il primo treno solare” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=1famKvkfFKM&t=47s",
-   "written": "2026-11-08"
-  },
-  {
    "id": "technology-solar-oil-eroi",
    "topic": "technology",
    "genre": "technology.where_things_come_from",
@@ -256167,49 +255048,6 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=VTtMdKzQn48&t=465s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "technology-solar-train-drivetrain",
-   "topic": "technology",
-   "genre": "technology.batteries",
-   "strand": "technology.batteries.lithium",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What replaced the diesel engine in the Byron Bay Solar Train?",
-   "answer": "One diesel engine came out. A lithium‑ion battery pack, power inverters and electric traction motors went in, so the train runs on electricity alone. The second diesel stayed, partly to balance the weight.",
-   "move": "Battery, inverters and traction motors together do the diesel's job, electrically.",
-   "keywords": [
-    "byron-bay",
-    "solar-train",
-    "diesel-engine",
-    "lithium-ion-battery",
-    "traction-motors"
-   ],
-   "era": "recent",
-   "region": "oceania",
-   "hook": "mechanism",
-   "mood": "practical",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A train diagram with two diesel engines. The user can tap or drag the first diesel engine out of the train. The question asks what replaced the diesel engine in the Byron Bay Solar Train. The answer shows a lithium-ion battery pack, power inverters and electric traction motors.",
-    "page": "pages/technology-solar-train-drivetrain.html?v=035a5cfc0ef8",
-    "bytes": 12568,
-    "thumbs": {
-     "front": "thumbs/technology-solar-train-drivetrain-front.webp?v=29209cc644d9",
-     "back": "thumbs/technology-solar-train-drivetrain-back.webp?v=29209cc644d9"
-    }
-   },
-   "source": "Geopop, “Il primo treno solare” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=1famKvkfFKM&t=19s",
    "written": "2026-11-03"
   },
   {
@@ -276136,7 +274974,9 @@ const String kEmbeddedBank = r'''
   "507": "thinking-z36",
   "508": "thinking-9",
   "509": "thinking-x1",
-  "510": "thinking-h2"
+  "510": "thinking-h2",
+  "511": "thinking-2",
+  "512": "thinking-z33"
  },
  "commons": {
   "1": [
@@ -281238,6 +280078,26 @@ const String kEmbeddedBank = r'''
    "psychology-blind-spots-2",
    "nature-bared-teeth",
    "philosophy-book-justice-5"
+  ],
+  "511": [
+   "science-graphene-helium-seal",
+   "psychology-reciprocity-4",
+   "technology-limits-2",
+   "maths-feigenbaum-universality",
+   "life-starting-again-1",
+   "economics-book-the-intelligent-investor-2",
+   "art-art-and-money-2",
+   "thinking-tester-probes-forgiveness"
+  ],
+  "512": [
+   "medicine-screening-4",
+   "maths-knot-tricolorability",
+   "science-poles-closer-center",
+   "cinema-book-adventures-in-the-screen-trade-4",
+   "human_body-thrown-from-car",
+   "nature-saving-species-1",
+   "language-spelling-1",
+   "psychology-book-thinking-fast-and-slow-4"
   ]
  },
  "summaries": {

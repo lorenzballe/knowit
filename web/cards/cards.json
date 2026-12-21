@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202612192306,
- "built": "2026-12-19T23:06:23Z",
+ "version": 202612211528,
+ "built": "2026-12-21T15:28:18Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -235669,7 +235669,9 @@
   "507": "thinking-z36",
   "508": "thinking-9",
   "509": "thinking-x1",
-  "510": "thinking-h2"
+  "510": "thinking-h2",
+  "511": "thinking-2",
+  "512": "thinking-z33"
  },
  "commons": {
   "1": [
@@ -240558,6 +240560,20 @@
    "thinking-book-range-1",
    "psychology-blind-spots-2",
    "philosophy-book-justice-5"
+  ],
+  "511": [
+   "psychology-reciprocity-4",
+   "technology-limits-2",
+   "life-starting-again-1",
+   "economics-book-the-intelligent-investor-2",
+   "art-art-and-money-2"
+  ],
+  "512": [
+   "medicine-screening-4",
+   "cinema-book-adventures-in-the-screen-trade-4",
+   "nature-saving-species-1",
+   "language-spelling-1",
+   "psychology-book-thinking-fast-and-slow-4"
   ]
  }
 }

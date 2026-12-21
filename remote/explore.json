@@ -8,7 +8,8 @@
     }
   },
   "rota": {
-    "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day."
+    "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day.",
+    "perDay": 1
   },
   "events": [],
   "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, debates on Wednesday, where it came from on Thursday, for the sharpest on Friday, useful in everyday life on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
@@ -104,74 +105,6 @@
         "zh": "这几天的新闻，以及背后的原因。"
       },
       "look": "row"
-    },
-    {
-      "id": "line-of-day",
-      "block": "line-of-day",
-      "title": {
-        "en": "Line of the day",
-        "it": "La frase del giorno",
-        "de": "Der Satz des Tages",
-        "es": "La frase del día",
-        "fr": "La phrase du jour",
-        "pt": "A frase do dia",
-        "nl": "De zin van de dag",
-        "pl": "Zdanie dnia",
-        "ru": "Фраза дня",
-        "tr": "Günün sözü",
-        "ja": "今日のひとこと",
-        "ko": "오늘의 한 줄",
-        "zh": "每日一句"
-      },
-      "subtitle": {
-        "en": "Every line checked against where it was first written.",
-        "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
-        "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
-        "es": "Cada frase comprobada donde se escribió por primera vez.",
-        "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
-        "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
-        "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
-        "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
-        "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
-        "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
-        "ja": "どの言葉も、最初に書かれた場所で確かめています。",
-        "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
-        "zh": "每一句都对照过它最初写下的地方。"
-      }
-    },
-    {
-      "id": "maths-daily",
-      "block": "maths-daily",
-      "title": {
-        "en": "Problem of the day",
-        "it": "Il problema del giorno",
-        "de": "Aufgabe des Tages",
-        "es": "El problema del día",
-        "fr": "Le problème du jour",
-        "pt": "O problema do dia",
-        "nl": "Opgave van de dag",
-        "pl": "Zadanie dnia",
-        "ru": "Задача дня",
-        "tr": "Günün problemi",
-        "ja": "今日の問題",
-        "ko": "오늘의 문제",
-        "zh": "每日一题"
-      },
-      "subtitle": {
-        "en": "A new one every day, the same for everyone.",
-        "it": "Uno nuovo ogni giorno, lo stesso per tutti.",
-        "de": "Jeden Tag eine neue, für alle dieselbe.",
-        "es": "Uno nuevo cada día, el mismo para todos.",
-        "fr": "Un nouveau chaque jour, le même pour tous.",
-        "pt": "Um novo todos os dias, o mesmo para todos.",
-        "nl": "Elke dag een nieuwe, voor iedereen dezelfde.",
-        "pl": "Codziennie nowe, dla wszystkich to samo.",
-        "ru": "Каждый день новая, одна на всех.",
-        "tr": "Her gün yenisi, herkes için aynısı.",
-        "ja": "毎日新しい問題。みんな同じ問題です。",
-        "ko": "매일 새로운 문제, 모두에게 같은 문제.",
-        "zh": "每天一道新题，人人相同。"
-      }
     },
     {
       "id": "cover",
@@ -436,42 +369,166 @@
       }
     },
     {
-      "id": "inside",
-      "block": "inside",
+      "id": "line-of-day",
+      "block": "line-of-day",
       "title": {
-        "en": "Inside your subjects",
-        "it": "Dentro le tue materie",
-        "de": "In deinen Themen",
-        "es": "Dentro de tus materias",
-        "fr": "Dans tes matières",
-        "pt": "Dentro das tuas matérias",
-        "nl": "Binnen je onderwerpen",
-        "pl": "W twoich tematach",
-        "ru": "Внутри твоих тем",
-        "tr": "Konularının içinde",
-        "ja": "あなたの分野の中へ",
-        "ko": "내 주제 속으로",
-        "zh": "深入你的学科"
+        "en": "Line of the day",
+        "it": "La frase del giorno",
+        "de": "Der Satz des Tages",
+        "es": "La frase del día",
+        "fr": "La phrase du jour",
+        "pt": "A frase do dia",
+        "nl": "De zin van de dag",
+        "pl": "Zdanie dnia",
+        "ru": "Фраза дня",
+        "tr": "Günün sözü",
+        "ja": "今日のひとこと",
+        "ko": "오늘의 한 줄",
+        "zh": "每日一句"
       },
       "subtitle": {
-        "en": "Pick a theme and go deep, a few cards at a time.",
-        "it": "Scegli un tema e vai a fondo, poche carte alla volta.",
-        "de": "Wähle ein Thema und geh in die Tiefe, ein paar Karten auf einmal.",
-        "es": "Elige un tema y profundiza, unas pocas cartas cada vez.",
-        "fr": "Choisis un thème et creuse, quelques cartes à la fois.",
-        "pt": "Escolhe um tema e aprofunda, poucas cartas de cada vez.",
-        "nl": "Kies een thema en ga de diepte in, een paar kaarten per keer.",
-        "pl": "Wybierz temat i wejdź głębiej, po kilka kart naraz.",
-        "ru": "Выбери тему и углубись, по несколько карточек за раз.",
-        "tr": "Bir tema seç ve derine in, her seferinde birkaç kart.",
-        "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
-        "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
-        "zh": "选一个主题，每次几张卡片，深入下去。"
+        "en": "Every line checked against where it was first written.",
+        "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
+        "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
+        "es": "Cada frase comprobada donde se escribió por primera vez.",
+        "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
+        "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
+        "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
+        "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
+        "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
+        "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
+        "ja": "どの言葉も、最初に書かれた場所で確かめています。",
+        "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
+        "zh": "每一句都对照过它最初写下的地方。"
+      }
+    },
+    {
+      "id": "maths-daily",
+      "block": "maths-daily",
+      "title": {
+        "en": "Problem of the day",
+        "it": "Il problema del giorno",
+        "de": "Aufgabe des Tages",
+        "es": "El problema del día",
+        "fr": "Le problème du jour",
+        "pt": "O problema do dia",
+        "nl": "Opgave van de dag",
+        "pl": "Zadanie dnia",
+        "ru": "Задача дня",
+        "tr": "Günün problemi",
+        "ja": "今日の問題",
+        "ko": "오늘의 문제",
+        "zh": "每日一题"
+      },
+      "subtitle": {
+        "en": "A new one every day, the same for everyone.",
+        "it": "Uno nuovo ogni giorno, lo stesso per tutti.",
+        "de": "Jeden Tag eine neue, für alle dieselbe.",
+        "es": "Uno nuevo cada día, el mismo para todos.",
+        "fr": "Un nouveau chaque jour, le même pour tous.",
+        "pt": "Um novo todos os dias, o mesmo para todos.",
+        "nl": "Elke dag een nieuwe, voor iedereen dezelfde.",
+        "pl": "Codziennie nowe, dla wszystkich to samo.",
+        "ru": "Каждый день новая, одна на всех.",
+        "tr": "Her gün yenisi, herkes için aynısı.",
+        "ja": "毎日新しい問題。みんな同じ問題です。",
+        "ko": "매일 새로운 문제, 모두에게 같은 문제.",
+        "zh": "每天一道新题，人人相同。"
       }
     },
     {
       "id": "top",
       "block": "top"
+    },
+    {
+      "id": "learn",
+      "block": "learn",
+      "books": false,
+      "title": {
+        "en": "Learn",
+        "it": "Impara",
+        "de": "Lernen",
+        "es": "Aprende",
+        "fr": "Apprendre",
+        "pt": "Aprende",
+        "nl": "Leren",
+        "pl": "Ucz się",
+        "ru": "Учиться",
+        "tr": "Öğren",
+        "ja": "学ぶ",
+        "ko": "배우기",
+        "zh": "学习"
+      },
+      "subtitle": {
+        "en": "From ten minutes to an hour: pick by the time you have.",
+        "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
+        "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
+        "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
+        "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
+        "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
+        "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
+        "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
+        "ru": "От десяти минут до часа: выбирай по свободному времени.",
+        "tr": "On dakikadan bir saate: vaktine göre seç.",
+        "ja": "10分から1時間まで。使える時間で選ぼう。",
+        "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
+        "zh": "从十分钟到一小时：按你有的时间来选。"
+      }
+    },
+    {
+      "id": "courses",
+      "block": "courses",
+      "title": {
+        "en": "Courses",
+        "it": "Percorsi"
+      },
+      "subtitle": {
+        "en": "Long paths to read, listen to and watch.",
+        "it": "Percorsi lunghi da leggere, ascoltare e guardare."
+      },
+      "replacedBy": "learn"
+    },
+    {
+      "id": "paths",
+      "block": "paths",
+      "title": {
+        "en": "Ten-card paths",
+        "it": "Percorsi da 10 carte",
+        "de": "Pfade aus zehn Karten",
+        "es": "Recorridos de 10 cartas",
+        "fr": "Parcours de 10 cartes",
+        "ja": "10枚のコース",
+        "ko": "10장 코스",
+        "nl": "Paden van tien kaarten",
+        "pl": "Ścieżki z 10 kart",
+        "pt": "Percursos de 10 cartas",
+        "ru": "Маршруты из 10 карточек",
+        "tr": "10 kartlık yollar",
+        "zh": "十张卡片之路"
+      },
+      "subtitle": {
+        "en": "One theme, from the easiest card to the hardest.",
+        "it": "Un tema, dalla carta più facile alla più difficile.",
+        "de": "Ein Thema, von der leichtesten Karte bis zur schwersten.",
+        "es": "Un tema, de la carta más fácil a la más difícil.",
+        "fr": "Un thème, de la carte la plus facile à la plus difficile.",
+        "ja": "ひとつのテーマを、やさしいカードから難しいカードへ。",
+        "ko": "하나의 주제를 가장 쉬운 카드부터 가장 어려운 카드까지.",
+        "nl": "Eén thema, van de makkelijkste kaart tot de moeilijkste.",
+        "pl": "Jeden temat, od najłatwiejszej karty do najtrudniejszej.",
+        "pt": "Um tema, da carta mais fácil à mais difícil.",
+        "ru": "Одна тема — от самой лёгкой карточки до самой трудной.",
+        "tr": "Tek bir konu, en kolay karttan en zoruna.",
+        "zh": "一个主题，从最简单的卡片到最难的。"
+      },
+      "audience": {
+        "weekdays": [
+          2,
+          4,
+          6
+        ]
+      },
+      "replacedBy": "learn"
     },
     {
       "id": "books",
@@ -590,94 +647,38 @@
       }
     },
     {
-      "id": "learn",
-      "block": "learn",
-      "books": false,
+      "id": "inside",
+      "block": "inside",
       "title": {
-        "en": "Learn",
-        "it": "Impara",
-        "de": "Lernen",
-        "es": "Aprende",
-        "fr": "Apprendre",
-        "pt": "Aprende",
-        "nl": "Leren",
-        "pl": "Ucz się",
-        "ru": "Учиться",
-        "tr": "Öğren",
-        "ja": "学ぶ",
-        "ko": "배우기",
-        "zh": "学习"
+        "en": "Inside your subjects",
+        "it": "Dentro le tue materie",
+        "de": "In deinen Themen",
+        "es": "Dentro de tus materias",
+        "fr": "Dans tes matières",
+        "pt": "Dentro das tuas matérias",
+        "nl": "Binnen je onderwerpen",
+        "pl": "W twoich tematach",
+        "ru": "Внутри твоих тем",
+        "tr": "Konularının içinde",
+        "ja": "あなたの分野の中へ",
+        "ko": "내 주제 속으로",
+        "zh": "深入你的学科"
       },
       "subtitle": {
-        "en": "From ten minutes to an hour: pick by the time you have.",
-        "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
-        "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
-        "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
-        "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
-        "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
-        "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
-        "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
-        "ru": "От десяти минут до часа: выбирай по свободному времени.",
-        "tr": "On dakikadan bir saate: vaktine göre seç.",
-        "ja": "10分から1時間まで。使える時間で選ぼう。",
-        "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
-        "zh": "从十分钟到一小时：按你有的时间来选。"
+        "en": "Pick a theme and go deep, a few cards at a time.",
+        "it": "Scegli un tema e vai a fondo, poche carte alla volta.",
+        "de": "Wähle ein Thema und geh in die Tiefe, ein paar Karten auf einmal.",
+        "es": "Elige un tema y profundiza, unas pocas cartas cada vez.",
+        "fr": "Choisis un thème et creuse, quelques cartes à la fois.",
+        "pt": "Escolhe um tema e aprofunda, poucas cartas de cada vez.",
+        "nl": "Kies een thema en ga de diepte in, een paar kaarten per keer.",
+        "pl": "Wybierz temat i wejdź głębiej, po kilka kart naraz.",
+        "ru": "Выбери тему и углубись, по несколько карточек за раз.",
+        "tr": "Bir tema seç ve derine in, her seferinde birkaç kart.",
+        "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
+        "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
+        "zh": "选一个主题，每次几张卡片，深入下去。"
       }
-    },
-    {
-      "id": "courses",
-      "block": "courses",
-      "title": {
-        "en": "Courses",
-        "it": "Percorsi"
-      },
-      "subtitle": {
-        "en": "Long paths to read, listen to and watch.",
-        "it": "Percorsi lunghi da leggere, ascoltare e guardare."
-      },
-      "replacedBy": "learn"
-    },
-    {
-      "id": "paths",
-      "block": "paths",
-      "title": {
-        "en": "Ten-card paths",
-        "it": "Percorsi da 10 carte",
-        "de": "Pfade aus zehn Karten",
-        "es": "Recorridos de 10 cartas",
-        "fr": "Parcours de 10 cartes",
-        "ja": "10枚のコース",
-        "ko": "10장 코스",
-        "nl": "Paden van tien kaarten",
-        "pl": "Ścieżki z 10 kart",
-        "pt": "Percursos de 10 cartas",
-        "ru": "Маршруты из 10 карточек",
-        "tr": "10 kartlık yollar",
-        "zh": "十张卡片之路"
-      },
-      "subtitle": {
-        "en": "One theme, from the easiest card to the hardest.",
-        "it": "Un tema, dalla carta più facile alla più difficile.",
-        "de": "Ein Thema, von der leichtesten Karte bis zur schwersten.",
-        "es": "Un tema, de la carta más fácil a la más difícil.",
-        "fr": "Un thème, de la carte la plus facile à la plus difficile.",
-        "ja": "ひとつのテーマを、やさしいカードから難しいカードへ。",
-        "ko": "하나의 주제를 가장 쉬운 카드부터 가장 어려운 카드까지.",
-        "nl": "Eén thema, van de makkelijkste kaart tot de moeilijkste.",
-        "pl": "Jeden temat, od najłatwiejszej karty do najtrudniejszej.",
-        "pt": "Um tema, da carta mais fácil à mais difícil.",
-        "ru": "Одна тема — от самой лёгкой карточки до самой трудной.",
-        "tr": "Tek bir konu, en kolay karttan en zoruna.",
-        "zh": "一个主题，从最简单的卡片到最难的。"
-      },
-      "audience": {
-        "weekdays": [
-          2,
-          4,
-          6
-        ]
-      },
-      "replacedBy": "learn"
     },
     {
       "id": "today",
