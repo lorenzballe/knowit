@@ -1537,9 +1537,22 @@ class _CardFace extends StatelessWidget {
             children: [
               Expanded(
                 child: Transform.translate(
+                  // Level with a drawn card's own "tap to flip", which
+                  // is part of its picture: the picture stands at the
+                  // card's head, so on a card taller than it the words
+                  // sit that much higher above the foot (the owner's
+                  // phone, 21 December 2026: a drawn card's and a card
+                  // in words' a finger apart).
                   offset: Offset(
                     0,
-                    -TodayDoneView.kFlipLift.value * width / 366,
+                    -TodayDoneView.kFlipLift.value * width / 366 -
+                        ((width - height * WebThumbs.aspect) / 2 >
+                                TodayDoneView.kSideBandMost.value
+                            ? math.max(
+                                0.0,
+                                height - width / WebThumbs.shelfAspect,
+                              )
+                            : 0.0),
                   ),
                   child: Text(
                     context.l10n.tapToFlip,
