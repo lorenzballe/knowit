@@ -167,7 +167,7 @@ class TodayDoneView extends StatefulWidget {
   /// margins trimmed by the card's edge (`done.fillMost`).
   static const RemoteNumber kFillMost = RemoteNumber(
     'done.fillMost',
-    fallback: 112,
+    fallback: 100,
     min: 100,
     max: 125,
   );
@@ -198,7 +198,7 @@ class TodayDoneView extends StatefulWidget {
   /// (`done.wordsMargin`): 24 stands its head where a drawn card's is.
   static const RemoteNumber kWordsMargin = RemoteNumber(
     'done.wordsMargin',
-    fallback: 14,
+    fallback: 24,
     min: 10,
     max: 32,
   );
@@ -217,9 +217,18 @@ class TodayDoneView extends StatefulWidget {
   /// (owner, 21 December 2026: "non sono ancora tutte uguali").
   static const RemoteNumber kWordsQuestion = RemoteNumber(
     'done.wordsQuestion',
-    fallback: 21,
+    fallback: 24,
     min: 16,
     max: 34,
+  );
+
+  /// How large a plain drawn card's picture is drawn on its card, in
+  /// hundredths: under 100 leaves the sides the room a card in words has.
+  static const RemoteNumber kDrawnInset = RemoteNumber(
+    'done.drawnInset',
+    fallback: 100,
+    min: 85,
+    max: 100,
   );
 
   static const RemoteNumber kWordsPlain = RemoteNumber(
@@ -1370,6 +1379,13 @@ class _CardFace extends StatelessWidget {
       final double fill = come && atShelf
           ? TodayDoneView.fillFor(width, height)
           : 1;
+      // A plain drawn card's picture runs nearer the card's sides than a
+      // card in words does (the owner's phone, 21 December 2026: "troppo
+      // vicina ai lati"): drawn a little smaller from the head, its words
+      // stand where theirs do. A ringed picture is taken inset already.
+      final double inset = ring == null
+          ? TodayDoneView.kDrawnInset.value / 100
+          : 1;
       final double trim = width * (1 - 1 / fill) / 2;
       return Container(
         key: const ValueKey('shelf-picture'),
@@ -1381,7 +1397,7 @@ class _CardFace extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(34 * s),
           child: Transform.scale(
-            scale: fill,
+            scale: fill * inset,
             alignment: Alignment.topCenter,
             child: Align(
               alignment: Alignment.topCenter,

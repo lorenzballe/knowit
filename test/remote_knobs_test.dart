@@ -79,6 +79,7 @@ final List<Object> _declared = [
   TodayDoneView.kWordsMargin,
   TodayDoneView.kWordsAnswer,
   TodayDoneView.kWordsPlain,
+  TodayDoneView.kDrawnInset,
   kTileReadLine,
   TodayDoneView.kWordsQuestion,
   SkillsHubScreen.kLook,
