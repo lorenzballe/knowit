@@ -982,6 +982,12 @@ export function askModel(client: Anthropic, budget?: { ledger: Ledger; day: stri
   };
 }
 
+/** How many times a story is written before it is dropped: each try is
+ * handed what the last one got wrong. Two were not enough (21 December
+ * 2026: three mornings with no paper, every story a few words over on
+ * its second try). */
+const NEWS_TRIES = 4;
+
 /** What the writer said a photograph should show: a Wikipedia title, or ''. */
 export function picturedOf(text: string): string {
   try {
@@ -1046,7 +1052,7 @@ export async function makePaper(
       // (lengths, word counts), and the log says so ("kept leniently").
       // Remove once the real cause is found and fixed.
       let lenient: { card: NewsCard; rules: string[] } | null = null;
-      for (let attempt = 0; attempt < 2; attempt++) {
+      for (let attempt = 0; attempt < NEWS_TRIES; attempt++) {
         const draft = await ask(WRITE_SYSTEM, writeRequest(story, articles, date, problems), CARD_SCHEMA, STEPS.write);
         cost += draft.cost;
         if (draft.spent) {
