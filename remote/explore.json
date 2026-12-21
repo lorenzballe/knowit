@@ -53,6 +53,40 @@
       }
     },
     {
+      "id": "inside",
+      "block": "inside",
+      "title": {
+        "en": "Inside your subjects",
+        "it": "Dentro le tue materie",
+        "de": "In deinen Themen",
+        "es": "Dentro de tus materias",
+        "fr": "Dans tes matières",
+        "pt": "Dentro das tuas matérias",
+        "nl": "Binnen je onderwerpen",
+        "pl": "W twoich tematach",
+        "ru": "Внутри твоих тем",
+        "tr": "Konularının içinde",
+        "ja": "あなたの分野の中へ",
+        "ko": "내 주제 속으로",
+        "zh": "深入你的学科"
+      },
+      "subtitle": {
+        "en": "Pick a theme and go deep, a few cards at a time.",
+        "it": "Scegli un tema e vai a fondo, poche carte alla volta.",
+        "de": "Wähle ein Thema und geh in die Tiefe, ein paar Karten auf einmal.",
+        "es": "Elige un tema y profundiza, unas pocas cartas cada vez.",
+        "fr": "Choisis un thème et creuse, quelques cartes à la fois.",
+        "pt": "Escolhe um tema e aprofunda, poucas cartas de cada vez.",
+        "nl": "Kies een thema en ga de diepte in, een paar kaarten per keer.",
+        "pl": "Wybierz temat i wejdź głębiej, po kilka kart naraz.",
+        "ru": "Выбери тему и углубись, по несколько карточек за раз.",
+        "tr": "Bir tema seç ve derine in, her seferinde birkaç kart.",
+        "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
+        "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
+        "zh": "选一个主题，每次几张卡片，深入下去。"
+      }
+    },
+    {
       "id": "loved-top",
       "block": "loved",
       "gap": 20,
@@ -644,40 +678,6 @@
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "inside",
-      "block": "inside",
-      "title": {
-        "en": "Inside your subjects",
-        "it": "Dentro le tue materie",
-        "de": "In deinen Themen",
-        "es": "Dentro de tus materias",
-        "fr": "Dans tes matières",
-        "pt": "Dentro das tuas matérias",
-        "nl": "Binnen je onderwerpen",
-        "pl": "W twoich tematach",
-        "ru": "Внутри твоих тем",
-        "tr": "Konularının içinde",
-        "ja": "あなたの分野の中へ",
-        "ko": "내 주제 속으로",
-        "zh": "深入你的学科"
-      },
-      "subtitle": {
-        "en": "Pick a theme and go deep, a few cards at a time.",
-        "it": "Scegli un tema e vai a fondo, poche carte alla volta.",
-        "de": "Wähle ein Thema und geh in die Tiefe, ein paar Karten auf einmal.",
-        "es": "Elige un tema y profundiza, unas pocas cartas cada vez.",
-        "fr": "Choisis un thème et creuse, quelques cartes à la fois.",
-        "pt": "Escolhe um tema e aprofunda, poucas cartas de cada vez.",
-        "nl": "Kies een thema en ga de diepte in, een paar kaarten per keer.",
-        "pl": "Wybierz temat i wejdź głębiej, po kilka kart naraz.",
-        "ru": "Выбери тему и углубись, по несколько карточек за раз.",
-        "tr": "Bir tema seç ve derine in, her seferinde birkaç kart.",
-        "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
-        "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
-        "zh": "选一个主题，每次几张卡片，深入下去。"
       }
     },
     {

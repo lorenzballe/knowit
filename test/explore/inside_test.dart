@@ -35,19 +35,21 @@ void main() {
 
   testWidgets('narrowed to a subject, only its themes', (tester) async {
     final AppState app = await readyApp();
-    await pumpSections(tester, CoreHost(app, subject: 'science'), [
+    // The page names the subject as its chip does, `Science`.
+    await pumpSections(tester, CoreHost(app, subject: 'Science'), [
       ExploreSection.fromJson({'id': 'inside', 'block': 'inside'}),
     ]);
     expect(tester.takeException(), isNull);
     expect(find.text('Inside your subjects'), findsNothing);
-    for (final Element e
-        in find
-            .byWidgetPredicate(
-              (w) =>
-                  w.key is ValueKey &&
-                  '${(w.key! as ValueKey).value}'.startsWith('inside-'),
-            )
-            .evaluate()) {
+    final Iterable<Element> tiles = find
+        .byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey &&
+              '${(w.key! as ValueKey).value}'.startsWith('inside-'),
+        )
+        .evaluate();
+    expect(tiles, isNotEmpty);
+    for (final Element e in tiles) {
       expect(
         '${(e.widget.key! as ValueKey).value}',
         startsWith('inside-science.'),
