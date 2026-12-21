@@ -8,8 +8,10 @@ import 'package:flutter/material.dart';
 
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
-import '../../../screens/skills_hub_screen.dart' show SkillDisc, SkillScreen;
+import '../../../screens/skills_hub_screen.dart'
+    show SkillDisc, SkillScreen, SkillsPage;
 import '../../../theme.dart';
+import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../../widgets/training.dart' show pickedSkills;
 import '../../explore_block.dart';
 import 'layout.dart';
@@ -38,6 +40,13 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language) ?? context.l10n.skillsHubTitle,
       line: section.subtitle(host.language),
+      trailing: SkillsPage.kOn.on(host.app.remoteHere)
+          ? ShelfLink(
+              key: const ValueKey('skills-row-all'),
+              label: context.l10n.learnSeeAll,
+              onTap: () => SkillsPage.open(context, host.app, from: 'explore'),
+            )
+          : null,
       child: SizedBox(
         height: _disc + 8 + words + 2,
         child: ListView.separated(

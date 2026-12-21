@@ -22,7 +22,7 @@ import '../data/learn_reading.dart' show SkillTally, skillTallies;
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
-import '../screens/skills_hub_screen.dart' show SkillScreen;
+import '../screens/skills_hub_screen.dart' show SkillScreen, SkillsPage;
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
@@ -457,7 +457,9 @@ class TrainingChapter extends StatelessWidget {
           const SizedBox(height: 8),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => openSkills(context, app, from: 'journey others'),
+            onTap: () => SkillsPage.kOn.on(app.remoteHere)
+                ? SkillsPage.open(context, app, from: 'journey others')
+                : openSkills(context, app, from: 'journey others'),
             child: _Panel(
               padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
               child: Column(
