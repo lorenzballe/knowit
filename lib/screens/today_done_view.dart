@@ -184,6 +184,34 @@ class TodayDoneView extends StatefulWidget {
     );
   }
 
+  /// 1: a finished day's card in words is set as a drawn card is: its
+  /// margins the page's, the answer smaller, the line to keep in a box
+  /// named "what to keep" at the foot; 0: as before (`done.wordsAlign`).
+  static const RemoteNumber kWordsAlign = RemoteNumber(
+    'done.wordsAlign',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
+  /// The margin round a card in words, in points on a card 324 across
+  /// (`done.wordsMargin`): 24 stands its head where a drawn card's is.
+  static const RemoteNumber kWordsMargin = RemoteNumber(
+    'done.wordsMargin',
+    fallback: 24,
+    min: 18,
+    max: 32,
+  );
+
+  /// The size of the answer on the back of a card in words, in tenths of
+  /// a point on a card 324 across (`done.wordsAnswer`).
+  static const RemoteNumber kWordsAnswer = RemoteNumber(
+    'done.wordsAnswer',
+    fallback: 145,
+    min: 120,
+    max: 170,
+  );
+
   static const RemoteNumber kWordsPlain = RemoteNumber(
     'done.wordsPlain',
     fallback: 1,
@@ -1298,7 +1326,14 @@ class _CardFace extends StatelessWidget {
     // with the save and share on every card.
     final double k = width / 366;
     final Widget words = Padding(
-      padding: EdgeInsets.fromLTRB(28 * s, 28 * s, 28 * s, 15 * k),
+      padding: TodayDoneView.kWordsAlign.value == 1
+          ? EdgeInsets.fromLTRB(
+              TodayDoneView.kWordsMargin.value * s,
+              TodayDoneView.kWordsMargin.value * s,
+              TodayDoneView.kWordsMargin.value * s,
+              15 * k,
+            )
+          : EdgeInsets.fromLTRB(28 * s, 28 * s, 28 * s, 15 * k),
       child: _words(context, s, ink: ink, sub: sub, soft: soft),
     );
     // A free card with its picture is shown by it, whole: the card as the
@@ -1945,15 +1980,34 @@ class _Back extends StatelessWidget {
     color: sub,
   );
 
-  TextStyle _answerStyle(double s) =>
-      AppText.body(size: 16.5 * s, height: 1.44, color: pill.ink);
+  static bool get _aligned => TodayDoneView.kWordsAlign.value == 1;
 
-  TextStyle _lineStyle(double s) => AppText.body(
-    size: 14.5 * s,
-    weight: FontWeight.w500,
-    height: 1.4,
-    color: sub,
+  TextStyle _answerStyle(double s) => AppText.body(
+    size: (_aligned ? TodayDoneView.kWordsAnswer.value / 10 : 16.5) * s,
+    height: 1.44,
+    color: pill.ink,
   );
+
+  TextStyle _capsStyle(double s) => AppText.label(
+    size: 9 * s,
+    weight: FontWeight.w700,
+    spacing: 1.5,
+    color: pill.ink.withValues(alpha: 0.7),
+  );
+
+  TextStyle _lineStyle(double s) => _aligned
+      ? AppText.body(
+          size: 13 * s,
+          weight: FontWeight.w600,
+          height: 1.38,
+          color: pill.ink,
+        )
+      : AppText.body(
+          size: 14.5 * s,
+          weight: FontWeight.w500,
+          height: 1.4,
+          color: sub,
+        );
 
   /// Measured in the style the Text widget will actually set — a Text
   /// takes whatever the screen's default style says for anything the
@@ -1986,7 +2040,14 @@ class _Back extends StatelessWidget {
       48 * s +
       _height(pill.answer, _answerStyle(s), width, base, scaler) +
       1 +
-      _height(pill.barMove, _lineStyle(s), width, base, scaler);
+      (_aligned ? scaler.scale(9 * s) + 29 * s : 0) +
+      _height(
+        pill.barMove,
+        _lineStyle(s),
+        width - (_aligned ? 32 * s : 0),
+        base,
+        scaler,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -2025,7 +2086,29 @@ class _Back extends StatelessWidget {
               Container(height: 1, color: pill.ink.withValues(alpha: 0.2)),
               SizedBox(height: 16 * s),
             ],
-            Text(pill.barMove, style: _lineStyle(s)),
+            if (_aligned)
+              // The line to keep in its box, as a drawn card's page has it.
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  horizontal: 16 * s,
+                  vertical: 11 * s,
+                ),
+                decoration: BoxDecoration(
+                  color: pill.ink.withValues(alpha: 0.09),
+                  borderRadius: BorderRadius.circular(14 * s),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(context.l10n.barMoveCaps, style: _capsStyle(s)),
+                    SizedBox(height: 7 * s),
+                    Text(pill.barMove, style: _lineStyle(s)),
+                  ],
+                ),
+              )
+            else
+              Text(pill.barMove, style: _lineStyle(s)),
           ],
         );
 
