@@ -25,13 +25,17 @@ import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
 import 'training.dart' show SkillBadge;
-import 'ui.dart' show BackCircle;
+import 'ui.dart' show BackCircle, SkipCorner;
 
 /// Opens What to learn's page over [context]'s, and says once, as it
 /// closes, what changed, as What to learn's screen says on its way out.
-Future<void> showSkillsSheet(BuildContext context, AppState app) {
+Future<void> showSkillsSheet(
+  BuildContext context,
+  AppState app, {
+  String from = 'profile',
+}) {
   HapticFeedback.selectionClick();
-  Analytics.capture('skills opened', {'from': 'profile'});
+  Analytics.capture('skills opened', {'from': from});
   final List<String> before = List.of(app.skills);
   return Navigator.of(context)
       .push(MaterialPageRoute<void>(builder: (_) => SkillsSheet(app: app)))
@@ -51,9 +55,26 @@ Future<void> showSkillsSheet(BuildContext context, AppState app) {
 /// question large, what a pick does, the twelve one under another, and Done
 /// at the foot; any number of them picked, each kept the moment it is.
 class SkillsSheet extends StatelessWidget {
-  const SkillsSheet({super.key, required this.app});
+  const SkillsSheet({super.key, required this.app})
+    : onDone = null,
+      last = true;
+
+  /// The first run's last question: the same list on the first run's black,
+  /// Skip in the corner while nothing is picked.
+  const SkillsSheet.firstRun({
+    super.key,
+    required this.app,
+    required VoidCallback this.onDone,
+    this.last = true,
+  });
 
   final AppState app;
+
+  /// The first run going on; null on the profile, where Done goes back.
+  final VoidCallback? onDone;
+
+  /// Whether the day comes next, and the button says so.
+  final bool last;
 
   /// Picks or lets go of a skill; the areas they serve become the reader's
   /// goals (AppState.setSkills).
@@ -65,10 +86,18 @@ class SkillsSheet extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => onDone == null
+      ? _page(context)
+      : Theme(
+          data: buildAstutoTheme(Brightness.dark),
+          child: Builder(builder: _page),
+        );
+
+  Widget _page(BuildContext context) {
     final l = context.l10n;
     final p = context.p;
     final double foot = MediaQuery.paddingOf(context).bottom;
+    final VoidCallback? on = onDone;
     return Scaffold(
       key: const ValueKey('profile-skills-sheet'),
       backgroundColor: p.surface,
@@ -79,11 +108,33 @@ class SkillsSheet extends StatelessWidget {
           // down under Done, which floats on a soft fade of the page.
           Positioned.fill(
             child: BackHeaderPage(
-              header: Row(
-                children: [
-                  BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-                ],
-              ),
+              header: on == null
+                  ? Row(
+                      children: [
+                        BackCircle(
+                          onPressed: () => Navigator.of(context).maybePop(),
+                        ),
+                      ],
+                    )
+                  : ListenableBuilder(
+                      listenable: app,
+                      builder: (context, _) => AnimatedOpacity(
+                        opacity: app.skills.isEmpty ? 1 : 0,
+                        duration: const Duration(milliseconds: 200),
+                        child: IgnorePointer(
+                          ignoring: app.skills.isNotEmpty,
+                          child: Semantics(
+                            button: true,
+                            child: SkipCorner(
+                              key: const ValueKey('skills-skip'),
+                              onTap: on,
+                              color: p.ink,
+                              inset: 20,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
               builder: (context, top) => ListView(
                 key: const ValueKey('profile-skills-list'),
                 padding: EdgeInsets.fromLTRB(
@@ -157,10 +208,14 @@ class SkillsSheet extends StatelessWidget {
                 final int n = app.skills.length;
                 return SheetPrimary(
                   key: const ValueKey('profile-skills-done'),
-                  label: l.skillsDone,
+                  label: on == null
+                      ? l.skillsDone
+                      : last
+                      ? l.startReading
+                      : l.pathContinue,
                   // How many are picked, quietly, beside the word.
                   leading: n == 0 ? null : _Count(n),
-                  onTap: () => Navigator.of(context).maybePop(),
+                  onTap: on ?? () => Navigator.of(context).maybePop(),
                 );
               },
             ),

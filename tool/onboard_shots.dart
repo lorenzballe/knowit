@@ -296,6 +296,11 @@ void main() {
       await settle(tester, frames: 30);
       await tester.tap(find.byKey(const ValueKey('loves-done')));
       await settle(tester, frames: 30);
+      // What to get better at, the last question, passed over.
+      if (find.byKey(const ValueKey('skills-skip')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+        await settle(tester, frames: 30);
+      }
     }
     await settle(tester, frames: 30);
     await shoot(tester, '$prefix-5-day');

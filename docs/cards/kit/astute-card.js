@@ -216,7 +216,9 @@ const Kit = (() => {
     label.querySelector('.kit-chip')?.remove(); label.querySelector('.kit-hard-tag')?.remove(); card.querySelector('.kit-note')?.remove();
     if (e.chip && name) { const c = document.createElement('span'); c.className = 'kit-chip'; c.textContent = e.chip; name.after(c); }
     if (e.hard && e.hard.label && name) { const t = document.createElement('span'); t.className = 'kit-hard-tag'; t.textContent = e.hard.label; name.after(t); }
-    if (e.note) { const n = document.createElement('p'); n.className = 'kit-note'; if (e.past) n.classList.add('kit-past', 'kit-past-' + e.past); else if (bridge() && bridge().why) n.classList.add('kit-why'); n.textContent = e.note; label.after(n); }
+    // Answered again here, the card no longer says how it went the last time: "You got it" over "wrong" (the owner, 21
+    // December 2026).
+    if (e.note && !(e.past && answered)) { const n = document.createElement('p'); n.className = 'kit-note'; if (e.past) n.classList.add('kit-past', 'kit-past-' + e.past); else if (bridge() && bridge().why) n.classList.add('kit-why'); n.textContent = e.note; label.after(n); }
     fitLabel();
   }
   // The page's own tag gives way when the subject's name and the app's chip leave it no room.
@@ -359,7 +361,7 @@ const Kit = (() => {
     const keep = inn.querySelector(':scope > .keep'), on = !!keep && !keep.classList.contains('gone');
     if (!on) { inn.classList.remove('kit-tight'); return; }
     if (inn.classList.contains('kit-tight')) return;
-    const pics = [...inn.querySelectorAll('svg, canvas')].filter(e => !e.closest('.gone, .foot, .label') && !e.parentElement.closest('svg'));
+    const pics = [...inn.querySelectorAll('svg, canvas')].filter(e => !e.closest(innerHeight < SHORT_CARD ? '.gone, .foot, .label' : '.gone, .foot, .label, .grade, .react, .kit-note') && !e.parentElement.closest('svg'));
     const h = Math.max(0, ...pics.map(e => e.getBoundingClientRect().height));
     if (h && h < inn.clientHeight * .25) inn.classList.add('kit-tight');
   }
@@ -736,7 +738,7 @@ const Kit = (() => {
   // answer: {choice: what the reader said, in a few words (or the option's index on a card whose
   // kind is pickOne or debate); correct: true, false, or null where nothing is right or wrong;
   // sure: how sure they said they were, 50 to 90, or null}.
-  function answer(a) { freeRow(); answered = {choice: String(a.choice ?? ''), correct: a.correct ?? null, sure: a.sure ?? null}; if (bridge()) bridge().answer(answered); Kit.answered = answered; }
+  function answer(a) { freeRow(); card?.querySelector('.kit-past')?.remove(); answered = {choice: String(a.choice ?? ''), correct: a.correct ?? null, sure: a.sure ?? null}; if (bridge()) bridge().answer(answered); Kit.answered = answered; }
   const flip = () => bridge() ? bridge().flip() : (Kit.flipped = true);
   const done = () => bridge() ? bridge().done() : (Kit.finished = true);
   const haptic = kind => { felt = performance.now(); bridge()?.haptic(kind || 'light'); };

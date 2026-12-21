@@ -449,7 +449,7 @@
   "skillMarkKicker": "ESTA TARJETA ENTRENA",
   "skillMarkLabel": "Entrena {skill}",
   "skillMarkBody": "Una de las habilidades que pusiste en foco. Cada respuesta en una tarjeta como esta mueve tu puntuación en ella.",
-  "skillMarkOpen": "Ver todas tus puntuaciones",
+  "skillMarkOpen": "Ver esta habilidad",
   "trainingTitle": "Tu entrenamiento",
   "trainingLine": "Cada respuesta mueve tu puntuación, y una tarjeta difícil acertada es la que más. No hay techo.",
   "trainingOthers": "Las demás",

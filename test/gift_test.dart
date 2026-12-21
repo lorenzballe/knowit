@@ -199,6 +199,11 @@ Future<AppState> _throughTheOnboarding(
   expect(find.text('Pick the three you love'), findsOneWidget);
   await tester.tap(find.byKey(const ValueKey('loves-done')));
   await _settle(tester);
+  // What to get better at, the last question, passed over.
+  if (find.byKey(const ValueKey('skills-skip')).evaluate().isNotEmpty) {
+    await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+    await _settle(tester);
+  }
   return tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
 }
 
@@ -355,21 +360,24 @@ void main() {
   });
 
   group('who', () {
-    test('held for later (trial.late): never in the first run, nor on day one', () async {
-      _switch(late: true);
-      SharedPreferences.setMockInitialValues({});
-      AppState make() => AppState(
-        hasPermission: () async => false,
-        askPermission: () async => false,
-        arm: (_) async {},
-        disarm: () async {},
-        pushWidget: (_) async {},
-      );
-      final AppState app = make();
-      await app.init();
-      expect(giftDue(app, store: store, web: false), isFalse);
-      expect(lateGiftDue(app, store: store, web: false), isFalse);
-    });
+    test(
+      'held for later (trial.late): never in the first run, nor on day one',
+      () async {
+        _switch(late: true);
+        SharedPreferences.setMockInitialValues({});
+        AppState make() => AppState(
+          hasPermission: () async => false,
+          askPermission: () async => false,
+          arm: (_) async {},
+          disarm: () async {},
+          pushWidget: (_) async {},
+        );
+        final AppState app = make();
+        await app.init();
+        expect(giftDue(app, store: store, web: false), isFalse);
+        expect(lateGiftDue(app, store: store, web: false), isFalse);
+      },
+    );
 
     test('a new reader, once a phone, never on the web', () async {
       _switch();

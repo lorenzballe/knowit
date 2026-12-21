@@ -2085,7 +2085,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Uma das capacidades que puseste em foco. Cada resposta numa carta como esta mexe na tua pontuação.';
 
   @override
-  String get skillMarkOpen => 'Ver todas as tuas pontuações';
+  String get skillMarkOpen => 'Ver esta habilidade';
 
   @override
   String get trainingTitle => 'O teu treino';

@@ -156,6 +156,20 @@ html.kit-app body .card .foot.kit-foot.kit-short .kit-links.kit-with-why{display
 html.kit-app body .card .foot.kit-foot.kit-short .kit-links .kit-go{display:inline;width:auto;font-size:10.5px;margin:0 .55em 0 0}
 html.kit-app body .card .foot.kit-foot.kit-short .kit-links .kit-why-door{font-size:10.5px}
 html.kit-app body .card .foot.kit-foot.kit-short .kit-links.kit-with-why .kit-from{display:inline;flex-basis:auto;min-height:0;padding:0;margin:0}
+/* One size for Go deeper on every card, short of room or not (the owner, 21 December 2026: smaller on one card than on
+   the next); a card as short as a 375 by 667 phone's (Kit's SHORT_CARD) keeps the small one, its page drawn to it. */
+@media (min-height:500px){
+html.kit-app body .card .foot.kit-foot>.src.kit-door.kit-flat{font-size:12px}
+html.kit-app body .card .foot.kit-foot .kit-flat.kit-links .kit-go{font-size:13px}
+html.kit-app body .card .foot.kit-foot.kit-two.kit-short>.src.kit-door{font-size:12px}
+html.kit-app body .card .foot.kit-foot.kit-short .kit-go,html.kit-app body .card .foot.kit-foot.kit-short .kit-why-door{font-size:13px}
+html.kit-app body .card .foot.kit-foot.kit-short .kit-pill .kit-go{font-size:13px}
+html.kit-app body .card .foot.kit-foot.kit-short .kit-pill .kit-why-door{font-size:13px}
+html.kit-app body .card .foot.kit-foot.kit-short .kit-links .kit-go{font-size:13px}
+html.kit-app body .card .foot.kit-foot.kit-short .kit-links .kit-why-door{font-size:13px}
+html.kit-app body .card .foot.kit-foot .kit-links .kit-go{font-size:13px}
+html.kit-app body .card .foot.kit-foot .kit-links .kit-why-door{font-size:13px}
+}
 /* The last it gives (kit-bare): the source's words, where with them the foot would be taller than its row. The two
    doors stand alone, or Go deeper alone on a card with no Why this card, and Go deeper opens on the source. */
 html.kit-app body .card .foot.kit-foot.kit-bare>.src.kit-door>.kit-from{display:none}

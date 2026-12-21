@@ -3859,16 +3859,6 @@ class AppState extends ChangeNotifier {
   /// The finished day the question about usage data first waits on the
   /// shelf (`consent.offerDay`): the second, as built, a day apart from
   /// Which parts ([kPartsOfferKnob]).
-  /// The skills' hub (`skills.hub`): Your journey's other skills and
-  /// Profile's training open it, each skill with its own page and the books
-  /// chosen for it (lib/screens/skills_hub_screen.dart). On as built; off,
-  /// they open What to learn, as before.
-  static const RemoteFlag kSkillsHubFlag = RemoteFlag(
-    'skills.hub',
-    fallback: true,
-  );
-
-  bool get skillsHubOn => kSkillsHubFlag.on(_here);
 
   /// How long the end of the first run takes to turn from its dark steps
   /// into the app's own ground (`onboarding.handoverMs`, lib/main.dart).
@@ -3901,6 +3891,17 @@ class AppState extends ChangeNotifier {
 
   /// Whether the first run asks for the three the reader loves.
   bool get lovesAsked => kLovesFlag.on(_here);
+
+  /// The first run's last question (`firstRun.skills`): what the reader
+  /// wants to get better at, as many as they like or none (Skip), the same
+  /// list the profile has (lib/widgets/skills_sheet.dart). On as built.
+  static const RemoteFlag kSkillsAskFlag = RemoteFlag(
+    'firstRun.skills',
+    fallback: true,
+  );
+
+  /// Whether the first run asks which skills to train.
+  bool get skillsAsked => kSkillsAskFlag.on(_here);
 
   /// The first run that opens on a card (`firstRun.contact`): one real
   /// card, then pairs of covers to choose between, the three loved, and

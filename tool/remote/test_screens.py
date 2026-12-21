@@ -30,7 +30,7 @@ class NamesFromTheAppTest(unittest.TestCase):
     def test_the_names_are_read_from_the_apps_code(self):
         self.assertIn("account", kit.screens("sections"))
         self.assertEqual(set(kit.screens("kept")), {"account", "about"})
-        self.assertEqual(kit.screens("steps"), ("personalize", "loves"))
+        self.assertEqual(kit.screens("steps"), ("personalize", "loves", "skills"))
         self.assertEqual(kit.screens("pages"), ("why", "time", "when", "goal"))
         self.assertIn("crossword", kit.quick_games())
         self.assertIn("sharePicture", kit.looks())

@@ -76,6 +76,7 @@ import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
 import 'widgets/profile_guide.dart' show GuideCue;
 import 'widgets/profile_tip.dart' show showProfileTip;
 import 'widgets/sign_in_sheet.dart';
+import 'widgets/skills_sheet.dart' show SkillsSheet;
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
 import 'widgets/first_day.dart' show FirstDayHost;
@@ -428,6 +429,7 @@ enum _Stage {
   intro,
   personalize,
   loves,
+  skills,
   firstCard,
   pairs,
   mirror,
@@ -443,6 +445,7 @@ enum _Stage {
     _Stage.intro => 'intro',
     _Stage.personalize => 'onboarding personalize',
     _Stage.loves => 'onboarding loves',
+    _Stage.skills => 'onboarding skills',
     _Stage.firstCard => 'onboarding first card',
     _Stage.pairs => 'onboarding pairs',
     _Stage.mirror => 'onboarding mirror',
@@ -1610,13 +1613,21 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// (lib/remote/remote_screens.dart, OnboardingRemote) — as built, the
   /// few questions, then the three loved behind `firstRun.loves` — or the
   /// end of the questions when none is left.
+  String? _nextStep(String? after) => OnboardingRemote.next(
+    after,
+    lovesOn: _app.lovesAsked,
+    skillsOn: _app.skillsAsked,
+  );
+
   Future<void> _askStep(String? after) async {
     if (!mounted) return;
-    switch (OnboardingRemote.next(after, lovesOn: _app.lovesAsked)) {
+    switch (_nextStep(after)) {
       case 'personalize':
         _go(_Stage.personalize);
       case 'loves':
         _go(_Stage.loves);
+      case 'skills':
+        _go(_Stage.skills);
       default:
         await _endOnboardingAsked();
     }
@@ -1822,6 +1833,16 @@ class _AstutoRootState extends State<AstutoRoot> {
               : _app.lovedTopics,
           onDone: (loved) => _lovesAnswered(loved, by: 'start reading'),
           onSkip: () => _lovesAnswered(const [], by: 'skip'),
+          // Start reading only where the reading starts.
+          last: _contact || _nextStep('loves') == null,
+        );
+
+      // What the reader wants to get better at: the profile's own list.
+      case _Stage.skills:
+        return SkillsSheet.firstRun(
+          app: _app,
+          last: _nextStep('skills') == null,
+          onDone: () => unawaited(_askStep('skills')),
         );
 
       // Behind `trial.firstRun`: one real card, the opening's best for this

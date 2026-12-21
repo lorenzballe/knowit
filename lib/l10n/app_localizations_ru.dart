@@ -2349,7 +2349,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Один из навыков, на которых ты сосредоточен. Каждый ответ на такой карточке двигает твой рейтинг в нём.';
 
   @override
-  String get skillMarkOpen => 'Все твои рейтинги';
+  String get skillMarkOpen => 'Открыть этот навык';
 
   @override
   String get trainingTitle => 'Твоя тренировка';

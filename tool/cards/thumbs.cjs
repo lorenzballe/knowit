@@ -148,6 +148,8 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null} = {}) 
       const YOU = /\b(you (said|were|guessed|picked|chose|put|answered|placed|went)|your (guess|pick|answer|choice|bet|estimate))\b/i;
       document.querySelectorAll('.grade').forEach(el => { el.style.visibility = 'hidden'; });
       for (const el of document.querySelectorAll('.card *')) {
+        // The line to keep speaks to every reader ("a choice you were already making"), never of the answer played.
+        if (el.closest('.keep')) continue;
         const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ');
         if (YOU.test(own)) el.style.visibility = 'hidden';
       }

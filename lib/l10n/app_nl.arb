@@ -449,7 +449,7 @@
   "skillMarkKicker": "DEZE KAART TRAINT",
   "skillMarkLabel": "Traint {skill}",
   "skillMarkBody": "Een van de vaardigheden waar je op focust. Elk antwoord op een kaart als deze beweegt je score daarin.",
-  "skillMarkOpen": "Al je scores bekijken",
+  "skillMarkOpen": "Bekijk deze vaardigheid",
   "trainingTitle": "Jouw training",
   "trainingLine": "Elk antwoord beweegt je score, een moeilijke kaart goed het meest. Er is geen plafond.",
   "trainingOthers": "De andere",

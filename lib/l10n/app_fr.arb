@@ -449,7 +449,7 @@
   "skillMarkKicker": "CETTE CARTE ENTRAÎNE",
   "skillMarkLabel": "Entraîne {skill}",
   "skillMarkBody": "Une des compétences que tu as mises en avant. Chaque réponse sur une carte comme celle-ci fait bouger ton score.",
-  "skillMarkOpen": "Voir tous tes scores",
+  "skillMarkOpen": "Voir cette compétence",
   "trainingTitle": "Ton entraînement",
   "trainingLine": "Chaque réponse fait bouger ton score, surtout une carte difficile réussie. Il n’y a pas de plafond.",
   "trainingOthers": "Les autres",

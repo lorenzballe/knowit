@@ -504,6 +504,11 @@ void main() {
     expect(find.text('2 of 3'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
+    // What to get better at, the last question, passed over.
+    if (find.byKey(const ValueKey('skills-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+      await _settle(tester);
+    }
 
     // And then the first day, straight away: no offer and no question
     // between the last question and the first card.
@@ -2378,6 +2383,11 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
+    // What to get better at, the last question, passed over.
+    if (find.byKey(const ValueKey('skills-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+      await _settle(tester);
+    }
 
     // And the cards, straight after: nothing is sold to a reader who has
     // not seen a card yet, and nothing else is asked.
@@ -2417,6 +2427,11 @@ void main() {
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
+    // What to get better at, the last question, passed over.
+    if (find.byKey(const ValueKey('skills-skip')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+      await _settle(tester);
+    }
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('knowit.loved'), ['history', 'art', 'music']);
   });
@@ -2429,7 +2444,7 @@ void main() {
           'schema': 1,
           'hash': 'no-loves',
           'app': {
-            'flags': {'firstRun.loves': false},
+            'flags': {'firstRun.loves': false, 'firstRun.skills': false},
           },
           'strings': <String, Object?>{},
           'explore': null,

@@ -449,7 +449,7 @@
   "skillMarkKicker": "TA KARTA ĆWICZY",
   "skillMarkLabel": "Ćwiczy: {skill}",
   "skillMarkBody": "Jedna z umiejętności, na których się skupiasz. Każda odpowiedź na takiej karcie zmienia twój wynik w niej.",
-  "skillMarkOpen": "Zobacz wszystkie swoje wyniki",
+  "skillMarkOpen": "Zobacz tę umiejętność",
   "trainingTitle": "Twój trening",
   "trainingLine": "Każda odpowiedź zmienia twój wynik, najbardziej trudna karta trafiona. Nie ma górnej granicy.",
   "trainingOthers": "Pozostałe",

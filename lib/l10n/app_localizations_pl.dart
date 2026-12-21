@@ -2362,7 +2362,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Jedna z umiejętności, na których się skupiasz. Każda odpowiedź na takiej karcie zmienia twój wynik w niej.';
 
   @override
-  String get skillMarkOpen => 'Zobacz wszystkie swoje wyniki';
+  String get skillMarkOpen => 'Zobacz tę umiejętność';
 
   @override
   String get trainingTitle => 'Twój trening';

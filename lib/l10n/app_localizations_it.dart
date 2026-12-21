@@ -2070,7 +2070,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una delle abilità che hai messo a fuoco. Ogni risposta su una carta come questa ne muove il punteggio.';
 
   @override
-  String get skillMarkOpen => 'Vedi tutti i tuoi punteggi';
+  String get skillMarkOpen => 'Vedi questa abilità';
 
   @override
   String get trainingTitle => 'Il tuo allenamento';

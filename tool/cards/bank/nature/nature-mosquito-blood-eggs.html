@@ -118,7 +118,8 @@ function blood() {
     fed = true;
     gsap.to(R.red, {opacity: .92, duration: Kit.calm ? 0 : .45});
     if (Kit.calm) { gsap.set(R.eggs.children, {opacity: 1}); gsap.set(R.eggT, {opacity: 1}); return; }
-    gsap.fromTo(R.eggs.children, {opacity: 0, scale: 0, transformOrigin: 'center', transformBox: 'fill-box'}, {opacity: 1, scale: 1, stagger: .05, duration: .3, delay: .35, ease: 'back.out(2)'});
+    // Grown by their own radii: scaled, a turned egg flies in from under the plates, across BLOOD.
+    gsap.fromTo(R.eggs.children, {opacity: 0, attr: {rx: 0, ry: 0}}, {opacity: 1, attr: {rx: 5.5, ry: 8}, stagger: .05, duration: .3, delay: .35, ease: 'back.out(2)'});
     gsap.to(R.eggT, {opacity: 1, duration: .4, delay: 1});
   });
 }

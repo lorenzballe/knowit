@@ -16,7 +16,6 @@ import 'package:astuto/explore/blocks/core/learn_block.dart'
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:astuto/screens/skills_hub_screen.dart' show SkillsHubScreen;
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
@@ -82,7 +81,6 @@ final List<Object> _declared = [
   TodayDoneView.kDrawnInset,
   kTileReadLine,
   TodayDoneView.kWordsQuestion,
-  SkillsHubScreen.kLook,
   MiniCourseTile.kCoverLock,
   MiniCoursesScreen.kMerged,
   LibraryScreen.kCoverLock,
@@ -108,7 +106,6 @@ final List<Object> _declared = [
   AppState.kFirstRunTrialFlag,
   AppState.kReverseTrialFlag,
   AppState.kTrialLateFlag,
-  AppState.kSkillsHubFlag,
   AppState.kFirstWeekOfferFlag,
   AppState.kFirstMonthOfferFlag,
   AppState.kCardAiFlag,
@@ -125,6 +122,7 @@ final List<Object> _declared = [
   AppState.kSundayWeekFlag,
   AppState.kEarlyReadingFlag,
   AppState.kLovesFlag,
+  AppState.kSkillsAskFlag,
   AppState.kContactFlag,
   AppState.kPartsOfferFlag,
   AppState.kWidgetAskFlag,

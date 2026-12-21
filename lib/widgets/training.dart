@@ -18,13 +18,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../analytics.dart';
 import '../data/learn_reading.dart' show SkillTally, skillTallies;
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
-import '../screens/skills_hub_screen.dart' show SkillScreen, openSkillsHub;
-import '../screens/skills_screen.dart';
+import '../screens/skills_hub_screen.dart' show SkillScreen;
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
@@ -44,23 +42,11 @@ List<Skill> pickedSkills(AppState app) => [
     if (Skill.of(k) case final Skill s) s,
 ];
 
-/// Opens What to learn, where skills are picked and every level is shown.
-///
-/// From Your journey's other skills and from Profile, with the server's
-/// `skills.hub` on (as built), it opens the skills' hub instead, where each
-/// skill has its page and the picker is one tap away
-/// (lib/screens/skills_hub_screen.dart).
-void openSkills(BuildContext context, AppState app, {required String from}) {
-  if (app.skillsHubOn) {
-    // Asked what to focus on, the hub opens ready to choose.
-    openSkillsHub(context, app, from: from, choosing: from == 'journey');
-    return;
-  }
-  HapticFeedback.selectionClick();
-  Analytics.capture('skills opened', {'from': from});
-  Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => SkillsScreen(app: app)));
-}
+/// Opens the page where skills are picked, the profile's one list
+/// (lib/widgets/skills_sheet.dart), from wherever it is asked for: the hub
+/// of tiles that stood between is gone (owner, 21 December 2026).
+void openSkills(BuildContext context, AppState app, {required String from}) =>
+    showSkillsSheet(context, app, from: from);
 
 /// A skill's badge: its mark in the skill's own ink on a square of the
 /// page's faint ground, as What to learn, the mark's sheet and Your journey
@@ -452,9 +438,7 @@ class TrainingChapter extends StatelessWidget {
               GestureDetector(
                 key: ValueKey('training-skill-${s.name}'),
                 behavior: HitTestBehavior.opaque,
-                onTap: () => app.skillsHubOn
-                    ? SkillScreen.open(context, app, s, from: 'journey')
-                    : openSkills(context, app, from: 'journey'),
+                onTap: () => SkillScreen.open(context, app, s, from: 'journey'),
                 child: _SkillRow(skill: s, score: book.of(s)),
               ),
             ],
@@ -677,9 +661,7 @@ class ProfileTraining extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         // The owner's mix: the skills as they are, behind a tap, in a sheet
         // like the goal's (lib/widgets/skills_sheet.dart).
-        onTap: () => DebugLooks.learnPicked == LearnLook.mix
-            ? showSkillsSheet(context, app)
-            : openSkills(context, app, from: 'profile'),
+        onTap: () => openSkills(context, app, from: 'profile'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

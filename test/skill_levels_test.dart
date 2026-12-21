@@ -248,7 +248,7 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('skill-mark-open')));
     await tester.pumpAndSettle();
-    expect(find.byType(SkillsHubScreen), findsOneWidget);
+    expect(find.byType(SkillScreen), findsOneWidget);
     expect(find.byType(SkillsScreen), findsNothing);
     expect(find.byKey(const ValueKey('skill-mark-sheet')), findsNothing);
     expect(tester.takeException(), isNull);

@@ -1991,7 +1991,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get skillMarkBody => '집중하기로 한 능력 중 하나예요. 이런 카드에 답할 때마다 그 점수가 움직여요.';
 
   @override
-  String get skillMarkOpen => '내 점수 모두 보기';
+  String get skillMarkOpen => '이 스킬 보기';
 
   @override
   String get trainingTitle => '내 훈련';

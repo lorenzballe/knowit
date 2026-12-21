@@ -2814,7 +2814,7 @@ abstract class AppLocalizations {
   /// Button on that sheet (and on the finished day's): opens What to learn, where each skill shows the reader's score in it.
   ///
   /// In en, this message translates to:
-  /// **'See all your scores'**
+  /// **'See this skill'**
   String get skillMarkOpen;
 
   /// Title of the reader's training: the skills they picked to get better at, with their level in each. The first chapter of Your journey, and a box on the profile.

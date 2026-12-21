@@ -247,7 +247,7 @@ abstract final class PaywallRemote {
 /// is the switches' (`trial.firstRun`, `trial.reverse`).
 abstract final class OnboardingRemote {
   /// The question steps, in the build's order.
-  static const List<String> steps = ['personalize', 'loves'];
+  static const List<String> steps = ['personalize', 'loves', 'skills'];
 
   /// The pages of the few questions, in the build's order.
   static const List<String> pages = ['why', 'time', 'when', 'goal'];
@@ -301,15 +301,16 @@ abstract final class OnboardingRemote {
 
   /// The step that follows [step] (null for the welcome), or null when the
   /// questions are over. [lovesOn] is the switch `firstRun.loves`, which a
-  /// build without this part reads alone.
+  /// build without this part reads alone; [skillsOn], `firstRun.skills`.
   static String? next(
     String? step, {
     required bool lovesOn,
+    bool skillsOn = false,
     RemoteContext? at,
   }) {
     final List<String> asked = [
       for (final String s in stepsFor(at: at) ?? steps)
-        if (s != 'loves' || lovesOn) s,
+        if ((s != 'loves' || lovesOn) && (s != 'skills' || skillsOn)) s,
     ];
     if (step == null) return asked.isEmpty ? null : asked.first;
     final int i = asked.indexOf(step);

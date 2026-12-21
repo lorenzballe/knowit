@@ -449,7 +449,7 @@
   "skillMarkKicker": "このカードで鍛えるもの",
   "skillMarkLabel": "{skill}を鍛える",
   "skillMarkBody": "重点を置いたスキルのひとつです。このようなカードに答えるたびに、そのスコアが動きます。",
-  "skillMarkOpen": "すべてのスコアを見る",
+  "skillMarkOpen": "このスキルを見る",
   "trainingTitle": "あなたのトレーニング",
   "trainingLine": "回答するたびにスコアが動きます。難しいカードに正解すると一番大きく上がります。上限はありません。",
   "trainingOthers": "そのほか",

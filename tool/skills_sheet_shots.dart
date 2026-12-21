@@ -21,7 +21,9 @@ Future<void> _loadFonts() async {
   }.entries) {
     final loader = FontLoader(e.key);
     final bytes = await File(e.value).readAsBytes();
-    loader.addFont(Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)));
+    loader.addFont(
+      Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)),
+    );
     await loader.load();
   }
 }
@@ -75,4 +77,43 @@ void main() {
       );
     }
   });
+
+  for (final picked in [
+    <String>[],
+    ['focus', 'money'],
+  ]) {
+    testWidgets('first run ${picked.length}', (tester) async {
+      tester.view.physicalSize = phone * 2;
+      tester.view.devicePixelRatio = 2;
+      SharedPreferences.setMockInitialValues({'knowit.skills': picked});
+      final AppState app = AppState(
+        hasPermission: () async => false,
+        askPermission: () async => false,
+        arm: (_) async {},
+        disarm: () async {},
+        pushWidget: (_) async {},
+      );
+      await tester.runAsync(app.init);
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAstutoTheme(Brightness.light),
+          debugShowCheckedModeBanner: false,
+          home: MediaQuery(
+            data: const MediaQueryData(
+              size: phone,
+              padding: EdgeInsets.only(top: 62, bottom: 34),
+            ),
+            child: SkillsSheet.firstRun(app: app, onDone: () {}),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+      await expectLater(
+        find.byType(SkillsSheet),
+        matchesGoldenFile('shots/skills-first-${picked.length}.png'),
+      );
+    });
+  }
 }

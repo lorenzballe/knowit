@@ -1981,7 +1981,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get skillMarkBody => '这是你重点关注的能力之一。每回答一张这样的卡片，你在这项能力上的分数就会变化。';
 
   @override
-  String get skillMarkOpen => '查看你的全部分数';
+  String get skillMarkOpen => '查看这项技能';
 
   @override
   String get trainingTitle => '你的训练';

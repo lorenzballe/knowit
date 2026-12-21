@@ -2040,7 +2040,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Odağa aldığın becerilerden biri. Bunun gibi bir karttaki her cevap o becerideki puanını oynatır.';
 
   @override
-  String get skillMarkOpen => 'Tüm puanlarını gör';
+  String get skillMarkOpen => 'Bu beceriyi gör';
 
   @override
   String get trainingTitle => 'Antrenmanın';

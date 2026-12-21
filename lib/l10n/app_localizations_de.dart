@@ -2071,7 +2071,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine der Fähigkeiten, die du in den Fokus gestellt hast. Jede Antwort auf einer Karte wie dieser bewegt deine Punktzahl darin.';
 
   @override
-  String get skillMarkOpen => 'Alle deine Punktzahlen ansehen';
+  String get skillMarkOpen => 'Diese Fähigkeit ansehen';
 
   @override
   String get trainingTitle => 'Dein Training';

@@ -5,12 +5,12 @@ questions are asked, and in what order.
      "personalize": ["why", "when", "goal"]}
 
 `steps` are the questions between the welcome and the day
-(OnboardingRemote.steps: the few questions and the three loved; an empty
+(OnboardingRemote.steps: the few questions, the three loved, the skills to train; an empty
 list asks none); `personalize` the pages of the few questions
 (OnboardingRemote.pages), at least one. The welcome is always first; the
 first card, the gift and the trial after the questions are the switches'
 (`trial.firstRun`, `trial.reverse`), and the three loved still need
-`firstRun.loves` on. `opening` lists the cards of a new reader's first
+`firstRun.loves` on, as the skills need `firstRun.skills`. `opening` lists the cards of a new reader's first
 three days, by day, in place of the build's own (lib/data/first_days.dart):
 
     {"opening": {"1": [five ids at least], "2": [...], "3": [...], "more": [...]}}
