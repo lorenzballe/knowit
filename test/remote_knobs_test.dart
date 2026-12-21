@@ -68,6 +68,7 @@ final List<Object> _declared = [
   InsideBlock.kCount,
   InsideBlock.kWidth,
   InsideBlock.kHeight,
+  InsideBlock.kTurn,
   BetButton.kLetters,
   BetButton.kExplain,
   ChallengeScreen.kEndColour,
