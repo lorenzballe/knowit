@@ -28,6 +28,7 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/trace.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/explore/first_shelves.dart' show ShelfLink;
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 import '../test/explore/core_harness.dart';
@@ -123,6 +124,51 @@ void main() {
     Analytics.useForTest(null);
     Trace.useForTest(Trace());
     Served.useForTest(Served());
+  });
+
+  testWidgets('see all on card shelves', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    // An older build is shown every themed row on one page.
+    Remote.build = 54;
+    addTearDown(() => Remote.build = 99);
+    await _open(
+      tester,
+      {
+        'knowit.skills': ['focus', 'money'],
+      },
+      DateTime(2026, 12, 25, 9),
+      height: 1900,
+      ratio: 1.5,
+    );
+    final Set<String> seen = {};
+    final Finder list = find
+        .byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        )
+        .first;
+    for (int i = 0; i < 26; i++) {
+      final all = find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('cards-all-'),
+      );
+      final fresh = all.evaluate().where(
+        (e) => seen.add((e.widget.key! as ValueKey<String>).value),
+      );
+      if (fresh.toList().isNotEmpty) await _take(tester, 'see-all-$i');
+      final Finder numbers = find.byKey(
+        const ValueKey('cards-all-signature-numbers'),
+      );
+      if (numbers.evaluate().isNotEmpty) {
+        tester.widget<ShelfLink>(numbers).onTap();
+        await _settle(tester, 12);
+        await _take(tester, 'see-all-page');
+        break;
+      }
+      await tester.drag(list, const Offset(0, -900));
+      await _settle(tester, 6);
+    }
+    debugDefaultTargetPlatformOverride = null;
   });
 
   testWidgets('skill page', (tester) async {

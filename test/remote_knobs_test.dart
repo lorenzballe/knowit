@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/card_path_screen.dart';
@@ -65,6 +66,7 @@ RemoteContext _at({
 /// added to the code is added here and to tool/remote/parts/app_knobs.json,
 /// or the tests below say which is missing.
 final List<Object> _declared = [
+  CardsSeeAll.kMost,
   TodayDoneView.kRiseMost,
   TodayDoneView.kRiseOverHint,
   TodayDoneView.kSideBandMost,
