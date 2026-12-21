@@ -17,7 +17,7 @@
     <div class="label"><svg></svg><span class="t"></span><span class="tag">ENGINEERING</span></div>
     <h2 class="q">How much did the tuned mass damper save over adding more steel?</h2>
     <div class="stagebox" id="stage"><svg id="plot"></svg></div>
-    <div id="why" class="gone"><p class="big">About $4 million</p><p class="body">The damper, a huge weight near the top that sways against the building, was expected to cut the sway by about half. Without it, the tower needed 2,800 more tons of steel. Skipping that steel saved around $4 million.</p></div>
+    <div id="why" class="gone"><p class="big">About $4 million</p><p class="body">The damper, a huge weight near the top that sways against the building, was meant to halve the sway. Without it: 2,800 more tons of steel, about $4 million.</p></div>
     <div id="sure"></div>
     <p class="say" id="say">Drag the money bar up to your guess for 2,800 tons of steel avoided.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A moving weight can tame a tower more cheaply than piling on steel.</div>
@@ -58,10 +58,10 @@ function draw(){
   R.stTop = txt(sx + sw / 2, yt - fs * .6, '2,800 t', 'middle', 800);
   txt(sx + sw / 2, yb + fs * 1.5, 'extra steel', 'middle', 600);
   // money axis
-  for (let v = 0; v <= MAX; v += 2){
+  for (let v = 0, dv = (yb - yt) / 5 < fs * 1.6 ? 5 : 2; v <= MAX; v += dv){
     const y = v2y(v);
     mk('line', {x1: W * .54, x2: W * .96, y1: y, y2: y}, svg, 'stroke:var(--k);stroke-width:1;opacity:.15');
-    txt(W * .53, y + fs * .35, money(v), 'end', 600, 'opacity:.7');
+    if (v) txt(W * .53, y + fs * .35, money(v), 'end', 600, 'opacity:.7');
   }
   txt(bx + bw / 2, yb + fs * 1.5, 'money saved', 'middle', 600);
 
@@ -72,7 +72,7 @@ function draw(){
   R.hint = txt(bx + bw / 2, yb - fs * .8, '↑ drag', 'middle', 700, 'font-family:var(--hand)');
   // real bar
   R.rBar = mk('rect', {x: bx + bw * .12, width: bw * .76, y: yb, height: 0}, svg, 'fill:var(--k)');
-  R.rLbl = txt(bx + bw / 2, yb, '$4M saved', 'middle', 800, 'opacity:0');
+  R.rLbl = txt(bx + bw / 2, yb, '$4M', 'middle', 800, 'opacity:0;fill:var(--c)');
   paint(false);
 }
 
@@ -85,7 +85,9 @@ function setGuessY(v){
 function setReal(v){
   const y = v2y(v);
   R.rBar.setAttribute('y', y); R.rBar.setAttribute('height', geo.yb - y);
-  R.rLbl.setAttribute('y', y - geo.f * .6);
+  // The real figure sits inside its bar, clear of the reader's guess line.
+  const mid = (y + geo.yb) / 2 + geo.f * .35, gy = S.guess === null ? -99 : v2y(S.guess);
+  R.rLbl.setAttribute('y', Math.abs(gy - (mid - geo.f * .35)) < geo.f * .8 ? Math.min(geo.yb - 3, mid + geo.f * .9) : mid);
 }
 function paint(anim){
   if (!geo) return;

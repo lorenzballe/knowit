@@ -8,7 +8,7 @@
   "principle": "none",
   "question": "How did the aircraft's weight contribute to the towers' initial survival?",
   "answer": "The plane weighed about 130,000 kg, while each tower weighed about 450,000 tonnes, almost ten times the Titanic. The structure was redundant, so when columns broke, their load moved onto the intact ones. That is why each tower stood for about an hour.",
-  "move": "In a redundant structure, a broken part's load moves onto the parts still standing.",
+  "move": "In a redundant structure, a broken part's load moves onto the rest.",
   "keywords": [
     "world-trade-center",
     "twin-towers",

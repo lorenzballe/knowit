@@ -11,8 +11,8 @@
 <script src="kit/vendor/d3.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:.5cqh;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-#knot{flex:1.35 1 0;min-height:0;width:100%;display:block}
-#chart{flex:1 1 0;min-height:0;width:100%;display:block}
+#knot{flex:1.35 1 0;min-height:106px;width:100%;display:block}
+#chart{flex:1 1 0;min-height:58px;width:100%;display:block}
 #dial{flex:0 0 max(6.4cqh,44px);width:100%;display:block}
 #chart text,#dial text{font-family:var(--body);fill:var(--k)}
 #why .body{font:500 max(1.95cqh,13px)/1.35 var(--body);color:var(--k);margin:0}
@@ -29,7 +29,7 @@
       <svg id="chart" role="img" aria-label="A chart: the answer is always sure, while the time to run explodes as knots get bigger."></svg>
       <svg id="dial" role="slider" aria-label="Knot size"></svg>
     </div>
-    <div id="why" class="gone"><p class="body">Wolfgang Haken's 1961 algorithm always gives a sure answer: unknot or not. But his paper ran over 130 pages, and for large knots the run would take longer than the age of the universe.</p></div>
+    <div id="why" class="gone"><p class="body">Haken's 1961 algorithm always gives a sure answer: unknot or not. But on large knots it would run longer than the age of the universe.</p></div>
     <p class="say" id="say"><b>Drag the dial</b> to feed Haken's scanner bigger knots. Watch the clock.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Solved for sure is not the same as solved in time.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)</span></div>

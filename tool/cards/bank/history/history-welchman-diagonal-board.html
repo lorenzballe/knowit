@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:1cqh}
-#grid{flex:1;min-height:0;width:100%;display:block}
+#grid{flex:1;min-height:150px;width:100%;display:block}
 #stat{font:700 max(2.1cqh,13px)/1.25 var(--body);text-align:center;color:var(--k);min-height:2.6cqh}
 #stat b{font-family:var(--mono)}
 #why{display:flex;flex-direction:column;gap:1cqh}
@@ -21,6 +21,8 @@
 .ax{fill:var(--k);font-family:var(--display);font-weight:800;text-anchor:middle;dominant-baseline:central}
 .lk{stroke:var(--k);stroke-opacity:.35;stroke-width:2;stroke-linecap:round;fill:none;pointer-events:none}
 .lk.live{stroke-opacity:1;stroke-width:4}
+/* once answered the question steps back, so the board keeps squares big enough to read */
+.card:has(#why:not(.gone)) .q{font-size:max(2.7cqh,15px)}
 .dot{fill:var(--c);stroke:var(--k);stroke-width:3;pointer-events:none}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Try it · tap a guess">
@@ -33,7 +35,7 @@
     </div>
     <p class="say" id="say">Tap a square to test that plugboard guess.</p>
     <button class="btn gone" id="board">Add Welchman’s diagonal board</button>
-    <div id="why" class="gone"><p class="body">Guessing R is plugged to Y is the same guess as Y plugged to R. Welchman wired each such pair together, so one live wire makes its twin live too. The same input rules out more plugboard swaps: about 4 stops to check instead of 100.</p></div>
+    <div id="why" class="gone"><p class="body">“R plugged to Y” and “Y to R” are one guess. Welchman wired each pair together, so a live wire lights its twin: about 4 stops to check, not 100.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Wire together facts that must agree, and false answers die faster.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)</span></div>
   </div>

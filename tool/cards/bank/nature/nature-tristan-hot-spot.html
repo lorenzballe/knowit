@@ -6,7 +6,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh;flex:1;min-height:0}
-#box{flex:1;min-height:0;position:relative}
+#box{flex:1;min-height:150px;position:relative}
 #box svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #hold{font:700 max(2.2cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.6cqh 4cqw;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;position:relative;overflow:hidden}
 #hold .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff8a1f;opacity:.45}
@@ -26,7 +26,7 @@
       <button id="hold"><span class="bar" id="bar"></span><span class="lb" id="lb">Hold to heat the deep mantle</span></button>
       <div id="why" class="gone">
         <p class="big">It sits on a hot spot.</p>
-        <p class="body">Under the island, a plume of hot rock rises from deep in the mantle. It makes magma that pushes up through the crust and piles into a volcano 2062 m tall, still active today.</p>
+        <p class="body">Under the island, a plume of hot rock rises from deep in the mantle. Its magma pushes up through the crust and piles into a volcano 2062 m tall, still active today.</p>
       </div>
     </div>
     <p class="say" id="say">Hold the button: heat both seafloors and see which one grows an island.</p>
@@ -56,7 +56,7 @@ function build() {
   Kit.mk('feGaussianBlur', {stdDeviation: Math.max(2, W * 0.008)}, fl);
 
   const gap = W * 0.035, pw = (W - gap) / 2;
-  const seaY = H * 0.30, floorY = H * 0.46, crustB = H * 0.54, peakTop = H * 0.15;
+  const seaY = H * 0.30, floorY = H * 0.46, crustB = H * 0.54, peakTop = Math.max(H * 0.15, H * 0.075 + fs * 1.2); // the summit's height is written clear under the panel's name
   const panels = [];
   for (let i = 0; i < 2; i++) {
     const x0 = i * (pw + gap), cx = x0 + pw / 2;

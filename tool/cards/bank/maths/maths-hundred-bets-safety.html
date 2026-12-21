@@ -8,7 +8,7 @@
 #stage{display:flex;flex-direction:column;flex:1;min-height:0}
 #plot{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 #why{display:flex;flex-direction:column;gap:.8cqh}
-#why .body{font:500 max(1.9cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
+#why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
 </style>
 <article class="card" id="card" data-topic="maths" data-kind="Drag · see the pattern">
@@ -18,7 +18,7 @@
     <div class="stagebox" id="stage">
       <svg id="plot" aria-label="Many players' running totals over 100 coin-flip bets"></svg>
     </div>
-    <div id="why" class="gone"><p class="body">Each bet is a coin flip: win $20 or lose $10. One flip is a gamble, but in 100 flips you win roughly 45 to 55 times, and every win counts double. On average you end up $500 ahead, and only 1 in 2300 players ends up down.</p></div>
+    <div id="why" class="gone"><p class="body">Each flip wins $20 or loses $10. One flip is a gamble, but in 100 you win roughly 45 to 55 times, and every win counts double: on average you end $500 ahead, and only 1 player in 2,300 ends down.</p></div>
     <p class="say" id="say">Each bet: a coin flip, win $20 or lose $10. Drag the coin to 100 bets.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>One good bet is a gamble; a hundred of them is almost a sure win.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Would You Take This Bet?” (YouTube, 2015)</span></div>
@@ -64,6 +64,7 @@ function draw() {
   [[0, '$0'], [500, '+$500'], [1000, '+$1000']].forEach(([v, t]) => {
     if (v > hi) return;
     Kit.mk('line', {x1: padL, x2: W - padR, y1: Y(v), y2: Y(v), stroke: ink, 'stroke-width': v === 0 ? 2.2 : 1, 'stroke-opacity': v === 0 ? .9 : .2}, svg);
+    if (v === 500 && Y(0) - Y(500) < fs * 1.2) return;   // a low plot: the middle line stays, its name gives way
     const tx = Kit.mk('text', {x: padL - fs * .4, y: Y(v) + fs * .35, 'text-anchor': 'end', fill: ink, 'font-size': fs, 'font-family': 'var(--mono)', 'font-weight': v === 0 ? 700 : 400}, svg);
     tx.textContent = t;
   });

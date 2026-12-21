@@ -16,12 +16,9 @@
 #word.rail{color:var(--k)}
 #why{margin:0;flex:none}
 #why .body{margin:0;font-size:max(2.15cqh,14px);line-height:1.42}
-.answered #why .body{font-size:max(1.5cqh,11px);line-height:1.15}
-.answered #keep{margin-top:.1em;padding-top:.3em;padding-bottom:.3em;font-size:max(1.4cqh,10.5px);line-height:1.15}
-.answered #keep b{margin-bottom:.1em}
-.answered .in{gap:.3em}
-.answered .foot{margin-top:0;padding-top:0}
-.answered .foot .src{font-size:max(1.2cqh,9px);line-height:1.12}
+.answered #why .body{font-size:max(1.9cqh,13px);line-height:1.3}
+/* once answered the question steps back, so the tunnel keeps its room */
+.answered .q{font-size:max(2.7cqh,15px)}
 #rail{align-self:flex-start}
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
 </style>
@@ -35,7 +32,7 @@
     </div>
     <p class="say" id="say">Drag across the tunnel, left to right, to <b>drive on into the night</b>.</p>
     <button class="btn gone" id="rail">Now put it on rails</button>
-    <div id="why" class="gone"><p class="body" id="whyt">That's <b>highway hypnosis</b>: after many hours at the wheel, above all at night, concentration and reflexes drop and the driver just stares at the lane lines. In a long road tunnel that means accidents. On rails, nobody has to keep the car in its lane.</p></div>
+    <div id="why" class="gone"><p class="body" id="whyt">That's <b>highway hypnosis</b>: after hours at the wheel, above all at night, concentration and reflexes drop. In a long road tunnel that means accidents. On rails, nobody steers.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A long, monotonous drive dulls the driver; on a train, the track does the steering.</div>
     <div class="foot"><span class="src">Source · Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)</span></div>
   </div>
@@ -343,7 +340,7 @@
     if (mode === 'rail') return;
     // keep the drawing area from collapsing once the answer takes room
     const h0 = stage.getBoundingClientRect().height;
-    if (h0 > 0) stage.style.minHeight = Math.round(h0 * .95) + 'px';
+    if (h0 > 0) stage.style.minHeight = Math.round(Math.min(h0 * .95, 122)) + 'px';
     mode = 'rail'; t = 1; Kit.hide('rail'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     card.classList.add('answered'); Kit.haptic('success');
     word.classList.add('rail'); word.style.opacity = 1; scramble('THE RAILS STEER');

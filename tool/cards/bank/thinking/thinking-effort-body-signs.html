@@ -6,6 +6,12 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{flex:1;min-height:0;position:relative}
+/* a short card: the question and the takeaway set closer, so the drawing keeps its room */
+@container (max-height:520px){
+  #card .q{font-size:max(2.5cqh,15px)}
+  #card #keep{padding:9px 14px;line-height:1.3}
+  #card #keep b{display:inline;margin:0 .7em 0 0}
+}
 #pic{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 .seg{display:flex;gap:2.4cqw;margin-top:1cqh}
 .seg button{flex:1;font:700 max(2.1cqh,14px)/1.2 var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:99px;padding:1.4cqh 3cqw;cursor:pointer;transition:background .25s,color .25s}
@@ -24,7 +30,7 @@
       <button data-m="1">Add Three</button>
     </div>
     <p class="say" id="say">Flip to Add Three and watch the eye, the skin and the heart.</p>
-    <div id="why" class="gone"><p class="body">Add Three makes System 2 work hard, and the body answers: the heart beats faster, sweat rises and the pupils widen. Go back to rest and they settle.</p></div>
+    <div id="why" class="gone"><p class="body">Add Three makes System 2 work hard, and the body shows it: faster heart, more sweat, wider pupils.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Hard thinking is physical: it shows in the pupils, the pulse and the sweat.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The Science of Thinking” (YouTube, 2017)</span></div>
   </div>
@@ -84,13 +90,14 @@ Kit.onShow.card=()=>{
   const fs=Math.max(13,Math.min(f,W*0.045));
   const g={W,H,fs};
   // task area
-  const taskH=fs*6.4;
+  const tight=H<fs*15.5;   // a short box: the sum and the heart trace close up, so the eye keeps its room
+  const taskH=fs*(tight?5.2:6.4);
   g.title=Kit.mk('text',{x:W/2,y:fs*1.2,'text-anchor':'middle',style:`font:700 ${fs}px var(--body);fill:${K}`},svg);
-  const dx=Math.min(W*0.13,fs*2.6), dsz=fs*1.55;
-  g.dig=DIG.map((d,i)=>{const t=Kit.mk('text',{x:W/2+(i-2)*dx,y:fs*1.2+fs*2.3,'text-anchor':'middle',style:`font:700 ${dsz}px var(--mono);fill:${K}`},svg);t.textContent=d;return t;});
-  g.ans=ANS.map((d,i)=>{const t=Kit.mk('text',{x:W/2+(i-2)*dx,y:fs*1.2+fs*4.6,'text-anchor':'middle',style:`font:700 ${dsz}px var(--mono);fill:${K}`},svg);t.textContent=d;return t;});
+  const dx=Math.min(W*0.13,fs*2.6), dsz=fs*(tight?1.3:1.55);
+  g.dig=DIG.map((d,i)=>{const t=Kit.mk('text',{x:W/2+(i-2)*dx,y:fs*1.2+fs*(tight?1.8:2.3),'text-anchor':'middle',style:`font:700 ${dsz}px var(--mono);fill:${K}`},svg);t.textContent=d;return t;});
+  g.ans=ANS.map((d,i)=>{const t=Kit.mk('text',{x:W/2+(i-2)*dx,y:fs*1.2+fs*(tight?3.55:4.6),'text-anchor':'middle',style:`font:700 ${dsz}px var(--mono);fill:${K}`},svg);t.textContent=d;return t;});
   // ECG area
-  const ecgH=Math.max(H*0.22,fs*4.6), ey0=H-ecgH;
+  const ecgH=tight?fs*4:Math.max(H*0.22,fs*4.6), ey0=H-ecgH;
   // eye area
   const eh0=H-taskH-ecgH, cx=W/2, cy=taskH+eh0/2;
   const ew=Math.min(W*0.56,eh0*1.7), eh=ew*0.55;
@@ -113,17 +120,17 @@ Kit.onShow.card=()=>{
   // sweat drops
   const ds=fs*.55; g.drops=[];
   for(let i=0;i<3;i++){
-    const x=rx+(i-1)*ds*2.6;
+    const x=rx+(tight?fs*.7:0)+(i-1)*ds*2.6;
     const d=Kit.mk('path',{d:`M0,${-ds*1.6} C${ds*.9},${-ds*.3} ${ds},${ds*.2} ${ds},${ds*.4} A${ds},${ds} 0 1 1 ${-ds},${ds*.4} C${-ds},${ds*.2} ${-ds*.9},${-ds*.3} 0,${-ds*1.6}Z`,style:`fill:color-mix(in srgb,#3aa7ff 70%,${K})`},svg);
     g.drops.push({el:d,x,y0:cy-fs*3.9,off:i*.33});
   }
   lab(rx,cy-fs*.4,'sweat',1); g.sS=lab(rx,cy+fs*1.1,'');
   // ECG
   Kit.mk('rect',{x:0,y:ey0,width:W,height:ecgH,rx:fs*.8,style:`fill:color-mix(in srgb,${K} 7%,transparent)`},svg);
-  g.heart=Kit.mk('path',{d:'M0,3 C-6,-3 -12,2 0,11 C12,2 6,-3 0,3Z',transform:`translate(${fs*1.1},${ey0+fs*1.0}) scale(${fs/13})`,style:`fill:#e0313d`},svg);
-  const ht=Kit.mk('text',{x:fs*2.1,y:ey0+fs*1.55,style:`font:700 ${fs}px var(--body);fill:${K}`},svg);ht.textContent='heart rate';
-  g.hS=Kit.mk('text',{x:W-fs*.9,y:ey0+fs*1.55,'text-anchor':'end',style:`font:500 ${fs}px var(--body);fill:${K}`},svg);
-  g.ecgTop=ey0+fs*2.2; g.ecgBase=ey0+fs*2.2+(ecgH-fs*2.2)*.68; g.ecgAmp=(ecgH-fs*2.2)*.6;
+  g.heart=Kit.mk('path',{d:'M0,3 C-6,-3 -12,2 0,11 C12,2 6,-3 0,3Z',transform:`translate(${fs*1.1},${ey0+fs*(tight?.75:1.0)}) scale(${fs/13})`,style:`fill:#e0313d`},svg);
+  const ht=Kit.mk('text',{x:fs*2.1,y:ey0+fs*(tight?1.3:1.55),style:`font:700 ${fs}px var(--body);fill:${K}`},svg);ht.textContent='heart rate';
+  g.hS=Kit.mk('text',{x:W-fs*.9,y:ey0+fs*(tight?1.3:1.55),'text-anchor':'end',style:`font:500 ${fs}px var(--body);fill:${K}`},svg);
+  const et=fs*(tight?1.7:2.2); g.ecgTop=ey0+et; g.ecgBase=ey0+et+(ecgH-et)*.68; g.ecgAmp=(ecgH-et)*.6;
   g.trace=Kit.mk('path',{style:`fill:none;stroke:#e0313d;stroke-width:${Math.max(2,fs*.17)};stroke-linejoin:round;stroke-linecap:round`},svg);
   g.N=Math.max(60,Math.round(W/4));
   if(ecg.length!==g.N) ecg=new Array(g.N).fill(0);

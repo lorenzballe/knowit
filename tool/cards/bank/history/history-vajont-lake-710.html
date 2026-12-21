@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh}
-#pic{flex:1;min-height:0;position:relative}
+#pic{flex:1;min-height:124px;position:relative}
 #pic svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
 #act{font:700 max(2.2cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 4cqw;cursor:pointer;align-self:flex-start}
 #why{display:flex;flex-direction:column;gap:.8cqh}
@@ -24,7 +24,7 @@
       <button id="act" class="gone">26 Sept 1963 · Lower the lake</button>
       <div id="why" class="gone">
         <p class="big">Up to 710 m</p>
-        <p class="body">The lake behind the dam was raised to 710 m while the slope of Monte Toc above it was creeping 2 cm a day. It was brought back to a safe level on 26 September, but too late: on 9 October, 270 million m³ of rock broke away.</p>
+        <p class="body">The lake was raised to 710 m while the slope of Monte Toc crept 2 cm a day. It was lowered to a safe level on 26 September, too late: on 9 October, 270 million m³ of rock broke away.</p>
       </div>
     </div>
     <p class="say" id="say">Drag up on the picture to fill the lake.</p>
@@ -74,7 +74,10 @@ function render() {
   E.ground.setAttribute('d', `M0 ${G.yl0}L${G.xl1} ${fl}L${G.xr0} ${fl}L${W} ${G.yr1}L${W} ${H}L0 ${H}Z`);
   E.target.setAttribute('x1', G.lx(top)); E.target.setAttribute('x2', G.rx(top));
   E.target.setAttribute('y1', top); E.target.setAttribute('y2', top);
-  E.tlab.setAttribute('x', W * .5); E.tlab.setAttribute('y', top - fs * .55);
+  // in a low picture the level's name stands at the right end of its line, clear of the two lines of news on the left
+  const low = top - fs * 1.9 < fs * 2.9;
+  E.tlab.setAttribute('text-anchor', low ? 'end' : 'middle');
+  E.tlab.setAttribute('x', low ? G.rx(top) - fs * .4 : W * .5); E.tlab.setAttribute('y', top - fs * .55);
   E.tlab.textContent = st.L > .97 || phase > 0 ? '710 m' : '';
   // slab on the left slope
   const P = t => [G.xl0 + t * (G.xl1 - G.xl0), G.yl0 + t * (fl - G.yl0)];
@@ -96,7 +99,7 @@ function render() {
   E.toc.textContent = (H - fs * 1.7) > (fs * 3.3) || !status ? 'MONTE TOC' : '';
   E.creep.setAttribute('x', fs * .5); E.creep.setAttribute('y', fs * 1.3);
   E.creep.textContent = st.crack > .5 ? (phase >= 2 ? 'Slope still creeping' : 'Slope creeping · 2 cm a day') : '';
-  E.stat.setAttribute('x', fs * .5); E.stat.setAttribute('y', fs * 2.75);
+  E.stat.setAttribute('x', Math.max(fs * .5, G.lx(fs * 2.9) + 5)); E.stat.setAttribute('y', fs * 2.75);
   E.stat.textContent = status;
   E.hand.setAttribute('transform', `translate(${G.rx(y) - fs * 2.2} ${y})`);
   E.hand.style.display = phase === 0 ? '' : 'none';

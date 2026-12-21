@@ -41,6 +41,8 @@
 #chips.row .long{display:none}
 #chips.row .short{display:block;font-size:max(1.5cqh,12px);line-height:1.15;white-space:nowrap}
 .done .chip{cursor:default}
+/* once answered the question steps back, so the night keeps its room over the four moments */
+.card.done .q{font-size:max(2.7cqh,15px)}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Put in order · the 1995 alarm">
   <div class="in">
@@ -356,7 +358,7 @@
 
   function finish() {
     if (finished) return; finished = true;
-    say.innerHTML = 'A harmless science rocket was read as an attack. The briefcase was put in operational mode, <b>the one case known for certain</b>, but no attack codes were sent.';
+    say.innerHTML = 'A harmless science rocket was read as an attack. The briefcase went operational, <b>the one case known for certain</b>, but no attack codes were sent.';
     Kit.show('keep');
   }
 
@@ -374,6 +376,12 @@
       layout();
     });
   }).observe(svg);
+  // The picture put away for want of room comes back when the room does (the answer settles after the tick).
+  new ResizeObserver(() => requestAnimationFrame(() => {
+    if (!stage.classList.contains('nopic')) return;
+    if (stage.clientHeight - chipsBox.offsetHeight - 8 < 100) return;
+    stage.classList.remove('nopic'); layout();
+  })).observe(stage);
 
   // Chips: tap to number them in order; tap a numbered one to undo from there.
   function paintChips() {

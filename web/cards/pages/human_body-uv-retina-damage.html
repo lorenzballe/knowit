@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;justify-content:center;gap:1.2cqh;flex:1;min-height:0}
-#pic{flex:1;min-height:0;width:100%;display:block;overflow:visible;touch-action:manipulation}
+#pic{flex:1;min-height:126px;width:100%;display:block;overflow:visible;touch-action:manipulation}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .big{font:800 max(3cqh,18px)/1.1 var(--display);margin:0}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
@@ -32,7 +32,7 @@
       <button id="fire">Send UV rays ☀</button>
       <div id="why" class="gone">
         <p class="big">Chemistry, not fire.</p>
-        <p class="body">Photoreceptors are the retina's cells that turn light into images. UV rays trigger photochemical reactions inside them that alter their structure and damage the cells, sometimes for good.</p>
+        <p class="body">Photoreceptors are the retina's cells that turn light into images. UV rays trigger photochemical reactions that alter their structure and damage them, sometimes for good.</p>
       </div>
     </div>
     <p class="say" id="say">Tap the button (or the sun) and watch each UV ray hit.</p>
@@ -110,12 +110,12 @@ function draw(){
   const lx = x0 - f * .8;
   const t1 = Kit.mk('text', {x: lx, y: H * .42, 'text-anchor': 'end', class: 'lab', 'font-size': fs}, svg);
   t1.textContent = 'Photoreceptor';
-  const t1b = Kit.mk('text', {x: lx, y: H * .42 + fs * 1.35, 'text-anchor': 'end', class: 'lab', 'font-size': fs * .9, fill: 'var(--muted)', style: 'fill:var(--muted);font-weight:600'}, svg);
+  const t1b = Kit.mk('text', {x: lx, y: H * .42 + fs * 1.25, 'text-anchor': 'end', class: 'lab', 'font-size': Math.max(11.5, fs * .9), style: 'fill:var(--k);opacity:.8;font-weight:600'}, svg);
   t1b.textContent = 'turns light into images';
-  const ly = H * .62;
+  const ly = Math.max(H * .62, H * .42 + fs * 2.75);   // each name keeps its own line in a low picture
   const t2 = Kit.mk('text', {x: lx, y: ly, 'text-anchor': 'end', class: 'lab', 'font-size': fs, style: `fill:${MOL}`}, svg);
   t2.textContent = 'light-sensing';
-  const t3 = Kit.mk('text', {x: lx, y: ly + fs * 1.6, 'text-anchor': 'end', class: 'lab', 'font-size': fs, style: `fill:${MOL}`}, svg);
+  const t3 = Kit.mk('text', {x: lx, y: ly + fs * 1.25, 'text-anchor': 'end', class: 'lab', 'font-size': fs, style: `fill:${MOL}`}, svg);
   t3.textContent = 'molecules';
   const tgt = G.mol[10];
   Kit.mk('line', {x1: lx + f * .3, y1: ly + fs * .3, x2: tgt.x - tgt.L * .75, y2: tgt.y, stroke: MOL, 'stroke-width': 1.5, 'stroke-dasharray': '3 3'}, svg);

@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why do Mercator maps make countries near the poles look so huge?",
-  "answer": "Mercator keeps every angle true, so wherever it widens a place east–west it must stretch it north–south just as much. Near the poles the latitude lines spread apart, so both stretches grow and the same land is drawn far bigger. That is why Russia looks larger than Africa, though it is really smaller.",
+  "answer": "Mercator keeps angles true: where it widens a place east–west, it must stretch it north–south just as much. Near the poles both stretches grow, so Russia looks larger than Africa, yet is smaller.",
   "move": "On a Mercator map, the farther from the equator, the more a country is blown up.",
   "keywords": [
     "mercator",

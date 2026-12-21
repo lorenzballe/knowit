@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How can a 3-adic number make x² + x⁴ + x⁸ a perfect square?",
-  "answer": "The 3-adic number …111 equals −1/2, and the formula says that should be a solution. Squaring it gives squares of side 1/2, 1/4 and 1/16, made of 64, 16 and 1 tiles of 1/256. Together that is 81 tiles, which form a square with side 9/16.",
+  "answer": "The 3-adic number …111 equals −1/2. Its powers x², x⁴ and x⁸ are squares of side 1/2, 1/4 and 1/16, made of 64, 16 and 1 tiles of 1/256. Together that is 81 tiles, which form a square of side 9/16.",
   "move": "1/4 + 1/16 + 1/256 = 81/256 = (9/16)², a rational answer found through a 3-adic number.",
   "keywords": [
     "3-adic numbers",

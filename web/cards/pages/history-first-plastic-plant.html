@@ -34,7 +34,7 @@
     <p class="say" id="say">Tap each material to see why we started recycling it.</p>
     <div id="why" class="gone">
       <p class="big">A mill in Pennsylvania, 1972</p>
-      <p class="body">Aluminium and glass were already reused in wartime, because they were scarce. Plastic needed another reason: we realised it can badly damage the environment. So it got a plant of its own, and this mill was the world’s first.</p>
+      <p class="body">Aluminium and glass were reused in wartime because they were scarce. Plastic needed another reason: it can badly damage the environment. So it got its own plant, the world’s first.</p>
     </div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Plastic recycling began to protect nature, not to make up for scarcity.</div>
     <div class="foot"><span class="src">Source · Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)</span></div>
@@ -199,7 +199,9 @@ function sign() {
   if (!G || !G.signG) return;
   G.signG.innerHTML = '';
   const t = st.sign; if (t <= 0) return;
-  const {x, y, w, h} = G.signAt, g = mk('g', {opacity: f1(Math.min(1, t * 1.5)), transform: `translate(0,${f1(-(1 - t) * h)})`}, G.signG);
+  // a board never too low for its name to be read: on a small mill it stands up over the roofline
+  let {x, y, w, h} = G.signAt; if (h < 19) { y -= 19 - h; h = 19; }
+  const g = mk('g', {opacity: f1(Math.min(1, t * 1.5)), transform: `translate(0,${f1(-(1 - t) * h)})`}, G.signG);
   const board = mk('rect', Object.assign({x: f1(x - w / 2), y: f1(y), width: f1(w), height: f1(h), rx: f1(h * .18)}, solid(BOARD)), g);
   // the name on one line, or on two where the board is narrow
   const one = words(g, x, y + h / 2 + G.fs * .36, NAME, {weight: 800, size: Math.min(G.fs * 1.05, h * .62), max: w - G.fs, min: 10.5});

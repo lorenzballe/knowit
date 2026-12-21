@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex-direction:column;flex:1;min-height:0}
+#stage{display:flex;flex-direction:column;flex:1;min-height:132px}
 #pic{flex:1;min-height:0;width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #pic text{font-family:var(--body);pointer-events:none}
 #pic .drag{cursor:grab}
@@ -21,7 +21,7 @@
       <svg id="pic"></svg>
     </div>
     <p class="say" id="say">Drag each square into the frame and count its tiles.</p>
-    <div id="why" class="gone"><p class="body">In 3-adic numbers, …111 equals −1/2, and the formula said that should be a solution. Squaring it gives squares of side 1/2, 1/4 and 1/16: 64, 16 and 1 tiles of 1/256. Together that is 81 tiles, exactly a square with side 9/16.</p></div>
+    <div id="why" class="gone"><p class="body">In 3-adic numbers, …111 equals −1/2. Its powers x², x⁴ and x⁸ are squares of side 1/2, 1/4 and 1/16: 64, 16 and 1 tiles of 1/256. Together that is 81 tiles, exactly a square of side 9/16.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>1/4 + 1/16 + 1/256 = 81/256 = (9/16)², a rational answer found through a 3-adic number.</div>
     <div class="foot"><span class="src">Source · Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)</span></div>
   </div>
@@ -52,13 +52,13 @@ function draw(){
   const {W, H, f} = Kit.fitSvg(svg);
   const fs = Math.max(12, Math.min(f, W * .045));
   const hd = fs * 2.4;
-  const u = Math.max(6, Math.min((W - 8) / 18.2, (H - hd - fs * 2.6) / 13));
-  const ox = (W - 18.2 * u) / 2, top = hd + Math.max(0, (H - hd - fs * 2.6 - 13 * u) / 2);
-  G = {W, H, fs, u, ox, top, tx: ox + 9.2 * u, ty: top};
+  const u = Math.max(6, Math.min((W - 8) / 18.2, (H - hd - fs * 2.6) / (done ? 9 : 13)));
+  const ox = (W - 18.2 * u) / 2, top = hd + Math.max(0, (H - hd - fs * 2.6 - (done ? 9 : 13) * u) / 2);
+  G = {W, H, fs, u, ox, top, tx: done ? (W - 9 * u) / 2 : ox + 9.2 * u, ty: top};
   G.pos = [{x:ox, y:top}, {x:ox, y:top + 8.8*u}, {x:ox + 5.7*u, y:top + 8.8*u}];
 
   const h = Kit.mk('text', {x:W/2, y:fs*1.4, 'text-anchor':'middle', style:`font-size:${fs*1.05}px;font-weight:800;fill:var(--k)`}, svg);
-  h.innerHTML = `x = …111 <tspan style="font-weight:500;fill:var(--muted)">(3-adic)</tspan> = −1/2`;
+  h.innerHTML = `x = …111 <tspan style="font-weight:500;fill:var(--k);fill-opacity:.75">(3-adic)</tspan> = −1/2`;
 
   // target frame 9×9 tiles of 1/256
   const tg = Kit.mk('g', {}, svg);
@@ -138,7 +138,7 @@ function finish(){
   G.frame.style.strokeDasharray = 'none';
   if (!Kit.calm) gsap.fromTo(G.frame, {opacity:.3}, {opacity:1, duration:.25, repeat:3, yoyo:true});
   Kit.haptic('success');
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.hide('say'); Kit.show('why'); Kit.show('keep'); draw();
 }
 
 Kit.onShow.card = draw;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612211829,
- "built": "2026-12-21T18:29:21Z",
+ "version": 202612211955,
+ "built": "2026-12-21T19:55:03Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -23787,7 +23787,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "How much can a very experienced geologist earn per year in Australia?",
-   "answer": "In Australia, geologists with great experience, around 5 to 10 years on the job, can reach 150,000 to 180,000 dollars gross a year. That is why the source video jokes, \"let's all go to Australia!\"",
+   "answer": "With 5 to 10 years on the job, a geologist in Australia can reach 150,000 to 180,000 dollars gross a year. Hence the source video's joke: \"let's all go to Australia!\"",
    "move": "A seasoned geologist in Australia can top out at about $150–180k gross a year.",
    "keywords": [
     "geologist",
@@ -23811,11 +23811,11 @@
     "touch": "drags",
     "label": "Interactive guess page titled 'Astute: a top geologist's pay in Australia'. A draggable bar asks how much a very experienced geologist earns per year gross, and the reader then rates how sure they are of the guess.",
     "graded": false,
-    "page": "pages/economics-australia-geologist-pay.html?v=f2c540be4947",
-    "bytes": 9307,
+    "page": "pages/economics-australia-geologist-pay.html?v=e074cd61634f",
+    "bytes": 9286,
     "thumbs": {
-     "front": "thumbs/economics-australia-geologist-pay-front.webp?v=a0a6d24f8f32",
-     "back": "thumbs/economics-australia-geologist-pay-back.webp?v=a0a6d24f8f32"
+     "front": "thumbs/economics-australia-geologist-pay-front.webp?v=8853c42a6ce0",
+     "back": "thumbs/economics-australia-geologist-pay-back.webp?v=8853c42a6ce0"
     }
    },
    "source": "Geopop, “▶️QUANTO GUADAGNA UN GEOLOGO? STIPENDI IN ITALIA E ALL'ESTERO |GeologiaPOP🌍” (YouTube, 2018)",
@@ -36764,11 +36764,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A draggable timeline titled 'The resource curse', asking why the DR Congo is poor despite its gold and cobalt. It shows riches taken through exploitation and conflict, with the wealth flowing out past the people.",
-    "page": "pages/economics-resource-curse-flask.html?v=1c5277659670",
-    "bytes": 24621,
+    "page": "pages/economics-resource-curse-flask.html?v=7e1b79e40a85",
+    "bytes": 24282,
     "thumbs": {
-     "front": "thumbs/economics-resource-curse-flask-front.webp?v=d5631c1cf6c8",
-     "back": "thumbs/economics-resource-curse-flask-back.webp?v=d5631c1cf6c8"
+     "front": "thumbs/economics-resource-curse-flask-front.webp?v=3c2459d7c2a5",
+     "back": "thumbs/economics-resource-curse-flask-back.webp?v=3c2459d7c2a5"
     }
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
@@ -51171,7 +51171,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why does the plastic reactor run at just 2 mbar?",
-   "answer": "Melting the plastic gives off limonene and benzene, which are harmful. The vacuum pulls these gases out of the melt, so the new bottle stays within legal food-safety limits. That is why the reactor runs at 2 mbar.",
+   "answer": "Melting plastic gives off harmful limonene and benzene. The vacuum pulls these gases out of the melt, so the new bottle stays within legal food-safety limits. That is why the reactor runs at 2 mbar.",
    "move": "The vacuum is a cleaner: it sucks harmful gases out of melted plastic.",
    "keywords": [
     "plastic reactor",
@@ -51194,11 +51194,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Card titled Astute free card, Food Safety. Asks why the plastic reactor runs at 2 mbar. Shows a draggable vacuum knob that pumps air out, down to 2 mbar.",
-    "page": "pages/food-vacuum-reactor.html?v=5df7efa73048",
-    "bytes": 12209,
+    "page": "pages/food-vacuum-reactor.html?v=2a1425cdd9fc",
+    "bytes": 12566,
     "thumbs": {
-     "front": "thumbs/food-vacuum-reactor-front.webp?v=a363613d6e44",
-     "back": "thumbs/food-vacuum-reactor-back.webp?v=a363613d6e44"
+     "front": "thumbs/food-vacuum-reactor-front.webp?v=6d4cb4f22033",
+     "back": "thumbs/food-vacuum-reactor-back.webp?v=6d4cb4f22033"
     }
    },
    "source": "Geopop, “Controllate se la vostra prossima bottiglia di Coca-Cola ha la sigla CCHBC 70: ecco cosa significa” (YouTube, 2024)",
@@ -55818,7 +55818,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What was the world’s first plastic recycling centre?",
-   "answer": "The world's first plastic recycling centre was a mill opened in 1972 in Conshohocken, Pennsylvania. Aluminium and glass were reused in wartime because they were scarce, but plastic needed another reason: it was realised that it can badly damage the environment. So it got a plant of its own, and this mill was the world's first.",
+   "answer": "The world's first plastic recycling centre was a mill opened in 1972 in Conshohocken, Pennsylvania. Aluminium and glass were reused in wartime because they were scarce, but plastic needed another reason: it can badly damage the environment. So it got its own plant, the world's first.",
    "move": "Plastic recycling began to protect nature, not to make up for scarcity.",
    "keywords": [
     "plastic",
@@ -55841,11 +55841,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A brick recycling mill under a sawtooth roof in green country, the recycling arrows on its front; in its yard an aluminium can, a green glass bottle and a blue plastic bottle. Tap each to see why it was recycled: can and glass, scarce in wartime; the plastic flies into the mill, its town and year go up, Conshohocken, 1972, and a sprout grows where it stood.",
-    "page": "pages/history-first-plastic-plant.html?v=f4ddf9372886",
-    "bytes": 23920,
+    "page": "pages/history-first-plastic-plant.html?v=0b73c1313947",
+    "bytes": 24018,
     "thumbs": {
-     "front": "thumbs/history-first-plastic-plant-front.webp?v=0fc2798b85d4",
-     "back": "thumbs/history-first-plastic-plant-back.webp?v=0fc2798b85d4"
+     "front": "thumbs/history-first-plastic-plant-front.webp?v=d2efc060c8f3",
+     "back": "thumbs/history-first-plastic-plant-back.webp?v=d2efc060c8f3"
     }
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
@@ -56833,11 +56833,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A grid of squares representing sea. The page asks how the Allies tricked the Germans into revealing their Enigma settings. Tap a square to lay a mine there and learn how a known location gave the Allies a crib.",
-    "page": "pages/history-gardening-mines-crib.html?v=2c200faeaa4a",
-    "bytes": 10448,
+    "page": "pages/history-gardening-mines-crib.html?v=9f35029195c6",
+    "bytes": 10564,
     "thumbs": {
-     "front": "thumbs/history-gardening-mines-crib-front.webp?v=df72f7fcf0f3",
-     "back": "thumbs/history-gardening-mines-crib-back.webp?v=df72f7fcf0f3"
+     "front": "thumbs/history-gardening-mines-crib-front.webp?v=7ed88b58f2d1",
+     "back": "thumbs/history-gardening-mines-crib-back.webp?v=7ed88b58f2d1"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -60388,11 +60388,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A pyramid of three stacked layers showing how North Korea's state ranking sorts its 25 million citizens. The top elite layer is about one in five. Tap each layer to see who belongs to it.",
-    "page": "pages/history-north-korea-classes.html?v=bacc47a32cc6",
-    "bytes": 7422,
+    "page": "pages/history-north-korea-classes.html?v=3196a09a9fb6",
+    "bytes": 7891,
     "thumbs": {
-     "front": "thumbs/history-north-korea-classes-front.webp?v=4f17ca91a9aa",
-     "back": "thumbs/history-north-korea-classes-back.webp?v=4f17ca91a9aa"
+     "front": "thumbs/history-north-korea-classes-front.webp?v=569fc10d5f10",
+     "back": "thumbs/history-north-korea-classes-back.webp?v=569fc10d5f10"
     }
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
@@ -60474,11 +60474,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Four cards to put in order: a research rocket lifts off from Norway; radar reads it as a nuclear missile; an alarm sounds; the nuclear briefcase goes into operational mode. Tap them in the order they happened.",
-    "page": "pages/history-norwegian-rocket-alarm.html?v=22cf4047dfe4",
-    "bytes": 28614,
+    "page": "pages/history-norwegian-rocket-alarm.html?v=ce3e5644b78c",
+    "bytes": 29098,
     "thumbs": {
-     "front": "thumbs/history-norwegian-rocket-alarm-front.webp?v=bcac3b3662f0",
-     "back": "thumbs/history-norwegian-rocket-alarm-back.webp?v=bcac3b3662f0"
+     "front": "thumbs/history-norwegian-rocket-alarm-front.webp?v=f0e1a18fda47",
+     "back": "thumbs/history-norwegian-rocket-alarm-back.webp?v=f0e1a18fda47"
     }
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
@@ -61842,11 +61842,11 @@
     "touch": "drags",
     "label": "A thermometer to drag up to your guess of how hot the pyroclastic flow that buried Pompeii was. The question asks how hot the burning cloud was.",
     "graded": false,
-    "page": "pages/history-pompeii-fire-cloud.html?v=56828e9478e8",
-    "bytes": 9986,
+    "page": "pages/history-pompeii-fire-cloud.html?v=367488d1e609",
+    "bytes": 10295,
     "thumbs": {
-     "front": "thumbs/history-pompeii-fire-cloud-front.webp?v=7bd1316cf73e",
-     "back": "thumbs/history-pompeii-fire-cloud-back.webp?v=7bd1316cf73e"
+     "front": "thumbs/history-pompeii-fire-cloud-front.webp?v=c0b7f15a78b8",
+     "back": "thumbs/history-pompeii-fire-cloud-back.webp?v=c0b7f15a78b8"
     }
    },
    "source": "Geopop, “\"Lo sapevate che i corpi di Pompei in realtà non sono “pietrificati”?” (YouTube, 2026)",
@@ -63761,11 +63761,11 @@
     "touch": "taps",
     "label": "A factory floor in Switzerland producing artillery shells, with a label marking export to Germany. The reader is asked to tap where the shells went, and the choices are Germany and Italy.",
     "graded": false,
-    "page": "pages/history-swiss-axis-shells.html?v=8a6b3d21634e",
-    "bytes": 11661,
+    "page": "pages/history-swiss-axis-shells.html?v=0fe3ee37e7d3",
+    "bytes": 11632,
     "thumbs": {
-     "front": "thumbs/history-swiss-axis-shells-front.webp?v=f7b9b9423984",
-     "back": "thumbs/history-swiss-axis-shells-back.webp?v=f7b9b9423984"
+     "front": "thumbs/history-swiss-axis-shells-front.webp?v=441f394517f8",
+     "back": "thumbs/history-swiss-axis-shells-back.webp?v=441f394517f8"
     }
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
@@ -64810,7 +64810,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How high did the Vajont lake rise before Monte Toc gave way?",
-   "answer": "The lake behind the dam was raised to 710 m while the slope of Monte Toc above it was creeping 2 cm a day. The level was brought back to a safe height on 26 September, but it was too late: on 9 October, 270 million m³ of rock broke away.",
+   "answer": "The lake was raised to 710 m while the slope of Monte Toc crept 2 cm a day. It was lowered to a safe level on 26 September, too late: on 9 October, 270 million m³ of rock broke away.",
    "move": "At Vajont, lowering the water came after the mountain had already started to move.",
    "keywords": [
     "vajont",
@@ -64833,11 +64833,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Diagram of a dam and reservoir in a valley above a mountain slope. Drag up to raise the lake level, and see how high it rose before the slope of Monte Toc gave way.",
-    "page": "pages/history-vajont-lake-710.html?v=0e3ad0dc3727",
-    "bytes": 9148,
+    "page": "pages/history-vajont-lake-710.html?v=4211c07fa37b",
+    "bytes": 9392,
     "thumbs": {
-     "front": "thumbs/history-vajont-lake-710-front.webp?v=6ddc76f9925c",
-     "back": "thumbs/history-vajont-lake-710-back.webp?v=6ddc76f9925c"
+     "front": "thumbs/history-vajont-lake-710-front.webp?v=d6981de2b166",
+     "back": "thumbs/history-vajont-lake-710-back.webp?v=d6981de2b166"
     }
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
@@ -64984,7 +64984,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How did linking wires in pairs make the Bombe give fewer false answers?",
-   "answer": "Guessing that R is plugged to Y is the same guess as Y plugged to R. Welchman wired each such pair together, so one live wire makes its twin live too. One input rules out more plugboard swaps at once: about 4 stops to check instead of 100.",
+   "answer": "Guessing that R is plugged to Y is the same guess as Y plugged to R. Welchman wired each such pair together, so a live wire makes its twin live too: about 4 stops to check, not 100.",
    "move": "Wire together facts that must agree, and false answers die faster.",
    "keywords": [
     "bombe",
@@ -65007,11 +65007,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A diagram of Welchman's diagonal board for the Bombe codebreaking machine: a grid where each square is a plugboard guess pairing a row letter with a column letter. Paired squares are wired together. The question asks how wiring pairs together made the Bombe give fewer false answers.",
-    "page": "pages/history-welchman-diagonal-board.html?v=afb68b1a3419",
-    "bytes": 8743,
+    "page": "pages/history-welchman-diagonal-board.html?v=4a4e3bb875ae",
+    "bytes": 8817,
     "thumbs": {
-     "front": "thumbs/history-welchman-diagonal-board-front.webp?v=894c083c16ae",
-     "back": "thumbs/history-welchman-diagonal-board-back.webp?v=894c083c16ae"
+     "front": "thumbs/history-welchman-diagonal-board-front.webp?v=747e11959489",
+     "back": "thumbs/history-welchman-diagonal-board-back.webp?v=747e11959489"
     }
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
@@ -65486,11 +65486,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Four brain messengers are shown, and the reader taps each to say whether alcohol makes it more or less active. Two go up and two go down, which slows the signals between neurons.",
-    "page": "pages/human_body-alcohol-synapse.html?v=a8809974b578",
-    "bytes": 15797,
+    "page": "pages/human_body-alcohol-synapse.html?v=d2c230aeb3ed",
+    "bytes": 15808,
     "thumbs": {
-     "front": "thumbs/human_body-alcohol-synapse-front.webp?v=f1b7dd906039",
-     "back": "thumbs/human_body-alcohol-synapse-back.webp?v=f1b7dd906039"
+     "front": "thumbs/human_body-alcohol-synapse-front.webp?v=00b6194fc78d",
+     "back": "thumbs/human_body-alcohol-synapse-back.webp?v=00b6194fc78d"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
@@ -72974,7 +72974,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What physiological phenomenon discourages building a road tunnel under the Channel?",
-   "answer": "Highway hypnosis: after many hours at the wheel, especially at night, concentration and reflexes drop and the driver just stares at the lane lines. In a long road tunnel that means accidents. On rails, nobody has to keep the car in its lane.",
+   "answer": "Highway hypnosis: after hours at the wheel, especially at night, concentration and reflexes drop. In a long road tunnel that means accidents. On rails, nobody steers.",
    "move": "A long, monotonous drive dulls the driver; on a train, the track does the steering.",
    "keywords": [
     "highway hypnosis",
@@ -72997,11 +72997,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Page titled Road or Rail. A road tunnel is drawn across the page; the reader drags it from left to right to drive on into the night, then is told to put it on rails. The question asks what physiological phenomenon discourages building a road tunnel under the Channel.",
-    "page": "pages/human_body-highway-hypnosis.html?v=bd0dfbe4a70b",
-    "bytes": 21319,
+    "page": "pages/human_body-highway-hypnosis.html?v=d582db6c1b67",
+    "bytes": 21086,
     "thumbs": {
-     "front": "thumbs/human_body-highway-hypnosis-front.webp?v=70e8e366396d",
-     "back": "thumbs/human_body-highway-hypnosis-back.webp?v=70e8e366396d"
+     "front": "thumbs/human_body-highway-hypnosis-front.webp?v=b1cc9031546f",
+     "back": "thumbs/human_body-highway-hypnosis-back.webp?v=b1cc9031546f"
     }
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
@@ -73017,7 +73017,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How does high humidity prevent sweat from cooling us?",
-   "answer": "Sweat cools you only when it evaporates, and how easily it evaporates depends on how much vapor is already in the air. In muggy air, sweat stays liquid on the skin and the body traps its heat. The same temperature therefore feels worse when humidity is high.",
+   "answer": "Sweat cools you only by evaporating, and muggy air already holds too much vapor. So it stays liquid on the skin and the body traps its heat. The same temperature therefore feels worse when humidity is high.",
    "move": "Same temperature, more humidity: less sweat evaporates, so you suffer more.",
    "keywords": [
     "sweat",
@@ -73040,11 +73040,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive card titled 'Astute free card SWEAT' asks how high humidity stops sweat from cooling us. A humidity dial runs from Dry (40%) to Muggy, showing sweat evaporating in dry air and sweat staying liquid on skin in muggy air, with heat trapped in the body.",
-    "page": "pages/human_body-humidity-traps-sweat.html?v=88a60baf57b0",
-    "bytes": 9062,
+    "page": "pages/human_body-humidity-traps-sweat.html?v=808937a46c2a",
+    "bytes": 9142,
     "thumbs": {
-     "front": "thumbs/human_body-humidity-traps-sweat-front.webp?v=36dd076f9d4b",
-     "back": "thumbs/human_body-humidity-traps-sweat-back.webp?v=36dd076f9d4b"
+     "front": "thumbs/human_body-humidity-traps-sweat-front.webp?v=2acbf2803d20",
+     "back": "thumbs/human_body-humidity-traps-sweat-back.webp?v=2acbf2803d20"
     }
    },
    "source": "Geopop, “Perché quando c'è più umidità sentiamo più caldo e cos'è la temperatura percepita?” (YouTube, 2026)",
@@ -73241,11 +73241,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive diagram of a passenger's head with the inner ear shown. Drag sideways to turn the head in level flight at normal gravity, then pull up into hyper-G and turn it again. Asks why passengers are told to keep their heads still in hyper-G.",
-    "page": "pages/human_body-hyper-g-head.html?v=f3ddd2f40b7c",
-    "bytes": 29821,
+    "page": "pages/human_body-hyper-g-head.html?v=437492269037",
+    "bytes": 30441,
     "thumbs": {
-     "front": "thumbs/human_body-hyper-g-head-front.webp?v=b71d5c7286f2",
-     "back": "thumbs/human_body-hyper-g-head-back.webp?v=b71d5c7286f2"
+     "front": "thumbs/human_body-hyper-g-head-front.webp?v=83b1c238c6fb",
+     "back": "thumbs/human_body-hyper-g-head-back.webp?v=83b1c238c6fb"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -75365,11 +75365,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A title asks which genetic findings explain why mosquitoes bite some people more than others. Seven rows, each tappable, compare two groups of people from a 2017 DNA study of 16,000 people rated by how much mosquitoes like them.",
-    "page": "pages/human_body-mosquito-dna-spots.html?v=e565d2602754",
-    "bytes": 17604,
+    "page": "pages/human_body-mosquito-dna-spots.html?v=fc0b631dce67",
+    "bytes": 18188,
     "thumbs": {
-     "front": "thumbs/human_body-mosquito-dna-spots-front.webp?v=3e8b8a13df89",
-     "back": "thumbs/human_body-mosquito-dna-spots-back.webp?v=3e8b8a13df89"
+     "front": "thumbs/human_body-mosquito-dna-spots-front.webp?v=e546e884c150",
+     "back": "thumbs/human_body-mosquito-dna-spots-back.webp?v=e546e884c150"
     }
    },
    "source": "Veritasium, “Why Mosquitoes Bite Some People More Than Others” (YouTube, 2018)",
@@ -75994,7 +75994,7 @@
    "difficulty": "medium",
    "principle": "sampling",
    "question": "After one 8.6% beer, where is your blood alcohol 2 h 55 later?",
-   "answer": "He drank one 8.6% beer and blew into a professional breathalyser every 10 minutes. At 2 h 55 he read 0.20 g/L. That curve is his, with his metabolism and all the conditions of that single test; another body clears the same glass at its own pace.",
+   "answer": "He drank one 8.6% beer and blew into a professional breathalyser every 10 minutes. At 2 h 55 he read 0.20 g/L. That curve is his, with his metabolism, on that one test; another body clears the same glass at its own pace.",
    "move": "A careful measurement on one body describes that body, not yours.",
    "keywords": [
     "alcohol",
@@ -76017,11 +76017,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A drinker drawn as a glass, graduated from 0 to 0.6 g/L, sitting at a table beside a bottle of 8.6% beer and a full glass of it. The reader drags the level of alcohol in the drinker up or down to guess their own blood alcohol 2 hours 55 minutes after that one beer.",
-    "page": "pages/human_body-one-beer-curve.html?v=c5c40a63009f",
-    "bytes": 25286,
+    "page": "pages/human_body-one-beer-curve.html?v=f70e2db81031",
+    "bytes": 25433,
     "thumbs": {
-     "front": "thumbs/human_body-one-beer-curve-front.webp?v=2350a21f4341",
-     "back": "thumbs/human_body-one-beer-curve-back.webp?v=2350a21f4341"
+     "front": "thumbs/human_body-one-beer-curve-front.webp?v=39920b25cabc",
+     "back": "thumbs/human_body-one-beer-curve-back.webp?v=39920b25cabc"
     }
    },
    "source": "Geopop, “Abbiamo bevuto una birra da 8,6% e fatto l'alcol test con un etilometro professionale ogni 10 minuti” (YouTube, 2023)",
@@ -77360,11 +77360,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Card titled Salt Overload asks what can happen if you keep drinking sea water. Each tap adds another glass and the salt in the blood climbs from normal toward too much, with effects on the kidneys, brain and stomach, ending in coma or death.",
-    "page": "pages/human_body-sea-water-harm.html?v=f2056fbc2f87",
-    "bytes": 9240,
+    "page": "pages/human_body-sea-water-harm.html?v=1e388d716791",
+    "bytes": 9543,
     "thumbs": {
-     "front": "thumbs/human_body-sea-water-harm-front.webp?v=1ce7af9efe7c",
-     "back": "thumbs/human_body-sea-water-harm-back.webp?v=1ce7af9efe7c"
+     "front": "thumbs/human_body-sea-water-harm-front.webp?v=a7dd1417ab65",
+     "back": "thumbs/human_body-sea-water-harm-back.webp?v=a7dd1417ab65"
     }
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
@@ -79893,11 +79893,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A sun with a button labeled to send UV rays. Each ray travels to the retina and hits photoreceptor cells, which visibly change as the rays break them chemically. The question asks how the sun's UV rays damage the cells in the retina.",
-    "page": "pages/human_body-uv-retina-damage.html?v=0a1b2f8a557e",
-    "bytes": 11610,
+    "page": "pages/human_body-uv-retina-damage.html?v=30b3815c7873",
+    "bytes": 11681,
     "thumbs": {
-     "front": "thumbs/human_body-uv-retina-damage-front.webp?v=1b6d234c25ce",
-     "back": "thumbs/human_body-uv-retina-damage-back.webp?v=1b6d234c25ce"
+     "front": "thumbs/human_body-uv-retina-damage-front.webp?v=890d175561fc",
+     "back": "thumbs/human_body-uv-retina-damage-back.webp?v=890d175561fc"
     }
    },
    "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
@@ -101853,18 +101853,18 @@
     "touch": "drags",
     "label": "A coin rolls around an identical fixed coin. A scale with a draggable pin asks the reader to guess how many turns the rolling coin makes, then how sure they are. The reader can also drag the coin to roll it around.",
     "graded": false,
-    "page": "pages/maths-coin-rotation-paradox.html?v=5bc30395166a",
-    "bytes": 19144,
+    "page": "pages/maths-coin-rotation-paradox.html?v=64c95bc93a23",
+    "bytes": 19237,
     "thumbs": {
-     "front": "thumbs/maths-coin-rotation-paradox-front.webp?v=db7f42d6c059",
-     "back": "thumbs/maths-coin-rotation-paradox-back.webp?v=db7f42d6c059",
+     "front": "thumbs/maths-coin-rotation-paradox-front.webp?v=8d8829b7c45b",
+     "back": "thumbs/maths-coin-rotation-paradox-back.webp?v=8d8829b7c45b",
      "ringed": {
-      "front": "thumbs/maths-coin-rotation-paradox-ringed-front.webp?v=1ab5ff4587d2",
-      "back": "thumbs/maths-coin-rotation-paradox-ringed-back.webp?v=1ab5ff4587d2"
+      "front": "thumbs/maths-coin-rotation-paradox-ringed-front.webp?v=11c9c9dbfe25",
+      "back": "thumbs/maths-coin-rotation-paradox-ringed-back.webp?v=11c9c9dbfe25"
      },
      "ringed_day": {
-      "front": "thumbs/maths-coin-rotation-paradox-ringed-day-front.webp?v=1ab5ff4587d2",
-      "back": "thumbs/maths-coin-rotation-paradox-ringed-day-back.webp?v=1ab5ff4587d2"
+      "front": "thumbs/maths-coin-rotation-paradox-ringed-day-front.webp?v=11c9c9dbfe25",
+      "back": "thumbs/maths-coin-rotation-paradox-ringed-day-back.webp?v=11c9c9dbfe25"
      }
     }
    },
@@ -103223,7 +103223,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What was the first algorithm to tell any knot from the unknot?",
-   "answer": "Wolfgang Haken's 1961 algorithm always gives a sure answer: unknot or not. But his paper ran over 130 pages, and for large knots the run would take longer than the age of the universe.",
+   "answer": "Wolfgang Haken's 1961 algorithm always gives a sure answer: unknot or not. But it filled over 130 pages, and on large knots it would run longer than the age of the universe.",
    "move": "Solved for sure is not the same as solved in time.",
    "keywords": [
     "haken",
@@ -103245,11 +103245,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A dial labelled HAKEN 1961 that the reader drags to feed bigger knots to Haken's scanner, while a clock shows how long the run takes. Asks how long the knot check takes as knots grow.",
-    "page": "pages/maths-hakens-knot-scanner.html?v=051bad6d9450",
-    "bytes": 19276,
+    "page": "pages/maths-hakens-knot-scanner.html?v=ea11e9b91f02",
+    "bytes": 19233,
     "thumbs": {
-     "front": "thumbs/maths-hakens-knot-scanner-front.webp?v=cbcb4ea36719",
-     "back": "thumbs/maths-hakens-knot-scanner-back.webp?v=cbcb4ea36719"
+     "front": "thumbs/maths-hakens-knot-scanner-front.webp?v=c73c657af278",
+     "back": "thumbs/maths-hakens-knot-scanner-back.webp?v=c73c657af278"
     }
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
@@ -103374,11 +103374,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Astute free card on the law of large numbers. It asks: what is the probability of losing money in 100 favorable bets? Each bet is a coin flip that wins $20 or loses $10. A draggable coin lets you run 100 bets.",
-    "page": "pages/maths-hundred-bets-safety.html?v=a63df29c4833",
-    "bytes": 9220,
+    "page": "pages/maths-hundred-bets-safety.html?v=ce1066776a7d",
+    "bytes": 9309,
     "thumbs": {
-     "front": "thumbs/maths-hundred-bets-safety-front.webp?v=8309c4214f32",
-     "back": "thumbs/maths-hundred-bets-safety-back.webp?v=8309c4214f32"
+     "front": "thumbs/maths-hundred-bets-safety-front.webp?v=aab97acd568f",
+     "back": "thumbs/maths-hundred-bets-safety-back.webp?v=aab97acd568f"
     }
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
@@ -103459,18 +103459,18 @@
     "kit": 1,
     "touch": "drags",
     "label": "Timeline from 1611 to 2017 with a draggable pin. The reader drags the pin to the year the formal proof of Kepler's sphere packing conjecture was published.",
-    "page": "pages/maths-kepler-proof-dial.html?v=31663e5cc03f",
+    "page": "pages/maths-kepler-proof-dial.html?v=ee5b8ff673a6",
     "bytes": 17912,
     "thumbs": {
-     "front": "thumbs/maths-kepler-proof-dial-front.webp?v=e6f6b90286f0",
-     "back": "thumbs/maths-kepler-proof-dial-back.webp?v=e6f6b90286f0",
+     "front": "thumbs/maths-kepler-proof-dial-front.webp?v=9f1d4ca5beab",
+     "back": "thumbs/maths-kepler-proof-dial-back.webp?v=9f1d4ca5beab",
      "ringed": {
-      "front": "thumbs/maths-kepler-proof-dial-ringed-front.webp?v=51416ce65be5",
-      "back": "thumbs/maths-kepler-proof-dial-ringed-back.webp?v=51416ce65be5"
+      "front": "thumbs/maths-kepler-proof-dial-ringed-front.webp?v=891a1e502e46",
+      "back": "thumbs/maths-kepler-proof-dial-ringed-back.webp?v=891a1e502e46"
      },
      "ringed_day": {
-      "front": "thumbs/maths-kepler-proof-dial-ringed-day-front.webp?v=51416ce65be5",
-      "back": "thumbs/maths-kepler-proof-dial-ringed-day-back.webp?v=51416ce65be5"
+      "front": "thumbs/maths-kepler-proof-dial-ringed-day-front.webp?v=891a1e502e46",
+      "back": "thumbs/maths-kepler-proof-dial-ringed-day-back.webp?v=891a1e502e46"
      }
     }
    },
@@ -104154,11 +104154,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A white Russia shape drawn over a map of Africa, sized by dragging up or down. The page asks how big Russia would be if laid on Africa at true size.",
-    "page": "pages/maths-mercator-russia.html?v=c4d016895a2c",
-    "bytes": 21906,
+    "page": "pages/maths-mercator-russia.html?v=b63f9e7a646e",
+    "bytes": 21928,
     "thumbs": {
-     "front": "thumbs/maths-mercator-russia-front.webp?v=ba9d0e4a9986",
-     "back": "thumbs/maths-mercator-russia-back.webp?v=ba9d0e4a9986"
+     "front": "thumbs/maths-mercator-russia-front.webp?v=86902736d7df",
+     "back": "thumbs/maths-mercator-russia-back.webp?v=86902736d7df"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
@@ -104174,7 +104174,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why do Mercator maps make countries near the poles look so huge?",
-   "answer": "Mercator keeps every angle true, so wherever it widens a place east–west it must stretch it north–south just as much. Near the poles the latitude lines spread apart, so both stretches grow and the same land is drawn far bigger. That is why Russia looks larger than Africa, though it is really smaller.",
+   "answer": "Mercator keeps angles true: where it widens a place east–west, it must stretch it north–south just as much. Near the poles both stretches grow, so Russia looks larger than Africa, yet is smaller.",
    "move": "On a Mercator map, the farther from the equator, the more a country is blown up.",
    "keywords": [
     "mercator",
@@ -104197,11 +104197,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive map card: drag Wyoming north toward the pole and watch the latitude lines spread apart on a Mercator map. It asks why countries near the poles look so huge.",
-    "page": "pages/maths-mercator-stretch.html?v=b0333341b2de",
-    "bytes": 8791,
+    "page": "pages/maths-mercator-stretch.html?v=035116c58671",
+    "bytes": 8758,
     "thumbs": {
-     "front": "thumbs/maths-mercator-stretch-front.webp?v=3afe24f682cd",
-     "back": "thumbs/maths-mercator-stretch-back.webp?v=3afe24f682cd"
+     "front": "thumbs/maths-mercator-stretch-front.webp?v=93aae5af0f4e",
+     "back": "thumbs/maths-mercator-stretch-back.webp?v=93aae5af0f4e"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
@@ -104240,18 +104240,18 @@
     "kit": 1,
     "touch": "drags",
     "label": "A horizontal axis of exponent p with a draggable dot and dots marking Mersenne primes that thin out as p grows. Asks where the count is far to the right and whether the primes run out.",
-    "page": "pages/maths-mersenne-glass-rack.html?v=c0e81a4ab6ee",
-    "bytes": 13525,
+    "page": "pages/maths-mersenne-glass-rack.html?v=375b8bc1e783",
+    "bytes": 13553,
     "thumbs": {
-     "front": "thumbs/maths-mersenne-glass-rack-front.webp?v=9bd8d8307ca4",
-     "back": "thumbs/maths-mersenne-glass-rack-back.webp?v=9bd8d8307ca4",
+     "front": "thumbs/maths-mersenne-glass-rack-front.webp?v=d2a275f1b792",
+     "back": "thumbs/maths-mersenne-glass-rack-back.webp?v=d2a275f1b792",
      "ringed": {
-      "front": "thumbs/maths-mersenne-glass-rack-ringed-front.webp?v=f8d55cc27619",
-      "back": "thumbs/maths-mersenne-glass-rack-ringed-back.webp?v=f8d55cc27619"
+      "front": "thumbs/maths-mersenne-glass-rack-ringed-front.webp?v=50d881aaa19e",
+      "back": "thumbs/maths-mersenne-glass-rack-ringed-back.webp?v=50d881aaa19e"
      },
      "ringed_day": {
-      "front": "thumbs/maths-mersenne-glass-rack-ringed-day-front.webp?v=f8d55cc27619",
-      "back": "thumbs/maths-mersenne-glass-rack-ringed-day-back.webp?v=f8d55cc27619"
+      "front": "thumbs/maths-mersenne-glass-rack-ringed-day-front.webp?v=50d881aaa19e",
+      "back": "thumbs/maths-mersenne-glass-rack-ringed-day-back.webp?v=50d881aaa19e"
      }
     }
    },
@@ -106860,8 +106860,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What are “spoof” numbers, and what do they say about odd perfect numbers?",
-   "answer": "Treating 22021 as prime makes its sigma total come out to exactly 2n, so it looks perfect. But 22021 is 19²·61, and its true sigma total is too big. Near-misses like this are spoofs, and an odd perfect number would be a spoof too, so a property that rules out spoofs would rule it out.",
-   "move": "Spoofs fake perfection with one false prime, and every odd perfect number would be a spoof.",
+   "answer": "Counting 22021 as prime makes its sigma total exactly 2n, so it looks perfect. But 22021 is 19²·61, so its true sigma total is too big: a spoof. An odd perfect number would be a spoof too, so ruling out every spoof would rule it out.",
+   "move": "One false prime fakes perfection. Any odd perfect number would be a spoof.",
    "keywords": [
     "odd perfect numbers",
     "spoof numbers",
@@ -106883,11 +106883,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A card titled Spoof numbers shows the number 22021 under a dark piece that can be tapped to lift its mask. Treating 22021 as prime makes its sigma total look exactly twice itself, so it seems perfect. Tapping reveals it is 19 squared times 61.",
-    "page": "pages/maths-spoof-perfect-numbers.html?v=30ad52437048",
-    "bytes": 9747,
+    "page": "pages/maths-spoof-perfect-numbers.html?v=fb6180b696e0",
+    "bytes": 9661,
     "thumbs": {
-     "front": "thumbs/maths-spoof-perfect-numbers-front.webp?v=24d8364d8eda",
-     "back": "thumbs/maths-spoof-perfect-numbers-back.webp?v=24d8364d8eda"
+     "front": "thumbs/maths-spoof-perfect-numbers-front.webp?v=54b4d2559c8a",
+     "back": "thumbs/maths-spoof-perfect-numbers-back.webp?v=54b4d2559c8a"
     }
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
@@ -107083,7 +107083,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How can a 3-adic number make x² + x⁴ + x⁸ a perfect square?",
-   "answer": "The 3-adic number …111 equals −1/2, and the formula says that should be a solution. Squaring it gives squares of side 1/2, 1/4 and 1/16, made of 64, 16 and 1 tiles of 1/256. Together that is 81 tiles, which form a square with side 9/16.",
+   "answer": "The 3-adic number …111 equals −1/2. Its powers x², x⁴ and x⁸ are squares of side 1/2, 1/4 and 1/16, made of 64, 16 and 1 tiles of 1/256. Together that is 81 tiles, which form a square of side 9/16.",
    "move": "1/4 + 1/16 + 1/256 = 81/256 = (9/16)², a rational answer found through a 3-adic number.",
    "keywords": [
     "3-adic numbers",
@@ -107106,11 +107106,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive card titled 3-ADIC. Squares of side 1/2, 1/4 and 1/16 are dragged into a frame and their tiles counted: 64, 16 and 1 tiles of 1/256, totalling 81, which forms a square of side 9/16.",
-    "page": "pages/maths-three-adic-squares.html?v=da0fbff8e630",
-    "bytes": 8605,
+    "page": "pages/maths-three-adic-squares.html?v=732852d4ebc5",
+    "bytes": 8647,
     "thumbs": {
-     "front": "thumbs/maths-three-adic-squares-front.webp?v=2dac2601ec02",
-     "back": "thumbs/maths-three-adic-squares-back.webp?v=2dac2601ec02"
+     "front": "thumbs/maths-three-adic-squares-front.webp?v=217f32a23b06",
+     "back": "thumbs/maths-three-adic-squares-back.webp?v=217f32a23b06"
     }
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
@@ -107149,11 +107149,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Card on Gödel's incompleteness asking why a consistent formal system cannot prove all true statements. It shows the answer that some truths are unprovable, and it prompts the reader to drag the card into the box where it fits.",
-    "page": "pages/maths-true-but-unprovable.html?v=ec0f85d9a6e4",
-    "bytes": 17888,
+    "page": "pages/maths-true-but-unprovable.html?v=49844f391c01",
+    "bytes": 18010,
     "thumbs": {
-     "front": "thumbs/maths-true-but-unprovable-front.webp?v=e24ed3d1926d",
-     "back": "thumbs/maths-true-but-unprovable-back.webp?v=e24ed3d1926d"
+     "front": "thumbs/maths-true-but-unprovable-front.webp?v=12f7b23b88e6",
+     "back": "thumbs/maths-true-but-unprovable-back.webp?v=12f7b23b88e6"
     }
    },
    "source": "Veritasium, “Math's Fundamental Flaw” (YouTube, 2021)",
@@ -112256,11 +112256,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "The same firefighter twice, drawn as glass in full gear: today, full of PFAS to the shoulders; a year later, empty, a question mark in the chest. Eight empty blood bags hang between their helmets. Drag from Today to 1 year to draw a guess of how their PFAS changes with frequent blood donation.",
-    "page": "pages/medicine-firefighters-blood-donation.html?v=73086fcb6059",
-    "bytes": 21359,
+    "page": "pages/medicine-firefighters-blood-donation.html?v=638ecb8cb9aa",
+    "bytes": 21848,
     "thumbs": {
-     "front": "thumbs/medicine-firefighters-blood-donation-front.webp?v=dd02c2dfd9a4",
-     "back": "thumbs/medicine-firefighters-blood-donation-back.webp?v=dd02c2dfd9a4"
+     "front": "thumbs/medicine-firefighters-blood-donation-front.webp?v=d913871e8d38",
+     "back": "thumbs/medicine-firefighters-blood-donation-back.webp?v=d913871e8d38"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -117346,7 +117346,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "In an MRI field, what do the body's protons actually do?",
-   "answer": "Protons line up with the magnetic field like compass needles, but they never sit still. Each one wobbles around the field direction, tracing a cone. That motion is called precession.",
+   "answer": "Protons line up with the magnetic field like compass needles, but never sit still: each wobbles around the field direction, tracing a cone. That motion is precession.",
    "move": "Aligned protons precess: they circle the field in a cone, faster when the field is stronger.",
    "keywords": [
     "mri",
@@ -117369,11 +117369,11 @@
     "touch": "drags",
     "label": "Card asks what protons in the body do once an MRI magnetic field switches on. Four choices are offered: line up and stay still, trace a cone around the field, spin off at random, or draw a cone. A weak-to-strong field control is shown below.",
     "graded": false,
-    "page": "pages/medicine-proton-precession-cone.html?v=8d3bfef52834",
-    "bytes": 9292,
+    "page": "pages/medicine-proton-precession-cone.html?v=872368019893",
+    "bytes": 9507,
     "thumbs": {
-     "front": "thumbs/medicine-proton-precession-cone-front.webp?v=d62d3214b4e1",
-     "back": "thumbs/medicine-proton-precession-cone-back.webp?v=d62d3214b4e1"
+     "front": "thumbs/medicine-proton-precession-cone-front.webp?v=4ed707bc36c1",
+     "back": "thumbs/medicine-proton-precession-cone-back.webp?v=4ed707bc36c1"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
@@ -134839,11 +134839,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A drag-to-guess page with a sea-level graphic. The reader drags the sea down to a guess for how far lower it was in the ice age. The reveal says about 120 m lower, moving the coast about 200 km south.",
-    "page": "pages/nature-adriatic-dry-floor.html?v=bcb7f7e52029",
-    "bytes": 18538,
+    "page": "pages/nature-adriatic-dry-floor.html?v=b5c831fae190",
+    "bytes": 18553,
     "thumbs": {
-     "front": "thumbs/nature-adriatic-dry-floor-front.webp?v=9948787778db",
-     "back": "thumbs/nature-adriatic-dry-floor-back.webp?v=9948787778db"
+     "front": "thumbs/nature-adriatic-dry-floor-front.webp?v=a48a44384522",
+     "back": "thumbs/nature-adriatic-dry-floor-back.webp?v=a48a44384522"
     }
    },
    "source": "Geopop, “La Sicilia non era un'isola e Sardegna e Corsica si toccavano: l'ultima era glaciale in Italia” (YouTube, 2023)",
@@ -144957,7 +144957,7 @@
    "difficulty": "medium",
    "principle": "survivorship",
    "question": "Tiger mosquitoes can't stand the cold. So how are they back every spring?",
-   "answer": "The adult tiger mosquito dies in the cold. Before winter, it lays eggs that resist freezing and drying out. The eggs stay dormant through winter and hatch when warmth returns in spring.",
+   "answer": "Adult tiger mosquitoes die in the cold. Their eggs, laid before winter, resist freezing and drying out, then hatch when warmth returns in spring.",
    "move": "The adults die in winter; the eggs carry the species to spring.",
    "keywords": [
     "tiger mosquito",
@@ -144980,11 +144980,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Card titled Winter Eggs asks how tiger mosquitoes come back each spring when they cannot tolerate cold. Three options are offered: adults hide and sleep, eggs wait out winter, or they fly to warmer places. The reader picks one, rates confidence, then watches a winter timeline.",
-    "page": "pages/nature-mosquito-winter-eggs.html?v=23a9a2f1d2d7",
-    "bytes": 12060,
+    "page": "pages/nature-mosquito-winter-eggs.html?v=6d78dc7331ea",
+    "bytes": 12410,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-winter-eggs-front.webp?v=f79dae9670c8",
-     "back": "thumbs/nature-mosquito-winter-eggs-back.webp?v=f79dae9670c8"
+     "front": "thumbs/nature-mosquito-winter-eggs-front.webp?v=9d1e1336a8b8",
+     "back": "thumbs/nature-mosquito-winter-eggs-back.webp?v=9d1e1336a8b8"
     }
    },
    "source": "Geopop, “Dove vanno le #zanzare d’inverno? Saperlo, può aiutarci a ridurne la proliferazione” (YouTube, 2026)",
@@ -145943,7 +145943,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "If all the oceans' salt were one cube, how big would it be?",
-   "answer": "Piling up every grain of salt dissolved in the seas would make a cube about 265 km on each side, roughly as wide as all of Sicily. Standing beside Etna, you would look up at a wall of salt.",
+   "answer": "Piling up all the salt dissolved in the seas would make a cube about 265 km on each side, roughly as wide as Sicily. Standing beside Etna, you would look up at a wall of salt.",
    "move": "The oceans hold an island-sized cube of salt: about 265 km a side.",
    "keywords": [
     "ocean salt",
@@ -145965,11 +145965,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A salt block is dragged onto a map of Sicily to show the size of a cube holding all the oceans' salt, about 265 km on each side. The reader is asked how big that cube would be.",
-    "page": "pages/nature-ocean-salt-cube.html?v=27439f71dfcd",
-    "bytes": 10035,
+    "page": "pages/nature-ocean-salt-cube.html?v=82615412b182",
+    "bytes": 10762,
     "thumbs": {
-     "front": "thumbs/nature-ocean-salt-cube-front.webp?v=85cbc9ae83ed",
-     "back": "thumbs/nature-ocean-salt-cube-back.webp?v=85cbc9ae83ed"
+     "front": "thumbs/nature-ocean-salt-cube-front.webp?v=4b11087e523d",
+     "back": "thumbs/nature-ocean-salt-cube-back.webp?v=4b11087e523d"
     }
    },
    "source": "Geopop, “Perché il sodio esplode a contatto con l’acqua? La reazione chimica spiegata con un esperimento” (YouTube, 2025)",
@@ -148735,7 +148735,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What atmospheric feature traps cold air over Yakutsk?",
-   "answer": "The Siberian anticyclone is a high-pressure zone where freezing ground makes the air above it cold, dry and heavy, so weather there changes very slowly. Yakutsk sits on a valley floor ringed by mountains, so this dense air sinks in and stays trapped.",
+   "answer": "The Siberian anticyclone: frozen ground makes the air above it cold, dry and heavy, a high-pressure zone that barely shifts. In Yakutsk’s mountain-ringed valley, that air sinks in and stays.",
    "move": "Cold air is heavy: under high pressure in a valley, it settles and stays.",
    "keywords": [
     "yakutsk",
@@ -148758,11 +148758,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A frozen land you tap five times to chill, with a counter at 0 of 5. It asks what atmospheric feature traps cold air over Yakutsk.",
-    "page": "pages/nature-siberian-anticyclone-trap.html?v=c47523bba6bc",
-    "bytes": 8856,
+    "page": "pages/nature-siberian-anticyclone-trap.html?v=d2e34c118642",
+    "bytes": 9049,
     "thumbs": {
-     "front": "thumbs/nature-siberian-anticyclone-trap-front.webp?v=aa3befc0b43c",
-     "back": "thumbs/nature-siberian-anticyclone-trap-back.webp?v=aa3befc0b43c"
+     "front": "thumbs/nature-siberian-anticyclone-trap-front.webp?v=c62c33c3ba01",
+     "back": "thumbs/nature-siberian-anticyclone-trap-back.webp?v=c62c33c3ba01"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -149813,11 +149813,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A tree's water column drawn as stretched water molecules, labeled about −15 atm in the xylem against 1 atm of outside air. A slider sets how much water the leaf evaporates. The page asks how low the pressure in a tree's xylem can become.",
-    "page": "pages/nature-tree-water-tension.html?v=2f3b26402ee4",
-    "bytes": 10454,
+    "page": "pages/nature-tree-water-tension.html?v=14c8c61fe2fa",
+    "bytes": 10558,
     "thumbs": {
-     "front": "thumbs/nature-tree-water-tension-front.webp?v=6f7b19383315",
-     "back": "thumbs/nature-tree-water-tension-back.webp?v=6f7b19383315"
+     "front": "thumbs/nature-tree-water-tension-front.webp?v=759f7bad36fb",
+     "back": "thumbs/nature-tree-water-tension-back.webp?v=759f7bad36fb"
     }
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
@@ -149920,7 +149920,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why is Tristan da Cunha volcanic?",
-   "answer": "Tristan da Cunha sits on a hot spot. A plume of hot rock rises from deep in the mantle and makes magma that pushes up through the crust and piles into a volcano 2062 m tall, still active today.",
+   "answer": "Tristan da Cunha sits on a hot spot. A plume of hot rock rises from deep in the mantle. Its magma pushes up through the crust and piles into a volcano 2062 m tall, still active today.",
    "move": "No plume, no island: the hot spot below built the volcano above.",
    "keywords": [
     "tristan da cunha",
@@ -149943,11 +149943,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Cross-section of Earth showing a plume of hot rock rising from deep in the mantle beneath Tristan da Cunha. A button asks the reader to hold it to heat both seafloors and see which one grows an island.",
-    "page": "pages/nature-tristan-hot-spot.html?v=772b43746548",
-    "bytes": 10295,
+    "page": "pages/nature-tristan-hot-spot.html?v=b4e1244b3685",
+    "bytes": 10384,
     "thumbs": {
-     "front": "thumbs/nature-tristan-hot-spot-front.webp?v=4bc372f05354",
-     "back": "thumbs/nature-tristan-hot-spot-back.webp?v=4bc372f05354"
+     "front": "thumbs/nature-tristan-hot-spot-front.webp?v=4b54ae10eb19",
+     "back": "thumbs/nature-tristan-hot-spot-back.webp?v=4b54ae10eb19"
     }
    },
    "source": "Geopop, “L'insediamento umano più isolato del mondo è su un'isola sperduta nell'Atlantico: Tristan da Cunha” (YouTube, 2023)",
@@ -150396,7 +150396,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What kind of eruption was 1631, and how big is Vesuvius?",
-   "answer": "The 1631 eruption that the video uses as its model was Sub-Plinian. Today's cone has a crater about 450 m across and a summit of 1 281 m, but its base spreads about 20 km, more than 15 times wider than tall. Drawn to true scale, it is a broad swell rather than a spike.",
+   "answer": "The 1631 eruption was Sub-Plinian. Today's cone has a crater about 450 m across and a 1 281 m summit, but its base spreads about 20 km, over 15 times wider than tall. True to scale, it is a broad swell, not a spike.",
    "move": "1631 was Sub-Plinian. Vesuvius: crater ≈450 m, summit 1 281 m, base ≈20 km.",
    "keywords": [
     "vesuvius",
@@ -150418,11 +150418,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A wide, low volcano cone drawn to true scale, with a slider to restore its real height. It asks what kind of eruption occurred in 1631 and how big Vesuvius is.",
-    "page": "pages/nature-vesuvius-1631-shape.html?v=4f14023f40cb",
-    "bytes": 7456,
+    "page": "pages/nature-vesuvius-1631-shape.html?v=eb0292a7f9db",
+    "bytes": 7713,
     "thumbs": {
-     "front": "thumbs/nature-vesuvius-1631-shape-front.webp?v=6dd535d87900",
-     "back": "thumbs/nature-vesuvius-1631-shape-back.webp?v=6dd535d87900"
+     "front": "thumbs/nature-vesuvius-1631-shape-front.webp?v=0b3c73839154",
+     "back": "thumbs/nature-vesuvius-1631-shape-back.webp?v=0b3c73839154"
     }
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
@@ -151227,11 +151227,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A thermometer you drag upward from +20 °C toward +38 °C, set against a snow-covered city, asking what unusual summer temperatures Yakutsk has recorded.",
-    "page": "pages/nature-yakutsk-heat-spikes.html?v=1b5fa5963baf",
-    "bytes": 21721,
+    "page": "pages/nature-yakutsk-heat-spikes.html?v=0a80b19f1180",
+    "bytes": 21806,
     "thumbs": {
-     "front": "thumbs/nature-yakutsk-heat-spikes-front.webp?v=533714683a8b",
-     "back": "thumbs/nature-yakutsk-heat-spikes-back.webp?v=533714683a8b"
+     "front": "thumbs/nature-yakutsk-heat-spikes-front.webp?v=690828899c21",
+     "back": "thumbs/nature-yakutsk-heat-spikes-back.webp?v=690828899c21"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -174916,11 +174916,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A young woman lies on a couch, eyes shut, waiting, with a thought bubble over her head. Six lines come one at a time; the reader taps the couch for doing nothing (bambocciona) or the bubble for the excuse (disillusa). On the answer, wrong ones move across in red, and her clothes take on the couch's stripes, like a decorative couch cover.",
-    "page": "pages/psychology-bamboccia-disillusa.html?v=9af4f2ff77df",
-    "bytes": 17899,
+    "page": "pages/psychology-bamboccia-disillusa.html?v=a31ffe47599f",
+    "bytes": 18112,
     "thumbs": {
-     "front": "thumbs/psychology-bamboccia-disillusa-front.webp?v=7e77da051c30",
-     "back": "thumbs/psychology-bamboccia-disillusa-back.webp?v=7e77da051c30"
+     "front": "thumbs/psychology-bamboccia-disillusa-front.webp?v=6d94909d3fde",
+     "back": "thumbs/psychology-bamboccia-disillusa-back.webp?v=6d94909d3fde"
     }
    },
    "source": "Diventare Strong, “SEDURRE un UOMO per una RELAZIONE. 12 ERRORI Madornali.” (YouTube, 2023)",
@@ -183584,11 +183584,11 @@
     "touch": "drags",
     "label": "A point-of-view card titled 'The lottery and love'. It asks why people risk a 1-in-20,000 lottery ticket but not a 1-in-10 chance in love, and argues that fear of a 'no' outweighs the odds. It ends by asking: is it the odds that stop me, or what this one 'no' would really cost?",
     "graded": false,
-    "page": "pages/psychology-lottery-versus-love.html?v=3e0b38ab451a",
-    "bytes": 16594,
+    "page": "pages/psychology-lottery-versus-love.html?v=119dc9272049",
+    "bytes": 16622,
     "thumbs": {
-     "front": "thumbs/psychology-lottery-versus-love-front.webp?v=708d4bcc3085",
-     "back": "thumbs/psychology-lottery-versus-love-back.webp?v=708d4bcc3085"
+     "front": "thumbs/psychology-lottery-versus-love-front.webp?v=962fbf663a4a",
+     "back": "thumbs/psychology-lottery-versus-love-back.webp?v=962fbf663a4a"
     }
    },
    "source": "Diventare Strong, “Sei MENO Intelligente di Quanto Pensi: 7 Segni” (YouTube, 2024)",
@@ -186206,11 +186206,11 @@
     "touch": "drags",
     "label": "Slider card: drag a jug along a line between two views on answering a rumor, from chasing it to showing your worth. A question asks whether their denial or what you had already seen of them wins.",
     "graded": false,
-    "page": "pages/psychology-rumor-communicating-vessels.html?v=d0cc240fc454",
-    "bytes": 19422,
+    "page": "pages/psychology-rumor-communicating-vessels.html?v=b1e0450fd123",
+    "bytes": 19437,
     "thumbs": {
-     "front": "thumbs/psychology-rumor-communicating-vessels-front.webp?v=46045aa2ec89",
-     "back": "thumbs/psychology-rumor-communicating-vessels-back.webp?v=46045aa2ec89"
+     "front": "thumbs/psychology-rumor-communicating-vessels-front.webp?v=7c246db0d19e",
+     "back": "thumbs/psychology-rumor-communicating-vessels-back.webp?v=7c246db0d19e"
     }
    },
    "source": "Diventare Strong, “Come Gestire Chi Parla Male Di Te Alle Spalle” (YouTube, 2016)",
@@ -186388,11 +186388,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Interactive page asking whether saying yes to a small favour makes a big one easier. Three choices, A, B and C: just the big ask, a tiny safe-driving sign first, or a petition first. Each option shows a knock on a street. The page ends with a reveal about the 1966 lawn-sign study and a key takeaway.",
-    "page": "pages/psychology-second-knock.html?v=144fc7366c24",
-    "bytes": 10985,
+    "page": "pages/psychology-second-knock.html?v=3f373ec315d0",
+    "bytes": 11168,
     "thumbs": {
-     "front": "thumbs/psychology-second-knock-front.webp?v=802456d5bffd",
-     "back": "thumbs/psychology-second-knock-back.webp?v=802456d5bffd"
+     "front": "thumbs/psychology-second-knock-front.webp?v=ca2eb0711751",
+     "back": "thumbs/psychology-second-knock-back.webp?v=ca2eb0711751"
     }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
@@ -187478,11 +187478,11 @@
     "touch": "drags",
     "label": "Asks whether fame or wealth alone gives someone power over you. The reader drags a marker to where they stand between two views: one says status gives no hold, the other says leverage is what counts. A question asks what someone important could actually give or take away.",
     "graded": false,
-    "page": "pages/psychology-status-leverage.html?v=5c8e4492ac28",
-    "bytes": 21799,
+    "page": "pages/psychology-status-leverage.html?v=16a401bb3af2",
+    "bytes": 21853,
     "thumbs": {
-     "front": "thumbs/psychology-status-leverage-front.webp?v=b1659a4e8f80",
-     "back": "thumbs/psychology-status-leverage-back.webp?v=b1659a4e8f80"
+     "front": "thumbs/psychology-status-leverage-front.webp?v=23d231a7672c",
+     "back": "thumbs/psychology-status-leverage-back.webp?v=23d231a7672c"
     }
    },
    "source": "Diventare Strong, “Come Fregarsene Di Tutto E Di Tutti (giudizio degli altri, resistere, durare)” (YouTube, 2016)",
@@ -188923,11 +188923,11 @@
     "touch": "drags",
     "label": "A walker on a tightrope with a net below. Drag the walker along the rope to show where you stand, then rate how sure you are. Asks whether feeling lucky makes a harder fall more likely.",
     "graded": false,
-    "page": "pages/psychology-the-lucky-trap.html?v=353fee6e4432",
-    "bytes": 20396,
+    "page": "pages/psychology-the-lucky-trap.html?v=615785d55de6",
+    "bytes": 20446,
     "thumbs": {
-     "front": "thumbs/psychology-the-lucky-trap-front.webp?v=2272cb985c9e",
-     "back": "thumbs/psychology-the-lucky-trap-back.webp?v=2272cb985c9e"
+     "front": "thumbs/psychology-the-lucky-trap-front.webp?v=a5dac5bf3332",
+     "back": "thumbs/psychology-the-lucky-trap-back.webp?v=a5dac5bf3332"
     }
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
@@ -191081,11 +191081,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Cross-section diagram of Antarctica with the ice sheet lifted away, showing an ancient craton under younger layers. The reader is asked to drag a drill bit down through East Antarctica to see how old its rocks are.",
-    "page": "pages/science-antarctica-ancient-craton.html?v=27aa4cf7f1e4",
-    "bytes": 9493,
+    "page": "pages/science-antarctica-ancient-craton.html?v=b6f04b899c3d",
+    "bytes": 9671,
     "thumbs": {
-     "front": "thumbs/science-antarctica-ancient-craton-front.webp?v=20ab2c91b361",
-     "back": "thumbs/science-antarctica-ancient-craton-back.webp?v=20ab2c91b361"
+     "front": "thumbs/science-antarctica-ancient-craton-front.webp?v=e86df93cf8f8",
+     "back": "thumbs/science-antarctica-ancient-craton-back.webp?v=e86df93cf8f8"
     }
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
@@ -191765,11 +191765,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Card titled Belt Friction Equation asks what equation gives the tension a coiled rope can hold. It shows T ship = T you times e to the μθ, with μ = 0.3, a rope wrapped around a bollard, a ship pulling 10,000 and a slider that adds turns.",
-    "page": "pages/science-belt-friction-equation.html?v=4a3ae71eb51f",
-    "bytes": 8701,
+    "page": "pages/science-belt-friction-equation.html?v=e07532d5758f",
+    "bytes": 8650,
     "thumbs": {
-     "front": "thumbs/science-belt-friction-equation-front.webp?v=8f628a626da1",
-     "back": "thumbs/science-belt-friction-equation-back.webp?v=8f628a626da1"
+     "front": "thumbs/science-belt-friction-equation-front.webp?v=690bba15913f",
+     "back": "thumbs/science-belt-friction-equation-back.webp?v=690bba15913f"
     }
    },
    "source": "Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)",
@@ -192101,11 +192101,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Two pots of water on a page, with a slider labelled pot B that pumps air out. The page asks why water boils at 100 °C at 1 atm. Heat both pots to see the difference.",
-    "page": "pages/science-boiling-point-pressure.html?v=d3f31bad7592",
-    "bytes": 14620,
+    "page": "pages/science-boiling-point-pressure.html?v=2e869377ae5d",
+    "bytes": 14572,
     "thumbs": {
-     "front": "thumbs/science-boiling-point-pressure-front.webp?v=5c809d737b03",
-     "back": "thumbs/science-boiling-point-pressure-back.webp?v=5c809d737b03"
+     "front": "thumbs/science-boiling-point-pressure-front.webp?v=ea389a2e8d1f",
+     "back": "thumbs/science-boiling-point-pressure-back.webp?v=ea389a2e8d1f"
     }
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
@@ -192769,11 +192769,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A card titled Many Worlds asks whether parallel branches are a real part of reality or just our description. A slide reveals the human summary and what lies underneath: only the universe's wave function truly exists.",
-    "page": "pages/science-branches-human-summary.html?v=6f61855985f5",
-    "bytes": 7850,
+    "page": "pages/science-branches-human-summary.html?v=ac75675ccbf8",
+    "bytes": 7853,
     "thumbs": {
-     "front": "thumbs/science-branches-human-summary-front.webp?v=8b18e43d7d16",
-     "back": "thumbs/science-branches-human-summary-back.webp?v=8b18e43d7d16"
+     "front": "thumbs/science-branches-human-summary-front.webp?v=e744193fe440",
+     "back": "thumbs/science-branches-human-summary-back.webp?v=e744193fe440"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -193200,11 +193200,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Schrödinger's cat puzzle. The reader picks which Many-Worlds answer is right from three options: alive and dead until looked at, neither yet, or already one or the other. Then they rate how sure they are.",
-    "page": "pages/science-cat-already-decided.html?v=8ad9643d1110",
-    "bytes": 22285,
+    "page": "pages/science-cat-already-decided.html?v=90ab1bbad397",
+    "bytes": 22273,
     "thumbs": {
-     "front": "thumbs/science-cat-already-decided-front.webp?v=d27e49448882",
-     "back": "thumbs/science-cat-already-decided-back.webp?v=d27e49448882"
+     "front": "thumbs/science-cat-already-decided-front.webp?v=00010923417c",
+     "back": "thumbs/science-cat-already-decided-back.webp?v=00010923417c"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -193794,11 +193794,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Card asking which mountain becomes highest if Earth stops spinning, with choices Everest, Chimborazo and Kilimanjaro. After picking and rating confidence, the reveal shows Chimborazo at 13,600 m rising above Everest once the equatorial bulge flattens.",
-    "page": "pages/science-chimborazo-highest.html?v=089aaa1a3ef9",
-    "bytes": 10473,
+    "page": "pages/science-chimborazo-highest.html?v=9d8c8c7055b5",
+    "bytes": 10390,
     "thumbs": {
-     "front": "thumbs/science-chimborazo-highest-front.webp?v=0448627bef12",
-     "back": "thumbs/science-chimborazo-highest-back.webp?v=0448627bef12"
+     "front": "thumbs/science-chimborazo-highest-front.webp?v=51cb932b8efa",
+     "back": "thumbs/science-chimborazo-highest-back.webp?v=51cb932b8efa"
     }
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
@@ -194650,18 +194650,18 @@
     "kit": 1,
     "touch": "drags",
     "label": "A water tap being dragged open, with its knob marked cold and hot. The question asks which water is more likely to pour in one smooth stream: cold, hot, or no difference.",
-    "page": "pages/science-cold-laminar-flow-6.html?v=d023e92f63f4",
-    "bytes": 18228,
+    "page": "pages/science-cold-laminar-flow-6.html?v=075f9a03884b",
+    "bytes": 18270,
     "thumbs": {
-     "front": "thumbs/science-cold-laminar-flow-6-front.webp?v=15f0ef02f583",
-     "back": "thumbs/science-cold-laminar-flow-6-back.webp?v=15f0ef02f583",
+     "front": "thumbs/science-cold-laminar-flow-6-front.webp?v=cfed4b2838d3",
+     "back": "thumbs/science-cold-laminar-flow-6-back.webp?v=cfed4b2838d3",
      "ringed": {
-      "front": "thumbs/science-cold-laminar-flow-6-ringed-front.webp?v=8abb41b877fc",
-      "back": "thumbs/science-cold-laminar-flow-6-ringed-back.webp?v=8abb41b877fc"
+      "front": "thumbs/science-cold-laminar-flow-6-ringed-front.webp?v=513f04469272",
+      "back": "thumbs/science-cold-laminar-flow-6-ringed-back.webp?v=513f04469272"
      },
      "ringed_day": {
-      "front": "thumbs/science-cold-laminar-flow-6-ringed-day-front.webp?v=8abb41b877fc",
-      "back": "thumbs/science-cold-laminar-flow-6-ringed-day-back.webp?v=8abb41b877fc"
+      "front": "thumbs/science-cold-laminar-flow-6-ringed-day-front.webp?v=513f04469272",
+      "back": "thumbs/science-cold-laminar-flow-6-ringed-day-back.webp?v=513f04469272"
      }
     }
    },
@@ -195929,7 +195929,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How does DEET stop a mosquito from smelling you?",
-   "answer": "A mosquito smells you through tiny pores on its antennae. DEET plugs those pores, so the odours your skin gives off never get in.",
+   "answer": "A mosquito smells you through tiny pores on its antennae. DEET plugs them, so your skin's odours never get in.",
    "move": "DEET works by blocking the pores mosquitoes smell with.",
    "keywords": [
     "deet",
@@ -195952,11 +195952,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page asking how DEET stops a mosquito from smelling you. A slider reading 'Slide to spray DEET' moves from 'No DEET' to 'Full spray', showing a mosquito antenna's pores being corked.",
-    "page": "pages/science-deet-plugs-pores.html?v=0f2d904a2f7b",
-    "bytes": 10306,
+    "page": "pages/science-deet-plugs-pores.html?v=2484db14c1a1",
+    "bytes": 10363,
     "thumbs": {
-     "front": "thumbs/science-deet-plugs-pores-front.webp?v=dd2ea742e38b",
-     "back": "thumbs/science-deet-plugs-pores-back.webp?v=dd2ea742e38b"
+     "front": "thumbs/science-deet-plugs-pores-front.webp?v=51bc73e4ce3e",
+     "back": "thumbs/science-deet-plugs-pores-back.webp?v=51bc73e4ce3e"
     }
    },
    "source": "Geopop, “Quali antizanzare funzionano meglio? Zampironi, spray: analizziamoli dal punto di vista chimico” (YouTube, 2024)",
@@ -196759,11 +196759,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Question: How hot is the inside of a volcano's eruption cloud? Three ranges to choose from: about 100 to 300 °C, about 500 to 1,200 °C, and about 2,000 to 3,000 °C. Then a probe crosses a cross-section of the cloud.",
-    "page": "pages/science-eruption-cloud-heat.html?v=d39298c39f7e",
-    "bytes": 6464,
+    "page": "pages/science-eruption-cloud-heat.html?v=b1bf8ce5b058",
+    "bytes": 6482,
     "thumbs": {
-     "front": "thumbs/science-eruption-cloud-heat-front.webp?v=00bb4a5f5a03",
-     "back": "thumbs/science-eruption-cloud-heat-back.webp?v=00bb4a5f5a03"
+     "front": "thumbs/science-eruption-cloud-heat-front.webp?v=72157ceb7e42",
+     "back": "thumbs/science-eruption-cloud-heat-back.webp?v=72157ceb7e42"
     }
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
@@ -199020,11 +199020,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Shows a 106 m cube for the 1.2 million m³ tank, with a slider that zooms in toward the tritium. Asks how much tritium the water holds, and reveals about 23 g.",
-    "page": "pages/science-fukushima-tritium-grams.html?v=2250623292bf",
-    "bytes": 7441,
+    "page": "pages/science-fukushima-tritium-grams.html?v=b4468c45ee60",
+    "bytes": 7425,
     "thumbs": {
-     "front": "thumbs/science-fukushima-tritium-grams-front.webp?v=cee18b679bda",
-     "back": "thumbs/science-fukushima-tritium-grams-back.webp?v=cee18b679bda"
+     "front": "thumbs/science-fukushima-tritium-grams-front.webp?v=cda74273bf11",
+     "back": "thumbs/science-fukushima-tritium-grams-back.webp?v=cda74273bf11"
     }
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
@@ -199734,11 +199734,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Interactive page titled 'The glass that breaks'. It asks what happens when a voice breaks a glass, and offers a tap-to-sing control that makes a glass wobble in slow motion until it shatters.",
-    "page": "pages/science-glass-shatters-voice.html?v=071cbc71dc3d",
-    "bytes": 10588,
+    "page": "pages/science-glass-shatters-voice.html?v=d8f3b2768fb2",
+    "bytes": 11126,
     "thumbs": {
-     "front": "thumbs/science-glass-shatters-voice-front.webp?v=654f236b2774",
-     "back": "thumbs/science-glass-shatters-voice-back.webp?v=654f236b2774"
+     "front": "thumbs/science-glass-shatters-voice-front.webp?v=cd1687261514",
+     "back": "thumbs/science-glass-shatters-voice-back.webp?v=cd1687261514"
     }
    },
    "source": "Geopop, “Si può rompere un calice di vetro solo con la voce?” (YouTube, 2026)",
@@ -201461,11 +201461,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive: drag a gravity slider from 0 g up to 1.8 g and watch a candle flame stretch taller as gravity increases. Asks why the flame grows longer at 1.8 g.",
-    "page": "pages/science-hypergravity-flame.html?v=b043178d9904",
-    "bytes": 8788,
+    "page": "pages/science-hypergravity-flame.html?v=bd920b8494e8",
+    "bytes": 8849,
     "thumbs": {
-     "front": "thumbs/science-hypergravity-flame-front.webp?v=737b43886cbb",
-     "back": "thumbs/science-hypergravity-flame-back.webp?v=737b43886cbb"
+     "front": "thumbs/science-hypergravity-flame-front.webp?v=82f884b5c6d1",
+     "back": "thumbs/science-hypergravity-flame-back.webp?v=82f884b5c6d1"
     }
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
@@ -203085,11 +203085,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Multiple-choice question asking where a snowflake's six sides come from, before atoms were known. Options: cold air shaping each flake six ways, tiny water units stacking together, or pure chance. The reader picks one and rates how sure they are.",
-    "page": "pages/science-kepler-water-units.html?v=086b6b2a2712",
-    "bytes": 22251,
+    "page": "pages/science-kepler-water-units.html?v=117c4e8d7cad",
+    "bytes": 22230,
     "thumbs": {
-     "front": "thumbs/science-kepler-water-units-front.webp?v=197b5ce78816",
-     "back": "thumbs/science-kepler-water-units-back.webp?v=197b5ce78816"
+     "front": "thumbs/science-kepler-water-units-front.webp?v=8714f798725b",
+     "back": "thumbs/science-kepler-water-units-back.webp?v=8714f798725b"
     }
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
@@ -204206,11 +204206,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Side view of seafloor bands moving away from a mid-ocean ridge. Question: what do the rock's magnets do? Choices: all point the same way, point differently in bands with distance, or point every which way at random. Pick one to see arrows appear in the rock.",
-    "page": "pages/science-magnetic-seafloor-stripes.html?v=c639cf82daa4",
-    "bytes": 16910,
+    "page": "pages/science-magnetic-seafloor-stripes.html?v=8c77b6977672",
+    "bytes": 16906,
     "thumbs": {
-     "front": "thumbs/science-magnetic-seafloor-stripes-front.webp?v=d07f373f6a32",
-     "back": "thumbs/science-magnetic-seafloor-stripes-back.webp?v=d07f373f6a32"
+     "front": "thumbs/science-magnetic-seafloor-stripes-front.webp?v=466514517902",
+     "back": "thumbs/science-magnetic-seafloor-stripes-back.webp?v=466514517902"
     }
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
@@ -204292,11 +204292,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A die stands in for a quantum object. The page asks whether Many-Worlds makes quantum outcomes truly random, offering three choices: truly random, fixed, or random until you look. It shows every die face landing in parallel branches.",
-    "page": "pages/science-many-worlds-dice.html?v=452b5536bbf6",
-    "bytes": 17385,
+    "page": "pages/science-many-worlds-dice.html?v=30eab2b6d5d8",
+    "bytes": 17413,
     "thumbs": {
-     "front": "thumbs/science-many-worlds-dice-front.webp?v=c334ceb24128",
-     "back": "thumbs/science-many-worlds-dice-back.webp?v=c334ceb24128"
+     "front": "thumbs/science-many-worlds-dice-front.webp?v=a65de7a4d706",
+     "back": "thumbs/science-many-worlds-dice-back.webp?v=a65de7a4d706"
     }
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
@@ -206028,11 +206028,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A glass beaker of clear liquid sits on a lab bench, with a piece of mandarin shown beside it, ready to drop in. The question asks: what is the most corrosive substance for organic matter? Tap the beaker to drop the fruit in.",
-    "page": "pages/science-piranha-solution.html?v=a4256e62e6d5",
-    "bytes": 8212,
+    "page": "pages/science-piranha-solution.html?v=cd9aed435341",
+    "bytes": 8292,
     "thumbs": {
-     "front": "thumbs/science-piranha-solution-front.webp?v=1dc034f9faf7",
-     "back": "thumbs/science-piranha-solution-back.webp?v=1dc034f9faf7"
+     "front": "thumbs/science-piranha-solution-front.webp?v=5c4f3f767d8b",
+     "back": "thumbs/science-piranha-solution-back.webp?v=5c4f3f767d8b"
     }
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
@@ -208381,11 +208381,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Asks what state an electron is in before it is measured. A control shows an up/down mix. Hold the button, let go to measure, and repeat a few times to see the results.",
-    "page": "pages/science-quantum-superposition.html?v=dde84d372cd9",
-    "bytes": 11704,
+    "page": "pages/science-quantum-superposition.html?v=5c000eab35d0",
+    "bytes": 11747,
     "thumbs": {
-     "front": "thumbs/science-quantum-superposition-front.webp?v=6588dcf8d9c5",
-     "back": "thumbs/science-quantum-superposition-back.webp?v=6588dcf8d9c5"
+     "front": "thumbs/science-quantum-superposition-front.webp?v=048ec2fd8e63",
+     "back": "thumbs/science-quantum-superposition-back.webp?v=048ec2fd8e63"
     }
    },
    "source": "Veritasium, “How Does a Quantum Computer Work?” (YouTube, 2013)",
@@ -211711,11 +211711,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Tap-to-digest page asking what 'cannibalism' happens when sewage sludge is treated. A tank holds 41 bacteria with an 'Eaten' counter at 0; tapping the tank shows them digesting each other.",
-    "page": "pages/science-sludge-cannibalism.html?v=18db26d9dbcd",
-    "bytes": 19348,
+    "page": "pages/science-sludge-cannibalism.html?v=ab01f5dfa85b",
+    "bytes": 19281,
     "thumbs": {
-     "front": "thumbs/science-sludge-cannibalism-front.webp?v=5618579cbf70",
-     "back": "thumbs/science-sludge-cannibalism-back.webp?v=5618579cbf70"
+     "front": "thumbs/science-sludge-cannibalism-front.webp?v=1ea05e7a587d",
+     "back": "thumbs/science-sludge-cannibalism-back.webp?v=1ea05e7a587d"
     }
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
@@ -211797,11 +211797,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Cross-section of Earth with a P-wave from an earthquake waiting at the surface. A tap sends it one layer deeper, where its speed drops in the liquid outer core and jumps back up at about 5,100 km. Asks how we know the inner core is solid.",
-    "page": "pages/science-solid-inner-core.html?v=b97ab04c8de2",
-    "bytes": 9892,
+    "page": "pages/science-solid-inner-core.html?v=6d687b8d9afe",
+    "bytes": 9805,
     "thumbs": {
-     "front": "thumbs/science-solid-inner-core-front.webp?v=d6daca6194e5",
-     "back": "thumbs/science-solid-inner-core-back.webp?v=d6daca6194e5"
+     "front": "thumbs/science-solid-inner-core-front.webp?v=29cda16d4148",
+     "back": "thumbs/science-solid-inner-core-back.webp?v=29cda16d4148"
     }
    },
    "source": "Geopop, “LA STRUTTURA INTERNA DELLA TERRA” (YouTube, 2018)",
@@ -211882,11 +211882,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "An animated hydrogen atom with its proton drawn as a spinning top that gives off a magnetic field. A draggable magnet moves around the proton, and dragging it makes the proton turn. The page asks why hydrogen protons act like magnets in an MRI.",
-    "page": "pages/science-spinning-proton-magnets.html?v=b96417e873ce",
-    "bytes": 9409,
+    "page": "pages/science-spinning-proton-magnets.html?v=6d1c6d7322da",
+    "bytes": 9363,
     "thumbs": {
-     "front": "thumbs/science-spinning-proton-magnets-front.webp?v=2ac531cb0322",
-     "back": "thumbs/science-spinning-proton-magnets-back.webp?v=2ac531cb0322"
+     "front": "thumbs/science-spinning-proton-magnets-front.webp?v=a137d7f3544d",
+     "back": "thumbs/science-spinning-proton-magnets-back.webp?v=a137d7f3544d"
     }
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
@@ -212062,11 +212062,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A tube flies forward while an X mark on it spins backwards. The reader drags an arrow to guess how fast the X moves next to the tube, and the reveal says it moves slower than the tube, while an O spinning forward moves faster.",
-    "page": "pages/science-spinning-x-slowdown.html?v=f7bbdbac1bb9",
-    "bytes": 14328,
+    "page": "pages/science-spinning-x-slowdown.html?v=d6dc9046aca8",
+    "bytes": 14340,
     "thumbs": {
-     "front": "thumbs/science-spinning-x-slowdown-front.webp?v=5f2fe4403e30",
-     "back": "thumbs/science-spinning-x-slowdown-back.webp?v=5f2fe4403e30"
+     "front": "thumbs/science-spinning-x-slowdown-front.webp?v=c082092ebc09",
+     "back": "thumbs/science-spinning-x-slowdown-back.webp?v=c082092ebc09"
     }
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
@@ -212589,11 +212589,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A steel bar with one end changed. The reader picks when the far end responds: at the same instant, a very short time later, long enough to watch it wait, or a very, very short time later.",
-    "page": "pages/science-steel-bar-signal.html?v=29670b067b77",
-    "bytes": 17070,
+    "page": "pages/science-steel-bar-signal.html?v=6a50c507af5a",
+    "bytes": 17075,
     "thumbs": {
-     "front": "thumbs/science-steel-bar-signal-front.webp?v=4f45514b1eff",
-     "back": "thumbs/science-steel-bar-signal-back.webp?v=4f45514b1eff"
+     "front": "thumbs/science-steel-bar-signal-front.webp?v=bfcac73629b6",
+     "back": "thumbs/science-steel-bar-signal-back.webp?v=bfcac73629b6"
     }
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
@@ -212930,11 +212930,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A page titled How a gas turned into Teflon. A pressure dial raises the pressure on TFE gas in a cylinder. The question asks how that gas became solid Teflon powder.",
-    "page": "pages/science-teflon-chain-reaction.html?v=117c1c50bcce",
-    "bytes": 20682,
+    "page": "pages/science-teflon-chain-reaction.html?v=51503a89f671",
+    "bytes": 20700,
     "thumbs": {
-     "front": "thumbs/science-teflon-chain-reaction-front.webp?v=4609f548d596",
-     "back": "thumbs/science-teflon-chain-reaction-back.webp?v=4609f548d596"
+     "front": "thumbs/science-teflon-chain-reaction-front.webp?v=18ccb65d18f4",
+     "back": "thumbs/science-teflon-chain-reaction-back.webp?v=18ccb65d18f4"
     }
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
@@ -213586,11 +213586,11 @@
     "touch": "drags",
     "label": "Card asking how much less heat a 1 cm gap of air carries once 99% of the air is pumped out. Two bars start at 100%: air left and how well it conducts. A slider takes the reader's guess at how well the remaining air conducts.",
     "graded": false,
-    "page": "pages/science-thin-air-same-heat.html?v=b27f5a4cf388",
-    "bytes": 15671,
+    "page": "pages/science-thin-air-same-heat.html?v=49ba2d0d095c",
+    "bytes": 15650,
     "thumbs": {
-     "front": "thumbs/science-thin-air-same-heat-front.webp?v=df37fb3cec22",
-     "back": "thumbs/science-thin-air-same-heat-back.webp?v=df37fb3cec22"
+     "front": "thumbs/science-thin-air-same-heat-front.webp?v=a426e7e7c26a",
+     "back": "thumbs/science-thin-air-same-heat-back.webp?v=a426e7e7c26a"
     }
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
@@ -214533,7 +214533,7 @@
    "principle": "none",
    "question": "What did filling the Vajont reservoir wake up inside the mountain?",
    "answer": "The rising lake reached a layer of clay beneath an ancient landslide. Clay does not let water through, so it swelled and deformed. The old landslide lost its balance and moved again.",
-   "move": "The reservoir broke the slope's balance by soaking the clay beneath an ancient landslide.",
+   "move": "Soaking the clay beneath an ancient landslide broke the slope's balance.",
    "keywords": [
     "vajont-dam",
     "landslide",
@@ -214555,11 +214555,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A cross-section of a valley with a dam and a lake. A glass tap fills the lake as water rises toward an orange clay layer. The reader is asked to watch that layer as the lake reaches it.",
-    "page": "pages/science-vajont-wet-clay.html?v=5c4e81159400",
-    "bytes": 25631,
+    "page": "pages/science-vajont-wet-clay.html?v=b50aea3bb159",
+    "bytes": 25558,
     "thumbs": {
-     "front": "thumbs/science-vajont-wet-clay-front.webp?v=c754c1199ac5",
-     "back": "thumbs/science-vajont-wet-clay-back.webp?v=c754c1199ac5"
+     "front": "thumbs/science-vajont-wet-clay-front.webp?v=b8747cf694be",
+     "back": "thumbs/science-vajont-wet-clay-back.webp?v=b8747cf694be"
     }
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
@@ -214836,7 +214836,7 @@
    "difficulty": "medium",
    "principle": "reflection",
    "question": "How deep must an undersea volcano's crater be for its tsunami risk to be very low?",
-   "answer": "Deeper than 500–600 m, the tsunami risk is very low. An eruption shoves the water column, but the energy disperses in the water. From the Marsili, just over 500 m down, only some pumice would come up.",
+   "answer": "Deeper than 500–600 m, the tsunami risk is very low. An eruption shoves the water column, but the energy disperses in the water. From the Marsili, just over 500 m down, only some pumice would rise.",
    "move": "Judge an undersea volcano by the water above its crater.",
    "keywords": [
     "tsunami",
@@ -214858,11 +214858,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A drag-to-guess page with a cross-section of an undersea volcano. The reader drags its top up or down to the depth where they think tsunami risk turns very low, then reads the reveal: 500–600 m.",
-    "page": "pages/science-volcano-depth-tsunami.html?v=e3ad3df0cb21",
-    "bytes": 19928,
+    "page": "pages/science-volcano-depth-tsunami.html?v=47712bdc993f",
+    "bytes": 19931,
     "thumbs": {
-     "front": "thumbs/science-volcano-depth-tsunami-front.webp?v=67a82a66bd10",
-     "back": "thumbs/science-volcano-depth-tsunami-back.webp?v=67a82a66bd10"
+     "front": "thumbs/science-volcano-depth-tsunami-front.webp?v=e1c8711d0276",
+     "back": "thumbs/science-volcano-depth-tsunami-back.webp?v=e1c8711d0276"
     }
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
@@ -229438,11 +229438,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A 3D diagram of Earth with two donut-shaped radiation belts around its middle and a spacecraft path skimming the thin outer edge. Tap a route to fly it and watch its radiation bar fill.",
-    "page": "pages/space-van-allen-donut.html?v=5bfe044d7d8a",
-    "bytes": 10850,
+    "page": "pages/space-van-allen-donut.html?v=3cfcd1cbc76b",
+    "bytes": 10934,
     "thumbs": {
-     "front": "thumbs/space-van-allen-donut-front.webp?v=95da355281a0",
-     "back": "thumbs/space-van-allen-donut-back.webp?v=95da355281a0"
+     "front": "thumbs/space-van-allen-donut-front.webp?v=5c455420e2c4",
+     "back": "thumbs/space-van-allen-donut-back.webp?v=5c455420e2c4"
     }
    },
    "source": "Geopop, “L’uomo è mai stato sulla Luna? Sì, ecco cosa dice la scienza in merito alle teorie negazioniste” (YouTube, 2024)",
@@ -246354,11 +246354,11 @@
     "touch": "drags",
     "label": "A card asking how much money a tuned mass damper saved over adding more steel to a skyscraper. A vertical money bar can be dragged up to the reader's guess for the cost of the 2,800 tons of steel avoided.",
     "graded": false,
-    "page": "pages/technology-damper-saves-millions.html?v=773c59f376b0",
-    "bytes": 8767,
+    "page": "pages/technology-damper-saves-millions.html?v=beb1616b5ad3",
+    "bytes": 9009,
     "thumbs": {
-     "front": "thumbs/technology-damper-saves-millions-front.webp?v=073e37362633",
-     "back": "thumbs/technology-damper-saves-millions-back.webp?v=073e37362633"
+     "front": "thumbs/technology-damper-saves-millions-front.webp?v=213f6b5611df",
+     "back": "thumbs/technology-damper-saves-millions-back.webp?v=213f6b5611df"
     }
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
@@ -247520,11 +247520,11 @@
     "touch": "drags",
     "label": "Frozen cars card: asks why some Yakutsk drivers leave engines running at night. A draggable marker asks how many minutes a switched-off engine takes to freeze. The reveal is about 20 minutes.",
     "graded": false,
-    "page": "pages/technology-engines-freeze-yakutsk.html?v=3520a9d90747",
-    "bytes": 10598,
+    "page": "pages/technology-engines-freeze-yakutsk.html?v=306ce8df7f75",
+    "bytes": 11139,
     "thumbs": {
-     "front": "thumbs/technology-engines-freeze-yakutsk-front.webp?v=a67468e0701f",
-     "back": "thumbs/technology-engines-freeze-yakutsk-back.webp?v=a67468e0701f"
+     "front": "thumbs/technology-engines-freeze-yakutsk-front.webp?v=a530555e3a7a",
+     "back": "thumbs/technology-engines-freeze-yakutsk-back.webp?v=a530555e3a7a"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -248650,7 +248650,7 @@
    "difficulty": "medium",
    "principle": "reflection",
    "question": "How does GPS depend on light having the same speed in all directions?",
-   "answer": "GPS satellites send time-stamped signals. If light's speed changed with direction, the signals would arrive at different rates, so the clocks wouldn't be properly synced. Positioning needs that sync.",
+   "answer": "GPS satellites send time-stamped signals. If light's speed changed with direction, the signals would arrive at different rates, so the clocks would fall out of sync. Positioning needs that sync.",
    "move": "GPS doesn't check that light is the same every way. It's built on it.",
    "keywords": [
     "gps",
@@ -248672,11 +248672,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A quiz asking how GPS depends on light travelling at the same speed in every direction. The reader drags a light pulse, then picks one of three answers: it doesn't need it, to sync its clocks, or to aim its signals.",
-    "page": "pages/technology-gps-light-rose.html?v=145ad80e54b5",
-    "bytes": 19370,
+    "page": "pages/technology-gps-light-rose.html?v=fdd9600fb9db",
+    "bytes": 19366,
     "thumbs": {
-     "front": "thumbs/technology-gps-light-rose-front.webp?v=7ef7945d3688",
-     "back": "thumbs/technology-gps-light-rose-back.webp?v=7ef7945d3688"
+     "front": "thumbs/technology-gps-light-rose-front.webp?v=d3ae4e97538c",
+     "back": "thumbs/technology-gps-light-rose-back.webp?v=d3ae4e97538c"
     }
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
@@ -248800,11 +248800,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A slider page asking how long a graphene battery would take to fully charge a phone, from one second to five hours. The reader drags a dot to a guess. An illustration shows a phone with a lightning bolt charging from 0% to 100%.",
-    "page": "pages/technology-graphene-fast-charge.html?v=6012f1f60070",
-    "bytes": 15726,
+    "page": "pages/technology-graphene-fast-charge.html?v=dfc35806d961",
+    "bytes": 15667,
     "thumbs": {
-     "front": "thumbs/technology-graphene-fast-charge-front.webp?v=6748ea7dde48",
-     "back": "thumbs/technology-graphene-fast-charge-back.webp?v=6748ea7dde48"
+     "front": "thumbs/technology-graphene-fast-charge-front.webp?v=a5e137bd051e",
+     "back": "thumbs/technology-graphene-fast-charge-back.webp?v=a5e137bd051e"
     }
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
@@ -249201,11 +249201,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Cross-section of a heated-tobacco stick with a coil around it. A switch runs current through the coil. The question asks how the stick heats from the inside. Flip the switch and watch the middle of the stick.",
-    "page": "pages/technology-induction-foil-stick.html?v=89b5eec6abef",
-    "bytes": 20470,
+    "page": "pages/technology-induction-foil-stick.html?v=08bd4f10578f",
+    "bytes": 20656,
     "thumbs": {
-     "front": "thumbs/technology-induction-foil-stick-front.webp?v=efba097a3ad0",
-     "back": "thumbs/technology-induction-foil-stick-back.webp?v=efba097a3ad0"
+     "front": "thumbs/technology-induction-foil-stick-front.webp?v=0fe4d8d3931f",
+     "back": "thumbs/technology-induction-foil-stick-back.webp?v=0fe4d8d3931f"
     }
    },
    "source": "Geopop, “Apriamo una sigaretta con tabacco riscaldato in laboratorio” (YouTube, 2024)",
@@ -250359,7 +250359,7 @@
    "principle": "none",
    "question": "How did the aircraft's weight contribute to the towers' initial survival?",
    "answer": "The plane weighed about 130,000 kg, while each tower weighed about 450,000 tonnes, almost ten times the Titanic. The structure was redundant, so when columns broke, their load moved onto the intact ones. That is why each tower stood for about an hour.",
-   "move": "In a redundant structure, a broken part's load moves onto the parts still standing.",
+   "move": "In a redundant structure, a broken part's load moves onto the rest.",
    "keywords": [
     "world-trade-center",
     "twin-towers",
@@ -250381,11 +250381,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page on how the aircraft impact on the World Trade Center towers in 2001 was absorbed. A slider cuts columns so the reader can watch where their load goes after each break.",
-    "page": "pages/technology-load-redistribution-towers.html?v=0931e9d01e1e",
-    "bytes": 9635,
+    "page": "pages/technology-load-redistribution-towers.html?v=086be86365ca",
+    "bytes": 9629,
     "thumbs": {
-     "front": "thumbs/technology-load-redistribution-towers-front.webp?v=174d3fd1aeac",
-     "back": "thumbs/technology-load-redistribution-towers-back.webp?v=174d3fd1aeac"
+     "front": "thumbs/technology-load-redistribution-towers-front.webp?v=b30868aff222",
+     "back": "thumbs/technology-load-redistribution-towers-back.webp?v=b30868aff222"
     }
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
@@ -251945,11 +251945,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Bank heist card asking why robbers used a pneumatic hammer only once. It shows a counter for hammer uses (0) and hand-dug stretches (0 of 6), with a Dig button that advances the tunnel one stretch at a time.",
-    "page": "pages/technology-one-hammer-tunnel.html?v=084b7f51a8ed",
-    "bytes": 10689,
+    "page": "pages/technology-one-hammer-tunnel.html?v=62a037ae39b1",
+    "bytes": 10669,
     "thumbs": {
-     "front": "thumbs/technology-one-hammer-tunnel-front.webp?v=8cf5e62a9eef",
-     "back": "thumbs/technology-one-hammer-tunnel-back.webp?v=8cf5e62a9eef"
+     "front": "thumbs/technology-one-hammer-tunnel-front.webp?v=962a0aa020d0",
+     "back": "thumbs/technology-one-hammer-tunnel-back.webp?v=962a0aa020d0"
     }
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
@@ -251965,7 +251965,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why is the Dark Web almost completely untraceable?",
-   "answer": "Darknet traffic hops through several relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last relay, so ordinary IP tracing never reaches you.",
+   "answer": "Darknet traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last one, so IP tracing never reaches you.",
    "move": "Many encrypted hops, each knowing only its neighbours: nobody sees the whole path.",
    "keywords": [
     "dark web",
@@ -251988,11 +251988,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "An interactive card titled Dark Web. A wrapped message can be dragged onto relay 1, then the reader tries to trace it back through several relays. The trail breaks at every hop, showing why the path is hard to follow.",
-    "page": "pages/technology-onion-hops-anonymity.html?v=f3377a869120",
-    "bytes": 12962,
+    "page": "pages/technology-onion-hops-anonymity.html?v=9496aded890a",
+    "bytes": 13152,
     "thumbs": {
-     "front": "thumbs/technology-onion-hops-anonymity-front.webp?v=dde2a0098f4d",
-     "back": "thumbs/technology-onion-hops-anonymity-back.webp?v=dde2a0098f4d"
+     "front": "thumbs/technology-onion-hops-anonymity-front.webp?v=4fe7cb8d4c51",
+     "back": "thumbs/technology-onion-hops-anonymity-back.webp?v=4fe7cb8d4c51"
     }
    },
    "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
@@ -255165,11 +255165,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Page titled 'Why tempered glass is tough' asks whether the glass skin ends up squeezed or stretched. A slice can be dragged sideways: left squeezes the skin, right stretches it. The reader's answer is marked right or wrong.",
-    "page": "pages/technology-tempered-glass-squeeze.html?v=8bcc00f1c798",
-    "bytes": 18759,
+    "page": "pages/technology-tempered-glass-squeeze.html?v=13307fe18108",
+    "bytes": 18785,
     "thumbs": {
-     "front": "thumbs/technology-tempered-glass-squeeze-front.webp?v=1f110c274cf2",
-     "back": "thumbs/technology-tempered-glass-squeeze-back.webp?v=1f110c274cf2"
+     "front": "thumbs/technology-tempered-glass-squeeze-front.webp?v=c1c2bb8a300f",
+     "back": "thumbs/technology-tempered-glass-squeeze-back.webp?v=c1c2bb8a300f"
     }
    },
    "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
@@ -255336,11 +255336,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A tower with arrows showing weight pressing down and wind pushing sideways. A plane can be dragged into the tower to show the sudden impact force as a third load. The question asks what else the towers had to resist besides gravity and wind.",
-    "page": "pages/technology-third-impact-load.html?v=dbb5362fe750",
-    "bytes": 10826,
+    "page": "pages/technology-third-impact-load.html?v=a43ed688699d",
+    "bytes": 11158,
     "thumbs": {
-     "front": "thumbs/technology-third-impact-load-front.webp?v=256aa8527e7a",
-     "back": "thumbs/technology-third-impact-load-back.webp?v=256aa8527e7a"
+     "front": "thumbs/technology-third-impact-load-front.webp?v=80d2c588353b",
+     "back": "thumbs/technology-third-impact-load-back.webp?v=80d2c588353b"
     }
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
@@ -257272,11 +257272,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive page asking the reader to draw what comes out of a long undersea cable when a crisp dot-dash-dot signal enters it. The choices are a short cable or a long cable. The reveal shows the pulse came out lengthened and distorted.",
-    "page": "pages/technology-undersea-cable-blur.html?v=452712c97695",
-    "bytes": 16241,
+    "page": "pages/technology-undersea-cable-blur.html?v=62993e6045fe",
+    "bytes": 16149,
     "thumbs": {
-     "front": "thumbs/technology-undersea-cable-blur-front.webp?v=f1149f3e115b",
-     "back": "thumbs/technology-undersea-cable-blur-back.webp?v=f1149f3e115b"
+     "front": "thumbs/technology-undersea-cable-blur-front.webp?v=7fe119b73b4c",
+     "back": "thumbs/technology-undersea-cable-blur-back.webp?v=7fe119b73b4c"
     }
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
@@ -258609,11 +258609,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Card titled 'Airport tells' asking whether airport officers can spot a terrorist by body language. Shows what officers caught at 49 airports in 2011–12: 61,000 pulled aside, 8,700 handed to police, 365 arrested, 0 terrorism arrests. Asks the reader to tap anyone they would pull aside for a search, then check the official list.",
-    "page": "pages/thinking-airport-tells.html?v=2fd8c36d3190",
-    "bytes": 12594,
+    "page": "pages/thinking-airport-tells.html?v=b3a0d3edff5a",
+    "bytes": 13799,
     "thumbs": {
-     "front": "thumbs/thinking-airport-tells-front.webp?v=eb9a3e05c8b5",
-     "back": "thumbs/thinking-airport-tells-back.webp?v=eb9a3e05c8b5"
+     "front": "thumbs/thinking-airport-tells-front.webp?v=32ca5bb9ac03",
+     "back": "thumbs/thinking-airport-tells-back.webp?v=32ca5bb9ac03"
     }
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
@@ -260809,11 +260809,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Shows a body with an eye, skin and heart, with two buttons, Rest and Add Three. Choosing Add Three makes the heart beat faster, sweat rise and pupils widen; Rest makes them settle.",
-    "page": "pages/thinking-effort-body-signs.html?v=d4c075021e3f",
-    "bytes": 9898,
+    "page": "pages/thinking-effort-body-signs.html?v=a51f3801a5d3",
+    "bytes": 10342,
     "thumbs": {
-     "front": "thumbs/thinking-effort-body-signs-front.webp?v=8e7d578e8b58",
-     "back": "thumbs/thinking-effort-body-signs-back.webp?v=8e7d578e8b58"
+     "front": "thumbs/thinking-effort-body-signs-front.webp?v=f7a6b8bc6ea7",
+     "back": "thumbs/thinking-effort-body-signs-back.webp?v=f7a6b8bc6ea7"
     }
    },
    "source": "Veritasium, “The Science of Thinking” (YouTube, 2017)",
@@ -262282,11 +262282,11 @@
     "touch": "drags",
     "label": "A point-of-view card asking whether doing nothing is a sure failure. A draggable figure lets the reader place themselves between two views. The reader is asked what trying and failing would lose beyond what waiting already costs.",
     "graded": false,
-    "page": "pages/thinking-inaction-sure-failure.html?v=5e049a914887",
-    "bytes": 14501,
+    "page": "pages/thinking-inaction-sure-failure.html?v=85a3aa83f572",
+    "bytes": 14505,
     "thumbs": {
-     "front": "thumbs/thinking-inaction-sure-failure-front.webp?v=435fc6e19ed1",
-     "back": "thumbs/thinking-inaction-sure-failure-back.webp?v=435fc6e19ed1"
+     "front": "thumbs/thinking-inaction-sure-failure-front.webp?v=65162cb7dfc7",
+     "back": "thumbs/thinking-inaction-sure-failure-back.webp?v=65162cb7dfc7"
     }
    },
    "source": "Diventare Strong, “Come Eliminare Blocchi Emotivi E Mentali” (YouTube, 2017)",
@@ -262933,11 +262933,11 @@
     "touch": "drags",
     "label": "Titled 'One word: Be the witness', asking whether one word can change what you remember. A crash clip can be tapped to rewatch. Below are witness questionnaire items Q4 and Q7, the second asking 'Did you see any broken glass?' with Yes and No buttons, and an 'Answer from memory' button.",
     "graded": false,
-    "page": "pages/thinking-one-word.html?v=3b6ec89f07c3",
-    "bytes": 20610,
+    "page": "pages/thinking-one-word.html?v=8f5d958dceac",
+    "bytes": 20595,
     "thumbs": {
-     "front": "thumbs/thinking-one-word-front.webp?v=fdf9c02227bb",
-     "back": "thumbs/thinking-one-word-back.webp?v=fdf9c02227bb"
+     "front": "thumbs/thinking-one-word-front.webp?v=53c6c41021ff",
+     "back": "thumbs/thinking-one-word-back.webp?v=53c6c41021ff"
     }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
@@ -265727,11 +265727,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Interactive page asking where the WWF ranked the Bermuda Triangle in its 2013 study of dangerous maritime areas. The reader places a step on a ranking; tapping reveals it was not even in the top 10.",
-    "page": "pages/weird_facts-bermuda-not-top-ten.html?v=d7a4e2735a1e",
-    "bytes": 16583,
+    "page": "pages/weird_facts-bermuda-not-top-ten.html?v=dd28c366ff92",
+    "bytes": 16577,
     "thumbs": {
-     "front": "thumbs/weird_facts-bermuda-not-top-ten-front.webp?v=7803c4588fb8",
-     "back": "thumbs/weird_facts-bermuda-not-top-ten-back.webp?v=7803c4588fb8"
+     "front": "thumbs/weird_facts-bermuda-not-top-ten-front.webp?v=8b498aef2c44",
+     "back": "thumbs/weird_facts-bermuda-not-top-ten-back.webp?v=8b498aef2c44"
     }
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",

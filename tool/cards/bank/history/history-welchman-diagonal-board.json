@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How did linking wires in pairs make the Bombe give fewer false answers?",
-  "answer": "Guessing that R is plugged to Y is the same guess as Y plugged to R. Welchman wired each such pair together, so one live wire makes its twin live too. One input rules out more plugboard swaps at once: about 4 stops to check instead of 100.",
+  "answer": "Guessing that R is plugged to Y is the same guess as Y plugged to R. Welchman wired each such pair together, so a live wire makes its twin live too: about 4 stops to check, not 100.",
   "move": "Wire together facts that must agree, and false answers die faster.",
   "keywords": [
     "bombe",

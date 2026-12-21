@@ -121,8 +121,13 @@ function wave() {
 }
 
 function hideWhole() {
-  [G.bowl, G.ghostA, G.ghostB, G.rim, G.shine, G.meter, G.top].forEach(el => el.style.display = 'none');
-  G.stem.setAttribute('y', G.y0 + G.bh + G.bh * .12);
+  [G.ghostA, G.ghostB, G.rim, G.shine, G.meter, G.top].forEach(el => el.style.display = 'none');
+  // what is left standing on the stem: the jagged bottom of the bowl
+  const {cx, y0, bh} = G, zig = [.5, .68, .46, .72, .5, .64, .42, .6], n = zig.length - 1, pts = [];
+  zig.forEach((t, k) => pts.push([cx + hwAt(t, 0) * (-1 + 2 * k / n), y0 + t * bh]));
+  for (let k = 0; k <= 8; k++) { const t = zig[n] + (1 - zig[n]) * k / 8; pts.push([cx + hwAt(t, 0), y0 + t * bh]); }
+  for (let k = 8; k >= 0; k--) { const t = zig[0] + (1 - zig[0]) * k / 8; pts.push([cx - hwAt(t, 0), y0 + t * bh]); }
+  G.bowl.setAttribute('d', 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z');
 }
 
 function shatter(instant) {
@@ -145,8 +150,8 @@ function shatter(instant) {
     const mxp = (tr[0][0] + tr[1][0] + tr[2][0]) / 3, myp = (tr[0][1] + tr[1][1] + tr[2][1]) / 3;
     const el = Kit.mk('path', {d: 'M' + tr.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z',
       style: `fill:color-mix(in srgb,var(--k) 22%,transparent);stroke:var(--k);stroke-width:${Math.max(1.4, fs * .1)};stroke-linejoin:round`}, G.shards);
-    const dir = mxp - cx, spread = (dir === 0 ? (Kit.rnd() - .5) : Math.sign(dir)) * (G.R * .4 + Kit.rnd() * G.R * 1.3) + dir * .6;
-    let fx = mxp + spread; fx = Math.max(W * .05, Math.min(W * .78, fx));
+    const dir = mxp - cx, spread = (dir === 0 ? (Kit.rnd() - .5) : Math.sign(dir)) * (G.R * .25 + Kit.rnd() * G.R * 1.05) + dir * .5;
+    let fx = mxp + spread; fx = Math.max(W * .05, Math.min(W * .92, fx));
     const dx = fx - mxp, dy = yb - fs * .25 - Kit.rnd() * fs * .5 - myp, rot = (Kit.rnd() - .5) * 540;
     if (instant || Kit.calm) { gsap.set(el, {x: dx, y: dy, rotation: rot, transformOrigin: '50% 50%', scale: .8}); return; }
     gsap.timeline()

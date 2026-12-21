@@ -9,25 +9,17 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex:1;min-height:0}
+#stage{display:flex;flex:1;min-height:110px}
 #pic{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize}
-#why{display:flex;flex-direction:column;gap:0;flex-shrink:0}
+#why{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
 #why .big{color:var(--k);font-size:clamp(18px,5cqw,24px);line-height:1;margin:0}
-#why .body{font-size:clamp(12px,3.2cqw,14px);line-height:1.2;margin:0}
+#why .body{font-size:clamp(13px,3.6cqw,15px);line-height:1.28;margin:0}
 .say b,#why b{color:var(--k)}
-#keep{line-height:1.2;margin-top:2px;flex-shrink:0}
+#keep{margin-top:2px;flex-shrink:0}
 .foot{margin-top:2px;height:auto;min-height:0;overflow:visible;flex-shrink:0}
 .foot .src{display:block;white-space:normal;overflow:visible;text-overflow:clip;height:auto;max-height:none;line-height:1.2}
 /* progressively tighter spacing once the why appears, so the drawing keeps its size */
-.t1 #why .body{font-size:12px;line-height:1.15}
-.t1 #keep{margin-top:0;line-height:1.15}
-.t1 .foot{margin-top:0}
 .t2 .in{gap:3px}
-.t2 #why .big{font-size:16px}
-.t2 .foot .src{font-size:10px;line-height:1.1}
-.t3 #why .body{font-size:11.5px;line-height:1.1}
-.t3 #keep{font-size:11px;line-height:1.1}
-.t3 .foot .src{font-size:9.5px;line-height:1.05}
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
 </style>
 <article class="card" id="card" data-topic="economics" data-kind="Scrub the timeline · follow the wealth">

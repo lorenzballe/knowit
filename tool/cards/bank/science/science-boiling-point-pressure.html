@@ -24,7 +24,7 @@
       <div id="row"><button id="heat">Heat both pots</button></div>
     </div>
     <p class="say" id="say">Drag the pot B line to pump air out, then heat both pots.</p>
-    <div id="why" class="gone"><p class="body">Water boils when its vapor pressure pushes as hard as the air pressing down on it. In open air that push is 1 atm, and water's vapor pressure only reaches it at 100 °C. Pump the air away and the fast molecules escape sooner: water can even boil at room temperature.</p></div>
+    <div id="why" class="gone"><p class="body">Water boils when its vapor pressure pushes as hard as the air pressing down on it. In open air that push is 1 atm, reached only at 100 °C. Pump the air away and water can boil even at room temperature.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Boiling point isn't fixed: less pressure on top, cooler boil.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)</span></div>
   </div>
@@ -151,9 +151,9 @@ function draw(){
   Kit.mk('path', {d: `M${cb - dw} ${py1 + f * .3}V${dtop + cr}Q${cb - dw} ${dtop} ${cb - dw + cr} ${dtop}H${cb + dw - cr}Q${cb + dw} ${dtop} ${cb + dw} ${dtop + cr}V${py1 + f * .3}`, fill: 'none', stroke: ink, 'stroke-width': sw, opacity: .75}, svg);
   Kit.mk('line', {x1: cb - dw - f * .4, x2: cb + dw + f * .4, y1: py1 + f * .3, y2: py1 + f * .3, stroke: ink, 'stroke-width': sw * 1.6, 'stroke-linecap': 'round'}, svg);
   // readout, between the pots and level with them, under their news
-  const rf = f * 1.4, ry = py1 - bh / 2 + rf * .35;
+  const rf = f * 1.4, ry = py1 - bh / 2 + rf * .1;
   G.ro = txt(svg, W / 2, ry, '', Object.assign({'text-anchor': 'middle', 'font-size': rf}, mono));
-  G.rol = txt(svg, W / 2, ry + f * 1.25, 'both pots', {'text-anchor': 'middle', 'font-size': Math.max(10.5, f * .8), opacity: .75});
+  G.rol = txt(svg, W / 2, ry + Math.max(11, f * .8) * 1.75, 'both pots', {'text-anchor': 'middle', 'font-size': Math.max(11, f * .8), opacity: .75});
 
   render();
 }

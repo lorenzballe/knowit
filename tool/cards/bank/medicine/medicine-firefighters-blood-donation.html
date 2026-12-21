@@ -169,9 +169,15 @@ function render(anim) {
   const L = firefighter(svg, lx, yb, u, k, 'ff-a', 1);
   const R = firefighter(svg, rx, yb, u, k, 'ff-b', done ? endV : null);
   const chest = fs * 1.05;
-  if (13 * u * 2 > fs * 3.2) {
-    txt(svg, lx, L.Y(80) + fs * 1.35, '100%', fs * .95, {'text-anchor': 'middle', 'font-weight': 800, fill: INK});
-    txt(svg, lx, L.Y(62), 'PFAS', chest, {'text-anchor': 'middle', 'font-weight': 800, fill: INK});
+  {
+    // In the chest where both words fit it; in a narrow chest, one line at the foot of the year beside them instead.
+    const t1 = txt(svg, lx, L.Y(80) + fs * 1.35, '100%', fs * .95, {'text-anchor': 'middle', 'font-weight': 800, fill: INK});
+    const t2 = txt(svg, lx, L.Y(62), 'PFAS', chest, {'text-anchor': 'middle', 'font-weight': 800, fill: INK});
+    let tw = fs * 3; try { tw = Math.max(t1.getComputedTextLength(), t2.getComputedTextLength()) || tw; } catch (e) {}
+    if (tw > 26 * u - k * 3 || L.Y(62) - (L.Y(80) + fs * 1.35) < chest * 1.05) {
+      t1.remove(); t2.remove();
+      txt(svg, X0 + fs * .5, yb - k - fs * .55, '100% PFAS', fs, {'text-anchor': 'start', 'font-weight': 800, fill: done ? INK : WHITE});
+    }
   }
   if (!done) txt(svg, rx, R.Y(58), '?', Math.min(22 * u, fs * 2.6), {'text-anchor': 'middle', 'font-weight': 800, fill: INK, 'font-family': 'Fraunces, Georgia, serif'});
   txt(svg, lx, H - k - fs * .3, 'Today', fs, {'text-anchor': 'middle', 'font-weight': 800});

@@ -6,11 +6,14 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;gap:1.2cqh}
-#pic{position:relative;flex:1;min-height:0}
+#pic{position:relative;flex:1;min-height:118px}
 #pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #opts{display:flex;flex-direction:column;gap:1cqh}
 #why{display:flex;flex-direction:column;gap:1cqh}
-#why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
+#why .big{font-size:max(4cqh,21px);line-height:1.05}
+/* On a short card the headline gives its room to the picture: the ticked answer below already says it. */
+@container (max-height: 520px){ #why .big{display:none} }
+#why .body{font:500 max(1.9cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .opt{font:700 max(2.1cqh,14px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.4cqh 4cqw;cursor:pointer}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
 #field{display:flex;align-items:center;gap:3cqw;font:700 max(1.8cqh,12px)/1.2 var(--body);color:var(--k)}
@@ -30,7 +33,7 @@
       </div>
       <div id="why" class="gone">
         <p class="big">They draw a cone</p>
-        <p class="body">Protons line up with the field like compass needles, but they never sit still: each one wobbles around the field direction, tracing a cone. That motion is called precession.</p>
+        <p class="body">Protons line up with the field like compass needles, but never sit still: each wobbles around the field direction, tracing a cone. That motion is precession.</p>
         <div id="field"><span>Weak field</span><input data-drag id="str" type="range" min="0.5" max="3" step="0.05" value="1.4" aria-label="Field strength"><span>Strong</span></div>
       </div>
     </div>

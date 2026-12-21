@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex-direction:column;flex:1;min-height:0;position:relative}
+#stage{display:flex;flex-direction:column;flex:1;min-height:118px;position:relative}
 #g{width:100%;height:100%;display:block;touch-action:none;cursor:ns-resize;user-select:none}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .big{font:800 max(3cqh,18px)/1.1 var(--display)}
@@ -20,7 +20,7 @@
     <div class="stagebox" id="stage"><svg id="g" aria-label="Salary bar: drag up or down to set your guess"></svg></div>
     <div id="sure"></div>
     <p class="say" id="say">Drag the bar up or down to your guess, then say how sure you are.</p>
-    <div id="why" class="gone"><p class="big">$150k–180k a year, gross</p><p class="body">In Australia, geologists with great experience, around 5 to 10 years on the job, can reach 150,000 to 180,000 dollars gross a year. That's why the video jokes: “let's all go to Australia!”</p></div>
+    <div id="why" class="gone"><p class="body">With 5 to 10 years on the job, a geologist in Australia can reach 150,000 to 180,000 dollars gross a year. Hence the video's joke: “let's all go to Australia!”</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A seasoned geologist in Australia can top out at about $150–180k gross a year.</div>
     <div class="foot"><span class="src">Source · Geopop, “▶️QUANTO GUADAGNA UN GEOLOGO? STIPENDI IN ITALIA E ALL'ESTERO |GeologiaPOP🌍” (YouTube, 2018).</span></div>
   </div>
@@ -63,7 +63,7 @@ Kit.onShow.card = () => {
   G = {W, H, top, bot, bx, bw, fs};
   const ink = 'var(--k)';
   // ticks
-  for (let v = 0; v <= MAX; v += 50) {
+  for (let v = 0; v <= MAX; v += (H < 190 ? 100 : 50)) { if (H < 190 && v > 200) break;
     const y = yOf(v);
     Kit.mk('line', {x1: bx - 6, x2: bx, y1: y, y2: y, stroke: ink, 'stroke-width': 1.5, opacity: .5}, svg);
     const t = Kit.mk('text', {x: bx - 10, y: y + fs * .35, 'text-anchor': 'end', fill: ink, opacity: .7, style: `font:600 ${fs}px var(--mono)`}, svg);

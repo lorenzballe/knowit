@@ -27,21 +27,21 @@
 .trav.on .flag{opacity:1}
 .stamp{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-9deg);white-space:nowrap;font:800 max(1.5cqh,11.5px)/1 var(--body);letter-spacing:.05em;color:var(--red);background:color-mix(in srgb,var(--c) 86%,transparent);box-shadow:inset 0 0 0 max(.26cqh,1.6px) var(--red);border-radius:.7cqh;padding:.7cqh 1.4cqw;opacity:0;pointer-events:none}
 .listed .stamp{opacity:1}
-#audit{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:2.3cqh}
+#audit{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.6cqh;position:relative}
+#bars{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
 .cap2{margin:0;font:800 max(1.5cqh,11.5px)/1.2 var(--body);letter-spacing:.12em;opacity:.62}
 .rowa{display:grid;grid-template-columns:auto 1fr;column-gap:3.2cqw;row-gap:.6cqh;align-items:baseline}
 .rowa .n{font:900 max(3.4cqh,18px)/1 var(--display);letter-spacing:-.02em;min-width:20cqw}
 .rowa .l{font:600 max(1.9cqh,12.5px)/1.25 var(--body)}
-.rowa .track{grid-column:1/-1;height:max(1.3cqh,6px);border-radius:99px;background:color-mix(in srgb,var(--k) 8%,transparent);overflow:hidden}
-.rowa .bar{display:block;height:100%;border-radius:99px;background:var(--k);min-width:3px}
+/* the tracks only hold the room: the bars themselves are drawn in #bars, one drawing for all four rows */
+.rowa .track{grid-column:1/-1;height:max(1.3cqh,6px)}
+.rowa .bar{display:none}
 .rowa.zero .n{color:var(--red)}
-.rowa.zero .track{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 22%,transparent)}
-.rowa.zero .bar{display:none}
 .note{margin:0;padding-top:1.4cqh;border-top:1.5px solid color-mix(in srgb,var(--k) 14%,transparent);font:600 max(1.9cqh,12.5px)/1.32 var(--body)}
 .note b{font-weight:800}
 .answered .q{font-size:max(2.5cqh,15px)}
 @container (max-height:520px){
-  .answered #audit{gap:1.1cqh}
+  .answered #audit{gap:2.6cqh}
   .answered .cap2,.answered .more,.note{display:none}
   .rowa{row-gap:.4cqh}
 }
@@ -59,6 +59,7 @@
         <div class="rowa" data-v="365"><b class="n num" data-to="365">365</b><span class="l">arrested, for things like warrants or drugs</span><span class="track"><i class="bar"></i></span></div>
         <div class="rowa zero"><b class="n num">0</b><span class="l">arrests for terrorism on record</span><span class="track"><i class="bar"></i></span></div>
         <p class="note">Same list, different eyes: officers ranged from <b>0 to 26</b> searches per month of shifts.</p>
+        <svg id="bars" aria-hidden="true"></svg>
       </div>
     </div>
     <p class="say" id="say">You’re a behaviour officer at airport security. Tap anyone you’d pull aside for a search.</p>
@@ -138,13 +139,26 @@
     say.innerHTML = 'US auditors (GAO, 2013) found <b>no evidence</b> the signs can spot a threat, after about <b>$900 million</b>.<span class="more"> Their advice: limit the funding.</span>';
     go.classList.add('gone'); Kit.show('keep');
     const rows = [...document.querySelectorAll('#audit .rowa')], note = document.querySelector('#audit .note');
-    rows.forEach(r => { const v = +r.dataset.v; if (v) r.querySelector('.bar').style.width = (100 * v / 61000) + '%'; });
+    // The four bars, drawn as one picture over the rows' empty tracks, and drawn again when the rows move.
+    const bars = Kit.$('bars'), au = Kit.$('audit'); let barEls = [];
+    const drawBars = () => {
+      const ab = au.getBoundingClientRect(); bars.innerHTML = ''; barEls = [];
+      rows.forEach(r => {
+        const t = r.querySelector('.track').getBoundingClientRect(); if (!t.width) return;
+        const x = t.left - ab.left, y = t.top - ab.top, w = t.width, h = t.height, v = +r.dataset.v;
+        if (!v) { Kit.mk('rect', {x: x + .75, y: y + .75, width: w - 1.5, height: h - 1.5, rx: h / 2, style: 'fill:none;stroke:color-mix(in srgb,var(--k) 22%,transparent);stroke-width:1.5'}, bars); barEls.push(null); return; }
+        Kit.mk('rect', {x, y, width: w, height: h, rx: h / 2, style: 'fill:color-mix(in srgb,var(--k) 8%,transparent)'}, bars);
+        barEls.push(Kit.mk('rect', {x, y, width: Math.max(3, w * v / 61000), height: h, rx: Math.min(h / 2, Math.max(1.5, w * v / 61000 / 2)), style: 'fill:var(--k)'}, bars));
+      });
+    };
+    drawBars();
+    if (typeof ResizeObserver !== 'undefined') { let seen = ''; new ResizeObserver(() => { const b = au.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen) { gsap.killTweensOf(barEls.filter(Boolean)); drawBars(); } seen = k; }).observe(au); }
     if (!Kit.calm) {
       gsap.from(rows, {opacity: 0, duration: .45, ease: 'power2.out', stagger: .5});
       gsap.from(note, {opacity: 0, duration: .5, delay: 2.1, ease: 'power2.out'});
       rows.forEach((r, i) => {
-        const bar = r.querySelector('.bar'), num = r.querySelector('[data-to]');
-        if (bar && r.dataset.v) gsap.from(bar, {width: 0, duration: .7, delay: .5 * i + .1, ease: 'power2.out'});
+        const bar = barEls[i], num = r.querySelector('[data-to]');
+        if (bar) gsap.from(bar, {attr: {width: 0}, duration: .7, delay: .5 * i + .1, ease: 'power2.out'});
         if (num) { const to = +num.dataset.to, o = {v: 0}; gsap.to(o, {v: to, duration: .7, delay: .5 * i + .1, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(o.v).toLocaleString('en-US'); }, onComplete: () => { num.textContent = to.toLocaleString('en-US'); }}); }
       });
     }

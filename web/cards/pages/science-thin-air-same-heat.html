@@ -33,7 +33,7 @@
   #guess{height:22px}
   .answered .in{gap:1.5cqh}
   .answered #stage{gap:.8cqh}
-  .answered #box{display:none}
+  .answered #box{min-height:44px}
   .answered #ruler{height:max(10cqh,54px)}
   .answered #meters .n{font-size:max(3.4cqh,18px)}
   .answered .say .extra{display:none}
@@ -75,7 +75,7 @@
     null,
     `<b>About 99.8%.</b> 100 times fewer molecules, but each flies 100 times farther before handing its heat on.`,
     `<b>About 82%.</b> A molecule now flies 0.7&nbsp;mm between collisions, still short of the 1&nbsp;cm gap.`,
-    `<b>About 4%:</b> now molecules fly wall to wall. That is why a vacuum flask is pumped to a millionth of an atmosphere or less.<span class="extra"> Aerogel cheats: its pores are narrower than a flight.</span>`,
+    `<b>About 4%:</b> now molecules fly wall to wall. So a flask is pumped to a millionth of an atmosphere.<span class="extra"> Aerogel cheats: its pores are narrower than a flight.</span>`,
   ];
   const flight = s => FLIGHT0 / s.air;
   const heat = s => 1 / (1 + 3.2 * flight(s) / s.gap);

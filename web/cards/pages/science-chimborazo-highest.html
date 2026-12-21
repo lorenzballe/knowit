@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh;flex:1;min-height:0}
-#pic{flex:1;min-height:0;position:relative}
+#pic{flex:1;min-height:124px;position:relative}
 #pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #ctl{display:flex;flex-direction:column;gap:1cqh}
 #opts{display:flex;flex-wrap:wrap;gap:1.2cqh 2.4cqw}
@@ -38,7 +38,7 @@
         </div>
         <div id="why" class="gone">
           <p class="big">Chimborazo, 13,600 m</p>
-          <p class="body">A spinning Earth bulges at the equator, and its oceans bulge with it. Chimborazo sits on the equator, so its summit is the farthest point from Earth's centre. Stop the spin and the seas flatten and drain away from the equator, leaving Chimborazo towering above Everest.</p>
+          <p class="body">A spinning Earth and its oceans bulge at the equator. Stop the spin and the seas drain from the equator, leaving Chimborazo, which sits on it, towering above Everest.</p>
         </div>
       </div>
     </div>
@@ -71,8 +71,8 @@ function draw() {
   const barsH = f * 6;
   const Htop = H - barsH;
   const m = f * 0.6;
-  const R = Math.max(20, Math.min((W - m - 6.4 * f) / 2.08, (Htop - 2 * f) / 1.85));
-  const cx = m + R * 1.02, cy = Htop / 2 + f * 0.2;
+  const R = Math.max(20, Math.min((W - m - 6.4 * f) / 2.08, (Htop - .6 * f) / 1.7));
+  const cx = m + R * 1.02, cy = Htop / 2;
   const sa = lerp(A, R0, t), sb = lerp(B, R0, t);
   const pt = (r, th) => [cx + r * R * Math.cos(th), cy - r * R * Math.sin(th)];
 
@@ -110,8 +110,8 @@ function draw() {
     lab.textContent = v.M.name;
     if (i === 1) lab.id = 'chimLab';
   });
-  const ex = mk('text', {x: m, y: f * 1, 'font-size': Math.max(12, f * 0.8), style: 'fill:var(--k);opacity:.7;font-family:var(--body)'});
-  ex.textContent = 'Bulge and peaks exaggerated';
+  const ex = mk('text', {x: W - m, y: Htop + f * 1.4, 'text-anchor': 'end', 'font-size': Math.max(12, f * 0.8), style: 'fill:var(--k);opacity:.7;font-family:var(--body)'});
+  ex.textContent = 'globe not to scale';
 
   // bars: height above the sea
   const y0 = Htop + f * 0.4;

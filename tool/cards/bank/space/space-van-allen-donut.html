@@ -12,7 +12,7 @@
 #routes{display:flex;gap:2.5cqw}
 .rt{flex:1;display:flex;flex-direction:column;gap:.9cqh;font:700 max(1.9cqh,13px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.3cqh 3cqw;cursor:pointer;overflow-wrap:anywhere}
 .rt.on{box-shadow:inset 0 0 0 .3cqh var(--k)}
-.rt small{font:600 max(1.4cqh,12px)/1.2 var(--body);color:var(--muted)}
+.rt small{font:600 max(1.4cqh,12px)/1.2 var(--body);color:var(--k);opacity:.78}
 .bar{height:max(1.1cqh,8px);border-radius:1cqh;background:color-mix(in srgb,var(--k) 22%,var(--c));overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:1cqh}
 #why{display:flex;flex-direction:column;gap:.8cqh}
@@ -25,12 +25,12 @@
     <div class="stagebox" id="stage">
       <div id="sky"><svg id="svg"></svg></div>
       <div id="routes">
-        <button class="rt" data-k="mid"><span>Straight through the middle</span><small>radiation picked up</small><span class="bar"><i id="bm" style="background:#e4502e"></i></span></button>
-        <button class="rt" data-k="apo"><span>Apollo’s way, over the edge</span><small>radiation picked up</small><span class="bar"><i id="ba" style="background:#e4502e"></i></span></button>
+        <button class="rt" data-k="mid"><span>Through the middle</span><small>radiation picked up</small><span class="bar"><i id="bm" style="background:#e4502e"></i></span></button>
+        <button class="rt" data-k="apo"><span>Apollo’s edge route</span><small>radiation picked up</small><span class="bar"><i id="ba" style="background:#e4502e"></i></span></button>
       </div>
     </div>
     <p class="say" id="say">Tap a route to fly it. Watch its radiation bar fill.</p>
-    <div id="why" class="gone"><p class="body">The belts are a donut around Earth’s middle, not a shell all around it. Apollo flew out across their thin outer edge, so it spent little time in strong radiation.</p></div>
+    <div id="why" class="gone"><p class="body">The belts are a donut around Earth’s middle, not a shell all around it. Apollo crossed their thin outer edge, so it spent little time in strong radiation.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The belts are a ring, not a wall: you can skirt the thick part.</div>
     <div class="foot"><span class="src">Source · Geopop, “L’uomo è mai stato sulla Luna? Sì, ecco cosa dice la scienza in merito alle teorie negazioniste” (YouTube, 2024).</span></div>
   </div>
@@ -99,9 +99,9 @@ function draw(){
   Kit.mk('circle', {cx: ex, cy: ey, r: R, style: `fill:${tint(88)}`}, svg);
   const fs = Math.max(12, f*0.85);
   const txt = (x, y, s, a, c) => { const t = Kit.mk('text', {x, y, 'text-anchor': a || 'middle', 'dominant-baseline':'middle', style: `fill:${c || INK};font-family:var(--body)`, 'font-weight':700, 'font-size': fs}, svg); t.textContent = s; return t; };
-  txt(...P(-1.9, 0), 'inner'); txt(...P(-4.75, 0), 'outer');
+  if (R < 17) { txt(...P(-1.2, 0), 'inner', 'end'); txt(...P(-1.2 - (fs*3.3)/R, 0), 'outer', 'end'); } else { txt(...P(-1.9, 0), 'inner'); txt(...P(-4.75, 0), 'outer'); }
   txt(...P(0, -1.0 - fs*0.9/R), 'Earth', 'middle', INK);
-  txt(Math.max(10, W*0.04), fs*1.4, 'Side view: a donut, cut in half', 'start', INK);
+  txt(Math.max(10, W*0.04), fs*1.4, 'Side view, cut in half', 'start', INK);
   // Moon where Apollo's route leaves the frame
   const A = R_.apo, xMax = (W-cx)/R - 0.7, zMax = cy/R - 0.7;
   let s = 1; const dx = A.b[0]-A.a[0], dz = A.b[1]-A.a[1];

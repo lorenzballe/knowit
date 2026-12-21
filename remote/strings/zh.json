@@ -1,3 +1,23 @@
 {
- "learnForShelf": "{skill}"
+  "learnForShelf": "{skill}",
+  "areaPaths": "{n, plural, other{{n} 门课程 · 每门十张卡片}}",
+  "pathKicker": "课程",
+  "pathStart": "开始这门课程",
+  "pathUnlock": "解锁所有课程",
+  "pathFreeLine": "每门课程的前两张卡片免费。",
+  "aimPlus": "有了 Astute+：这方面的全部课程完整开放，还有一位陪你练习的教练。",
+  "perkShelvesTitle": "每门课程，每本书",
+  "pathMoreTitle": "这门课程还有{n}张。",
+  "pathMoreLine": "每门课程完整解锁，从最简单的卡片到最难的，每周还有一排新的课程。",
+  "pathMoreGo": "读完整门课程",
+  "paywallPathsTitle": "每门课程，十张全看。",
+  "paywallPathsLine": "一个主题十张卡片，从最简单到最难。每周都有新的课程，今天的五张也按你的水平来。",
+  "pathDoorNext": "课程的下一张",
+  "perkPathsTitle": "每门课程，完整开放",
+  "perkPathsLine": "同一主题的十张卡片，从最简单到最难。每周都有新的课程。",
+  "firstOfferPlusLine": "每天五张属于你的卡片，每门课程和每本书，还有你每周的数字。",
+  "learnMiniTitle": "课程",
+  "learnMiniKicker": "课程",
+  "coverMiniLabel": "课程 · {n} 张卡片",
+  "learnForLine": "为你想学的内容准备的卡片、书和课程。"
 }

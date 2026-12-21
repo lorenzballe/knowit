@@ -6,9 +6,11 @@
 <style>
 /* A card that says "statement g has no proof", where g is its own number. Two boxes: try to file it. */
 #stage{display:flex;flex-direction:column;justify-content:center;gap:1.4cqh}
-#pic{position:relative;flex:1 1 auto;min-height:0}
+#pic{position:relative;flex:1 1 auto;min-height:128px}
 #art{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #why{flex:none;display:flex;flex-direction:column;gap:.8cqh}
+#why .big{font-size:max(4.2cqh,22px);line-height:1.05}
+#why .body{font:500 max(1.9cqh,12px)/1.3 var(--body);margin:0}
 #art text{pointer-events:none}
 #art .zbox{cursor:pointer;outline:none}
 #art .zbin{fill:color-mix(in srgb,var(--k) 6%,transparent);stroke:var(--k);transition:fill .15s}

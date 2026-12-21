@@ -27,7 +27,8 @@
 #pic{touch-action:none;cursor:ew-resize}
 .front{padding-bottom:max(5.5cqh,46px)}
 .front .say{margin:16px 0 24px}
-.back{gap:1.2cqh;padding-bottom:max(5.5cqh,46px)}
+.back{gap:1.2cqh}
+.back .body{font-size:max(1.9cqh,13px);line-height:1.35}
 .back .big{margin:0}
 .back .body{margin:0}
 .q,.say,.body,.big{overflow-wrap:break-word}
@@ -194,7 +195,7 @@ const Turn = {
     INK = getComputedStyle(card).getPropertyValue('--k').trim() || '#111';
     const body = card.querySelector('.back .body');
     body.style.display = '';
-    if (pic2.parentNode.getBoundingClientRect().height < 230) body.style.display = 'none';
+    if (pic2.parentNode.getBoundingClientRect().height < 175) body.style.display = 'none';
     pic2.innerHTML = '';
     const {W, H} = Kit.fitSvg(pic2);
     const fs = clamp(W / 28, 12, 14), nfs = clamp(fs * 1.5, 18, 22);
@@ -272,7 +273,7 @@ const Turn = {
         } else {
           const hs = clamp(c.room * .42, 22, 40), b = c.top + hs * .8;
           text(g, x0, b, '6–7×', hs, DISPLAY);
-          wrap(HERO_CAP, sw).forEach((s, j) => text(g, x0, b + fs * 1.5 + j * fs * 1.25, s, fs));
+          wrap(HERO_CAP, sw).forEach((s, j) => text(g, x0, b + fs * 1.95 + j * fs * 1.25, s, fs));
         }
       }
       steps.push(S);

@@ -45,10 +45,10 @@ function dots(){ document.querySelectorAll('.dot').forEach((d,i)=>d.classList.to
 
 function draw(){
   const svg = Kit.$('pic');
-  gsap.killTweensOf('*');
+  gsap.killTweensOf(svg.querySelectorAll('*'));
   svg.innerHTML = '';
   const {W,H,f} = Kit.fitSvg(svg);
-  const bw = Math.min(W*.62, H*.6), bh = H*.6, cx = W/2, by = H*.96, bt = by-bh;
+  const bw = Math.min(W*.62, Math.max(H*.6, 132)), bh = H*.6, cx = W/2, by = H*.96, bt = by-bh;
   const lt = bt + bh*.26, lip = bw*.06, rad = bw*.08, sw = Math.max(2, f*.14);
   const L = cx-bw/2, R = cx+bw/2;
   const r = bw*.2;
@@ -69,12 +69,12 @@ function draw(){
   // beaker
   Kit.mk('path',{d:`M${L-lip},${bt} L${L},${bt+lip} L${L},${by-rad} Q${L},${by} ${L+rad},${by} L${R-rad},${by} Q${R},${by} ${R},${by-rad} L${R},${bt+lip} L${R+lip},${bt}`,
     style:`fill:none;stroke:var(--k);stroke-width:${sw*1.4};stroke-linejoin:round;stroke-linecap:round`}, svg);
-  const gap = Math.max(bh*.1, f*1.45);
-  const t1 = Kit.mk('text',{x:cx,y:by-bh*.08-gap,'text-anchor':'middle',style:`fill:var(--k);font:800 ${f}px var(--display)`}, svg);
+  const gap = Math.max(bh*.1, f*1.45, 17);
+  const t1 = Kit.mk('text',{x:cx,y:by-bh*.08-gap,'text-anchor':'middle',style:`fill:var(--k);font:800 ${Math.max(12.5, f)}px var(--display)`}, svg);
   t1.textContent = 'Piranha solution';
-  const t2 = Kit.mk('text',{x:cx,y:by-bh*.08,'text-anchor':'middle',style:`fill:var(--k);opacity:.75;font:600 ${f*.85}px var(--mono)`}, svg);
+  const t2 = Kit.mk('text',{x:cx,y:by-bh*.08,'text-anchor':'middle',style:`fill:var(--k);opacity:.75;font:600 ${Math.max(11.5, f*.85)}px var(--mono)`}, svg);
   t2.textContent = 'H₂SO₄ + H₂O₂';
-  G.gas = Kit.mk('text',{x:cx,y:Math.max(f*1.2, G.startY - r*.4),'text-anchor':'middle',style:`fill:var(--k);font:800 ${f*1.15}px var(--display);opacity:0`}, svg);
+  G.gas = Kit.mk('text',{x:cx,y:Math.max(f*1.2, bt - Math.max(r*.7, f)),'text-anchor':'middle',style:`fill:var(--k);font:800 ${f*1.15}px var(--display);opacity:0`}, svg);
   G.gas.textContent = 'CO₂ gas ↑';
   // state
   gsap.set(G.fruit,{x:cx, y: step ? G.inY : G.startY, scale: step>=3 ? 0 : 1, transformOrigin:'50% 50%'});

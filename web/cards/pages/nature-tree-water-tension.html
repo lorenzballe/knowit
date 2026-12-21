@@ -70,7 +70,8 @@ function draw(){
   const wallFill = 'color-mix(in srgb, var(--k) 70%, transparent)';
   Kit.mk('rect', {x:tl - tw*.35, y:wallT, width:pl-(tl-tw*.35), height:wallB-wallT, fill:wallFill, rx:3}, svg);
   Kit.mk('rect', {x:pr, y:wallT, width:(tr+tw*.35)-pr, height:wallB-wallT, fill:wallFill, rx:3}, svg);
-  const pore = Kit.mk('text', {x:tr + tw*.4, y:(wallT+wallB)/2 + fs*.35, 'font-size':fs, fill:'var(--k)', class:'lbl'}, svg);
+  // named under the wall, beside the tube: level with the wall it would run into the gauge's pointer and reading
+  const pore = Kit.mk('text', {x:tr + f*.5, y:wallB + fs*1.15, 'font-size':fs, fill:'var(--k)', class:'lbl'}, svg);
   pore.textContent = 'leaf pore';
   // tube walls
   Kit.mk('rect', {x:tl, y:wallB, width:tw, height:bot-wallB, fill:'none', stroke:'var(--k)', 'stroke-width':Math.max(2,f*.12)}, svg);

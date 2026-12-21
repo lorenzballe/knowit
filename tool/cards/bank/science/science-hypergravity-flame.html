@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:1cqh}
-#pic{flex:1;min-height:0;width:100%;display:block}
+#pic{flex:1;min-height:108px;width:100%;display:block}
 #ctl{position:relative;padding:0 3cqw 3.2cqh}
 #g{width:100%;accent-color:var(--k);height:max(3.6cqh,26px);margin:0;cursor:pointer}
 .tick{position:absolute;bottom:0;transform:translateX(-50%);font:700 max(1.7cqh,12px)/1.2 var(--mono);color:var(--k);opacity:.75;white-space:nowrap}
@@ -29,7 +29,7 @@
       </div>
     </div>
     <p class="say" id="say">Drag gravity from 0 g up to 1.8 g and watch the flame.</p>
-    <div id="why" class="gone"><p class="body">Hot air is lighter than the cool air around it, so gravity pulls the cool air down harder and the hot air gets pushed up. Make gravity almost twice as strong and that difference grows: the hot air rises faster and stretches the flame. In zero-g there is barely any lift, so the flame burns poorly and smokes.</p></div>
+    <div id="why" class="gone"><p class="body">Hot air is lighter than the cool air around it, so gravity pulls the cool air down harder and pushes the hot air up. Stronger gravity widens that gap and stretches the flame. In zero-g there is barely any lift.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Flames rise because gravity sinks cool air: more gravity, longer flame.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)</span></div>
   </div>
@@ -63,11 +63,12 @@ Kit.onShow.card = () => {
   Kit.mk('rect', {x: cx - U * .45, y: by + U * .12, width: U * .9, height: H - by - U * .12 - H * .05, rx: U * .1, fill: '#efe7d6'}, svg);
   Kit.mk('line', {x1: cx, y1: by + U * .14, x2: cx, y2: by - U * .05, stroke: '#2a2a2a', 'stroke-width': Math.max(U * .07, 2), 'stroke-linecap': 'round'}, svg);
   // right panel
-  const px = W * .55, y0 = H * .52, L = H * .3, aw = Math.max(W * .03, 8);
+  const px = W * .55, aw = Math.max(W * .03, 8);
   const xs = [px + W * .05, px + W * .19, px + W * .34];
-  const bigY = H * .05 + f * 1.8;
+  const bigY = Math.min(H * .05, f * .6) + f * 1.6, subY = Math.min(bigY + f * .8 + fs * 1.3, Math.max(bigY + fs * 1.35, H * .3));
+  const y0 = Math.max(H * .52, subY + fs * 2.1), L = Math.max(fs, Math.min(H * .3, H - y0 - fs * 1.9));
   const big = Kit.mk('text', {x: px, y: bigY, fill: '#10100c', 'font-family': 'var(--display)', 'font-weight': 800, 'font-size': f * 2}, svg);
-  const sub = Kit.mk('text', {x: px, y: bigY + f * .8 + fs * 1.3, fill: '#10100c', 'font-family': 'var(--body)', 'font-weight': 600, 'font-size': fs}, svg);
+  const sub = Kit.mk('text', {x: px, y: subY, fill: '#10100c', 'font-family': 'var(--body)', 'font-weight': 600, 'font-size': fs}, svg);
   Kit.mk('line', {x1: px, x2: W * .96, y1: y0, y2: y0, stroke: '#10100c', 'stroke-opacity': .45, 'stroke-dasharray': '4 4'}, svg);
   const cols = ['#1d5fd6', '#c2410c', '#8a5a00'];
   const arr = cols.map(c => Kit.mk('path', {fill: c}, svg));

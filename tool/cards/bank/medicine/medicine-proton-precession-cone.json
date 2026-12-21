@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "In an MRI field, what do the body's protons actually do?",
-  "answer": "Protons line up with the magnetic field like compass needles, but they never sit still. Each one wobbles around the field direction, tracing a cone. That motion is called precession.",
+  "answer": "Protons line up with the magnetic field like compass needles, but never sit still: each wobbles around the field direction, tracing a cone. That motion is precession.",
   "move": "Aligned protons precess: they circle the field in a cone, faster when the field is stronger.",
   "keywords": [
     "mri",

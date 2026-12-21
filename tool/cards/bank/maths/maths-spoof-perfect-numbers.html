@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0}
+#stage{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:146px}
 #pic{width:100%;flex:1;min-height:0;display:block;touch-action:none}
 #why{display:flex;flex-direction:column;gap:.8cqh}
-#why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
+#why .body{font:500 max(1.9cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 #mask{cursor:pointer}
 </style>
 <article class="card" id="card" data-topic="maths" data-kind="Lift the mask">
@@ -20,8 +20,8 @@
       <svg id="pic" aria-label="198,585,576,189 split into factors, with sigma compared to twice the number"></svg>
     </div>
     <p class="say" id="say">Descartes’ number looks perfect. Tap the dark piece, 22021, to lift its mask.</p>
-    <div id="why" class="gone"><p class="body">Treat 22021 as prime and σ(n) comes out exactly 2n: perfect. But 22021 is 19²·61, and the true σ(n) is too big. Near-misses like this are spoofs; an odd perfect number would be a spoof too, so a property that rules out spoofs would rule it out.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Spoofs fake perfection with one false prime, and every odd perfect number would be a spoof.</div>
+    <div id="why" class="gone"><p class="body">Count 22021 as prime and σ(n) is exactly 2n: perfect. But 22021 is 19²·61, so the true σ(n) is too big: a spoof. Rule out every spoof and you rule out odd perfect numbers.</p></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>One false prime fakes perfection. Any odd perfect number would be a spoof.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024).</span></div>
   </div>
 </article>
@@ -54,7 +54,7 @@ function draw() {
   // least its words need, the caption left out if even that is too tall; past that it is drawn taller and
   // shown smaller, whole. No word is cut at the edge.
   const steps = cap => [
-    [u * 1.3, nf * .45 + 3], [bh0, Math.min(bh0, u * 2.6)], [u * 1.1, fs * .66 + 3],
+    [u * 1.3, nf * .45 + 3], [bh0, Math.min(bh0, u * 1.9)], [u * 1.1, fs * .66 + 3],
     cap ? [u * 1.4, fs * .45 + cf * .7 + 3] : [0, 0], cap ? [u * 1.8, cf * .5 + u * .4 + 2] : [u * 3.2, fs * .45 + u * .4 + 2],
     [u * 2.2, fv * 1.11 + 5], [u * 3.3, fv * 1.11 + 5 + end]];
   const sum = (v, i) => v.reduce((t, x) => t + x[i], bt * 2);

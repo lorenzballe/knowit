@@ -23,7 +23,8 @@
 .leg{display:flex;align-items:center;gap:1.6cqw;font:600 max(1.6cqh,12px)/1.2 var(--mono);color:var(--k);letter-spacing:.04em;white-space:nowrap}
 .leg i{display:block;width:max(4cqh,26px);border-top:2.5px dashed var(--k)}
 #why{display:flex;flex-direction:column;gap:.6cqh}
-#why .big{color:#a3200a;font-size:clamp(22px,3.6cqh,34px);line-height:1.05}
+#why .big{color:#a3200a;font-size:clamp(20px,3.4cqh,34px);line-height:1.05}
+#why .body{font:500 max(2cqh,13.5px)/1.38 var(--body)}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Flip the switch · induction">
   <div class="in">
@@ -37,7 +38,7 @@
       <span class="leg"><i></i>magnetic field</span>
     </div>
     <p class="say" id="say">Flip the switch to run current through the coil, then watch the middle of the stick.</p>
-    <div id="why" class="gone"><p class="big">Heat from the inside.</p><p class="body">The coil’s changing magnetic field heats the hidden metal foil, up to 350 °C at most, so the tobacco warms from its centre and gives off smoke.</p></div>
+    <div id="why" class="gone"><p class="big">Heat from the inside.</p><p class="body">The coil’s changing magnetic field heats the hidden metal foil, up to 350 °C, so the tobacco warms from its centre and gives off smoke.</p></div>
     <div class="foot"><span class="src">Source · Geopop, “Apriamo una sigaretta con tabacco riscaldato in laboratorio” (YouTube, 2024)</span></div>
   </div>
 </article>
@@ -179,8 +180,9 @@
     };
     callout(1, ['COIL'], 0, D.coilY[2] + fs * .35, cx - ox - cr, D.coilY[2]);
     callout(4, ['FILTER'], 0, (y0 + yF) / 2 + fs * .35, cx - sw2, (y0 + yF) / 2);
-    callout(2, ['METAL', 'FOIL'], 1, yT + (yb - yT) * .16, cx + fw / 2, yT + (yb - yT) * .16 - fs * .35);
-    callout(3, ['TOBACCO', 'PASTE'], 1, yT + (yb - yT) * .66, cx + sw2 * .45, yT + (yb - yT) * .66 - fs * .35);
+    const one = (yb - yT) * .5 < fs * 3.6;   // a short drawing: one word each, so the two never meet
+    callout(2, one ? ['FOIL'] : ['METAL', 'FOIL'], 1, yT + (yb - yT) * .16, cx + fw / 2, yT + (yb - yT) * .16 - fs * .35);
+    callout(3, one ? ['TOBACCO'] : ['TOBACCO', 'PASTE'], 1, yT + (yb - yT) * .66, cx + sw2 * .45, yT + (yb - yT) * .66 - fs * .35);
 
     // figure caption
     const cap = Kit.mk('g', {}, L.lab); D.labels.push(cap);
