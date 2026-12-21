@@ -29,6 +29,7 @@ import '../data/skills.dart';
 import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../retention/fx.dart' show fitRing;
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -155,6 +156,18 @@ class SkillsHubScreen extends StatefulWidget {
   /// screen answers, and the old list is gone (owner, 20 December 2026).
   final bool choosing;
 
+  /// How the hub is laid when the reader is not choosing. 2: the skills
+  /// they train as lit cards, then every other skill as a line of one
+  /// list, a score only where there are answers. 1: one lit card and a
+  /// grid of tiles, a nought on each (owner, 21 December 2026: twelve
+  /// alike tiles of noughts read as made by a machine).
+  static const RemoteNumber kLook = RemoteNumber(
+    'skills.look',
+    fallback: 2,
+    min: 1,
+    max: 2,
+  );
+
   @override
   State<SkillsHubScreen> createState() => _SkillsHubScreenState();
 }
@@ -184,6 +197,60 @@ class _SkillsHubScreenState extends State<SkillsHubScreen> {
     final List<String> next = List.of(app.skills);
     if (!next.remove(s.name)) next.add(s.name);
     app.setSkills(next);
+  }
+
+  /// The calm hub: what the reader trains, lit; then the rest, a line each.
+  List<Widget> _calm(BuildContext context, List<SkillStanding> all) {
+    final p = context.p;
+    final List<SkillStanding> mine = [
+      for (final SkillStanding s in all)
+        if (app.skills.contains(s.skill.name)) s,
+    ];
+    final SkillStanding strongest = all.reduce(
+      (a, b) => b.score.answers > a.score.answers ? b : a,
+    );
+    // Nothing picked: the one trained most leads, once there are answers.
+    final List<SkillStanding> lit = mine.isNotEmpty
+        ? mine
+        : [if (strongest.score.answers > 0) strongest];
+    final List<SkillStanding> rest = [
+      for (final SkillStanding s in all)
+        if (!lit.contains(s)) s,
+    ];
+    void open(SkillStanding s, String from) =>
+        SkillScreen.open(context, app, s.skill, from: from);
+    return [
+      for (final SkillStanding s in lit) ...[
+        _Hero(
+          key: ValueKey('skills-hero-${s.skill.name}'),
+          s: s,
+          label: s == strongest && s.score.answers > 0,
+          // Room for the level, the week and the ring once begun.
+          height: s.score.answers > 0 ? 196 : (lit.length > 1 ? 132 : 168),
+          onTap: () => open(s, 'hub hero'),
+        ),
+        const SizedBox(height: 12),
+      ],
+      const SizedBox(height: 6),
+      Container(
+        decoration: BoxDecoration(
+          color: p.surfaceRaised,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: cardShadow(p),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          children: [
+            for (final SkillStanding s in rest)
+              _Line(
+                key: ValueKey('skills-tile-${s.skill.name}'),
+                s: s,
+                onTap: () => open(s, 'hub tile'),
+              ),
+          ],
+        ),
+      ),
+    ];
   }
 
   @override
@@ -263,51 +330,57 @@ class _SkillsHubScreenState extends State<SkillsHubScreen> {
                       ),
                     ),
                     const SizedBox(height: 22),
-                    _Hero(
-                      key: ValueKey('skills-hero-${hero.skill.name}'),
-                      s: hero,
-                      choosing: _choosing,
-                      picked: app.skills.contains(hero.skill.name),
-                      onTap: () => _choosing
-                          ? _toggle(hero.skill)
-                          : SkillScreen.open(
-                              context,
-                              app,
-                              hero.skill,
-                              from: 'hub hero',
-                            ),
-                    ),
-                    const SizedBox(height: 12),
-                    LayoutBuilder(
-                      builder: (context, box) {
-                        const double gap = 12;
-                        final double w = (box.maxWidth - gap) / 2;
-                        return Wrap(
-                          spacing: gap,
-                          runSpacing: gap,
-                          children: [
-                            for (final SkillStanding s in rest)
-                              SizedBox(
-                                width: w,
-                                child: _Tile(
-                                  key: ValueKey('skills-tile-${s.skill.name}'),
-                                  s: s,
-                                  picked: app.skills.contains(s.skill.name),
-                                  choosing: _choosing,
-                                  onTap: () => _choosing
-                                      ? _toggle(s.skill)
-                                      : SkillScreen.open(
-                                          context,
-                                          app,
-                                          s.skill,
-                                          from: 'hub tile',
-                                        ),
-                                ),
+                    if (!_choosing && SkillsHubScreen.kLook.value >= 2)
+                      ..._calm(context, all)
+                    else ...[
+                      _Hero(
+                        key: ValueKey('skills-hero-${hero.skill.name}'),
+                        s: hero,
+                        choosing: _choosing,
+                        picked: app.skills.contains(hero.skill.name),
+                        onTap: () => _choosing
+                            ? _toggle(hero.skill)
+                            : SkillScreen.open(
+                                context,
+                                app,
+                                hero.skill,
+                                from: 'hub hero',
                               ),
-                          ],
-                        );
-                      },
-                    ),
+                      ),
+                      const SizedBox(height: 12),
+                      LayoutBuilder(
+                        builder: (context, box) {
+                          const double gap = 12;
+                          final double w = (box.maxWidth - gap) / 2;
+                          return Wrap(
+                            spacing: gap,
+                            runSpacing: gap,
+                            children: [
+                              for (final SkillStanding s in rest)
+                                SizedBox(
+                                  width: w,
+                                  child: _Tile(
+                                    key: ValueKey(
+                                      'skills-tile-${s.skill.name}',
+                                    ),
+                                    s: s,
+                                    picked: app.skills.contains(s.skill.name),
+                                    choosing: _choosing,
+                                    onTap: () => _choosing
+                                        ? _toggle(s.skill)
+                                        : SkillScreen.open(
+                                            context,
+                                            app,
+                                            s.skill,
+                                            from: 'hub tile',
+                                          ),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
                     if (!_choosing) ...[const SizedBox(height: 22), pick],
                   ],
                 ),
@@ -344,6 +417,8 @@ class _Hero extends StatelessWidget {
     required this.onTap,
     this.choosing = false,
     this.picked = false,
+    this.label = true,
+    this.height = 206,
   });
 
   final SkillStanding s;
@@ -351,18 +426,25 @@ class _Hero extends StatelessWidget {
   final bool picked;
   final VoidCallback onTap;
 
+  /// Whether it says "Your strongest" over its name.
+  final bool label;
+  final double height;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Skill sk = s.skill;
     final Color ink = sk.onHues;
+    // A skill nobody has answered in yet shows no score: a ring round a
+    // nought read as a mark against the reader (owner, 21 December 2026).
+    final bool begun = s.score.answers > 0 || SkillsHubScreen.kLook.value < 2;
     return Semantics(
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          height: 206,
+          height: height,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(28),
@@ -422,15 +504,16 @@ class _Hero extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l.skillsHubTop.toUpperCase(),
-                            style: AppText.label(
-                              size: 12,
-                              weight: FontWeight.w700,
-                              spacing: 1.4,
-                              color: ink.withValues(alpha: 0.72),
+                          if (label)
+                            Text(
+                              l.skillsHubTop.toUpperCase(),
+                              style: AppText.label(
+                                size: 12,
+                                weight: FontWeight.w700,
+                                spacing: 1.4,
+                                color: ink.withValues(alpha: 0.72),
+                              ),
                             ),
-                          ),
                           const Spacer(),
                           Text(
                             l.skillName(sk.name),
@@ -468,21 +551,22 @@ class _Hero extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    fitRing(
-                      98,
-                      s.progress,
-                      [ink.withValues(alpha: 0.75), ink],
-                      9,
-                      ink.withValues(alpha: 0.18),
-                      child: Text(
-                        scoreNumber(context, s.score.now),
-                        style: AppText.display(
-                          size: 30,
-                          weight: FontWeight.w600,
-                          color: ink,
+                    if (begun)
+                      fitRing(
+                        98,
+                        s.progress,
+                        [ink.withValues(alpha: 0.75), ink],
+                        9,
+                        ink.withValues(alpha: 0.18),
+                        child: Text(
+                          scoreNumber(context, s.score.now),
+                          style: AppText.display(
+                            size: 30,
+                            weight: FontWeight.w600,
+                            color: ink,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -581,6 +665,79 @@ class _Tile extends StatelessWidget {
                   backgroundColor: tone.withValues(alpha: 0.16),
                 ),
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A skill as one line of the hub's list: its disc, its name, and, once
+/// the reader has answered in it, its level and score.
+class _Line extends StatelessWidget {
+  const _Line({super.key, required this.s, required this.onTap});
+
+  final SkillStanding s;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final l = context.l10n;
+    final bool begun = s.score.answers > 0;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 14, 10),
+          child: Row(
+            children: [
+              SkillDisc(skill: s.skill, size: 40),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.skillName(s.skill.name),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.display(
+                        size: 17,
+                        weight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    ),
+                    if (begun) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        s.name(context),
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w600,
+                          color: s.skill.mark(p.isDark),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (begun) ...[
+                const SizedBox(width: 10),
+                Text(
+                  scoreNumber(context, s.score.now),
+                  style: AppText.display(
+                    size: 20,
+                    weight: FontWeight.w600,
+                    color: p.ink,
+                  ),
+                ),
+              ],
+              const SizedBox(width: 6),
+              Icon(Icons.chevron_right_rounded, size: 22, color: p.inkFaint),
             ],
           ),
         ),

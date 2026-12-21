@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "ae52156310d6be76",
+ "hash": "e0eb40b76c6dedb5",
  "app": {
   "gate": null,
   "flags": {
@@ -222,7 +222,8 @@ const String kEmbeddedRemote = r'''
       1,
       6
      ]
-    }
+    },
+    "subjectPages": false
    },
    {
     "id": "surprise-mon",
