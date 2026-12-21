@@ -367,9 +367,7 @@ class _CluesSceneViewState extends State<CluesSceneView>
     // card keeps one size for the whole game; on a short table they give
     // way first, down to a sliver.
     final minFront = math.max(56.0, height * 0.5);
-    var edge = _n > 1
-        ? ((height - minFront) / (_n - 1)).clamp(6.0, rowH)
-        : 0.0;
+    var edge = _n > 1 ? ((height - minFront) / (_n - 1)).clamp(6.0, rowH) : 0.0;
     // An edge too thin for its name is a sliver, not a blank band: the
     // front card takes the room.
     if (edge < 18) edge = 7;
@@ -915,8 +913,12 @@ class _CluesFit extends StatelessWidget {
     final p = TextPainter(
       text: TextSpan(text: text, style: st),
       textDirection: TextDirection.ltr,
-    )..layout(maxWidth: w);
-    final fits = p.height <= h;
+      // A little narrower than the box: the widget below breaks its lines
+      // a hair sooner than this painter, and a clue that fitted here by a
+      // point lost its last words to an ellipsis there (owner's photo, 21
+      // December 2026).
+    )..layout(maxWidth: w * 0.96);
+    final fits = p.height <= h - 1;
     p.dispose();
     return fits;
   }
@@ -956,6 +958,7 @@ class _CluesFit extends StatelessWidget {
           text,
           maxLines: lines,
           overflow: TextOverflow.ellipsis,
+          textScaler: TextScaler.noScaling,
           style: st,
         ),
       );
@@ -1014,10 +1017,7 @@ class _CluesChip extends StatelessWidget {
           child: Opacity(
             opacity: fade,
             child: Container(
-              decoration: BoxDecoration(
-                color: fill,
-                borderRadius: r,
-              ),
+              decoration: BoxDecoration(color: fill, borderRadius: r),
               padding: EdgeInsets.symmetric(horizontal: height * 0.32),
               child: Row(
                 children: [
