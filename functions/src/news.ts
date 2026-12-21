@@ -547,7 +547,7 @@ function articleBlock(a: Article): string {
 }
 
 /** What the writer is given: the story, its articles, the other reports, the day. */
-export function writeRequest(story: Story, articles: Article[], date: string, problems: string[] = []): string {
+export function writeRequest(story: Story, articles: Article[], date: string, problems: string[] = [], last = ''): string {
   const others = story.items
     .filter((it) => !articles.some((a) => a.link === it.link))
     .map((it) => `- ${it.outlet}: ${it.title}${it.summary ? `. ${it.summary}` : ''}`.replace(/</g, ' '));
@@ -559,6 +559,14 @@ export function writeRequest(story: Story, articles: Article[], date: string, pr
   parts.push(`Today is ${date}.`);
   if (problems.length) {
     parts.push(`A first version of this story was turned back for these problems. Write it again without them:\n${problems.map((p) => `- ${p}`).join('\n')}`);
+    // The version turned back, to mend and not to write anew: written
+    // again from nothing, a story lost one fault and gained another, and
+    // seven in eight were dropped after every try (21 December 2026).
+    if (last) {
+      parts.push(
+        `This is that version. Keep every part of it that has no problem above, word for word; change only what the problems name, by cutting or shortening; add no fact, name, place or number it does not already have.\n<version>\n${last.replace(/<\/?version>/g, ' ').slice(0, 12_000)}\n</version>`,
+      );
+    }
   }
   return parts.join('\n\n');
 }
@@ -1052,8 +1060,9 @@ export async function makePaper(
       // (lengths, word counts), and the log says so ("kept leniently").
       // Remove once the real cause is found and fixed.
       let lenient: { card: NewsCard; rules: string[] } | null = null;
+      let last = '';
       for (let attempt = 0; attempt < NEWS_TRIES; attempt++) {
-        const draft = await ask(WRITE_SYSTEM, writeRequest(story, articles, date, problems), CARD_SCHEMA, STEPS.write);
+        const draft = await ask(WRITE_SYSTEM, writeRequest(story, articles, date, problems, last), CARD_SCHEMA, STEPS.write);
         cost += draft.cost;
         if (draft.spent) {
           spent = true;
@@ -1064,8 +1073,10 @@ export async function makePaper(
         if (card && draft.text) pictured.set(card.id, picturedOf(draft.text));
         if (!card) {
           problems = ['the story did not come back as asked'];
+          last = '';
           continue;
         }
+        last = draft.text ?? '';
         const rules = cardProblems(card);
         const checked = await ask(CHECK_SYSTEM, checkRequest(card, articles), CHECK_SCHEMA, STEPS.check);
         cost += checked.cost;
