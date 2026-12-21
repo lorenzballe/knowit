@@ -30,6 +30,7 @@ import 'card_edge.dart' show cardLift;
 import 'chunky.dart';
 import 'count_since.dart';
 import 'fit_text.dart';
+import 'explore/first_shelves.dart' show ShelfLink;
 import 'level_up.dart' show LevelLine;
 import 'skill_score.dart';
 import 'skills_sheet.dart' show SkillsReading, showSkillsSheet;
@@ -400,13 +401,29 @@ class TrainingChapter extends StatelessWidget {
           ...score,
           if (picked.isNotEmpty) ...[
             const SizedBox(height: 14),
-            Text(
-              l.trainingLine,
-              style: AppText.body(
-                size: 13.5,
-                height: 1.35,
-                color: p.ink.withValues(alpha: 0.62),
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    l.trainingLine,
+                    style: AppText.body(
+                      size: 13.5,
+                      height: 1.35,
+                      color: p.ink.withValues(alpha: 0.62),
+                    ),
+                  ),
+                ),
+                // To the page of every skill; a skill's own row opens its own.
+                if (SkillsPage.kOn.on(app.remoteHere)) ...[
+                  const SizedBox(width: 14),
+                  ShelfLink(
+                    key: const ValueKey('training-all'),
+                    label: l.learnSeeAll,
+                    onTap: () => SkillsPage.open(context, app, from: 'journey'),
+                  ),
+                ],
+              ],
             ),
           ],
           const SizedBox(height: 16),

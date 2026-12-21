@@ -29,6 +29,7 @@ import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/trace.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/explore/first_shelves.dart' show ShelfLink;
+import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 import '../test/explore/core_harness.dart';
@@ -202,6 +203,23 @@ void main() {
     final AppState app = tester
         .widget<ExploreScreen>(find.byType(ExploreScreen))
         .app;
+    Navigator.of(c).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          body: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 80, 20, 40),
+            children: [TrainingChapter(app: app)],
+          ),
+        ),
+      ),
+    );
+    await _settle(tester, 12);
+    await _take(tester, 'journey');
+    await tester.tap(find.byKey(const ValueKey('training-all')));
+    await _settle(tester, 12);
+    expect(find.byType(SkillsPage), findsOneWidget);
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
     SkillsPage.open(c, app, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'all');
