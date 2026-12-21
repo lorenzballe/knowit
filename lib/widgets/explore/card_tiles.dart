@@ -20,6 +20,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../remote/knobs.dart';
 import '../../data/explore_mix.dart' show minutesFor;
 import '../../data/video_cards.dart';
 import '../../l10n/l10n.dart';
@@ -661,7 +662,18 @@ class TileBody extends StatelessWidget {
 /// Whether the foot of a tile of [pill] says the line to keep, as a card
 /// read does, rather than how long it takes: never on a film, whose foot is
 /// how long it runs.
-bool footSaysMove(Pill pill, bool read) => read && videoCardOf(pill) == null;
+bool footSaysMove(Pill pill, bool read) =>
+    kTileReadLine.value == 1 && read && videoCardOf(pill) == null;
+
+/// Whether a tile read changes its foot to the line to keep (1) or stays as
+/// it was, saying how long the card takes (0; owner, 21 December 2026: a
+/// tile must not change once read).
+const RemoteNumber kTileReadLine = RemoteNumber(
+  'tile.readLine',
+  fallback: 0,
+  min: 0,
+  max: 1,
+);
 
 /// A film's mark in the corner of its tile: a disc of the card's ink with
 /// the play mark cut out of it in the card's colour, and how long it runs

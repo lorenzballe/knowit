@@ -89,6 +89,7 @@
   "path.step": {"type": "count", "default": 104, "min": 84, "max": 140},
   "done.flipLift": {"type": "count", "default": 22, "min": 0, "max": 40},
   "done.wordsQuestion": {"type": "count", "default": 21, "min": 16, "max": 34},
+  "tile.readLine": {"type": "count", "default": 0, "min": 0, "max": 1},
   "done.wordsPlain": {"type": "count", "default": 1, "min": 0, "max": 1},
   "skills.look": {"type": "count", "default": 2, "min": 1, "max": 2},
   "learn.coverLock": {"type": "count", "default": 0, "min": 0, "max": 1},

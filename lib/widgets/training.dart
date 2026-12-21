@@ -23,7 +23,7 @@ import '../data/learn_reading.dart' show SkillTally, skillTallies;
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
-import '../screens/skills_hub_screen.dart' show openSkillsHub;
+import '../screens/skills_hub_screen.dart' show SkillScreen, openSkillsHub;
 import '../screens/skills_screen.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
@@ -447,7 +447,16 @@ class TrainingChapter extends StatelessWidget {
           ] else
             for (final (int i, Skill s) in picked.indexed) ...[
               SizedBox(height: i == 0 ? 14 : 12),
-              _SkillRow(skill: s, score: book.of(s)),
+              // A picked skill opens its own page, as the others do (owner,
+              // 21 December 2026).
+              GestureDetector(
+                key: ValueKey('training-skill-${s.name}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => app.skillsHubOn
+                    ? SkillScreen.open(context, app, s, from: 'journey')
+                    : openSkills(context, app, from: 'journey'),
+                child: _SkillRow(skill: s, score: book.of(s)),
+              ),
             ],
         ],
       ),
