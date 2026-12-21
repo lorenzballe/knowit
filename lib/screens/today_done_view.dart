@@ -198,8 +198,8 @@ class TodayDoneView extends StatefulWidget {
   /// (`done.wordsMargin`): 24 stands its head where a drawn card's is.
   static const RemoteNumber kWordsMargin = RemoteNumber(
     'done.wordsMargin',
-    fallback: 24,
-    min: 18,
+    fallback: 14,
+    min: 10,
     max: 32,
   );
 
@@ -210,6 +210,16 @@ class TodayDoneView extends StatefulWidget {
     fallback: 145,
     min: 120,
     max: 170,
+  );
+
+  /// The largest a words card's question is set, in points at the card's
+  /// own scale: near a drawn card's headline, so the five read alike
+  /// (owner, 21 December 2026: "non sono ancora tutte uguali").
+  static const RemoteNumber kWordsQuestion = RemoteNumber(
+    'done.wordsQuestion',
+    fallback: 21,
+    min: 16,
+    max: 34,
   );
 
   static const RemoteNumber kWordsPlain = RemoteNumber(
@@ -1853,7 +1863,7 @@ class _Front extends StatelessWidget {
               // Far enough down that the whole question nearly always fits:
               // the reader sees it entire, never cut.
               min: 14 * s,
-              max: 31 * s,
+              max: TodayDoneView.kWordsQuestion.value * s,
               scaler: scaler,
             ),
             room,

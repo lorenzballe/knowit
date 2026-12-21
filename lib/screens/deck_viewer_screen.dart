@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../remote/knobs.dart';
 import '../books/player_room.dart';
 import '../data/skill_levels.dart';
 import '../l10n/l10n.dart';
@@ -39,6 +40,10 @@ import '../widgets/glass_round.dart';
 /// card to its why. A card passed by says so, and can be answered here, with
 /// all the feedback it would have had on the day (pill_card.dart).
 class DeckViewerScreen extends StatefulWidget {
+  /// Whether the deck's head counts the cards (owner, 21 December 2026: in
+  /// a section of Explore the number says nothing; off).
+  static const RemoteFlag kCount = RemoteFlag('deck.count', fallback: false);
+
   final AppState app;
   final List<Pill> deck;
   final String title;
@@ -461,7 +466,13 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                             ],
                             Flexible(
                               child: Text(
-                                _atEnd || _doorCounts ? '' : _count,
+                                _atEnd ||
+                                        _doorCounts ||
+                                        !DeckViewerScreen.kCount.on(
+                                          widget.app.remoteHere,
+                                        )
+                                    ? ''
+                                    : _count,
                                 textAlign: TextAlign.right,
                                 maxLines: 1,
                                 softWrap: false,
