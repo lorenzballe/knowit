@@ -1,3 +1,24 @@
 {
- "learnForShelf": "{skill}"
+  "learnForShelf": "{skill}",
+  "areaPaths": "{n, plural, =1{Un curso · diez cartas} other{{n} cursos · diez cartas cada uno}}",
+  "pathKicker": "Curso",
+  "pathStart": "Empezar el curso",
+  "pathUnlock": "Desbloquea todos los cursos",
+  "pathFreeLine": "Las dos primeras cartas de cada curso son gratis.",
+  "aimPlus": "Con Astute+: todos sus cursos completos, y un coach que trabaja en ello contigo.",
+  "perkShelvesTitle": "Cada curso y cada libro",
+  "pathMoreTitle": "{n} más en este curso.",
+  "pathMoreLine": "Cada curso entero, de la carta más fácil a la más difícil, y una fila nueva cada semana.",
+  "pathMoreGo": "Leer el curso entero",
+  "paywallPathsTitle": "Cada curso, las diez.",
+  "paywallPathsLine": "Diez cartas sobre un tema, de la más fácil a la más difícil. Cursos nuevos cada semana y tus cinco del día a tu nivel.",
+  "pathDoorNext": "Siguiente del curso",
+  "perkPathsTitle": "Cada curso, entero",
+  "perkPathsLine": "Diez cartas sobre un tema, de la más fácil a la más difícil. Cursos nuevos cada semana.",
+  "firstOfferPlusLine": "Cinco tarjetas tuyas cada día, cada curso y cada libro, y tus números semana a semana.",
+  "learnMiniTitle": "Cursos",
+  "learnMiniKicker": "Curso",
+  "coverMiniLabel": "Curso · {n} tarjetas",
+  "paywallFaqIncludeA": "Todo lo de arriba: cinco tarjetas tuyas cada día, cada curso y cada libro completos, tus últimos días para volver a abrir y tu progreso semana a semana.",
+  "learnForLine": "Tarjetas, libros y cursos para lo que quieres aprender."
 }
