@@ -46,6 +46,7 @@ import '../../../data/books.dart';
 import '../../../data/topics.dart' show kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
 import '../../../l10n/l10n.dart';
+import '../../../remote/knobs.dart';
 import '../../../legal.dart' show openLink;
 import '../../../models/book_summary.dart';
 import '../../../models/pill.dart';
@@ -778,7 +779,7 @@ class _BookTile extends StatelessWidget {
                         done: true,
                       ),
                     )
-                  else if (locked)
+                  else if (locked && LibraryScreen.kCoverLock.value == 1)
                     const Positioned(
                       right: 6,
                       top: 6,
@@ -1605,6 +1606,28 @@ class LibraryScreen extends StatefulWidget {
   final AppState app;
   final String? weekly;
 
+  /// Whether a book not paid for carries a lock on its cover (1) or not
+  /// (0): its first ideas are free whoever reads, and the lock stays
+  /// inside, on the ideas it does shut (owner, 21 December 2026).
+  static const RemoteNumber kCoverLock = RemoteNumber(
+    'books.coverLock',
+    fallback: 0,
+    min: 0,
+    max: 1,
+  );
+
+  /// Whether the library is laid in groups (1): one row of chips, the
+  /// subjects alone, and under it the books for the reader, then those
+  /// that train each skill they chose, then the rest. 0: one grid, and
+  /// "For you" and the skills as chips beside the subjects (owner, 21
+  /// December 2026: two kinds of filter in one row had no order).
+  static const RemoteNumber kGrouped = RemoteNumber(
+    'books.grouped',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
   @override
   State<LibraryScreen> createState() => _LibraryScreenState();
 }
@@ -1658,10 +1681,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
               if (Skill.of(k) case final Skill s)
                 if (every.any((b) => bookTrains(b, s))) s,
           ];
+          final bool grouped = LibraryScreen.kGrouped.value == 1;
           final String? only =
               subjects.contains(_subject) ||
-                  (forYou && _subject == _kForYou) ||
-                  skills.any((s) => _subject == '$_kSkill${s.name}')
+                  (!grouped &&
+                      ((forYou && _subject == _kForYou) ||
+                          skills.any((s) => _subject == '$_kSkill${s.name}')))
               ? _subject
               : null;
           final Skill? skill = only != null && only.startsWith(_kSkill)
@@ -1683,7 +1708,41 @@ class _LibraryScreenState extends State<LibraryScreen> {
               final int across = box.maxWidth >= 600 ? 4 : 3;
               final double width =
                   (box.maxWidth - side * 2 - gap * (across - 1)) / across;
-              final int rows = (books.length + across - 1) ~/ across;
+              // What the list holds under the chips: a group's name (a
+              // String) or a row of covers. Laid in groups, a book stands
+              // in the first it belongs to: the reader's own, then each
+              // skill they chose, then the rest.
+              final List<Object> items = [];
+              void rowsOf(List<CardBook> of) {
+                for (int i = 0; i < of.length; i += across) {
+                  items.add(of.skip(i).take(across).toList());
+                }
+              }
+
+              if (!grouped) {
+                rowsOf(books);
+              } else {
+                final List<CardBook> left = [...books];
+                void group(String name, bool Function(CardBook) fits) {
+                  final List<CardBook> of = left.where(fits).toList();
+                  if (of.isEmpty) return;
+                  left.removeWhere(fits);
+                  items.add(name);
+                  rowsOf(of);
+                }
+
+                final l = context.l10n;
+                if (forYou) {
+                  group(l.libraryForYou, (b) => isBookFor(b, app.aims));
+                }
+                for (final Skill s in skills) {
+                  group(l.skillName(s.name), (b) => bookTrains(b, s));
+                }
+                if (left.isNotEmpty) {
+                  if (items.isNotEmpty) items.add(l.more);
+                  rowsOf(left);
+                }
+              }
               return BackHeaderPage(
                 header: Row(
                   children: [
@@ -1712,18 +1771,34 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     side,
                     MediaQuery.paddingOf(context).bottom + 24,
                   ),
-                  itemCount: rows + 1,
+                  itemCount: items.length + 1,
                   itemBuilder: (context, at) => at == 0
-                      ? _SubjectChips(
+                      ? SubjectChips(
                           subjects: subjects,
-                          skills: skills,
-                          forYou: forYou,
+                          skills: grouped ? const [] : skills,
+                          forYou: !grouped && forYou,
                           picked: only,
                           onPick: (s) => setState(() => _subject = s),
                         )
                       : Builder(
                           builder: (context) {
-                            final int r = at - 1;
+                            final Object item = items[at - 1];
+                            if (item is String) {
+                              return Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 6,
+                                  bottom: 12,
+                                ),
+                                child: Text(
+                                  item,
+                                  style: AppText.display(
+                                    size: 22,
+                                    color: p.ink,
+                                  ),
+                                ),
+                              );
+                            }
+                            final List<CardBook> row = item as List<CardBook>;
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 14),
                               child: Row(
@@ -1731,35 +1806,30 @@ class _LibraryScreenState extends State<LibraryScreen> {
                                 children: [
                                   for (int c = 0; c < across; c++) ...[
                                     if (c > 0) const SizedBox(width: gap),
-                                    if (r * across + c < books.length)
+                                    if (c < row.length)
                                       _BookTile(
-                                        book: books[r * across + c],
-                                        heard: BookCover.canListen(
-                                          app,
-                                          books[r * across + c],
-                                        ),
+                                        book: row[c],
+                                        heard: BookCover.canListen(app, row[c]),
                                         width: width,
                                         line: true,
                                         boxes: _BookTile.boxesOf(
                                           context,
-                                          books.skip(r * across).take(across),
+                                          row,
                                           width,
                                           marked: weekly,
                                         ),
-                                        read: books[r * across + c].cards
+                                        read: row[c].cards
                                             .where(
                                               (p) => app.seenIds.contains(p.id),
                                             )
                                             .length,
-                                        weekly:
-                                            books[r * across + c].id == weekly,
+                                        weekly: row[c].id == weekly,
                                         locked:
-                                            !app.isPlus &&
-                                            books[r * across + c].id != weekly,
+                                            !app.isPlus && row[c].id != weekly,
                                         onTap: () => openBookPage(
                                           context,
                                           app,
-                                          books[r * across + c],
+                                          row[c],
                                           weekly: weekly,
                                         ),
                                       )
@@ -1784,8 +1854,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
 /// The library's subjects, side by side over the shelf: every book, or one
 /// subject's. No line round any of them: the one picked filled in ink, the
 /// rest a quiet tone.
-class _SubjectChips extends StatelessWidget {
-  const _SubjectChips({
+class SubjectChips extends StatelessWidget {
+  const SubjectChips({
     required this.subjects,
     required this.picked,
     required this.onPick,

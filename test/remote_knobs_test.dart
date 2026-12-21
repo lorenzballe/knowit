@@ -6,7 +6,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
+import 'package:astuto/explore/blocks/core/learn_block.dart'
+    show MiniCourseTile, MiniCoursesScreen;
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -66,6 +69,10 @@ final List<Object> _declared = [
   TodayDoneView.kTallMost,
   TodayDoneView.kFlipLift,
   TodayDoneView.kWordsPlain,
+  MiniCourseTile.kCoverLock,
+  MiniCoursesScreen.kMerged,
+  LibraryScreen.kCoverLock,
+  LibraryScreen.kGrouped,
   InsideBlock.kCount,
   InsideBlock.kWidth,
   InsideBlock.kHeight,
