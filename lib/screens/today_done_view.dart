@@ -161,6 +161,29 @@ class TodayDoneView extends StatefulWidget {
   /// 1: a finished day's card in words drops the thin rule across its
   /// middle and the number at its head, so its head and its body read like
   /// a drawn card's; 0: the rule and the number as before.
+  /// How far a drawn card's picture may grow to fill a card taller than
+  /// it, in hundredths: 100 leaves it at its size with empty ground under
+  /// it; 112 lets it grow by up to an eighth, from the top, its side
+  /// margins trimmed by the card's edge (`done.fillMost`).
+  static const RemoteNumber kFillMost = RemoteNumber(
+    'done.fillMost',
+    fallback: 112,
+    min: 100,
+    max: 125,
+  );
+
+  /// How much the shelf's picture grows on a card [width] by [height]: 1
+  /// where the deck's taller picture is shown or the card is no taller.
+  static double fillFor(double width, double height) {
+    if ((width - height * WebThumbs.aspect) / 2 <= kSideBandMost.value) {
+      return 1;
+    }
+    return (height * WebThumbs.shelfAspect / width).clamp(
+      1.0,
+      math.max(1.0, kFillMost.value / 100),
+    );
+  }
+
   static const RemoteNumber kWordsPlain = RemoteNumber(
     'done.wordsPlain',
     fallback: 1,
@@ -1297,6 +1320,12 @@ class _CardFace extends StatelessWidget {
           (width - height * WebThumbs.aspect) / 2 >
           TodayDoneView.kSideBandMost.value;
       final Color mark = pill.web?.ground == null ? ink : inkOn(ground);
+      // Grown to fill a taller card once it has come: the spare room was an
+      // empty band at the card's foot (the owner's phone, a hard card).
+      final double fill = come && atShelf
+          ? TodayDoneView.fillFor(width, height)
+          : 1;
+      final double trim = width * (1 - 1 / fill) / 2;
       return Container(
         key: const ValueKey('shelf-picture'),
         width: width,
@@ -1306,61 +1335,73 @@ class _CardFace extends StatelessWidget {
             : _decoration(p, s, CardThumb.waitingColour(p), glowing: false),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(34 * s),
-          child: CardThumb(
-            pill: pill,
-            side: side,
-            onCome: onCome,
-            // Taken 366 points across either way (tool/cards/thumbs.cjs): at
-            // the shelf's proportion, 366 by 511, so the page lays itself out
-            // with nearly the room it has on the deck and its drawing is
-            // drawn again at that size, not squashed (the owner's phone, a
-            // card of Space, once); its content then lines up with the card's
-            // sides, where the deck's picture, narrower than the card, stood
-            // in its middle with a band of ground either side (the owner's
-            // phone, a card of Psychology). Whole, from the top.
-            shelf: atShelf,
-            large: !atShelf,
-            fit: BoxFit.contain,
-            // While it comes, the card in grey with its save and share, in
-            // the grey's ink, as a photo still coming sits under its post's
-            // own buttons.
-            waiting: _PictureControls(
-              aspect: atShelf ? WebThumbs.shelfAspect : WebThumbs.aspect,
-              saved: saved,
-              ink: p.ink.withValues(alpha: p.isDark ? 0.55 : 0.5),
-              onSave: onSave,
-              onShare: onShare,
-            ),
-            // Where the picture will not come, the card in words, with the
-            // same save and share as everywhere else.
-            fallback: ColoredBox(
-              color: pill.color,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: words),
-                  Positioned.fill(
-                    child: _PictureControls(
-                      aspect: width / height,
-                      saved: saved,
-                      ink: ink,
-                      onSave: onSave,
-                      onShare: onShare,
+          child: Transform.scale(
+            scale: fill,
+            alignment: Alignment.topCenter,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: width,
+                height: height / fill,
+                child: CardThumb(
+                  pill: pill,
+                  side: side,
+                  onCome: onCome,
+                  // Taken 366 points across either way (tool/cards/thumbs.cjs): at
+                  // the shelf's proportion, 366 by 511, so the page lays itself out
+                  // with nearly the room it has on the deck and its drawing is
+                  // drawn again at that size, not squashed (the owner's phone, a
+                  // card of Space, once); its content then lines up with the card's
+                  // sides, where the deck's picture, narrower than the card, stood
+                  // in its middle with a band of ground either side (the owner's
+                  // phone, a card of Psychology). Whole, from the top.
+                  shelf: atShelf,
+                  large: !atShelf,
+                  fit: BoxFit.contain,
+                  // While it comes, the card in grey with its save and share, in
+                  // the grey's ink, as a photo still coming sits under its post's
+                  // own buttons.
+                  waiting: _PictureControls(
+                    aspect: atShelf ? WebThumbs.shelfAspect : WebThumbs.aspect,
+                    saved: saved,
+                    ink: p.ink.withValues(alpha: p.isDark ? 0.55 : 0.5),
+                    onSave: onSave,
+                    onShare: onShare,
+                  ),
+                  // Where the picture will not come, the card in words, with the
+                  // same save and share as everywhere else.
+                  fallback: ColoredBox(
+                    color: pill.color,
+                    child: Stack(
+                      children: [
+                        Positioned.fill(child: words),
+                        Positioned.fill(
+                          child: _PictureControls(
+                            aspect: width / height,
+                            saved: saved,
+                            ink: ink,
+                            onSave: onSave,
+                            onShare: onShare,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
+                  foreground: _PictureControls(
+                    aspect: atShelf ? WebThumbs.shelfAspect : WebThumbs.aspect,
+                    saved: saved,
+                    liked: liked,
+                    skill: CardTags.read(pill.id) ? skill : null,
+                    subject: pill.topic,
+                    tag: CardTags.of(pill.id),
+                    hard: ring != null,
+                    ink: mark,
+                    trim: trim,
+                    onSave: onSave,
+                    onShare: onShare,
+                  ),
+                ),
               ),
-            ),
-            foreground: _PictureControls(
-              aspect: atShelf ? WebThumbs.shelfAspect : WebThumbs.aspect,
-              saved: saved,
-              liked: liked,
-              skill: CardTags.read(pill.id) ? skill : null,
-              subject: pill.topic,
-              tag: CardTags.of(pill.id),
-              hard: ring != null,
-              ink: mark,
-              onSave: onSave,
-              onShare: onShare,
             ),
           ),
         ),
@@ -1545,12 +1586,18 @@ class _CardFace extends StatelessWidget {
                   // in words' a finger apart).
                   offset: Offset(
                     0,
-                    -TodayDoneView.kFlipLift.value * width / 366 -
+                    -TodayDoneView.kFlipLift.value *
+                            width /
+                            366 *
+                            TodayDoneView.fillFor(width, height) -
                         ((width - height * WebThumbs.aspect) / 2 >
                                 TodayDoneView.kSideBandMost.value
                             ? math.max(
                                 0.0,
-                                height - width / WebThumbs.shelfAspect,
+                                height -
+                                    TodayDoneView.fillFor(width, height) *
+                                        width /
+                                        WebThumbs.shelfAspect,
                               )
                             : 0.0),
                   ),
@@ -1589,10 +1636,15 @@ class _PictureControls extends StatelessWidget {
     this.subject,
     this.tag,
     this.hard = false,
+    this.trim = 0,
     required this.ink,
     required this.onSave,
     required this.onShare,
   });
+
+  /// How much of each side the card's edge trims off a grown picture: the
+  /// pair at the foot stands that much further in, to keep its place.
+  final double trim;
 
   /// The proportion of the picture under them, width over height.
   final double aspect;
@@ -1673,7 +1725,7 @@ class _PictureControls extends StatelessWidget {
                   child: LikedMark(ink: ink, scale: k),
                 ),
             Positioned(
-              right: side + 17 * k,
+              right: side + trim + 17 * k,
               bottom: foot + 15 * k,
               child: Row(
                 children: [
