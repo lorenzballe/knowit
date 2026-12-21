@@ -13,6 +13,7 @@ carte a fine novembre 2026, e vanno ricontrollati se passa molto tempo.
 | `lesswrong.md` | Il post per LessWrong, Metaculus e Good Judgment Open | inglese | un account con un po’ di storia, le email ai creatori già mandate |
 | `show-hn.md` | Show HN su Hacker News | inglese | l’app sull’App Store, le email ai creatori già mandate |
 | `product-hunt.md` | La pagina di Product Hunt e il primo commento | inglese | l’app sull’App Store, un account da maker usato da qualche giorno |
+| `VIDEO-IA.md` | Come fare i video tutti con l’IA: formato, strumenti, passi, 30 ganci | italiano | la chiave Gemini nell’ambiente |
 
 ## L’ordine
 
