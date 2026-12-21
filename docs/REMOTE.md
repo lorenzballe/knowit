@@ -255,6 +255,7 @@ The knobs this build reads:
 | `done.rise` | number | 18 | 0 to 40 | the most the finished day's cards rise under the status bar, in points: higher is a taller card (on a phone with an island past about 20 it meets the island) | `lib/screens/today_done_view.dart` |
 | `done.riseOverHint` | number | 12 | 0 to 30 | how much more they rise in the first days, over the faded "hold a card" line's empty room | `lib/screens/today_done_view.dart` |
 | `done.pictureFill` | number | 100 | 100 to 125 | on the finished day, how far a drawn card's picture may grow (hundredths) to fill a card taller than it; 100: its own size, with empty ground at the card's foot | `lib/screens/today_done_view.dart` |
+| `done.flipLift` | number | 22 | 0 to 40 | retired: how far "tap to flip" stood over the foot on a card in words, in builds before `done.flipHeight`; the document says 10, level with a drawn card's | none |
 | `done.flipHeight` | number | 61 | 37 to 90 | how far the middle of "tap to flip" stands over the foot of every finished day's card, drawn or in words, in points on a card 366 across | `TodayDoneView.kFlipHeight` (lib/screens/today_done_view.dart) |
 | `done.wordsAlign` | number | 1 | 0 to 1 | 1: a finished day's card in words is set as a drawn card is (the page's margins, a smaller answer, the line to keep in a "what to keep" box); 0: as before | `lib/screens/today_done_view.dart` |
 | `done.wordsMargin` | number | 24 | 10 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
