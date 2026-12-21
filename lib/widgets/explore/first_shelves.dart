@@ -30,9 +30,13 @@ class ShelfFrame extends StatelessWidget {
     required this.line,
     required this.child,
     this.trailing,
+    this.onTitle,
   });
 
   /// The shelf's name.
+  ///
+  /// [onTitle], where the shelf has a page of its own: a tap on the name
+  /// opens it, as its mark and See all do (owner, 21 December 2026).
   final String title;
 
   /// Why it is a shelf, under the name.
@@ -44,6 +48,8 @@ class ShelfFrame extends StatelessWidget {
 
   /// The control level with the name, or what the shelf keeps count of.
   final Widget? trailing;
+
+  final VoidCallback? onTitle;
 
   /// The name of the shelf a finger was last put on, and when: what the
   /// cards opened from it a moment later are read under, so the reader
@@ -73,7 +79,7 @@ class ShelfFrame extends StatelessWidget {
     // it, a little larger when the document makes the shelf larger.
     final Color? accent = ShelfAccent.of(context);
     final double scale = ShelfScale.of(context);
-    final Widget name = Text(
+    final Widget words = Text(
       title,
       style: AppText.body(
         size: 19 * (scale > 1 ? 1.1 : 1),
@@ -83,6 +89,19 @@ class ShelfFrame extends StatelessWidget {
         color: accent ?? context.p.ink,
       ),
     );
+    final Widget name = onTitle == null
+        ? words
+        : Semantics(
+            button: true,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTitle,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: words,
+              ),
+            ),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

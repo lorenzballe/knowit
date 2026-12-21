@@ -257,6 +257,7 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
       line: l.learnForLine,
       // The mark its cards carry, in the skill's colour: what the shelf is
       // for, at a glance.
+      onTitle: () => SkillScreen.open(context, app, skill, from: 'shelf'),
       trailing: SkillShelfEnd(
         key: ValueKey('learn-for-mark-${skill.name}'),
         app: app,
@@ -315,13 +316,21 @@ class SkillShelfEnd extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
+      // The mark opens the page too, with a finger's room around it.
       ExcludeSemantics(
-        child: CustomPaint(
-          size: const Size.square(18),
-          painter: SkillGlyph(skill, skill.mark(context.p.isDark)),
+        child: GestureDetector(
+          key: ValueKey('skill-shelf-mark-${skill.name}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 6, 10),
+            child: CustomPaint(
+              size: const Size.square(18),
+              painter: SkillGlyph(skill, skill.mark(context.p.isDark)),
+            ),
+          ),
         ),
       ),
-      const SizedBox(width: 6),
       ShelfLink(
         label: context.l10n.learnSeeAll,
         onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
