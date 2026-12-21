@@ -522,6 +522,8 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # the skill it names (`skill`, a key of lib/data/skills.dart) when the
     # reader picked it. No skill picked and no aim, no section.
     "learn-for": shelf("skill", "index"),
+    # Every skill in one row, the reader's first, each to its own page.
+    "skills": shelf(),
     # Cards that are short films (lib/data/video_cards.dart), opened to the
     # whole screen and played with a second tap: they are its own.
     "video-cards": shelf(),

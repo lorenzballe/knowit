@@ -2281,6 +2281,7 @@
   "skillsHubPick": "鍛えるものを選ぶ",
   "skillMoves": "鍛えること",
   "skillMoveRead": "{n, plural, =0{これから} other{{n}枚読んだ}}",
+  "skillCards": "カード",
   "skillBooks": "鍛えるための本",
   "skillBooksStart": "ここから",
   "skillTrain": "5分トレーニング",

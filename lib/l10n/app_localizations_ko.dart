@@ -9513,6 +9513,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get skillCards => '카드';
+
+  @override
   String get skillBooks => '훈련을 위한 책';
 
   @override

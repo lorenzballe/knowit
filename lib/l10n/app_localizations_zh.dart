@@ -9463,6 +9463,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get skillCards => '卡片';
+
+  @override
   String get skillBooks => '训练它的书';
 
   @override

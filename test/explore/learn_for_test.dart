@@ -435,6 +435,12 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('BOOKS'), findsOneWidget);
+      // A way to all of it on every row (owner, 21 December 2026).
+      expect(
+        find.byKey(const ValueKey('learn-for-books-all-persuade')),
+        findsOneWidget,
+      );
+      expect(find.text('See all'), findsAtLeastNWidgets(2));
       // A skill the reader did not pick has no shelf.
       expect(
         LearnForBlock.skillOf(

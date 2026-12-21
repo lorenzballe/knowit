@@ -2281,6 +2281,7 @@
   "skillsHubPick": "选择要训练的",
   "skillMoves": "它训练什么",
   "skillMoveRead": "{n, plural, =0{等待探索} other{已读 {n} 张}}",
+  "skillCards": "卡片",
   "skillBooks": "训练它的书",
   "skillBooksStart": "从这里开始",
   "skillTrain": "训练 5 分钟",

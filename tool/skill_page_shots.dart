@@ -1,0 +1,171 @@
+// Photographs Explore made the reader's own, on three days running: a reader
+// who picked three things to learn (Persuasion, Money and saving, Better
+// decisions), and one who picked nothing. For each day, the whole page at a
+// point a pixel, and the phone's screen (402 by 874 points, three pixels a
+// point, dark) at "Useful for", at each shelf of what the reader wants to
+// learn and at the day's themed rows.
+//
+//   flutter test tool/explore_personal_shots.dart --update-goldens \
+//     --dart-define=SHOTS_DIR=/abs/path
+//
+// A camera, not a check: it lives outside test/ so CI never runs it.
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:astuto/analytics.dart';
+import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/daily_rows.dart';
+import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/remote/remote.dart';
+import 'package:astuto/data/skills.dart';
+import 'package:astuto/screens/explore_screen.dart';
+import 'package:astuto/screens/skills_hub_screen.dart';
+import 'package:astuto/state/app_state.dart';
+import 'package:astuto/sync/served.dart';
+import 'package:astuto/sync/trace.dart';
+import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/web/card_thumb.dart';
+
+import '../test/explore/core_harness.dart';
+
+const String _dirGiven = String.fromEnvironment('SHOTS_DIR');
+const String _dir = _dirGiven == '' ? 'shots/skill-page' : _dirGiven;
+const String _lang = String.fromEnvironment('SHOTS_LANG', defaultValue: 'en');
+const Size _phone = Size(402, 874);
+const EdgeInsets _insets = EdgeInsets.only(top: 62, bottom: 34);
+
+final Map<String, ImageProvider> _pictures = {};
+ImageProvider _picture(Uri url) {
+  final List<String> path = url.pathSegments;
+  final String rel = path.sublist(path.indexOf('cards') + 1).join('/');
+  return _pictures.putIfAbsent(rel, () {
+    final File file = File('web/cards/$rel');
+    return MemoryImage(
+      file.existsSync() ? file.readAsBytesSync() : Uint8List(0),
+    );
+  });
+}
+
+Future<void> _settle(WidgetTester tester, [int frames = 12]) async {
+  for (int f = 0; f < frames; f++) {
+    await tester.pump(const Duration(milliseconds: 90));
+  }
+}
+
+Future<void> _decodeShown(WidgetTester tester) async {
+  final Set<ImageProvider> shown = {
+    for (final Image image in tester.widgetList<Image>(find.byType(Image)))
+      image.image,
+  };
+  if (shown.isEmpty) return;
+  final BuildContext context = tester.element(find.byType(MaterialApp).first);
+  await tester.runAsync(() async {
+    for (final ImageProvider p in shown) {
+      await precacheImage(
+        p,
+        context,
+        onError: (_, _) {},
+      ).timeout(const Duration(seconds: 10), onTimeout: () {});
+    }
+  });
+  await _settle(tester, 5);
+}
+
+Future<AppState> _open(
+  WidgetTester tester,
+  Map<String, Object> prefs,
+  DateTime day, {
+  required double height,
+  required double ratio,
+}) async {
+  final view = tester.view;
+  view.physicalSize = Size(_phone.width, height) * ratio;
+  view.devicePixelRatio = ratio;
+  view.padding = FakeViewPadding(
+    top: _insets.top * ratio,
+    bottom: _insets.bottom * ratio,
+  );
+  view.viewPadding = view.padding;
+  addTearDown(view.reset);
+  final AppState app = await readyApp(prefs, () => day);
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: const Locale(_lang),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: buildAstutoTheme(Brightness.dark),
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(body: ExploreScreen(app: app)),
+    ),
+  );
+  await _settle(tester, 20);
+  return app;
+}
+
+Future<void> _take(WidgetTester tester, String name) async {
+  await _decodeShown(tester);
+  await expectLater(
+    find.byType(MaterialApp).first,
+    matchesGoldenFile('$_dir/$name.png'),
+  );
+}
+
+void main() {
+  setUpAll(() async {
+    await loadFonts();
+    PillBank.fetch = (url) async => null;
+    Remote.build = 99;
+    CardThumb.image = _picture;
+    Analytics.useForTest(null);
+    Trace.useForTest(Trace());
+    Served.useForTest(Served());
+  });
+
+  testWidgets('skill page', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    await _open(
+      tester,
+      {
+        'knowit.skills': ['focus', 'money'],
+      },
+      DateTime(2026, 12, 21, 9),
+      height: 1900,
+      ratio: 2,
+    );
+    Future<void> to(String id) async {
+      await tester.scrollUntilVisible(
+        find.byKey(ValueKey('section-$id')),
+        400,
+        scrollable: find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .first,
+        maxScrolls: 80,
+      );
+      await _settle(tester, 6);
+    }
+
+    await to('skills');
+    await _take(tester, 'explore-skills');
+    final BuildContext c = tester.element(find.byType(ExploreScreen));
+    final AppState app = tester
+        .widget<ExploreScreen>(find.byType(ExploreScreen))
+        .app;
+    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    await _settle(tester, 12);
+    await _take(tester, 'numbers');
+    await tester.tap(find.byKey(const ValueKey('skill-cards-all')));
+    await _settle(tester, 12);
+    await _take(tester, 'numbers-cards');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
+    await to('learn-for-focus');
+    await _take(tester, 'explore-focus');
+    debugDefaultTargetPlatformOverride = null;
+  });
+}

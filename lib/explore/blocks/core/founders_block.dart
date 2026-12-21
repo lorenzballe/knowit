@@ -32,6 +32,7 @@ import '../../../legal.dart' show openLink;
 import '../../../models/pill.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
+import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../explore_block.dart';
@@ -129,6 +130,11 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
       return SectionFrame(
         title: title,
         line: section.subtitle(host.language),
+        trailing: ShelfLink(
+          key: const ValueKey('founders-all'),
+          label: context.l10n.booksSeeAll,
+          onTap: () => openLibrary(context, app, weekly: weekly),
+        ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
@@ -158,6 +164,11 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: title,
       line: section.subtitle(host.language),
+      trailing: ShelfLink(
+        key: const ValueKey('founders-all'),
+        label: context.l10n.booksSeeAll,
+        onTap: () => openLibrary(context, app, weekly: weekly),
+      ),
       child: SizedBox(
         height: height,
         child: ListView.separated(

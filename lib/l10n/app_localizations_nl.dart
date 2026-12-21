@@ -9982,6 +9982,9 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get skillCards => 'Kaarten';
+
+  @override
   String get skillBooks => 'Boeken om het te trainen';
 
   @override

@@ -27,16 +27,23 @@ import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../screens/card_path_screen.dart';
+import '../../../screens/skills_hub_screen.dart' show SkillScreen;
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/first_shelves.dart';
 import '../../explore_block.dart';
-import 'books_block.dart' show BookCover, openBookPage;
+import 'books_block.dart' show BookCover, openBookPage, openLibrary;
 import 'held.dart';
 import 'layout.dart';
 import 'learn_block.dart'
-    show LearnBookCard, LearnCourseCard, LearnRow, MiniCourseTile, learnShelf;
+    show
+        LearnBookCard,
+        LearnCourseCard,
+        LearnRow,
+        MiniCourseTile,
+        learnShelf,
+        openMiniCourses;
 import 'paths_block.dart';
 
 /// The mini-courses of [skill]'s themes (its genres; for a skill of
@@ -165,7 +172,13 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
     if (books.isNotEmpty) {
       gap();
       rows
-        ..add(_Label(l.learnBooksTitle))
+        ..add(
+          _Label(
+            l.learnBooksTitle,
+            allKey: ValueKey('learn-for-books-all-${skill.name}'),
+            onAll: () => openLibrary(context, app, weekly: weekly),
+          ),
+        )
         ..add(
           LearnRow(
             key: ValueKey('learn-for-books-${skill.name}'),
@@ -189,7 +202,13 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
     if (learn.isNotEmpty) {
       gap();
       rows
-        ..add(_Label(l.learnMiniTitle))
+        ..add(
+          _Label(
+            l.learnMiniTitle,
+            allKey: ValueKey('learn-for-paths-all-${skill.name}'),
+            onAll: () => openMiniCourses(context, app),
+          ),
+        )
         ..add(
           ListenableBuilder(
             key: ValueKey('learn-for-paths-${skill.name}'),
@@ -238,15 +257,10 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
       line: l.learnForLine,
       // The mark its cards carry, in the skill's colour: what the shelf is
       // for, at a glance.
-      trailing: Padding(
+      trailing: SkillShelfEnd(
         key: ValueKey('learn-for-mark-${skill.name}'),
-        padding: const EdgeInsets.only(right: 10),
-        child: ExcludeSemantics(
-          child: CustomPaint(
-            size: const Size.square(18),
-            painter: SkillGlyph(skill, skill.mark(context.p.isDark)),
-          ),
-        ),
+        app: app,
+        skill: skill,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -259,21 +273,59 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
 /// What a row under the shelf's name is: books, mini-courses. Small
 /// capitals in the muted ink, as an area's page labels its paths.
 class _Label extends StatelessWidget {
-  const _Label(this.text);
+  const _Label(this.text, {required this.allKey, required this.onAll});
 
   final String text;
+  final Key allKey;
+
+  /// The way to all of them: on every row (owner, 21 December 2026).
+  final VoidCallback onAll;
 
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-    child: Text(
-      text.toUpperCase(),
-      style: AppText.label(
-        size: 12,
-        weight: FontWeight.w700,
-        spacing: 1.3,
-        color: context.p.inkMuted,
-      ),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            text.toUpperCase(),
+            style: AppText.label(
+              size: 12,
+              weight: FontWeight.w700,
+              spacing: 1.3,
+              color: context.p.inkMuted,
+            ),
+          ),
+        ),
+        ShelfLink(key: allKey, label: context.l10n.learnSeeAll, onTap: onAll),
+      ],
     ),
+  );
+}
+
+/// The end of a skill's shelf head: the mark its cards carry, in the
+/// skill's colour, and the way to the skill's own page.
+class SkillShelfEnd extends StatelessWidget {
+  const SkillShelfEnd({super.key, required this.app, required this.skill});
+
+  final AppState app;
+  final Skill skill;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ExcludeSemantics(
+        child: CustomPaint(
+          size: const Size.square(18),
+          painter: SkillGlyph(skill, skill.mark(context.p.isDark)),
+        ),
+      ),
+      const SizedBox(width: 6),
+      ShelfLink(
+        label: context.l10n.learnSeeAll,
+        onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
+      ),
+    ],
   );
 }

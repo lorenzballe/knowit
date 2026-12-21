@@ -94,6 +94,20 @@ void main() {
       from: 'test',
     );
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('skill-cards')), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('skill-books-all')),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(SkillScreen),
+            matching: find.byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            ),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('skill-book-the-psychology-of-money')),
       findsOneWidget,
