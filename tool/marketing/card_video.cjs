@@ -1,10 +1,21 @@
-// Makes a short vertical video of a drawn card, for TikTok, Reels and Shorts: 1080 by 1920, H.264, silent
-// (the kit has no sounds of its own), 20 to 40 seconds. Five beats: the question alone on the night paper;
+// Makes a short vertical video of a drawn card, for TikTok, Reels and Shorts: 1080 by 1920, H.264, 20 to 40
+// seconds, silent unless a voice or a track is asked for. Five beats: the question on the night paper, under
+// a first line (the hook) and over a count from three;
 // the card itself, played by its own hand (Kit.play, as tool/cards/card_check.cjs plays it) with a finger
 // shown where it taps; the answer it ends on, held; the why in one line, with its source; and the close
-// every video shares, "Five like this every morning · Astute" and where to get it.
+// every video shares, "Five like this every morning · Astute" and where to get it; then the question again,
+// so a video that loops runs straight back into its start.
 //
 //   node tool/marketing/card_video.cjs <card id> [--lang it|en] [--out dir] [--frames]
+//        [--hooks sure,count,wrong] [--wrong N] [--voice] [--music track.mp3] [--carousel]
+//
+// The card is filmed once and one video is made per hook, <id>-<lang>-<hook>.mp4, to post the same card with
+// each and keep the one fewer people swipe past. The hooks: sure ("How sure are you?"), count ("Answer before
+// the count ends") and wrong ("N% of Astute players get this wrong"), which is made only with --wrong N, the
+// share of readers who got the card wrong as PostHog counts it: never a number made up. --voice reads the hook
+// and the question aloud (tool/media/gemini.py voice, which needs GEMINI_API_KEY); --music lays a track under
+// it, quietly. --carousel also makes five 1080 by 1350 slides for an Instagram carousel or a TikTok photo post,
+// <id>-<lang>-carousel/1.png to 5.png: the question, the card before and after, the why, the close.
 //
 // The card is the page the app shows, opened as the app opens it (docs/cards/kit/astute-bridge.js in front,
 // the kit and its fonts served from docs/cards/kit, nothing from the network), at the size of the card on
@@ -16,8 +27,9 @@
 // in Italian; a card in English (all of them, for now) makes an English video, and says so. Its words around
 // the card, the close included, are in the same language, so a video never mixes two.
 //
-// Out: <out>/<id>-<lang>.mp4 (the system's temporary folder, astute-videos/, when no --out is given), and with --frames a
-// still of each beat beside it, <id>-<lang>-1.png to -6.png, to be looked at before the video is posted.
+// Out: <out>/<id>-<lang>-<hook>.mp4 (the system's temporary folder, astute-videos/, when no --out is given), and with
+// --frames a still of each beat of the first hook's video beside it, <id>-<lang>-1.png to -7.png, to be looked
+// at before the video is posted.
 // tool/marketing/README.md says how the owner makes one a day.
 const path = require('path'), fs = require('fs'), os = require('os'), {execFileSync} = require('child_process');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
@@ -37,26 +49,42 @@ const ORIGIN = 'https://card.astute/';
 // at the foot of the screen leave its answer clear.
 const FRAME = {w: 1080, h: 1920}, CARD = {w: 366, h: 606}, SCALE = 2.5, SHOWN = 800, TOP = 170;
 // How long each beat holds, in seconds, and the fade between two.
-const BEAT = {question: 2.6, why: 3.6, close: 3.2, fade: 0.35}, FPS = 30, LEAST = 20.5;
+// The question holds one second for each of three, two, one; the last beat is the question again, to loop.
+const BEAT = {count: 1, question: 3, why: 3.6, close: 3.2, again: 0.9, fade: 0.35}, FPS = 30, LEAST = 20.5;
+// The carousel's slides: Instagram's tallest feed post, which TikTok's photo posts take as well.
+const SLIDE = {w: 1080, h: 1350};
 const NIGHT = '#0d0d0f', CREAM = '#f2f1ec', QUIET = '#a8a59d';
 
 // The words around the card, in each language a video can be made in.
 const WORDS = {
-  en: {why: 'Why', source: 'Source', close: 'Five like this every morning', store: open => open ? 'On Google Play and the App Store' : 'Get it on Google Play'},
-  it: {why: 'Perché', source: 'Fonte', close: 'Cinque così ogni mattina', store: open => open ? 'Su Google Play e sull’App Store' : 'Disponibile su Google Play'},
+  en: {why: 'Why', source: 'Source', close: 'Five like this every morning', store: open => open ? 'On Google Play and the App Store' : 'Get it on Google Play',
+    swipe: 'Swipe for the answer', hook: {sure: () => 'How sure are you?', count: () => 'Answer before the count ends', wrong: n => `${n}% of Astute players get this wrong`}},
+  it: {why: 'Perché', source: 'Fonte', close: 'Cinque così ogni mattina', store: open => open ? 'Su Google Play e sull’App Store' : 'Disponibile su Google Play',
+    swipe: 'Scorri per la risposta', hook: {sure: () => 'Quanto ne sei sicuro?', count: () => 'Rispondi prima che finisca il conto', wrong: n => `Il ${n}% di chi gioca su Astute la sbaglia`}},
 };
 
 function args(argv) {
-  const out = {id: null, lang: 'it', out: null, frames: false};
+  const out = {id: null, lang: 'it', out: null, frames: false, hooks: null, wrong: null, voice: false, music: null, carousel: false};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--lang') out.lang = argv[++i];
     else if (a === '--out') out.out = argv[++i];
     else if (a === '--frames') out.frames = true;
+    else if (a === '--hooks') out.hooks = argv[++i].split(',').map(h => h.trim()).filter(Boolean);
+    else if (a === '--wrong') out.wrong = Number(argv[++i]);
+    else if (a === '--voice') out.voice = true;
+    else if (a === '--music') out.music = path.resolve(argv[++i]);
+    else if (a === '--carousel') out.carousel = true;
     else if (!out.id) out.id = a.replace(/\.html$/, '').split('/').pop();
   }
   if (!out.id) { console.error('usage: node tool/marketing/card_video.cjs <card id> [--lang it|en] [--out dir] [--frames]'); process.exit(2); }
   if (!WORDS[out.lang]) { console.error(`no words for ${out.lang}: it or en`); process.exit(2); }
+  if (out.wrong !== null && !(Number.isInteger(out.wrong) && out.wrong >= 1 && out.wrong <= 99)) { console.error('--wrong is a whole percentage, 1 to 99, as PostHog counts it'); process.exit(2); }
+  out.hooks = out.hooks || ['sure', 'count', ...(out.wrong !== null ? ['wrong'] : [])];
+  const bad = out.hooks.find(h => !WORDS.en.hook[h]);
+  if (bad) { console.error(`no hook ${bad}: sure, count or wrong`); process.exit(2); }
+  if (out.hooks.includes('wrong') && out.wrong === null) { console.error('the wrong hook needs --wrong N, the share PostHog counts'); process.exit(2); }
+  if (out.music && !fs.existsSync(out.music)) { console.error(`no track at ${out.music}`); process.exit(2); }
   return out;
 }
 
@@ -108,35 +136,46 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 // The stills: pages of their own, set in the app's faces on the night paper, kept inside the part of the
 // screen the apps leave clear (their names at the top, their buttons on the right and captions at the foot).
-function still(body, style) {
+// A carousel's slide has none of those over it, so it keeps only a margin.
+function still(body, style, size = FRAME) {
   return `<!doctype html><meta charset="utf-8"><style>${font('Fraunces', 'Fraunces.woff2')}${font('Figtree', 'Figtree.woff2')}
-  html,body{margin:0;width:${FRAME.w}px;height:${FRAME.h}px;background:${NIGHT};color:${CREAM};overflow:hidden}
+  html,body{margin:0;width:${size.w}px;height:${size.h}px;background:${NIGHT};color:${CREAM};overflow:hidden}
   body{font-family:Figtree,sans-serif;-webkit-font-smoothing:antialiased}
   .kick{font:700 30px/1 Figtree;letter-spacing:.16em;text-transform:uppercase}
   .big{font-family:Fraunces,serif;font-weight:560;letter-spacing:-.01em;text-wrap:balance}
+  .hook{font:700 58px/1.15 Figtree;color:${CREAM};text-wrap:balance}
+  .n{font:600 150px/1 Fraunces;color:${QUIET}}
   ${style}</style><body>${body}</body>`;
 }
 
-async function stills(browser, dir, v) {
-  const page = await browser.newPage({viewport: {width: FRAME.w, height: FRAME.h}, deviceScaleFactor: 1});
+async function stills(browser, dir, v, size = FRAME) {
+  const slide = size !== FRAME, right = slide ? 96 : 150, foot = slide ? 110 : 420, top = slide ? 110 : 0;
+  const page = await browser.newPage({viewport: {width: size.w, height: size.h}, deviceScaleFactor: 1});
   const shoot = async (name, html) => { await page.setContent(html); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150); const p = path.join(dir, name); await page.screenshot({path: p}); return p; };
   const mark = `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'assets/brand/mark-dark.png')).toString('base64')}`;
-  const question = await shoot('question.png', still(
-    `<div class="col"><div class="kick" style="color:${v.colour}">${esc(v.subject)}</div><div class="big q">${esc(v.question)}</div><div class="rule" style="background:${v.colour}"></div></div>`,
-    `.col{position:absolute;left:96px;right:150px;top:0;bottom:420px;display:flex;flex-direction:column;justify-content:center;gap:44px}
-     .q{font-size:${v.question.length > 70 ? 82 : 96}px;line-height:1.08}.rule{width:120px;height:8px;border-radius:4px}`));
-  const why = await shoot('why.png', still(
+  const col = gap => `.col{position:absolute;left:96px;right:${right}px;top:${top}px;bottom:${foot}px;display:flex;flex-direction:column;justify-content:center;gap:${gap}px}`;
+  const qSize = v.question.length > 70 ? (slide ? 74 : 82) : (slide ? 86 : 96);
+  // The question with a line over it and a word or a number under it: the hook and the count, or the
+  // carousel's "swipe"; with neither, the plain question the video ends on.
+  const ask = (hook, under) => still(
+    `<div class="col">${hook ? `<div class="hook">${esc(hook)}</div>` : ''}<div class="kick" style="color:${v.colour}">${esc(v.subject)}</div><div class="big q">${esc(v.question)}</div><div class="rule" style="background:${v.colour}"></div>${under || ''}</div>`,
+    `${col(44)}.q{font-size:${qSize}px;line-height:1.08}.rule{width:120px;height:8px;border-radius:4px}.swipe{font:600 34px/1 Figtree;color:${QUIET}}`, size);
+  const out = {};
+  out.question = await shoot('question.png', ask(null));
+  // One page photographs one still at a time, so the counts are taken in turn.
+  for (const h of v.hooks) { out[h] = []; for (const n of [3, 2, 1]) out[h].push(await shoot(`${h}-${n}.png`, ask(v.words.hook[h](v.wrong), `<div class="n">${n}</div>`))); }
+  if (slide) out.swipe = await shoot('swipe.png', ask(v.words.hook[v.hooks[0]](v.wrong), `<div class="swipe">${esc(v.words.swipe)} →</div>`));
+  out.why = await shoot('why.png', still(
     `<div class="col"><div class="kick" style="color:${v.colour}">${esc(v.words.why)}</div><div class="big w">${esc(v.why)}</div>${v.source ? `<div class="src">${esc(v.words.source)} · ${esc(v.source)}</div>` : ''}</div>`,
-    `.col{position:absolute;left:96px;right:150px;top:0;bottom:420px;display:flex;flex-direction:column;justify-content:center;gap:40px}
-     .w{font-size:${v.why.length > 90 ? 64 : 76}px;line-height:1.14}.src{font:500 32px/1.3 Figtree;color:${QUIET}}`));
-  const close = await shoot('close.png', still(
+    `${col(40)}.w{font-size:${v.why.length > 90 ? 64 : 76}px;line-height:1.14}.src{font:500 32px/1.3 Figtree;color:${QUIET}}`, size));
+  out.close = await shoot('close.png', still(
     `<div class="col"><img src="${mark}" alt=""><div class="big c">${esc(v.words.close)}</div><div class="name">Astute</div><div class="store">${esc(v.words.store(appStoreOpen()))}</div></div>`,
-    `.col{position:absolute;left:96px;right:96px;top:0;bottom:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
+    `.col{position:absolute;left:96px;right:96px;top:${top}px;bottom:${slide ? 110 : 360}px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
      img{width:168px;height:168px;border-radius:38px;box-shadow:0 0 0 2px #26262b}
      .c{font-size:88px;line-height:1.08}.name{font:600 64px/1 Fraunces;letter-spacing:-.01em;color:${CREAM}}
-     .store{font:600 32px/1 Figtree;letter-spacing:.02em;color:${CREAM};border:2px solid #4a4a50;border-radius:999px;padding:20px 34px}`));
+     .store{font:600 32px/1 Figtree;letter-spacing:.02em;color:${CREAM};border:2px solid #4a4a50;border-radius:999px;padding:20px 34px}`, size));
   await page.close();
-  return {question, why, close};
+  return out;
 }
 
 // The card, played and filmed, frame by frame. The page's clock is Playwright's and stands still between
@@ -225,7 +264,7 @@ async function film(browser, dir, card, v) {
   // Its end coming to rest, then the answer held long enough to be read: longer after a quick gesture, so
   // that no video runs under twenty seconds.
   await hold(3.2 + 2.2);
-  const least = Math.ceil((LEAST - BEAT.question - BEAT.why - BEAT.close + 3 * BEAT.fade) * FPS);
+  const least = Math.ceil((LEAST - BEAT.question - BEAT.why - BEAT.close - BEAT.again + 4 * BEAT.fade) * FPS);
   while (n < least) await frame();
   await page.close();
   if (errors.length) console.log(`  the page said: ${errors.join(' | ')}`);
@@ -243,7 +282,7 @@ async function main() {
   const topic = card.meta.topic || (card.source.match(/data-topic="([a-z_]+)"/) || [])[1] || 'thinking';
   const app = appWords(lang);
   const v = {words: WORDS[lang], app, topic, cardLang: lang, subject: subjectIn(app, topic), colour: colourOf(topic),
-    question: card.meta.question || '', why: card.meta.move || '', source: shortSource(card.meta.source)};
+    question: card.meta.question || '', why: card.meta.move || '', source: shortSource(card.meta.source), hooks: a.hooks, wrong: a.wrong};
   if (!v.question || !v.why) throw new Error(`${a.id} has no question or no line to keep in its file`);
   const out = path.resolve(a.out || path.join(os.tmpdir(), 'astute-videos'));
   fs.mkdirSync(out, {recursive: true});
@@ -256,37 +295,81 @@ async function main() {
     const r = await film(browser, frames, card, v);
     const cardLen = r.frames / FPS;
     const f = BEAT.fade, shown = {w: SHOWN, h: Math.round(SHOWN * CARD.h / CARD.w / 2) * 2};
-    const mp4 = path.join(out, `${a.id}-${lang}.mp4`);
-    const o1 = BEAT.question - f, o2 = o1 + cardLen - f, o3 = o2 + BEAT.why - f;
-    ffmpeg([
-      '-loop', '1', '-t', String(BEAT.question), '-i', s.question,
-      '-framerate', String(FPS), '-i', path.join(frames, 'f%05d.png'),
-      '-loop', '1', '-t', String(BEAT.why), '-i', s.why,
-      '-loop', '1', '-t', String(BEAT.close), '-i', s.close,
-      '-filter_complex', [
-        `[0:v]fps=${FPS},format=yuv420p,setsar=1[q]`,
-        `[1:v]fps=${FPS},scale=${shown.w}:${shown.h}:flags=lanczos,pad=${FRAME.w}:${FRAME.h}:${(FRAME.w - shown.w) / 2}:${TOP}:color=${NIGHT},format=yuv420p,setsar=1[c]`,
-        `[2:v]fps=${FPS},format=yuv420p,setsar=1[w]`,
-        `[3:v]fps=${FPS},format=yuv420p,setsar=1[e]`,
-        `[q][c]xfade=transition=fade:duration=${f}:offset=${o1.toFixed(3)}[qc]`,
-        `[qc][w]xfade=transition=fade:duration=${f}:offset=${o2.toFixed(3)}[qcw]`,
-        `[qcw][e]xfade=transition=fade:duration=${f}:offset=${o3.toFixed(3)}[v]`,
-      ].join(';'),
-      '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', mp4,
-    ]);
-    const total = o3 + BEAT.close;
-    console.log(`${path.relative(process.cwd(), mp4)}: ${total.toFixed(1)} s, ${Math.round(fs.statSync(mp4).size / 1024)} kB`);
-    if (a.frames) {
-      // A still of each beat: the question, the card before its gesture and as it starts, the answer, the
-      // why, the close.
-      const played = o1 + r.playAt / FPS;
-      const at = [BEAT.question / 2, played - 0.4, played + 0.3, o2 - 0.4, o2 + f + BEAT.why / 2, o3 + f + 1];
-      at.forEach((t, i) => ffmpeg(['-ss', t.toFixed(2), '-i', mp4, '-frames:v', '1', path.join(out, `${a.id}-${lang}-${i + 1}.png`)]));
+    const o1 = BEAT.question - f, o2 = o1 + cardLen - f, o3 = o2 + BEAT.why - f, o4 = o3 + BEAT.close - f;
+    const total = o4 + BEAT.again;
+    for (const [k, hook] of a.hooks.entries()) {
+      const mp4 = path.join(out, `${a.id}-${lang}-${hook}.mp4`);
+      const voice = a.voice ? speak(`${v.words.hook[hook](v.wrong)} ${v.question}`, path.join(work, `${hook}.wav`)) : null;
+      // The sound, if any: the voice from a moment in, the track under it, both ending with the picture.
+      const sound = [voice && ['-i', voice], a.music && ['-stream_loop', '-1', '-i', a.music]].filter(Boolean);
+      const at = 7, ins = sound.map((_, i) => `[${at + i}:a]`);
+      const tracks = [voice && `${ins[0]}adelay=250:all=1,volume=1.0[vo]`, a.music && `${ins[voice ? 1 : 0]}volume=${voice ? 0.12 : 0.3}[mu]`].filter(Boolean);
+      const mix = tracks.length ? [...tracks, `${tracks.map(t => t.match(/\[\w+\]$/)[0]).join('')}amix=inputs=${tracks.length}:duration=longest:normalize=0,apad,atrim=0:${total.toFixed(3)},afade=t=out:st=${(total - 0.8).toFixed(3)}:d=0.8[a]`] : [];
+      ffmpeg([
+        ...s[hook].flatMap(p => ['-loop', '1', '-t', String(BEAT.count), '-i', p]),
+        '-framerate', String(FPS), '-i', path.join(frames, 'f%05d.png'),
+        '-loop', '1', '-t', String(BEAT.why), '-i', s.why,
+        '-loop', '1', '-t', String(BEAT.close), '-i', s.close,
+        '-loop', '1', '-t', String(BEAT.again), '-i', s.question,
+        ...sound.flat(),
+        '-filter_complex', [
+          `[0:v][1:v][2:v]concat=n=3:v=1,fps=${FPS},format=yuv420p,setsar=1[q]`,
+          `[3:v]fps=${FPS},scale=${shown.w}:${shown.h}:flags=lanczos,pad=${FRAME.w}:${FRAME.h}:${(FRAME.w - shown.w) / 2}:${TOP}:color=${NIGHT},format=yuv420p,setsar=1[c]`,
+          `[4:v]fps=${FPS},format=yuv420p,setsar=1[w]`,
+          `[5:v]fps=${FPS},format=yuv420p,setsar=1[e]`,
+          `[6:v]fps=${FPS},format=yuv420p,setsar=1[g]`,
+          `[q][c]xfade=transition=fade:duration=${f}:offset=${o1.toFixed(3)}[qc]`,
+          `[qc][w]xfade=transition=fade:duration=${f}:offset=${o2.toFixed(3)}[qcw]`,
+          `[qcw][e]xfade=transition=fade:duration=${f}:offset=${o3.toFixed(3)}[qcwe]`,
+          `[qcwe][g]xfade=transition=fade:duration=${f}:offset=${o4.toFixed(3)}[v]`,
+          ...mix,
+        ].join(';'),
+        '-map', '[v]', ...(mix.length ? ['-map', '[a]', '-c:a', 'aac', '-b:a', '160k'] : ['-an']),
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', mp4,
+      ]);
+      console.log(`${path.relative(process.cwd(), mp4)}: ${total.toFixed(1)} s, ${Math.round(fs.statSync(mp4).size / 1024)} kB${mix.length ? '' : ', silent'}`);
+      if (a.frames && k === 0) {
+        // A still of each beat: the question at three, the card before its gesture and as it starts, the
+        // answer, the why, the close, and the question it loops back to.
+        const played = o1 + r.playAt / FPS;
+        const stills = [BEAT.count / 2, played - 0.4, played + 0.3, o2 - 0.4, o2 + f + BEAT.why / 2, o3 + f + 1, total - 0.2];
+        stills.forEach((t, i) => ffmpeg(['-ss', t.toFixed(2), '-i', mp4, '-frames:v', '1', path.join(out, `${a.id}-${lang}-${i + 1}.png`)]));
+      }
     }
+    if (a.carousel) await carousel(browser, work, frames, r, v, path.join(out, `${a.id}-${lang}-carousel`));
   } finally {
     await browser.close();
     fs.rmSync(work, {recursive: true, force: true});
   }
+}
+
+// The hook and the question read aloud, by tool/media/gemini.py; a video without a voice when it cannot.
+function speak(text, wav) {
+  try {
+    execFileSync('python3', [path.join(ROOT, 'tool/media/gemini.py'), 'voice', text, wav], {stdio: ['ignore', 'ignore', 'pipe']});
+    return wav;
+  } catch (e) {
+    console.log(`  no voice: ${String(e.stderr || e.message).trim().split('\n').pop()}`);
+    return null;
+  }
+}
+
+// Five slides for a carousel: the question under its hook and "swipe", the card before its gesture and as it
+// ends, the why, the close.
+async function carousel(browser, work, frames, r, v, dir) {
+  fs.mkdirSync(dir, {recursive: true});
+  const into = path.join(work, 'slides');
+  fs.mkdirSync(into);
+  const s = await stills(browser, into, v, SLIDE);
+  const h = SLIDE.h - 220, w = Math.round(h * CARD.w / CARD.h / 2) * 2;
+  const card = (n, file) => ffmpeg(['-i', path.join(frames, `f${String(n).padStart(5, '0')}.png`), '-vf',
+    `scale=${w}:${h}:flags=lanczos,pad=${SLIDE.w}:${SLIDE.h}:${(SLIDE.w - w) / 2}:110:color=${NIGHT}`, '-frames:v', '1', file]);
+  fs.copyFileSync(s.swipe, path.join(dir, '1.png'));
+  card(Math.max(0, r.playAt - 1), path.join(dir, '2.png'));
+  card(r.frames - 1, path.join(dir, '3.png'));
+  fs.copyFileSync(s.why, path.join(dir, '4.png'));
+  fs.copyFileSync(s.close, path.join(dir, '5.png'));
+  console.log(`${path.relative(process.cwd(), dir)}/: 5 slides, ${SLIDE.w} by ${SLIDE.h}`);
 }
 
 main().catch(e => { console.error(e.message || e); process.exit(1); });
