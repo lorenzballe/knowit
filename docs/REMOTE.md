@@ -218,6 +218,7 @@ The knobs this build reads:
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
 | `weekGoal.nudge` | switch | on | — | the evening-before reminder, when the week still needs the next day | `lib/retention/weekly_goal.dart` |
 | `less.hint` | switch | on | — | whether the swipe-down hint ("Not interested?") may show at all | `lib/state/app_state.dart` |
+| `explore.usefulFor` | switch | off | — | the "Useful for: …" shelf on Explore, for a reader who has chosen no skill; off, Explore has no such shelf | `GoalBlock.kShown` (lib/explore/blocks/core/goal_block.dart) |
 | `done.seeAgain` | switch | off | — | "See again" at the start of the row under the finished day's cards; off, the row keeps the dots and the share's mark | `TodayDoneView.kSeeAgain` (lib/screens/today_done_view.dart) |
 | `less.understood` | switch | on | — | whether "we got it" follows enough swipes down on one subject | `lib/state/app_state.dart` |
 | `suggest.weekly` | switch | on | — | whether the weekly suggestion (more of the theme read to the end most) shows on the finished day | `lib/state/app_state.dart` |

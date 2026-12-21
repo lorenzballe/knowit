@@ -12,7 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/data/goals.dart';
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/debug_flags.dart';
-import 'package:astuto/explore/blocks/core/goal_block.dart' show withAimShelf;
+import 'package:astuto/explore/blocks/core/goal_block.dart'
+    show GoalBlock, withAimShelf;
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
@@ -31,6 +32,8 @@ Future<AppState> _app(Map<String, Object> prefs) async {
 }
 
 void main() {
+  setUp(() => GoalBlock.shownForTests = true);
+  tearDown(() => GoalBlock.shownForTests = null);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   final sections = sectionsOf([

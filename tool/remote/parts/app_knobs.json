@@ -41,6 +41,7 @@
   "weekGoal.nudge": {"default": true},
   "less.hint": {"default": true},
   "done.seeAgain": {"default": false},
+  "explore.usefulFor": {"default": false},
   "less.understood": {"default": true},
   "suggest.weekly": {"default": true}
  },
