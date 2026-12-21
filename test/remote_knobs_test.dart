@@ -69,6 +69,7 @@ final List<Object> _declared = [
   TodayDoneView.kWarmBack,
   TodayDoneView.kTallMost,
   TodayDoneView.kFlipLift,
+  TodayDoneView.kFillMost,
   TodayDoneView.kWordsPlain,
   SkillsHubScreen.kLook,
   MiniCourseTile.kCoverLock,
