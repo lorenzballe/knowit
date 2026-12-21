@@ -9979,6 +9979,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get skillCards => 'Tarjetas';
+
+  @override
   String get skillBooks => 'Libros para entrenarla';
 
   @override

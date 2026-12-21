@@ -2281,6 +2281,7 @@
   "skillsHubPick": "훈련할 것 고르기",
   "skillMoves": "훈련하는 것",
   "skillMoveRead": "{n, plural, =0{아직 시작 전} other{{n}장 읽음}}",
+  "skillCards": "카드",
   "skillBooks": "훈련을 위한 책",
   "skillBooksStart": "여기서 시작",
   "skillTrain": "5분 훈련",

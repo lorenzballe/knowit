@@ -10590,6 +10590,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get skillCards => 'Карточки';
+
+  @override
   String get skillBooks => 'Книги для тренировки';
 
   @override

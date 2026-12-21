@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "4a35cee1bace4f7b",
+ "hash": "ad5d8d1eafd8be5a",
  "app": {
   "gate": null,
   "flags": {
@@ -485,6 +485,40 @@
      "ja": "10分から1時間まで。使える時間で選ぼう。",
      "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
      "zh": "从十分钟到一小时：按你有的时间来选。"
+    }
+   },
+   {
+    "id": "skills",
+    "block": "skills",
+    "title": {
+     "en": "Skills",
+     "it": "Abilità",
+     "es": "Habilidades",
+     "fr": "Compétences",
+     "de": "Fähigkeiten",
+     "pt": "Habilidades",
+     "nl": "Vaardigheden",
+     "pl": "Umiejętności",
+     "ru": "Навыки",
+     "tr": "Beceriler",
+     "ja": "スキル",
+     "ko": "스킬",
+     "zh": "技能"
+    },
+    "subtitle": {
+     "en": "The cards, books and courses of each.",
+     "it": "Le carte, i libri e i corsi di ognuna.",
+     "es": "Las tarjetas, los libros y los cursos de cada una.",
+     "fr": "Les cartes, les livres et les cours de chacune.",
+     "de": "Karten, Bücher und Kurse zu jeder.",
+     "pt": "As cartas, os livros e os cursos de cada uma.",
+     "nl": "De kaarten, boeken en cursussen van elk.",
+     "pl": "Karty, książki i kursy do każdej z nich.",
+     "ru": "Карточки, книги и курсы по каждому.",
+     "tr": "Her birinin kartları, kitapları ve kursları.",
+     "ja": "それぞれのカード、本、コース。",
+     "ko": "스킬별 카드, 책, 강좌.",
+     "zh": "每项技能的卡片、书籍和课程。"
     }
    },
    {

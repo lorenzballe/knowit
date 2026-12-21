@@ -9474,6 +9474,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get skillCards => 'カード';
+
+  @override
   String get skillBooks => '鍛えるための本';
 
   @override

@@ -13803,6 +13803,12 @@ abstract class AppLocalizations {
   /// **'{n, plural, =0{Still to discover} =1{1 card read} other{{n} cards read}}'**
   String skillMoveRead(int n);
 
+  /// No description provided for @skillCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get skillCards;
+
   /// Heading over the books chosen for a skill.
   ///
   /// In en, this message translates to:

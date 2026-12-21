@@ -2281,6 +2281,7 @@
   "skillsHubPick": "Ne çalışacağını seç",
   "skillMoves": "Neyi çalıştırır",
   "skillMoveRead": "{n, plural, =0{Keşfedilecek} =1{1 kart okundu} other{{n} kart okundu}}",
+  "skillCards": "Kartlar",
   "skillBooks": "Onu geliştiren kitaplar",
   "skillBooksStart": "Buradan başla",
   "skillTrain": "5 dakika çalış",

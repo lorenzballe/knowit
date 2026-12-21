@@ -2281,6 +2281,7 @@
   "skillsHubPick": "Wähle, was du trainierst",
   "skillMoves": "Was sie trainiert",
   "skillMoveRead": "{n, plural, =0{Noch zu entdecken} =1{1 Karte gelesen} other{{n} Karten gelesen}}",
+  "skillCards": "Karten",
   "skillBooks": "Bücher zum Trainieren",
   "skillBooksStart": "Hier anfangen",
   "skillTrain": "5 Minuten trainieren",

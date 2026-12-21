@@ -21,6 +21,7 @@ import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/retention_live.dart' show RetentionKnobs;
@@ -73,6 +74,7 @@ final List<Object> _declared = [
   TodayDoneView.kFlipHeight,
   TodayDoneView.kFillMost,
   CardPathScreen.kLook,
+  SkillScreen.kPageCards,
   CardPathScreen.kStep,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,

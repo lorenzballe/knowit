@@ -26,6 +26,7 @@ import 'core/other_blocks.dart';
 import 'core/paths_block.dart';
 import 'core/quick_games_block.dart';
 import 'core/shelf_blocks.dart';
+import 'core/skills_row_block.dart';
 import 'core/subject_levels_block.dart';
 import 'core/video_block.dart';
 import 'core/courses_block.dart';
@@ -59,5 +60,6 @@ const List<ExploreBlock> blocks = [
   CoursesBlock(),
   LearnBlock(),
   LearnForBlock(),
+  SkillsRowBlock(),
   EventBlock(),
 ];

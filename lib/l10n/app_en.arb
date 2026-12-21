@@ -10158,6 +10158,7 @@
   "@skillMoves": {"description": "Heading on a skill's page over the reasoning moves it trains."},
   "skillMoveRead": "{n, plural, =0{Still to discover} =1{1 card read} other{{n} cards read}}",
   "@skillMoveRead": {"description": "Under a move on a skill's page: how many of its cards the reader has read.", "placeholders": {"n": {"type": "int"}}},
+  "skillCards": "Cards",
   "skillBooks": "Books to train it",
   "@skillBooks": {"description": "Heading over the books chosen for a skill."},
   "skillBooksStart": "Start here",

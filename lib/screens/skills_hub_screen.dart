@@ -19,6 +19,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../analytics.dart';
+import '../courses/course_progress.dart';
+import '../courses/courses.dart';
+import '../courses/courses_screen.dart' show openCourse;
 import '../data/books.dart';
 import '../data/learn_for.dart';
 import '../data/levels.dart';
@@ -26,18 +29,29 @@ import '../data/pill_bank.dart';
 import '../data/skill_levels.dart';
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
-import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
+import '../explore/blocks/core/books_block.dart'
+    show BookCover, openBookPage, openLibrary;
+import '../explore/blocks/core/learn_block.dart'
+    show LearnCourseCard, LearnRow, MiniCourseTile, learnShelf, openMiniCourses;
+import '../explore/blocks/core/learn_for_block.dart'
+    show coursesForSkill, pathsForSkill;
+import '../explore/blocks/core/paths_block.dart' show CardPath;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../retention/fx.dart' show fitRing;
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
+import '../widgets/explore/card_tiles.dart';
+import '../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../widgets/move_words.dart';
 import '../widgets/skill_score.dart';
 import '../widgets/training.dart' show pickedSkills;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
+import 'card_path_screen.dart';
 import 'deck_viewer_screen.dart';
+import 'pill_list_screen.dart';
 
 /// A skill as the reader stands in it: its score, the level the score has
 /// reached, and how far the next one is.
@@ -164,18 +178,56 @@ class SkillScreen extends StatelessWidget {
     );
   }
 
-  /// Five cards that train the skill, the unread first.
-  List<Pill> _deck() {
-    final List<Pill> all = [
+  /// How many of the skill's cards its page shows in a row, before all of
+  /// them; 0 shows no row.
+  static const RemoteNumber kPageCards = RemoteNumber(
+    'skills.pageCards',
+    fallback: 20,
+    min: 0,
+    max: 40,
+  );
+
+  /// The cards that train the skill, the unread first, those that train it
+  /// most closely before the rest, in the day's own order.
+  List<Pill> _cards() {
+    final List<Pill> fresh = learnForCards(
+      skill,
+      app.today,
+      app.seenIds,
+      count: 1 << 20,
+    );
+    final Set<String> unread = {for (final Pill p in fresh) p.id};
+    // First the ones on the very moves the page names under them.
+    bool move(Pill p) =>
+        p.principle.isReal && skill.moves.contains(p.principle);
+    return [
+      ...fresh.where(move),
+      ...fresh.where((p) => !move(p)),
       for (final Pill p in PillBank.live)
-        if (p.book == null && p.place == null && skill.trains(p)) p,
+        if (p.book == null &&
+            p.place == null &&
+            app.seenIds.contains(p.id) &&
+            !unread.contains(p.id) &&
+            skill.trains(p))
+          p,
     ];
-    final List<Pill> unread = [
-      for (final Pill p in all)
-        if (!app.seenIds.contains(p.id)) p,
-    ];
-    return (unread.length >= 5 ? unread : all).take(5).toList();
   }
+
+  Widget _head(BuildContext context, String name, {Widget? end}) => Row(
+    children: [
+      Expanded(
+        child: Text(
+          name,
+          style: AppText.display(
+            size: 20,
+            weight: FontWeight.w600,
+            color: context.p.ink,
+          ),
+        ),
+      ),
+      ?end,
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +248,13 @@ class SkillScreen extends StatelessWidget {
       skill,
       booksOf(PillBank.live, today: app.today),
     ).take(3).toList();
-    final List<Pill> deck = _deck();
+    final List<Pill> cards = _cards();
+    final List<Pill> deck = cards.take(5).toList();
+    final List<Object> learn = learnShelf(
+      pathsForSkill(skill, today: app.today, read: app.seenIds),
+      coursesForSkill(skill),
+    );
+    CourseProgress.instance.load();
     return ScreenView(
       name: 'skill',
       child: Scaffold(
@@ -204,8 +262,8 @@ class SkillScreen extends StatelessWidget {
         body: Stack(
           children: [
             ListView(
-              padding: EdgeInsets.fromLTRB(20, top + 8, 20, 130),
-              children: [
+              padding: EdgeInsets.fromLTRB(0, top + 8, 0, 130),
+              children: _inset([
                 SizedBox(
                   height: 44,
                   child: Row(
@@ -258,6 +316,46 @@ class SkillScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
                 ),
+                if (cards.isNotEmpty && kPageCards.value > 0) ...[
+                  const SizedBox(height: 26),
+                  _head(
+                    context,
+                    l.skillCards,
+                    end: ShelfLink(
+                      key: const ValueKey('skill-cards-all'),
+                      label: l.learnSeeAll,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PillListScreen(
+                            app: app,
+                            title: l.skillName(skill.name),
+                            line: l.skillLine(skill.name),
+                            pills: cards,
+                            source: 'skill cards',
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _Bleed(
+                    TileRow(
+                      key: const ValueKey('skill-cards'),
+                      size: TileSize.m,
+                      pills: cards.take(kPageCards.value.toInt()).toList(),
+                      isRead: (c) => app.seenIds.contains(c.id),
+                      onOpen: (shelf, c) => openDeckViewer(
+                        context,
+                        app,
+                        shelf,
+                        l.skillName(skill.name),
+                        initialIndex: shelf.indexOf(c),
+                        countsAsRead: true,
+                        source: 'skill',
+                      ),
+                    ),
+                  ),
+                ],
                 if (moves.isNotEmpty) ...[
                   const SizedBox(height: 24),
                   Text(
@@ -280,6 +378,23 @@ class SkillScreen extends StatelessWidget {
                       children: [
                         for (final Principle m in moves)
                           _MoveRow(
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => PillListScreen(
+                                  app: app,
+                                  title: moveName(l, m),
+                                  line: moveLine(l, m),
+                                  pills: [
+                                    for (final Pill c in PillBank.live)
+                                      if (c.principle == m &&
+                                          c.book == null &&
+                                          c.place == null)
+                                        c,
+                                  ],
+                                  source: 'move cards',
+                                ),
+                              ),
+                            ),
                             name: moveName(l, m),
                             line: moveLine(l, m),
                             read: readOf(m),
@@ -291,13 +406,24 @@ class SkillScreen extends StatelessWidget {
                 ],
                 if (books.isNotEmpty) ...[
                   const SizedBox(height: 24),
-                  Text(
-                    l.skillBooks,
-                    style: AppText.display(
-                      size: 20,
-                      weight: FontWeight.w600,
-                      color: p.ink,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.skillBooks,
+                          style: AppText.display(
+                            size: 20,
+                            weight: FontWeight.w600,
+                            color: p.ink,
+                          ),
+                        ),
+                      ),
+                      ShelfLink(
+                        key: const ValueKey('skill-books-all'),
+                        label: l.booksSeeAll,
+                        onTap: () => openLibrary(context, app),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 14),
                   LayoutBuilder(
@@ -323,7 +449,45 @@ class SkillScreen extends StatelessWidget {
                     },
                   ),
                 ],
-              ],
+                if (learn.isNotEmpty) ...[
+                  const SizedBox(height: 28),
+                  _head(
+                    context,
+                    l.learnMiniTitle,
+                    end: ShelfLink(
+                      key: const ValueKey('skill-courses-all'),
+                      label: l.learnSeeAll,
+                      onTap: () => openMiniCourses(context, app),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  _Bleed(
+                    LearnRow(
+                      height: MiniCourseTile.heightFor(context),
+                      count: learn.length,
+                      builder: (context, i) => switch (learn[i]) {
+                        final Course c => LearnCourseCard(
+                          course: c,
+                          onTap: () => openCourse(context, c),
+                        ),
+                        final Object o => MiniCourseTile(
+                          path: o as CardPath,
+                          read: o.cards
+                              .where((c) => app.seenIds.contains(c.id))
+                              .length,
+                          locked: !app.isPlus,
+                          onTap: () => CardPathScreen.open(
+                            context,
+                            app,
+                            o,
+                            from: 'skill',
+                          ),
+                        ),
+                      },
+                    ),
+                  ),
+                ],
+              ]),
             ),
             if (deck.isNotEmpty)
               Positioned(
@@ -380,8 +544,30 @@ class SkillScreen extends StatelessWidget {
   }
 }
 
+/// A row that runs to the edges of the screen, on a page whose words keep to
+/// its gutter.
+class _Bleed extends StatelessWidget {
+  const _Bleed(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
+}
+
+List<Widget> _inset(List<Widget> all) => [
+  for (final Widget w in all)
+    w is _Bleed
+        ? w
+        : Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: w,
+          ),
+];
+
 class _MoveRow extends StatelessWidget {
   const _MoveRow({
+    required this.onTap,
     required this.name,
     required this.line,
     required this.read,
@@ -392,70 +578,75 @@ class _MoveRow extends StatelessWidget {
   final String line;
   final int read;
   final Skill skill;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
     final l = context.l10n;
     final bool met = read > 0;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 34,
-            height: 34,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: met
-                  ? skill.hues.first
-                  : p.ink.withValues(alpha: p.isDark ? 0.08 : 0.06),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: met
+                    ? skill.hues.first
+                    : p.ink.withValues(alpha: p.isDark ? 0.08 : 0.06),
+              ),
+              child: Icon(
+                met ? Icons.check_rounded : Icons.north_east_rounded,
+                size: 18,
+                color: met ? skill.onHues : p.inkMuted,
+              ),
             ),
-            child: Icon(
-              met ? Icons.check_rounded : Icons.north_east_rounded,
-              size: 18,
-              color: met ? skill.onHues : p.inkMuted,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: AppText.body(
+                      size: 15,
+                      weight: FontWeight.w700,
+                      color: p.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    line,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 13.5,
+                      height: 1.35,
+                      color: p.inkMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    l.skillMoveRead(read),
+                    style: AppText.body(
+                      size: 12,
+                      weight: FontWeight.w600,
+                      color: met ? skill.mark(p.isDark) : p.inkFaint,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: AppText.body(
-                    size: 15,
-                    weight: FontWeight.w700,
-                    color: p.ink,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  line,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 13.5,
-                    height: 1.35,
-                    color: p.inkMuted,
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  l.skillMoveRead(read),
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w600,
-                    color: met ? skill.mark(p.isDark) : p.inkFaint,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

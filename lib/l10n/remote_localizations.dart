@@ -9468,6 +9468,9 @@ class RemoteLocalizations extends AppLocalizations {
       _base.skillMoveRead(n);
 
   @override
+  String get skillCards => _words.text('skillCards') ?? _base.skillCards;
+
+  @override
   String get skillBooks => _words.text('skillBooks') ?? _base.skillBooks;
 
   @override

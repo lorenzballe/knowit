@@ -24,11 +24,13 @@ import '../../../screens/card_path_screen.dart';
 import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
+import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../../widgets/premium.dart';
 import '../../../widgets/scaled_text.dart';
 import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
+import 'learn_block.dart' show openMiniCourses;
 
 /// How many cards a path holds.
 const int kPathLength = 10;
@@ -196,6 +198,11 @@ class PathsBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
+      trailing: ShelfLink(
+        key: const ValueKey('paths-all'),
+        label: context.l10n.learnSeeAll,
+        onTap: () => openMiniCourses(context, app, subject: host.subject),
+      ),
       child: SizedBox(
         height: _PathTile.height,
         child: ListView.separated(
