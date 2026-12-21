@@ -392,7 +392,8 @@ class ThemesTest(unittest.TestCase):
             {k: v for k, v in live["themes"].items() if not k.startswith("_")},
             {"unmask": {"off": True}},
         )
-        self.assertEqual([k for k in live["rota"] if not k.startswith("_")], [])
+        # One themed row a day, not three (owner, 21 December 2026).
+        self.assertEqual({k: v for k, v in live["rota"].items() if not k.startswith("_")}, {"perDay": 1})
         self.assertEqual(live["events"], [])
 
 
