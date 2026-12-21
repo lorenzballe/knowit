@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart'
@@ -70,6 +71,8 @@ final List<Object> _declared = [
   TodayDoneView.kTallMost,
   TodayDoneView.kFlipLift,
   TodayDoneView.kFillMost,
+  CardPathScreen.kLook,
+  CardPathScreen.kStep,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,
   TodayDoneView.kWordsAnswer,

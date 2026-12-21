@@ -84,6 +84,42 @@
         "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
         "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
         "zh": "选一个主题，每次几张卡片，深入下去。"
+      },
+      "subjectPages": false
+    },
+    {
+      "id": "learn",
+      "block": "learn",
+      "books": false,
+      "title": {
+        "en": "Learn",
+        "it": "Impara",
+        "de": "Lernen",
+        "es": "Aprende",
+        "fr": "Apprendre",
+        "pt": "Aprende",
+        "nl": "Leren",
+        "pl": "Ucz się",
+        "ru": "Учиться",
+        "tr": "Öğren",
+        "ja": "学ぶ",
+        "ko": "배우기",
+        "zh": "学习"
+      },
+      "subtitle": {
+        "en": "From ten minutes to an hour: pick by the time you have.",
+        "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
+        "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
+        "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
+        "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
+        "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
+        "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
+        "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
+        "ru": "От десяти минут до часа: выбирай по свободному времени.",
+        "tr": "On dakikadan bir saate: vaktine göre seç.",
+        "ja": "10分から1時間まで。使える時間で選ぼう。",
+        "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
+        "zh": "从十分钟到一小时：按你有的时间来选。"
       }
     },
     {
@@ -474,41 +510,6 @@
     {
       "id": "top",
       "block": "top"
-    },
-    {
-      "id": "learn",
-      "block": "learn",
-      "books": false,
-      "title": {
-        "en": "Learn",
-        "it": "Impara",
-        "de": "Lernen",
-        "es": "Aprende",
-        "fr": "Apprendre",
-        "pt": "Aprende",
-        "nl": "Leren",
-        "pl": "Ucz się",
-        "ru": "Учиться",
-        "tr": "Öğren",
-        "ja": "学ぶ",
-        "ko": "배우기",
-        "zh": "学习"
-      },
-      "subtitle": {
-        "en": "From ten minutes to an hour: pick by the time you have.",
-        "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
-        "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
-        "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
-        "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
-        "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
-        "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
-        "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
-        "ru": "От десяти минут до часа: выбирай по свободному времени.",
-        "tr": "On dakikadan bir saate: vaktine göre seç.",
-        "ja": "10分から1時間まで。使える時間で選ぼう。",
-        "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
-        "zh": "从十分钟到一小时：按你有的时间来选。"
-      }
     },
     {
       "id": "courses",

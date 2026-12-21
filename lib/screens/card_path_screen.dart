@@ -11,8 +11,11 @@
 /// viewer, a card at a time, from the card tapped.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
+import '../remote/knobs.dart';
 import '../analytics.dart';
 import '../courses/courses.dart';
 import '../courses/cover.dart' show ShelfCover;
@@ -40,6 +43,23 @@ class CardPathScreen extends StatelessWidget {
 
   final AppState app;
   final CardPath path;
+
+  /// How a course's cards are laid out: 1, a list of rows; 2, stations
+  /// along a winding trail, as the long courses once were (`path.look`).
+  static const RemoteNumber kLook = RemoteNumber(
+    'path.look',
+    fallback: 2,
+    min: 1,
+    max: 2,
+  );
+
+  /// The room a station takes on the trail, in points (`path.step`).
+  static const RemoteNumber kStep = RemoteNumber(
+    'path.step',
+    fallback: 104,
+    min: 84,
+    max: 140,
+  );
 
   /// Opens [path]'s page, from wherever a path is shown.
   static Future<void> open(
@@ -216,18 +236,28 @@ class CardPathScreen extends StatelessWidget {
                 children: [
                   _Head(path: path, style: style, read: read),
                   const SizedBox(height: 14),
-                  for (int i = 0; i < path.cards.length; i++)
-                    _Row(
-                      key: ValueKey('path-card-$i'),
-                      index: i,
-                      pill: path.cards[i],
+                  if (kLook.value == 2)
+                    _Trail(
+                      cards: path.cards,
                       style: style,
-                      read: read[i],
-                      open: open(i),
-                      next: i == next,
-                      free: !plus && i < kPathFree,
-                      onTap: () => _read(context, i),
-                    ),
+                      read: read,
+                      open: open,
+                      next: next,
+                      onTap: (i) => _read(context, i),
+                    )
+                  else
+                    for (int i = 0; i < path.cards.length; i++)
+                      _Row(
+                        key: ValueKey('path-card-$i'),
+                        index: i,
+                        pill: path.cards[i],
+                        style: style,
+                        read: read[i],
+                        open: open(i),
+                        next: i == next,
+                        free: !plus && i < kPathFree,
+                        onTap: () => _read(context, i),
+                      ),
                   // The theme goes on: the next part, from here on either plan.
                   if (deeper != null && (next != null || !plus)) ...[
                     const SizedBox(height: 12),
@@ -598,5 +628,201 @@ class _Deeper extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// The course's cards as stations along a winding trail: a round mark
+/// each, joined by a dashed line, the card's question beside it on the
+/// side with more room; the one to go on with larger, ringed in the
+/// subject's colour.
+class _Trail extends StatelessWidget {
+  const _Trail({
+    required this.cards,
+    required this.style,
+    required this.read,
+    required this.open,
+    required this.next,
+    required this.onTap,
+  });
+
+  final List<Pill> cards;
+  final TopicStyle style;
+  final List<bool> read;
+  final bool Function(int) open;
+  final int? next;
+  final ValueChanged<int> onTap;
+
+  /// Where station [i] stands across the page, 0 to 1.
+  static double _across(int i) => 0.5 + 0.27 * math.sin(i * 1.05 + 0.4);
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final double step = CardPathScreen.kStep.value.toDouble();
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double w = box.maxWidth;
+        Offset at(int i) =>
+            Offset(34 + (w - 68) * _across(i), step * i + step / 2);
+        return SizedBox(
+          height: step * cards.length,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _TrailLine(
+                    points: [for (int i = 0; i < cards.length; i++) at(i)],
+                    done: read,
+                    colour: style.color,
+                    rest: p.ink.withValues(alpha: p.isDark ? 0.22 : 0.18),
+                  ),
+                ),
+              ),
+              for (int i = 0; i < cards.length; i++)
+                _station(context, i, at(i), w),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _station(BuildContext context, int i, Offset c, double w) {
+    final Palette p = context.p;
+    final bool isNext = i == next;
+    final bool isRead = read[i];
+    final bool isOpen = open(i);
+    final double size = isNext ? 62 : 50;
+    final bool right = c.dx < w / 2;
+    final double room = (right ? w - c.dx : c.dx) - size / 2 - 12;
+    final Color fill = isRead || isNext
+        ? style.color
+        : Color.alphaBlend(
+            style.color.withValues(alpha: p.isDark ? 0.16 : 0.12),
+            p.surfaceRaised,
+          );
+    final Color on = isRead || isNext
+        ? style.ink
+        : (p.isDark ? style.color : p.ink);
+    final Widget mark = isRead
+        ? Icon(Icons.check_rounded, size: 24, color: on)
+        : !isOpen
+        ? Icon(Icons.lock_outline_rounded, size: 19, color: p.inkMuted)
+        : Text(
+            '${i + 1}',
+            style: AppText.display(
+              size: isNext ? 24 : 19,
+              weight: FontWeight.w600,
+              color: on,
+            ),
+          );
+    final Widget disc = Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: fill,
+        shape: BoxShape.circle,
+        boxShadow: isNext
+            ? [
+                BoxShadow(
+                  color: style.color.withValues(alpha: 0.3),
+                  blurRadius: 0,
+                  spreadRadius: 6,
+                ),
+              ]
+            : null,
+      ),
+      child: mark,
+    );
+    final Widget words = SizedBox(
+      width: room,
+      child: Text(
+        cards[i].question,
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        textAlign: right ? TextAlign.left : TextAlign.right,
+        style: AppText.body(
+          size: 13.5,
+          weight: isNext ? FontWeight.w700 : FontWeight.w600,
+          height: 1.25,
+          color: isNext ? p.ink : p.inkMuted,
+        ),
+      ),
+    );
+    return Positioned(
+      key: ValueKey('path-card-$i'),
+      left: right ? c.dx - size / 2 : c.dx - size / 2 - 12 - room,
+      top: c.dy - 40,
+      height: 80,
+      child: Semantics(
+        button: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => onTap(i),
+          child: Row(
+            children: right
+                ? [disc, const SizedBox(width: 12), words]
+                : [words, const SizedBox(width: 12), disc],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The dashed line from station to station, in the subject's colour as
+/// far as the reader has come.
+class _TrailLine extends CustomPainter {
+  _TrailLine({
+    required this.points,
+    required this.done,
+    required this.colour,
+    required this.rest,
+  });
+
+  final List<Offset> points;
+  final List<bool> done;
+  final Color colour;
+  final Color rest;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (int i = 0; i + 1 < points.length; i++) {
+      final Offset a = points[i], b = points[i + 1];
+      final Path path = Path()
+        ..moveTo(a.dx, a.dy)
+        ..cubicTo(a.dx, (a.dy + b.dy) / 2, b.dx, (a.dy + b.dy) / 2, b.dx, b.dy);
+      final Paint paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..strokeCap = StrokeCap.round
+        ..color = done[i] && done[i + 1] ? colour : rest;
+      for (final metric in path.computeMetrics()) {
+        for (double d = 0; d < metric.length; d += 16) {
+          canvas.drawPath(
+            metric.extractPath(d, math.min(d + 7, metric.length)),
+            paint,
+          );
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TrailLine old) =>
+      old.points.length != points.length ||
+      old.colour != colour ||
+      old.rest != rest ||
+      !_same(old.done, done) ||
+      (points.isNotEmpty && old.points.last != points.last);
+
+  static bool _same(List<bool> a, List<bool> b) {
+    if (a.length != b.length) return false;
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 }
