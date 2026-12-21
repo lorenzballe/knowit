@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612211805,
- "built": "2026-12-21T18:05:06Z",
+ "version": 202612211829,
+ "built": "2026-12-21T18:29:21Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -54330,49 +54330,6 @@
    "disabled": true
   },
   {
-   "id": "history-celluloid-fire",
-   "topic": "history",
-   "genre": "history.revolutions",
-   "strand": "history.revolutions.industrial",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "conditional",
-   "question": "Why was celluloid, the first plastic, so dangerous to make?",
-   "answer": "In 1863 American inventor John Wesley Hyatt created celluloid, the first ancestor of plastic. It was revolutionary, but it caught fire so easily that making it was very risky. The danger was its extreme flammability, not poison gas or shattering.",
-   "move": "The first plastic was a breakthrough and a fire hazard at once.",
-   "keywords": [
-    "celluloid",
-    "john wesley hyatt",
-    "plastic",
-    "flammability",
-    "factory fire"
-   ],
-   "era": "nineteenth",
-   "region": "americas",
-   "hook": "paradox",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Multiple-choice question asking why celluloid, the first plastic, was so dangerous to make. Four options: it gave off poison gas, it caught fire extremely easily, it shattered like glass, or it was extremely flammable. The reader picks the danger, then watches a workshop.",
-    "page": "pages/history-celluloid-fire.html?v=464968fc27a7",
-    "bytes": 8789,
-    "thumbs": {
-     "front": "thumbs/history-celluloid-fire-front.webp?v=26b792ceb82c",
-     "back": "thumbs/history-celluloid-fire-back.webp?v=26b792ceb82c"
-    }
-   },
-   "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=MRju0pJp3mk&t=51s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "history-challenger-missing-flights",
    "topic": "history",
    "genre": "history.decisions_that_changed_history",
@@ -60527,49 +60484,6 @@
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=l4RqFtMYvjo&t=448s",
    "written": "2026-11-03"
-  },
-  {
-   "id": "history-nsa-gold-codes",
-   "topic": "history",
-   "genre": "history.decisions_that_changed_history",
-   "strand": "history.decisions_that_changed_history.leaders_under_pressure",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "Who makes the secret codes a US president needs to order a nuclear launch?",
-   "answer": "The NSA makes them. To order a launch, the president must first pass an authentication. The NSA generates the Gold Codes and prints them on a plastic card he carries.",
-   "move": "A proof of identity is only worth something if someone else wrote it.",
-   "keywords": [
-    "gold codes",
-    "nuclear launch codes",
-    "nsa",
-    "president",
-    "launch order"
-   ],
-   "era": "recent",
-   "region": "americas",
-   "hook": "mechanism",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Question asking who makes the secret Gold Codes a US president needs to order a nuclear launch. The reader taps who they think writes them, then rates how sure they are.",
-    "page": "pages/history-nsa-gold-codes.html?v=d8249c16996b",
-    "bytes": 14959,
-    "thumbs": {
-     "front": "thumbs/history-nsa-gold-codes-front.webp?v=8708656ebe80",
-     "back": "thumbs/history-nsa-gold-codes-back.webp?v=8708656ebe80"
-    }
-   },
-   "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
-   "reference": "https://www.youtube.com/watch?v=l4RqFtMYvjo&t=107s",
-   "written": "2026-11-08"
   },
   {
    "id": "history-old-maps-1",
@@ -94739,49 +94653,6 @@
    "written": "2026-10-07"
   },
   {
-   "id": "life-inch-of-pay",
-   "topic": "life",
-   "genre": "life.work_and_career",
-   "strand": "life.work_and_career.choosing_work",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Does every inch of height add to your pay?",
-   "answer": "Four big US and UK studies found each inch of height was worth about $789 a year, so a 6′0″ person averages about $5,523 more a year than a 5′5″ colleague. Others rate tall people higher, across 45 studies. For men, height at 16 seems to predict adult pay, not later growth.",
-   "move": "For men, the inches that pay may be those you had at 16, not now.",
-   "keywords": [
-    "height",
-    "pay",
-    "wages",
-    "teenagers",
-    "first impressions"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "number",
-   "mood": "sober",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Interactive card asking whether each inch of height adds to pay. It compares a 6′0″ person with a 5′5″ colleague, showing about $5,523 a year more on average and $166,000 over 30 years. A draggable pencil marks height on a door frame.",
-    "page": "pages/life-inch-of-pay.html?v=bf24d8d8d604",
-    "bytes": 15657,
-    "thumbs": {
-     "front": "thumbs/life-inch-of-pay-front.webp?v=eb610b02798e",
-     "back": "thumbs/life-inch-of-pay-back.webp?v=eb610b02798e"
-    }
-   },
-   "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
-   "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
-   "written": "2026-11-03"
-  },
-  {
    "id": "life-inversion-1",
    "topic": "life",
    "genre": "life.clear_thinking",
@@ -107330,49 +107201,6 @@
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=48sCx-wBs34&t=514s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "maths-uncountable-bus",
-   "topic": "maths",
-   "genre": "maths.puzzles",
-   "strand": "maths.puzzles.paradoxes",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What is the significance of saying the bus has uncountably many people?",
-   "answer": "Calling the bus's passengers uncountable means they cannot be paired one-to-one with 1, 2, 3, so no seating plan can work. Whatever plan the manager tries, someone is left with no room. Some infinities are bigger than others, and this is the bigger kind. Holding the button lets you try handing out rooms yourself.",
-   "move": "Uncountable means: pair them with 1, 2, 3… and someone is always left over.",
-   "keywords": [
-    "infinite hotel",
-    "uncountable infinity",
-    "hotel manager",
-    "bus",
-    "veritasium"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "paradox",
-   "mood": "playful",
-   "numeracy": 2,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Interactive card with a hold-to-run button. A bus carries uncountably many people to a hotel with no room for all. Hold the button to hand out rooms and see whether everyone can be housed.",
-    "page": "pages/maths-uncountable-bus.html?v=9f6f56d14a3d",
-    "bytes": 15043,
-    "thumbs": {
-     "front": "thumbs/maths-uncountable-bus-front.webp?v=7839eaadbbc8",
-     "back": "thumbs/maths-uncountable-bus-back.webp?v=7839eaadbbc8"
-    }
-   },
-   "source": "Veritasium, “How An Infinite Hotel Ran Out Of Room” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=OxGsU8oIWjY",
    "written": "2026-11-03"
   },
   {
@@ -143265,49 +143093,6 @@
    "source_kind": "paper",
    "reference": "Byars, Ewbank, Govindaraju & Stearns, Natural selection in a contemporary human population, Proceedings of the National Academy of Sciences, 2010, doi:10.1073/pnas.0906199106",
    "written": "2026-10-03"
-  },
-  {
-   "id": "nature-ice-age-italy",
-   "topic": "nature",
-   "genre": "nature.climate",
-   "strand": "nature.climate.greenhouse_effect",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "During the last ice age, which of Italy's sea gaps were land?",
-   "answer": "Sicily, Calabria, Sardinia and Corsica were connected as one large island because sea levels were far lower. Lowering the sea joins islands up, so the gaps that now separate them were dry land.",
-   "move": "Coasts aren't fixed: lower the sea and islands join up.",
-   "keywords": [
-    "italy",
-    "sicily",
-    "sardinia",
-    "corsica",
-    "ice-age"
-   ],
-   "era": "ancient",
-   "region": "europe",
-   "hook": "puzzle",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A map of Italy's sea gaps. The reader taps the gaps they think were dry land during the last ice age, then drags down to drain the sea and see which gaps were land.",
-    "page": "pages/nature-ice-age-italy.html?v=bfde84d95f2b",
-    "bytes": 23178,
-    "thumbs": {
-     "front": "thumbs/nature-ice-age-italy-front.webp?v=4bcadc4d3f7e",
-     "back": "thumbs/nature-ice-age-italy-back.webp?v=4bcadc4d3f7e"
-    }
-   },
-   "source": "Geopop, “La Sicilia non era un'isola e Sardegna e Corsica si toccavano: l'ultima era glaciale in Italia” (YouTube, 2023)",
-   "reference": "https://www.youtube.com/watch?v=JM-n3IqZRCo",
-   "written": "2026-11-04"
   },
   {
    "id": "nature-insect-decline-1",
@@ -181568,49 +181353,6 @@
    "written": "2026-10-03"
   },
   {
-   "id": "psychology-gaze-limit",
-   "topic": "psychology",
-   "genre": "psychology.other_people",
-   "strand": "psychology.other_people.reading_faces",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How long can you hold a stranger’s gaze before it feels too long?",
-   "answer": "A stranger's gaze feels right for about 3 seconds. Past 5 seconds, nine in ten people find it too long. The figures come from Binetti et al., \"Pupil dilation as an index of preferred mutual gaze duration\", Royal Society Open Science, 2016.",
-   "move": "A stranger’s gaze feels right for about 3 s.",
-   "keywords": [
-    "eye contact",
-    "stranger",
-    "gaze",
-    "train",
-    "social comfort"
-   ],
-   "era": "recent",
-   "region": "none",
-   "hook": "number",
-   "mood": "practical",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Eye contact card. A stranger on a train looks up at you after you tap Start. Tap again when their gaze feels too long. Shows that about 3 seconds feels right and that past 5 seconds nine in ten people find it too long.",
-    "page": "pages/psychology-gaze-limit.html?v=a5195b920aa7",
-    "bytes": 18306,
-    "thumbs": {
-     "front": "thumbs/psychology-gaze-limit-front.webp?v=2f118054a152",
-     "back": "thumbs/psychology-gaze-limit-back.webp?v=2f118054a152"
-    }
-   },
-   "source": "Diventare Strong, “Come Avere Uno Sguardo Penetrante Incisivo e Intrigante” (YouTube, 2016)",
-   "reference": "https://www.youtube.com/watch?v=S83J-bYz060",
-   "written": "2026-11-03"
-  },
-  {
    "id": "psychology-gentle-slope-frame",
    "topic": "psychology",
    "genre": "psychology.bias",
@@ -189193,50 +188935,6 @@
    "written": "2026-11-07"
   },
   {
-   "id": "psychology-the-open-door",
-   "topic": "psychology",
-   "genre": "psychology.emotions",
-   "strand": "psychology.emotions.fear",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "One view: show what makes you odd, even if most people leave?",
-   "answer": "Hiding an odd trait puts no one off, but it also never draws the people searching for exactly that. Many traits push away far more people than they pull in, and many large audiences are built on being easy to relate to. The page presents this as one view, not a settled answer.",
-   "move": "Is what I hide rare and wanted, or only rare?",
-   "keywords": [
-    "audience",
-    "niche",
-    "uniqueness",
-    "creators",
-    "youtube"
-   ],
-   "era": "recent",
-   "region": "none",
-   "hook": "paradox",
-   "mood": "sober",
-   "numeracy": 0,
-   "abstraction": "mixed",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A card titled 'The open door' asks how far you would open up odd traits to an audience. A draggable control sets how far you would open the door, then you commit. It sets out a case for showing unusual traits and a case against, then asks whether what you hide is rare and wanted, or only rare.",
-    "graded": false,
-    "page": "pages/psychology-the-open-door.html?v=d000ba43aa34",
-    "bytes": 13417,
-    "thumbs": {
-     "front": "thumbs/psychology-the-open-door-front.webp?v=af8d24eaebf4",
-     "back": "thumbs/psychology-the-open-door-back.webp?v=af8d24eaebf4"
-    }
-   },
-   "source": "Diventare Strong, “Esci alla Scoperto: Basta PAURA di Mostrarti!” (YouTube, 2024)",
-   "reference": "https://www.youtube.com/watch?v=V4vPy9iy9aA&t=1019s",
-   "written": "2026-11-07"
-  },
-  {
    "id": "psychology-tiny-habits-1",
    "topic": "psychology",
    "genre": "psychology.habits",
@@ -193383,48 +193081,6 @@
    },
    "source": "Geopop, “Come funziona il Canadair e quando interviene nelle missioni antincendio?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=ABswZpkL2SY&t=268s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-caps-bottles-sorting",
-   "topic": "science",
-   "genre": "science.materials",
-   "strand": "science.materials.plastics",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "Why are caps and bottles sorted apart if they're the same plastic?",
-   "answer": "Caps and bottles can both be PET, but a cap may contain additives such as aluminium or glass fillers. If the two were mixed, those additives would contaminate the recycled bottle plastic. Plants therefore sort by product: caps with caps, bottles with bottles.",
-   "move": "Same plastic isn't the same recipe: additives decide what melts together.",
-   "keywords": [
-    "pet",
-    "bottle caps",
-    "additives",
-    "recycling plants"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "mechanism",
-   "mood": "practical",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Card asks why caps and bottles are sorted apart when both are PET. The reader drags a cap flake into the bottle bin. Text says caps may hold additives like aluminium or glass fillers that would contaminate recycled bottle plastic.",
-    "page": "pages/science-caps-bottles-sorting.html?v=1a874108b668",
-    "bytes": 10832,
-    "thumbs": {
-     "front": "thumbs/science-caps-bottles-sorting-front.webp?v=320c6ba74b0b",
-     "back": "thumbs/science-caps-bottles-sorting-back.webp?v=320c6ba74b0b"
-    }
-   },
-   "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=WALo6GLp_to&t=217s",
    "written": "2026-11-03"
   },
   {
@@ -210250,92 +209906,6 @@
    "written": "2026-09-26"
   },
   {
-   "id": "science-reynolds-goes-up",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "Keep viscosity fixed. Make the liquid denser and faster. What happens to the flow?",
-   "answer": "Denser and faster both push the same way: with viscosity fixed, raising either one lifts the Reynolds number, so the flow turns chaotic. That ratio is the Reynolds number, and raising any term on top climbs toward turbulence.",
-   "move": "Ask which side of the ratio a change sits on.",
-   "keywords": [
-    "reynolds number",
-    "turbulence",
-    "laminar flow",
-    "viscosity",
-    "pipe"
-   ],
-   "era": "nineteenth",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Interactive card asking what fluid flow does when density or speed rises while viscosity stays fixed. Choices are smooth or chaotic, plus a confidence picker. The revealed answer is chaotic, because both changes push the Reynolds number up.",
-    "page": "pages/science-reynolds-goes-up.html?v=957c98221b0b",
-    "bytes": 13324,
-    "thumbs": {
-     "front": "thumbs/science-reynolds-goes-up-front.webp?v=0031c6d9e5c5",
-     "back": "thumbs/science-reynolds-goes-up-back.webp?v=0031c6d9e5c5"
-    }
-   },
-   "source": "Geopop, “FLUSSO LAMINARE STAZIONARIO - Ecco la spiegazione scientifica e l'esperimento in casa” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=I3IpKEtWqvU&t=152s",
-   "written": "2026-11-06"
-  },
-  {
-   "id": "science-rift-to-ocean",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.energy",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How does a continent splitting in two make an ocean?",
-   "answer": "An ocean starts when a continent cracks and the sea moves into the gap. As the two halves drift apart over millions of years, a chain of volcanoes along the middle builds new sea floor. That new floor is what makes it an ocean rather than a sea, as the Red Sea is.",
-   "move": "An ocean starts as a continent torn in two, flooded by the sea, with volcanoes building its floor.",
-   "keywords": [
-    "red sea",
-    "continental rift",
-    "ocean formation",
-    "volcanoes",
-    "sea floor"
-   ],
-   "era": "timeless",
-   "region": "world",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A time-lapse illustration of a continent breaking apart, with sea water flooding the gap between the halves. A brass dial lets the reader run time forward through millions of years.",
-    "page": "pages/science-rift-to-ocean.html?v=41b96593c032",
-    "bytes": 31712,
-    "thumbs": {
-     "front": "thumbs/science-rift-to-ocean-front.webp?v=e3de7ea14346",
-     "back": "thumbs/science-rift-to-ocean-back.webp?v=e3de7ea14346"
-    }
-   },
-   "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=6_AkkpTNgLY&t=73s",
-   "written": "2026-11-04"
-  },
-  {
    "id": "science-risk-in-numbers-1",
    "topic": "science",
    "genre": "science.numbers_and_chance",
@@ -213414,57 +212984,6 @@
    "written": "2026-11-03"
   },
   {
-   "id": "science-teflon-vs-pfoa",
-   "topic": "science",
-   "genre": "science.materials",
-   "strand": "science.materials.plastics",
-   "kind": "page",
-   "difficulty": "hard",
-   "principle": "reflection",
-   "question": "Swallow Teflon and you're pretty safe. Not so with the chemicals used to make it. Why?",
-   "answer": "Teflon's chains are too big to be absorbed, so swallowed Teflon is flushed out. Processing aids like PFOA or GenX are 5 to 10 carbons long and can enter the blood. Perfluoroalkyl acids, the most common, can bind to blood proteins and travel anywhere in the body.",
-   "move": "A chemical can only harm what it reaches, and here size decides whether it gets in.",
-   "keywords": [
-    "teflon",
-    "pfoa",
-    "cookware",
-    "bloodstream",
-    "proteins"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "mechanism",
-   "mood": "sober",
-   "numeracy": 1,
-   "abstraction": "mixed",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "A tappable size comparison: a long Teflon chain, too big to enter the blood, beside a short processing aid like PFOA, 5 to 10 carbons long. The reader taps to grow the processing aid to the length they think it is.",
-    "page": "pages/science-teflon-vs-pfoa.html?v=56944d9fa479",
-    "bytes": 19753,
-    "thumbs": {
-     "front": "thumbs/science-teflon-vs-pfoa-front.webp?v=459af86489e7",
-     "back": "thumbs/science-teflon-vs-pfoa-back.webp?v=459af86489e7",
-     "ringed": {
-      "front": "thumbs/science-teflon-vs-pfoa-ringed-front.webp?v=6883a434c86e",
-      "back": "thumbs/science-teflon-vs-pfoa-ringed-back.webp?v=6883a434c86e"
-     },
-     "ringed_day": {
-      "front": "thumbs/science-teflon-vs-pfoa-ringed-day-front.webp?v=6883a434c86e",
-      "back": "thumbs/science-teflon-vs-pfoa-ringed-day-back.webp?v=6883a434c86e"
-     }
-    }
-   },
-   "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=2024s",
-   "written": "2026-11-08"
-  },
-  {
    "id": "science-telephoto-steep-bridge",
    "topic": "science",
    "genre": "science.light_and_colour",
@@ -214440,50 +213959,6 @@
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=4cJ9IdeTZ2A&t=135s",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "science-truck-car-forces",
-   "topic": "science",
-   "genre": "science.physics",
-   "strand": "science.physics.why_things_fall",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "none",
-   "question": "When a truck hits a car, which one pushes harder?",
-   "answer": "The truck and the car push each other exactly equally hard. At every instant the truck pushes the car just as hard as the car pushes the truck, whatever their size. The car's speed changes far more only because it has far less mass to move.",
-   "move": "Forces come in equal, opposite pairs; mass only decides who moves more.",
-   "keywords": [
-    "newton",
-    "truck",
-    "car",
-    "collision",
-    "third law"
-   ],
-   "era": "early_modern",
-   "region": "none",
-   "hook": "misconception",
-   "mood": "playful",
-   "numeracy": 0,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Question card: in a truck-and-car crash, which one pushes harder? Three choices: the truck, they push equally, or the car. The reader picks one, then rates how sure they are. Holding reveals that the forces are exactly equal.",
-    "graded": false,
-    "page": "pages/science-truck-car-forces.html?v=7eb4c5060f17",
-    "bytes": 11307,
-    "thumbs": {
-     "front": "thumbs/science-truck-car-forces-front.webp?v=b72174f07d51",
-     "back": "thumbs/science-truck-car-forces-back.webp?v=b72174f07d51"
-    }
-   },
-   "source": "Veritasium, “Three Incorrect Laws of Motion” (YouTube, 2011)",
-   "reference": "https://www.youtube.com/watch?v=Yf0BN0kq7OU&t=100s",
    "written": "2026-11-03"
   },
   {
@@ -243438,49 +242913,6 @@
    "disabled": true
   },
   {
-   "id": "technology-archimedes-bridge-buoyancy",
-   "topic": "technology",
-   "genre": "technology.old_machines",
-   "strand": "technology.old_machines.why_some_tech_wins",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How does the Archimedes bridge let the sea carry its weight?",
-   "answer": "Underwater, the tunnel pushes water aside. That displaced water pushes up with a force equal to its own weight, so the pillars only carry what is left.",
-   "move": "Anything underwater is pushed up by the weight of the water it moves aside.",
-   "keywords": [
-    "archimedes",
-    "buoyancy",
-    "messina",
-    "strait of messina",
-    "submerged tunnel"
-   ],
-   "era": "recent",
-   "region": "europe",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "mixed",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A diagram of a bridge tunnel under a draggable sea level. The reader drags the sea up until the tunnel is fully underwater, then reads how the displaced water pushes back on the structure.",
-    "page": "pages/technology-archimedes-bridge-buoyancy.html?v=4755484c1727",
-    "bytes": 9462,
-    "thumbs": {
-     "front": "thumbs/technology-archimedes-bridge-buoyancy-front.webp?v=b22e036ad691",
-     "back": "thumbs/technology-archimedes-bridge-buoyancy-back.webp?v=b22e036ad691"
-    }
-   },
-   "source": "Geopop, “Ponte sullo Stretto di Messina: il progetto costruttivo ufficiale e le altre alternative” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=bwPQHnbeYpo&t=86s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "technology-asbestos-stays-onsite",
    "topic": "technology",
    "genre": "technology.where_things_come_from",
@@ -249124,49 +248556,6 @@
    "written": "2026-11-03"
   },
   {
-   "id": "technology-folding-the-steel",
-   "topic": "technology",
-   "genre": "technology.where_things_come_from",
-   "strand": "technology.where_things_come_from.rare_metals",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "Smiths fold the steel again and again. Which two things does that buy?",
-   "answer": "Smiths fold steel to spread impurities thinner and to give it a grain. Each fold spreads the flecks further apart, so no spot stays weak. The grain reinforces the blade in the direction it will be hit, rather than making it equally strong in every direction.",
-   "move": "Spread a flaw thin enough, everywhere, and it stops being a weak point.",
-   "keywords": [
-    "sword",
-    "steel",
-    "impurities",
-    "grain",
-    "japan"
-   ],
-   "era": "medieval",
-   "region": "asia",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Multiple-choice quiz asking which two reasons smiths fold steel again and again, from four options: gathers impurities in one spot, spreads impurities through the steel, gives the steel a grain, or makes it equally strong every way. The reader then rates how sure they are.",
-    "page": "pages/technology-folding-the-steel.html?v=dc24274cb934",
-    "bytes": 22415,
-    "thumbs": {
-     "front": "thumbs/technology-folding-the-steel-front.webp?v=7b76fbb3cd14",
-     "back": "thumbs/technology-folding-the-steel-back.webp?v=7b76fbb3cd14"
-    }
-   },
-   "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
-   "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=909s",
-   "written": "2026-11-07"
-  },
-  {
    "id": "technology-fukushima-sea-wall",
    "topic": "technology",
    "genre": "technology.old_machines",
@@ -251855,48 +251244,6 @@
    "written": "2026-11-03"
   },
   {
-   "id": "technology-motogp-braking-distance",
-   "topic": "technology",
-   "genre": "technology.old_machines",
-   "strand": "technology.old_machines.why_some_tech_wins",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How much road does a MotoGP rider get to brake from 350 km/h?",
-   "answer": "A MotoGP rider approaching a corner at 350 km/h has about 200 metres to brake before reaching it. In that distance they grab the brakes and slow to 100 km/h. Valentino Rossi says braking feels even more extreme than the throttle, which he compares to a 1,300 kg car with nearly 2,000 hp.",
-   "move": "350 down to 100 km/h in roughly 200 metres.",
-   "keywords": [
-    "motogp",
-    "valentino_rossi",
-    "motorcycle",
-    "brakes"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "number",
-   "mood": "wonder",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "Interactive card asking how much road a MotoGP rider gets to brake from 350 km/h. A horizontal track marker runs from 0 m to 200 m. The user drags a bike from the brake point to the corner to see the braking distance.",
-    "page": "pages/technology-motogp-braking-distance.html?v=2409016ad31e",
-    "bytes": 9295,
-    "thumbs": {
-     "front": "thumbs/technology-motogp-braking-distance-front.webp?v=4169e35992fa",
-     "back": "thumbs/technology-motogp-braking-distance-back.webp?v=4169e35992fa"
-    }
-   },
-   "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=129s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "technology-neutral-temperature-welding",
    "topic": "technology",
    "genre": "technology.where_things_come_from",
@@ -252151,49 +251498,6 @@
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=CKMyBFiiED8",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "technology-octane-knock-resistance",
-   "topic": "technology",
-   "genre": "technology.old_machines",
-   "strand": "technology.old_machines.lessons_from_failures",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "What does a fuel's octane rating actually measure?",
-   "answer": "An octane rating does not measure how good a fuel is. It measures resistance to knocking, which is when a fuel-air mix ignites on its own before the spark. Iso-octane takes far more squeezing than n-heptane, so it was set at 100 and n-heptane at 0.",
-   "move": "Octane measures resistance to knocking, not the quality of the fuel.",
-   "keywords": [
-    "octane",
-    "iso-octane",
-    "n-heptane",
-    "knocking",
-    "engines"
-   ],
-   "era": "twentieth",
-   "region": "none",
-   "hook": "misconception",
-   "mood": "practical",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "An interactive page shows two fuels, n-heptane (octane 0) and iso-octane (octane 100), with a hold-to-compress button that squeezes a fuel-air mix until it knocks. It asks what an octane rating actually measures.",
-    "page": "pages/technology-octane-knock-resistance.html?v=4cfa4d5e858c",
-    "bytes": 13394,
-    "thumbs": {
-     "front": "thumbs/technology-octane-knock-resistance-front.webp?v=5b73cab21f18",
-     "back": "thumbs/technology-octane-knock-resistance-back.webp?v=5b73cab21f18"
-    }
-   },
-   "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=331s",
    "written": "2026-11-03"
   },
   {
@@ -255045,49 +254349,6 @@
    "written": "2026-11-03"
   },
   {
-   "id": "technology-stacked-solar-cell",
-   "topic": "technology",
-   "genre": "technology.think_about_tech",
-   "strand": "technology.think_about_tech.hype_cycles",
-   "kind": "read",
-   "difficulty": "easy",
-   "principle": "none",
-   "question": "How much sunlight can the best solar cells turn into electricity?",
-   "answer": "Stacked junctions have set records above 40 %. One layer catches only part of sunlight, so stacking another layer catches more. Real use on a roof always gives less than the lab record.",
-   "move": "Stacked junctions set records above 40 %, but real use always gives less.",
-   "keywords": [
-    "solar-cells",
-    "multi-junction",
-    "efficiency",
-    "rooftop-solar",
-    "sunlight"
-   ],
-   "era": "recent",
-   "region": "world",
-   "hook": "number",
-   "mood": "practical",
-   "numeracy": 1,
-   "abstraction": "concrete",
-   "shelf_life": "months",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "A solar cell diagram where the reader taps to stack layers, showing a 40% efficiency stamp labeled LAB RECORD, then switching to REAL ROOF. Asks how much sunlight the best solar cells can turn into electricity.",
-    "page": "pages/technology-stacked-solar-cell.html?v=71c6ff652b81",
-    "bytes": 18424,
-    "thumbs": {
-     "front": "thumbs/technology-stacked-solar-cell-front.webp?v=78caa72ef9dc",
-     "back": "thumbs/technology-stacked-solar-cell-back.webp?v=78caa72ef9dc"
-    }
-   },
-   "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=VTtMdKzQn48&t=200s",
-   "written": "2026-11-03"
-  },
-  {
    "id": "technology-static-load-floors",
    "topic": "technology",
    "genre": "technology.old_machines",
@@ -255343,49 +254604,6 @@
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=161s",
-   "written": "2026-11-07"
-  },
-  {
-   "id": "technology-tape-growing-robot",
-   "topic": "technology",
-   "genre": "technology.old_machines",
-   "strand": "technology.old_machines.lessons_from_failures",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "reflection",
-   "question": "Lay sticky tape across the floor. Which one makes it across?",
-   "answer": "The robot is the one that gets across. Powered by compressed air, it grows from its tip, so it grows over the tape instead of getting stuck to it. Something like a car just gets stuck.",
-   "move": "A thing that grows from its tip goes over glue rather than getting stuck in it.",
-   "keywords": [
-    "soft robot",
-    "sticky tape",
-    "adhesion",
-    "growing robot",
-    "veritasium"
-   ],
-   "era": "recent",
-   "region": "none",
-   "hook": "mechanism",
-   "mood": "wonder",
-   "numeracy": 0,
-   "abstraction": "concrete",
-   "shelf_life": "years",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "drags",
-    "label": "A floor with sticky tape across it. Drag the tape into the middle, then pick which gets across: the car, the robot, or neither. Only the robot gets across.",
-    "page": "pages/technology-tape-growing-robot.html?v=e19aa6ea2a0e",
-    "bytes": 16412,
-    "thumbs": {
-     "front": "thumbs/technology-tape-growing-robot-front.webp?v=51a4a75cef8f",
-     "back": "thumbs/technology-tape-growing-robot-back.webp?v=51a4a75cef8f"
-    }
-   },
-   "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg",
    "written": "2026-11-07"
   },
   {
@@ -259514,47 +258732,6 @@
    },
    "source": "Diventare Strong, “Come Farsi Valere: 5 Comandamenti. Nelle Relazioni Sentimentali, rapporti personali e con gli amici” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=bb-dOh0FDAM",
-   "written": "2026-11-03"
-  },
-  {
-   "id": "thinking-bell-or-tail",
-   "topic": "thinking",
-   "kind": "page",
-   "difficulty": "medium",
-   "principle": "estimation",
-   "question": "Nobody is twice your height, yet some people are a million times richer. Bell curve or long tail?",
-   "answer": "Nobody is twice your height, yet some people are a million times richer. Heights bunch near the average in a bell curve, while wealth has a long tail, with a few giants far out. When one case can be 1,000 times the typical, the average will fool you.",
-   "move": "If one case can be 1,000 times the typical, the average will fool you.",
-   "keywords": [
-    "bell curve",
-    "long tail",
-    "heights",
-    "wealth",
-    "average"
-   ],
-   "era": "timeless",
-   "region": "none",
-   "hook": "puzzle",
-   "mood": "playful",
-   "numeracy": 1,
-   "abstraction": "mixed",
-   "shelf_life": "evergreen",
-   "mature": false,
-   "language": "en",
-   "figure": "none",
-   "web": {
-    "kit": 1,
-    "touch": "taps",
-    "label": "Quiz card 1 of 8, 'Bell or long tail?' The first slip reads 'Adult heights'. Two boxes: 'Bell curve: most near the average' and 'Long tail: a few giants'. Tap the box whose shape matches.",
-    "page": "pages/thinking-bell-or-tail.html?v=c5884bae9078",
-    "bytes": 13143,
-    "thumbs": {
-     "front": "thumbs/thinking-bell-or-tail-front.webp?v=2665e6efccf2",
-     "back": "thumbs/thinking-bell-or-tail-back.webp?v=2665e6efccf2"
-    }
-   },
-   "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
    "written": "2026-11-03"
   },
   {
