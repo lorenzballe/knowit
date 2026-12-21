@@ -115,3 +115,49 @@ export async function findPicture(get: FetchText, title: string): Promise<NewsPi
     return null;
   }
 }
+
+/** What a subject's story is shown by when its own picture was not found:
+ * well-known articles whose lead photographs are free, tried in order. */
+export const SUBJECT_PICTURES: Record<string, string[]> = {
+  world: ['Earth', 'United Nations Headquarters', 'Globe'],
+  space: ['Milky Way', 'International Space Station', 'Earth'],
+  technology: ['Data center', 'Integrated circuit', 'Server farm'],
+  language: ['Rosetta Stone', 'Library', 'Book'],
+  nature: ['Forest', 'Amazon rainforest', 'Coral reef'],
+  economics: ['New York Stock Exchange', 'Container ship', 'Port of Rotterdam'],
+  pop_culture: ['Times Square', 'Concert', 'Shibuya Crossing'],
+  science: ['Laboratory', 'Large Hadron Collider', 'Microscope'],
+  maths: ['Abacus', 'Blackboard', 'Slide rule'],
+  history: ['Colosseum', 'Parthenon', 'Great Pyramid of Giza'],
+  psychology: ['Crowd', 'Human brain', 'Chess'],
+  weird_facts: ['Aurora', 'Giant\'s Causeway', 'Lightning'],
+  human_body: ['Marathon', 'Running', 'Swimming (sport)'],
+  thinking: ['Chess', 'Library', 'The Thinker'],
+  philosophy: ['Parthenon', 'The Thinker', 'Library of Celsus'],
+  sport: ['Stadium', 'Olympic Stadium (Berlin)', 'Wembley Stadium'],
+  cinema: ['Movie theater', 'Hollywood Sign', 'Film stock'],
+  music: ['Orchestra', 'Royal Albert Hall', 'Piano'],
+  art: ['Louvre', 'Uffizi', 'Museum'],
+  medicine: ['Hospital', 'Operating theater', 'Stethoscope'],
+  food: ['Vegetable', 'Market (place)', 'Bread'],
+  life: ['City', 'Street', 'Tokyo'],
+};
+
+const subjectHeld = new Map<string, NewsPicture | null>();
+
+/** The picture a story of [topic] is shown by when it has none of its own,
+ * found once and kept; null when none of the subject's articles gave a
+ * photograph the paper may show. A failed look is asked again later. */
+export async function subjectPicture(get: FetchText, topic: string): Promise<NewsPicture | null> {
+  const key = topic in SUBJECT_PICTURES ? topic : 'world';
+  const held = subjectHeld.get(key);
+  if (held) return held;
+  for (const title of SUBJECT_PICTURES[key]) {
+    const picture = await findPicture(get, title);
+    if (picture) {
+      subjectHeld.set(key, picture);
+      return picture;
+    }
+  }
+  return null;
+}
