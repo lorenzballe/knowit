@@ -1,3 +1,24 @@
 {
- "learnForShelf": "{skill}"
+ "learnForShelf": "{skill}",
+ "areaPaths": "{n, plural, =1{One course · ten cards} other{{n} courses · ten cards each}}",
+ "pathKicker": "Course",
+ "pathStart": "Start the course",
+ "pathUnlock": "Unlock every course",
+ "pathFreeLine": "The first two cards of every course are free.",
+ "aimPlus": "With Astute+: every course for it, whole, and a coach who works on it with you.",
+ "perkShelvesTitle": "Every course and every book",
+ "pathMoreTitle": "{n} more in this course.",
+ "pathMoreLine": "Every course whole, from the easiest card to the hardest, and a new row of them every week.",
+ "pathMoreGo": "Read the whole course",
+ "paywallPathsTitle": "Every course, all ten.",
+ "paywallPathsLine": "Ten cards on one theme, from the easiest to the hardest. A new row of courses every week, and your five of the day at your level.",
+ "pathDoorNext": "Next in the course",
+ "perkPathsTitle": "Every course, whole",
+ "perkPathsLine": "Ten cards on one theme, from the easiest to the hardest. New courses every week.",
+ "firstOfferPlusLine": "Five cards of your own every day, every course and book, and your numbers week by week.",
+ "learnMiniTitle": "Courses",
+ "learnMiniKicker": "Course",
+ "coverMiniLabel": "Course · {n} cards",
+ "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
+ "learnForLine": "Cards, books and courses for what you want to learn."
 }

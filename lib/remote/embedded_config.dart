@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "8173fba432e15f7f",
+ "hash": "d05bcfd0afe30223",
  "app": {
   "gate": null,
   "flags": {
@@ -53,7 +53,28 @@ const String kEmbeddedRemote = r'''
    "learnForShelf": "{skill}"
   },
   "en": {
-   "learnForShelf": "{skill}"
+   "learnForShelf": "{skill}",
+   "areaPaths": "{n, plural, =1{One course · ten cards} other{{n} courses · ten cards each}}",
+   "pathKicker": "Course",
+   "pathStart": "Start the course",
+   "pathUnlock": "Unlock every course",
+   "pathFreeLine": "The first two cards of every course are free.",
+   "aimPlus": "With Astute+: every course for it, whole, and a coach who works on it with you.",
+   "perkShelvesTitle": "Every course and every book",
+   "pathMoreTitle": "{n} more in this course.",
+   "pathMoreLine": "Every course whole, from the easiest card to the hardest, and a new row of them every week.",
+   "pathMoreGo": "Read the whole course",
+   "paywallPathsTitle": "Every course, all ten.",
+   "paywallPathsLine": "Ten cards on one theme, from the easiest to the hardest. A new row of courses every week, and your five of the day at your level.",
+   "pathDoorNext": "Next in the course",
+   "perkPathsTitle": "Every course, whole",
+   "perkPathsLine": "Ten cards on one theme, from the easiest to the hardest. New courses every week.",
+   "firstOfferPlusLine": "Five cards of your own every day, every course and book, and your numbers week by week.",
+   "learnMiniTitle": "Courses",
+   "learnMiniKicker": "Course",
+   "coverMiniLabel": "Course · {n} cards",
+   "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
+   "learnForLine": "Cards, books and courses for what you want to learn."
   },
   "es": {
    "learnForShelf": "{skill}"
@@ -62,7 +83,28 @@ const String kEmbeddedRemote = r'''
    "learnForShelf": "{skill}"
   },
   "it": {
-   "learnForShelf": "{skill}"
+   "learnForShelf": "{skill}",
+   "areaPaths": "{n, plural, =1{Un corso · dieci carte} other{{n} corsi · dieci carte ciascuno}}",
+   "pathKicker": "Corso",
+   "pathStart": "Inizia il corso",
+   "pathUnlock": "Sblocca tutti i corsi",
+   "pathFreeLine": "Le prime due carte di ogni corso sono gratis.",
+   "aimPlus": "Con Astute+: tutti i corsi interi su questo, e un coach che ci lavora con te.",
+   "perkShelvesTitle": "Ogni corso e ogni libro",
+   "pathMoreTitle": "Altre {n} in questo corso.",
+   "pathMoreLine": "Ogni corso intero, dalla carta più facile alla più difficile, e una fila nuova ogni settimana.",
+   "pathMoreGo": "Leggi tutto il corso",
+   "paywallPathsTitle": "Ogni corso, tutte e dieci.",
+   "paywallPathsLine": "Dieci carte su un tema, dalla più facile alla più difficile. Una fila nuova di corsi ogni settimana, e le tue cinque del giorno al tuo livello.",
+   "pathDoorNext": "Prossima nel corso",
+   "perkPathsTitle": "Ogni corso, intero",
+   "perkPathsLine": "Dieci carte su un tema, dalla più facile alla più difficile. Nuovi corsi ogni settimana.",
+   "firstOfferPlusLine": "Cinque carte tutte tue ogni giorno, ogni corso e ogni libro, e i tuoi numeri settimana per settimana.",
+   "learnMiniTitle": "Corsi",
+   "learnMiniKicker": "Corso",
+   "coverMiniLabel": "Corso · {n} carte",
+   "paywallFaqIncludeA": "Tutto quello che vedi sopra: cinque carte tue ogni giorno, ogni corso e ogni libro per intero, i tuoi ultimi giorni da riaprire e i tuoi progressi settimana per settimana.",
+   "learnForLine": "Carte, libri e corsi per ciò che vuoi imparare."
   },
   "ja": {
    "learnForShelf": "{skill}"
@@ -175,6 +217,42 @@ const String kEmbeddedRemote = r'''
      "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
      "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
      "zh": "选一个主题，每次几张卡片，深入下去。"
+    },
+    "subjectPages": false
+   },
+   {
+    "id": "learn",
+    "block": "learn",
+    "books": false,
+    "title": {
+     "en": "Learn",
+     "it": "Impara",
+     "de": "Lernen",
+     "es": "Aprende",
+     "fr": "Apprendre",
+     "pt": "Aprende",
+     "nl": "Leren",
+     "pl": "Ucz się",
+     "ru": "Учиться",
+     "tr": "Öğren",
+     "ja": "学ぶ",
+     "ko": "배우기",
+     "zh": "学习"
+    },
+    "subtitle": {
+     "en": "From ten minutes to an hour: pick by the time you have.",
+     "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
+     "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
+     "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
+     "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
+     "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
+     "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
+     "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
+     "ru": "От десяти минут до часа: выбирай по свободному времени.",
+     "tr": "On dakikadan bir saate: vaktine göre seç.",
+     "ja": "10分から1時間まで。使える時間で選ぼう。",
+     "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
+     "zh": "从十分钟到一小时：按你有的时间来选。"
     }
    },
    {
@@ -565,41 +643,6 @@ const String kEmbeddedRemote = r'''
    {
     "id": "top",
     "block": "top"
-   },
-   {
-    "id": "learn",
-    "block": "learn",
-    "books": false,
-    "title": {
-     "en": "Learn",
-     "it": "Impara",
-     "de": "Lernen",
-     "es": "Aprende",
-     "fr": "Apprendre",
-     "pt": "Aprende",
-     "nl": "Leren",
-     "pl": "Ucz się",
-     "ru": "Учиться",
-     "tr": "Öğren",
-     "ja": "学ぶ",
-     "ko": "배우기",
-     "zh": "学习"
-    },
-    "subtitle": {
-     "en": "From ten minutes to an hour: pick by the time you have.",
-     "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
-     "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
-     "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
-     "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
-     "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
-     "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
-     "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
-     "ru": "От десяти минут до часа: выбирай по свободному времени.",
-     "tr": "On dakikadan bir saate: vaktine göre seç.",
-     "ja": "10分から1時間まで。使える時間で選ぼう。",
-     "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
-     "zh": "从十分钟到一小时：按你有的时间来选。"
-    }
    },
    {
     "id": "courses",

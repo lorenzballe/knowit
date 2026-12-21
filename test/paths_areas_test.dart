@@ -161,7 +161,14 @@ void main() {
       final CardPath path = pathsOf(PillBank.live, today: day).first;
       await pump(tester, CardPathScreen(app: app, path: path));
       expect(tester.takeException(), isNull);
-      expect(find.text(en.pathFreeTag.toUpperCase()), findsNWidgets(kPathFree));
+      // On the trail the open cards carry their number, the rest a lock;
+      // the rows said FREE on each open one.
+      expect(
+        find.text(en.pathFreeTag.toUpperCase()),
+        CardPathScreen.kLook.value == 2
+            ? findsNothing
+            : findsNWidgets(kPathFree),
+      );
       expect(find.byIcon(Icons.lock_outline_rounded), findsWidgets);
       // The way on stays at the foot, with what the free plan opens.
       expect(find.text(en.pathStart), findsOneWidget);
