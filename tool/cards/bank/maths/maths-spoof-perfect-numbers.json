@@ -7,8 +7,8 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What are “spoof” numbers, and what do they say about odd perfect numbers?",
-  "answer": "Treating 22021 as prime makes its sigma total come out to exactly 2n, so it looks perfect. But 22021 is 19²·61, and its true sigma total is too big. Near-misses like this are spoofs, and an odd perfect number would be a spoof too, so a property that rules out spoofs would rule it out.",
-  "move": "Spoofs fake perfection with one false prime, and every odd perfect number would be a spoof.",
+  "answer": "Counting 22021 as prime makes its sigma total exactly 2n, so it looks perfect. But 22021 is 19²·61, so its true sigma total is too big: a spoof. An odd perfect number would be a spoof too, so ruling out every spoof would rule it out.",
+  "move": "One false prime fakes perfection. Any odd perfect number would be a spoof.",
   "keywords": [
     "odd perfect numbers",
     "spoof numbers",

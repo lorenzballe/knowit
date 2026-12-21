@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why is the Dark Web almost completely untraceable?",
-  "answer": "Darknet traffic hops through several relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last relay, so ordinary IP tracing never reaches you.",
+  "answer": "Darknet traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last one, so IP tracing never reaches you.",
   "move": "Many encrypted hops, each knowing only its neighbours: nobody sees the whole path.",
   "keywords": [
     "dark web",

@@ -6,10 +6,10 @@
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:.8cqh}
+#stage{display:flex;flex-direction:column;flex:1;min-height:150px;gap:.8cqh}
 #read{font:700 max(2.4cqh,14px)/1.2 var(--body);color:var(--k);min-height:1.2em}
 #read b{font-family:var(--display);font-size:1.25em}
-#mapbox{flex:1;min-height:0;position:relative}
+#mapbox{flex:1;min-height:120px;position:relative}
 #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.9cqh,12px)/1.3 var(--body);overflow-wrap:break-word}
@@ -25,7 +25,7 @@
     </div>
     <p class="say" id="say">Drag Wyoming north, toward the pole. Watch the gaps between latitude lines.</p>
     <div id="why" class="gone">
-      <p class="body">Mercator keeps every angle true, so wherever it widens a place east–west it must stretch it north–south just as much. Near the poles the latitude lines spread apart and both stretches grow, so the same land is drawn far bigger. That is why Russia looks larger than Africa, yet is really smaller.</p>
+      <p class="body">Mercator keeps angles true: where it widens a place east–west, it must stretch it north–south just as much. Near the poles both stretches grow, so Russia looks larger than Africa, yet is smaller.</p>
     </div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>On a Mercator map, the farther from the equator, the more a country is blown up.</div>
     <div class="foot"><span class="src">Source · Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019).</span></div>
@@ -100,7 +100,7 @@ Kit.onShow.card = () => {
   for (let a = 0; a <= 80; a += 10){
     const y = Y(a);
     Kit.mk('line', {x1:padL, x2:W, y1:y, y2:y, stroke:ink, 'stroke-opacity': a === 0 ? .7 : .35, 'stroke-width': a === 0 ? 2 : 1}, svg);
-    if (a % 20 === 0){
+    if (a % 20 === 0 && (a !== 20 || Y(0) - Y(20) >= Math.max(10, f*.9) * 1.25)){
       const t = Kit.mk('text', {x: padL - f*.4, y: y, 'text-anchor':'end', 'dominant-baseline':'middle',
         fill: ink, 'font-size': Math.max(10, f*.9), 'font-family':'var(--mono)', 'font-weight':700}, svg);
       t.textContent = a + '°';

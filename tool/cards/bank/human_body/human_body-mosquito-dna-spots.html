@@ -15,6 +15,10 @@
 /* What this card needs beyond the kit. Sizes in cqh/cqw, so the card is the same on every phone. */
 #stage{display:flex;flex-direction:column;justify-content:center;gap:1.4cqh}
 #picbox{position:relative;flex:1 1 0;min-height:0}
+.card:has(#why:not(.gone)) #picbox{min-height:142px}
+#why .body{font:500 max(1.9cqh,13px)/1.32 var(--body);margin:0}
+/* once answered the question steps back, so the six strands keep their room */
+.card:has(#why:not(.gone)) .q{font-size:max(2.7cqh,15px)}
 #pic{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #why{display:flex;flex-direction:column;gap:.9cqh}
 #pic .zgl{font-family:var(--body);font-weight:800;fill:var(--k)}
@@ -55,9 +59,8 @@
     <h2 class="q">Which genetic findings explain differences in mosquito bites?</h2>
     <div class="stagebox" id="stage">
       <div id="picbox"><svg id="pic" role="group" aria-label="Six people's DNA at four spots: three who say mosquitoes bite them a lot, three who say they rarely do."></svg></div>
-      <!-- The why takes the picture's place once every row is open: the card holds it on the
-           smallest phone too. -->
-      <div id="why" class="gone"><p class="big">7 single letters</p><p class="body">A 2017 study with 23andMe made this comparison across the DNA of 16,000 people who rated how much mosquitoes like them. At seven spots, one letter mattered: some make you less attractive, others more.</p></div>
+      <!-- The why comes under the picture once every row is open: the picture is drawn again, smaller, in the room left. -->
+      <div id="why" class="gone"><p class="body"><b>7 single letters.</b> A 2017 study with 23andMe compared the DNA of 16,000 people who rated how much mosquitoes like them. At seven spots one letter mattered, for better or worse.</p></div>
     </div>
     <p class="say" id="say">Tap each row to compare the two groups.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Part of your bite risk is written in seven single DNA letters.</div>
@@ -103,7 +106,7 @@ function draw() {
     return w > 0 ? w : txt.length * fs * .64;
   };
   const tagW = Math.max(textW(WORD.zp, 'zvtx', tagFs), textW(WORD.za, 'zvtx', tagFs)) + tagFs * 1.5;
-  const showCap = true;
+  const showCap = H >= 200;   // a low picture gives the caption's line to the rows
   const labH = labFs * 1.45, capH = showCap ? capFs * 2 : 0;
   const sW = (W - 2 * m - tagW) / 6.9;
   const uH = (H - 2 * m - labH - capH) / 6.2;
@@ -258,8 +261,10 @@ function finish() {
   if (V) V.rows[DECOY].g.classList.add('zdim');
   Kit.haptic('success');
   const end = () => {
-    Kit.hide('picbox'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    draw();
     if (Kit.calm) return;
+    gsap.to('#picbox', {opacity: 1, duration: .4});
     gsap.from([...Kit.$('why').children, Kit.$('keep')], {opacity: 0, y: 14, duration: .55, stagger: .12, ease: 'power3.out'});
   };
   if (Kit.calm) end();
@@ -300,6 +305,8 @@ pic.addEventListener('keydown', e => {
 
 // Draw at the card's real size here: called once the fonts are in, and again on every resize.
 Kit.onShow.card = () => draw();
+// Drawn again at the size it now has, whenever its room changes.
+{ let seen2 = ''; const el = Kit.$('picbox'); new ResizeObserver(() => requestAnimationFrame(() => { const k = `${el.clientWidth}x${el.clientHeight}`; if (seen2 && k !== seen2) draw(); seen2 = k; })).observe(el); }
 // Motion the reader should see starts here: in the app the card is drawn before it comes up.
 Kit.onEnter.card = () => { entered = true; if (Kit.calm) return; intro(); buzz(); };
 // Plays the card through for the checker, which photographs the end too.

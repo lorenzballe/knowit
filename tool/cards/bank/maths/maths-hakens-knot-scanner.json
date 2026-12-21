@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What was the first algorithm to tell any knot from the unknot?",
-  "answer": "Wolfgang Haken's 1961 algorithm always gives a sure answer: unknot or not. But his paper ran over 130 pages, and for large knots the run would take longer than the age of the universe.",
+  "answer": "Wolfgang Haken's 1961 algorithm always gives a sure answer: unknot or not. But it filled over 130 pages, and on large knots it would run longer than the age of the universe.",
   "move": "Solved for sure is not the same as solved in time.",
   "keywords": [
     "haken",

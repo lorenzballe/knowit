@@ -16,7 +16,7 @@
     <div class="label"><svg></svg><span class="t"></span><span class="tag">CODEBREAKING</span></div>
     <h2 class="q">How did the Allies trick the Germans into revealing their Enigma settings?</h2>
     <div class="stagebox" id="stage"><svg id="map"></svg></div>
-    <div id="why" class="gone"><p class="body">To clear your mine, the Germans had to radio its location. You already knew that location, so you knew part of the coded message: a crib. With a crib, the day's settings could be solved.</p></div>
+    <div id="why" class="gone"><p class="body">The Germans had to radio where your mine was. You already knew, so you knew part of the coded message: a crib. With a crib, the day's settings could be solved.</p></div>
     <p class="say" id="say">You are the Allies. Tap a square of sea to lay a mine there.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Make the enemy say something you already know, and their code opens.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)</span></div>
@@ -65,7 +65,8 @@ function draw(){
     const g = mk('g', {class: 'cell', 'data-cell': id}, svg);
     const on = st.cell === id;
     mk('rect', {x: x, y: y, width: cw, height: ch, style: `fill:${on ? TINT(16) : 'transparent'};stroke:${TINT(35)};stroke-width:1`}, g);
-    const t = mk('text', {x: x + 6, y: y + cf + 3, style: `font:600 ${cf}px var(--body);fill:var(--k);opacity:${on ? 1 : .55}`}, g); t.textContent = id;
+    // rows too low to hold their names (the answer has taken the room): the grid alone, the square is named in the crib
+    if (ch >= cf + 5) { const t = mk('text', {x: x + 6, y: y + cf + 3, style: `font:600 ${cf}px var(--body);fill:var(--k);opacity:${on ? 1 : .55}`}, g); t.textContent = id; }
   }
   // coast label + port
   const ct = mk('text', {x: x0 + cw * 0.5, y: y0 + ch * 1.15, 'text-anchor': 'middle', style: `font:600 ${cf}px var(--body);fill:var(--k)`}, svg); ct.textContent = 'Coast';

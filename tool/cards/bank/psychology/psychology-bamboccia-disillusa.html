@@ -12,9 +12,9 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:1.2cqh}
-#pic{display:block;width:100%;flex:1;min-height:0;user-select:none;-webkit-user-select:none}
+#pic{display:block;width:100%;flex:1;min-height:168px;user-select:none;-webkit-user-select:none}
 #pic [data-tap]{cursor:pointer}
-#why .body{font:500 max(1.9cqh,12.5px)/1.32 var(--body);margin:0;overflow-wrap:anywhere}
+#why .body{font:500 max(1.9cqh,12px)/1.32 var(--body);margin:0;overflow-wrap:anywhere}
 .q,.say,.keep{overflow-wrap:anywhere}
 </style>
 <article class="card" id="card" data-topic="psychology" data-kind="Sort · two halves">
@@ -24,7 +24,7 @@
     <div class="stagebox" id="stage">
       <svg id="pic" role="img" aria-label="A young woman lies on a couch, eyes shut, waiting; over her head, a thought bubble. Each line goes on the couch, the doing nothing of a bambocciona, or in the bubble, the excuse of a disillusa."></svg>
       <div id="why" class="gone">
-        <p class="body">Doing nothing, plus an excuse for it: to a man seeking a partner she looks like a decorative couch cover, with no growth to build on. The coach says it goes for men too.</p>
+        <p class="body">Doing nothing, plus an excuse for it: to a man seeking a partner she is a decorative couch cover, with no growth to build on. The coach says it goes for men too.</p>
       </div>
     </div>
     <p class="say" id="say">Doing nothing, or the excuse? <b>Tap the couch or the bubble.</b></p>
@@ -85,7 +85,8 @@ function build() {
     cx0 = W * .5; cw = W - cx0 - 2; ch = Math.max(36, Math.min(H * .46, cw * .52, H - (top0 + titleH + 3 * fs * 1.32 + 6))); cy0 = H - ch;
     colX = W * .52; colW = W - colX - 2; colTop = top0;
     lineH = Math.min(lineH, (cy0 - 4 - colTop - titleH) / 3);
-    bx = 3; bw = W * .47; by = top0 + H * .07; bh = H - by - 4;
+    // The bubble's puffs rise .14 of its height over its top and hang .09 under its foot: it is sized so both stay in the picture.
+    bx = 3; bw = W * .47; bh = (H - 2 - top0) / 1.23; by = top0 + 1 + bh * .14;
     midTop = colTop; midBot = cy0;
   }
   G = {W, H, fs, lineH};
@@ -155,8 +156,8 @@ function build() {
   if (!quotes.length) { const dots = mk('text', {x: bx + bw / 2, y: by + titleH + 1.6 * lineH, 'text-anchor': 'middle', fill: DARK, 'font-family': 'var(--display)', 'font-weight': 800, 'font-size': fs * 2.2, opacity: .35}, bub); dots.textContent = '…'; }
   G.quotes = {};
   quotes.forEach((i, j) => {
-    const qStep = tight ? Math.min(lineH * 1.35, (bh * .86 - titleH) / 3) : lineH;
-    const y = by + titleH + (j + .5) * qStep + fs * .36;
+    const qStep = tight ? Math.min(lineH * 1.35, (bh * .84 - titleH) / 3) : lineH;
+    const y = by + (tight ? bh * .06 : 0) + titleH + (j + .5) * qStep + fs * .36; // in the short bubble, clear under its title
     const wrong = phase !== 'sort' && ITEMS[i].a !== ITEMS[i].g;
     const t = mk('text', {id: 'q' + i, x: bx + bw / 2, y, 'text-anchor': 'middle', fill: wrong ? '#d3262c' : DARK, 'font-family': 'var(--body)', 'font-weight': 800, 'font-size': fs}, bub);
     t.textContent = ITEMS[i].t; fit(t, bw * .84, fs);

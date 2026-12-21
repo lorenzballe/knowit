@@ -7,11 +7,13 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh;flex:1;min-height:0}
-#wrap{position:relative;flex:1;min-height:0}
+#wrap{position:relative;flex:1;min-height:128px}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#ctl{display:flex;flex-direction:column;gap:.6cqh}
-#ctl input{width:100%;accent-color:var(--k);height:max(3.4cqh,24px);margin:0;cursor:pointer}
-#ends{display:flex;justify-content:space-between;font:700 max(1.6cqh,12px)/1.2 var(--body);color:var(--k);opacity:.8}
+#ctl{display:flex;align-items:center;gap:2.5cqw}
+#ctl input{flex:1;min-width:0;order:1;accent-color:var(--k);height:max(3.4cqh,24px);margin:0;cursor:pointer}
+#ends{display:contents;font:700 max(1.6cqh,12px)/1.2 var(--body);color:var(--k);opacity:.8}
+#ends span{white-space:nowrap}
+#ends span:last-child{order:2}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.75cqh,12px)/1.35 var(--body);margin:0;overflow-wrap:anywhere}
@@ -29,7 +31,7 @@
       </div>
       <div id="why" class="gone">
         <p class="big">No. Branches are our summary.</p>
-        <p class="body">Only the wave function of the universe truly exists. Cutting it into branches or worlds is handy for us, exactly like temperature and pressure for air instead of listing every molecule. Both pictures make the same predictions.</p>
+        <p class="body">Only the universe's wave function truly exists. Branches sum it up, like temperature for air.</p>
       </div>
     </div>
     <p class="say" id="say">Slide to the human summary. Watch what is really underneath.</p>
@@ -75,15 +77,15 @@ function draw() {
   x.restore();
   x.globalAlpha = m; x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.font = `800 ${Math.max(14, fs * 1.4)}px ${col('--display', 'sans-serif')}`;
-  x.fillText('Temperature', W / 2, by + bh * .38);
-  x.font = `800 ${Math.max(14, fs * 1.4)}px ${col('--display', 'sans-serif')}`;
-  x.fillText('Pressure', W / 2, by + bh * .38 + fs * 1.9);
+  const F = Math.max(14, fs * 1.4);
+  if (bh < F * 2.5) x.fillText('Temperature · Pressure', W / 2, by + bh / 2);
+  else { x.fillText('Temperature', W / 2, by + bh / 2 - F * .6); x.fillText('Pressure', W / 2, by + bh / 2 + F * .6); }
   x.textAlign = 'left'; x.globalAlpha = 1;
   // ---------- UNIVERSE ----------
   const uy = ph + fs;
   x.globalAlpha = .3; rr(x, 0, uy, W, ph, fs * .8); x.stroke(); x.globalAlpha = 1;
   cap(x, 'UNIVERSE · one wave function', 'UNIVERSE · two "branches" or "worlds"', pad, uy + pad, fs * .85, ink);
-  const gx = pad, gw = W - pad * 2, base = uy + ph - pad * 1.2, amp = ph - pad * 4.6 - fs * 1.4;
+  const gx = pad, gw = W - pad * 2, base = uy + ph - pad * 1.2, amp = Math.max(ph - pad * 4.6 - fs * 1.4, ph - pad * 3.4 - fs * 2.1);
   const env = u => Math.exp(-(((u - .3) / .09) ** 2)) + Math.exp(-(((u - .7) / .09) ** 2));
   const det = u => { let s = 0; for (const d of DET) s += d.a * Math.sin(u * d.k + t * d.w + d.p); return s / 2.5; };
   // full detail, always there

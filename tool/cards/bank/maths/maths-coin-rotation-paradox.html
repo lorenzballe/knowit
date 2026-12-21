@@ -10,7 +10,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <script src="kit/vendor/d3.min.js"></script>
 <style>
-#stage{display:flex;flex:1;min-height:0}
+#stage{display:flex;flex:1;min-height:118px}
 #map{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #map text{font-family:var(--body)}
 #map .mono{font-family:var(--body)}
@@ -19,7 +19,7 @@
 #why .big{margin:0}
 #why .body{margin:0;overflow-wrap:break-word}
 .answered .q{font-size:max(2.4cqh,15px)}
-.answered #why .big{font-size:clamp(21px,3.6cqh,32px);line-height:1.05}
+.answered #why .big{font-size:clamp(18px,3.4cqh,30px);line-height:1.05}
 .answered #why .body{font-size:clamp(13px,1.9cqh,16px);line-height:1.38}
 .answered .keep{font-size:clamp(13px,1.8cqh,15px);line-height:1.35;padding:10px 14px}
 </style>
@@ -32,7 +32,7 @@
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Drag the pin along the scale to your guess. Then say how sure you are.</p>
-    <div id="why" class="gone"><p class="big">Two turns, not one.</p><p class="body">The rolling coin's centre travels a circle twice as wide as the coin, so it covers two of its own circumferences. Halfway round it is already upright. <b>Drag the coin to roll it yourself.</b></p></div>
+    <div id="why" class="gone"><p class="big">Two turns, not one.</p><p class="body">The rolling coin's centre travels a circle twice as wide as the coin: two of its own circumferences. <b>Drag the coin to roll it yourself.</b></p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Rolling around a circle, not along a line, adds one extra turn.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)</span></div>
   </div>
@@ -117,7 +117,8 @@
     // Badges where the coins touch: turn 1 at the bottom, turn 2 back at the top.
     const br = Math.max(LS * .7, Math.min(fs * .8, r * .48));
     E.badges = [[Math.PI, 1], [TAU, -1]].map(([th, sg], i) => {
-      const o = mk('g', {transform: `translate(${C.x},${C.y + sg * r})`}, sheet), inn = mk('g', {}, o);
+      // on a small coin the badges stand a little off the touch points, clear of the count between them
+      const o = mk('g', {transform: `translate(${C.x},${C.y + sg * Math.max(r, cs * .58 + LS * .6 + 2)})`}, sheet), inn = mk('g', {}, o);
       mk('circle', {r: br, style: `fill:${KI}`}, inn);
       txt(inn, 0, 0, String(i + 1), {'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': LS, 'font-weight': 700, style: `fill:${CC}`});
       const on = maxTh >= th - 1e-4;

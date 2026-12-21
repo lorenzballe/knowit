@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "reflection",
   "question": "How does GPS depend on light having the same speed in all directions?",
-  "answer": "GPS satellites send time-stamped signals. If light's speed changed with direction, the signals would arrive at different rates, so the clocks wouldn't be properly synced. Positioning needs that sync.",
+  "answer": "GPS satellites send time-stamped signals. If light's speed changed with direction, the signals would arrive at different rates, so the clocks would fall out of sync. Positioning needs that sync.",
   "move": "GPS doesn't check that light is the same every way. It's built on it.",
   "keywords": [
     "gps",

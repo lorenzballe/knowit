@@ -27,8 +27,10 @@
 .front::after{content:"";flex:0 0 max(4.6cqh,40px)}
 .say,.body,.big,.you{overflow-wrap:break-word}
 .back .head{display:flex;flex-direction:column}
-.back .big{margin:0;font-size:clamp(26px,min(8.4cqw,5.2cqh),44px);line-height:1.04;text-wrap:balance}
-.you{margin:6px 0 0;font:600 17px/1.3 var(--body);color:rgba(255,255,255,.8)}
+.back .big{margin:0;font-size:clamp(20px,min(6.6cqw,4.2cqh),34px);line-height:1.06;text-wrap:balance}
+.you{margin:4px 0 0;font:600 max(1.9cqh,13px)/1.3 var(--body);color:rgba(255,255,255,.85)}
+.back .stagebox{min-height:108px}
+.back .keep{margin-top:4px}
 .back .body{margin:0;font:500 max(1.8cqh,12.5px)/1.36 var(--body)}
 .back .body b{font-weight:800}
 </style>
@@ -48,7 +50,7 @@
           <p class="you" id="you"></p>
         </div>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="Two walkers on two ropes under one cloud. The same rain hits both ropes and both snap. With no net, the walker falls the whole height and lies on the ground. With a net, the walker drops a short way, bounces and is caught."></svg></div>
-        <p class="body"><b>For the view:</b> when luck seems to do the work, you stop checking, so the first real blow lands from full height. <b>Against it:</b> people who expect good things often try more and get up faster. The risk is not hope. It is hope that replaces the net.</p>
+        <p class="body"><b>For the view:</b> when luck seems to do the work, you stop checking, so the first blow lands from full height. <b>Against it:</b> hopeful people often try more and get up faster. The risk is hope that replaces the net.</p>
         <div class="keep"><b>ASK YOURSELF</b> What am I not checking, because I expect it to go well?</div>
         <div class="foot"><span class="src">Source · Diventare Strong (YouTube, 2020) · a point of view</span></div>
       </section>
@@ -171,7 +173,7 @@ const Turn = {
     if (done) return; done = true;
     choice = names(p);
     Kit.answer({choice, correct: null, sure: pct});
-    $('you').textContent = `You stood at “${choice}”, ${pct}% sure. Both walkers stood where you did.`;
+    $('you').textContent = `You stood at “${choice}”${pct == null ? '' : `, ${pct}% sure`}. So did both walkers.`;
     setTimeout(() => Turn.over(), Kit.calm ? 0 : 350);
   });
 

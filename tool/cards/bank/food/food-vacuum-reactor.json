@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why does the plastic reactor run at just 2 mbar?",
-  "answer": "Melting the plastic gives off limonene and benzene, which are harmful. The vacuum pulls these gases out of the melt, so the new bottle stays within legal food-safety limits. That is why the reactor runs at 2 mbar.",
+  "answer": "Melting plastic gives off harmful limonene and benzene. The vacuum pulls these gases out of the melt, so the new bottle stays within legal food-safety limits. That is why the reactor runs at 2 mbar.",
   "move": "The vacuum is a cleaner: it sucks harmful gases out of melted plastic.",
   "keywords": [
     "plastic reactor",

@@ -7,7 +7,7 @@
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh;flex:1;min-height:0}
 #pic{flex:1;min-height:0;position:relative}
-#pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 #ctl{display:flex;align-items:center;gap:3cqw}
 #dig{font:700 max(2.3cqh,15px)/1 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 6cqw;cursor:pointer;flex:none}
 #dig:active{transform:scale(.97)}
@@ -26,7 +26,7 @@
         <button id="dig">Dig ▸</button>
         <div id="tally">Hammer: 0 · hand-dug: 0/6</div>
       </div>
-      <div id="why" class="gone"><p class="body">The sewer wall is cement conglomerate, really hard: the one spot that needed a pneumatic hammer. Everything after it was soft waste, dug by hand or with small chisels, so the job stayed quiet.</p></div>
+      <div id="why" class="gone"><p class="body">The sewer wall is hard cement conglomerate: the one spot that needed a pneumatic hammer. The rest was soft waste, dug by hand or with small chisels, so the job stayed quiet.</p></div>
     </div>
     <p class="say" id="say">Tap Dig to push the tunnel on, one stretch at a time.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The loud tool went only where the material demanded it: one cement wall.</div>

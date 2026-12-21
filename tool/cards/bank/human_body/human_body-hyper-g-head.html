@@ -12,12 +12,14 @@
 <script src="kit/vendor/gsap-plugins/DrawSVGPlugin.min.js"></script>
 <script src="kit/vendor/gsap-plugins/ScrambleTextPlugin.min.js"></script>
 <style>
-#stage{display:flex;flex:1;min-height:0}
+#stage{display:flex;flex:1;min-height:140px}
 #pic{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize;overflow:visible}
 #up{align-self:flex-start}
 #why{margin:0;font:600 max(1.9cqh,13px)/1.35 var(--body);overflow-wrap:anywhere}
 .say b{color:#ffd23f}
 .say{overflow-wrap:anywhere}
+/* once answered the question steps back, so the diorama keeps its room */
+.card:has(#why:not(.gone)) .q{font-size:max(2.7cqh,15px)}
 .hintA{animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 .kit-calm .hintA{animation:none}
@@ -31,7 +33,7 @@
     </div>
     <p class="say" id="say">Level flight, normal gravity. <b>Drag sideways to turn the passenger's head</b> and watch the ear.</p>
     <button class="btn gone" id="up">Pull up into hyper-G</button>
-    <p class="body gone" id="why">In hyper-G your vestibular system, the balance sense in your inner ear, becomes hypersensitive to movement. The same small head turn hits it far harder and brings on motion sickness. That's why the plane is nicknamed the vomit comet.</p>
+    <p class="body gone" id="why">In hyper-G your inner ear's balance sense turns hypersensitive: a small head turn hits far harder and brings on motion sickness. Hence the “vomit comet”.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>In hyper-G, keep your head still and look straight ahead.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)</span></div>
   </div>
@@ -173,6 +175,7 @@
     E.chipW = [wL, wH];
     E.gtxt.textContent = h2 ? HY : LV;
     E.chipR.setAttribute('width', h2 ? wH : wL);
+    if (S.revealed) [E.chipR, E.gtxt].forEach(e => e.setAttribute('opacity', 0));   // the stamp takes the chip's row at the end
 
     // ---- mid: paper ridges with a few pines
     ridge(layer('ridge1', 'pff'), sky * .9, sky * .06, sky * 1.13, P.ridge, 3);
@@ -244,6 +247,7 @@
     keepIn(txt(gLens, cx, cy - R - fs * .6, 'vestibular system', {'text-anchor': 'middle', fill: P.mustard}));
     const ie = keepIn(txt(gLens, cx, cy + R + fs * 1.35, 'inside the inner ear', {'text-anchor': 'middle', 'font-weight': 600, opacity: .85}));
     if (leftOf(ie) < hx + 1.42 * r + fs * .6) { ie.setAttribute('x', cx); ie.textContent = 'the inner ear'; keepIn(ie); }
+    if (cy + R + fs * 1.6 > bot - fs * .5) ie.remove();   // no room under the lens in a low picture: the strip keeps its row
 
     // ---- the queasy strip
     const gM = layer('meter'), my = H - fs * 1.35;
@@ -255,13 +259,15 @@
 
     // ---- the stamp, for the end
     const gSt = layer('stamp');
-    const ss = clamp(W * .066, 14, fs * 2.2), stW = mk('g', {transform: `translate(${W * .66} ${t0 + rg * .5})`}, gSt);
+    // sized and set to stand whole in the sky, over the chip's row and clear of the ear's name
+    const labTop = cy - R - fs * 1.6, ss = clamp(Math.min(W * .066, (labTop - 2) / 2.75), 12, fs * 2.2), stW = mk('g', {}, gSt);
     E.stamp = mk('g', {opacity: S.revealed ? 1 : 0}, stW);
     const st = txt(E.stamp, 0, ss * .36, 'VOMIT COMET', {'text-anchor': 'middle', 'font-size': ss, 'font-weight': 800, fill: P.terra, style: 'font-family:var(--display);letter-spacing:.04em'});
     const sw = st.getComputedTextLength() + ss * 1.1, shh = ss * 1.7;
     const back = mk('rect', {x: -sw / 2, y: -shh / 2, width: sw, height: shh, rx: 4, fill: '#ffffff', stroke: P.terra, 'stroke-width': 3}, E.stamp);
     mk('rect', {x: -sw / 2 + 4, y: -shh / 2 + 4, width: sw - 8, height: shh - 8, rx: 2, fill: 'none', stroke: P.terra, 'stroke-width': 1}, E.stamp);
     E.stamp.insertBefore(back, st); E.stamp.appendChild(st);
+    stW.setAttribute('transform', `translate(${W * .64} ${Math.max(shh / 2 + sw * .053 + 1, Math.min(t0 + rg * .5, labTop - 1 - shh / 2 - sw * .053))})`);
     gsap.set(E.stamp, {svgOrigin: '0 0', rotation: -6, scale: 1});
     draw();
   }
@@ -337,8 +343,8 @@
   function reveal() {
     S.revealed = true; Kit.haptic('success');
     Kit.hide('say'); Kit.show('why'); Kit.show('keep');
-    if (Kit.calm) { E.stamp.setAttribute('opacity', 1); E.lab.forEach(l => l.setAttribute('opacity', 0)); return; }
-    gsap.to(E.lab, {opacity: 0, duration: .3});
+    if (Kit.calm) { E.stamp.setAttribute('opacity', 1); [...E.lab, E.chipR, E.gtxt].forEach(l => l.setAttribute('opacity', 0)); return; }
+    gsap.to([...E.lab, E.chipR, E.gtxt], {opacity: 0, duration: .3});
     gsap.fromTo(E.stamp, {opacity: 0, scale: 2.8, rotation: -24, svgOrigin: '0 0'}, {opacity: 1, scale: 1, rotation: -6, duration: .6, ease: 'back.out(2.6)'});
     gsap.to('.lay', {keyframes: {x: [0, -7, 6, -4, 2, 0]}, duration: .5, delay: .45, ease: 'power2.out'});
   }

@@ -15,7 +15,7 @@
 #cut::-webkit-slider-thumb{-webkit-appearance:none;width:max(4cqh,28px);height:max(4cqh,28px);border-radius:50%;background:var(--k);margin-top:calc((max(.8cqh,6px) - max(4cqh,28px))/2);box-shadow:0 0 0 .5cqh color-mix(in srgb,var(--k) 20%,transparent)}
 #cut::-moz-range-thumb{width:max(4cqh,28px);height:max(4cqh,28px);border:0;border-radius:50%;background:var(--k)}
 #why{display:flex;flex-direction:column;gap:.8cqh}
-#why .body{font:500 max(1.75cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
+#why .body{font:500 max(1.8cqh,13px)/1.32 var(--body);margin:0;overflow-wrap:anywhere}
 .ink{fill:var(--k)}
 .inks{stroke:var(--k)}
 .soft{fill:color-mix(in srgb,var(--k) 14%,transparent)}
@@ -32,12 +32,11 @@
       <svg id="pic"></svg>
       <div id="ctl"><span class="lab">Columns cut</span><input data-drag id="cut" type="range" min="0" max="6" step="1" value="0" aria-label="Columns cut by the impact"></div>
       <div id="why" class="gone">
-        <p class="body">Each plane weighed about 130,000 kg. Each tower weighed about 450,000 tonnes, almost ten times the Titanic. The plane disintegrated and the structure absorbed the blow.</p>
-        <p class="body">The structure was redundant, so the load of the broken columns moved onto the intact ones. That is why each tower stood for about an hour.</p>
+        <p class="body">A plane weighed about 130,000 kg; a tower, about 450,000 tonnes. The structure was redundant: the broken columns' load moved onto the intact ones, so each tower stood for about an hour.</p>
       </div>
     </div>
     <p class="say" id="say">Slide to cut columns, and watch where their load goes.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>In a redundant structure, a broken part's load moves onto the parts still standing.</div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>In a redundant structure, a broken part's load moves onto the rest.</div>
     <div class="foot"><span class="src">Source · Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021).</span></div>
   </div>
 </article>
@@ -66,7 +65,8 @@ function draw(){
   const mx = W * .06, span = W - 2 * mx, step = span / N, cw = Math.max(step * .42, 4);
   const xs = Array.from({length: N}, (_, i) => mx + step * (i + .5));
   const gap = H * .02;
-  const avail = Math.max(H - lh * 3.4 - gap * 3, 30);
+  const short = H < fs * 13;   // a short box keeps one caption line, so the drawing keeps its height
+  const avail = Math.max(H - lh * (short ? 2.3 : 3.4) - gap * 3, 30);
   const bTop = gap * .5, bBot = bTop + avail * .3;   // floors above
   const cTop = bBot, cBot = cTop + avail * .3;       // impact floor columns
   const barTop = cBot + gap + lh * 1.1, barBot = barTop + avail * .4;
@@ -105,7 +105,7 @@ function draw(){
   });
   g.yOne = yOne;
   g.t1 = Kit.mk('text', {x: W / 2, y: barBot + lh, 'text-anchor': 'middle', class: 'txt', 'font-size': fs}, svg);
-  g.t2 = Kit.mk('text', {x: W / 2, y: barBot + lh * 2, 'text-anchor': 'middle', class: 'mut', 'font-size': fs}, svg);
+  g.t2 = Kit.mk('text', {x: W / 2, y: barBot + lh * 2, 'text-anchor': 'middle', class: 'mut', 'font-size': fs, visibility: short ? 'hidden' : 'visible'}, svg);
   G = g; update(K, false);
 }
 

@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.4cqh;flex:1;min-height:0}
-#pl{flex:1;min-height:0;width:100%;display:block}
+#pl{flex:1;min-height:120px;width:100%;display:block}
 #opts{display:flex;flex-direction:column;gap:1cqh}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .big{font:800 max(3.2cqh,18px)/1.1 var(--display);margin:0}
@@ -27,7 +27,7 @@
         <button class="opt" data-i="1">About 500 to 1,200 °C</button>
         <button class="opt" data-i="2">About 2,000 to 3,000 °C</button>
       </div>
-      <div id="why" class="gone"><p class="big">500 °C to 1,200 °C</p><p class="body">Cooler at the edges, hottest in the core. That is hot enough to instantly vaporize most materials the cloud meets.</p></div>
+      <div id="why" class="gone"><p class="big">500 °C to 1,200 °C</p><p class="body">Cooler at the edges, hottest in the core: hot enough to instantly vaporize most materials the cloud meets.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Pick a range, then watch the probe cross the cloud.</p>
@@ -42,7 +42,7 @@ let pick = -1, revealed = false, G = null;
 
 function draw(){
   const svg = Kit.$('pl');
-  gsap.killTweensOf('*');
+  gsap.killTweensOf(svg.querySelectorAll('*'));
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
   const fs = Math.max(12, f), cx = W/2, s = Math.min(W, H*1.15);

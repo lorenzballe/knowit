@@ -6,7 +6,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.1cqh;flex:1;min-height:0}
-.art{position:relative;flex:1;min-height:0}
+.art{position:relative;flex:1;min-height:104px}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .dial{display:flex;flex-direction:column;gap:.5cqh}
 .dial .row{display:flex;justify-content:space-between;align-items:baseline;font:700 max(1.7cqh,12px)/1.2 var(--body);color:var(--k)}
@@ -19,7 +19,9 @@
 #bCool{background:#2f8fd8}
 #bHeat{background:#e0462f}
 #why{display:flex;flex-direction:column;gap:.6cqh}
-#why .body{font:500 max(1.75cqh,12px)/1.3 var(--body);margin:0}
+#why .body{font:500 max(1.85cqh,13px)/1.3 var(--body);margin:0}
+/* once answered the question steps back a little, so the skin and the air keep their room */
+.card:has(#why:not(.gone)) .q{font-size:max(2.9cqh,17px)}
 </style>
 <article class="card" id="card" data-topic="human_body" data-kind="Turn the dial · see why">
   <div class="in">
@@ -36,8 +38,7 @@
         <div class="m"><span>Heat trapped in body</span><div class="bar"><i id="bHeat"></i></div></div>
       </div>
       <div id="why" class="gone">
-        <p class="body">Sweat cools you only when it evaporates. How easily it evaporates depends on how much vapor is already in the air.</p>
-        <p class="body">In muggy air sweat stays liquid on the skin, and the body traps its heat.</p>
+        <p class="body">Sweat cools you only by evaporating, and muggy air already holds too much vapor. So it stays liquid on the skin and the body traps its heat.</p>
       </div>
     </div>
     <p class="say" id="say">Drag the humidity dial from dry to muggy and watch the sweat.</p>

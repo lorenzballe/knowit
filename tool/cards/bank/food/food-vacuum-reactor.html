@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;gap:1.2cqh}
-#pic{flex:1;min-height:0;width:100%;display:block;touch-action:none;color:var(--k)}
+#pic{flex:1;min-height:132px;width:100%;display:block;touch-action:none;color:var(--k)}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
@@ -21,7 +21,7 @@
       <svg id="pic" aria-label="Cross-section of a reactor with molten plastic and gas bubbles, a vacuum pump on top"></svg>
       <div id="why" class="gone">
         <p class="big">To suck the bad gases out.</p>
-        <p class="body">Melting the plastic gives off limonene and benzene, which are harmful. The vacuum pulls them out of the melt, so the new bottle stays within the legal food-safety limits.</p>
+        <p class="body">Melting plastic gives off harmful limonene and benzene. The vacuum pulls them out, so the new bottle stays within legal food-safety limits.</p>
       </div>
     </div>
     <p class="say" id="say">Drag the knob to pump the air out, down to 2 mbar.</p>
@@ -89,9 +89,10 @@ Kit.onShow.card = () => {
   const tint = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
   const font = {'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs};
 
-  const rx0 = W * .14, rx1 = W * .86, ry0 = H * .25, ry1 = H * .73;
+  const tight = done && H < 200; // the answer has taken room: no track, the reading beside the pump
+  const rx0 = W * .14, rx1 = W * .86, ry0 = tight ? fs * 2 + 16 : H * .25, ry1 = tight ? H - fs * 2.4 : H * .73;
   const cx = W / 2, meltTop = ry0 + (ry1 - ry0) * .32;
-  const pumpY = H * .04, pumpH = Math.max(H * .09, fs * 2);
+  const pumpY = tight ? 2 : H * .04, pumpH = Math.max(H * .09, fs * 2);
   const rr = Math.min((ry1 - ry0) * .22, W * .08); // round belly of the vessel
 
   // bubble zone inside the melt, sized so letters never touch
@@ -112,7 +113,7 @@ Kit.onShow.card = () => {
   const pt = mk('text', {x: cx, y: pumpY + pumpH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: ink, ...font});
   pt.textContent = 'Vacuum pump';
   // pressure reading, written beside the pipe
-  const gauge = mk('text', {x: cx + tw / 2 + W * .03, y: (pumpY + pumpH + ry0) / 2, 'dominant-baseline': 'central', fill: ink, 'font-family': 'var(--display)', 'font-weight': 800, 'font-size': Math.max(f * 1.25, 15)});
+  const gauge = mk('text', {x: tight ? cx + W * .16 + 10 : cx + tw / 2 + W * .03, y: tight ? pumpY + pumpH / 2 : Math.min((pumpY + pumpH + ry0) / 2, ry0 - 7 - Math.max(f * 1.25, 15) * .62), 'dominant-baseline': 'central', fill: ink, 'font-family': 'var(--display)', 'font-weight': 800, 'font-size': Math.max(f * 1.25, 15)});
 
   // vessel: straight sides, rounded belly, flat lid
   const vessel = `M${rx0},${ry0} L${rx1},${ry0} L${rx1},${ry1 - rr} Q${rx1},${ry1} ${rx1 - rr},${ry1} L${rx0 + rr},${ry1} Q${rx0},${ry1} ${rx0},${ry1 - rr} Z`;
@@ -157,7 +158,7 @@ Kit.onShow.card = () => {
   if (!Kit.calm && liveNodes.length) gsap.to(liveNodes, {y: '-=' + r * .3, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut'});
 
   // legend
-  const ly = H * .79;
+  const ly = tight ? H - fs * .9 : H * .79;
   [['L', 'limonene', W * .14], ['B', 'benzene', W * .56]].forEach(([k, name, x]) => {
     mk('circle', {cx: x + r, cy: ly, r: r * .8, fill: col[k], stroke: ink, 'stroke-width': 2.5});
     const t = mk('text', {x: x + r * 2.3, y: ly, 'dominant-baseline': 'central', fill: ink, ...font});
@@ -166,12 +167,13 @@ Kit.onShow.card = () => {
 
   // pressure track
   const tx0 = W * .12, tx1 = W * .88, ty = H * .88;
-  mk('line', {x1: tx0, y1: ty, x2: tx1, y2: ty, stroke: tint(25), 'stroke-width': Math.max(H * .014, 7), 'stroke-linecap': 'round'});
-  const fill = mk('line', {x1: tx0, y1: ty, x2: tx0, y2: ty, stroke: ink, 'stroke-width': Math.max(H * .014, 7), 'stroke-linecap': 'round'});
-  const knob = mk('circle', {cx: tx0, cy: ty, r: Math.max(H * .028, 14), fill: 'var(--c)', stroke: ink, 'stroke-width': 4, style: 'cursor:grab'});
-  const a = mk('text', {x: tx0, y: ty + fs * 2, 'text-anchor': 'start', fill: ink, ...font});
+  const trackG = mk('g', tight ? {display: 'none'} : {});
+  mk('line', {x1: tx0, y1: ty, x2: tx1, y2: ty, stroke: tint(25), 'stroke-width': Math.max(H * .014, 7), 'stroke-linecap': 'round'}, trackG);
+  const fill = mk('line', {x1: tx0, y1: ty, x2: tx0, y2: ty, stroke: ink, 'stroke-width': Math.max(H * .014, 7), 'stroke-linecap': 'round'}, trackG);
+  const knob = mk('circle', {cx: tx0, cy: ty, r: Math.max(H * .028, 14), fill: 'var(--c)', stroke: ink, 'stroke-width': 4, style: 'cursor:grab'}, trackG);
+  const a = mk('text', {x: tx0, y: ty + fs * 2, 'text-anchor': 'start', fill: ink, ...font}, trackG);
   a.textContent = 'normal air';
-  const b2 = mk('text', {x: tx1, y: ty + fs * 2, 'text-anchor': 'end', fill: ink, ...font});
+  const b2 = mk('text', {x: tx1, y: ty + fs * 2, 'text-anchor': 'end', fill: ink, ...font}, trackG);
   b2.textContent = '2 mbar';
 
   G = {W, H, cx, ry0, r, pumpY: pumpY + pumpH * .5, gauge, left, knob, fill, tx0, tx1, ty, nodes: idx, svg};
