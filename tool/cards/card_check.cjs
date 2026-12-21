@@ -283,6 +283,16 @@ async function single() {
             const tops = []; for (const b of range.getClientRects()) if (b.width >= 1 && b.height >= 1 && !tops.some(t => Math.abs(t - b.top) < b.height / 2)) tops.push(b.top);
             if (tops.length > 2) { issues.push(`the source runs to ${tops.length} lines at the foot: "${from.textContent.trim().slice(0, 30)}"`); break; }
           }
+          // The takeaway's box pressed against the words over it: the answer ran long and its last line
+          // touched the box (the owner's phone, a hard card of Science, 21 December 2026).
+          for (const keep of document.querySelectorAll('.card .keep')) {
+            const st = getComputedStyle(keep); if (st.display === 'none' || st.visibility === 'hidden' || keep.closest('.gone') || !keep.getBoundingClientRect().height) continue;
+            let prev = keep.previousElementSibling;
+            while (prev && (getComputedStyle(prev).display === 'none' || !prev.getBoundingClientRect().height)) prev = prev.previousElementSibling;
+            if (!prev) continue;
+            const gap = keep.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
+            if (gap < 6) { issues.push(`squashed: the takeaway stands ${gap.toFixed(0)}px under "${(prev.textContent || '').trim().slice(-24)}"`); break; }
+          }
           // Text too small to read on a phone.
           for (const el of document.querySelectorAll('.card *')) {
             const st = getComputedStyle(el); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0 || el.closest('.gone')) continue;

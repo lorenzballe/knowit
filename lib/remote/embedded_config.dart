@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "e0eb40b76c6dedb5",
+ "hash": "8173fba432e15f7f",
  "app": {
   "gate": null,
   "flags": {
@@ -48,7 +48,47 @@ const String kEmbeddedRemote = r'''
    }
   }
  },
- "strings": {},
+ "strings": {
+  "de": {
+   "learnForShelf": "{skill}"
+  },
+  "en": {
+   "learnForShelf": "{skill}"
+  },
+  "es": {
+   "learnForShelf": "{skill}"
+  },
+  "fr": {
+   "learnForShelf": "{skill}"
+  },
+  "it": {
+   "learnForShelf": "{skill}"
+  },
+  "ja": {
+   "learnForShelf": "{skill}"
+  },
+  "ko": {
+   "learnForShelf": "{skill}"
+  },
+  "nl": {
+   "learnForShelf": "{skill}"
+  },
+  "pl": {
+   "learnForShelf": "{skill}"
+  },
+  "pt": {
+   "learnForShelf": "{skill}"
+  },
+  "ru": {
+   "learnForShelf": "{skill}"
+  },
+  "tr": {
+   "learnForShelf": "{skill}"
+  },
+  "zh": {
+   "learnForShelf": "{skill}"
+  }
+ },
  "explore": {
   "daily": true,
   "dailyThemes": true,
