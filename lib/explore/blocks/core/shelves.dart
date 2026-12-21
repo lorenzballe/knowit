@@ -323,14 +323,17 @@ class ExploreShelves {
   /// what the reader had read when the shelves were dealt. Never more than
   /// the list's ten. Shown as Astute's, under their own name: nothing here
   /// is what readers kept, and the shelf never says it is.
-  List<Pill> get picked => _picked ??= [
+  List<Pill> get picked => pickedAll.take(10).toList();
+
+  /// Every one of them, for its See all.
+  List<Pill> get pickedAll => _picked ??= [
     for (final Pill p in pickedPills(
       seed: 'picks:${weekSeed(_clock())}',
       count: 40,
       topic: _subject,
     ))
       if (unread(p)) p,
-  ].take(10).toList();
+  ];
 
   List<Pill>? _loved;
 
@@ -341,7 +344,10 @@ class ExploreShelves {
   /// showing: whether they do is a matter of the list for everybody, before
   /// what this reader has read is taken out of it. Until then there is no
   /// such shelf.
-  List<Pill> get loved => _loved ??= _lovedOf();
+  List<Pill> get loved => lovedAll.take(8).toList();
+
+  /// Every one of them, for its See all.
+  List<Pill> get lovedAll => _loved ??= _lovedOf();
 
   List<Pill> _lovedOf() {
     final ServedExplore? served = _served;
@@ -354,7 +360,7 @@ class ExploreShelves {
                 : _resolve(served.bySubject[key]?.loved ?? const [])
                       .map((t) => t.$1))
           if (unread(p)) p,
-      ].take(8).toList();
+      ];
     }
     final Tallies tallies = Tallies.instance;
     if (!tallies.answered) return const [];
@@ -363,7 +369,7 @@ class ExploreShelves {
         tallies.allTime(where: _listable),
       ))
         if (pillById(place.id) case final Pill p when unread(p)) p,
-    ].take(8).toList();
+    ];
   }
 
   (MineReason, String)? _third;
@@ -413,7 +419,10 @@ class ExploreShelves {
 
   /// The reader's own shelf: the cards of [third]'s subject they have not
   /// read, the server's when it has them, in the month's order.
-  List<Pill> get mine => _mine ??= _mineOf();
+  List<Pill> get mine => mineAll.take(8).toList();
+
+  /// Every one of them, for its See all.
+  List<Pill> get mineAll => _mine ??= _mineOf();
 
   List<Pill> _mineOf() {
     final (MineReason, String)? third = this.third;
@@ -431,7 +440,7 @@ class ExploreShelves {
                   ),
                 ))
         if (unread(p)) p,
-    ].take(8).toList();
+    ];
   }
 
   List<Pill>? _local;

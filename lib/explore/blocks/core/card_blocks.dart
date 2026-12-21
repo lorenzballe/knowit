@@ -29,6 +29,7 @@ import '../../../widgets/pill_card_stack.dart' show kDeckMargin;
 import '../../../widgets/scaled_text.dart';
 import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
+import 'cards_see_all.dart';
 import 'layout.dart';
 
 /// The card blocks, in the order docs/explore/core.md lists them.
@@ -51,12 +52,17 @@ double _across(BuildContext context) =>
     math.max(0, MediaQuery.sizeOf(context).width - 40);
 
 /// The section in its frame: its own name and line, when it has them.
-Widget _framed(ExploreHost host, ExploreSection section, Widget child) =>
-    SectionFrame(
-      title: section.title(host.language),
-      line: section.subtitle(host.language),
-      child: child,
-    );
+Widget _framed(
+  ExploreHost host,
+  ExploreSection section,
+  Widget child, {
+  Widget? trailing,
+}) => SectionFrame(
+  trailing: trailing,
+  title: section.title(host.language),
+  line: section.subtitle(host.language),
+  child: child,
+);
 
 /// The cards of [section] whose questions a box of [box] drawn as [look]
 /// sets whole, at most [count] of them, from six times as many asked of
@@ -156,6 +162,18 @@ class CarouselBlock extends ExploreBlock with SectionLayout {
         onOpen: (shelf, pill) => host.open(section, shelf, pill),
         onShown: (pill) => host.seen(section, pill),
       ),
+      trailing: switch (section.title(host.language)) {
+        null => null,
+        final String title => CardsSeeAll(
+          host: host,
+          section: section,
+          title: title,
+          line: section.subtitle(host.language),
+          shown: cards,
+          all: () =>
+              host.cardsFor(section, limit: CardsSeeAll.kMost.value.toInt()),
+        ),
+      },
     );
   }
 }

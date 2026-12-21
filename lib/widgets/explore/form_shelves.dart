@@ -1113,7 +1113,11 @@ class HowSureShelf extends StatelessWidget {
     this.onShown,
     this.title,
     this.kicker,
+    this.trailing,
   });
+
+  /// Level with the word over the question: its See all.
+  final Widget? trailing;
 
   /// The question set large, and the word over it, when the section gives
   /// its own.
@@ -1146,6 +1150,7 @@ class HowSureShelf extends StatelessWidget {
                       color: ink.withValues(alpha: 0.12),
                     ),
                   ),
+                  ?trailing,
                 ],
               ),
               const SizedBox(height: 9),

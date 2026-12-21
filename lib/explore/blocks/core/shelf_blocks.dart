@@ -39,6 +39,7 @@ import '../../../widgets/place_ask.dart';
 import '../../../widgets/signature_shelves.dart';
 import '../../explore_block.dart';
 import '../bets/bet_host.dart' show revealIn;
+import 'cards_see_all.dart';
 import 'layout.dart';
 import 'shelves.dart';
 
@@ -246,9 +247,19 @@ class TodayBlock extends ExploreBlock with SectionLayout {
         .toList();
     if (cards.isEmpty) return null;
     final l = context.l10n;
+    final String title = _words(section, host, 'title', l.todaysShelf);
+    final String line = _words(section, host, 'subtitle', l.sameForEveryone);
     return ShelfFrame(
-      title: _words(section, host, 'title', l.todaysShelf),
-      line: _words(section, host, 'subtitle', l.sameForEveryone),
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: cards,
+        all: () => ExploreShelves.of(host).todayAll,
+      ),
       child: TileRow(
         size: TileSize.l,
         pills: cards,
@@ -381,7 +392,17 @@ class TopBlock extends ExploreBlock with SectionLayout {
       key: const ValueKey('top-picks'),
       title: l.topPicksTitle,
       line: l.topPicksLine,
-      trailing: const SizedBox(height: WindowSwitch.height),
+      trailing: SizedBox(
+        height: WindowSwitch.height,
+        child: CardsSeeAll(
+          host: host,
+          section: section,
+          title: l.topPicksTitle,
+          line: l.topPicksLine,
+          shown: picked,
+          all: () => shelves.pickedAll,
+        ),
+      ),
       child: TopRow(
         pills: picked,
         numbered: false,
@@ -410,14 +431,24 @@ class LovedBlock extends ExploreBlock with SectionLayout {
     if (loved.isEmpty) return null;
     final l = context.l10n;
     final String? subject = host.subject;
+    final String title = _words(
+      section,
+      host,
+      'title',
+      subject != null ? l.lovedIn(subject) : l.lovedSinceTheStart,
+    );
+    final String line = _words(section, host, 'subtitle', l.lovedLine);
     return ShelfFrame(
-      title: _words(
-        section,
-        host,
-        'title',
-        subject != null ? l.lovedIn(subject) : l.lovedSinceTheStart,
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: loved,
+        all: () => ExploreShelves.of(host).lovedAll,
       ),
-      line: _words(section, host, 'subtitle', l.lovedLine),
       child: TileRow(
         size: TileSize.m,
         pills: loved,
@@ -454,15 +485,25 @@ class AskingBlock extends ExploreBlock with SectionLayout {
     if (asking.isEmpty) return null;
     final l = context.l10n;
     final String? subject = host.subject;
+    final String title = _words(
+      section,
+      host,
+      'title',
+      subject != null ? l.askingIn(subject) : l.askingTitle,
+    );
+    final String line = _words(section, host, 'subtitle', l.askingLine);
     return ShelfFrame(
       key: const ValueKey('shelf-asking'),
-      title: _words(
-        section,
-        host,
-        'title',
-        subject != null ? l.askingIn(subject) : l.askingTitle,
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: asking,
+        all: () => ExploreShelves.of(host).askingAll,
       ),
-      line: _words(section, host, 'subtitle', l.askingLine),
       child: RowList(
         pills: asking,
         isRead: host.isRead,
@@ -493,20 +534,30 @@ class MineBlock extends ExploreBlock with SectionLayout {
     if (third == null || mine.isEmpty) return null;
     final l = context.l10n;
     final (MineReason why, String subject) = third;
+    final String title = _words(
+      section,
+      host,
+      'title',
+      why == MineReason.because
+          ? l.becauseSitsAtFull(subject)
+          : l.moreOn(subject),
+    );
+    final String line = _words(
+      section,
+      host,
+      'subtitle',
+      why == MineReason.because ? l.olderFromTurnedUp : l.subjectReadMost,
+    );
     return ShelfFrame(
-      title: _words(
-        section,
-        host,
-        'title',
-        why == MineReason.because
-            ? l.becauseSitsAtFull(subject)
-            : l.moreOn(subject),
-      ),
-      line: _words(
-        section,
-        host,
-        'subtitle',
-        why == MineReason.because ? l.olderFromTurnedUp : l.subjectReadMost,
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: mine,
+        all: () => shelves.mineAll,
       ),
       child: TileRow(
         size: TileSize.m,
@@ -559,6 +610,13 @@ class WhereYouLiveBlock extends ExploreBlock with SectionLayout {
       key: const ValueKey('shelf-where-you-live'),
       title: title,
       line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: local,
+      ),
       child: _placeSwap(
         TileRow(
           key: const ValueKey('where-you-live-cards'),
@@ -597,15 +655,25 @@ class MonthBlock extends ExploreBlock with SectionLayout {
     final ExploreMix mix = ExploreShelves.of(host).mix;
     if (mix.month.length < 3) return null;
     final l = context.l10n;
+    final String title = _words(
+      section,
+      host,
+      'title',
+      l.monthOf(kTopics[mix.monthSubjectKey]?.name ?? ''),
+    );
+    final String line = _words(section, host, 'subtitle', l.monthShelfLine);
     return ShelfFrame(
       key: const ValueKey('mix-month'),
-      title: _words(
-        section,
-        host,
-        'title',
-        l.monthOf(kTopics[mix.monthSubjectKey]?.name ?? ''),
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: mix.month,
+        where: (p) => p.topic == mix.monthSubjectKey,
       ),
-      line: _words(section, host, 'subtitle', l.monthShelfLine),
       child: MonthShelf(
         pills: mix.month,
         isRead: host.isRead,
@@ -642,10 +710,25 @@ class SignatureBlock extends ExploreBlock with SectionLayout {
       theme == ShelfTheme.numbers ? mix.numbers : mix.debates,
     );
     if (t == null) return null;
+    final String title = _words(section, host, 'title', themeTitle(context, t));
+    final String line = _words(
+      section,
+      host,
+      'subtitle',
+      themeLine(context, t),
+    );
     return ShelfFrame(
       key: ValueKey('signature-${t.theme.name}'),
-      title: _words(section, host, 'title', themeTitle(context, t)),
-      line: _words(section, host, 'subtitle', themeLine(context, t)),
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: t.pills,
+        where: themeFits(theme),
+      ),
       child: SignatureRow(
         shelf: t,
         isRead: host.isRead,
@@ -694,10 +777,25 @@ class ThemeBlock extends ExploreBlock with SectionLayout {
     if (t == null) return null;
     final void Function(List<Pill>, Pill) open = _opener(host, section);
     final ValueChanged<Pill> shown = _shower(host, section);
+    final String title = _words(section, host, 'title', themeTitle(context, t));
+    final String line = _words(
+      section,
+      host,
+      'subtitle',
+      themeLine(context, t),
+    );
     return ShelfFrame(
       key: ValueKey('theme-${t.key}'),
-      title: _words(section, host, 'title', themeTitle(context, t)),
-      line: _words(section, host, 'subtitle', themeLine(context, t)),
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: t.pills,
+        where: themeFits(theme),
+      ),
       child: switch (theme) {
         ShelfTheme.sharpest => SharpRow(
           pills: t.pills,
@@ -783,10 +881,25 @@ class TrueFalseBlock extends ExploreBlock with SectionLayout {
     );
     if (t == null) return null;
     final bool withSpot = section.json['spot'] != false;
+    final String title = _words(section, host, 'title', themeTitle(context, t));
+    final String line = _words(
+      section,
+      host,
+      'subtitle',
+      themeLine(context, t),
+    );
     return ShelfFrame(
       key: ValueKey('theme-${t.key}'),
-      title: _words(section, host, 'title', themeTitle(context, t)),
-      line: _words(section, host, 'subtitle', themeLine(context, t)),
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: t.pills,
+        where: isTrueOrFalse,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -885,24 +998,29 @@ class MoveBlock extends ExploreBlock with SectionLayout {
     final List<Pill> cards = sampling ? mix.sampling : mix.compared;
     if (cards.length < 3) return null;
     final l = context.l10n;
-    final int met = host.app.masteryOf(principle).met;
+    final String title = _words(
+      section,
+      host,
+      'title',
+      sampling ? l.moveSampling : l.moveComparedToWhat,
+    );
+    final String line = _words(
+      section,
+      host,
+      'subtitle',
+      sampling ? l.moveSamplingLine : l.moveComparedToWhatLine,
+    );
     return ShelfFrame(
       key: ValueKey(sampling ? 'mix-move-sampling' : 'mix-move-compared'),
-      title: _words(
-        section,
-        host,
-        'title',
-        sampling ? l.moveSampling : l.moveComparedToWhat,
-      ),
-      line: _words(
-        section,
-        host,
-        'subtitle',
-        sampling ? l.moveSamplingLine : l.moveComparedToWhatLine,
-      ),
-      trailing: MoveBadge(
-        label: met > 0 ? l.inYourMoves(met) : l.newMove,
-        lit: met > 0,
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: cards,
+        where: (p) => p.principle == principle,
       ),
       child: MoveRow(
         pills: cards,
@@ -978,19 +1096,29 @@ class UnmaskBlock extends ExploreBlock with SectionLayout {
     final l = context.l10n;
     final UnmaskLook look = UnmaskLook.named(section.get<String>('look'));
     final bool first = look == UnmaskLook.current;
+    final String title = _words(
+      section,
+      host,
+      'title',
+      first ? l.unmaskTitle : l.unmaskMisleadTitle,
+    );
+    final String line = _words(
+      section,
+      host,
+      'subtitle',
+      first ? l.unmaskLine : l.unmaskMisleadLine,
+    );
     return ShelfFrame(
       key: const ValueKey('mix-unmask'),
-      title: _words(
-        section,
-        host,
-        'title',
-        first ? l.unmaskTitle : l.unmaskMisleadTitle,
-      ),
-      line: _words(
-        section,
-        host,
-        'subtitle',
-        first ? l.unmaskLine : l.unmaskMisleadLine,
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: cards,
+        where: canUnmask,
       ),
       child: UnmaskRow(
         look: look,
@@ -1030,6 +1158,13 @@ class HowSureBlock extends ExploreBlock with SectionLayout {
       key: const ValueKey('mix-how-sure'),
       title: section.title(host.language),
       kicker: section.subtitle(host.language),
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: section.title(host.language) ?? context.l10n.howSure,
+        shown: cards,
+        where: asksHowSure,
+      ),
       pills: cards,
       isRead: host.isRead,
       onOpen: _opener(host, section),
@@ -1063,10 +1198,21 @@ class WhatIfBlock extends ExploreBlock with SectionLayout {
     );
     if (cards.length < 3) return null;
     final l = context.l10n;
+    final String title = _words(section, host, 'title', l.whatIfTrue);
+    final String line = _words(section, host, 'subtitle', l.whatIfTrueLine);
     return ShelfFrame(
       key: const ValueKey('mix-what-if'),
-      title: _words(section, host, 'title', l.whatIfTrue),
-      line: _words(section, host, 'subtitle', l.whatIfTrueLine),
+      title: title,
+      line: line,
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: title,
+        line: line,
+        shown: cards,
+        where: (p) =>
+            keepsWorking(p) && p.ask.isNotEmpty && p.challenge is! TakeASide,
+      ),
       child: WhatIfRow(
         pills: cards,
         isRead: host.isRead,

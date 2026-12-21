@@ -95,6 +95,7 @@
   "learn.coverLock": {"type": "count", "default": 0, "min": 0, "max": 1},
   "learn.merged": {"type": "count", "default": 1, "min": 0, "max": 1},
   "books.coverLock": {"type": "count", "default": 0, "min": 0, "max": 1},
+  "explore.seeAllCards": {"type": "count", "default": 60, "min": 0, "max": 200},
   "skills.pageCards": {"type": "count", "default": 20, "min": 0, "max": 40},
   "books.grouped": {"type": "count", "default": 1, "min": 0, "max": 1},
   "done.warmBack": {"type": "count", "default": 1, "min": 0, "max": 1},
