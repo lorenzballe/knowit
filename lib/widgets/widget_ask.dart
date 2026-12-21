@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -9,7 +11,6 @@ import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../utils/home_widget.dart';
-import 'less_more.dart' show SubjectTile;
 import 'scaled_text.dart';
 import 'subject_icon.dart';
 import 'sheet_actions.dart';
@@ -49,8 +50,12 @@ Future<bool> offerWidget(BuildContext context, AppState app) async {
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
-    builder: (_) =>
-        WidgetAsk(card: _preview(app), canPin: canPin, apple: apple),
+    builder: (_) => WidgetAsk(
+      card: _preview(app),
+      canPin: canPin,
+      apple: apple,
+      streak: math.max(1, app.liveStreak),
+    ),
   );
   bool pinned = false;
   if (choice == 'pin') pinned = await pinHomeWidget();
@@ -80,7 +85,11 @@ class WidgetAsk extends StatelessWidget {
     required this.card,
     required this.canPin,
     required this.apple,
+    this.streak = 2,
   });
+
+  /// The reader's days in a row, as the streak's widget will say them.
+  final int streak;
 
   /// The card the widget is drawn holding, or null for none to hand.
   final Pill? card;
@@ -150,8 +159,8 @@ class WidgetAsk extends StatelessWidget {
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
             const SizedBox(height: 18),
-            _WidgetPreview(card: card),
-            const SizedBox(height: 20),
+            _WidgetPreview(card: card, streak: streak),
+            const SizedBox(height: 8),
             if (!canPin) ...[
               for (int i = 0; i < steps.length; i++) ...[
                 if (i > 0) const SizedBox(height: 12),
@@ -262,113 +271,323 @@ class _Step extends StatelessWidget {
   );
 }
 
-/// The widget on a Home Screen: a wallpaper lit in the card's own colour,
-/// the widget across it as an iPhone's medium one stands, its name under
-/// it, and a row of the subjects' marks where the apps are.
+/// The top of a phone, standing in a light of the card's own colour: the
+/// day's card across its Home Screen and the streak under it, drawn as the
+/// real widgets are (ios/AstutWidget/AstutWidgetViews.swift), the phone's
+/// foot fading into the sheet.
 class _WidgetPreview extends StatelessWidget {
-  const _WidgetPreview({required this.card});
+  const _WidgetPreview({required this.card, required this.streak});
 
   final Pill? card;
+  final int streak;
+
+  static const double _phone = 296;
+  static const double _shown = 328;
+  static const Color _night = Color(0xFF0B0A12);
 
   @override
   Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Color glow = _colours(card).$1;
+    return ExcludeSemantics(
+      child: SizedBox(
+        key: const ValueKey('widget-ask-preview'),
+        height: _shown,
+        width: double.infinity,
+        child: Stack(
+          alignment: Alignment.topCenter,
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              left: -22,
+              right: -22,
+              top: -56,
+              bottom: -56,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    radius: 0.54,
+                    colors: [
+                      glow.withValues(alpha: p.isDark ? 0.34 : 0.42),
+                      glow.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (r) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: [0.9, 1],
+                colors: [Colors.white, Color(0x00FFFFFF)],
+              ).createShader(r),
+              child: ClipRect(
+                child: SizedBox(
+                  width: _phone,
+                  height: _shown,
+                  child: OverflowBox(
+                    alignment: Alignment.topCenter,
+                    maxHeight: 600,
+                    child: _phoneOf(context, glow),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _phoneOf(BuildContext context, Color glow) => Container(
+    width: _phone,
+    height: 600,
+    padding: const EdgeInsets.all(2.5),
+    // The metal's edge, then the glass, then the screen.
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(50),
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        stops: [0, 0.25, 0.6, 1],
+        colors: [
+          Color(0xFFB9B7B2),
+          Color(0xFF5B5A5E),
+          Color(0xFF8E8C89),
+          Color(0xFF4A494D),
+        ],
+      ),
+    ),
+    child: Container(
+      padding: const EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: BorderRadius.circular(47.5),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(41.5),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const ColoredBox(color: _night),
+            // The wallpaper: the card's light and the app's own violet and
+            // teal, low on the night.
+            for (final (Alignment at, Color c) in [
+              (const Alignment(-1, -0.9), glow.withValues(alpha: 0.42)),
+              (const Alignment(1.1, -0.45), const Color(0x808B6CFF)),
+              (const Alignment(-0.6, 0.15), const Color(0x4D2DE0D2)),
+            ])
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: at,
+                    radius: 0.95,
+                    colors: [c, c.withValues(alpha: 0)],
+                  ),
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 11, 14, 0),
+              child: Column(
+                children: [
+                  _status(),
+                  const SizedBox(height: 16),
+                  _cardWidget(context),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(child: _streakWidget(context)),
+                      const SizedBox(width: 14),
+                      Expanded(child: _apps()),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _status() {
+    const Color ink = Colors.white;
+    return SizedBox(
+      height: 24,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              '9:41',
+              textAlign: TextAlign.center,
+              textScaler: TextScaler.noScaling,
+              style: AppText.body(
+                size: 13,
+                weight: FontWeight.w700,
+                color: ink,
+              ),
+            ),
+          ),
+          Container(
+            width: 78,
+            height: 23,
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          const Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.signal_cellular_alt_rounded, size: 13, color: ink),
+                SizedBox(width: 3),
+                Icon(Icons.wifi_rounded, size: 13, color: ink),
+                SizedBox(width: 3),
+                RotatedBox(
+                  quarterTurns: 1,
+                  child: Icon(Icons.battery_full_rounded, size: 15, color: ink),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cardWidget(BuildContext context) {
     final Pill? c = card;
     final (Color ground, Color ink) = _colours(c);
     final String subject = c?.topic ?? kTopics['science']!.name;
-    final double turn = HSLColor.fromColor(ground).hue;
-    Color wall(double by, double light) =>
-        HSLColor.fromAHSL(1, (turn + by) % 360, 0.62, light).toColor();
-    final List<String> marks = [
-      for (final String k in ['music', 'nature', 'history', 'space', 'art'])
-        if (kTopics[k] case final TopicStyle t when t.color != ground) k,
-    ].take(4).toList();
-    return ExcludeSemantics(
+    return Container(
+      height: 122,
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(15, 13, 15, 12),
+      decoration: BoxDecoration(
+        color: ground,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              SubjectIcon(subject: subject, size: 14, ink: ink),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  context.l10n.subjectOf(subject),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textScaler: TextScaler.noScaling,
+                  style: AppText.body(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    color: ink.withValues(alpha: 0.75),
+                  ),
+                ),
+              ),
+              Text(
+                'Astute',
+                textScaler: TextScaler.noScaling,
+                style: AppText.display(
+                  size: 12.5,
+                  weight: FontWeight.w600,
+                  color: ink.withValues(alpha: 0.7),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          // As large as the box takes and never cut, as the widget itself
+          // sets it.
+          Expanded(
+            child: ScaledText(
+              text: c?.question ?? '',
+              min: 9,
+              max: 20,
+              alignment: Alignment.topLeft,
+              styleFor: (size) => AppText.display(
+                size: size,
+                weight: FontWeight.w600,
+                height: 1.15,
+                spacing: -0.3,
+                color: ink,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// The days in a row, large, and the week under it.
+  Widget _streakWidget(BuildContext context) {
+    const Color cream = Color(0xFFF2F1EC);
+    return AspectRatio(
+      aspectRatio: 1,
       child: Container(
-        key: const ValueKey('widget-ask-preview'),
-        width: double.infinity,
-        clipBehavior: Clip.antiAlias,
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(28),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [wall(200, 0.34), wall(250, 0.42), wall(310, 0.5)],
+          borderRadius: BorderRadius.circular(22),
+          gradient: const LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            stops: [0, 0.6],
+            colors: [Color(0xFF4A3B8C), Color(0xFF121017)],
           ),
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              height: 132,
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-              decoration: BoxDecoration(
-                color: ground,
-                borderRadius: BorderRadius.circular(24),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x38000000),
-                    blurRadius: 22,
-                    offset: Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      SubjectIcon(subject: subject, size: 16, ink: ink),
-                      const SizedBox(width: 7),
-                      Expanded(
-                        child: Text(
-                          context.l10n.subjectOf(subject),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.body(
-                            size: 12.5,
-                            weight: FontWeight.w700,
-                            color: ink.withValues(alpha: 0.75),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  // As large as the box takes and never cut, as the
-                  // widget itself sets it.
-                  Expanded(
-                    child: ScaledText(
-                      text: c?.question ?? '',
-                      min: 12,
-                      max: 21,
-                      alignment: Alignment.topLeft,
-                      styleFor: (size) => AppText.display(
-                        size: size,
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$streak',
+                      style: AppText.display(
+                        size: 46,
                         weight: FontWeight.w600,
-                        height: 1.15,
-                        spacing: -0.3,
-                        color: ink,
+                        height: 1,
+                        spacing: -1.6,
+                        color: cream,
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 3),
+                    Text(
+                      context.l10n.widgetFootStreak(streak),
+                      style: AppText.body(
+                        size: 12,
+                        weight: FontWeight.w600,
+                        color: cream.withValues(alpha: 0.7),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              'Astute',
-              style: AppText.body(
-                size: 12,
-                weight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                for (final String k in marks) SubjectTile(subject: k, size: 50),
+                for (int i = 0; i < 7; i++)
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: cream.withValues(
+                        alpha: i >= 7 - streak ? 1 : 0.22,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ],
@@ -376,4 +595,38 @@ class _WidgetPreview extends StatelessWidget {
       ),
     );
   }
+
+  /// The reader's own apps, as four tiles of glass.
+  Widget _apps() => AspectRatio(
+    aspectRatio: 1,
+    child: Column(
+      children: [
+        for (int r = 0; r < 2; r++) ...[
+          if (r > 0) const SizedBox(height: 14),
+          Expanded(
+            child: Row(
+              children: [
+                for (int c = 0; c < 2; c++) ...[
+                  if (c > 0) const SizedBox(width: 14),
+                  Expanded(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Color(0x47FFFFFF), Color(0x1AFFFFFF)],
+                        ),
+                      ),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
+    ),
+  );
 }
