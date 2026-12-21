@@ -64,6 +64,7 @@ final List<Object> _declared = [
   TodayDoneView.kWarmBack,
   TodayDoneView.kTallMost,
   TodayDoneView.kFlipLift,
+  TodayDoneView.kWordsPlain,
   InsideBlock.kCount,
   InsideBlock.kWidth,
   InsideBlock.kHeight,
