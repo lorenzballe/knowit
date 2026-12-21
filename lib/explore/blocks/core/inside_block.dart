@@ -167,9 +167,17 @@ class InsideBlock extends ExploreBlock with SectionLayout {
       return null;
     }
     final AppState app = host.app;
+    // The page gives the subject by its name, `Economics`; the themes are
+    // filed under its key, `economics`.
+    final String? subject = host.subject == null
+        ? null
+        : kTopics.containsKey(host.subject)
+        ? host.subject
+        : topicKeyForName(host.subject!);
+    if (host.subject != null && subject == null) return null;
     final themes = pick(
       app,
-      host.subject,
+      subject,
       PillBank.live,
       section.limit ?? kCount.value,
     );
@@ -180,9 +188,9 @@ class InsideBlock extends ExploreBlock with SectionLayout {
     return ShelfFrame(
       // Narrowed to a subject, the shelf is named after it, as on the
       // subject's own page; the section's name is for all of Explore.
-      title: host.subject == null
+      title: subject == null
           ? section.title(host.language) ?? 'Inside your subjects'
-          : l.subjectInside(l.subjectOf(kTopics[host.subject]!.name)),
+          : l.subjectInside(l.subjectOf(kTopics[subject]!.name)),
       line:
           section.subtitle(host.language) ??
           'Pick a theme and go deep, a few cards at a time.',
@@ -207,7 +215,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                 onTap: () {
                   Analytics.capture('inside theme opened', {
                     'theme': t.genre.id,
-                    'subject': host.subject ?? 'all',
+                    'subject': subject ?? 'all',
                   });
                   final List<CardPath> parts = partsOf(
                     t.genre,
@@ -258,7 +266,7 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                           ),
                           // On all of Explore the tile says whose theme it
                           // is; narrowed to a subject, the shelf has said.
-                          if (host.subject == null) ...[
+                          if (subject == null) ...[
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
