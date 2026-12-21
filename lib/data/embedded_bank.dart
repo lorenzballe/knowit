@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612211528,
- "built": "2026-12-21T15:28:18Z",
+ "version": 202612211738,
+ "built": "2026-12-21T17:38:53Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -199119,7 +199119,7 @@ const String kEmbeddedBank = r'''
    "difficulty": "hard",
    "principle": "reflection",
    "question": "Steel made a little hotter radiates how much more heat?",
-   "answer": "Radiated power grows with the fourth power of absolute temperature, counted from absolute zero. The hot rail stands only a little further from zero, but that small step is multiplied by itself four times. Slight increases in temperature result in huge increases in power.",
+   "answer": "Radiated power grows with the fourth power of absolute temperature, counted from absolute zero. The hot rail stands only a little further from zero, but that small step is multiplied by itself four times.",
    "move": "Before trusting that a small step changes little, find the true zero and the exponent.",
    "keywords": [
     "steel",
@@ -199141,18 +199141,18 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "Two glowing steel rails, cherry red and bright orange, each on a plinth rising from a floor marked absolute zero, the hot one only a little higher. Over the warm rail rises a column of heat marked 1×; the reader drags the hot rail's column of heat up to guess how much more heat it radiates, then says how sure.",
-    "page": "pages/science-fourth-power-glow.html?v=437da98a7f5d",
-    "bytes": 21251,
+    "page": "pages/science-fourth-power-glow.html?v=27d62135c606",
+    "bytes": 21187,
     "thumbs": {
-     "front": "thumbs/science-fourth-power-glow-front.webp?v=240da0806680",
-     "back": "thumbs/science-fourth-power-glow-back.webp?v=240da0806680",
+     "front": "thumbs/science-fourth-power-glow-front.webp?v=96c6426c2adc",
+     "back": "thumbs/science-fourth-power-glow-back.webp?v=96c6426c2adc",
      "ringed": {
-      "front": "thumbs/science-fourth-power-glow-ringed-front.webp?v=db5d1df222df",
-      "back": "thumbs/science-fourth-power-glow-ringed-back.webp?v=db5d1df222df"
+      "front": "thumbs/science-fourth-power-glow-ringed-front.webp?v=a3ad8ae1785f",
+      "back": "thumbs/science-fourth-power-glow-ringed-back.webp?v=a3ad8ae1785f"
      },
      "ringed_day": {
-      "front": "thumbs/science-fourth-power-glow-ringed-day-front.webp?v=db5d1df222df",
-      "back": "thumbs/science-fourth-power-glow-ringed-day-back.webp?v=db5d1df222df"
+      "front": "thumbs/science-fourth-power-glow-ringed-day-front.webp?v=a3ad8ae1785f",
+      "back": "thumbs/science-fourth-power-glow-ringed-day-back.webp?v=a3ad8ae1785f"
      }
     }
    },
