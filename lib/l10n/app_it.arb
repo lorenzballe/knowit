@@ -449,7 +449,7 @@
   "skillMarkKicker": "QUESTA CARTA ALLENA",
   "skillMarkLabel": "Allena {skill}",
   "skillMarkBody": "Una delle abilità che hai messo a fuoco. Ogni risposta su una carta come questa ne muove il punteggio.",
-  "skillMarkOpen": "Vedi tutti i tuoi punteggi",
+  "skillMarkOpen": "Vedi questa abilità",
   "trainingTitle": "Il tuo allenamento",
   "trainingLine": "Ogni risposta muove il tuo punteggio, di più una carta difficile indovinata. Non c’è un massimo.",
   "trainingOthers": "Le altre",

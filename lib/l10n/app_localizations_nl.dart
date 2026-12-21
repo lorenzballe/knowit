@@ -2072,7 +2072,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Een van de vaardigheden waar je op focust. Elk antwoord op een kaart als deze beweegt je score daarin.';
 
   @override
-  String get skillMarkOpen => 'Al je scores bekijken';
+  String get skillMarkOpen => 'Bekijk deze vaardigheid';
 
   @override
   String get trainingTitle => 'Jouw training';

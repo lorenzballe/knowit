@@ -449,7 +449,7 @@
   "skillMarkKicker": "DIESE KARTE TRAINIERT",
   "skillMarkLabel": "Trainiert {skill}",
   "skillMarkBody": "Eine der Fähigkeiten, die du in den Fokus gestellt hast. Jede Antwort auf einer Karte wie dieser bewegt deine Punktzahl darin.",
-  "skillMarkOpen": "Alle deine Punktzahlen ansehen",
+  "skillMarkOpen": "Diese Fähigkeit ansehen",
   "trainingTitle": "Dein Training",
   "trainingLine": "Jede Antwort bewegt deine Punktzahl, eine schwere Karte richtig am meisten. Nach oben gibt es keine Grenze.",
   "trainingOthers": "Die anderen",

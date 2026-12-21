@@ -219,6 +219,9 @@ void main() {
       }
       await tester.tap(find.text('Skip'));
       await _settle(tester);
+      // And what to get better at, the last question, passed over too.
+      await tester.tap(find.text('Skip'));
+      await _settle(tester);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('knowit.onboarded'), isTrue);
       expect(prefs.getStringList('knowit.loved'), isEmpty);

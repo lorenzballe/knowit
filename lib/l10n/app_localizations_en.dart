@@ -2060,7 +2060,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'One of the skills you put in focus. Every answer on a card like this one moves your score in it.';
 
   @override
-  String get skillMarkOpen => 'See all your scores';
+  String get skillMarkOpen => 'See this skill';
 
   @override
   String get trainingTitle => 'Your training';

@@ -172,6 +172,11 @@ Future<AppState> _throughTheOnboarding(
   expect(find.text('Pick the three you love'), findsOneWidget);
   await tester.tap(find.byKey(const ValueKey('loves-done')));
   await _settle(tester);
+  // What to get better at, the last question, passed over.
+  if (find.byKey(const ValueKey('skills-skip')).evaluate().isNotEmpty) {
+    await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+    await _settle(tester);
+  }
   return tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
 }
 

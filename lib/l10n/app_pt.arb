@@ -449,7 +449,7 @@
   "skillMarkKicker": "ESTA CARTA TREINA",
   "skillMarkLabel": "Treina {skill}",
   "skillMarkBody": "Uma das capacidades que puseste em foco. Cada resposta numa carta como esta mexe na tua pontuação.",
-  "skillMarkOpen": "Ver todas as tuas pontuações",
+  "skillMarkOpen": "Ver esta habilidade",
   "trainingTitle": "O teu treino",
   "trainingLine": "Cada resposta mexe na tua pontuação, e uma carta difícil acertada é a que mais conta. Não há teto.",
   "trainingOthers": "As outras",

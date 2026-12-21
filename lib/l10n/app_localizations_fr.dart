@@ -2072,7 +2072,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une des compétences que tu as mises en avant. Chaque réponse sur une carte comme celle-ci fait bouger ton score.';
 
   @override
-  String get skillMarkOpen => 'Voir tous tes scores';
+  String get skillMarkOpen => 'Voir cette compétence';
 
   @override
   String get trainingTitle => 'Ton entraînement';

@@ -449,7 +449,7 @@
   "skillMarkKicker": "BU KARTIN ÇALIŞTIRDIĞI",
   "skillMarkLabel": "Çalıştırdığı: {skill}",
   "skillMarkBody": "Odağa aldığın becerilerden biri. Bunun gibi bir karttaki her cevap o becerideki puanını oynatır.",
-  "skillMarkOpen": "Tüm puanlarını gör",
+  "skillMarkOpen": "Bu beceriyi gör",
   "trainingTitle": "Antrenmanın",
   "trainingLine": "Her cevap puanını oynatır, en çok da doğru bilinen zor bir kart. Bir tavanı yok.",
   "trainingOthers": "Diğerleri",

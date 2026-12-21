@@ -449,7 +449,7 @@
   "skillMarkKicker": "这张卡片训练",
   "skillMarkLabel": "训练{skill}",
   "skillMarkBody": "这是你重点关注的能力之一。每回答一张这样的卡片，你在这项能力上的分数就会变化。",
-  "skillMarkOpen": "查看你的全部分数",
+  "skillMarkOpen": "查看这项技能",
   "trainingTitle": "你的训练",
   "trainingLine": "每次回答都会改变你的分数，答对难题加得最多。分数没有上限。",
   "trainingOthers": "其他",

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612211955,
- "built": "2026-12-21T19:55:03Z",
+ "version": 202612212215,
+ "built": "2026-12-21T22:15:36Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -144764,11 +144764,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A female mosquito over two plates, a flower for nectar and a drop of blood. The question asks what she actually lives on. Tap one plate as a guess; the picture then shows nectar going to her as fuel and blood going to her belly to make eggs.",
-    "page": "pages/nature-mosquito-blood-eggs.html?v=1e435e624722",
-    "bytes": 10948,
+    "page": "pages/nature-mosquito-blood-eggs.html?v=0922852716c8",
+    "bytes": 11021,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=3648e6c69387",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=3648e6c69387"
+     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=500b0bf92605",
+     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=500b0bf92605"
     }
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
@@ -188433,11 +188433,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Twelve colour words printed in clashing inks, to name the inks aloud and then read the words aloud. After your answer, bars of Stroop's 1935 timings for both tasks.",
-    "page": "pages/psychology-stroop-other-way.html?v=cc17e39517af",
-    "bytes": 9596,
+    "page": "pages/psychology-stroop-other-way.html?v=0c359ccddb8d",
+    "bytes": 9643,
     "thumbs": {
-     "front": "thumbs/psychology-stroop-other-way-front.webp?v=5da8a93a2f4b",
-     "back": "thumbs/psychology-stroop-other-way-back.webp?v=5da8a93a2f4b"
+     "front": "thumbs/psychology-stroop-other-way-front.webp?v=c5db432a0e31",
+     "back": "thumbs/psychology-stroop-other-way-back.webp?v=c5db432a0e31"
     }
    },
    "source": "J. R. Stroop, Journal of Experimental Psychology, 1935",

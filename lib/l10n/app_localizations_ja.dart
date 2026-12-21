@@ -1987,7 +1987,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get skillMarkBody => '重点を置いたスキルのひとつです。このようなカードに答えるたびに、そのスコアが動きます。';
 
   @override
-  String get skillMarkOpen => 'すべてのスコアを見る';
+  String get skillMarkOpen => 'このスキルを見る';
 
   @override
   String get trainingTitle => 'あなたのトレーニング';

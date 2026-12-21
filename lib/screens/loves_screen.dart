@@ -47,6 +47,7 @@ class LovesScreen extends StatefulWidget {
     this.initial = const [],
     this.editing = false,
     this.onBack,
+    this.last = true,
   });
 
   /// The subjects picked, by topic key, in the order they were picked:
@@ -71,6 +72,10 @@ class LovesScreen extends StatefulWidget {
 
   /// The way back, when [editing].
   final VoidCallback? onBack;
+
+  /// Whether the day comes next; with a question after it, the button says
+  /// Continue.
+  final bool last;
 
   @override
   State<LovesScreen> createState() => _LovesScreenState();
@@ -250,7 +255,11 @@ class _LovesScreenState extends State<LovesScreen> {
         const SizedBox(height: 10),
         FirstRunButton(
           key: const ValueKey('loves-done'),
-          label: widget.editing ? l.tuneSave : l.startReading,
+          label: widget.editing
+              ? l.tuneSave
+              : widget.last
+              ? l.startReading
+              : l.pathContinue,
           onTap: () => widget.onDone(List.of(_picked)),
         ),
       ],

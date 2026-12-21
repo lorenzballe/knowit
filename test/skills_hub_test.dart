@@ -8,9 +8,10 @@ import 'package:astuto/data/skills.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/remote/remote_books.dart';
+import 'package:astuto/remote/remote_screens.dart';
 import 'package:astuto/screens/skills_hub_screen.dart';
-import 'package:astuto/screens/skills_screen.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/skills_sheet.dart';
 import 'package:astuto/widgets/training.dart';
 
 import 'explore/core_harness.dart';
@@ -50,10 +51,8 @@ void main() {
     expect(skillBookIds(Skill.focus), kSkillBooks[Skill.focus]);
   });
 
-  testWidgets('Your journey\'s other skills open the hub; a tile opens the '
-      'skill\'s page with its books; the picker is one tap away', (
-    tester,
-  ) async {
+  testWidgets('Your journey\'s other skills open the one list, where a tap '
+      'picks; a skill\'s page has its books', (tester) async {
     tester.view.physicalSize = const Size(402, 874) * 3;
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -77,38 +76,63 @@ void main() {
     );
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();
-    expect(find.byType(SkillsHubScreen), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.tap(find.byKey(const ValueKey('skills-tile-money')));
+    expect(find.byType(SkillsSheet), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('profile-skills-money')));
     await tester.pumpAndSettle();
-    expect(find.byType(SkillScreen), findsOneWidget);
+    expect(app!.skills, contains('money'));
+    await tester.tap(find.byKey(const ValueKey('profile-skills-money')));
+    await tester.pumpAndSettle();
+    expect(app.skills, isNot(contains('money')));
+    await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SkillsSheet), findsNothing);
+
+    SkillScreen.open(
+      tester.element(find.text('go')),
+      app,
+      Skill.money,
+      from: 'test',
+    );
+    await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('skill-book-the-psychology-of-money')),
       findsOneWidget,
     );
     expect(find.byKey(const ValueKey('skill-train')), findsOneWidget);
-    Navigator.of(tester.element(find.byType(SkillScreen))).pop();
-    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
 
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('skills-hub-pick')),
-      300,
-      scrollable: find.byType(Scrollable).first,
+  testWidgets('the first run asks for the skills last: Skip while none is '
+      'picked, then the button goes on', (tester) async {
+    expect(
+      OnboardingRemote.next('loves', lovesOn: true, skillsOn: true),
+      'skills',
     );
-    // The hub is where one chooses: no other screen, a tile picks.
-    await tester.tap(find.byKey(const ValueKey('skills-hub-pick')));
+    expect(
+      OnboardingRemote.next('skills', lovesOn: true, skillsOn: true),
+      isNull,
+    );
+    tester.view.physicalSize = const Size(402, 874) * 3;
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final app = await tester.runAsync(() => readyApp({}));
+    int on = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.light),
+        home: SkillsSheet.firstRun(app: app!, onDone: () => on++),
+      ),
+    );
     await tester.pumpAndSettle();
-    expect(find.byType(SkillsScreen), findsNothing);
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.tap(find.text('Skip'));
+    expect(on, 1);
+    await tester.tap(find.byKey(const ValueKey('profile-skills-critical')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('skills-tile-money')));
-    await tester.pumpAndSettle();
-    expect(find.byType(SkillScreen), findsNothing);
-    expect(app!.skills, contains('money'));
-    await tester.tap(find.byKey(const ValueKey('skills-tile-money')));
-    await tester.pumpAndSettle();
-    expect(app.skills, isNot(contains('money')));
+    expect(app.skills, ['critical']);
+    await tester.tap(find.text('Start reading'));
+    expect(on, 2);
     expect(tester.takeException(), isNull);
   });
 }
