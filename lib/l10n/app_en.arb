@@ -10197,5 +10197,7 @@
   "firstMirrorWhen": "When suits you tomorrow?",
   "@firstMirrorWhen": {"description": "On the mirror page, over three choices of time of day for tomorrow's reminder."},
   "firstMirrorFix": "Not me. Change it",
-  "@firstMirrorFix": {"description": "Text button on the mirror page: back to the subjects to change them."}
+  "@firstMirrorFix": {"description": "Text button on the mirror page: back to the subjects to change them."},
+  "skillsPickLine": "Pick what you want to get better at.",
+  "@skillsPickLine": {"description": "Under the title of the first run's page of the skills to pick."}
 }

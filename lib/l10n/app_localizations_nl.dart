@@ -10049,4 +10049,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get firstMirrorFix => 'Dat ben ik niet. Aanpassen';
+
+  @override
+  String get skillsPickLine => 'Kies waar je beter in wilt worden.';
 }

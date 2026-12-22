@@ -11,6 +11,7 @@ import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
+import 'personalize_screen.dart' show FirstRunHeader, FirstRunLights;
 import '../widgets/ui.dart' show BackCircle, SkipCorner;
 import 'mix_screen.dart';
 
@@ -48,7 +49,17 @@ class LovesScreen extends StatefulWidget {
     this.editing = false,
     this.onBack,
     this.last = true,
+    this.page = 4,
+    this.lights = true,
+    this.count = 6,
   });
+
+  /// Which question of the first run it is, of how many: the dots.
+  final int page;
+
+  /// Whether the questions' lights stand behind it too.
+  final bool lights;
+  final int count;
 
   /// The subjects picked, by topic key, in the order they were picked:
   /// "Start reading" in the first run, "Save" from Profile.
@@ -95,7 +106,7 @@ class _LovesScreenState extends State<LovesScreen> {
   ].take(kMostLoved).toList();
 
   /// True for a moment after a fourth subject was tapped: the line under
-  /// the grid says three is the most.
+  /// the title says three is the most.
   bool _full = false;
   Timer? _fullTimer;
 
@@ -141,16 +152,29 @@ class _LovesScreenState extends State<LovesScreen> {
       child: Scaffold(
         key: const ValueKey('loves-page'),
         backgroundColor: Colors.black,
-        body: large
-            ? LayoutBuilder(
-                builder: (context, box) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: box.maxHeight),
-                    child: _page(context, safe, scrolls: true),
-                  ),
-                ),
-              )
-            : _page(context, safe, scrolls: false),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            // The questions' lights, taking the colours picked.
+            if (!widget.editing && widget.lights)
+              FirstRunLights(
+                colors: FirstRunLights.of([
+                  for (final String key in _picked)
+                    _subjects.firstWhere((s) => s.key == key).color,
+                ]),
+              ),
+            large
+                ? LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: _page(context, safe, scrolls: true),
+                      ),
+                    ),
+                  )
+                : _page(context, safe, scrolls: false),
+          ],
+        ),
       ),
     );
   }
@@ -166,26 +190,11 @@ class _LovesScreenState extends State<LovesScreen> {
               onPressed: widget.onBack ?? () => Navigator.of(context).pop(),
             ),
           )
-        : widget.onSkip == null
-        ? const SizedBox.shrink()
-        // Skip, while there is nothing picked to lose: once a subject is
-        // lit, the button carries it, and a Skip beside it would throw it
-        // away.
-        : AnimatedOpacity(
-            opacity: _picked.isEmpty ? 1 : 0,
-            duration: const Duration(milliseconds: 200),
-            child: IgnorePointer(
-              ignoring: _picked.isNotEmpty,
-              child: Semantics(
-                button: true,
-                child: SkipCorner(
-                  key: const ValueKey('loves-skip'),
-                  onTap: widget.onSkip!,
-                  color: Colors.white,
-                  inset: 18,
-                ),
-              ),
-            ),
+        : FirstRunHeader(
+            page: widget.page,
+            count: widget.count,
+            skipKey: const ValueKey('loves-skip'),
+            onSkip: _picked.isEmpty ? widget.onSkip : null,
           );
     final Widget top = Column(
       mainAxisSize: MainAxisSize.min,
@@ -193,15 +202,25 @@ class _LovesScreenState extends State<LovesScreen> {
       children: [
         if (widget.editing || widget.onSkip != null) ...[
           SizedBox(
-            height: widget.editing ? 44 : SkipCorner.heightOf(context),
+            height: widget.editing
+                ? 44
+                : math.max(40, SkipCorner.heightOf(context)),
             child: corner,
           ),
-          SizedBox(height: widget.editing ? 12 : 4),
+          SizedBox(
+            height: widget.editing || MediaQuery.sizeOf(context).height > 700
+                ? 12
+                : 2,
+          ),
         ],
-        Text(
+        FitText(
           l.lovesTitle,
+          maxLines: 1,
+          minSize: 20,
           style: AppText.display(
-            size: 30,
+            size: widget.editing || MediaQuery.sizeOf(context).height < 700
+                ? 30
+                : 38,
             weight: FontWeight.w600,
             height: 1.04,
             spacing: -1,
@@ -210,12 +229,17 @@ class _LovesScreenState extends State<LovesScreen> {
         ),
         const SizedBox(height: 7),
         Text(
-          widget.editing ? l.lovesEditLine : l.lovesLine,
+          // Three is the most: said here, only when a fourth is tapped.
+          _full
+              ? l.lovesFull
+              : widget.editing
+              ? l.lovesEditLine
+              : l.lovesLine,
           key: const ValueKey('loves-line'),
           style: AppText.body(
-            size: 13.5,
+            size: 15,
             height: 1.4,
-            color: Colors.white.withValues(alpha: 0.52),
+            color: Colors.white.withValues(alpha: _full ? 0.9 : 0.62),
           ),
         ),
         if (!english && !widget.editing) ...[
@@ -239,20 +263,6 @@ class _LovesScreenState extends State<LovesScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 14),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: Text(
-            _full ? l.lovesFull : l.lovesCount(_picked.length),
-            key: ValueKey(_full ? 'full' : 'count-${_picked.length}'),
-            textAlign: TextAlign.center,
-            style: AppText.body(
-              size: 12,
-              weight: FontWeight.w500,
-              color: Colors.white.withValues(alpha: _full ? 0.78 : 0.42),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
         FirstRunButton(
           key: const ValueKey('loves-done'),
           label: widget.editing
@@ -264,6 +274,9 @@ class _LovesScreenState extends State<LovesScreen> {
         ),
       ],
     );
+    final double side = widget.editing || MediaQuery.sizeOf(context).width < 380
+        ? 18
+        : 24;
     final Widget grid = _LoveGrid(
       subjects: _subjects,
       picked: _picked,
@@ -272,11 +285,11 @@ class _LovesScreenState extends State<LovesScreen> {
     );
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        18,
+        side,
         // Right under the notch, or under the corner's row where there is
         // one.
-        safe.top > 14 ? safe.top : 14,
-        18,
+        (safe.top > 14 ? safe.top : 14) + (widget.editing ? 0 : 4),
+        side,
         // Clear of the home bar, as the questions before it stand: the
         // button never reaches into the bar's room.
         math.max(safe.bottom, 16) + 4,
@@ -463,15 +476,11 @@ class _LoveTile extends StatelessWidget {
               color: on
                   ? subject.color
                   : Color.alphaBlend(
-                      subject.color.withValues(alpha: 0.13),
+                      subject.color.withValues(alpha: 0.18),
                       const Color(0xFF060608),
                     ),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: on
-                    ? subject.color
-                    : subject.color.withValues(alpha: 0.22),
-              ),
+              // No edge: the colour alone sets it apart.
+              borderRadius: BorderRadius.circular(18),
               boxShadow: on
                   ? [
                       BoxShadow(

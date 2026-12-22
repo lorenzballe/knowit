@@ -23,15 +23,14 @@ import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
 import '../screens/skills_hub_screen.dart'
-    show SkillScreen, SkillsPage, skillGround;
+    show SkillScreen, skillGround;
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
 import 'card_edge.dart' show cardLift;
-import 'chunky.dart';
 import 'count_since.dart';
 import 'fit_text.dart';
-import 'explore/first_shelves.dart' show ShelfLink;
 import 'level_up.dart' show LevelLine;
 import 'skill_score.dart';
 import 'skills_sheet.dart' show SkillsReading, showSkillsSheet;
@@ -69,7 +68,7 @@ class SkillBadge extends StatelessWidget {
       child: Center(
         child: CustomPaint(
           size: Size.square(size * 0.76),
-          painter: SkillGlyph(skill, skill.mark(p.isDark)),
+          painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 1.7),
         ),
       ),
     );
@@ -335,6 +334,14 @@ class TrainingChapter extends StatelessWidget {
 
   final AppState app;
 
+  /// Whether the strong point and the blind spot stand under the scores:
+  /// off, each skill's record says it where it can be acted on (owner, 22
+  /// December 2026: the chapter was too long).
+  static const RemoteFlag kReading = RemoteFlag(
+    'skills.reading',
+    fallback: false,
+  );
+
   /// Whether the skills follow the score: false for the looks of What to
   /// learn that have none (lib/widgets/learn_looks.dart), where the chapter
   /// is the Astute score, its line over the month and its level.
@@ -375,10 +382,6 @@ class TrainingChapter extends StatelessWidget {
       for (final Skill s in Skill.values)
         if (!picked.contains(s)) s,
     ];
-    final Widget rule = Container(
-      height: 1,
-      color: p.ink.withValues(alpha: 0.08),
-    );
     // The one number is every reader's, skills picked or not, and its line
     // over the month; under it, the level it has reached and how far the
     // next one is, on the panel's own ground (lib/widgets/level_up.dart).
@@ -399,88 +402,37 @@ class TrainingChapter extends StatelessWidget {
         ),
       );
     }
-    final Widget top = _Panel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ...score,
-          if (picked.isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Text(
-                    l.trainingLine,
-                    style: AppText.body(
-                      size: 13.5,
-                      height: 1.35,
-                      color: p.ink.withValues(alpha: 0.62),
-                    ),
-                  ),
-                ),
-                // To the page of every skill; a skill's own row opens its own.
-                if (SkillsPage.kOn.on(app.remoteHere)) ...[
-                  const SizedBox(width: 14),
-                  ShelfLink(
-                    key: const ValueKey('training-all'),
-                    label: l.learnSeeAll,
-                    onTap: () => SkillsPage.open(context, app, from: 'journey'),
-                  ),
-                ],
-              ],
-            ),
-          ],
-          const SizedBox(height: 16),
-          rule,
-          if (picked.isEmpty) ...[
-            const SizedBox(height: 16),
-            Text(
-              l.trainingEmpty,
-              style: AppText.body(
-                size: 15,
-                height: 1.38,
-                color: p.ink.withValues(alpha: 0.75),
+    // The one number first; then the reader's own (picked in the first run,
+    // changed with Edit at the chapter's head), each a box that opens its
+    // record.
+    final Widget top = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: score,
+          ),
+        ),
+        for (final Skill s in picked) ...[
+          const SizedBox(height: 8),
+          GestureDetector(
+            key: ValueKey('training-skill-${s.name}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () => SkillScreen.open(context, app, s, from: 'journey'),
+            child: Semantics(
+              button: true,
+              // Lit in its own colour: what the reader is getting better at
+              // stands out from the others (owner, 22 December 2026).
+              child: Container(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 10, 13),
+                decoration: skillGround(context, s, radius: 22),
+                child: _SkillRow(skill: s, score: book.of(s)),
               ),
             ),
-            const SizedBox(height: 16),
-            ChunkyButton(
-              key: const ValueKey('training-pick'),
-              label: l.trainingPick,
-              fill: p.inverse,
-              ink: p.onInverse,
-              height: 52,
-              onPressed: () => openSkills(context, app, from: 'journey'),
-            ),
-          ] else
-            for (final (int i, Skill s) in picked.indexed) ...[
-              SizedBox(height: i == 0 ? 14 : 8),
-              // A picked skill opens its own page, as the others do (owner,
-              // 21 December 2026).
-              GestureDetector(
-                key: ValueKey('training-skill-${s.name}'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () => SkillScreen.open(context, app, s, from: 'journey'),
-                // A tile lit in its colour, with a way in at its end: a bare
-                // row of numbers did not read as one to tap (owner, 22
-                // December 2026).
-                child: Semantics(
-                  button: true,
-                  child: Container(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      12,
-                      12,
-                      8,
-                      12,
-                    ),
-                    decoration: skillGround(context, s, radius: 18),
-                    child: _SkillRow(skill: s, score: book.of(s)),
-                  ),
-                ),
-              ),
-            ],
+          ),
         ],
-      ),
+      ],
     );
     final List<SkillTally> ranked = [
       for (final SkillTally t in skillTallies(app))
@@ -494,9 +446,7 @@ class TrainingChapter extends StatelessWidget {
           const SizedBox(height: 8),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => SkillsPage.kOn.on(app.remoteHere)
-                ? SkillsPage.open(context, app, from: 'journey others')
-                : openSkills(context, app, from: 'journey others'),
+            onTap: () => openSkills(context, app, from: 'journey others'),
             child: _Panel(
               padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
               child: Column(
@@ -565,11 +515,12 @@ class TrainingChapter extends StatelessWidget {
         ],
         // Under the scores, in the owner's mix, the reading of the answers:
         // where the reader sees clearly, and their blind spot.
-        if (DebugLooks.learnPicked == LearnLook.mix) ...[
+        if (kReading.on(app.remoteHere) && DebugLooks.learnPicked == LearnLook.mix) ...[
           const SizedBox(height: 8),
           SkillsReading(
             best: ranked.isEmpty ? null : ranked.first,
             blind: ranked.length > 1 ? ranked.last : null,
+            onTap: (s) => SkillScreen.open(context, app, s, from: 'journey'),
           ),
         ],
       ],

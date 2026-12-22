@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
+import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights;
+import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
@@ -24,7 +26,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/pill_list_screen.dart';
-import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen, SkillsPage;
+import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/levels_live.dart'
@@ -89,14 +91,15 @@ final List<Object> _declared = [
   SkillScreen.kAtToday,
   SkillScreen.kAtMoves,
   SkillScreen.kLineTall,
+  SkillScreen.kMarkWide,
+  SkillScreen.kMarkLine,
+  SkillScreen.kLight,
+  SkillScreen.kPageTopics,
   SkillScreen.kBlindAnswers,
   PillListScreen.kTall,
   SkillScreen.kAtBooks,
   SkillScreen.kAtCourses,
   SkillScreen.kAtCards,
-  SkillsPage.kAtToday,
-  SkillsPage.kAtMine,
-  SkillsPage.kAtOthers,
   CardPathScreen.kStep,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,
@@ -126,6 +129,8 @@ final List<Object> _declared = [
   NewsField.kScrim,
   NewsField.kLift,
   NewsStoryPicture.kHeight,
+  FirstRunLights.kEverywhere,
+  TrainingChapter.kReading,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,
@@ -187,7 +192,7 @@ final List<Object> _declared = [
   kTitlePace,
   kTitleConfetti,
   WeekGoalKnobs.on,
-  SkillsPage.kOn,
+  SkillScreen.kTwoPages,
   WeekGoalKnobs.nudge,
   WeekGoalKnobs.days,
   WeekGoalKnobs.jollyMax,

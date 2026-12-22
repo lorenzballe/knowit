@@ -9543,4 +9543,8 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get firstMirrorFix =>
       _words.text('firstMirrorFix') ?? _base.firstMirrorFix;
+
+  @override
+  String get skillsPickLine =>
+      _words.text('skillsPickLine') ?? _base.skillsPickLine;
 }

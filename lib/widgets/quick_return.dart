@@ -384,7 +384,12 @@ class BackHeaderPage extends StatelessWidget {
     required this.header,
     required this.builder,
     this.side = 20,
+    this.edgeAtRest = true,
   });
+
+  /// Whether the page is dimmed under the status bar before it has moved:
+  /// not where a light of its own stands there.
+  final bool edgeAtRest;
 
   /// What stands in the row at the top: the way back, and a title beside it
   /// or actions at the end of it.
@@ -407,6 +412,7 @@ class BackHeaderPage extends StatelessWidget {
     final double top = MediaQuery.paddingOf(context).top;
     return QuickReturn(
       clip: false,
+      edgeAtRest: edgeAtRest,
       header: Padding(
         padding: EdgeInsets.fromLTRB(side, top + gap, side, 0),
         child: SizedBox(height: height, child: header),

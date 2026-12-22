@@ -102,7 +102,7 @@ List<Pill> learnForCards(
           !read.contains(p.id) &&
           !skip.contains(p.id) &&
           dealableOn(p, day))
-        if (skill.fitOf(p) case final int fit) (fit, mix(p.id), p),
+        if (skill.nearnessOf(p) case final int near) (near, mix(p.id), p),
   ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2.compareTo(b.$2));
   return [for (final (_, _, Pill p) in pool.take(count)) p];
 }

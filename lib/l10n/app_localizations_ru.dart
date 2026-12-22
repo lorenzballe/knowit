@@ -10655,4 +10655,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get firstMirrorFix => 'Это не я. Исправить';
+
+  @override
+  String get skillsPickLine => 'Выбери, в чём хочешь стать лучше.';
 }

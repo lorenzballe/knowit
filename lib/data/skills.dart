@@ -130,8 +130,8 @@ class SkillGlyph extends CustomPainter {
       ..color = colour
       ..style = PaintingStyle.stroke
       ..strokeWidth = weight
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
+      ..strokeCap = StrokeCap.butt
+      ..strokeJoin = StrokeJoin.miter;
     final Paint fill = Paint()..color = colour;
     void poly(List<Offset> points, {bool close = false}) {
       final Path path = Path()..moveTo(points.first.dx, points.first.dy);
@@ -144,16 +144,9 @@ class SkillGlyph extends CustomPainter {
 
     switch (skill) {
       case Skill.critical:
-        // A reading glass: the lens, a glint on its glass, the handle.
-        canvas.drawCircle(const Offset(9.5, 9.5), 6.2, line);
-        canvas.drawArc(
-          Rect.fromCircle(center: const Offset(9.5, 9.5), radius: 3.6),
-          math.pi * 1.05,
-          math.pi * 0.5,
-          false,
-          line,
-        );
-        canvas.drawLine(const Offset(14, 14), const Offset(19.2, 19.2), line);
+        // A lens and its handle.
+        canvas.drawCircle(const Offset(9.6, 9.6), 6.8, line);
+        canvas.drawLine(const Offset(14.6, 14.6), const Offset(19.6, 19.6), line);
       case Skill.decisions:
         // A road that forks, as a signpost draws it: each way ends in its
         // arrowhead.
@@ -167,128 +160,96 @@ class SkillGlyph extends CustomPainter {
           RRect.fromLTRBR(2.5, 6, 19.5, 16, const Radius.circular(1.8)),
           line,
         );
-        // An engraved note: a frame inside its edge, the seal in the middle.
-        canvas.drawCircle(const Offset(11, 11), 2.3, line);
-        final Paint hair = Paint()
-          ..color = colour.withValues(alpha: 0.55)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.8;
-        canvas.drawRRect(
-          RRect.fromLTRBR(4.6, 8.1, 17.4, 13.9, const Radius.circular(0.8)),
-          hair,
-        );
+        // The seal in the middle, a point either side of it.
+        canvas.drawCircle(const Offset(11, 11), 2.4, line);
+        canvas.drawCircle(const Offset(5.8, 11), 0.75, fill);
+        canvas.drawCircle(const Offset(16.2, 11), 0.75, fill);
       case Skill.numbers:
-        // A bell curve over its baseline, broad and low as a real spread
-        // is, its tails easing into the line rather than standing on it,
-        // and the mean marked by a fine tick under the line.
-        canvas.drawLine(const Offset(1.5, 17), const Offset(20.5, 17), line);
+        // A bell curve, broad and low as a real spread is, its mean marked
+        // by a fine upright: a full base line under it read as a bell.
         canvas.drawPath(
           Path()
-            ..moveTo(1.5, 15.2)
-            ..cubicTo(6, 15, 7.4, 6, 11, 6)
-            ..cubicTo(14.6, 6, 16, 15, 20.5, 15.2),
+            ..moveTo(1.2, 17)
+            ..cubicTo(6.6, 17, 6.8, 5.4, 11, 5.4)
+            ..cubicTo(15.2, 5.4, 15.4, 17, 20.8, 17),
           line,
         );
-        canvas.drawLine(const Offset(11, 17), const Offset(11, 19.5), line);
+        canvas.drawLine(const Offset(11, 10), const Offset(11, 17), line);
       case Skill.talk:
-        // A speech bubble, two lines in it.
+        // A speech bubble, one stroke, its tail part of it.
         canvas.drawPath(
           Path()
-            ..moveTo(6, 15.5)
-            ..lineTo(5.5, 19.5)
-            ..lineTo(10, 15.5)
-            ..lineTo(16.5, 15.5)
+            ..moveTo(3, 19.2)
+            ..lineTo(4.3, 14.9)
             ..arcToPoint(
-              const Offset(19.5, 12.5),
-              radius: const Radius.circular(3),
-              clockwise: false,
-            )
-            ..lineTo(19.5, 6)
-            ..arcToPoint(
-              const Offset(16.5, 3),
-              radius: const Radius.circular(3),
-              clockwise: false,
-            )
-            ..lineTo(5.5, 3)
-            ..arcToPoint(
-              const Offset(2.5, 6),
-              radius: const Radius.circular(3),
-              clockwise: false,
-            )
-            ..lineTo(2.5, 12.5)
-            ..arcToPoint(
-              const Offset(5.5, 15.5),
-              radius: const Radius.circular(3),
-              clockwise: false,
+              const Offset(7.6, 18.1),
+              radius: const Radius.circular(8.2),
+              largeArc: true,
             )
             ..close(),
           line,
         );
-        // Inside, a pair of quotation marks, as a page prints speech.
-        for (final double x in [8.2, 13]) {
-          canvas.drawCircle(Offset(x, 8.2), 1.35, fill);
-          canvas.drawPath(
-            Path()
-              ..moveTo(x + 1.3, 8.4)
-              ..quadraticBezierTo(x + 1.2, 11.2, x - 1.2, 12.2),
-            line,
-          );
-        }
       case Skill.persuade:
-        // A horn, and the sound going out of it.
-        poly(const [
-          Offset(3, 9),
-          Offset(12.5, 4.5),
-          Offset(12.5, 17.5),
-          Offset(3, 13),
-        ], close: true);
-        canvas.drawLine(const Offset(5.5, 13.8), const Offset(6.8, 18.5), line);
-        for (final double r in [3.5, 6.5]) {
-          canvas.drawArc(
-            Rect.fromCircle(center: const Offset(12.5, 11), radius: r),
-            -0.62,
-            1.24,
-            false,
-            line,
-          );
-        }
+        // A horn raised, and its grip.
+        canvas.save();
+        canvas.translate(11, 11);
+        canvas.rotate(-0.24);
+        canvas.translate(-11, -11);
+        canvas.drawPath(
+          Path()
+            ..moveTo(3, 9)
+            ..lineTo(18.6, 4.2)
+            ..lineTo(18.6, 16.4)
+            ..lineTo(3, 12.6)
+            ..close(),
+          line,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(6.2, 13.6)
+            ..cubicTo(6.2, 18.6, 12, 18.8, 12.4, 15.1),
+          line,
+        );
+        canvas.restore();
       case Skill.people:
         // Two people, one behind the other.
-        canvas.drawCircle(const Offset(8.5, 7.5), 3.2, line);
-        canvas.drawArc(
-          const Rect.fromLTRB(2.5, 13.5, 14.5, 25.5),
-          math.pi,
-          math.pi,
-          false,
+        canvas.drawCircle(const Offset(8.4, 7.4), 3.3, line);
+        canvas.drawPath(
+          Path()
+            ..moveTo(2.2, 18.4)
+            ..cubicTo(2.2, 11.8, 14.6, 11.8, 14.6, 18.4),
           line,
         );
         canvas.drawArc(
-          Rect.fromCircle(center: const Offset(15, 7.5), radius: 2.7),
-          -2.1,
-          4.0,
+          Rect.fromCircle(center: const Offset(14, 7.4), radius: 3.3),
+          -1.45,
+          2.9,
           false,
           line,
         );
-        canvas.drawArc(
-          const Rect.fromLTRB(13.5, 13.5, 22.5, 25.5),
-          -math.pi / 2,
-          math.pi / 2,
-          false,
+        canvas.drawPath(
+          Path()
+            ..moveTo(16.4, 13.9)
+            ..cubicTo(18.6, 14.5, 19.8, 16, 19.8, 18.4),
           line,
         );
       case Skill.fakes:
-        // A page, struck through.
-        poly(const [
-          Offset(5, 2.5),
-          Offset(13, 2.5),
-          Offset(17, 6.5),
-          Offset(17, 19.5),
-          Offset(5, 19.5),
-        ], close: true);
-        poly(const [Offset(13, 2.5), Offset(13, 6.5), Offset(17, 6.5)]);
-        canvas.drawLine(const Offset(8, 10), const Offset(14, 10), line);
-        canvas.drawLine(const Offset(8, 13.5), const Offset(12, 13.5), line);
-        canvas.drawLine(const Offset(2.5, 20.5), const Offset(19.5, 1.5), line);
+        // A page that does not hold: its corner folded, a cross on it.
+        canvas.drawPath(
+          Path()
+            ..moveTo(12.6, 2.5)
+            ..lineTo(6, 2.5)
+            ..quadraticBezierTo(4, 2.5, 4, 4.5)
+            ..lineTo(4, 17.5)
+            ..quadraticBezierTo(4, 19.5, 6, 19.5)
+            ..lineTo(16, 19.5)
+            ..quadraticBezierTo(18, 19.5, 18, 17.5)
+            ..lineTo(18, 7.9)
+            ..close(),
+          line,
+        );
+        canvas.drawLine(const Offset(8.6, 10.6), const Offset(13.4, 15.4), line);
+        canvas.drawLine(const Offset(13.4, 10.6), const Offset(8.6, 15.4), line);
       case Skill.science:
         // An atom: the flask is the Science subject's own mark, and a card
         // of Science carrying both would show the same thing twice.
@@ -304,29 +265,28 @@ class SkillGlyph extends CustomPainter {
         }
         canvas.drawCircle(const Offset(11, 11), 1.5, fill);
       case Skill.focus:
-        // A target.
-        canvas.drawCircle(const Offset(11, 11), 8.3, line);
-        canvas.drawCircle(const Offset(11, 11), 4.6, line);
-        canvas.drawCircle(const Offset(11, 11), 1.4, fill);
-        // The sight's four ticks, outside the ring.
-        for (final (Offset a, Offset b) in const [
-          (Offset(11, 0.6), Offset(11, 2.2)),
-          (Offset(11, 19.8), Offset(11, 21.4)),
-          (Offset(0.6, 11), Offset(2.2, 11)),
-          (Offset(19.8, 11), Offset(21.4, 11)),
-        ]) {
-          canvas.drawLine(a, b, line);
+        // A sight: a ring open at its four points, and what it is set on.
+        for (int i = 0; i < 4; i++) {
+          canvas.drawArc(
+            Rect.fromCircle(center: const Offset(11, 11), radius: 8.2),
+            i * math.pi / 2 + 0.3,
+            math.pi / 2 - 0.6,
+            false,
+            line,
+          );
         }
+        canvas.drawCircle(const Offset(11, 11), 2.4, fill);
       case Skill.lead:
-        // A pennant on its pole.
-        canvas.drawLine(const Offset(5, 20), const Offset(5, 2.5), line);
-        poly(const [
-          Offset(5, 3.5),
-          Offset(18, 3.5),
-          Offset(14.5, 7.5),
-          Offset(18, 11.5),
-          Offset(5, 11.5),
-        ]);
+        // A flag in a light wind.
+        canvas.drawLine(const Offset(4.5, 20), const Offset(4.5, 2.6), line);
+        canvas.drawPath(
+          Path()
+            ..moveTo(4.5, 3.8)
+            ..cubicTo(8.5, 1.6, 13, 6, 18.2, 3.8)
+            ..lineTo(18.2, 12.4)
+            ..cubicTo(13, 14.6, 8.5, 10.2, 4.5, 12.4),
+          line,
+        );
       case Skill.culture:
         // A book, open.
         for (final double side in [-1, 1]) {

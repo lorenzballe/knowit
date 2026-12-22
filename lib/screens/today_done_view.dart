@@ -1731,6 +1731,11 @@ class _CardFace extends StatelessWidget {
                   scale: s,
                   sub: sub,
                   head: TodayDoneView.headOf(width, height),
+                  lift: math.max(
+                    0,
+                    TodayDoneView.printedFlip(width, height).$1 -
+                        TodayDoneView.flipMiddle(width, height),
+                  ),
                 )
               : _Front(
                   pill: pill,
@@ -2076,6 +2081,9 @@ class _Front extends StatelessWidget {
         // the hair of a descender is not worth a striped bar.
         final bool foot = _Back._aligned;
         return ClipRect(
+          // The line at the foot stands on the box's very edge: clipped there,
+          // its g and y lost their tails.
+          clipBehavior: foot ? Clip.none : Clip.hardEdge,
           child: OverflowBox(
             alignment: Alignment.topLeft,
             minHeight: foot ? box.maxHeight : 0,
@@ -2180,7 +2188,12 @@ class _Back extends StatelessWidget {
     required this.scale,
     required this.sub,
     required this.head,
+    required this.lift,
   });
+
+  /// How far over its foot the line to keep stands on a taller card, where
+  /// a drawn card's picture prints its own; less where the words need it.
+  final double lift;
 
   /// The headline at the card's own scale, in points.
   final double head;
@@ -2321,9 +2334,16 @@ class _Back extends StatelessWidget {
             _blockHeight(s, box.maxWidth, base, scaler) <= box.maxHeight;
         // The answer grows into the room the rest leaves it.
         TextStyle answer = _answerStyle(s);
+        final double raised = _aligned && fits
+            ? math.min(
+                lift,
+                box.maxHeight - _blockHeight(s, box.maxWidth, base, scaler),
+              )
+            : 0;
         if (_aligned && fits) {
           final double room =
               box.maxHeight -
+              raised -
               _blockHeight(s, box.maxWidth, base, scaler) +
               _height(pill.answer, answer, box.maxWidth, base, scaler);
           final double least = answer.fontSize!;
@@ -2380,6 +2400,7 @@ class _Back extends StatelessWidget {
               )
             else
               Text(pill.barMove, style: _lineStyle(s)),
+            if (raised > 0) SizedBox(height: raised),
           ],
         );
 

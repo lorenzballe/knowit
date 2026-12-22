@@ -1122,7 +1122,7 @@ class BookScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: 8),
                 for (int i = 0; i < book.cards.length; i++)
-                  _IdeaRow(
+                  NumberedRow(
                     key: ValueKey('book-idea-$i'),
                     n: i + 1,
                     question: book.cards[i].question,
@@ -1240,13 +1240,13 @@ class _PickRow extends StatelessWidget {
 
 /// One of a book's ideas on its page: its number, its question, and
 /// whether it is read, still to read, or for Astute+.
-class _IdeaRow extends StatelessWidget {
-  const _IdeaRow({
+class NumberedRow extends StatelessWidget {
+  const NumberedRow({
     super.key,
     required this.n,
     required this.question,
     required this.read,
-    required this.locked,
+    this.locked = false,
     required this.onTap,
   });
 
@@ -1615,11 +1615,17 @@ class _BookDoneState extends State<BookDone> {
 }
 
 /// Opens the library: every book, covers in a grid.
-Future<void> openLibrary(BuildContext context, AppState app, {String? weekly}) {
+/// [skill]'s books stand first, where it is opened from a skill's page.
+Future<void> openLibrary(
+  BuildContext context,
+  AppState app, {
+  String? weekly,
+  Skill? skill,
+}) {
   Analytics.capture('books library opened', {'is_plus': app.isPlus});
   return Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => LibraryScreen(app: app, weekly: weekly),
+      builder: (_) => LibraryScreen(app: app, weekly: weekly, skill: skill),
     ),
   );
 }
@@ -1628,9 +1634,12 @@ Future<void> openLibrary(BuildContext context, AppState app, {String? weekly}) {
 /// weekly turn, each with its cover, how far the reader has read, a tick
 /// when read whole and a lock where Astute+ opens it.
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, required this.app, this.weekly});
+  const LibraryScreen({super.key, required this.app, this.weekly, this.skill});
 
   final AppState app;
+
+  /// The skill whose books open the shelves, before the reader's own.
+  final Skill? skill;
   final String? weekly;
 
   /// Whether a book not paid for carries a lock on its cover (1) or not
@@ -1759,6 +1768,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 }
 
                 final l = context.l10n;
+                if (widget.skill case final Skill s) {
+                  group(l.skillName(s.name), (b) => bookTrains(b, s));
+                }
                 if (forYou) {
                   group(l.libraryForYou, (b) => isBookFor(b, app.aims));
                 }

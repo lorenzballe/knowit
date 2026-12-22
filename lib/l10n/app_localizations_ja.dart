@@ -9537,4 +9537,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get firstMirrorFix => '違います。直す';
+
+  @override
+  String get skillsPickLine => '上達したいものを選んでください。';
 }

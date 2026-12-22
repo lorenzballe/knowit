@@ -10,7 +10,7 @@ import '../../../data/skill_scores.dart';
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../screens/skills_hub_screen.dart'
-    show SkillScreen, SkillPlate, SkillStanding, SkillTile, SkillsPage;
+    show SkillScreen, SkillPlate, SkillStanding, SkillTile;
 import '../../../remote/knobs.dart';
 import '../../../widgets/skill_score.dart' show scoreBookOf;
 import '../../../widgets/explore/first_shelves.dart' show ShelfFrame;
@@ -26,7 +26,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
     'skills.rowTall',
     fallback: 196,
     min: 110,
-    max: 260,
+    max: 300,
   );
 
   /// How the row's cards are drawn: 0 in the skill's full colour, 1 on a
@@ -58,11 +58,6 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
     return ShelfFrame(
       title: section.title(host.language) ?? context.l10n.skillsHubTitle,
       line: section.subtitle(host.language) ?? '',
-      // The name opens the page of them all: no See all beside a row that
-      // already holds every skill (owner, 22 December 2026).
-      onTitle: SkillsPage.kOn.on(host.app.remoteHere)
-          ? () => SkillsPage.open(context, host.app, from: 'explore')
-          : null,
       child: SizedBox(
         height: tall,
         child: ListView.separated(

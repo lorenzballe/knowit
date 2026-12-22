@@ -5,6 +5,7 @@ import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../remote/knobs.dart';
 import '../remote/remote_screens.dart';
 import '../analytics.dart';
 import '../data/topics.dart';
@@ -35,7 +36,11 @@ class PersonalizeScreen extends StatefulWidget {
     required this.app,
     required this.onDone,
     this.startAt = 0,
+    this.after = 0,
   });
+
+  /// How many questions come after these, for the dots.
+  final int after;
 
   final AppState app;
   final VoidCallback onDone;
@@ -200,34 +205,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         backgroundColor: ground,
         body: Stack(
           children: [
-            Positioned.fill(
-              child: Opacity(
-                opacity: dark ? 1 : 0.55,
-                child: AmbientBlooms(colors: _blooms),
-              ),
-            ),
-            if (dark) const Positioned.fill(child: Bokeh()),
-            // The light settles under the words, as on the welcome: it
-            // stays at the top, where the page is about it, and gives way
-            // to the ground where the choices are.
-            Positioned.fill(
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        ground.withValues(alpha: 0.1),
-                        ground.withValues(alpha: 0.55),
-                        ground.withValues(alpha: 0.9),
-                      ],
-                      stops: const [0, 0.5, 1],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            Positioned.fill(child: FirstRunLights(colors: _blooms)),
             Padding(
               padding: EdgeInsets.fromLTRB(
                 side,
@@ -238,10 +216,9 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Header(
+                  FirstRunHeader(
                     page: _page,
-                    count: _steps.length,
-                    side: side,
+                    count: _steps.length + widget.after,
                     onBack: _page > 0 ? _back : null,
                     onSkip: () => _finish(skipped: true),
                   ),
@@ -330,7 +307,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           title: l.personalTimeTitle,
           line: l.personalTimeLine,
           optionMin: 96,
-          optionMax: 150,
+          optionMax: 176,
           options: [
             for (final (int m, int cards, String s) in [
               (2, 1, l.personalTime2Line),
@@ -391,21 +368,21 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                child: _In(
+                child: FirstRunIn(
                   delay: const Duration(milliseconds: 80),
                   child: Center(child: scene),
                 ),
               ),
               const SizedBox(height: 14),
-              _In(delay: const Duration(milliseconds: 170), child: choices),
+              FirstRunIn(delay: const Duration(milliseconds: 170), child: choices),
             ],
           ),
           options: [
-            _In(
+            FirstRunIn(
               delay: const Duration(milliseconds: 80),
               child: SizedBox(height: 250, child: scene),
             ),
-            _In(delay: const Duration(milliseconds: 170), child: choices),
+            FirstRunIn(delay: const Duration(milliseconds: 170), child: choices),
           ],
         );
       default:
@@ -445,24 +422,27 @@ ReminderMoment _moment(ReadWhen w) => switch (w) {
   ReadWhen.evening => ReminderMoment.evening,
 };
 
-/// What stays at the top through the four: a glass back button, the
-/// welcome's dots, and Skip in words.
-class _Header extends StatelessWidget {
-  const _Header({
+/// What stays at the top through the first run: a glass back button, the
+/// welcome's dots, one a question to the last, and Skip in words.
+class FirstRunHeader extends StatelessWidget {
+  const FirstRunHeader({
+    super.key,
     required this.page,
     required this.count,
-    required this.side,
-    required this.onBack,
-    required this.onSkip,
+    this.onBack,
+    this.onSkip,
+    this.skipKey = const ValueKey('personalize-skip'),
   });
 
   final int page;
 
   /// How many pages there are: the dots.
   final int count;
-  final double side;
   final VoidCallback? onBack;
-  final VoidCallback onSkip;
+
+  /// Null once something is picked: Skip would throw it away.
+  final VoidCallback? onSkip;
+  final Key skipKey;
 
   @override
   Widget build(BuildContext context) {
@@ -489,11 +469,21 @@ class _Header extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              SkipCorner(
-                key: const ValueKey('personalize-skip'),
-                onTap: onSkip,
-                color: context.ink(),
-                inset: SkipCorner.edge - 2,
+              AnimatedOpacity(
+                opacity: onSkip == null ? 0 : 1,
+                duration: _ms(context, 200),
+                child: IgnorePointer(
+                  ignoring: onSkip == null,
+                  child: Semantics(
+                    button: true,
+                    child: SkipCorner(
+                      key: skipKey,
+                      onTap: onSkip ?? () {},
+                      color: context.ink(),
+                      inset: SkipCorner.edge - 2,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -699,7 +689,7 @@ class _Question extends StatelessWidget {
   );
 
   Widget _option(int i) => staggered
-      ? _In(
+      ? FirstRunIn(
           delay: Duration(milliseconds: 90 + 70 * i),
           child: options[i],
         )
@@ -1751,18 +1741,18 @@ class _Goal extends StatelessWidget {
         _Subline(l.personalGoalLine(minutes)),
         SizedBox(height: small ? 14 : 22),
         Expanded(
-          child: _In(
+          child: FirstRunIn(
             delay: const Duration(milliseconds: 80),
             child: _GoalStage(goal: goal, cardsADay: _cardsADay(minutes)),
           ),
         ),
         SizedBox(height: small ? 16 : 22),
-        _In(
+        FirstRunIn(
           delay: const Duration(milliseconds: 160),
           child: _GoalPicker(goal: goal, onPick: onPick),
         ),
         SizedBox(height: small ? 12 : 16),
-        _In(
+        FirstRunIn(
           delay: const Duration(milliseconds: 220),
           child: _WhiteButton(
             key: const ValueKey('personal-commit'),
@@ -1989,8 +1979,8 @@ class _GoalStageState extends State<_GoalStage> with TickerProviderStateMixin {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         SizedBox(
-          width: compact ? 124 : 170,
-          height: compact ? 128 : 176,
+          width: compact ? 124 : 146,
+          height: compact ? 128 : 151,
           child: _LiveFlame(
             reach: reach,
             breath: _breath.value,
@@ -2748,18 +2738,80 @@ class _MarkPainter extends CustomPainter {
       old.mark != mark || old.colour != colour;
 }
 
+/// The welcome's own lights and motes behind every question of the first
+/// run, so none of them is another app's page: three lights that lean to
+/// what the page is about, settling into the ground where the choices are.
+class FirstRunLights extends StatelessWidget {
+  const FirstRunLights({super.key, required this.colors});
+
+  /// Three, as [AmbientBlooms] takes them.
+  final List<Color> colors;
+
+  /// Whether the subjects and the skills have them too, as the questions.
+  static const RemoteFlag kEverywhere = RemoteFlag(
+    'firstRun.lights',
+    fallback: true,
+  );
+
+  /// The lights of what is picked, in the order it was, and the welcome's
+  /// own where there is less than three.
+  static List<Color> of(List<Color> picked) => [
+    for (final (int i, Color own) in const [
+      Color(0xFF2B4BFF),
+      Color(0xFFFFC93C),
+      Color(0xFFFF2E9C),
+    ].indexed)
+      i < picked.length ? picked[i] : own,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final bool dark = Theme.of(context).brightness == Brightness.dark;
+    final Color ground = dark ? Colors.black : Palette.light.surface;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Opacity(
+          opacity: dark ? 1 : 0.55,
+          child: AmbientBlooms(colors: colors),
+        ),
+        if (dark) const Bokeh(),
+        // The light settles under the words, as on the welcome: it stays at
+        // the top, where the page is about it, and gives way to the ground
+        // where the choices are.
+        IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  ground.withValues(alpha: 0.1),
+                  ground.withValues(alpha: 0.55),
+                  ground.withValues(alpha: 0.9),
+                ],
+                stops: const [0, 0.5, 1],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Comes up into place after [delay], once; at once for less motion.
-class _In extends StatefulWidget {
-  const _In({required this.delay, required this.child});
+class FirstRunIn extends StatefulWidget {
+  const FirstRunIn({super.key, required this.delay, required this.child});
 
   final Duration delay;
   final Widget child;
 
   @override
-  State<_In> createState() => _InState();
+  State<FirstRunIn> createState() => _FirstRunInState();
 }
 
-class _InState extends State<_In> with SingleTickerProviderStateMixin {
+class _FirstRunInState extends State<FirstRunIn> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),

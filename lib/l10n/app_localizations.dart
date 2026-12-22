@@ -13928,6 +13928,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not me. Change it'**
   String get firstMirrorFix;
+
+  /// Under the title of the first run's page of the skills to pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what you want to get better at.'**
+  String get skillsPickLine;
 }
 
 class _AppLocalizationsDelegate

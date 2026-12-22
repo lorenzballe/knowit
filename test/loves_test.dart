@@ -163,7 +163,6 @@ void main() {
         ),
       );
       await _settle(tester);
-      expect(find.text('2 of 3'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('loves-done')));
       await tester.pump();
       expect(done.single, ['music', 'space']);
@@ -187,7 +186,6 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('personalize-skip')));
         await _settle(tester);
       }
-      expect(find.text('2 of 3'), findsOneWidget);
       // With two picked there is no Skip to throw them away.
       final AnimatedOpacity skip = tester.widget<AnimatedOpacity>(
         find.ancestor(

@@ -364,15 +364,17 @@ class _FirstRunButtonState extends State<FirstRunButton> {
           height: 58,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: Colors.white,
+            // The questions' own button (personalize_screen.dart).
+            color: Palette.dark.inverse,
             borderRadius: BorderRadius.circular(18),
           ),
           child: Text(
             widget.label,
             style: AppText.body(
-              size: 16,
-              weight: FontWeight.w700,
-              color: Colors.black,
+              size: 17,
+              weight: FontWeight.w600,
+              spacing: -0.2,
+              color: Palette.dark.onInverse,
             ),
           ),
         ),

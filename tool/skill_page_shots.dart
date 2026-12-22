@@ -220,11 +220,6 @@ void main() {
     await _take(tester, 'journey');
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
-    SkillsPage.open(c, app, from: 'x');
-    await _settle(tester, 12);
-    await _take(tester, 'all');
-    Navigator.of(c).popUntil((r) => r.isFirst);
-    await _settle(tester, 12);
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'numbers');
@@ -237,14 +232,14 @@ void main() {
     }
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
-    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    SkillScreen.open(c, app, Skill.numbers, from: 'journey');
     await _settle(tester, 12);
     await tester.tap(find.byKey(const ValueKey('skill-move-baseRate')).first);
     await _settle(tester, 12);
     await _take(tester, 'move');
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
-    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    SkillScreen.open(c, app, Skill.numbers, from: 'journey');
     await _settle(tester, 12);
     // Invented answers, for the picture alone: a month of them, uneven.
     final List<Pill> asked = [
@@ -277,7 +272,21 @@ void main() {
     await _take(tester, 'numbers-later');
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
+    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    await _settle(tester, 12);
+    await _take(tester, 'library-later');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
     await _take(tester, 'explore-later');
+    // The whole row, a stretch at a time.
+    for (int i = 1; i < 6; i++) {
+      await tester.drag(
+        find.byKey(const ValueKey('skills-row')),
+        const Offset(-366, 0),
+      );
+      await _settle(tester, 12);
+      await _take(tester, 'row-$i');
+    }
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     await to('learn-for-focus');
