@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../screens/skills_hub_screen.dart'
-    show SkillScreen, SkillTile, SkillsPage;
+    show SkillScreen, SkillTile, SkillsPage, skillFace;
 import '../../../remote/knobs.dart';
 import '../../../widgets/explore/first_shelves.dart' show ShelfFrame;
 import '../../../widgets/training.dart' show pickedSkills;
@@ -22,7 +22,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
   /// How tall a skill's card is in the row.
   static const RemoteNumber kTall = RemoteNumber(
     'skills.rowTall',
-    fallback: 148,
+    fallback: 164,
     min: 110,
     max: 220,
   );
@@ -60,11 +60,11 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
           itemCount: skills.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
           itemBuilder: (context, i) => SizedBox(
-            width: tall * 0.92,
+            width: tall * 0.96,
             child: SkillTile(
               key: ValueKey('skills-row-${skills[i].name}'),
               skill: skills[i],
-              lined: false,
+              book: skillFace(host.app, skills[i]),
               onTap: () => SkillScreen.open(
                 context,
                 host.app,
