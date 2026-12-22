@@ -1,11 +1,13 @@
 /// The picture a subject's new title rises with, in the language of the
 /// app's own opening (lib/widgets/launch_intro.dart), its icon and its
-/// posts: the twenty subjects' cards, each in its own flat colour and with
-/// its own mark, open as a hand is opened, and a slow wave keeps going
+/// posts: a hand of the subject's own cards opens, all of its colour, the
+/// plain ones in turn with the hard ones (dark, ringed), each with the
+/// subject's mark and nothing written on it, and a slow wave keeps going
 /// through them. A dark card turns up in front and a point of light draws
-/// the subject's mark on it; as the last stroke closes the emblem is struck
-/// and the subject's colour floods the card. Then it turns over, and it is
-/// the last card the reader read of it (the screen's own, levels_live.dart).
+/// the mark on it; as the last stroke closes the emblem is struck and the
+/// subject's colour floods the card (owner, 22 December 2026). Where the
+/// document asks for the reader's own cards (`title.cards`), it then turns
+/// over into the last one read.
 ///
 /// Drawn from the seconds since it began, so any frame can be taken, in two
 /// layers, the fan and the front card, for the reader's cards to come out
@@ -19,8 +21,6 @@ import 'package:flutter/material.dart';
 import 'package:path_parsing/path_parsing.dart';
 
 import '../data/subject_icons.dart';
-import '../data/topics.dart' show kTopics;
-import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
 
 /// The moments of it, in seconds.
 abstract final class EmblemTime {
@@ -146,12 +146,12 @@ class TitleEmblem extends CustomPainter {
     );
   }
 
-  /// The fan: opens from one pack, every one of the twenty with
-  /// its mark showing; then it never quite rests.
+  /// The fan: opens from one pack, every one with its
+  /// mark showing; then it never quite rests.
   void _fan(Canvas canvas) {
-    const int n = 20;
+    const int n = 15;
     const double half = 1.46;
-    final Size leaf = Size(radius * 0.38, radius * 0.62);
+    final Size leaf = Size(radius * 0.42, radius * 0.64);
     final double hit = ((t - EmblemTime.strikes) / 0.9).clamp(0.0, 1.0);
     final double kick = math.sin(hit * math.pi) * (1 - hit);
     final double seen = _at(0, 0.18);
@@ -160,15 +160,14 @@ class TitleEmblem extends CustomPainter {
     for (int o = 0; o < n; o++) {
       final int i = o.isEven ? o ~/ 2 : n - 1 - o ~/ 2;
       final double side = (i - (n - 1) / 2) / ((n - 1) / 2);
-      final double open = _at(0.18 + 0.018 * i, 0.95, Curves.easeOutBack);
+      final double open = _at(0.18 + 0.026 * i, 0.95, Curves.easeOutBack);
       final double wave = math.sin(t * 1.9 - i * 0.45) * _at(0.9, 0.8);
       final double angle = side * half * open + wave * 0.012;
       final double far =
           radius *
           (0.30 + 0.70 * math.min(open, 1.03) + 0.018 * wave - 0.018) *
           (1 + 0.05 * kick);
-      final MixSubject of = kMixSubjects[i];
-      final Color own = kTopics[of.key]!.color;
+      final bool hard = i.isOdd;
       canvas.save();
       canvas.rotate(angle);
       canvas.translate(0, -far + leaf.height / 2);
@@ -188,8 +187,24 @@ class TitleEmblem extends CustomPainter {
           ..color = Colors.black.withValues(alpha: 0.42 * seen)
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, radius * 0.016),
       );
-      canvas.drawRRect(shape, Paint()..color = own.withValues(alpha: seen));
-      final List<ui.PathMetric> strokes = _markOf(of.name);
+      canvas.drawRRect(
+        shape,
+        Paint()
+          ..color = (hard ? const Color(0xFF0B0B0D) : colour).withValues(
+            alpha: seen,
+          ),
+      );
+      if (hard) {
+        final double ring = radius * 0.013;
+        canvas.drawRRect(
+          shape.deflate(ring / 2),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = ring
+            ..color = colour.withValues(alpha: seen),
+        );
+      }
+      final List<ui.PathMetric> strokes = _markOf(subject);
       if (strokes.isNotEmpty) {
         final double k = radius * 0.088 / 24;
         canvas.translate(
@@ -210,7 +225,7 @@ class TitleEmblem extends CustomPainter {
             ..strokeWidth = 2.3
             ..strokeCap = StrokeCap.round
             ..strokeJoin = StrokeJoin.round
-            ..color = kTopics[of.key]!.ink.withValues(alpha: seen),
+            ..color = (hard ? colour : ink).withValues(alpha: seen),
         );
       }
       canvas.restore();
@@ -385,8 +400,7 @@ class TitleEmblem extends CustomPainter {
       final double pace = 1.4 + r.nextDouble() * 1.6;
       final double breath =
           0.35 + 0.65 * math.pow(math.sin(t * pace + i * 1.7), 2);
-      // The posts' small stars, every colour of the wheel.
-      final Color own = kMixSubjects[(i * 7) % 20].color;
+      final Color own = Color.lerp(colour, Colors.white, (i % 3) * 0.3)!;
       final Offset at = Offset.fromDirection(angle, far * (0.6 + 0.4 * up));
       final Path star = Path()
         ..moveTo(at.dx, at.dy - s * 2.2)

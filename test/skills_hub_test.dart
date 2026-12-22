@@ -70,7 +70,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('skill-today')), findsOneWidget);
     expect(find.byKey(const ValueKey('skills-mine-decisions')), findsOneWidget);
     expect(find.byKey(const ValueKey('skills-other-decisions')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('skills-other-money')));
@@ -127,7 +126,7 @@ void main() {
     // cards last.
     expect(find.byKey(const ValueKey('skill-steps')), findsOneWidget);
     expect(find.byKey(const ValueKey('skill-train')), findsOneWidget);
-    expect(find.text('0 of 5'), findsOneWidget);
+    expect(find.textContaining('0 of 5'), findsOneWidget);
     final Finder page = find
         .descendant(
           of: find.byType(SkillScreen),
@@ -138,7 +137,6 @@ void main() {
         .first;
     for (final String key in [
       'skill-book-the-psychology-of-money',
-      'skill-courses-all',
       'skill-cards',
     ]) {
       await tester.scrollUntilVisible(

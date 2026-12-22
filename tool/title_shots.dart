@@ -137,13 +137,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: LevelUpScreen(
-                cards: PillBank.cards
-                    .where(
-                      (p) => p.topic == kTopics[key]!.name && p.web != null,
-                    )
-                    .skip(4)
-                    .take(3)
-                    .toList(),
+                cards: const [],
                 level: SubjectLevel(key: key, read: read, right: 0),
               ),
             ),

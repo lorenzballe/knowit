@@ -127,7 +127,7 @@ const RemoteNumber kTitleConfetti = RemoteNumber(
 /// How many of the reader's own cards come out on the fan.
 const RemoteNumber kTitleCards = RemoteNumber(
   'title.cards',
-  fallback: 3,
+  fallback: 0,
   min: 0,
   max: 3,
 );

@@ -642,10 +642,8 @@ class LearnBookCard extends StatelessWidget {
 
   static const double width = 108;
 
-  /// The cover, and under it three lines of title and the author: a title
-  /// like The Structure of Scientific Revolutions is read whole, never cut
-  /// with an ellipsis.
-  static const double height = width * 1.5 + 82;
+  /// The cover, and under it two lines of title, the author and the minutes.
+  static const double height = width * 1.5 + 80;
 
   @override
   Widget build(BuildContext context) {
@@ -665,30 +663,12 @@ class LearnBookCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Stack(
-                children: [
-                  BookCover(book: book, width: width),
-                  if (summary)
-                    // In the cover's top corner, clear of its title.
-                    Positioned(
-                      left: 8,
-                      top: 8,
-                      child: GlassChip(
-                        label: context.l10n.bookMinutes(ref.minutes),
-                        ink: Colors.white,
-                        icon: heard
-                            ? Icons.headphones_rounded
-                            : Icons.menu_book_rounded,
-                        strong: true,
-                      ),
-                    ),
-                ],
-              ),
+              BookCover(book: book, width: width),
               const SizedBox(height: 8),
               ExcludeSemantics(
                 child: Text(
                   book.book.title,
-                  maxLines: 3,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.body(
                     size: 13,
@@ -707,6 +687,28 @@ class LearnBookCard extends StatelessWidget {
                   style: AppText.body(size: 12, color: p.inkMuted),
                 ),
               ),
+              // Under it, never over the cover's own words.
+              if (summary) ...[
+                const SizedBox(height: 3),
+                ExcludeSemantics(
+                  child: Row(
+                    children: [
+                      Icon(
+                        heard
+                            ? Icons.headphones_rounded
+                            : Icons.menu_book_rounded,
+                        size: 13,
+                        color: p.inkMuted,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        l.bookMinutes(ref.minutes),
+                        style: AppText.body(size: 12, color: p.inkMuted),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         ),

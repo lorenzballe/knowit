@@ -246,6 +246,29 @@ class TodayDoneView extends StatefulWidget {
     max: 170,
   );
 
+  /// A card in words fills its room (owner, 22 December 2026: half of it
+  /// stood empty): the largest its question is set on the front, its answer
+  /// on the back and an answer of a few words, in tenths of a point on a
+  /// card 324 across. Each comes down until it fits.
+  static const RemoteNumber kWordsFront = RemoteNumber(
+    'done.wordsFront',
+    fallback: 340,
+    min: 200,
+    max: 400,
+  );
+  static const RemoteNumber kWordsAnswerMost = RemoteNumber(
+    'done.wordsAnswerMost',
+    fallback: 175,
+    min: 120,
+    max: 220,
+  );
+  static const RemoteNumber kWordsShort = RemoteNumber(
+    'done.wordsShort',
+    fallback: 360,
+    min: 130,
+    max: 480,
+  );
+
   /// The height a drawn card's page was laid out at, 366 across, for a card
   /// [width] by [height]: its headline and its gaps are shares of it
   /// (docs/cards/kit/astute-card.css).
@@ -1713,7 +1736,9 @@ class _CardFace extends StatelessWidget {
                   pill: pill,
                   scale: s,
                   sub: sub,
-                  head: TodayDoneView.headOf(width, height),
+                  head: aligned
+                      ? TodayDoneView.kWordsFront.value / 10 * s
+                      : TodayDoneView.headOf(width, height),
                 ),
         ),
         SizedBox(height: (aligned ? 28.5 : 22) * s),
@@ -1979,9 +2004,9 @@ class _Front extends StatelessWidget {
   TextStyle _question(double size) => AppText.display(
     size: size,
     // A drawn card's headline (docs/cards/kit/astute-card.css, .q).
-    weight: _Back._aligned ? FontWeight.w800 : FontWeight.w600,
+    weight: _Back._aligned ? FontWeight.w700 : FontWeight.w600,
     height: _Back._aligned ? 1.13 : 1.1,
-    spacing: -size * (_Back._aligned ? 0.012 : 0.035),
+    spacing: -size * (_Back._aligned ? 0.018 : 0.035),
     color: pill.ink,
   );
 
@@ -2041,19 +2066,23 @@ class _Front extends StatelessWidget {
         });
         final int lines = math.max(
           1,
-          (room / scaler.scale(size * (_Back._aligned ? 1.13 : 1.1))).floor(),
+          // A line is laid a hair under its nominal height: seven that fit
+          // were counted six, and the question cut.
+          (room / scaler.scale(size * (_Back._aligned ? 1.13 : 1.1)) + 0.25)
+              .floor(),
         );
         // Measured to fit, and still allowed a few pixels over, clipped: a
         // font's real line box can run a hair past its nominal height, and
         // the hair of a descender is not worth a striped bar.
+        final bool foot = _Back._aligned;
         return ClipRect(
           child: OverflowBox(
             alignment: Alignment.topLeft,
-            minHeight: 0,
+            minHeight: foot ? box.maxHeight : 0,
             maxHeight: box.maxHeight + 4,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: foot ? MainAxisSize.max : MainAxisSize.min,
               children: [
                 Text(
                   pill.question,
@@ -2061,7 +2090,10 @@ class _Front extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: _question(size),
                 ),
-                if (TodayDoneView.kWordsPlain.value == 1)
+                // The hint at the foot, where the back keeps its own line.
+                if (foot)
+                  const Spacer()
+                else if (TodayDoneView.kWordsPlain.value == 1)
                   SizedBox(height: 20 * s)
                 else ...[
                   SizedBox(height: 18 * s),
@@ -2187,6 +2219,20 @@ class _Back extends StatelessWidget {
     color: pill.ink,
   );
 
+  /// An answer of a few words (a number, a name, a sum) is the card's own
+  /// headline.
+  bool get _short => pill.answer.length <= 48;
+
+  TextStyle _answerAt(double size) => _short
+      ? AppText.display(
+          size: size,
+          weight: FontWeight.w700,
+          height: 1.15,
+          spacing: -size * 0.02,
+          color: pill.ink,
+        )
+      : AppText.body(size: size, height: 1.44, color: pill.ink);
+
   TextStyle _capsStyle(double s) => AppText.label(
     size: 9 * s,
     weight: FontWeight.w700,
@@ -2273,13 +2319,36 @@ class _Back extends StatelessWidget {
 
         final bool fits =
             _blockHeight(s, box.maxWidth, base, scaler) <= box.maxHeight;
+        // The answer grows into the room the rest leaves it.
+        TextStyle answer = _answerStyle(s);
+        if (_aligned && fits) {
+          final double room =
+              box.maxHeight -
+              _blockHeight(s, box.maxWidth, base, scaler) +
+              _height(pill.answer, answer, box.maxWidth, base, scaler);
+          final double least = answer.fontSize!;
+          final double most =
+              (_short
+                      ? TodayDoneView.kWordsShort
+                      : TodayDoneView.kWordsAnswerMost)
+                  .value /
+              10 *
+              full;
+          for (double size = most; size > least; size -= 0.25) {
+            final TextStyle at = _answerAt(size);
+            if (_height(pill.answer, at, box.maxWidth, base, scaler) <= room) {
+              answer = at;
+              break;
+            }
+          }
+        }
         final Widget body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
           children: [
             Text(pill.question, style: _questionStyle(s)),
             SizedBox(height: 16 * s),
-            Text(pill.answer, style: _answerStyle(s)),
+            Text(pill.answer, style: answer),
             if (TodayDoneView.kWordsPlain.value == 1)
               SizedBox(height: 18 * s)
             else ...[

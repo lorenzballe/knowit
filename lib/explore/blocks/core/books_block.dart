@@ -176,7 +176,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           if (week != null && rest.isNotEmpty) const SizedBox(height: 16),
           if (rest.isNotEmpty)
             SizedBox(
-              height: _BookTile.heightOf(context, rest, width),
+              height: _BookTile.heightOf(context, rest, width, lines: 2) + 10,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -186,7 +186,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
                   book: rest[i],
                   heard: BookCover.canListen(app, rest[i]),
                   width: width,
-                  boxes: _BookTile.boxesOf(context, rest, width),
+                  boxes: _BookTile.boxesOf(context, rest, width, lines: 2),
                   read: readOf(rest[i]),
                   weekly: false,
                   locked: !app.isPlus,
@@ -675,6 +675,7 @@ class _BookTile extends StatelessWidget {
     Iterable<CardBook> books,
     double width, {
     String? marked,
+    int lines = 3,
   }) {
     final Palette p = context.p;
     double line = 0, words = 0;
@@ -691,7 +692,10 @@ class _BookTile extends StatelessWidget {
       }
       words = math.max(
         words,
-        wordsHeight(context, b.book.title, _titleStyle(p), width) +
+        math.min(
+              wordsHeight(context, b.book.title, _titleStyle(p), width),
+              wordsHeight(context, 'A', _titleStyle(p), width) * lines,
+            ) +
             wordsHeight(context, b.book.author, _authorStyle(p), width),
       );
     }
@@ -725,8 +729,9 @@ class _BookTile extends StatelessWidget {
     Iterable<CardBook> books,
     double width, {
     String? marked,
+    int lines = 3,
   }) {
-    final boxes = boxesOf(context, books, width, marked: marked);
+    final boxes = boxesOf(context, books, width, marked: marked, lines: lines);
     final double most =
         width * 1.5 + _underCover + 3 + _underDashes + boxes.line + boxes.words;
     return (most + 2).ceilToDouble();
@@ -767,7 +772,7 @@ class _BookTile extends StatelessWidget {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  BookCover(book: book, width: width, listenMark: heard),
+                  BookCover(book: book, width: width),
                   // A book read whole says so, where a locked one shows
                   // its lock.
                   if (read >= book.cards.length)
@@ -812,11 +817,33 @@ class _BookTile extends StatelessWidget {
               FitText(
                 book.book.title,
                 style: _titleStyle(p),
-                maxLines: 3,
+                maxLines: line ? 3 : 2,
                 minSize: 10.5,
                 wholeWords: true,
               ),
-              Text(book.book.author, style: _authorStyle(p)),
+              // Never over the cover's own words.
+              Text.rich(
+                TextSpan(
+                  children: [
+                    if (heard)
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: Icon(
+                            Icons.headphones_rounded,
+                            size: 13,
+                            color: p.inkMuted,
+                          ),
+                        ),
+                      ),
+                    TextSpan(text: book.book.author),
+                  ],
+                ),
+                style: _authorStyle(p),
+                maxLines: line ? null : 1,
+                overflow: line ? null : TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),

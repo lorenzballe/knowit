@@ -244,7 +244,7 @@ The knobs this build reads:
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
-| `title.cards` | number | 3 | 0 to 3 | how many of the reader's own cards come out on the new title's fan | `kTitleCards` (lib/retention/levels_live.dart) |
+| `title.cards` | number | 0 | 0 to 3 | how many of the reader's own cards come out on the new title's fan | `kTitleCards` (lib/retention/levels_live.dart) |
 | `title.pace` | number | 100 | 50 to 200 | how fast the new title's scene plays, in percent of its own pace | `kTitlePace` (lib/retention/levels_live.dart) |
 | `title.confetti` | number | 170 | 0 to 240 | how many papers fall on the new title's screen | `kTitleConfetti` (lib/retention/levels_live.dart) |
 | `retention.mostInARow` | number | 1 | 0 to 3 | how many of the evening's screens may rise one after the other | `lib/retention/retention_live.dart` |
@@ -277,6 +277,9 @@ The knobs this build reads:
 | `tile.readLine` | number | 0 | 0 to 1 | 1: an Explore tile read shows the line to keep in its foot; 0: it stays as it was before reading | `kTileReadLine` (lib/widgets/explore/card_tiles.dart) |
 | `done.wordsQuestion` | number | 24 | 16 to 34 | retired: the largest a words card's question was set, in builds before `done.wordsHead` | none |
 | `done.fillMost` | number | 100 | 100 to 125 | retired: how far a drawn card's picture grew on a taller card, in builds before `done.pictureFill` | none |
+| `done.wordsFront` | number | 340 | 200 to 400 | the largest the question of a finished day's card in words is set on its front, in tenths of a point on a card 324 across; it comes down until it fits | `lib/screens/today_done_view.dart` |
+| `done.wordsAnswerMost` | number | 175 | 120 to 220 | the largest its answer is set on the back, the same way | `lib/screens/today_done_view.dart` |
+| `done.wordsShort` | number | 360 | 130 to 480 | the largest an answer of a few words is set, the same way | `lib/screens/today_done_view.dart` |
 | `done.wordsHead` | number | 100 | 80 to 170 | the headline of a finished day's card in words, in hundredths of a drawn card's own | `TodayDoneView.kWordsHead` (lib/screens/today_done_view.dart) |
 | `learn.coverLock` | number | 0 | 0 to 1 | 1: a mini-course not paid for shows a lock under its cover; 0: no lock there (its first cards are free; the lock stays inside, on the cards it shuts) | `MiniCourseTile.kCoverLock` (lib/explore/blocks/core/learn_block.dart) |
 | `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
@@ -290,7 +293,9 @@ The knobs this build reads:
 | `skills.atMoves` | number | 2 | 0 to 9 | where What it trains stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtMoves` (lib/screens/skills_hub_screen.dart) |
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
-| `skills.allToday` | number | 1 | 0 to 9 | where the day's training stands on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtToday` (lib/screens/skills_hub_screen.dart) |
+| `skills.deckWide` | number | 250 | 160 to 300 | how wide the front card of the day's training is on a skill's page | `lib/screens/skills_hub_screen.dart` |
+| `skills.rowTall` | number | 148 | 110 to 220 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
+| `skills.allToday` | number | 0 | 0 to 9 | where the day's training stands on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtToday` (lib/screens/skills_hub_screen.dart) |
 | `skills.allMine` | number | 2 | 0 to 9 | where the reader's own skills stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtMine` (lib/screens/skills_hub_screen.dart) |
 | `skills.allOthers` | number | 3 | 0 to 9 | where the others stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtOthers` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCards` | number | 5 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |
