@@ -280,11 +280,98 @@ const Map<Skill, _Trains> _trains = {
 /// The subject key of [p], as its topic names it ("Science" or "science").
 String _subjectOf(Pill p) => topicKeyForName(p.topic) ?? p.topic;
 
+/// The genres that are the skill itself, before the ones around it: a card
+/// on how an advert works is Persuasion before one on why a song does.
+const Map<Skill, Set<String>> _core = {
+  Skill.critical: {
+    'philosophy.arguments',
+    'life.clear_thinking',
+    'psychology.bias',
+    'psychology.change_your_mind',
+  },
+  Skill.decisions: {
+    'life.decisions',
+    'psychology.think_under_pressure',
+    'economics.your_money_decisions',
+    'sport.luck_or_skill',
+  },
+  Skill.money: {
+    'economics.your_money_decisions',
+    'economics.spot_a_bad_deal',
+    'economics.everyday_costs',
+    'economics.pricing_tricks',
+    'life.money_and_time',
+  },
+  Skill.numbers: {
+    'maths.statistics',
+    'maths.estimation',
+    'maths.everyday_maths',
+    'sport.sport_and_numbers',
+  },
+  Skill.talk: {
+    'life.ask_better_questions',
+    'language.words_that_persuade',
+    'medicine.talk_to_your_doctor',
+    'philosophy.arguments',
+  },
+  Skill.persuade: {
+    'language.words_that_persuade',
+    'psychology.resist_persuasion',
+    'cinema.how_films_persuade',
+    'economics.pricing_tricks',
+    'history.propaganda',
+  },
+  Skill.people: {
+    'life.people',
+    'life.relationships',
+    'psychology.other_people',
+    'psychology.emotions',
+    'psychology.motivation',
+  },
+  Skill.fakes: {
+    'science.spot_bad_science',
+    'medicine.medical_myths',
+    'human_body.health_claims',
+    'food.food_claims',
+    'technology.truth_online',
+    'weird_facts.too_strange_to_be_true',
+    'art.forgeries',
+  },
+  Skill.science: {
+    'science.how_science_knows',
+    'science.think_like_a_scientist',
+    'science.read_a_study',
+    'science.spot_bad_science',
+    'medicine.judge_a_treatment',
+  },
+  Skill.focus: {
+    'psychology.attention',
+    'psychology.habits',
+    'life.time_and_attention',
+    'life.habits',
+    'technology.your_digital_life',
+  },
+  Skill.lead: {
+    'life.work_and_career',
+    'economics.think_in_incentives',
+  },
+};
+
 /// How a card trains a skill.
 extension SkillTraining on Skill {
   /// How closely [p] trains the skill: 0 in one of its genres, 1 training
   /// one of its moves, 2 about one of its subjects, null not at all.
   int? fitOf(Pill p) => _fit(this, p, _subjectOf(p));
+
+  /// How near [p] stands to the skill, the nearest first: its core genres,
+  /// the genres around them, then its moves, then its subjects; null not
+  /// at all.
+  int? nearnessOf(Pill p) => (_core[this]?.contains(p.genre) ?? false)
+      ? 0
+      : switch (fitOf(p)) {
+          null => null,
+          final int fit => fit + 1,
+        };
 
   /// Whether [p] trains the skill.
   bool trains(Pill p) => fitOf(p) != null;

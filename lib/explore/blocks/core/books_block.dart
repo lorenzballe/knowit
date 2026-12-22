@@ -1122,7 +1122,7 @@ class BookScreen extends StatelessWidget {
                 ],
                 const SizedBox(height: 8),
                 for (int i = 0; i < book.cards.length; i++)
-                  _IdeaRow(
+                  NumberedRow(
                     key: ValueKey('book-idea-$i'),
                     n: i + 1,
                     question: book.cards[i].question,
@@ -1240,13 +1240,13 @@ class _PickRow extends StatelessWidget {
 
 /// One of a book's ideas on its page: its number, its question, and
 /// whether it is read, still to read, or for Astute+.
-class _IdeaRow extends StatelessWidget {
-  const _IdeaRow({
+class NumberedRow extends StatelessWidget {
+  const NumberedRow({
     super.key,
     required this.n,
     required this.question,
     required this.read,
-    required this.locked,
+    this.locked = false,
     required this.onTap,
   });
 
