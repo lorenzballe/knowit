@@ -363,15 +363,19 @@ extension SkillTraining on Skill {
   /// one of its moves, 2 about one of its subjects, null not at all.
   int? fitOf(Pill p) => _fit(this, p, _subjectOf(p));
 
-  /// How near [p] stands to the skill, the nearest first: its core genres,
-  /// the genres around them, then its moves, then its subjects; null not
-  /// at all.
-  int? nearnessOf(Pill p) => (_core[this]?.contains(p.genre) ?? false)
-      ? 0
+  /// How near [p] stands to the skill, the nearest first: in one of its
+  /// core genres, the cards that train a way of reasoning before the ones
+  /// that only tell something; then the genres around them, its moves and
+  /// its subjects; null not at all.
+  int? nearnessOf(Pill p) => isCore(p)
+      ? (p.principle.isReal ? 0 : 1)
       : switch (fitOf(p)) {
           null => null,
-          final int fit => fit + 1,
+          final int fit => fit + 2,
         };
+
+  /// Whether [p] is in one of the skill's core genres.
+  bool isCore(Pill p) => _core[this]?.contains(p.genre) ?? false;
 
   /// Whether [p] trains the skill.
   bool trains(Pill p) => fitOf(p) != null;

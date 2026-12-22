@@ -9858,4 +9858,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get firstMirrorFix => 'Bu ben değilim. Düzelt';
+
+  @override
+  String get skillsPickLine => 'Neyde daha iyi olmak istediğini seç.';
 }

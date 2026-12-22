@@ -66,7 +66,7 @@ void main() {
     for (final (int i, String n) in ['why', 'time', 'when', 'goal'].indexed) {
       await take(
         '${i + 1}-$n',
-        PersonalizeScreen(app: app, onDone: () {}, startAt: i),
+        PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 2),
       );
     }
     LovesScreen loves(List<String> picked) => LovesScreen(
@@ -77,9 +77,9 @@ void main() {
     );
     await take('5-loves', loves(const []));
     await take('5-loves-picked', loves(const ['space', 'history']));
-    await take('6-skills', SkillsSheet.firstRun(app: app, onDone: () {}));
+    await take('6-skills', SkillsSheet.firstRun(app: app, onDone: () {}, onBack: () {}));
     app.setSkills(['money', 'focus', 'critical']);
-    await take('6-skills-picked', SkillsSheet.firstRun(app: app, onDone: () {}));
+    await take('6-skills-picked', SkillsSheet.firstRun(app: app, onDone: () {}, onBack: () {}));
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 3));
   });

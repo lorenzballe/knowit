@@ -9526,4 +9526,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get firstMirrorFix => '不太对，改一下';
+
+  @override
+  String get skillsPickLine => '选择你想提升的方面。';
 }

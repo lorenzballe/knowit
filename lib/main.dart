@@ -1824,7 +1824,13 @@ class _AstutoRootState extends State<AstutoRoot> {
       // Why, how long, when, and a days-in-a-row goal: each answer changes
       // the app (lib/state/personal_answers.dart).
       case _Stage.personalize:
-        return PersonalizeScreen(app: _app, onDone: _afterPersonalize);
+        return PersonalizeScreen(
+          app: _app,
+          onDone: _afterPersonalize,
+          after: _contact
+              ? 0
+              : [_app.lovesAsked, _app.skillsAsked].where((on) => on).length,
+        );
 
       case _Stage.loves:
         return LovesScreen(
@@ -1835,6 +1841,10 @@ class _AstutoRootState extends State<AstutoRoot> {
           onSkip: () => _lovesAnswered(const [], by: 'skip'),
           // Start reading only where the reading starts.
           last: _contact || _nextStep('loves') == null,
+          page: _contact ? 0 : OnboardingRemote.pagesFor().length,
+          count: _contact
+              ? 1
+              : OnboardingRemote.pagesFor().length + (_app.skillsAsked ? 2 : 1),
         );
 
       // What the reader wants to get better at: the profile's own list.
@@ -1842,6 +1852,9 @@ class _AstutoRootState extends State<AstutoRoot> {
         return SkillsSheet.firstRun(
           app: _app,
           last: _nextStep('skills') == null,
+          page:
+              OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
+          onBack: _app.lovesAsked ? () => _go(_Stage.loves) : null,
           onDone: () => unawaited(_askStep('skills')),
         );
 

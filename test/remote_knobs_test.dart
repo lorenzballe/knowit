@@ -90,6 +90,7 @@ final List<Object> _declared = [
   SkillScreen.kAtMoves,
   SkillScreen.kLineTall,
   SkillScreen.kMarkWide,
+  SkillScreen.kPageTopics,
   SkillScreen.kBlindAnswers,
   PillListScreen.kTall,
   SkillScreen.kAtBooks,

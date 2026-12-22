@@ -24,6 +24,8 @@ import '../courses/courses_screen.dart' show openCourse;
 import '../courses/cover.dart' show CoverSpec, ShelfCover;
 import '../courses/theme_course.dart' show miniCourseCover;
 import '../data/books.dart';
+import '../data/genre_names.dart';
+import '../data/genres.dart' show Genre, genreById;
 import '../data/learn_for.dart';
 import '../data/levels.dart';
 import '../data/pill_bank.dart';
@@ -32,7 +34,7 @@ import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../data/themed_shelves.dart' show shelfHash;
 import '../explore/blocks/core/books_block.dart'
-    show BookCover, NumberedRow, bookTitleOf, openBookPage;
+    show BookCover, bookTitleOf, openBookPage;
 import '../explore/blocks/core/held.dart';
 import '../explore/blocks/core/learn_block.dart' show learnShelf;
 import '../explore/blocks/core/learn_for_block.dart'
@@ -166,6 +168,14 @@ class SkillScreen extends StatefulWidget {
   /// journey: the score, its month, each move) and not the skill's library
   /// (from everywhere else: today's cards, its cards, books and courses).
   final bool progress;
+
+  /// How many of the skill's themes have a row of cards on its library.
+  static const RemoteNumber kPageTopics = RemoteNumber(
+    'skills.pageTopics',
+    fallback: 3,
+    min: 0,
+    max: 6,
+  );
 
   /// A skill has two pages, what there is, and how it is going; off, one page holds both.
   static const RemoteFlag kTwoPages = RemoteFlag(
@@ -454,41 +464,42 @@ class _SkillScreenState extends State<SkillScreen> {
         : () => _train(more, 0);
     final l = context.l10n;
     final int read = deck.where((p) => app.seenIds.contains(p.id)).length;
+    if (go == null) return const [];
+    // One button and no list: what is on the page under it is the library.
     return [
-      if (go != null) ...[
-        SheetPrimary(
-          key: const ValueKey('skill-train'),
-          label: next < 0
-              ? l.skillTodayMore
-              : read > 0
-              ? l.pathContinue
-              : l.skillTrain,
-          onTap: go,
-        ),
-        const SizedBox(height: 32),
-      ],
-      _head(
-        context,
-        l.todayLabel,
-        end: Text(
-          l.threeStep(read, deck.length),
-          style: AppText.body(
-            size: 13.5,
-            weight: FontWeight.w600,
-            color: context.p.inkMuted,
-          ),
-        ),
+      SheetPrimary(
+        key: const ValueKey('skill-train'),
+        label: next < 0
+            ? l.skillTodayMore
+            : read > 0
+            ? l.pathContinue
+            : l.skillTrain,
+        onTap: go,
       ),
-      const SizedBox(height: 6),
-      for (final (int i, Pill c) in deck.indexed)
-        NumberedRow(
-          key: ValueKey('skill-today-$i'),
-          n: i + 1,
-          question: c.question,
-          read: app.seenIds.contains(c.id),
-          onTap: () => _train(deck, i),
-        ),
     ];
+  }
+
+  /// The themes the skill is made of, the nearest first, each with its
+  /// cards: no two of one subject in a row where another can stand between.
+  List<(Genre, List<Pill>)> get _topics {
+    final Map<String, List<Pill>> by = {};
+    for (final Pill c in _cards) {
+      if (!skill.isCore(c)) continue;
+      (by[c.genre] ??= []).add(c);
+    }
+    final List<(Genre, List<Pill>)> left = [
+      for (final e in by.entries)
+        if (genreById(e.key) case final Genre g when e.value.length >= 3)
+          (g, e.value),
+    ]..sort((a, b) => b.$2.length.compareTo(a.$2.length));
+    final List<(Genre, List<Pill>)> out = [];
+    while (left.isNotEmpty && out.length < SkillScreen.kPageTopics.value) {
+      final int at = out.isEmpty
+          ? 0
+          : left.indexWhere((e) => e.$2.first.topic != out.last.$2.first.topic);
+      out.add(left.removeAt(math.max(at, 0)));
+    }
+    return out;
   }
 
   List<Widget> _movesPart(BuildContext context) {
@@ -615,19 +626,52 @@ class _SkillScreenState extends State<SkillScreen> {
   List<Widget> _cardsPart(BuildContext context) {
     final l = context.l10n;
     if (_cards.isEmpty || SkillScreen.kPageCards.value <= 0) return const [];
+    final List<(Genre, List<Pill>)> topics = _topics;
+    // General knowledge has no theme of its own: one row of everything.
+    if (topics.isEmpty) {
+      return _cardRow(
+        context,
+        name: l.skillCards,
+        all: _cards,
+        row: _mixed(_cards.take(SkillScreen.kPageCards.value * 3).toList()),
+        id: 'skill-cards',
+      );
+    }
+    return [
+      for (final (int i, (Genre g, List<Pill> cards)) in topics.indexed) ...[
+        if (i > 0) const SizedBox(height: 32),
+        ..._cardRow(
+          context,
+          name: l.themeOf(g),
+          all: cards,
+          row: cards,
+          id: i == 0 ? 'skill-cards' : 'skill-cards-$i',
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _cardRow(
+    BuildContext context, {
+    required String name,
+    required List<Pill> all,
+    required List<Pill> row,
+    required String id,
+  }) {
+    final l = context.l10n;
     return [
       _head(
         context,
-        l.skillCards,
+        name,
         end: ShelfLink(
-          key: const ValueKey('skill-cards-all'),
+          key: ValueKey('$id-all'),
           label: l.learnSeeAll,
           onTap: () => _push(
             PillListScreen(
               app: app,
-              title: l.skillName(skill.name),
+              title: name,
               line: l.skillLine(skill.name),
-              pills: _cards,
+              pills: all,
               source: 'skill cards',
             ),
           ),
@@ -636,22 +680,15 @@ class _SkillScreenState extends State<SkillScreen> {
       const SizedBox(height: 14),
       _Bleed(
         TileRow(
-          key: const ValueKey('skill-cards'),
+          key: ValueKey(id),
           size: TileSize.m,
-          // Not the day's own again: those are on the card at the top.
-          // Drawn from three times as many, so one subject does not fill it.
-          pills: _mixed(
-            _cards
-                .where((p) => !_today.contains(p))
-                .take(SkillScreen.kPageCards.value * 3)
-                .toList(),
-          ).take(SkillScreen.kPageCards.value).toList(),
+          pills: row.take(SkillScreen.kPageCards.value).toList(),
           isRead: (c) => app.seenIds.contains(c.id),
           onOpen: (shelf, c) => openDeckViewer(
             context,
             app,
             shelf,
-            l.skillName(skill.name),
+            name,
             initialIndex: shelf.indexOf(c),
             countsAsRead: true,
             source: 'skill',

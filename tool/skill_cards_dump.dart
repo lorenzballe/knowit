@@ -14,7 +14,7 @@ void main() {
       final all = learnForCards(s, app!.today, const {}, count: 1 << 20);
       // ignore: avoid_print
       print('## ${s.name} ${all.length} core '
-          '${all.where((p) => s.nearnessOf(p) == 0).length}');
+          '${all.where((p) => s.isCore(p)).length}');
       for (final p in all.take(7)) {
         // ignore: avoid_print
         print('  [${p.genre}] ${p.question}');

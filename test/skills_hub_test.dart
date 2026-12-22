@@ -99,7 +99,7 @@ void main() {
     // From anywhere but Your journey, the library: no score on it.
     expect(find.byKey(const ValueKey('skill-steps')), findsNothing);
     expect(find.byKey(const ValueKey('skill-train')), findsOneWidget);
-    expect(find.textContaining('0 of 5'), findsOneWidget);
+    expect(find.textContaining('0 of 5'), findsNothing);
     final Finder page = find
         .descendant(
           of: find.byType(SkillScreen),

@@ -9576,4 +9576,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get firstMirrorFix => '제가 아니에요. 고치기';
+
+  @override
+  String get skillsPickLine => '더 잘하고 싶은 것을 골라요.';
 }

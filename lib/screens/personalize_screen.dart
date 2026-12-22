@@ -35,7 +35,11 @@ class PersonalizeScreen extends StatefulWidget {
     required this.app,
     required this.onDone,
     this.startAt = 0,
+    this.after = 0,
   });
+
+  /// How many questions come after these, for the dots.
+  final int after;
 
   final AppState app;
   final VoidCallback onDone;
@@ -238,10 +242,9 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Header(
+                  FirstRunHeader(
                     page: _page,
-                    count: _steps.length,
-                    side: side,
+                    count: _steps.length + widget.after,
                     onBack: _page > 0 ? _back : null,
                     onSkip: () => _finish(skipped: true),
                   ),
@@ -330,7 +333,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           title: l.personalTimeTitle,
           line: l.personalTimeLine,
           optionMin: 96,
-          optionMax: 150,
+          optionMax: 176,
           options: [
             for (final (int m, int cards, String s) in [
               (2, 1, l.personalTime2Line),
@@ -445,24 +448,27 @@ ReminderMoment _moment(ReadWhen w) => switch (w) {
   ReadWhen.evening => ReminderMoment.evening,
 };
 
-/// What stays at the top through the four: a glass back button, the
-/// welcome's dots, and Skip in words.
-class _Header extends StatelessWidget {
-  const _Header({
+/// What stays at the top through the first run: a glass back button, the
+/// welcome's dots, one a question to the last, and Skip in words.
+class FirstRunHeader extends StatelessWidget {
+  const FirstRunHeader({
+    super.key,
     required this.page,
     required this.count,
-    required this.side,
-    required this.onBack,
-    required this.onSkip,
+    this.onBack,
+    this.onSkip,
+    this.skipKey = const ValueKey('personalize-skip'),
   });
 
   final int page;
 
   /// How many pages there are: the dots.
   final int count;
-  final double side;
   final VoidCallback? onBack;
-  final VoidCallback onSkip;
+
+  /// Null once something is picked: Skip would throw it away.
+  final VoidCallback? onSkip;
+  final Key skipKey;
 
   @override
   Widget build(BuildContext context) {
@@ -489,11 +495,21 @@ class _Header extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              SkipCorner(
-                key: const ValueKey('personalize-skip'),
-                onTap: onSkip,
-                color: context.ink(),
-                inset: SkipCorner.edge - 2,
+              AnimatedOpacity(
+                opacity: onSkip == null ? 0 : 1,
+                duration: _ms(context, 200),
+                child: IgnorePointer(
+                  ignoring: onSkip == null,
+                  child: Semantics(
+                    button: true,
+                    child: SkipCorner(
+                      key: skipKey,
+                      onTap: onSkip ?? () {},
+                      color: context.ink(),
+                      inset: SkipCorner.edge - 2,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -1989,8 +2005,8 @@ class _GoalStageState extends State<_GoalStage> with TickerProviderStateMixin {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         SizedBox(
-          width: compact ? 124 : 170,
-          height: compact ? 128 : 176,
+          width: compact ? 124 : 146,
+          height: compact ? 128 : 151,
           child: _LiveFlame(
             reach: reach,
             breath: _breath.value,

@@ -23,6 +23,8 @@ import '../data/topics.dart' show inkOn, legibleOn;
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../screens/mix_screen.dart' show FirstRunButton;
+import '../screens/personalize_screen.dart' show FirstRunHeader;
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
@@ -59,7 +61,9 @@ Future<void> showSkillsSheet(
 class SkillsSheet extends StatelessWidget {
   const SkillsSheet({super.key, required this.app})
     : onDone = null,
-      last = true;
+      last = true,
+      page = 0,
+      onBack = null;
 
   /// The first run's last question: the same list on the first run's black,
   /// Skip in the corner while nothing is picked.
@@ -68,6 +72,8 @@ class SkillsSheet extends StatelessWidget {
     required this.app,
     required VoidCallback this.onDone,
     this.last = true,
+    this.page = 5,
+    this.onBack,
   });
 
   final AppState app;
@@ -77,6 +83,14 @@ class SkillsSheet extends StatelessWidget {
 
   /// Whether the day comes next, and the button says so.
   final bool last;
+
+  /// Which question of the first run it is, for the dots, and the way back
+  /// to the one before.
+  final int page;
+  final VoidCallback? onBack;
+
+  double _side(BuildContext context) =>
+      onDone == null || MediaQuery.sizeOf(context).width < 380 ? 20 : 24;
 
   /// Picks or lets go of a skill; the areas they serve become the reader's
   /// goals (AppState.setSkills).
@@ -122,24 +136,27 @@ class SkillsSheet extends StatelessWidget {
               builder: (context, top) => ListView(
                 key: const ValueKey('profile-skills-list'),
                 padding: EdgeInsets.fromLTRB(
-                  20,
+                  _side(context),
                   // The first run's question stands right under Skip, as the
                   // page of the subjects before it.
                   on == null
                       ? top + 18
-                      : math.max(MediaQuery.paddingOf(context).top, 14) +
-                            SkipCorner.heightOf(context) +
-                            8,
-                  20,
+                      : math.max(MediaQuery.paddingOf(context).top, 12) +
+                            4 +
+                            math.max(40, SkipCorner.heightOf(context)) +
+                            12,
+                  _side(context),
                   (foot > 0 ? foot : 16) + SheetPrimary.height + 36,
                 ),
                 children: [
                   Semantics(
                     header: true,
-                    child: Text(
+                    child: FitText(
                       l.skillsRowTitle,
+                      maxLines: on == null ? 2 : 1,
+                      minSize: 20,
                       style: AppText.display(
-                        size: 30,
+                        size: on == null ? 30 : 38,
                         weight: FontWeight.w600,
                         height: 1.12,
                         spacing: -0.5,
@@ -149,9 +166,9 @@ class SkillsSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    l.trainingEmpty,
+                    on == null ? l.trainingEmpty : l.skillsPickLine,
                     style: AppText.body(
-                      size: 14.5,
+                      size: 15,
                       height: 1.4,
                       color: p.ink.withValues(alpha: 0.55),
                     ),
@@ -168,24 +185,17 @@ class SkillsSheet extends StatelessWidget {
           ),
           if (on != null)
             Positioned(
-              top: math.max(MediaQuery.paddingOf(context).top, 14),
-              right: 0,
+              top: math.max(MediaQuery.paddingOf(context).top, 12) + 4,
+              left: _side(context),
+              right: _side(context),
               child: ListenableBuilder(
                 listenable: app,
-                builder: (context, _) => AnimatedOpacity(
-                  opacity: app.skills.isEmpty ? 1 : 0,
-                  duration: const Duration(milliseconds: 200),
-                  child: IgnorePointer(
-                    ignoring: app.skills.isNotEmpty,
-                    child: Semantics(
-                      button: true,
-                      child: SkipCorner(
-                        key: const ValueKey('skills-skip'),
-                        onTap: on,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
+                builder: (context, _) => FirstRunHeader(
+                  page: page,
+                  count: page + 1,
+                  onBack: onBack,
+                  skipKey: const ValueKey('skills-skip'),
+                  onSkip: app.skills.isEmpty ? on : null,
                 ),
               ),
             ),
@@ -212,23 +222,26 @@ class SkillsSheet extends StatelessWidget {
             ),
           ),
           Positioned(
-            left: 20,
-            right: 20,
-            bottom: foot > 0 ? foot : 16,
+            left: _side(context),
+            right: _side(context),
+            bottom: (foot > 0 ? foot : 16) + (on == null ? 0 : 4),
             child: ListenableBuilder(
               listenable: app,
               builder: (context, _) {
                 final int n = app.skills.length;
+                if (on != null) {
+                  return FirstRunButton(
+                    key: const ValueKey('profile-skills-done'),
+                    label: last ? l.startReading : l.pathContinue,
+                    onTap: on,
+                  );
+                }
                 return SheetPrimary(
                   key: const ValueKey('profile-skills-done'),
-                  label: on == null
-                      ? l.skillsDone
-                      : last
-                      ? l.startReading
-                      : l.pathContinue,
+                  label: l.skillsDone,
                   // How many are picked, quietly, beside the word.
                   leading: n == 0 ? null : _Count(n),
-                  onTap: on ?? () => Navigator.of(context).maybePop(),
+                  onTap: () => Navigator.of(context).maybePop(),
                 );
               },
             ),
@@ -272,7 +285,10 @@ class _Count extends StatelessWidget {
 /// best and the one they slip on most, each with its badge and its count;
 /// before there are answers enough, what will be here.
 class SkillsReading extends StatelessWidget {
-  const SkillsReading({super.key, this.best, this.blind});
+  const SkillsReading({super.key, this.best, this.blind, this.onTap});
+
+  /// Opens the skill tapped.
+  final ValueChanged<Skill>? onTap;
 
   final SkillTally? best;
   final SkillTally? blind;
@@ -282,107 +298,84 @@ class SkillsReading extends StatelessWidget {
     final l = context.l10n;
     final p = context.p;
     final SkillTally? b = best;
-    final Color glow = b == null ? p.inkMuted : b.skill.hues.first;
-    Widget row(String label, SkillTally t) => Row(
-      children: [
-        SkillBadge(skill: t.skill, size: 40),
-        const SizedBox(width: 13),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label.toUpperCase(),
-                style: AppText.label(
-                  size: 12,
-                  weight: FontWeight.w700,
-                  spacing: 1.1,
-                  color: p.inkMuted,
+    Widget row(String label, SkillTally t) => GestureDetector(
+      key: ValueKey('reading-${t.skill.name}'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap == null ? null : () => onTap!(t.skill),
+      child: Row(
+        children: [
+          SkillBadge(skill: t.skill, size: 40),
+          const SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label.toUpperCase(),
+                  style: AppText.label(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    spacing: 1.1,
+                    color: p.inkMuted,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                l.skillName(t.skill.name),
-                style: AppText.display(
-                  size: 19,
-                  weight: FontWeight.w600,
-                  height: 1.12,
-                  color: p.ink,
+                const SizedBox(height: 3),
+                Text(
+                  l.skillName(t.skill.name),
+                  style: AppText.display(
+                    size: 19,
+                    weight: FontWeight.w600,
+                    height: 1.12,
+                    color: p.ink,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                l.answersRightOf(t.right, t.answers),
-                style: AppText.body(size: 13, color: p.inkMuted),
-              ),
-            ],
+                const SizedBox(height: 2),
+                Text(
+                  l.answersRightOf(t.right, t.answers),
+                  style: AppText.body(size: 13, color: p.inkMuted),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
-    );
-    return Container(
-      key: const ValueKey('profile-skills-reading'),
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(24),
-        // No outline: the best skill's light from the corner and the glow
-        // under it set the box apart.
-        boxShadow: [
-          BoxShadow(
-            color: glow.withValues(alpha: p.isDark ? 0.22 : 0.16),
-            blurRadius: 28,
-            spreadRadius: -6,
-            offset: const Offset(0, 12),
-          ),
+          if (onTap != null)
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 22,
+              color: p.ink.withValues(alpha: 0.6),
+            ),
         ],
       ),
-      child: DecoratedBox(
-        // The best skill's own light from the corner, under the words.
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: const Alignment(-1, -1),
-            radius: 1.4,
-            colors: [
-              glow.withValues(alpha: p.isDark ? 0.20 : 0.12),
-              glow.withValues(alpha: 0),
-            ],
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l.readTitle.toUpperCase(),
-                style: AppText.label(
-                  size: 12,
-                  weight: FontWeight.w700,
-                  spacing: 1.3,
-                  color: p.ink.withValues(alpha: 0.7),
-                ),
-              ),
-              const SizedBox(height: 14),
-              if (b == null)
-                Text(
-                  l.readEmpty,
-                  style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
-                )
-              else ...[
+    );
+    // What it says is in the two labels: no title over them, and the same
+    // ground as the boxes above.
+    return Container(
+      key: const ValueKey('profile-skills-reading'),
+      padding: const EdgeInsets.fromLTRB(16, 16, 10, 16),
+      decoration: BoxDecoration(
+        color: p.ink.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: b == null
+          ? Text(
+              l.readEmpty,
+              style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
                 row(l.strengthsBest, b),
                 if (blind case final SkillTally w) ...[
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    child: Container(height: 1, color: p.line),
+                    padding: const EdgeInsets.fromLTRB(0, 14, 6, 14),
+                    child: Container(
+                      height: 1,
+                      color: p.ink.withValues(alpha: 0.08),
+                    ),
                   ),
                   row(l.readBlind, w),
                 ],
               ],
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }

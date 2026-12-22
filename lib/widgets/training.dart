@@ -509,6 +509,7 @@ class TrainingChapter extends StatelessWidget {
           SkillsReading(
             best: ranked.isEmpty ? null : ranked.first,
             blind: ranked.length > 1 ? ranked.last : null,
+            onTap: (s) => SkillScreen.open(context, app, s, from: 'journey'),
           ),
         ],
       ],

@@ -119,6 +119,7 @@
   "skills.atCards": {"type": "count", "default": 2, "min": 0, "max": 9},
   "skills.rowTall": {"type": "count", "default": 196, "min": 110, "max": 300},
   "skills.markWide": {"type": "count", "default": 72, "min": 32, "max": 120},
+  "skills.pageTopics": {"type": "count", "default": 3, "min": 0, "max": 6},
   "skills.rowLook": {"type": "count", "default": 2, "min": 0, "max": 2},
   "skills.lineTall": {"type": "count", "default": 150, "min": 0, "max": 240},
   "skills.blindAnswers": {"type": "count", "default": 4, "min": 2, "max": 20},
