@@ -277,6 +277,9 @@ void main() {
     await _take(tester, 'numbers-later');
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
+    await _take(tester, 'explore-later');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
     await to('learn-for-focus');
     await _take(tester, 'explore-focus');
     debugDefaultTargetPlatformOverride = null;

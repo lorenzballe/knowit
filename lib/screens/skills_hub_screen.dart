@@ -43,7 +43,6 @@ import '../models/pill.dart';
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
-import '../widgets/chunky.dart';
 import '../widgets/explore/card_tiles.dart';
 import '../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../widgets/move_words.dart';
@@ -663,6 +662,14 @@ Widget _pinned(
   builder: page,
 );
 
+/// A skill's colour, a little lighter where the light falls: one hue, never
+/// two.
+LinearGradient skillLight(Skill skill) => LinearGradient(
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+  colors: [Color.lerp(skill.colour, Colors.white, 0.16)!, skill.colour],
+);
+
 /// The ink that reads on a skill's own flat colour.
 Color skillInk(Skill skill) => skill.colour.computeLuminance() > 0.32
     ? const Color(0xFF15130F)
@@ -891,17 +898,12 @@ class _TodayCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Color ink = skillInk(skill);
-    return Container(
+    final Widget card = Container(
       key: const ValueKey('skill-today'),
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(30),
-        // One hue, a little lighter where the light falls: never two colours.
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.lerp(skill.colour, Colors.white, 0.16)!, skill.colour],
-        ),
+        gradient: skillLight(skill),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -947,35 +949,63 @@ class _TodayCard extends StatelessWidget {
               ],
             ],
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 20),
           Text(
             question ?? l.skillTodayDone,
             maxLines: 7,
             overflow: TextOverflow.ellipsis,
             style: AppText.display(
-              size: 27,
+              size: 24,
               weight: FontWeight.w600,
-              height: 1.13,
-              spacing: -0.7,
+              height: 1.16,
+              spacing: -0.6,
               color: ink,
             ),
           ),
           if (onGo != null) ...[
-            const SizedBox(height: 28),
-            ChunkyButton(
-              key: const ValueKey('skill-train'),
-              label: question == null
-                  ? l.skillTodayMore
-                  : read > 0
-                  ? l.pathContinue
-                  : l.skillTrain,
-              fill: ink,
-              ink: ink == Colors.white ? const Color(0xFF15130F) : Colors.white,
-              height: 54,
-              onPressed: onGo,
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    question == null
+                        ? l.skillTodayMore
+                        : read > 0
+                        ? l.pathContinue
+                        : l.skillTrain,
+                    style: AppText.body(
+                      size: 15,
+                      weight: FontWeight.w700,
+                      color: ink,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: ink),
+                  child: Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 21,
+                    color: ink == Colors.white
+                        ? const Color(0xFF15130F)
+                        : Colors.white,
+                  ),
+                ),
+              ],
             ),
           ],
         ],
+      ),
+    );
+    if (onGo == null) return card;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const ValueKey('skill-train'),
+        onTap: onGo,
+        child: card,
       ),
     );
   }
@@ -1500,16 +1530,34 @@ class SkillTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: skill.colour,
-            borderRadius: BorderRadius.circular(24),
+            gradient: skillLight(skill),
+            borderRadius: BorderRadius.circular(26),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              CustomPaint(
-                size: const Size.square(38),
-                painter: SkillGlyph(skill, ink, weight: 1.5),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CustomPaint(
+                    size: const Size.square(30),
+                    painter: SkillGlyph(skill, ink, weight: 1.6),
+                  ),
+                  // The score, once an answer has made one.
+                  if (standing case final SkillStanding s
+                      when s.score.answers > 0)
+                    Text(
+                      scoreNumber(context, s.score.now),
+                      style: AppText.display(
+                        size: 22,
+                        weight: FontWeight.w600,
+                        height: 1,
+                        spacing: -0.3,
+                        color: ink,
+                      ),
+                    ),
+                ],
               ),
               if (lined)
                 Padding(
@@ -1539,12 +1587,23 @@ class SkillTile extends StatelessWidget {
                   ),
                 ),
               if (standing case final SkillStanding standing) ...[
-                const SizedBox(height: 14),
+                const SizedBox(height: 4),
+                Text(
+                  standing.name(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body(
+                    size: 13,
+                    weight: FontWeight.w600,
+                    color: ink.withValues(alpha: 0.72),
+                  ),
+                ),
+                const SizedBox(height: 12),
                 SkillClimb(
                   standing: standing,
                   tone: ink,
-                  rest: ink.withValues(alpha: 0.17),
-                  tall: 20,
+                  rest: ink.withValues(alpha: 0.18),
+                  tall: 16,
                   gap: 3,
                 ),
               ],
