@@ -202,12 +202,12 @@ class SkillScreen extends StatefulWidget {
     max: 12,
   );
 
-  /// How wide the skill's mark is drawn at the head of its page.
+  /// How wide the skill's mark is at the head of its page.
   static const RemoteNumber kMarkWide = RemoteNumber(
     'skills.markWide',
-    fallback: 156,
-    min: 60,
-    max: 280,
+    fallback: 54,
+    min: 32,
+    max: 120,
   );
 
   /// How tall the month's line is under the score; 0 takes it away.
@@ -695,48 +695,41 @@ class _SkillHead extends StatelessWidget {
     final l = context.l10n;
     final Skill skill = standing.skill;
     final double mark = SkillScreen.kMarkWide.value.toDouble();
-    return Stack(
-      clipBehavior: Clip.none,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // The mark as the page's picture, in a fine line.
-        PositionedDirectional(
-          top: -58,
-          end: -mark * 0.06,
-          child: ExcludeSemantics(
-            child: CustomPaint(
-              size: Size.square(mark),
-              painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 0.55),
-            ),
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.only(top: math.max(0, mark - 58 + 6)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
+        Row(
+          children: [
+            Expanded(
+              child: Semantics(
                 header: true,
                 child: FitText(
                   l.skillName(skill.name),
                   maxLines: 2,
-                  minSize: 26,
+                  minSize: 24,
                   wholeWords: true,
                   style: AppText.display(
-                    size: 42,
+                    size: 36,
                     weight: FontWeight.w600,
-                    height: 1.02,
-                    spacing: -1.4,
+                    height: 1.05,
+                    spacing: -1.1,
                     color: p.ink,
                   ),
                 ),
               ),
-              const SizedBox(height: 12),
-              Text(
-                l.skillLine(skill.name),
-                style: AppText.body(size: 17, height: 1.35, color: p.inkMuted),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(width: 20),
+            // The skill's mark, beside its name and no louder.
+            CustomPaint(
+              size: Size.square(mark),
+              painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 1.1),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(
+          l.skillLine(skill.name),
+          style: AppText.body(size: 16, height: 1.35, color: p.inkMuted),
         ),
       ],
     );
@@ -766,7 +759,7 @@ class _ScorePanel extends StatelessWidget {
             Text(
               scoreNumber(context, score.now),
               style: AppText.display(
-                size: 92,
+                size: 76,
                 weight: FontWeight.w500,
                 height: 0.95,
                 spacing: -2,
@@ -776,7 +769,7 @@ class _ScorePanel extends StatelessWidget {
             const SizedBox(width: 16),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 13),
+                padding: const EdgeInsets.only(bottom: 9),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1654,57 +1647,50 @@ class SkillPlate extends StatelessWidget {
             borderRadius: BorderRadius.circular(26),
           ),
           child: LayoutBuilder(
-            builder: (context, box) {
-              final double mark = box.maxHeight * 0.52;
-              return Stack(
+            builder: (context, _) => Padding(
+              padding: const EdgeInsets.fromLTRB(18, 20, 14, 17),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // The mark as the card's picture, in a fine line.
-                  PositionedDirectional(
-                    end: 14,
-                    bottom: 12,
-                    child: CustomPaint(
-                      size: Size.square(mark),
-                      painter: SkillGlyph(skill, tone, weight: 0.55),
+                  CustomPaint(
+                    size: const Size.square(50),
+                    painter: SkillGlyph(skill, tone, weight: 1.1),
+                  ),
+                  Expanded(
+                    child: Align(
+                      alignment: AlignmentDirectional.bottomStart,
+                      child: FitText(
+                        context.l10n.skillName(skill.name),
+                        maxLines: 2,
+                        minSize: 14,
+                        wholeWords: true,
+                        style: AppText.display(
+                          size: 21,
+                          weight: FontWeight.w600,
+                          height: 1.08,
+                          spacing: -0.5,
+                          color: ink,
+                        ),
+                      ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 17, 14, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        FitText(
-                          context.l10n.skillName(skill.name),
-                          maxLines: 2,
-                          minSize: 14,
-                          wholeWords: true,
-                          style: AppText.display(
-                            size: 22,
-                            weight: FontWeight.w600,
-                            height: 1.08,
-                            spacing: -0.6,
-                            color: ink,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          standing.score.answers > 0
-                              ? '${standing.name(context)}  '
-                                    '${scoreNumber(context, standing.score.now)}'
-                              : standing.name(context),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.body(
-                            size: 13.5,
-                            weight: FontWeight.w500,
-                            color: ink.withValues(alpha: 0.66),
-                          ),
-                        ),
-                      ],
+                  const SizedBox(height: 6),
+                  Text(
+                    standing.score.answers > 0
+                        ? '${standing.name(context)}  '
+                              '${scoreNumber(context, standing.score.now)}'
+                        : standing.name(context),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.body(
+                      size: 13.5,
+                      weight: FontWeight.w500,
+                      color: ink.withValues(alpha: 0.66),
                     ),
                   ),
                 ],
-              );
-            },
+              ),
+            ),
           ),
         ),
       ),

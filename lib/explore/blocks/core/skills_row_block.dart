@@ -26,7 +26,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
     'skills.rowTall',
     fallback: 196,
     min: 110,
-    max: 260,
+    max: 300,
   );
 
   /// How the row's cards are drawn: 0 in the skill's full colour, 1 on a

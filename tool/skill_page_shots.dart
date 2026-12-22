@@ -278,6 +278,15 @@ void main() {
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     await _take(tester, 'explore-later');
+    // The whole row, a stretch at a time.
+    for (int i = 1; i < 6; i++) {
+      await tester.drag(
+        find.byKey(const ValueKey('skills-row')),
+        const Offset(-366, 0),
+      );
+      await _settle(tester, 12);
+      await _take(tester, 'row-$i');
+    }
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     await to('learn-for-focus');
