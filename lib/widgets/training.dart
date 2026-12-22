@@ -22,7 +22,8 @@ import '../data/learn_reading.dart' show SkillTally, skillTallies;
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
-import '../screens/skills_hub_screen.dart' show SkillScreen, SkillsPage;
+import '../screens/skills_hub_screen.dart'
+    show SkillScreen, SkillsPage, skillGround;
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
@@ -155,7 +156,7 @@ class _SkillRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 1),
-                ScoreWeek(score: score, size: 11.5),
+                ScoreWeek(score: score, size: 12),
               ],
             ),
           ),
@@ -194,6 +195,13 @@ class _SkillRow extends StatelessWidget {
                 ?mark,
               ],
             ),
+          ),
+          const SizedBox(width: 6),
+          // It leads somewhere, and says so.
+          Icon(
+            Icons.chevron_right_rounded,
+            size: 22,
+            color: p.ink.withValues(alpha: 0.6),
           ),
         ],
       ),
@@ -449,14 +457,29 @@ class TrainingChapter extends StatelessWidget {
             ),
           ] else
             for (final (int i, Skill s) in picked.indexed) ...[
-              SizedBox(height: i == 0 ? 14 : 12),
+              SizedBox(height: i == 0 ? 14 : 8),
               // A picked skill opens its own page, as the others do (owner,
               // 21 December 2026).
               GestureDetector(
                 key: ValueKey('training-skill-${s.name}'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => SkillScreen.open(context, app, s, from: 'journey'),
-                child: _SkillRow(skill: s, score: book.of(s)),
+                // A tile lit in its colour, with a way in at its end: a bare
+                // row of numbers did not read as one to tap (owner, 22
+                // December 2026).
+                child: Semantics(
+                  button: true,
+                  child: Container(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      12,
+                      12,
+                      8,
+                      12,
+                    ),
+                    decoration: skillGround(context, s, radius: 18),
+                    child: _SkillRow(skill: s, score: book.of(s)),
+                  ),
+                ),
               ),
             ],
         ],
@@ -482,14 +505,25 @@ class TrainingChapter extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    _caps(context, l.trainingOthers),
-                    style: AppText.body(
-                      size: 12,
-                      weight: FontWeight.w700,
-                      spacing: 1.3,
-                      color: p.ink.withValues(alpha: 0.45),
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _caps(context, l.trainingOthers),
+                          style: AppText.body(
+                            size: 12,
+                            weight: FontWeight.w700,
+                            spacing: 1.3,
+                            color: p.ink.withValues(alpha: 0.45),
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 20,
+                        color: p.ink.withValues(alpha: 0.6),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   LayoutBuilder(
@@ -512,7 +546,16 @@ class TrainingChapter extends StatelessWidget {
                           for (final Skill s in others)
                             SizedBox(
                               width: width,
-                              child: _SkillCell(skill: s, score: book.of(s)),
+                              child: GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () => SkillScreen.open(
+                                  context,
+                                  app,
+                                  s,
+                                  from: 'journey others',
+                                ),
+                                child: _SkillCell(skill: s, score: book.of(s)),
+                              ),
                             ),
                         ],
                       );

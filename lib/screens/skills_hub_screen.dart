@@ -1312,11 +1312,15 @@ class SkillsPage extends StatelessWidget {
 }
 
 /// A ground lit in the skill's colour, faint enough to read words on.
-BoxDecoration _lit(BuildContext context, Skill skill) {
+BoxDecoration skillGround(
+  BuildContext context,
+  Skill skill, {
+  double radius = 24,
+}) {
   final p = context.p;
   final Color tone = skill.mark(p.isDark);
   return BoxDecoration(
-    borderRadius: BorderRadius.circular(24),
+    borderRadius: BorderRadius.circular(radius),
     gradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
@@ -1354,7 +1358,7 @@ class _MySkill extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-          decoration: _lit(context, skill),
+          decoration: skillGround(context, skill),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1411,7 +1415,7 @@ class _SkillTile extends StatelessWidget {
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.fromLTRB(16, 16, 14, 18),
-          decoration: _lit(context, skill),
+          decoration: skillGround(context, skill),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
