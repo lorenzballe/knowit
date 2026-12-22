@@ -236,6 +236,13 @@ void main() {
     await _settle(tester, 12);
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
+    await tester.tap(find.byKey(const ValueKey('skill-move-baseRate')).first);
+    await _settle(tester, 12);
+    await _take(tester, 'move');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
+    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    await _settle(tester, 12);
     // Part way: two of the day's read, and a few of each move.
     for (final p
         in PillBank.live
