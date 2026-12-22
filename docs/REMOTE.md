@@ -286,7 +286,6 @@ The knobs this build reads:
 | `books.coverLock` | number | 0 | 0 to 1 | 1: a book not paid for shows a lock on its cover; 0: no lock there (its first ideas are free; the lock stays inside) | `LibraryScreen.kCoverLock` (lib/explore/blocks/core/books_block.dart) |
 | `explore.seeAllCards` | number | 60 | 0 to 200 | the most cards the page behind See all on a shelf of cards holds; 0 takes See all off those shelves | `CardsSeeAll.kMost` (lib/explore/blocks/core/cards_see_all.dart) |
 | `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
-| `skills.moveRound` | number | 12 | 3 to 50 | how many cards make one round of a move: the bar on its tile fills towards the next round | `SkillScreen.kMoveRound` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageBooks` | number | 8 | 0 to 12 | how many books a skill's page shows before See all; 0 shows none | `SkillScreen.kPageBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageCourses` | number | 8 | 0 to 12 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.atToday` | number | 1 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |
@@ -294,6 +293,8 @@ The knobs this build reads:
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowTall` | number | 196 | 110 to 260 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
+| `skills.lineTall` | number | 72 | 0 to 140 | how tall the month line is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
+| `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
 | `list.tileTall` | number | 184 | 150 to 280 | how tall two cards side by side are on a See all of cards; a longer question grows its pair | `PillListScreen.kTall` (lib/screens/pill_list_screen.dart) |
 | `skills.allToday` | number | 0 | 0 to 9 | where the day's training stands on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtToday` (lib/screens/skills_hub_screen.dart) |
 | `skills.allMine` | number | 2 | 0 to 9 | where the reader's own skills stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtMine` (lib/screens/skills_hub_screen.dart) |

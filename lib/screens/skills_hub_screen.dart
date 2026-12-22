@@ -119,9 +119,7 @@ List<SkillStanding> skillStandings(AppState app) {
   return [...mine, ...rest];
 }
 
-/// The skill's mark in its own colour on a faint disc of it: the hub's and
-/// the page's. Flat, at the weight the subjects' marks are drawn, so a skill
-/// and a subject read as one hand (owner, 20 December 2026).
+/// A skill's mark on its own, in its colour: nothing drawn behind it.
 class SkillDisc extends StatelessWidget {
   const SkillDisc({super.key, required this.skill, required this.size});
 
@@ -129,22 +127,10 @@ class SkillDisc extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final Color tone = skill.mark(context.p.isDark);
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: tone.withValues(alpha: context.p.isDark ? 0.16 : 0.12),
-      ),
-      child: CustomPaint(
-        size: Size.square(size * 0.56),
-        painter: SkillGlyph(skill, tone, weight: 1.75),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.square(size),
+    painter: SkillGlyph(skill, skill.mark(context.p.isDark), weight: 1.75),
+  );
 }
 
 /// A soft lift on paper, none at night: filled, never outlined.
@@ -203,15 +189,6 @@ class SkillScreen extends StatefulWidget {
     max: 10,
   );
 
-  /// How many cards make one round of a move: its bar fills towards the
-  /// next round, not towards the hundreds the bank holds.
-  static const RemoteNumber kMoveRound = RemoteNumber(
-    'skills.moveRound',
-    fallback: 12,
-    min: 3,
-    max: 50,
-  );
-
   /// How many books and courses are shown before See all.
   static const RemoteNumber kPageBooks = RemoteNumber(
     'skills.pageBooks',
@@ -224,6 +201,22 @@ class SkillScreen extends StatefulWidget {
     fallback: 8,
     min: 0,
     max: 12,
+  );
+
+  /// How tall the month's line is under the score; 0 takes it away.
+  static const RemoteNumber kLineTall = RemoteNumber(
+    'skills.lineTall',
+    fallback: 72,
+    min: 0,
+    max: 140,
+  );
+
+  /// The answers a move needs before it can be called the blind spot.
+  static const RemoteNumber kBlindAnswers = RemoteNumber(
+    'skills.blindAnswers',
+    fallback: 4,
+    min: 2,
+    max: 20,
   );
 
   /// Where each part stands on the page, the lowest first; 0 leaves it out.
@@ -271,12 +264,6 @@ class _Move {
   /// Its cards, the unread first, in the day's order.
   final List<Pill> cards;
   final int read;
-
-  /// Where the bar is going: the end of the round the reader is in.
-  int get goal {
-    final int round = SkillScreen.kMoveRound.value;
-    return math.min(cards.length, (read ~/ round + 1) * round);
-  }
 }
 
 /// The cards that train [skill]: the unread first, those that train it most
@@ -452,35 +439,37 @@ class _SkillScreenState extends State<SkillScreen> {
     return [
       _head(context, l.skillMoves),
       const SizedBox(height: 14),
-      _Bleed(
-        SizedBox(
-          height: _MoveTile.heightFor(
-            context,
-            begun: moves.any((m) => m.read > 0),
-          ),
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: moves.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
-            itemBuilder: (context, i) => _MoveTile(
-              key: ValueKey('skill-move-${moves[i].move.name}'),
-              move: moves[i],
-              skill: skill,
-              onTap: () => _push(
-                PillListScreen(
-                  app: app,
-                  title: moveName(l, moves[i].move),
-                  line: moveLine(l, moves[i].move),
-                  pills: moves[i].cards,
-                  source: 'move cards',
-                ),
-              ),
-            ),
+      _MovesPanel(
+        moves: moves,
+        skill: skill,
+        tallies: _tallies(moves),
+        onTap: (m) => _push(
+          PillListScreen(
+            app: app,
+            title: moveName(l, m.move),
+            line: moveLine(l, m.move),
+            pills: m.cards,
+            source: 'move cards',
           ),
         ),
       ),
     ];
+  }
+
+  /// The answers given on each move's cards, and how many were right.
+  Map<Principle, (int, int)> _tallies(List<_Move> moves) {
+    final Map<Principle, (int, int)> all = {
+      for (final _Move m in moves) m.move: (0, 0),
+    };
+    for (final Judgement j in app.judgements) {
+      final String? id = j.pillId;
+      final Pill? c = id == null ? null : PillBank.byId(id);
+      if (c == null || !c.isGraded) continue;
+      if (all[c.principle] case (final int right, final int n)) {
+        all[c.principle] = (right + (j.correct ? 1 : 0), n + 1);
+      }
+    }
+    return all;
   }
 
   /// The books and the courses that train it, their covers side by side.
@@ -637,11 +626,13 @@ class _SkillScreenState extends State<SkillScreen> {
                 padding: EdgeInsets.fromLTRB(0, top + 18, 0, safe.bottom + 40),
                 children: _inset([
                   _SkillHead(standing: s),
+                  const SizedBox(height: 26),
+                  _ScorePanel(standing: s, score: scoreBookOf(app).of(skill)),
                   for (final (_, part) in parts)
                     if (part(context) case final List<Widget> shown
                         when shown.isNotEmpty) ...[
                       SizedBox(
-                        height: identical(part, parts.first.$2) ? 28 : 40,
+                        height: identical(part, parts.first.$2) ? 12 : 40,
                       ),
                       ...shown,
                     ],
@@ -713,7 +704,7 @@ class _SkillHead extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            SkillDisc(skill: skill, size: 64),
+            SkillDisc(skill: skill, size: 46),
           ],
         ),
         const SizedBox(height: 10),
@@ -721,44 +712,103 @@ class _SkillHead extends StatelessWidget {
           l.skillLine(skill.name),
           style: AppText.body(size: 16, height: 1.35, color: p.inkMuted),
         ),
-        const SizedBox(height: 26),
-        KeyedSubtree(
-          key: const ValueKey('skill-steps'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+      ],
+    );
+  }
+}
+
+/// Where the reader stands in the skill: the score their answers made, how
+/// it moved over the month, and the steps to the next level.
+class _ScorePanel extends StatelessWidget {
+  const _ScorePanel({required this.standing, required this.score});
+
+  final SkillStanding standing;
+  final SkillScore score;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final l = context.l10n;
+    final Color tone = standing.skill.mark(p.isDark);
+    return Container(
+      key: const ValueKey('skill-steps'),
+      padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
+      decoration: BoxDecoration(
+        color: p.surfaceRaised,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: cardShadow(p),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              SkillClimb(
-                standing: standing,
-                tone: skill.mark(p.isDark),
-                rest: p.ink.withValues(alpha: 0.13),
-                tall: 44,
+              Text(
+                scoreNumber(context, score.now),
+                style: AppText.display(
+                  size: 64,
+                  weight: FontWeight.w600,
+                  height: 1,
+                  spacing: -0.5,
+                  color: p.ink,
+                ),
               ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Text(
-                    standing.name(context),
-                    style: AppText.body(
-                      size: 14.5,
-                      weight: FontWeight.w700,
-                      color: p.ink,
-                    ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        standing.name(context),
+                        style: AppText.body(
+                          size: 16,
+                          weight: FontWeight.w700,
+                          color: p.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        score.answers == 0
+                            ? l.scoreStart
+                            : l.scoreWeek(signedNumber(context, score.week)),
+                        textAlign: TextAlign.end,
+                        style: AppText.body(
+                          size: 14,
+                          height: 1.3,
+                          color: p.inkMuted,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      standing.toNext(context),
-                      textAlign: TextAlign.end,
-                      maxLines: 2,
-                      style: AppText.body(size: 14, color: p.inkMuted),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),
-        ),
-      ],
+          if (score.answers > 0 && SkillScreen.kLineTall.value > 0) ...[
+            const SizedBox(height: 18),
+            ScoreSpark(
+              values: score.days,
+              colour: tone,
+              height: SkillScreen.kLineTall.value.toDouble(),
+            ),
+          ],
+          const SizedBox(height: 22),
+          SkillClimb(
+            standing: standing,
+            tone: tone,
+            rest: p.ink.withValues(alpha: 0.13),
+            tall: 30,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            standing.toNext(context),
+            style: AppText.body(size: 14, color: p.inkMuted),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -931,84 +981,124 @@ class _TodayCard extends StatelessWidget {
   }
 }
 
-/// A move the skill trains: its name, what it is in a line, and how far the
-/// reader is through this round of it.
-class _MoveTile extends StatelessWidget {
-  const _MoveTile({
-    super.key,
-    required this.move,
+/// The moves the skill trains, read from the reader's answers: how many were
+/// right on each, and which one lets them down the most.
+class _MovesPanel extends StatelessWidget {
+  const _MovesPanel({
+    required this.moves,
     required this.skill,
+    required this.tallies,
     required this.onTap,
   });
 
-  final _Move move;
+  final List<_Move> moves;
   final Skill skill;
-  final VoidCallback onTap;
+  final Map<Principle, (int, int)> tallies;
+  final void Function(_Move) onTap;
 
-  /// Taller once one of them is begun, for the line that says how far.
-  static double heightFor(BuildContext context, {required bool begun}) =>
-      (begun ? 60 : 38) + MediaQuery.textScalerOf(context).scale(94);
+  /// The move answered worst, once there are answers enough to say it.
+  Principle? get _blind {
+    Principle? worst;
+    double least = 0.6;
+    for (final _Move m in moves) {
+      final (int right, int n) = tallies[m.move]!;
+      if (n >= SkillScreen.kBlindAnswers.value && right / n < least) {
+        least = right / n;
+        worst = m.move;
+      }
+    }
+    return worst;
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
+    final Principle? blind = _blind;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: p.surfaceRaised,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: cardShadow(p),
+      ),
+      child: Column(
+        children: [for (final _Move m in moves) _row(context, m, blind)],
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context, _Move m, Principle? blind) {
+    final p = context.p;
     final l = context.l10n;
+    final (int right, int n) = tallies[m.move]!;
     final Color tone = skill.mark(p.isDark);
     return Semantics(
       button: true,
       child: GestureDetector(
+        key: ValueKey('skill-move-${m.move.name}'),
         behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          width: 212,
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: cardShadow(p),
-          ),
+        onTap: () => onTap(m),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 14, 22, 14),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FitText(
-                moveName(l, move.move),
-                maxLines: 2,
-                minSize: 15,
-                wholeWords: true,
-                style: AppText.display(
-                  size: 21,
-                  weight: FontWeight.w600,
-                  height: 1.1,
-                  spacing: -0.5,
-                  color: p.ink,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Expanded(
+                    child: Text(
+                      moveName(l, m.move),
+                      style: AppText.display(
+                        size: 19,
+                        weight: FontWeight.w600,
+                        height: 1.15,
+                        spacing: -0.4,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                  if (n > 0) ...[
+                    const SizedBox(width: 12),
+                    Text(
+                      l.answersRightOf(right, n),
+                      style: AppText.body(
+                        size: 14,
+                        weight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                m.move == blind ? l.readBlind : moveLine(l, m.move),
+                style: AppText.body(
+                  size: 14,
+                  height: 1.35,
+                  weight: m.move == blind ? FontWeight.w700 : FontWeight.w400,
+                  color: m.move == blind ? tone : p.inkMuted,
                 ),
               ),
-              const SizedBox(height: 7),
-              Expanded(
-                child: Text(
-                  moveLine(l, move.move),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 14,
-                    height: 1.35,
-                    color: p.inkMuted,
+              const SizedBox(height: 11),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: SizedBox(
+                  height: 6,
+                  child: ColoredBox(
+                    color: p.ink.withValues(alpha: 0.1),
+                    child: FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      // One right out of one is not yet a full bar.
+                      widthFactor:
+                          right / math.max(n, SkillScreen.kBlindAnswers.value),
+                      child: ColoredBox(color: tone),
+                    ),
                   ),
                 ),
               ),
-              if (move.read > 0) ...[
-                const SizedBox(height: 10),
-                Text(
-                  l.threeStep(move.read, move.goal),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 13,
-                    weight: FontWeight.w700,
-                    color: tone,
-                  ),
-                ),
-              ],
             ],
           ),
         ),
