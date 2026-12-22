@@ -341,7 +341,18 @@ class _SkillScreenState extends State<SkillScreen> {
     CourseProgress.instance.load();
   }
 
-  List<Pill> get _today => _dayCards(app, skill, _cards);
+  /// The day's few, no two of a colour side by side where there is a choice.
+  List<Pill> get _today {
+    final List<Pill> left = [..._dayCards(app, skill, _cards)];
+    final List<Pill> laid = [];
+    while (left.isNotEmpty) {
+      final int i = laid.isEmpty
+          ? 0
+          : left.indexWhere((c) => c.color != laid.last.color);
+      laid.add(left.removeAt(math.max(0, i)));
+    }
+    return laid;
+  }
 
   List<_Move> get _moves {
     if (_readWhen == app.seenIds.length) return _movesKept;
@@ -416,28 +427,54 @@ class _SkillScreenState extends State<SkillScreen> {
 
   // ── The parts ─────────────────────────────────────────────────────────
 
+  /// The way into the day's training, and what the button says: the next of
+  /// the day's few, or, once they are done, the ones after them.
+  (String, VoidCallback?) _go(BuildContext context) {
+    final l = context.l10n;
+    final List<Pill> deck = _today;
+    final int next = deck.indexWhere((p) => !app.seenIds.contains(p.id));
+    if (next >= 0) {
+      return (
+        deck.any((p) => app.seenIds.contains(p.id))
+            ? l.pathContinue
+            : l.skillTrain,
+        () => _train(deck, next),
+      );
+    }
+    final List<Pill> more = _cards
+        .where((p) => !app.seenIds.contains(p.id))
+        .take(SkillScreen.kDayCards.value)
+        .toList();
+    return (l.skillTodayMore, more.isEmpty ? null : () => _train(more, 0));
+  }
+
   List<Widget> _todayPart(BuildContext context) {
+    final l = context.l10n;
     final List<Pill> deck = _today;
     if (deck.isEmpty) return const [];
-    final int next = deck.indexWhere((p) => !app.seenIds.contains(p.id));
-    // The day's are done: the next ones, for who wants to go on.
-    final List<Pill> more = next >= 0
-        ? const []
-        : _cards
-              .where((p) => !app.seenIds.contains(p.id))
-              .take(SkillScreen.kDayCards.value)
-              .toList();
+    final int read = deck.where((p) => app.seenIds.contains(p.id)).length;
     return [
-      _TodayCard(
-        skill: skill,
-        read: deck.where((p) => app.seenIds.contains(p.id)).length,
-        of: deck.length,
-        question: next < 0 ? null : deck[next].question,
-        onGo: next >= 0
-            ? () => _train(deck, next)
-            : more.isEmpty
-            ? null
-            : () => _train(more, 0),
+      _head(
+        context,
+        l.todayLabel,
+        end: Text(
+          l.threeStep(read, deck.length),
+          style: AppText.body(
+            size: 14.5,
+            weight: FontWeight.w600,
+            color: context.p.inkMuted,
+          ),
+        ),
+      ),
+      const SizedBox(height: 14),
+      _Bleed(
+        TileRow(
+          key: const ValueKey('skill-today'),
+          size: TileSize.m,
+          pills: deck,
+          isRead: (c) => app.seenIds.contains(c.id),
+          onOpen: (shelf, c) => _train(shelf, shelf.indexOf(c)),
+        ),
       ),
     ];
   }
@@ -449,31 +486,37 @@ class _SkillScreenState extends State<SkillScreen> {
     return [
       _head(context, l.skillMoves),
       const SizedBox(height: 14),
-      _Bleed(
-        SizedBox(
-          height: _MoveTile.heightFor(context),
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            itemCount: moves.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 10),
-            itemBuilder: (context, i) => _MoveTile(
-              key: ValueKey('skill-move-${moves[i].move.name}'),
-              move: moves[i],
-              skill: skill,
-              onTap: () => _push(
-                PillListScreen(
-                  app: app,
-                  title: moveName(l, moves[i].move),
-                  line: moveLine(l, moves[i].move),
-                  pills: moves[i].cards,
-                  source: 'move cards',
+      for (int i = 0; i < moves.length; i += 2) ...[
+        if (i > 0) const SizedBox(height: 10),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (int k = i; k < i + 2; k++) ...[
+                if (k > i) const SizedBox(width: 10),
+                Expanded(
+                  child: k < moves.length
+                      ? _MoveTile(
+                          key: ValueKey('skill-move-${moves[k].move.name}'),
+                          move: moves[k],
+                          skill: skill,
+                          onTap: () => _push(
+                            PillListScreen(
+                              app: app,
+                              title: moveName(l, moves[k].move),
+                              line: moveLine(l, moves[k].move),
+                              pills: moves[k].cards,
+                              source: 'move cards',
+                            ),
+                          ),
+                        )
+                      : const SizedBox(),
                 ),
-              ),
-            ),
+              ],
+            ],
           ),
         ),
-      ),
+      ],
     ];
   }
 
@@ -630,13 +673,15 @@ class _SkillScreenState extends State<SkillScreen> {
               (context, top) => ListView(
                 padding: EdgeInsets.fromLTRB(0, top + 18, 0, safe.bottom + 40),
                 children: _inset([
-                  _SkillHead(standing: s),
+                  _SkillHead(
+                    standing: s,
+                    label: _go(context).$1,
+                    onGo: _go(context).$2,
+                  ),
                   for (final (_, part) in parts)
                     if (part(context) case final List<Widget> shown
                         when shown.isNotEmpty) ...[
-                      SizedBox(
-                        height: identical(part, parts.first.$2) ? 28 : 40,
-                      ),
+                      SizedBox(height: 36),
                       ...shown,
                     ],
                 ]),
@@ -671,94 +716,131 @@ Color skillInk(Skill skill) => skill.colour.computeLuminance() > 0.32
     ? const Color(0xFF15130F)
     : Colors.white;
 
-/// What the skill is: its mark and its name, what it is for, and the steps
-/// the reader climbs in it.
+/// The skill's own tile, as it stands in Explore's row, opened large: its
+/// mark, its name, what it is for, the steps the reader climbs in it and the
+/// way into the day's training.
 class _SkillHead extends StatelessWidget {
-  const _SkillHead({required this.standing});
+  const _SkillHead({
+    required this.standing,
+    required this.label,
+    required this.onGo,
+  });
 
   final SkillStanding standing;
+  final String label;
+
+  /// Null when the skill has no card left to read.
+  final VoidCallback? onGo;
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
     final l = context.l10n;
     final Skill skill = standing.skill;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: FitText(
-                  l.skillName(skill.name),
-                  maxLines: 2,
-                  minSize: 24,
-                  wholeWords: true,
-                  style: AppText.display(
-                    size: 34,
-                    weight: FontWeight.w600,
-                    height: 1.05,
-                    spacing: -1,
-                    color: p.ink,
-                  ),
-                ),
+    final Color ink = skillInk(skill);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
+      decoration: BoxDecoration(
+        color: skill.colour,
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: CustomPaint(
+              size: const Size.square(52),
+              painter: SkillGlyph(skill, ink, weight: 1.45),
+            ),
+          ),
+          const SizedBox(height: 34),
+          Semantics(
+            header: true,
+            child: FitText(
+              l.skillName(skill.name),
+              maxLines: 2,
+              minSize: 26,
+              wholeWords: true,
+              style: AppText.display(
+                size: 40,
+                weight: FontWeight.w600,
+                height: 1,
+                spacing: -1.4,
+                color: ink,
               ),
             ),
-            const SizedBox(width: 16),
-            SkillDisc(skill: skill, size: 64),
-          ],
-        ),
-        const SizedBox(height: 10),
-        Text(
-          l.skillLine(skill.name),
-          style: AppText.body(size: 16, height: 1.35, color: p.inkMuted),
-        ),
-        const SizedBox(height: 26),
-        KeyedSubtree(
-          key: const ValueKey('skill-steps'),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SkillClimb(
-                standing: standing,
-                tone: skill.mark(p.isDark),
-                rest: p.ink.withValues(alpha: 0.13),
-                tall: 44,
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Text(
-                    standing.name(context),
-                    style: AppText.body(
-                      size: 14.5,
-                      weight: FontWeight.w700,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      standing.toNext(context),
-                      textAlign: TextAlign.end,
-                      maxLines: 2,
-                      style: AppText.body(size: 14, color: p.inkMuted),
-                    ),
-                  ),
-                ],
-              ),
-            ],
           ),
-        ),
-      ],
+          const SizedBox(height: 10),
+          Text(
+            l.skillLine(skill.name),
+            style: AppText.body(
+              size: 16,
+              weight: FontWeight.w500,
+              height: 1.35,
+              color: ink.withValues(alpha: 0.8),
+            ),
+          ),
+          const SizedBox(height: 28),
+          KeyedSubtree(
+            key: const ValueKey('skill-steps'),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SkillClimb(
+                  standing: standing,
+                  tone: ink,
+                  rest: ink.withValues(alpha: 0.16),
+                  tall: 40,
+                  gap: 4,
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Text(
+                      standing.name(context),
+                      style: AppText.body(
+                        size: 14,
+                        weight: FontWeight.w700,
+                        color: ink,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        standing.toNext(context),
+                        textAlign: TextAlign.end,
+                        maxLines: 2,
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w500,
+                          color: ink.withValues(alpha: 0.8),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (onGo != null) ...[
+            const SizedBox(height: 24),
+            ChunkyButton(
+              key: const ValueKey('skill-train'),
+              label: label,
+              fill: ink,
+              ink: ink == Colors.white ? const Color(0xFF15130F) : Colors.white,
+              height: 54,
+              onPressed: onGo,
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
 
-/// The skill's levels as steps that rise, the ones climbed filled and the
-/// one underway filled as far as the reader is through it.
+/// The skill's levels as steps that rise, filled up to the one the reader
+/// stands on.
 class SkillClimb extends StatelessWidget {
   const SkillClimb({
     super.key,
@@ -794,21 +876,7 @@ class SkillClimb extends StatelessWidget {
                   borderRadius: BorderRadius.circular(tall * 0.1),
                   child: SizedBox(
                     height: tall * (0.2 + 0.8 * i / math.max(1, steps - 1)),
-                    child: ColoredBox(
-                      color: i < at ? tone : rest,
-                      child: i != at
-                          ? null
-                          : Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: FractionallySizedBox(
-                                // Never nothing: where the reader stands is
-                                // to be seen from the first day.
-                                widthFactor: math.max(0.16, standing.progress),
-                                heightFactor: 1,
-                                child: ColoredBox(color: tone),
-                              ),
-                            ),
-                    ),
+                    child: ColoredBox(color: i <= at ? tone : rest),
                   ),
                 ),
               ),
@@ -948,9 +1016,6 @@ class _MoveTile extends StatelessWidget {
   final Skill skill;
   final VoidCallback onTap;
 
-  static double heightFor(BuildContext context) =>
-      76 + MediaQuery.textScalerOf(context).scale(100);
-
   @override
   Widget build(BuildContext context) {
     final p = context.p;
@@ -962,8 +1027,8 @@ class _MoveTile extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          width: 212,
-          padding: const EdgeInsets.all(18),
+          constraints: const BoxConstraints(minHeight: 128),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
@@ -972,45 +1037,38 @@ class _MoveTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              FitText(
+              Text(
                 moveName(l, move.move),
-                maxLines: 2,
-                minSize: 15,
-                wholeWords: true,
                 style: AppText.display(
-                  size: 21,
+                  size: 18.5,
                   weight: FontWeight.w600,
                   height: 1.1,
-                  spacing: -0.5,
+                  spacing: -0.3,
                   color: p.ink,
                 ),
               ),
               const SizedBox(height: 7),
-              Expanded(
-                child: Text(
-                  moveLine(l, move.move),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
+              Text(
+                moveLine(l, move.move),
+                style: AppText.body(
+                  size: 13.5,
+                  height: 1.35,
+                  color: p.inkMuted,
+                ),
+              ),
+              // Said once begun: four times "not tried yet" is noise.
+              if (move.read > 0) ...[
+                const Spacer(),
+                const SizedBox(height: 12),
+                Text(
+                  l.threeStep(move.read, move.goal),
                   style: AppText.body(
-                    size: 14,
-                    height: 1.35,
-                    color: p.inkMuted,
+                    size: 13,
+                    weight: FontWeight.w700,
+                    color: tone,
                   ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                move.read == 0
-                    ? l.skillMoveNew
-                    : l.threeStep(move.read, move.goal),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.body(
-                  size: 13,
-                  weight: FontWeight.w700,
-                  color: tone,
-                ),
-              ),
+              ],
             ],
           ),
         ),
@@ -1397,7 +1455,7 @@ class SkillTile extends StatelessWidget {
       minSize: 13,
       wholeWords: true,
       style: AppText.display(
-        size: lined ? 20 : 17.5,
+        size: 20,
         weight: FontWeight.w600,
         height: 1.12,
         spacing: -0.4,
@@ -1413,15 +1471,15 @@ class SkillTile extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: skill.colour,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CustomPaint(
-                size: const Size.square(34),
-                painter: SkillGlyph(skill, ink, weight: 1.6),
+                size: const Size.square(38),
+                painter: SkillGlyph(skill, ink, weight: 1.5),
               ),
               if (lined)
                 Padding(
@@ -1451,12 +1509,12 @@ class SkillTile extends StatelessWidget {
                   ),
                 ),
               if (standing case final SkillStanding standing) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
                 SkillClimb(
                   standing: standing,
                   tone: ink,
-                  rest: ink.withValues(alpha: 0.2),
-                  tall: 16,
+                  rest: ink.withValues(alpha: 0.17),
+                  tall: 20,
                   gap: 3,
                 ),
               ],

@@ -24,9 +24,9 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
   /// How tall a skill's card is in the row.
   static const RemoteNumber kTall = RemoteNumber(
     'skills.rowTall',
-    fallback: 172,
+    fallback: 196,
     min: 110,
-    max: 220,
+    max: 260,
   );
 
   @override
@@ -63,7 +63,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
           itemCount: skills.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
           itemBuilder: (context, i) => SizedBox(
-            width: tall * 0.86,
+            width: tall * 0.84,
             child: SkillTile(
               key: ValueKey('skills-row-${skills[i].name}'),
               skill: skills[i],

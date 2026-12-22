@@ -294,7 +294,7 @@ The knobs this build reads:
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.deckWide` | number | 250 | 160 to 300 | how wide the front card of the day's training is on a skill's page | `lib/screens/skills_hub_screen.dart` |
-| `skills.rowTall` | number | 172 | 110 to 220 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
+| `skills.rowTall` | number | 196 | 110 to 260 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
 | `skills.allToday` | number | 0 | 0 to 9 | where the day's training stands on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtToday` (lib/screens/skills_hub_screen.dart) |
 | `skills.allMine` | number | 2 | 0 to 9 | where the reader's own skills stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtMine` (lib/screens/skills_hub_screen.dart) |
 | `skills.allOthers` | number | 3 | 0 to 9 | where the others stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtOthers` (lib/screens/skills_hub_screen.dart) |

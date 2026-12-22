@@ -225,6 +225,17 @@ void main() {
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'numbers');
+    for (final Skill k in [Skill.critical, Skill.science, Skill.persuade]) {
+      Navigator.of(c).popUntil((r) => r.isFirst);
+      await _settle(tester, 12);
+      SkillScreen.open(c, app, k, from: 'x');
+      await _settle(tester, 12);
+      await _take(tester, k.name);
+    }
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
+    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    await _settle(tester, 12);
     // Part way: two of the day's read, and a few of each move.
     for (final p
         in PillBank.live
