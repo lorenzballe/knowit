@@ -23,7 +23,7 @@ import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
 import '../screens/skills_hub_screen.dart'
-    show SkillScreen, SkillsPage, skillGround;
+    show SkillScreen, skillGround;
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
@@ -31,7 +31,6 @@ import 'card_edge.dart' show cardLift;
 import 'chunky.dart';
 import 'count_since.dart';
 import 'fit_text.dart';
-import 'explore/first_shelves.dart' show ShelfLink;
 import 'level_up.dart' show LevelLine;
 import 'skill_score.dart';
 import 'skills_sheet.dart' show SkillsReading, showSkillsSheet;
@@ -419,15 +418,6 @@ class TrainingChapter extends StatelessWidget {
                     ),
                   ),
                 ),
-                // To the page of every skill; a skill's own row opens its own.
-                if (SkillsPage.kOn.on(app.remoteHere)) ...[
-                  const SizedBox(width: 14),
-                  ShelfLink(
-                    key: const ValueKey('training-all'),
-                    label: l.learnSeeAll,
-                    onTap: () => SkillsPage.open(context, app, from: 'journey'),
-                  ),
-                ],
               ],
             ),
           ],
@@ -494,9 +484,7 @@ class TrainingChapter extends StatelessWidget {
           const SizedBox(height: 8),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => SkillsPage.kOn.on(app.remoteHere)
-                ? SkillsPage.open(context, app, from: 'journey others')
-                : openSkills(context, app, from: 'journey others'),
+            onTap: () => openSkills(context, app, from: 'journey others'),
             child: _Panel(
               padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
               child: Column(

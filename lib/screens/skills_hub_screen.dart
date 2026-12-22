@@ -151,10 +151,26 @@ List<BoxShadow> cardShadow(Palette p) => p.isDark
 /// a course to go deeper, and all its cards last. Where each part stands,
 /// and how much it shows, is the server's to change.
 class SkillScreen extends StatefulWidget {
-  const SkillScreen({super.key, required this.app, required this.skill});
+  const SkillScreen({
+    super.key,
+    required this.app,
+    required this.skill,
+    this.progress = false,
+  });
 
   final AppState app;
   final Skill skill;
+
+  /// Whether the page is the reader's record in the skill (from Your
+  /// journey: the score, its month, each move) and not the skill's library
+  /// (from everywhere else: today's cards, its cards, books and courses).
+  final bool progress;
+
+  /// A skill has two pages, what there is, and how it is going; off, one page holds both.
+  static const RemoteFlag kTwoPages = RemoteFlag(
+    'skills.twoPages',
+    fallback: true,
+  );
 
   static Future<void> open(
     BuildContext context,
@@ -166,7 +182,11 @@ class SkillScreen extends StatefulWidget {
     Analytics.capture('skill page opened', {'skill': skill.name, 'from': from});
     return Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SkillScreen(app: app, skill: skill),
+        builder: (_) => SkillScreen(
+          app: app,
+          skill: skill,
+          progress: from.startsWith('journey'),
+        ),
       ),
     );
   }
@@ -253,7 +273,7 @@ class SkillScreen extends StatefulWidget {
   );
   static const RemoteNumber kAtCards = RemoteNumber(
     'skills.atCards',
-    fallback: 5,
+    fallback: 2,
     min: 0,
     max: 9,
   );
@@ -327,9 +347,12 @@ class _SkillScreenState extends State<SkillScreen> {
     CourseProgress.instance.load();
   }
 
-  /// The day's few, no two of a colour side by side where there is a choice.
-  List<Pill> get _today {
-    final List<Pill> left = [..._dayCards(app, skill, _cards)];
+  /// The day's few.
+  List<Pill> get _today => _mixed(_dayCards(app, skill, _cards));
+
+  /// [cards] with no two of a colour side by side where there is a choice.
+  static List<Pill> _mixed(List<Pill> cards) {
+    final List<Pill> left = [...cards];
     final List<Pill> laid = [];
     while (left.isNotEmpty) {
       final int i = laid.isEmpty
@@ -579,10 +602,13 @@ class _SkillScreenState extends State<SkillScreen> {
           key: const ValueKey('skill-cards'),
           size: TileSize.m,
           // Not the day's own again: those are on the card at the top.
-          pills: _cards
-              .where((p) => !_today.contains(p))
-              .take(SkillScreen.kPageCards.value)
-              .toList(),
+          // Drawn from three times as many, so one subject does not fill it.
+          pills: _mixed(
+            _cards
+                .where((p) => !_today.contains(p))
+                .take(SkillScreen.kPageCards.value * 3)
+                .toList(),
+          ).take(SkillScreen.kPageCards.value).toList(),
           isRead: (c) => app.seenIds.contains(c.id),
           onOpen: (shelf, c) => openDeckViewer(
             context,
@@ -613,17 +639,21 @@ class _SkillScreenState extends State<SkillScreen> {
               skill,
               scoreBookOf(app).of(skill),
             );
+            final bool two = SkillScreen.kTwoPages.on(app.remoteHere);
+            final bool library = !two || !widget.progress;
+            final bool record = !two || widget.progress;
             final List<(int, List<Widget> Function(BuildContext))> parts = [
-              (SkillScreen.kAtToday.value, _todayPart),
-              (SkillScreen.kAtMoves.value, _movesPart),
-              (
-                math.max(
-                  SkillScreen.kAtBooks.value,
-                  SkillScreen.kAtCourses.value,
+              if (library) (SkillScreen.kAtToday.value, _todayPart),
+              if (record) (SkillScreen.kAtMoves.value, _movesPart),
+              if (library)
+                (
+                  math.max(
+                    SkillScreen.kAtBooks.value,
+                    SkillScreen.kAtCourses.value,
+                  ),
+                  _deeperPart,
                 ),
-                _deeperPart,
-              ),
-              (SkillScreen.kAtCards.value, _cardsPart),
+              if (library) (SkillScreen.kAtCards.value, _cardsPart),
             ].where((e) => e.$1 > 0).toList();
             mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
             return _pinned(
@@ -632,8 +662,10 @@ class _SkillScreenState extends State<SkillScreen> {
                 padding: EdgeInsets.fromLTRB(0, top + 18, 0, safe.bottom + 40),
                 children: _inset([
                   _SkillHead(standing: s),
-                  const SizedBox(height: 26),
-                  _ScorePanel(standing: s, score: scoreBookOf(app).of(skill)),
+                  if (record) ...[
+                    const SizedBox(height: 26),
+                    _ScorePanel(standing: s, score: s.score),
+                  ],
                   for (final (_, part) in parts)
                     if (part(context) case final List<Widget> shown
                         when shown.isNotEmpty) ...[
@@ -642,6 +674,23 @@ class _SkillScreenState extends State<SkillScreen> {
                       ),
                       ...shown,
                     ],
+                  if (record && two) ...[
+                    const SizedBox(height: 44),
+                    _PageLink(
+                      key: const ValueKey('skill-library'),
+                      title: [
+                        context.l10n.skillCards,
+                        context.l10n.learnBooksTitle,
+                        context.l10n.learnCoursesTitle,
+                      ].join(' · '),
+                      onTap: () => SkillScreen.open(
+                        context,
+                        app,
+                        skill,
+                        from: 'skill record',
+                      ),
+                    ),
+                  ],
                 ]),
               ),
             );
@@ -732,6 +781,49 @@ class _SkillHead extends StatelessWidget {
           style: AppText.body(size: 16, height: 1.35, color: p.inkMuted),
         ),
       ],
+    );
+  }
+}
+
+/// The way from the reader's record in a skill to its library.
+class _PageLink extends StatelessWidget {
+  const _PageLink({super.key, required this.title, required this.onTap});
+
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 17, 14, 17),
+          decoration: BoxDecoration(
+            color: p.surfaceRaised,
+            borderRadius: BorderRadius.circular(26),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: AppText.body(
+                    size: 16,
+                    weight: FontWeight.w600,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -1336,248 +1428,6 @@ List<Widget> _inset(List<Widget> all) => [
 ];
 
 // ------------------------------------------------------------ every skill
-
-/// Every skill on one page, reached from Explore: the day's training, one
-/// of the reader's own skills a day; the ones they want to learn, each with
-/// the step it stands on; and the others, a tile each. Every tap leads to a
-/// skill's page: nothing is picked here, that is the profile's (owner, 22
-/// December 2026).
-class SkillsPage extends StatelessWidget {
-  const SkillsPage({super.key, required this.app});
-
-  final AppState app;
-
-  /// Whether Explore's row of skills leads here.
-  static const RemoteFlag kOn = RemoteFlag('skills.all', fallback: false);
-
-  /// Where each part stands, the lowest first; 0 leaves it out.
-  static const RemoteNumber kAtToday = RemoteNumber(
-    'skills.allToday',
-    fallback: 0,
-    min: 0,
-    max: 9,
-  );
-  static const RemoteNumber kAtMine = RemoteNumber(
-    'skills.allMine',
-    fallback: 2,
-    min: 0,
-    max: 9,
-  );
-  static const RemoteNumber kAtOthers = RemoteNumber(
-    'skills.allOthers',
-    fallback: 3,
-    min: 0,
-    max: 9,
-  );
-
-  static Future<void> open(
-    BuildContext context,
-    AppState app, {
-    required String from,
-  }) {
-    HapticFeedback.selectionClick();
-    Analytics.capture('skills page opened', {'from': from});
-    return Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => SkillsPage(app: app)));
-  }
-
-  /// The skill trained today: the reader's own in turn, a day each, or all
-  /// of them when none is picked.
-  Skill get _ofToday {
-    final List<Skill> own = pickedSkills(app);
-    final List<Skill> from = own.isEmpty ? Skill.values : own;
-    return from[app.today.difference(DateTime(2026)).inDays.abs() %
-        from.length];
-  }
-
-  void _open(BuildContext context, Skill s) =>
-      SkillScreen.open(context, app, s, from: 'skills');
-
-  List<Widget> _today(BuildContext context) {
-    final Skill skill = _ofToday;
-    final List<Pill> day = _dayCards(app, skill);
-    if (day.isEmpty) return const [];
-    final int read = day.where((c) => app.seenIds.contains(c.id)).length;
-    final int next = day.indexWhere((c) => !app.seenIds.contains(c.id));
-    return [
-      _TodayCard(
-        skill: skill,
-        named: true,
-        read: read,
-        of: day.length,
-        question: next < 0 ? null : day[next].question,
-        // Read through, its own page is where to go on.
-        onGo: next < 0
-            ? () => _open(context, skill)
-            : () {
-                Analytics.capture('skill trained', {'skill': skill.name});
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => DeckViewerScreen(
-                      app: app,
-                      deck: day,
-                      title: context.l10n.skillName(skill.name),
-                      initialIndex: next,
-                      countsAsRead: true,
-                      source: 'skill',
-                    ),
-                  ),
-                );
-              },
-      ),
-    ];
-  }
-
-  Widget _title(BuildContext context, String words) => Semantics(
-    header: true,
-    child: Text(
-      words,
-      style: AppText.body(
-        size: 20,
-        weight: FontWeight.w700,
-        spacing: -0.4,
-        color: context.p.ink,
-      ),
-    ),
-  );
-
-  List<Widget> _mine(BuildContext context, List<SkillStanding> all) {
-    final List<Skill> own = pickedSkills(app);
-    final List<SkillStanding> mine = [
-      for (final SkillStanding s in all)
-        if (own.contains(s.skill)) s,
-    ];
-    if (mine.isEmpty) return const [];
-    return [
-      _title(context, context.l10n.skillsRowTitle),
-      const SizedBox(height: 14),
-      for (final (int i, SkillStanding s) in mine.indexed) ...[
-        if (i > 0) const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          height: 148 * MediaQuery.textScalerOf(context).scale(10) / 10,
-          child: SkillTile(
-            key: ValueKey('skills-mine-${s.skill.name}'),
-            skill: s.skill,
-            lined: false,
-            onTap: () => _open(context, s.skill),
-          ),
-        ),
-      ],
-    ];
-  }
-
-  List<Widget> _others(BuildContext context) {
-    final List<Skill> own = pickedSkills(app);
-    final List<Skill> rest = [
-      for (final Skill s in Skill.values)
-        if (!own.contains(s)) s,
-    ];
-    if (rest.isEmpty) return const [];
-    return [
-      if (own.isNotEmpty) ...[
-        _title(context, context.l10n.trainingOthers),
-        const SizedBox(height: 14),
-      ],
-      for (int i = 0; i < rest.length; i += 2) ...[
-        if (i > 0) const SizedBox(height: 10),
-        SizedBox(
-          height: 148 * MediaQuery.textScalerOf(context).scale(10) / 10,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: SkillTile(
-                  key: ValueKey('skills-other-${rest[i].name}'),
-                  skill: rest[i],
-                  lined: false,
-                  onTap: () => _open(context, rest[i]),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: i + 1 < rest.length
-                    ? SkillTile(
-                        key: ValueKey('skills-other-${rest[i + 1].name}'),
-                        skill: rest[i + 1],
-                        lined: false,
-                        onTap: () => _open(context, rest[i + 1]),
-                      )
-                    : const SizedBox(),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final l = context.l10n;
-    final EdgeInsets safe = MediaQuery.paddingOf(context);
-    return ScreenView(
-      name: 'skills',
-      child: Scaffold(
-        backgroundColor: p.surface,
-        body: ListenableBuilder(
-          listenable: app,
-          builder: (context, _) {
-            final List<SkillStanding> all = skillStandings(app);
-            final List<(int, List<Widget> Function())> parts = [
-              (kAtToday.value, () => _today(context)),
-              (kAtMine.value, () => _mine(context, all)),
-              (kAtOthers.value, () => _others(context)),
-            ].where((e) => e.$1 > 0).toList();
-            mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
-            return _pinned(
-              context,
-              (context, top) => ListView(
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  top + 18,
-                  20,
-                  safe.bottom + 40,
-                ),
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l.skillsHubTitle,
-                      style: AppText.display(
-                        size: 36,
-                        weight: FontWeight.w600,
-                        height: 1.05,
-                        spacing: -1,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l.skillsHubLine,
-                    style: AppText.body(
-                      size: 16,
-                      height: 1.4,
-                      color: p.inkMuted,
-                    ),
-                  ),
-                  for (final (int i, (_, part)) in parts.indexed)
-                    if (part() case final List<Widget> shown
-                        when shown.isNotEmpty) ...[
-                      SizedBox(height: i == 0 ? 24 : 36),
-                      ...shown,
-                    ],
-                ],
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-}
 
 /// A ground lit in the skill's colour, faint enough to read words on.
 BoxDecoration skillGround(

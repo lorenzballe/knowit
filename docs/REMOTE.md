@@ -219,7 +219,7 @@ The knobs this build reads:
 | `retention.subjectUp` | switch | on | — | a subject's new title (Keen, Expert, Scholar, Master), as a screen of its own in the evening | `lib/retention/retention_live.dart` |
 | `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
-| `skills.all` | switch | off | — | "See all" on Explore's row of skills, to the page of every skill | `SkillsPage.kOn` (lib/screens/skills_hub_screen.dart) |
+| `skills.twoPages` | switch | on | — | a skill has two pages, its library (from Explore) and the reader's record (from Your journey); off, one page holds both | `SkillScreen.kTwoPages` (lib/screens/skills_hub_screen.dart) |
 | `weekGoal.nudge` | switch | on | — | the evening-before reminder, when the week still needs the next day | `lib/retention/weekly_goal.dart` |
 | `less.hint` | switch | on | — | whether the swipe-down hint ("Not interested?") may show at all | `lib/state/app_state.dart` |
 | `explore.usefulFor` | switch | off | — | the "Useful for: …" shelf on Explore, for a reader who has chosen no skill; off, Explore has no such shelf | `GoalBlock.kShown` (lib/explore/blocks/core/goal_block.dart) |
@@ -298,10 +298,7 @@ The knobs this build reads:
 | `skills.lineTall` | number | 150 | 0 to 240 | how tall the month's line against the levels is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
 | `list.tileTall` | number | 184 | 150 to 280 | how tall two cards side by side are on a See all of cards; a longer question grows its pair | `PillListScreen.kTall` (lib/screens/pill_list_screen.dart) |
-| `skills.allToday` | number | 0 | 0 to 9 | where the day's training stands on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtToday` (lib/screens/skills_hub_screen.dart) |
-| `skills.allMine` | number | 2 | 0 to 9 | where the reader's own skills stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtMine` (lib/screens/skills_hub_screen.dart) |
-| `skills.allOthers` | number | 3 | 0 to 9 | where the others stand on the page of every skill, the lowest first; 0 leaves it out | `SkillsPage.kAtOthers` (lib/screens/skills_hub_screen.dart) |
-| `skills.atCards` | number | 5 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |
+| `skills.atCards` | number | 2 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageCards` | number | 20 | 0 to 40 | how many of a skill's cards its page shows in a row before See all; 0 shows no row | `SkillScreen.kPageCards` (lib/screens/skills_hub_screen.dart) |
 | `books.grouped` | number | 1 | 0 to 1 | 1: All the books has the subjects alone as chips and lays the books in groups (For you, each chosen skill, More); 0: one grid, with For you and the skills as chips | `LibraryScreen.kGrouped` (lib/explore/blocks/core/books_block.dart) |
 | `done.warmBack` | number | 1 | 0 to 1 | 1: a finished day's card keeps its back ready behind the front, so it is there the moment the card turns; 0: the back is built only as it turns, as before | `TodayDoneView.kWarmBack` (lib/screens/today_done_view.dart) |

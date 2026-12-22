@@ -51,34 +51,6 @@ void main() {
     expect(skillBookIds(Skill.focus), kSkillBooks[Skill.focus]);
   });
 
-  testWidgets('the page of every skill: today, the reader\'s own, the others; '
-      'a tap opens the skill', (tester) async {
-    tester.view.physicalSize = const Size(402, 2400);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    final app = await tester.runAsync(
-      () => readyApp({
-        'knowit.skills': ['decisions'],
-      }),
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: buildAstutoTheme(Brightness.dark),
-        home: SkillsPage(app: app!),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('skills-mine-decisions')), findsOneWidget);
-    expect(find.byKey(const ValueKey('skills-other-decisions')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('skills-other-money')));
-    await tester.pumpAndSettle();
-    expect(find.byType(SkillScreen), findsOneWidget);
-    expect(app.skills, ['decisions']);
-    expect(tester.takeException(), isNull);
-  });
-
   testWidgets('Your journey\'s other skills open the one list, where a tap '
       'picks; a skill\'s page has its books', (tester) async {
     tester.view.physicalSize = const Size(402, 874) * 3;
@@ -124,7 +96,8 @@ void main() {
     await tester.pumpAndSettle();
     // What to do today stands at the top, then the moves, a book, all the
     // cards last.
-    expect(find.byKey(const ValueKey('skill-steps')), findsOneWidget);
+    // From anywhere but Your journey, the library: no score on it.
+    expect(find.byKey(const ValueKey('skill-steps')), findsNothing);
     expect(find.byKey(const ValueKey('skill-train')), findsOneWidget);
     expect(find.textContaining('0 of 5'), findsOneWidget);
     final Finder page = find
@@ -145,6 +118,17 @@ void main() {
         scrollable: page,
       );
     }
+    // From Your journey, the record, with the library a tap away.
+    SkillScreen.open(
+      tester.element(find.byType(SkillScreen)),
+      app,
+      Skill.money,
+      from: 'journey',
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('skill-steps')), findsOneWidget);
+    expect(find.byKey(const ValueKey('skill-train')), findsNothing);
+    expect(find.byKey(const ValueKey('skill-library')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

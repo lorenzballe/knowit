@@ -24,7 +24,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/pill_list_screen.dart';
-import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen, SkillsPage;
+import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/levels_live.dart'
@@ -95,9 +95,6 @@ final List<Object> _declared = [
   SkillScreen.kAtBooks,
   SkillScreen.kAtCourses,
   SkillScreen.kAtCards,
-  SkillsPage.kAtToday,
-  SkillsPage.kAtMine,
-  SkillsPage.kAtOthers,
   CardPathScreen.kStep,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,
@@ -188,7 +185,7 @@ final List<Object> _declared = [
   kTitlePace,
   kTitleConfetti,
   WeekGoalKnobs.on,
-  SkillsPage.kOn,
+  SkillScreen.kTwoPages,
   WeekGoalKnobs.nudge,
   WeekGoalKnobs.days,
   WeekGoalKnobs.jollyMax,
