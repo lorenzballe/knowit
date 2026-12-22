@@ -227,6 +227,21 @@ html.kit-app body .card .keep.gone~.foot.kit-foot>*,html.kit-app body .card .tur
 html.kit-preview body .card .foot>:not(.kit-flip){display:none!important}
 html.kit-preview body .card .foot{display:flex;align-items:center;min-height:var(--kit-corner-h,37px);padding-right:var(--kit-corner-w,88px);visibility:visible}
 html.kit-preview body .card .kit-flip{font:600 11.3px/1 var(--body);letter-spacing:1.1px;text-transform:uppercase;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Every picture's small print at one size, whatever the played card's becomes, and Tap to flip at the foot of the page
+   on every one: 143 cards photographed after the small print grew stood beside 745 taken before it, and twenty shorter
+   than their page said Tap to flip halfway up (the owner, 22 December 2026: margins and words not the same). The
+   app's cards in words are set on these numbers (lib/screens/today_done_view.dart): change them together, and take
+   every picture again. */
+html.kit-preview .kit-app .label,html.kit-preview.kit-app .label{font-size:11px;letter-spacing:1.4px;gap:8px}
+html.kit-preview .kit-app .tag,html.kit-preview.kit-app .tag{font-size:10px;padding:5px 9px}
+html.kit-preview .kit-app .keep b,html.kit-preview.kit-app .keep b{font-size:max(1.35cqh,9.5px)}
+html.kit-preview .kit-hard-tag{font-size:9px;padding:4px 7px}
+html.kit-preview .kit-chip{font-size:9.5px;padding:3px 8px}
+html.kit-preview body .card .foot{margin-top:auto}
+html.kit-preview body .card .turn>.face{padding-bottom:0!important}
+html.kit-preview body .card .turn>.face::after{display:none!important}
+html.kit-preview body .card .foot{padding-top:0!important;padding-bottom:0!important;margin-bottom:0!important;align-items:center!important;min-height:37px!important}
+html.kit-preview body .card .keep:not(.gone)~.foot{margin-top:0}
 /* An answer that leaves the drawing a strip (kit-tight, set by the kit): the rows sit closer and the line to keep
    sets its label on its own first line, so the drawing gets that room back. */
 .kit-app .in.kit-tight{gap:max(1.3cqh,6px)}

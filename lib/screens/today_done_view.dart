@@ -219,10 +219,10 @@ class TodayDoneView extends StatefulWidget {
   );
 
   /// The margin round a card in words, in points on a card 324 across
-  /// (`done.wordsMargin`): 24 stands its head where a drawn card's is.
+  /// (`done.wordsMargin`): 25 stands its head where a drawn card's is.
   static const RemoteNumber kWordsMargin = RemoteNumber(
     'done.wordsMargin',
-    fallback: 24,
+    fallback: 25,
     min: 10,
     max: 32,
   );
@@ -231,20 +231,34 @@ class TodayDoneView extends StatefulWidget {
   /// a point on a card 324 across (`done.wordsAnswer`).
   static const RemoteNumber kWordsAnswer = RemoteNumber(
     'done.wordsAnswer',
-    fallback: 145,
+    fallback: 130,
     min: 120,
     max: 170,
   );
 
-  /// The largest a words card's question is set, in points at the card's
-  /// own scale: near a drawn card's headline, so the five read alike
-  /// (owner, 21 December 2026: "non sono ancora tutte uguali").
-  static const RemoteNumber kWordsQuestion = RemoteNumber(
-    'done.wordsQuestion',
-    fallback: 24,
-    min: 16,
-    max: 34,
+  /// The headline of a card in words, in hundredths of a drawn card's own
+  /// on a card of the same shape: 100 sets the two alike (owner, 21 and 22
+  /// December 2026: "non sono ancora tutte uguali").
+  static const RemoteNumber kWordsHead = RemoteNumber(
+    'done.wordsHead',
+    fallback: 100,
+    min: 80,
+    max: 170,
   );
+
+  /// The height a drawn card's page was laid out at, 366 across, for a card
+  /// [width] by [height]: its headline and its gaps are shares of it
+  /// (docs/cards/kit/astute-card.css).
+  static double pageTall(double width, double height) =>
+      366 / (atShelf(width, height) ? WebThumbs.shelfAspect : WebThumbs.aspect);
+
+  /// A drawn card's headline on a card [width] by [height], in points.
+  static double headOf(double width, double height) =>
+      math.max(18, 0.034 * pageTall(width, height)) *
+      width /
+      366 *
+      kWordsHead.value /
+      100;
 
   /// How large a plain drawn card's picture is drawn on its card, in
   /// hundredths: under 100 leaves the sides the room a card in words has.
@@ -1372,7 +1386,7 @@ class _CardFace extends StatelessWidget {
       padding: TodayDoneView.kWordsAlign.value == 1
           ? EdgeInsets.fromLTRB(
               TodayDoneView.kWordsMargin.value * s,
-              TodayDoneView.kWordsMargin.value * s,
+              (TodayDoneView.kWordsMargin.value - 2.3) * s,
               TodayDoneView.kWordsMargin.value * s,
               15 * k,
             )
@@ -1487,13 +1501,16 @@ class _CardFace extends StatelessWidget {
                               ? WebThumbs.shelfAspect
                               : WebThumbs.aspect,
                           saved: saved,
-                          liked: liked,
+                          // Once the page's own tag is known, so neither
+                          // mark is ever set over it.
+                          liked: liked && CardTags.read(pill.id),
                           skill: CardTags.read(pill.id) ? skill : null,
                           subject: pill.topic,
                           tag: CardTags.of(pill.id),
                           hard: ring != null,
                           ink: mark,
                           trim: trim,
+                          edge: ring == null ? 0 : HardRing.width * s,
                           onSave: onSave,
                           onShare: onShare,
                         ),
@@ -1520,6 +1537,7 @@ class _CardFace extends StatelessWidget {
           Positioned.fill(
             child: _PictureControls(
               aspect: width / height,
+              edge: ring == null ? 0 : HardRing.width * s,
               saved: saved,
               ink: ink,
               onSave: onSave,
@@ -1581,95 +1599,124 @@ class _CardFace extends StatelessWidget {
     required Color sub,
     required Color soft,
   }) {
+    final bool aligned = TodayDoneView.kWordsAlign.value == 1;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            CardMark(pill: pill, size: 16 * s, ink: ring ?? ink),
-            SizedBox(width: 8 * s),
-            Expanded(
-              child: Row(
-                children: [
-                  Flexible(
-                    // A long subject (German's WISSENSCHAFT) shrinks to
-                    // fit rather than losing its end.
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        context.l10n.subjectOf(pill.topic).toUpperCase(),
-                        maxLines: 1,
-                        style: AppText.label(
-                          size: 9.5 * s,
-                          weight: FontWeight.w700,
-                          spacing: 1.4,
-                          color: ring ?? sub,
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (ring case final Color ring) ...[
-                    SizedBox(width: 8 * s),
-                    HardTag(accent: ring, ground: pill.color, scale: s),
-                  ],
-                  if (chip case final String chip) ...[
-                    SizedBox(width: 8 * s),
-                    // The deck's own chip, at the shelf's scale.
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 7 * s,
-                        vertical: 2.5 * s,
-                      ),
-                      decoration: BoxDecoration(
-                        color: pill.wash,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Text(
-                        chip,
-                        maxLines: 1,
-                        style: AppText.label(
-                          size: 8.5 * s,
-                          spacing: 1,
-                          color: ink.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
+        // One height, whatever stands in it: a HARD tag taller than the
+        // subject's name pushed everything under it down (owner, 22
+        // December 2026).
+        SizedBox(
+          height: aligned ? 18 * s : null,
+          child: Row(
+            children: [
+              CardMark(
+                pill: pill,
+                size: (aligned ? 14.5 : 16) * s,
+                ink: ring ?? ink,
               ),
-            ),
-            if (skill case final Skill skill) ...[
-              SkillMark(
-                skill: skill,
-                ink: ink,
-                scale: s,
-                reach: SkillMark.size,
-              ),
-              SizedBox(width: SkillMark.gap * s),
-            ],
-            if (liked) ...[
-              LikedMark(ink: ink, scale: s),
               SizedBox(width: 8 * s),
-            ],
-            if (TodayDoneView.kWordsPlain.value != 1)
-              Text(
-                number.toString().padLeft(2, '0'),
-                style: AppText.label(
-                  size: 9.5 * s,
-                  weight: FontWeight.w700,
-                  color: sub,
+              Expanded(
+                child: Row(
+                  children: [
+                    Flexible(
+                      // A long subject (German's WISSENSCHAFT) shrinks to
+                      // fit rather than losing its end.
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          context.l10n.subjectOf(pill.topic).toUpperCase(),
+                          maxLines: 1,
+                          style: AppText.label(
+                            size: (aligned ? 10 : 9.5) * s,
+                            weight: aligned ? FontWeight.w600 : FontWeight.w700,
+                            spacing: 1.4,
+                            color: ring ?? sub,
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (ring case final Color ring) ...[
+                      SizedBox(width: 8 * s),
+                      HardTag(
+                        accent: ring,
+                        ground: pill.color,
+                        scale: (aligned ? 0.76 : 1) * s,
+                      ),
+                    ],
+                    if (chip case final String chip) ...[
+                      SizedBox(width: 8 * s),
+                      // The deck's own chip, at the shelf's scale.
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 7 * s,
+                          vertical: 2.5 * s,
+                        ),
+                        decoration: BoxDecoration(
+                          color: pill.wash,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          chip,
+                          maxLines: 1,
+                          style: AppText.label(
+                            size: 8.5 * s,
+                            spacing: 1,
+                            color: ink.withValues(alpha: 0.7),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-          ],
+              if (skill case final Skill skill) ...[
+                SkillMark(
+                  skill: skill,
+                  ink: ink,
+                  scale: s,
+                  reach: SkillMark.size,
+                ),
+                SizedBox(width: SkillMark.gap * s),
+              ],
+              if (liked) ...[
+                LikedMark(ink: ink, scale: s),
+                SizedBox(width: 8 * s),
+              ],
+              if (TodayDoneView.kWordsPlain.value != 1)
+                Text(
+                  number.toString().padLeft(2, '0'),
+                  style: AppText.label(
+                    size: 9.5 * s,
+                    weight: FontWeight.w700,
+                    color: sub,
+                  ),
+                ),
+            ],
+          ),
         ),
-        SizedBox(height: 22 * s),
+        SizedBox(
+          height: aligned
+              ? 0.021 * TodayDoneView.pageTall(width, height) * width / 366
+              : 22 * s,
+        ),
         Expanded(
           child: back
-              ? _Back(pill: pill, scale: s, sub: sub)
-              : _Front(pill: pill, scale: s, sub: sub),
+              ? _Back(
+                  pill: pill,
+                  scale: s,
+                  sub: sub,
+                  head: TodayDoneView.headOf(width, height),
+                )
+              : _Front(
+                  pill: pill,
+                  scale: s,
+                  sub: sub,
+                  head: TodayDoneView.headOf(width, height),
+                ),
         ),
-        SizedBox(height: 22 * s),
+        SizedBox(height: (aligned ? 28.5 : 22) * s),
         // The save and share are laid over the card where the deck puts
         // them ([_PictureControls]); this row keeps their room.
         SizedBox(
@@ -1682,7 +1729,8 @@ class _CardFace extends StatelessWidget {
                   offset: Offset(
                     0,
                     (15 + 22) * width / 366 -
-                        TodayDoneView.flipMiddle(width, height),
+                        TodayDoneView.flipMiddle(width, height) +
+                        (ring == null ? 0 : HardRing.width * s),
                   ),
                   child: _FlipWords(scale: s, ink: sub),
                 ),
@@ -1790,6 +1838,7 @@ class _PictureControls extends StatelessWidget {
     this.tag,
     this.hard = false,
     this.trim = 0,
+    this.edge = 0,
     required this.ink,
     required this.onSave,
     required this.onShare,
@@ -1798,6 +1847,10 @@ class _PictureControls extends StatelessWidget {
   /// How much of each side the card's edge trims off a grown picture: the
   /// pair at the foot stands that much further in, to keep its place.
   final double trim;
+
+  /// The ring round a hard card, inside which this is laid: the pair is
+  /// measured from the card's own edge, as on a card without one.
+  final double edge;
 
   /// The proportion of the picture under them, width over height.
   final double aspect;
@@ -1878,8 +1931,8 @@ class _PictureControls extends StatelessWidget {
                   child: LikedMark(ink: ink, scale: k),
                 ),
             Positioned(
-              right: side + trim + 17 * k,
-              bottom: foot + 15 * k,
+              right: side + trim + 17 * k - edge,
+              bottom: foot + 15 * k - edge,
               child: Row(
                 children: [
                   _HeartButton(
@@ -1909,7 +1962,15 @@ class _PictureControls extends StatelessWidget {
 /// The question, set as large as the card will take it, and the line to
 /// bring it up with under a rule.
 class _Front extends StatelessWidget {
-  const _Front({required this.pill, required this.scale, required this.sub});
+  const _Front({
+    required this.pill,
+    required this.scale,
+    required this.sub,
+    required this.head,
+  });
+
+  /// The headline at its largest, in points.
+  final double head;
 
   final Pill pill;
   final double scale;
@@ -1917,9 +1978,10 @@ class _Front extends StatelessWidget {
 
   TextStyle _question(double size) => AppText.display(
     size: size,
-    weight: FontWeight.w600,
-    height: 1.1,
-    spacing: -size * 0.035,
+    // A drawn card's headline (docs/cards/kit/astute-card.css, .q).
+    weight: _Back._aligned ? FontWeight.w800 : FontWeight.w600,
+    height: _Back._aligned ? 1.13 : 1.1,
+    spacing: -size * (_Back._aligned ? 0.012 : 0.035),
     color: pill.ink,
   );
 
@@ -1951,7 +2013,7 @@ class _Front extends StatelessWidget {
         // the question fit, and shown it cut off with an ellipsis.
         final TextScaler scaler = MediaQuery.textScalerOf(context);
         final String key =
-            '${pill.id}|${box.maxWidth}|${box.maxHeight}|$s|${scaler.scale(10)}';
+            '${pill.id}|$head|${box.maxWidth}|${box.maxHeight}|$s|${scaler.scale(10)}';
         final (double size, double room) = _fits.putIfAbsent(key, () {
           if (_fits.length > 64) _fits.clear();
           final double lineHeight = _measure(
@@ -1971,7 +2033,7 @@ class _Front extends StatelessWidget {
               // Far enough down that the whole question nearly always fits:
               // the reader sees it entire, never cut.
               min: 14 * s,
-              max: TodayDoneView.kWordsQuestion.value * s,
+              max: math.max(14 * s, head),
               scaler: scaler,
             ),
             room,
@@ -1979,7 +2041,7 @@ class _Front extends StatelessWidget {
         });
         final int lines = math.max(
           1,
-          (room / scaler.scale(size * 1.1)).floor(),
+          (room / scaler.scale(size * (_Back._aligned ? 1.13 : 1.1))).floor(),
         );
         // Measured to fit, and still allowed a few pixels over, clipped: a
         // font's real line box can run a hair past its nominal height, and
@@ -2081,7 +2143,15 @@ class _Front extends StatelessWidget {
 /// the front makes with the question, and it keeps the canvas's
 /// proportions rather than clipping its last line in half.
 class _Back extends StatelessWidget {
-  const _Back({required this.pill, required this.scale, required this.sub});
+  const _Back({
+    required this.pill,
+    required this.scale,
+    required this.sub,
+    required this.head,
+  });
+
+  /// The headline at the card's own scale, in points.
+  final double head;
 
   final Pill pill;
   final double scale;
@@ -2090,14 +2160,25 @@ class _Back extends StatelessWidget {
   /// How far the block may be set down before it is left to scroll.
   static const double _floor = 0.76;
 
-  TextStyle _questionStyle(double s) => AppText.display(
-    size: 15 * s,
-    weight: FontWeight.w600,
-    height: 1.3,
-    spacing: -0.3,
-    color: sub,
-  );
+  TextStyle _questionStyle(double s) => _aligned
+      // The front's headline, as a drawn card keeps it on its back.
+      ? AppText.display(
+          size: head * s / scale,
+          weight: FontWeight.w800,
+          height: 1.13,
+          spacing: -head * s / scale * 0.012,
+          color: pill.ink,
+        )
+      : AppText.display(
+          size: 15 * s,
+          weight: FontWeight.w600,
+          height: 1.3,
+          spacing: -0.3,
+          color: sub,
+        );
 
+  /// At its full height the line to keep stands at the foot of its room, as
+  /// on a drawn card.
   static bool get _aligned => TodayDoneView.kWordsAlign.value == 1;
 
   TextStyle _answerStyle(double s) => AppText.body(
@@ -2115,7 +2196,7 @@ class _Back extends StatelessWidget {
 
   TextStyle _lineStyle(double s) => _aligned
       ? AppText.body(
-          size: 13 * s,
+          size: 12 * s,
           weight: FontWeight.w600,
           height: 1.38,
           color: pill.ink,
@@ -2190,9 +2271,11 @@ class _Back extends StatelessWidget {
           s = lo;
         }
 
+        final bool fits =
+            _blockHeight(s, box.maxWidth, base, scaler) <= box.maxHeight;
         final Widget body = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: fits ? MainAxisSize.max : MainAxisSize.min,
           children: [
             Text(pill.question, style: _questionStyle(s)),
             SizedBox(height: 16 * s),
@@ -2204,13 +2287,14 @@ class _Back extends StatelessWidget {
               Container(height: 1, color: pill.ink.withValues(alpha: 0.2)),
               SizedBox(height: 16 * s),
             ],
+            if (_aligned && fits) const Spacer(),
             if (_aligned)
               // The line to keep in its box, as a drawn card's page has it.
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.symmetric(
                   horizontal: 16 * s,
-                  vertical: 11 * s,
+                  vertical: 9.5 * s,
                 ),
                 decoration: BoxDecoration(
                   color: pill.ink.withValues(alpha: 0.09),
@@ -2220,7 +2304,7 @@ class _Back extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(context.l10n.barMoveCaps, style: _capsStyle(s)),
-                    SizedBox(height: 7 * s),
+                    SizedBox(height: 5 * s),
                     Text(pill.barMove, style: _lineStyle(s)),
                   ],
                 ),
@@ -2233,8 +2317,6 @@ class _Back extends StatelessWidget {
         // Past the floor it scrolls, and the foot of it dissolves rather
         // than being cut: text sliced through the middle of a line reads as
         // a fault, text fading out reads as more below.
-        final bool fits =
-            _blockHeight(s, box.maxWidth, base, scaler) <= box.maxHeight;
         final Widget rising = RiseIn(
           duration: const Duration(milliseconds: 300),
           distance: 8,
