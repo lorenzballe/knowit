@@ -225,15 +225,15 @@ class SkillScreen extends StatefulWidget {
   /// How many books and courses are shown before See all.
   static const RemoteNumber kPageBooks = RemoteNumber(
     'skills.pageBooks',
-    fallback: 10,
+    fallback: 8,
     min: 0,
-    max: 5,
+    max: 12,
   );
   static const RemoteNumber kPageCourses = RemoteNumber(
     'skills.pageCourses',
     fallback: 8,
     min: 0,
-    max: 5,
+    max: 12,
   );
 
   /// Where each part stands on the page, the lowest first; 0 leaves it out.
@@ -491,7 +491,7 @@ class _SkillScreenState extends State<SkillScreen> {
             coursesForSkill(skill),
           ).take(SkillScreen.kPageCourses.value).toList();
     final List<Widget> shelf = [
-      for (final CardBook b in books.skip(3))
+      for (final CardBook b in books)
         _Deeper(
           key: ValueKey('skill-book-${b.id}'),
           cover: BookCover(book: b, width: _Deeper.width),
@@ -625,22 +625,10 @@ class _SkillScreenState extends State<SkillScreen> {
             mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
             return _pinned(
               context,
-              edgeAtRest: false,
               (context, top) => ListView(
-                padding: EdgeInsets.only(bottom: safe.bottom + 40),
+                padding: EdgeInsets.fromLTRB(0, top + 18, 0, safe.bottom + 40),
                 children: _inset([
-                  _Bleed(
-                    _SkillHead(
-                      standing: s,
-                      top: top,
-                      books: booksForSkill(
-                        skill,
-                        booksOf(PillBank.live, today: app.today),
-                      ).take(3).toList(),
-                      onBook: (b) =>
-                          openBookPage(context, app, b, from: 'skill'),
-                    ),
-                  ),
+                  _SkillHead(standing: s),
                   for (final (_, part) in parts)
                     if (part(context) case final List<Widget> shown
                         when shown.isNotEmpty) ...[
@@ -664,10 +652,8 @@ class _SkillScreenState extends State<SkillScreen> {
 /// 2026).
 Widget _pinned(
   BuildContext context,
-  Widget Function(BuildContext context, double top) page, {
-  bool edgeAtRest = true,
-}) => BackHeaderPage(
-  edgeAtRest: edgeAtRest,
+  Widget Function(BuildContext context, double top) page,
+) => BackHeaderPage(
   header: Align(
     alignment: AlignmentDirectional.centerStart,
     child: BackCircle(
@@ -683,173 +669,49 @@ Color skillInk(Skill skill) => skill.colour.computeLuminance() > 0.32
     ? const Color(0xFF15130F)
     : Colors.white;
 
-/// What the skill is, on its own colour to the top of the screen: its name,
-/// what it is for, where the reader stands, and the books it is learnt from
-/// standing on the foot of it.
+/// What the skill is: its name, what it is for, and where the reader stands.
 class _SkillHead extends StatelessWidget {
-  const _SkillHead({
-    required this.standing,
-    required this.top,
-    required this.books,
-    required this.onBook,
-  });
+  const _SkillHead({required this.standing});
 
   final SkillStanding standing;
-  final double top;
-  final List<CardBook> books;
-  final ValueChanged<CardBook> onBook;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.p;
     final l = context.l10n;
     final Skill skill = standing.skill;
-    final Color ink = skillInk(skill);
-    return ColoredBox(
-      color: skill.colour,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(20, top + 22, 20, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  header: true,
-                  child: FitText(
-                    l.skillName(skill.name),
-                    maxLines: 3,
-                    minSize: 30,
-                    wholeWords: true,
-                    style: AppText.display(
-                      size: 46,
-                      weight: FontWeight.w600,
-                      height: 1,
-                      spacing: -1.7,
-                      color: ink,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  l.skillLine(skill.name),
-                  style: AppText.body(
-                    size: 17,
-                    weight: FontWeight.w500,
-                    height: 1.35,
-                    color: ink,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                KeyedSubtree(
-                  key: const ValueKey('skill-steps'),
-                  child: _Stand(
-                    standing: standing,
-                    tone: ink.withValues(alpha: 0.72),
-                  ),
-                ),
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: FitText(
+            l.skillName(skill.name),
+            maxLines: 2,
+            minSize: 26,
+            wholeWords: true,
+            style: AppText.display(
+              size: 40,
+              weight: FontWeight.w600,
+              height: 1.02,
+              spacing: -1.3,
+              color: p.ink,
             ),
           ),
-          const SizedBox(height: 26),
-          if (books.isNotEmpty)
-            SkillBooks(books: books, height: 178, width: 128, onBook: onBook)
-          else
-            const SizedBox(height: 8),
-        ],
-      ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          l.skillLine(skill.name),
+          style: AppText.body(size: 16.5, height: 1.35, color: p.inkMuted),
+        ),
+        const SizedBox(height: 10),
+        KeyedSubtree(
+          key: const ValueKey('skill-steps'),
+          child: _Stand(standing: standing, tone: skill.mark(p.isDark)),
+        ),
+      ],
     );
   }
-}
-
-/// The books a skill is learnt from, their real covers held in a fan and cut
-/// by the foot of what they stand on.
-class SkillBooks extends StatelessWidget {
-  const SkillBooks({
-    super.key,
-    required this.books,
-    required this.height,
-    required this.width,
-    this.onBook,
-  });
-
-  final List<CardBook> books;
-
-  /// How much of them is seen.
-  final double height;
-
-  /// A cover's width.
-  final double width;
-  final ValueChanged<CardBook>? onBook;
-
-  @override
-  Widget build(BuildContext context) {
-    // The first in front, in the middle; the others lean out behind it.
-    Widget one(int i) {
-      final double side = i == 0 ? 0 : (i == 1 ? 1 : -1);
-      final Widget cover = Transform.translate(
-        offset: Offset(side * width * 0.78, i == 0 ? 0 : width * 0.13),
-        child: Transform.rotate(
-          angle: side * 0.12,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.28),
-                  blurRadius: width * 0.14,
-                  offset: Offset(0, width * 0.04),
-                ),
-              ],
-            ),
-            child: ExcludeSemantics(
-              child: IgnorePointer(
-                child: BookCover(book: books[i], width: width),
-              ),
-            ),
-          ),
-        ),
-      );
-      if (onBook == null) return cover;
-      return Semantics(
-        button: true,
-        label: bookTitleOf(books[i].id),
-        child: GestureDetector(
-          key: ValueKey('skill-book-${books[i].id}'),
-          onTap: () => onBook!(books[i]),
-          child: cover,
-        ),
-      );
-    }
-
-    return ClipRect(
-      clipper: const _FootOnly(),
-      child: SizedBox(
-        height: height,
-        width: double.infinity,
-        child: OverflowBox(
-          alignment: Alignment.topCenter,
-          maxHeight: double.infinity,
-          child: Stack(
-            alignment: Alignment.topCenter,
-            clipBehavior: Clip.none,
-            children: [for (int i = books.length - 1; i >= 0; i--) one(i)],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Cuts at the foot and the sides, never the top a shadow or a leaning
-/// corner reaches over.
-class _FootOnly extends CustomClipper<Rect> {
-  const _FootOnly();
-
-  @override
-  Rect getClip(Size size) => Rect.fromLTRB(0, -60, size.width, size.height);
-
-  @override
-  bool shouldReclip(_FootOnly old) => false;
 }
 
 /// Where the reader stands in a line: the level, and what the next asks.
@@ -914,8 +776,8 @@ class _DayDeck extends StatelessWidget {
                 : read > 0
                 ? l.pathContinue
                 : l.skillTrain,
-            fill: p.ink,
-            ink: p.surface,
+            fill: skill.colour,
+            ink: skillInk(skill),
             height: 56,
             onPressed: onGo,
           ),
@@ -1287,7 +1149,7 @@ class SkillsPage extends StatelessWidget {
   final AppState app;
 
   /// Whether Explore's row of skills leads here.
-  static const RemoteFlag kOn = RemoteFlag('skills.all', fallback: true);
+  static const RemoteFlag kOn = RemoteFlag('skills.all', fallback: false);
 
   /// Where each part stands, the lowest first; 0 leaves it out.
   static const RemoteNumber kAtToday = RemoteNumber(
@@ -1392,19 +1254,19 @@ class SkillsPage extends StatelessWidget {
       const SizedBox(height: 14),
       for (final (int i, SkillStanding s) in mine.indexed) ...[
         if (i > 0) const SizedBox(height: 10),
-        _MySkill(
-          standing: s,
-          books: _booksOf(s.skill),
-          onTap: () => _open(context, s.skill),
+        SizedBox(
+          width: double.infinity,
+          height: 148 * MediaQuery.textScalerOf(context).scale(10) / 10,
+          child: SkillTile(
+            key: ValueKey('skills-mine-${s.skill.name}'),
+            skill: s.skill,
+            lined: false,
+            onTap: () => _open(context, s.skill),
+          ),
         ),
       ],
     ];
   }
-
-  List<CardBook> _booksOf(Skill s) => booksForSkill(
-    s,
-    booksOf(PillBank.live, today: app.today),
-  ).take(3).toList();
 
   List<Widget> _others(BuildContext context) {
     final List<Skill> own = pickedSkills(app);
@@ -1421,7 +1283,7 @@ class SkillsPage extends StatelessWidget {
       for (int i = 0; i < rest.length; i += 2) ...[
         if (i > 0) const SizedBox(height: 10),
         SizedBox(
-          height: 184 * MediaQuery.textScalerOf(context).scale(10) / 10,
+          height: 148 * MediaQuery.textScalerOf(context).scale(10) / 10,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1429,7 +1291,7 @@ class SkillsPage extends StatelessWidget {
                 child: SkillTile(
                   key: ValueKey('skills-other-${rest[i].name}'),
                   skill: rest[i],
-                  book: skillFace(app, rest[i]),
+                  lined: false,
                   onTap: () => _open(context, rest[i]),
                 ),
               ),
@@ -1439,7 +1301,7 @@ class SkillsPage extends StatelessWidget {
                     ? SkillTile(
                         key: ValueKey('skills-other-${rest[i + 1].name}'),
                         skill: rest[i + 1],
-                        book: skillFace(app, rest[i + 1]),
+                        lined: false,
                         onTap: () => _open(context, rest[i + 1]),
                       )
                     : const SizedBox(),
@@ -1545,174 +1407,79 @@ BoxDecoration skillGround(
   );
 }
 
-/// The book on the front of [skill]'s tile: the first chosen for it that no
-/// skill before it already shows, so no two tiles carry the same cover.
-CardBook? skillFace(AppState app, Skill skill) {
-  final Object from = PillBank.live;
-  if (!identical(from, _facesFrom) || _facesDay != app.today) {
-    _facesFrom = from;
-    _facesDay = app.today;
-    _faces.clear();
-    final List<CardBook> all = booksOf(PillBank.live, today: app.today);
-    final Set<String> taken = {};
-    for (final Skill s in Skill.values) {
-      final List<CardBook> own = booksForSkill(s, all);
-      if (own.isEmpty) continue;
-      final CardBook face = own.firstWhere(
-        (b) => !taken.contains(b.id),
-        orElse: () => own.first,
-      );
-      taken.add(face.id);
-      _faces[s] = face;
-    }
-  }
-  return _faces[skill];
-}
-
-final Map<Skill, CardBook> _faces = {};
-Object? _facesFrom;
-DateTime? _facesDay;
-
-/// One of the reader's own skills, across the page: its name on its colour,
-/// where they stand, and its books standing on the foot of it.
-class _MySkill extends StatelessWidget {
-  const _MySkill({
-    required this.standing,
-    required this.books,
-    required this.onTap,
-  });
-
-  final SkillStanding standing;
-  final List<CardBook> books;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Skill skill = standing.skill;
-    final Color ink = skillInk(skill);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: ValueKey('skills-mine-${skill.name}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(26),
-          child: ColoredBox(
-            color: skill.colour,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      FitText(
-                        context.l10n.skillName(skill.name),
-                        maxLines: 2,
-                        minSize: 20,
-                        wholeWords: true,
-                        style: AppText.display(
-                          size: 32,
-                          weight: FontWeight.w600,
-                          height: 1.02,
-                          spacing: -1,
-                          color: ink,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      _Stand(
-                        standing: standing,
-                        tone: ink.withValues(alpha: 0.72),
-                      ),
-                    ],
-                  ),
-                ),
-                SkillBooks(books: books, height: 128, width: 104),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A skill as a card of its own flat colour: its name, and a book it is
-/// learnt from leaning out of the corner. Explore's row and the page of
-/// them all.
+/// A skill as a card of its own flat colour: its mark, its name and, where
+/// there is room, what it is for. Explore's row and the page of them all.
 class SkillTile extends StatelessWidget {
   const SkillTile({
     super.key,
     required this.skill,
     required this.onTap,
-    this.book,
+    this.lined = true,
   });
 
   final Skill skill;
   final VoidCallback onTap;
-  final CardBook? book;
+  final bool lined;
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final Color ink = skillInk(skill);
+    final Widget name = FitText(
+      l.skillName(skill.name),
+      maxLines: 3,
+      minSize: 13,
+      wholeWords: true,
+      style: AppText.display(
+        size: lined ? 20 : 17.5,
+        weight: FontWeight.w600,
+        height: 1.12,
+        spacing: -0.4,
+        color: ink,
+      ),
+    );
     return Semantics(
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: ColoredBox(
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
             color: skill.colour,
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final double cover = box.maxHeight * 0.52;
-                return Stack(
-                  children: [
-                    if (book case final CardBook book)
-                      Positioned(
-                        right: -cover * 0.06,
-                        bottom: -cover * 0.42,
-                        child: Transform.rotate(
-                          angle: 0.3,
-                          child: DecoratedBox(
-                            decoration: const BoxDecoration(
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Color(0x47000000),
-                                  blurRadius: 14,
-                                  offset: Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: ExcludeSemantics(
-                              child: BookCover(book: book, width: cover),
-                            ),
-                          ),
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CustomPaint(
+                size: const Size.square(34),
+                painter: SkillGlyph(skill, ink, weight: 1.6),
+              ),
+              if (lined)
+                Padding(
+                  padding: const EdgeInsets.only(top: 34),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      name,
+                      const SizedBox(height: 6),
+                      Text(
+                        l.skillLine(skill.name),
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w500,
+                          height: 1.35,
+                          color: ink.withValues(alpha: 0.76),
                         ),
                       ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(15, 14, 12, 14),
-                      child: FitText(
-                        context.l10n.skillName(skill.name),
-                        maxLines: 3,
-                        minSize: 13,
-                        wholeWords: true,
-                        style: AppText.display(
-                          size: 20,
-                          weight: FontWeight.w600,
-                          height: 1.08,
-                          spacing: -0.5,
-                          color: ink,
-                        ),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
+                    ],
+                  ),
+                )
+              else
+                name,
+            ],
           ),
         ),
       ),

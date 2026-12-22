@@ -384,7 +384,6 @@ class BackHeaderPage extends StatelessWidget {
     required this.header,
     required this.builder,
     this.side = 20,
-    this.edgeAtRest = true,
   });
 
   /// What stands in the row at the top: the way back, and a title beside it
@@ -397,10 +396,6 @@ class BackHeaderPage extends StatelessWidget {
   /// The margin either side of the row.
   final double side;
 
-  /// [QuickReturn.edgeAtRest]: false for a page with a colour of its own to
-  /// the top of the screen.
-  final bool edgeAtRest;
-
   /// How far under the status bar the row stands.
   static const double gap = 8;
 
@@ -412,7 +407,6 @@ class BackHeaderPage extends StatelessWidget {
     final double top = MediaQuery.paddingOf(context).top;
     return QuickReturn(
       clip: false,
-      edgeAtRest: edgeAtRest,
       header: Padding(
         padding: EdgeInsets.fromLTRB(side, top + gap, side, 0),
         child: SizedBox(height: height, child: header),

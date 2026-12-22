@@ -215,9 +215,6 @@ void main() {
     );
     await _settle(tester, 12);
     await _take(tester, 'journey');
-    await tester.tap(find.byKey(const ValueKey('training-all')));
-    await _settle(tester, 12);
-    expect(find.byType(SkillsPage), findsOneWidget);
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     SkillsPage.open(c, app, from: 'x');
