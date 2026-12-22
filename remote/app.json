@@ -14,7 +14,8 @@
   "week.sunday": true,
   "trial.reverse": {"on": true, "audience": {"rollout": 50}},
   "crowd.cards": true,
-  "crowd.daily": true
+  "crowd.daily": true,
+  "retention.dayEnd": false
  },
  "tunables": {"review.streakDays": 3, "trial.offerDay": 7, "trial.giftDay": 7, "consent.offerDay": 2, "parts.offerDay": 3, "crowd.minAnswers": 30, "crowd.dailyMin": 5,
     "done.tallMost": 125, "done.flipLift": 10},
