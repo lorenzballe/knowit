@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "c70911e28c681711",
+ "hash": "cc259bd6dc24801b",
  "app": {
   "gate": null,
   "flags": {
@@ -1555,7 +1555,12 @@ const String kEmbeddedRemote = r'''
    "numbers": [
     "how-not-to-be-wrong",
     "the-signal-and-the-noise",
-    "humble-pi"
+    "humble-pi",
+    "weapons-of-math-destruction",
+    "factfulness",
+    "superforecasting",
+    "thinking-fast-and-slow",
+    "bad-science"
    ],
    "talk": [
     "because-internet",

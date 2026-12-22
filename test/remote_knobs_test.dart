@@ -23,6 +23,7 @@ import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/pill_list_screen.dart';
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen, SkillsPage;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
@@ -81,13 +82,15 @@ final List<Object> _declared = [
   CardPathScreen.kLook,
   SkillScreen.kPageCards,
   SkillsRowBlock.kTall,
+  SkillsRowBlock.kLook,
   SkillScreen.kDayCards,
-  SkillScreen.kDeckWide,
-  SkillScreen.kMoveRound,
   SkillScreen.kPageBooks,
   SkillScreen.kPageCourses,
   SkillScreen.kAtToday,
   SkillScreen.kAtMoves,
+  SkillScreen.kLineTall,
+  SkillScreen.kBlindAnswers,
+  PillListScreen.kTall,
   SkillScreen.kAtBooks,
   SkillScreen.kAtCourses,
   SkillScreen.kAtCards,

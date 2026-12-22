@@ -63,17 +63,14 @@ class SkillBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.p;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(size * 0.28),
-        color: p.ink.withValues(alpha: p.isDark ? 0.07 : 0.045),
-      ),
-      alignment: Alignment.center,
-      child: CustomPaint(
-        size: Size.square(size * 0.6),
-        painter: SkillGlyph(skill, skill.mark(p.isDark)),
+    // The mark alone, nothing drawn behind it (the owner, 22 December 2026).
+    return SizedBox.square(
+      dimension: size,
+      child: Center(
+        child: CustomPaint(
+          size: Size.square(size * 0.76),
+          painter: SkillGlyph(skill, skill.mark(p.isDark)),
+        ),
       ),
     );
   }

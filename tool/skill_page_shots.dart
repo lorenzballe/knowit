@@ -16,6 +16,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/data/skill_levels.dart';
+import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/models/pill.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/daily_rows.dart';
@@ -215,9 +218,6 @@ void main() {
     );
     await _settle(tester, 12);
     await _take(tester, 'journey');
-    await tester.tap(find.byKey(const ValueKey('training-all')));
-    await _settle(tester, 12);
-    expect(find.byType(SkillsPage), findsOneWidget);
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     SkillsPage.open(c, app, from: 'x');
@@ -228,6 +228,44 @@ void main() {
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'numbers');
+    for (final Skill k in [Skill.critical, Skill.science, Skill.persuade]) {
+      Navigator.of(c).popUntil((r) => r.isFirst);
+      await _settle(tester, 12);
+      SkillScreen.open(c, app, k, from: 'x');
+      await _settle(tester, 12);
+      await _take(tester, k.name);
+    }
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
+    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    await _settle(tester, 12);
+    await tester.tap(find.byKey(const ValueKey('skill-move-baseRate')).first);
+    await _settle(tester, 12);
+    await _take(tester, 'move');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
+    SkillScreen.open(c, app, Skill.numbers, from: 'x');
+    await _settle(tester, 12);
+    // Invented answers, for the picture alone: a month of them, uneven.
+    final List<Pill> asked = [
+      for (final Pill p in PillBank.live)
+        if (p.isGraded && Skill.numbers.fitOf(p) != null && p.book == null) p,
+    ];
+    asked.sort((a, b) => (a.id.hashCode % 97).compareTo(b.id.hashCode % 97));
+    final List<Pill> some = [
+      ...asked.where((p) => p.principle == Principle.baseRate).take(8),
+      ...asked.where((p) => p.principle == Principle.regression).take(6),
+      ...asked.take(56),
+    ]..sort((a, b) => a.id.compareTo(b.id));
+    app.judgements = [
+      for (final (int i, Pill p) in some.indexed)
+        Judgement(
+          null,
+          correct: p.principle == Principle.baseRate ? i % 3 == 0 : i % 7 > 1,
+          pillId: p.id,
+          on: dateKey(app.today.subtract(Duration(days: 28 - i * 28 ~/ some.length))),
+        ),
+    ];
     // Part way: two of the day's read, and a few of each move.
     for (final p
         in PillBank.live
@@ -237,6 +275,9 @@ void main() {
     }
     await _settle(tester, 12);
     await _take(tester, 'numbers-later');
+    Navigator.of(c).popUntil((r) => r.isFirst);
+    await _settle(tester, 12);
+    await _take(tester, 'explore-later');
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     await to('learn-for-focus');
