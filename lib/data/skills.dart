@@ -172,7 +172,7 @@ class SkillGlyph extends CustomPainter {
         final Paint hair = Paint()
           ..color = colour.withValues(alpha: 0.55)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.8;
+          ..strokeWidth = math.min(0.8, weight);
         canvas.drawRRect(
           RRect.fromLTRBR(4.6, 8.1, 17.4, 13.9, const Radius.circular(0.8)),
           hair,

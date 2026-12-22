@@ -156,6 +156,7 @@ void main() {
       'knowit.skills': ['focus', 'numbers'],
       // LIKED=1: as on a phone some days in, its hint gone and the card risen.
       if (Platform.environment['LIKED'] == '1') ...{
+        'knowit.partsOffer': 'done',
         'knowit.likedIds': [for (final p in five) p.id],
         'knowit.completedDates': [
           for (int d = 9; d >= 0; d--)
