@@ -11,6 +11,8 @@
 /// rest of the app opens it from.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -116,30 +118,18 @@ class SkillsSheet extends StatelessWidget {
                         ),
                       ],
                     )
-                  : ListenableBuilder(
-                      listenable: app,
-                      builder: (context, _) => AnimatedOpacity(
-                        opacity: app.skills.isEmpty ? 1 : 0,
-                        duration: const Duration(milliseconds: 200),
-                        child: IgnorePointer(
-                          ignoring: app.skills.isNotEmpty,
-                          child: Semantics(
-                            button: true,
-                            child: SkipCorner(
-                              key: const ValueKey('skills-skip'),
-                              onTap: on,
-                              color: p.ink,
-                              inset: 20,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  : const SizedBox.shrink(),
               builder: (context, top) => ListView(
                 key: const ValueKey('profile-skills-list'),
                 padding: EdgeInsets.fromLTRB(
                   20,
-                  top + 18,
+                  // The first run's question stands right under Skip, as the
+                  // page of the subjects before it.
+                  on == null
+                      ? top + 18
+                      : math.max(MediaQuery.paddingOf(context).top, 14) +
+                            SkipCorner.heightOf(context) +
+                            8,
                   20,
                   (foot > 0 ? foot : 16) + SheetPrimary.height + 36,
                 ),
@@ -176,6 +166,29 @@ class SkillsSheet extends StatelessWidget {
               ),
             ),
           ),
+          if (on != null)
+            Positioned(
+              top: math.max(MediaQuery.paddingOf(context).top, 14),
+              right: 0,
+              child: ListenableBuilder(
+                listenable: app,
+                builder: (context, _) => AnimatedOpacity(
+                  opacity: app.skills.isEmpty ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: IgnorePointer(
+                    ignoring: app.skills.isNotEmpty,
+                    child: Semantics(
+                      button: true,
+                      child: SkipCorner(
+                        key: const ValueKey('skills-skip'),
+                        onTap: on,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           Positioned(
             left: 0,
             right: 0,

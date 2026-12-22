@@ -155,7 +155,7 @@ void main() {
         'back and goes soft there once it scrolls, as Tune your mix does', (
       tester,
     ) async {
-      await phone(tester, const Size(390, 844));
+      await phone(tester, const Size(390, 640));
       final AppState app = await tester.runAsync(readyApp) as AppState;
       await show(tester, (_) => ProfileTraining(app: app));
       await tester.tap(find.byKey(const ValueKey('profile-skills')));
@@ -318,15 +318,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('with none picked, the way to pick', (tester) async {
+    testWidgets('with none picked, the score alone and no button', (
+      tester,
+    ) async {
       await phone(tester, const Size(390, 1400));
       final AppState app = await tester.runAsync(readyApp) as AppState;
       await show(tester, (_) => TrainingChapter(app: app));
-      await tester.tap(find.byKey(const ValueKey('training-pick')));
-      await tester.pumpAndSettle();
-      // The profile's one list.
-      expect(find.byType(SkillsSheet), findsOneWidget);
-      expect(find.byType(SkillsScreen), findsNothing);
+      expect(find.byKey(const ValueKey('training-pick')), findsNothing);
+      expect(find.text(lookupAppLocalizations(const Locale('en')).trainingEmpty), findsNothing);
       expect(tester.takeException(), isNull);
     });
   });

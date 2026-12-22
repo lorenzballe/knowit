@@ -215,6 +215,8 @@ const Map<String, int> _bySubject = {
     prefs: {
       'knowit.onboarded': true,
       'knowit.plus': true,
+      if (Platform.environment['PICKED'] case final String s)
+        'knowit.skills': s.split(','),
       'knowit.streak': 12,
       'knowit.bestStreak': 19,
       'knowit.lastCompletionDate': _key(85),
