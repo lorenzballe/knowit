@@ -273,6 +273,7 @@ The knobs this build reads:
 | `done.drawnInset` | number | 100 | 85 to 100 | how large a plain drawn card's picture is drawn on a finished day's card, in hundredths, so its sides match a card in words | `TodayDoneView.kDrawnInset` |
 | `tile.readLine` | number | 0 | 0 to 1 | 1: an Explore tile read shows the line to keep in its foot; 0: it stays as it was before reading | `kTileReadLine` (lib/widgets/explore/card_tiles.dart) |
 | `done.wordsQuestion` | number | 24 | 16 to 34 | retired: the largest a words card's question was set, in builds before `done.wordsHead` | none |
+| `done.fillMost` | number | 100 | 100 to 125 | retired: how far a drawn card's picture grew on a taller card, in builds before `done.pictureFill` | none |
 | `done.wordsHead` | number | 100 | 80 to 170 | the headline of a finished day's card in words, in hundredths of a drawn card's own | `TodayDoneView.kWordsHead` (lib/screens/today_done_view.dart) |
 | `learn.coverLock` | number | 0 | 0 to 1 | 1: a mini-course not paid for shows a lock under its cover; 0: no lock there (its first cards are free; the lock stays inside, on the cards it shuts) | `MiniCourseTile.kCoverLock` (lib/explore/blocks/core/learn_block.dart) |
 | `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
