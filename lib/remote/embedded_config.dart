@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "0b48715045cc562f",
+ "hash": "865645f5251e53b0",
  "app": {
   "gate": null,
   "flags": {
@@ -28,7 +28,8 @@ const String kEmbeddedRemote = r'''
     }
    },
    "crowd.cards": true,
-   "crowd.daily": true
+   "crowd.daily": true,
+   "retention.dayEnd": false
   },
   "tunables": {
    "review.streakDays": 3,
