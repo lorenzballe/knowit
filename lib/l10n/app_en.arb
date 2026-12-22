@@ -3170,6 +3170,7 @@
  "@partsOfferLine": {
   "description": "On the finished day's shelf, once, from the third finished day: under genresTitle, why Which parts is offered now and what it does. Two short sentences."
  },
+  "partsOfferRow": "Pick the parts of each subject you like",
  "partsOfferChoose": "Choose the parts",
  "@partsOfferChoose": {
   "description": "The offer of Which parts on the shelf: its button, which opens the page. Short."

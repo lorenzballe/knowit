@@ -158,7 +158,7 @@ void main() {
       if (Platform.environment['LIKED'] == '1') ...{
         'knowit.likedIds': [for (final p in five) p.id],
         'knowit.completedDates': [
-          for (int d = 1; d >= 0; d--)
+          for (int d = 9; d >= 0; d--)
             dateKey(DateTime.now().subtract(Duration(days: d))),
         ],
       },

@@ -3291,6 +3291,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Po kilku dniach znasz już karty. W każdym temacie zostaw części, które chcesz, a resztę pomiń.';
 
   @override
+  String get partsOfferRow => 'Wybierz lubiane części każdego tematu';
+
+  @override
   String get partsOfferChoose => 'Wybierz części';
 
   @override

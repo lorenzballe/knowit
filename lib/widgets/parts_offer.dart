@@ -7,7 +7,6 @@ import '../screens/genres_screen.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import 'consent_card.dart';
-import 'sheet_actions.dart';
 
 /// Which parts, offered once on the finished day's shelf: "Which parts? A
 /// few days in, you know the cards. Inside each subject, keep the parts you
@@ -94,46 +93,43 @@ class _PartsOfferCardState extends State<PartsOfferCard> {
     );
   }
 
+  /// One row, so the day's cards keep their size: as a panel with two
+  /// buttons it took a third of the screen from them (22 December 2026).
   Widget _card(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Container(
+    return Material(
       key: const ValueKey('parts-offer'),
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-      decoration: BoxDecoration(
-        color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      color: p.surfaceRaised,
+      borderRadius: BorderRadius.circular(20),
+      clipBehavior: Clip.antiAlias,
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.5,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+        child: Row(
           children: [
-            Text(
-              l.genresTitle,
-              style: AppText.body(
-                size: 15.5,
-                weight: FontWeight.w700,
-                height: 1.25,
-                spacing: -0.2,
-                color: p.ink,
+            Expanded(
+              child: InkWell(
+                key: const ValueKey('parts-offer-choose'),
+                onTap: _choose,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+                  child: Text(
+                    l.partsOfferRow,
+                    style: AppText.body(
+                      size: 14.5,
+                      weight: FontWeight.w600,
+                      height: 1.25,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              l.partsOfferLine,
-              style: AppText.body(size: 13.5, height: 1.4, color: p.inkMuted),
-            ),
-            const SizedBox(height: 12),
-            SheetActions(
-              primaryKey: const ValueKey('parts-offer-choose'),
-              primary: l.partsOfferChoose,
-              onPrimary: _choose,
-              secondaryKey: const ValueKey('parts-offer-not-now'),
-              secondary: l.partsOfferNotNow,
-              onSecondary: _notNow,
+            IconButton(
+              key: const ValueKey('parts-offer-not-now'),
+              tooltip: l.partsOfferNotNow,
+              onPressed: _notNow,
+              icon: Icon(Icons.close_rounded, size: 20, color: p.inkMuted),
             ),
           ],
         ),

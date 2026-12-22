@@ -651,6 +651,7 @@
   "genresTitle": "Quelles parties ?",
   "genresLine": "Touche un genre pour le passer. Maintiens-le et les sujets plus précis qu’il contient s’ouvrent juste dessous.",
   "partsOfferLine": "Après quelques jours, tu connais les cartes. Dans chaque sujet, garde les parties qui t’intéressent et laisse le reste.",
+  "partsOfferRow": "Choisis les parties de chaque matière qui te plaisent",
   "partsOfferChoose": "Choisir les parties",
   "partsOfferNotNow": "Pas maintenant",
   "insideGenre": "Dedans",

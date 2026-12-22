@@ -3264,6 +3264,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'За несколько дней ты узнал карточки. В каждой теме оставь нужные части, а остальное убери.';
 
   @override
+  String get partsOfferRow => 'Выбери интересные части каждой темы';
+
+  @override
   String get partsOfferChoose => 'Выбрать части';
 
   @override

@@ -651,6 +651,7 @@
   "genresTitle": "Które części?",
   "genresLine": "Dotknij gatunku, żeby go pominąć. Przytrzymaj, a mniejsze tematy w środku otworzą się tuż pod nim.",
   "partsOfferLine": "Po kilku dniach znasz już karty. W każdym temacie zostaw części, które chcesz, a resztę pomiń.",
+  "partsOfferRow": "Wybierz lubiane części każdego tematu",
   "partsOfferChoose": "Wybierz części",
   "partsOfferNotNow": "Nie teraz",
   "insideGenre": "W środku",

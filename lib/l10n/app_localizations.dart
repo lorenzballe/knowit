@@ -4053,6 +4053,12 @@ abstract class AppLocalizations {
   /// **'A few days in, you know the cards. Inside each subject, keep the parts you want and leave the rest.'**
   String get partsOfferLine;
 
+  /// No description provided for @partsOfferRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the parts of each subject you like'**
+  String get partsOfferRow;
+
   /// The offer of Which parts on the shelf: its button, which opens the page. Short.
   ///
   /// In en, this message translates to:
