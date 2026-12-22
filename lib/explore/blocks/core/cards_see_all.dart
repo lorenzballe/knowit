@@ -69,7 +69,13 @@ class CardsSeeAll extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (kMost.value <= 0) return const SizedBox.shrink();
+    // Only a shelf that is a kind of card (numbers, a subject) has more of
+    // it to show: a pick of the day is whole as it stands (owner, 22
+    // December 2026). The document can say otherwise, shelf by shelf.
+    final Object? said = section.json['seeAll'];
+    if (kMost.value <= 0 || !(said is bool ? said : where != null)) {
+      return const SizedBox.shrink();
+    }
     return ShelfLink(
       key: ValueKey('cards-all-${section.id}'),
       label: context.l10n.learnSeeAll,

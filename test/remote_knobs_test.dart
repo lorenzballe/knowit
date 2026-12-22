@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
@@ -79,7 +80,9 @@ final List<Object> _declared = [
   TodayDoneView.kFillMost,
   CardPathScreen.kLook,
   SkillScreen.kPageCards,
+  SkillsRowBlock.kTall,
   SkillScreen.kDayCards,
+  SkillScreen.kDeckWide,
   SkillScreen.kMoveRound,
   SkillScreen.kPageBooks,
   SkillScreen.kPageCourses,
@@ -99,6 +102,9 @@ final List<Object> _declared = [
   TodayDoneView.kDrawnInset,
   kTileReadLine,
   TodayDoneView.kWordsHead,
+  TodayDoneView.kWordsFront,
+  TodayDoneView.kWordsAnswerMost,
+  TodayDoneView.kWordsShort,
   MiniCourseTile.kCoverLock,
   MiniCoursesScreen.kMerged,
   LibraryScreen.kCoverLock,

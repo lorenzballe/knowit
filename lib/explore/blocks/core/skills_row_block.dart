@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../screens/skills_hub_screen.dart'
-    show SkillDisc, SkillScreen, SkillsPage;
-import '../../../theme.dart';
-import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
+    show SkillScreen, SkillTile, SkillsPage;
+import '../../../remote/knobs.dart';
+import '../../../widgets/explore/first_shelves.dart' show ShelfFrame;
 import '../../../widgets/training.dart' show pickedSkills;
 import '../../explore_block.dart';
 import 'layout.dart';
@@ -19,8 +19,13 @@ import 'layout.dart';
 class SkillsRowBlock extends ExploreBlock with SectionLayout {
   const SkillsRowBlock();
 
-  static const double _width = 88;
-  static const double _disc = 64;
+  /// How tall a skill's card is in the row.
+  static const RemoteNumber kTall = RemoteNumber(
+    'skills.rowTall',
+    fallback: 148,
+    min: 110,
+    max: 220,
+  );
 
   @override
   String get name => 'skills';
@@ -36,60 +41,38 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
       ...pickedSkills(host.app),
       ...Skill.values,
     }.toList();
-    final double words = MediaQuery.textScalerOf(context).scale(13) * 1.2 * 3;
-    return SectionFrame(
+    final double tall =
+        kTall.value * MediaQuery.textScalerOf(context).scale(10) / 10;
+    return ShelfFrame(
       title: section.title(host.language) ?? context.l10n.skillsHubTitle,
-      line: section.subtitle(host.language),
-      trailing: SkillsPage.kOn.on(host.app.remoteHere)
-          ? ShelfLink(
-              key: const ValueKey('skills-row-all'),
-              label: context.l10n.learnSeeAll,
-              onTap: () => SkillsPage.open(context, host.app, from: 'explore'),
-            )
+      line: section.subtitle(host.language) ?? '',
+      // The name opens the page of them all: no See all beside a row that
+      // already holds every skill (owner, 22 December 2026).
+      onTitle: SkillsPage.kOn.on(host.app.remoteHere)
+          ? () => SkillsPage.open(context, host.app, from: 'explore')
           : null,
       child: SizedBox(
-        height: _disc + 8 + words + 2,
+        height: tall,
         child: ListView.separated(
           key: const ValueKey('skills-row'),
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: skills.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
-          itemBuilder: (context, i) {
-            final Skill s = skills[i];
-            final String name = context.l10n.skillName(s.name);
-            return Semantics(
-              button: true,
-              label: name,
-              excludeSemantics: true,
-              child: GestureDetector(
-                key: ValueKey('skills-row-${s.name}'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () =>
-                    SkillScreen.open(context, host.app, s, from: 'explore'),
-                child: SizedBox(
-                  width: _width,
-                  child: Column(
-                    children: [
-                      SkillDisc(skill: s, size: _disc),
-                      const SizedBox(height: 8),
-                      Text(
-                        name,
-                        maxLines: 3,
-                        textAlign: TextAlign.center,
-                        style: AppText.body(
-                          size: 13,
-                          weight: FontWeight.w600,
-                          height: 1.2,
-                          color: context.p.ink,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+          itemBuilder: (context, i) => SizedBox(
+            width: tall * 0.92,
+            child: SkillTile(
+              key: ValueKey('skills-row-${skills[i].name}'),
+              skill: skills[i],
+              lined: false,
+              onTap: () => SkillScreen.open(
+                context,
+                host.app,
+                skills[i],
+                from: 'explore',
               ),
-            );
-          },
+            ),
+          ),
         ),
       ),
     );
