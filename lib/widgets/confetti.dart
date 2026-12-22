@@ -200,6 +200,41 @@ class ConfettiPiece {
 
 /// A burst of [ConfettiPiece]s, thrown once.
 abstract final class ConfettiBurst {
+  /// [count] pieces let fall over the whole of [size] from above its top
+  /// edge, the first at [from] seconds and the last a second and a half
+  /// after: each falls at its own pace all the way out of sight below.
+  static List<ConfettiPiece> rain({
+    required Size size,
+    required List<Color> colours,
+    required int seed,
+    required int count,
+    double from = 0,
+  }) {
+    final math.Random r = math.Random(seed);
+    return [
+      for (int i = 0; i < count; i++)
+        () {
+          const double gravity = 620;
+          final double drag = 2.0 + r.nextDouble() * 1.4;
+          // Long enough to leave the screen whole: it falls at the speed
+          // the air allows it, and only then has it gone.
+          final double life = (size.height + 80) / (gravity / drag) + 1.2;
+          return _piece(
+            r,
+            i,
+            start: Offset(size.width * r.nextDouble(), -30),
+            velocity: Offset((r.nextDouble() - 0.5) * 90, 60),
+            colours: colours,
+            life: life,
+            delay: from + 1.5 * math.pow(r.nextDouble(), 1.3),
+            drag: drag,
+            gravity: gravity,
+            scale: 0.9 + r.nextDouble() * 0.5,
+          );
+        }(),
+    ];
+  }
+
   /// [count] pieces thrown outward from a ring of [radius] round [centre],
   /// each from where it sits on the ring and along its own radius, a
   /// little upward, as if the ring had closed with a snap — from all of it

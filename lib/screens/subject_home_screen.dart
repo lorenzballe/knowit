@@ -27,6 +27,7 @@ import '../explore/blocks/core/subject_levels_block.dart' show SubjectLevel;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../models/place.dart';
+import '../retention/levels_live.dart' show tierName, tierOf, titleShare;
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/premium.dart' show requirePlus;
@@ -70,11 +71,11 @@ class SubjectHome {
   /// the answer (SubjectLevel.points).
   static const int pointsPerRight = 3;
 
-  /// Right answers, on new cards, from the next level; 0 at the top.
+  /// Right answers, on new cards, from the next title; 0 at the top.
   int get rightToNext {
     final int n = level.level;
-    if (n >= 10) return 0;
-    final int need = SubjectLevel.pointsFor(n + 1) - level.points;
+    if (tierOf(n) >= 4) return 0;
+    final int need = SubjectLevel.pointsFor(tierOf(n) * 2 + 3) - level.points;
     return (need / pointsPerRight).ceil().clamp(1, 9999);
   }
 }
@@ -631,7 +632,10 @@ class _Head extends StatelessWidget {
           Text(
             level.level >= 10
                 ? l.topLevel
-                : l.subjectToNext(toNext, level.level + 1),
+                : l.levelAnswersTo(
+                    toNext,
+                    tierName(context, tierOf(level.level) * 2 + 3),
+                  ),
             key: const ValueKey('subject-next-level'),
             style: AppText.body(
               size: 13.5,
@@ -1162,7 +1166,7 @@ class SubjectJourneyEntry extends StatelessWidget {
   }
 }
 
-/// The level, in a ring that fills toward the next.
+/// The reader's title in the subject, in a ring that fills toward the next.
 class _Ring extends StatelessWidget {
   const _Ring({required this.level, required this.ink});
 
@@ -1171,39 +1175,30 @@ class _Ring extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     return Semantics(
-      label: l.journeyLevelOf(level.level, 10),
+      label: tierName(context, level.level),
       excludeSemantics: true,
       child: SizedBox(
         key: const ValueKey('subject-ring'),
         width: 72,
         height: 72,
         child: CustomPaint(
-          painter: _RingPainter(progress: level.toNext, ink: ink),
+          painter: _RingPainter(progress: titleShare(level), ink: ink),
           child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${level.level}',
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 11),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  tierName(context, level.level),
                   style: AppText.display(
-                    size: 26,
+                    size: 17,
                     weight: FontWeight.w600,
                     height: 1,
                     color: ink,
                   ),
                 ),
-                Text(
-                  l.subjectLevel.toUpperCase(),
-                  style: AppText.label(
-                    size: 8.5,
-                    weight: FontWeight.w800,
-                    spacing: 0.8,
-                    color: ink.withValues(alpha: 0.8),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

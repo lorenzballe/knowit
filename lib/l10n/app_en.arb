@@ -10093,7 +10093,7 @@
   "@weekGoalRun": {"description": "Weekly goal: full weeks in a row before this one.", "placeholders": {"n": {"type": "int"}}},
   "weekGoalRunNext": "This one can be the next.",
   "@weekGoalRunNext": {"description": "Weekly goal: under the run."},
-  "weekGoalJollies": "{n, plural, =0{No jollies. } =1{1 jolly. } other{{n} jollies. }}",
+  "weekGoalJollies": "{n, plural, =0{No days off yet. } =1{1 day off. } other{{n} days off. }}",
   "@weekGoalJollies": {"description": "Weekly goal: jollies held, bold, followed by weekGoalJollyHow. Keep the trailing space.", "placeholders": {"n": {"type": "int"}}},
   "weekGoalJollyHow": "Each covers a missed day. You earn one every full week.",
   "@weekGoalJollyHow": {"description": "Weekly goal: what a jolly is."},

@@ -27,15 +27,17 @@ import '../widgets/first_day.dart' show isFirstDayDone;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
 import 'fx.dart' show fitRing;
-import 'levels_live.dart' show SeenLevels, SubjectPathScreen, tierName;
+import 'levels_live.dart'
+    show SeenLevels, SubjectPathScreen, tierName, titleShare;
 import 'retention_screens.dart' show Chunky, darker;
 import 'weekly_goal.dart';
 
 abstract final class RetentionKnobs {
-  /// "SCIENZA · LIV. 3" on the cards of the day.
+  /// "SCIENZA · LIV. 3" on the cards of the day. Off: a subject has a
+  /// title, and the one number is the reader's own level.
   static const RemoteFlag cardLevel = RemoteFlag(
     'retention.cardLevel',
-    fallback: true,
+    fallback: false,
   );
 
   /// The day's end in rings, once each finished day.
@@ -50,12 +52,11 @@ abstract final class RetentionKnobs {
     fallback: true,
   );
 
-  /// A subject's level crossed, as a screen of its own. Off: the owner, 22
-  /// December 2026 (its papers stood still, and the reader's own level
-  /// already has its screen).
+  /// A subject's new title (Keen, Expert, Scholar, Master), as a screen of
+  /// its own: four times a subject at most.
   static const RemoteFlag subjectUp = RemoteFlag(
     'retention.subjectUp',
-    fallback: false,
+    fallback: true,
   );
 
   /// The week's page rises by itself for a full week alone; off, also the
@@ -858,7 +859,7 @@ class WeekGoalScreen extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                l.weekGoalTitle(_word(w.count)),
+                _weekLine(context, w),
                 style: AppText.display(
                   size: 36,
                   height: 1.05,
@@ -875,16 +876,11 @@ class WeekGoalScreen extends StatelessWidget {
               11,
               p.line,
               child: Text(
-                '${w.count}',
-                style: AppText.display(size: 32, color: p.ink),
+                '${w.count}/${w.goal}',
+                style: AppText.display(size: 26, color: p.ink),
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 10),
-        Text(
-          _weekLine(context, w),
-          style: AppText.body(size: 16, color: p.inkMuted),
         ),
         const SizedBox(height: 26),
         WeekCells(week: w),
@@ -945,7 +941,6 @@ class WeekGoalPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final p = context.p;
     final WeekGoal w = app.weekGoal;
     return Container(
@@ -965,18 +960,13 @@ class WeekGoalPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l.weekGoalTitle(_word(w.count)),
+                      _weekLine(context, w),
                       style: AppText.display(
                         size: 24,
                         height: 1.1,
                         spacing: -0.6,
                         color: p.ink,
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      _weekLine(context, w),
-                      style: AppText.body(size: 14, color: p.inkMuted),
                     ),
                   ],
                 ),
@@ -1074,7 +1064,7 @@ class SubjectLevelRows extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        '${l.dayEndRowLevel(s.level)} · ${tierName(context, s.level)}',
+                        tierName(context, s.level),
                         style: AppText.body(size: 14, color: p.inkMuted),
                       ),
                     ],
@@ -1085,7 +1075,7 @@ class SubjectLevelRows extends StatelessWidget {
                     child: SizedBox(
                       height: 6,
                       child: LinearProgressIndicator(
-                        value: s.toNext,
+                        value: titleShare(s),
                         backgroundColor: t.color.withValues(
                           alpha: p.isDark ? 0.18 : 0.16,
                         ),

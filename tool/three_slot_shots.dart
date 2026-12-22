@@ -288,6 +288,60 @@ void main() {
     });
   }
 
+  // The challenge played in its card on Explore, before and after an answer:
+  // a true or false, and the longest question with several answers.
+  for (final (String name, Size size, double top, double bottom) in _phones) {
+    for (final (String kind, bool long) in const [
+      ('short', false),
+      ('long', true),
+    ]) {
+      for (final bool answered in const [false, true]) {
+        final String state = answered ? 'answered' : 'open';
+        testWidgets('five step $kind $state $name', (tester) async {
+          _phone(tester, size, top, bottom);
+          final (_, BetsTestHost host) = await _start(tester);
+          final List<Pill> all =
+              [
+                for (final Pill p in PillBank.cards)
+                  if (dailyKindOf(p) == DailyKind.pick &&
+                      (p.challenge as PickOne).options.length ==
+                          (long ? 3 : 2))
+                    p,
+              ]..sort(
+                (a, c) => c.question.length.compareTo(a.question.length),
+              );
+          final Set<String> subjects = {};
+          final List<Pill> five = [
+            for (final Pill p in long ? all : all.skip(all.length ~/ 2))
+              if (subjects.add(p.topic)) p,
+          ].take(5).toList();
+          final Map<String, Object?> section = {
+            'id': 'three',
+            'block': 'three',
+            'source': {
+              'ids': [for (final Pill p in five) p.id],
+            },
+          };
+          final List<Pill> cards = _cardsOn(tester, host, section);
+          BetsDay.instance.keepDraft('daily:five:open', true);
+          if (answered) _lay(cards[0], 0, cards.length, 'five', right: false);
+          await _show(
+            tester,
+            host,
+            section,
+            size: size,
+            brightness: Brightness.dark,
+          );
+          expect(tester.takeException(), isNull);
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('$_out/five-step-$kind-$state-$name.png'),
+          );
+        });
+      }
+    }
+  }
+
   // The remote slot: formats and heights (a build that knows nothing of it
   // shows its own day).
   final List<(String, String?, Map<String, Object?>)> slots = [

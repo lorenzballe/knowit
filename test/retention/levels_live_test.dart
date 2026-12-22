@@ -36,7 +36,7 @@ void main() {
     await tester.longPress(find.byKey(const ValueKey('subject-level-history-3')));
     await tester.pumpAndSettle();
     expect(find.byType(SubjectPathScreen), findsOneWidget);
-    expect(find.text('Level 3'), findsWidgets);
+    expect(find.text('Keen'), findsWidgets);
     await tester.tap(find.text('Read History'));
     await tester.pumpAndSettle();
     expect(host.subjects, ['History']);

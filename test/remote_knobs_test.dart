@@ -25,6 +25,8 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen, SkillsPage;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
+import 'package:astuto/retention/levels_live.dart'
+    show kTitleCards, kTitlePace, kTitleConfetti;
 import 'package:astuto/retention/retention_live.dart' show RetentionKnobs;
 import 'package:astuto/widgets/news/news_field.dart'
     show NewsField, NewsStoryPicture;
@@ -172,6 +174,9 @@ final List<Object> _declared = [
   RetentionKnobs.subjectUp,
   RetentionKnobs.weekFullOnly,
   RetentionKnobs.mostInARow,
+  kTitleCards,
+  kTitlePace,
+  kTitleConfetti,
   WeekGoalKnobs.on,
   SkillsPage.kOn,
   WeekGoalKnobs.nudge,

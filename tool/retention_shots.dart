@@ -10,12 +10,16 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/screens/subject_home_screen.dart';
+import 'package:astuto/retention/retention_live.dart';
+import 'package:astuto/explore/blocks/core/subject_levels_block.dart';
+import 'package:astuto/explore/explore_block.dart';
 
 import 'package:astuto/data/goals.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/topics.dart';
-import 'package:astuto/explore/blocks/core/subject_levels_block.dart' show subjectLevels;
+import 'package:astuto/explore/blocks/core/subject_levels_block.dart' show SubjectLevelsBlock, subjectLevels;
 import 'package:astuto/retention/levels_live.dart';
 import 'package:astuto/retention/retention_v2.dart';
 import 'package:astuto/retention/retention_v4.dart';
@@ -125,6 +129,10 @@ void main() {
       for (final (String k, Widget w) in [
         ('w1-path', SubjectPathScreen(app: state, subject: 'history', onRead: () {})),
         ('w2-level-up', LevelUpScreen(level: lv)),
+        ('w3-subject', SubjectHomeScreen(app: state, topicKey: 'history')),
+        ('w4-week', WeekGoalScreen(app: state)),
+        ('w5-rows', Scaffold(body: SafeArea(child: Padding(padding: const EdgeInsets.all(20), child: SubjectLevelRows(app: state))))),
+        ('w6-rings', Scaffold(body: SafeArea(child: Builder(builder: (context) => const SubjectLevelsBlock().build(context, CoreHost(state), ExploreSection.fromJson({'id': 'subject-levels', 'block': 'subject-levels'}))!)))),
       ]) {
         await tester.pumpWidget(const SizedBox());
         await tester.pumpWidget(app(w, dark));
