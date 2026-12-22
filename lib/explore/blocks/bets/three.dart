@@ -967,6 +967,11 @@ class _DailyStep extends StatelessWidget {
           final double least = question + 170 * scale + 150;
           final double height = math.max(box.maxHeight, least);
           Widget? came;
+          // The why waits for the end, where "See the why" tells each card in
+          // full: under an answer it was cut short by the card's room
+          // (owner, 20 December 2026).
+          final bool explains = BetButton.kExplain.value == 1;
+          Widget? verdict;
           if (laid) {
             final String said = switch (pill.challenge) {
               PickOne(:final correctOption) =>
@@ -977,66 +982,64 @@ class _DailyStep extends StatelessWidget {
                 '${l.betsItIs(n.percent(answerOf(pill)?.value ?? 0))} '
                     '${l.threeYouSaid(n.percent(double.tryParse(bet!.said) ?? 0))}',
             };
-            came = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            verdict = Row(
+              crossAxisAlignment: explains
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          said,
-                          key: ValueKey('three-said-${pill.id}'),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.display(
-                            size: 15.5,
-                            weight: FontWeight.w600,
-                            height: 1.25,
-                            spacing: -0.3,
-                            color: ink.ink,
-                          ),
-                        ),
+                Expanded(
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      said,
+                      key: ValueKey('three-said-${pill.id}'),
+                      maxLines: explains ? 2 : 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.display(
+                        size: explains ? 15.5 : 17.5,
+                        weight: FontWeight.w600,
+                        height: 1.25,
+                        spacing: -0.3,
+                        color: ink.ink,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: 1),
-                      duration: betMotion(context, 420),
-                      curve: Curves.easeOutBack,
-                      builder: (context, v, child) =>
-                          Transform.scale(scale: 0.7 + 0.3 * v, child: child),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: ink.ink,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Text(
-                          l.threePoints(dailyPoints(pill, bet!.said)),
-                          key: ValueKey('three-points-${pill.id}'),
-                          style: AppText.body(
-                            size: 14,
-                            weight: FontWeight.w800,
-                            color: ink.onInk,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-                const SizedBox(height: 8),
-                // The why waits for the end, where "See the why" tells
-                // each card in full: under an answer it was cut short by
-                // the card's room (owner, 20 December 2026).
-                if (BetButton.kExplain.value != 1)
-                  const Spacer()
-                else
+                const SizedBox(width: 10),
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: betMotion(context, 420),
+                  curve: Curves.easeOutBack,
+                  builder: (context, v, child) =>
+                      Transform.scale(scale: 0.7 + 0.3 * v, child: child),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: ink.ink,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      l.threePoints(dailyPoints(pill, bet!.said)),
+                      key: ValueKey('three-points-${pill.id}'),
+                      style: AppText.body(
+                        size: 14,
+                        weight: FontWeight.w800,
+                        color: ink.onInk,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+            if (explains) {
+              came = Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  verdict,
+                  const SizedBox(height: 8),
                   Expanded(
                     child: FitText(
                       firstLines(pill.answer, max: null),
@@ -1053,17 +1056,19 @@ class _DailyStep extends StatelessWidget {
                       ),
                     ),
                   ),
-              ],
-            );
+                ],
+              );
+            }
           }
+          final bool tight = laid && explains;
           Widget words(double max) => Align(
-            alignment: laid ? Alignment.topLeft : const Alignment(-1, -0.2),
-            heightFactor: laid ? 1 : null,
+            alignment: tight ? Alignment.topLeft : const Alignment(-1, -0.2),
+            heightFactor: tight ? 1 : null,
             child: FitText(
               pill.question,
               textKey: ValueKey('three-question-${pill.id}'),
               max: max,
-              min: laid ? 15 : 16,
+              min: tight ? 15 : 16,
               lines: 9,
               style: (size) => questionStyle(size, ink.ink),
             ),
@@ -1132,8 +1137,12 @@ class _DailyStep extends StatelessWidget {
                 // it came to.
                 // Once answered, the question, read already, gives the
                 // explanation under the verdict room to be set at a size
-                // that is read, not a small print.
-                if (laid)
+                // that is read, not a small print. With no explanation
+                // there, nothing moves: the question and the answers stand
+                // where they stood, and the verdict comes in between, in
+                // the room that was empty (owner, 22 December 2026: all of
+                // it went up and left the card bare under it).
+                if (tight)
                   ConstrainedBox(
                     constraints: BoxConstraints(
                       maxHeight: (question * 0.72).clamp(64.0, question),
@@ -1141,11 +1150,23 @@ class _DailyStep extends StatelessWidget {
                     child: words(22),
                   )
                 else
-                  Expanded(child: words(40)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: words(40)),
+                        if (verdict != null) ...[
+                          const SizedBox(height: 10),
+                          verdict,
+                          const SizedBox(height: 4),
+                        ],
+                      ],
+                    ),
+                  ),
                 const SizedBox(height: 12),
                 game,
                 const SizedBox(height: 12),
-                if (laid)
+                if (tight)
                   Expanded(
                     child: came == null
                         ? const SizedBox.shrink()
@@ -1161,7 +1182,7 @@ class _DailyStep extends StatelessWidget {
                             ),
                           ),
                   ),
-                SizedBox(height: laid ? 10 : 4),
+                SizedBox(height: tight ? 10 : 4),
                 if (laid)
                   BetButton(
                     key: const ValueKey('three-next'),

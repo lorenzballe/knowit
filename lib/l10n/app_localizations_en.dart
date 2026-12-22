@@ -9773,9 +9773,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '$n days off. ',
+      one: '1 day off. ',
+      zero: 'No days off yet. ',
     );
     return '$_temp0';
   }

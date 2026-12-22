@@ -18,8 +18,10 @@ import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;
 import '../../../state/app_state.dart';
-import '../../../retention/levels_live.dart' show SubjectPathScreen;
+import '../../../retention/levels_live.dart'
+    show SubjectPathScreen, tierName, titleShare;
 import '../../../theme.dart';
+import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
 
@@ -147,7 +149,7 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
       return Semantics(
         button: true,
         selected: on,
-        label: l.exploreSubjectLevel(name, s.level),
+        label: '$name, ${tierName(context, s.level)}',
         excludeSemantics: true,
         child: GestureDetector(
           key: ValueKey('subject-level-${s.key}-${s.level}'),
@@ -166,8 +168,8 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
           child: Column(
             children: [
               LevelRing(
-                level: s.level,
-                share: (s.level - 1 + s.toNext) / 9,
+                subject: topic.name,
+                share: titleShare(s),
                 colour: topic.color,
                 on: on,
               ),
@@ -215,11 +217,11 @@ class SubjectLevelsBlock extends ExploreBlock with SectionLayout {
 }
 
 /// A level in its ring: the subject's colour round a dark track, as far as
-/// [share] goes, the level in the middle.
+/// [share] goes to the next title, the subject's mark in the middle.
 class LevelRing extends StatelessWidget {
   const LevelRing({
     super.key,
-    required this.level,
+    required this.subject,
     required this.share,
     required this.colour,
     this.on = false,
@@ -229,7 +231,8 @@ class LevelRing extends StatelessWidget {
   /// A ring's width and height on the row of subjects.
   static const double defaultSize = 62;
 
-  final int level;
+  /// The subject's name, whose mark stands in the middle.
+  final String subject;
 
   /// How much of the ring is lit, 0 to 1.
   final double share;
@@ -252,22 +255,7 @@ class LevelRing extends StatelessWidget {
           fill: on ? colour.withValues(alpha: 0.18) : null,
         ),
         child: Center(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                '$level',
-                style: AppText.display(
-                  size: 22,
-                  weight: FontWeight.w600,
-                  height: 1,
-                  spacing: -0.5,
-                  color: context.p.ink,
-                ),
-              ),
-            ),
-          ),
+          child: SubjectIcon(subject: subject, size: size * 0.4, ink: colour),
         ),
       ),
     );

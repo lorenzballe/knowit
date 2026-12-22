@@ -213,10 +213,10 @@ The knobs this build reads:
 | `firstRun.skills` | switch | on | — | the first run's last question: which skills to train, as many as the reader likes or none (Skip), the same list Profile has; off, it is not asked. Its place among the questions is the step `skills` of `remote/onboarding.json` | `AppState.skillsAsked` (lib/main.dart) |
 | `firstRun.contact` | switch | off | — | the first run that opens on a card: after the welcome one real card, then four pairs of covers to choose between, the three loved lit on the subjects tapped, the few questions, and a last page that says back what was understood; off, the first run asks its questions first, as it always did | `AppState.contactFirst` (lib/main.dart) |
 | `parts.offer` | switch | on | — | Which parts, offered once on the finished day's shelf from the `parts.offerDay`th finished day, to a reader who has not chosen any parts already: the question the first run no longer asks | `AppState.partsOfferDue` (lib/widgets/parts_offer.dart) |
-| `retention.cardLevel` | switch | on | — | the subject and level line ("SCIENCE · LV. 3") on the cards of the day | `lib/retention/retention_live.dart` |
+| `retention.cardLevel` | switch | off | — | the subject and level line ("SCIENCE · LV. 3") on the cards of the day | `lib/retention/retention_live.dart` |
 | `retention.dayEnd` | switch | on | — | the day's end in rings, once each finished day | `lib/retention/retention_live.dart` |
 | `retention.improving` | switch | on | — | "You're answering better", said once, when the answers say so | `lib/retention/retention_live.dart` |
-| `retention.subjectUp` | switch | off | — | a subject's level crossed, as a screen of its own in the evening | `lib/retention/retention_live.dart` |
+| `retention.subjectUp` | switch | on | — | a subject's new title (Keen, Expert, Scholar, Master), as a screen of its own in the evening | `lib/retention/retention_live.dart` |
 | `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
 | `skills.all` | switch | on | — | "See all" on Explore's row of skills, to the page of every skill | `SkillsPage.kOn` (lib/screens/skills_hub_screen.dart) |
@@ -244,6 +244,9 @@ The knobs this build reads:
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
+| `title.cards` | number | 3 | 0 to 3 | how many of the reader's own cards come out on the new title's fan | `kTitleCards` (lib/retention/levels_live.dart) |
+| `title.pace` | number | 100 | 50 to 200 | how fast the new title's scene plays, in percent of its own pace | `kTitlePace` (lib/retention/levels_live.dart) |
+| `title.confetti` | number | 170 | 0 to 240 | how many papers fall on the new title's screen | `kTitleConfetti` (lib/retention/levels_live.dart) |
 | `retention.mostInARow` | number | 1 | 0 to 3 | how many of the evening's screens may rise one after the other | `lib/retention/retention_live.dart` |
 | `retention.improvingDays` | number | 7 | 3 to 60 | days with answers before "you're answering better" can be said | `lib/retention/retention_live.dart` |
 | `weekGoal.days` | number | 5 | 1 to 7 | days of seven that make a full week | `lib/retention/weekly_goal.dart` |

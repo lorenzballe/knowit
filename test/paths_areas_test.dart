@@ -405,7 +405,7 @@ void main() {
       expect(find.byKey(const ValueKey('subject-ring')), findsOneWidget);
       expect(find.text(en.subjectReadOf(6, home.total)), findsOneWidget);
       expect(
-        find.text(en.subjectToNext(home.rightToNext, home.level.level + 1)),
+        find.text(en.levelAnswersTo(home.rightToNext, 'Keen')),
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('subject-next')), findsOneWidget);

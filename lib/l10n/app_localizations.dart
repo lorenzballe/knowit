@@ -13614,7 +13614,7 @@ abstract class AppLocalizations {
   /// Weekly goal: jollies held, bold, followed by weekGoalJollyHow. Keep the trailing space.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =0{No jollies. } =1{1 jolly. } other{{n} jollies. }}'**
+  /// **'{n, plural, =0{No days off yet. } =1{1 day off. } other{{n} days off. }}'**
   String weekGoalJollies(int n);
 
   /// Weekly goal: what a jolly is.

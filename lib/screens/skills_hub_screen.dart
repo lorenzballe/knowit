@@ -92,7 +92,7 @@ class SkillStanding {
   String toNext(BuildContext context) {
     final l = context.l10n;
     if (answersLeft > 0) {
-      return l.levelAnswersTo(answersLeft, l.scoreLevel(kScoreLevels[0].id));
+      return l.levelAnswersTo(answersLeft, l.scoreLevel(kScoreLevels[1].id));
     }
     if (top) return l.levelTop;
     return l.levelPointsTo(
