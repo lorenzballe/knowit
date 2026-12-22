@@ -216,6 +216,8 @@ The knobs this build reads:
 | `retention.cardLevel` | switch | on | — | the subject and level line ("SCIENCE · LV. 3") on the cards of the day | `lib/retention/retention_live.dart` |
 | `retention.dayEnd` | switch | on | — | the day's end in rings, once each finished day | `lib/retention/retention_live.dart` |
 | `retention.improving` | switch | on | — | "You're answering better", said once, when the answers say so | `lib/retention/retention_live.dart` |
+| `retention.subjectUp` | switch | off | — | a subject's level crossed, as a screen of its own in the evening | `lib/retention/retention_live.dart` |
+| `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
 | `skills.all` | switch | on | — | "See all" on Explore's row of skills, to the page of every skill | `SkillsPage.kOn` (lib/screens/skills_hub_screen.dart) |
 | `weekGoal.nudge` | switch | on | — | the evening-before reminder, when the week still needs the next day | `lib/retention/weekly_goal.dart` |
@@ -242,6 +244,7 @@ The knobs this build reads:
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
+| `retention.mostInARow` | number | 1 | 0 to 3 | how many of the evening's screens may rise one after the other | `lib/retention/retention_live.dart` |
 | `retention.improvingDays` | number | 7 | 3 to 60 | days with answers before "you're answering better" can be said | `lib/retention/retention_live.dart` |
 | `weekGoal.days` | number | 5 | 1 to 7 | days of seven that make a full week | `lib/retention/weekly_goal.dart` |
 | `weekGoal.jollyMax` | number | 2 | 0 to 5 | jollies held at most | `lib/retention/weekly_goal.dart` |
@@ -259,8 +262,8 @@ The knobs this build reads:
 | `done.flipLift` | number | 22 | 0 to 40 | retired: how far "tap to flip" stood over the foot on a card in words, in builds before `done.flipHeight`; the document says 10, level with a drawn card's | none |
 | `done.flipHeight` | number | 61 | 37 to 90 | how far the middle of "tap to flip" stands over the foot of every finished day's card, drawn or in words, in points on a card 366 across | `TodayDoneView.kFlipHeight` (lib/screens/today_done_view.dart) |
 | `done.wordsAlign` | number | 1 | 0 to 1 | 1: a finished day's card in words is set as a drawn card is (the page's margins, a smaller answer, the line to keep in a "what to keep" box); 0: as before | `lib/screens/today_done_view.dart` |
-| `done.wordsMargin` | number | 24 | 10 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
-| `done.wordsAnswer` | number | 145 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
+| `done.wordsMargin` | number | 25 | 10 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
+| `done.wordsAnswer` | number | 130 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
 | `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
 | `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |
@@ -269,7 +272,9 @@ The knobs this build reads:
 | `done.wordsPlain` | number | 1 | 0 to 1 | 1: a finished day's card in words has no thin rule across its middle and no number at its head, like a drawn card; 0: both as before | `TodayDoneView.kWordsPlain` (lib/screens/today_done_view.dart) |
 | `done.drawnInset` | number | 100 | 85 to 100 | how large a plain drawn card's picture is drawn on a finished day's card, in hundredths, so its sides match a card in words | `TodayDoneView.kDrawnInset` |
 | `tile.readLine` | number | 0 | 0 to 1 | 1: an Explore tile read shows the line to keep in its foot; 0: it stays as it was before reading | `kTileReadLine` (lib/widgets/explore/card_tiles.dart) |
-| `done.wordsQuestion` | number | 24 | 16 to 34 | the largest a finished day's words card sets its question, near a drawn card's headline | `TodayDoneView.kWordsQuestion` |
+| `done.wordsQuestion` | number | 24 | 16 to 34 | retired: the largest a words card's question was set, in builds before `done.wordsHead` | none |
+| `done.fillMost` | number | 100 | 100 to 125 | retired: how far a drawn card's picture grew on a taller card, in builds before `done.pictureFill` | none |
+| `done.wordsHead` | number | 100 | 80 to 170 | the headline of a finished day's card in words, in hundredths of a drawn card's own | `TodayDoneView.kWordsHead` (lib/screens/today_done_view.dart) |
 | `learn.coverLock` | number | 0 | 0 to 1 | 1: a mini-course not paid for shows a lock under its cover; 0: no lock there (its first cards are free; the lock stays inside, on the cards it shuts) | `MiniCourseTile.kCoverLock` (lib/explore/blocks/core/learn_block.dart) |
 | `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
 | `books.coverLock` | number | 0 | 0 to 1 | 1: a book not paid for shows a lock on its cover; 0: no lock there (its first ideas are free; the lock stays inside) | `LibraryScreen.kCoverLock` (lib/explore/blocks/core/books_block.dart) |

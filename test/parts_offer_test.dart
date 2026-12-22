@@ -171,12 +171,8 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(BottomSheet), findsNothing);
-    expect(find.text('Which parts?'), findsOneWidget);
     expect(
-      find.text(
-        'A few days in, you know the cards. Inside each subject, keep the '
-        'parts you want and leave the rest.',
-      ),
+      find.text('Pick the parts of each subject you like'),
       findsOneWidget,
     );
     expect(said.of('parts offer shown'), [

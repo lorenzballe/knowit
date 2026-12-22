@@ -2943,6 +2943,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Na een paar dagen ken je de kaarten. Houd per vak de delen die je wilt en laat de rest.';
 
   @override
+  String get partsOfferRow =>
+      'Kies de delen van elk onderwerp die je leuk vindt';
+
+  @override
   String get partsOfferChoose => 'Delen kiezen';
 
   @override

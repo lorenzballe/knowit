@@ -2942,6 +2942,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tras unos días ya conoces las tarjetas. En cada tema, quédate con las partes que quieras y deja el resto.';
 
   @override
+  String get partsOfferRow => 'Elige las partes de cada materia que te gustan';
+
+  @override
   String get partsOfferChoose => 'Elegir las partes';
 
   @override

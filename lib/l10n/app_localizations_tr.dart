@@ -2909,6 +2909,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Birkaç günde kartları tanıdın. Her konuda istediğin bölümleri tut, gerisini bırak.';
 
   @override
+  String get partsOfferRow => 'Her konunun sevdiğin bölümlerini seç';
+
+  @override
   String get partsOfferChoose => 'Bölümleri seç';
 
   @override

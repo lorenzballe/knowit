@@ -651,6 +651,7 @@
   "genresTitle": "哪些部分？",
   "genresLine": "点一下跳过某个类别。长按，里面更小的主题就在下面展开。",
   "partsOfferLine": "读了几天，你已经了解这些卡片了。在每个主题里，留下想看的部分，其余的拿掉。",
+  "partsOfferRow": "挑选每个主题中你喜欢的部分",
   "partsOfferChoose": "选择部分",
   "partsOfferNotNow": "以后再说",
   "insideGenre": "里面有",

@@ -2819,6 +2819,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get partsOfferLine => '数日読んで、カードのことがわかってきたはず。分野ごとに、読みたい部分だけを残せます。';
 
   @override
+  String get partsOfferRow => '各テーマの好きな分野を選ぶ';
+
+  @override
   String get partsOfferChoose => '部分を選ぶ';
 
   @override

@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "865645f5251e53b0",
+ "hash": "25d2b144cb9222ea",
  "app": {
   "gate": null,
   "flags": {
@@ -29,7 +29,8 @@ const String kEmbeddedRemote = r'''
    },
    "crowd.cards": true,
    "crowd.daily": true,
-   "retention.dayEnd": false
+   "retention.dayEnd": false,
+   "retention.improving": false
   },
   "tunables": {
    "review.streakDays": 3,
@@ -40,7 +41,8 @@ const String kEmbeddedRemote = r'''
    "crowd.minAnswers": 30,
    "crowd.dailyMin": 5,
    "done.tallMost": 125,
-   "done.flipLift": 10
+   "done.flipLift": 10,
+   "done.fillMost": 100
   },
   "experiments": {
    "push.firstAsk": {

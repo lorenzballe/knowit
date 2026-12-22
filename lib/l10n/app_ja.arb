@@ -651,6 +651,7 @@
   "genresTitle": "どの部分を？",
   "genresLine": "ジャンルをタップすると外せます。長押しすると、中の小さなテーマがすぐ下に開きます。",
   "partsOfferLine": "数日読んで、カードのことがわかってきたはず。分野ごとに、読みたい部分だけを残せます。",
+  "partsOfferRow": "各テーマの好きな分野を選ぶ",
   "partsOfferChoose": "部分を選ぶ",
   "partsOfferNotNow": "今はしない",
   "insideGenre": "この中身",

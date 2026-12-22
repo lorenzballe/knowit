@@ -2830,6 +2830,9 @@ class AppLocalizationsKo extends AppLocalizations {
       '며칠 읽어 보니 카드가 어떤지 알겠죠. 주제마다 원하는 부분만 남기고 나머지는 빼세요.';
 
   @override
+  String get partsOfferRow => '주제마다 좋아하는 부분을 골라 보세요';
+
+  @override
   String get partsOfferChoose => '부분 고르기';
 
   @override

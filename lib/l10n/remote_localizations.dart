@@ -2730,6 +2730,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('partsOfferLine') ?? _base.partsOfferLine;
 
   @override
+  String get partsOfferRow =>
+      _words.text('partsOfferRow') ?? _base.partsOfferRow;
+
+  @override
   String get partsOfferChoose =>
       _words.text('partsOfferChoose') ?? _base.partsOfferChoose;
 

@@ -2813,6 +2813,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get partsOfferLine => '读了几天，你已经了解这些卡片了。在每个主题里，留下想看的部分，其余的拿掉。';
 
   @override
+  String get partsOfferRow => '挑选每个主题中你喜欢的部分';
+
+  @override
   String get partsOfferChoose => '选择部分';
 
   @override

@@ -50,6 +50,29 @@ abstract final class RetentionKnobs {
     fallback: true,
   );
 
+  /// A subject's level crossed, as a screen of its own. Off: the owner, 22
+  /// December 2026 (its papers stood still, and the reader's own level
+  /// already has its screen).
+  static const RemoteFlag subjectUp = RemoteFlag(
+    'retention.subjectUp',
+    fallback: false,
+  );
+
+  /// The week's page rises by itself for a full week alone; off, also the
+  /// first time and when a day off is spent, as it did.
+  static const RemoteFlag weekFullOnly = RemoteFlag(
+    'retention.weekFullOnly',
+    fallback: true,
+  );
+
+  /// How many of the evening's screens may rise one after the other.
+  static const RemoteNumber mostInARow = RemoteNumber(
+    'retention.mostInARow',
+    fallback: 1,
+    min: 0,
+    max: 3,
+  );
+
   /// Days with answers before "you're answering better" can be said.
   static const RemoteNumber improvingDays = RemoteNumber(
     'retention.improvingDays',
@@ -1107,9 +1130,6 @@ abstract final class RetentionEvening {
         ),
       );
 
-  /// At most this many full-screen moments in a row.
-  static const int kMostInARow = 2;
-
   /// Switched off by the tests that watch the plain shelf for longer than
   /// the evening waits (the points told, then the day's end over them).
   static bool enabled = true;
@@ -1136,7 +1156,7 @@ abstract final class RetentionEvening {
     await run(context, app);
   }
 
-  /// Shows what is due, in order, [kMostInARow] at most; anything past that
+  /// Shows what is due, in order, [RetentionKnobs.mostInARow] at most; anything past that
   /// stays due for the next open.
   static Future<void> run(BuildContext context, AppState app) async {
     if (_busy || !enabled) return;
@@ -1166,7 +1186,8 @@ abstract final class RetentionEvening {
   }
 
   static Future<void> _run(BuildContext context, AppState app) async {
-    int left = kMostInARow;
+    int left = RetentionKnobs.mostInARow.value;
+    if (left == 0) return;
     if (!app.dayClosed || yields(context, app)) return;
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final RemoteContext at = _at(app);
@@ -1179,7 +1200,8 @@ abstract final class RetentionEvening {
       left--;
     }
     if (!context.mounted || left == 0) return;
-    if (await SeenLevels.crossed(app) != null) {
+    if (RetentionKnobs.subjectUp.on(at) &&
+        await SeenLevels.crossed(app) != null) {
       if (!context.mounted) return;
       await SeenLevels.showIfCrossed(context, app);
       left--;
@@ -1203,7 +1225,11 @@ abstract final class RetentionEvening {
     final bool full = w.full && prefs.getString(_kWeekFull) != week;
     final bool jolly =
         lastJolly.isNotEmpty && prefs.getString(_kJollySeen) != lastJolly;
-    if (!intro && !full && !jolly) return;
+    if (RetentionKnobs.weekFullOnly.on(at)) {
+      if (!full) return;
+    } else if (!intro && !full && !jolly) {
+      return;
+    }
     await prefs.setBool(_kWeekIntro, true);
     if (w.full) await prefs.setString(_kWeekFull, week);
     await prefs.setString(_kJollySeen, lastJolly);
