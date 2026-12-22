@@ -34,7 +34,8 @@ import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../data/themed_shelves.dart' show shelfHash;
 import '../explore/blocks/core/books_block.dart'
-    show BookCover, bookTitleOf, openBookPage;
+    show BookCover, bookTitleOf, openBookPage, openLibrary;
+import '../explore/blocks/core/learn_block.dart' show openMiniCourses;
 import '../explore/blocks/core/held.dart';
 import '../explore/blocks/core/learn_block.dart' show learnShelf;
 import '../explore/blocks/core/learn_for_block.dart'
@@ -159,7 +160,12 @@ class SkillScreen extends StatefulWidget {
     required this.app,
     required this.skill,
     this.progress = false,
+    this.fromRecord = false,
   });
+
+  /// Whether the library was opened from the record under it, so the way
+  /// to the record is the way back.
+  final bool fromRecord;
 
   final AppState app;
   final Skill skill;
@@ -169,10 +175,10 @@ class SkillScreen extends StatefulWidget {
   /// (from everywhere else: today's cards, its cards, books and courses).
   final bool progress;
 
-  /// How many of the skill's themes have a row of cards on its library.
+  /// How many of the skill's themes the reader's record names.
   static const RemoteNumber kPageTopics = RemoteNumber(
     'skills.pageTopics',
-    fallback: 3,
+    fallback: 6,
     min: 0,
     max: 6,
   );
@@ -197,6 +203,7 @@ class SkillScreen extends StatefulWidget {
           app: app,
           skill: skill,
           progress: from.startsWith('journey'),
+          fromRecord: from == 'skill record',
         ),
       ),
     );
@@ -236,8 +243,8 @@ class SkillScreen extends StatefulWidget {
   /// How wide the skill's mark is at the head of its page.
   static const RemoteNumber kMarkWide = RemoteNumber(
     'skills.markWide',
-    fallback: 72,
-    min: 32,
+    fallback: 44,
+    min: 24,
     max: 120,
   );
 
@@ -260,7 +267,7 @@ class SkillScreen extends StatefulWidget {
   /// Where each part stands on the page, the lowest first; 0 leaves it out.
   static const RemoteNumber kAtToday = RemoteNumber(
     'skills.atToday',
-    fallback: 1,
+    fallback: 0,
     min: 0,
     max: 9,
   );
@@ -444,6 +451,28 @@ class _SkillScreenState extends State<SkillScreen> {
     ],
   );
 
+  /// The name of a shelf, set as Explore sets its own (SectionFrame).
+  Widget _shelfHead(BuildContext context, String name, {Widget? end}) => Row(
+    children: [
+      Expanded(
+        child: Semantics(
+          header: true,
+          child: Text(
+            name,
+            style: AppText.body(
+              size: 19,
+              weight: FontWeight.w700,
+              height: 1.15,
+              spacing: -0.45,
+              color: context.p.ink,
+            ),
+          ),
+        ),
+      ),
+      ?end,
+    ],
+  );
+
   // ── The parts ─────────────────────────────────────────────────────────
 
   List<Widget> _todayPart(BuildContext context) {
@@ -465,7 +494,6 @@ class _SkillScreenState extends State<SkillScreen> {
     final l = context.l10n;
     final int read = deck.where((p) => app.seenIds.contains(p.id)).length;
     if (go == null) return const [];
-    // One button and no list: what is on the page under it is the library.
     return [
       SheetPrimary(
         key: const ValueKey('skill-train'),
@@ -479,27 +507,110 @@ class _SkillScreenState extends State<SkillScreen> {
     ];
   }
 
-  /// The themes the skill is made of, the nearest first, each with its
-  /// cards: no two of one subject in a row where another can stand between.
-  List<(Genre, List<Pill>)> get _topics {
+  /// The themes the skill is made of, each with its cards and the answers
+  /// given on them, right and in all: the ones answered most first.
+  List<(Genre, List<Pill>, int, int)> get _topics {
     final Map<String, List<Pill>> by = {};
     for (final Pill c in _cards) {
-      if (!skill.isCore(c)) continue;
-      (by[c.genre] ??= []).add(c);
+      if (skill.isCore(c)) (by[c.genre] ??= []).add(c);
     }
-    final List<(Genre, List<Pill>)> left = [
+    final Map<String, (int, int)> told = {};
+    for (final Judgement j in app.judgements) {
+      final String? id = j.pillId;
+      final Pill? c = id == null ? null : PillBank.byId(id);
+      if (c == null || !c.isGraded || !by.containsKey(c.genre)) continue;
+      final (int right, int all) = told[c.genre] ?? (0, 0);
+      told[c.genre] = (right + (j.correct ? 1 : 0), all + 1);
+    }
+    final List<(Genre, List<Pill>, int, int)> out = [
       for (final e in by.entries)
         if (genreById(e.key) case final Genre g when e.value.length >= 3)
-          (g, e.value),
-    ]..sort((a, b) => b.$2.length.compareTo(a.$2.length));
-    final List<(Genre, List<Pill>)> out = [];
-    while (left.isNotEmpty && out.length < SkillScreen.kPageTopics.value) {
-      final int at = out.isEmpty
-          ? 0
-          : left.indexWhere((e) => e.$2.first.topic != out.last.$2.first.topic);
-      out.add(left.removeAt(math.max(at, 0)));
-    }
-    return out;
+          (g, e.value, told[e.key]?.$1 ?? 0, told[e.key]?.$2 ?? 0),
+    ];
+    mergeSort(
+      out,
+      compare: (a, b) =>
+          a.$4 != b.$4 ? b.$4.compareTo(a.$4) : b.$2.length - a.$2.length,
+    );
+    return out.take(SkillScreen.kPageTopics.value).toList();
+  }
+
+  /// The themes on the reader's record: how each is going, and its cards a
+  /// tap away.
+  List<Widget> _topicsPart(BuildContext context) {
+    final l = context.l10n;
+    final p = context.p;
+    final topics = _topics;
+    if (topics.isEmpty) return const [];
+    return [
+      _Panel(
+        padding: const EdgeInsets.fromLTRB(18, 18, 12, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _head(context, l.journeyTopics),
+            const SizedBox(height: 4),
+            for (final (int i, (Genre g, List<Pill> cards, int right, int all))
+                in topics.indexed) ...[
+              if (i > 0)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6),
+                  child: SizedBox(
+                    height: 1,
+                    child: ColoredBox(color: p.ink.withValues(alpha: 0.08)),
+                  ),
+                ),
+              Semantics(
+                button: true,
+                child: GestureDetector(
+                  key: ValueKey('skill-topic-${g.id}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => _push(
+                    PillListScreen(
+                      app: app,
+                      title: l.themeOf(g),
+                      line: l.skillName(skill.name),
+                      pills: cards,
+                      source: 'skill cards',
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l.themeOf(g),
+                            style: AppText.body(
+                              size: 16,
+                              weight: FontWeight.w600,
+                              height: 1.2,
+                              color: p.ink,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        if (all > 0)
+                          Text(
+                            l.answersRightOf(right, all),
+                            style: AppText.body(size: 14, color: p.inkMuted),
+                          ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: p.inkMuted,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ];
   }
 
   List<Widget> _movesPart(BuildContext context) {
@@ -508,7 +619,7 @@ class _SkillScreenState extends State<SkillScreen> {
     if (moves.isEmpty) return const [];
     return [
       _Panel(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 4),
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -596,13 +707,29 @@ class _SkillScreenState extends State<SkillScreen> {
     ];
     return [
       if (shelf.isNotEmpty) ...[
-        _head(context, l.learnBooksTitle),
+        _shelfHead(
+          context,
+          l.learnBooksTitle,
+          end: ShelfLink(
+            key: const ValueKey('skill-books-all'),
+            label: l.learnSeeAll,
+            onTap: () => openLibrary(context, app, skill: skill),
+          ),
+        ),
         const SizedBox(height: 14),
         _Bleed(_shelf(shelf)),
       ],
       if (shelf.isNotEmpty && courses.isNotEmpty) const SizedBox(height: 32),
       if (courses.isNotEmpty) ...[
-        _head(context, l.learnCoursesTitle),
+        _shelfHead(
+          context,
+          l.learnCoursesTitle,
+          end: ShelfLink(
+            key: const ValueKey('skill-courses-all'),
+            label: l.learnSeeAll,
+            onTap: () => openMiniCourses(context, app),
+          ),
+        ),
         const SizedBox(height: 14),
         _Bleed(_shelf(courses)),
       ],
@@ -626,52 +753,24 @@ class _SkillScreenState extends State<SkillScreen> {
   List<Widget> _cardsPart(BuildContext context) {
     final l = context.l10n;
     if (_cards.isEmpty || SkillScreen.kPageCards.value <= 0) return const [];
-    final List<(Genre, List<Pill>)> topics = _topics;
-    // General knowledge has no theme of its own: one row of everything.
-    if (topics.isEmpty) {
-      return _cardRow(
-        context,
-        name: l.skillCards,
-        all: _cards,
-        row: _mixed(_cards.take(SkillScreen.kPageCards.value * 3).toList()),
-        id: 'skill-cards',
-      );
-    }
-    return [
-      for (final (int i, (Genre g, List<Pill> cards)) in topics.indexed) ...[
-        if (i > 0) const SizedBox(height: 32),
-        ..._cardRow(
-          context,
-          name: l.themeOf(g),
-          all: cards,
-          row: cards,
-          id: i == 0 ? 'skill-cards' : 'skill-cards-$i',
-        ),
-      ],
+    final List<Pill> near = [
+      for (final Pill c in _cards)
+        if (skill.isCore(c)) c,
     ];
-  }
-
-  List<Widget> _cardRow(
-    BuildContext context, {
-    required String name,
-    required List<Pill> all,
-    required List<Pill> row,
-    required String id,
-  }) {
-    final l = context.l10n;
+    final List<Pill> from = near.length < 4 ? _cards : near;
     return [
-      _head(
+      _shelfHead(
         context,
-        name,
+        l.skillCards,
         end: ShelfLink(
-          key: ValueKey('$id-all'),
+          key: const ValueKey('skill-cards-all'),
           label: l.learnSeeAll,
           onTap: () => _push(
             PillListScreen(
               app: app,
-              title: name,
+              title: l.skillName(skill.name),
               line: l.skillLine(skill.name),
-              pills: all,
+              pills: _cards,
               source: 'skill cards',
             ),
           ),
@@ -680,15 +779,18 @@ class _SkillScreenState extends State<SkillScreen> {
       const SizedBox(height: 14),
       _Bleed(
         TileRow(
-          key: ValueKey(id),
+          key: const ValueKey('skill-cards'),
           size: TileSize.m,
-          pills: row.take(SkillScreen.kPageCards.value).toList(),
+          // Drawn from three times as many, so one subject does not fill it.
+          pills: _mixed(from.take(SkillScreen.kPageCards.value * 3).toList())
+              .take(SkillScreen.kPageCards.value)
+              .toList(),
           isRead: (c) => app.seenIds.contains(c.id),
           onOpen: (shelf, c) => openDeckViewer(
             context,
             app,
             shelf,
-            name,
+            l.skillName(skill.name),
             initialIndex: shelf.indexOf(c),
             countsAsRead: true,
             source: 'skill',
@@ -719,6 +821,7 @@ class _SkillScreenState extends State<SkillScreen> {
             final List<(int, List<Widget> Function(BuildContext))> parts = [
               if (library) (SkillScreen.kAtToday.value, _todayPart),
               if (record) (SkillScreen.kAtMoves.value, _movesPart),
+              if (record) (SkillScreen.kAtMoves.value, _topicsPart),
               if (library)
                 (
                   math.max(
@@ -732,20 +835,18 @@ class _SkillScreenState extends State<SkillScreen> {
             mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
             return _pinned(
               context,
-              title: library ? null : _RecordTitle(skill: skill),
+              title: _SkillMark(skill: skill),
               (context, top) => ListView(
-                padding: EdgeInsets.fromLTRB(
-                  0,
-                  top + (library ? 4 : 14),
-                  0,
-                  safe.bottom + 40,
-                ),
+                padding: EdgeInsets.fromLTRB(0, top + 8, 0, safe.bottom + 40),
                 children: _inset([
-                  if (library) _SkillHead(skill: skill, cards: _cards.length),
+                  _SkillName(skill: skill),
+                  const SizedBox(height: 24),
                   if (record) ...[
                     if (library) const SizedBox(height: 24),
-                    _Panel(
+                    // Lit in the skill's colour, as the tile that opened it.
+                    Container(
                       padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+                      decoration: skillGround(context, skill, radius: 22),
                       child: _ScorePanel(standing: s, score: s.score),
                     ),
                   ],
@@ -755,12 +856,27 @@ class _SkillScreenState extends State<SkillScreen> {
                       SizedBox(
                         height: library
                             ? identical(part, parts.first.$2)
-                                  ? 22
+                                  ? 0
                                   : 32
                             : 8,
                       ),
                       ...shown,
                     ],
+                  if (library && two) ...[
+                    const SizedBox(height: 32),
+                    _PageLink(
+                      key: const ValueKey('skill-record'),
+                      title: context.l10n.yourJourney,
+                      onTap: () => widget.fromRecord
+                          ? Navigator.of(context).pop()
+                          : SkillScreen.open(
+                              context,
+                              app,
+                              skill,
+                              from: 'journey skill',
+                            ),
+                    ),
+                  ],
                   if (record && two) ...[
                     const SizedBox(height: 8),
                     _PageLink(
@@ -821,99 +937,48 @@ Color skillInk(Skill skill) => skill.colour.computeLuminance() > 0.32
     ? const Color(0xFF15130F)
     : Colors.white;
 
-/// The head of a skill's library, as a book's page opens: the mark where
-/// the cover would be, the name, what it is for and how many cards it has.
-class _SkillHead extends StatelessWidget {
-  const _SkillHead({required this.skill, required this.cards});
+/// The mark of a skill at the head of its two pages, level with the way
+/// back; its name stands under it ([_SkillName]).
+class _SkillMark extends StatelessWidget {
+  const _SkillMark({required this.skill});
 
   final Skill skill;
-  final int cards;
 
   @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final l = context.l10n;
-    return Column(
-      children: [
-        CustomPaint(
-          size: Size.square(SkillScreen.kMarkWide.value.toDouble()),
-          painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 0.85),
-        ),
-        const SizedBox(height: 16),
-        Semantics(
-          header: true,
-          child: Text(
-            l.skillName(skill.name),
-            textAlign: TextAlign.center,
-            style: AppText.display(
-              size: 28,
-              weight: FontWeight.w600,
-              height: 1.1,
-              spacing: -0.7,
-              color: p.ink,
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Text(
-            l.skillLine(skill.name),
-            textAlign: TextAlign.center,
-            style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          l.nCards(cards),
-          style: AppText.body(
-            size: 13.5,
-            weight: FontWeight.w700,
-            color: p.inkMuted,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    // As wide as the way back on the other side, so it stands in the middle.
+    padding: const EdgeInsetsDirectional.only(end: 52),
+    child: Center(
+      child: CustomPaint(
+        size: Size.square(SkillScreen.kMarkWide.value.toDouble()),
+        painter: SkillGlyph(skill, skill.mark(context.p.isDark), weight: 1),
+      ),
+    ),
+  );
 }
 
-/// The name of a skill beside the way back, as Your journey sets its own.
-class _RecordTitle extends StatelessWidget {
-  const _RecordTitle({required this.skill});
+class _SkillName extends StatelessWidget {
+  const _SkillName({required this.skill});
 
   final Skill skill;
 
   @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: FitText(
-              context.l10n.skillName(skill.name),
-              maxLines: 1,
-              minSize: 16,
-              style: AppText.display(
-                size: 26,
-                weight: FontWeight.w600,
-                height: 1.1,
-                spacing: -0.6,
-                color: p.ink,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        CustomPaint(
-          size: const Size.square(32),
-          painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 1.1),
-        ),
-        const SizedBox(width: 6),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: FitText(
+      context.l10n.skillName(skill.name),
+      maxLines: 2,
+      minSize: 20,
+      textAlign: TextAlign.center,
+      style: AppText.display(
+        size: 32,
+        weight: FontWeight.w600,
+        height: 1.1,
+        spacing: -0.8,
+        color: context.p.ink,
+      ),
+    ),
+  );
 }
 
 /// A box of the reader's record, as Your journey draws its own.
@@ -1163,6 +1228,19 @@ class _LadderPainter extends CustomPainter {
       for (int i = 1; i < days.length; i++) {
         line.lineTo(point(i).dx, point(i).dy);
       }
+      // Its colour falls away under the line.
+      canvas.drawPath(
+        Path.from(line)
+          ..lineTo(point(days.length - 1).dx, foot)
+          ..lineTo(point(0).dx, foot)
+          ..close(),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [tone.withValues(alpha: 0.32), tone.withValues(alpha: 0)],
+          ).createShader(Rect.fromLTRB(0, top, size.width, foot)),
+      );
       canvas.drawPath(
         line,
         Paint()
@@ -1273,20 +1351,9 @@ class _MovesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
     final Principle? blind = _blind;
     return Column(
-      children: [
-        for (final (int i, _Move m) in moves.indexed) ...[
-          if (i > 0)
-            SizedBox(
-              height: 1,
-              width: double.infinity,
-              child: ColoredBox(color: p.ink.withValues(alpha: 0.13)),
-            ),
-          _row(context, m, blind),
-        ],
-      ],
+      children: [for (final _Move m in moves) _row(context, m, blind)],
     );
   }
 
@@ -1303,7 +1370,7 @@ class _MovesPanel extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => onTap(m),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 15),
+          padding: const EdgeInsets.symmetric(vertical: 11),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -1336,34 +1403,33 @@ class _MovesPanel extends StatelessWidget {
                   ],
                 ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                m.move == blind ? l.readBlind : moveLine(l, m.move),
-                style: AppText.body(
-                  size: 14,
-                  height: 1.35,
-                  weight: m.move == blind ? FontWeight.w700 : FontWeight.w400,
-                  color: m.move == blind ? tone : p.inkMuted,
-                ),
-              ),
-              // The last answers, one mark each: right in the skill's colour.
-              if (n > 0) ...[
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    for (final bool ok in given.skip(math.max(0, n - 12)))
-                      Container(
-                        width: 9,
-                        height: 9,
-                        margin: const EdgeInsetsDirectional.only(end: 6),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: ok ? tone : p.ink.withValues(alpha: 0.2),
-                        ),
-                      ),
-                  ],
+              if (m.move == blind) ...[
+                const SizedBox(height: 3),
+                Text(
+                  l.readBlind,
+                  style: AppText.body(
+                    size: 14,
+                    weight: FontWeight.w700,
+                    color: tone,
+                  ),
                 ),
               ],
+              const SizedBox(height: 11),
+              // How much of it is answered right, at a glance.
+              ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: SizedBox(
+                  height: 5,
+                  child: ColoredBox(
+                    color: p.ink.withValues(alpha: 0.1),
+                    child: FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      widthFactor: n == 0 ? 0 : right / n,
+                      child: ColoredBox(color: tone),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

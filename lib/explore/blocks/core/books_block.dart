@@ -1615,11 +1615,17 @@ class _BookDoneState extends State<BookDone> {
 }
 
 /// Opens the library: every book, covers in a grid.
-Future<void> openLibrary(BuildContext context, AppState app, {String? weekly}) {
+/// [skill]'s books stand first, where it is opened from a skill's page.
+Future<void> openLibrary(
+  BuildContext context,
+  AppState app, {
+  String? weekly,
+  Skill? skill,
+}) {
   Analytics.capture('books library opened', {'is_plus': app.isPlus});
   return Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => LibraryScreen(app: app, weekly: weekly),
+      builder: (_) => LibraryScreen(app: app, weekly: weekly, skill: skill),
     ),
   );
 }
@@ -1628,9 +1634,12 @@ Future<void> openLibrary(BuildContext context, AppState app, {String? weekly}) {
 /// weekly turn, each with its cover, how far the reader has read, a tick
 /// when read whole and a lock where Astute+ opens it.
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, required this.app, this.weekly});
+  const LibraryScreen({super.key, required this.app, this.weekly, this.skill});
 
   final AppState app;
+
+  /// The skill whose books open the shelves, before the reader's own.
+  final Skill? skill;
   final String? weekly;
 
   /// Whether a book not paid for carries a lock on its cover (1) or not
@@ -1759,6 +1768,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 }
 
                 final l = context.l10n;
+                if (widget.skill case final Skill s) {
+                  group(l.skillName(s.name), (b) => bookTrains(b, s));
+                }
                 if (forYou) {
                   group(l.libraryForYou, (b) => isBookFor(b, app.aims));
                 }

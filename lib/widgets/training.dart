@@ -23,7 +23,8 @@ import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
 import '../screens/skills_hub_screen.dart'
-    show SkillScreen;
+    show SkillScreen, skillGround;
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
@@ -333,6 +334,14 @@ class TrainingChapter extends StatelessWidget {
 
   final AppState app;
 
+  /// Whether the strong point and the blind spot stand under the scores:
+  /// off, each skill's record says it where it can be acted on (owner, 22
+  /// December 2026: the chapter was too long).
+  static const RemoteFlag kReading = RemoteFlag(
+    'skills.reading',
+    fallback: false,
+  );
+
   /// Whether the skills follow the score: false for the looks of What to
   /// learn that have none (lib/widgets/learn_looks.dart), where the chapter
   /// is the Astute score, its line over the month and its level.
@@ -413,9 +422,11 @@ class TrainingChapter extends StatelessWidget {
             onTap: () => SkillScreen.open(context, app, s, from: 'journey'),
             child: Semantics(
               button: true,
-              child: _Panel(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 15, 10, 15)
-                    .resolve(Directionality.of(context)),
+              // Lit in its own colour: what the reader is getting better at
+              // stands out from the others (owner, 22 December 2026).
+              child: Container(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 13, 10, 13),
+                decoration: skillGround(context, s, radius: 22),
                 child: _SkillRow(skill: s, score: book.of(s)),
               ),
             ),
@@ -504,7 +515,7 @@ class TrainingChapter extends StatelessWidget {
         ],
         // Under the scores, in the owner's mix, the reading of the answers:
         // where the reader sees clearly, and their blind spot.
-        if (DebugLooks.learnPicked == LearnLook.mix) ...[
+        if (kReading.on(app.remoteHere) && DebugLooks.learnPicked == LearnLook.mix) ...[
           const SizedBox(height: 8),
           SkillsReading(
             best: ranked.isEmpty ? null : ranked.first,

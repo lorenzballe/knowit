@@ -219,6 +219,8 @@ The knobs this build reads:
 | `retention.subjectUp` | switch | on | — | a subject's new title (Keen, Expert, Scholar, Master), as a screen of its own in the evening | `lib/retention/retention_live.dart` |
 | `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
+| `skills.reading` | switch | off | — | the strong point and the blind spot stand under the scores in Your journey | `TrainingChapter.kReading` (lib/widgets/training.dart) |
+| `firstRun.lights` | switch | on | — | the subjects' and the skills' pages of the first run have the welcome's lights behind them, in the colours picked | `FirstRunLights.kEverywhere` (lib/screens/personalize_screen.dart) |
 | `skills.twoPages` | switch | on | — | a skill has two pages, its library (from Explore) and the reader's record (from Your journey); off, one page holds both | `SkillScreen.kTwoPages` (lib/screens/skills_hub_screen.dart) |
 | `weekGoal.nudge` | switch | on | — | the evening-before reminder, when the week still needs the next day | `lib/retention/weekly_goal.dart` |
 | `less.hint` | switch | on | — | whether the swipe-down hint ("Not interested?") may show at all | `lib/state/app_state.dart` |
@@ -288,13 +290,13 @@ The knobs this build reads:
 | `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageBooks` | number | 8 | 0 to 12 | how many books a skill's page shows before See all; 0 shows none | `SkillScreen.kPageBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageCourses` | number | 8 | 0 to 12 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
-| `skills.atToday` | number | 1 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |
+| `skills.atToday` | number | 0 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |
 | `skills.atMoves` | number | 2 | 0 to 9 | where What it trains stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtMoves` (lib/screens/skills_hub_screen.dart) |
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowTall` | number | 196 | 110 to 300 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
-| `skills.markWide` | number | 72 | 32 to 120 | how wide the mark of a skill is drawn at the head of its page | `SkillScreen.kMarkWide` (lib/screens/skills_hub_screen.dart) |
-| `skills.pageTopics` | number | 3 | 0 to 6 | how many of a skill's themes have a row of cards on its library; 0, one row of them all | `SkillScreen.kPageTopics` (lib/screens/skills_hub_screen.dart) |
+| `skills.markWide` | number | 44 | 24 to 120 | how wide the mark of a skill is drawn at the head of its pages | `SkillScreen.kMarkWide` (lib/screens/skills_hub_screen.dart) |
+| `skills.pageTopics` | number | 6 | 0 to 6 | how many of a skill's themes the reader's record names; 0, none | `SkillScreen.kPageTopics` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
 | `skills.lineTall` | number | 150 | 0 to 240 | how tall the month's line against the levels is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |

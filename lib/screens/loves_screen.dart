@@ -11,7 +11,7 @@ import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
-import 'personalize_screen.dart' show FirstRunHeader;
+import 'personalize_screen.dart' show FirstRunHeader, FirstRunLights;
 import '../widgets/ui.dart' show BackCircle, SkipCorner;
 import 'mix_screen.dart';
 
@@ -50,11 +50,15 @@ class LovesScreen extends StatefulWidget {
     this.onBack,
     this.last = true,
     this.page = 4,
+    this.lights = true,
     this.count = 6,
   });
 
   /// Which question of the first run it is, of how many: the dots.
   final int page;
+
+  /// Whether the questions' lights stand behind it too.
+  final bool lights;
   final int count;
 
   /// The subjects picked, by topic key, in the order they were picked:
@@ -102,7 +106,7 @@ class _LovesScreenState extends State<LovesScreen> {
   ].take(kMostLoved).toList();
 
   /// True for a moment after a fourth subject was tapped: the line under
-  /// the grid says three is the most.
+  /// the title says three is the most.
   bool _full = false;
   Timer? _fullTimer;
 
@@ -148,16 +152,29 @@ class _LovesScreenState extends State<LovesScreen> {
       child: Scaffold(
         key: const ValueKey('loves-page'),
         backgroundColor: Colors.black,
-        body: large
-            ? LayoutBuilder(
-                builder: (context, box) => SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: box.maxHeight),
-                    child: _page(context, safe, scrolls: true),
-                  ),
-                ),
-              )
-            : _page(context, safe, scrolls: false),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            // The questions' lights, taking the colours picked.
+            if (!widget.editing && widget.lights)
+              FirstRunLights(
+                colors: FirstRunLights.of([
+                  for (final String key in _picked)
+                    _subjects.firstWhere((s) => s.key == key).color,
+                ]),
+              ),
+            large
+                ? LayoutBuilder(
+                    builder: (context, box) => SingleChildScrollView(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(minHeight: box.maxHeight),
+                        child: _page(context, safe, scrolls: true),
+                      ),
+                    ),
+                  )
+                : _page(context, safe, scrolls: false),
+          ],
+        ),
       ),
     );
   }
@@ -212,12 +229,17 @@ class _LovesScreenState extends State<LovesScreen> {
         ),
         const SizedBox(height: 7),
         Text(
-          widget.editing ? l.lovesEditLine : l.lovesLine,
+          // Three is the most: said here, only when a fourth is tapped.
+          _full
+              ? l.lovesFull
+              : widget.editing
+              ? l.lovesEditLine
+              : l.lovesLine,
           key: const ValueKey('loves-line'),
           style: AppText.body(
             size: 15,
             height: 1.4,
-            color: Colors.white.withValues(alpha: 0.62),
+            color: Colors.white.withValues(alpha: _full ? 0.9 : 0.62),
           ),
         ),
         if (!english && !widget.editing) ...[
@@ -241,20 +263,6 @@ class _LovesScreenState extends State<LovesScreen> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 14),
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          child: Text(
-            _full ? l.lovesFull : l.lovesCount(_picked.length),
-            key: ValueKey(_full ? 'full' : 'count-${_picked.length}'),
-            textAlign: TextAlign.center,
-            style: AppText.body(
-              size: 12,
-              weight: FontWeight.w500,
-              color: Colors.white.withValues(alpha: _full ? 0.78 : 0.42),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
         FirstRunButton(
           key: const ValueKey('loves-done'),
           label: widget.editing

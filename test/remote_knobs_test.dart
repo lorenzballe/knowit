@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
+import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights;
+import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
@@ -125,6 +127,8 @@ final List<Object> _declared = [
   NewsField.kScrim,
   NewsField.kLift,
   NewsStoryPicture.kHeight,
+  FirstRunLights.kEverywhere,
+  TrainingChapter.kReading,
   AppState.kPushAskFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,

@@ -98,7 +98,7 @@ void main() {
     // cards last.
     // From anywhere but Your journey, the library: no score on it.
     expect(find.byKey(const ValueKey('skill-steps')), findsNothing);
-    expect(find.byKey(const ValueKey('skill-train')), findsOneWidget);
+    expect(find.byKey(const ValueKey('skill-train')), findsNothing);
     expect(find.textContaining('0 of 5'), findsNothing);
     final Finder page = find
         .descendant(
@@ -155,11 +155,11 @@ void main() {
         home: SkillsSheet.firstRun(app: app!, onDone: () => on++),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
     await tester.tap(find.text('Skip'));
     expect(on, 1);
     await tester.tap(find.byKey(const ValueKey('profile-skills-critical')));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 2));
     expect(app.skills, ['critical']);
     await tester.tap(find.text('Start reading'));
     expect(on, 2);

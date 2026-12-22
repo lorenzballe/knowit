@@ -271,11 +271,11 @@ void main() {
       );
       expect(b.dy, a.dy, reason: 'two to a row');
       expect(b.dx, greaterThan(a.dx));
-      // As it ships, the owner's mix: the reading of the answers under the
-      // scores, where the reader sees clearly and their blind spot.
+      // The chapter ends there: the strong point and the blind spot are on
+      // each skill's record.
       expect(
         find.byKey(const ValueKey('profile-skills-reading')),
-        findsOneWidget,
+        findsNothing,
       );
       await tester.tap(find.byKey(const ValueKey('training-change')));
       await tester.pumpAndSettle();

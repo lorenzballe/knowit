@@ -1841,6 +1841,7 @@ class _AstutoRootState extends State<AstutoRoot> {
           onSkip: () => _lovesAnswered(const [], by: 'skip'),
           // Start reading only where the reading starts.
           last: _contact || _nextStep('loves') == null,
+          lights: FirstRunLights.kEverywhere.on(_app.remoteHere),
           page: _contact ? 0 : OnboardingRemote.pagesFor().length,
           count: _contact
               ? 1

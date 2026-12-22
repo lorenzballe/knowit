@@ -24,7 +24,8 @@ import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../screens/mix_screen.dart' show FirstRunButton;
-import '../screens/personalize_screen.dart' show FirstRunHeader;
+import '../screens/personalize_screen.dart'
+    show FirstRunHeader, FirstRunIn, FirstRunLights;
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
@@ -109,6 +110,36 @@ class SkillsSheet extends StatelessWidget {
           child: Builder(builder: _page),
         );
 
+  /// The list under the page's head: the app's own soft header from Profile;
+  /// in the first run it fades out under the dots, the lights left whole.
+  Widget _runUnder(
+    BuildContext context, {
+    required bool first,
+    required Widget Function(BuildContext context, double top) builder,
+  }) {
+    if (!first) {
+      return BackHeaderPage(
+        header: Row(
+          children: [
+            BackCircle(onPressed: () => Navigator.of(context).maybePop()),
+          ],
+        ),
+        builder: builder,
+      );
+    }
+    final double head = math.max(MediaQuery.paddingOf(context).top, 12) + 4;
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (box) => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: const [Color(0x00000000), Color(0xFF000000)],
+        stops: [(head + 34) / box.height, (head + 52) / box.height],
+      ).createShader(box),
+      child: builder(context, 0),
+    );
+  }
+
   Widget _page(BuildContext context) {
     final l = context.l10n;
     final p = context.p;
@@ -119,20 +150,26 @@ class SkillsSheet extends StatelessWidget {
       backgroundColor: p.surface,
       body: Stack(
         children: [
+          // The questions' lights, taking the colours picked.
+          if (on != null && FirstRunLights.kEverywhere.on(app.remoteHere))
+            Positioned.fill(
+              child: ListenableBuilder(
+                listenable: app,
+                builder: (context, _) => FirstRunLights(
+                  colors: FirstRunLights.of([
+                    for (final String k in app.skills)
+                      if (Skill.of(k) case final Skill s) s.colour,
+                  ]),
+                ),
+              ),
+            ),
           // The page runs up under the way back to the top of the screen,
           // going soft there, as Tune your mix does (BackHeaderPage), and
           // down under Done, which floats on a soft fade of the page.
           Positioned.fill(
-            child: BackHeaderPage(
-              header: on == null
-                  ? Row(
-                      children: [
-                        BackCircle(
-                          onPressed: () => Navigator.of(context).maybePop(),
-                        ),
-                      ],
-                    )
-                  : const SizedBox.shrink(),
+            child: _runUnder(
+              context,
+              first: on != null,
               builder: (context, top) => ListView(
                 key: const ValueKey('profile-skills-list'),
                 padding: EdgeInsets.fromLTRB(
@@ -176,8 +213,11 @@ class SkillsSheet extends StatelessWidget {
                   const SizedBox(height: 24),
                   ListenableBuilder(
                     listenable: app,
-                    builder: (context, _) =>
-                        SkillRows(picked: app.skills, onTap: _toggle),
+                    builder: (context, _) => SkillRows(
+                      picked: app.skills,
+                      onTap: _toggle,
+                      arrive: on != null,
+                    ),
                   ),
                 ],
               ),
@@ -386,7 +426,16 @@ class SkillsReading extends StatelessWidget {
 /// go below four fifths of it, under them instead, the row's whole width
 /// theirs.
 class SkillRows extends StatelessWidget {
-  const SkillRows({super.key, required this.picked, required this.onTap});
+  const SkillRows({
+    super.key,
+    required this.picked,
+    required this.onTap,
+    this.arrive = false,
+  });
+
+  /// Whether the rows come up one after the other, as the questions of the
+  /// first run do.
+  final bool arrive;
 
   final List<String> picked;
   final ValueChanged<Skill> onTap;
@@ -445,19 +494,28 @@ class SkillRows extends StatelessWidget {
       final double lineSize = stacked
           ? fit(lines, SkillRow.lineStyle, under, SkillRow.largestLine, 7) ?? 7
           : line;
+      Widget come(int i, Widget row) => arrive
+          ? FirstRunIn(
+              delay: Duration(milliseconds: 80 + 55 * i),
+              child: row,
+            )
+          : row;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final (int i, Skill s) in Skill.values.indexed) ...[
             if (i > 0) const SizedBox(height: gap),
-            SkillRow(
-              key: ValueKey('profile-skills-${s.name}'),
-              skill: s,
-              on: picked.contains(s.name),
-              onTap: () => onTap(s),
-              nameSize: nameSize,
-              lineSize: lineSize,
-              stacked: stacked,
+            come(
+              i,
+              SkillRow(
+                key: ValueKey('profile-skills-${s.name}'),
+                skill: s,
+                on: picked.contains(s.name),
+                onTap: () => onTap(s),
+                nameSize: nameSize,
+                lineSize: lineSize,
+                stacked: stacked,
+              ),
             ),
           ],
         ],
