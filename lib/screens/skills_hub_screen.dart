@@ -1487,6 +1487,128 @@ BoxDecoration skillGround(
   );
 }
 
+/// A skill in Explore's row, quiet: its mark, its name, the level reached
+/// and how far along it is. The colour is kept for the mark and the line, on
+/// a deep shade of it ([deep]) or on the page's own panel, so a dozen side
+/// by side read as one set and not as a dozen posters.
+class SkillPlate extends StatelessWidget {
+  const SkillPlate({
+    super.key,
+    required this.standing,
+    required this.deep,
+    required this.onTap,
+  });
+
+  final SkillStanding standing;
+  final bool deep;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.p;
+    final Skill skill = standing.skill;
+    final Color ink = deep ? Colors.white : p.ink;
+    final Color tone = skill.mark(deep || p.isDark);
+    Color shade(double by) => Color.lerp(const Color(0xFF0B0B0D), tone, by)!;
+    final int steps = kScoreLevels.length;
+    final int at = standing.answersLeft > 0 ? 0 : standing.level;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            color: deep ? null : p.surfaceRaised,
+            gradient: deep
+                ? LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [shade(0.34), shade(0.17)],
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(26),
+            boxShadow: deep ? null : cardShadow(p),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomPaint(
+                size: const Size.square(32),
+                painter: SkillGlyph(skill, tone, weight: 1.6),
+              ),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.bottomStart,
+                  child: FitText(
+                    context.l10n.skillName(skill.name),
+                    maxLines: 3,
+                    minSize: 13,
+                    wholeWords: true,
+                    style: AppText.display(
+                      size: 21,
+                      weight: FontWeight.w600,
+                      height: 1.1,
+                      spacing: -0.5,
+                      color: ink,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              ExcludeSemantics(
+                child: Row(
+                  children: [
+                    for (int i = 0; i < steps; i++) ...[
+                      if (i > 0) const SizedBox(width: 3),
+                      Expanded(
+                        child: Container(
+                          height: 3,
+                          decoration: BoxDecoration(
+                            color: i <= at ? tone : ink.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 9),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      standing.name(context),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(
+                        size: 13,
+                        weight: FontWeight.w500,
+                        color: ink.withValues(alpha: 0.68),
+                      ),
+                    ),
+                  ),
+                  if (standing.score.answers > 0)
+                    Text(
+                      scoreNumber(context, standing.score.now),
+                      style: AppText.body(
+                        size: 13,
+                        weight: FontWeight.w700,
+                        color: ink,
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// A skill as a card of its own flat colour: its mark, its name and, where
 /// there is room, what it is for. Explore's row and the page of them all.
 class SkillTile extends StatelessWidget {

@@ -293,6 +293,7 @@ The knobs this build reads:
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowTall` | number | 196 | 110 to 260 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
+| `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
 | `skills.lineTall` | number | 72 | 0 to 140 | how tall the month line is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
 | `list.tileTall` | number | 184 | 150 to 280 | how tall two cards side by side are on a See all of cards; a longer question grows its pair | `PillListScreen.kTall` (lib/screens/pill_list_screen.dart) |

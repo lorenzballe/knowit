@@ -82,6 +82,7 @@ final List<Object> _declared = [
   CardPathScreen.kLook,
   SkillScreen.kPageCards,
   SkillsRowBlock.kTall,
+  SkillsRowBlock.kLook,
   SkillScreen.kDayCards,
   SkillScreen.kPageBooks,
   SkillScreen.kPageCourses,
