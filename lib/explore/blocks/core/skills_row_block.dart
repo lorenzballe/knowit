@@ -6,11 +6,13 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../data/skill_scores.dart';
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../screens/skills_hub_screen.dart'
-    show SkillScreen, SkillTile, SkillsPage;
+    show SkillScreen, SkillStanding, SkillTile, SkillsPage;
 import '../../../remote/knobs.dart';
+import '../../../widgets/skill_score.dart' show scoreBookOf;
 import '../../../widgets/explore/first_shelves.dart' show ShelfFrame;
 import '../../../widgets/training.dart' show pickedSkills;
 import '../../explore_block.dart';
@@ -22,7 +24,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
   /// How tall a skill's card is in the row.
   static const RemoteNumber kTall = RemoteNumber(
     'skills.rowTall',
-    fallback: 148,
+    fallback: 172,
     min: 110,
     max: 220,
   );
@@ -41,6 +43,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
       ...pickedSkills(host.app),
       ...Skill.values,
     }.toList();
+    final ScoreBook scores = scoreBookOf(host.app);
     final double tall =
         kTall.value * MediaQuery.textScalerOf(context).scale(10) / 10;
     return ShelfFrame(
@@ -60,11 +63,12 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
           itemCount: skills.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
           itemBuilder: (context, i) => SizedBox(
-            width: tall * 0.92,
+            width: tall * 0.86,
             child: SkillTile(
               key: ValueKey('skills-row-${skills[i].name}'),
               skill: skills[i],
               lined: false,
+              standing: SkillStanding(skills[i], scores.of(skills[i])),
               onTap: () => SkillScreen.open(
                 context,
                 host.app,
