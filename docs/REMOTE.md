@@ -296,6 +296,8 @@ The knobs this build reads:
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowTall` | number | 196 | 110 to 300 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
 | `skills.markWide` | number | 44 | 24 to 120 | how wide the mark of a skill is drawn at the head of its pages | `SkillScreen.kMarkWide` (lib/screens/skills_hub_screen.dart) |
+| `skills.markLine` | number | 190 | 80 to 260 | how thick that mark is drawn, in hundredths of a unit | `SkillScreen.kMarkLine` (lib/screens/skills_hub_screen.dart) |
+| `skills.light` | number | 0 | 0 to 70 | how strong the light of the skill's colour is at the head of its pages; 0, none | `SkillScreen.kLight` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageTopics` | number | 6 | 0 to 6 | how many of a skill's themes the reader's record names; 0, none | `SkillScreen.kPageTopics` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
 | `skills.lineTall` | number | 150 | 0 to 240 | how tall the month's line against the levels is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |

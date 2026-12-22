@@ -68,7 +68,7 @@ class SkillBadge extends StatelessWidget {
       child: Center(
         child: CustomPaint(
           size: Size.square(size * 0.76),
-          painter: SkillGlyph(skill, skill.mark(p.isDark)),
+          painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 1.7),
         ),
       ),
     );

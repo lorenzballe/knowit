@@ -1011,7 +1011,9 @@ void main() {
 
       // A little way down, the way back goes up with the title, point for
       // point: it is part of the page.
-      await tester.drag(page, const Offset(0, -40));
+      // From the title: a finger on a skill, which takes taps, gives the
+      // page the first points of the way to tell a tap from a drag.
+      await tester.dragFrom(tester.getCenter(title), const Offset(0, -40));
       await tester.pumpAndSettle();
       expect(tester.getCenter(title).dy, closeTo(titleAt - 40, 1));
       expect(tester.getTopLeft(back).dy, closeTo(backAt.dy - 40, 1));
@@ -1020,7 +1022,7 @@ void main() {
       // Further down it has gone with the page: the page is all content.
       // Out of sight, it waits unseen in its place, where Apple's glass is
       // never put back on the screen under the status bar.
-      await tester.drag(page, const Offset(0, -600));
+      await tester.dragFrom(const Offset(4, 400), const Offset(0, -600));
       await tester.pumpAndSettle();
       expect(scrolled(tester).pixels, closeTo(640, 1));
       expect(shown(), QuickReturn.unseen);
