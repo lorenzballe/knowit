@@ -130,8 +130,8 @@ class SkillGlyph extends CustomPainter {
       ..color = colour
       ..style = PaintingStyle.stroke
       ..strokeWidth = weight
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
+      ..strokeCap = StrokeCap.butt
+      ..strokeJoin = StrokeJoin.miter;
     final Paint fill = Paint()..color = colour;
     void poly(List<Offset> points, {bool close = false}) {
       final Path path = Path()..moveTo(points.first.dx, points.first.dy);

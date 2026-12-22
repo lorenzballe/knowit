@@ -722,7 +722,7 @@ class _SkillHead extends StatelessWidget {
             // The skill's mark, beside its name and no louder.
             CustomPaint(
               size: Size.square(mark),
-              painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 1.1),
+              painter: SkillGlyph(skill, skill.mark(p.isDark), weight: 0.85),
             ),
           ],
         ),
@@ -1654,7 +1654,7 @@ class SkillPlate extends StatelessWidget {
                 children: [
                   CustomPaint(
                     size: const Size.square(50),
-                    painter: SkillGlyph(skill, tone, weight: 1.1),
+                    painter: SkillGlyph(skill, tone, weight: 0.85),
                   ),
                   Expanded(
                     child: Align(

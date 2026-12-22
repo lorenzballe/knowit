@@ -11,6 +11,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
+        debugShowCheckedModeBanner: false,
         home: ColoredBox(
           color: const Color(0xFF121214),
           child: Wrap(
@@ -20,7 +21,7 @@ void main() {
                   padding: const EdgeInsets.all(30),
                   child: CustomPaint(
                     size: const Size.square(190),
-                    painter: SkillGlyph(s, s.colour, weight: 1.1),
+                    painter: SkillGlyph(s, s.colour, weight: 0.85),
                   ),
                 ),
             ],
