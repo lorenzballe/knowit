@@ -118,6 +118,22 @@ void main() {
         scrollable: page,
       );
     }
+    // Your journey is Astute+'s: locked on the free plan, open with it.
+    final Finder door = find.byKey(const ValueKey('skill-record'));
+    Finder on(IconData icon) =>
+        find.descendant(of: door, matching: find.byIcon(icon));
+    await tester.scrollUntilVisible(door, 200, scrollable: page);
+    expect(on(Icons.lock_rounded), findsOneWidget);
+    await tester.runAsync(() => app.applyEntitlement(true));
+    await tester.pumpAndSettle();
+    expect(on(Icons.lock_rounded), findsNothing);
+    await tester.ensureVisible(door);
+    await tester.pumpAndSettle();
+    await tester.tap(door);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('skill-steps')), findsOneWidget);
+    Navigator.of(tester.element(find.byType(SkillScreen).last)).pop();
+    await tester.pumpAndSettle();
     // From Your journey, the record, with the library a tap away.
     SkillScreen.open(
       tester.element(find.byType(SkillScreen)),

@@ -270,11 +270,23 @@ void main() {
     }
     await _settle(tester, 12);
     await _take(tester, 'numbers-later');
+    final TestGesture finger = await tester.startGesture(
+      tester.getCenter(find.byKey(const ValueKey('skill-month'))),
+    );
+    await finger.moveBy(const Offset(-30, 0));
+    await finger.moveBy(const Offset(-10, 0));
+    await _settle(tester, 2);
+    await _take(tester, 'numbers-day');
+    await finger.up();
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     SkillScreen.open(c, app, Skill.numbers, from: 'x');
     await _settle(tester, 12);
     await _take(tester, 'library-later');
+    await tester.runAsync(() => app.applyEntitlement(true));
+    await _settle(tester, 4);
+    await _take(tester, 'library-plus');
+    await tester.runAsync(() => app.applyEntitlement(false));
     Navigator.of(c).popUntil((r) => r.isFirst);
     await _settle(tester, 12);
     await _take(tester, 'explore-later');

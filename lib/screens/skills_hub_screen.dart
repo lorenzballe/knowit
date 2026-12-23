@@ -12,6 +12,7 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/foundation.dart' show mergeSort;
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ import '../widgets/sheet_actions.dart' show SheetPrimary;
 import '../widgets/skill_score.dart';
 import '../widgets/training.dart' show pickedSkills;
 import '../widgets/fit_text.dart' show FitText;
+import '../widgets/premium.dart' show requirePlus;
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'card_path_screen.dart';
@@ -266,10 +268,18 @@ class SkillScreen extends StatefulWidget {
     max: 120,
   );
 
+  /// How large the score is written over its month.
+  static const RemoteNumber kScoreSize = RemoteNumber(
+    'skills.scoreSize',
+    fallback: 88,
+    min: 48,
+    max: 120,
+  );
+
   /// How tall the month's line is under the score; 0 takes it away.
   static const RemoteNumber kLineTall = RemoteNumber(
     'skills.lineTall',
-    fallback: 150,
+    fallback: 176,
     min: 0,
     max: 240,
   );
@@ -449,25 +459,74 @@ class _SkillScreenState extends State<SkillScreen> {
     );
   }
 
-  Widget _head(BuildContext context, String name, {Widget? end}) => Row(
-    children: [
-      Expanded(
-        child: Semantics(
-          header: true,
-          child: Text(
-            name.toUpperCase(),
-            style: AppText.body(
-              size: 12,
-              weight: FontWeight.w800,
-              spacing: 1.3,
-              color: context.p.ink.withValues(alpha: 0.5),
+  /// The way to the reader's record, Your journey's own, and so Astute+'s:
+  /// on the free plan it is locked and opens the plans.
+  Widget _toRecord(BuildContext context, SkillStanding s) {
+    final p = context.p;
+    final l = context.l10n;
+    final bool locked = !app.isPlus && !widget.fromRecord;
+    final bool begun = s.score.answers > 0;
+    Widget? line = begun
+        ? CustomPaint(
+            size: const Size(84, 44),
+            painter: _MonthPainter(
+              days: s.score.days,
+              day: null,
+              drawn: 1,
+              tone: skill.mark(p.isDark),
+              ink: p.ink,
+              page: p.surface,
+              rtl: Directionality.of(context) == TextDirection.rtl,
+              small: true,
             ),
-          ),
-        ),
-      ),
-      ?end,
-    ],
-  );
+          )
+        : null;
+    if (line != null && locked) {
+      line = ImageFiltered(
+        imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+        child: line,
+      );
+    }
+    void open() => SkillScreen.open(context, app, skill, from: 'journey skill');
+    return _PageDoor(
+      key: const ValueKey('skill-record'),
+      title: l.yourJourney,
+      line: begun && !locked
+          ? '${scoreNumber(context, s.score.now)} · ${s.name(context)}'
+          : '${l.skillMoves} · ${l.journeyTopics}',
+      art: line,
+      locked: locked,
+      onTap: () => widget.fromRecord
+          ? Navigator.of(context).pop()
+          : requirePlus(context, app, open, source: 'journey'),
+    );
+  }
+
+  /// The way to the skill's cards, books and courses, two of its books
+  /// standing for them.
+  Widget _toLibrary(BuildContext context) {
+    final l = context.l10n;
+    final List<CardBook> books = booksForSkill(
+      skill,
+      booksOf(PillBank.live, today: app.today),
+    ).take(2).toList();
+    return _PageDoor(
+      key: const ValueKey('skill-library'),
+      title: l.skillCards,
+      line: '${l.learnBooksTitle} · ${l.learnCoursesTitle}',
+      art: books.length < 2
+          ? null
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                BookCover(book: books[0], width: 36),
+                const SizedBox(width: 6),
+                BookCover(book: books[1], width: 36),
+              ],
+            ),
+      onTap: () => SkillScreen.open(context, app, skill, from: 'skill record'),
+    );
+  }
 
   /// The name of a shelf, set as Explore sets its own (SectionFrame).
   Widget _shelfHead(BuildContext context, String name, {Widget? end}) => Row(
@@ -561,72 +620,66 @@ class _SkillScreenState extends State<SkillScreen> {
     final topics = _topics;
     if (topics.isEmpty) return const [];
     return [
-      _Panel(
-        padding: const EdgeInsets.fromLTRB(18, 18, 12, 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _head(context, l.journeyTopics),
-            const SizedBox(height: 4),
-            for (final (int i, (Genre g, List<Pill> cards, int right, int all))
-                in topics.indexed) ...[
-              if (i > 0)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 6),
-                  child: SizedBox(
-                    height: 1,
-                    child: ColoredBox(color: p.ink.withValues(alpha: 0.08)),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _shelfHead(context, l.journeyTopics),
+          const SizedBox(height: 8),
+          for (final (int i, (Genre g, List<Pill> cards, int right, int all))
+              in topics.indexed) ...[
+            if (i > 0)
+              SizedBox(
+                height: 1,
+                child: ColoredBox(color: p.ink.withValues(alpha: 0.08)),
+              ),
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                key: ValueKey('skill-topic-${g.id}'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _push(
+                  PillListScreen(
+                    app: app,
+                    title: l.themeOf(g),
+                    line: l.skillName(skill.name),
+                    pills: cards,
+                    source: 'skill cards',
                   ),
                 ),
-              Semantics(
-                button: true,
-                child: GestureDetector(
-                  key: ValueKey('skill-topic-${g.id}'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _push(
-                    PillListScreen(
-                      app: app,
-                      title: l.themeOf(g),
-                      line: l.skillName(skill.name),
-                      pills: cards,
-                      source: 'skill cards',
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.themeOf(g),
-                            style: AppText.body(
-                              size: 16,
-                              weight: FontWeight.w600,
-                              height: 1.2,
-                              color: p.ink,
-                            ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.themeOf(g),
+                          style: AppText.body(
+                            size: 16,
+                            weight: FontWeight.w600,
+                            height: 1.2,
+                            color: p.ink,
                           ),
                         ),
-                        const SizedBox(width: 12),
-                        if (all > 0)
-                          Text(
-                            l.answersRightOf(right, all),
-                            style: AppText.body(size: 14, color: p.inkMuted),
-                          ),
-                        const SizedBox(width: 4),
-                        Icon(
-                          Icons.chevron_right_rounded,
-                          size: 20,
-                          color: p.inkMuted,
+                      ),
+                      const SizedBox(width: 12),
+                      if (all > 0)
+                        Text(
+                          l.answersRightOf(right, all),
+                          style: AppText.body(size: 14, color: p.inkMuted),
                         ),
-                      ],
-                    ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        size: 20,
+                        color: p.inkMuted,
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
+            ),
           ],
-        ),
+        ],
       ),
     ];
   }
@@ -636,29 +689,26 @@ class _SkillScreenState extends State<SkillScreen> {
     final List<_Move> moves = _moves;
     if (moves.isEmpty) return const [];
     return [
-      _Panel(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _head(context, l.skillMoves),
-            const SizedBox(height: 2),
-            _MovesPanel(
-              moves: moves,
-              skill: skill,
-              tallies: _tallies(moves),
-              onTap: (m) => _push(
-                PillListScreen(
-                  app: app,
-                  title: moveName(l, m.move),
-                  line: moveLine(l, m.move),
-                  pills: m.cards,
-                  source: 'move cards',
-                ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _shelfHead(context, l.skillMoves),
+          const SizedBox(height: 8),
+          _MovesPanel(
+            moves: moves,
+            skill: skill,
+            tallies: _tallies(moves),
+            onTap: (m) => _push(
+              PillListScreen(
+                app: app,
+                title: moveName(l, m.move),
+                line: moveLine(l, m.move),
+                pills: m.cards,
+                source: 'move cards',
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ];
   }
@@ -905,12 +955,7 @@ class _SkillScreenState extends State<SkillScreen> {
                       const SizedBox(height: 24),
                       if (record) ...[
                         if (library) const SizedBox(height: 24),
-                        // Lit in the skill's colour, as the tile that opened it.
-                        Container(
-                          padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
-                          decoration: skillGround(context, skill, radius: 22),
-                          child: _ScorePanel(standing: s, score: s.score),
-                        ),
+                        _Bleed(_ScorePanel(standing: s, score: s.score)),
                       ],
                       for (final (_, part) in parts)
                         if (part(context) case final List<Widget> shown
@@ -920,41 +965,17 @@ class _SkillScreenState extends State<SkillScreen> {
                                 ? identical(part, parts.first.$2)
                                       ? 0
                                       : 32
-                                : 8,
+                                : 36,
                           ),
                           ...shown,
                         ],
                       if (library && two) ...[
                         const SizedBox(height: 32),
-                        _PageLink(
-                          key: const ValueKey('skill-record'),
-                          title: context.l10n.yourJourney,
-                          onTap: () => widget.fromRecord
-                              ? Navigator.of(context).pop()
-                              : SkillScreen.open(
-                                  context,
-                                  app,
-                                  skill,
-                                  from: 'journey skill',
-                                ),
-                        ),
+                        _toRecord(context, s),
                       ],
                       if (record && two) ...[
-                        const SizedBox(height: 8),
-                        _PageLink(
-                          key: const ValueKey('skill-library'),
-                          title: [
-                            context.l10n.skillCards,
-                            context.l10n.learnBooksTitle,
-                            context.l10n.learnCoursesTitle,
-                          ].join(' · '),
-                          onTap: () => SkillScreen.open(
-                            context,
-                            app,
-                            skill,
-                            from: 'skill record',
-                          ),
-                        ),
+                        const SizedBox(height: 28),
+                        _toLibrary(context),
                       ],
                     ]),
                   ),
@@ -1054,30 +1075,26 @@ class _SkillName extends StatelessWidget {
   );
 }
 
-/// A box of the reader's record, as Your journey draws its own.
-class _Panel extends StatelessWidget {
-  const _Panel({required this.child, required this.padding});
-
-  final Widget child;
-  final EdgeInsets padding;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: padding,
-    decoration: BoxDecoration(
-      color: context.p.ink.withValues(alpha: 0.06),
-      borderRadius: BorderRadius.circular(22),
-    ),
-    child: child,
-  );
-}
-
-/// The way from the reader's record in a skill to its library.
-class _PageLink extends StatelessWidget {
-  const _PageLink({super.key, required this.title, required this.onTap});
+/// The way from one of a skill's two pages to the other: its name, a line of
+/// what is there, a picture of it, and an arrow, or the lock where it is
+/// Astute+'s.
+class _PageDoor extends StatelessWidget {
+  const _PageDoor({
+    super.key,
+    required this.title,
+    required this.line,
+    required this.art,
+    required this.onTap,
+    this.locked = false,
+  });
 
   final String title;
+  final String line;
+
+  /// What stands at its end; null leaves the words the whole width.
+  final Widget? art;
   final VoidCallback onTap;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -1088,25 +1105,61 @@ class _PageLink extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 17, 14, 17),
+          constraints: const BoxConstraints(minHeight: 92),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 16, 16, 16),
           decoration: BoxDecoration(
-            color: p.ink.withValues(alpha: 0.06),
-            borderRadius: BorderRadius.circular(22),
+            color: p.ink.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(26),
           ),
           child: Row(
             children: [
               Expanded(
-                child: Text(
-                  title,
-                  style: AppText.body(
-                    size: 16,
-                    weight: FontWeight.w600,
-                    color: p.ink,
-                  ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AppText.display(
+                        size: 21,
+                        weight: FontWeight.w600,
+                        height: 1.15,
+                        spacing: -0.5,
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      line,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.body(
+                        size: 14,
+                        height: 1.3,
+                        color: p.inkMuted,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 6),
-              Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
+              if (art case final Widget art) ...[
+                const SizedBox(width: 14),
+                ExcludeSemantics(child: IgnorePointer(child: art)),
+              ],
+              const SizedBox(width: 14),
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: p.inverse,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  locked ? Icons.lock_rounded : Icons.arrow_forward_rounded,
+                  size: locked ? 17 : 20,
+                  color: p.onInverse,
+                ),
+              ),
             ],
           ),
         ),
@@ -1115,232 +1168,360 @@ class _PageLink extends StatelessWidget {
   }
 }
 
-/// Where the reader stands in the skill: the score their answers made, set
-/// on the page itself, and its month drawn against the levels it crosses.
-class _ScorePanel extends StatelessWidget {
+/// Where the reader stands in the skill: the score, large, its month under it
+/// from edge to edge (a finger along it reads any day), and the levels in one
+/// line, the one underway filled as far as the reader is through it.
+class _ScorePanel extends StatefulWidget {
   const _ScorePanel({required this.standing, required this.score});
 
   final SkillStanding standing;
   final SkillScore score;
 
   @override
+  State<_ScorePanel> createState() => _ScorePanelState();
+}
+
+class _ScorePanelState extends State<_ScorePanel> {
+  /// The day under the finger; null when none is.
+  int? _day;
+
+  void _read(double along, double wide) {
+    if (Directionality.of(context) == TextDirection.rtl) along = wide - along;
+    final int last = widget.score.days.length - 1;
+    final int day = (along / (wide - _MonthPainter.kEnd) * last).round().clamp(
+      0,
+      last,
+    );
+    if (day == _day) return;
+    HapticFeedback.selectionClick();
+    setState(() => _day = day);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final p = context.p;
     final l = context.l10n;
+    final SkillStanding standing = widget.standing;
+    final SkillScore score = widget.score;
     final double tall = SkillScreen.kLineTall.value.toDouble();
+    final bool begun = score.answers > 0;
+    final Color tone = standing.skill.mark(p.isDark);
+    final int? day = _day;
     return Column(
       key: const ValueKey('skill-steps'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              scoreNumber(context, score.now),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              scoreNumber(context, day == null ? score.now : score.days[day]),
               style: AppText.display(
-                size: 56,
+                size: SkillScreen.kScoreSize.value.toDouble(),
                 weight: FontWeight.w500,
-                height: 0.95,
-                spacing: -2,
+                height: 1,
+                spacing: -3,
                 color: p.ink,
               ),
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (score.answers > 0)
-                      Text(
-                        l.scoreWeek(signedNumber(context, score.week)),
-                        style: AppText.body(
-                          size: 15,
-                          weight: FontWeight.w600,
-                          color: p.ink,
-                        ),
-                      ),
-                    const SizedBox(height: 2),
-                    Text(
-                      score.answers == 0
-                          ? l.scoreStart
-                          : standing.toNext(context),
-                      style: AppText.body(
-                        size: 15,
-                        height: 1.3,
-                        color: p.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-        if (tall > 0) ...[
-          const SizedBox(height: 26),
-          SizedBox(
-            height: tall,
-            child: CustomPaint(
-              painter: _LadderPainter(
-                days: score.days,
-                begun: score.answers > 0,
-                level: standing.answersLeft > 0 ? 0 : standing.level,
-                names: [
-                  for (final ScoreLevel v in kScoreLevels) l.scoreLevel(v.id),
-                ],
-                tone: standing.skill.mark(p.isDark),
-                ink: p.ink,
-                muted: p.inkMuted,
-                scaler: MediaQuery.textScalerOf(context),
-                rtl: Directionality.of(context) == TextDirection.rtl,
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Text(
+            !begun
+                ? l.scoreStart
+                : day == null
+                ? l.scoreWeek(signedNumber(context, score.week))
+                : l.whyDaysAgo(score.days.length - 1 - day),
+            textAlign: TextAlign.center,
+            style: AppText.body(
+              size: 15,
+              weight: FontWeight.w600,
+              color: begun && day == null ? tone : p.inkMuted,
+            ),
+          ),
+        ),
+        if (begun && tall > 0) ...[
+          const SizedBox(height: 20),
+          LayoutBuilder(
+            builder: (context, box) => GestureDetector(
+              key: const ValueKey('skill-month'),
+              behavior: HitTestBehavior.opaque,
+              onHorizontalDragStart: (d) =>
+                  _read(d.localPosition.dx, box.maxWidth),
+              onHorizontalDragUpdate: (d) =>
+                  _read(d.localPosition.dx, box.maxWidth),
+              onHorizontalDragEnd: (_) => setState(() => _day = null),
+              onHorizontalDragCancel: () => setState(() => _day = null),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 1100),
+                curve: Curves.easeInOutCubic,
+                builder: (context, drawn, _) => CustomPaint(
+                  size: Size(box.maxWidth, tall),
+                  painter: _MonthPainter(
+                    days: score.days,
+                    day: day,
+                    drawn: drawn,
+                    tone: tone,
+                    ink: p.ink,
+                    page: p.surface,
+                    rtl: Directionality.of(context) == TextDirection.rtl,
+                  ),
+                ),
               ),
             ),
           ),
         ],
+        const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    standing.name(context),
+                    style: AppText.display(
+                      size: 20,
+                      weight: FontWeight.w600,
+                      height: 1.15,
+                      spacing: -0.4,
+                      color: p.ink,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      standing.toNext(context),
+                      textAlign: TextAlign.end,
+                      style: AppText.body(
+                        size: 14,
+                        height: 1.3,
+                        color: p.inkMuted,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              _LevelLine(standing: standing, tone: tone),
+            ],
+          ),
+        ),
       ],
     );
   }
 }
 
-/// The month of a score drawn against the levels: each level is a line at
-/// its own height with its name at the end, so the drawing itself says what
-/// was crossed and what comes next.
-class _LadderPainter extends CustomPainter {
-  _LadderPainter({
+/// The levels side by side in one line.
+class _LevelLine extends StatelessWidget {
+  const _LevelLine({required this.standing, required this.tone});
+
+  final SkillStanding standing;
+  final Color tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final int at = standing.answersLeft > 0 ? 0 : standing.level;
+    return ExcludeSemantics(
+      child: Row(
+        children: [
+          for (int i = 0; i < kScoreLevels.length; i++) ...[
+            if (i > 0) const SizedBox(width: 4),
+            Expanded(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: SizedBox(
+                  height: 6,
+                  child: ColoredBox(
+                    color: context.p.ink.withValues(alpha: 0.12),
+                    child: FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      widthFactor: i < at
+                          ? 1
+                          : i == at
+                          ? standing.progress
+                          : 0,
+                      child: ColoredBox(color: tone),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// The month of a score as one soft line from the edge of the screen to
+/// today, its colour falling away under it.
+class _MonthPainter extends CustomPainter {
+  _MonthPainter({
     required this.days,
-    required this.begun,
-    required this.level,
-    required this.names,
+    required this.day,
+    required this.drawn,
     required this.tone,
     required this.ink,
-    required this.muted,
-    required this.scaler,
+    required this.page,
     required this.rtl,
+    this.small = false,
   });
 
   final List<int> days;
-  final bool begun;
-  final int level;
-  final List<String> names;
+  final int? day;
+
+  /// A picture of it, on the way to the page that has it whole.
+  final bool small;
+
+  /// How much of it is drawn, 0 to 1.
+  final double drawn;
   final Color tone;
   final Color ink;
-  final Color muted;
-  final TextScaler scaler;
+  final Color page;
   final bool rtl;
+
+  /// What is left after today, for its point to stand clear of the edge.
+  static const double kEnd = 28;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final int least = days.reduce(math.min), most = days.reduce(math.max);
-    int from = 0;
-    for (int i = 0; i < kScoreLevels.length; i++) {
-      if (kScoreLevels[i].from <= least) from = i;
+    if (rtl) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
     }
-    int to = kScoreLevels.indexWhere((v) => v.from > most);
-    if (to < 0) to = kScoreLevels.length - 1;
-    // Never fewer than three levels: where one is, and what is ahead.
-    to = math.min(kScoreLevels.length - 1, math.max(to, from + 2));
-    final double low = kScoreLevels[from].from.toDouble();
-    final double high = math.max(most, kScoreLevels[to].from).toDouble();
-
-    final List<TextPainter> words = [
-      for (int i = from; i <= to; i++)
-        TextPainter(
-          text: TextSpan(
-            text: names[i],
-            style: AppText.body(
-              size: 12.5,
-              weight: i == level ? FontWeight.w700 : FontWeight.w500,
-              color: i == level ? ink : muted,
-            ),
-          ),
-          textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-          textScaler: scaler,
-          maxLines: 1,
-          ellipsis: '…',
-        )..layout(maxWidth: size.width * 0.4),
+    final int last = days.length - 1;
+    // One day's jump is eased into the days beside it; today stays exact.
+    final List<double> v = [
+      for (int i = 0; i <= last; i++)
+        i == 0 || i == last
+            ? days[i].toDouble()
+            : (days[i - 1] + 2 * days[i] + days[i + 1]) / 4,
     ];
-    final double word = words.map((w) => w.width).reduce(math.max);
-    final double tall = words.first.height;
-    final double top = tall / 2, foot = size.height - tall / 2;
-    final double wide = size.width - word - 12;
-    double y(num v) => foot - (foot - top) * (v - low) / (high - low);
-    double x(double along) => rtl ? size.width - along : along;
+    final double least = v.reduce(math.min), most = v.reduce(math.max);
+    // A quiet month reads quiet: a couple of points are not a climb.
+    final double span = math.max(24, most - least);
+    final double top = small ? 6 : 14;
+    final double foot = size.height * 0.80;
+    final double after = small ? 6 : kEnd;
+    final double step = (size.width - after) / last;
+    Offset at(int i) =>
+        Offset(step * i, foot - (foot - top) * (v[i] - least) / span);
 
-    // The level reached first, then what is ahead and where it began: one
-    // too close to a level already drawn is left out, line and name.
-    final List<double> drawn = [];
-    for (final int i in <int>{
-      if (level >= from && level <= to) level,
-      to,
-      from,
-      for (int i = from; i <= to; i++) i,
-    }) {
-      final double at = y(kScoreLevels[i].from);
-      if (drawn.any((d) => (d - at).abs() < tall + 2)) continue;
-      drawn.add(at);
-      canvas.drawLine(
-        Offset(x(0), at),
-        Offset(x(wide), at),
-        Paint()
-          ..color = ink.withValues(alpha: 0.13)
-          ..strokeWidth = 1,
-      );
-      final TextPainter w = words[i - from];
-      w.paint(
-        canvas,
-        Offset(rtl ? 0 : size.width - w.width, at - w.height / 2),
+    // Through every day, never past one: no hill the score did not climb.
+    final List<double> rise = [
+      for (int i = 0; i < last; i++) at(i + 1).dy - at(i).dy,
+    ];
+    final List<double> lean = [
+      for (int i = 0; i <= last; i++)
+        i == 0
+            ? rise.first
+            : i == last
+            ? rise.last
+            : rise[i - 1] * rise[i] <= 0
+            ? 0
+            : 2 * rise[i - 1] * rise[i] / (rise[i - 1] + rise[i]),
+    ];
+    final Path line = Path()..moveTo(at(0).dx, at(0).dy);
+    for (int i = 0; i < last; i++) {
+      final Offset a = at(i), b = at(i + 1);
+      line.cubicTo(
+        a.dx + step / 3,
+        a.dy + lean[i] / 3,
+        b.dx - step / 3,
+        b.dy - lean[i + 1] / 3,
+        b.dx,
+        b.dy,
       );
     }
-
-    final double end = wide - 6;
-    Offset point(int i) => Offset(x(end * i / (days.length - 1)), y(days[i]));
-    if (begun) {
-      final Path line = Path()..moveTo(point(0).dx, point(0).dy);
-      for (int i = 1; i < days.length; i++) {
-        line.lineTo(point(i).dx, point(i).dy);
-      }
-      // Its colour falls away under the line.
+    final Rect all = Offset.zero & size;
+    canvas.save();
+    canvas.clipRect(
+      Rect.fromLTRB(0, -20, (size.width + 20) * drawn, size.height),
+    );
+    if (!small) {
+      // Its colour goes on past today and is gone by the edge.
+      canvas.saveLayer(all, Paint());
       canvas.drawPath(
         Path.from(line)
-          ..lineTo(point(days.length - 1).dx, foot)
-          ..lineTo(point(0).dx, foot)
+          ..lineTo(size.width, at(last).dy)
+          ..lineTo(size.width, size.height)
+          ..lineTo(0, size.height)
           ..close(),
         Paint()
           ..shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [tone.withValues(alpha: 0.32), tone.withValues(alpha: 0)],
-          ).createShader(Rect.fromLTRB(0, top, size.width, foot)),
+          ).createShader(all),
       );
-      canvas.drawPath(
-        line,
+      canvas.drawRect(
+        all,
         Paint()
-          ..color = tone
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.5
-          ..strokeJoin = StrokeJoin.round
-          ..strokeCap = StrokeCap.round,
+          ..blendMode = BlendMode.dstIn
+          ..shader = LinearGradient(
+            colors: const [
+              Color(0x33FFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0x00FFFFFF),
+            ],
+            stops: [0, 0.5, 1 - 3 * after / size.width, 1],
+          ).createShader(all),
+      );
+      canvas.restore();
+    }
+    canvas.drawPath(
+      line,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [tone.withValues(alpha: 0.35), tone],
+          stops: const [0, 0.55],
+        ).createShader(all)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = small ? 2.5 : 3.5
+        ..strokeJoin = StrokeJoin.round
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.restore();
+
+    final Offset here = at(day ?? last);
+    if (day != null) {
+      canvas.drawLine(
+        Offset(here.dx, 0),
+        Offset(here.dx, size.height),
+        Paint()
+          ..color = ink.withValues(alpha: 0.22)
+          ..strokeWidth = 1,
       );
     }
-    // Where the reader is now; before the first answer, the start.
-    canvas.drawCircle(
-      begun ? point(days.length - 1) : Offset(x(5), y(low)),
-      5,
-      Paint()..color = tone,
-    );
-    for (final TextPainter w in words) {
-      w.dispose();
+    final double shown = day != null
+        ? 1
+        : ((drawn - 0.85) / 0.15).clamp(0.0, 1.0);
+    if (!small) {
+      canvas.drawCircle(here, 10 * shown, Paint()..color = page);
     }
+    canvas.drawCircle(here, (small ? 4 : 6.5) * shown, Paint()..color = tone);
   }
 
   @override
-  bool shouldRepaint(_LadderPainter old) =>
+  bool shouldRepaint(_MonthPainter old) =>
       old.days != days ||
+      old.day != day ||
+      old.drawn != drawn ||
       old.tone != tone ||
-      old.level != level ||
-      old.ink != ink;
+      old.ink != ink ||
+      old.page != page;
 }
 
 /// The skill's levels as steps that rise, the ones climbed filled and the
@@ -1498,7 +1679,7 @@ class _MovesPanel extends StatelessWidget {
                     child: FractionallySizedBox(
                       alignment: AlignmentDirectional.centerStart,
                       widthFactor: n == 0 ? 0 : right / n,
-                      child: ColoredBox(color: tone),
+                      child: ColoredBox(color: m.move == blind ? tone : p.ink),
                     ),
                   ),
                 ),
