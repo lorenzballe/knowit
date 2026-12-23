@@ -412,7 +412,13 @@ class _Hand extends StatelessWidget {
         // leave a band of nothing round a small fan.
         const double aspect = 0.74;
         final double most = n <= 1 ? 1 : n - 1.0;
-        double tall = math.min(box.maxHeight / 1.16, 190);
+        // How far the outer two hang under the middle one, of a card's
+        // height: their drop, and their corner as they tilt. The hand is
+        // set by it, so neither they nor their shadow meet the facts below.
+        final double half = (n - 1) / 2;
+        final double hang = half * half * 0.035 + half * 0.085 * aspect / 2;
+        final double room = 1 + hang + 0.18;
+        double tall = math.min(box.maxHeight / room, 190);
         double step = ((box.maxWidth / 1.06 / (tall * aspect)) - 1) / most;
         if (step > 0.64) {
           step = 0.64;
@@ -432,7 +438,7 @@ class _Hand extends StatelessWidget {
         return Center(
           child: SizedBox(
             width: wide * span * 1.06,
-            height: tall * 1.16,
+            height: tall * room,
             child: Stack(
               alignment: Alignment.center,
               clipBehavior: Clip.none,
@@ -441,7 +447,7 @@ class _Hand extends StatelessWidget {
                   Transform.translate(
                     offset: Offset(
                       (i - mid) * wide * step,
-                      (i - mid) * (i - mid) * tall * 0.035,
+                      ((i - mid) * (i - mid) * 0.035 - hang / 2) * tall,
                     ),
                     child: Transform.rotate(
                       angle: (i - mid) * 0.085,
