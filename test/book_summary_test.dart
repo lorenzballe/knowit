@@ -257,9 +257,9 @@ void main() {
       expect(find.byKey(ValueKey('summary-part-$i')), findsOneWidget);
     }
     expect(find.byKey(const ValueKey('summary-free-note')), findsOneWidget);
-    // Its cards, as they were: the button and every idea.
+    // Its cards, a door of their own and no second list.
     expect(find.byKey(const ValueKey('book-go')), findsOneWidget);
-    expect(find.byKey(const ValueKey('book-idea-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('book-idea-0')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

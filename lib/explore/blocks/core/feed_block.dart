@@ -38,6 +38,7 @@ import '../../../data/local_cards.dart' show reachesReader;
 import '../../../data/pills_repository.dart' show dateKey, stableHash;
 import '../../../data/video_cards.dart';
 import '../../../models/pill.dart';
+import '../../../remote/knobs.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/scaled_text.dart';
 import '../../../widgets/video_card.dart' show VideoCardHero, videoHeroTag;
@@ -177,6 +178,21 @@ class FeedPattern {
     return _state;
   }
 }
+
+/// Whether the feed keeps its colour for some of its cards ([loudInBand])
+/// or gives every card its subject's.
+const RemoteFlag kFeedCalm = RemoteFlag('explore.feedCalm', fallback: true);
+
+/// Whether box [b] of band [index] stands in its subject's colour: the large
+/// one of a band, one of two side by side, two across a square of four. The
+/// others are on the night paper, their subject's mark and name in colour: a
+/// page of nothing but full colours left the eye nowhere to rest.
+bool loudInBand(FeedShape shape, int b, int index) => switch (shape.boxes) {
+  1 => true,
+  2 => b == index % 2,
+  3 => b == 0,
+  _ => b == 0 || b == 3,
+};
 
 /// The gap between two boxes, across and down.
 const double kFeedSpacing = 8;
@@ -951,6 +967,9 @@ class FeedBand extends StatelessWidget {
                       box: band.boxes[b].size,
                       read: host.isRead(band.cards[b]),
                       look: band.looks[b],
+                      quiet:
+                          kFeedCalm.on(host.app.remoteHere) &&
+                          !loudInBand(band.shape, b, index),
                       // Every card in words, a drawn one too: its question
                       // in its colour, and the drawing for the card opened.
                       // Pictures shrunk into boxes of every shape, or cut

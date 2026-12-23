@@ -21,6 +21,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../remote/knobs.dart';
+import '../../data/topics.dart' show legibleOn;
 import '../../data/explore_mix.dart' show minutesFor;
 import '../../data/video_cards.dart';
 import '../../l10n/l10n.dart';
@@ -417,7 +418,12 @@ class BoxTile extends StatelessWidget {
     this.read = false,
     this.look,
     this.picture = false,
+    this.quiet = false,
   });
+
+  /// On the page's raised paper, only its mark and its subject's name in
+  /// its colour.
+  final bool quiet;
 
   /// The card.
   final Pill pill;
@@ -478,14 +484,27 @@ class BoxTile extends StatelessWidget {
         ),
       );
     }
-    final Widget words = TileBody(pill: pill, look: drawn, read: read);
+    final Palette paper = context.p;
+    final Pill face = quiet
+        ? pill.withColours(
+            color: paper.surfaceRaised,
+            ink: paper.ink,
+            tint: paper.surfaceRaised,
+          )
+        : pill;
+    final Widget words = TileBody(
+      pill: face,
+      look: drawn,
+      read: read,
+      accent: quiet ? legibleOn(pill.color, paper.surfaceRaised) : null,
+    );
     return Quieter(
       read: read && marksProgress(pill),
       child: Container(
         width: box.width,
         height: box.height,
         padding: EdgeInsets.all(drawn.padding),
-        decoration: cardFace(context, pill.color, radius: drawn.radius),
+        decoration: cardFace(context, face.color, radius: drawn.radius),
         child: words,
       ),
     );
@@ -509,7 +528,11 @@ class TileBody extends StatelessWidget {
     required this.pill,
     required this.look,
     required this.read,
+    this.accent,
   });
+
+  /// The colour of its mark and its subject's name, when not its ink.
+  final Color? accent;
 
   /// The card.
   final Pill pill;
@@ -579,7 +602,11 @@ class TileBody extends StatelessWidget {
             return Row(
               children: look.label
                   ? [
-                      CardMark(pill: pill, size: look.icon, ink: pill.ink),
+                      CardMark(
+                        pill: pill,
+                        size: look.icon,
+                        ink: accent ?? pill.ink,
+                      ),
                       SizedBox(width: look.labelGap),
                       // Beside a film's mark the name takes the room up to
                       // it, whole wherever the room allows.
@@ -592,7 +619,7 @@ class TileBody extends StatelessWidget {
                           subject,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: look.labelStyle(pill),
+                          style: look.labelStyle(pill).copyWith(color: accent),
                         ),
                       ),
                       if (tick) ...[
@@ -602,7 +629,11 @@ class TileBody extends StatelessWidget {
                       if (plays != null) ...[const SizedBox(width: 6), plays],
                     ]
                   : [
-                      CardMark(pill: pill, size: look.icon, ink: pill.ink),
+                      CardMark(
+                        pill: pill,
+                        size: look.icon,
+                        ink: accent ?? pill.ink,
+                      ),
                       const Spacer(),
                       if (tick)
                         ReadTick(pill: pill, color: pill.ink, size: look.tick),

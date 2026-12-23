@@ -435,7 +435,7 @@ void main() {
         find.byKey(const ValueKey('learn-for-books-persuade')),
         findsOneWidget,
       );
-      expect(find.text('BOOKS'), findsOneWidget);
+      expect(find.text('Books'), findsOneWidget);
       // A way to all of it on every row (owner, 21 December 2026).
       expect(
         find.byKey(const ValueKey('learn-for-books-all-persuade')),
