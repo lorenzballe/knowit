@@ -313,12 +313,12 @@ The knobs this build reads:
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowTall` | number | 196 | 110 to 300 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
-| `skills.markWide` | number | 44 | 24 to 120 | how wide the mark of a skill is drawn at the head of its pages | `SkillScreen.kMarkWide` (lib/screens/skills_hub_screen.dart) |
+| `skills.markWide` | number | 54 | 24 to 120 | how wide the mark of a skill is drawn at the head of its pages | `SkillScreen.kMarkWide` (lib/screens/skills_hub_screen.dart) |
 | `skills.markLine` | number | 190 | 80 to 260 | how thick that mark is drawn, in hundredths of a unit | `SkillScreen.kMarkLine` (lib/screens/skills_hub_screen.dart) |
 | `skills.light` | number | 0 | 0 to 70 | how strong the light of the skill's colour is at the head of its pages; 0, none | `SkillScreen.kLight` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageTopics` | number | 6 | 0 to 6 | how many of a skill's themes the reader's record names; 0, none | `SkillScreen.kPageTopics` (lib/screens/skills_hub_screen.dart) |
-| `skills.pageHead` | number | 1 | 0 to 1 | 1: the head of a skill's pages is its card opened, in its flat colour, with its name large, its line and the reader's level; 0: the mark and the name on black | `SkillScreen.kPageHead` (lib/screens/skills_hub_screen.dart) |
-| `skills.rowLook` | number | 0 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
+| `skills.pageHead` | number | 0 | 0 to 2 | the head of a skill's pages: 2, the name large from the left and the mark large in the skill's colour beside it, on black; 1, the same on the skill's flat colour, with the reader's level; 0, a small mark and the name in the middle, on black | `SkillScreen.kPageHead` (lib/screens/skills_hub_screen.dart) |
+| `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
 | `skills.lineTall` | number | 176 | 0 to 240 | how tall the month's line is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
 | `skills.scoreSize` | number | 88 | 48 to 120 | how large the score of a skill is written over its month | `SkillScreen.kScoreSize` (lib/screens/skills_hub_screen.dart) |
 | `journey.subjects` | number | 5 | 0 to 20 | how many subjects stand in Your journey before See all; 0 takes them away | `JourneyScreen.kSubjects` (lib/screens/journey_screen.dart) |

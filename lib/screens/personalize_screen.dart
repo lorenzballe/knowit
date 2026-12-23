@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -13,6 +15,7 @@ import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../state/personal_answers.dart';
 import '../theme.dart';
+import '../widgets/balanced_text.dart';
 import '../widgets/ambient.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/reminder_ask.dart' show ReminderMoment;
@@ -958,14 +961,14 @@ class _LiftState extends State<_Lift> {
 /// softly from its top corner, with nothing round it.
 class _ColourCard extends StatelessWidget {
   const _ColourCard({
-    required this.colours,
+    required this.colour,
     required this.picked,
     required this.dimmed,
     required this.onTap,
     required this.child,
   });
 
-  final List<Color> colours;
+  final Color colour;
   final bool picked;
   final bool dimmed;
   final VoidCallback onTap;
@@ -982,20 +985,7 @@ class _ColourCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: colours,
-          stops: const [0, 0.45, 1],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: colours[1].withValues(alpha: picked ? 0.45 : 0),
-            blurRadius: 44,
-            spreadRadius: -8,
-            offset: const Offset(0, 12),
-          ),
-        ],
+        color: colour,
       ),
       child: child,
     ),
@@ -1057,15 +1047,18 @@ class _WhyCardState extends State<_WhyCard>
 
   @override
   Widget build(BuildContext context) {
-    final List<Color> ground = _WhyPainter.grounds[widget.why]!;
+    final Color ground = _WhyPainter.grounds[widget.why]!;
     const Color ink = Colors.white;
     final double wait = 0.2 + 0.12 * widget.order;
     return _ColourCard(
-      colours: ground,
+      colour: ground,
       picked: widget.picked,
       dimmed: widget.dimmed,
       onTap: widget.onTap,
-      child: CustomPaint(
+      child: Stack(
+        fit: StackFit.passthrough,
+        children: [
+          CustomPaint(
         painter: _WhyPainter(
           widget.why,
           CurvedAnimation(
@@ -1095,10 +1088,7 @@ class _WhyCardState extends State<_WhyCard>
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      widget.line,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    BalancedText(widget.line,
                       style: AppText.body(
                         size: 15,
                         height: 1.35,
@@ -1108,20 +1098,18 @@ class _WhyCardState extends State<_WhyCard>
                   ],
                 ),
               ),
-              Expanded(
-                flex: 42,
-                child: Align(
-                  alignment: Alignment.topRight,
-                  child: _Tick(
-                    shown: widget.picked,
-                    ink: ink,
-                    ground: ground[1],
-                  ),
-                ),
-              ),
+              const Spacer(flex: 42),
             ],
           ),
         ),
+      ),
+          // In the corner, off the drawing.
+          Positioned(
+            top: 14,
+            right: 14,
+            child: _Tick(shown: widget.picked, ink: ink, ground: ground),
+          ),
+        ],
       ),
     );
   }
@@ -1166,14 +1154,11 @@ class _WhyPainter extends CustomPainter {
   final LearnWhy why;
   final Animation<double> shown;
 
-  static const Map<LearnWhy, List<Color>> grounds = {
-    LearnWhy.work: [Color(0xFF0B2FB8), Color(0xFF1F63F5), Color(0xFF4A9BFF)],
-    LearnWhy.curiosity: [
-      Color(0xFF3A17B0),
-      Color(0xFF5B2BE0),
-      Color(0xFF7D4BFF),
-    ],
-    LearnWhy.impress: [Color(0xFFB0104F), Color(0xFFE8246B), Color(0xFFFF5B7F)],
+  /// One flat colour each, as every card of the app has.
+  static const Map<LearnWhy, Color> grounds = {
+    LearnWhy.work: Color(0xFF2563FF),
+    LearnWhy.curiosity: Color(0xFF7A3DFF),
+    LearnWhy.impress: Color(0xFFFF2E6E),
   };
 
   @override
@@ -1187,8 +1172,8 @@ class _WhyPainter extends CustomPainter {
       case LearnWhy.work:
         // The sun behind the towers, in two clean discs.
         final Offset sun = Offset(w * 0.75, h * (0.72 - 0.3 * part(0, 3)));
-        canvas.drawCircle(sun, h * 0.46, fill(0xFF5FA8FF));
-        canvas.drawCircle(sun, h * 0.33, fill(0xFF8CC4FF));
+        canvas.drawCircle(sun, h * 0.46, fill(0xFF4C83FF));
+        canvas.drawCircle(sun, h * 0.33, fill(0xFF7CA6FF));
         canvas.drawCircle(sun, h * 0.2, fill(0xFFFFE27A));
         void tower(double x, double wide, double tall, int c, int i,
             {bool lit = false}) {
@@ -1503,12 +1488,8 @@ class _TimeDial extends StatelessWidget {
                         height: 46,
                         child: AnimatedSwitcher(
                           duration: turn,
-                          child: Text(
-                            line,
-                            key: ValueKey(line),
+                          child: BalancedText(line, key: ValueKey(line),
                             textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
                             style: AppText.body(
                               size: 16,
                               height: 1.35,
@@ -1546,22 +1527,6 @@ class _DialPainter extends CustomPainter {
     final double sweep = minutes / 60 * 2 * math.pi;
     const double from = -math.pi / 2;
     final Rect ring = Rect.fromCircle(center: c, radius: r);
-    // The light the slice throws in, fading before the number.
-    canvas.drawArc(
-      ring,
-      from,
-      sweep,
-      true,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            colour.withValues(alpha: 0),
-            colour.withValues(alpha: 0),
-            colour.withValues(alpha: 0.42),
-          ],
-          stops: const [0, 0.5, 1],
-        ).createShader(ring),
-    );
     for (int i = 0; i < 60; i++) {
       final double a = i / 60 * 2 * math.pi;
       if (a > 0.02 && a < sweep - 0.02) continue;
@@ -1571,27 +1536,15 @@ class _DialPainter extends CustomPainter {
         c + d * (r - (five ? 15 : 9)),
         c + d * r,
         Paint()
-          ..color = ink.withValues(alpha: five ? 0.5 : 0.2)
-          ..strokeWidth = five ? 2.4 : 1.8
+          ..color = ink.withValues(alpha: five ? 0.7 : 0.28)
+          ..strokeWidth = five ? 3 : 2
           ..strokeCap = StrokeCap.round,
       );
     }
     final Paint stroke = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 13
+      ..strokeWidth = 20
       ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      ring,
-      from,
-      sweep,
-      false,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 16
-        ..strokeCap = StrokeCap.round
-        ..color = colour.withValues(alpha: 0.55)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
-    );
     canvas.drawArc(ring, from, sweep, false, stroke..color = colour);
   }
 
@@ -1720,12 +1673,7 @@ class _NudgeScene extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(30),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: _skies[moment] ?? _skies[ReminderMoment.evening]!,
-                stops: const [0, 0.55, 1],
-              ),
+              color: _skies[moment] ?? _skies[ReminderMoment.evening]!,
             ),
             child: Stack(
               children: [
@@ -1796,10 +1744,9 @@ class _NudgeScene extends StatelessWidget {
                         opacity: settled ? 1 : 0.9,
                         duration: turn,
                         child: _GlassNote(
-                          on: on,
-                          time: time,
                           title: title,
                           question: question,
+                          night: _sky == 2,
                         ),
                       ),
                     ],
@@ -1814,23 +1761,11 @@ class _NudgeScene extends StatelessWidget {
   }
 }
 
-/// The sky at each hour, from its top to the horizon.
-const Map<ReminderMoment, List<Color>> _skies = {
-  ReminderMoment.morning: [
-    Color(0xFF6A2BD9),
-    Color(0xFFF0386B),
-    Color(0xFFFF8A2B),
-  ],
-  ReminderMoment.lunch: [
-    Color(0xFF0B5CFF),
-    Color(0xFF1E90FF),
-    Color(0xFF3FB4FF),
-  ],
-  ReminderMoment.evening: [
-    Color(0xFF07062A),
-    Color(0xFF2A1A86),
-    Color(0xFF6A35F0),
-  ],
+/// The sky at each hour, one flat colour.
+const Map<ReminderMoment, Color> _skies = {
+  ReminderMoment.morning: Color(0xFF5B1FD1),
+  ReminderMoment.lunch: Color(0xFF1478FF),
+  ReminderMoment.evening: Color(0xFF160C5C),
 };
 
 /// What stands in the sky, [at] 0 in the morning, 1 at noon, 2 at night, all
@@ -1873,25 +1808,20 @@ class _SkyPainter extends CustomPainter {
         }
       }
     }
-    // The sun of the morning sits on the hills; at noon it is high, and at
+    // The sun of the morning stands clear over the hour; at noon it is high, and at
     // night the moon stands where it went.
     final Offset c = Offset(
       w * (0.5 + 0.0 * dawn + 0.27 * night),
-      h * (0.42 * dawn + 0.19 * noon + 0.22 * night),
+      h * (0.27 * dawn + 0.19 * noon + 0.22 * night),
     );
     final double r = w * (0.15 * dawn + 0.105 * noon + 0.1 * night);
-    // Rings of light, each a clean step.
-    final Color halo = three(0xFFFFC24A, 0xFFFFFFFF, 0xFF9B7BFF);
-    for (final (double k, double a) in const [
-      (2.5, 0.12),
-      (1.95, 0.16),
-      (1.45, 0.24),
+    // Rings of light, each a flat colour of its own.
+    for (final (double k, Color tone) in [
+      (2.5, three(0xFF9A2BC9, 0xFF3A92FF, 0xFF23157A)),
+      (1.95, three(0xFFE2347F, 0xFF63ADFF, 0xFF32209A)),
+      (1.45, three(0xFFFF7A3D, 0xFF93C8FF, 0xFF452FBE)),
     ]) {
-      canvas.drawCircle(
-        c,
-        r * k,
-        Paint()..color = halo.withValues(alpha: a * (1 - 0.35 * night)),
-      );
+      canvas.drawCircle(c, r * k, Paint()..color = tone);
     }
     final Path disc = Path()..addOval(Rect.fromCircle(center: c, radius: r));
     canvas.drawPath(
@@ -1984,38 +1914,42 @@ class _SkyPainter extends CustomPainter {
   bool shouldRepaint(covariant _SkyPainter old) => old.at != at;
 }
 
-/// The notification on the scene: frosted in the scene's own colour, the
-/// app's mark, its name and the time, the nudge and its question.
+/// The notification on the scene, drawn as the phone draws it: the system's
+/// own letters and sizes, the app's icon, the title with the time beside it
+/// and the question under it, on the phone's own blurred glass: light by day, dark at night.
 class _GlassNote extends StatelessWidget {
   const _GlassNote({
-    required this.on,
-    required this.time,
     required this.title,
     required this.question,
+    required this.night,
   });
 
-  final Color on;
-  final String time;
   final String title;
   final String question;
+  final bool night;
 
   @override
   Widget build(BuildContext context) {
-    final bool lightInk = on.computeLuminance() > 0.5;
-    final Color glass = lightInk ? Colors.black : Colors.white;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 12, 14, 13),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        color: glass.withValues(alpha: 0.34),
-      ),
+    final Color ink = night ? Colors.white : Colors.black;
+    final TextStyle system = TextStyle(
+      fontFamily: defaultTargetPlatform == TargetPlatform.iOS
+          ? 'CupertinoSystemText'
+          : 'Roboto',
+      fontSize: 15,
+      height: 1.27,
+      letterSpacing: -0.23,
+      color: ink,
+      decoration: TextDecoration.none,
+    );
+    final Widget sheet = Container(
+      padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
+      color: night ? const Color(0xB3262529) : const Color(0xC7F6F5F7),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExcludeSemantics(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: const BrandMark(size: 36),
+            child: ClipRSuperellipse(
+              borderRadius: BorderRadius.circular(9.5),
+              child: const BrandMark(size: 38),
             ),
           ),
           const SizedBox(width: 10),
@@ -2024,52 +1958,47 @@ class _GlassNote extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
                     Expanded(
                       child: Text(
-                        context.l10n.appName,
-                        style: AppText.body(
-                          size: 13,
-                          weight: FontWeight.w600,
-                          color: on.withValues(alpha: 0.72),
-                        ),
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: system.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
+                    const SizedBox(width: 8),
                     Text(
-                      time,
-                      style: AppText.body(
-                        size: 12.5,
-                        color: on.withValues(alpha: 0.62),
+                      context.l10n.notifPreNow,
+                      style: system.copyWith(
+                        fontSize: 13,
+                        letterSpacing: -0.08,
+                        color: night
+                            ? const Color(0x99EBEBF5)
+                            : const Color(0x993C3C43),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 15,
-                    weight: FontWeight.w700,
-                    height: 1.25,
-                    color: on,
-                  ),
-                ),
                 Text(
                   question,
-                  maxLines: 2,
+                  maxLines: 4,
                   overflow: TextOverflow.ellipsis,
-                  style: AppText.body(
-                    size: 14,
-                    height: 1.3,
-                    color: on.withValues(alpha: 0.86),
-                  ),
+                  style: system,
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+    return ClipRSuperellipse(
+      borderRadius: BorderRadius.circular(26),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
+        child: sheet,
       ),
     );
   }
@@ -2112,14 +2041,6 @@ class _WhenChoice extends StatelessWidget {
               : context.dark
               ? _panel
               : Colors.white.withValues(alpha: 0.85),
-          boxShadow: [
-            BoxShadow(
-              color: colour.withValues(alpha: picked ? 0.4 : 0),
-              blurRadius: 24,
-              spreadRadius: -8,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -2541,12 +2462,6 @@ class _FlamePainter extends CustomPainter {
       const Color(0xFFFF2E4C),
       reach,
     )!;
-    canvas.drawPath(
-      shape(u, o),
-      Paint()
-        ..color = outer.withValues(alpha: 0.5)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, 2 * u),
-    );
     canvas.drawPath(shape(u, o), Paint()..color = outer);
     canvas.drawPath(
       shape(u * 0.8, o + Offset(2.4 * u, 4.7 * u)),
@@ -2582,20 +2497,7 @@ class _DaysRing extends CustomPainter {
     final Offset c = size.center(Offset.zero);
     final double side = size.shortestSide;
     final double r = side / 2 - side * 0.045;
-    // The flame's warmth on the black behind it.
-    final Rect warm = Rect.fromCircle(center: c, radius: r);
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            _heat(0.2 + 0.8 * reach).withValues(alpha: 0.26 + 0.12 * reach),
-            _heat(0.2 + 0.8 * reach).withValues(alpha: 0),
-          ],
-        ).createShader(warm),
-    );
-    final double thick = side * 0.036, long = side * 0.066;
+    final double thick = side * 0.042, long = side * 0.074;
     for (int i = 0; i < 30; i++) {
       final double a = (i + 0.5) / 30 * 2 * math.pi;
       final double on = (lit - i).clamp(0.0, 1.0);
@@ -2615,7 +2517,7 @@ class _DaysRing extends CustomPainter {
         day,
         Paint()
           ..color = ink.withValues(
-            alpha: kStreakGoals.contains(i + 1) ? 0.3 : 0.13,
+            alpha: kStreakGoals.contains(i + 1) ? 0.38 : 0.17,
           ),
       );
       if (on > 0) {
@@ -2624,14 +2526,6 @@ class _DaysRing extends CustomPainter {
           const Color(0xFFFF2E4C),
           i / 29,
         )!;
-        if (head) {
-          canvas.drawRRect(
-            day.inflate(2),
-            Paint()
-              ..color = heat.withValues(alpha: 0.8 * on)
-              ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 9),
-          );
-        }
         canvas.drawRRect(
           day,
           Paint()
@@ -2714,19 +2608,7 @@ class _GoalPicker extends StatelessWidget {
                     duration: _ms(context, 360),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(17),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color.lerp(heat, _ember, 0.55)!, heat],
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: heat.withValues(alpha: 0.45),
-                          blurRadius: 18,
-                          spreadRadius: -4,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
+                      color: heat,
                     ),
                   ),
                 ),
@@ -2904,7 +2786,7 @@ class _MarkPainter extends CustomPainter {
     final Paint stroke = Paint()
       ..color = colour
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.9
+      ..strokeWidth = 2.2
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final Paint fill = Paint()..color = colour;
@@ -2916,7 +2798,7 @@ class _MarkPainter extends CustomPainter {
             math.pi,
             math.pi,
           ),
-          stroke,
+          fill,
         );
         for (final double a in [-150.0, -115.0, -90.0, -65.0, -30.0]) {
           final double r = a * math.pi / 180;
@@ -2938,7 +2820,7 @@ class _MarkPainter extends CustomPainter {
             ..lineTo(9.5, 20)
             ..quadraticBezierTo(4.5, 20, 4.5, 15)
             ..close(),
-          stroke,
+          fill,
         );
         canvas.drawPath(
           Path()

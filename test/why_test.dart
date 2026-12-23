@@ -309,8 +309,9 @@ void main() {
           en.newMove,
         );
         expect(find.byKey(const ValueKey('why-level')), findsOneWidget);
-        expect(find.byKey(const ValueKey('why-goal')), findsOneWidget);
-        expect(find.text(en.goalDecide), findsOneWidget);
+        // The goal is the reason itself here: said once, not again as a row.
+        expect(find.byKey(const ValueKey('why-goal')), findsNothing);
+        expect(find.text(en.whyGoal(en.goalDecide)), findsOneWidget);
         expect(find.byKey(const ValueKey('why-plus')), findsNothing);
       },
     );

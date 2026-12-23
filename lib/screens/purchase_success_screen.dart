@@ -125,7 +125,7 @@ const double _waitFade = .5;
 /// The take's second the words come at, while the plus still ripples.
 const double _closes = 3.05;
 
-/// The second every card is in the plus: the pulse, and the hand's.
+/// The second every card is in the plus, felt in the hand.
 const double _plusAt = 2.95;
 
 /// The second the confetti pops, as the circle closes.
@@ -134,7 +134,6 @@ const double _rainAt = 4.95;
 // The design's curves.
 const Curve _easeOut = Cubic(0, 0, .58, 1);
 const Curve _up = Cubic(.2, .8, .2, 1);
-const Curve _wave = Cubic(.2, .7, .3, 1);
 const Curve _bump = Cubic(.3, 0, .3, 1);
 
 double _c01(double v) => v < 0 ? 0 : (v > 1 ? 1 : v);
@@ -660,7 +659,7 @@ class _Hero extends StatelessWidget {
     // its head, so level with the middle they would reach for the cards.
     final bool home = t > 3.5;
     final double large = home
-        ? .84
+        ? .95
         : 1.28 - .2 * Curves.easeInOutCubic.transform(_prog(t, .8, .7));
     final double beat = _keys(_prog(t, _plusAt, .6), [
       [0, 1],
@@ -678,28 +677,20 @@ class _Hero extends StatelessWidget {
               painter: _ConfettiPainter(t, confetti, near: false),
             ),
           ),
-          _pulse(_plusAt, 1, 1.9),
-          _pulse(_plusAt + .16, 1.2, 2.3),
           Positioned.fill(
             child: Transform.scale(
               scale: beat,
               child: CustomPaint(
-                painter: _CardsPainter(
-                  t: t,
-                  now: now,
-                  wait: wait,
-                  front: false,
-                ),
+                painter: _CardsPainter(t: t, now: now, wait: wait),
               ),
             ),
           ),
           if (letter > 0.001)
             Positioned.fill(
-              // Never faded: it goes down into the plus as the cards close
-              // over it, and comes up out of the circle. What passes under
+              // Never faded: it goes down into the middle of the plus, and comes up out of the circle. What passes under
               // it is seen through its holes.
               child: Transform.translate(
-                offset: home ? const Offset(.5, -6) : Offset.zero,
+                offset: home ? const Offset(.5, -9) : Offset.zero,
                 child: Transform.scale(
                   scale: large * math.max(0, letter),
                   child: LaunchFrame(
@@ -710,14 +701,6 @@ class _Hero extends StatelessWidget {
               ),
             ),
           Positioned.fill(
-            child: Transform.scale(
-              scale: beat,
-              child: CustomPaint(
-                painter: _CardsPainter(t: t, now: now, wait: wait, front: true),
-              ),
-            ),
-          ),
-          Positioned.fill(
             child: CustomPaint(
               painter: _ConfettiPainter(t, confetti, near: true),
             ),
@@ -726,37 +709,12 @@ class _Hero extends StatelessWidget {
       ),
     );
   }
-
-  /// A ring of light off the plus, swelling as it fades.
-  Widget _pulse(double delay, double dur, double to) {
-    final double k = _wave.transform(_prog(t, delay, dur));
-    if (k <= 0 || k >= 1) return const SizedBox.shrink();
-    return Positioned(
-      left: 60,
-      top: 60,
-      width: 220,
-      height: 220,
-      child: Transform.scale(
-        scale: .5 + to * k,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: Colors.white.withValues(alpha: .4 * (1 - k)),
-              width: 1.2,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
-/// Where a card is, how it is turned, how large, and how near: over the A
-/// with [z] above 0, behind it below.
+/// Where a card is, how it is turned and how large.
 class _Pose {
-  const _Pose(this.x, this.y, this.a, this.w, this.h, this.z);
-  final double x, y, a, w, h, z;
+  const _Pose(this.x, this.y, this.a, this.w, this.h);
+  final double x, y, a, w, h;
 
   _Pose to(_Pose o, double k) => _Pose(
     x + (o.x - x) * k,
@@ -764,21 +722,16 @@ class _Pose {
     a + (o.a - a) * k,
     w + (o.w - w) * k,
     h + (o.h - h) * k,
-    z + (o.z - z) * k,
   );
 }
 
-/// Draws the cards behind the A, or the ones before it ([front]).
+/// Draws the cards, always under the A. Each keeps its place in the pile from
+/// the first frame to the last, over the one before it in the row: an order
+/// that changed on the way made a card jump over another at once.
 class _CardsPainter extends CustomPainter {
-  _CardsPainter({
-    required this.t,
-    required this.now,
-    required this.wait,
-    required this.front,
-  });
+  _CardsPainter({required this.t, required this.now, required this.wait});
 
   final double t, now, wait;
-  final bool front;
   static const int n = 20;
   static const double _each = 2 * math.pi / n;
 
@@ -793,7 +746,7 @@ class _CardsPainter extends CustomPainter {
   _Pose _arc(int i) {
     final double a = (i + .5) * _each + _spin(now);
     const double r = kWheelRadius * _wheelScale;
-    return _Pose(math.sin(a) * r, -math.cos(a) * r, a, 40, 4.5, -1);
+    return _Pose(math.sin(a) * r, -math.cos(a) * r, a, 40, 4.5);
   }
 
   /// Where in the row card [i] stands: the ring cut at its foot and laid
@@ -807,7 +760,7 @@ class _CardsPainter extends CustomPainter {
   /// In the circle the screen ends on: even, level, turning slowly.
   _Pose _circle(int slot) {
     final double a = math.pi + slot * _each + now * 2 * math.pi / 40;
-    return _Pose(math.sin(a) * 118, -math.cos(a) * 118, a, 50, 78, -1);
+    return _Pose(math.sin(a) * 118, -math.cos(a) * 118, a, 50, 78);
   }
 
   /// In the wave: twenty cards side by side right across the page. Two
@@ -825,13 +778,11 @@ class _CardsPainter extends CustomPainter {
       math.cos(beat) * .4 + math.cos(under) * .1,
       58 + 7 * up,
       86 + 10 * up,
-      -1,
     );
   }
 
   /// In the great plus: every other card up its post, the rest along its
-  /// arm, the middle ones over the outer ones, so the two halves mirror each
-  /// other. It never stands still: a swell runs out along the four arms and
+  /// arm. It never stands still: a swell runs out along the four arms and
   /// bends them all the one way round, like a flag's, and the whole of it
   /// rocks with them.
   _Pose _plus(int slot) {
@@ -844,14 +795,7 @@ class _CardsPainter extends CustomPainter {
     final double turn = rock + math.cos(beat) * .2 * out;
     final double x = slot.isEven ? -side : d, y = slot.isEven ? d : side;
     final double c = math.cos(rock), s = math.sin(rock);
-    return _Pose(
-      x * c - y * s,
-      x * s + y * c,
-      turn,
-      size,
-      size,
-      (slot.isEven ? .5 : .49) - .4 * out,
-    );
+    return _Pose(x * c - y * s, x * s + y * c, turn, size, size);
   }
 
   /// [a] turned the short way to [b].
@@ -875,7 +819,7 @@ class _CardsPainter extends CustomPainter {
     final double near = math.sqrt(b.x * b.x + b.y * b.y);
     final double at = from + (to - from) * k, r = far + (near - far) * k;
     final _Pose p = a.to(b, k);
-    return _Pose(r * math.cos(at), r * math.sin(at), p.a, p.w, p.h, p.z);
+    return _Pose(r * math.cos(at), r * math.sin(at), p.a, p.w, p.h);
   }
 
   _Pose _at(int i) {
@@ -901,19 +845,14 @@ class _CardsPainter extends CustomPainter {
       final _Pose p = _arc(i);
       // A sliver lies along the ring, its long side across: stood up by the
       // short way as it swells.
-      q = _Pose(p.x, p.y, _near(p.a, q.a), p.w, p.h, p.z).to(q, off);
+      q = _Pose(p.x, p.y, _near(p.a, q.a), p.w, p.h).to(q, off);
     }
     if (into > 0) {
       final _Pose plus = _plus(slot);
       q = slot.isEven ? _swing(q, plus, into) : q.to(plus, into);
     }
     if (from > 0) {
-      final _Pose p = _round(
-        _Pose(q.x, q.y, _near(q.a, end.a), q.w, q.h, q.z),
-        end,
-        from,
-      );
-      q = _Pose(p.x, p.y, p.a, p.w, p.h, from > .3 ? -1 : p.z);
+      q = _round(_Pose(q.x, q.y, _near(q.a, end.a), q.w, q.h), end, from);
     }
     return q;
   }
@@ -930,7 +869,6 @@ class _CardsPainter extends CustomPainter {
       p.a,
       p.w,
       p.h,
-      p.z,
     );
   }
 
@@ -984,17 +922,9 @@ class _CardsPainter extends CustomPainter {
       for (int i = 0; i < n; i++)
         if (_off(i) > 0) (i, _at(i)),
     ]..sort((a, b) => _slot(a.$1).compareTo(_slot(b.$1)));
-    final bool wheel = t >= 5.2;
-    if (!wheel) {
-      // The far ones first; cards level with each other keep their order.
-      cards.sort((a, b) {
-        final int z = a.$2.z.compareTo(b.$2.z);
-        return z != 0 ? z : _slot(a.$1).compareTo(_slot(b.$1));
-      });
-    }
     canvas.save();
     canvas.translate(size.width / 2, size.height / 2);
-    if (!front && t < 2.4) _thin(canvas);
+    if (t < 2.4) _thin(canvas);
     void draw(int i, _Pose p) {
       canvas.save();
       canvas.translate(p.x, p.y);
@@ -1008,13 +938,13 @@ class _CardsPainter extends CustomPainter {
     }
 
     for (final (int i, _Pose p) in cards) {
-      if (p.z > 0 == front) draw(i, p);
+      draw(i, p);
     }
     // Round a wheel each card lies on the one before it: the first on the
     // last too, so there is no seam.
     // Already on the way in: the last card flies in under the first, and
     // nothing changes place once the circle is closed.
-    if (t >= 4.6 && !front) {
+    if (t >= 4.6) {
       final (int first, _Pose p) = cards.firstWhere((c) => _slot(c.$1) == 0);
       final double a = p.a;
       final Offset d = Offset(math.sin(a), -math.cos(a)) * 400;

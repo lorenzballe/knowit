@@ -48,6 +48,7 @@ import '../models/pill.dart';
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/balanced_text.dart';
 import '../widgets/explore/card_tiles.dart';
 import '../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../widgets/move_words.dart';
@@ -187,14 +188,15 @@ class SkillScreen extends StatefulWidget {
     max: 260,
   );
 
-  /// 1: the head of a skill's pages is the skill's own card, opened: its
-  /// flat colour from the top of the screen, its name large, its line and
-  /// where the reader stands; 0: the mark and the name on the page's ground.
+  /// The head of a skill's pages. 2: its name large, from the left as all
+  /// under it is, and its mark large in its own colour beside it, on the
+  /// page's ground; 1: the same on the skill's flat colour, with the reader's
+  /// level; 0: a small mark over the name, in the middle.
   static const RemoteNumber kPageHead = RemoteNumber(
     'skills.pageHead',
-    fallback: 1,
+    fallback: 0,
     min: 0,
-    max: 1,
+    max: 2,
   );
 
   /// How strong the light of the skill's colour is at the head of its
@@ -274,7 +276,7 @@ class SkillScreen extends StatefulWidget {
   /// How wide the skill's mark is at the head of its page.
   static const RemoteNumber kMarkWide = RemoteNumber(
     'skills.markWide',
-    fallback: 44,
+    fallback: 54,
     min: 24,
     max: 120,
   );
@@ -899,7 +901,7 @@ class _SkillScreenState extends State<SkillScreen> {
               scoreBookOf(app).of(skill),
             );
             final bool two = SkillScreen.kTwoPages.on(app.remoteHere);
-            final bool head = SkillScreen.kPageHead.value == 1;
+            final bool head = SkillScreen.kPageHead.value > 0;
             final bool library = !two || !widget.progress;
             final bool record = !two || widget.progress;
             final List<(int, List<Widget> Function(BuildContext))> parts = [
@@ -1092,13 +1094,17 @@ class _SkillHead extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Skill skill = standing.skill;
-    final Color ground = skill.hues.first;
-    final Color ink = inkOn(ground);
+    final Palette p = context.p;
+    final bool flat = SkillScreen.kPageHead.value == 1;
+    final Color ground = flat ? skill.hues.first : p.surface;
+    final Color ink = flat ? inkOn(ground) : p.ink;
+    final Color mark = flat ? ink : skill.mark(p.isDark);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         // Pulled down past its top, the page is still the colour.
-        Positioned(
+        if (flat)
+          Positioned(
           left: 0,
           right: 0,
           top: -800,
@@ -1108,7 +1114,7 @@ class _SkillHead extends StatelessWidget {
         Container(
           key: const ValueKey('skill-head'),
           width: double.infinity,
-          padding: EdgeInsets.fromLTRB(20, top + 18, 20, 24),
+          padding: EdgeInsets.fromLTRB(20, top + 14, 20, flat ? 24 : 0),
           decoration: BoxDecoration(
             color: ground,
             borderRadius: const BorderRadius.vertical(
@@ -1143,22 +1149,22 @@ class _SkillHead extends StatelessWidget {
                   ExcludeSemantics(
                     child: CustomPaint(
                       size: const Size.square(76),
-                      painter: SkillGlyph(skill, ink, weight: 1.7),
+                      painter: SkillGlyph(skill, mark, weight: 1.8),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
-              Text(
+              BalancedText(
                 l.skillLine(skill.name),
                 style: AppText.body(
                   size: 16,
                   weight: FontWeight.w500,
                   height: 1.35,
-                  color: ink.withValues(alpha: 0.78),
+                  color: ink.withValues(alpha: flat ? 0.78 : 0.62),
                 ),
               ),
-              if (stands) ...[
+              if (stands && flat) ...[
                 const SizedBox(height: 24),
                 Row(
                   children: [
@@ -1217,10 +1223,10 @@ class _SkillName extends StatelessWidget {
       minSize: 20,
       textAlign: TextAlign.center,
       style: AppText.display(
-        size: 32,
+        size: 37,
         weight: FontWeight.w600,
-        height: 1.1,
-        spacing: -0.8,
+        height: 1.06,
+        spacing: -1.2,
         color: context.p.ink,
       ),
     ),

@@ -746,7 +746,7 @@ class _BookTile extends StatelessWidget {
     final boxes = boxesOf(context, books, width, marked: marked, lines: lines);
     final double most =
         width * 1.5 + _underCover + 3 + _underDashes + boxes.line + boxes.words;
-    return (most + 2).ceilToDouble();
+    return (most + 6).ceilToDouble();
   }
 
   final CardBook book;

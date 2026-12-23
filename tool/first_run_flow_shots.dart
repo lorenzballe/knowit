@@ -19,16 +19,23 @@ void main() {
     for (final e in {
       'Fraunces': 'assets/fonts/Fraunces.ttf',
       'Figtree': 'assets/fonts/Figtree.ttf',
+      // The phone's own letters, by their nearest kin on this machine.
+      'Roboto': '/usr/share/fonts/opentype/inter/Inter-Regular.otf',
       'MaterialIcons':
           '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     }.entries) {
       final File f = File(e.value);
       if (!f.existsSync()) continue;
       final b = await f.readAsBytes();
-      await (FontLoader(e.key)..addFont(
-            Future.value(ByteData.view(Uint8List.fromList(b).buffer)),
-          ))
-          .load();
+      final FontLoader face = FontLoader(e.key)
+        ..addFont(Future.value(ByteData.view(Uint8List.fromList(b).buffer)));
+      if (e.key == 'Roboto') {
+        final Uint8List bold = File(
+          e.value.replaceAll('Regular', 'SemiBold'),
+        ).readAsBytesSync();
+        face.addFont(Future.value(ByteData.view(bold.buffer)));
+      }
+      await face.load();
     }
   });
   final String out = Platform.environment['SHOTS'] ?? 'shots';
@@ -37,6 +44,14 @@ void main() {
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     final app = (await tester.runAsync(() => readyApp({})))!;
+    // The app's icon on the notification, decoded ahead of the first picture.
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(
+      () => precacheImage(
+        const AssetImage('assets/brand/mark-dark.png'),
+        tester.element(find.byType(SizedBox)),
+      ),
+    );
     Future<void> take(String name, Widget page, {String? tap}) async {
       await tester.pumpWidget(
         MaterialApp(
