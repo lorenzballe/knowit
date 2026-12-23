@@ -46,7 +46,7 @@
   {
    "id": "numbers",
    "topic": "maths",
-   "title": "Read a statistic without being fooled",
+   "title": "Never be fooled by a number",
    "can": "You know what to ask before you believe a number.",
    "before": [
     "thinking-1",
@@ -88,7 +88,7 @@
   {
    "id": "lies",
    "topic": "psychology",
-   "title": "Know when someone is playing you",
+   "title": "Know when you’re being played",
    "can": "You notice the nudge before you answer it.",
    "before": [
     "psychology-reading-faces-2",
