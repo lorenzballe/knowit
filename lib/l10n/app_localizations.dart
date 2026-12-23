@@ -13946,6 +13946,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New cards, games and books are waiting in Explore.'**
   String get sixthMoreLine;
+
+  /// Paths with a goal: the shelf and page title
+  ///
+  /// In en, this message translates to:
+  /// **'Paths'**
+  String get goalsTitle;
+
+  /// Under goalsTitle
+  ///
+  /// In en, this message translates to:
+  /// **'One goal each, step by step.'**
+  String get goalsLine;
+
+  /// A step of a path
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n}'**
+  String goalStep(int n);
+
+  /// The questions before a path
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you now?'**
+  String get goalFirst;
+
+  /// Under goalFirst
+  ///
+  /// In en, this message translates to:
+  /// **'Three questions before you start'**
+  String get goalFirstLine;
+
+  /// The questions after a path
+  ///
+  /// In en, this message translates to:
+  /// **'Prove it'**
+  String get goalProve;
+
+  /// Under goalProve
+  ///
+  /// In en, this message translates to:
+  /// **'New questions, no help'**
+  String get goalProveLine;
+
+  /// Starts a path
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get goalStart;
+
+  /// Goes on with a path
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get goalGoOn;
+
+  /// Opens Astute+ from a path
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock every path'**
+  String get goalUnlock;
+
+  /// Under goalUnlock
+  ///
+  /// In en, this message translates to:
+  /// **'Your first path is free.'**
+  String get goalFreeLine;
+
+  /// Right answers out of asked
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {m}'**
+  String goalScore(int n, int m);
+
+  /// Over the score before
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get goalBefore;
+
+  /// Over the score after
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get goalNow;
+
+  /// Title when the after score is no better and not full
+  ///
+  /// In en, this message translates to:
+  /// **'Not there yet.'**
+  String get goalNotYet;
+
+  /// Under goalNotYet
+  ///
+  /// In en, this message translates to:
+  /// **'Go over the steps again, then try new questions.'**
+  String get goalNotYetLine;
+
+  /// Goes over the steps again
+  ///
+  /// In en, this message translates to:
+  /// **'Go over it again'**
+  String get goalAgain;
+
+  /// Back to the paths
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the next goal'**
+  String get goalNext;
+
+  /// On a finished path
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
 }
 
 class _AppLocalizationsDelegate

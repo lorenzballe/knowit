@@ -10055,4 +10055,66 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sixthMoreLine =>
       'En Explorar te esperan cartas, juegos y libros nuevos.';
+
+  @override
+  String get goalsTitle => 'Rutas';
+
+  @override
+  String get goalsLine => 'Un objetivo cada una, paso a paso.';
+
+  @override
+  String goalStep(int n) {
+    return 'Paso $n';
+  }
+
+  @override
+  String get goalFirst => '¿En qué punto estás?';
+
+  @override
+  String get goalFirstLine => 'Tres preguntas antes de empezar';
+
+  @override
+  String get goalProve => 'Demuéstralo';
+
+  @override
+  String get goalProveLine => 'Preguntas nuevas, sin ayuda';
+
+  @override
+  String get goalStart => 'Empezar';
+
+  @override
+  String get goalGoOn => 'Continuar';
+
+  @override
+  String get goalUnlock => 'Desbloquea todas las rutas';
+
+  @override
+  String get goalFreeLine => 'Tu primera ruta es gratis.';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$n de $m';
+  }
+
+  @override
+  String get goalBefore => 'Antes';
+
+  @override
+  String get goalNow => 'Ahora';
+
+  @override
+  String get goalNotYet => 'Todavía no.';
+
+  @override
+  String get goalNotYetLine =>
+      'Repasa los pasos y prueba con preguntas nuevas.';
+
+  @override
+  String get goalAgain => 'Repasar';
+
+  @override
+  String get goalNext => 'Elige el próximo objetivo';
+
+  @override
+  String get goalReached => 'Objetivo logrado';
 }

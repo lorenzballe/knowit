@@ -278,6 +278,9 @@ The knobs this build reads:
 | `done.wordsAlign` | number | 1 | 0 to 1 | 1: a finished day's card in words is set as a drawn card is (the page's margins, a smaller answer, the line to keep in a "what to keep" box); 0: as before | `lib/screens/today_done_view.dart` |
 | `done.wordsMargin` | number | 25 | 10 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
 | `done.wordsAnswer` | number | 130 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
+| `goals.free` | number | 1 | 0 to 20 | how many paths with a goal a reader on the free plan goes through whole, the first ones they begin; of any other they answer the questions before | `kGoalsFree` (lib/goals/goals.dart) |
+| `goals.asks` | number | 3 | 2 to 5 | how many questions a path asks before and after its steps | `kGoalsAsks` (lib/goals/goals.dart) |
+| `goals.tall` | number | 216 | 150 to 320 | how tall a path's tile is on Explore, in points | `kGoalsTall` (lib/goals/goals.dart) |
 | `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
 | `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |
@@ -1264,3 +1267,17 @@ build reads and the ones with the kit show as pages.
 3. Render what changed on three phones and look at it.
 4. Commit, open the pull request, merge: the deploy publishes it, and phones
    take it up at their next launch or return.
+
+## Paths with a goal (`remote/goals.json`)
+
+What a reader will be able to do, three questions before, a few steps of
+cards, and three new questions after: the words, the cards, the colour and
+the drawing of each are here, so a path is added or changed with no build
+(from the build that carries lib/goals/). `tool/remote/parts/goals.py` says
+every key and checks the cards. `"off": true` hides one; the order is the
+shelf's. Never change an `id`: progress is kept by it. They are apart from
+the mini-courses, which are ten cards of one theme made by the app itself.
+
+The games are off Explore since 23 December 2026: the shelf's sections are
+kept in `remote/examples/explore-games.json`, to be put back in
+`remote/explore.json` as they are.

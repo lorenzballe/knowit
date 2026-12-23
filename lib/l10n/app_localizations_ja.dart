@@ -9546,4 +9546,65 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sixthMoreLine => '「探す」で新しいカード、ゲーム、本が待っています。';
+
+  @override
+  String get goalsTitle => 'パス';
+
+  @override
+  String get goalsLine => '目標はひとつ、一歩ずつ。';
+
+  @override
+  String goalStep(int n) {
+    return 'ステップ$n';
+  }
+
+  @override
+  String get goalFirst => '今の実力は？';
+
+  @override
+  String get goalFirstLine => '始める前に3つの質問';
+
+  @override
+  String get goalProve => '確かめよう';
+
+  @override
+  String get goalProveLine => '新しい質問、ヒントなし';
+
+  @override
+  String get goalStart => '始める';
+
+  @override
+  String get goalGoOn => '続ける';
+
+  @override
+  String get goalUnlock => 'すべてのパスを解除';
+
+  @override
+  String get goalFreeLine => '最初のパスは無料です。';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$m問中$n問';
+  }
+
+  @override
+  String get goalBefore => '前';
+
+  @override
+  String get goalNow => '今';
+
+  @override
+  String get goalNotYet => 'あと少し。';
+
+  @override
+  String get goalNotYetLine => 'ステップを見直して、新しい質問に挑戦しましょう。';
+
+  @override
+  String get goalAgain => '見直す';
+
+  @override
+  String get goalNext => '次の目標を選ぶ';
+
+  @override
+  String get goalReached => '目標達成';
 }

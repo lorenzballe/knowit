@@ -524,6 +524,8 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "learn-for": shelf("skill", "index"),
     # Every skill in one row, the reader's first, each to its own page.
     "skills": shelf(),
+    # Paths with a goal (remote/goals.json): the one begun first.
+    "goals": shelf("limit"),
     # Cards that are short films (lib/data/video_cards.dart), opened to the
     # whole screen and played with a second tap: they are its own.
     "video-cards": shelf(),

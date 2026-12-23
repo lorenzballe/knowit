@@ -10664,4 +10664,65 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sixthMoreLine => 'В «Обзоре» ждут новые карточки, игры и книги.';
+
+  @override
+  String get goalsTitle => 'Маршруты';
+
+  @override
+  String get goalsLine => 'У каждого одна цель, шаг за шагом.';
+
+  @override
+  String goalStep(int n) {
+    return 'Шаг $n';
+  }
+
+  @override
+  String get goalFirst => 'Где ты сейчас?';
+
+  @override
+  String get goalFirstLine => 'Три вопроса перед началом';
+
+  @override
+  String get goalProve => 'Проверь себя';
+
+  @override
+  String get goalProveLine => 'Новые вопросы, без подсказок';
+
+  @override
+  String get goalStart => 'Начать';
+
+  @override
+  String get goalGoOn => 'Продолжить';
+
+  @override
+  String get goalUnlock => 'Открыть все маршруты';
+
+  @override
+  String get goalFreeLine => 'Первый маршрут бесплатный.';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$n из $m';
+  }
+
+  @override
+  String get goalBefore => 'До';
+
+  @override
+  String get goalNow => 'Сейчас';
+
+  @override
+  String get goalNotYet => 'Пока не вышло.';
+
+  @override
+  String get goalNotYetLine => 'Повтори шаги и попробуй новые вопросы.';
+
+  @override
+  String get goalAgain => 'Повторить';
+
+  @override
+  String get goalNext => 'Выбрать следующую цель';
+
+  @override
+  String get goalReached => 'Цель достигнута';
 }

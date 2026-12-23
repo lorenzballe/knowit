@@ -112,7 +112,17 @@ class DeckViewerScreen extends StatefulWidget {
     this.end,
     this.more,
     this.onClose,
+    this.onAnswered,
+    this.onEnd,
   });
+
+  /// Told of each answer given here, beside where it is kept: a path with a
+  /// goal counts the right ones before and after (lib/goals/).
+  final void Function(Pill pill, String response, int? confidence)? onAnswered;
+
+  /// Called when the last card is put down, in place of the card that says
+  /// the deck is done: whoever opened the deck has its own way on.
+  final VoidCallback? onEnd;
 
   /// Set when the viewer is drawn inside a tab rather than pushed over the
   /// app — the day's five read again on Today — so the tab bar stays under
@@ -207,6 +217,10 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
       widget.records ? widget.app.answerFor(id) : _here[id];
 
   void _answer(String id, String response, int? confidence, String? reason) {
+    final said = widget.onAnswered;
+    if (said != null) {
+      said(_deck.firstWhere((p) => p.id == id), response, confidence);
+    }
     if (!widget.records) {
       setState(
         () => _here[id] = Answer(
@@ -240,6 +254,13 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   /// done; one card, thrown, is simply put down.
   void _advance() {
     _read(_index);
+    final VoidCallback? onEnd = widget.onEnd;
+    if (onEnd != null && _index >= _deck.length - 1) {
+      if (_atEnd) return;
+      setState(() => _index = _deck.length + 1);
+      onEnd();
+      return;
+    }
     if (_atEnd || (_deck.length == 1 && widget.end == null)) {
       // Past everything the deck holds, so the table stays empty while the
       // screen goes, rather than the thrown card coming back to wave.
@@ -521,7 +542,7 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                       onAdvance: _advance,
                       trailing: widget.end != null
                           ? widget.end!
-                          : !_endless && _deck.length > 1
+                          : widget.onEnd == null && !_endless && _deck.length > 1
                           ? DeckEnd(
                               key: const ValueKey('deck-end'),
                               deck: _deck,

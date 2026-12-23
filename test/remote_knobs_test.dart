@@ -10,6 +10,7 @@ import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
+import 'package:astuto/goals/goals.dart';
 import 'package:astuto/widgets/subject_icon.dart' show CardMark;
 import 'package:astuto/widgets/explore/game_scenes.dart' show kVividChallenges;
 import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark;
@@ -128,6 +129,9 @@ final List<Object> _declared = [
   SkillScreen.kAtCourses,
   SkillScreen.kAtCards,
   CardPathScreen.kStep,
+  kGoalsFree,
+  kGoalsAsks,
+  kGoalsTall,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,
   TodayDoneView.kWordsAnswer,

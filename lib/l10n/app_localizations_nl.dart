@@ -10059,4 +10059,66 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get sixthMoreLine =>
       'In Ontdek wachten nieuwe kaarten, spellen en boeken.';
+
+  @override
+  String get goalsTitle => 'Routes';
+
+  @override
+  String get goalsLine => 'Eén doel per route, stap voor stap.';
+
+  @override
+  String goalStep(int n) {
+    return 'Stap $n';
+  }
+
+  @override
+  String get goalFirst => 'Waar sta je nu?';
+
+  @override
+  String get goalFirstLine => 'Drie vragen voor je begint';
+
+  @override
+  String get goalProve => 'Bewijs het';
+
+  @override
+  String get goalProveLine => 'Nieuwe vragen, geen hulp';
+
+  @override
+  String get goalStart => 'Begin';
+
+  @override
+  String get goalGoOn => 'Ga verder';
+
+  @override
+  String get goalUnlock => 'Ontgrendel alle routes';
+
+  @override
+  String get goalFreeLine => 'Je eerste route is gratis.';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$n van $m';
+  }
+
+  @override
+  String get goalBefore => 'Eerst';
+
+  @override
+  String get goalNow => 'Nu';
+
+  @override
+  String get goalNotYet => 'Nog niet helemaal.';
+
+  @override
+  String get goalNotYetLine =>
+      'Neem de stappen nog eens door en probeer nieuwe vragen.';
+
+  @override
+  String get goalAgain => 'Nog eens doornemen';
+
+  @override
+  String get goalNext => 'Kies het volgende doel';
+
+  @override
+  String get goalReached => 'Doel bereikt';
 }

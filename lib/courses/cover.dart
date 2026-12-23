@@ -68,6 +68,13 @@ class CoverSpec {
 
 final Map<String, Path> _marks = {};
 
+/// The shape an SVG path's data [d] draws, on its own grid.
+Path svgPath(String d) {
+  final _PathBuilder b = _PathBuilder();
+  writeSvgPathDataToPath(d, b);
+  return b.path;
+}
+
 /// The subject's mark as a path on its 24-unit grid.
 Path? subjectMarkPath(String? subject) => _markOf(subject);
 
@@ -75,11 +82,7 @@ Path? _markOf(String? subject) {
   if (subject == null) return null;
   final String? d = kSubjectIcons[subject];
   if (d == null) return null;
-  return _marks[subject] ??= () {
-    final _PathBuilder b = _PathBuilder();
-    writeSvgPathDataToPath(d, b);
-    return b.path;
-  }();
+  return _marks[subject] ??= svgPath(d);
 }
 
 class _PathBuilder extends PathProxy {

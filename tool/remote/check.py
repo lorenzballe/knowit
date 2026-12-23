@@ -34,6 +34,7 @@ if str(HERE) not in sys.path:
 PARTS = (
     "app", "strings", "explore", "looks", "today", "cards", "books",
     "messages", "profile", "paywall", "onboarding", "games", "notifications",
+    "goals",
 )
 
 
