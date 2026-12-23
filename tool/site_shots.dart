@@ -376,6 +376,8 @@ const Map<String, Object> _quiet = {
   'knowit.reviewAsked': true,
   'knowit.goalAsked': true,
   'knowit.placeAsks': 9,
+  // How to say a card is not for them: told already.
+  'knowit.lessHintSeen': true,
   // The parts of a subject already offered: the day done ends on itself.
   'knowit.partsOffer': 'done',
 };
@@ -793,18 +795,7 @@ void main() {
     await shoot(tester, 'explore-news');
   });
 
-  testWidgets('explore, at the challenges', (tester) async {
-    _edge = true;
-    await open(tester, _day(_five, read: 2));
-    await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
-    await _settle(tester, 24);
-    // The challenges' first page whole, under their title, and what follows
-    // them below.
-    await _scrollTo(tester, const ValueKey('section-quick-games'), 96);
-    await shoot(tester, 'challenges');
-  });
-
-  // Explore at Learn: mini-courses, courses and books, each with its time.
+  // Explore at Courses, one theme in ten cards each, and the skills.
   testWidgets('explore, at learn', (tester) async {
     _edge = true;
     await open(tester, _day(_five, read: 2));

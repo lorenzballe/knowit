@@ -32,8 +32,8 @@
       said: c => 'You said ' + c + '%.',
       right: (acc, gap) => 'You were right ' + acc + '% of the time. ' + gap + ' points overconfident.',
       sure: c => c + ' per cent sure',
-      yearly: 'Try 14 days free, then €29.99/yr',
-      monthly: 'Start monthly · €3.99/mo',
+      yearly: 'Try 14 days free, then €44.99/yr',
+      monthly: 'Start monthly · €9.99/mo',
       onPage: 'On this page',
     },
     it: {
@@ -47,8 +47,8 @@
       said: c => 'Hai detto ' + c + '%.',
       right: (acc, gap) => 'Ci hai preso il ' + acc + '% delle volte: ' + gap + ' punti di sicurezza in più del dovuto.',
       sure: c => 'sicuro al ' + c + ' per cento',
-      yearly: '14 giorni gratis, poi 29,99 €/anno',
-      monthly: 'Inizia il mensile · 3,99 €/mese',
+      yearly: '14 giorni gratis, poi 44,99 €/anno',
+      monthly: 'Inizia il mensile · 9,99 €/mese',
       onPage: 'In questa pagina',
     },
   };
