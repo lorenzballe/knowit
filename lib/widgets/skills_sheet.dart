@@ -26,6 +26,7 @@ import '../theme.dart';
 import '../screens/mix_screen.dart' show FirstRunButton;
 import '../screens/personalize_screen.dart'
     show FirstRunHeader, FirstRunIn, FirstRunLights, kFirstRunLines;
+import 'balanced_text.dart';
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
@@ -498,6 +499,29 @@ class SkillRows extends StatelessWidget {
       final double lineSize = stacked
           ? fit(lines, SkillRow.lineStyle, under, SkillRow.largestLine, 7) ?? 7
           : line;
+      // Every row as tall as the tallest, whatever its line's length (owner,
+      // 23 December 2026).
+      final double room = stacked ? under : beside;
+      double tall(String text, TextStyle style) {
+        final TextPainter painter = TextPainter(
+          text: TextSpan(text: text, style: base.merge(style)),
+          textDirection: direction,
+          textScaler: scaler,
+        )..layout(maxWidth: room);
+        final double h = painter.height;
+        painter.dispose();
+        return h;
+      }
+
+      double words = 0;
+      for (int i = 0; i < names.length; i++) {
+        words = math.max(
+          words,
+          tall(names[i], SkillRow.nameStyle(nameSize)) +
+              SkillRow.between +
+              tall(lines[i], SkillRow.lineStyle(lineSize)),
+        );
+      }
       Widget come(int i, Widget row) => arrive
           ? FirstRunIn(
               delay: Duration(milliseconds: 80 + 55 * i),
@@ -519,6 +543,7 @@ class SkillRows extends StatelessWidget {
                 nameSize: nameSize,
                 lineSize: lineSize,
                 stacked: stacked,
+                words: words.ceilToDouble(),
               ),
             ),
           ],
@@ -541,6 +566,7 @@ class SkillRow extends StatelessWidget {
     this.nameSize = largestName,
     this.lineSize = largestLine,
     this.stacked = false,
+    this.words = 0,
   });
 
   final Skill skill;
@@ -551,6 +577,13 @@ class SkillRow extends StatelessWidget {
 
   /// The words under the badge and the ring rather than between them.
   final bool stacked;
+
+  /// How tall the room for its words is, at least: the list gives every row
+  /// the tallest's.
+  final double words;
+
+  /// Between the name and the line.
+  static const double between = 3;
 
   static const double largestName = 17;
   static const double largestLine = 13;
@@ -608,17 +641,22 @@ class SkillRow extends StatelessWidget {
             : const SizedBox.shrink(key: ValueKey('off')),
       ),
     );
-    final Widget words = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(name, style: nameStyle(nameSize).copyWith(color: ink)),
-        const SizedBox(height: 3),
-        Text(
-          line,
-          style: lineStyle(lineSize)
-              .copyWith(color: ink.withValues(alpha: on ? 0.82 : 0.58)),
-        ),
-      ],
+    final Widget words = ConstrainedBox(
+      constraints: BoxConstraints(minHeight: this.words),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(name, style: nameStyle(nameSize).copyWith(color: ink)),
+          const SizedBox(height: between),
+          BalancedText(
+            line,
+            style: lineStyle(lineSize)
+                .copyWith(color: ink.withValues(alpha: on ? 0.82 : 0.58)),
+          ),
+        ],
+      ),
     );
     final Widget badge = Container(
       width: _badge,

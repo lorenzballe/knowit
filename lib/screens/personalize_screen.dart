@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -1890,9 +1891,10 @@ class _SkyPainter extends CustomPainter {
   bool shouldRepaint(covariant _SkyPainter old) => old.at != at;
 }
 
-/// The notification on the scene, laid out as an iPhone lays it out: the app's
-/// icon, the title in bold with the time at its end, the question under it, in
-/// the phone's own letters. The question is a card's, short enough for two
+/// The notification on the scene, measured off Apple's own picture of an iOS 26
+/// lock screen (support.apple.com/108781): clear glass with a line of light
+/// round it, the app's icon 14 points in, the title in semibold with the time
+/// at its end, the question under it, in the phone's own letters. The question is a card's, short enough for two
 /// lines, so nothing is ever cut.
 class _GlassNote extends StatelessWidget {
   const _GlassNote();
@@ -1905,16 +1907,13 @@ class _GlassNote extends StatelessWidget {
           ? 'CupertinoSystemText'
           : 'Roboto',
       fontSize: 15,
-      height: 1.3,
+      height: 1.25,
       letterSpacing: -0.23,
       color: Colors.white,
     );
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 13, 16, 14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        color: const Color(0xFF2B2A2F),
-      ),
+    final Widget glass = Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 18, 12),
+      color: const Color(0x5C606068),
       child: Row(
         children: [
           ExcludeSemantics(
@@ -1922,14 +1921,14 @@ class _GlassNote extends StatelessWidget {
               borderRadius: BorderRadius.circular(9.5),
               child: Image.asset(
                 'assets/brand/mark-light.png',
-                width: 38,
-                height: 38,
+                width: 39,
+                height: 39,
                 fit: BoxFit.cover,
                 filterQuality: FilterQuality.medium,
               ),
             ),
           ),
-          const SizedBox(width: 11),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1952,7 +1951,7 @@ class _GlassNote extends StatelessWidget {
                       style: system.copyWith(
                         fontSize: 13,
                         letterSpacing: -0.08,
-                        color: const Color(0x99EBEBF5),
+                        color: const Color(0xB8FFFFFF),
                       ),
                     ),
                   ],
@@ -1969,7 +1968,50 @@ class _GlassNote extends StatelessWidget {
         ],
       ),
     );
+    return CustomPaint(
+      foregroundPainter: const _GlassRim(25),
+      child: ClipRSuperellipse(
+        borderRadius: BorderRadius.circular(25),
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+          child: glass,
+        ),
+      ),
+    );
   }
+}
+
+/// The light along the edge of the glass: brightest at two opposite corners,
+/// as it falls on the phone's own.
+class _GlassRim extends CustomPainter {
+  const _GlassRim(this.radius);
+
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect all = (Offset.zero & size).deflate(0.4);
+    canvas.drawRSuperellipse(
+      RSuperellipse.fromRectAndRadius(all, Radius.circular(radius)),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0x99FFFFFF),
+            Color(0x40FFFFFF),
+            Color(0x40FFFFFF),
+            Color(0x99FFFFFF),
+          ],
+          stops: [0, 0.3, 0.7, 1],
+        ).createShader(all),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _GlassRim old) => old.radius != radius;
 }
 
 /// A time of day under the nudge's picture: its mark, the hour, its name.
