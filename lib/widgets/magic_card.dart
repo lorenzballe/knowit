@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../data/topics.dart';
+import '../remote/knobs.dart';
 import '../theme.dart';
 import 'fit_text.dart';
 import 'ui.dart';
@@ -10,11 +11,9 @@ import 'ui.dart';
 /// The one card in the app that is not a card: the last in the deck, after
 /// the fifth, and it offers five more.
 ///
-/// It looks like nothing else on purpose — a rim of every colour the deck
-/// has, turning, with light spilling off it — because it is the one moment
-/// the app asks for something rather than gives it, and a moment like that
-/// should look like a reward, not a form. The rim is painted, not an asset,
-/// so it takes the palette's own colours and the card's own size.
+/// It wears a rim of every colour the deck has, turning, with light spilling
+/// off it: the owner's pick over a quiet panel (23 December 2026), which
+/// [kRim] turned off gives.
 class MagicCard extends StatefulWidget {
   const MagicCard({
     super.key,
@@ -28,7 +27,21 @@ class MagicCard extends StatefulWidget {
     this.onSkip,
     this.headlineSize = 40,
     this.headlineLines = 2,
+    this.picture,
+    this.rim = false,
   });
+
+  /// Whether it wears the rim ([kRim]).
+  final bool rim;
+
+  /// The rim of every colour turning round the card, and its light.
+  static const RemoteFlag kRim = RemoteFlag('today.cardRim', fallback: true);
+
+  /// What the headline says, drawn over it, where the card has the room.
+  final Widget? picture;
+
+  /// How tall [picture] is given.
+  static const double pictureTall = 84;
 
   final String eyebrow;
 
@@ -81,13 +94,15 @@ class _MagicCardState extends State<MagicCard>
 
   bool _still = false;
 
+  bool get _rim => widget.rim;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // A phone that asked for less motion gets the rim standing still; it
     // is still every colour, it just does not spin.
     _still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (_still) {
+    if (_still || !_rim) {
       _beat.stop();
     } else if (!_beat.isAnimating) {
       _beat.repeat();
@@ -106,12 +121,12 @@ class _MagicCardState extends State<MagicCard>
     return AnimatedBuilder(
       animation: _beat,
       builder: (context, child) => CustomPaint(
-        painter: _Rim(turn: _still ? 0 : _turnNow),
+        painter: _rim ? _Rim(turn: _still ? 0 : _turnNow) : null,
         child: child,
       ),
       child: Container(
         decoration: BoxDecoration(
-          color: context.p.surface,
+          color: _rim ? context.p.surface : context.p.surfaceRaised,
           borderRadius: BorderRadius.circular(_Rim.radius),
         ),
         padding: const EdgeInsets.fromLTRB(26, 26, 26, 22),
@@ -122,13 +137,7 @@ class _MagicCardState extends State<MagicCard>
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Icon(Icons.auto_awesome_rounded, size: 15, color: ink),
-                    const SizedBox(width: 8),
-                    Eyebrow(widget.eyebrow),
-                  ],
-                ),
+                Eyebrow(widget.eyebrow),
                 if (note)
                   if (widget.note case final (String, String) said) ...[
                     const SizedBox(height: 12),
@@ -139,6 +148,14 @@ class _MagicCardState extends State<MagicCard>
                     ),
                   ],
                 const Spacer(),
+                if (line && widget.picture != null && _roomy(context, box)) ...[
+                  SizedBox(
+                    height: MagicCard.pictureTall,
+                    width: double.infinity,
+                    child: widget.picture,
+                  ),
+                  const SizedBox(height: 30),
+                ],
                 // Two lines at most, in whatever size two lines take: the
                 // Italian is two words longer, the German longer again.
                 // Smaller still, on as many lines as it takes, only where
@@ -180,6 +197,20 @@ class _MagicCardState extends State<MagicCard>
       ),
     );
   }
+
+  /// Whether the picture has its room too, and air round it.
+  bool _roomy(BuildContext context, BoxConstraints box) =>
+      box.maxHeight.isFinite &&
+      _fit(
+        context,
+        box.copyWith(
+          minHeight: 0,
+          maxHeight: math.max(
+            0,
+            box.maxHeight - MagicCard.pictureTall - 30 - 40,
+          ),
+        ),
+      ).$2;
 
   static TextStyle _noteStyle(Color ink) => AppText.body(
     size: 13.5,

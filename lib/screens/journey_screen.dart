@@ -12,6 +12,7 @@ import '../analytics.dart';
 import '../data/pills_repository.dart' show dateKey, dayShift, pillById;
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
+import '../remote/knobs.dart';
 import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart' show LearnLook;
@@ -56,8 +57,7 @@ part 'journey_story.dart';
 /// by day. In the free plan's preview, behind the veil ([veil]).
 Widget _learnChapter(
   BuildContext context,
-  AppState app,
-  int n, {
+  AppState app, {
   AppState? veil,
 }) {
   final l = context.l10n;
@@ -71,40 +71,34 @@ Widget _learnChapter(
   );
   return switch (learnLook) {
     LearnLook.today || LearnLook.mix => _Chapter(
-      n: n,
       title: l.trainingTitle,
       trailing: TrainingChapter.change(context, app),
       veil: veil,
       child: TrainingChapter(app: app),
     ),
     LearnLook.score => _Chapter(
-      n: n,
       title: l.scoreTitle,
       veil: veil,
       child: TrainingChapter(app: app, skills: false, label: false),
     ),
     LearnLook.aim => _Chapter(
-      n: n,
       title: l.whyGoalRow,
       trailing: AimPanel.change(context, app),
       veil: veil,
       child: overScore(AimPanel(app: app, label: false)),
     ),
     LearnLook.profile => _Chapter(
-      n: n,
       title: l.strengthsTitle,
       veil: veil,
       child: overScore(StrengthsPanel(app: app, label: false)),
     ),
     LearnLook.aimProfile => _Chapter(
-      n: n,
       title: l.whyGoalRow,
       trailing: AimPanel.change(context, app),
       veil: veil,
       child: overScore(AimReadPanel(app: app)),
     ),
     LearnLook.weekly => _Chapter(
-      n: n,
       title: l.focusTitle,
       veil: veil,
       child: overScore(FocusPanel(app: app)),
@@ -142,6 +136,24 @@ class JourneyScreen extends StatefulWidget {
   final AppState app;
   final VoidCallback onBack;
 
+  /// Every chapter the journey has had, down to the habits, the story and
+  /// the week gone over again. Off, it keeps the few that say something the
+  /// others do not: the training, the practice, the week, the subjects and
+  /// how the reader reasons.
+  static const RemoteFlag kWhole = RemoteFlag('journey.whole', fallback: false);
+
+  /// How many subjects stand in it before See all; 0 takes them away.
+  static const RemoteNumber kSubjects = RemoteNumber(
+    'journey.subjects',
+    fallback: 5,
+    min: 0,
+    max: 20,
+  );
+
+  /// The tests of the chapters only the whole journey has ask for it here.
+  @visibleForTesting
+  static bool debugWhole = false;
+
   @override
   State<JourneyScreen> createState() => _JourneyScreenState();
 }
@@ -174,7 +186,7 @@ class _JourneyScreenState extends State<JourneyScreen> {
 
   /// The plan the page was last drawn for: a trial started from the
   /// preview's door turns it into the journey at once.
-  late bool _plus = widget.app.isPlus;
+  late bool _plus;
 
   void _onApp() {
     if (mounted && widget.app.isPlus != _plus) {
@@ -185,6 +197,9 @@ class _JourneyScreenState extends State<JourneyScreen> {
   @override
   void initState() {
     super.initState();
+    // Read now: read late, it would be the plan just bought, and the page
+    // would never learn it had changed.
+    _plus = widget.app.isPlus;
     widget.app.addListener(_onApp);
     if (_openedAsPreview) {
       final AppState app = widget.app;
@@ -217,13 +232,10 @@ class _JourneyScreenState extends State<JourneyScreen> {
     final l = context.l10n;
     final AppState app = widget.app;
     final JourneyRecord record = app.record;
-    const chapterGap = SizedBox(height: 28);
+    const chapterGap = SizedBox(height: 36);
     // The free plan's preview: every chapter behind its veil, and one
     // figure in the clear over them (journey_preview.dart).
     final AppState? veil = journeyIsPreview(app) ? app : null;
-    // Numbered as they come: the coach's chapter is there only where the
-    // answers by Claude are on.
-    var n = 0;
     final String language = Localizations.localeOf(context).languageCode;
     // The status bar's room, at least 12 where there is none (a browser):
     // the page starts under it and runs on under it once scrolled.
@@ -236,6 +248,8 @@ class _JourneyScreenState extends State<JourneyScreen> {
     // them with nothing at all is left out, and so is a chapter left with
     // no tile, until there is something to say. A reader's first day used
     // to be a page of dashes and noughts.
+    final bool whole =
+        JourneyScreen.debugWhole || JourneyScreen.kWhole.on(app.remoteHere);
     final bool read = app.seenIds.isNotEmpty;
     final Set<Principle> spotted = _MovesTile.spottedBy(app);
     final List<Widget> know = [
@@ -294,11 +308,10 @@ class _JourneyScreenState extends State<JourneyScreen> {
       // score alone, or what the look is about over the score: the aim,
       // where the answers say they are strong, the aim read, or the week's
       // skill (lib/widgets/learn_looks.dart).
-      _learnChapter(context, app, ++n, veil: veil),
+      _learnChapter(context, app, veil: veil),
       chapterGap,
       // What to do now, under the number it moves.
       _Chapter(
-        n: ++n,
         title: l.storyChapterPractice,
         veil: veil,
         child: _Practice(app: app),
@@ -308,44 +321,44 @@ class _JourneyScreenState extends State<JourneyScreen> {
       // it, a list to read and nothing to do with it; they are at the foot
       // of the page now, to be answered again (Review the week).
       _Chapter(
-        n: ++n,
         title: l.storyChapterWeek,
         veil: veil,
-        child: _Headline(app: app),
+        child: app.weekGoalOn && !whole
+            ? _Stack([_Headline(app: app), WeekGoalPanel(app: app)])
+            : _Headline(app: app),
       ),
       // The week's goal and its jollies (lib/retention/weekly_goal.dart).
-      if (app.weekGoalOn) ...[
+      if (app.weekGoalOn && whole) ...[
         chapterGap,
         _Chapter(
-          n: ++n,
           title: l.journeyChapterWeekGoal,
           veil: veil,
           child: WeekGoalPanel(app: app),
         ),
       ],
       // Each subject's level, a row each, its path a tap away.
-      if (read) ...[
+      if (read && JourneyScreen.kSubjects.value > 0) ...[
         chapterGap,
         _Chapter(
-          n: ++n,
-          title: l.journeyChapterLevels,
+          title: whole ? l.journeyChapterLevels : l.journeyChapterKnow,
           veil: veil,
-          child: SubjectLevelRows(app: app),
+          child: SubjectLevelRows(
+            app: app,
+            first: whole ? null : JourneyScreen.kSubjects.value,
+          ),
         ),
       ],
       if (cardAiOn(app, language)) ...[
         chapterGap,
         _Chapter(
-          n: ++n,
           title: l.journeyChapterCoach,
           veil: veil,
           child: _Coach(app: app),
         ),
       ],
-      if (know.isNotEmpty) ...[
+      if (whole && know.isNotEmpty) ...[
         chapterGap,
         _Chapter(
-          n: ++n,
           title: l.journeyChapterKnow,
           veil: veil,
           child: _Stack(know),
@@ -353,7 +366,6 @@ class _JourneyScreenState extends State<JourneyScreen> {
       ],
       chapterGap,
       _Chapter(
-        n: ++n,
         title: l.storyChapterReason,
         veil: veil,
         child: _Stack([
@@ -361,46 +373,44 @@ class _JourneyScreenState extends State<JourneyScreen> {
           // How far off the reader's sureness is, once there are enough
           // answers to say: before, the line above says how many more,
           // and an empty chart said it again.
-          if (app.calibratedAnswers >= kCalibrationFloor)
+          if (whole && app.calibratedAnswers >= kCalibrationFloor)
             _PointsOffTile(app: app, record: record),
           // Right when sure and the moves spotted, once either has
           // something: until then the line above says what it takes.
-          if (!_SureTile.isEmpty(record) || spotted.isNotEmpty)
+          if (whole && (!_SureTile.isEmpty(record) || spotted.isNotEmpty))
             _Pair(
               _SureTile(record: record),
               _MovesTile(app: app, record: record, have: spotted),
             ),
-          if (_MissingTile.missed(app).isNotEmpty) _MissingTile(app: app),
+          if (whole && _MissingTile.missed(app).isNotEmpty)
+            _MissingTile(app: app),
           // What the cards that ask did for the reader, in their own
           // word; nothing until one has asked.
-          if (app.reactions.isNotEmpty)
+          if (whole && app.reactions.isNotEmpty)
             _Pair(
               _ReactionTile(app: app, changed: true),
               _ReactionTile(app: app, changed: false),
             ),
         ]),
       ),
-      if (habits.isNotEmpty) ...[
+      if (whole && habits.isNotEmpty) ...[
         chapterGap,
         _Chapter(
-          n: ++n,
           title: l.journeyChapterHabits,
           veil: veil,
           child: _Stack(habits),
         ),
       ],
-      chapterGap,
-      _Chapter(
-        n: ++n,
+      if (whole) chapterGap,
+      if (whole) _Chapter(
         title: l.storyChapterStory,
         veil: veil,
         child: _YourStory(app: app),
       ),
       // Last, the week gone over again: the cards first read this week,
       // each that asks asked once more, from the first.
-      chapterGap,
-      _Chapter(
-        n: ++n,
+      if (whole) chapterGap,
+      if (whole) _Chapter(
         title: l.weekReviewTitle,
         veil: veil,
         child: _WeekReview(app: app, cards: week),
@@ -582,12 +592,6 @@ class _Title extends StatelessWidget {
 }
 
 // ── Shared ────────────────────────────────────────────────────────────────
-
-/// The pink of the marker on the chart.
-Color _pink(BuildContext context) =>
-    Theme.of(context).brightness == Brightness.dark
-    ? const Color(0xFFFF3D7F)
-    : const Color(0xFFE0245E);
 
 /// The green of a gain, and of the band the top level asks for.
 Color _green(BuildContext context) =>

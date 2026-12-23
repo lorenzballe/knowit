@@ -420,9 +420,7 @@ class _TuneScreenState extends State<TuneScreen>
                                 color: p.inkMuted,
                               ),
                             ),
-                            const SizedBox(height: 22),
-                            Eyebrow(l.tuneHowMuch),
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 14),
                             _Bars(
                               value: _value,
                               mark: _mark,
@@ -430,17 +428,7 @@ class _TuneScreenState extends State<TuneScreen>
                               onDragAt: _setAt,
                               onTap: _toggle,
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              l.subjectsInTheMix(_inMix, kMixSubjects.length),
-                              textAlign: TextAlign.center,
-                              style: AppText.body(
-                                size: 12,
-                                weight: FontWeight.w500,
-                                color: p.inkFaint,
-                              ),
-                            ),
-                            const SizedBox(height: 30),
+                            const SizedBox(height: 26),
                             Eyebrow(l.genresTitle),
                             const SizedBox(height: 7),
                             Text(
@@ -451,7 +439,7 @@ class _TuneScreenState extends State<TuneScreen>
                                 color: p.inkMuted,
                               ),
                             ),
-                            const SizedBox(height: 18),
+                            const SizedBox(height: 14),
                             for (final String key in _order)
                               if (kGenres.containsKey(key))
                                 Padding(

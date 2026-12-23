@@ -86,6 +86,8 @@ JourneyRecord _record({
 );
 
 void main() {
+  setUp(() => JourneyScreen.debugWhole = true);
+  tearDown(() => JourneyScreen.debugWhole = false);
   group('points off, then and now', () {
     test('a week ago counts the answers made by then, and the ones from '
         'before answers were dated', () async {
@@ -358,17 +360,17 @@ void main() {
       final l = lookupAppLocalizations(const Locale('en'));
       double top(String chapter) => tester.getTopLeft(find.text(chapter)).dy;
       expect(
-        top('2  ·  ${l.storyChapterPractice.toUpperCase()}'),
-        lessThan(top('3  ·  ${l.storyChapterWeek.toUpperCase()}')),
+        top(l.storyChapterPractice),
+        lessThan(top(l.storyChapterWeek)),
       );
       expect(
         tester
-            .getTopLeft(find.textContaining(l.journeyChapterKnow.toUpperCase()))
+            .getTopLeft(find.textContaining(l.journeyChapterKnow))
             .dy,
         lessThan(
           tester
               .getTopLeft(
-                find.textContaining(l.storyChapterReason.toUpperCase()),
+                find.textContaining(l.storyChapterReason),
               )
               .dy,
         ),
@@ -445,12 +447,12 @@ void main() {
         // After the story: the page ends on it.
         expect(
           tester
-              .getTopLeft(find.textContaining(l.weekReviewTitle.toUpperCase()))
+              .getTopLeft(find.textContaining(l.weekReviewTitle))
               .dy,
           greaterThan(
             tester
                 .getTopLeft(
-                  find.textContaining(l.storyChapterStory.toUpperCase()),
+                  find.textContaining(l.storyChapterStory),
                 )
                 .dy,
           ),
@@ -623,11 +625,11 @@ void main() {
       expect(find.text(l.journeyMovesEmpty), findsOneWidget);
       // Nothing read: what the reader knows and their habits wait for it.
       expect(
-        find.textContaining(l.journeyChapterKnow.toUpperCase()),
+        find.textContaining(l.journeyChapterKnow),
         findsNothing,
       );
       expect(
-        find.textContaining(l.journeyChapterHabits.toUpperCase()),
+        find.textContaining(l.journeyChapterHabits),
         findsNothing,
       );
       expect(find.text(l.journeyReadingTime), findsNothing);
@@ -1172,7 +1174,7 @@ void main() {
         greaterThan(
           tester
               .getTopLeft(
-                find.textContaining(l.journeyChapterKnow.toUpperCase()),
+                find.textContaining(l.journeyChapterKnow),
               )
               .dy,
         ),
@@ -1182,7 +1184,7 @@ void main() {
         lessThan(
           tester
               .getTopLeft(
-                find.textContaining(l.storyChapterReason.toUpperCase()),
+                find.textContaining(l.storyChapterReason),
               )
               .dy,
         ),

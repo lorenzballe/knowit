@@ -132,15 +132,6 @@ class _TopicsScreenState extends State<TopicsScreen> {
                                 color: context.p.ink,
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            Text(
-                              context.l10n.fivePillsADayPick,
-                              style: AppText.body(
-                                size: 15,
-                                height: 1.5,
-                                color: context.p.inkMuted,
-                              ),
-                            ),
                             const SizedBox(height: 22),
                             Wrap(
                               spacing: 8,

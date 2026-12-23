@@ -50,7 +50,7 @@ class LovesScreen extends StatefulWidget {
     this.onBack,
     this.last = true,
     this.page = 4,
-    this.lights = true,
+    this.lights = false,
     this.count = 6,
   });
 

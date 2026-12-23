@@ -45,6 +45,8 @@ List<Map<String, Object>> _said(
 }
 
 void main() {
+  setUp(() => JourneyScreen.debugWhole = true);
+  tearDown(() => JourneyScreen.debugWhole = false);
   TestWidgetsFlutterBinding.ensureInitialized();
   final String topic = PillBank.live.first.topic;
 
@@ -237,11 +239,11 @@ void main() {
     });
     await show(plus);
     await tester.pump();
-    expect(find.text('2  ·  PRACTISE'), findsOneWidget);
-    expect(find.text('3  ·  THIS WEEK'), findsOneWidget);
+    expect(find.text('Practise'), findsOneWidget);
+    expect(find.text('This week'), findsOneWidget);
     // The week's goal follows the week (no card read yet, so no levels).
-    expect(find.text("4  ·  THE WEEK'S GOAL"), findsOneWidget);
-    expect(find.text('5  ·  YOUR COACH'), findsOneWidget);
+    expect(find.text("The week's goal"), findsOneWidget);
+    expect(find.text('Your coach'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('journey-coach-ask')));
     // The coach's outline keeps turning, so the page never settles: the
     // answer is waited for a frame at a time.
@@ -292,17 +294,17 @@ void main() {
         .evaluate()
         .isNotEmpty;
     final List<String> chapters = [
-      '1  ·  YOUR TRAINING',
-      '2  ·  PRACTISE',
-      '3  ·  THIS WEEK',
-      "4  ·  THE WEEK'S GOAL",
-      '5  ·  LEVELS',
-      '6  ·  WHAT YOU KNOW',
-      '7  ·  HOW YOU REASON',
-      '8  ·  YOUR HABITS',
+      'Your training',
+      'Practise',
+      'This week',
+      "The week's goal",
+      'Levels',
+      'What you know',
+      'How you reason',
+      'Your habits',
       if (stays) '9  ·  WHAT STAYS WITH YOU',
-      stays ? '10  ·  YOUR STORY' : '9  ·  YOUR STORY',
-      stays ? '11  ·  REVIEW THE WEEK' : '10  ·  REVIEW THE WEEK',
+      stays ? 'Your story' : 'Your story',
+      stays ? 'Review the week' : 'Review the week',
     ];
     double last = -1;
     for (final String c in chapters) {

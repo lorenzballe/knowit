@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
+import 'package:astuto/widgets/magic_card.dart';
+import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights;
 import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
@@ -92,6 +94,7 @@ final List<Object> _declared = [
   SkillScreen.kAtMoves,
   SkillScreen.kLineTall,
     SkillScreen.kScoreSize,
+    JourneyScreen.kSubjects,
   SkillScreen.kMarkWide,
   SkillScreen.kMarkLine,
   SkillScreen.kLight,
@@ -194,6 +197,8 @@ final List<Object> _declared = [
   kTitleConfetti,
   WeekGoalKnobs.on,
   SkillScreen.kTwoPages,
+  JourneyScreen.kWhole,
+  MagicCard.kRim,
   WeekGoalKnobs.nudge,
   WeekGoalKnobs.days,
   WeekGoalKnobs.jollyMax,
