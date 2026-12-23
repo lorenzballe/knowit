@@ -2750,7 +2750,7 @@ class FirstRunLights extends StatelessWidget {
   /// Whether the subjects and the skills have them too, as the questions.
   static const RemoteFlag kEverywhere = RemoteFlag(
     'firstRun.lights',
-    fallback: true,
+    fallback: false,
   );
 
   /// The lights of what is picked, in the order it was, and the welcome's

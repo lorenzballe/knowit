@@ -321,16 +321,102 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             (
-              'appearance',
+              'library',
               <Widget>[
-                // The two things a reader sets, straight after the thing they
-                // came to read: how the app looks and what it deals. Both used to
-                // sit under five panels of measurement, which is where a setting
-                // goes to be forgotten.
-                const SizedBox(height: 24),
-                Eyebrow(_title(context, 'appearance', context.l10n.appearance)),
-                const SizedBox(height: 11),
-                _ThemePicker(app: app),
+                // What is the reader's own, then the account, then how the app
+                // works, and the way out at the very end. Every row says what is
+                // behind it before it is opened — how many cards, how far back,
+                // which city, which plan — where a list of bare labels made each
+                // one a door to try.
+                ProfileHeader(
+                  _title(context, 'library', context.l10n.libraryTitle),
+                  top: 30,
+                  bottom: 12,
+                ),
+                // The reader's library: the books on their list, begun and read
+                // whole, and the two card shelves, each with how many it holds.
+                // A tile like the two shelves under it, not a row of the
+                // list: it stood smaller than Saved and Liked, and plainer
+                // (owner, 20 December 2026).
+                ShelfRow(
+                  key: const ValueKey('profile-library'),
+                  mark: ProfileMarks.book,
+                  title: context.l10n.libraryTitle,
+                  hint: context.l10n.libraryProfileValue(
+                    app.bookListIds.length,
+                  ),
+                  // Amber, the lamp a book is read by.
+                  tint: kSpectrum[17],
+                  ids: const [],
+                  onTap: () => openReaderLibrary(
+                    context,
+                    app,
+                    onBackToToday: () => _backToToday(context),
+                  ),
+                ),
+              ],
+            ),
+            (
+              'cards',
+              <Widget>[
+                ProfileHeader(
+                  _title(context, 'cards', context.l10n.yourCards),
+                  top: 26,
+                  bottom: 12,
+                ),
+                // Your own shelf, which is a thing you own and not a place to go
+                // looking — so it lives here, with the rest of what is yours,
+                // rather than taking one of three tabs. Shown as a hand of its own
+                // cards, the newest on top.
+                ShelfRow(
+                  key: const ValueKey('profile-saved'),
+                  mark: ProfileMarks.bookmark,
+                  title: context.l10n.saved,
+                  hint: context.l10n.emptySavedHint,
+                  tint: kSpectrum[8],
+                  ids: app.savedIds,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (routeContext) => Scaffold(
+                        backgroundColor: context.p.surface,
+                        body: SafeArea(
+                          child: SavedScreen(
+                            app: app,
+                            onBack: () => Navigator.of(routeContext).pop(),
+                            onBackToToday: () => _backToToday(routeContext),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                // And the other shelf: not what you want to find again, but
+                // what you liked — which is also what the app deals more of.
+                ShelfRow(
+                  key: const ValueKey('profile-liked'),
+                  mark: ProfileMarks.heart,
+                  title: context.l10n.liked,
+                  hint: context.l10n.emptyLikedHint,
+                  // Human body's red, whose heart the like is.
+                  tint: kSpectrum[14],
+                  ids: app.likedIds,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (routeContext) => Scaffold(
+                        backgroundColor: context.p.surface,
+                        body: SafeArea(
+                          child: SavedScreen(
+                            app: app,
+                            shelf: Shelf.liked,
+                            onBack: () => Navigator.of(routeContext).pop(),
+                            onBackToToday: () => _backToToday(routeContext),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
             (
@@ -626,102 +712,14 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             (
-              'library',
+              'appearance',
               <Widget>[
-                // What is the reader's own, then the account, then how the app
-                // works, and the way out at the very end. Every row says what is
-                // behind it before it is opened — how many cards, how far back,
-                // which city, which plan — where a list of bare labels made each
-                // one a door to try.
-                ProfileHeader(
-                  _title(context, 'library', context.l10n.libraryTitle),
-                  top: 30,
-                  bottom: 12,
-                ),
-                // The reader's library: the books on their list, begun and read
-                // whole, and the two card shelves, each with how many it holds.
-                // A tile like the two shelves under it, not a row of the
-                // list: it stood smaller than Saved and Liked, and plainer
-                // (owner, 20 December 2026).
-                ShelfRow(
-                  key: const ValueKey('profile-library'),
-                  mark: ProfileMarks.book,
-                  title: context.l10n.libraryTitle,
-                  hint: context.l10n.libraryProfileValue(
-                    app.bookListIds.length,
-                  ),
-                  // Amber, the lamp a book is read by.
-                  tint: kSpectrum[17],
-                  ids: const [],
-                  onTap: () => openReaderLibrary(
-                    context,
-                    app,
-                    onBackToToday: () => _backToToday(context),
-                  ),
-                ),
-              ],
-            ),
-            (
-              'cards',
-              <Widget>[
-                ProfileHeader(
-                  _title(context, 'cards', context.l10n.yourCards),
-                  top: 26,
-                  bottom: 12,
-                ),
-                // Your own shelf, which is a thing you own and not a place to go
-                // looking — so it lives here, with the rest of what is yours,
-                // rather than taking one of three tabs. Shown as a hand of its own
-                // cards, the newest on top.
-                ShelfRow(
-                  key: const ValueKey('profile-saved'),
-                  mark: ProfileMarks.bookmark,
-                  title: context.l10n.saved,
-                  hint: context.l10n.emptySavedHint,
-                  tint: kSpectrum[8],
-                  ids: app.savedIds,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (routeContext) => Scaffold(
-                        backgroundColor: context.p.surface,
-                        body: SafeArea(
-                          child: SavedScreen(
-                            app: app,
-                            onBack: () => Navigator.of(routeContext).pop(),
-                            onBackToToday: () => _backToToday(routeContext),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                // And the other shelf: not what you want to find again, but
-                // what you liked — which is also what the app deals more of.
-                ShelfRow(
-                  key: const ValueKey('profile-liked'),
-                  mark: ProfileMarks.heart,
-                  title: context.l10n.liked,
-                  hint: context.l10n.emptyLikedHint,
-                  // Human body's red, whose heart the like is.
-                  tint: kSpectrum[14],
-                  ids: app.likedIds,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (routeContext) => Scaffold(
-                        backgroundColor: context.p.surface,
-                        body: SafeArea(
-                          child: SavedScreen(
-                            app: app,
-                            shelf: Shelf.liked,
-                            onBack: () => Navigator.of(routeContext).pop(),
-                            onBackToToday: () => _backToToday(routeContext),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                // How the app looks, with the other settings, under what is the
+                // reader's own: their books, their cards, their subjects.
+                const SizedBox(height: 24),
+                Eyebrow(_title(context, 'appearance', context.l10n.appearance)),
+                const SizedBox(height: 11),
+                _ThemePicker(app: app),
               ],
             ),
             (
@@ -1511,15 +1509,6 @@ class _Calibration extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           ...buckets.map((b) => _Row(bucket: b)),
-          const SizedBox(height: 4),
-          Text(
-            context.l10n.perfectlyCalibratedLine,
-            style: AppText.body(
-              size: 13,
-              height: 1.4,
-              color: context.p.inkFaint,
-            ),
-          ),
         ],
       ),
     );
@@ -1559,15 +1548,12 @@ class _Row extends StatelessWidget {
         children: [
           Row(
             children: [
-              SizedBox(
-                width: 52,
-                child: Text(
-                  context.l10n.saidPercent(bucket.said),
-                  style: AppText.body(
-                    size: 12.5,
-                    weight: FontWeight.w500,
-                    color: context.p.ink,
-                  ),
+              Text(
+                context.l10n.saidPercent(bucket.said),
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  color: context.p.ink,
                 ),
               ),
               const SizedBox(width: 12),
@@ -1580,8 +1566,9 @@ class _Row extends StatelessWidget {
                       bucket.count,
                     ),
                   ),
+                  textAlign: TextAlign.end,
                   style: AppText.body(
-                    size: 12.5,
+                    size: 13.5,
                     color: off ? context.p.alert : context.p.inkMuted,
                   ),
                 ),

@@ -425,9 +425,10 @@ void main() {
     );
     await _open(tester, await _app(plus: false), _card());
     // Why and the views behind glass, as before; the example, the new
-    // case, the reader's idea and their question marked.
+    // case, the reader's idea and their question locked on their buttons.
     expect(find.text('With Astute+'), findsNWidgets(2));
-    expect(find.text('ASTUTE+'), findsNWidgets(4));
+    expect(find.text('ASTUTE+'), findsNothing);
+    expect(find.byIcon(Icons.lock_rounded), findsAtLeastNWidgets(4));
     final Finder example = find.text('Give me an example');
     await tester.ensureVisible(example);
     await tester.tap(example);

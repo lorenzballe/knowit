@@ -220,7 +220,7 @@ The knobs this build reads:
 | `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
 | `skills.reading` | switch | off | — | the strong point and the blind spot stand under the scores in Your journey | `TrainingChapter.kReading` (lib/widgets/training.dart) |
-| `firstRun.lights` | switch | on | — | the subjects' and the skills' pages of the first run have the welcome's lights behind them, in the colours picked | `FirstRunLights.kEverywhere` (lib/screens/personalize_screen.dart) |
+| `firstRun.lights` | switch | off | — | the subjects' and the skills' pages of the first run have the welcome's lights behind them, in the colours picked | `FirstRunLights.kEverywhere` (lib/screens/personalize_screen.dart) |
 | `skills.twoPages` | switch | on | — | a skill has two pages, its library (from Explore) and the reader's record (from Your journey); off, one page holds both | `SkillScreen.kTwoPages` (lib/screens/skills_hub_screen.dart) |
 | `weekGoal.nudge` | switch | on | — | the evening-before reminder, when the week still needs the next day | `lib/retention/weekly_goal.dart` |
 | `less.hint` | switch | on | — | whether the swipe-down hint ("Not interested?") may show at all | `lib/state/app_state.dart` |
@@ -231,6 +231,8 @@ The knobs this build reads:
 | `suggest.weekly` | switch | on | — | whether the weekly suggestion (more of the theme read to the end most) shows on the finished day | `lib/state/app_state.dart` |
 | `trial.late` | switch | on | — | the full offer of Astute+ waits for the first week's page: day one asks only for the reminder: neither the first run's trial offer nor the gift is put; the gift comes on `trial.giftDay` | `AppState.firstRunTrialOn` |
 | `journey.preview` | switch | off | — | Your journey for a reader on the free plan: their own journey, worked out from their answers, behind a soft blur, one figure of it in the clear each week (blind spot, strong point, how sure against how right, cards remembered, the next that can be said when one cannot yet), and the way to Astute+ under it; off, its doors open the plans as they always did | `AppState.journeyPreviewOn` (lib/screens/journey_preview.dart) |
+| `today.cardRim` | switch | on | — | the card after the fifth wears the turning rim of every colour, with its light; off, a quiet panel | `MagicCard.kRim` (lib/widgets/magic_card.dart) |
+| `journey.whole` | switch | off | — | Your journey has every chapter it ever had (the map of the subjects, the habits, the story, the week's review) and not only its five | `JourneyScreen.kWhole` (lib/screens/journey_screen.dart) |
 | `week.sunday` | switch | off | — | Sunday's week for a reader on the free plan: on Sunday after the five, or on Monday morning for one who missed Sunday, what the week came to (cards read, right answers, how sure against how right, days in a row, best subject), one figure of Astute+'s blurred, and to a reader without an account the account in one line, three weeks at most; once a week, never on the first day, never over another moment | `AppState.sundayWeekOn` (lib/state/your_week.dart) |
 | `calibration.early` | switch | on | — | a first reading of how sure against how right from the second answer that said how sure, marked as early and firming up with more, on the profile, the journey and its preview; off, nothing is said before the full measure | `AppState.earlyReadingOn` (lib/screens/profile_screen.dart) |
 | `opening.asks` | switch | on | — | the opening's own shape: three of each of a new reader's first three days' five ask (two to read), and every card with a right answer on those days asks how sure every time rather than by its odds (`SureAsk.always`); off, those days ask two, as every day does | `AppState.openingAsksOn` (lib/data/first_days.dart, lib/models/pill.dart) |
@@ -302,6 +304,7 @@ The knobs this build reads:
 | `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
 | `skills.lineTall` | number | 176 | 0 to 240 | how tall the month's line is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
 | `skills.scoreSize` | number | 88 | 48 to 120 | how large the score of a skill is written over its month | `SkillScreen.kScoreSize` (lib/screens/skills_hub_screen.dart) |
+| `journey.subjects` | number | 5 | 0 to 20 | how many subjects stand in Your journey before See all; 0 takes them away | `JourneyScreen.kSubjects` (lib/screens/journey_screen.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
 | `list.tileTall` | number | 184 | 150 to 280 | how tall two cards side by side are on a See all of cards; a longer question grows its pair | `PillListScreen.kTall` (lib/screens/pill_list_screen.dart) |
 | `skills.atCards` | number | 2 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |
@@ -1013,9 +1016,9 @@ message. Taps, showings and ×s go to PostHog as `message shown`,
 #### `profile` — Profile's sections
 
 `{"order": [...], "hidden": [...], "titles": {id: words}}`. The sections:
-`top` (the score and the week), `messages`, `plus` (the offer), `appearance`,
-`topics`, `loves`, `takeaways`, `learn`, `calibration`, `nudge`, `library`,
-`cards`, `more`, `invite`, `account`, `about`. Named ones come first in that
+`top` (the score and the week), `messages`, `plus` (the offer), `library`,
+`cards`, `topics`, `takeaways`, `learn`, `calibration`, `nudge`,
+`appearance`, `more`, `invite`, `account`, `about`. Named ones come first in that
 order, the rest after as built. `account` and `about` (the plan, signing
 out, privacy, terms) can be moved but never hidden; deleting the account
 always stays last. Heads that take other words: `appearance`, `topics`,

@@ -886,7 +886,7 @@ class _AiPart extends StatelessWidget {
       draw: draw,
       title: title,
       lead: lead,
-      badge: locked ? const DeeperPlusBadge() : null,
+      
       child: _Grow(
         phase: _phaseOf(busy, result),
         child: switch ((busy, result)) {
@@ -982,7 +982,7 @@ class _QuizPartState extends State<_QuizPart> {
       draw: widget.draw,
       title: widget.title,
       lead: widget.lead,
-      badge: widget.locked ? const DeeperPlusBadge() : null,
+      
       child: _Grow(
         phase: _phaseOf(widget.busy, widget.result),
         child: switch ((widget.busy, widget.result)) {
@@ -1452,7 +1452,7 @@ class _WritePartState extends State<_WritePart> {
       draw: widget.draw,
       title: widget.title,
       lead: widget.lead,
-      badge: widget.locked ? const DeeperPlusBadge() : null,
+      
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

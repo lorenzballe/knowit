@@ -997,15 +997,29 @@ class WeekGoalPanel extends StatelessWidget {
 
 /// The subjects' levels in Journey, a row each: a tap opens the subject's
 /// path of levels.
-class SubjectLevelRows extends StatelessWidget {
-  const SubjectLevelRows({super.key, required this.app});
+class SubjectLevelRows extends StatefulWidget {
+  const SubjectLevelRows({super.key, required this.app, this.first});
   final AppState app;
+
+  /// How many stand before See all; null for every one.
+  final int? first;
+
+  @override
+  State<SubjectLevelRows> createState() => _SubjectLevelRowsState();
+}
+
+class _SubjectLevelRowsState extends State<SubjectLevelRows> {
+  AppState get app => widget.app;
+  bool _all = false;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final p = context.p;
-    final List<SubjectLevel> levels = subjectLevels(app);
+    final List<SubjectLevel> every = subjectLevels(app);
+    final List<SubjectLevel> levels = _all || widget.first == null
+        ? every
+        : every.take(widget.first!).toList();
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
       decoration: BoxDecoration(
@@ -1017,6 +1031,32 @@ class SubjectLevelRows extends StatelessWidget {
           for (int i = 0; i < levels.length; i++) ...[
             if (i > 0) Container(height: 1, color: p.line),
             _row(context, levels[i], l, p),
+          ],
+          if (levels.length < every.length) ...[
+            Container(height: 1, color: p.line),
+            Semantics(
+              button: true,
+              child: GestureDetector(
+                key: const ValueKey('journey-levels-all'),
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => _all = true),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Text(
+                      l.learnSeeAll,
+                      textAlign: TextAlign.center,
+                      style: AppText.body(
+                        size: 15,
+                        weight: FontWeight.w600,
+                        color: p.ink,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ],
       ),

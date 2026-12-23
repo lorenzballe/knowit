@@ -67,6 +67,8 @@ Future<AppState> _app(List<(int, bool)> said, {bool plus = false}) async {
 }
 
 void main() {
+  setUp(() => JourneyScreen.debugWhole = true);
+  tearDown(() => JourneyScreen.debugWhole = false);
   setUp(() {
     Remote.reset();
     Remote.fetch = (url) async => null;

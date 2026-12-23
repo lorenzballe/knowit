@@ -3486,7 +3486,7 @@ void main() {
 
       // The journey opens on the reader's training, its one number, then
       // what to practise and what the week says, then the tiles.
-      expect(find.text('1  ·  YOUR TRAINING'), findsOneWidget);
+      expect(find.text('Your training'), findsOneWidget);
       final Finder list = find.descendant(
         of: find.byType(JourneyScreen),
         matching: find.byType(Scrollable),

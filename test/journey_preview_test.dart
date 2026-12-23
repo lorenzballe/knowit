@@ -218,7 +218,7 @@ void main() {
       // Each chapter's body behind its own veil, its name clear.
       expect(find.byType(ImageFiltered), findsAtLeastNWidgets(5));
       expect(
-        find.textContaining(_l.trainingTitle.toUpperCase()),
+        find.textContaining(_l.trainingTitle),
         findsOneWidget,
       );
       // The figure, kept for the week as the page opened.
