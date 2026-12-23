@@ -351,7 +351,8 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('why-more')));
         await tester.pumpAndSettle();
         expect(app.isLiked(card.id), isTrue);
-        expect(find.text(en.whyMoreDone), findsOneWidget);
+        // The thumb says it, and a screen reader is told in words.
+        expect(find.bySemanticsLabel(en.whyMoreDone), findsOneWidget);
 
         await tester.tap(find.byKey(const ValueKey('why-less')));
         await tester.pumpAndSettle();

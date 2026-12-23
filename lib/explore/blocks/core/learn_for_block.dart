@@ -255,8 +255,7 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
     return ShelfFrame(
       title: l.learnForShelf(l.skillName(skill.name)),
       line: l.learnForLine,
-      // The mark its cards carry, in the skill's colour: what the shelf is
-      // for, at a glance.
+      mark: skillShelfMark(context, skill),
       onTitle: () => SkillScreen.open(context, app, skill, from: 'shelf'),
       trailing: SkillShelfEnd(
         key: ValueKey('learn-for-mark-${skill.name}'),
@@ -305,17 +304,38 @@ class _Label extends StatelessWidget {
   );
 }
 
-/// 1: a skill's mark beside See all on its shelf; 0: the name alone
+/// 1: a skill's mark before its name on its shelf; 0: the name alone
 /// (`skills.shelfMark`).
 const RemoteNumber kShelfMark = RemoteNumber(
   'skills.shelfMark',
-  fallback: 0,
+  fallback: 1,
   min: 0,
   max: 1,
 );
 
-/// The end of a skill's shelf head: the mark its cards carry, in the
-/// skill's colour, and the way to the skill's own page.
+/// How large that mark is, in points (`skills.shelfMarkSize`).
+const RemoteNumber kShelfMarkSize = RemoteNumber(
+  'skills.shelfMarkSize',
+  fallback: 21,
+  min: 12,
+  max: 32,
+);
+
+/// The skill's own mark, in its colour, for the head of its shelf: just
+/// before the name, as one with it (owner, 23 December 2026: by See all it
+/// floated). Null where the server takes it off.
+Widget? skillShelfMark(BuildContext context, Skill skill) =>
+    kShelfMark.value == 0
+    ? null
+    : ExcludeSemantics(
+        child: CustomPaint(
+          key: ValueKey('skill-shelf-mark-${skill.name}'),
+          size: Size.square(kShelfMarkSize.value.toDouble()),
+          painter: SkillGlyph(skill, skill.mark(context.p.isDark)),
+        ),
+      );
+
+/// The end of a skill's shelf head: the way to the skill's own page.
 class SkillShelfEnd extends StatelessWidget {
   const SkillShelfEnd({super.key, required this.app, required this.skill});
 
@@ -323,31 +343,8 @@ class SkillShelfEnd extends StatelessWidget {
   final Skill skill;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      // The mark opens the page too, with a finger's room around it. Off by
-      // default: it floated by See all, tied to neither it nor the name
-      // (owner, 23 December 2026).
-      if (kShelfMark.value == 1)
-      ExcludeSemantics(
-        child: GestureDetector(
-          key: ValueKey('skill-shelf-mark-${skill.name}'),
-          behavior: HitTestBehavior.opaque,
-          onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 6, 4),
-            child: CustomPaint(
-              size: const Size.square(18),
-              painter: SkillGlyph(skill, skill.mark(context.p.isDark)),
-            ),
-          ),
-        ),
-      ),
-      ShelfLink(
-        label: context.l10n.learnSeeAll,
-        onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
-      ),
-    ],
+  Widget build(BuildContext context) => ShelfLink(
+    label: context.l10n.learnSeeAll,
+    onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
   );
 }

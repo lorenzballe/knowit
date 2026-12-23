@@ -46,9 +46,9 @@ class GoalsBlock extends ExploreBlock with SectionLayout {
       child: ListenableBuilder(
         listenable: GoalProgress.instance,
         builder: (context, _) {
-          final List<GoalPath> goals = goalsFor(
-            topicKey: key,
-          ).take(section.limit ?? 8).toList();
+          final List<GoalPath> goals = goalsFor(topicKey: key)
+              .take(section.limit ?? 8)
+              .toList();
           final double tall =
               kGoalsTall.value *
               MediaQuery.textScalerOf(context).scale(10) /

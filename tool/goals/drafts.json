@@ -1,0 +1,460 @@
+{
+ "goals": [
+  {
+   "id": "numbers",
+   "topic": "maths",
+   "color": "#00A6FF",
+   "title": {
+    "en": "Never be fooled by a number"
+   },
+   "can": {
+    "en": "You know what to ask before you believe a number."
+   },
+   "done": {
+    "en": "Numbers don’t scare you now."
+   },
+   "doneLine": {
+    "en": "Next time a risk “doubles”, you’ll ask: from what?"
+   },
+   "before": [
+    "thinking-1",
+    "maths-averages-4",
+    "maths-polls-5",
+    "thinking-z22"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Ask which average"
+     },
+     "line": {
+      "en": "Most people can be below it"
+     },
+     "cards": [
+      "economics-averages-that-mislead-2",
+      "economics-4",
+      "maths-averages-3"
+     ]
+    },
+    {
+     "title": {
+      "en": "Ask out of how many"
+     },
+     "line": {
+      "en": "Double of almost nothing"
+     },
+     "cards": [
+      "language-spin-2",
+      "thinking-h12",
+      "life-gut-or-data-4"
+     ]
+    },
+    {
+     "title": {
+      "en": "Ask who is missing"
+     },
+     "line": {
+      "en": "The ones who left the count"
+     },
+     "cards": [
+      "thinking-5",
+      "psychology-being-wrong-3",
+      "economics-get-rich-quick-1"
+     ]
+    }
+   ],
+   "after": [
+    "thinking-h4",
+    "economics-averages-that-mislead-3",
+    "thinking-w1",
+    "maths-risk-4",
+    "maths-paradoxes-7"
+   ],
+   "art": {
+    "w": 200,
+    "h": 150,
+    "paths": [
+     {
+      "d": "M12 104h32a12 12 0 0 1 12 12v22a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-22a12 12 0 0 1 12 -12Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M84 70h32a12 12 0 0 1 12 12v56a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-56a12 12 0 0 1 12 -12Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M156 0h32a12 12 0 0 1 12 12v126a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-126a12 12 0 0 1 12 -12Z",
+      "fill": "#FFFFFF"
+     }
+    ]
+   }
+  },
+  {
+   "id": "played",
+   "topic": "psychology",
+   "color": "#FF3D7F",
+   "title": {
+    "en": "Know when you’re being played"
+   },
+   "can": {
+    "en": "You notice the nudge before you answer it."
+   },
+   "done": {
+    "en": "You notice the strings now."
+   },
+   "doneLine": {
+    "en": "Next time someone starts with a tiny favour, you’ll see where it goes."
+   },
+   "before": [
+    "psychology-reading-faces-2",
+    "psychology-reading-faces-3",
+    "language-questions-that-lead-1",
+    "psychology-scarcity-tricks-1"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Drop the myths"
+     },
+     "line": {
+      "en": "Eyes, faces and other bad clues"
+     },
+     "cards": [
+      "thinking-airport-tells",
+      "psychology-seven-percent",
+      "thinking-eyes-dont-tell"
+     ]
+    },
+    {
+     "title": {
+      "en": "Hear the loaded word"
+     },
+     "line": {
+      "en": "One word can steer you"
+     },
+     "cards": [
+      "thinking-one-word",
+      "language-loaded-words-3",
+      "psychology-framing-2"
+     ]
+    },
+    {
+     "title": {
+      "en": "Feel the small yes"
+     },
+     "line": {
+      "en": "How a favour grows"
+     },
+     "cards": [
+      "psychology-second-knock",
+      "psychology-reciprocity-4",
+      "thinking-because"
+     ]
+    }
+   ],
+   "after": [
+    "language-questions-that-lead-2",
+    "psychology-framing-1",
+    "economics-too-good-to-be-true-3",
+    "psychology-steelmanning-3",
+    "psychology-confirmation-3"
+   ],
+   "art": {
+    "w": 170,
+    "h": 160,
+    "paths": [
+     {
+      "d": "M16 0h0a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M85 0h0a2 2 0 0 1 2 2v30a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-30a2 2 0 0 1 2 -2Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M154 0h0a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M59 56a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M6 50a11 11 0 0 1 20-6Q44 84 85 84T144 44a11 11 0 0 1 20 6Q152 92 116 106L122 160H48L54 106Q18 92 6 50Z",
+      "fill": "ink"
+     }
+    ]
+   }
+  },
+  {
+   "id": "learn",
+   "topic": "psychology",
+   "color": "#00D451",
+   "title": {
+    "en": "Remember what you learn"
+   },
+   "can": {
+    "en": "You study less and keep more."
+   },
+   "done": {
+    "en": "You study smarter now."
+   },
+   "doneLine": {
+    "en": "Next time, close the book and test yourself first."
+   },
+   "before": [
+    "life-learning-1",
+    "psychology-gut-feelings-1",
+    "life-deep-focus-1",
+    "psychology-cues-2"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Make it harder"
+     },
+     "line": {
+      "en": "Easy reading leaves fast"
+     },
+     "cards": [
+      "thinking-confusion-helps-memory",
+      "life-feedback-2",
+      "thinking-power-of-no"
+     ]
+    },
+    {
+     "title": {
+      "en": "Guard your focus"
+     },
+     "line": {
+      "en": "What feels like learning isn’t"
+     },
+     "cards": [
+      "psychology-effort-means-learning",
+      "thinking-effort-body-signs",
+      "life-routines-3"
+     ]
+    },
+    {
+     "title": {
+      "en": "Let sleep finish it"
+     },
+     "line": {
+      "en": "What the night does for you"
+     },
+     "cards": [
+      "human_body-sleep-and-thinking-4",
+      "life-limits-3",
+      "psychology-naps-2"
+     ]
+    }
+   ],
+   "after": [
+    "human_body-sleep-and-thinking-1",
+    "psychology-false-memories-4",
+    "psychology-confirmation-3",
+    "psychology-mood-and-memory-3"
+   ],
+   "art": {
+    "w": 170,
+    "h": 150,
+    "paths": [
+     {
+      "d": "M0 24Q46 4 81 24V146Q46 126 0 146Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M170 24Q124 4 89 24V146Q124 126 170 146Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M118 0h28v72l-14-13-14 13Z",
+      "fill": "#FFFFFF"
+     }
+    ]
+   }
+  },
+  {
+   "id": "money",
+   "topic": "economics",
+   "color": "#FF7A1A",
+   "title": {
+    "en": "Understand how money grows and vanishes"
+   },
+   "can": {
+    "en": "You can judge a loan, a return and a promise."
+   },
+   "done": {
+    "en": "You can follow the money now."
+   },
+   "doneLine": {
+    "en": "Next time a return looks perfect, you’ll look twice."
+   },
+   "before": [
+    "economics-compound-interest-1",
+    "maths-money-8",
+    "thinking-n5"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Let time work"
+     },
+     "line": {
+      "en": "Early beats big"
+     },
+     "cards": [
+      "maths-compounding-7",
+      "economics-compound-interest-2",
+      "economics-anchoring-5"
+     ]
+    },
+    {
+     "title": {
+      "en": "Smell a bad promise"
+     },
+     "line": {
+      "en": "Too steady, too good"
+     },
+     "cards": [
+      "economics-get-rich-quick-2",
+      "maths-st-petersburg",
+      "life-risk-taking-3"
+     ]
+    },
+    {
+     "title": {
+      "en": "See the whole machine"
+     },
+     "line": {
+      "en": "Why one push moves it all"
+     },
+     "cards": [
+      "economics-bank-runs-1",
+      "economics-tariffs-1",
+      "economics-unintended-effects-2"
+     ]
+    }
+   ],
+   "after": [
+    "economics-averages-that-mislead-3",
+    "economics-get-rich-quick-1",
+    "economics-too-good-to-be-true-3",
+    "economics-who-pays-1",
+    "economics-automation-1"
+   ],
+   "art": {
+    "w": 190,
+    "h": 150,
+    "paths": [
+     {
+      "d": "M17 116h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M25 76h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M17 36h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
+      "fill": "ink"
+     },
+     {
+      "d": "M90 100a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z",
+      "fill": "#FFFFFF"
+     },
+     {
+      "d": "M161.3 109.3Q161 111.7 159.7 114.1Q158.5 116.5 156.4 118.5Q154.2 120.6 151.1 121.8Q148.1 123 144 123Q137.6 123 132.9 120.1Q128.3 117.1 125.7 111.8Q123.2 106.5 123.2 99.3Q123.2 92.2 126 86.7Q128.9 81.1 134.2 78Q139.5 74.8 146.9 74.8Q149.6 74.8 151.9 75.4Q154.2 76 156 76.8Q157.9 77.7 159.1 78.7Q160 79.2 160.5 79.9Q160.9 80.5 160.6 81.3L158.8 88.3Q158.6 89 158.3 89.5Q158 89.9 157.4 89.9Q156.6 89.9 156.3 89.5Q155.9 89.1 155.7 88.3Q155.5 84.7 154.4 82.3Q153.3 79.9 151.3 78.7Q149.4 77.5 146.8 77.5Q144.3 77.5 142.1 78.8Q140 80.2 138.4 82.8Q136.9 85.5 136 89.4Q135.1 93.3 135.1 98.3Q135.1 105.1 136.6 109.5Q138.1 113.9 140.9 116.1Q143.6 118.3 147.4 118.3Q151.2 118.3 153.9 116Q156.7 113.7 158.2 109.8Q158.6 109 158.9 108.6Q159.2 108.1 159.4 107.9Q159.7 107.7 160.1 107.7Q160.7 107.7 161.1 108.1Q161.4 108.5 161.3 109.3ZM118.2 95.5Q118.2 95.1 118.5 94.8Q118.8 94.5 119.2 94.5H153Q153.5 94.5 153.8 94.8Q154.1 95.1 154.1 95.5Q154.1 96.5 153 96.5H119.2Q118.2 96.5 118.2 95.5ZM118.3 102.4Q118.3 102 118.6 101.7Q118.9 101.5 119.3 101.5H151Q151.6 101.5 151.9 101.7Q152.2 102 152.2 102.4Q152.2 103.4 151 103.4H119.3Q118.3 103.4 118.3 102.4Z",
+      "fill": "#10100C"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sky",
+   "topic": "space",
+   "color": "#6E3AFF",
+   "title": {
+    "en": "Explain the sky to anyone"
+   },
+   "can": {
+    "en": "You can answer what children ask at night."
+   },
+   "done": {
+    "en": "You can explain the sky now."
+   },
+   "doneLine": {
+    "en": "Next clear night, someone will ask. You’ll have an answer."
+   },
+   "before": [
+    "space-distances-2",
+    "space-light-years-1",
+    "space-tides-1",
+    "space-spinoffs-1"
+   ],
+   "steps": [
+    {
+     "title": {
+      "en": "Get the sizes right"
+     },
+     "line": {
+      "en": "Everything is further apart"
+     },
+     "cards": [
+      "space-sizes-1",
+      "space-sizes-2",
+      "space-distances-3"
+     ]
+    },
+    {
+     "title": {
+      "en": "Follow the light"
+     },
+     "line": {
+      "en": "You are looking at the past"
+     },
+     "cards": [
+      "space-looking-back-in-time-1",
+      "space-red-moon-eclipse",
+      "space-colours-of-stars-2"
+     ]
+    },
+    {
+     "title": {
+      "en": "Feel the pull"
+     },
+     "line": {
+      "en": "What the Sun and Moon do to us"
+     },
+     "cards": [
+      "space-nearest-day",
+      "space-gravity-delay",
+      "space-elastic-resistance"
+     ]
+    }
+   ],
+   "after": [
+    "space-myths-about-them-1",
+    "space-asteroid-risk-2",
+    "space-astrology-or-astronomy-1",
+    "space-astrology-or-astronomy-2",
+    "space-landing-sites-3",
+    "space-fermi-paradox-2"
+   ],
+   "art": {
+    "w": 180,
+    "h": 160,
+    "paths": [
+     {
+      "d": "M110 8A80 80 0 1 0 172 118A66 66 0 1 1 110 8Z",
+      "fill": "#FFFFFF"
+     },
+     {
+      "d": "M138 34l6 17 17 6-17 6-6 17-6-17-17-6 17-6Z",
+      "fill": "#FFE600"
+     }
+    ]
+   }
+  }
+ ]
+}

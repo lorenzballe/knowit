@@ -8693,10 +8693,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get libraryTitle => '라이브러리';
 
   @override
-  String get libraryBooks => '책';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '책 $n권',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => '내 목록';
+  String get libraryMyList => '저장함';
 
   @override
   String get libraryStarted => '읽는 중';
@@ -9587,7 +9594,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sixthMoreLine => '탐색에서 새로운 카드, 게임, 책이 기다려요.';
 
   @override
-  String get goalsTitle => '경로';
+  String get goalsTitle => '코스';
 
   @override
   String get goalsLine => '목표는 하나, 한 걸음씩.';
@@ -9616,10 +9623,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get goalGoOn => '계속';
 
   @override
-  String get goalUnlock => '모든 경로 잠금 해제';
+  String get goalUnlock => '모든 코스 잠금 해제';
 
   @override
-  String get goalFreeLine => '첫 경로는 무료예요.';
+  String get goalFreeLine => '첫 코스는 무료예요.';
 
   @override
   String goalScore(int n, int m) {
@@ -9646,4 +9653,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalReached => '목표 달성';
+
+  @override
+  String get goalSaid => '처음 고른 답';
+
+  @override
+  String get goalTry => '해 보기';
+
+  @override
+  String get goalLater => '일주일 뒤';
+
+  @override
+  String get goalLaterLine => '몸에 남았는지 확인해요';
+
+  @override
+  String get goalKept => '몸에 남았어요.';
 }

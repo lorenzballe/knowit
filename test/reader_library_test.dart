@@ -41,7 +41,7 @@ void main() {
     expect(booksOnShelf(app, BookShelf.myList), isEmpty);
   });
 
-  testWidgets('the library shows each shelf with its count and opens it', (
+  testWidgets('the library shows only the shelves with books, and opens one', (
     tester,
   ) async {
     await _size(tester);
@@ -50,14 +50,10 @@ void main() {
     await app.toggleBookList(c.id);
     await tester.pumpWidget(_frame(ReaderLibraryScreen(app: app)));
     await tester.pumpAndSettle();
-    for (final k in [
-      'library-myList',
-      'library-started',
-      'library-finished',
-    ]) {
-      expect(find.byKey(ValueKey(k)), findsOneWidget);
-    }
-    expect(find.textContaining('My list', findRichText: true), findsOneWidget);
+    expect(find.byKey(const ValueKey('library-myList')), findsOneWidget);
+    expect(find.byKey(const ValueKey('library-started')), findsNothing);
+    expect(find.byKey(const ValueKey('library-finished')), findsNothing);
+    expect(find.textContaining('Saved', findRichText: true), findsOneWidget);
     expect(find.byKey(const ValueKey('library-reading')), findsNothing);
     // Books only: saved and liked cards live on Profile.
     expect(find.byKey(const ValueKey('library-saved-cards')), findsNothing);

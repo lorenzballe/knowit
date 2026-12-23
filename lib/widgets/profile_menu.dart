@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../data/books.dart';
+import '../explore/blocks/core/books_block.dart' show BookCover;
 import '../data/pills_repository.dart';
 import '../data/profile_marks.dart';
 import '../l10n/l10n.dart';
@@ -339,7 +341,11 @@ class ShelfRow extends StatelessWidget {
     required this.tint,
     required this.ids,
     required this.onTap,
+    this.books,
   });
+
+  /// A shelf of books rather than cards: their own covers are the hand.
+  final List<CardBook>? books;
 
   /// One of [ProfileMarks], beside the count.
   final String mark;
@@ -363,7 +369,13 @@ class ShelfRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    final String count = ids.isEmpty ? hint : context.l10n.nCards(ids.length);
+    final List<CardBook> covers = books ?? const [];
+    final bool empty = ids.isEmpty && covers.isEmpty;
+    final String count = empty
+        ? hint
+        : books != null
+        ? context.l10n.libraryBooks(covers.length)
+        : context.l10n.nCards(ids.length);
     // A few more ids than the hand holds, so a card this build no longer
     // knows leaves no gap in it.
     final List<Pill> hand = pillsByIds(ids.take(8).toList()).take(4).toList();
@@ -400,7 +412,9 @@ class ShelfRow extends StatelessWidget {
         ),
       ],
     );
-    final Widget art = hand.isEmpty
+    final Widget art = covers.isNotEmpty
+        ? BookFan(covers)
+        : hand.isEmpty
         ? _EmptyHand(mark: mark, tint: tint)
         : CardFan(hand);
     final Widget chevron = ProfileMark(
@@ -435,7 +449,7 @@ class ShelfRow extends StatelessWidget {
               // A count must fit its line; a hint may wrap under itself.
               final bool beside =
                   _lineWidth(context, title, titleStyle) <= room &&
-                  (ids.isEmpty ||
+                  (empty ||
                       15 * k + 6 + _lineWidth(context, count, countStyle) <=
                           room);
               if (!beside) {
@@ -527,6 +541,48 @@ class CardFan extends StatelessWidget {
                   angle: (-3 + step * i) * math.pi / 180,
                   alignment: pivot,
                   child: _MiniCard(hand[i], marked: i == 0),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Up to three books by their own covers, fanned as [CardFan]'s cards are:
+/// a book reads as a book, not as a card with a book on it.
+class BookFan extends StatelessWidget {
+  const BookFan(this.books, {super.key});
+
+  /// The first is the one on top.
+  final List<CardBook> books;
+
+  static const double width = 46;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<CardBook> hand = books.take(3).toList();
+    const double tall = width * 1.5;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double left = (box.maxWidth - width * 1.9) / 2;
+        final double top = (box.maxHeight - tall) / 2 + 1;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            for (int i = hand.length - 1; i >= 0; i--)
+              Positioned(
+                left: left,
+                top: top,
+                child: Transform.rotate(
+                  angle: (-3 + 11 * i) * math.pi / 180,
+                  alignment: CardFan.pivot,
+                  child: BookCover(
+                    key: ValueKey('fan-book-${hand[i].id}'),
+                    book: hand[i],
+                    width: width,
+                  ),
                 ),
               ),
           ],

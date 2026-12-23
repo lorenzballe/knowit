@@ -12,7 +12,7 @@ import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/first_shelves.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
-import 'learn_for_block.dart' show SkillShelfEnd;
+import 'learn_for_block.dart' show SkillShelfEnd, skillShelfMark;
 
 /// The week's skill on Explore, in What to learn's look E as the developer
 /// tools try it (lib/widgets/learn_looks.dart): cards that train it, not
@@ -56,8 +56,7 @@ class FocusBlock extends ExploreBlock with SectionLayout {
     return ShelfFrame(
       title: l.focusShelf(l.skillName(skill.name)),
       line: l.focusShelfLine,
-      // The mark its cards carry, in the skill's colour: what the shelf is
-      // of, at a glance.
+      mark: skillShelfMark(context, skill),
       onTitle: () => SkillScreen.open(context, app, skill, from: 'shelf'),
       trailing: SkillShelfEnd(
         key: const ValueKey('focus-shelf-mark'),

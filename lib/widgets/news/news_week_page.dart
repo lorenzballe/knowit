@@ -28,15 +28,20 @@ import '../../theme.dart';
 import '../top_edge.dart' show SoftTop;
 import '../ui.dart' show BackCircle;
 import 'news_field.dart';
+import 'news_listen_mark.dart';
 import 'news_parts.dart' show NewsDesk;
 import 'news_story_page.dart';
+
+/// The player's id for [week]'s briefing.
+String newsWeekId(NewsWeek week) =>
+    'news-week-${NewsPaper.date}-${week.stories.length}';
 
 /// Reads the week's briefing aloud as one piece. Tests replace it.
 void Function(NewsWeek week, String text, String title) newsListenWeek =
     (NewsWeek week, String text, String title) {
-      if (week.isEmpty) return;
+      if (week.isEmpty || NewsListenMark.toggle(newsWeekId(week))) return;
       VoicePlayer.instance.play(
-        'news-week-${NewsPaper.date}-${week.stories.length}',
+        newsWeekId(week),
         text,
         title: title,
         story: week.top.isEmpty ? null : week.top.first,
@@ -290,6 +295,7 @@ class NewsWeekPage extends StatelessWidget {
                       _head(context, w, minutes, range),
                       const SizedBox(height: 22),
                       _ListenPanel(
+                        id: newsWeekId(w),
                         minutes: minutes,
                         onTap: () => _listen(context, w),
                       ),
@@ -396,7 +402,14 @@ Widget _eyebrow(BuildContext context, String text) => Padding(
 
 /// The briefing to listen to: a play button and how long.
 class _ListenPanel extends StatelessWidget {
-  const _ListenPanel({required this.minutes, required this.onTap});
+  const _ListenPanel({
+    required this.id,
+    required this.minutes,
+    required this.onTap,
+  });
+
+  /// The player's id for what it reads.
+  final String id;
 
   final int minutes;
   final VoidCallback onTap;
@@ -430,8 +443,9 @@ class _ListenPanel extends StatelessWidget {
                     color: p.ink,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    Icons.play_arrow_rounded,
+                  alignment: Alignment.center,
+                  child: NewsListenMark(
+                    id: id,
                     size: 26,
                     color: p.surface,
                   ),

@@ -13,7 +13,8 @@ import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/widgets/subject_icon.dart' show CardMark;
 import 'package:astuto/widgets/explore/game_scenes.dart' show kVividChallenges;
-import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark;
+import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark, kShelfMarkSize;
+import 'package:astuto/widgets/why_sheet.dart' show kWhyThumb;
 import 'package:astuto/screens/purchase_success_screen.dart'
     show kSuccessConfetti, kSuccessPace;
 import 'package:astuto/explore/blocks/core/books_block.dart' show kOneList, kWholeRows;
@@ -94,6 +95,8 @@ final List<Object> _declared = [
   kVividChallenges,
   CardMark.kSecondMark,
   kShelfMark,
+  kShelfMarkSize,
+  kWhyThumb,
   MagicCard.kPictureMost,
   kSuccessPace,
   kSuccessConfetti,
@@ -130,7 +133,7 @@ final List<Object> _declared = [
   SkillScreen.kAtCards,
   CardPathScreen.kStep,
   kGoalsFree,
-  kGoalsAsks,
+  kGoalsLater,
   kGoalsTall,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,

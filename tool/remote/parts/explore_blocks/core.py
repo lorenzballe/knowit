@@ -149,11 +149,13 @@ def shelf(*own: str, words: bool = True, source: bool = False, sized: bool = Fal
     section's, and it deals its own cards — unless it takes a `source`
     (the themed rows), which picks them. A shelf the engine sizes takes a
     `size`: s, m (the size it always had) or l."""
-    allowed = set(own) | (WORDS if words else set()) | ({"source"} if source else set()) | ({"size"} if sized else set())
+    allowed = set(own) | (WORDS if words else set()) | ({"source"} if source else set()) | ({"size"} if sized else set()) | {"seeAll"}
 
     def check(section: dict) -> list[str]:
         # A `source` it does not read is said below, in words of its own.
         problems = _fields(section, allowed | {"source"})
+        if not isinstance(section.get("seeAll", True), bool):
+            problems.append("`seeAll` is true or false: whether See all stands at the end of its name")
         if "source" in section and not source:
             problems.append("deals its own cards and reads no `source`: use a carousel, grid or list for cards of your choosing")
         if sized:

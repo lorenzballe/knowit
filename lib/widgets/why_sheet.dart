@@ -11,6 +11,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../analytics.dart';
 import '../data/topics.dart';
@@ -18,6 +19,7 @@ import '../data/why.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../screens/tune_screen.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -137,7 +139,8 @@ class WhySheet extends StatelessWidget {
     final String subject = l.subjectOf(pill.topic);
     // The sheet is the reason: where the card says none worth a line, the
     // plain one is said here.
-    final String line = whyLine(l, why) ??
+    final String line =
+        whyLine(l, why) ??
         switch (why.kind) {
           WhyKind.level => l.whyLevel(subject),
           WhyKind.gentle => l.whyGentle(subject),
@@ -183,11 +186,7 @@ class WhySheet extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 22),
-              _Head(
-                pill: pill,
-                line: line,
-                kind: why.kind,
-              ),
+              _Head(pill: pill, line: line, kind: why.kind),
               const SizedBox(height: 24),
               if (mastery != null) ...[
                 _MovePanel(
@@ -505,11 +504,7 @@ class _PlusPanel extends StatelessWidget {
 
 /// One thing the deal knew, and what it was.
 class _Fact extends StatelessWidget {
-  const _Fact({
-    super.key,
-    required this.label,
-    required this.value,
-  });
+  const _Fact({super.key, required this.label, required this.value});
 
   final String label;
   final String value;
@@ -520,31 +515,31 @@ class _Fact extends StatelessWidget {
     // The value at the row's end, never wider than half of it; the label
     // takes the rest and wraps.
     return LayoutBuilder(
-        builder: (context, box) => Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: AppText.body(size: 15, height: 1.3, color: p.ink),
+      builder: (context, box) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: AppText.body(size: 15, height: 1.3, color: p.ink),
+            ),
+          ),
+          const SizedBox(width: 12),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: box.maxWidth * 0.5),
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: AppText.body(
+                size: 15,
+                weight: FontWeight.w700,
+                height: 1.3,
+                color: p.ink,
               ),
             ),
-            const SizedBox(width: 12),
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: box.maxWidth * 0.5),
-              child: Text(
-                value,
-                textAlign: TextAlign.end,
-                style: AppText.body(
-                  size: 15,
-                  weight: FontWeight.w700,
-                  height: 1.3,
-                  color: p.ink,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -560,50 +555,36 @@ class _Answers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     final bool liked = app.isLiked(pill.id);
-    // Both soft: a tonal wash, no edge.
-    final Color soft = Color.alphaBlend(
-      p.ink.withValues(alpha: p.isDark ? 0.14 : 0.07),
-      p.surface,
-    );
     return Row(
       children: [
         Expanded(
-          child: ChunkyButton(
+          child: _ThumbButton(
             key: const ValueKey('why-more'),
-            label: liked ? l.whyMoreDone : l.whyMore,
-            fill: soft,
-            ink: p.ink,
-            height: 52,
-            leading: Icon(
-              liked ? Icons.check_rounded : Icons.thumb_up_outlined,
-              size: 18,
-              color: p.ink,
-            ),
-            onPressed: liked
-                ? null
-                : () {
-                    Analytics.capture('why more', app.cardFacts(pill.id));
-                    app.toggleLiked(pill.id);
-                  },
+            up: true,
+            label: l.whyMore,
+            said: l.whyMoreDone,
+            color: pill.color,
+            done: liked,
+            onPressed: () {
+              Analytics.capture('why more', app.cardFacts(pill.id));
+              app.toggleLiked(pill.id);
+            },
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: ChunkyButton(
+          child: _ThumbButton(
             key: const ValueKey('why-less'),
+            up: false,
             label: l.whyLess,
-            fill: soft,
-            ink: p.ink,
-            height: 52,
-            leading: Icon(
-              Icons.thumb_down_outlined,
-              size: 18,
-              color: p.ink,
-            ),
+            said: l.lessLikeThis,
+            color: pill.color,
             onPressed: () {
               Analytics.capture('why less', app.cardFacts(pill.id));
+            },
+            // The thumb has turned down before the sheet goes.
+            onShown: () {
               final ScaffoldMessengerState? messenger =
                   ScaffoldMessenger.maybeOf(context);
               Navigator.of(context).pop();
@@ -629,4 +610,227 @@ class _Answers extends StatelessWidget {
       ],
     );
   }
+}
+
+/// How long the thumb on More and Less takes to say it was pressed, in
+/// thousandths of a second.
+const RemoteNumber kWhyThumb = RemoteNumber(
+  'why.thumb',
+  fallback: 620,
+  min: 200,
+  max: 1500,
+);
+
+/// More, or Less: pressed, its thumb winds back, throws itself up (or down)
+/// and settles filled, while the card's colour spreads through the button
+/// from under it (owner, 23 December 2026: a tick said too little).
+class _ThumbButton extends StatefulWidget {
+  const _ThumbButton({
+    super.key,
+    required this.up,
+    required this.label,
+    required this.said,
+    required this.color,
+    required this.onPressed,
+    this.onShown,
+    this.done = false,
+  });
+
+  final bool up;
+  final String label;
+
+  /// What a screen reader is told once it is pressed.
+  final String said;
+  final Color color;
+
+  /// Pressed before the sheet opened.
+  final bool done;
+  final VoidCallback onPressed;
+
+  /// Called once the thumb has settled.
+  final VoidCallback? onShown;
+
+  @override
+  State<_ThumbButton> createState() => _ThumbButtonState();
+}
+
+class _ThumbButtonState extends State<_ThumbButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: kWhyThumb.value.round()),
+    value: widget.done ? 1 : 0,
+  );
+  late bool _pressed = widget.done;
+
+  /// Turned back a little, thrown past upright, settled.
+  static final Animatable<double> _turn = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: 0,
+        end: 0.42,
+      ).chain(CurveTween(curve: Curves.easeOut)),
+      weight: 22,
+    ),
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: 0.42,
+        end: -0.36,
+      ).chain(CurveTween(curve: Curves.easeInOutCubic)),
+      weight: 30,
+    ),
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: -0.36,
+        end: 0,
+      ).chain(CurveTween(curve: Curves.easeOutBack)),
+      weight: 48,
+    ),
+  ]);
+  static final Animatable<double> _size = TweenSequence<double>([
+    TweenSequenceItem(tween: Tween<double>(begin: 1, end: 0.86), weight: 22),
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: 0.86,
+        end: 1.42,
+      ).chain(CurveTween(curve: Curves.easeOutCubic)),
+      weight: 30,
+    ),
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: 1.42,
+        end: 1,
+      ).chain(CurveTween(curve: Curves.easeInOutCubic)),
+      weight: 48,
+    ),
+  ]);
+  static final Animatable<double> _spread = CurveTween(
+    curve: const Interval(0.2, 0.75, curve: Curves.easeOutCubic),
+  );
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  Future<void> _press() async {
+    if (_pressed) return;
+    setState(() => _pressed = true);
+    HapticFeedback.mediumImpact();
+    widget.onPressed();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.value = 1;
+    } else {
+      await _c.forward().orCancel.catchError((_) {});
+    }
+    if (mounted) widget.onShown?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Color soft = Color.alphaBlend(
+      p.ink.withValues(alpha: p.isDark ? 0.14 : 0.07),
+      p.surface,
+    );
+    final Color over = widget.color.computeLuminance() > 0.34
+        ? const Color(0xFF10100C)
+        : Colors.white;
+    final int way = widget.up ? 1 : -1;
+    return Semantics(
+      button: !_pressed,
+      label: _pressed ? widget.said : widget.label,
+      excludeSemantics: true,
+      onTap: _pressed ? null : _press,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _press,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(26),
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) {
+              final double t = _c.value;
+              final double spread = _spread.transform(t);
+              final Color ink = Color.lerp(p.ink, over, spread)!;
+              final double turn = _turn.transform(t);
+              return CustomPaint(
+                painter: _SpreadPainter(soft, widget.color, spread),
+                child: Container(
+                  height: 52,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  // One line always: a long word, or large text, shrinks.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Transform.translate(
+                          // Up on the throw, or down.
+                          offset: Offset(0, way * turn.clamp(-1.0, 0.0) * 14),
+                          child: Transform.rotate(
+                            angle: turn,
+                            child: Transform.scale(
+                              scale: _size.transform(t),
+                              child: Icon(
+                                widget.up
+                                    ? (t > 0.36
+                                          ? Icons.thumb_up_rounded
+                                          : Icons.thumb_up_outlined)
+                                    : (t > 0.36
+                                          ? Icons.thumb_down_rounded
+                                          : Icons.thumb_down_outlined),
+                                size: 21,
+                                color: ink,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          widget.label,
+                          style: AppText.body(
+                            size: 16,
+                            weight: FontWeight.w600,
+                            color: ink,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The button's ground, and the colour spreading through it from its thumb.
+class _SpreadPainter extends CustomPainter {
+  const _SpreadPainter(this.ground, this.color, this.spread);
+
+  final Color ground;
+  final Color color;
+  final double spread;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = ground);
+    if (spread <= 0) return;
+    final Offset from = Offset(size.width / 2 - 26, size.height / 2);
+    canvas.drawCircle(
+      from,
+      (size.width / 2 + 40) * spread,
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SpreadPainter old) =>
+      old.spread != spread || old.color != color || old.ground != ground;
 }

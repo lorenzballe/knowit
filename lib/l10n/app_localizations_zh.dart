@@ -8646,10 +8646,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get libraryTitle => '书库';
 
   @override
-  String get libraryBooks => '书籍';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 本书',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => '我的书单';
+  String get libraryMyList => '已保存';
 
   @override
   String get libraryStarted => '已开始';
@@ -9537,7 +9544,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sixthMoreLine => '“探索”里有新的卡片、游戏和书在等你。';
 
   @override
-  String get goalsTitle => '路径';
+  String get goalsTitle => '课程';
 
   @override
   String get goalsLine => '每条一个目标，一步一步来。';
@@ -9566,10 +9573,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get goalGoOn => '继续';
 
   @override
-  String get goalUnlock => '解锁所有路径';
+  String get goalUnlock => '解锁所有课程';
 
   @override
-  String get goalFreeLine => '第一条路径免费。';
+  String get goalFreeLine => '第一门课程免费。';
 
   @override
   String goalScore(int n, int m) {
@@ -9596,4 +9603,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get goalReached => '目标达成';
+
+  @override
+  String get goalSaid => '你最初的答案';
+
+  @override
+  String get goalTry => '试一试';
+
+  @override
+  String get goalLater => '一周之后';
+
+  @override
+  String get goalLaterLine => '看看你还记得多少';
+
+  @override
+  String get goalKept => '你记住了。';
 }

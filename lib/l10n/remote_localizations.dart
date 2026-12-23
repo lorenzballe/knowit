@@ -8679,7 +8679,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get libraryTitle => _words.text('libraryTitle') ?? _base.libraryTitle;
 
   @override
-  String get libraryBooks => _words.text('libraryBooks') ?? _base.libraryBooks;
+  String libraryBooks(int n) =>
+      _words.format('libraryBooks', localeName, {'n': n}) ??
+      _base.libraryBooks(n);
 
   @override
   String get libraryMyList =>
@@ -9617,4 +9619,20 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get goalReached => _words.text('goalReached') ?? _base.goalReached;
+
+  @override
+  String get goalSaid => _words.text('goalSaid') ?? _base.goalSaid;
+
+  @override
+  String get goalTry => _words.text('goalTry') ?? _base.goalTry;
+
+  @override
+  String get goalLater => _words.text('goalLater') ?? _base.goalLater;
+
+  @override
+  String get goalLaterLine =>
+      _words.text('goalLaterLine') ?? _base.goalLaterLine;
+
+  @override
+  String get goalKept => _words.text('goalKept') ?? _base.goalKept;
 }

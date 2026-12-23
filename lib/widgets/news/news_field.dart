@@ -21,6 +21,7 @@ import '../../models/pill.dart';
 import '../../remote/knobs.dart';
 import '../../theme.dart';
 import '../hand_glass.dart' show LiquidGlass;
+import 'news_listen_mark.dart';
 import 'news_parts.dart';
 import '../explore/section_look.dart' show ShelfScale;
 
@@ -64,6 +65,7 @@ String newsSpoken(Pill pill) {
 
 /// Reads [pill] aloud. Tests replace it.
 void Function(Pill pill) newsListen = (Pill pill) {
+  if (NewsListenMark.toggle(pill.id)) return;
   VoicePlayer.instance.play(
     pill.id,
     newsSpoken(pill),
@@ -588,8 +590,9 @@ class NewsPlay extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(color: context.p.ink, shape: BoxShape.circle),
-        child: Icon(
-          Icons.play_arrow_rounded,
+        alignment: Alignment.center,
+        child: NewsListenMark(
+          id: pill.id,
           size: size * 0.62,
           color: context.p.surface,
         ),

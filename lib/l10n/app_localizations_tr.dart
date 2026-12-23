@@ -8960,10 +8960,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get libraryTitle => 'Kitaplık';
 
   @override
-  String get libraryBooks => 'Kitaplar';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kitap',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => 'Listem';
+  String get libraryMyList => 'Kaydedilenler';
 
   @override
   String get libraryStarted => 'Başlanan';
@@ -9870,7 +9877,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Keşfet’te yeni kartlar, oyunlar ve kitaplar seni bekliyor.';
 
   @override
-  String get goalsTitle => 'Yollar';
+  String get goalsTitle => 'Kurslar';
 
   @override
   String get goalsLine => 'Her birinde tek hedef, adım adım.';
@@ -9899,10 +9906,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get goalGoOn => 'Devam et';
 
   @override
-  String get goalUnlock => 'Tüm yolların kilidini aç';
+  String get goalUnlock => 'Tüm kursların kilidini aç';
 
   @override
-  String get goalFreeLine => 'İlk yolun ücretsiz.';
+  String get goalFreeLine => 'İlk kursun ücretsiz.';
 
   @override
   String goalScore(int n, int m) {
@@ -9929,4 +9936,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get goalReached => 'Hedefe ulaşıldı';
+
+  @override
+  String get goalSaid => 'İlk cevabın';
+
+  @override
+  String get goalTry => 'Dene';
+
+  @override
+  String get goalLater => 'Bir hafta sonra';
+
+  @override
+  String get goalLaterLine => 'Aklında kalmış mı, görelim';
+
+  @override
+  String get goalKept => 'Aklında kaldı.';
 }

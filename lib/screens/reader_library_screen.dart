@@ -14,8 +14,9 @@ import '../widgets/sheet_actions.dart' show SheetTonal;
 import '../widgets/ui.dart' show BackCircle;
 import '../widgets/remote_message.dart';
 
-/// The reader's own shelves of books: the list kept to read later, the
-/// books begun and the books read whole.
+/// The reader's own shelves of books: the ones saved to read, the ones
+/// begun and the ones read whole. A book stands on one only, and moves on
+/// by itself as it is read (owner, 23 December 2026).
 enum BookShelf { myList, started, finished }
 
 /// The books on [shelf], in the order the reader would want them: the list
@@ -27,7 +28,11 @@ List<CardBook> booksOnShelf(AppState app, BookShelf shelf) {
   switch (shelf) {
     case BookShelf.myList:
       final Map<String, CardBook> byId = {for (final b in every) b.id: b};
-      return [for (final id in app.bookListIds) ?byId[id]];
+      return [
+        for (final id in app.bookListIds)
+          if (byId[id] case final CardBook b)
+            if (read(b) == 0) b,
+      ];
     case BookShelf.started:
       return [
         for (final b in every)
@@ -40,6 +45,17 @@ List<CardBook> booksOnShelf(AppState app, BookShelf shelf) {
       ];
   }
 }
+
+/// Every book of the reader's, the one being read first: what Profile's
+/// row shows of the library.
+List<CardBook> libraryBooks(AppState app) => [
+  for (final BookShelf s in const [
+    BookShelf.started,
+    BookShelf.myList,
+    BookShelf.finished,
+  ])
+    ...booksOnShelf(app, s),
+];
 
 Future<void> openReaderLibrary(
   BuildContext context,
@@ -139,16 +155,31 @@ class ReaderLibraryScreen extends StatelessWidget {
           weekly: weekly,
           from: 'library $from',
         );
-        Widget shelf(BookShelf s, String label, String empty) => _ShelfRow(
-          app: app,
-          shelf: s,
-          label: label,
-          empty: empty,
-          books: booksOnShelf(app, s),
-          onSeeAll: () => _openBooks(context, s),
-          onBook: (b) => open(b, s.name),
-          onBrowse: () => openLibrary(context, app, weekly: weekly),
-        );
+        // Only shelves with a book on them. The book on top is not said
+        // again under it.
+        Widget shelf(BookShelf s, String label) {
+          final List<CardBook> books = [
+            for (final CardBook b in booksOnShelf(app, s))
+              if (started.isEmpty || b.id != started.first.id) b,
+          ];
+          return books.isEmpty
+              ? const SizedBox.shrink()
+              : _ShelfRow(
+                  app: app,
+                  shelf: s,
+                  label: label,
+                  books: books,
+                  onSeeAll: () => _openBooks(context, s),
+                  onBook: (b) => open(b, s.name),
+                );
+        }
+
+        if (libraryBooks(app).isEmpty) {
+          return _Page(
+            title: l.libraryTitle,
+            children: _nothing(context, app, l.libraryEmptyMyList),
+          );
+        }
         return _Page(
           title: l.libraryTitle,
           padded: false,
@@ -165,19 +196,38 @@ class ReaderLibraryScreen extends StatelessWidget {
                 weekly: weekly,
                 onOpen: () => open(started.first, 'reading'),
               ),
-            shelf(BookShelf.myList, l.libraryMyList, l.libraryEmptyMyList),
-            shelf(BookShelf.started, l.libraryStarted, l.libraryEmptyStarted),
-            shelf(
-              BookShelf.finished,
-              l.libraryFinished,
-              l.libraryEmptyFinished,
-            ),
+            shelf(BookShelf.started, l.libraryStarted),
+            shelf(BookShelf.myList, l.libraryMyList),
+            shelf(BookShelf.finished, l.libraryFinished),
           ],
         );
       },
     );
   }
 }
+
+/// Nothing here yet: one line, and the way to the books.
+List<Widget> _nothing(BuildContext context, AppState app, String line) => [
+  SizedBox(height: MediaQuery.sizeOf(context).height * 0.22),
+  Text(
+    line,
+    key: const ValueKey('library-empty'),
+    textAlign: TextAlign.center,
+    style: AppText.body(size: 16, height: 1.4, color: context.p.inkMuted),
+  ),
+  const SizedBox(height: 22),
+  Center(
+    child: SheetTonal(
+      key: const ValueKey('library-browse'),
+      label: context.l10n.libraryBrowseBooks,
+      onTap: () => openLibrary(
+        context,
+        app,
+        weekly: bookOfTheWeek(PillBank.live, app.today),
+      ),
+    ),
+  ),
+];
 
 /// The book being read: its cover large, how far along, and Continue.
 class _Reading extends StatelessWidget {
@@ -306,27 +356,23 @@ class _Reading extends StatelessWidget {
 }
 
 /// One shelf on the library: its name and count, See all, and its covers
-/// in a row; or, empty, one line and the way to the books.
+/// in a row.
 class _ShelfRow extends StatelessWidget {
   const _ShelfRow({
     required this.app,
     required this.shelf,
     required this.label,
-    required this.empty,
     required this.books,
     required this.onSeeAll,
     required this.onBook,
-    required this.onBrowse,
   });
 
   final AppState app;
   final BookShelf shelf;
   final String label;
-  final String empty;
   final List<CardBook> books;
   final VoidCallback onSeeAll;
   final ValueChanged<CardBook> onBook;
-  final VoidCallback onBrowse;
 
   @override
   Widget build(BuildContext context) {
@@ -374,7 +420,7 @@ class _ShelfRow extends StatelessWidget {
                     ),
                   ),
 
-                  if (books.isNotEmpty)
+                  if (books.length > 3)
                     Text(
                       l.booksSeeAll,
                       style: AppText.body(
@@ -387,56 +433,22 @@ class _ShelfRow extends StatelessWidget {
               ),
             ),
           ),
-          if (books.isEmpty)
-            Padding(
+          SizedBox(
+            height: cover * 1.5 + 80,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-                decoration: BoxDecoration(
-                  color: p.ink.withValues(alpha: 0.05),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      empty,
-                      style: AppText.body(
-                        size: 15,
-                        height: 1.35,
-                        color: p.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    IntrinsicWidth(
-                      child: SheetTonal(
-                        key: ValueKey('library-browse-${shelf.name}'),
-                        label: l.libraryBrowseBooks,
-                        onTap: onBrowse,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          else
-            SizedBox(
-              height: cover * 1.5 + 80,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                clipBehavior: Clip.none,
-                itemCount: books.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 14),
-                itemBuilder: (context, i) => _ShelfBook(
-                  app: app,
-                  book: books[i],
-                  width: cover,
-                  onTap: () => onBook(books[i]),
-                ),
+              clipBehavior: Clip.none,
+              itemCount: books.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 14),
+              itemBuilder: (context, i) => _ShelfBook(
+                app: app,
+                book: books[i],
+                width: cover,
+                onTap: () => onBook(books[i]),
               ),
             ),
+          ),
         ],
       ),
     );
@@ -454,7 +466,6 @@ class BookShelfScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     final String title = switch (shelf) {
       BookShelf.myList => l.libraryMyList,
       BookShelf.started => l.libraryStarted,
@@ -470,30 +481,7 @@ class BookShelfScreen extends StatelessWidget {
       builder: (context, _) {
         final List<CardBook> books = booksOnShelf(app, shelf);
         if (books.isEmpty) {
-          return _Page(
-            title: title,
-            children: [
-              SizedBox(height: MediaQuery.sizeOf(context).height * 0.22),
-              Text(
-                empty,
-                key: const ValueKey('library-empty'),
-                textAlign: TextAlign.center,
-                style: AppText.body(size: 16, height: 1.4, color: p.inkMuted),
-              ),
-              const SizedBox(height: 22),
-              Center(
-                child: SheetTonal(
-                  key: const ValueKey('library-browse'),
-                  label: l.libraryBrowseBooks,
-                  onTap: () => openLibrary(
-                    context,
-                    app,
-                    weekly: bookOfTheWeek(PillBank.live, app.today),
-                  ),
-                ),
-              ),
-            ],
-          );
+          return _Page(title: title, children: _nothing(context, app, empty));
         }
         return LayoutBuilder(
           builder: (context, box) {

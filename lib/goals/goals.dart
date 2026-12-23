@@ -1,10 +1,12 @@
-/// Paths with a goal, from the server (`goals`, remote/goals.json): what the
-/// reader will be able to do, questions before, a few steps, and new
-/// questions after, so the change can be seen.
+/// Courses with a goal, from the server (`goals`, remote/goals.json): what
+/// the reader will be able to do, and the few things to do that make it up,
+/// one a step.
 ///
-/// They are not the mini-courses (lib/explore/blocks/core/paths_block.dart):
-/// those are ten cards of one theme, to browse a subject. A goal is put
-/// together by hand, across subjects, and ends with a before and after.
+/// Each step is one rule to use in real life. It opens on the question the
+/// reader answered before starting, shows why through a few cards of the
+/// bank, says the rule, and has it tried at once. The same rule is asked
+/// again at the end and a week later, each time in a case not seen, so what
+/// was learnt is known rule by rule, not guessed from a score.
 library;
 
 import 'package:flutter/material.dart';
@@ -28,12 +30,12 @@ const RemoteNumber kGoalsFree = RemoteNumber(
   max: 20,
 );
 
-/// How many questions are asked before and after.
-const RemoteNumber kGoalsAsks = RemoteNumber(
-  'goals.asks',
-  fallback: 3,
-  min: 2,
-  max: 5,
+/// How many days after a course is proven it asks once more.
+const RemoteNumber kGoalsLater = RemoteNumber(
+  'goals.later',
+  fallback: 7,
+  min: 1,
+  max: 60,
 );
 
 /// How tall a path's tile is on Explore, in points.
@@ -44,12 +46,55 @@ const RemoteNumber kGoalsTall = RemoteNumber(
   max: 320,
 );
 
+/// A question written for a course: a case, and one right option.
+class GoalAsk {
+  const GoalAsk({
+    required this.question,
+    required this.options,
+    required this.answer,
+    required this.why,
+  });
+
+  final Object? question;
+  final List<Object?> options;
+  final int answer;
+  final Object? why;
+}
+
 class GoalStep {
-  const GoalStep({required this.title, required this.line, required this.cards});
+  const GoalStep({
+    required this.title,
+    required this.line,
+    required this.rule,
+    required this.use,
+    required this.open,
+    required this.cards,
+    required this.practice,
+    required this.prove,
+    required this.later,
+    this.art,
+  });
 
   final Object? title;
   final Object? line;
+
+  /// What to take away, in one sentence, and when to use it.
+  final Object? rule;
+  final Object? use;
+
+  /// Asked before the course, and answered as its step opens.
+  final GoalAsk open;
   final List<Pill> cards;
+
+  /// Tried straight after the rule.
+  final GoalAsk practice;
+
+  /// Asked at the end: another one each time the reader tries again.
+  final List<GoalAsk> prove;
+
+  /// Asked some days later.
+  final GoalAsk later;
+  final GoalArt? art;
 }
 
 /// A goal's drawing: shapes on a grid of their own.
@@ -70,9 +115,7 @@ class GoalPath {
     required this.id,
     required this.topicKey,
     required this.color,
-    required this.before,
     required this.steps,
-    required this.after,
     required this.json,
     this.art,
   });
@@ -80,15 +123,12 @@ class GoalPath {
   final String id;
   final String topicKey;
   final Color color;
-  final List<Pill> before;
   final List<GoalStep> steps;
-  final List<Pill> after;
   final GoalArt? art;
   final Map<Object?, Object?> json;
 
-  Color get ink => color.computeLuminance() > 0.34
-      ? const Color(0xFF10100C)
-      : Colors.white;
+  Color get ink =>
+      color.computeLuminance() > 0.34 ? const Color(0xFF10100C) : Colors.white;
 
   String title(String language) => remoteText(json['title'], language) ?? '';
   String can(String language) => remoteText(json['can'], language) ?? '';
@@ -128,26 +168,28 @@ GoalPath? _read(Map<Object?, Object?> g) {
         for (final Object? i in ids)
           if (i is String) ?PillBank.byId(i),
     ];
-    final List<Pill> before = _graded(cards(g['before']));
-    final List<Pill> after = _graded(cards(g['after']));
     final List<GoalStep> steps = [
       for (final Object? s in g['steps']! as List)
-        if (s is Map)
-          GoalStep(
-            title: s['title'],
-            line: s['line'],
-            cards: cards(s['cards']),
-          ),
+        GoalStep(
+          title: (s! as Map)['title'],
+          line: (s as Map)['line'],
+          rule: s['rule'],
+          use: s['use'],
+          open: _ask(s['open']),
+          cards: cards(s['cards']),
+          practice: _ask(s['try']),
+          prove: [for (final Object? a in s['prove']! as List) _ask(a)],
+          later: _ask(s['later']),
+          art: _art(s['art']),
+        ),
     ];
-    if (before.length < 2 || after.length < 2 || steps.isEmpty) return null;
-    if (steps.any((s) => s.cards.isEmpty)) return null;
+    if (steps.isEmpty) return null;
+    if (steps.any((s) => s.cards.isEmpty || s.prove.isEmpty)) return null;
     return GoalPath(
       id: id,
       topicKey: topic,
       color: _color(g['color']) ?? style.color,
-      before: before,
       steps: steps,
-      after: after,
       art: _art(g['art']),
       json: g,
     );
@@ -156,10 +198,24 @@ GoalPath? _read(Map<Object?, Object?> g) {
   }
 }
 
-List<Pill> _graded(List<Pill> cards) => [
-  for (final Pill p in cards)
-    if (p.isGraded) p,
-];
+/// Throws where it cannot be asked: the course is then left out.
+GoalAsk _ask(Object? raw) {
+  final Map<Object?, Object?> a = raw! as Map<Object?, Object?>;
+  final List<Object?> options = a['options']! as List;
+  final int answer = a['answer']! as int;
+  if (options.length < 2 || answer < 0 || answer >= options.length) {
+    throw const FormatException('a question with no right option');
+  }
+  if ([a['q'], a['why'], ...options].any((w) => remoteText(w, 'en') == null)) {
+    throw const FormatException('a question with no words');
+  }
+  return GoalAsk(
+    question: a['q'],
+    options: options,
+    answer: answer,
+    why: a['why'],
+  );
+}
 
 Color? _color(Object? raw) {
   if (raw is! String || raw.length != 7 || !raw.startsWith('#')) return null;
@@ -193,6 +249,8 @@ GoalArt? _art(Object? raw) {
 List<GoalPath> goalsFor({String? topicKey}) {
   int rank(GoalPath g) {
     final GoalStand s = GoalProgress.instance.of(g.id);
+    final DateTime? later = laterOn(g);
+    if (later != null && !DateTime.now().isBefore(later)) return 0;
     return s.reached
         ? 2
         : s.begun
@@ -220,18 +278,11 @@ bool goalOpen(AppState app, GoalPath goal) {
   return (at < 0 ? begun.length : at) < kGoalsFree.value;
 }
 
-/// The questions to ask from [pool]: the ones neither this path nor the
-/// reader's days have shown first, so an answer remembered is not taken for
-/// something learnt.
-List<Pill> asksFrom(List<Pill> pool, GoalStand stand, AppState app) {
-  final List<Pill> met = [], seen = [], fresh = [];
-  for (final Pill p in pool) {
-    (stand.met.contains(p.id)
-            ? met
-            : app.seenIds.contains(p.id) || app.answerFor(p.id) != null
-            ? seen
-            : fresh)
-        .add(p);
-  }
-  return [...fresh, ...seen, ...met].take(kGoalsAsks.value).toList();
+/// The day [goal] asks once more; null while it is not proven, or once it
+/// has asked.
+DateTime? laterOn(GoalPath goal) {
+  final GoalStand s = GoalProgress.instance.of(goal.id);
+  final DateTime? on = s.provedOn;
+  if (on == null || s.kept != null) return null;
+  return DateTime(on.year, on.month, on.day + kGoalsLater.value);
 }

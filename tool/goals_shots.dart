@@ -1,19 +1,18 @@
-// The paths with a goal, photographed: Explore's shelf, every path, one
-// path at its start, under way and locked, and the two ends.
+// The courses with a goal, photographed: every one, one at its start and
+// under way, the pages it is walked on, and its marks.
 //
 //   flutter test tool/goals_shots.dart --update-goldens
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:astuto/goals/goal_progress.dart';
+import 'package:astuto/goals/goal_run.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/goals/goals_screens.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
-import 'package:astuto/explore/explore_block.dart';
-import 'package:astuto/widgets/explore/explore_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -32,62 +31,86 @@ void main() {
     Remote.reset();
   });
 
-  const GoalStand half = GoalStand(before: 1, beforeOf: 3, steps: {0});
-  const GoalStand won = GoalStand(
-    before: 1,
-    beforeOf: 3,
-    after: 3,
-    afterOf: 3,
-    steps: {0, 1, 2},
+  const GoalStand half = GoalStand(first: [1, 0, 0], steps: {0});
+  final GoalStand won = GoalStand(
+    first: const [1, 0, 0],
+    steps: const {0, 1, 2},
+    proven: const {0, 1, 2},
+    tries: 2,
+    provedOn: DateTime.now(),
   );
-  const GoalStand lost = GoalStand(
-    before: 2,
-    beforeOf: 3,
-    after: 2,
-    afterOf: 3,
-    steps: {0, 1, 2},
+  const GoalStand missed = GoalStand(
+    first: [1, 0, 0],
+    steps: {0, 2},
+    proven: {0, 2},
+    tries: 1,
   );
+  final GoalStand kept = won.copyWith(kept: const {0, 1, 2});
+  GoalStep step(int i) => _goal('prices').steps[i];
+  void none() {}
 
   final Map<String, (Map<String, GoalStand>, String, Widget Function(AppState))>
   shots = {
-    'explore': (
-      {'prices': half},
+    'all': ({'prices': half}, 'en', (app) => GoalsScreen(app: app)),
+    'start': ({}, 'en', (app) => _page(app, 'prices')),
+    'first': (
+      {},
       'en',
-      (app) => Builder(
-        builder: (context) {
-          final CoreHost host = CoreHost(app, language: 'en');
-          return Scaffold(
-            body: CustomScrollView(
-              slivers: [
-                const SliverToBoxAdapter(child: SizedBox(height: 40)),
-                ExploreSliver(
-                  host: host,
-                  slots: exploreSlots(context, host, [
-                    for (final String b in ['goals', 'learn', 'skills'])
-                      ExploreSection.fromJson({'id': b, 'block': b}),
-                  ], app.remoteContext('en')),
-                ),
-              ],
-            ),
-          );
-        },
+      (app) => GoalAskPage(
+        goal: _goal('prices'),
+        ask: step(1).open,
+        at: 1,
+        of: 3,
+        onDone: (_) {},
       ),
     ),
-    'all': ({'prices': half}, 'en', (app) => GoalsScreen(app: app)),
-    'all-long': ({}, 'en', (app) => GoalsScreen(app: app)),
-    'start': ({}, 'en', (app) => _page(app, 'prices')),
-    'half': ({'prices': half}, 'en', (app) => _page(app, 'prices')),
-    'locked': (
-      {'prices': half, 'sky': const GoalStand(before: 1, beforeOf: 3)},
+    'answered': (
+      {'prices': half},
       'en',
-      (app) => _page(app, 'sky'),
+      (app) => GoalAskPage(
+        goal: _goal('prices'),
+        ask: step(1).open,
+        given: 0,
+        onDone: (_) {},
+      ),
     ),
+    'rule': (
+      {'prices': half},
+      'en',
+      (app) => GoalRulePage(goal: _goal('prices'), step: 1, onNext: none),
+    ),
+    'rule-1': (
+      {'prices': half},
+      'en',
+      (app) => GoalRulePage(goal: _goal('prices'), step: 0, onNext: none),
+    ),
+    'rule-3': (
+      {'prices': half},
+      'en',
+      (app) => GoalRulePage(goal: _goal('prices'), step: 2, onNext: none),
+    ),
+    'half': ({'prices': half}, 'en', (app) => _page(app, 'prices')),
+    'whole': ({'prices': won}, 'en', (app) => _page(app, 'prices')),
     'done': ({'prices': won}, 'en', (app) => _done('prices')),
-    'not-yet': ({'sky': lost}, 'en', (app) => _done('sky')),
-    'half-de': ({'numbers': half}, 'de', (app) => _page(app, 'numbers')),
-    'all-small': ({'prices': won}, 'it', (app) => GoalsScreen(app: app)),
-    'start-small': ({}, 'it', (app) => _page(app, 'money')),
-    'done-small': ({'numbers': won}, 'it', (app) => _done('numbers')),
+    'not-yet': ({'prices': missed}, 'en', (app) => _done('prices')),
+    'kept': ({'prices': kept}, 'en', (app) => _done('prices')),
+    'half-small': ({'prices': half}, 'de', (app) => _page(app, 'prices')),
+    'kept-small': ({'prices': kept}, 'it', (app) => _done('prices')),
+    'rule-small': (
+      {'prices': half},
+      'en',
+      (app) => GoalRulePage(goal: _goal('prices'), step: 2, onNext: none),
+    ),
+    'answered-small': (
+      {'prices': half},
+      'en',
+      (app) => GoalAskPage(
+        goal: _goal('prices'),
+        ask: step(1).open,
+        given: 0,
+        onDone: (_) {},
+      ),
+    ),
   };
 
   for (final e in shots.entries) {

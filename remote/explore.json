@@ -338,7 +338,7 @@
     },
     {
       "id": "surprise-fri",
-      "block": "sharpest",
+      "block": "sharpest", "seeAll": false,
       "audience": {
         "all": [
           {

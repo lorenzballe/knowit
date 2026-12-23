@@ -9081,10 +9081,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryTitle => 'Library';
 
   @override
-  String get libraryBooks => 'Books';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n books',
+      one: '1 book',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => 'My list';
+  String get libraryMyList => 'Saved';
 
   @override
   String get libraryStarted => 'Started';
@@ -9998,7 +10006,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'New cards, games and books are waiting in Explore.';
 
   @override
-  String get goalsTitle => 'Paths';
+  String get goalsTitle => 'Courses';
 
   @override
   String get goalsLine => 'One goal each, step by step.';
@@ -10027,10 +10035,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalGoOn => 'Continue';
 
   @override
-  String get goalUnlock => 'Unlock every path';
+  String get goalUnlock => 'Unlock every course';
 
   @override
-  String get goalFreeLine => 'Your first path is free.';
+  String get goalFreeLine => 'Your first course is free.';
 
   @override
   String goalScore(int n, int m) {
@@ -10058,4 +10066,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalReached => 'Goal reached';
+
+  @override
+  String get goalSaid => 'Your first answer';
+
+  @override
+  String get goalTry => 'Try it';
+
+  @override
+  String get goalLater => 'A week later';
+
+  @override
+  String get goalLaterLine => 'To see if it stayed with you';
+
+  @override
+  String get goalKept => 'It stayed with you.';
 }
