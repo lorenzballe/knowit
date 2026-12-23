@@ -1,11 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:flutter/services.dart';
 
 import '../remote/knobs.dart';
@@ -18,7 +16,7 @@ import '../state/personal_answers.dart';
 import '../theme.dart';
 import '../widgets/balanced_text.dart';
 import '../widgets/ambient.dart';
-import '../widgets/brand_mark.dart';
+import '../widgets/fit_text.dart';
 import '../widgets/reminder_ask.dart' show ReminderMoment;
 import '../widgets/ui.dart' show SkipCorner, clockTime;
 
@@ -386,8 +384,6 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         final Widget scene = _NudgeScene(
           moment: _moment(shown),
           time: clockTime(context, PersonalAnswers.timeOf(shown)),
-          title: l.nudgeTitle,
-          question: _nudgeQuestion(shown),
           settled: _when != null,
         );
         final Widget choices = IntrinsicHeight(
@@ -455,19 +451,6 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           },
           onCommit: _page + 1 >= _steps.length ? _finish : _onward,
         );
-    }
-  }
-
-  /// The question the first nudge at [when] would carry, as the reminder
-  /// sheet shows it.
-  String _nudgeQuestion(ReadWhen when) {
-    try {
-      final DateTime lands = widget.app.firstNudgeAt(
-        PersonalAnswers.timeOf(when),
-      );
-      return widget.app.leadOn(lands).question;
-    } catch (_) {
-      return context.l10n.personalWhenLine;
     }
   }
 }
@@ -1635,15 +1618,11 @@ class _NudgeScene extends StatelessWidget {
   const _NudgeScene({
     required this.moment,
     required this.time,
-    required this.title,
-    required this.question,
     required this.settled,
   });
 
   final ReminderMoment moment;
   final String time;
-  final String title;
-  final String question;
   final bool settled;
 
   /// Where on the day's arc the hour stands.
@@ -1658,9 +1637,10 @@ class _NudgeScene extends StatelessWidget {
     // The sky is deep at every hour: white on it always.
     const Color on = Colors.white;
     final Duration turn = _ms(context, 420);
-    // The hour alone, as a lock screen shows it: AM or PM is on the choices.
+    // The hour and its suffix apart, so the hour can be set large.
     final RegExpMatch? m = RegExp(r'^(\S+)\s*(.*)$').firstMatch(time);
     final String hour = m?.group(1) ?? time;
+    final String suffix = m?.group(2) ?? '';
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.2,
       child: MergeSemantics(
@@ -1689,62 +1669,64 @@ class _NudgeScene extends StatelessWidget {
                     ),
                   ),
                 ),
-                LayoutBuilder(
-                  builder: (context, box) => Padding(
-                  padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        DateFormat.MMMMEEEEd(
-                          Localizations.localeOf(context).toString(),
-                        ).format(DateTime.now()),
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: _system(
-                          size: 17,
-                          weight: FontWeight.w600,
-                          color: on,
-                          spacing: -0.4,
-                        ),
-                      ),
-                      // Smaller on a short phone, before anything is cut.
-                      Flexible(
-                        flex: 3,
-                        child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: AnimatedSwitcher(
-                          duration: turn,
-                          child: Text(
-                            hour,
-                            key: ValueKey(time),
-                            style: _system(
-                              size: 88,
-                              weight: FontWeight.w600,
-                              color: on,
-                              height: 1.05,
-                              spacing: -2,
-                              display: true,
+                      const Spacer(flex: 5),
+                      Expanded(
+                        flex: 6,
+                        child: Center(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: AnimatedSwitcher(
+                              duration: turn,
+                              child: Row(
+                                key: ValueKey(time),
+                                crossAxisAlignment: CrossAxisAlignment.baseline,
+                                textBaseline: TextBaseline.alphabetic,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    hour,
+                                    style:
+                                        AppText.display(
+                                          size: 92,
+                                          weight: FontWeight.w600,
+                                          height: 1,
+                                          spacing: -3.4,
+                                          color: on,
+                                        ).copyWith(
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                                  ),
+                                  if (suffix.isNotEmpty) ...[
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      suffix,
+                                      style: AppText.display(
+                                        size: 24,
+                                        weight: FontWeight.w600,
+                                        color: on.withValues(alpha: 0.8),
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                      ),
-                      const Spacer(),
                       AnimatedOpacity(
                         opacity: settled ? 1 : 0.9,
                         duration: turn,
-                        child: _GlassNote(
-                          title: title,
-                          question: question,
-                          night: _sky == 2,
-                          lines: box.maxHeight < 300 ? 2 : 4,
-                        ),
+                        child: _GlassNote(time: time),
                       ),
                     ],
                   ),
-                ),
                 ),
               ],
             ),
@@ -1802,11 +1784,11 @@ class _SkyPainter extends CustomPainter {
         }
       }
     }
-    // Under the lock screen's clock: the sun coming up over the hills, the
-    // sun of noon, and at night the moon to one side.
+    // The sun of the morning stands clear over the hour; at noon it is high, and at
+    // night the moon stands where it went.
     final Offset c = Offset(
       w * (0.5 + 0.0 * dawn + 0.27 * night),
-      h * (0.52 * dawn + 0.5 * noon + 0.47 * night),
+      h * (0.27 * dawn + 0.19 * noon + 0.22 * night),
     );
     final double r = w * (0.15 * dawn + 0.105 * noon + 0.1 * night);
     // Rings of light, each a flat colour of its own.
@@ -1836,8 +1818,9 @@ class _SkyPainter extends CustomPainter {
     // Clouds, white and whole, at noon.
     if (noon > 0) {
       final double drift = (1 - noon) * w * 0.3;
-      _cloud(canvas, Offset(w * 0.18 - drift, h * 0.44), w * 0.26, noon);
-      _cloud(canvas, Offset(w * 0.86 + drift, h * 0.5), w * 0.2, noon);
+      _cloud(canvas, Offset(w * 0.2 - drift, h * 0.2), w * 0.26, noon);
+      _cloud(canvas, Offset(w * 0.82 + drift, h * 0.12), w * 0.2, noon);
+      _cloud(canvas, Offset(w * 0.86 + drift, h * 0.36), w * 0.24, noon);
     }
     // Three rows of hills, solid, the nearer the darker.
     Path hill(double y, double lift, double phase) {
@@ -1907,108 +1890,86 @@ class _SkyPainter extends CustomPainter {
   bool shouldRepaint(covariant _SkyPainter old) => old.at != at;
 }
 
-/// The phone's own letters, for what the phone itself will draw.
-TextStyle _system({
-  required double size,
-  required Color color,
-  FontWeight weight = FontWeight.w400,
-  double height = 1.27,
-  double spacing = -0.23,
-  bool display = false,
-}) => TextStyle(
-  fontFamily: defaultTargetPlatform != TargetPlatform.iOS
-      ? 'Roboto'
-      : display
-      ? 'CupertinoSystemDisplay'
-      : 'CupertinoSystemText',
-  fontSize: size,
-  fontWeight: weight,
-  height: height,
-  letterSpacing: spacing,
-  color: color,
-  decoration: TextDecoration.none,
-);
-
-/// The notification on the scene, drawn as the phone draws it: the system's
-/// own letters and sizes, the app's icon, the title with the time beside it
-/// and the question under it, on the phone's own blurred glass: light by day, dark at night.
+/// The notification on the scene: the welcome's own (IntroTomorrow), at this
+/// page's size. The app's icon, its name and the hour, and one line, on one
+/// dark sheet at every hour.
 class _GlassNote extends StatelessWidget {
-  const _GlassNote({
-    required this.title,
-    required this.question,
-    required this.night,
-    this.lines = 4,
-  });
+  const _GlassNote({required this.time});
 
-  final String title;
-  final String question;
-  final bool night;
-
-  /// How many lines of the question it shows: four, as the phone does.
-  final int lines;
+  final String time;
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = night ? Colors.white : Colors.black;
-    final TextStyle system = _system(size: 15, color: ink);
-    final Widget sheet = Container(
-      padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
-      color: night ? const Color(0xE02C2B30) : const Color(0xEBFAF9FB),
+    final l = context.l10n;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(15, 13, 16, 13),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        color: const Color(0xFF2B2A2F),
+      ),
       child: Row(
         children: [
           ExcludeSemantics(
-            child: ClipRSuperellipse(
-              borderRadius: BorderRadius.circular(9.5),
-              child: const BrandMark(size: 38),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Image.asset(
+                'assets/brand/mark-light.png',
+                width: 38,
+                height: 38,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.medium,
+              ),
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: system.copyWith(fontWeight: FontWeight.w600),
+                    Text(
+                      l.appName,
+                      style: AppText.body(
+                        size: 15,
+                        weight: FontWeight.w600,
+                        height: 1.1,
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      context.l10n.notifPreNow,
-                      style: system.copyWith(
-                        fontSize: 13,
-                        letterSpacing: -0.08,
-                        color: night
-                            ? const Color(0x99EBEBF5)
-                            : const Color(0x993C3C43),
+                    Expanded(
+                      child: Text(
+                        l.introNotifyWhen(time),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.right,
+                        style: AppText.body(
+                          size: 12.5,
+                          height: 1.1,
+                          color: Colors.white.withValues(alpha: 0.55),
+                        ),
                       ),
                     ),
                   ],
                 ),
-                Text(
-                  question,
-                  maxLines: lines,
-                  overflow: TextOverflow.ellipsis,
-                  style: system,
+                const SizedBox(height: 4),
+                FitText(
+                  l.introNotifyLine,
+                  maxLines: 1,
+                  minSize: 12,
+                  style: AppText.body(
+                    size: 15,
+                    height: 1.3,
+                    color: Colors.white.withValues(alpha: 0.88),
+                  ),
                 ),
               ],
             ),
           ),
         ],
-      ),
-    );
-    return ClipRSuperellipse(
-      borderRadius: BorderRadius.circular(26),
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
-        child: sheet,
       ),
     );
   }

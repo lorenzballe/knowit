@@ -48,7 +48,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.runAsync(
       () => precacheImage(
-        const AssetImage('assets/brand/mark-dark.png'),
+        const AssetImage('assets/brand/mark-light.png'),
         tester.element(find.byType(SizedBox)),
       ),
     );
