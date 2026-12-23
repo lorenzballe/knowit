@@ -14,9 +14,9 @@ import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../state/personal_answers.dart';
 import '../theme.dart';
+import 'intro_scenes.dart' show kIntroTomorrowQuestion;
 import '../widgets/balanced_text.dart';
 import '../widgets/ambient.dart';
-import '../widgets/fit_text.dart';
 import '../widgets/reminder_ask.dart' show ReminderMoment;
 import '../widgets/ui.dart' show SkipCorner, clockTime;
 
@@ -1723,7 +1723,7 @@ class _NudgeScene extends StatelessWidget {
                       AnimatedOpacity(
                         opacity: settled ? 1 : 0.9,
                         duration: turn,
-                        child: _GlassNote(time: time),
+                        child: const _GlassNote(),
                       ),
                     ],
                   ),
@@ -1890,28 +1890,36 @@ class _SkyPainter extends CustomPainter {
   bool shouldRepaint(covariant _SkyPainter old) => old.at != at;
 }
 
-/// The notification on the scene: the welcome's own (IntroTomorrow), at this
-/// page's size. The app's icon, its name and the hour, and one line, on one
-/// dark sheet at every hour.
+/// The notification on the scene, laid out as an iPhone lays it out: the app's
+/// icon, the title in bold with the time at its end, the question under it, in
+/// the phone's own letters. The question is a card's, short enough for two
+/// lines, so nothing is ever cut.
 class _GlassNote extends StatelessWidget {
-  const _GlassNote({required this.time});
-
-  final String time;
+  const _GlassNote();
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final TextStyle system = TextStyle(
+      fontFamily: defaultTargetPlatform == TargetPlatform.iOS
+          ? 'CupertinoSystemText'
+          : 'Roboto',
+      fontSize: 15,
+      height: 1.3,
+      letterSpacing: -0.23,
+      color: Colors.white,
+    );
     return Container(
-      padding: const EdgeInsets.fromLTRB(15, 13, 16, 13),
+      padding: const EdgeInsets.fromLTRB(14, 13, 16, 14),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(24),
         color: const Color(0xFF2B2A2F),
       ),
       child: Row(
         children: [
           ExcludeSemantics(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(9.5),
               child: Image.asset(
                 'assets/brand/mark-light.png',
                 width: 38,
@@ -1921,50 +1929,39 @@ class _GlassNote extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 11),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Text(
-                      l.appName,
-                      style: AppText.body(
-                        size: 15,
-                        weight: FontWeight.w600,
-                        height: 1.1,
-                        color: Colors.white,
+                    Expanded(
+                      child: Text(
+                        l.nudgeTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: system.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l.introNotifyWhen(time),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.right,
-                        style: AppText.body(
-                          size: 12.5,
-                          height: 1.1,
-                          color: Colors.white.withValues(alpha: 0.55),
-                        ),
+                    Text(
+                      l.notifPreNow,
+                      style: system.copyWith(
+                        fontSize: 13,
+                        letterSpacing: -0.08,
+                        color: const Color(0x99EBEBF5),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 4),
-                FitText(
-                  l.introNotifyLine,
-                  maxLines: 1,
-                  minSize: 12,
-                  style: AppText.body(
-                    size: 15,
-                    height: 1.3,
-                    color: Colors.white.withValues(alpha: 0.88),
-                  ),
+                Text(
+                  kIntroTomorrowQuestion,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: system,
                 ),
               ],
             ),
