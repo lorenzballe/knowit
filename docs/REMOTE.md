@@ -300,7 +300,8 @@ The knobs this build reads:
 | `skills.light` | number | 0 | 0 to 70 | how strong the light of the skill's colour is at the head of its pages; 0, none | `SkillScreen.kLight` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageTopics` | number | 6 | 0 to 6 | how many of a skill's themes the reader's record names; 0, none | `SkillScreen.kPageTopics` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
-| `skills.lineTall` | number | 150 | 0 to 240 | how tall the month's line against the levels is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
+| `skills.lineTall` | number | 176 | 0 to 240 | how tall the month's line is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
+| `skills.scoreSize` | number | 88 | 48 to 120 | how large the score of a skill is written over its month | `SkillScreen.kScoreSize` (lib/screens/skills_hub_screen.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
 | `list.tileTall` | number | 184 | 150 to 280 | how tall two cards side by side are on a See all of cards; a longer question grows its pair | `PillListScreen.kTall` (lib/screens/pill_list_screen.dart) |
 | `skills.atCards` | number | 2 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |
