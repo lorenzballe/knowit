@@ -1,0 +1,257 @@
+{
+ "_": "Draft: paths with a goal. Each opens on three questions, goes through three steps of three cards, and closes on three new questions of the same kind, so the reader sees what changed. Not read by the app yet.",
+ "goals": [
+  {
+   "id": "prices",
+   "topic": "economics",
+   "title": "Never fall for a price trick",
+   "can": "You can tell a real deal from a staged one.",
+   "before": [
+    "thinking-p1",
+    "economics-charm-prices-1",
+    "thinking-9"
+   ],
+   "steps": [
+    {
+     "title": "See the anchor",
+     "cards": [
+      "thinking-z11",
+      "thinking-13",
+      "economics-anchoring-6"
+     ]
+    },
+    {
+     "title": "Spot the bait",
+     "cards": [
+      "psychology-scarcity-tricks-1",
+      "economics-free-is-not-free-1",
+      "economics-loyalty-traps-3"
+     ]
+    },
+    {
+     "title": "Find the real cost",
+     "cards": [
+      "economics-hidden-costs-3",
+      "economics-subscriptions-4",
+      "maths-area-and-volume-5"
+     ]
+    }
+   ],
+   "after": [
+    "maths-percentages-3",
+    "economics-bundles-3",
+    "economics-who-pays-3"
+   ]
+  },
+  {
+   "id": "numbers",
+   "topic": "maths",
+   "title": "Read a statistic without being fooled",
+   "can": "You know what to ask before you believe a number.",
+   "before": [
+    "thinking-1",
+    "maths-averages-4",
+    "maths-polls-5"
+   ],
+   "steps": [
+    {
+     "title": "Ask which average",
+     "cards": [
+      "economics-averages-that-mislead-2",
+      "economics-4",
+      "maths-averages-3"
+     ]
+    },
+    {
+     "title": "Ask out of how many",
+     "cards": [
+      "language-spin-2",
+      "thinking-h12",
+      "life-gut-or-data-4"
+     ]
+    },
+    {
+     "title": "Ask who is missing",
+     "cards": [
+      "thinking-5",
+      "psychology-being-wrong-3",
+      "economics-get-rich-quick-1"
+     ]
+    }
+   ],
+   "after": [
+    "thinking-h4",
+    "economics-averages-that-mislead-3",
+    "thinking-w1"
+   ]
+  },
+  {
+   "id": "lies",
+   "topic": "psychology",
+   "title": "Know when someone is playing you",
+   "can": "You notice the nudge before you answer it.",
+   "before": [
+    "psychology-reading-faces-2",
+    "psychology-reading-faces-3",
+    "language-questions-that-lead-1"
+   ],
+   "steps": [
+    {
+     "title": "Drop the myths",
+     "cards": [
+      "thinking-airport-tells",
+      "psychology-seven-percent",
+      "thinking-eyes-dont-tell"
+     ]
+    },
+    {
+     "title": "Hear the loaded word",
+     "cards": [
+      "thinking-one-word",
+      "language-loaded-words-3",
+      "psychology-framing-2"
+     ]
+    },
+    {
+     "title": "Feel the small yes",
+     "cards": [
+      "psychology-second-knock",
+      "psychology-reciprocity-4",
+      "thinking-because"
+     ]
+    }
+   ],
+   "after": [
+    "language-questions-that-lead-2",
+    "psychology-framing-1",
+    "economics-too-good-to-be-true-3"
+   ]
+  },
+  {
+   "id": "learn",
+   "topic": "psychology",
+   "title": "Remember what you learn",
+   "can": "You study less and keep more.",
+   "before": [
+    "life-learning-1",
+    "psychology-gut-feelings-1",
+    "life-deep-focus-1"
+   ],
+   "steps": [
+    {
+     "title": "Make it harder",
+     "cards": [
+      "thinking-confusion-helps-memory",
+      "life-feedback-2",
+      "thinking-power-of-no"
+     ]
+    },
+    {
+     "title": "Guard your focus",
+     "cards": [
+      "psychology-effort-means-learning",
+      "thinking-effort-body-signs",
+      "life-routines-3"
+     ]
+    },
+    {
+     "title": "Let sleep finish it",
+     "cards": [
+      "human_body-sleep-and-thinking-4",
+      "life-limits-3",
+      "psychology-naps-2"
+     ]
+    }
+   ],
+   "after": [
+    "human_body-sleep-and-thinking-1",
+    "psychology-false-memories-4",
+    "psychology-confirmation-3"
+   ]
+  },
+  {
+   "id": "money",
+   "topic": "economics",
+   "title": "Understand how money grows and vanishes",
+   "can": "You can judge a loan, a return and a promise.",
+   "before": [
+    "economics-compound-interest-1",
+    "maths-money-8",
+    "thinking-n5"
+   ],
+   "steps": [
+    {
+     "title": "Let time work",
+     "cards": [
+      "maths-compounding-7",
+      "economics-compound-interest-2",
+      "economics-anchoring-5"
+     ]
+    },
+    {
+     "title": "Smell a bad promise",
+     "cards": [
+      "economics-get-rich-quick-2",
+      "maths-st-petersburg",
+      "life-risk-taking-3"
+     ]
+    },
+    {
+     "title": "See the whole machine",
+     "cards": [
+      "economics-bank-runs-1",
+      "economics-tariffs-1",
+      "economics-unintended-effects-2"
+     ]
+    }
+   ],
+   "after": [
+    "economics-dynamic-pricing-2",
+    "economics-automation-1",
+    "economics-who-pays-1"
+   ]
+  },
+  {
+   "id": "sky",
+   "topic": "space",
+   "title": "Explain the sky to anyone",
+   "can": "You can answer what children ask at night.",
+   "before": [
+    "space-distances-2",
+    "space-light-years-1",
+    "space-tides-1"
+   ],
+   "steps": [
+    {
+     "title": "Get the sizes right",
+     "cards": [
+      "space-sizes-1",
+      "space-sizes-2",
+      "space-distances-3"
+     ]
+    },
+    {
+     "title": "Follow the light",
+     "cards": [
+      "space-looking-back-in-time-1",
+      "space-red-moon-eclipse",
+      "space-colours-of-stars-2"
+     ]
+    },
+    {
+     "title": "Feel the pull",
+     "cards": [
+      "space-nearest-day",
+      "space-gravity-delay",
+      "space-elastic-resistance"
+     ]
+    }
+   ],
+   "after": [
+    "space-myths-about-them-1",
+    "space-asteroid-risk-2",
+    "space-astrology-or-astronomy-1"
+   ]
+  }
+ ]
+}
