@@ -391,7 +391,10 @@ class ThemesTest(unittest.TestCase):
         # every game (owner, 23 December 2026).
         self.assertEqual(
             {k: v for k, v in live["themes"].items() if not k.startswith("_")},
-            {k: {"off": True} for k in ("how-sure", "sixty", "true-false", "unmask")},
+            {
+                **{k: {"off": True} for k in ("how-sure", "sixty", "true-false", "unmask")},
+                "sharpest": {"seeAll": False},
+            },
         )
         games = {"quick-games", "sixty", "how-sure", "unmask"}
         self.assertFalse(games & {s["block"] for s in live["sections"]})
