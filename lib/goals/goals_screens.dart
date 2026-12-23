@@ -6,6 +6,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../courses/course_box.dart';
+import '../data/topics.dart';
 import '../analytics.dart';
 import '../data/genre_names.dart' show languageOf;
 import '../l10n/l10n.dart';
@@ -14,7 +16,6 @@ import '../screens/deck_viewer_screen.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
-import '../widgets/fit_text.dart';
 import '../widgets/premium.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
@@ -44,7 +45,7 @@ Set<int> firstRight(GoalPath goal) {
   );
 }
 
-/// A goal as a tile: its colour whole, its name large, its one object.
+/// One course with a goal, in the box every course comes in.
 class GoalTile extends StatelessWidget {
   const GoalTile({
     super.key,
@@ -56,89 +57,31 @@ class GoalTile extends StatelessWidget {
   final GoalPath goal;
   final VoidCallback onTap;
 
-  /// The large tile at the head of the page.
+  /// The large one at the head of the page.
   final bool lead;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Color ink = goal.ink;
-    final String title = goal.title(languageOf(l));
     final GoalStand stand = GoalProgress.instance.of(goal.id);
     final ({int done, int of}) count = goalCount(goal);
-    return Semantics(
-      button: true,
-      label: title,
-      excludeSemantics: true,
-      child: GestureDetector(
-        onTap: onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(lead ? 28 : 24),
-          child: ColoredBox(
-            color: goal.color,
-            child: LayoutBuilder(
-              builder: (context, box) {
-                final double pad = lead ? 22 : 18;
-                final bool wide = box.maxWidth > 200;
-                final double art = box.maxHeight * (lead ? 0.52 : 0.46);
-                return Stack(
-                  children: [
-                    if (goal.art != null)
-                      PositionedDirectional(
-                        end: lead ? 8 : 12,
-                        bottom: lead ? -10 : -6,
-                        height: art,
-                        width: math.min(
-                          art * goal.art!.size.width / goal.art!.size.height,
-                          box.maxWidth * 0.66,
-                        ),
-                        child: GoalPicture(goal: goal),
-                      ),
-                    Positioned(
-                      left: pad,
-                      right: pad,
-                      top: pad - 2,
-                      height: box.maxHeight - art - pad,
-                      child: FitText(
-                        title,
-                        maxLines: wide ? 2 : 3,
-                        minSize: 14,
-                        wholeWords: true,
-                        style: AppText.display(
-                          size: lead ? 36 : (wide ? 25 : 21),
-                          weight: FontWeight.w600,
-                          height: 1.05,
-                          spacing: lead ? -1 : -0.5,
-                          color: ink,
-                        ),
-                      ),
-                    ),
-                    if (stand.begun)
-                      PositionedDirectional(
-                        start: pad,
-                        bottom: pad - 2,
-                        child: stand.reached
-                            ? Icon(
-                                Icons.check_circle_rounded,
-                                size: 26,
-                                color: ink,
-                              )
-                            : Text(
-                                l.goalScore(count.done, count.of),
-                                style: AppText.body(
-                                  size: 14,
-                                  weight: FontWeight.w700,
-                                  color: ink,
-                                ),
-                              ),
-                      ),
-                  ],
-                );
-              },
+    final GoalArt? art = goal.art;
+    return CourseBox(
+      title: goal.title(languageOf(l)),
+      color: goal.color,
+      ink: goal.ink,
+      lead: lead,
+      shape: art == null ? 1 : art.size.width / art.size.height,
+      object: art == null
+          ? SubjectObject(subject: kTopics[goal.topicKey]!.name, ink: goal.ink)
+          : GoalPicture(goal: goal),
+      foot: stand.begun
+          ? l.goalScore(count.done, count.of)
+          : l.nCards(
+              goal.steps.fold(0, (n, GoalStep s) => n + s.cards.length),
             ),
-          ),
-        ),
-      ),
+      done: stand.reached,
+      onTap: onTap,
     );
   }
 }
@@ -200,100 +143,6 @@ class _ArtPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ArtPainter old) =>
       old.art != art || old.ink != ink || old.ground != ground;
-}
-
-/// Every path: the one to go on with large, the others two by two.
-class GoalsScreen extends StatelessWidget {
-  const GoalsScreen({super.key, required this.app});
-
-  final AppState app;
-
-  static Future<void> open(BuildContext context, AppState app) =>
-      Navigator.of(context)
-          .push(MaterialPageRoute<void>(builder: (_) => GoalsScreen(app: app)));
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final Palette p = context.p;
-    return ScreenView(
-      name: 'goals',
-      child: Scaffold(
-        backgroundColor: p.surface,
-        body: BackHeaderPage(
-          header: Row(
-            children: [
-              BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-            ],
-          ),
-          builder: (context, top) => ListenableBuilder(
-            listenable: GoalProgress.instance,
-            builder: (context, _) {
-              final List<GoalPath> goals = goalsFor();
-              final double scale =
-                  MediaQuery.textScalerOf(context).scale(10) / 10;
-              GoalTile tile(GoalPath g, {bool lead = false}) => GoalTile(
-                key: ValueKey('goal-${g.id}'),
-                goal: g,
-                lead: lead,
-                onTap: () => GoalScreen.open(context, app, g, from: 'all'),
-              );
-              return ListView(
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  top + 14,
-                  20,
-                  MediaQuery.paddingOf(context).bottom + 20,
-                ),
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l.goalsTitle,
-                      style: AppText.display(
-                        size: 34,
-                        weight: FontWeight.w600,
-                        height: 1.05,
-                        spacing: -1,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l.goalsLine,
-                    style: AppText.body(size: 16, color: p.inkMuted),
-                  ),
-                  const SizedBox(height: 16),
-                  if (goals.isNotEmpty)
-                    SizedBox(
-                      height: 250 * scale,
-                      child: tile(goals.first, lead: true),
-                    ),
-                  for (int i = 1; i < goals.length; i += 2) ...[
-                    const SizedBox(height: 10),
-                    SizedBox(
-                      height: 172 * scale,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Expanded(child: tile(goals[i])),
-                          if (i + 1 < goals.length) ...[
-                            const SizedBox(width: 10),
-                            Expanded(child: tile(goals[i + 1])),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ],
-                ],
-              );
-            },
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// One path: what it gives, its steps, and the way on.

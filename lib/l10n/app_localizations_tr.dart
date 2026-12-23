@@ -9320,8 +9320,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Öğrenmek istediğin konu için kartlar, kitaplar ve mini kurslar.';
+  String get learnForLine => 'Öğrenmek istediğin konu için kartlar.';
 
   @override
   String get libraryForYou => 'Sana özel';

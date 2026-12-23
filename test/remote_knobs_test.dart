@@ -13,7 +13,7 @@ import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/widgets/subject_icon.dart' show CardMark;
 import 'package:astuto/widgets/explore/game_scenes.dart' show kVividChallenges;
-import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark, kShelfMarkSize;
+import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark, kShelfMarkSize, kSkillShelfWhole;
 import 'package:astuto/widgets/why_sheet.dart' show kWhyThumb;
 import 'package:astuto/screens/purchase_success_screen.dart'
     show kSuccessConfetti, kSuccessPace;
@@ -27,8 +27,7 @@ import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
-import 'package:astuto/explore/blocks/core/learn_block.dart'
-    show MiniCourseTile, MiniCoursesScreen;
+import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -134,7 +133,10 @@ final List<Object> _declared = [
   CardPathScreen.kStep,
   kGoalsFree,
   kGoalsLater,
-  kGoalsTall,
+  kCourseTall,
+  kCourseWide,
+  kCourseObject,
+  kSkillShelfWhole,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,
   TodayDoneView.kWordsAnswer,
@@ -145,8 +147,6 @@ final List<Object> _declared = [
   TodayDoneView.kWordsFront,
   TodayDoneView.kWordsAnswerMost,
   TodayDoneView.kWordsShort,
-  MiniCourseTile.kCoverLock,
-  MiniCoursesScreen.kMerged,
   LibraryScreen.kCoverLock,
   LibraryScreen.kGrouped,
   InsideBlock.kCount,

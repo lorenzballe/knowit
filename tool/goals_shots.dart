@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:astuto/goals/goal_progress.dart';
+import 'package:astuto/explore/blocks/core/learn_block.dart';
 import 'package:astuto/goals/goal_run.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/goals/goals_screens.dart';
@@ -51,7 +52,7 @@ void main() {
 
   final Map<String, (Map<String, GoalStand>, String, Widget Function(AppState))>
   shots = {
-    'all': ({'prices': half}, 'en', (app) => GoalsScreen(app: app)),
+    'all': ({'prices': half}, 'en', (app) => MiniCoursesScreen(app: app)),
     'start': ({}, 'en', (app) => _page(app, 'prices')),
     'first': (
       {},

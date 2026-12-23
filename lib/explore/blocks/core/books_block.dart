@@ -42,6 +42,8 @@ import '../../../books/sharpen_view.dart';
 import '../../../books/summary_entry.dart';
 import '../../../data/book_areas.dart';
 import '../../../data/founders.dart';
+import '../../../data/learn_for.dart';
+import '../../../data/skills.dart';
 import '../../../data/books.dart';
 import '../../../data/topics.dart' show kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
@@ -96,16 +98,30 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       subject: host.subject,
     );
     if (books.isEmpty) return null;
+    // The days another row of the page has the books (What founders read):
+    // one row of books a day. A subject's page keeps its own.
+    if (host.subject == null) {
+      if (section.json['givesWay'] case final List days
+          when days.contains(app.today.weekday)) {
+        return null;
+      }
+    }
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);
     // The week's book at the head when it is among them (on a subject's
     // page it may not be), the others in a row under it.
     final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
-    // The books of the reader's own areas first (lib/data/book_areas.dart),
-    // the week's turn kept among them.
-    final List<CardBook> rest = favouring([
+    // The books for what the reader wants to learn today first, then those of
+    // their areas (lib/data/book_areas.dart), the week's turn kept.
+    final List<CardBook> turn = favouring([
       for (final CardBook b in books)
         if (b.id != weekly) b,
     ], app.aims);
+    final List<CardBook> rest = {
+      if (host.subject == null)
+        for (final Skill s in skillsOfDay(learnSkillsOf(app), app.today))
+          ...booksForSkill(s, turn).take(3),
+      ...turn,
+    }.toList();
     int readOf(CardBook b) =>
         b.cards.where((p) => app.seenIds.contains(p.id)).length;
     const double width = _BookTile.rowWidth;

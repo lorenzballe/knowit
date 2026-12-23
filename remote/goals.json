@@ -1,4 +1,24 @@
 {
+ "themes": [
+  "psychology.other_people",
+  "science.physics",
+  "history.decisions_that_changed_history",
+  "medicine.public_health",
+  "nature.systems_thinking",
+  "technology.where_things_come_from",
+  "maths.shapes",
+  "space.think_at_scale",
+  "life.decisions",
+  "nature.oceans",
+  "science.materials",
+  "history.everyday_life",
+  "human_body.your_body_your_choices",
+  "space.stars_and_light",
+  "technology.old_machines",
+  "science.cold_and_heat",
+  "nature.weather",
+  "history.learn_from_the_past"
+ ],
  "goals": [
   {
    "id": "prices",

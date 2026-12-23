@@ -9045,7 +9045,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get learnForLine => '배우고 싶은 것을 위한 카드, 책, 미니 코스.';
+  String get learnForLine => '배우고 싶은 것을 위한 카드.';
 
   @override
   String get libraryForYou => '추천';

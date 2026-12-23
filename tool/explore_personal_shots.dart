@@ -130,7 +130,7 @@ void main() {
     'none': {},
   };
   final List<DateTime> days = [
-    for (int i = 0; i < 3; i++) DateTime(2026, 12, 16 + i, 9),
+    for (int i = 0; i < 3; i++) DateTime(2026, 12, 21 + i, 9),
   ];
 
   for (final MapEntry<String, Map<String, Object>> reader in readers.entries) {

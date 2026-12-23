@@ -9504,8 +9504,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Tarjetas, libros y minicursos para lo que quieres aprender.';
+  String get learnForLine => 'Tarjetas para lo que quieres aprender.';
 
   @override
   String get libraryForYou => 'Para ti';

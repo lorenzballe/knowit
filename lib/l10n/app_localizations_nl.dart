@@ -9508,8 +9508,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Kaarten, boeken en minicursussen voor wat je wilt leren.';
+  String get learnForLine => 'Kaarten voor wat je wilt leren.';
 
   @override
   String get libraryForYou => 'Voor jou';

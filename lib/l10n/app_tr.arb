@@ -2178,7 +2178,7 @@
   "renewCancelIos": "Otomatik yenilenir. İstediğin zaman Ayarlar'dan iptal et.",
   "renewCancelAndroid": "Otomatik yenilenir. İstediğin zaman Google Play'den iptal et.",
   "learnForShelf": "Öğrenmek istediğin: {skill}",
-  "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve mini kurslar.",
+  "learnForLine": "Öğrenmek istediğin konu için kartlar.",
   "libraryForYou": "Sana özel",
  "threePicked": "Bugün senin için seçildi. Yaklaşık bir dakika.",
  "slotTitle": "Günün seçimi",

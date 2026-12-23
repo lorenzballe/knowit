@@ -184,7 +184,14 @@ void main() {
         );
         final List<ExploreSection> seen = out.where(shown).toList();
         final List<String> blocks = [for (final s in seen) s.block];
-        expect(blocks.toSet(), hasLength(blocks.length), reason: '$day');
+        // The day's two skills have a shelf each, placed by the document;
+        // of every other kind, one: courses and books have one home.
+        final List<String> kinds = [
+          for (final String b in blocks)
+            if (b != 'learn-for') b,
+        ];
+        expect(kinds.toSet(), hasLength(kinds.length), reason: '$day');
+        expect(blocks.where((b) => b == 'learn-for'), hasLength(2));
         expect({for (final s in out) s.id}, hasLength(out.length));
         expect(blocks.last, 'feed');
         // None of the weekday rows: the rota's three in their place.
@@ -198,9 +205,7 @@ void main() {
         // Not in a clump: between the day's rows, a section of the page's.
         final List<int> at = [
           for (final (int i, ExploreSection s) in seen.indexed)
-            if (s.id.startsWith('day-') && s.block != 'goal' ||
-                s.block == 'learn-for')
-              i,
+            if (s.id.startsWith('day-') && s.block != 'goal') i,
         ];
         for (int i = 1; i < at.length; i++) {
           expect(at[i] - at[i - 1], greaterThan(1), reason: '$day $blocks');
@@ -220,8 +225,8 @@ void main() {
       final RemoteContext old = _who(wednesday, platform: 'ios', build: 54);
       bool oldShown(ExploreSection s) =>
           Audience.allows(s.audience, old, salt: s.id);
-      // The legacy rows reach it, and show every themed block already: no
-      // day's row is added, and none of its own is taken away.
+      // The legacy rows reach it: a day's row is never of a kind they show
+      // already, and none of its own is taken away.
       final List<ExploreSection> legacy = withDailyRows(
         sections,
         wednesday,
@@ -230,12 +235,16 @@ void main() {
         themes: false,
       );
       expect(
-        legacy.where((s) => s.id.startsWith('day-') && s.block != 'goal'),
+        legacy.where(
+          (s) =>
+              s.id.startsWith('day-') &&
+              sections.any((o) => o.block == s.block && oldShown(o)),
+        ),
         isEmpty,
       );
       expect(
         legacy.where(oldShown).map((s) => s.id),
-        containsAll(['signature-debates', 'unmask', 'how-sure', 'series']),
+        containsAll(['signature-debates', 'series']),
       );
       // Without the handover, Wednesday's Pick a side stays, and the rota's
       // three are of the others.
@@ -256,6 +265,7 @@ void main() {
         blocks.where((b) => kDailyPool.contains(b) && b != 'debates'),
         hasLength(perDay),
       );
+      blocks.removeWhere((b) => b == 'learn-for');
       expect(blocks.toSet(), hasLength(blocks.length));
     });
   });
@@ -412,8 +422,8 @@ void main() {
       }
     });
 
-    testWidgets('the shelf: its name, the cards, the books for it, the '
-        'mini-courses of its themes', (tester) async {
+    testWidgets('the shelf: its name and its cards; its books and courses are '
+        'on their own shelves', (tester) async {
       final AppState app = await readyApp({
         'knowit.skills': ['persuade'],
       });
@@ -433,15 +443,13 @@ void main() {
       );
       expect(
         find.byKey(const ValueKey('learn-for-books-persuade')),
-        findsOneWidget,
+        findsNothing,
       );
-      expect(find.text('Books'), findsOneWidget);
-      // A way to all of it on every row (owner, 21 December 2026).
       expect(
-        find.byKey(const ValueKey('learn-for-books-all-persuade')),
-        findsOneWidget,
+        find.byKey(const ValueKey('learn-for-paths-persuade')),
+        findsNothing,
       );
-      expect(find.text('See all'), findsAtLeastNWidgets(2));
+      expect(find.text('See all'), findsOneWidget);
       // The shelf's name opens the skill's page (its mark is off by default).
       for (final Finder at in [
         find.text('To learn: Persuasion'),

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "1e5b25c849fd5afc",
+ "hash": "dd0348794ebc6d5d",
  "app": {
   "gate": null,
   "flags": {
@@ -70,7 +70,7 @@
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} Karten",
    "paywallFaqIncludeA": "Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.",
-   "learnForLine": "Karten, Bücher und Kurse für das, was du lernen willst.",
+   "learnForLine": "Karten für das, was du lernen willst.",
    "sixthMoreLine": "In Entdecken warten neue Karten und Bücher.",
    "learnTitle": "Kurse",
    "learnLine": "Ein Thema in zehn Karten, in jedem Fach."
@@ -97,7 +97,7 @@
    "learnMiniKicker": "Course",
    "coverMiniLabel": "Course · {n} cards",
    "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
-   "learnForLine": "Cards, books and courses for what you want to learn.",
+   "learnForLine": "Cards for what you want to learn.",
    "sixthMoreLine": "New cards and books are waiting in Explore.",
    "learnTitle": "Courses",
    "learnLine": "One theme in ten cards, in every subject."
@@ -124,7 +124,7 @@
    "learnMiniKicker": "Curso",
    "coverMiniLabel": "Curso · {n} tarjetas",
    "paywallFaqIncludeA": "Todo lo de arriba: cinco tarjetas tuyas cada día, cada curso y cada libro completos, tus últimos días para volver a abrir y tu progreso semana a semana.",
-   "learnForLine": "Tarjetas, libros y cursos para lo que quieres aprender.",
+   "learnForLine": "Tarjetas para lo que quieres aprender.",
    "sixthMoreLine": "En Explorar te esperan cartas y libros nuevos.",
    "learnTitle": "Cursos",
    "learnLine": "Un tema en diez cartas, en cada materia."
@@ -151,7 +151,7 @@
    "learnMiniKicker": "Cours",
    "coverMiniLabel": "Cours · {n} cartes",
    "paywallFaqIncludeA": "Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.",
-   "learnForLine": "Des cartes, des livres et des cours pour ce que tu veux apprendre.",
+   "learnForLine": "Des cartes pour ce que tu veux apprendre.",
    "sixthMoreLine": "De nouvelles cartes et des livres t’attendent dans Explorer.",
    "learnTitle": "Cours",
    "learnLine": "Un thème en dix cartes, dans chaque matière."
@@ -178,7 +178,7 @@
    "learnMiniKicker": "Corso",
    "coverMiniLabel": "Corso · {n} carte",
    "paywallFaqIncludeA": "Tutto quello che vedi sopra: cinque carte tue ogni giorno, ogni corso e ogni libro per intero, i tuoi ultimi giorni da riaprire e i tuoi progressi settimana per settimana.",
-   "learnForLine": "Carte, libri e corsi per ciò che vuoi imparare.",
+   "learnForLine": "Carte per ciò che vuoi imparare.",
    "sixthMoreLine": "In Esplora ti aspettano nuove carte e libri.",
    "learnTitle": "Corsi",
    "learnLine": "Un tema in dieci carte, per ogni materia."
@@ -205,7 +205,7 @@
    "learnMiniKicker": "コース",
    "coverMiniLabel": "コース · {n}枚",
    "paywallFaqIncludeA": "上に挙げたすべて：毎日あなた専用のカード5枚、すべてのコースと本を最後まで、最近読んだ日の振り返り、そして週ごとの成長の記録です。",
-   "learnForLine": "学びたいことのためのカード、本、コース。",
+   "learnForLine": "学びたいことのためのカード。",
    "sixthMoreLine": "「探す」で新しいカードと本が待っています。",
    "learnTitle": "コース",
    "learnLine": "ひとつのテーマを10枚で。どの分野にも。"
@@ -232,7 +232,7 @@
    "learnMiniKicker": "코스",
    "coverMiniLabel": "코스 · 카드 {n}장",
    "paywallFaqIncludeA": "위의 모든 것: 매일 나만의 카드 5장, 모든 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.",
-   "learnForLine": "배우고 싶은 것을 위한 카드, 책, 코스.",
+   "learnForLine": "배우고 싶은 것을 위한 카드.",
    "sixthMoreLine": "탐색에서 새로운 카드와 책이 기다려요.",
    "learnTitle": "코스",
    "learnLine": "하나의 주제를 카드 열 장으로, 모든 분야에서."
@@ -259,7 +259,7 @@
    "learnMiniKicker": "Cursus",
    "coverMiniLabel": "Cursus · {n} kaarten",
    "paywallFaqIncludeA": "Alles hierboven: elke dag vijf eigen kaarten, elke cursus en elk boek compleet, je recente dagen om opnieuw te openen en je voortgang week na week.",
-   "learnForLine": "Kaarten, boeken en cursussen voor wat je wilt leren.",
+   "learnForLine": "Kaarten voor wat je wilt leren.",
    "sixthMoreLine": "In Ontdek wachten nieuwe kaarten en boeken.",
    "learnTitle": "Cursussen",
    "learnLine": "Eén thema in tien kaarten, in elk vak."
@@ -286,7 +286,7 @@
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Wszystko powyżej: pięć własnych kart każdego dnia, każdy kurs i każda książka w całości, ostatnie dni do ponownego otwarcia i twoje postępy tydzień po tygodniu.",
-   "learnForLine": "Karty, książki i kursy do tego, czego chcesz się nauczyć.",
+   "learnForLine": "Karty do tego, czego chcesz się nauczyć.",
    "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty i książki.",
    "learnTitle": "Kursy",
    "learnLine": "Jeden temat w dziesięciu kartach, z każdej dziedziny."
@@ -313,7 +313,7 @@
    "learnMiniKicker": "Curso",
    "coverMiniLabel": "Curso · {n} cartões",
    "paywallFaqIncludeA": "Tudo o que está acima: cinco cards seus por dia, cada curso e cada livro completos, seus últimos dias para abrir de novo e seu progresso semana a semana.",
-   "learnForLine": "Cartas, livros e cursos para o que queres aprender.",
+   "learnForLine": "Cartas para o que queres aprender.",
    "sixthMoreLine": "Novas cartas e livros esperam por ti em Explorar.",
    "learnTitle": "Cursos",
    "learnLine": "Um tema em dez cartas, em cada matéria."
@@ -340,7 +340,7 @@
    "learnMiniKicker": "Курс",
    "coverMiniLabel": "Курс · {n} карт.",
    "paywallFaqIncludeA": "Всё, что выше: пять своих карточек каждый день, каждый курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.",
-   "learnForLine": "Карточки, книги и курсы о том, чему ты хочешь научиться.",
+   "learnForLine": "Карточки о том, чему ты хочешь научиться.",
    "sixthMoreLine": "В «Обзоре» ждут новые карточки и книги.",
    "learnTitle": "Курсы",
    "learnLine": "Одна тема в десяти карточках, по каждому предмету."
@@ -367,7 +367,7 @@
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Yukarıdaki her şey: her gün sana ait beş kart, her kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.",
-   "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve kurslar.",
+   "learnForLine": "Öğrenmek istediğin konu için kartlar.",
    "sixthMoreLine": "Keşfet’te yeni kartlar ve kitaplar seni bekliyor.",
    "learnTitle": "Kurslar",
    "learnLine": "On kartta tek bir konu, her alandan."
@@ -393,7 +393,7 @@
    "learnMiniTitle": "课程",
    "learnMiniKicker": "课程",
    "coverMiniLabel": "课程 · {n} 张卡片",
-   "learnForLine": "为你想学的内容准备的卡片、书和课程。",
+   "learnForLine": "为你想学的内容准备的卡片。",
    "sixthMoreLine": "“探索”里有新的卡片和书在等你。",
    "learnTitle": "课程",
    "learnLine": "十张卡片讲一个主题，覆盖每个学科。"
@@ -418,8 +418,9 @@
    }
   },
   "rota": {
-   "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day.",
-   "perDay": 1
+   "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day. after: the id of the section the day's rows stand behind.",
+   "perDay": 1,
+   "after": "loved-top"
   },
   "events": [],
   "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, debates on Wednesday, where it came from on Thursday, for the sharpest on Friday, useful in everyday life on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
@@ -506,9 +507,10 @@
     }
    },
    {
-    "id": "goals",
-    "block": "goals",
-    "subjectPages": true
+    "id": "learn-for-1",
+    "block": "learn-for",
+    "index": 0,
+    "subjectPages": false
    },
    {
     "id": "learn",
@@ -530,73 +532,21 @@
      "zh": "课程"
     },
     "subtitle": {
-     "en": "One theme in ten cards, in every subject.",
-     "it": "Un tema in dieci carte, per ogni materia.",
-     "de": "Ein Thema in zehn Karten, in jedem Fach.",
-     "es": "Un tema en diez cartas, en cada materia.",
-     "fr": "Un thème en dix cartes, dans chaque matière.",
-     "pt": "Um tema em dez cartas, em cada matéria.",
-     "nl": "Eén thema in tien kaarten, in elk vak.",
-     "pl": "Jeden temat w dziesięciu kartach, z każdej dziedziny.",
-     "ru": "Одна тема в десяти карточках, по каждому предмету.",
-     "tr": "On kartta tek bir konu, her alandan.",
-     "ja": "ひとつのテーマを10枚で。どの分野にも。",
-     "ko": "하나의 주제를 카드 열 장으로, 모든 분야에서.",
-     "zh": "十张卡片讲一个主题，覆盖每个学科。"
-    }
-   },
-   {
-    "id": "skills",
-    "block": "skills",
-    "title": {
-     "en": "Skills",
-     "it": "Abilità",
-     "es": "Habilidades",
-     "fr": "Compétences",
-     "de": "Fähigkeiten",
-     "pt": "Habilidades",
-     "nl": "Vaardigheden",
-     "pl": "Umiejętności",
-     "ru": "Навыки",
-     "tr": "Beceriler",
-     "ja": "スキル",
-     "ko": "스킬",
-     "zh": "技能"
+     "en": "Pick one thing and get good at it.",
+     "it": "Scegli una cosa e diventaci bravo.",
+     "de": "Such dir etwas aus und werd gut darin.",
+     "es": "Elige una cosa y hazte bueno en ella.",
+     "fr": "Choisis une chose et deviens bon.",
+     "pt": "Escolhe uma coisa e fica bom nela.",
+     "nl": "Kies iets en word er goed in.",
+     "pl": "Wybierz jedną rzecz i opanuj ją.",
+     "ru": "Выбери одно и разберись как следует.",
+     "tr": "Bir şey seç ve onda iyi ol.",
+     "ja": "ひとつ選んで、得意になろう。",
+     "ko": "하나를 골라 잘하게 되세요.",
+     "zh": "选一样，把它学好。"
     },
-    "subtitle": {
-     "en": "The cards, books and courses of each.",
-     "it": "Le carte, i libri e i corsi di ognuna.",
-     "es": "Las tarjetas, los libros y los cursos de cada una.",
-     "fr": "Les cartes, les livres et les cours de chacune.",
-     "de": "Karten, Bücher und Kurse zu jeder.",
-     "pt": "As cartas, os livros e os cursos de cada uma.",
-     "nl": "De kaarten, boeken en cursussen van elk.",
-     "pl": "Karty, książki i kursy do każdej z nich.",
-     "ru": "Карточки, книги и курсы по каждому.",
-     "tr": "Her birinin kartları, kitapları ve kursları.",
-     "ja": "それぞれのカード、本、コース。",
-     "ko": "스킬별 카드, 책, 강좌.",
-     "zh": "每项技能的卡片、书籍和课程。"
-    }
-   },
-   {
-    "id": "loved-top",
-    "block": "loved",
-    "gap": 20,
-    "_": "The subjects the reader chose at the start, straight under the day's challenge and their own five: Explore speaks of what they asked for before anything else.",
-    "audience": {
-     "any": [
-      {
-       "minBuild": 55
-      },
-      {
-       "platforms": [
-        "web",
-        "android"
-       ]
-      }
-     ]
-    }
+    "limit": 12
    },
    {
     "id": "news-today",
@@ -666,6 +616,110 @@
      ]
     },
     "subjectPages": false
+   },
+   {
+    "id": "books",
+    "block": "books",
+    "title": {
+     "en": "Books",
+     "it": "Libri",
+     "de": "Bücher",
+     "es": "Libros",
+     "fr": "Livres",
+     "ja": "本",
+     "ko": "책",
+     "nl": "Boeken",
+     "pl": "Książki",
+     "pt": "Livros",
+     "ru": "Книги",
+     "tr": "Kitaplar",
+     "zh": "书籍"
+    },
+    "subtitle": {
+     "en": "The big ideas of bestsellers, five cards a book, a few minutes in all.",
+     "it": "Le grandi idee dei bestseller, cinque carte a libro, pochi minuti in tutto.",
+     "de": "Die großen Ideen von Bestsellern, fünf Karten pro Buch, ein paar Minuten insgesamt.",
+     "es": "Las grandes ideas de los bestsellers, cinco tarjetas por libro, unos minutos en total.",
+     "fr": "Les grandes idées des best-sellers, cinq cartes par livre, quelques minutes en tout.",
+     "ja": "ベストセラーの大事なアイデアを、1冊5枚のカードで。全部で数分。",
+     "ko": "베스트셀러의 핵심 아이디어를 책 한 권에 카드 다섯 장으로. 다 합쳐 몇 분.",
+     "nl": "De grote ideeën van bestsellers, vijf kaarten per boek, een paar minuten in totaal.",
+     "pl": "Najważniejsze idee bestsellerów, pięć kart na książkę, kilka minut w sumie.",
+     "pt": "As grandes ideias dos bestsellers, cinco cartas por livro, poucos minutos ao todo.",
+     "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
+     "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
+     "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
+    },
+    "givesWay": [
+     2,
+     5
+    ]
+   },
+   {
+    "id": "founders",
+    "block": "founders",
+    "audience": {
+     "weekdays": [
+      2,
+      5
+     ]
+    },
+    "title": {
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
+    },
+    "subtitle": {
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
+    "subjectPages": false
+   },
+   {
+    "id": "learn-for-2",
+    "block": "learn-for",
+    "index": 1,
+    "subjectPages": false
+   },
+   {
+    "id": "loved-top",
+    "block": "loved",
+    "gap": 20,
+    "_": "The subjects the reader chose at the start, straight under the day's challenge and their own five: Explore speaks of what they asked for before anything else.",
+    "audience": {
+     "any": [
+      {
+       "minBuild": 55
+      },
+      {
+       "platforms": [
+        "web",
+        "android"
+       ]
+      }
+     ]
+    }
    },
    {
     "id": "surprise-mon",
@@ -851,6 +905,40 @@
     }
    },
    {
+    "id": "skills",
+    "block": "skills",
+    "title": {
+     "en": "Skills",
+     "it": "Abilità",
+     "es": "Habilidades",
+     "fr": "Compétences",
+     "de": "Fähigkeiten",
+     "pt": "Habilidades",
+     "nl": "Vaardigheden",
+     "pl": "Umiejętności",
+     "ru": "Навыки",
+     "tr": "Beceriler",
+     "ja": "スキル",
+     "ko": "스킬",
+     "zh": "技能"
+    },
+    "subtitle": {
+     "en": "The cards, books and courses of each.",
+     "it": "Le carte, i libri e i corsi di ognuna.",
+     "es": "Las tarjetas, los libros y los cursos de cada una.",
+     "fr": "Les cartes, les livres et les cours de chacune.",
+     "de": "Karten, Bücher und Kurse zu jeder.",
+     "pt": "As cartas, os livros e os cursos de cada uma.",
+     "nl": "De kaarten, boeken en cursussen van elk.",
+     "pl": "Karty, książki i kursy do każdej z nich.",
+     "ru": "Карточки, книги и курсы по каждому.",
+     "tr": "Her birinin kartları, kitapları ve kursları.",
+     "ja": "それぞれのカード、本、コース。",
+     "ko": "스킬별 카드, 책, 강좌.",
+     "zh": "每项技能的卡片、书籍和课程。"
+    }
+   },
+   {
     "id": "line-of-day",
     "block": "line-of-day",
     "title": {
@@ -976,81 +1064,6 @@
      ]
     },
     "replacedBy": "learn"
-   },
-   {
-    "id": "books",
-    "block": "books",
-    "title": {
-     "en": "Books",
-     "it": "Libri",
-     "de": "Bücher",
-     "es": "Libros",
-     "fr": "Livres",
-     "ja": "本",
-     "ko": "책",
-     "nl": "Boeken",
-     "pl": "Książki",
-     "pt": "Livros",
-     "ru": "Книги",
-     "tr": "Kitaplar",
-     "zh": "书籍"
-    },
-    "subtitle": {
-     "en": "The big ideas of bestsellers, five cards a book, a few minutes in all.",
-     "it": "Le grandi idee dei bestseller, cinque carte a libro, pochi minuti in tutto.",
-     "de": "Die großen Ideen von Bestsellern, fünf Karten pro Buch, ein paar Minuten insgesamt.",
-     "es": "Las grandes ideas de los bestsellers, cinco tarjetas por libro, unos minutos en total.",
-     "fr": "Les grandes idées des best-sellers, cinq cartes par livre, quelques minutes en tout.",
-     "ja": "ベストセラーの大事なアイデアを、1冊5枚のカードで。全部で数分。",
-     "ko": "베스트셀러의 핵심 아이디어를 책 한 권에 카드 다섯 장으로. 다 합쳐 몇 분.",
-     "nl": "De grote ideeën van bestsellers, vijf kaarten per boek, een paar minuten in totaal.",
-     "pl": "Najważniejsze idee bestsellerów, pięć kart na książkę, kilka minut w sumie.",
-     "pt": "As grandes ideias dos bestsellers, cinco cartas por livro, poucos minutos ao todo.",
-     "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
-     "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
-     "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
-    }
-   },
-   {
-    "id": "founders",
-    "block": "founders",
-    "audience": {
-     "weekdays": [
-      2,
-      5
-     ]
-    },
-    "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
-    },
-    "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
-    "subjectPages": false
    },
    {
     "id": "where-you-live",
@@ -1588,6 +1601,26 @@
  "games": null,
  "notifications": null,
  "goals": {
+  "themes": [
+   "psychology.other_people",
+   "science.physics",
+   "history.decisions_that_changed_history",
+   "medicine.public_health",
+   "nature.systems_thinking",
+   "technology.where_things_come_from",
+   "maths.shapes",
+   "space.think_at_scale",
+   "life.decisions",
+   "nature.oceans",
+   "science.materials",
+   "history.everyday_life",
+   "human_body.your_body_your_choices",
+   "space.stars_and_light",
+   "technology.old_machines",
+   "science.cold_and_heat",
+   "nature.weather",
+   "history.learn_from_the_past"
+  ],
   "goals": [
    {
     "id": "prices",

@@ -14,9 +14,9 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../courses/course_box.dart' show courseBoxSize;
 import '../../../courses/course_progress.dart';
 import '../../../courses/courses.dart';
-import '../../../courses/courses_screen.dart';
 import '../../../data/books.dart';
 import '../../../data/genres.dart';
 import '../../../data/goals.dart';
@@ -26,7 +26,6 @@ import '../../../data/skill_levels.dart';
 import '../../../data/skills.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
-import '../../../screens/card_path_screen.dart';
 import '../../../screens/skills_hub_screen.dart' show SkillScreen;
 import '../../../state/app_state.dart';
 import '../../../remote/knobs.dart';
@@ -38,13 +37,7 @@ import 'books_block.dart' show BookCover, openBookPage, openLibrary;
 import 'held.dart';
 import 'layout.dart';
 import 'learn_block.dart'
-    show
-        LearnBookCard,
-        LearnCourseCard,
-        LearnRow,
-        MiniCourseTile,
-        learnShelf,
-        openMiniCourses;
+    show LearnBookCard, LearnRow, courseTile, learnShelf, openMiniCourses;
 import 'paths_block.dart';
 
 /// The mini-courses of [skill]'s themes (its genres; for a skill of
@@ -145,11 +138,16 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
     );
     // Not the covers the Books shelf leads with, nor an earlier skill's:
     // one cover met twice a scroll apart reads as a slip.
-    final List<CardBook> books = booksOfSkillShelf(skill, app);
-    final List<Object> learn = learnShelf(
-      pathsForSkill(skill, today: app.today, read: app.seenIds),
-      coursesForSkill(skill).take(4).toList(),
-    );
+    final bool whole = kSkillShelfWhole.value == 1;
+    final List<CardBook> books = whole
+        ? booksOfSkillShelf(skill, app)
+        : const [];
+    final List<Object> learn = whole
+        ? learnShelf(
+            pathsForSkill(skill, today: app.today, read: app.seenIds),
+            coursesForSkill(skill).take(4).toList(),
+          )
+        : const [];
     if (cards.length < 3 && books.isEmpty && learn.isEmpty) return null;
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
@@ -214,39 +212,20 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
             key: ValueKey('learn-for-paths-${skill.name}'),
             listenable: CourseProgress.instance,
             builder: (context, _) => LearnRow(
-              height: MiniCourseTile.heightFor(context),
+              height: courseBoxSize(context).height,
+              gap: 10,
               count: learn.length,
-              builder: (context, i) {
-                final Object item = learn[i];
-                if (item is Course) {
-                  return LearnCourseCard(
-                    course: item,
-                    onTap: () {
-                      host.note(section, 'course opened', {
-                        'course': item.id,
-                        'skill': skill.name,
-                      });
-                      openCourse(context, item);
-                    },
-                  );
-                }
-                final CardPath path = item as CardPath;
-                return MiniCourseTile(
-                  path: path,
-                  read: path.cards
-                      .where((c) => app.seenIds.contains(c.id))
-                      .length,
-                  locked: !app.isPlus,
-                  onTap: () {
-                    host.note(section, 'mini-course opened', {
-                      'genre': path.genre.id,
-                      'level': path.part,
-                      'skill': skill.name,
-                    });
-                    CardPathScreen.open(context, app, path, from: 'learn-for');
-                  },
-                );
-              },
+              builder: (context, i) => SizedBox(
+                width: courseBoxSize(context).width,
+                child: courseTile(
+                  context,
+                  app,
+                  learn[i],
+                  from: 'learn-for',
+                  note: (event, what) =>
+                      host.note(section, event, {...what, 'skill': skill.name}),
+                ),
+              ),
             ),
           ),
         );
@@ -303,6 +282,17 @@ class _Label extends StatelessWidget {
     ),
   );
 }
+
+/// 0: a skill's shelf is its cards alone, its books and courses being on
+/// the Books and Courses shelves, each kind in one place on the page (owner,
+/// 23 December 2026); 1: a row of each under the cards too
+/// (`skills.shelfWhole`). Its page, behind See all, always has the three.
+const RemoteNumber kSkillShelfWhole = RemoteNumber(
+  'skills.shelfWhole',
+  fallback: 0,
+  min: 0,
+  max: 1,
+);
 
 /// 1: a skill's mark before its name on its shelf; 0: the name alone
 /// (`skills.shelfMark`).

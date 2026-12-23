@@ -2178,7 +2178,7 @@
   "renewCancelIos": "自动续订。可随时在“设置”中取消。",
   "renewCancelAndroid": "自动续订。可随时在 Google Play 中取消。",
   "learnForShelf": "想学的：{skill}",
-  "learnForLine": "为你想学的内容准备的卡片、书和微课程。",
+  "learnForLine": "为你想学的内容准备的卡片。",
   "libraryForYou": "为你推荐",
  "threePicked": "今天为你挑选。大约一分钟。",
  "slotTitle": "今日精选",

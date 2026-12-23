@@ -38,14 +38,6 @@ const RemoteNumber kGoalsLater = RemoteNumber(
   max: 60,
 );
 
-/// How tall a path's tile is on Explore, in points.
-const RemoteNumber kGoalsTall = RemoteNumber(
-  'goals.tall',
-  fallback: 216,
-  min: 150,
-  max: 320,
-);
-
 /// A question written for a course: a case, and one right option.
 class GoalAsk {
   const GoalAsk({
@@ -155,6 +147,36 @@ List<GoalPath> get kGoals {
         if (g is Map) ?_read(g),
   ];
 }
+
+/// The themes in ten cards that hold up best as courses, best first: the
+/// ones Explore's shelf offers, and the head of the page of all of them.
+/// The server's (`themes` in remote/goals.json), else these.
+List<String> get kBestThemes {
+  final Object? part = Remote.config['goals'];
+  final Object? list = part is Map ? part['themes'] : null;
+  return list is List ? list.whereType<String>().toList() : _kBestThemes;
+}
+
+const List<String> _kBestThemes = [
+  'psychology.other_people',
+  'science.physics',
+  'history.decisions_that_changed_history',
+  'medicine.public_health',
+  'nature.systems_thinking',
+  'technology.where_things_come_from',
+  'maths.shapes',
+  'space.think_at_scale',
+  'life.decisions',
+  'nature.oceans',
+  'science.materials',
+  'history.everyday_life',
+  'human_body.your_body_your_choices',
+  'space.stars_and_light',
+  'technology.old_machines',
+  'science.cold_and_heat',
+  'nature.weather',
+  'history.learn_from_the_past',
+];
 
 GoalPath? _read(Map<Object?, Object?> g) {
   try {

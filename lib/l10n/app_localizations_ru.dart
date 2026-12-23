@@ -10104,8 +10104,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Карточки, книги и мини-курсы о том, чему ты хочешь научиться.';
+  String get learnForLine => 'Карточки о том, чему ты хочешь научиться.';
 
   @override
   String get libraryForYou => 'Для тебя';

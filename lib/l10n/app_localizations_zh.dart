@@ -8995,7 +8995,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get learnForLine => '为你想学的内容准备的卡片、书和微课程。';
+  String get learnForLine => '为你想学的内容准备的卡片。';
 
   @override
   String get libraryForYou => '为你推荐';

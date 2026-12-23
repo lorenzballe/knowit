@@ -26,7 +26,8 @@
 /// fields over the theme's on the days from `from` to `until`, both
 /// included. `off` takes the block's rows off the page altogether, the
 /// document's own and the rota's. `rota` says which themed rows the day
-/// turns through, in what order, and how many a day.
+/// turns through, in what order, how many a day, and after which section
+/// (`after`, its id; without it they are spread down the page).
 ///
 /// Builds before this one read none of it: they draw the rows as the
 /// document places them, with the app's words and the day's cards.
@@ -66,6 +67,7 @@ class ThemeRules {
     this.off = const {},
     this.order,
     this.perDay,
+    this.after,
   });
 
   /// No word: every row as the app has it.
@@ -82,6 +84,10 @@ class ThemeRules {
 
   /// How many themed rows the rota adds a day, when the document says.
   final int? perDay;
+
+  /// The section the rota's rows come after, by id; null, spread down the
+  /// page.
+  final String? after;
 
   /// The rules of [part] (the `explore` part of the remote document) for
   /// [day]. Anything it cannot read is passed over, the rest stands.
@@ -110,6 +116,7 @@ class ThemeRules {
     }
     List<String>? order;
     int? perDay;
+    String? after;
     if (part['rota'] case final Map rota) {
       if (rota['order'] case final List names) {
         final List<String> known = [];
@@ -123,11 +130,18 @@ class ThemeRules {
       if (rota['perDay'] case final num n when n >= 0) {
         perDay = n.toInt().clamp(0, kMostPerDay);
       }
+      if (rota['after'] case final String id) after = id;
     }
-    if (fields.isEmpty && off.isEmpty && order == null && perDay == null) {
+    if (fields.isEmpty && off.isEmpty && order == null && perDay == null && after == null) {
       return none;
     }
-    return ThemeRules(fields: fields, off: off, order: order, perDay: perDay);
+    return ThemeRules(
+      fields: fields,
+      off: off,
+      order: order,
+      perDay: perDay,
+      after: after,
+    );
   }
 
   /// The fields of a rule or a span of it, `off` kept as `_off` so it is

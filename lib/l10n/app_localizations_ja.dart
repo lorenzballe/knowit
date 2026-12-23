@@ -9002,7 +9002,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get learnForLine => '学びたいことのためのカード、本、ミニコース。';
+  String get learnForLine => '学びたいことのためのカード。';
 
   @override
   String get libraryForYou => 'おすすめ';

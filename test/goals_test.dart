@@ -7,6 +7,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:astuto/goals/goal_progress.dart';
+import 'package:astuto/explore/blocks/core/learn_block.dart' show courseShelf;
+import 'package:astuto/explore/blocks/core/paths_block.dart' show CardPath;
 import 'package:astuto/goals/goal_run.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/goals/goals_screens.dart';
@@ -92,6 +94,28 @@ void main() {
       'prices': GoalStand(first: [0, 0, 0]),
     });
     expect(goalOpen(app, goal('prices')), isTrue);
+  });
+
+  test('one shelf: with a goal first, then the best themes; the page of all '
+      'has every theme, each once', () async {
+    final AppState app = await readyApp();
+    final List<Object> shelf = courseShelf(app);
+    expect(shelf.first, goal('prices'));
+    final Set<String> best = kBestThemes.toSet();
+    final Iterable<CardPath> themes = shelf.whereType<CardPath>();
+    expect(themes, hasLength(best.length));
+    expect(themes.map((t) => t.genre.id).toSet(), best);
+    final List<Object> every = courseShelf(app, every: true);
+    expect(every.toSet(), hasLength(every.length));
+    expect(every.length, greaterThan(shelf.length));
+    expect(
+      every
+          .whereType<CardPath>()
+          .take(best.length)
+          .map((t) => t.genre.id)
+          .toSet(),
+      best,
+    );
   });
 
   Future<AppState> open(WidgetTester tester, String id) async {

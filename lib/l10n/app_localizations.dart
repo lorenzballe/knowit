@@ -13188,7 +13188,7 @@ abstract class AppLocalizations {
   /// Explore: the line under a shelf for one skill the reader wants to learn.
   ///
   /// In en, this message translates to:
-  /// **'Cards, books and mini-courses for what you want to learn.'**
+  /// **'Cards for what you want to learn.'**
   String get learnForLine;
 
   /// The books' library: the chip that narrows the shelf to the books recommended for the reader's own areas. Short.

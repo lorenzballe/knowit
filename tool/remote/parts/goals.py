@@ -14,6 +14,9 @@ and the steps that make it up, each one rule to use in real life.
     ASK: {"q": {"en": "…"}, "options": [{"en": "…"}, …], "answer": 0,
           "why": {"en": "…"}}
 
+`themes`: the themes in ten cards Explore's Courses shelf offers after them,
+best first; the page of all the courses has every theme.
+
 The app (lib/goals/goals.dart) leaves out a course it cannot read whole. An
 `art` path is filled with `ink`, `ground` (the course's colour) or a colour;
 a step without its own shows the course's. The same rule is asked four times
@@ -24,10 +27,12 @@ shelf's.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from parts import kit
 from parts.explore import bank
 
+GENRES = Path(__file__).resolve().parents[3] / "lib/data/genres.dart"
 KEYS = {"id", "topic", "color", "title", "can", "done", "doneLine", "steps", "art", "off"}
 WORDS = {"title": 44, "can": 90, "done": 44, "doneLine": 140}
 COLOR = re.compile(r"#[0-9A-Fa-f]{6}\Z")
@@ -84,9 +89,14 @@ def _art(art, where: str) -> list[str]:
 def check(doc) -> list[str]:
     if doc is None:
         return []
-    if not isinstance(doc, dict) or set(doc) - {"goals"} or not isinstance(doc.get("goals"), list):
+    if not isinstance(doc, dict) or set(doc) - {"goals", "themes"} or not isinstance(doc.get("goals"), list):
         return ["is {\"goals\": [...]}"]
     problems, ids = [], set()
+    themes = doc.get("themes", [])
+    known = set(re.findall(r"Genre\(\s*'([a-z_.]+)'", GENRES.read_text()))
+    if not isinstance(themes, list) or len(set(map(str, themes))) != len(themes):
+        return ["themes: is a list of themes, each once"]
+    problems += [f"themes: {t!r} is not a theme of lib/data/genres.dart" for t in themes if t not in known]
     topics = {c.split("-", 1)[0] for c in bank()}
     for i, g in enumerate(doc["goals"]):
         w = f"goals[{i}]"

@@ -10139,8 +10139,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Karty, książki i minikursy do tego, czego chcesz się nauczyć.';
+  String get learnForLine => 'Karty do tego, czego chcesz się nauczyć.';
 
   @override
   String get libraryForYou => 'Dla ciebie';

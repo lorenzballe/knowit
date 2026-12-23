@@ -170,6 +170,14 @@ def themed(*own: str, words: bool = True, source: bool = True) -> Callable[[dict
     return shelf(*own, words=words, source=source, sized=True)
 
 
+def books(section: dict) -> list[str]:
+    problems = shelf("library", "givesWay")(section)
+    days = section.get("givesWay", [])
+    if not isinstance(days, list) or any(type(d) is not int or not 1 <= d <= 7 for d in days):
+        problems.append("`givesWay` is a list of weekdays, 1 (Monday) to 7")
+    return problems
+
+
 def event(section: dict) -> list[str]:
     problems = _fields(section, {"title", "subtitle", "kicker", "accent", "art"})
     problems += _words(section, "title", required=True)
@@ -489,7 +497,9 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "learn": shelf("limit", "books"),
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
-    "books": shelf("library"),
+    # `givesWay`: weekdays (1, Monday, to 7) on which another row of the page
+    # has the books (What founders read); a subject's page keeps its own.
+    "books": books,
     # What founders read: the people who built the companies everyone
     # knows, each opening the books they recommended in public
     # (lib/data/founders.dart); on a subject's page, that subject's books
@@ -526,8 +536,6 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "learn-for": shelf("skill", "index"),
     # Every skill in one row, the reader's first, each to its own page.
     "skills": shelf(),
-    # Paths with a goal (remote/goals.json): the one begun first.
-    "goals": shelf("limit"),
     # Cards that are short films (lib/data/video_cards.dart), opened to the
     # whole screen and played with a second tap: they are its own.
     "video-cards": shelf(),

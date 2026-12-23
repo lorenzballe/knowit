@@ -280,7 +280,10 @@ The knobs this build reads:
 | `done.wordsAnswer` | number | 130 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
 | `goals.free` | number | 1 | 0 to 20 | how many paths with a goal a reader on the free plan goes through whole, the first ones they begin; of any other they answer the questions before | `kGoalsFree` (lib/goals/goals.dart) |
 | `goals.later` | number | 7 | 1 to 60 | how many days after a course is proven it asks once more | `kGoalsLater` (lib/goals/goals.dart) |
-| `goals.tall` | number | 216 | 150 to 320 | how tall a path's tile is on Explore, in points | `kGoalsTall` (lib/goals/goals.dart) |
+| `goals.tall` | number | 204 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
+| `goals.wide` | number | 86 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
+| `goals.object` | number | 46 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `skills.shelfWhole` | number | 0 | 0 to 1 | 0: a skill's shelf in Explore is its cards alone; 1: its books and courses under them too | `kSkillShelfWhole` (lib/explore/blocks/core/learn_for_block.dart) |
 | `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
 | `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |
@@ -303,14 +306,14 @@ The knobs this build reads:
 | `done.wordsPlain` | number | 1 | 0 to 1 | 1: a finished day's card in words has no thin rule across its middle and no number at its head, like a drawn card; 0: both as before | `TodayDoneView.kWordsPlain` (lib/screens/today_done_view.dart) |
 | `done.drawnInset` | number | 100 | 85 to 100 | how large a plain drawn card's picture is drawn on a finished day's card, in hundredths, so its sides match a card in words | `TodayDoneView.kDrawnInset` |
 | `tile.readLine` | number | 0 | 0 to 1 | 1: an Explore tile read shows the line to keep in its foot; 0: it stays as it was before reading | `kTileReadLine` (lib/widgets/explore/card_tiles.dart) |
+| `learn.coverLock` | number | 0 | 0 to 1 | retired: a lock under a mini-course's cover, in builds before the one box for every course | none |
+| `learn.merged` | number | 1 | 0 to 1 | retired: courses and mini-courses on one page, which newer builds always have | none |
 | `done.wordsQuestion` | number | 24 | 16 to 34 | retired: the largest a words card's question was set, in builds before `done.wordsHead` | none |
 | `done.fillMost` | number | 100 | 100 to 125 | retired: how far a drawn card's picture grew on a taller card, in builds before `done.pictureFill` | none |
 | `done.wordsFront` | number | 340 | 200 to 400 | the largest the question of a finished day's card in words is set on its front, in tenths of a point on a card 324 across; it comes down until it fits | `lib/screens/today_done_view.dart` |
 | `done.wordsAnswerMost` | number | 175 | 120 to 220 | the largest its answer is set on the back, the same way | `lib/screens/today_done_view.dart` |
 | `done.wordsShort` | number | 360 | 130 to 480 | the largest an answer of a few words is set, the same way | `lib/screens/today_done_view.dart` |
 | `done.wordsHead` | number | 100 | 80 to 170 | the headline of a finished day's card in words, in hundredths of a drawn card's own | `TodayDoneView.kWordsHead` (lib/screens/today_done_view.dart) |
-| `learn.coverLock` | number | 0 | 0 to 1 | 1: a mini-course not paid for shows a lock under its cover; 0: no lock there (its first cards are free; the lock stays inside, on the cards it shuts) | `MiniCourseTile.kCoverLock` (lib/explore/blocks/core/learn_block.dart) |
-| `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
 | `books.coverLock` | number | 0 | 0 to 1 | 1: a book not paid for shows a lock on its cover; 0: no lock there (its first ideas are free; the lock stays inside) | `LibraryScreen.kCoverLock` (lib/explore/blocks/core/books_block.dart) |
 | `explore.seeAllCards` | number | 60 | 0 to 200 | the most cards the page behind See all on a shelf of cards holds; 0 takes See all off those shelves | `CardsSeeAll.kMost` (lib/explore/blocks/core/cards_see_all.dart) |
 | `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
@@ -541,7 +544,7 @@ Beside `sections`, the part may say:
 | `daily` | `true`: the app adds the day's own rows over the list (three themed rows from a rota, the area of the day, what the reader wants to learn) |
 | `dailyThemes` | `true`: the document's own themed rows give way to that rota |
 | `themes` | per themed row (`origins`, `stories`, `debates`…): its `title`, `subtitle`, cards (`source`: `ids` and/or a `query`), `size`, `style`, `off`, and `dates` for some days only; given to the row wherever it stands, placed or added by the rota |
-| `rota` | the rota's `order` and how many a day (`perDay`) |
+| `rota` | the rota's `order` and how many a day (`perDay`), and the id of the section they come after (`after`; without it, spread down the page) |
 | `events` | special themes by date (Christmas…): a banner, a tint, their own sections and themes |
 
 docs/explore/core.md ("Themed rows from the server", "Size and style",
@@ -1271,6 +1274,10 @@ build reads and the ones with the kit show as pages.
    take it up at their next launch or return.
 
 ## Courses with a goal (`remote/goals.json`)
+
+Explore has one Courses shelf (`learn`): these first, then the `themes` this
+file lists, best first; See all has every theme too. All come in one box
+(lib/courses/course_box.dart).
 
 What a reader will be able to do, and the steps that make it up. A step is
 one rule to use in real life: it opens on a question answered before
