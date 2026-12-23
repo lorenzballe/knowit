@@ -354,6 +354,15 @@ test('a card out of the rules is turned back: lengths, steps, figures and the ye
   }
 });
 
+test('a length may run over by the slack given, and no further', () => {
+  const card = toCard(JSON.stringify({ ...GOOD, summary: 'x'.repeat(127) }), STORY, ARTICLES, '2026-11-18');
+  assert.ok(card);
+  assert.ok(cardProblems(card).some((p) => p.startsWith('summary')));
+  assert.ok(!cardProblems(card, 0.2).some((p) => p.startsWith('summary')));
+  card.scene.summary = 'x'.repeat(133);
+  assert.ok(cardProblems(card, 0.2).some((p) => p.startsWith('summary')));
+});
+
 test('the checker passes a card only with nothing unsupported; a failed pass with no claim named is still a problem', () => {
   assert.deepEqual(readCheck(JSON.stringify({ claims: [{ claim: 'Rate is 2%', verdict: 'supported', note: '' }], pass: true })), {
     pass: true,
@@ -363,6 +372,11 @@ test('the checker passes a card only with nothing unsupported; a failed pass wit
     JSON.stringify({ claims: [{ claim: 'First cut in ten years', verdict: 'unsupported', note: 'the article says two' }], pass: false }),
   );
   assert.equal(one.pass, false);
+  // Misleading says how, for the writer to mend.
+  const how = readCheck(
+    JSON.stringify({ claims: [{ claim: 'Rate is 2%', verdict: 'supported', note: '' }], misleading: 'It reads as decided; it is a proposal.', pass: false }),
+  );
+  assert.deepEqual(how, { pass: false, problems: ['misleading: It reads as decided; it is a proposal.'] });
   assert.deepEqual(one.problems, ['First cut in ten years (the article says two)']);
   assert.deepEqual(readCheck(JSON.stringify({ claims: [], pass: false })).problems, ['the checker found the card misleading']);
   assert.equal(readCheck('nope').pass, false);

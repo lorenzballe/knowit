@@ -282,6 +282,23 @@ void main() {
       }
     });
 
+    test('the search takes the words in any order, the cards that ask about '
+        'them first', () {
+      final List<bool> asks = [
+        for (final Pill p in searchPills('brain'))
+          p.question.toLowerCase().contains('brain'),
+      ];
+      expect(asks, isNotEmpty);
+      expect(asks, [
+        ...asks.where((bool a) => a),
+        ...asks.where((bool a) => !a),
+      ]);
+      expect(
+        searchPills('hole black').map((p) => p.id).toSet(),
+        searchPills('black hole').map((p) => p.id).toSet(),
+      );
+    });
+
     test('every kind finds its cards, and only them', () {
       for (final CardKind kind in CardKind.values) {
         final List<Pill> cards = cardsOfKind(kind, day: day);

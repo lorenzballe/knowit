@@ -12,6 +12,7 @@ import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show kOneList, kWholeRows;
 import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
+import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights;
 import 'package:astuto/widgets/training.dart' show TrainingChapter;
@@ -200,6 +201,7 @@ final List<Object> _declared = [
   WeekGoalKnobs.on,
   SkillScreen.kTwoPages,
   JourneyScreen.kWhole,
+  SearchStart.kSkills,
   kFeedCalm,
   kOneList,
   kWholeRows,

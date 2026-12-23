@@ -414,7 +414,13 @@ class GenreSubject extends StatelessWidget {
                   Text(
                     dark
                         ? l.offInYourMix
-                        : '${_level(l)} · ${l.nOfSixOn(on, genres.length)}',
+                        : on < genres.length
+                        ? '${_level(l)} · ${l.nOfSixOn(on, genres.length)}'
+                        // Everything on at full says nothing new; less than
+                        // full is still said.
+                        : _level(l) == l.mixFull
+                        ? ''
+                        : _level(l),
                     style: AppText.body(size: 10.5, color: p.inkFaint),
                   ),
                 ],

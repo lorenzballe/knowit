@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import '../../data/goals.dart';
 import '../../data/pill_bank.dart';
 import '../../data/pills_repository.dart' show dateKey;
+import '../../data/skills.dart';
+import '../../remote/knobs.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
@@ -109,7 +111,20 @@ class SearchStart extends StatelessWidget {
     required this.onTry,
     required this.onArea,
     required this.onKind,
+    this.skills = const [],
+    this.onSkill,
+    this.nothing,
   });
+
+  /// The skills to look through, the reader's own first; none (with
+  /// [kSkills] off), the areas by need stand here.
+  final List<Skill> skills;
+  final ValueChanged<Skill>? onSkill;
+
+  /// Said over the page when a search found nothing.
+  final String? nothing;
+
+  static const RemoteFlag kSkills = RemoteFlag('search.skills', fallback: true);
 
   final DateTime day;
   final ValueChanged<String> onTry;
@@ -120,11 +135,25 @@ class SearchStart extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final List<String> tries = searchSuggestions(day);
+    final bool bySkill = skills.isNotEmpty && onSkill != null;
     return ListView(
       key: const ValueKey('search-start'),
       padding: const EdgeInsets.fromLTRB(20, 6, 20, 120),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       children: [
+        if (nothing case final String said)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 24),
+            child: Text(
+              said,
+              style: AppText.body(
+                size: 16,
+                weight: FontWeight.w600,
+                height: 1.35,
+                color: context.p.ink,
+              ),
+            ),
+          ),
         if (tries.isNotEmpty) ...[
           _Label(l.searchTry),
           Wrap(
@@ -135,14 +164,13 @@ class SearchStart extends StatelessWidget {
                 _Chip(
                   key: ValueKey('search-try-$w'),
                   label: w,
-                  outlined: true,
                   onTap: () => onTry(w),
                 ),
             ],
           ),
           const SizedBox(height: 24),
         ],
-        _Label(l.searchByNeed),
+        _Label(bySkill ? l.skillsHubTitle : l.searchByNeed),
         LayoutBuilder(
           builder: (context, box) {
             final double w = (box.maxWidth - 10) / 2;
@@ -150,15 +178,26 @@ class SearchStart extends StatelessWidget {
               spacing: 10,
               runSpacing: 10,
               children: [
-                for (final Goal g in Goal.values)
-                  SizedBox(
-                    width: w,
-                    child: _Need(
-                      key: ValueKey('search-need-${g.key}'),
-                      area: g,
-                      onTap: () => onArea(g),
+                if (bySkill)
+                  for (final Skill s in skills)
+                    SizedBox(
+                      width: w,
+                      child: _SkillDoor(
+                        key: ValueKey('search-skill-${s.name}'),
+                        skill: s,
+                        onTap: () => onSkill!(s),
+                      ),
+                    )
+                else
+                  for (final Goal g in Goal.values)
+                    SizedBox(
+                      width: w,
+                      child: _Need(
+                        key: ValueKey('search-need-${g.key}'),
+                        area: g,
+                        onTap: () => onArea(g),
+                      ),
                     ),
-                  ),
               ],
             );
           },
@@ -173,7 +212,6 @@ class SearchStart extends StatelessWidget {
               _Chip(
                 key: ValueKey('search-kind-${k.name}'),
                 label: kindName(l, k),
-                outlined: false,
                 onTap: () => onKind(k),
               ),
           ],
@@ -194,12 +232,13 @@ class _Label extends StatelessWidget {
     child: Semantics(
       header: true,
       child: Text(
-        text.toUpperCase(),
-        style: AppText.label(
-          size: 12,
-          weight: FontWeight.w700,
-          spacing: 1.3,
-          color: context.p.inkMuted,
+        text,
+        style: AppText.body(
+          size: 16,
+          weight: FontWeight.w600,
+          height: 1.2,
+          spacing: -0.2,
+          color: context.p.ink,
         ),
       ),
     ),
@@ -208,25 +247,17 @@ class _Label extends StatelessWidget {
 
 /// A word to try, or a kind: a pill to tap.
 class _Chip extends StatelessWidget {
-  const _Chip({
-    super.key,
-    required this.label,
-    required this.outlined,
-    required this.onTap,
-  });
+  const _Chip({super.key, required this.label, required this.onTap});
 
   final String label;
-  final bool outlined;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     return Material(
-      color: outlined ? Colors.transparent : p.surfaceRaised,
-      shape: StadiumBorder(
-        side: outlined ? BorderSide(color: p.lineStrong) : BorderSide.none,
-      ),
+      color: p.surfaceRaised,
+      shape: const StadiumBorder(),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
@@ -238,6 +269,56 @@ class _Chip extends StatelessWidget {
               size: 14,
               weight: FontWeight.w600,
               color: p.ink,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A skill: its mark in its colour and its name, a tap from its page.
+class _SkillDoor extends StatelessWidget {
+  const _SkillDoor({super.key, required this.skill, required this.onTap});
+
+  final Skill skill;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Material(
+      color: p.surfaceRaised,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: SizedBox(
+          height: 64 * MediaQuery.textScalerOf(context).scale(10) / 10,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              children: [
+                CustomPaint(
+                  size: const Size.square(22),
+                  painter: SkillGlyph(skill, skill.mark(p.isDark)),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: FitText(
+                    context.l10n.skillName(skill.name),
+                    maxLines: 2,
+                    minSize: 12,
+                    wholeWords: true,
+                    style: AppText.body(
+                      size: 14.5,
+                      weight: FontWeight.w600,
+                      height: 1.2,
+                      color: p.ink,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
