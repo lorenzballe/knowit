@@ -44,7 +44,11 @@ const SIZE = {width: 366, height: 606}, SCALE = 2.5;
 // ground either side. So each page is also taken at the shelf's proportion, into thumbs/shelf/: 366
 // across like the deck's, so the page has nearly the room it has there and its drawing, drawn again
 // at that size, is not squashed (taken at 324 by 452 it was, on a card of Space).
-const SHELF = {width: 366, height: 511};
+// 23 December 2026: as tall as the card stands on the owner's phone (339 by 524), so the picture fills it to the foot.
+const SHELF = {width: 366, height: 566};
+// How low a poster's content goes: to the line of the app's Tap to flip, 57 of its 566 from the foot, no higher (the
+// owner, 23 December 2026: "il limite è il livello di tap to flip").
+const LOW = 'html.kit-preview body .card .foot.foot{min-height:19px!important;height:19px}';
 const ORIGIN = 'https://card.astute/';
 // The pictures' edition, as tool/cards/bundle.py keeps it (PICTURES): bumped when the kit changes how
 // every page is drawn, so every picture is taken again under a new name.
@@ -108,9 +112,57 @@ async function settle(page, least, most) {
   await page.waitForTimeout(150);
 }
 
+// The shelf's front as a poster. The card has been read: its answers to tap, its How sure and its instructions are dead
+// there, and took half the card from its question and its drawing (the owner, 23 December 2026: "lo spazio non è per
+// niente ottimizzato"). Read off the page as it stands: the rows that only hold controls, and the largest size the
+// question keeps to three lines at. The page is then opened again with those rules in place from the start, so its
+// drawing is drawn for the room it now has. A page whose answers are its picture (no drawing of its own) keeps them.
+const POSTER = () => {
+  const inn = document.querySelector('.card .in'), q = document.querySelector('.card .q'), stage = document.querySelector('.card .stagebox');
+  if (!inn || !q || !stage) return '';
+  const drawn = [...stage.querySelectorAll('svg,canvas')].filter(e => { const b = e.getBoundingClientRect(); return b.width * b.height > 366 * 566 * .1; });
+  const path = el => { const out = []; for (let e = el; e && e !== inn; e = e.parentElement) out.unshift(`:nth-child(${[...e.parentElement.children].indexOf(e) + 1})`); return '.card .in>' + out.join('>'); };
+  let css = '';
+  if (drawn.length) {
+    const gone = new Set();
+    for (const c of document.querySelectorAll('.card .in button,.card .in input,.card .in [role="slider"],.card .in [role="button"]')) {
+      if (c.closest('svg') || c.querySelector('svg,canvas,img') || !c.getClientRects().length) continue;
+      let top = c, inFlow = true;
+      for (let e = c; e && e !== stage && e !== inn; e = e.parentElement) {
+        if (e.querySelector('svg,canvas,img,.q')) break;
+        top = e;
+      }
+      for (let e = c; e && e !== top.parentElement; e = e.parentElement) if (['absolute', 'fixed'].includes(getComputedStyle(e).position)) inFlow = false;
+      if (inFlow) gone.add(top);
+    }
+    // Lines that only say what to do with what is gone.
+    for (const e of document.querySelectorAll('.card .in p,.card .in .hint')) {
+      const t = e.textContent.trim();
+      if (e.getClientRects().length && !e.closest('svg') && t.length < 90 && /^(pick|tap|choose|drag|slide|guess|press|swipe|place|vote|say|hold|type|set|move)\b/i.test(t)) gone.add(e);
+    }
+    for (const e of gone) css += `${path(e)}{display:none!important}`;
+    css += '.card .in #sure,.card .in>.say,.card .stagebox>.say{display:none!important}';
+  }
+  const size = parseFloat(getComputedStyle(q).fontSize), most = drawn.length ? 3 : 4;
+  let best = size;
+  for (let f = 33; f > size; f -= 1) {
+    q.style.setProperty('font-size', f + 'px', 'important');
+    if (q.getBoundingClientRect().height <= f * 1.13 * most + 2 && q.scrollWidth <= q.clientWidth + 1) { best = f; break; }
+  }
+  return css + `.card .q{font-size:${best}px!important;line-height:1.1!important}`;
+};
+
+// The shelf's pictures: its front as a poster, its back as the page has it.
+async function shootShelf(browser, card, look = null) {
+  const at = {size: SHELF, raw: RAW_SHELF, look};
+  const css = await shoot(browser, card, {...at, poster: true});
+  await shoot(browser, card, {...at, only: 'front', css});
+  await shoot(browser, card, {...at, only: 'back'});
+}
+
 // Takes a page's front and back at [size] into [raw]: as it is, or, with [look] (one of LOOKS), a hard card ringed,
 // its pictures named after the look (<id>-ringed-front.png).
-async function shoot(browser, card, {size = SIZE, raw = RAW, look = null} = {}) {
+async function shoot(browser, card, {size = SIZE, raw = RAW, look = null, poster = false, only = null, css = ''} = {}) {
   const page = await browser.newPage({viewport: size, deviceScaleFactor: SCALE});
   const heard = [];
   await page.exposeFunction('__astuteHeard', t => heard.push(JSON.parse(t)));
@@ -122,6 +174,18 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null} = {}) 
     preview: true, flip: 'TAP TO FLIP',
     ...(look ? {hard: hardEnv(card.meta.topic, {day: look.day})} : {})};
   const bridge = fs.readFileSync(path.join(KIT, 'astute-bridge.js'), 'utf8');
+  // The shelf's own dress: the app sets Tap to flip itself, level with its save and share, so the picture leaves it out;
+  // and, on a poster, what this page was found to need ([css], below).
+  if (size === SHELF) await page.addInitScript(c => {
+    const put = () => { const el = document.createElement('style'); el.textContent = c; document.documentElement.appendChild(el); };
+    if (document.documentElement) put(); else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); put(); } }).observe(document, {childList: true});
+  }, 'html.kit-preview .kit-flip{visibility:hidden!important}' + LOW + css);
+  // A number keeps its unit on its line, whatever size the question is set at.
+  if (size === SHELF) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const q = document.querySelector('.card .q'); if (!q) return;
+    const walk = document.createTreeWalker(q, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) walk.currentNode.data = walk.currentNode.data.replace(/(\d) (?=(g|kg|mg|m|km|cm|mm|l|ml|℮|%|°|cal|kcal|min|s|h|am|pm)\b|℮|%|°)/g, '$1\u00a0').replace(/ (?=℮)/g, '\u00a0');
+  }, true));
   await page.addInitScript(([e, b]) => { window.ASTUTE_ENV = e; window.ASTUTE_SEND = t => window.__astuteHeard(t); (0, eval)(b); }, [env, bridge]);
   await page.route('**/*', r => {
     const url = r.request().url();
@@ -137,7 +201,9 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null} = {}) 
     for (let t = 0; t < 60 && !heard.some(m => m.t === 'ready'); t++) await page.waitForTimeout(100);
     if (!heard.some(m => m.t === 'ready')) throw new Error('never ready');
     await settle(page, 1500, 8000);
-    await page.screenshot({path: path.join(raw, `${name}-front.png`)});
+    if (poster) return await page.evaluate(POSTER);
+    if (only !== 'back') await page.screenshot({path: path.join(raw, `${name}-front.png`)});
+    if (only === 'front') return;
     const played = await page.evaluate(async () => { const f = typeof Kit !== 'undefined' && Kit.play && Kit.play[document.querySelector('.card')?.id]; if (!f) return false; await f(); return true; });
     if (!played) throw new Error('no Kit.play');
     await settle(page, 3200, 9000);
@@ -162,7 +228,7 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null} = {}) 
 }
 
 // Whether a picture of [name] (an id, or an id and a look) is on disk in every size the app asks for.
-const taken = name => ['', 'large', 'shelf'].every(d => fs.existsSync(path.join(OUT, d, `${name}-back.webp`)));
+const taken = name => ['', 'large', 'poster'].every(d => fs.existsSync(path.join(OUT, d, `${name}-back.webp`)));
 
 (async () => {
   fs.mkdirSync(OUT, {recursive: true}); fs.rmSync(RAW, {recursive: true, force: true}); fs.mkdirSync(RAW, {recursive: true});
@@ -173,11 +239,13 @@ const taken = name => ['', 'large', 'shelf'].every(d => fs.existsSync(path.join(
   // --shelf-only takes the shelf's pictures and nothing else: for pages whose others are current.
   const shelfOnly = process.argv.includes('--shelf-only');
   const named = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
-  const shelfMissing = c => !fs.existsSync(path.join(OUT, 'shelf', `${c.id}-back.webp`));
+  // --all-shelf with it takes every one again;
+  const everyShelf = process.argv.includes('--all-shelf');
+  const shelfMissing = c => everyShelf || !fs.existsSync(path.join(OUT, 'poster', `${c.id}-back.webp`));
   // What each page needs taken: its own pictures, and on a hard card those ringed, each where they are missing or
   // were taken from another page (or another ring) than this.
   const plainStale = c => named.size ? named.has(c.id) : shelfOnly ? shelfMissing(c) : index[c.id] !== hashOf(c.html) || !taken(c.id);
-  const ringStale = c => hard(c) && !shelfOnly && (named.size ? named.has(c.id) : ringed[c.id] !== ringedHashOf(c.html) || LOOKS.some(l => !taken(`${c.id}-${l.name}`)));
+  const ringStale = c => hard(c) && !shelfOnly && (named.size ? named.has(c.id) : shelfOnly ? shelfMissing(c) : ringed[c.id] !== ringedHashOf(c.html) || LOOKS.some(l => !taken(`${c.id}-${l.name}`)));
   const todo = all.filter(c => plainStale(c) || ringStale(c));
   const browser = await pw.chromium.launch({executablePath});
   let done = 0, failed = [];
@@ -195,12 +263,12 @@ const taken = name => ['', 'large', 'shelf'].every(d => fs.existsSync(path.join(
       try {
         if (plain) {
           if (!shelfOnly) await shoot(browser, c);
-          await shoot(browser, c, {size: SHELF, raw: RAW_SHELF});
+          await shootShelf(browser, c);
           index[c.id] = hashOf(c.html); plainTaken = true;
         }
         if (ring) {
           delete ringed[c.id];
-          for (const look of LOOKS) { await shoot(browser, c, {look}); await shoot(browser, c, {size: SHELF, raw: RAW_SHELF, look}); }
+          for (const look of LOOKS) { if (!shelfOnly) await shoot(browser, c, {look}); await shootShelf(browser, c, look); }
           ringed[c.id] = ringedHashOf(c.html);
         }
         done++;
@@ -216,7 +284,7 @@ const taken = name => ['', 'large', 'shelf'].every(d => fs.existsSync(path.join(
   await browser.close();
   // Pictures of pages no longer in the bank go, and the ringed ones of a card no longer hard.
   const live = new Set(all.map(c => c.id)), hardLive = new Set(all.filter(hard).map(c => c.id));
-  for (const dir of [OUT, path.join(OUT, 'large'), path.join(OUT, 'shelf')]) {
+  for (const dir of [OUT, path.join(OUT, 'large'), path.join(OUT, 'poster'), path.join(OUT, 'shelf')]) {
     if (!fs.existsSync(dir)) continue;
     for (const f of fs.readdirSync(dir)) {
       const m = f.match(/^(.*?)(-ringed(?:-day)?)?-(front|back)\.webp$/);
@@ -225,7 +293,7 @@ const taken = name => ['', 'large', 'shelf'].every(d => fs.existsSync(path.join(
   }
   const made = require('child_process').spawnSync('python3', [path.join(__dirname, 'thumbs_webp.py'), RAW, OUT], {stdio: 'inherit'});
   if (made.status !== 0) { console.error('the pictures could not be made small'); process.exit(1); }
-  const shelf = require('child_process').spawnSync('python3', [path.join(__dirname, 'thumbs_webp.py'), RAW_SHELF, path.join(OUT, 'shelf'), '--one'], {stdio: 'inherit'});
+  const shelf = require('child_process').spawnSync('python3', [path.join(__dirname, 'thumbs_webp.py'), RAW_SHELF, path.join(OUT, 'poster'), '--one'], {stdio: 'inherit'});
   if (shelf.status !== 0) { console.error("the shelf's pictures could not be made"); process.exit(1); }
   save();
   console.log(`${done} pages photographed, ${all.length - todo.length} already current${failed.length ? `; failed: ${failed.join(', ')}` : ''}`);

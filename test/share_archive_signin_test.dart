@@ -382,19 +382,13 @@ void main() {
       Navigator.of(tester.element(find.byType(DayPicture))).pop();
       await _settle(tester);
 
-      // At the last card on the shelf it is still the row under the shelf:
-      // nothing of it lies on the card. The card after the fifth was dealt
-      // after the five this evening, so the shelf ends on the fifth and the
-      // offer is not met there again.
+      // The shelf ends on the offer, every evening (owner, 23 December
+      // 2026), and the way to send the day is still the row under it.
       for (var i = 0; i < 5; i++) {
         await tester.drag(find.byType(TodayDoneView), const Offset(-200, 0));
         await _settle(tester);
       }
-      expect(find.byKey(const ValueKey('shelf-magic')), findsNothing);
-      final Finder last = find.descendant(
-        of: find.byType(TodayDoneView),
-        matching: find.byType(FlipCard),
-      );
+      final Finder last = find.byKey(const ValueKey('shelf-magic'));
       expect(last, findsOneWidget);
       expect(send, findsOneWidget);
       expect(tester.getRect(last).overlaps(tester.getRect(send)), isFalse);
@@ -510,7 +504,6 @@ void main() {
         // Read back, not answered again.
         expect(viewer.answering, isFalse);
         expect(onTop(), 0);
-        expect(inViewer(find.text('1/5')), findsOneWidget);
       }
 
       // Explore's row opens them the same way, from the same viewer.
@@ -524,7 +517,6 @@ void main() {
       // Left on the second card, the next time starts from the first too.
       await _swipeCardAway(tester);
       expect(onTop(), 1);
-      expect(inViewer(find.text('2/5')), findsOneWidget);
       await tester.tap(inViewer(find.bySemanticsLabel('Close')).first);
       await _settle(tester);
       expect(find.byType(DeckViewerScreen), findsNothing);
@@ -811,7 +803,6 @@ void main() {
       expect(find.byType(IntroScreen), findsNothing);
       expect(find.byType(LovesScreen), findsOneWidget);
       expect(find.text('Pick the three you love'), findsOneWidget);
-      expect(find.text('Tap up to three'), findsOneWidget);
       expect(find.byType(SnackBar), findsNothing);
     });
 

@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import '../../theme.dart';
 import 'challenge_marks.dart';
 import 'game_feel.dart';
+import 'game_scenes.dart';
 
 /// Whether [mark] has an emblem of its own.
 bool hasEmblem(ChallengeMark mark) =>
@@ -42,9 +43,21 @@ class GameEmblem extends StatelessWidget {
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SizedBox.square(
       dimension: size,
-      child: CustomPaint(
-        painter: ChallengeMarkPainter(mark, colour: vivid, time: t),
-      ),
+      // The picture on its own flat ground, as on the game's tile.
+      child: kVividChallenges.value == 1 && hasScene(mark)
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                color: gameGroundOf(mark),
+                borderRadius: BorderRadius.circular(size * 0.24),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(size * 0.17),
+                child: CustomPaint(painter: GameScenePainter(mark)),
+              ),
+            )
+          : CustomPaint(
+              painter: ChallengeMarkPainter(mark, colour: vivid, time: t),
+            ),
     ),
   );
 }
@@ -794,11 +807,13 @@ class _LiveChallengePosterState extends State<LiveChallengePoster>
       child: AnimatedBuilder(
         animation: _clock,
         builder: (context, _) => CustomPaint(
-          painter: ChallengePosterPainter(
-            widget.mark,
-            colours: widget.colours,
-            t: _clock.value,
-          ),
+          painter: kVividChallenges.value == 1 && hasScene(widget.mark)
+              ? GameScenePainter(widget.mark, t: _clock.value)
+              : ChallengePosterPainter(
+                  widget.mark,
+                  colours: widget.colours,
+                  t: _clock.value,
+                ),
           size: Size.infinite,
         ),
       ),

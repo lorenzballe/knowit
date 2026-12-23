@@ -214,7 +214,11 @@ class _Reading extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BookCover(book: book, width: 112),
+              BookCover(
+                book: book,
+                width: 112,
+                listenMark: BookCover.canListen(app, book),
+              ),
               const SizedBox(width: 18),
               Expanded(
                 child: ConstrainedBox(
@@ -558,7 +562,11 @@ class _ShelfBook extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BookCover(book: book, width: width),
+              BookCover(
+                book: book,
+                width: width,
+                listenMark: BookCover.canListen(app, book),
+              ),
               const SizedBox(height: 8),
               if (read > 0) ...[
                 BookProgress(of: book.cards.length, read: read),

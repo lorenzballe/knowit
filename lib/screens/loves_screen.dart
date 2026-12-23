@@ -11,7 +11,7 @@ import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
-import 'personalize_screen.dart' show FirstRunHeader, FirstRunLights;
+import 'personalize_screen.dart' show FirstRunHeader, FirstRunLights, kFirstRunLines;
 import '../widgets/ui.dart' show BackCircle, SkipCorner;
 import 'mix_screen.dart';
 
@@ -138,6 +138,10 @@ class _LovesScreenState extends State<LovesScreen> {
     setState(() => _picked.add(subject.key));
   }
 
+  /// Whether a line stands under the title: from Profile, where it says what
+  /// the three do; in the first run only where the document asks for it.
+  bool get _lined => widget.editing || kFirstRunLines.value == 1;
+
   @override
   Widget build(BuildContext context) {
     final EdgeInsets safe = MediaQuery.paddingOf(context);
@@ -214,7 +218,8 @@ class _LovesScreenState extends State<LovesScreen> {
           ),
         ],
         FitText(
-          l.lovesTitle,
+          // Three is the most: said here, only when a fourth is tapped.
+          _full && !_lined ? l.lovesFull : l.lovesTitle,
           maxLines: 1,
           minSize: 20,
           style: AppText.display(
@@ -227,8 +232,9 @@ class _LovesScreenState extends State<LovesScreen> {
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 7),
-        Text(
+        if (_lined) ...[
+          const SizedBox(height: 7),
+          Text(
           // Three is the most: said here, only when a fourth is tapped.
           _full
               ? l.lovesFull
@@ -242,6 +248,7 @@ class _LovesScreenState extends State<LovesScreen> {
             color: Colors.white.withValues(alpha: _full ? 0.9 : 0.62),
           ),
         ),
+        ],
         if (!english && !widget.editing) ...[
           const SizedBox(height: 6),
           Text(
@@ -255,7 +262,7 @@ class _LovesScreenState extends State<LovesScreen> {
             ),
           ),
         ],
-        const SizedBox(height: 14),
+        SizedBox(height: _lined ? 14 : 20),
       ],
     );
     final Widget bottom = Column(
@@ -357,6 +364,7 @@ class _LoveGrid extends StatelessWidget {
                 ? _LoveTile(
                     key: ValueKey('love-${subjects[r * columns + c].key}'),
                     subject: subjects[r * columns + c],
+                    any: picked.isNotEmpty,
                     order: picked.indexOf(subjects[r * columns + c].key) + 1,
                     index: r * columns + c,
                     onTap: () => onTap(subjects[r * columns + c]),
@@ -437,11 +445,15 @@ class _LoveTile extends StatelessWidget {
     super.key,
     required this.subject,
     required this.order,
+    required this.any,
     required this.index,
     required this.onTap,
   });
 
   final MixSubject subject;
+
+  /// Whether any is picked yet: the rest then step back.
+  final bool any;
 
   /// 1 to 3 in the order it was picked; 0 while it is not.
   final int order;
@@ -453,8 +465,15 @@ class _LoveTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool on = order > 0;
-    final Color ink = on ? inkOn(subject.color) : Colors.white;
-    final Color mark = on ? ink : subject.color;
+    // Every tile in its whole colour, clean and flat, as the cards are; once
+    // one is picked the others step back into the dark (owner, 23 December
+    // 2026: tinted darks looked like pencil).
+    final bool back = any && !on;
+    final Color ground = back
+        ? Color.lerp(subject.color, Colors.black, 0.56)!
+        : subject.color;
+    final Color ink = back ? Colors.white : inkOn(subject.color);
+    final Color mark = ink;
     return Semantics(
       button: true,
       selected: on,
@@ -471,14 +490,7 @@ class _LoveTile extends StatelessWidget {
             curve: Curves.easeOutCubic,
             padding: const EdgeInsets.symmetric(horizontal: 13),
             decoration: BoxDecoration(
-              // Opaque: a glow is painted straight through a see-through
-              // fill (lib/screens/mix_screen.dart, MixTile).
-              color: on
-                  ? subject.color
-                  : Color.alphaBlend(
-                      subject.color.withValues(alpha: 0.18),
-                      const Color(0xFF060608),
-                    ),
+              color: ground,
               // No edge: the colour alone sets it apart.
               borderRadius: BorderRadius.circular(18),
               boxShadow: on
@@ -513,7 +525,7 @@ class _LoveTile extends StatelessWidget {
                       weight: FontWeight.w700,
                       height: 1.1,
                       spacing: -0.3,
-                      color: ink.withValues(alpha: on ? 0.95 : 0.86),
+                      color: ink.withValues(alpha: back ? 0.8 : 1),
                     ),
                   ),
                 ),

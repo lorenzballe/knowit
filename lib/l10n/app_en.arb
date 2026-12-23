@@ -10199,5 +10199,13 @@
   "firstMirrorFix": "Not me. Change it",
   "@firstMirrorFix": {"description": "Text button on the mirror page: back to the subjects to change them."},
   "skillsPickLine": "Pick what you want to get better at.",
-  "@skillsPickLine": {"description": "Under the title of the first run's page of the skills to pick."}
+  "@skillsPickLine": {"description": "Under the title of the first run's page of the skills to pick."},
+  "sixthMore": "It doesn’t end at five.",
+  "@sixthMore": {
+    "description": "The card that closes the finished day's shelf, on Astute+: the day does not end at the five cards. A headline, short."
+  },
+  "sixthMoreLine": "New cards, games and books are waiting in Explore.",
+  "@sixthMoreLine": {
+    "description": "Under sixthMore: what waits in the Explore tab (named as the tab is)."
+  }
 }

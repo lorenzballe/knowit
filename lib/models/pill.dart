@@ -778,6 +778,11 @@ class WebThumbs {
   /// in words are drawn on (tool/cards/thumbs.cjs, thumbs/shelf/).
   static const double shelfAspect = 324 / 452;
 
+  /// The finished day's own pictures (thumbs/poster/): the front as a poster,
+  /// its question large and its drawing in the room its dead answers took, on
+  /// 366 by 566, the shape the day's card stands in on a phone.
+  static const double posterAspect = 366 / 566;
+
   @override
   bool operator ==(Object other) =>
       other is WebThumbs &&

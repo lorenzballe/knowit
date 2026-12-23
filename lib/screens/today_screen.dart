@@ -900,6 +900,7 @@ class _TodayScreenState extends State<TodayScreen> {
                 at: at,
                 onPick: (k) => setState(() => _shelfAt = k),
                 onSeeAgain: () => setState(() => _again = true),
+                onExplore: widget.firstDay.challenge,
                 // Which day this is, on the shelf's own first row: that
                 // the five were read is what the shelf under it shows.
                 heading: (

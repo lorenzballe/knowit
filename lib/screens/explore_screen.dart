@@ -13,6 +13,8 @@ import '../data/pills_repository.dart';
 import '../data/topics.dart' show inkOn, kThinkingWhite, legibleOn;
 import '../data/video_cards.dart';
 import '../explore/blocks/bets/bet_host.dart';
+import '../explore/blocks/core/quick_games_block.dart'
+    show QuickGame, kQuickGames;
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
 import '../explore/catalogue.dart' show kExploreBlocks;
 import '../data/pill_bank.dart' show PillBank;
@@ -404,14 +406,25 @@ class ExploreScreenState extends State<ExploreScreen>
       context,
       widget.app,
       deck,
-      section.title(language) ??
-          ShelfFrame.touched ??
-          _subject ??
-          context.l10n.tabExplore,
+      _reviewTitle(section),
       initialIndex: math.max(0, deck.indexOf(pill)),
       countsAsRead: true,
       source: 'explore review',
     );
+  }
+
+  /// What stands over a game's cards read back: the day's challenge by its
+  /// name (owner, 23 December 2026: it said "Explore"), a game by its own.
+  String _reviewTitle(ExploreSection section) {
+    final l = context.l10n;
+    if (section.block == 'three') return l.fiveTitle;
+    for (final QuickGame game in kQuickGames) {
+      if (section.id.endsWith('-${game.key}')) return game.title(l);
+    }
+    return section.title(language) ??
+        ShelfFrame.touched ??
+        _subject ??
+        l.tabExplore;
   }
 
   @override
@@ -883,6 +896,7 @@ class ExploreScreenState extends State<ExploreScreen>
         if (i < books.length) {
           return _BookFound(
             book: books[i],
+            heard: BookCover.canListen(widget.app, books[i]),
             onTap: () =>
                 openBookPage(context, widget.app, books[i], from: 'search'),
           );
@@ -1141,7 +1155,13 @@ class ExploreScreenState extends State<ExploreScreen>
 
 /// A book a search found: its cover, its title, who wrote it.
 class _BookFound extends StatelessWidget {
-  const _BookFound({required this.book, required this.onTap});
+  const _BookFound({
+    required this.book,
+    required this.heard,
+    required this.onTap,
+  });
+
+  final bool heard;
 
   final CardBook book;
   final VoidCallback onTap;
@@ -1159,7 +1179,7 @@ class _BookFound extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 14),
           child: Row(
             children: [
-              BookCover(book: book, width: 52),
+              BookCover(book: book, width: 52, listenMark: heard),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

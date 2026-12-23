@@ -40,8 +40,15 @@ class MagicCard extends StatefulWidget {
   /// What the headline says, drawn over it, where the card has the room.
   final Widget? picture;
 
-  /// How tall [picture] is given.
+  /// The least [picture] is given, and the most: as much of the card's free
+  /// room as there is between the two, so its top is never left empty.
   static const double pictureTall = 84;
+  static const RemoteNumber kPictureMost = RemoteNumber(
+    'sixth.pictureMost',
+    fallback: 210,
+    min: 84,
+    max: 280,
+  );
 
   final String eyebrow;
 
@@ -133,6 +140,9 @@ class _MagicCardState extends State<MagicCard>
         child: LayoutBuilder(
           builder: (context, box) {
             final (bool note, bool line, double? shrunk) = _fit(context, box);
+            final double picture = widget.picture == null
+                ? 0
+                : _pictureRoom(context, box);
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -148,9 +158,9 @@ class _MagicCardState extends State<MagicCard>
                     ),
                   ],
                 const Spacer(),
-                if (line && widget.picture != null && _roomy(context, box)) ...[
+                if (line && picture > 0) ...[
                   SizedBox(
-                    height: MagicCard.pictureTall,
+                    height: picture,
                     width: double.infinity,
                     child: widget.picture,
                   ),
@@ -198,19 +208,22 @@ class _MagicCardState extends State<MagicCard>
     );
   }
 
-  /// Whether the picture has its room too, and air round it.
-  bool _roomy(BuildContext context, BoxConstraints box) =>
-      box.maxHeight.isFinite &&
-      _fit(
-        context,
-        box.copyWith(
-          minHeight: 0,
-          maxHeight: math.max(
-            0,
-            box.maxHeight - MagicCard.pictureTall - 30 - 40,
-          ),
-        ),
-      ).$2;
+  /// How tall the picture stands: the tallest it may be with air round it
+  /// and every word still there; 0 where it has no room at all.
+  double _pictureRoom(BuildContext context, BoxConstraints box) {
+    if (!box.maxHeight.isFinite) return 0;
+    for (
+      double tall = MagicCard.kPictureMost.value.toDouble();
+      tall >= MagicCard.pictureTall;
+      tall -= 14
+    ) {
+      final double left = math.max(0, box.maxHeight - tall - 30 - 40);
+      if (_fit(context, box.copyWith(minHeight: 0, maxHeight: left)).$2) {
+        return tall;
+      }
+    }
+    return 0;
+  }
 
   static TextStyle _noteStyle(Color ink) => AppText.body(
     size: 13.5,

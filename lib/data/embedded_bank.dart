@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612220029,
- "built": "2026-12-22T00:29:16Z",
+ "version": 202612231849,
+ "built": "2026-12-23T18:49:35Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -144770,11 +144770,11 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A female mosquito over two plates, a flower for nectar and a drop of blood. The question asks what she actually lives on. Tap one plate as a guess; the picture then shows nectar going to her as fuel and blood going to her belly to make eggs.",
-    "page": "pages/nature-mosquito-blood-eggs.html?v=13519ff3ac80",
+    "page": "pages/nature-mosquito-blood-eggs.html?v=84d57d21b23f",
     "bytes": 11078,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=01ceb1dc9fc5",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=01ceb1dc9fc5"
+     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=1a0218cd2585",
+     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=1a0218cd2585"
     }
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
@@ -274154,7 +274154,8 @@ const String kEmbeddedBank = r'''
   "510": "thinking-h2",
   "511": "thinking-2",
   "512": "thinking-z33",
-  "513": "thinking-h7"
+  "513": "thinking-h7",
+  "514": "thinking-x2"
  },
  "commons": {
   "1": [
@@ -279286,6 +279287,16 @@ const String kEmbeddedBank = r'''
    "philosophy-ship-of-theseus-11",
    "human_body-book-gut-5",
    "science-control-groups-1"
+  ],
+  "514": [
+   "medicine-side-effects-4",
+   "maths-area-and-volume-5",
+   "nature-glacier-wave-amplifier",
+   "science-aseismic-fault-creep",
+   "weird_facts-air-holds-you-up",
+   "cinema-based-on-a-true-story-1",
+   "thinking-book-thinking-in-bets-5",
+   "space-book-cosmos-2"
   ]
  },
  "summaries": {

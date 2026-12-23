@@ -442,9 +442,8 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('See all'), findsAtLeastNWidgets(2));
-      // The shelf's mark and its name open the skill's page.
+      // The shelf's name opens the skill's page (its mark is off by default).
       for (final Finder at in [
-        find.byKey(const ValueKey('skill-shelf-mark-persuade')),
         find.text('To learn: Persuasion'),
       ]) {
         await tester.tap(at);

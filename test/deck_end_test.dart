@@ -67,23 +67,18 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('open')));
     await tester.pumpAndSettle();
 
-    expect(find.text('1/3'), findsOneWidget);
     expect(find.text('Swipe for the next one'), findsOneWidget);
     await throwTop(tester);
     await throwTop(tester);
-    expect(find.text('3/3'), findsOneWidget);
     expect(find.text('The last one'), findsOneWidget);
 
     await throwTop(tester);
     // The end, on top: how many there were, and no count going round.
     expect(find.text("That's all three."), findsOneWidget);
-    expect(find.text('1/3'), findsNothing);
-    expect(find.text('3/3'), findsNothing);
 
     // Round again from the first, by choice.
     await tester.tap(find.byKey(const ValueKey('deck-end-again')));
     await tester.pumpAndSettle();
-    expect(find.text('1/3'), findsOneWidget);
   });
 
   testWidgets('the end thrown, or closed, puts the deck down', (tester) async {

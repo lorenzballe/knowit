@@ -491,14 +491,7 @@ class _HandCard extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.16),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color.lerp(pill.color, Colors.white, faint ? 0.10 : 0.06)!,
-            Color.lerp(pill.color, Colors.black, faint ? 0.04 : 0.10)!,
-          ],
-        ),
+        color: pill.color,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: faint ? 0.22 : 0.16),

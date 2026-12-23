@@ -9579,4 +9579,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get skillsPickLine => '더 잘하고 싶은 것을 골라요.';
+
+  @override
+  String get sixthMore => '다섯 장이 끝이 아니에요.';
+
+  @override
+  String get sixthMoreLine => '탐색에서 새로운 카드, 게임, 책이 기다려요.';
 }

@@ -19,13 +19,14 @@ import 'package:flutter/services.dart';
 import '../analytics.dart';
 import '../data/learn_reading.dart' show SkillTally;
 import '../data/skills.dart';
-import '../data/topics.dart' show inkOn, legibleOn;
+import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../screens/mix_screen.dart' show FirstRunButton;
 import '../screens/personalize_screen.dart'
-    show FirstRunHeader, FirstRunIn, FirstRunLights;
+    show FirstRunHeader, FirstRunIn, FirstRunLights, kFirstRunLines;
+import 'balanced_text.dart';
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
@@ -196,21 +197,25 @@ class SkillsSheet extends StatelessWidget {
                         size: on == null ? 30 : 38,
                         weight: FontWeight.w600,
                         height: 1.12,
-                        spacing: -0.5,
+                        spacing: on == null ? -0.5 : -1,
                         color: p.ink,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    on == null ? l.trainingEmpty : l.skillsPickLine,
-                    style: AppText.body(
-                      size: 15,
-                      height: 1.4,
-                      color: p.ink.withValues(alpha: 0.55),
+                  if (on == null || kFirstRunLines.value == 1) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      on == null ? l.trainingEmpty : l.skillsPickLine,
+                      style: AppText.body(
+                        size: 15,
+                        height: 1.4,
+                        color: p.ink.withValues(alpha: 0.55),
+                      ),
                     ),
+                  ],
+                  SizedBox(
+                    height: on == null || kFirstRunLines.value == 1 ? 24 : 20,
                   ),
-                  const SizedBox(height: 24),
                   ListenableBuilder(
                     listenable: app,
                     builder: (context, _) => SkillRows(
@@ -494,6 +499,29 @@ class SkillRows extends StatelessWidget {
       final double lineSize = stacked
           ? fit(lines, SkillRow.lineStyle, under, SkillRow.largestLine, 7) ?? 7
           : line;
+      // Every row as tall as the tallest, whatever its line's length (owner,
+      // 23 December 2026).
+      final double room = stacked ? under : beside;
+      double tall(String text, TextStyle style) {
+        final TextPainter painter = TextPainter(
+          text: TextSpan(text: text, style: base.merge(style)),
+          textDirection: direction,
+          textScaler: scaler,
+        )..layout(maxWidth: room);
+        final double h = painter.height;
+        painter.dispose();
+        return h;
+      }
+
+      double words = 0;
+      for (int i = 0; i < names.length; i++) {
+        words = math.max(
+          words,
+          tall(names[i], SkillRow.nameStyle(nameSize)) +
+              SkillRow.between +
+              tall(lines[i], SkillRow.lineStyle(lineSize)),
+        );
+      }
       Widget come(int i, Widget row) => arrive
           ? FirstRunIn(
               delay: Duration(milliseconds: 80 + 55 * i),
@@ -515,6 +543,7 @@ class SkillRows extends StatelessWidget {
                 nameSize: nameSize,
                 lineSize: lineSize,
                 stacked: stacked,
+                words: words.ceilToDouble(),
               ),
             ),
           ],
@@ -524,10 +553,10 @@ class SkillRows extends StatelessWidget {
   );
 }
 
-/// One skill: its mark in its colour on a soft disc of it, its name in the
+/// One skill: its mark on a disc of its colour, its name in the
 /// display face, its line, and a check that fills with its colour when it
-/// is picked. No edge: a calm raised row, washed faintly in its colour
-/// when picked.
+/// is picked. No edge: a calm raised row, all its colour when
+/// picked.
 class SkillRow extends StatelessWidget {
   const SkillRow({
     super.key,
@@ -537,6 +566,7 @@ class SkillRow extends StatelessWidget {
     this.nameSize = largestName,
     this.lineSize = largestLine,
     this.stacked = false,
+    this.words = 0,
   });
 
   final Skill skill;
@@ -547,6 +577,13 @@ class SkillRow extends StatelessWidget {
 
   /// The words under the badge and the ring rather than between them.
   final bool stacked;
+
+  /// How tall the room for its words is, at least: the list gives every row
+  /// the tallest's.
+  final double words;
+
+  /// Between the name and the line.
+  static const double between = 3;
 
   static const double largestName = 17;
   static const double largestLine = 13;
@@ -572,7 +609,12 @@ class SkillRow extends StatelessWidget {
     final l = context.l10n;
     final p = context.p;
     final bool dark = p.isDark;
-    final Color tone = legibleOn(skill.mark(dark), p.surfaceRaised);
+    // Picked, the whole row takes the skill's colour, flat and clean, and
+    // everything on it its ink; not picked, the colour is in the disc alone,
+    // whole too, never a tint of it.
+    final Color full = skill.hues.first;
+    final Color over = inkOn(full);
+    final Color ink = on ? over : p.ink;
     final String name = l.skillName(skill.name);
     final String line = l.skillLine(skill.name);
     final Widget ring = AnimatedContainer(
@@ -583,7 +625,7 @@ class SkillRow extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         // A disc, never a ring: faint until picked, then its colour.
-        color: on ? tone : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
+        color: on ? over : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
       ),
       child: AnimatedSwitcher(
         duration: _turn,
@@ -594,22 +636,27 @@ class SkillRow extends StatelessWidget {
                 Icons.check_rounded,
                 key: const ValueKey('on'),
                 size: 16,
-                color: inkOn(tone),
+                color: full,
               )
             : const SizedBox.shrink(key: ValueKey('off')),
       ),
     );
-    final Widget words = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(name, style: nameStyle(nameSize).copyWith(color: p.ink)),
-        const SizedBox(height: 3),
-        Text(
-          line,
-          style: lineStyle(lineSize)
-              .copyWith(color: p.ink.withValues(alpha: 0.58)),
-        ),
-      ],
+    final Widget words = ConstrainedBox(
+      constraints: BoxConstraints(minHeight: this.words),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(name, style: nameStyle(nameSize).copyWith(color: ink)),
+          const SizedBox(height: between),
+          BalancedText(
+            line,
+            style: lineStyle(lineSize)
+                .copyWith(color: ink.withValues(alpha: on ? 0.82 : 0.58)),
+          ),
+        ],
+      ),
     );
     final Widget badge = Container(
       width: _badge,
@@ -617,26 +664,14 @@ class SkillRow extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            for (final Color h in skill.hues)
-              h.withValues(alpha: dark ? 0.22 : 0.16),
-          ],
-        ),
+        color: on ? over.withValues(alpha: 0.16) : full,
       ),
       child: CustomPaint(
         size: const Size.square(_badge * 0.55),
-        painter: SkillGlyph(skill, tone),
+        painter: SkillGlyph(skill, over),
       ),
     );
-    final Color ground = on
-        ? Color.alphaBlend(
-            tone.withValues(alpha: dark ? 0.09 : 0.08),
-            p.surfaceRaised,
-          )
-        : p.surfaceRaised;
+    final Color ground = on ? full : p.surfaceRaised;
     return Semantics(
       button: true,
       selected: on,

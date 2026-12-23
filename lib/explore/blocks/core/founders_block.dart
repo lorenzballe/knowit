@@ -718,7 +718,11 @@ class FounderPickCard extends StatelessWidget {
                 Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    BookCover(book: book, width: 66),
+                    BookCover(
+                      book: book,
+                      width: 66,
+                      listenMark: BookCover.canListen(app, book),
+                    ),
                     if (done || locked)
                       Positioned(
                         right: 4,

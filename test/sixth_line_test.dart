@@ -335,17 +335,14 @@ void main() {
   });
 
   group('on the shelf', () {
-    test('not after the five on a day it was dealt there, and back the day '
-        'after', () async {
+    test('after the five every day, dealt there already or not (owner, 23 '
+        'December 2026)', () async {
       final AppState app = await _on(1, prefs: {});
       final int five = app.todaysDeck.length;
       expect(TodayDoneView.countOf(app), five + 1);
       await app.noteSixthDealt();
       expect(app.sixthDealtToday, isTrue);
-      expect(TodayDoneView.countOf(app), five);
-      final AppState tomorrow = await _on(2);
-      expect(tomorrow.sixthDealtToday, isFalse);
-      expect(TodayDoneView.countOf(tomorrow), tomorrow.todaysDeck.length + 1);
+      expect(TodayDoneView.countOf(app), five + 1);
     });
   });
 }

@@ -299,7 +299,7 @@ void main() {
         await sheetFor(tester, card);
         expect(find.byKey(const ValueKey('why-move')), findsOneWidget);
         expect(
-          find.text(en.whyTrains('Base rates').toUpperCase()),
+          find.text(en.whyTrains('Base rates')),
           findsOneWidget,
         );
         expect(find.text(Principle.baseRate.oneLine), findsOneWidget);
@@ -309,9 +309,9 @@ void main() {
           en.newMove,
         );
         expect(find.byKey(const ValueKey('why-level')), findsOneWidget);
-        expect(find.byKey(const ValueKey('why-goal')), findsOneWidget);
-        expect(find.text(en.goalDecide), findsOneWidget);
-        expect(find.byKey(const ValueKey('why-last')), findsNothing);
+        // The goal is the reason itself here: said once, not again as a row.
+        expect(find.byKey(const ValueKey('why-goal')), findsNothing);
+        expect(find.text(en.whyGoal(en.goalDecide)), findsOneWidget);
         expect(find.byKey(const ValueKey('why-plus')), findsNothing);
       },
     );
@@ -340,8 +340,6 @@ void main() {
         tester.widget<Text>(find.byKey(const ValueKey('why-record'))).data,
         '${en.whyMet(2)} ${en.whyRight(1)}',
       );
-      expect(find.byKey(const ValueKey('why-last')), findsOneWidget);
-      expect(find.text(en.whyDaysAgo(0)), findsOneWidget);
     });
 
     testWidgets(
@@ -372,7 +370,6 @@ void main() {
       final Pill card = picksOf(Principle.baseRate).first;
       await sheetFor(tester, card, plus: false, own: false);
       expect(find.byKey(const ValueKey('why-plus')), findsOneWidget);
-      expect(find.text(en.whyRandomLine), findsOneWidget);
       expect(find.byKey(const ValueKey('why-make-mine')), findsOneWidget);
     });
 

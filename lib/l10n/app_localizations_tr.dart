@@ -9861,4 +9861,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get skillsPickLine => 'Neyde daha iyi olmak istediğini seç.';
+
+  @override
+  String get sixthMore => 'Beşte bitmiyor.';
+
+  @override
+  String get sixthMoreLine =>
+      'Keşfet’te yeni kartlar, oyunlar ve kitaplar seni bekliyor.';
 }

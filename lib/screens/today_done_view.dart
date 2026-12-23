@@ -142,8 +142,8 @@ class TodayDoneView extends StatefulWidget {
   /// filled by its picture to the foot; 125 is a quarter taller where the
   /// phone has the room, with empty ground under a drawn card's picture.
   static const RemoteNumber kTallMost = RemoteNumber(
-    'done.tallMost',
-    fallback: 125,
+    'done.cardTall',
+    fallback: 111,
     min: 100,
     max: 125,
   );
@@ -153,7 +153,7 @@ class TodayDoneView extends StatefulWidget {
   /// height, 21 December 2026).
   static const RemoteNumber kFlipHeight = RemoteNumber(
     'done.flipHeight',
-    fallback: 61,
+    fallback: 45,
     min: 37,
     max: 90,
   );
@@ -171,7 +171,7 @@ class TodayDoneView extends StatefulWidget {
   /// [width] by [height], and the picture's scale.
   static (double, double) printedFlip(double width, double height) {
     final bool shelf = atShelf(width, height);
-    final double aspect = shelf ? WebThumbs.shelfAspect : WebThumbs.aspect;
+    final double aspect = shelf ? WebThumbs.posterAspect : WebThumbs.aspect;
     final double tall = math.min(height, width / aspect);
     final double k = tall * aspect / 366;
     final double fill = fillFor(width, height);
@@ -202,7 +202,7 @@ class TodayDoneView extends StatefulWidget {
   /// where the deck's taller picture is shown or the card is no taller.
   static double fillFor(double width, double height) {
     if (!atShelf(width, height)) return 1;
-    return (height * WebThumbs.shelfAspect / width).clamp(
+    return (height * WebThumbs.posterAspect / width).clamp(
       1.0,
       math.max(1.0, kFillMost.value / 100),
     );
@@ -273,7 +273,7 @@ class TodayDoneView extends StatefulWidget {
   /// [width] by [height]: its headline and its gaps are shares of it
   /// (docs/cards/kit/astute-card.css).
   static double pageTall(double width, double height) =>
-      366 / (atShelf(width, height) ? WebThumbs.shelfAspect : WebThumbs.aspect);
+      366 / (atShelf(width, height) ? WebThumbs.posterAspect : WebThumbs.aspect);
 
   /// A drawn card's headline on a card [width] by [height], in points.
   static double headOf(double width, double height) =>
@@ -385,6 +385,17 @@ class TodayDoneView extends StatefulWidget {
   /// Whether the day's own card follows the five on the shelf ([DayCard]).
   static bool get dayCardOn => share == ShareDayPick.d;
 
+  /// 1: the card with the rim of every colour always closes the shelf, on
+  /// either plan, whether or not it was dealt after the fifth: the day does
+  /// not end at five (owner, 23 December 2026). 0: only on the free plan, and
+  /// never on a day it was dealt after the five.
+  static const RemoteNumber kSixthAlways = RemoteNumber(
+    'done.sixthAlways',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
   /// How many cards [app]'s shelf holds: the day's cards, the day's own
   /// card where it is tried, and the offer on the free plan, where three of
   /// the five came at random; never on Astute+, so nobody is sold what they
@@ -393,7 +404,7 @@ class TodayDoneView extends StatefulWidget {
   static int countOf(AppState app) =>
       app.todaysDeck.length +
       (dayCardOn ? 1 : 0) +
-      (app.isPlus || app.sixthDealtToday ? 0 : 1);
+      (kSixthAlways.value == 0 && (app.isPlus || app.sixthDealtToday) ? 0 : 1);
 
   /// The colour the tab glows in with the card at [at] in front: a card's
   /// own; the day's card's, that of the card its picture sets large; and
@@ -416,7 +427,12 @@ class TodayDoneView extends StatefulWidget {
     this.heading,
     this.asideQuiet = false,
     this.onSeeAgain,
+    this.onExplore,
   });
+
+  /// Where the last card leads on Astute+, which has nothing to be sold: to
+  /// Explore.
+  final VoidCallback? onExplore;
 
   /// Opens the five again inside Today, under which the tab bar stays; null
   /// opens them in the viewer over the app ([openTodaysFive]).
@@ -1266,7 +1282,10 @@ class _TodayDoneViewState extends State<TodayDoneView>
       key: const ValueKey('shelf-magic'),
       width: _cardWidth,
       height: _cardHeight,
-      child: SixthCard(app: app, onAction: _sell),
+      child: SixthCard(
+        app: app,
+        onAction: app.isPlus ? (widget.onExplore ?? () {}) : _sell,
+      ),
     );
   }
 }
@@ -1482,7 +1501,7 @@ class _CardFace extends StatelessWidget {
                   // the grey's ink, as a photo still coming sits under its post's
                   // own buttons.
                   waiting: _PictureControls(
-                    aspect: atShelf ? WebThumbs.shelfAspect : WebThumbs.aspect,
+                    aspect: atShelf ? WebThumbs.posterAspect : WebThumbs.aspect,
                     saved: saved,
                     ink: p.ink.withValues(alpha: p.isDark ? 0.55 : 0.5),
                     onSave: onSave,
@@ -1521,7 +1540,7 @@ class _CardFace extends StatelessWidget {
                       Positioned.fill(
                         child: _PictureControls(
                           aspect: atShelf
-                              ? WebThumbs.shelfAspect
+                              ? WebThumbs.posterAspect
                               : WebThumbs.aspect,
                           saved: saved,
                           // Once the page's own tag is known, so neither
@@ -1825,19 +1844,11 @@ class _DrawnFlip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (double printed, double k) = TodayDoneView.printedFlip(width, height);
     final double middle = TodayDoneView.flipMiddle(width, height);
     // This is drawn inside the picture's own scale, which [fill] undoes.
     return Positioned.fill(
       child: Stack(
         children: [
-          Positioned(
-            left: 16 * k / fill,
-            bottom: (printed - 10 * k) / fill,
-            width: 240 * k / fill,
-            height: 20 * k / fill,
-            child: ColoredBox(color: ground),
-          ),
           Positioned(
             left: TodayDoneView.kWordsMargin.value * scale / fill,
             bottom: (middle - edge - 15 * scale) / fill,

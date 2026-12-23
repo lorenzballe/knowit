@@ -62,7 +62,7 @@ function draw() {
   Kit.mk('circle', {cx: NECTAR[0], cy: NECTAR[1], r: 13, fill: '#ffd23f', stroke: ink, 'stroke-width': 2}, g);
   Kit.mk('path', {d: `M${BLOOD[0]} ${BLOOD[1] - 36} Q${BLOOD[0] - 22} ${BLOOD[1] - 4} ${BLOOD[0] - 22} ${BLOOD[1] + 8} A22 22 0 0 0 ${BLOOD[0] + 22} ${BLOOD[1] + 8} Q${BLOOD[0] + 22} ${BLOOD[1] - 4} ${BLOOD[0]} ${BLOOD[1] - 36} Z`, fill: '#c81d2a', stroke: ink, 'stroke-width': 2}, g);
   Kit.mk('path', {d: `M${BLOOD[0] - 10} ${BLOOD[1] + 6} Q${BLOOD[0] - 10} ${BLOOD[1] + 16} ${BLOOD[0] - 1} ${BLOOD[1] + 19}`, fill: 'none', stroke: '#ffffff', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .7}, g);
-  lbl(NECTAR[0], 396, 'NECTAR'); lbl(BLOOD[0], 396, 'BLOOD');
+  lbl(NECTAR[0], 402, 'NECTAR'); lbl(BLOOD[0], 402, 'BLOOD');
 
   }
   // Her, large: legs, wings, the mouth that drinks both, the belly that fills.
@@ -89,7 +89,7 @@ function draw() {
   // Before the guess the two plates breathe; a tap anywhere on a plate is the guess.
   const rings = {};
   if (!over) for (const [k, [x, y]] of [['nectar', NECTAR], ['blood', BLOOD]]) {
-    rings[k] = Kit.mk('circle', {cx: x, cy: y, r: DISH + 7, fill: 'none', stroke: ink, 'stroke-width': 2.4, 'stroke-dasharray': '6 6', opacity: said ? 0 : .75}, g);
+    rings[k] = Kit.mk('circle', {cx: x, cy: y, r: DISH + 5, fill: 'none', stroke: ink, 'stroke-width': 2.4, 'stroke-dasharray': '6 6', opacity: said ? 0 : .75}, g);
     Kit.mk('circle', {cx: x, cy: y, r: DISH + 14, fill: 'transparent', class: 'hit', 'data-k': k}, g);
   }
   if (said && plates[said]) plates[said].setAttribute('stroke-width', 5);

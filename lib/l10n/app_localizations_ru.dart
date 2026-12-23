@@ -10658,4 +10658,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get skillsPickLine => 'Выбери, в чём хочешь стать лучше.';
+
+  @override
+  String get sixthMore => 'На пяти всё не заканчивается.';
+
+  @override
+  String get sixthMoreLine => 'В «Обзоре» ждут новые карточки, игры и книги.';
 }

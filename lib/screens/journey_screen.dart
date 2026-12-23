@@ -150,6 +150,24 @@ class JourneyScreen extends StatefulWidget {
     max: 20,
   );
 
+  /// 1: the wheel of the twenty subjects in their colours, with how far each
+  /// has been read, stands over the subjects' levels; 0: the levels alone.
+  static const RemoteNumber kWheel = RemoteNumber(
+    'journey.wheel',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
+  /// 1: the coach's box wears the thin edge of every colour, as what is
+  /// Astute+'s does (the card after the fifth); 0: a plain panel.
+  static const RemoteNumber kCoachRim = RemoteNumber(
+    'journey.coachRim',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
   /// The tests of the chapters only the whole journey has ask for it here.
   @visibleForTesting
   static bool debugWhole = false;
@@ -342,10 +360,14 @@ class _JourneyScreenState extends State<JourneyScreen> {
         _Chapter(
           title: whole ? l.journeyChapterLevels : l.journeyChapterKnow,
           veil: veil,
-          child: SubjectLevelRows(
-            app: app,
-            first: whole ? null : JourneyScreen.kSubjects.value,
-          ),
+          child: _Stack([
+            if (!whole && JourneyScreen.kWheel.value == 1)
+              _SubjectsTile(app: app, record: record),
+            SubjectLevelRows(
+              app: app,
+              first: whole ? null : JourneyScreen.kSubjects.value,
+            ),
+          ]),
         ),
       ],
       if (cardAiOn(app, language)) ...[
