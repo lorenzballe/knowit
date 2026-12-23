@@ -2539,20 +2539,20 @@ void main() {
     // store shows the plans as sold; a store build shows only the store's
     // (paywall_doors_test).
     expect(find.text('14-day free trial'), findsOneWidget);
-    expect(find.text('€29,99/yr'), findsOneWidget);
-    expect(find.text('Try 14 days free, then €29,99/yr'), findsOneWidget);
+    expect(find.text('€44,99/yr'), findsOneWidget);
+    expect(find.text('Try 14 days free, then €44,99/yr'), findsOneWidget);
     expect(find.textContaining('and pay nothing'), findsWidgets);
     expect(find.textContaining('Today · all of Astute+'), findsNothing);
 
     // The saving is worked out from the two prices rather than asserted.
-    expect(find.text('SAVE 37%'), findsOneWidget);
+    expect(find.text('SAVE 62%'), findsOneWidget);
 
     // The month has no free days, so it does not promise any: the button
     // only goes on, and the line over it says cancel any time.
     await tester.tap(find.text('Monthly'));
     await _settle(tester);
     expect(find.text('Continue'), findsOneWidget);
-    expect(find.text('Try 14 days free, then €29,99/yr'), findsNothing);
+    expect(find.text('Try 14 days free, then €44,99/yr'), findsNothing);
     expect(find.text('Cancel any time'), findsOneWidget);
   });
 

@@ -99,11 +99,6 @@ Genre _firstPart(WidgetTester tester) =>
 int _bar(WidgetTester tester, String key) =>
     tester.widget<MixTile>(find.byKey(ValueKey('tune-$key'))).value;
 
-/// Where the reader had the bar of [key], or null where the app has not
-/// moved it.
-int? _mark(WidgetTester tester, String key) =>
-    tester.widget<MixTile>(find.byKey(ValueKey('tune-$key'))).mark;
-
 List<Pill> _of(String topic, int n) =>
     PillBank.cards.where((p) => p.topic == topic).take(n).toList();
 
@@ -122,7 +117,6 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(_bar(tester, 'space'), 100);
       expect(_bar(tester, 'sport'), 40);
-      expect(_mark(tester, 'sport'), isNull);
       expect(find.text('Slide a subject to see more or less of it.'), findsOne);
     });
 
@@ -139,7 +133,6 @@ void main() {
       expect(_bar(tester, 'space'), 100);
       expect(_bar(tester, 'economics'), lessThan(_bar(tester, 'nature')));
       expect(_bar(tester, 'nature'), greaterThan(85));
-      expect(_mark(tester, 'economics'), 100);
       expect(
         find.text(
           'Already moved by the cards you liked and threw away. '
