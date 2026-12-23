@@ -40,8 +40,8 @@ void main() {
   });
   final String out = Platform.environment['SHOTS'] ?? 'shots';
   testWidgets('first run', (tester) async {
-    tester.view.physicalSize = const Size(402, 874) * 2;
-    tester.view.devicePixelRatio = 2;
+    tester.view.physicalSize = const Size(390, 844) * 3;
+    tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final app = (await tester.runAsync(() => readyApp({})))!;
     // The app's icon on the notification, decoded ahead of the first picture.

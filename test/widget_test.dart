@@ -3103,26 +3103,23 @@ void main() {
       expect(painted(), kSpectrum);
     });
 
-    testWidgets('the card after the fifth, dealt after the five, is not met '
-        'again on the shelf', (tester) async {
+    testWidgets('the card after the fifth, dealt after the five, still '
+        'closes the shelf', (tester) async {
       SharedPreferences.setMockInitialValues(_installed());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       await finish(tester);
       expect(find.byKey(const ValueKey('shelf-magic')), findsNothing);
       await toTheSixth(tester);
-      // Past the fifth there is nothing: the shelf stops on it, as on
-      // Astute+, and no dot stands for an offer.
-      _expectAtFront(tester, 5);
-      expect(find.byKey(const ValueKey('shelf-magic')), findsNothing);
-      expect(find.bySemanticsLabel('ASTUTE+'), findsNothing);
-      // Opened again the same evening, still the five.
+      // Past the fifth the card with every colour closes the shelf, dealt
+      // already or not (owner, 23 December 2026).
+      expect(find.byKey(const ValueKey('shelf-magic')), findsOneWidget);
+      // Opened again the same evening, still there.
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       await toTheSixth(tester);
-      _expectAtFront(tester, 5);
-      expect(find.byKey(const ValueKey('shelf-magic')), findsNothing);
+      expect(find.byKey(const ValueKey('shelf-magic')), findsOneWidget);
     });
 
     testWidgets('the shelf ends on the card that offers the rest of the day, '
@@ -3167,7 +3164,7 @@ void main() {
       expect(find.byKey(const ValueKey('shelf-magic')), findsOneWidget);
     });
 
-    testWidgets('with Astute+ the shelf holds the five and nothing to sell', (
+    testWidgets('with Astute+ the shelf closes on the card with every colour', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues(_installed(plus: true));
@@ -3176,9 +3173,8 @@ void main() {
       await finish(tester);
       _expectAtFront(tester, 1);
       await toTheSixth(tester);
-      // Past the fifth there is nothing: the shelf stops on it.
-      _expectAtFront(tester, 5);
-      expect(find.byKey(const ValueKey('shelf-magic')), findsNothing);
+      // Past the fifth, on either plan: the day does not end at five.
+      expect(find.byKey(const ValueKey('shelf-magic')), findsOneWidget);
     });
 
     testWidgets('a tap turns the front card over, and back', (tester) async {

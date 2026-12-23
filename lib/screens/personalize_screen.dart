@@ -385,7 +385,6 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         final Widget scene = _NudgeScene(
           moment: _moment(shown),
           time: clockTime(context, PersonalAnswers.timeOf(shown)),
-          settled: _when != null,
         );
         final Widget choices = IntrinsicHeight(
           child: Row(
@@ -1619,12 +1618,10 @@ class _NudgeScene extends StatelessWidget {
   const _NudgeScene({
     required this.moment,
     required this.time,
-    required this.settled,
   });
 
   final ReminderMoment moment;
   final String time;
-  final bool settled;
 
   /// Where on the day's arc the hour stands.
   double get _sky => switch (moment) {
@@ -1721,11 +1718,7 @@ class _NudgeScene extends StatelessWidget {
                           ),
                         ),
                       ),
-                      AnimatedOpacity(
-                        opacity: settled ? 1 : 0.9,
-                        duration: turn,
-                        child: const _GlassNote(),
-                      ),
+                      const _GlassNote(),
                     ],
                   ),
                 ),
@@ -1916,7 +1909,9 @@ class _GlassNote extends StatelessWidget {
       child: Row(
         children: [
           ExcludeSemantics(
-            child: ClipRRect(
+            child: CustomPaint(
+              foregroundPainter: const _GlassRim(9.5),
+              child: ClipRSuperellipse(
               borderRadius: BorderRadius.circular(9.5),
               child: Image.asset(
                 'assets/brand/mark-light.png',
@@ -1924,6 +1919,7 @@ class _GlassNote extends StatelessWidget {
                 height: 38,
                 fit: BoxFit.cover,
                 filterQuality: FilterQuality.medium,
+              ),
               ),
             ),
           ),
@@ -1980,8 +1976,8 @@ class _GlassNote extends StatelessWidget {
   }
 }
 
-/// The light along the edge of the glass: brightest at two opposite corners,
-/// as it falls on the phone's own.
+/// The light along the edge of the glass: a hairline, bright along the
+/// top, softer at the foot and all but gone at the sides, as on the phone.
 class _GlassRim extends CustomPainter {
   const _GlassRim(this.radius);
 
@@ -1989,22 +1985,22 @@ class _GlassRim extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final Rect all = (Offset.zero & size).deflate(0.4);
+    final Rect all = (Offset.zero & size).deflate(0.25);
     canvas.drawRSuperellipse(
       RSuperellipse.fromRectAndRadius(all, Radius.circular(radius)),
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8
+        ..strokeWidth = 0.5
         ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
           colors: [
-            Color(0x73FFFFFF),
-            Color(0x33FFFFFF),
-            Color(0x33FFFFFF),
-            Color(0x73FFFFFF),
+            Color(0x99FFFFFF),
+            Color(0x24FFFFFF),
+            Color(0x24FFFFFF),
+            Color(0x66FFFFFF),
           ],
-          stops: [0, 0.3, 0.7, 1],
+          stops: [0, 0.28, 0.72, 1],
         ).createShader(all),
     );
   }
