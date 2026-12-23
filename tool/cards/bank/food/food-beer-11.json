@@ -9,6 +9,7 @@
   "question": "Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?",
   "answer": "The large glass of wine: about 3.3 units, against 2.8 for a pint of lager and 1 for a single shot. A UK unit is 10 ml of pure alcohol: millilitres times percent strength, divided by 1,000. A large glass is a third of a bottle; 14 units a week is barely four.",
   "move": "Count what is in the glass, not how many glasses.",
+  "ask": "How many units did I drink last week, counted by the glasses I actually used?",
   "keywords": [
     "alcohol units",
     "wine",
@@ -25,11 +26,6 @@
   "mature": false,
   "language": "en",
   "figure": "bars",
-  "source": "UK Chief Medical Officers' drinking guidelines, 2016",
-  "source_kind": "institution",
-  "reference": "UK Chief Medical Officers (2016) Low Risk Drinking Guidelines, Department of Health; units = volume in ml x ABV% / 1,000",
-  "written": "2026-10-07",
-  "ask": "How many units did I drink last week, counted by the glasses I actually used?",
   "scene": {
     "type": "rank",
     "quantity": "UK units of alcohol",
@@ -56,5 +52,10 @@
         "note": "250 ml at 13%: more than a pint, in a glass that looks smaller."
       }
     ]
-  }
+  },
+  "source": "UK Chief Medical Officers' drinking guidelines, 2016",
+  "source_kind": "institution",
+  "reference": "UK Chief Medical Officers (2016) Low Risk Drinking Guidelines, Department of Health; units = volume in ml x ABV% / 1,000",
+  "written": "2026-10-07",
+  "pick": 2
 }

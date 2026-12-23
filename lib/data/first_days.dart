@@ -44,7 +44,6 @@ import '../models/pill.dart';
 import '../remote/remote_screens.dart' show OnboardingRemote;
 import '../models/place.dart';
 import 'daily.dart';
-import 'drawn_ranks.dart';
 import 'local_cards.dart';
 import 'pill_bank.dart';
 import 'pills_repository.dart';
@@ -135,11 +134,11 @@ const List<FirstCard> kFirstDays = [
         '1935 numbers: reading runs by itself.',
   ),
   FirstCard(
-    'science-fourth-power-glow',
+    'science-feeling-heat-flow',
     day: 1,
     why:
-        'A guess with a right answer and a law behind it: a rail a little '
-        'hotter glows far more, by the fourth power. Dragged, then shown.',
+        'Two things in every room, and everybody swears one is colder. '
+        'Touched, then measured: both the same, the hand feels heat leaving.',
   ),
   // Day 2.
   FirstCard(
@@ -172,12 +171,11 @@ const List<FirstCard> kFirstDays = [
         'with its limits said.',
   ),
   FirstCard(
-    'technology-backlash-pin-hole',
+    'maths-mercator-russia',
     day: 2,
     why:
-        'Technology, with a right answer: the give in a pin and its hole, '
-        'felt with a handle. The pointer waits, then follows (Howell, '
-        'Compliant Mechanisms).',
+        'The map on every classroom wall is wrong, and it is felt with a '
+        'finger: Russia slid over Africa shrinks to its true size.',
   ),
   // Day 3.
   FirstCard(
@@ -471,8 +469,8 @@ Deal? dealOpening({
 );
 
 /// The drawings the rest of a reader's first week is dealt from
-/// ([dealFirstWeek]): the strong ones first, then the fair ones
-/// (lib/data/drawn_ranks.dart), never the weak; each shuffled for the date,
+/// ([dealFirstWeek]): the best ones first, then the good ones
+/// ([Pill.pick]), never any other; each shuffled for the date,
 /// so no two days lead with the same, and the subjects the reader claimed
 /// before the rest, as the opening has them.
 ///
@@ -511,11 +509,11 @@ List<Pill> firstWeekFor(
   }
 
   final Random rng = Random(editionOf(date) * 7907 + 13);
-  List<Pill> tier(Set<String> ids) {
+  List<Pill> tier(int pick) {
     final List<Pill> cards = [
-      for (final String id in ids.toList()..sort())
-        if (PillBank.byId(id) case final Pill p when fits(p)) p,
-    ]..shuffle(rng);
+      for (final Pill p in PillBank.cards)
+        if (p.pick == pick && fits(p)) p,
+    ]..sort((a, b) => a.id.compareTo(b.id))..shuffle(rng);
     final List<(int, Pill)> order = [...cards.indexed];
     order.sort((a, b) {
       final int byClaim = held(b.$2).compareTo(held(a.$2));
@@ -524,7 +522,7 @@ List<Pill> firstWeekFor(
     return [for (final (_, p) in order) p];
   }
 
-  return [...tier(kStrongDrawings), ...tier(kFairDrawings)];
+  return [...tier(2), ...tier(1)];
 }
 
 /// A day of the rest of the reader's first week, days four to seven: most
@@ -659,10 +657,8 @@ Deal? _dealFrom(
   picked.sort((a, b) => pool.indexOf(a).compareTo(pool.indexOf(b)));
 
   // What the opening left, from the reader's own dealer: never a card the
-  // bank marks dark or for adults on a first day, and the drawings weighed
-  // as on any day rather than as the first week weighs them — the
-  // opening's own are the drawings a first day is shown, and most of the
-  // rest are still waiting to be drawn again (ESEMPI, lesson 6).
+  // bank marks dark or for adults on a first day, and the best cards
+  // weighed as the first week weighs them.
   final int missing = slots - picked.length;
   final List<Pill> more = [];
   if (missing > 0) {
@@ -689,6 +685,7 @@ Deal? _dealFrom(
         count: missing,
         asking: max(0, askSlots - asking()),
         debatesDealt: local?.challenge is TakeASide ? 1 : 0,
+        day: 0,
       ).where((p) => !held.contains(p.id) && !unfit(p)),
     );
     // A bank too small to fill the day is no bank to open on.

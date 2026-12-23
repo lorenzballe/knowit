@@ -40,5 +40,6 @@
   "source": "Arithmetic of daily output",
   "source_kind": "arithmetic",
   "reference": "Graham, Knuth and Patashnik, Concrete Mathematics, Addison-Wesley, 1994",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

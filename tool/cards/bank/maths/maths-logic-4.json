@@ -36,5 +36,6 @@
   "source": "McGuire et al., There is no 16-clue Sudoku, 2012",
   "source_kind": "paper",
   "reference": "https://arxiv.org/abs/1201.0749",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

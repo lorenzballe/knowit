@@ -39,5 +39,6 @@
   "source": "BLS, Consumer Price Index, 2025",
   "source_kind": "statistics",
   "reference": "US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U), 2025",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

@@ -37,5 +37,6 @@
   "source": "EU Regulation 2019/1782, external power supplies",
   "source_kind": "primary_document",
   "reference": "Commission Regulation (EU) 2019/1782 laying down ecodesign requirements for external power supplies, 2019",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

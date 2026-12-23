@@ -99,6 +99,8 @@ BankBundle _withPlaces() {
     for (final (base, id, place) in _local)
       {
         ...byId[base]!,
+        // Live, whether or not the card it is copied from is still dealt.
+        'disabled': false,
         'id': id,
         'place': place,
         'question': id == 'history-fixture-modena-1'

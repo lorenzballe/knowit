@@ -29,5 +29,6 @@
   "source": "Frana, interview with Dijkstra, Commun. ACM",
   "source_kind": "primary_document",
   "reference": "https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra/",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

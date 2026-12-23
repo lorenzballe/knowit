@@ -37,5 +37,6 @@
   "source": "Unit cost from the box price",
   "source_kind": "arithmetic",
   "reference": "Pólya, How to Solve It, Princeton University Press, 1945",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

@@ -38,5 +38,6 @@
   "source": "Hardin, Science, 1968",
   "source_kind": "arithmetic",
   "reference": "Garrett Hardin, The Tragedy of the Commons, Science, 1968",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

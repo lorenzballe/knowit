@@ -40,5 +40,6 @@
   "source": "Little, Operations Research, 1961",
   "source_kind": "paper",
   "reference": "Little, A Proof for the Queuing Formula: L = λW, Operations Research 9(3), 1961",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

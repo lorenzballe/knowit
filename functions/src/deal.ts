@@ -125,48 +125,54 @@ export function setQuality(by: ReadonlyMap<string, number>): void {
 const worth = (c: Card): number => quality.get(c.id) ?? 1;
 
 /**
- * A card with a drawing — its face a page made with the card kit, to be
- * played — weighs this much more than one of words alone in its subject,
- * every day: those are the app at its best, and dealt as often as the
- * rest, only one day in two held one.
+ * What one of the bank's best cards (`pick` 2) weighs against any other of
+ * its subject, every day, and a good one (`pick` 1), as the phone's knobs `deal.best`
+ * and `deal.good` have them (lib/data/pills_repository.dart).
  */
-export const DRAWN_WEIGHT = 2;
+export const BEST_WEIGHT = 12;
+export const GOOD_WEIGHT = 6;
+/** How many times more a picked card with a drawing weighs past the first week than one of words alone (`deal.drawn`). */
+export const DRAWN_WEIGHT = 3;
 
 /** The reader's first days, counted by the days finished before them: the first impression. */
 export const SHOWCASE_DAYS = 7;
 
 /**
- * What a drawn card weighs in the reader's first [SHOWCASE_DAYS] instead:
- * enough for about three of the five to be drawn where the mix has them.
- * Dealt as on any other day, two readers in five met no drawing at all on
- * their first morning.
+ * How many times more a picked card weighs in the reader's first
+ * [SHOWCASE_DAYS]: one of words alone, and one with a drawing.
  */
-export const SHOWCASE_WEIGHT = 8;
+export const SHOWCASE_WORDS = 2;
+export const SHOWCASE_DRAWN = 6;
 
 /** Whether a card's face is a page: a drawing, a game, a slider — not words alone. */
 export const drawn = (c: Card): boolean => !!c.web && !!(c.web.page || c.web.html);
 
 /**
- * What each of [cards] weighs for being drawn or not, on the reader's [day]
- * (0 for their first), in a race among those cards: a drawn card [DRAWN_WEIGHT]
- * times one of words alone of its subject, [SHOWCASE_WEIGHT] times in the
- * first week — with the subject's cards together weighing what they did,
- * so the drawing is preferred inside a subject and the mix stays the
- * reader's. A subject with more drawings is not dealt more for having them.
+ * What each of [cards] weighs for how good it is (`pick`), on the reader's
+ * [day] (0 for their first), in a race among those cards: the best and the
+ * good many times any other of its subject, more in the first week, the
+ * drawn ones most — with the subject's cards together weighing what they
+ * did, so the good ones come first inside a subject and the mix stays the
+ * reader's. A drawing nobody picked weighs nothing by itself.
  */
-export function drawnWeights(cards: Card[], day: number | undefined): (c: Card) => number {
-  const boost = (day ?? SHOWCASE_DAYS) < SHOWCASE_DAYS ? SHOWCASE_WEIGHT : DRAWN_WEIGHT;
-  const counts = new Map<string, { all: number; drawn: number }>();
+export function cardWeights(cards: Card[], day: number | undefined): (c: Card) => number {
+  const early = (day ?? SHOWCASE_DAYS) < SHOWCASE_DAYS;
+  const raw = (c: Card): number => {
+    const pick = c.pick ?? 0;
+    if (pick <= 0) return 1;
+    const w = pick >= 2 ? BEST_WEIGHT : GOOD_WEIGHT;
+    return early ? w * (drawn(c) ? SHOWCASE_DRAWN : SHOWCASE_WORDS) : w * (drawn(c) ? DRAWN_WEIGHT : 1);
+  };
+  const sums = new Map<string, { n: number; w: number }>();
   for (const c of cards) {
-    const n = counts.get(c.topic) ?? { all: 0, drawn: 0 };
-    n.all++;
-    if (drawn(c)) n.drawn++;
-    counts.set(c.topic, n);
+    const s = sums.get(c.topic) ?? { n: 0, w: 0 };
+    s.n++;
+    s.w += raw(c);
+    sums.set(c.topic, s);
   }
   return (c: Card) => {
-    const n = counts.get(c.topic);
-    const share = n && n.all > 0 ? n.drawn / n.all : 0;
-    return (drawn(c) ? boost : 1) / (share * boost + 1 - share);
+    const s = sums.get(c.topic);
+    return s && s.w > 0 ? (raw(c) * s.n) / s.w : raw(c);
   };
 }
 
@@ -235,7 +241,7 @@ export function dealOwn(bank: Bank, profile: Profile, weights: Record<string, nu
   for (const c of pool) tiers[tierOf(c)].push(c);
 
   const ordered = tiers.map((tier) => {
-    const drawing = drawnWeights(tier, o.day);
+    const drawing = cardWeights(tier, o.day);
     const keyedCards = tier.map((c) => {
       const recent = c.strand && profile.recentStrands.has(c.strand) ? RECENT_STRAND_WEIGHT : 1;
       const w = (weights[c.topic] ?? (Object.keys(weights).length === 0 ? 1 : 0)) * fit(c, profile.levels[c.topic]) * leanOf(c, profile.taste) * recent * drawing(c) * worth(c);
@@ -419,12 +425,12 @@ export function dealRandom(bank: Bank, profile: Profile, o: RandomOptions): Card
     return read + 3;
   };
   // Inside a tier, the exponential race on the mix alone — and inside a
-  // subject a drawn card ahead of words alone, which is the card, not the reader.
+  // subject a good card ahead of the others, which is the card, not the reader.
   const even = Object.keys(profile.mix).length === 0;
   const tiers: { key: number; c: Card }[][] = Array.from({ length: 8 }, () => []);
   const tierCards: Card[][] = Array.from({ length: 8 }, () => []);
   for (const c of pool) tierCards[tierOf(c)].push(c);
-  const drawing = tierCards.map((cards) => drawnWeights(cards, o.day));
+  const drawing = tierCards.map((cards) => cardWeights(cards, o.day));
   for (const c of pool) {
     const w = (even ? 1 : profile.mix[c.topic] ?? 0) * drawing[tierOf(c)](c) * worth(c);
     const u = Math.max(1e-12, Math.min(1, next()));

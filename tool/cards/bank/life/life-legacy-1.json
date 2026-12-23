@@ -40,5 +40,6 @@
   "source": "Coop, How many genetic ancestors, 2013",
   "source_kind": "arithmetic",
   "reference": "Coop, How many genetic ancestors do I have?, gcbias blog, 2013",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

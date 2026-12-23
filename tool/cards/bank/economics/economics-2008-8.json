@@ -40,5 +40,6 @@
   "source": "Lehman Brothers, Form 10-K, fiscal 2007",
   "source_kind": "company",
   "reference": "Lehman Brothers Holdings Inc., Annual Report on Form 10-K for the fiscal year ended 30 November 2007, 2008",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

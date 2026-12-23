@@ -58,5 +58,6 @@
   "source": "CDC, Facts About Chlorine; NHS, bleach safety",
   "source_kind": "institution",
   "reference": "https://emergency.cdc.gov/agent/chlorine/basics/facts.asp",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

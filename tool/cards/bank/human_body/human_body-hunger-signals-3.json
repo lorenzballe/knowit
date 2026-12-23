@@ -39,5 +39,6 @@
   "source": "Hall et al., Cell Metabolism, 2019",
   "source_kind": "paper",
   "reference": "Hall KD, Ayuketah A, Brychta R et al., Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake, Cell Metabolism, 2019",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

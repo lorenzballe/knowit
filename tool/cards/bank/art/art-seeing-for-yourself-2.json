@@ -26,10 +26,6 @@
   "mature": false,
   "language": "en",
   "figure": "none",
-  "source": "Smith & Smith, 2001; Roberts, 2013",
-  "source_kind": "institution",
-  "reference": "Smith & Smith, Spending Time on Art, Empirical Studies of the Arts 19(2), 2001, doi:10.2190/5MQM-59JH-X21R-JN5J; Roberts, The Power of Patience, Harvard Magazine, 2013",
-  "written": "2026-10-06",
   "scene": {
     "type": "hold",
     "what": "One look at a painting, the Met",
@@ -44,5 +40,10 @@
         "seconds": 10
       }
     ]
-  }
+  },
+  "source": "Smith & Smith, 2001; Roberts, 2013",
+  "source_kind": "institution",
+  "reference": "Smith & Smith, Spending Time on Art, Empirical Studies of the Arts 19(2), 2001, doi:10.2190/5MQM-59JH-X21R-JN5J; Roberts, The Power of Patience, Harvard Magazine, 2013",
+  "written": "2026-10-06",
+  "pick": 2
 }

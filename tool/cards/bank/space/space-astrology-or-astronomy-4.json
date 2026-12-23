@@ -56,5 +56,6 @@
   "source": "NASA Planetary Fact Sheet; Kepler, 1596",
   "source_kind": "institution",
   "reference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (sidereal periods: Jupiter 4,332.59 days, Saturn 10,759.22 days); Kepler, Mysterium Cosmographicum, 1596, great-conjunction trigon figure",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

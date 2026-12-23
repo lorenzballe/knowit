@@ -26,10 +26,6 @@
   "mature": false,
   "language": "en",
   "figure": "none",
-  "source": "Falk & Konold, Psychological Review, 1997",
-  "source_kind": "paper",
-  "reference": "Falk & Konold, Making sense of randomness: implicit encoding as a basis for judgment, Psychological Review 104:301–318, 1997, doi:10.1037/0033-295x.104.2.301",
-  "written": "2026-09-26",
   "scene": {
     "type": "slider",
     "control": "Songs played",
@@ -178,5 +174,10 @@
         "text": "30 songs: 95%. A playlist with no pairs is the suspicious one."
       }
     ]
-  }
+  },
+  "source": "Falk & Konold, Psychological Review, 1997",
+  "source_kind": "paper",
+  "reference": "Falk & Konold, Making sense of randomness: implicit encoding as a basis for judgment, Psychological Review 104:301–318, 1997, doi:10.1037/0033-295x.104.2.301",
+  "written": "2026-09-26",
+  "pick": 2
 }

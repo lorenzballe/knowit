@@ -33,5 +33,6 @@
   "figure": "none",
   "source": "Contested question in preventive medicine",
   "source_kind": "paper",
-  "reference": "Welch & Black, Overdiagnosis in Cancer, Journal of the National Cancer Institute, 2010"
+  "reference": "Welch & Black, Overdiagnosis in Cancer, Journal of the National Cancer Institute, 2010",
+  "disabled": true
 }

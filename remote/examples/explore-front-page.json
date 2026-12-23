@@ -4,7 +4,7 @@
     {
       "id": "front-lead",
       "block": "front-lead",
-      "source": {"ids": ["space-expansion-8"]}
+      "source": {"ids": ["space-asteroid-risk-2"]}
     },
     {
       "id": "front-columns",
@@ -30,7 +30,7 @@
     {
       "id": "front-puzzle",
       "block": "front-puzzle",
-      "source": {"ids": ["economics-education-3"]}
+      "source": {"ids": ["economics-averages-that-mislead-3"]}
     },
     {"id": "front-end", "block": "edition-end"}
   ]

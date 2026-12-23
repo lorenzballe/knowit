@@ -61,17 +61,17 @@ function build() {
   svg.innerHTML = '';
   const cell = W / N;
   const my = H * 0.58;
-  const s = Math.max(10, Math.min(cell * 0.3, (my - 3.9 * f) / 4.9));
+  const s = Math.max(8, Math.min(cell * 0.3, (my - 2.6 * f) / 4.9));
   const n = s * 0.9, d = s * 0.6, r = s * 0.9, lift = s * 2.4;
   const mt = Math.max(s * 1.1, f * 1.6);
   const seatY = my - r;
 
   // legend
-  const l1 = f * 1.1, l2 = f * 2.7;
+  const l1 = f * 1.1, l2 = l1, x2 = W - f * 6;
   Kit.mk('circle', {cx: f * 0.6, cy: l1, r: f * 0.5, fill: AC}, svg);
-  Kit.mk('text', {x: f * 1.5, y: l1, 'dominant-baseline': 'central', class: 'lbl', 'font-size': f}, svg).textContent = 'Adenosine, the tiredness molecule';
-  Kit.mk('polygon', {points: hex(f * 0.6, l2, f * 0.55), fill: CC}, svg);
-  Kit.mk('text', {x: f * 1.5, y: l2, 'dominant-baseline': 'central', class: 'lbl', 'font-size': f}, svg).textContent = 'Caffeine';
+  Kit.mk('text', {x: f * 1.5, y: l1, 'dominant-baseline': 'central', class: 'lbl', 'font-size': f}, svg).textContent = 'Adenosine: tiredness';
+  Kit.mk('polygon', {points: hex(x2, l2, f * 0.55), fill: CC}, svg);
+  Kit.mk('text', {x: x2 + f * 0.9, y: l2, 'dominant-baseline': 'central', class: 'lbl', 'font-size': f}, svg).textContent = 'Caffeine';
 
   // membrane
   Kit.mk('rect', {x: 0, y: my, width: W, height: mt, rx: mt * 0.3, class: 'ink'}, svg);

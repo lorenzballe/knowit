@@ -58,6 +58,9 @@
   "suggest.weekly": {"default": true}
  },
  "tunables": {
+  "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
+  "deal.good": {"type": "count", "default": 6, "min": 1, "max": 60},
+  "deal.drawn": {"type": "count", "default": 3, "min": 1, "max": 10},
   "push.askGapDays": {"type": "count", "default": 3, "min": 1, "max": 30},
   "push.deferralsAllowed": {"type": "count", "default": 3, "min": 1, "max": 10},
   "push.times": {

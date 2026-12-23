@@ -50,9 +50,9 @@ String detailOf(WidgetTester tester, String head) {
 }
 
 void main() {
-  final Pill pick = PillBank.cards.firstWhere(
-    (p) => p.challenge is PickOne && !p.hasPage && p.web == null,
-  );
+  // A card whose back leaves the verdict all its room: a fuller one says
+  // less of it (_Room, lib/widgets/pill_card.dart).
+  final Pill pick = PillBank.byId('art-abstraction-1')!;
   final PickOne options = pick.challenge as PickOne;
   final String wrong = options.options[(options.correct + 1) % 2];
   final AppLocalizations it = lookupAppLocalizations(const Locale('it'));

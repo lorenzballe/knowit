@@ -32,9 +32,6 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
-  "builds_on": [
-    "psychology-mnemonics-1"
-  ],
   "figure": "none",
   "source": "McDaniel & Einstein, JEP: Learning, Memory, Cognition, 1986",
   "source_kind": "paper",

@@ -73,5 +73,6 @@
   "source": "Binomial arithmetic; ONS Labour Force Survey",
   "source_kind": "arithmetic",
   "reference": "Binomial distribution: P(X >= 30) for 50 fair tosses = 0.10; 6,000 of 10,000 is 20 standard deviations from 5,000; ONS, A guide to labour market statistics: sampling variability of the unemployment rate",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

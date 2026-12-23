@@ -33,5 +33,6 @@
   },
   "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
   "reference": "https://www.youtube.com/watch?v=094y1Z2wpJg",
-  "written": "2026-11-03"
+  "written": "2026-11-03",
+  "disabled": true
 }

@@ -39,5 +39,6 @@
   "source": "Goodman & Gilman's Pharmacological Basis of Therapeutics",
   "source_kind": "reference_work",
   "reference": "Brunton, Hilal-Dandan & Knollmann (eds), Goodman & Gilman's The Pharmacological Basis of Therapeutics, 13th edition, McGraw-Hill, 2018",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

@@ -13,7 +13,10 @@ import 'package:astuto/models/pill.dart';
 /// The free cards of the shipped bank that name their page, in its order.
 List<Pill> pagedCards() => [
   for (final Pill p in PillBank.embedded.cards)
-    if (p.web?.page != null && p.hasPage) p,
+    if (p.web?.page != null &&
+        p.hasPage &&
+        !PillBank.embedded.retired.contains(p.id))
+      p,
 ];
 
 /// The shipped bank, with the cards of [ids] given a front and a back, and

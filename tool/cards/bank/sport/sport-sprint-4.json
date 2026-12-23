@@ -26,10 +26,6 @@
   "mature": false,
   "language": "en",
   "figure": "none",
-  "source": "Hymans, IAAF World Records, 2015",
-  "source_kind": "statistics",
-  "reference": "Hymans & Matrahazi, Progression of IAAF World Records, 2015 Edition, IAAF, 2015; Track & Field News, Remember Hand Timing, trackandfieldnews.com",
-  "written": "2026-10-06",
   "scene": {
     "type": "hold",
     "what": "What a hand-timed 100 m gains",
@@ -41,5 +37,10 @@
         "seconds": 0.13
       }
     ]
-  }
+  },
+  "source": "Hymans, IAAF World Records, 2015",
+  "source_kind": "statistics",
+  "reference": "Hymans & Matrahazi, Progression of IAAF World Records, 2015 Edition, IAAF, 2015; Track & Field News, Remember Hand Timing, trackandfieldnews.com",
+  "written": "2026-10-06",
+  "disabled": true
 }

@@ -36,5 +36,6 @@
   "source": "Future value of yearly savings at 7%",
   "source_kind": "arithmetic",
   "reference": "Malkiel, A Random Walk Down Wall Street, 12th edition, W. W. Norton, 2019",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "pick": 2
 }

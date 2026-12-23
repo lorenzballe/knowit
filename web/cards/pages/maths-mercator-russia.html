@@ -46,7 +46,7 @@
         <p class="big">Russia is smaller than Africa.</p>
         <p class="tally" id="tally"></p>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="Africa with Russia laid on it, shrinking from the size the map draws it to its true size, smaller than Africa. Your guess is a dashed outline."></svg></div>
-        <p class="body">Mercator draws land bigger the farther it lies from the equator. Russia lies far north, so it swells; Africa straddles the equator and stays close to true.</p>
+        <p class="body">The map stretches land the farther it lies from the equator. Russia is far north, so it swells; Africa stays close to true.</p>
         <div class="keep"><b>WHAT TO KEEP</b> On a Mercator map, distance from the equator buys size: compare countries only at the same latitude.</div>
         <div class="foot"><span class="src">Source · Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019).</span></div>
       </section>
@@ -208,7 +208,7 @@ const Turn = {
   function drawBack(anim) {
     if (tl) { tl.kill(); tl = null; }
     svg2.innerHTML = '';
-    Kit.$('tally').innerHTML = `You said <b>${r.toFixed(1)}× Africa</b>. The real Russia is <b>smaller than Africa</b>.`;
+    Kit.$('tally').innerHTML = `You said <b>${r.toFixed(1)}× Africa</b>. It is just over <b>half</b>.`;
     const {W, H} = Kit.fitSvg(svg2); fs = Math.max(12, Math.min(14, W / 27));
     const dark = darkInk();
 

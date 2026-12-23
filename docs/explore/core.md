@@ -861,7 +861,7 @@ picked by hand, larger, on every phone from the next time Explore is read:
     "subtitle": {"en": "The first time, for things you use every day",
                  "it": "La prima volta delle cose di tutti i giorni"},
     "source": {"ids": ["economics-digital-money-1", "language-false-origins-3",
-                       "music-strange-ones-2", "weird_facts-names-8",
+                       "music-rhythm-11", "weird_facts-local-bans-6",
                        "art-synthetics-6"]},
     "size": "l"
   },
@@ -963,7 +963,7 @@ A worked example, Christmas week:
     {"id": "xmas-origins", "block": "origins", "size": "l",
      "title": {"en": "Where Christmas came from", "it": "Da dove viene il Natale"},
      "source": {"ids": ["economics-digital-money-1", "language-false-origins-3",
-                        "music-strange-ones-2", "weird_facts-names-8"]}}
+                        "music-rhythm-11", "weird_facts-local-bans-6"]}}
   ],
   "themes": {"surprise": {"title": {"en": "A card under the tree"}},
              "sixty": {"off": true}}

@@ -35,5 +35,6 @@
   "source": "Tuttle et al., Pain, 2015",
   "source_kind": "paper",
   "reference": "https://journals.lww.com/pain/abstract/2015/12000/increasing_placebo_responses_over_time_in_u_s_.27.aspx",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

@@ -29,5 +29,6 @@
   "source": "Cummings et al., Diabetes, 2001",
   "source_kind": "paper",
   "reference": "Cummings DE, Purnell JQ, Frayo RS et al., A preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans, Diabetes, 2001",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

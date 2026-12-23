@@ -40,5 +40,6 @@
   "source": "Product rule of probability",
   "source_kind": "arithmetic",
   "reference": "Feller, An Introduction to Probability Theory and Its Applications, Wiley, 1968",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

@@ -29,5 +29,6 @@
   "source": "Los Angeles Times, March 2011",
   "source_kind": "news_archive",
   "reference": "Los Angeles Times, report on the digital changes to the Red Dawn remake, March 2011",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

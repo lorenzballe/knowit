@@ -40,5 +40,6 @@
   "source": "Ebbinghaus, Memory, 1885, trans. 1913",
   "source_kind": "book",
   "reference": "Ebbinghaus, Memory: A Contribution to Experimental Psychology, trans. Ruger & Bussenius, Teachers College, Columbia University, 1913",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

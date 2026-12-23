@@ -36,5 +36,6 @@
   "source": "Great Circle Mapper, London Heathrow to Los Angeles",
   "source_kind": "reference_work",
   "reference": "http://www.gcmap.com/mapui?P=LHR-LAX",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "pick": 2
 }

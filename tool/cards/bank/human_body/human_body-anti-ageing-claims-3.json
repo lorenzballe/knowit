@@ -34,5 +34,6 @@
   "source": "Bannister et al., Diabetes Obes Metab, 2014",
   "source_kind": "paper",
   "reference": "Bannister CA, Holden SE, Jenkins-Jones S et al., Can people with type 2 diabetes live longer than those without? A comparison of mortality in people initiated with metformin or sulphonylurea monotherapy and matched, non-diabetic controls, Diabetes, Obesity and Metabolism, 2014",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

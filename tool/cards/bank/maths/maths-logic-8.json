@@ -29,5 +29,6 @@
   "source": "Thomas, The four colour theorem, Georgia Tech",
   "source_kind": "reference_work",
   "reference": "https://thomas.math.gatech.edu/FC/fourcolor.html",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

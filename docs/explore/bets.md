@@ -239,7 +239,7 @@ A row of shares, a range on each, the day's slip under it.
 ```json
 {"id": "bets-range", "block": "bets-range", "size": "m", "limit": 4,
  "widths": [[5, 30], [10, 20], [20, 10]], "slip": true,
- "source": {"ids": ["art-detection-9", "economics-taxes-1", "maths-percentages-4", "medicine-placebo-9"]}}
+ "source": {"ids": ["art-detection-9", "economics-taxes-1", "maths-percentages-4", "medicine-blood-tests-2"]}}
 ```
 
 ### `bets-slip` — the bet slip (139a)
@@ -301,7 +301,7 @@ Steppers to set a number, a lock, a scale of how far off.
 
 ```json
 {"id": "number", "block": "bets-number", "size": "s", "limit": 3, "style": {"tone": "page"},
- "source": {"ids": ["art-art-and-money-3", "language-jargon-1", "medicine-resistance-7"]}}
+ "source": {"ids": ["art-art-and-money-3", "language-jargon-1", "economics-averages-that-mislead-3"]}}
 ```
 
 ### `bets-bigger` — which is bigger? (139c)
@@ -334,7 +334,7 @@ More or less than the middle, the bar halving at every step.
 
 ```json
 {"id": "closer", "block": "bets-closer", "steps": 3, "limit": 3,
- "source": {"ids": ["medicine-placebo-9", "science-insulation-9", "pop_culture-then-and-now-3"]}}
+ "source": {"ids": ["medicine-blood-tests-2", "science-why-ice-floats-2", "pop_culture-then-and-now-3"]}}
 ```
 
 ### `bets-magnitude` — orders of magnitude (139d)
@@ -348,7 +348,7 @@ A staircase of sizes: six powers of ten, or a pick's own odds.
 
 ```json
 {"id": "magnitude", "block": "bets-magnitude", "limit": 3,
- "source": {"ids": ["art-marble-3", "maths-fermi-8", "thinking-h13"]}}
+ "source": {"ids": ["economics-container-ships-9", "maths-fermi-8", "thinking-h13"]}}
 ```
 
 ### `bets-day` — the bet of the day (139e)
@@ -365,7 +365,7 @@ The day's bet, the same for everyone given the section, then more.
 
 ```json
 {"id": "day", "block": "bets-day", "size": "m", "limit": 3, "tag": true, "same": true,
- "source": {"ids": ["psychology-streaks-6", "art-detection-9", "medicine-placebo-9"]}}
+ "source": {"ids": ["psychology-streaks-6", "art-detection-9", "medicine-blood-tests-2"]}}
 ```
 
 A whole round, as one document:
@@ -417,7 +417,7 @@ when it names too few, the day's deal.
 ```json
 {"id": "three", "block": "three",
  "source": {"ids": ["art-detection-9", "psychology-streaks-6", "maths-percentages-4",
-                    "science-absolute-zero-5", "space-asteroid-risk-2"]}}
+                    "science-risk-in-numbers-3", "space-asteroid-risk-2"]}}
 ```
 
 ## What a block asks of Explore

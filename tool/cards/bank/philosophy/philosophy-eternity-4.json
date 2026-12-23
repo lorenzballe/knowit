@@ -37,5 +37,6 @@
   "source": "Krauss and Starkman, Astrophysical Journal, 2000",
   "source_kind": "paper",
   "reference": "Dyson, Time without end, Reviews of Modern Physics 51, 1979; Krauss & Starkman, Life, the Universe, and Nothing, Astrophysical Journal 531, 2000",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

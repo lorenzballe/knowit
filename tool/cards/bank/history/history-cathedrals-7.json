@@ -33,12 +33,10 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
-  "builds_on": [
-    "history-cathedrals-1"
-  ],
   "figure": "none",
   "source": "Heyman, The stone skeleton, 1966",
   "source_kind": "paper",
   "reference": "Heyman, The stone skeleton, International Journal of Solids and Structures 2, 1966, 249-279",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

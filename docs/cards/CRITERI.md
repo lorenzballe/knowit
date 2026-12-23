@@ -102,3 +102,16 @@ Queste cose spesso indicano una carta debole, ma **non sempre**. Si decide guard
 2. **Il critico**, un agente diverso dallo scrittore, rivota guardando **lo screenshot** della carta, non solo il testo. Se il voto è sotto soglia, la rimanda indietro con il motivo.
 3. **Il proprietario** vede le carte approvate nella pagina di revisione: ✅ approva, ❌ scarta, 💬 commenta. Ogni suo commento finisce in `ESEMPI.md`, così il sistema impara il suo gusto.
 4. **Dopo la pubblicazione decidono i dati** (vedi `SCOPO.md`): finite, salvate, condivise, saltate, tempo passato sopra. Una carta con buoni voti ma dati pessimi si riscrive.
+
+## Le carte migliori per prime (`pick`)
+
+Il 23 dicembre 2026 tutte le carte sono state riguardate una per una. Le brutte sono ritirate
+(`"disabled": true`, nessun file cancellato). Ogni carta viva porta il suo voto:
+
+- `"pick": 2`: tra le migliori. Chi inizia vede quasi solo queste nella prima settimana.
+- `"pick": 1`: buona. Viene prima delle altre della sua materia.
+- senza `pick`: vera e corretta, ma nessuno la aprirebbe per prima.
+
+Una carta nuova si vota solo dopo averla **guardata** (fronte e retro). Una carta con una frase
+ancora in `tool/cards/UNVERIFIED.md` non si vota: `check.py` lo rifiuta. Quanto pesano i voti si
+cambia dal server: `deal.best`, `deal.good`, `deal.drawn` (docs/REMOTE.md).

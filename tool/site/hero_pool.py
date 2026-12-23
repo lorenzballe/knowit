@@ -43,24 +43,24 @@ PAGE = ROOT / 'site' / 'index.html'
 BANK = ROOT / 'tool' / 'cards' / 'bank'
 
 IDS = [
-    'art-lost-colour-10', 'art-first-photos-7', 'art-famous-fakes-1', 'art-who-gets-in-museums-1', 'art-street-art-1',
+    'art-lost-colour-10', 'art-museums-1', 'art-famous-fakes-1', 'art-who-gets-in-museums-1', 'art-street-art-1',
     'cinema-hits-6', 'cinema-lighting-7', 'cinema-film-preservation-2',
     'economics-too-good-to-be-true-3', 'economics-loyalty-traps-3', 'economics-averages-that-mislead-2', 'economics-charm-prices-5',
     'food-emulsions-6', 'food-local-or-not-1', 'food-taste-and-smell-2', 'food-meat-2', 'food-food-waste-1',
-    'history-straight-lines-8', 'history-old-maps-8',
+    'history-straight-lines-8', 'history-clothes-1',
     'human_body-microbiome-6', 'human_body-digestion-4', 'human_body-circulation-7',
     'language-who-invents-words-2', 'language-how-they-form-5', 'language-words-that-changed-meaning-2',
     'life-starting-again-3', 'life-mornings-2', 'life-practice-that-works-3',
     'maths-paradoxes-6', 'maths-game-theory-7', 'maths-averages-6', 'maths-scaling-7',
     'medicine-hospitals-4', 'medicine-scans-1',
-    'music-frequencies-9', 'music-hooks-7', 'music-silence-3',
+    'music-frequencies-9', 'music-hooks-7', 'music-one-hit-wonders-1',
     'nature-seeing-like-an-animal-3', 'nature-unintended-fixes-2', 'nature-ants-1', 'nature-night-vision-5',
     'philosophy-ship-of-theseus-3', 'philosophy-trust-and-experts-1',
     'pop_culture-trends-3', 'pop_culture-memes-10', 'pop_culture-status-signals-1', 'pop_culture-forums-4', 'pop_culture-fast-fashion-8',
     'psychology-gut-feelings-1', 'psychology-sunk-cost-3', 'psychology-streaks-1',
     'science-averages-3', 'science-energy-1', 'science-pigments-2', 'science-optical-illusions-3', 'science-cherry-picking-2',
     'space-distances-2', 'space-light-years-10', 'space-tides-7', 'space-living-on-mars-1',
-    'sport-balls-8', 'sport-streaks-2', 'sport-set-pieces-1',
+    'sport-balls-8', 'sport-streaks-2', 'sport-pressure-2',
     'technology-refresh-rates-8', 'technology-limits-3',
     'thinking-h6', 'thinking-s1', 'thinking-z11', 'thinking-z15',
     'weird_facts-odd-fines-3', 'weird_facts-dates-10', 'weird_facts-goosebumps-4',
@@ -70,8 +70,8 @@ IDS = [
 # every day has one: one a subject at most but space, the one he asked for.
 PAGES = [
     'space-nearest-day', 'maths-coin-rotation-paradox', 'science-pinhole-sun-image',
-    'science-hanging-wheel-precession', 'thinking-noisy-tit-for-tat', 'space-dzhanibekov-flip',
-    'history-straight-ramp-waste', 'science-light-fields-in-phase',
+    'science-hanging-wheel-precession', 'nature-everest-underwater', 'space-bones-in-orbit',
+    'history-straight-ramp-waste', 'psychology-spotlight',
 ]
 
 WEB = ROOT / 'web' / 'cards'

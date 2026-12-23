@@ -81,5 +81,6 @@
   "source": "Pfeifer et al., BMC Psychology, 2022",
   "source_kind": "paper",
   "reference": "doi:10.1186/s40359-021-00695-3",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

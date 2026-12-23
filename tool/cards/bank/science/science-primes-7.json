@@ -35,5 +35,6 @@
   "source": "Littlewood, Comptes Rendus, 1914",
   "source_kind": "paper",
   "reference": "Littlewood, Sur la distribution des nombres premiers, Comptes Rendus de l'Académie des Sciences, 1914",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

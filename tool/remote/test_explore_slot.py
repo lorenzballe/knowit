@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE))
 from parts import explore  # noqa: E402
 from parts.explore_blocks import bets, slot  # noqa: E402
 
-QUIZ = ["nature-adaptation-2", "nature-ancient-trees-2", "nature-ancient-trees-8"]
+QUIZ = ["nature-adaptation-2", "nature-animal-minds-3", "nature-ancient-trees-8"]
 
 
 def check(slot_doc) -> list[str]:
@@ -60,7 +60,7 @@ class TheSlot(unittest.TestCase):
             self.assertTrue(problems)
 
     def test_cards_must_be_the_pages_and_playable(self):
-        art = next(cid for cid, (s, c) in slot.cards().items() if s == "art" and bets.daily_kind(c))
+        art = next(cid for cid, (s, c) in slot.cards().items() if s == "art" and bets.daily_kind(c) and not c.get("disabled"))
         self.assertTrue(any("never shown on nature" in p for p in pick(subject="nature", ids=[art])))
         self.assertTrue(any("no card" in p for p in pick(subject="nature", ids=["nature-nope"])))
         read = next(cid for cid, (s, c) in slot.cards().items()

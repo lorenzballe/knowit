@@ -38,5 +38,6 @@
   "source": "Avogadro constant, CODATA",
   "source_kind": "standard",
   "reference": "Tiesinga et al., CODATA recommended values of the fundamental physical constants: 2018, Reviews of Modern Physics, 2021",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

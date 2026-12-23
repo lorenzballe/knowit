@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { Bank, Card, asks, graded, editionOf, expiredOn, isSunday, localDate, localHour, shiftDate } from './bank.js';
 import { keyed, unit } from './rng.js';
 import { buildProfile, readOnboarding, readTrace, weightsOn, dayNumberOf, Event, Snapshot, TASTE_LEAN } from './profile.js';
-import { arrangeDay, commonOfEdition, dealDay, dealOwn, drawn, drawnWeights, explorerDay, ownCardsFor, questionOfEdition, DRAWN_WEIGHT, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_WEIGHT } from './deal.js';
+import { arrangeDay, commonOfEdition, dealDay, dealOwn, drawn, cardWeights, explorerDay, ownCardsFor, questionOfEdition, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_DRAWN, SHOWCASE_WORDS, BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT } from './deal.js';
 import { ALL_TIME_SEED, LIST_CARDS, LIST_READERS, Tallies, allTime, askingCards, buildGlobalExplore, buildPersonalExplore, pickedCards, topList, worthShowing } from './explore.js';
 import { search } from './search.js';
 import { ACTIVE_DAYS, KEEP_TRACE_DAYS, LAPSED_WINDOW_DAYS, SHELF_EVERY_MS, askableDate, datesToPrepare, dayDocument, hourFor, lapsedWindows } from './serve.js';
@@ -40,14 +40,14 @@ test('the hashes are the phone\'s, bit for bit', () => {
 
 test('the shelves that turn over are the phone\'s, card for card', () => {
   assert.deepEqual(pickedCards(bank, DAY, 6).map((c) => c.id), [
-    'space-expansion-8', 'sport-suits-7', 'economics-rent-7', 'weird_facts-axolotls-7', 'technology-factories-5', 'thinking-10',
+    'space-landing-sites-3', 'sport-streaks-2', 'economics-anchoring-6', 'weird_facts-local-bans-6', 'technology-backlash-pin-hole', 'thinking-h2',
   ]);
   assert.deepEqual(pickedCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-double-negatives-3', 'economics-education-3', 'nature-bees-7', 'technology-five-times-downforce', 'thinking-h13', 'medicine-resistance-7',
+    'language-spin-2', 'economics-anchoring-6', 'nature-everest-underwater', 'technology-charging-4', 'thinking-h2', 'medicine-symptoms-9',
   ]);
   // Reference values printed by askingPills (lib/data/pills_repository.dart).
   assert.deepEqual(askingCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-double-negatives-3', 'economics-averages-that-mislead-2', 'nature-bees-1', 'technology-five-times-downforce', 'thinking-h10', 'medicine-resistance-10',
+    'language-nordic-2', 'economics-averages-that-mislead-2', 'nature-everest-underwater', 'technology-charging-4', 'thinking-h12', 'medicine-placebo-4',
   ]);
 });
 
@@ -321,14 +321,18 @@ test('what was seen is never dealt again; the taste leans the draw', () => {
   for (const id of second.own) assert.ok(!first.own.includes(id));
   // A reader who loves black holes gets them first.
   const holes = Object.fromEntries(['strand:space.black_holes.event_horizons', 'strand:space.black_holes.hawking_radiation', 'strand:space.black_holes.supermassive_ones', 'genre:space.black_holes'].map((k) => [k, 0.6]));
-  // Over sixty days: a lean shows in what a reader gets over weeks, and over
-  // three a handful of cards either way is the luck of the draw.
+  // Over four readers and thirty days each: a lean shows in what readers get
+  // over weeks, and over one's a handful of cards either way is the luck of
+  // the draw, the more so as the best cards of any genre come first.
+  const plain = profileOf({ topicWeights: { space: 1 }, pickedTopics: ['space', 'thinking'] });
+  const lover = { ...plain, taste: holes };
+  const held = (ids: string[]) => ids.filter((id) => bank.byId.get(id)?.genre === 'space.black_holes').length;
   let withHoles = 0, without = 0;
-  for (let i = 0; i < 60; i++) {
-    const date = shiftDate(DAY, i);
-    const lover = { ...profileOf({ topicWeights: { space: 1 }, pickedTopics: ['space', 'thinking'] }), taste: holes };
-    withHoles += dealDay(bank, lover, date, 'r').own.filter((id) => bank.byId.get(id)?.genre === 'space.black_holes').length;
-    without += dealDay(bank, profileOf({ topicWeights: { space: 1 }, pickedTopics: ['space', 'thinking'] }), date, 'r').own.filter((id) => bank.byId.get(id)?.genre === 'space.black_holes').length;
+  for (let i = 0; i < 120; i++) {
+    const date = shiftDate(DAY, i % 30);
+    const reader = `r${Math.floor(i / 30)}`;
+    withHoles += held(dealDay(bank, lover, date, reader).own);
+    without += held(dealDay(bank, plain, date, reader).own);
   }
   assert.ok(withHoles > without, `${withHoles} > ${without}`);
 });
@@ -582,19 +586,27 @@ test('a free card is dealt like any card, its page marks it, and it is never the
 
 // ── Drawn cards: the app at its best, first ─────────────────────────────
 
-test('a drawn card weighs more inside its subject, and the subject no more than it did', () => {
+test('a picked card weighs more inside its subject, and the subject no more than it did', () => {
   const cards = bank.live.filter((c) => c.topic === 'science' || c.topic === 'music');
-  assert.ok(cards.some((c) => c.topic === 'science' && drawn(c)) && cards.some((c) => c.topic === 'science' && !drawn(c)));
-  for (const [day, boost] of [[0, SHOWCASE_WEIGHT], [SHOWCASE_DAYS - 1, SHOWCASE_WEIGHT], [SHOWCASE_DAYS, DRAWN_WEIGHT], [undefined, DRAWN_WEIGHT]] as const) {
-    const w = drawnWeights(cards, day);
+  const pickOf = (c: typeof cards[0]) => c.pick ?? 0;
+  for (const day of [0, SHOWCASE_DAYS - 1, SHOWCASE_DAYS, undefined]) {
+    const early = (day ?? SHOWCASE_DAYS) < SHOWCASE_DAYS;
+    const w = cardWeights(cards, day);
     for (const topic of ['science', 'music']) {
       const own = cards.filter((c) => c.topic === topic);
       const total = own.reduce((sum, c) => sum + w(c), 0);
-      assert.ok(Math.abs(total - own.length) < 1e-9, `${topic} on day ${day}: weighs ${total}, as its ${own.length} cards did`);
+      assert.ok(Math.abs(total - own.length) < 1e-6, `${topic} on day ${day}: weighs ${total}, as its ${own.length} cards did`);
     }
-    const d = cards.find((c) => c.topic === 'science' && drawn(c)) as typeof cards[0];
-    const plain = cards.find((c) => c.topic === 'science' && !drawn(c)) as typeof cards[0];
-    assert.ok(Math.abs(w(d) / w(plain) - boost) < 1e-9, `day ${day}: a drawing ${boost} times words alone`);
+    const science = cards.filter((c) => c.topic === 'science');
+    const plain = science.find((c) => pickOf(c) === 0) as typeof cards[0];
+    for (const [pick, base] of [[2, BEST_WEIGHT], [1, GOOD_WEIGHT]] as const) {
+      const d = science.find((c) => pickOf(c) === pick && drawn(c)) as typeof cards[0];
+      assert.ok(Math.abs(w(d) / w(plain) - base * (early ? SHOWCASE_DRAWN : DRAWN_WEIGHT)) < 1e-6, `day ${day}: pick ${pick}`);
+    }
+    const words = science.find((c) => pickOf(c) === 2 && !drawn(c)) as typeof cards[0];
+    assert.ok(Math.abs(w(words) / w(plain) - BEST_WEIGHT * (early ? SHOWCASE_WORDS : 1)) < 1e-6);
+    const dull = science.find((c) => pickOf(c) === 0 && drawn(c)) as typeof cards[0];
+    assert.equal(w(dull), w(plain), 'a drawing weighs nothing by itself');
   }
 });
 

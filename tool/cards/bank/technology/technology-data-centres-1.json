@@ -60,5 +60,6 @@
   "source": "Dean, LADIS keynote, 2009",
   "source_kind": "company",
   "reference": "Dean, Designs, Lessons and Advice from Building Large Distributed Systems, LADIS keynote, 2009",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

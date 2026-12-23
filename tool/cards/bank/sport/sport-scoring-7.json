@@ -37,5 +37,6 @@
   "source": "IAAF Scoring Tables for Combined Events",
   "source_kind": "standard",
   "reference": "International Association of Athletics Federations, Scoring Tables for Combined Events, 2001",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

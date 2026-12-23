@@ -125,9 +125,9 @@ class SectionTest(unittest.TestCase):
         self.assertTrue(check("shape-fold", style=[]))
 
     def test_codes_name_cards_of_the_bank_and_countries_in_capitals(self):
-        self.assertEqual(check("shape-stamp", codes={"sport-formations-3": "HU"}), [])
+        self.assertEqual(check("shape-stamp", codes={"sport-diet-11": "HU"}), [])
         self.assertTrue(check("shape-stamp", codes={"no-such-card": "HU"}))
-        self.assertTrue(check("shape-stamp", codes={"sport-formations-3": "hu"}))
+        self.assertTrue(check("shape-stamp", codes={"sport-diet-11": "hu"}))
         self.assertTrue(check("shape-postcard", codes=["HU"]))
 
     def test_an_order_is_given_or_years(self):

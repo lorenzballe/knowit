@@ -30,5 +30,6 @@
   "source": "ISO 3632-2, Saffron test methods",
   "source_kind": "standard",
   "reference": "ISO 3632-2:2010, Spices — Saffron (Crocus sativus L.) — Part 2: Test methods, 2010",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

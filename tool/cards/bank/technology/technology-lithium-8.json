@@ -41,5 +41,6 @@
   "source": "US DOE and EPA, fueleconomy.gov",
   "source_kind": "institution",
   "reference": "https://www.fueleconomy.gov/feg/atv.shtml",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

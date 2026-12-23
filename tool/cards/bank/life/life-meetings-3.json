@@ -39,5 +39,6 @@
   "source": "Cost of a weekly meeting",
   "source_kind": "arithmetic",
   "reference": "Rogelberg, The Surprising Science of Meetings, Oxford University Press, 2019",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

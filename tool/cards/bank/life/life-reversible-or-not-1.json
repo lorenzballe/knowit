@@ -29,5 +29,6 @@
   "source": "Bezos, letter to Amazon shareholders, 2015",
   "source_kind": "primary_document",
   "reference": "Bezos, 2015 Letter to Shareholders, Amazon.com Inc., 2016",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

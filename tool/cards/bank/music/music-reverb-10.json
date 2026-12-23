@@ -35,9 +35,6 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
-  "builds_on": [
-    "music-reverb-3"
-  ],
   "figure": "none",
   "source": "Gardner, JAES, 1995",
   "source_kind": "paper",

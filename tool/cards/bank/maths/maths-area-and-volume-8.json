@@ -29,5 +29,6 @@
   "source": "Rorres, Archimedes' tomb, on Cicero",
   "source_kind": "reference_work",
   "reference": "https://math.nyu.edu/Archimedes/Tomb/Cicero.html",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

@@ -23,7 +23,7 @@
       <div id="ctl"><span class="lab">Win: <b id="wv">$10</b></span><input data-drag id="win" type="range" min="10" max="40" step="1" value="10" aria-label="Amount you could win"></div>
     </div>
     <p class="say" id="say">A coin flip: lose $10 or win more. Drag the win up until the bet feels fair.</p>
-    <div id="why" class="gone"><p class="body">Losses are felt much more intensely than gains. Most people weight a loss around twice as heavily, so an even 50/50 bet feels bad. It varies: one person in the video wanted about $100 to risk $10.</p></div>
+    <div id="why" class="gone"><p class="body">Losses are felt much more intensely than gains. Most people weight a loss around twice as heavily, so an even 50/50 bet feels bad.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A loss weighs about twice a gain, so we turn down good bets.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Would You Take This Bet?” (YouTube, 2015)</span></div>
   </div>
@@ -66,7 +66,6 @@ function render(){
   g.R.lab.textContent = 'WIN $' + st.x;
   g.R.sub.textContent = 'feels +$' + st.x;
   g.ver.textContent = verdict(st.x);
-  g.ver.setAttribute('fill', st.x < 20 ? LOSS : st.x === 20 ? 'var(--k)' : GAIN);
 }
 
 Kit.onShow.card = () => {
@@ -78,7 +77,7 @@ Kit.onShow.card = () => {
   const pw = L*0.8, bw = pw*0.78, u = s*0.85/40;
   const mk = (t, a, p) => Kit.mk(t, a, p || svg);
   const g = {};
-  g.ver = mk('text', {x: cx, y: f*1.1, 'text-anchor': 'middle', 'font-family': 'var(--display)', 'font-weight': 700, 'font-size': f*1.15});
+  g.ver = mk('text', {x: cx, y: f*1.1, 'text-anchor': 'middle', 'font-family': 'var(--display)', 'font-weight': 700, 'font-size': f*1.15, fill: 'var(--k)'});
   // fulcrum
   mk('path', {d: `M${cx},${cy}L${cx - L*.16},${H*.9}L${cx + L*.16},${H*.9}Z`, fill: 'var(--k)', opacity: .85});
   mk('rect', {x: cx - L*.3, y: H*.9, width: L*.6, height: Math.max(4, H*.02), rx: 3, fill: 'var(--k)'});
@@ -101,6 +100,8 @@ Kit.onShow.card = () => {
   g.tA = tx('#fff'); g.tA.textContent = '$10';
   g.tB = tx('#fff'); g.tB.textContent = '+ sting';
   g.tG = tx('#fff');
+  // Too short a drawing for words inside the notes: the names under the pans say them.
+  if (10*u*.7 < 9) for (const t of [g.tA, g.tB, g.tG]) t.remove();
   D = {cx, cy, L, s, pw, bw, u, f, g};
   render();
 };

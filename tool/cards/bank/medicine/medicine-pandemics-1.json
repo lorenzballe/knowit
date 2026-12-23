@@ -38,5 +38,6 @@
   "source": "Doubling arithmetic",
   "source_kind": "arithmetic",
   "reference": "Bartlett, The Essential Exponential for the Future of Our Planet, University of Nebraska, 2004",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

@@ -33,5 +33,6 @@
   "source": "WHO, Controlled temperature chain roadmap, 2017",
   "source_kind": "institution",
   "reference": "World Health Organization, Controlled Temperature Chain: Strategic Roadmap for Priority Vaccines 2017–2020, 2017",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

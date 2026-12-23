@@ -40,5 +40,6 @@
   "source": "Met Office, UK climate averages, London",
   "source_kind": "statistics",
   "reference": "Met Office, UK climate averages 1991–2020, London, annual rainfall",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

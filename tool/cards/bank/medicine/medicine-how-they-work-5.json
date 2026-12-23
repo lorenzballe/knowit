@@ -40,5 +40,6 @@
   "source": "Fine, Eames & Heymann, Clinical Infectious Diseases, 2011",
   "source_kind": "paper",
   "reference": "Fine, Eames & Heymann, Herd immunity: a rough guide, Clinical Infectious Diseases, 2011, doi:10.1093/cid/cir007",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

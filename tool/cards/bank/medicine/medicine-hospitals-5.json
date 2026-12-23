@@ -30,5 +30,6 @@
   "source": "The Curious History of L'Hôtel-Dieu de Paris",
   "source_kind": "paper",
   "reference": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5212799/",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

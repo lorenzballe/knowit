@@ -40,5 +40,6 @@
   "source": "ONS, Deaths registered in England and Wales",
   "source_kind": "statistics",
   "reference": "Office for National Statistics, Deaths registered in England and Wales: 2019, 2020",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

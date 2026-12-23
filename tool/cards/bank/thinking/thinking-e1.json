@@ -36,5 +36,6 @@
   "figure": "none",
   "source": "International Coffee Organization",
   "source_kind": "arithmetic",
-  "reference": "International Coffee Organization, domestic consumption statistics, 2019"
+  "reference": "International Coffee Organization, domestic consumption statistics, 2019",
+  "disabled": true
 }

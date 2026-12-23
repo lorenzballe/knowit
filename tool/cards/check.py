@@ -94,7 +94,7 @@ KEY_ORDER = [
     "why", "views", "sure", "reacts", "book",
     *TAG_KEYS, "skills", "traits", "place", "builds_on", "figure", "diagram", "scene", "web",
     "source", "source_kind", "reference", "watch", "quote", "origin", "signal", "score",
-    "written", "checked", "expires", "disabled",
+    "written", "checked", "expires", "pick", "disabled",
 ]
 
 # A card about a place (`place` in schema.json) goes only to the readers who
@@ -141,6 +141,8 @@ def ordered(card: dict) -> dict:
 # Two months, whatever the pool: the calendar is frozen, so the window it was
 # built with is what it is judged by, not the pool it happens to sit over.
 EDITION_GAP = 60
+# The claims still to be confirmed from a source.
+UNVERIFIED = Path(__file__).resolve().parent / "UNVERIFIED.md"
 
 # How many common cards an edition holds (the three a free day deals, and
 # spares), and how many editions a common card stays out for afterwards.
@@ -831,6 +833,14 @@ def check_editions(editions: dict, cards: list[dict]) -> list[str]:
     return problems
 
 
+def picked_unverified(cards: list[dict]) -> list[str]:
+    """The live picked cards with a claim nobody has confirmed from a source
+    (UNVERIFIED.md): the best cards make the first weeks, and what they say
+    must be known to be true."""
+    listed = set(re.findall(r"(?m)^- ([a-z_]+-[a-z0-9_-]+) \|", UNVERIFIED.read_text(encoding="utf-8")))
+    return [c["id"] for c in cards if c["id"] in listed and c.get("pick") and not c.get("disabled")]
+
+
 def check_commons(commons: dict, cards: list[dict]) -> list[str]:
     problems = []
     by_id = {c["id"]: c for c in cards}
@@ -939,6 +949,10 @@ def main(argv: list[str] | None = None) -> int:
     editions = json.loads(EDITIONS.read_text(encoding="utf-8")) if EDITIONS.exists() else None
     commons = json.loads(COMMONS.read_text(encoding="utf-8")) if COMMONS.exists() else None
     report = check_bank(bank, editions, strict=args.strict, commons=commons)
+    for cid in picked_unverified(bank):
+        report.setdefault(cid, []).append(
+            "is picked (`pick`) with a claim still in UNVERIFIED.md: check the claim first, a picked card is dealt far more often"
+        )
     for cid, problems in report.items():
         for p in problems:
             print(f"{cid}: {p}")

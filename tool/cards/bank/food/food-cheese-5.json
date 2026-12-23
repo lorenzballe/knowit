@@ -35,5 +35,6 @@
   "source": "FDA and Health Canada risk assessment, 2015",
   "source_kind": "institution",
   "reference": "https://www.fda.gov/food/risk-and-safety-assessments-food/joint-fda-health-canada-quantitative-assessment-risk-listeriosis-soft-ripened-cheese-consumption",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

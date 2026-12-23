@@ -43,5 +43,6 @@
   "source": "Samuelson, Newsweek, 19 September 1966",
   "source_kind": "news_archive",
   "reference": "Paul Samuelson, Science and Stocks, Newsweek, 19 September 1966",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

@@ -33,12 +33,10 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
-  "builds_on": [
-    "food-saffron-5"
-  ],
   "figure": "none",
   "source": "Food Chemistry, 2018, on gardenia adulteration",
   "source_kind": "paper",
   "reference": "https://pubmed.ncbi.nlm.nih.gov/29622218/",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

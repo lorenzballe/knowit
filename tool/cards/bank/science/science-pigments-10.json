@@ -39,5 +39,6 @@
   "source": "Kubelka & Munk, Z. techn. Physik, 1931",
   "source_kind": "paper",
   "reference": "Kubelka & Munk, Ein Beitrag zur Optik der Farbanstriche, Zeitschrift für technische Physik 12, 593, 1931",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

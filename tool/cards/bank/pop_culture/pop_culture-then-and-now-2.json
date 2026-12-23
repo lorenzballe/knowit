@@ -35,5 +35,6 @@
   "source": "Gallup crime surveys, via Pew Research Center",
   "source_kind": "statistics",
   "reference": "Pew Research Center, What the data says (and doesn't say) about crime in the United States, November 2020",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 2
 }

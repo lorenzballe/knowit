@@ -36,5 +36,6 @@
   "source": "Federal Reserve Board, currency in circulation data",
   "source_kind": "statistics",
   "reference": "Board of Governors of the Federal Reserve System, Currency in Circulation: Volume, 2024",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 2
 }

@@ -27,10 +27,6 @@
   "mature": false,
   "language": "en",
   "figure": "timeline",
-  "source": "Hirata et al., PRL, 1987",
-  "source_kind": "paper",
-  "reference": "doi:10.1103/PhysRevLett.58.1490",
-  "written": "2026-10-06",
   "scene": {
     "type": "hold",
     "what": "Neutrino burst at Kamiokande",
@@ -41,5 +37,10 @@
         "seconds": 5.6
       }
     ]
-  }
+  },
+  "source": "Hirata et al., PRL, 1987",
+  "source_kind": "paper",
+  "reference": "doi:10.1103/PhysRevLett.58.1490",
+  "written": "2026-10-06",
+  "disabled": true
 }

@@ -38,5 +38,6 @@
   "source": "Urban, The Tail End, 2015",
   "source_kind": "arithmetic",
   "reference": "https://waitbutwhy.com/2015/12/the-tail-end.html",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

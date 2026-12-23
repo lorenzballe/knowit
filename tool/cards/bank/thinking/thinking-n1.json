@@ -34,5 +34,6 @@
   "figure": "none",
   "source": "Combinations, C(20,2)",
   "source_kind": "arithmetic",
-  "reference": "Graham, Knuth & Patashnik, Concrete Mathematics, Addison-Wesley, 1994"
+  "reference": "Graham, Knuth & Patashnik, Concrete Mathematics, Addison-Wesley, 1994",
+  "disabled": true
 }

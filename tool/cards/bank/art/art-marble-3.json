@@ -41,5 +41,6 @@
   "source": "Galleria dell'Accademia di Firenze",
   "source_kind": "institution",
   "reference": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

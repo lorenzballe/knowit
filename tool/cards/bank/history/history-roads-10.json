@@ -40,5 +40,6 @@
   "source": "Pliny the Elder, Natural History 7.84",
   "source_kind": "primary_document",
   "reference": "Pliny the Elder, Natural History, vol. 2, trans. H. Rackham, Loeb Classical Library, Harvard University Press, 1942",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

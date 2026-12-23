@@ -42,5 +42,6 @@
   "source": "NOAA, How much water is in the ocean",
   "source_kind": "institution",
   "reference": "https://oceanservice.noaa.gov/facts/oceanwater.html",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

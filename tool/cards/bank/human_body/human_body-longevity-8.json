@@ -36,5 +36,6 @@
   "source": "Vaupel, Manton & Stallard, Demography, 1979",
   "source_kind": "paper",
   "reference": "Vaupel, Manton & Stallard, The impact of heterogeneity in individual frailty on the dynamics of mortality, Demography, 1979, doi:10.2307/2061224",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

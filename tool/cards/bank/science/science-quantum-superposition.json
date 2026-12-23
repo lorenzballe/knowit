@@ -33,5 +33,6 @@
   },
   "source": "Veritasium, “How Does a Quantum Computer Work?” (YouTube, 2013)",
   "reference": "https://www.youtube.com/watch?v=g_IaVepNDT4&t=81s",
-  "written": "2026-11-03"
+  "written": "2026-11-03",
+  "disabled": true
 }

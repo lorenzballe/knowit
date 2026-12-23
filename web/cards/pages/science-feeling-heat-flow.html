@@ -91,7 +91,7 @@ function draw(){
     c.tw = tw;
     c.tl = Kit.mk('text', {x: c.x, y: tlY, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': fs, fill: ink}, svg);
     c.tl.textContent = revealed ? 'room temperature' : 'temperature ?';
-    c.rl = Kit.mk('text', {x: c.x, y: rlY, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': fs, fill: HEAT}, svg);
+    c.rl = Kit.mk('text', {x: c.x, y: rlY, 'text-anchor': 'middle', 'dominant-baseline': 'middle', 'font-size': fs, fill: ink}, svg);
     c.rl.textContent = revealed ? c.rate : '';
     c.y0 = top + 2; c.len = oh * .85; c.speed = c.len * c.pace; c.hw = hw; c.acc = 0; c.parts = []; c.r = Math.max(2.5, Math.min(H * .012, oh * .06));
   });

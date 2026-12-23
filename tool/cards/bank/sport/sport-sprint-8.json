@@ -30,5 +30,6 @@
   "source": "World Athletics Technical Rules, TR 19",
   "source_kind": "standard",
   "reference": "World Athletics, Competition and Technical Rules, 2024 edition, TR 19 Timing and Photo Finish",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

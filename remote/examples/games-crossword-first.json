@@ -3,6 +3,6 @@
  "off": ["bets-range"],
  "games": {
   "sixty": {"title": {"en": "One minute", "it": "Un minuto"},
-            "picks": [{"date": "2026-12-24", "ids": ["art-abstraction-3", "cinema-auteurs-2", "economics-1929-3", "food-beer-10", "history-1848-5", "human_body-ageing-well-3", "language-alphabets-2", "life-apologies-3"]}]},
+            "picks": [{"date": "2026-12-24", "ids": ["art-abstraction-8", "cinema-auteurs-2", "economics-1929-3", "food-beer-10", "history-1848-5", "human_body-ageing-well-3", "language-alphabets-2", "life-apologies-3"]}]},
   "bets-bigger": {"limit": 3}
  }}

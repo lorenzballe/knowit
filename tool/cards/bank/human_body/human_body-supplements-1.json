@@ -36,5 +36,6 @@
   "source": "ATBC Study Group, NEJM, 1994",
   "source_kind": "paper",
   "reference": "The Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group, The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers, New England Journal of Medicine, 1994",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

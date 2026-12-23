@@ -38,5 +38,6 @@
   "source": "Arithmetic of a teaser savings rate",
   "source_kind": "arithmetic",
   "reference": "Teaser rate versus switching, worked arithmetic, 2026",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

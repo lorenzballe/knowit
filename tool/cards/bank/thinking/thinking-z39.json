@@ -33,5 +33,6 @@
   "figure": "none",
   "source": "Rate problems",
   "source_kind": "arithmetic",
-  "reference": "Little, A Proof for the Queuing Formula: L = λW, Operations Research, 1961"
+  "reference": "Little, A Proof for the Queuing Formula: L = λW, Operations Research, 1961",
+  "disabled": true
 }

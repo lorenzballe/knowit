@@ -38,5 +38,6 @@
   "source": "ESPNcricinfo, Don Bradman, Test batting statistics",
   "source_kind": "statistics",
   "reference": "https://www.espncricinfo.com/cricketers/don-bradman-4188",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

@@ -37,5 +37,6 @@
   "source": "Baltimore Sun, 2018",
   "source_kind": "news_archive",
   "reference": "https://www.baltimoresun.com/sports/olympics/bs-bz-under-armour-speedskating-20180130-story.html",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

@@ -40,5 +40,6 @@
   "source": "Benedetti et al., Nature Medicine, 2011",
   "source_kind": "paper",
   "reference": "https://www.nature.com/articles/nm.2435",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

@@ -36,5 +36,6 @@
   "source": "ANSI Z136.1, Safe Use of Lasers",
   "source_kind": "standard",
   "reference": "American National Standards Institute, ANSI Z136.1, American National Standard for Safe Use of Lasers, Laser Institute of America, 2014",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

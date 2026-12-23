@@ -39,5 +39,6 @@
   "source": "Wolfram MathWorld, de Méré's problem",
   "source_kind": "reference_work",
   "reference": "https://mathworld.wolfram.com/deMeresProblem.html",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

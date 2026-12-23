@@ -35,5 +35,6 @@
   "source": "Stephenson et al., Nature, 2014",
   "source_kind": "paper",
   "reference": "Stephenson et al., Rate of tree carbon accumulation increases continuously with tree size, Nature, 2014, doi:10.1038/nature12914",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

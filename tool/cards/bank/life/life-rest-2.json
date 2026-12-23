@@ -36,5 +36,6 @@
   "source": "Van Dongen and colleagues, Sleep, 2003",
   "source_kind": "paper",
   "reference": "Van Dongen, Maislin, Mullington and Dinges, The cumulative cost of additional wakefulness: Dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation, Sleep, 2003, doi:10.1093/sleep/26.2.117",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

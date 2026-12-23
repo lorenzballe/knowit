@@ -37,7 +37,7 @@ that does not check (tool/remote/parts/explore_blocks/slot.py).
         "date": "2026-12-24",
         "format": "quiz",
         "height": "tall",
-        "ids": ["nature-adaptation-2", "nature-ancient-trees-2",
+        "ids": ["nature-adaptation-2", "nature-animal-minds-3",
                 "nature-ancient-trees-8", "nature-animal-minds-2"],
         "title": {"en": "Christmas four"},
         "line": {"en": "The same four for everyone tonight."}

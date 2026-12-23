@@ -35,5 +35,6 @@
   "source": "NASA Earth fact sheet; U.S. Naval Observatory",
   "source_kind": "institution",
   "reference": "NASA Goddard Space Flight Center, Earth Fact Sheet (perihelion 147.10, aphelion 152.10 million km, eccentricity 0.0167); U.S. Naval Observatory, Earth's Seasons and Apsides (perihelion 2 to 5 January, aphelion 3 to 6 July)",
-  "written": "2026-10-19"
+  "written": "2026-10-19",
+  "pick": 1
 }

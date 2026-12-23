@@ -35,5 +35,6 @@
   "figure": "none",
   "source": "Platform disclosures, order-of-magnitude",
   "source_kind": "arithmetic",
-  "reference": "YouTube, press statistics: 500 hours of video uploaded every minute, 2019"
+  "reference": "YouTube, press statistics: 500 hours of video uploaded every minute, 2019",
+  "disabled": true
 }

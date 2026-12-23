@@ -37,5 +37,6 @@
   "source": "WHO, Temperature sensitivity of vaccines, 2006",
   "source_kind": "institution",
   "reference": "World Health Organization, Temperature sensitivity of vaccines, WHO/IVB/06.10, 2006",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

@@ -36,5 +36,6 @@
   "source": "Marucha et al., Psychosomatic Medicine, 1998",
   "source_kind": "paper",
   "reference": "doi:10.1097/00006842-199805000-00025",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }
