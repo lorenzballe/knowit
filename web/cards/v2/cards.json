@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612232012,
- "built": "2026-12-23T20:12:37Z",
+ "version": 202612232026,
+ "built": "2026-12-23T20:26:56Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -142210,11 +142210,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A side view of Mount Everest above a dark ocean, with a drag handle. The reader drags Everest down until its base rests on the seabed of the Challenger Deep, then sees where its summit ends up relative to the water surface.",
-    "page": "pages/nature-everest-underwater.html?v=86050649f0c4",
-    "bytes": 15964,
+    "page": "pages/nature-everest-underwater.html?v=a42ac5b86edf",
+    "bytes": 15915,
     "thumbs": {
-     "front": "thumbs/nature-everest-underwater-front.webp?v=f30d7bd3aa46",
-     "back": "thumbs/nature-everest-underwater-back.webp?v=f30d7bd3aa46"
+     "front": "thumbs/nature-everest-underwater-front.webp?v=78f2e7ce0c0d",
+     "back": "thumbs/nature-everest-underwater-back.webp?v=78f2e7ce0c0d"
     }
    },
    "source": "NOAA, Planet Postcard: The Mariana Trench",
@@ -184531,11 +184531,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "A coin-flip bet: lose $10 or win a larger amount. A draggable slider sets the win amount, and the reader drags it up until the bet feels fair. The page explains that losses weigh about twice as much as gains.",
-    "page": "pages/psychology-loss-weighs-double.html?v=c8d77f0f3d89",
-    "bytes": 8059,
+    "page": "pages/psychology-loss-weighs-double.html?v=0dee2740308f",
+    "bytes": 8084,
     "thumbs": {
-     "front": "thumbs/psychology-loss-weighs-double-front.webp?v=adef8178ecf2",
-     "back": "thumbs/psychology-loss-weighs-double-back.webp?v=adef8178ecf2"
+     "front": "thumbs/psychology-loss-weighs-double-front.webp?v=8e4297d91391",
+     "back": "thumbs/psychology-loss-weighs-double-back.webp?v=8e4297d91391"
     }
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
@@ -260152,11 +260152,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "Card titled 'Airport tells' asking whether airport officers can spot a terrorist by body language. Shows what officers caught at 49 airports in 2011–12: 61,000 pulled aside, 8,700 handed to police, 365 arrested, 0 terrorism arrests. Asks the reader to tap anyone they would pull aside for a search, then check the official list.",
-    "page": "pages/thinking-airport-tells.html?v=cacf3259088f",
-    "bytes": 13856,
+    "page": "pages/thinking-airport-tells.html?v=a242f555d183",
+    "bytes": 13838,
     "thumbs": {
-     "front": "thumbs/thinking-airport-tells-front.webp?v=8ddfc14fc2ec",
-     "back": "thumbs/thinking-airport-tells-back.webp?v=8ddfc14fc2ec"
+     "front": "thumbs/thinking-airport-tells-front.webp?v=065ecf2312d0",
+     "back": "thumbs/thinking-airport-tells-back.webp?v=065ecf2312d0"
     }
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
@@ -264506,11 +264506,11 @@
     "touch": "drags",
     "label": "Titled 'One word: Be the witness', asking whether one word can change what you remember. A crash clip can be tapped to rewatch. Below are witness questionnaire items Q4 and Q7, the second asking 'Did you see any broken glass?' with Yes and No buttons, and an 'Answer from memory' button.",
     "graded": false,
-    "page": "pages/thinking-one-word.html?v=8993cda3e2e2",
-    "bytes": 20652,
+    "page": "pages/thinking-one-word.html?v=b46def157c5d",
+    "bytes": 20613,
     "thumbs": {
-     "front": "thumbs/thinking-one-word-front.webp?v=b99075934897",
-     "back": "thumbs/thinking-one-word-back.webp?v=b99075934897"
+     "front": "thumbs/thinking-one-word-front.webp?v=d1c3127bafd1",
+     "back": "thumbs/thinking-one-word-back.webp?v=d1c3127bafd1"
     }
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
