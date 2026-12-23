@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "0a5dcc73f49f6b7b",
+ "hash": "732fa215028d429e",
  "app": {
   "gate": null,
   "flags": {
@@ -77,7 +77,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Kurs · {n} Karten",
    "paywallFaqIncludeA": "Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.",
    "learnForLine": "Karten, Bücher und Kurse für das, was du lernen willst.",
-   "sixthMoreLine": "In Entdecken warten neue Karten und Bücher."
+   "sixthMoreLine": "In Entdecken warten neue Karten und Bücher.",
+   "learnTitle": "Kurse",
+   "learnLine": "Ein Thema in zehn Karten, in jedem Fach."
   },
   "en": {
    "learnForShelf": "{skill}",
@@ -102,7 +104,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Course · {n} cards",
    "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
    "learnForLine": "Cards, books and courses for what you want to learn.",
-   "sixthMoreLine": "New cards and books are waiting in Explore."
+   "sixthMoreLine": "New cards and books are waiting in Explore.",
+   "learnTitle": "Courses",
+   "learnLine": "One theme in ten cards, in every subject."
   },
   "es": {
    "learnForShelf": "{skill}",
@@ -127,7 +131,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Curso · {n} tarjetas",
    "paywallFaqIncludeA": "Todo lo de arriba: cinco tarjetas tuyas cada día, cada curso y cada libro completos, tus últimos días para volver a abrir y tu progreso semana a semana.",
    "learnForLine": "Tarjetas, libros y cursos para lo que quieres aprender.",
-   "sixthMoreLine": "En Explorar te esperan cartas y libros nuevos."
+   "sixthMoreLine": "En Explorar te esperan cartas y libros nuevos.",
+   "learnTitle": "Cursos",
+   "learnLine": "Un tema en diez cartas, en cada materia."
   },
   "fr": {
    "learnForShelf": "{skill}",
@@ -152,7 +158,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Cours · {n} cartes",
    "paywallFaqIncludeA": "Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.",
    "learnForLine": "Des cartes, des livres et des cours pour ce que tu veux apprendre.",
-   "sixthMoreLine": "De nouvelles cartes et des livres t’attendent dans Explorer."
+   "sixthMoreLine": "De nouvelles cartes et des livres t’attendent dans Explorer.",
+   "learnTitle": "Cours",
+   "learnLine": "Un thème en dix cartes, dans chaque matière."
   },
   "it": {
    "learnForShelf": "{skill}",
@@ -177,7 +185,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Corso · {n} carte",
    "paywallFaqIncludeA": "Tutto quello che vedi sopra: cinque carte tue ogni giorno, ogni corso e ogni libro per intero, i tuoi ultimi giorni da riaprire e i tuoi progressi settimana per settimana.",
    "learnForLine": "Carte, libri e corsi per ciò che vuoi imparare.",
-   "sixthMoreLine": "In Esplora ti aspettano nuove carte e libri."
+   "sixthMoreLine": "In Esplora ti aspettano nuove carte e libri.",
+   "learnTitle": "Corsi",
+   "learnLine": "Un tema in dieci carte, per ogni materia."
   },
   "ja": {
    "learnForShelf": "{skill}",
@@ -202,7 +212,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "コース · {n}枚",
    "paywallFaqIncludeA": "上に挙げたすべて：毎日あなた専用のカード5枚、すべてのコースと本を最後まで、最近読んだ日の振り返り、そして週ごとの成長の記録です。",
    "learnForLine": "学びたいことのためのカード、本、コース。",
-   "sixthMoreLine": "「探す」で新しいカードと本が待っています。"
+   "sixthMoreLine": "「探す」で新しいカードと本が待っています。",
+   "learnTitle": "コース",
+   "learnLine": "ひとつのテーマを10枚で。どの分野にも。"
   },
   "ko": {
    "learnForShelf": "{skill}",
@@ -227,7 +239,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "코스 · 카드 {n}장",
    "paywallFaqIncludeA": "위의 모든 것: 매일 나만의 카드 5장, 모든 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.",
    "learnForLine": "배우고 싶은 것을 위한 카드, 책, 코스.",
-   "sixthMoreLine": "탐색에서 새로운 카드와 책이 기다려요."
+   "sixthMoreLine": "탐색에서 새로운 카드와 책이 기다려요.",
+   "learnTitle": "코스",
+   "learnLine": "하나의 주제를 카드 열 장으로, 모든 분야에서."
   },
   "nl": {
    "learnForShelf": "{skill}",
@@ -252,7 +266,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Cursus · {n} kaarten",
    "paywallFaqIncludeA": "Alles hierboven: elke dag vijf eigen kaarten, elke cursus en elk boek compleet, je recente dagen om opnieuw te openen en je voortgang week na week.",
    "learnForLine": "Kaarten, boeken en cursussen voor wat je wilt leren.",
-   "sixthMoreLine": "In Ontdek wachten nieuwe kaarten en boeken."
+   "sixthMoreLine": "In Ontdek wachten nieuwe kaarten en boeken.",
+   "learnTitle": "Cursussen",
+   "learnLine": "Eén thema in tien kaarten, in elk vak."
   },
   "pl": {
    "learnForShelf": "{skill}",
@@ -277,7 +293,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Wszystko powyżej: pięć własnych kart każdego dnia, każdy kurs i każda książka w całości, ostatnie dni do ponownego otwarcia i twoje postępy tydzień po tygodniu.",
    "learnForLine": "Karty, książki i kursy do tego, czego chcesz się nauczyć.",
-   "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty i książki."
+   "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty i książki.",
+   "learnTitle": "Kursy",
+   "learnLine": "Jeden temat w dziesięciu kartach, z każdej dziedziny."
   },
   "pt": {
    "learnForShelf": "{skill}",
@@ -302,7 +320,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Curso · {n} cartões",
    "paywallFaqIncludeA": "Tudo o que está acima: cinco cards seus por dia, cada curso e cada livro completos, seus últimos dias para abrir de novo e seu progresso semana a semana.",
    "learnForLine": "Cartas, livros e cursos para o que queres aprender.",
-   "sixthMoreLine": "Novas cartas e livros esperam por ti em Explorar."
+   "sixthMoreLine": "Novas cartas e livros esperam por ti em Explorar.",
+   "learnTitle": "Cursos",
+   "learnLine": "Um tema em dez cartas, em cada matéria."
   },
   "ru": {
    "learnForShelf": "{skill}",
@@ -327,7 +347,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Курс · {n} карт.",
    "paywallFaqIncludeA": "Всё, что выше: пять своих карточек каждый день, каждый курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.",
    "learnForLine": "Карточки, книги и курсы о том, чему ты хочешь научиться.",
-   "sixthMoreLine": "В «Обзоре» ждут новые карточки и книги."
+   "sixthMoreLine": "В «Обзоре» ждут новые карточки и книги.",
+   "learnTitle": "Курсы",
+   "learnLine": "Одна тема в десяти карточках, по каждому предмету."
   },
   "tr": {
    "learnForShelf": "{skill}",
@@ -352,7 +374,9 @@ const String kEmbeddedRemote = r'''
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Yukarıdaki her şey: her gün sana ait beş kart, her kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.",
    "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve kurslar.",
-   "sixthMoreLine": "Keşfet’te yeni kartlar ve kitaplar seni bekliyor."
+   "sixthMoreLine": "Keşfet’te yeni kartlar ve kitaplar seni bekliyor.",
+   "learnTitle": "Kurslar",
+   "learnLine": "On kartta tek bir konu, her alandan."
   },
   "zh": {
    "learnForShelf": "{skill}",
@@ -376,7 +400,9 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "课程",
    "coverMiniLabel": "课程 · {n} 张卡片",
    "learnForLine": "为你想学的内容准备的卡片、书和课程。",
-   "sixthMoreLine": "“探索”里有新的卡片和书在等你。"
+   "sixthMoreLine": "“探索”里有新的卡片和书在等你。",
+   "learnTitle": "课程",
+   "learnLine": "十张卡片讲一个主题，覆盖每个学科。"
   }
  },
  "explore": {
@@ -495,34 +521,34 @@ const String kEmbeddedRemote = r'''
     "block": "learn",
     "books": false,
     "title": {
-     "en": "Learn",
-     "it": "Impara",
-     "de": "Lernen",
-     "es": "Aprende",
-     "fr": "Apprendre",
-     "pt": "Aprende",
-     "nl": "Leren",
-     "pl": "Ucz się",
-     "ru": "Учиться",
-     "tr": "Öğren",
-     "ja": "学ぶ",
-     "ko": "배우기",
-     "zh": "学习"
+     "en": "Courses",
+     "it": "Corsi",
+     "de": "Kurse",
+     "es": "Cursos",
+     "fr": "Cours",
+     "pt": "Cursos",
+     "nl": "Cursussen",
+     "pl": "Kursy",
+     "ru": "Курсы",
+     "tr": "Kurslar",
+     "ja": "コース",
+     "ko": "코스",
+     "zh": "课程"
     },
     "subtitle": {
-     "en": "From ten minutes to an hour: pick by the time you have.",
-     "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
-     "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
-     "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
-     "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
-     "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
-     "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
-     "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
-     "ru": "От десяти минут до часа: выбирай по свободному времени.",
-     "tr": "On dakikadan bir saate: vaktine göre seç.",
-     "ja": "10分から1時間まで。使える時間で選ぼう。",
-     "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
-     "zh": "从十分钟到一小时：按你有的时间来选。"
+     "en": "One theme in ten cards, in every subject.",
+     "it": "Un tema in dieci carte, per ogni materia.",
+     "de": "Ein Thema in zehn Karten, in jedem Fach.",
+     "es": "Un tema en diez cartas, en cada materia.",
+     "fr": "Un thème en dix cartes, dans chaque matière.",
+     "pt": "Um tema em dez cartas, em cada matéria.",
+     "nl": "Eén thema in tien kaarten, in elk vak.",
+     "pl": "Jeden temat w dziesięciu kartach, z każdej dziedziny.",
+     "ru": "Одна тема в десяти карточках, по каждому предмету.",
+     "tr": "On kartta tek bir konu, her alandan.",
+     "ja": "ひとつのテーマを10枚で。どの分野にも。",
+     "ko": "하나의 주제를 카드 열 장으로, 모든 분야에서.",
+     "zh": "十张卡片讲一个主题，覆盖每个学科。"
     }
    },
    {
