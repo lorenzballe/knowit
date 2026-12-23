@@ -4847,10 +4847,11 @@ void main() {
     }
 
     final fact = PillBank.cards.firstWhere((p) => p.challenge is NoChallenge);
-    final pick = PillBank.cards.firstWhere((p) => p.challenge is PickOne);
+    // A card whose back leaves the verdict all its room (_Room, pill_card.dart).
+    final pick = PillBank.byId('art-abstraction-1')!;
     final number = PillBank.cards.firstWhere((p) => p.challenge is TypeNumber);
     final guess = PillBank.cards.firstWhere((p) => p.challenge is Estimate);
-    final debate = PillBank.cards.firstWhere((p) => p.challenge is TakeASide);
+    final debate = PillBank.byId('art-abstraction-10')!;
 
     testWidgets('a fact turns over on a tap', (tester) async {
       await tester.pumpWidget(host([fact], {}));
