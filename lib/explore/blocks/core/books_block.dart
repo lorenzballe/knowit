@@ -176,7 +176,11 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           if (week != null && rest.isNotEmpty) const SizedBox(height: 16),
           if (rest.isNotEmpty)
             SizedBox(
-              height: _BookTile.heightOf(context, rest, width, lines: 2) + 10,
+              // A little over where the reader's type is larger: a title set
+              // a step smaller there keeps its lines a fraction taller.
+              height:
+                  _BookTile.heightOf(context, rest, width, lines: 2) +
+                  (MediaQuery.textScalerOf(context).scale(10) > 10 ? 10 : 0),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -696,7 +700,13 @@ class _BookTile extends StatelessWidget {
               wordsHeight(context, b.book.title, _titleStyle(p), width),
               wordsHeight(context, 'A', _titleStyle(p), width) * lines,
             ) +
-            wordsHeight(context, b.book.author, _authorStyle(p), width),
+            // On the shelf the author keeps to one line, as it is drawn.
+            wordsHeight(
+              context,
+              lines < 3 ? 'A' : b.book.author,
+              _authorStyle(p),
+              width,
+            ),
       );
     }
     return (line: line, words: words);
@@ -943,6 +953,7 @@ class BookScreen extends StatelessWidget {
     final Palette p = context.p;
     // A book with a summary opens on it; its cards follow, as they were.
     final SummaryRef? summary = PillBank.summaryOf(book.id);
+    final bool oneList = summary != null && kOneList.on(app.remoteHere);
     return ListenableBuilder(
       listenable: Listenable.merge([app, BookPlayer.current]),
       builder: (context, _) {
@@ -1089,6 +1100,15 @@ class BookScreen extends StatelessWidget {
                       pick: pick,
                     ),
                 ],
+                if (oneList) ...[
+                  const SizedBox(height: 22),
+                  _IdeasDoor(
+                    key: const ValueKey('book-go'),
+                    title: l.bookIdeas(book.cards.length),
+                    line: l.bookMinutes(bookMinutes(book)),
+                    onTap: () => _openAt(context, next == -1 ? 0 : next),
+                  ),
+                ] else ...[
                 const SizedBox(height: 28),
                 Text(
                   l.bookTheIdeas.toUpperCase(),
@@ -1130,6 +1150,7 @@ class BookScreen extends StatelessWidget {
                     locked: !whole && i >= kBookFree,
                     onTap: () => _openAt(context, i),
                   ),
+                ],
                 const SizedBox(height: 18),
                 Text(
                   l.bookRetold(book.book.title, book.book.author),
@@ -1151,6 +1172,63 @@ class BookScreen extends StatelessWidget {
 /// One person's recommendation on a book's page: their face (the initials of
 /// their name while there is no photo), who, what they built, their words,
 /// and where they said them, a tap away; and who took the photo.
+class _IdeasDoor extends StatelessWidget {
+  const _IdeasDoor({
+    super.key,
+    required this.title,
+    required this.line,
+    required this.onTap,
+  });
+
+  final String title;
+  final String line;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: p.surfaceRaised,
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 15, 14, 15),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: AppText.body(
+                          size: 16,
+                          weight: FontWeight.w600,
+                          color: p.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        line,
+                        style: AppText.body(size: 13.5, color: p.inkMuted),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_right_rounded, color: p.inkMuted),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _PickRow extends StatelessWidget {
   const _PickRow({super.key, required this.founder, required this.pick});
 
@@ -1680,6 +1758,13 @@ const String _kSkill = '\u0000skill:';
 bool bookTrains(CardBook book, Skill skill) =>
     book.cards.where(skill.trains).length * 3 >= book.cards.length;
 
+/// The library's groups hold whole rows of covers; the last takes the rest.
+const RemoteFlag kWholeRows = RemoteFlag('books.wholeRows', fallback: true);
+
+/// A book with a summary shows the summary's parts alone, its cards a door
+/// under them; off, both lists stand one under the other.
+const RemoteFlag kOneList = RemoteFlag('books.oneList', fallback: true);
+
 class _LibraryScreenState extends State<LibraryScreen> {
   /// The subject the shelf is narrowed to ([_kForYou] for the reader's
   /// own), or none for every book.
@@ -1762,7 +1847,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 void group(String name, bool Function(CardBook) fits) {
                   final List<CardBook> of = left.where(fits).toList();
                   if (of.isEmpty) return;
-                  left.removeWhere(fits);
+                  // Whole rows only: what would stand alone under them
+                  // goes on to the groups after, and to the last.
+                  if (kWholeRows.on(app.remoteHere)) {
+                    of.length = of.length ~/ across * across;
+                    if (of.isEmpty) return;
+                  }
+                  left.removeWhere(of.contains);
                   items.add(name);
                   rowsOf(of);
                 }
@@ -1824,8 +1915,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             final Object item = items[at - 1];
                             if (item is String) {
                               return Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 6,
+                                padding: EdgeInsets.only(
+                                  top: at == 1 ? 6 : 20,
                                   bottom: 12,
                                 ),
                                 child: Text(

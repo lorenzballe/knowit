@@ -341,8 +341,8 @@ class WindowSwitch extends StatelessWidget {
   const WindowSwitch({super.key, required this.month, required this.onPick});
 
   /// How tall it stands level with the shelf's name: the height a finger
-  /// needs. A head with no switch keeps this room, so a shelf is the same
-  /// height with the switch or without it.
+  /// needs. A head with no switch keeps no room for it: kept, it read as a
+  /// hole between the shelf's name and its line.
   static const double height = 44;
 
   /// Whether the month is the one lit.

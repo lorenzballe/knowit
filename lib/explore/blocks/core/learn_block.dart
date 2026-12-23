@@ -251,19 +251,36 @@ List<Object> learnShelf(List<CardPath> minis, List<Course> courses) {
 class LearnRow extends StatelessWidget {
   const LearnRow({
     super.key,
-    required this.height,
+    this.height,
     required this.count,
     required this.builder,
     this.gap = 12,
   });
 
-  final double height;
+  /// How tall the row stands; null for as tall as its tallest card, so
+  /// short names leave no hole under them.
+  final double? height;
   final int count;
   final double gap;
   final IndexedWidgetBuilder builder;
 
   @override
   Widget build(BuildContext context) {
+    if (height == null) {
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (int i = 0; i < count; i++) ...[
+              if (i > 0) SizedBox(width: gap),
+              builder(context, i),
+            ],
+          ],
+        ),
+      );
+    }
     return SizedBox(
       height: height,
       child: ListView.separated(

@@ -240,8 +240,8 @@ void main() {
       expect(_numbered, findsWidgets);
     });
 
-    testWidgets('the picks and the list stand at the same height, so the '
-        'page does not move when one takes the other\'s place', (tester) async {
+    testWidgets('a head with no switch keeps no room for one: the picks '
+        'and the month alone stand at the same height', (tester) async {
       const Size phone = Size(390, 844);
       await _counted(tester, {});
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);
@@ -252,15 +252,16 @@ void main() {
       await _counted(tester, {_ago(Tallies.closedAfter): _held(_cards(5), 3)});
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);
       expect(find.byType(WindowSwitch), findsOneWidget);
-      expect(tester.getSize(_readers), picks);
+      expect(tester.getSize(_readers).height, greaterThan(picks.height));
 
-      // The month alone, with no switch: its room kept.
+      // The month alone, with no switch: as the picks stood.
       await _counted(tester, {
         _ago(Tallies.closedAfter + 12): _held(_cards(5), 3),
       });
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);
       expect(find.byType(WindowSwitch), findsNothing);
-      expect(tester.getSize(_readers), picks);
+      // (Its link is a point taller than a bare name.)
+      expect(tester.getSize(_readers).height, closeTo(picks.height, 2));
     });
   });
 

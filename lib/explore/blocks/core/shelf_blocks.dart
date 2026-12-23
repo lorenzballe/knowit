@@ -358,7 +358,7 @@ class TopBlock extends ExploreBlock with SectionLayout {
                 shelves.topMonth.value = month;
               },
             )
-          : const SizedBox(height: WindowSwitch.height),
+          : null,
       child: TopRow(
         pills: cards,
         isRead: host.isRead,
@@ -392,16 +392,13 @@ class TopBlock extends ExploreBlock with SectionLayout {
       key: const ValueKey('top-picks'),
       title: l.topPicksTitle,
       line: l.topPicksLine,
-      trailing: SizedBox(
-        height: WindowSwitch.height,
-        child: CardsSeeAll(
-          host: host,
-          section: section,
-          title: l.topPicksTitle,
-          line: l.topPicksLine,
-          shown: picked,
-          all: () => shelves.pickedAll,
-        ),
+      trailing: CardsSeeAll(
+        host: host,
+        section: section,
+        title: l.topPicksTitle,
+        line: l.topPicksLine,
+        shown: picked,
+        all: () => shelves.pickedAll,
       ),
       child: TopRow(
         pills: picked,

@@ -182,7 +182,6 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
         ..add(
           LearnRow(
             key: ValueKey('learn-for-books-${skill.name}'),
-            height: LearnBookCard.height,
             count: books.length,
             gap: 14,
             builder: (context, i) => LearnBookCard(
@@ -271,8 +270,8 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
   }
 }
 
-/// What a row under the shelf's name is: books, mini-courses. Small
-/// capitals in the muted ink, as an area's page labels its paths.
+/// What a row under the shelf's name is: books, mini-courses. The
+/// shelf's own type, a step smaller.
 class _Label extends StatelessWidget {
   const _Label(this.text, {required this.allKey, required this.onAll});
 
@@ -289,12 +288,13 @@ class _Label extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            text.toUpperCase(),
-            style: AppText.label(
-              size: 12,
-              weight: FontWeight.w700,
-              spacing: 1.3,
-              color: context.p.inkMuted,
+            text,
+            style: AppText.body(
+              size: 16,
+              weight: FontWeight.w600,
+              height: 1.2,
+              spacing: -0.2,
+              color: context.p.ink,
             ),
           ),
         ),
@@ -323,7 +323,7 @@ class SkillShelfEnd extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: () => SkillScreen.open(context, app, skill, from: 'shelf'),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 6, 10),
+            padding: const EdgeInsets.fromLTRB(16, 4, 6, 4),
             child: CustomPaint(
               size: const Size.square(18),
               painter: SkillGlyph(skill, skill.mark(context.p.isDark)),

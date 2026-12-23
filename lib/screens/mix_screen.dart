@@ -184,6 +184,9 @@ class MixTile extends StatelessWidget {
                           heightFactor: 1,
                           child: DecoratedBox(
                             decoration: BoxDecoration(
+                              // Its end as round as the tile, so it reads as
+                              // a bar and not as a tile cut short.
+                              borderRadius: BorderRadius.circular(16),
                               gradient: LinearGradient(
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,

@@ -131,7 +131,7 @@ void main() {
     final CardBook other = booksOf(
       PillBank.live,
       today: app.today,
-    ).firstWhere((b) => b.id != weekly);
+    ).firstWhere((b) => b.id != weekly && PillBank.summaryOf(b.id) == null);
     await page(tester, app, other);
     expect(find.text(other.book.title), findsWidgets);
     expect(find.text(other.book.badge), findsOneWidget);
