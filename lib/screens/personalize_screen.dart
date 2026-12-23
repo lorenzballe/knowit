@@ -1891,9 +1891,8 @@ class _SkyPainter extends CustomPainter {
   bool shouldRepaint(covariant _SkyPainter old) => old.at != at;
 }
 
-/// The notification on the scene, measured off Apple's own picture of an iOS 26
-/// lock screen (support.apple.com/108781): clear glass with a line of light
-/// round it, the app's icon 14 points in, the title in semibold with the time
+/// The notification on the scene, measured off the owner's own iPhone (iOS 26,
+/// dark, 23 December 2026): smoked glass with a thin line of light round it, the app's icon 14 points in, the title in semibold with the time
 /// at its end, the question under it, in the phone's own letters. The question is a card's, short enough for two
 /// lines, so nothing is ever cut.
 class _GlassNote extends StatelessWidget {
@@ -1907,13 +1906,13 @@ class _GlassNote extends StatelessWidget {
           ? 'CupertinoSystemText'
           : 'Roboto',
       fontSize: 15,
-      height: 1.25,
+      height: 1.2,
       letterSpacing: -0.23,
-      color: Colors.white,
+      color: const Color(0xFFF0F0F0),
     );
     final Widget glass = Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 18, 12),
-      color: const Color(0x5C606068),
+      padding: const EdgeInsets.fromLTRB(14, 12, 17, 12),
+      color: const Color(0x802A2A2E),
       child: Row(
         children: [
           ExcludeSemantics(
@@ -1921,8 +1920,8 @@ class _GlassNote extends StatelessWidget {
               borderRadius: BorderRadius.circular(9.5),
               child: Image.asset(
                 'assets/brand/mark-light.png',
-                width: 39,
-                height: 39,
+                width: 38,
+                height: 38,
                 fit: BoxFit.cover,
                 filterQuality: FilterQuality.medium,
               ),
@@ -1951,7 +1950,7 @@ class _GlassNote extends StatelessWidget {
                       style: system.copyWith(
                         fontSize: 13,
                         letterSpacing: -0.08,
-                        color: const Color(0xB8FFFFFF),
+                        color: const Color(0x8CFFFFFF),
                       ),
                     ),
                   ],
@@ -2000,10 +1999,10 @@ class _GlassRim extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0x99FFFFFF),
-            Color(0x40FFFFFF),
-            Color(0x40FFFFFF),
-            Color(0x99FFFFFF),
+            Color(0x73FFFFFF),
+            Color(0x33FFFFFF),
+            Color(0x33FFFFFF),
+            Color(0x73FFFFFF),
           ],
           stops: [0, 0.3, 0.7, 1],
         ).createShader(all),
