@@ -302,7 +302,6 @@ class _FineTuneRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: p.line),
           ),
           child: Row(
             children: [

@@ -24,6 +24,7 @@
   "explore.feedCalm": {"default": true},
   "books.oneList": {"default": true},
   "books.wholeRows": {"default": true},
+  "search.skills": {"default": true},
   "journey.whole": {"default": false},
   "week.sunday": {"default": false},
   "calibration.early": {"default": true},

@@ -1792,6 +1792,9 @@ void main() {
       await tester.enterText(field.first, 'brain');
       await _settle(tester, 16);
       await roll.take(tester, 'cerca-risultati', 'Cerca: «brain», i risultati');
+      await tester.enterText(field.first, 'kahneman');
+      await _settle(tester, 16);
+      await roll.take(tester, 'cerca-libro', 'Cerca: un autore');
       await tester.enterText(field.first, 'zzqxw');
       await _settle(tester, 12);
       await roll.take(tester, 'cerca-nessuno', 'Cerca: nessun risultato');

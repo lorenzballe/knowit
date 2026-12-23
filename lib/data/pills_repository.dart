@@ -549,12 +549,24 @@ List<Pill> searchPills(String query, {Place? home}) {
         (p.place == null || placeFit(p.place!, home) != PlaceFit.none),
   );
   if (q.isEmpty) return pool.toList();
-  return pool.where((p) {
-    final hay =
-        '${p.question} ${p.answer} ${p.topic} ${p.barMove} '
-        '${p.keywords.join(' ')}';
-    return hay.toLowerCase().contains(q);
-  }).toList();
+  // Every word typed, wherever it stands ("money saving" finds "saving
+  // money"); the cards that ask about it before those that mention it.
+  final List<String> words = q.split(RegExp(r'\s+'));
+  final List<Pill> asks = [];
+  final List<Pill> mentions = [];
+  for (final Pill p in pool) {
+    final String question = p.question.toLowerCase();
+    if (words.every(question.contains)) {
+      asks.add(p);
+      continue;
+    }
+    final String hay =
+        '$question ${p.answer} ${p.topic} ${p.barMove} '
+                '${p.keywords.join(' ')}'
+            .toLowerCase();
+    if (words.every(hay.contains)) mentions.add(p);
+  }
+  return [...asks, ...mentions];
 }
 
 /// Orders pills so each subject turns up about as often as it was asked for.

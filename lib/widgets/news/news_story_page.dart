@@ -402,7 +402,9 @@ class _StoryState extends State<_Story> {
             spacing: 8,
             runSpacing: 8,
             children: [
+              // An outlet once, however many of its reports were read.
               for (final (int i, NewsSource source) in s.sources.indexed)
+                if (s.sources.indexWhere((o) => o.outlet == source.outlet) == i)
                 _SourceChip(
                   key: ValueKey('news-source-$i'),
                   source: source,

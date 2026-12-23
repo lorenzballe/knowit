@@ -15,6 +15,12 @@ import '../data/video_cards.dart';
 import '../explore/blocks/bets/bet_host.dart';
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
 import '../explore/catalogue.dart' show kExploreBlocks;
+import '../data/pill_bank.dart' show PillBank;
+import '../data/books.dart' show CardBook, booksOf;
+import '../data/skills.dart' show Skill;
+import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
+import '../widgets/training.dart' show pickedSkills;
+import 'skills_hub_screen.dart' show SkillScreen;
 import '../explore/daily_rows.dart';
 import '../explore/explore_event.dart';
 import '../explore/blocks/core/event_block.dart' show EventWash;
@@ -842,69 +848,103 @@ class ExploreScreenState extends State<ExploreScreen>
   }
 
   Widget _found(BuildContext context) {
-    final List<Pill> rows = _query.trim().isEmpty
+    final String asked = _query.trim();
+    final List<Pill> rows = asked.isEmpty
         ? const []
-        : _serverHitsFor == _query.trim() && _serverHits != null
-        // What the server found, less a card about a place this reader no
-        // longer lives in: the server knows the place their backup holds,
-        // and the phone the one they have now.
-        ? [
-            for (final Pill p in _serverHits!)
-              if (reachesReader(p, widget.app.place)) p,
-          ]
-        : searchPills(_query, home: widget.app.place);
+        : searchPills(asked, home: widget.app.place);
+    // What the server found besides, its bank being the newest: added to the
+    // phone's and never in its place, so an answer of nothing empties no
+    // list. Less a card about a place this reader no longer lives in: the
+    // server knows the place their backup holds, and the phone the one they
+    // have now.
+    if (asked.isNotEmpty && _serverHitsFor == asked) {
+      final Set<String> had = {for (final Pill p in rows) p.id};
+      for (final Pill p in _serverHits ?? const <Pill>[]) {
+        if (reachesReader(p, widget.app.place) && had.add(p.id)) rows.add(p);
+      }
+    }
     if (_query.trim().isEmpty) {
       if (_kind case final CardKind kind) return _ofKind(context, kind);
       // Before anything is typed: words to try, the areas by need, and
       // the cards by kind (prototype A7).
-      return SearchStart(
-        day: widget.app.today,
-        onTry: (word) {
-          Analytics.capture('explore search tried', {'word': word});
-          _field.value = TextEditingValue(
-            text: word,
-            selection: TextSelection.collapsed(offset: word.length),
-          );
-          _typed(word);
-        },
-        onArea: (area) =>
-            AreaScreen.open(context, widget.app, area, from: 'search'),
-        onKind: (kind) {
-          Analytics.capture('explore search kind', {'kind': kind.name});
-          _focus.unfocus();
-          setState(() => _kind = kind);
-        },
-      );
+      return _start(context);
     }
-    if (rows.isEmpty) {
-      return Padding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-        child: Text(
-          context.l10n.nothingForYet(_query.trim()),
-          style: AppText.body(size: 13, color: context.p.inkMuted),
-        ),
-      );
+    final List<CardBook> books = _booksFor(asked);
+    if (rows.isEmpty && books.isEmpty) {
+      return _start(context, nothing: context.l10n.nothingForYet(asked));
     }
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+    final int head = books.length + 1;
+    return ListView.builder(
+      key: const ValueKey('search-found'),
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Text(
-            context.l10n.matching(rows.length),
-            style: AppText.body(
-              size: 12,
-              color: context.p.ink.withValues(alpha: 0.42),
+      itemCount: head + rows.length,
+      itemBuilder: (context, i) {
+        if (i < books.length) {
+          return _BookFound(
+            book: books[i],
+            onTap: () =>
+                openBookPage(context, widget.app, books[i], from: 'search'),
+          );
+        }
+        if (i == books.length) {
+          if (rows.isEmpty) return const SizedBox.shrink();
+          return Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 10),
+            child: Text(
+              context.l10n.kindCards(rows.length),
+              style: AppText.body(size: 13, color: context.p.inkMuted),
             ),
-          ),
-        ),
-        for (final pill in rows)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 7),
-            child: CardRow(pill: pill, onTap: () => _open(rows, pill)),
-          ),
-      ],
+          );
+        }
+        final Pill pill = rows[i - head];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 7),
+          child: CardRow(pill: pill, onTap: () => _open(rows, pill)),
+        );
+      },
+    );
+  }
+
+  /// The books whose title or author holds every word [asked], three at most.
+  List<CardBook> _booksFor(String asked) {
+    final List<String> words = asked.toLowerCase().split(RegExp(r'\s+'));
+    if (asked.length < 3) return const [];
+    return [
+      for (final CardBook b in booksOf(PillBank.live, today: widget.app.today))
+        if (words.every(
+          '${b.book.title} ${b.book.author}'.toLowerCase().contains,
+        ))
+          b,
+    ].take(3).toList();
+  }
+
+  /// Before anything is typed, or when nothing was found ([nothing]): words
+  /// to try, the skills, and the cards by kind.
+  Widget _start(BuildContext context, {String? nothing}) {
+    return SearchStart(
+      nothing: nothing,
+      skills: SearchStart.kSkills.on(widget.app.remoteHere)
+          ? <Skill>{...pickedSkills(widget.app), ...Skill.values}.toList()
+          : const [],
+      onSkill: (skill) =>
+          SkillScreen.open(context, widget.app, skill, from: 'search'),
+      day: widget.app.today,
+      onTry: (word) {
+        Analytics.capture('explore search tried', {'word': word});
+        _field.value = TextEditingValue(
+          text: word,
+          selection: TextSelection.collapsed(offset: word.length),
+        );
+        _typed(word);
+      },
+      onArea: (area) =>
+          AreaScreen.open(context, widget.app, area, from: 'search'),
+      onKind: (kind) {
+        Analytics.capture('explore search kind', {'kind': kind.name});
+        _focus.unfocus();
+        setState(() => _kind = kind);
+      },
     );
   }
 
@@ -1095,6 +1135,58 @@ class ExploreScreenState extends State<ExploreScreen>
       done: (p) => app.seenIds.contains(p.id) || app.answerFor(p.id) != null,
       lastSeen: (p) => lastRead[p.id],
       day: app.today,
+    );
+  }
+}
+
+/// A book a search found: its cover, its title, who wrote it.
+class _BookFound extends StatelessWidget {
+  const _BookFound({required this.book, required this.onTap});
+
+  final CardBook book;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey('search-book-${book.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Row(
+            children: [
+              BookCover(book: book, width: 52),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      book.book.title,
+                      style: AppText.body(
+                        size: 16,
+                        weight: FontWeight.w600,
+                        height: 1.25,
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      book.book.author,
+                      style: AppText.body(size: 13.5, color: p.inkMuted),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: p.inkMuted),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
