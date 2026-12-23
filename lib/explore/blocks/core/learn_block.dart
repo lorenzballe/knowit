@@ -680,7 +680,7 @@ class LearnBookCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              BookCover(book: book, width: width),
+              BookCover(book: book, width: width, listenMark: heard),
               const SizedBox(height: 8),
               ExcludeSemantics(
                 child: Text(
@@ -710,14 +710,6 @@ class LearnBookCard extends StatelessWidget {
                 ExcludeSemantics(
                   child: Row(
                     children: [
-                      Icon(
-                        heard
-                            ? Icons.headphones_rounded
-                            : Icons.menu_book_rounded,
-                        size: 13,
-                        color: p.inkMuted,
-                      ),
-                      const SizedBox(width: 4),
                       Text(
                         l.bookMinutes(ref.minutes),
                         style: AppText.body(size: 12, color: p.inkMuted),

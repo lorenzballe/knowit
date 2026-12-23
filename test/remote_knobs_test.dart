@@ -10,11 +10,16 @@ import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
+import 'package:astuto/widgets/subject_icon.dart' show CardMark;
+import 'package:astuto/widgets/explore/game_scenes.dart' show kVividChallenges;
+import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark;
+import 'package:astuto/screens/purchase_success_screen.dart'
+    show kSuccessConfetti, kSuccessPace;
 import 'package:astuto/explore/blocks/core/books_block.dart' show kOneList, kWholeRows;
 import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
 import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
 import 'package:astuto/screens/journey_screen.dart';
-import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights;
+import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights, kFirstRunLines;
 import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/card_path_screen.dart';
@@ -84,6 +89,17 @@ final List<Object> _declared = [
   TodayDoneView.kRiseMs,
   TodayDoneView.kWarmBack,
   TodayDoneView.kTallMost,
+  TodayDoneView.kSixthAlways,
+  kVividChallenges,
+  CardMark.kSecondMark,
+  kShelfMark,
+  MagicCard.kPictureMost,
+  kSuccessPace,
+  kSuccessConfetti,
+  kFirstRunLines,
+  FirstRunLights.kQuestions,
+  JourneyScreen.kWheel,
+  JourneyScreen.kCoachRim,
   TodayDoneView.kFlipHeight,
   TodayDoneView.kFillMost,
   CardPathScreen.kLook,
@@ -98,6 +114,7 @@ final List<Object> _declared = [
   SkillScreen.kLineTall,
     SkillScreen.kScoreSize,
     JourneyScreen.kSubjects,
+  SkillScreen.kPageHead,
   SkillScreen.kMarkWide,
   SkillScreen.kMarkLine,
   SkillScreen.kLight,

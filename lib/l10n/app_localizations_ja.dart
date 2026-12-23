@@ -9540,4 +9540,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get skillsPickLine => '上達したいものを選んでください。';
+
+  @override
+  String get sixthMore => '5枚で終わりじゃない。';
+
+  @override
+  String get sixthMoreLine => '「探す」で新しいカード、ゲーム、本が待っています。';
 }

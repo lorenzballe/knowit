@@ -29,6 +29,7 @@ import '../../../models/pill.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../screens/skills_hub_screen.dart' show SkillScreen;
 import '../../../state/app_state.dart';
+import '../../../remote/knobs.dart';
 import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/first_shelves.dart';
@@ -304,6 +305,15 @@ class _Label extends StatelessWidget {
   );
 }
 
+/// 1: a skill's mark beside See all on its shelf; 0: the name alone
+/// (`skills.shelfMark`).
+const RemoteNumber kShelfMark = RemoteNumber(
+  'skills.shelfMark',
+  fallback: 0,
+  min: 0,
+  max: 1,
+);
+
 /// The end of a skill's shelf head: the mark its cards carry, in the
 /// skill's colour, and the way to the skill's own page.
 class SkillShelfEnd extends StatelessWidget {
@@ -316,7 +326,10 @@ class SkillShelfEnd extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      // The mark opens the page too, with a finger's room around it.
+      // The mark opens the page too, with a finger's room around it. Off by
+      // default: it floated by See all, tied to neither it nor the name
+      // (owner, 23 December 2026).
+      if (kShelfMark.value == 1)
       ExcludeSemantics(
         child: GestureDetector(
           key: ValueKey('skill-shelf-mark-${skill.name}'),

@@ -2302,5 +2302,7 @@
   "firstMirrorToday": "今日の5枚はここから作りました。読むたびに、あなたに近づきます。",
   "firstMirrorWhen": "明日はいつ読みますか？",
   "firstMirrorFix": "違います。直す",
-  "skillsPickLine": "上達したいものを選んでください。"
+  "skillsPickLine": "上達したいものを選んでください。",
+  "sixthMore": "5枚で終わりじゃない。",
+  "sixthMoreLine": "「探す」で新しいカード、ゲーム、本が待っています。"
 }

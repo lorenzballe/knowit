@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612220029,
- "built": "2026-12-22T00:29:16Z",
+ "version": 202612231827,
+ "built": "2026-12-23T18:27:51Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -144770,11 +144770,11 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A female mosquito over two plates, a flower for nectar and a drop of blood. The question asks what she actually lives on. Tap one plate as a guess; the picture then shows nectar going to her as fuel and blood going to her belly to make eggs.",
-    "page": "pages/nature-mosquito-blood-eggs.html?v=13519ff3ac80",
+    "page": "pages/nature-mosquito-blood-eggs.html?v=84d57d21b23f",
     "bytes": 11078,
     "thumbs": {
-     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=01ceb1dc9fc5",
-     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=01ceb1dc9fc5"
+     "front": "thumbs/nature-mosquito-blood-eggs-front.webp?v=1a0218cd2585",
+     "back": "thumbs/nature-mosquito-blood-eggs-back.webp?v=1a0218cd2585"
     }
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
@@ -178168,11 +178168,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A slider moves from awake to asleep while a logic filter labeled prefrontal cortex dims from 100%, letting surreal images pass through. Asks: why do absurd dream events seem normal?",
     "page": "pages/psychology-dream-logic-filter.html?v=3d1205038a0a",
-    "bytes": 8544,
-    "thumbs": {
-     "front": "thumbs/psychology-dream-logic-filter-front.webp?v=3b319bc60f58",
-     "back": "thumbs/psychology-dream-logic-filter-back.webp?v=3b319bc60f58"
-    }
+    "bytes": 8544
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=ddHHHndH-6c&t=333s",
@@ -183787,11 +183783,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Split-screen page asking what students often remember from a standard explanation. One side shows a video, the other a student's thought bubble holding a wrong idea. The reader is asked to pull the layers apart.",
     "page": "pages/psychology-misconception-memory.html?v=6c5557c97c45",
-    "bytes": 20727,
-    "thumbs": {
-     "front": "thumbs/psychology-misconception-memory-front.webp?v=ed3b1bf0eac3",
-     "back": "thumbs/psychology-misconception-memory-back.webp?v=ed3b1bf0eac3"
-    }
+    "bytes": 20727
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eVtCO84MDj8&t=227s",
@@ -184892,11 +184884,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A page asking why giving in just once in a while makes begging harder to stop. Three choices: always yes, 1 day in 4, or never. A pretend child asks for sweets, and the reader picks a rule for weeks 1 to 3, then the answer is no from day 22. Which child keeps asking longest?",
     "page": "pages/psychology-once-in-a-while.html?v=69c2aa512d34",
-    "bytes": 12702,
-    "thumbs": {
-     "front": "thumbs/psychology-once-in-a-while-front.webp?v=e8f20cfa6542",
-     "back": "thumbs/psychology-once-in-a-while-back.webp?v=e8f20cfa6542"
-    }
+    "bytes": 12702
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Gz7sy88tSQw",
@@ -185532,11 +185520,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A card titled Endless Thirst asks which psychiatric condition makes a person feel constantly thirsty. Tap to hand both people a glass and watch their thought bubbles.",
     "page": "pages/psychology-psychogenic-polydipsia.html?v=073200ddb59b",
-    "bytes": 12409,
-    "thumbs": {
-     "front": "thumbs/psychology-psychogenic-polydipsia-front.webp?v=2bbd530e06dd",
-     "back": "thumbs/psychology-psychogenic-polydipsia-back.webp?v=2bbd530e06dd"
-    }
+    "bytes": 12409
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=-ow81G5Nydw&t=327s",
@@ -185575,11 +185559,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A quiz asking which of two faces, differing in pupil size, looks more attractive, answered by tapping one. The reader is told to go with their gut and not study the topic. The reveal lists four past tests with mixed results.",
     "page": "pages/psychology-pupil-pick.html?v=e3c59501b056",
-    "bytes": 14752,
-    "thumbs": {
-     "front": "thumbs/psychology-pupil-pick-front.webp?v=85bd31e09ad2",
-     "back": "thumbs/psychology-pupil-pick-back.webp?v=85bd31e09ad2"
-    }
+    "bytes": 14752
    },
    "source": "Diventare Strong, “Come Capire Se Piaci Dal Suo Sguardo E Da Cosa Ti Guarda” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=2NECFXJG3A0",
@@ -186169,11 +186149,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A big stone hall with a TAP TO CLAP prompt. Tap a lining (bare stone, curtains, or foam wedges) to hear or see how long a clap rings in the room, and compare how big the room seems.",
     "page": "pages/psychology-room-you-hear.html?v=c0aaae69d26a",
-    "bytes": 18942,
-    "thumbs": {
-     "front": "thumbs/psychology-room-you-hear-front.webp?v=1a1add912d64",
-     "back": "thumbs/psychology-room-you-hear-back.webp?v=1a1add912d64"
-    }
+    "bytes": 18942
    },
    "source": "Veritasium, “Testing if 60 minutes of silence drives you crazy” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=mXVGIb3bzHI",
@@ -186213,11 +186189,7 @@ const String kEmbeddedBank = r'''
     "label": "Slider card: drag a jug along a line between two views on answering a rumor, from chasing it to showing your worth. A question asks whether their denial or what you had already seen of them wins.",
     "graded": false,
     "page": "pages/psychology-rumor-communicating-vessels.html?v=6962519d2274",
-    "bytes": 19494,
-    "thumbs": {
-     "front": "thumbs/psychology-rumor-communicating-vessels-front.webp?v=ed27122aaa8c",
-     "back": "thumbs/psychology-rumor-communicating-vessels-back.webp?v=ed27122aaa8c"
-    }
+    "bytes": 19494
    },
    "source": "Diventare Strong, “Come Gestire Chi Parla Male Di Te Alle Spalle” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=qLjrwAHB4uc&t=143s",
@@ -186395,11 +186367,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Interactive page asking whether saying yes to a small favour makes a big one easier. Three choices, A, B and C: just the big ask, a tiny safe-driving sign first, or a petition first. Each option shows a knock on a street. The page ends with a reveal about the 1966 lawn-sign study and a key takeaway.",
     "page": "pages/psychology-second-knock.html?v=25468d595e9f",
-    "bytes": 11225,
-    "thumbs": {
-     "front": "thumbs/psychology-second-knock-front.webp?v=fefffcde9590",
-     "back": "thumbs/psychology-second-knock-back.webp?v=fefffcde9590"
-    }
+    "bytes": 11225
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
@@ -186591,11 +186559,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A card titled THE 7-38-55 RULE with a bar of 7% words, 38% tone and 55% face, plus two 1967 studies: a single word like 'dear' said coldly, and 'maybe' said warmly beside a photo. It asks whether 93% of what we say is non-verbal.",
     "page": "pages/psychology-seven-percent.html?v=94874dc79d78",
-    "bytes": 17278,
-    "thumbs": {
-     "front": "thumbs/psychology-seven-percent-front.webp?v=73b7fffa9348",
-     "back": "thumbs/psychology-seven-percent-back.webp?v=73b7fffa9348"
-    }
+    "bytes": 17278
    },
    "source": "Diventare Strong, “5 Segnali che PIACI ad una Persona (linguaggio del corpo)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=X4ux3a_UAuM",
@@ -187133,11 +187097,7 @@ const String kEmbeddedBank = r'''
     "label": "A slot machine screen with a spin button. The heading asks why flashing lights and frequent small wins keep players playing. Tap the machine to spin; each spin costs one coin from your pocket.",
     "graded": false,
     "page": "pages/psychology-slot-reward-loop.html?v=6e1c7ed6b3ae",
-    "bytes": 30685,
-    "thumbs": {
-     "front": "thumbs/psychology-slot-reward-loop-front.webp?v=2c438427e6ba",
-     "back": "thumbs/psychology-slot-reward-loop-back.webp?v=2c438427e6ba"
-    }
+    "bytes": 30685
    },
    "source": "Geopop, “Slot machine, la tecnologia che c'è dietro e i meccanismi che ci spingono a continuare a giocare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=5x3OF3zIuAc",
@@ -187310,11 +187270,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A labelled tube shown spinning, with two buttons, Press the O and Press the X. The question asks why you only see the side you press.",
     "page": "pages/psychology-spinning-tube.html?v=29df30011f4a",
-    "bytes": 10926,
-    "thumbs": {
-     "front": "thumbs/psychology-spinning-tube-front.webp?v=7504d97654fb",
-     "back": "thumbs/psychology-spinning-tube-back.webp?v=7504d97654fb"
-    }
+    "bytes": 10926
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
@@ -187397,11 +187353,7 @@ const String kEmbeddedBank = r'''
     "label": "A spinning tube marked X on one side and O on the other, with a finger pressing the O side. The page asks what you see: only O's, only X's, or X and O flickering in turn. It then asks you to make a bet and say how sure you are.",
     "graded": false,
     "page": "pages/psychology-spinning-tube-trick-3.html?v=c7e12dc8dcac",
-    "bytes": 12291,
-    "thumbs": {
-     "front": "thumbs/psychology-spinning-tube-trick-3-front.webp?v=1a7bb7442e77",
-     "back": "thumbs/psychology-spinning-tube-trick-3-back.webp?v=1a7bb7442e77"
-    }
+    "bytes": 12291
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
@@ -187441,11 +187393,7 @@ const String kEmbeddedBank = r'''
     "label": "A slider asking how many of 13 people noticed a person's embarrassing T-shirt, ranging from 0 of 13 (0%). The reader's guess is set against the 46% average guess of wearers and the 23% who actually noticed.",
     "graded": false,
     "page": "pages/psychology-spotlight.html?v=cf5740f17cb3",
-    "bytes": 14036,
-    "thumbs": {
-     "front": "thumbs/psychology-spotlight-front.webp?v=0fd198a882c1",
-     "back": "thumbs/psychology-spotlight-back.webp?v=0fd198a882c1"
-    }
+    "bytes": 14036
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
@@ -187485,11 +187433,7 @@ const String kEmbeddedBank = r'''
     "label": "Asks whether fame or wealth alone gives someone power over you. The reader drags a marker to where they stand between two views: one says status gives no hold, the other says leverage is what counts. A question asks what someone important could actually give or take away.",
     "graded": false,
     "page": "pages/psychology-status-leverage.html?v=15c74971bea9",
-    "bytes": 21910,
-    "thumbs": {
-     "front": "thumbs/psychology-status-leverage-front.webp?v=ac9d03bb4ac0",
-     "back": "thumbs/psychology-status-leverage-back.webp?v=ac9d03bb4ac0"
-    }
+    "bytes": 21910
    },
    "source": "Diventare Strong, “Come Fregarsene Di Tutto E Di Tutti (giudizio degli altri, resistere, durare)” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=r9nhyukd_Sw&t=159s",
@@ -187639,11 +187583,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A drag-to-place card. You are A. Drag stranger B to the closest spot where you would still be comfortable talking. The card asks how close a stranger can stand before you step back, and its box says standing close is not interest by itself.",
     "page": "pages/psychology-stranger-distance.html?v=8b14ecd28aac",
-    "bytes": 16899,
-    "thumbs": {
-     "front": "thumbs/psychology-stranger-distance-front.webp?v=318273578ef8",
-     "back": "thumbs/psychology-stranger-distance-back.webp?v=318273578ef8"
-    }
+    "bytes": 16899
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",
@@ -188440,11 +188380,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Twelve colour words printed in clashing inks, to name the inks aloud and then read the words aloud. After your answer, bars of Stroop's 1935 timings for both tasks.",
     "page": "pages/psychology-stroop-other-way.html?v=d832fadf3fc8",
-    "bytes": 9700,
-    "thumbs": {
-     "front": "thumbs/psychology-stroop-other-way-front.webp?v=a4640211ec1a",
-     "back": "thumbs/psychology-stroop-other-way-back.webp?v=a4640211ec1a"
-    }
+    "bytes": 9700
    },
    "source": "J. R. Stroop, Journal of Experimental Psychology, 1935",
    "source_kind": "paper",
@@ -188930,11 +188866,7 @@ const String kEmbeddedBank = r'''
     "label": "A walker on a tightrope with a net below. Drag the walker along the rope to show where you stand, then rate how sure you are. Asks whether feeling lucky makes a harder fall more likely.",
     "graded": false,
     "page": "pages/psychology-the-lucky-trap.html?v=3221085fef66",
-    "bytes": 20503,
-    "thumbs": {
-     "front": "thumbs/psychology-the-lucky-trap-front.webp?v=665a4348fa82",
-     "back": "thumbs/psychology-the-lucky-trap-back.webp?v=665a4348fa82"
-    }
+    "bytes": 20503
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=XuSUFo5JdZo&t=567s",
@@ -189210,11 +189142,7 @@ const String kEmbeddedBank = r'''
     "label": "A car on a track that you drag toward the side you lean to, under the question of who holds the wheel: a steady character, or pressure steering you. It asks: when the road last bent, did you turn, or just stay who you'd said you were?",
     "graded": false,
     "page": "pages/psychology-who-holds-wheel.html?v=988197111f01",
-    "bytes": 19781,
-    "thumbs": {
-     "front": "thumbs/psychology-who-holds-wheel-front.webp?v=dcc28bdc77f9",
-     "back": "thumbs/psychology-who-holds-wheel-back.webp?v=dcc28bdc77f9"
-    }
+    "bytes": 19781
    },
    "source": "Diventare Strong, “Come Trattare Gli Altri Per Apparire Più Cazzuti Determinati Valorosi” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=ASfJDsJgi1E",
@@ -190787,11 +190715,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Card titled Fire Syringe asks what adiabatic compression is and why it can set cotton on fire. It says fast compression traps heat, and tells the reader to push the plunger slowly, then slam it.",
     "page": "pages/science-adiabatic-compression.html?v=67044c0d81a2",
-    "bytes": 22631,
-    "thumbs": {
-     "front": "thumbs/science-adiabatic-compression-front.webp?v=9416705dfba4",
-     "back": "thumbs/science-adiabatic-compression-back.webp?v=9416705dfba4"
-    }
+    "bytes": 22631
    },
    "source": "Veritasium, “Fire Syringe” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=4qe1Ueifekg",
@@ -190830,11 +190754,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Cross-section of the Apennine mountains. Tap the picture to add weight to the chain and see the crust bend downward in front of it. Asks: why is the Adriatic Sea considered a flexural basin?",
     "page": "pages/science-adriatic-flexural-basin.html?v=535f8c694daf",
-    "bytes": 7853,
-    "thumbs": {
-     "front": "thumbs/science-adriatic-flexural-basin-front.webp?v=72bb8e14f2d1",
-     "back": "thumbs/science-adriatic-flexural-basin-back.webp?v=72bb8e14f2d1"
-    }
+    "bytes": 7853
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=DTOssDc8keo&t=964s",
@@ -190873,11 +190793,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Interactive page titled 'Slide the flux' showing a long coil with a flux readout from 0.00 to 2 h/e, marked at 0, ½, 1, 1½ and 2. It asks whether a magnet can move electrons that never touch its field, and invites the reader to turn up the coil.",
     "page": "pages/science-aharonov-bohm.html?v=2abd7ef1fee7",
-    "bytes": 15784,
-    "thumbs": {
-     "front": "thumbs/science-aharonov-bohm-front.webp?v=5ac840e5fbc4",
-     "back": "thumbs/science-aharonov-bohm-back.webp?v=5ac840e5fbc4"
-    }
+    "bytes": 15784
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
@@ -190916,11 +190832,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A cutaway of a sewage tank with the air switched OFF, asking what happens to the sewage next. Air-fed bacteria eat organic matter and nitrogen compounds; anaerobic bacteria then finish the remaining pollutants. The reader is asked to flip the air on, watch, then flip it off.",
     "page": "pages/science-air-off-bacteria.html?v=b2bd077a7856",
-    "bytes": 11749,
-    "thumbs": {
-     "front": "thumbs/science-air-off-bacteria-front.webp?v=cd3e2178ea46",
-     "back": "thumbs/science-air-off-bacteria-back.webp?v=cd3e2178ea46"
-    }
+    "bytes": 11749
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=vmwPachp1SE&t=175s",
@@ -190959,11 +190871,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A falling ball wrapped in air, with the question of which shape the water feels. The reader taps one of the offered shapes to show the air shape that really forms as the ball falls.",
     "page": "pages/science-air-torpedo-sphere.html?v=e795e6fb19f1",
-    "bytes": 14838,
-    "thumbs": {
-     "front": "thumbs/science-air-torpedo-sphere-front.webp?v=a32661bc2646",
-     "back": "thumbs/science-air-torpedo-sphere-back.webp?v=a32661bc2646"
-    }
+    "bytes": 14838
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=EQCzO4RfZAM&t=302s",
@@ -191002,11 +190910,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Two steel spheres hang from magnets over a deep glass tank of water: a plain one and a darker one that repels water. The question asks what drag coefficient a projectile wrapped in air gets underwater, and a slider drops both spheres into the water.",
     "page": "pages/science-air-wrapped-drag.html?v=119123aba94e",
-    "bytes": 14621,
-    "thumbs": {
-     "front": "thumbs/science-air-wrapped-drag-front.webp?v=7dc80769e47a",
-     "back": "thumbs/science-air-wrapped-drag-back.webp?v=7dc80769e47a"
-    }
+    "bytes": 14621
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=EQCzO4RfZAM&t=285s",
@@ -191045,11 +190949,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Interactive diagram: two plates, one aluminium and one plastic, each with ice, both at room temperature. Drag time forward to see where heat flows. Asks why ice melts faster on aluminium.",
     "page": "pages/science-aluminium-ice-melt.html?v=fb27c76df24b",
-    "bytes": 8740,
-    "thumbs": {
-     "front": "thumbs/science-aluminium-ice-melt-front.webp?v=51213a4c9ecb",
-     "back": "thumbs/science-aluminium-ice-melt-back.webp?v=51213a4c9ecb"
-    }
+    "bytes": 8740
    },
    "source": "Veritasium, “Misconceptions About Temperature” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=vqDbMEdLiCs&t=103s",
@@ -191088,11 +190988,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Cross-section diagram of Antarctica with the ice sheet lifted away, showing an ancient craton under younger layers. The reader is asked to drag a drill bit down through East Antarctica to see how old its rocks are.",
     "page": "pages/science-antarctica-ancient-craton.html?v=3547e9f2006b",
-    "bytes": 9728,
-    "thumbs": {
-     "front": "thumbs/science-antarctica-ancient-craton-front.webp?v=c1d56df8c88f",
-     "back": "thumbs/science-antarctica-ancient-craton-back.webp?v=c1d56df8c88f"
-    }
+    "bytes": 9728
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=nCRYmQqs-yc&t=90s",
@@ -191131,11 +191027,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Interactive map of Antarctica with projected warming overlaid. Asks what CO₂ levels are projected for 2100, with low (730 ppm) and high (1,020 ppm) scenario buttons to tap and watch the ice.",
     "page": "pages/science-antarctica-co2-2100.html?v=04d9d6f5b3d8",
-    "bytes": 8114,
-    "thumbs": {
-     "front": "thumbs/science-antarctica-co2-2100-front.webp?v=b0d9866a9b5f",
-     "back": "thumbs/science-antarctica-co2-2100-back.webp?v=b0d9866a9b5f"
-    }
+    "bytes": 8114
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=nCRYmQqs-yc&t=614s",
@@ -191174,11 +191066,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A stratigraphic column of rock layers with a thin dark line separating the Holocene from the Anthropocene. The reader is asked to drag the columns up or down to pull the thin line apart and see how the boundary would look in rock.",
     "page": "pages/science-anthropocene-boundary-layer.html?v=3b975be582b7",
-    "bytes": 12770,
-    "thumbs": {
-     "front": "thumbs/science-anthropocene-boundary-layer-front.webp?v=c4c83a94bad8",
-     "back": "thumbs/science-anthropocene-boundary-layer-back.webp?v=c4c83a94bad8"
-    }
+    "bytes": 12770
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=CpGW8eA6Qik&t=99s",
@@ -191217,11 +191105,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A geological cross-section showing a tilted rock layer, with a draggable control that turns the section away from the layer's strike. The page asks what apparent dip is and how geologists find it.",
     "page": "pages/science-apparent-dip.html?v=3d7957b7b65f",
-    "bytes": 8601,
-    "thumbs": {
-     "front": "thumbs/science-apparent-dip-front.webp?v=8d13040224d0",
-     "back": "thumbs/science-apparent-dip-back.webp?v=8d13040224d0"
-    }
+    "bytes": 8601
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=792s",
@@ -191260,11 +191144,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Seen from above, one solid cylinder of TFE turns into Teflon, making heat. Tap where that heat ends up.",
     "page": "pages/science-arlington-teflon-blast.html?v=becf59a8c8dd",
-    "bytes": 19509,
-    "thumbs": {
-     "front": "thumbs/science-arlington-teflon-blast-front.webp?v=a50556599fc4",
-     "back": "thumbs/science-arlington-teflon-blast-back.webp?v=a50556599fc4"
-    }
+    "bytes": 19509
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=513s",
@@ -191302,11 +191182,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Cutaway of layered rock with a well being drilled step by step, controlled by a slider. The question asks why water gushes out of an artesian well with no pump.",
     "page": "pages/science-artesian-well-pressure.html?v=1c5f1086d10f",
-    "bytes": 11850,
-    "thumbs": {
-     "front": "thumbs/science-artesian-well-pressure-front.webp?v=a690fcb53a9d",
-     "back": "thumbs/science-artesian-well-pressure-back.webp?v=a690fcb53a9d"
-    }
+    "bytes": 11850
    },
    "source": "Geopop, “Ricostruzione 3D inedita dell'incidente di Vermicino: come hanno estratto il corpo di Alfredino” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=sbaPzuSkEuQ&t=210s",
@@ -191344,11 +191220,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Cross-section of rock layers with a deep fault and locked faults above it. Drag the blue arrow along the deep fault to watch the rocks above strain until the shallow faults give way in an earthquake.",
     "page": "pages/science-aseismic-fault-creep.html?v=45040f9c7b32",
-    "bytes": 11203,
-    "thumbs": {
-     "front": "thumbs/science-aseismic-fault-creep-front.webp?v=fef593f9aaaa",
-     "back": "thumbs/science-aseismic-fault-creep-back.webp?v=fef593f9aaaa"
-    }
+    "bytes": 11203
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=4cJ9IdeTZ2A&t=447s",
@@ -191536,11 +191408,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A spinning tube with symbols on it. Press the X to see which way it spins against the tube's motion. Choose forward or backwards, then say how sure you are.",
     "page": "pages/science-backward-spin-x.html?v=af7e5b65ff52",
-    "bytes": 8664,
-    "thumbs": {
-     "front": "thumbs/science-backward-spin-x-front.webp?v=384e7e5982f3",
-     "back": "thumbs/science-backward-spin-x-back.webp?v=384e7e5982f3"
-    }
+    "bytes": 8664
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=7rAiZR_zasg&t=27s",
@@ -191579,11 +191447,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Interactive card titled Underground asking what the bank's floor rests on, which lets thieves dig silently. Holding the button tunnels under the vault and reveals the answer.",
     "page": "pages/science-bank-floor-rubbish.html?v=98ab4bb42a27",
-    "bytes": 10588,
-    "thumbs": {
-     "front": "thumbs/science-bank-floor-rubbish-front.webp?v=03390b41fb7c",
-     "back": "thumbs/science-bank-floor-rubbish-back.webp?v=03390b41fb7c"
-    }
+    "bytes": 10588
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=aRTxjOeJRbY&t=391s",
@@ -191772,11 +191636,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Card titled Belt Friction Equation asks what equation gives the tension a coiled rope can hold. It shows T ship = T you times e to the μθ, with μ = 0.3, a rope wrapped around a bollard, a ship pulling 10,000 and a slider that adds turns.",
     "page": "pages/science-belt-friction-equation.html?v=bf2acad1d2d2",
-    "bytes": 8707,
-    "thumbs": {
-     "front": "thumbs/science-belt-friction-equation-front.webp?v=002959f972fb",
-     "back": "thumbs/science-belt-friction-equation-back.webp?v=002959f972fb"
-    }
+    "bytes": 8707
    },
    "source": "Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=-i0InwW0V9k&t=172s",
@@ -191815,11 +191675,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "The sea of the Bermuda Triangle drawn in section: a cargo ship on the surface and, under it, a column of methane bubbles rising from frozen methane in the seabed. The quiz asks when big methane gas eruptions last rose there: in the last few years, about a century ago, or at least 15,000 years ago. The reader picks one and says how sure.",
     "page": "pages/science-bermuda-gas-myth.html?v=0ef2996ff6c6",
-    "bytes": 22805,
-    "thumbs": {
-     "front": "thumbs/science-bermuda-gas-myth-front.webp?v=463f2a0cb2d7",
-     "back": "thumbs/science-bermuda-gas-myth-back.webp?v=463f2a0cb2d7"
-    }
+    "bytes": 22805
    },
    "source": "W. Dillon, US Geological Survey, 2006",
    "source_kind": "institution",
@@ -191864,11 +191720,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A card asking: a globe twice as wide, same mass, how many pushes to spin as fast as the small globe that got one push? Choices: 2, 4, 8. Revealed answer: 4 pushes, because spin inertia scales with radius squared.",
     "page": "pages/science-big-globe-spin.html?v=9a457cfb4bff",
-    "bytes": 9128,
-    "thumbs": {
-     "front": "thumbs/science-big-globe-spin-front.webp?v=9beffab5bc89",
-     "back": "thumbs/science-big-globe-spin-back.webp?v=9beffab5bc89"
-    }
+    "bytes": 9128
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=121s",
@@ -192023,11 +191875,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A question asks whether bioplastics are always biodegradable, with the choices Yes, always and No, not always. Readers pick one, rate how sure they are, then watch plastics sort themselves into a tray.",
     "page": "pages/science-bio-not-biodegradable.html?v=985f97a0ce8a",
-    "bytes": 21989,
-    "thumbs": {
-     "front": "thumbs/science-bio-not-biodegradable-front.webp?v=26cbdf2d430d",
-     "back": "thumbs/science-bio-not-biodegradable-back.webp?v=26cbdf2d430d"
-    }
+    "bytes": 21989
    },
    "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=MRju0pJp3mk&t=430s",
@@ -192065,11 +191913,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A pocket sunset: why aerogel looks blue but yellowish when seen through. Aerogel is glass foamed up to 99.8% air, with pores far smaller than light waves. A draggable eye lets the reader look through a sample. The key point: sky blue is scattered light, and sunset orange is what is left.",
     "page": "pages/science-blue-aerogel.html?v=85443e5d68e7",
-    "bytes": 17380,
-    "thumbs": {
-     "front": "thumbs/science-blue-aerogel-front.webp?v=0d470c5d8981",
-     "back": "thumbs/science-blue-aerogel-back.webp?v=0d470c5d8981"
-    }
+    "bytes": 17380
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=AeJ9q45PfD0",
@@ -192108,11 +191952,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Two pots of water on a page, with a slider labelled pot B that pumps air out. The page asks why water boils at 100 °C at 1 atm. Heat both pots to see the difference.",
     "page": "pages/science-boiling-point-pressure.html?v=bc02c451927e",
-    "bytes": 14629,
-    "thumbs": {
-     "front": "thumbs/science-boiling-point-pressure-front.webp?v=7bca15699e7a",
-     "back": "thumbs/science-boiling-point-pressure-back.webp?v=7bca15699e7a"
-    }
+    "bytes": 14629
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=rM04U5BO3Ug&t=1s",
@@ -192203,11 +192043,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A world map shows a thin, bright radioactive ash layer spread everywhere after the 1950s nuclear tests. The page asks why some geologists mark the Anthropocene's beginning around 1950 to 1960, with three choices to pick from.",
     "page": "pages/science-bomb-layer.html?v=1d629b1a7d6a",
-    "bytes": 10569,
-    "thumbs": {
-     "front": "thumbs/science-bomb-layer-front.webp?v=48c49bc94f85",
-     "back": "thumbs/science-bomb-layer-back.webp?v=48c49bc94f85"
-    }
+    "bytes": 10569
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=CpGW8eA6Qik&t=49s",
@@ -192690,11 +192526,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A bouncing egg with a TAP TO FIZZ heading. It asks what causes the tiny bubbles that let the egg bounce, and says tapping React lets the shell and vinegar meet one step at a time.",
     "page": "pages/science-bouncing-egg-bubbles.html?v=8e969bcc457a",
-    "bytes": 18575,
-    "thumbs": {
-     "front": "thumbs/science-bouncing-egg-bubbles-front.webp?v=8a569a560eec",
-     "back": "thumbs/science-bouncing-egg-bubbles-back.webp?v=8a569a560eec"
-    }
+    "bytes": 18575
    },
    "source": "Geopop, “L'uovo che rimbalza!” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=CKE7qFWpADI&t=28s",
@@ -192733,11 +192565,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "Drag across a coastal picture to run the centuries from then to today and watch the ground rise and sink. The page asks what bradyseism is and why some ancient towns lie underwater.",
     "page": "pages/science-bradyseism-breathing-ground.html?v=a665e47ba283",
-    "bytes": 17327,
-    "thumbs": {
-     "front": "thumbs/science-bradyseism-breathing-ground-front.webp?v=7addac6d25fe",
-     "back": "thumbs/science-bradyseism-breathing-ground-back.webp?v=7addac6d25fe"
-    }
+    "bytes": 17327
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=z_mawLbnXNQ&t=673s",
@@ -192776,11 +192604,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A card titled Many Worlds asks whether parallel branches are a real part of reality or just our description. A slide reveals the human summary and what lies underneath: only the universe's wave function truly exists.",
     "page": "pages/science-branches-human-summary.html?v=428e0e4cb3ba",
-    "bytes": 7910,
-    "thumbs": {
-     "front": "thumbs/science-branches-human-summary-front.webp?v=34090d19c753",
-     "back": "thumbs/science-branches-human-summary-back.webp?v=34090d19c753"
-    }
+    "bytes": 7910
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=1072s",
@@ -192820,11 +192644,7 @@ const String kEmbeddedBank = r'''
     "label": "A person drawn big, the radioactive atoms in their body as yellow dots, one of them decaying: their world splits there into a copy where the atom decayed and one where it did not. The reader drags along a scale from 1 to 100,000 splits a second to guess how often this happens, then rates how sure they are.",
     "graded": false,
     "page": "pages/science-branching-body-decays.html?v=df44b0ee94d1",
-    "bytes": 16661,
-    "thumbs": {
-     "front": "thumbs/science-branching-body-decays-front.webp?v=00487726c9e8",
-     "back": "thumbs/science-branching-body-decays-back.webp?v=00487726c9e8"
-    }
+    "bytes": 16661
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=826s",
@@ -192863,11 +192683,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Interactive card titled Many Worlds asking where extra energy comes from if the universe splits. It shows a branch count and three bars at 100%: energy in each branch, the whole wave function, and if they were copies. A tappable prompt says to measure a spin and watch the universe branch.",
     "page": "pages/science-branching-energy-slices.html?v=1b25ec2601f9",
-    "bytes": 6256,
-    "thumbs": {
-     "front": "thumbs/science-branching-energy-slices-front.webp?v=574483d2f0b7",
-     "back": "thumbs/science-branching-energy-slices-back.webp?v=574483d2f0b7"
-    }
+    "bytes": 6256
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=787s",
@@ -192949,11 +192765,7 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "Card titled Astute about the bunny suit inventor. It shows the question of who invented the cleanroom and what they tried to keep out, with a step about scrubbing with ammonia and a button to add one defence at a time.",
     "page": "pages/science-bunny-suit-cleanroom.html?v=86c7e66bf5e2",
-    "bytes": 12441,
-    "thumbs": {
-     "front": "thumbs/science-bunny-suit-cleanroom-front.webp?v=64cb044b1e7a",
-     "back": "thumbs/science-bunny-suit-cleanroom-back.webp?v=64cb044b1e7a"
-    }
+    "bytes": 12441
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=787s",
@@ -192993,11 +192805,7 @@ const String kEmbeddedBank = r'''
     "label": "A flame bar you drag up or down to show how much energy burning plastic gives back, compared with the energy needed to make new plastic. It asks: how much energy does burning give back?",
     "graded": false,
     "page": "pages/science-burning-plastic-energy.html?v=e23a0b7bf776",
-    "bytes": 9371,
-    "thumbs": {
-     "front": "thumbs/science-burning-plastic-energy-front.webp?v=9032d97f7cb2",
-     "back": "thumbs/science-burning-plastic-energy-back.webp?v=9032d97f7cb2"
-    }
+    "bytes": 9371
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=WALo6GLp_to&t=468s",
@@ -193036,11 +192844,7 @@ const String kEmbeddedBank = r'''
     "touch": "drags",
     "label": "A page titled Volcano Rhythm shows a sketch of eruption timing as a wavy curve, not real dates. Holding the button runs the last 60,000 years of Campi Flegrei eruptions, and the page asks what pattern the model reveals.",
     "page": "pages/science-campi-flegrei-cycles.html?v=76969e760911",
-    "bytes": 16963,
-    "thumbs": {
-     "front": "thumbs/science-campi-flegrei-cycles-front.webp?v=77474125c3f7",
-     "back": "thumbs/science-campi-flegrei-cycles-back.webp?v=77474125c3f7"
-    }
+    "bytes": 16963
    },
    "source": "Geopop, “▶️ALLARME CAMPI FLEGREI? ANALISI ARTICOLO SCIENTIFICO- ScienceAdvances (Nov-2018) -GeologiaPOP” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=u1Zjir6YhDc&t=63s",
@@ -274154,7 +273958,8 @@ const String kEmbeddedBank = r'''
   "510": "thinking-h2",
   "511": "thinking-2",
   "512": "thinking-z33",
-  "513": "thinking-h7"
+  "513": "thinking-h7",
+  "514": "thinking-x2"
  },
  "commons": {
   "1": [
@@ -279286,6 +279091,16 @@ const String kEmbeddedBank = r'''
    "philosophy-ship-of-theseus-11",
    "human_body-book-gut-5",
    "science-control-groups-1"
+  ],
+  "514": [
+   "medicine-side-effects-4",
+   "maths-area-and-volume-5",
+   "nature-glacier-wave-amplifier",
+   "science-aseismic-fault-creep",
+   "weird_facts-air-holds-you-up",
+   "cinema-based-on-a-true-story-1",
+   "thinking-book-thinking-in-bets-5",
+   "space-book-cosmos-2"
   ]
  },
  "summaries": {

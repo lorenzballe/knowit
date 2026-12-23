@@ -34,6 +34,7 @@ import '../data/skill_levels.dart';
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../data/themed_shelves.dart' show shelfHash;
+import '../data/topics.dart' show inkOn;
 import '../explore/blocks/core/books_block.dart'
     show BookCover, bookTitleOf, openBookPage, openLibrary;
 import '../explore/blocks/core/learn_block.dart' show openMiniCourses;
@@ -184,6 +185,16 @@ class SkillScreen extends StatefulWidget {
     fallback: 190,
     min: 80,
     max: 260,
+  );
+
+  /// 1: the head of a skill's pages is the skill's own card, opened: its
+  /// flat colour from the top of the screen, its name large, its line and
+  /// where the reader stands; 0: the mark and the name on the page's ground.
+  static const RemoteNumber kPageHead = RemoteNumber(
+    'skills.pageHead',
+    fallback: 1,
+    min: 0,
+    max: 1,
   );
 
   /// How strong the light of the skill's colour is at the head of its
@@ -747,7 +758,11 @@ class _SkillScreenState extends State<SkillScreen> {
       for (final CardBook b in books)
         _Deeper(
           key: ValueKey('skill-book-${b.id}'),
-          cover: BookCover(book: b, width: _Deeper.width),
+          cover: BookCover(
+            book: b,
+            width: _Deeper.width,
+            listenMark: BookCover.canListen(app, b),
+          ),
           title: bookTitleOf(b.id),
           line: b.book.author,
           onTap: () => openBookPage(context, app, b, from: 'skill'),
@@ -884,6 +899,7 @@ class _SkillScreenState extends State<SkillScreen> {
               scoreBookOf(app).of(skill),
             );
             final bool two = SkillScreen.kTwoPages.on(app.remoteHere);
+            final bool head = SkillScreen.kPageHead.value == 1;
             final bool library = !two || !widget.progress;
             final bool record = !two || widget.progress;
             final List<(int, List<Widget> Function(BuildContext))> parts = [
@@ -903,7 +919,7 @@ class _SkillScreenState extends State<SkillScreen> {
             mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
             return _pinned(
               context,
-              title: _SkillMark(skill: skill),
+              title: head ? null : _SkillMark(skill: skill),
               edgeAtRest: false,
               (context, top) => Stack(
                 fit: StackFit.expand,
@@ -946,13 +962,18 @@ class _SkillScreenState extends State<SkillScreen> {
                   ListView(
                     padding: EdgeInsets.fromLTRB(
                       0,
-                      top + 8,
+                      head ? 0 : top + 8,
                       0,
                       safe.bottom + 40,
                     ),
                     children: _inset([
-                      _SkillName(skill: skill),
-                      const SizedBox(height: 24),
+                      if (head)
+                        _Bleed(
+                          _SkillHead(standing: s, top: top, stands: !record),
+                        )
+                      else
+                        _SkillName(skill: skill),
+                      SizedBox(height: head ? 28 : 24),
                       if (record) ...[
                         if (library) const SizedBox(height: 24),
                         _Bleed(_ScorePanel(standing: s, score: s.score)),
@@ -1049,6 +1070,137 @@ class _SkillMark extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A skill's card, opened into the head of its page: one flat colour from
+/// the top of the screen, the name as large as it goes, the mark beside it,
+/// and, where [stands], the reader's level in it.
+class _SkillHead extends StatelessWidget {
+  const _SkillHead({
+    required this.standing,
+    required this.top,
+    required this.stands,
+  });
+
+  final SkillStanding standing;
+
+  /// Where the page begins under the way back.
+  final double top;
+  final bool stands;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Skill skill = standing.skill;
+    final Color ground = skill.hues.first;
+    final Color ink = inkOn(ground);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // Pulled down past its top, the page is still the colour.
+        Positioned(
+          left: 0,
+          right: 0,
+          top: -800,
+          height: 801,
+          child: ColoredBox(color: ground),
+        ),
+        Container(
+          key: const ValueKey('skill-head'),
+          width: double.infinity,
+          padding: EdgeInsets.fromLTRB(20, top + 18, 20, 24),
+          decoration: BoxDecoration(
+            color: ground,
+            borderRadius: const BorderRadius.vertical(
+              bottom: Radius.circular(34),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: FitText(
+                        l.skillName(skill.name),
+                        maxLines: 3,
+                        minSize: 24,
+                        wholeWords: true,
+                        style: AppText.display(
+                          size: 42,
+                          weight: FontWeight.w600,
+                          height: 1.02,
+                          spacing: -1.4,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  ExcludeSemantics(
+                    child: CustomPaint(
+                      size: const Size.square(76),
+                      painter: SkillGlyph(skill, ink, weight: 1.7),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                l.skillLine(skill.name),
+                style: AppText.body(
+                  size: 16,
+                  weight: FontWeight.w500,
+                  height: 1.35,
+                  color: ink.withValues(alpha: 0.78),
+                ),
+              ),
+              if (stands) ...[
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        standing.name(context),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 15,
+                          weight: FontWeight.w700,
+                          color: ink,
+                        ),
+                      ),
+                    ),
+                    if (standing.score.answers > 0)
+                      Text(
+                        scoreNumber(context, standing.score.now),
+                        style: AppText.display(
+                          size: 22,
+                          weight: FontWeight.w600,
+                          height: 1,
+                          spacing: -0.3,
+                          color: ink,
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                SkillClimb(
+                  standing: standing,
+                  tone: ink,
+                  rest: ink.withValues(alpha: 0.2),
+                  tall: 24,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class _SkillName extends StatelessWidget {
@@ -1913,7 +2065,9 @@ class SkillTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Color ink = skillInk(skill);
+    // In Explore's row, one flat colour, as every card is.
+    final Color flat = skill.hues.first;
+    final Color ink = lined ? skillInk(skill) : inkOn(flat);
     final Widget name = FitText(
       l.skillName(skill.name),
       maxLines: 3,
@@ -1935,7 +2089,8 @@ class SkillTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            gradient: skillLight(skill),
+            color: lined ? null : flat,
+            gradient: lined ? skillLight(skill) : null,
             borderRadius: BorderRadius.circular(26),
           ),
           child: Column(

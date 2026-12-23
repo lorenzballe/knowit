@@ -9547,4 +9547,11 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get skillsPickLine =>
       _words.text('skillsPickLine') ?? _base.skillsPickLine;
+
+  @override
+  String get sixthMore => _words.text('sixthMore') ?? _base.sixthMore;
+
+  @override
+  String get sixthMoreLine =>
+      _words.text('sixthMoreLine') ?? _base.sixthMoreLine;
 }

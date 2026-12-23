@@ -13934,6 +13934,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick what you want to get better at.'**
   String get skillsPickLine;
+
+  /// The card that closes the finished day's shelf, on Astute+: the day does not end at the five cards. A headline, short.
+  ///
+  /// In en, this message translates to:
+  /// **'It doesn’t end at five.'**
+  String get sixthMore;
+
+  /// Under sixthMore: what waits in the Explore tab (named as the tab is).
+  ///
+  /// In en, this message translates to:
+  /// **'New cards, games and books are waiting in Explore.'**
+  String get sixthMoreLine;
 }
 
 class _AppLocalizationsDelegate

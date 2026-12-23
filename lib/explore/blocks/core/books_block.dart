@@ -567,7 +567,13 @@ class BookCover extends StatelessWidget {
         Positioned(
           left: width * 0.06,
           bottom: width * 0.06,
-          child: _ListenMark(size: width < 100 ? 22 : 26),
+          child: _ListenMark(
+            size: width < 60
+                ? 20
+                : width < 100
+                ? 24
+                : 30,
+          ),
         ),
       ],
     );
@@ -587,11 +593,7 @@ class _ListenMark extends StatelessWidget {
     height: size,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      color: Colors.black.withValues(alpha: 0.62),
-      border: Border.all(
-        color: Colors.white.withValues(alpha: 0.22),
-        width: 0.8,
-      ),
+      color: Colors.black.withValues(alpha: 0.78),
     ),
     child: Icon(
       Icons.headphones_rounded,
@@ -782,7 +784,7 @@ class _BookTile extends StatelessWidget {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  BookCover(book: book, width: width),
+                  BookCover(book: book, width: width, listenMark: heard),
                   // A book read whole says so, where a locked one shows
                   // its lock.
                   if (read >= book.cards.length)
@@ -832,24 +834,8 @@ class _BookTile extends StatelessWidget {
                 wholeWords: true,
               ),
               // Never over the cover's own words.
-              Text.rich(
-                TextSpan(
-                  children: [
-                    if (heard)
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 4),
-                          child: Icon(
-                            Icons.headphones_rounded,
-                            size: 13,
-                            color: p.inkMuted,
-                          ),
-                        ),
-                      ),
-                    TextSpan(text: book.book.author),
-                  ],
-                ),
+              Text(
+                book.book.author,
                 style: _authorStyle(p),
                 maxLines: line ? null : 1,
                 overflow: line ? null : TextOverflow.ellipsis,

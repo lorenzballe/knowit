@@ -10048,4 +10048,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get skillsPickLine => 'Scegli in cosa vuoi migliorare.';
+
+  @override
+  String get sixthMore => 'Non finisce a cinque.';
+
+  @override
+  String get sixthMoreLine =>
+      'In Esplora ti aspettano nuove carte, giochi e libri.';
 }

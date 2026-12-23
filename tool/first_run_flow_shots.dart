@@ -37,7 +37,7 @@ void main() {
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
     final app = (await tester.runAsync(() => readyApp({})))!;
-    Future<void> take(String name, Widget page) async {
+    Future<void> take(String name, Widget page, {String? tap}) async {
       await tester.pumpWidget(
         MaterialApp(
           key: ValueKey(name),
@@ -57,6 +57,12 @@ void main() {
       for (int i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 150));
       }
+      if (tap != null) {
+        await tester.tap(find.byKey(ValueKey(tap)));
+        for (int i = 0; i < (tap.contains('why') ? 4 : 14); i++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('$out/$name.png'),
@@ -67,6 +73,21 @@ void main() {
       await take(
         '${i + 1}-$n',
         PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 2),
+      );
+    }
+    // The answers as they are being picked, before the page turns.
+    for (final (int i, String key, String n) in const [
+      (0, 'personal-why-curiosity', 'why-picked'),
+      (1, 'personal-minutes-10', 'time-picked'),
+      (2, 'personal-when-morning', 'when-morning'),
+      (2, 'personal-when-lunch', 'when-lunch'),
+      (3, 'personal-goal-30', 'goal-30'),
+      (3, 'personal-goal-3', 'goal-3'),
+    ]) {
+      await take(
+        '${i + 1}-$n',
+        PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 2),
+        tap: key,
       );
     }
     LovesScreen loves(List<String> picked) => LovesScreen(

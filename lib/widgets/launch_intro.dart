@@ -328,9 +328,14 @@ class LaunchFrame extends StatelessWidget {
     this.land = 1,
     this.wheelScale = 1,
     this.wheelTurn = 0,
+    this.solid = 1,
   });
 
   final double t;
+
+  /// How much of the black behind the A's own holes is there, which keeps
+  /// the fan out of them: at 0 what passes under the A shows through it.
+  final double solid;
 
   /// Where the A comes to rest, from the middle, and at what size: the
   /// welcome's mark. Without one it goes up and away into the light.
@@ -426,7 +431,7 @@ class LaunchFrame extends StatelessWidget {
                       // through it, as on the icon; gone with the fan, so the
                       // ring is never cut by it.
                       Opacity(
-                        opacity: letter,
+                        opacity: letter * solid,
                         child: Image.asset(
                           'assets/brand/launch-hull.png',
                           width: kLaunchSquare,

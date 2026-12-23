@@ -40,6 +40,7 @@ import 'challenge_kit.dart';
 import 'challenge_marks.dart';
 import 'challenges.dart';
 import 'game_art.dart';
+import 'game_scenes.dart' show kVividChallenges;
 import 'game_feel.dart';
 import 'parts.dart' show upper, winColor;
 
@@ -713,7 +714,8 @@ class _ChallengeScreenState extends State<ChallengeScreen>
                             child: Stack(
                               alignment: Alignment.center,
                               children: [
-                                Container(
+                                if (kVividChallenges.value != 1)
+                                  Container(
                                   width: art * 0.98,
                                   height: art * 0.98,
                                   decoration: BoxDecoration(

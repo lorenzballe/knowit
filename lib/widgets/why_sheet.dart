@@ -13,6 +13,7 @@ library;
 import 'package:flutter/material.dart';
 
 import '../analytics.dart';
+import '../data/topics.dart';
 import '../data/why.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/l10n.dart';
@@ -24,7 +25,9 @@ import 'area_marks.dart' show goalName;
 import 'chunky.dart';
 import 'move_words.dart';
 import 'premium.dart';
+import 'sixth_card.dart' show DayFive;
 import 'source_foot.dart';
+import 'subject_icon.dart';
 
 /// The line [why] says on its card, or null where it would say nothing a
 /// reader could not take for granted: that a card is from one of their
@@ -132,16 +135,22 @@ class WhySheet extends StatelessWidget {
     final Palette p = context.p;
     final Pill pill = why.pill;
     final String subject = l.subjectOf(pill.topic);
-    final String? line = whyLine(l, why);
+    // The sheet is the reason: where the card says none worth a line, the
+    // plain one is said here.
+    final String line = whyLine(l, why) ??
+        switch (why.kind) {
+          WhyKind.level => l.whyLevel(subject),
+          WhyKind.gentle => l.whyGentle(subject),
+          _ => l.whyYourSubject(subject),
+        };
     final Mastery? mastery = why.mastery;
+    final Color colour = pill.color;
 
     final List<(String, String, String)> facts = [
-      ('why-level', l.whyLevelRow(subject), l.whyLevelWord(why.level.name)),
-      if (why.lastMet case final int days)
-        ('why-last', l.whyLastMetRow, l.whyDaysAgo(days)),
-      if (why.goal case final goal?)
+      if (why.goal case final goal? when why.kind != WhyKind.goal)
         ('why-goal', l.whyGoalRow, goalName(l, goal)),
-      if (why.liked > 0) ('why-liked', l.whyLikedRow, '${why.liked}'),
+      if (why.liked > 0 && why.kind != WhyKind.liked)
+        ('why-liked', l.whyLikedRow, '${why.liked}'),
     ];
 
     return Container(
@@ -173,65 +182,33 @@ class WhySheet extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
-              Semantics(
-                header: true,
-                child: Text(
-                  l.whyTitle,
-                  style: AppText.display(
-                    size: 26,
-                    weight: FontWeight.w600,
-                    spacing: -0.6,
-                    color: p.ink,
-                  ),
-                ),
+              const SizedBox(height: 22),
+              _Head(
+                pill: pill,
+                line: line,
+                kind: why.kind,
               ),
-              if (line != null) ...[
-                const SizedBox(height: 10),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 2),
-                      child: Icon(
-                        whyIcon(why.kind),
-                        size: 16,
-                        color: p.ink.withValues(alpha: 0.7),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        line,
-                        key: const ValueKey('why-line'),
-                        style: AppText.body(
-                          size: 14.5,
-                          weight: FontWeight.w600,
-                          height: 1.3,
-                          color: p.ink.withValues(alpha: 0.82),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-              const SizedBox(height: 18),
+              const SizedBox(height: 24),
               if (mastery != null) ...[
-                _MovePanel(move: pill.principle, mastery: mastery),
+                _MovePanel(
+                  move: pill.principle,
+                  mastery: mastery,
+                  colour: colour,
+                ),
                 const SizedBox(height: 10),
               ],
+              _LevelPanel(
+                subject: subject,
+                level: why.level,
+                colour: colour,
+                facts: facts,
+              ),
+              const SizedBox(height: 10),
               if (why.random && !app.isPlus) ...[
                 _PlusPanel(app: app),
                 const SizedBox(height: 10),
               ],
-              for (final (int i, (String, String, String) f) in facts.indexed)
-                _Fact(
-                  key: ValueKey(f.$1),
-                  label: f.$2,
-                  value: f.$3,
-                  rule: i > 0,
-                ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 6),
               _Answers(app: app, pill: pill),
               const SizedBox(height: 14),
               Center(
@@ -281,98 +258,141 @@ class WhySheet extends StatelessWidget {
   }
 }
 
-/// The move the card trains: its name, its line, and how the reader has
-/// done on it, a dot for each card met and filled for each got right.
-class _MovePanel extends StatelessWidget {
-  const _MovePanel({required this.move, required this.mastery});
+/// A panel of the sheet: one shade over the page, no edge.
+class _Panel extends StatelessWidget {
+  const _Panel({super.key, required this.child});
 
-  final Principle move;
-  final Mastery mastery;
+  final Widget child;
 
-  /// The most dots drawn: past them, the words say it.
-  static const int _dots = 8;
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// The card itself, small, in its subject's colour, and beside it the reason
+/// it was dealt, set as the sheet's headline.
+class _Head extends StatelessWidget {
+  const _Head({required this.pill, required this.line, required this.kind});
+
+  final Pill pill;
+  final String line;
+  final WhyKind kind;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    final Color ink = p.ink;
+    final Color ink = inkOn(pill.color);
+    return Row(
+      children: [
+        ExcludeSemantics(
+          child: Container(
+            width: 78,
+            height: 104,
+            decoration: BoxDecoration(
+              color: pill.color,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Center(
+              child: SubjectIcon(subject: pill.topic, size: 34, ink: ink),
+            ),
+          ),
+        ),
+        const SizedBox(width: 18),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.whyTitle,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  color: p.inkMuted,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Semantics(
+                header: true,
+                child: Text(
+                  line,
+                  key: const ValueKey('why-line'),
+                  style: AppText.display(
+                    size: 24,
+                    weight: FontWeight.w600,
+                    height: 1.14,
+                    spacing: -0.6,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The move the card trains: its name, its line, and how the reader has
+/// done on it, a bar for each card met, lit for each got right.
+class _MovePanel extends StatelessWidget {
+  const _MovePanel({
+    required this.move,
+    required this.mastery,
+    required this.colour,
+  });
+
+  final Principle move;
+  final Mastery mastery;
+  final Color colour;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Palette p = context.p;
     final int met = mastery.met;
     final String record = met == 0
         ? l.newMove
         : '${l.whyMet(met)} ${l.whyRight(mastery.right)}';
-    return Container(
+    return _Panel(
       key: const ValueKey('why-move'),
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-      // A soft wash of the page's ink, not a black slab: the sheet's
-      // answers below are what should stand out.
-      decoration: BoxDecoration(
-        color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
-        borderRadius: BorderRadius.circular(24),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l.whyTrains(moveName(l, move)).toUpperCase(),
-            style: AppText.label(
-              size: 12,
-              weight: FontWeight.w700,
-              spacing: 1.0,
-              color: ink.withValues(alpha: 0.62),
+            l.whyTrains(moveName(l, move)),
+            style: AppText.body(
+              size: 14,
+              weight: FontWeight.w600,
+              color: p.isDark ? colour : p.inkMuted,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Text(
             moveLine(l, move),
             style: AppText.display(
-              size: 20,
+              size: 21,
               weight: FontWeight.w600,
               height: 1.2,
               spacing: -0.4,
-              color: ink,
+              color: p.ink,
             ),
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  record,
-                  key: const ValueKey('why-record'),
-                  style: AppText.body(
-                    size: 14,
-                    weight: FontWeight.w500,
-                    height: 1.3,
-                    color: ink.withValues(alpha: 0.78),
-                  ),
-                ),
-              ),
-              if (met > 0) ...[
-                const SizedBox(width: 10),
-                ExcludeSemantics(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (int i = 0; i < met.clamp(0, _dots); i++)
-                        Container(
-                          width: 11,
-                          height: 11,
-                          margin: const EdgeInsets.only(left: 4),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            // Filled either way, the missed ones faint: a
-                            // ring drawn round nothing read as an outline.
-                            color: i < mastery.right
-                                ? ink
-                                : ink.withValues(alpha: 0.22),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ],
+          const SizedBox(height: 10),
+          Text(
+            record,
+            key: const ValueKey('why-record'),
+            style: AppText.body(size: 14, height: 1.3, color: p.inkMuted),
           ),
         ],
       ),
@@ -380,8 +400,67 @@ class _MovePanel extends StatelessWidget {
   }
 }
 
-/// A card dealt at random, on the free plan: so it is, and what Astute+
-/// deals instead.
+/// The reader's level in the card's subject, as three steps lit in its
+/// colour, and the other things the deal knew under it.
+class _LevelPanel extends StatelessWidget {
+  const _LevelPanel({
+    required this.subject,
+    required this.level,
+    required this.colour,
+    required this.facts,
+  });
+
+  final String subject;
+  final WhyLevel level;
+  final Color colour;
+  final List<(String, String, String)> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Palette p = context.p;
+    return _Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _Fact(
+            key: const ValueKey('why-level'),
+            label: l.whyLevelRow(subject),
+            value: l.whyLevelWord(level.name),
+          ),
+          const SizedBox(height: 14),
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                for (int i = 0; i < WhyLevel.values.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 6),
+                  Expanded(
+                    child: Container(
+                      height: 6,
+                      decoration: BoxDecoration(
+                        color: i <= level.index
+                            ? colour
+                            : p.ink.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          for (final (String, String, String) f in facts) ...[
+            const SizedBox(height: 16),
+            _Fact(key: ValueKey(f.$1), label: f.$2, value: f.$3),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A card dealt at random, on the free plan: what Astute+ deals instead,
+/// the five in the reader's own colours over it.
 class _PlusPanel extends StatelessWidget {
   const _PlusPanel({required this.app});
 
@@ -391,37 +470,30 @@ class _PlusPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
-    return Container(
+    return _Panel(
       key: const ValueKey('why-plus'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-      decoration: BoxDecoration(
-        color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
-        borderRadius: BorderRadius.circular(24),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l.whyRandomLine,
-            style: AppText.body(size: 13.5, height: 1.35, color: p.inkMuted),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l.whyPlusLine,
-            style: AppText.body(
-              size: 14.5,
-              weight: FontWeight.w600,
-              height: 1.35,
-              color: p.ink,
+          SizedBox(
+            height: 64,
+            child: DayFive(
+              random: 0,
+              own: [...app.lovedTopics, ...app.pickedTopics],
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 16),
+          Text(
+            l.whyPlusLine,
+            style: AppText.body(size: 15, height: 1.4, color: p.ink),
+          ),
+          const SizedBox(height: 16),
           ChunkyButton(
             key: const ValueKey('why-make-mine'),
             label: l.whyMakeMine,
             fill: p.inverse,
             ink: p.onInverse,
-            height: 50,
+            height: 52,
             onPressed: () =>
                 requirePlus(context, app, () {}, source: 'why card'),
           ),
@@ -437,33 +509,24 @@ class _Fact extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
-    required this.rule,
   });
 
   final String label;
   final String value;
 
-  /// A hairline above it: every row but the first.
-  final bool rule;
-
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 13),
-      decoration: BoxDecoration(
-        border: rule ? Border(top: BorderSide(color: p.line)) : null,
-      ),
-      // The value at the row's end, never wider than half of it; the label
-      // takes the rest and wraps.
-      child: LayoutBuilder(
+    // The value at the row's end, never wider than half of it; the label
+    // takes the rest and wraps.
+    return LayoutBuilder(
         builder: (context, box) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: Text(
                 label,
-                style: AppText.body(size: 14, height: 1.3, color: p.ink),
+                style: AppText.body(size: 15, height: 1.3, color: p.ink),
               ),
             ),
             const SizedBox(width: 12),
@@ -473,7 +536,7 @@ class _Fact extends StatelessWidget {
                 value,
                 textAlign: TextAlign.end,
                 style: AppText.body(
-                  size: 14,
+                  size: 15,
                   weight: FontWeight.w700,
                   height: 1.3,
                   color: p.ink,
@@ -482,7 +545,6 @@ class _Fact extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }
@@ -500,18 +562,25 @@ class _Answers extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     final bool liked = app.isLiked(pill.id);
+    // Both soft: a tonal wash, no edge.
+    final Color soft = Color.alphaBlend(
+      p.ink.withValues(alpha: p.isDark ? 0.14 : 0.07),
+      p.surface,
+    );
     return Row(
       children: [
         Expanded(
           child: ChunkyButton(
             key: const ValueKey('why-more'),
             label: liked ? l.whyMoreDone : l.whyMore,
-            fill: p.inverse,
-            ink: p.onInverse,
+            fill: soft,
+            ink: p.ink,
             height: 52,
-            leading: liked
-                ? Icon(Icons.check_rounded, size: 18, color: p.onInverse)
-                : null,
+            leading: Icon(
+              liked ? Icons.check_rounded : Icons.thumb_up_outlined,
+              size: 18,
+              color: p.ink,
+            ),
             onPressed: liked
                 ? null
                 : () {
@@ -525,13 +594,14 @@ class _Answers extends StatelessWidget {
           child: ChunkyButton(
             key: const ValueKey('why-less'),
             label: l.whyLess,
-            // The soft one beside the solid: a tonal wash, no edge.
-            fill: Color.alphaBlend(
-              p.ink.withValues(alpha: p.isDark ? 0.12 : 0.07),
-              p.surface,
-            ),
+            fill: soft,
             ink: p.ink,
             height: 52,
+            leading: Icon(
+              Icons.thumb_down_outlined,
+              size: 18,
+              color: p.ink,
+            ),
             onPressed: () {
               Analytics.capture('why less', app.cardFacts(pill.id));
               final ScaffoldMessengerState? messenger =

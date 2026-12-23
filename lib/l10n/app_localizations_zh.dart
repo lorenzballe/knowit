@@ -9529,4 +9529,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get skillsPickLine => '选择你想提升的方面。';
+
+  @override
+  String get sixthMore => '五张之后，还有更多。';
+
+  @override
+  String get sixthMoreLine => '“探索”里有新的卡片、游戏和书在等你。';
 }

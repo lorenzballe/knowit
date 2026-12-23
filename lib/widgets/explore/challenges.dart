@@ -24,6 +24,7 @@ import '../../l10n/l10n.dart';
 import '../../theme.dart';
 import 'challenge_marks.dart';
 import 'game_art.dart' show LiveChallengePoster, PosterColours;
+import 'game_scenes.dart';
 import 'parts.dart' show upper;
 
 /// A challenge's colour, from the subjects' wheel as the app's cards
@@ -859,12 +860,21 @@ class _ChallengeTileState extends State<ChallengeTile> {
     final TextScaler scaler = ChallengeTile.scalerOf(context);
     final ChallengeFigure? figure = look.figure;
     final Palette p = context.p;
-    final (Color top, Color bottom) = ChallengeTile.groundOf(look.tone, p);
+    final bool full = kVividChallenges.value == 1 && hasScene(look.mark);
+    final (Color top, Color bottom) = full
+        ? (gameGroundOf(look.mark), gameGroundOf(look.mark))
+        : ChallengeTile.groundOf(look.tone, p);
     final Color mid = Color.lerp(top, bottom, 0.5)!;
-    final Color ink = p.isDark ? Colors.white : const Color(0xFF15130F);
+    final Color ink = full
+        ? inkOn(top)
+        : p.isDark
+        ? Colors.white
+        : const Color(0xFF15130F);
     final Color accent = ChallengeTile.accentOf(look.tone, p);
     final Color vivid = p.isDark ? accent : legibleOn(accent, mid);
-    final Color kicker = p.isDark
+    final Color kicker = full
+        ? ink.withValues(alpha: 0.78)
+        : p.isDark
         ? Color.lerp(accent, Colors.white, 0.2)!
         : legibleOn(accent, mid);
     final PosterColours colours = PosterColours(

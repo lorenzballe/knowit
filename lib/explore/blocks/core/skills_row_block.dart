@@ -33,7 +33,7 @@ class SkillsRowBlock extends ExploreBlock with SectionLayout {
   /// deep shade of it, 2 on the page's own panel.
   static const RemoteNumber kLook = RemoteNumber(
     'skills.rowLook',
-    fallback: 2,
+    fallback: 0,
     min: 0,
     max: 2,
   );

@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../data/subject_icons.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 
 /// The subject's own mark, recoloured to whatever ink it sits on.
 ///
@@ -99,10 +100,21 @@ class CardMark extends StatelessWidget {
   final double size;
   final Color ink;
 
+  /// 1: the lightbulb beside the subject's mark; 0: the subject's alone
+  /// (`cards.secondMark`). Off since 23 December 2026: on a wall of cards
+  /// two signs on some and one on others read as noise, with nothing there
+  /// to say what the second meant. "Why this card" still says it.
+  static const RemoteNumber kSecondMark = RemoteNumber(
+    'cards.secondMark',
+    fallback: 0,
+    min: 0,
+    max: 1,
+  );
+
   @override
   Widget build(BuildContext context) {
     final Widget own = SubjectIcon(subject: pill.topic, size: size, ink: ink);
-    if (!pill.thinksToo) return own;
+    if (!pill.thinksToo || kSecondMark.value == 0) return own;
     return Row(
       key: ValueKey('thinks-too-${pill.id}'),
       mainAxisSize: MainAxisSize.min,

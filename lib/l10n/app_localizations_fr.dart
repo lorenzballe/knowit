@@ -10098,4 +10098,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get skillsPickLine => 'Choisis ce que tu veux améliorer.';
+
+  @override
+  String get sixthMore => 'Ça ne s’arrête pas à cinq.';
+
+  @override
+  String get sixthMoreLine =>
+      'De nouvelles cartes, des jeux et des livres t’attendent dans Explorer.';
 }

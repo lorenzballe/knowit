@@ -19,13 +19,13 @@ import 'package:flutter/services.dart';
 import '../analytics.dart';
 import '../data/learn_reading.dart' show SkillTally;
 import '../data/skills.dart';
-import '../data/topics.dart' show inkOn, legibleOn;
+import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../screens/mix_screen.dart' show FirstRunButton;
 import '../screens/personalize_screen.dart'
-    show FirstRunHeader, FirstRunIn, FirstRunLights;
+    show FirstRunHeader, FirstRunIn, FirstRunLights, kFirstRunLines;
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
@@ -196,21 +196,25 @@ class SkillsSheet extends StatelessWidget {
                         size: on == null ? 30 : 38,
                         weight: FontWeight.w600,
                         height: 1.12,
-                        spacing: -0.5,
+                        spacing: on == null ? -0.5 : -1,
                         color: p.ink,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    on == null ? l.trainingEmpty : l.skillsPickLine,
-                    style: AppText.body(
-                      size: 15,
-                      height: 1.4,
-                      color: p.ink.withValues(alpha: 0.55),
+                  if (on == null || kFirstRunLines.value == 1) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      on == null ? l.trainingEmpty : l.skillsPickLine,
+                      style: AppText.body(
+                        size: 15,
+                        height: 1.4,
+                        color: p.ink.withValues(alpha: 0.55),
+                      ),
                     ),
+                  ],
+                  SizedBox(
+                    height: on == null || kFirstRunLines.value == 1 ? 24 : 20,
                   ),
-                  const SizedBox(height: 24),
                   ListenableBuilder(
                     listenable: app,
                     builder: (context, _) => SkillRows(
@@ -524,10 +528,10 @@ class SkillRows extends StatelessWidget {
   );
 }
 
-/// One skill: its mark in its colour on a soft disc of it, its name in the
+/// One skill: its mark on a disc of its colour, its name in the
 /// display face, its line, and a check that fills with its colour when it
-/// is picked. No edge: a calm raised row, washed faintly in its colour
-/// when picked.
+/// is picked. No edge: a calm raised row, all its colour when
+/// picked.
 class SkillRow extends StatelessWidget {
   const SkillRow({
     super.key,
@@ -572,7 +576,12 @@ class SkillRow extends StatelessWidget {
     final l = context.l10n;
     final p = context.p;
     final bool dark = p.isDark;
-    final Color tone = legibleOn(skill.mark(dark), p.surfaceRaised);
+    // Picked, the whole row takes the skill's colour, flat and clean, and
+    // everything on it its ink; not picked, the colour is in the disc alone,
+    // whole too, never a tint of it.
+    final Color full = skill.hues.first;
+    final Color over = inkOn(full);
+    final Color ink = on ? over : p.ink;
     final String name = l.skillName(skill.name);
     final String line = l.skillLine(skill.name);
     final Widget ring = AnimatedContainer(
@@ -583,7 +592,7 @@ class SkillRow extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         // A disc, never a ring: faint until picked, then its colour.
-        color: on ? tone : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
+        color: on ? over : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
       ),
       child: AnimatedSwitcher(
         duration: _turn,
@@ -594,7 +603,7 @@ class SkillRow extends StatelessWidget {
                 Icons.check_rounded,
                 key: const ValueKey('on'),
                 size: 16,
-                color: inkOn(tone),
+                color: full,
               )
             : const SizedBox.shrink(key: ValueKey('off')),
       ),
@@ -602,12 +611,12 @@ class SkillRow extends StatelessWidget {
     final Widget words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(name, style: nameStyle(nameSize).copyWith(color: p.ink)),
+        Text(name, style: nameStyle(nameSize).copyWith(color: ink)),
         const SizedBox(height: 3),
         Text(
           line,
           style: lineStyle(lineSize)
-              .copyWith(color: p.ink.withValues(alpha: 0.58)),
+              .copyWith(color: ink.withValues(alpha: on ? 0.82 : 0.58)),
         ),
       ],
     );
@@ -617,26 +626,14 @@ class SkillRow extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            for (final Color h in skill.hues)
-              h.withValues(alpha: dark ? 0.22 : 0.16),
-          ],
-        ),
+        color: on ? over.withValues(alpha: 0.16) : full,
       ),
       child: CustomPaint(
         size: const Size.square(_badge * 0.55),
-        painter: SkillGlyph(skill, tone),
+        painter: SkillGlyph(skill, over),
       ),
     );
-    final Color ground = on
-        ? Color.alphaBlend(
-            tone.withValues(alpha: dark ? 0.09 : 0.08),
-            p.surfaceRaised,
-          )
-        : p.surfaceRaised;
+    final Color ground = on ? full : p.surfaceRaised;
     return Semantics(
       button: true,
       selected: on,

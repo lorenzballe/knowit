@@ -3,6 +3,8 @@
 // changes. A camera, not a check, like the other shots.
 //
 //   flutter test tool/purchase_shots.dart --update-goldens
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,7 +14,7 @@ import 'package:astuto/theme.dart';
 
 import '../test/explore/core_harness.dart';
 
-const String _out = 'shots/purchase';
+final String _out = Platform.environment['SHOTS'] ?? 'shots/purchase';
 
 void main() {
   setUpAll(loadFonts);
@@ -25,6 +27,7 @@ void main() {
     view.padding = FakeViewPadding(top: 62.0 * 3, bottom: 34.0 * 3);
     view.viewPadding = view.padding;
 
+    await tester.runAsync(PurchaseSuccessScreen.precache);
     for (final locale in const [Locale('it'), Locale('en')]) {
       final ValueNotifier<bool?> confirmed = ValueNotifier<bool?>(null);
       await tester.pumpWidget(const SizedBox());
@@ -64,14 +67,20 @@ void main() {
         await shot('2-waiting-long');
       }
       confirmed.value = true;
-      await at(.15);
-      await shot('3-yes-0.15s');
-      await at(.45);
-      await shot('4-yes-0.6s');
-      await at(.4);
-      await shot('5-yes-1.0s');
-      await at(2.6);
-      await shot('6-yes-3.6s');
+      double gone = 0;
+      for (final (String n, double mark) in const [
+        ('3-yes-0.25s', 0.25),
+        ('4-yes-0.55s', 0.55),
+        ('5-yes-0.85s', 0.85),
+        ('6-yes-1.15s', 1.15),
+        ('7-yes-1.6s', 1.6),
+        ('8-yes-2.2s', 2.2),
+        ('9-yes-5s', 5),
+      ]) {
+        await at(mark - gone);
+        gone = mark;
+        await shot(n);
+      }
     }
   });
 }

@@ -157,9 +157,9 @@ class CardThumb extends StatelessWidget {
       ref.startsWith('thumbs/') ? 'thumbs/large/${ref.substring(7)}' : ref;
 
   /// The picture taken at the shelf's size, beside the small one, the same
-  /// version: `thumbs/shelf/…` for `thumbs/…`.
+  /// version: `thumbs/poster/…` for `thumbs/…`.
   static String shelfOf(String ref) =>
-      ref.startsWith('thumbs/') ? 'thumbs/shelf/${ref.substring(7)}' : ref;
+      ref.startsWith('thumbs/') ? 'thumbs/poster/${ref.substring(7)}' : ref;
 
   /// Whether [pill] has a picture of [side], on either paper; with [own],
   /// one of its own ([picturesOf]).
@@ -230,7 +230,7 @@ class CardThumb extends StatelessWidget {
   ImageProvider _sized(ImageProvider source, BoxConstraints box, double dpr) {
     final double w = box.maxWidth, h = box.maxHeight;
     if (!w.isFinite && !h.isFinite) return source;
-    final double aspect = shelf ? WebThumbs.shelfAspect : WebThumbs.aspect;
+    final double aspect = shelf ? WebThumbs.posterAspect : WebThumbs.aspect;
     final double shown = !h.isFinite
         ? w
         : !w.isFinite
